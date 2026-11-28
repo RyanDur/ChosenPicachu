@@ -1,0 +1,29 @@
+import {Line, lines} from '../Recipe';
+import {RaisedCard} from '../ReaderSettings';
+import {Card} from './pile-lines';
+import {Step} from './usePile';
+
+const names: Record<RaisedCard, string> = {none: 'None', first: 'First', second: 'Second', third: 'Third'};
+
+const moreOfThePage: Record<Step, Line[]> = {
+  block: [],
+  inline: [lines.aside('<!-- more of the page -->'), lines.aside('<!-- more of the page -->')],
+  overlap: [],
+  'z-index': []
+};
+
+type PileCode = {
+  names: Record<RaisedCard, string>;
+  lineOf: (step: Step, raised: RaisedCard, card: Card) => Line;
+  after: (step: Step) => Line[];
+};
+
+export const pileCode: PileCode = {
+  names,
+  lineOf: (step, raised, card) => {
+    if (step === 'block') return lines.plain(`<p>${names[card]}</p>`);
+    if (step === 'inline') return lines.plain(`<span>${names[card]}</span>`);
+    return lines.plain(`<p class="${raised === card ? 'card raised' : 'card'}">${names[card]}</p>`);
+  },
+  after: step => moreOfThePage[step]
+};
