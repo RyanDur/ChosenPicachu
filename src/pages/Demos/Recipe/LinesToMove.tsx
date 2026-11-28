@@ -1,6 +1,6 @@
 import {MouseEvent} from 'react';
-import {maybe} from '@ryandur/sand';
-import {classNames} from '@components';
+import {maybe, not} from '@ryandur/sand';
+import {classNames, useHydrated} from '@components';
 import {InkedLines} from './InkedLines';
 import {Line} from './sample';
 import {writtenForThisPage} from './written-for-this-page';
@@ -25,6 +25,7 @@ const otherArrowBeside = (pressed: HTMLElement): void => {
 };
 
 export const LinesToMove = <Key extends string>({order, names, lineOf, after, onMoved}: Props<Key>) => {
+  const hydrated = useHydrated();
   const last = order.length - 1;
   const reachesAnEnd = (at: number, way: Way): boolean => way === 'up' ? at === 1 : at === last - 1;
   const moves = (card: Key, at: number, way: Way) => (event: MouseEvent<HTMLButtonElement>): void => {
@@ -37,12 +38,12 @@ export const LinesToMove = <Key extends string>({order, names, lineOf, after, on
       <ol className="lines">
         {order.map((card, at) => <li key={card} className="line-to-move">
           {/* Safari's plain Tab skips a button with no tabindex written. */}
-          <button type="button" tabIndex={0} aria-label={`Move the ${names[card]} line up`}
-            className={classNames('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable',
+          <button type="button" tabIndex={0} disabled={not(hydrated)} aria-label={`Move the ${names[card]} line up`}
+            className={classNames('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled',
               at === 0 && 'at-an-end')}
             onClick={moves(card, at, 'up')}>↑</button>
-          <button type="button" tabIndex={0} aria-label={`Move the ${names[card]} line down`}
-            className={classNames('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable',
+          <button type="button" tabIndex={0} disabled={not(hydrated)} aria-label={`Move the ${names[card]} line down`}
+            className={classNames('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled',
               at === last && 'at-an-end')}
             onClick={moves(card, at, 'down')}>↓</button>
           <code className="monospaced"><InkedLines label="HTML" lines={[lineOf(card)]}/></code>
