@@ -5,6 +5,7 @@ import {InkedLines, writtenForThisPage} from '../Recipe';
 import {Card, Way} from './pile-lines';
 import {pileCode} from './pile-code';
 import {usePile} from './usePile';
+import '../Snippet.css';
 import './PileLines.css';
 
 const focusOn = (element: HTMLElement): void => element.focus();
@@ -24,9 +25,9 @@ export const PileLines: FC = () => {
     if (reachesAnEnd(at, way)) focusTheOtherArrowBeside(event.currentTarget);
     moveLine(card, way);
   };
-  return <figure className="pile-lines-sample">
-    <section className="pile-lines code-paper-filled code-ink listing rounded-corners">
-      <span className="pile-lines-label caption uppercase comment-ink" aria-hidden="true">
+  return <figure className="sample">
+    <section className="snippet pile-lines code-paper-filled code-ink listing rounded-corners">
+      <span className="lang caption uppercase comment-ink" aria-hidden="true">
         HTML · Move a line up or down</span>
       <ol className="lines">
         {order.map((card, at) => <li key={card} className="line-to-move">
@@ -46,6 +47,6 @@ export const PileLines: FC = () => {
         </li>)}
       </ol>
     </section>
-    <figcaption className="pile-lines-source caption ink">{writtenForThisPage}</figcaption>
+    <figcaption className="sources caption ink">{writtenForThisPage}</figcaption>
   </figure>;
 };
