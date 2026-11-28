@@ -15,7 +15,7 @@ const moreOfThePage: Record<Step, Line[]> = {
 type PileCode = {
   names: Record<RaisedCard, string>;
   lineOf: (step: Step, raised: RaisedCard, card: Card) => Line;
-  after: (step: Step) => Line[];
+  linesAfterTheCards: (step: Step) => Line[];
 };
 
 export const pileCode: PileCode = {
@@ -25,5 +25,5 @@ export const pileCode: PileCode = {
     if (step === 'inline') return lines.plain(`<span>${names[card]}</span>`);
     return lines.plain(`<p class="${raised === card ? 'card raised' : 'card'}">${names[card]}</p>`);
   },
-  after: step => moreOfThePage[step]
+  linesAfterTheCards: step => moreOfThePage[step]
 };

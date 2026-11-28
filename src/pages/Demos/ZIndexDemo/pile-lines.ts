@@ -9,7 +9,7 @@ const inCode: LineOrder = ['first', 'second', 'third'];
 const namesEveryCardOnce = (named: string[]): named is Card[] =>
   named.length === inCode.length && inCode.every(card => named.includes(card));
 
-const steps: Record<Way, number> = {up: -1, down: 1};
+const offsetOf: Record<Way, number> = {up: -1, down: 1};
 
 type PileLines = {
   inCode: LineOrder;
@@ -27,7 +27,7 @@ export const pileLines: PileLines = {
   written: order => order.join(','),
   moved: (order, card, way) => {
     const from = order.indexOf(card);
-    const to = from + steps[way];
+    const to = from + offsetOf[way];
     if (to < 0 || to >= order.length) return order;
     return order.map((placed, at) => at === from ? order[to] : at === to ? card : placed);
   }

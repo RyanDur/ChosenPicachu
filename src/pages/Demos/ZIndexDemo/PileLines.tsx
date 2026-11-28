@@ -41,7 +41,7 @@ export const PileLines: FC = () => {
             onClick={moves(card, at, 'down')}>↓</button>
           <code className="monospaced"><InkedLines label="HTML" lines={[pileCode.lineOf(step, raised, card)]}/></code>
         </li>)}
-        {pileCode.after(step).map((line, at) => <li key={at} className="line-to-move">
+        {pileCode.linesAfterTheCards(step).map((line, at) => <li key={at} className="line-to-move">
           <code className="past-the-arrows monospaced"><InkedLines label="HTML" lines={[line]}/></code>
         </li>)}
       </ol>
