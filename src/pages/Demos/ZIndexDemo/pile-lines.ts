@@ -1,8 +1,8 @@
 import {RaisedCard} from '../ReaderSettings';
-import {Way} from '../Recipe';
 
 export type Card = Exclude<RaisedCard, 'none'>;
 export type LineOrder = readonly Card[];
+export type Way = 'up' | 'down';
 
 const inCode: LineOrder = ['first', 'second', 'third'];
 

@@ -19,7 +19,7 @@ export {Design} from './Design';
 export {Slices} from './Slices';
 export {Codes} from './Codes';
 export {Snippet} from './Snippet';
-export {LinesToMove, type Way} from './LinesToMove';
+export {writtenForThisPage} from './written-for-this-page';
 export {AnnotatedListing} from './AnnotatedListing';
 export {Piece} from './Piece';
 export {PieceCode} from './PieceCode';

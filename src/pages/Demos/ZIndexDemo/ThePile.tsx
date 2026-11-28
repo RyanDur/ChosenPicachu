@@ -1,21 +1,19 @@
 import {FC, Fragment, useId} from 'react';
-import {useLocation} from 'react-router';
-import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classNames} from '@components';
-import * as schema from 'schemawax';
-import {useSearchParamsObject} from '@navigation/search-params';
-import {carve, exhibitSteps, Line, lines, LinesToMove, Snippet, Way} from '../Recipe';
-import {inOrder, RaisedCard, readerSettings} from '../ReaderSettings';
-import {Card, LineOrder, pileLines} from './pile-lines';
+import {carve, exhibitSteps, Line, lines, Snippet} from '../Recipe';
+import {inOrder, RaisedCard} from '../ReaderSettings';
+import {Card, LineOrder} from './pile-lines';
+import {pileCode} from './pile-code';
+import {PileLines} from './PileLines';
+import {Step, usePile} from './usePile';
 import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
 import sheet from './ThePile.css?sample';
 import './ThePile.css';
 
-type Step = 'block' | 'inline' | 'overlap' | 'z-index';
 type Flow = Extract<Step, 'block' | 'inline'>;
 
-const names: Record<RaisedCard, string> = {none: 'None', first: 'First', second: 'Second', third: 'Third'};
+const {names} = pileCode;
 const steps: Choice<Step>[] = exhibitSteps.numbered([
   {words: 'Block', value: 'block'}, {words: 'Inline', value: 'inline'},
   {words: 'Overlap', value: 'overlap'}, {words: 'Z-index', value: 'z-index'}
@@ -29,19 +27,6 @@ const stories: Record<Step, string> = {
   inline: 'Other boxes go along a line. Each one takes only the room it needs, so the next one sits beside it. When a line is full, the next box starts a new line. We call those inline.',
   overlap: 'The z is a third direction: out of the page, toward us. It only matters where boxes overlap. There the browser has to draw one box over another, so it keeps them in an order, like a pile. A group of boxes it orders that way is a stacking context. With no z-index, the order inside it is the order in the code.',
   'z-index': 'A z-index is a number that gives a box its place in its stacking context, which is why we call it an index. Give one card a z-index and it moves to the top, wherever the code lists it.'
-};
-
-const lineOf = (step: Step, raised: RaisedCard) => (card: Card): Line => {
-  if (step === 'block') return lines.plain(`<p>${names[card]}</p>`);
-  if (step === 'inline') return lines.plain(`<span>${names[card]}</span>`);
-  return lines.plain(`<p class="${raised === card ? 'card raised' : 'card'}">${names[card]}</p>`);
-};
-
-const moreOfThePageLines: Record<Step, Line[]> = {
-  block: [],
-  inline: [lines.aside('<!-- more of the page -->'), lines.aside('<!-- more of the page -->')],
-  overlap: [],
-  'z-index': []
 };
 
 const flowRules: Record<Flow, Line[]> = {
@@ -75,33 +60,11 @@ const verdictOf = (step: Step, order: LineOrder, raised: RaisedCard): string => 
 };
 
 const places = ['first', 'second', 'third'];
-const movedLine = schema.object({required: {moved: schema.literalUnion('first', 'second', 'third')}});
 const landedSentence = (order: LineOrder) => (card: Card): string =>
   `${names[card]}’s line is now ${places[order.indexOf(card)]} of three. `;
 
 export const ThePile: FC = () => {
-  const {pile, raised: chosen, lines: written, updateSearchParams, removeSearchParams} = useSearchParamsObject(
-    {
-      pile: schema.literalUnion('block', 'inline', 'overlap', 'z-index'),
-      raised: readerSettings.decoders.raised,
-      lines: schema.string
-    },
-    {raised: 'none'});
-  const step = pile ?? (chosen === 'none' ? 'block' : 'z-index');
-  const order = pileLines.of(written);
-  const moved = maybe(movedLine.decode(useLocation().state)).map(({moved: card}) => card);
-  const moveLine = (card: Card, way: Way) => {
-    const reordered = pileLines.moved(order, card, way);
-    const moved = {state: {moved: card}};
-    if (pileLines.written(reordered) === pileLines.written(pileLines.inCode)) updateSearchParams({}, {...moved, without: ['lines']});
-    else updateSearchParams({lines: pileLines.written(reordered)}, moved);
-  };
-  const chooseStep = (next: Step) => {
-    if (next === 'block') removeSearchParams(['pile', 'raised']);
-    else if (next === 'z-index') updateSearchParams({pile: next});
-    else updateSearchParams({pile: next}, {without: ['raised']});
-  };
-  const raised = step === 'z-index' ? chosen : 'none';
+  const {step, chosen, raised, order, moved, chooseStep, raise} = usePile();
   const drawingName = useId();
   const said = <span className="off-screen">{moved.map(landedSentence(order)).orElse('')}</span>;
 
@@ -113,8 +76,7 @@ export const ThePile: FC = () => {
       </section>
       <p className="paragraph">{stories[step]}</p>
       <section className="pile-code">
-        <LinesToMove order={order} names={names} lineOf={lineOf(step, raised)} after={moreOfThePageLines[step]}
-          onMoved={moveLine}/>
+        <PileLines/>
         <Snippet label="CSS" lines={flowing(step) ? flowRules[step] : rulesShown(raised)}/>
         <p className="paragraph">{hints[step]}</p>
       </section>
@@ -147,7 +109,7 @@ export const ThePile: FC = () => {
       {step === 'z-index' && <>
         <p className="caption uppercase" aria-hidden="true">Give a z-index to</p>
         <PillGlider label="Give a z-index to" name="pile-raised" choices={cardsToRaise} chosen={chosen}
-          onChosen={next => updateSearchParams({pile: 'z-index', raised: next})}/>
+          onChosen={raise}/>
       </>}
     </figure>
     <ExhibitFoot><strong className="bold">The pile.</strong> Four steps: block, inline, overlap, then a
