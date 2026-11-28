@@ -212,6 +212,18 @@ test('Third given a z-index stays on top of the tab’s pile, and the sentence s
   await expect(pile.verdict).toHaveText('Third is on top. Its z-index and its place in the code agree.');
 });
 
+test('First given a z-index after its line moves to the bottom of the code, and the sentence says its z-index and its place in the code agree', async ({page}) => {
+  const pile = pileSteps(page);
+  await page.goto('demos/z-index/?pile=z-index');
+  await pile.movesTheLineOf('First', 'down');
+  await pile.movesTheLineOf('First', 'down');
+
+  await pile.givesAZIndexTo('First');
+
+  await expect.poll(pile.cardsFromTheTop).toEqual(['First', 'Third', 'Second']);
+  await expect(pile.verdict).toHaveText('First is on top. Its z-index and its place in the code agree.');
+});
+
 test('a copied address opens the tab’s pile on the step it names', async ({page}) => {
   const pile = pileSteps(page);
 
