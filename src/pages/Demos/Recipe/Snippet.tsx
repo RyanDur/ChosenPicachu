@@ -4,6 +4,7 @@ import {Label} from './highlight';
 import {Line} from './sample';
 import {InkedLines} from './InkedLines';
 import {fileNames} from './fileNames';
+import {writtenForThisPage} from './written-for-this-page';
 import './Snippet.css';
 
 type Props = {
@@ -48,7 +49,7 @@ export const Snippet: FC<Props> = ({label, lines}) => {
       {has(exhibitFiles) && <p>Taken from the exhibit on this page.</p>}
       {sharedFiles.map(source => <FileLink href={linesOnGitHub(source)} key={source.path}>
         {fileNames.of(source.path, source.owner)} on GitHub</FileLink>)}
-      {not(has(sources)) && 'Written for this page, not taken from the site’s code.'}
+      {not(has(sources)) && writtenForThisPage}
     </figcaption>
   </figure>;
 };
