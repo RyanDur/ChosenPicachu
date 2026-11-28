@@ -9,7 +9,7 @@ import './PileLines.css';
 
 const focusOn = (element: HTMLElement): void => element.focus();
 
-const otherArrowBeside = (pressed: HTMLElement): void => {
+const focusTheOtherArrowBeside = (pressed: HTMLElement): void => {
   maybe(pressed.closest('li'))
     .mBind(line => maybe([...line.querySelectorAll('button')].find(arrow => arrow !== pressed)))
     .map(focusOn);
@@ -21,7 +21,7 @@ export const PileLines: FC = () => {
   const last = order.length - 1;
   const reachesAnEnd = (at: number, way: Way): boolean => way === 'up' ? at === 1 : at === last - 1;
   const moves = (card: Card, at: number, way: Way) => (event: MouseEvent<HTMLButtonElement>): void => {
-    if (reachesAnEnd(at, way)) otherArrowBeside(event.currentTarget);
+    if (reachesAnEnd(at, way)) focusTheOtherArrowBeside(event.currentTarget);
     moveLine(card, way);
   };
   return <figure className="pile-lines-sample">
