@@ -127,6 +127,19 @@ test('moving a line to the top of the tab’s pile by keyboard keeps the focus o
   await expect(pile.arrow('Second', 'down')).toBeFocused();
 });
 
+test('given the tab’s pile before its script runs, a line’s arrow is disabled; once the script runs, it moves the line', async ({page}) => {
+  const address = 'demos/z-index/?pile=overlap';
+  await hydration(page).holdBack(address);
+  await page.goto(address);
+  const pile = pileSteps(page);
+
+  await expect(pile.arrow('Third', 'up')).toBeDisabled();
+  await hydration(page).release();
+
+  await pile.movesTheLineOf('Third', 'up');
+  await expect.poll(pile.cardsFromTheTop).toEqual(['Second', 'Third', 'First']);
+});
+
 test('a link copied after moving a line in the tab’s pile opens with the lines in the same order', async ({page}) => {
   const pile = pileSteps(page);
   await page.goto('demos/z-index/?pile=overlap');
