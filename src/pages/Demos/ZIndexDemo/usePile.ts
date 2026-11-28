@@ -1,5 +1,6 @@
 import {useLocation} from 'react-router';
-import {maybe, Maybe} from '@ryandur/sand';
+import {maybe, Maybe, nothing} from '@ryandur/sand';
+import {useHydrated} from '@components';
 import * as schema from 'schemawax';
 import {useSearchParamsObject} from '@navigation/search-params';
 import {RaisedCard, readerSettings} from '../ReaderSettings';
@@ -30,12 +31,14 @@ export const usePile = (): Pile => {
     {raised: 'none'});
   const step = pile ?? (chosen === 'none' ? 'block' : 'z-index');
   const order = pileLines.of(written);
+  const {state} = useLocation();
+  const hydrated = useHydrated();
   return {
     step,
     chosen,
     raised: step === 'z-index' ? chosen : 'none',
     order,
-    moved: maybe(movedLine.decode(useLocation().state)).map(({moved}) => moved),
+    moved: hydrated ? maybe(movedLine.decode(state)).map(({moved}) => moved) : nothing(),
     chooseStep: next => {
       if (next === 'block') removeSearchParams(['pile', 'raised']);
       else if (next === 'z-index') updateSearchParams({pile: next});
