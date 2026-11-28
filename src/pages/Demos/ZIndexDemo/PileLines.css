@@ -55,9 +55,12 @@
     }
 
     .arrow {
-        min-inline-size: var(--base-x-4);
-        min-block-size: var(--base-x-4);
         padding: 0;
+
+        @media (pointer: fine) {
+            min-inline-size: var(--base-x-4);
+            min-block-size: var(--base-x-4);
+        }
     }
 
     .at-an-end {
@@ -66,5 +69,24 @@
 
     .past-the-arrows {
         grid-column: 3;
+    }
+
+    @media (pointer: coarse) {
+        .lines {
+            grid-template-columns: auto 1fr;
+        }
+
+        .arrow {
+            grid-column: 1;
+        }
+
+        .code-beside-the-arrows {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+        }
+
+        .past-the-arrows {
+            grid-column: 2;
+        }
     }
 }
