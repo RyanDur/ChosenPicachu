@@ -40,14 +40,16 @@ jobs:
             echo "::error::$GITHUB_SHA came from no merged pull request, so no passing checks built it"
             exit 1
           fi
-          head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pull" -q .head.sha)
-          tree_of() { gh api "repos/$GITHUB_REPOSITORY/commits/$1" -q .commit.tree.sha; }
-          if [ "$(tree_of "$head")" != "$(tree_of "$GITHUB_SHA")" ]; then
+          unread() { echo "::error::$1 could not be read from GitHub, so it is not known which site is this commit's"; exit 1; }
+          head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pull" -q .head.sha) || unread "#$pull"
+          theirs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$head" -q .commit.tree.sha) || unread "$head's tree"
+          ours=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" -q .commit.tree.sha) || unread "$GITHUB_SHA's tree"
+          if [ -z "$theirs" ] || [ "$theirs" != "$ours" ]; then
             echo "::error::#$pull's head $head holds a different tree from $GITHUB_SHA, so its site is not this commit's"
             exit 1
           fi
           run=$(gh run list -R "$GITHUB_REPOSITORY" --workflow checks.yml --commit "$head" --event pull_request --limit 1 \
-            --json databaseId -q '.[0].databaseId // empty')
+            --json databaseId -q '.[0].databaseId // empty') || unread "#$pull's checks run"
           if [ -z "$run" ]; then
             echo "::error::#$pull's head $head has no checks run to take the site from"
             exit 1
