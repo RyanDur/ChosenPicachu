@@ -1,30 +1,8 @@
-.pile-lines-sample {
-    margin: 0;
-    display: grid;
-    gap: var(--base);
-}
-
-.pile-lines-source {
-    display: grid;
-    row-gap: var(--base);
-    justify-items: start;
-    overflow-wrap: anywhere;
-}
-
 .pile-lines {
-    --padding-block: var(--base-x-1_5);
-    --padding-inline: var(--base-x-2);
-
     display: grid;
-    margin: 0;
-    padding: var(--padding-block) var(--padding-inline);
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
 
-    .pile-lines-label {
+    .lang {
         justify-self: end;
-        margin-block-start: calc(var(--base) - var(--padding-block));
-        margin-inline: var(--base) calc(var(--base-x-1_5) - var(--padding-inline));
     }
 
     .lines {
@@ -39,19 +17,6 @@
         display: grid;
         grid-template-columns: subgrid;
         align-items: center;
-    }
-
-    .line {
-        --hanging: 2ch;
-
-        display: block;
-        white-space: pre-wrap;
-        padding-inline-start: var(--hanging);
-        text-indent: calc(-1 * var(--hanging));
-    }
-
-    .indent {
-        white-space: pre;
     }
 
     .arrow {
