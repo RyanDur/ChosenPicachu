@@ -1,10 +1,10 @@
 import {RaisedCard} from '../ReaderSettings';
 
 export type Card = Exclude<RaisedCard, 'none'>;
-export type LineOrder = readonly Card[];
+export type CardLines = readonly Card[];
 export type Way = 'up' | 'down';
 
-const inCode: LineOrder = ['first', 'second', 'third'];
+const inCode: CardLines = ['first', 'second', 'third'];
 
 const namesEveryCardOnce = (named: string[]): named is Card[] =>
   named.length === inCode.length && inCode.every(card => named.includes(card));
@@ -12,10 +12,10 @@ const namesEveryCardOnce = (named: string[]): named is Card[] =>
 const offsetOf: Record<Way, number> = {up: -1, down: 1};
 
 type PileLines = {
-  inCode: LineOrder;
-  of: (written?: string) => LineOrder;
-  written: (order: LineOrder) => string;
-  moved: (order: LineOrder, card: Card, way: Way) => LineOrder;
+  inCode: CardLines;
+  of: (written?: string) => CardLines;
+  written: (cardLines: CardLines) => string;
+  moved: (cardLines: CardLines, card: Card, way: Way) => CardLines;
 };
 
 export const pileLines: PileLines = {
@@ -24,11 +24,11 @@ export const pileLines: PileLines = {
     const named = written.split(',');
     return namesEveryCardOnce(named) ? named : inCode;
   },
-  written: order => order.join(','),
-  moved: (order, card, way) => {
-    const from = order.indexOf(card);
+  written: cardLines => cardLines.join(','),
+  moved: (cardLines, card, way) => {
+    const from = cardLines.indexOf(card);
     const to = from + offsetOf[way];
-    if (to < 0 || to >= order.length) return order;
-    return order.map((placed, at) => at === from ? order[to] : at === to ? card : placed);
+    if (to < 0 || to >= cardLines.length) return cardLines;
+    return cardLines.map((placed, at) => at === from ? cardLines[to] : at === to ? card : placed);
   }
 };

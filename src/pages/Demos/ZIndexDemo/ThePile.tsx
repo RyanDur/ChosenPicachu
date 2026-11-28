@@ -3,7 +3,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classNames} from '@components';
 import {carve, exhibitSteps, Line, lines, Snippet} from '../Recipe';
 import {inOrder, RaisedCard} from '../ReaderSettings';
-import {Card, LineOrder} from './pile-lines';
+import {Card, CardLines} from './pile-lines';
 import {pileCode} from './pile-code';
 import {PileLines} from './PileLines';
 import {Step, usePile} from './usePile';
@@ -48,25 +48,25 @@ const rulesShown = (raised: RaisedCard): Line[] => lines.fromTheExhibit([
   ...raised === 'none' ? [] : [lines.blank, ...carve.unit(sheet, '.raised {')]
 ]);
 
-const verdictOf = (step: Step, order: LineOrder, raised: RaisedCard): string => {
-  const first = names[order[0]];
-  const last = names[order[order.length - 1]];
+const verdictOf = (step: Step, cardLines: CardLines, raised: RaisedCard): string => {
+  const first = names[cardLines[0]];
+  const last = names[cardLines[cardLines.length - 1]];
   if (step === 'block') return `${first} is at the top and ${last} is at the bottom.`;
   if (step === 'inline') return `${first} is first on the line and ${last} is last.`;
   if (raised === 'none') return `${last} is on top. It comes last in the code.`;
-  return raised === order[order.length - 1]
+  return raised === cardLines[cardLines.length - 1]
     ? `${names[raised]} is on top. Its z-index and its place in the code agree.`
     : `${names[raised]} is on top. Its z-index outranks the order in the code.`;
 };
 
 const places = ['first', 'second', 'third'];
-const landedSentence = (order: LineOrder) => (card: Card): string =>
-  `${names[card]}’s line is now ${places[order.indexOf(card)]} of three. `;
+const landedSentence = (cardLines: CardLines) => (card: Card): string =>
+  `${names[card]}’s line is now ${places[cardLines.indexOf(card)]} of three. `;
 
 export const ThePile: FC = () => {
-  const {step, chosen, raised, order, moved, chooseStep, raise} = usePile();
+  const {step, chosen, raised, cardLines, moved, chooseStep, raise} = usePile();
   const drawingName = useId();
-  const said = <span className="off-screen">{moved.map(landedSentence(order)).orElse('')}</span>;
+  const said = <span className="off-screen">{moved.map(landedSentence(cardLines)).orElse('')}</span>;
 
   return <Exhibit name="The pile">
     <figure className="the-pile field">
@@ -86,25 +86,25 @@ export const ThePile: FC = () => {
           <section className={classNames('flow-drawing', step === 'inline' && 'along-a-line lines-for-padded-boxes')}
             aria-labelledby={drawingName}>
             {step === 'block'
-              ? order.map(card => <p key={card} className="card hairline-edged rounded-corners">{names[card]}</p>)
+              ? cardLines.map(card => <p key={card} className="card hairline-edged rounded-corners">{names[card]}</p>)
               : <>
-                {order.map(card => <Fragment key={card}>
+                {cardLines.map(card => <Fragment key={card}>
                   <span className="card hairline-edged rounded-corners">{names[card]}</span> </Fragment>)}
                 <span className="caption muted-ink muted-dashed-outline rounded-corners" aria-hidden="true">
                   {moreOfThePage}</span> <span className="caption muted-ink muted-dashed-outline rounded-corners" aria-hidden="true">
                   {moreOfThePage}</span>
               </>}
           </section>
-          <Verdict>{said}{verdictOf(step, order, raised)}</Verdict>
+          <Verdict>{said}{verdictOf(step, cardLines, raised)}</Verdict>
         </section>
         : <section className="pile-code">
           <p className="caption uppercase" id={drawingName}>What the browser draws · one stacking context</p>
           <section className="pile-drawing" aria-labelledby={drawingName}>
-            {order.map(card => <p key={card} className={classNames(
+            {cardLines.map(card => <p key={card} className={classNames(
               'card piled hairline-edged rounded-corners floating', raised === card && 'raised')}>
               {names[card]}</p>)}
           </section>
-          <Verdict>{said}{verdictOf(step, order, raised)}</Verdict>
+          <Verdict>{said}{verdictOf(step, cardLines, raised)}</Verdict>
         </section>}
       {step === 'z-index' && <>
         <p className="caption uppercase" aria-hidden="true">Give a z-index to</p>
