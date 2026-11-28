@@ -161,6 +161,18 @@ test('giving a card a z-index after moving a line in the tab’s pile no longer 
   await expect(pile.verdict).toHaveText('First is on top. Its z-index outranks the order in the code.');
 });
 
+test('reloading the tab’s pile after moving a line still says where the line landed, in the order the address keeps', async ({page}) => {
+  const pile = pileSteps(page);
+  await page.goto('demos/z-index/?pile=overlap');
+  await pile.movesTheLineOf('Third', 'up');
+  await expect(page).toHaveURL(/[?&]lines=/);
+
+  await page.reload();
+
+  await siteFrame(page).hydrated();
+  await expect(pile.verdict).toHaveText('Third’s line is now second of three. Second is on top. It comes last in the code.');
+});
+
 test('a link copied after moving a line in the tab’s pile opens with the lines in the same order', async ({page}) => {
   await page.goto('demos/z-index/?pile=overlap');
   await pileSteps(page).movesTheLineOf('First', 'down');
