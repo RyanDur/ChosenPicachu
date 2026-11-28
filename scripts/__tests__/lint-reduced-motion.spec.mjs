@@ -68,6 +68,14 @@ describe('chosen/reduced-motion-once', () => {
     expect(await warningsFor('@media not (prefers-reduced-motion: no-preference) { a { transition: none; } }')).toHaveLength(1);
   });
 
+  it('should refuse a duration under a reduced-motion query listed after an unrelated not', async () => {
+    expect(await warningsFor('@media not print, (prefers-reduced-motion: reduce) { a { transition: none; } }')).toHaveLength(1);
+  });
+
+  it('should refuse a property written in capitals under reduced motion', async () => {
+    expect(await warningsFor('@media (prefers-reduced-motion: reduce) { a { TRANSITION: none; } }')).toHaveLength(1);
+  });
+
   it('should refuse a vendor-prefixed transition under reduced motion', async () => {
     expect(await warningsFor('@media (prefers-reduced-motion: reduce) { a { -webkit-transition: none; } }')).toHaveLength(1);
   });

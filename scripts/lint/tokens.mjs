@@ -39,6 +39,11 @@ const rule = (primary, {readIn = theSite} = {}) => (root, result) => {
       stylelint.utils.report({ruleName: name, result, node: declaration, message: messages.unread(declaration.prop)});
     }
   });
+  root.walkAtRules('property', registration => {
+    if (not(read.has(registration.params.trim()))) {
+      stylelint.utils.report({ruleName: name, result, node: registration, message: messages.unread(registration.params.trim())});
+    }
+  });
 };
 
 rule.ruleName = name;

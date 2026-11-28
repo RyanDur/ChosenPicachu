@@ -3,7 +3,7 @@ import stylelint from 'stylelint';
 
 const name = 'chosen/reduced-motion-once';
 const theResetsOwn = (/** @type {string} */ written) => {
-  const property = written.replace(/^-[a-z]+-/, '');
+  const property = written.toLowerCase().replace(/^-[a-z]+-/, '');
   return /^(transition|animation)(-|$)/.test(property) && not(property.endsWith('-delay')) || property === 'scroll-behavior';
 };
 
@@ -15,15 +15,20 @@ const messages = stylelint.utils.ruleMessages(name, {
 /**
  * Reduce is the query's value or its boolean form;
  * a negated query asks for less motion only when it negates no-preference.
- * @param {string} written
+ * @param {string} query
  */
-const asksForLessMotion = written => {
-  const query = written.toLowerCase();
+const queryAsksForLessMotion = query => {
   const negated = /^\s*not\b/.test(query) || /\bnot\s*\(\s*prefers-reduced-motion/.test(query);
   return negated
     ? /\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/.test(query)
     : /\(\s*prefers-reduced-motion\s*(:\s*reduce\s*)?\)/.test(query);
 };
+
+/**
+ * A media list applies when any one of its queries does.
+ * @param {string} written
+ */
+const asksForLessMotion = written => written.toLowerCase().split(',').some(queryAsksForLessMotion);
 
 /** @param {import('postcss').Container | import('postcss').Document | undefined} node */
 const underReducedMotion = node => {

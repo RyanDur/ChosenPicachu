@@ -35,6 +35,14 @@ describe('chosen/token-read', () => {
     expect(await warningsFor(':root { --plain-word: 1rem; }')).toHaveLength(1);
   });
 
+  it('should refuse a registered property nothing reads', async () => {
+    expect(await warningsFor('@property --nothing-reads-this { syntax: "<length>"; inherits: false; initial-value: 0px; }')).toHaveLength(1);
+  });
+
+  it('should accept a registered property a style sheet reads', async () => {
+    expect(await warningsFor('@property --read-by-a-sheet { syntax: "<length>"; inherits: false; initial-value: 0px; }')).toEqual([]);
+  });
+
   it('should refuse a token nothing reads', async () => {
     expect(await warningsFor(':root { --nothing-reads-this: 1rem; }')).toHaveLength(1);
   });
