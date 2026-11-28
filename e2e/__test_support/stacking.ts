@@ -43,6 +43,12 @@ export const pileSteps = (page: Page) => {
     howTheCardsSit: (): Promise<HowTheCardsSit> => howTheCardsSitIn(exhibit.getByRole('region', {name: /^What the browser draws/})),
     stepsTo: (step: Step): Promise<void> => pillSwitch(page, 'Step').choose(step),
     step: (step: Step): Locator => pillSwitch(page, 'Step').pill(step),
+    arrow: (card: Card, way: 'up' | 'down'): Locator => exhibit.getByRole('button', {name: `Move the ${card} line ${way}`}),
+    hint: exhibit.getByText(/^Move a line up or down/),
+    movesTheLineOf: async (card: Card, way: 'up' | 'down'): Promise<void> => {
+      await siteFrame(page).hydrated();
+      await exhibit.getByRole('button', {name: `Move the ${card} line ${way}`}).click();
+    },
     givesAZIndexTo: (card: 'None' | Card): Promise<void> => pillSwitch(page, 'Give a z-index to').choose(card),
     givesAZIndexByKeyboardTo: async (card: Card): Promise<void> => {
       await siteFrame(page).hydrated();

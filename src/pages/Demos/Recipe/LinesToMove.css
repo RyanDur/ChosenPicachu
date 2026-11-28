@@ -1,0 +1,36 @@
+.lines-to-move {
+    display: grid;
+
+    .lang {
+        float: none;
+        justify-self: end;
+    }
+
+    .lines {
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+        align-items: center;
+        gap: var(--base-x-0_5);
+    }
+
+    .line-to-move {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: subgrid;
+        align-items: center;
+    }
+
+    .arrow {
+        min-inline-size: var(--base-x-4);
+        min-block-size: var(--base-x-4);
+        padding: 0;
+    }
+
+    .at-an-end {
+        visibility: hidden;
+    }
+
+    .past-the-arrows {
+        grid-column: 3;
+    }
+}
