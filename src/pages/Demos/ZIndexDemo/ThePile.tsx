@@ -1,5 +1,6 @@
-import {FC, Fragment, useId, useState} from 'react';
-import {Maybe, nothing, some} from '@ryandur/sand';
+import {FC, Fragment, useId} from 'react';
+import {useLocation} from 'react-router';
+import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classNames} from '@components';
 import * as schema from 'schemawax';
@@ -73,9 +74,10 @@ const verdictOf = (step: Step, order: LineOrder, raised: RaisedCard): string => 
     : `${names[raised]} is on top. Its z-index outranks the order in the code.`;
 };
 
-type Landed = {card: Card; at: number};
 const places = ['first', 'second', 'third'];
-const landedSentence = ({card, at}: Landed): string => `${names[card]}’s line is now ${places[at]} of three. `;
+const movedLine = schema.object({required: {moved: schema.literalUnion('first', 'second', 'third')}});
+const landedSentence = (order: LineOrder) => (card: Card): string =>
+  `${names[card]}’s line is now ${places[order.indexOf(card)]} of three. `;
 
 export const ThePile: FC = () => {
   const {pile, raised: chosen, lines: written, updateSearchParams, removeSearchParams} = useSearchParamsObject(
@@ -85,24 +87,23 @@ export const ThePile: FC = () => {
       lines: schema.string
     },
     {raised: 'none'});
-  const [landed, setLanded] = useState<Maybe<Landed>>(nothing());
   const step = pile ?? (chosen === 'none' ? 'block' : 'z-index');
   const order = pileLines.of(written);
+  const moved = maybe(movedLine.decode(useLocation().state)).map(({moved: card}) => card);
   const moveLine = (card: Card, way: Way) => {
-    const moved = pileLines.moved(order, card, way);
-    setLanded(some({card, at: moved.indexOf(card)}));
-    if (pileLines.written(moved) === pileLines.written(pileLines.inCode)) removeSearchParams(['lines']);
-    else updateSearchParams({lines: pileLines.written(moved)});
+    const reordered = pileLines.moved(order, card, way);
+    const moved = {state: {moved: card}};
+    if (pileLines.written(reordered) === pileLines.written(pileLines.inCode)) updateSearchParams({}, {...moved, without: ['lines']});
+    else updateSearchParams({lines: pileLines.written(reordered)}, moved);
   };
   const chooseStep = (next: Step) => {
-    setLanded(nothing());
     if (next === 'block') removeSearchParams(['pile', 'raised']);
     else if (next === 'z-index') updateSearchParams({pile: next});
     else updateSearchParams({pile: next}, {without: ['raised']});
   };
   const raised = step === 'z-index' ? chosen : 'none';
   const drawingName = useId();
-  const said = <span className="off-screen">{landed.map(landedSentence).orElse('')}</span>;
+  const said = <span className="off-screen">{moved.map(landedSentence(order)).orElse('')}</span>;
 
   return <Exhibit name="The pile">
     <figure className="the-pile field">
