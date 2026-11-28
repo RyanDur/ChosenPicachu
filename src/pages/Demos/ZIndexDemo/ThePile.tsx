@@ -102,7 +102,7 @@ export const ThePile: FC = () => {
   };
   const raised = step === 'z-index' ? chosen : 'none';
   const drawingName = useId();
-  const said = <span className="read-not-shown">{landed.map(landedSentence).orElse('')}</span>;
+  const said = <span className="off-screen">{landed.map(landedSentence).orElse('')}</span>;
 
   return <Exhibit name="The pile">
     <figure className="the-pile field">
