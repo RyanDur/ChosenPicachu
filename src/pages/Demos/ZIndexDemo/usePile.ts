@@ -4,7 +4,7 @@ import {useHydrated} from '@components';
 import * as schema from 'schemawax';
 import {useSearchParamsObject} from '@navigation/search-params';
 import {RaisedCard, readerSettings} from '../ReaderSettings';
-import {Card, LineOrder, pileLines, Way} from './pile-lines';
+import {Card, CardLines, pileLines, Way} from './pile-lines';
 
 export type Step = 'block' | 'inline' | 'overlap' | 'z-index';
 
@@ -14,7 +14,7 @@ type Pile = {
   step: Step;
   chosen: RaisedCard;
   raised: RaisedCard;
-  order: LineOrder;
+  cardLines: CardLines;
   moved: Maybe<Card>;
   chooseStep: (next: Step) => void;
   raise: (card: RaisedCard) => void;
@@ -30,14 +30,14 @@ export const usePile = (): Pile => {
     },
     {raised: 'none'});
   const step = pile ?? (chosen === 'none' ? 'block' : 'z-index');
-  const order = pileLines.of(written);
+  const cardLines = pileLines.of(written);
   const {state} = useLocation();
   const hydrated = useHydrated();
   return {
     step,
     chosen,
     raised: step === 'z-index' ? chosen : 'none',
-    order,
+    cardLines,
     moved: hydrated ? maybe(movedLine.decode(state)).map(({moved}) => moved) : nothing(),
     chooseStep: next => {
       if (next === 'block') removeSearchParams(['pile', 'raised']);
@@ -46,7 +46,7 @@ export const usePile = (): Pile => {
     },
     raise: card => updateSearchParams({pile: 'z-index', raised: card}),
     moveLine: (card, way) => {
-      const reordered = pileLines.moved(order, card, way);
+      const reordered = pileLines.moved(cardLines, card, way);
       const moved = {state: {moved: card}};
       if (pileLines.written(reordered) === pileLines.written(pileLines.inCode)) {
         updateSearchParams({}, {...moved, without: ['lines']});

@@ -17,9 +17,9 @@ const focusTheOtherArrowBeside = (pressed: HTMLElement): void => {
 };
 
 export const PileLines: FC = () => {
-  const {step, raised, order, moveLine} = usePile();
+  const {step, raised, cardLines, moveLine} = usePile();
   const hydrated = useHydrated();
-  const last = order.length - 1;
+  const last = cardLines.length - 1;
   const reachesAnEnd = (at: number, way: Way): boolean => way === 'up' ? at === 1 : at === last - 1;
   const moves = (card: Card, at: number, way: Way) => (event: MouseEvent<HTMLButtonElement>): void => {
     if (reachesAnEnd(at, way)) focusTheOtherArrowBeside(event.currentTarget);
@@ -30,7 +30,7 @@ export const PileLines: FC = () => {
       <span className="lang caption uppercase comment-ink" aria-hidden="true">
         HTML · Move a line up or down</span>
       <ol className="lines">
-        {order.map((card, at) => <li key={card} className="line-to-move">
+        {cardLines.map((card, at) => <li key={card} className="line-to-move">
           {/* Safari's plain Tab skips a button with no tabindex written. */}
           <button type="button" tabIndex={0} disabled={not(hydrated)} aria-label={`Move the ${pileCode.names[card]} line up`}
             className={classNames('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled',
