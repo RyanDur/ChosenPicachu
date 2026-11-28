@@ -140,7 +140,11 @@
 
 .muted-ink { color: var(--ink-muted); }
 
-.code-paper-filled { background: var(--code-paper); }
+.code-paper-filled {
+  --ring: var(--code-ink);
+
+  background: var(--code-paper);
+}
 
 .code-marked-filled { background: var(--code-marked); }
 
