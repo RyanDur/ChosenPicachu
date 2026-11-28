@@ -74,6 +74,11 @@
     @media (pointer: coarse) {
         .lines {
             grid-template-columns: auto 1fr;
+            row-gap: var(--base-x-2);
+        }
+
+        .line-to-move {
+            row-gap: var(--base-x-0_5);
         }
 
         .arrow {
