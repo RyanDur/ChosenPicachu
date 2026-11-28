@@ -140,13 +140,36 @@ test('given the tab’s pile before its script runs, a line’s arrow is disable
   await expect.poll(pile.cardsFromTheTop).toEqual(['Second', 'Third', 'First']);
 });
 
-test('a link copied after moving a line in the tab’s pile opens with the lines in the same order', async ({page}) => {
+test('going back after moving a line in the tab’s pile puts the line back, and no longer says where it landed', async ({page}) => {
   const pile = pileSteps(page);
   await page.goto('demos/z-index/?pile=overlap');
-  await pile.movesTheLineOf('First', 'down');
+  await pile.movesTheLineOf('Third', 'up');
+  await expect(pile.verdict).toHaveText('Third’s line is now second of three. Second is on top. It comes last in the code.');
 
-  await page.goto(page.url());
+  await page.goBack();
 
+  await expect(pile.verdict).toHaveText('Third is on top. It comes last in the code.');
+});
+
+test('giving a card a z-index after moving a line in the tab’s pile no longer says where the line landed', async ({page}) => {
+  const pile = pileSteps(page);
+  await page.goto('demos/z-index/?pile=z-index');
+  await pile.movesTheLineOf('Third', 'up');
+
+  await pile.givesAZIndexTo('First');
+
+  await expect(pile.verdict).toHaveText('First is on top. Its z-index outranks the order in the code.');
+});
+
+test('a link copied after moving a line in the tab’s pile opens with the lines in the same order', async ({page}) => {
+  await page.goto('demos/z-index/?pile=overlap');
+  await pileSteps(page).movesTheLineOf('First', 'down');
+  await expect(page).toHaveURL(/[?&]lines=/);
+  const elsewhere = await page.context().newPage();
+
+  await elsewhere.goto(page.url());
+
+  const pile = pileSteps(elsewhere);
   await expect.poll(pile.cardsFromTheTop).toEqual(['Third', 'First', 'Second']);
   await expect(pile.verdict).toHaveText('Third is on top. It comes last in the code.');
 });
