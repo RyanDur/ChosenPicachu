@@ -77,6 +77,11 @@ export const TheQuestionThatHoldsThePage: FC = () => {
     maybe(dialog.current).map(shown => way === 'modal' ? shown.showModal() : shown.show());
   };
 
+  const holdsTheDialog = (shown: HTMLDialogElement) => {
+    dialog.current = shown;
+    return () => shown.close();
+  };
+
   return <Exhibit name="The question that holds the page">
     <figure className="the-question-that-holds-the-page field">
       <p className="paragraph">A modal is a box that asks a question and holds the page until we answer. “Delete this
@@ -98,7 +103,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
                 <LittleButton className="page-button" onClick={open} disabled={not(hydrated)}>Delete card</LittleButton>
                 <p className="paragraph">Card one</p>
               </header>
-              <dialog key={way} ref={dialog} aria-labelledby={questionId}
+              <dialog key={way} ref={holdsTheDialog} aria-labelledby={questionId}
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
                 <p id={questionId} className="paragraph">Delete this card?</p>
                 <form method="dialog" className="answers">
