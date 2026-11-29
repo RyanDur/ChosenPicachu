@@ -164,8 +164,9 @@ describe('the drawing’s listings', () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
     expect(await drawTheChart.workingCode()).toEqual([
-      ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')],
-      ['PriceChart/PriceChart.tsx', repository.file('src/pages/Demos/Charts/PriceChart/PriceChart.tsx')]
+      ['DrawTheChart/hand-drawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts')],
+      ['DrawTheChart/printed.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/printed.ts')],
+      ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')]
     ]);
   });
 });
@@ -183,11 +184,11 @@ describe('the draw the chart part', () => {
     expect(await drawTheChart.place()).toHaveTextContent('Charts · part 1 of 5');
   });
 
-  test('should open on the trader watching the price move', async () => {
+  test('should open on what the part says in the parts list', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
-    expect(await drawTheChart.opening())
-      .toHaveTextContent(/^The trader can watch the price move, live, so that the session reads at a glance\.$/);
+    expect((await drawTheChart.opening()).map(saying => saying.textContent))
+      .toEqual(['A few closing prices become a line you read at a glance, with no charting library.']);
   });
 
   test('should name the bucket buttons the trades, in buckets of time', async () => {

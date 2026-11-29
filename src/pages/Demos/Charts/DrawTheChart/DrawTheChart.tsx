@@ -203,7 +203,11 @@ const DrawnByHand: FC = () => {
     <CssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> a few lines work out every number above from
       the closes, each time a bucket is added. The listing shows what they wrote for the buckets drawn now.</p>
-    <WorkingCode paths={['src/pages/Demos/Charts/sparkline.ts', 'src/pages/Demos/Charts/PriceChart/PriceChart.tsx']}/>
+    <WorkingCode paths={[
+      'src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts',
+      'src/pages/Demos/Charts/DrawTheChart/printed.ts',
+      'src/pages/Demos/Charts/sparkline.ts'
+    ]}/>
     <Verdict>{resultOf(drawing)}</Verdict>
     <p className="paragraph">A close becomes a point by proportion. Its time sets how far across the point is, with
       room left at the right for two more buckets. Its size between the lowest close and the highest sets how far
@@ -226,7 +230,7 @@ export const DrawTheChart: FC = () => {
     <PartLeadIn>
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for
         drawings, <code className="monospaced">{'<svg>'}</code>, and the arithmetic that turns a number into a place
-        on the page is short. This tab draws four charts that way, with no charting library.</p>
+        on the page is short. This tab draws five charts that way, with no charting library.</p>
       <p className="paragraph">A charting library is a good start when a design asks for a lot: many kinds of chart,
         zooming, tooltips, export. It also brings its own weight to the page, its own look, its own code that we take
         on trust, and its own updates to keep up with. When the design asks for a line, some bars and a circle, the
@@ -237,7 +241,7 @@ export const DrawTheChart: FC = () => {
         stays open so the exchange can send each trade the moment it is made.</p>
     </PartLeadIn>
     <PartOpening>
-      <p className="paragraph">The trader can watch the price move, live, so that the session reads at a glance.</p>
+      <p className="paragraph">{chartsBook.told[chartsBook.drawTheChart].says}</p>
     </PartOpening>
     <PartDemo className="tutorials">
       <Exhibit name={exhibitName}>
