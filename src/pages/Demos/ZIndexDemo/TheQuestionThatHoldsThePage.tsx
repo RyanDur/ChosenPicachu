@@ -1,4 +1,4 @@
-import {FC, ReactNode, useId, useRef} from 'react';
+import {FC, ReactNode, useRef} from 'react';
 import * as schema from 'schemawax';
 import {maybe, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
@@ -55,8 +55,8 @@ const markup: Line[] = [
   lines.plain('<section class="card one">'),
   lines.plain('  <button>Delete card</button>'),
   ...lines.marked([
-    lines.plain('  <dialog>'),
-    lines.plain('    <p>Delete this card?</p>'),
+    lines.plain('  <dialog aria-labelledby="question">'),
+    lines.plain('    <p id="question">Delete this card?</p>'),
     lines.plain('    <form method="dialog">'),
     lines.plain('      <button>Cancel</button>'),
     lines.plain('      <button>Delete</button>'),
@@ -76,7 +76,6 @@ export const TheQuestionThatHoldsThePage: FC = () => {
   const {call, verdict, whatTheCallDid, whereWeMeetIt, tabOrder, closing} = told[way];
   const dialog = useRef<HTMLDialogElement>(null);
   const hydrated = useHydrated();
-  const questionId = useId();
 
   const open = (): void => {
     maybe(dialog.current).map(shown => way === 'modal' ? shown.showModal() : shown.show());
@@ -108,9 +107,9 @@ export const TheQuestionThatHoldsThePage: FC = () => {
                 <LittleButton className="page-button" onClick={open} disabled={not(hydrated)}>Delete card</LittleButton>
                 <p className="paragraph">Card one</p>
               </header>
-              <dialog key={way} ref={holdsTheDialog} aria-labelledby={questionId}
+              <dialog key={way} ref={holdsTheDialog} aria-labelledby="question"
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
-                <p id={questionId} className="paragraph">Delete this card?</p>
+                <p id="question" className="paragraph">Delete this card?</p>
                 <form method="dialog" className="answers">
                   <LittleButton type="submit">Cancel</LittleButton>
                   <LittleButton type="submit">Delete</LittleButton>
