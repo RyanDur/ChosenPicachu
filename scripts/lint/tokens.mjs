@@ -40,8 +40,9 @@ const rule = (primary, {readIn = theSite} = {}) => (root, result) => {
     }
   });
   root.walkAtRules('property', registration => {
-    if (not(read.has(registration.params.trim()))) {
-      stylelint.utils.report({ruleName: name, result, node: registration, message: messages.unread(registration.params.trim())});
+    const token = registration.params.trim();
+    if (not(read.has(token))) {
+      stylelint.utils.report({ruleName: name, result, node: registration, message: messages.unread(token)});
     }
   });
 };
