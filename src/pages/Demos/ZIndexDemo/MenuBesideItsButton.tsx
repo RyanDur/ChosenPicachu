@@ -35,7 +35,7 @@ const told: Record<Step, Told> = {
     anchored: false,
     rules: [...theBrowsersOwnRule, lines.blank, ...theListsMargin],
     verdict: 'The list opens in the middle of the window and stays there when the page scrolls.',
-    whyItLandsThere: 'The list is a popover. We have not placed it yet, so the browser’s own rule centers it in the window. This site’s reset zeroes a list’s margin and takes that centering away, so the list gets margin: auto back.'
+    whyItLandsThere: 'The list is a popover. We have not placed it against its button yet, so the browser’s own rule centers it in the window. This site’s reset zeroes a list’s margin and takes that centering away, so the list gets margin: auto back.'
   },
   anchor: {
     windowCaption: 'The window · scroll the page inside it',
