@@ -42,8 +42,9 @@ const resultOf = ({prices, newestPrice, rising}: Drawing): string =>
   `${prices.length} closing prices, one line. The newest close is ${newestPrice}, ` +
   `${rising ? 'at or above' : 'below'} the first, so the line is ${rising ? 'green' : 'orange'}.`;
 
-const HtmlListing: FC<{readonly drawing: Drawing}> = ({drawing: {first, points, side}}) =>
-  <AnnotatedListing heading="HTML · what it means, and when we change it">
+const HtmlListing: FC = () => {
+  const {first, points, side} = useBuckets().drawing;
+  return <AnnotatedListing heading="HTML · what it means, and when we change it">
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={shown([`<svg class="${side}"`])}/></PieceCode>
       <PieceNote when="Changes when the newest close crosses the first.">buy-side while the newest close is at or
@@ -96,9 +97,11 @@ const HtmlListing: FC<{readonly drawing: Drawing}> = ({drawing: {first, points, 
         width however the drawing stretches, so the dot stays round.</PieceNote>
     </Piece>
   </AnnotatedListing>;
+};
 
-const CssListing: FC<{readonly drawing: Drawing}> = ({drawing: {newest}}) =>
-  <AnnotatedListing heading="CSS · what it means, and when we change it">
+const CssListing: FC = () => {
+  const {newest} = useBuckets().drawing;
+  return <AnnotatedListing heading="CSS · what it means, and when we change it">
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['.trend {', '  stroke: currentColor;'])}/></PieceCode>
       <PieceNote when="Never changes.">Draws the line in the color of the text around it.</PieceNote>
@@ -151,9 +154,11 @@ const CssListing: FC<{readonly drawing: Drawing}> = ({drawing: {newest}}) =>
       <PieceNote when="Never changes.">Orange, for a newest close below the first.</PieceNote>
     </Piece>
   </AnnotatedListing>;
+};
 
-const TheDrawing: FC<{readonly drawing: Drawing}> = ({drawing: {first, newest, points, highest, lowest, side}}) =>
-  <section className="little-window card hairline-outline rounded-corners">
+const TheDrawing: FC = () => {
+  const {first, newest, points, highest, lowest, side} = useBuckets().drawing;
+  return <section className="little-window card hairline-outline rounded-corners">
     <p className="little-bar caption uppercase field hairline-rule-below">The drawing · 240 across, 60 down</p>
     <section className="little-view">
       <p className="caption monospaced">highest close: {highest}</p>
@@ -168,6 +173,7 @@ const TheDrawing: FC<{readonly drawing: Drawing}> = ({drawing: {first, newest, p
         the newest.</p>
     </section>
   </section>;
+};
 
 const DrawnByHand: FC = () => {
   const {drawing, addTheNextBucket, startAgain} = useBuckets();
@@ -187,9 +193,9 @@ const DrawnByHand: FC = () => {
         again</button>
       <p className="caption monospaced">closing prices: {drawing.prices.join(', ')}</p>
     </fieldset>
-    <TheDrawing drawing={drawing}/>
-    <HtmlListing drawing={drawing}/>
-    <CssListing drawing={drawing}/>
+    <TheDrawing/>
+    <HtmlListing/>
+    <CssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> none yet. Every number above is written by
       hand. Once the trades are live, the script works the numbers out and sets them.</p>
     <WorkingCode paths={['src/pages/Demos/Charts/sparkline.ts', 'src/pages/Demos/Charts/PriceChart/PriceChart.tsx']}/>
