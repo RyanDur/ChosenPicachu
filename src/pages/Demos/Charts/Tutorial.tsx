@@ -167,8 +167,9 @@ export const ChartsTutorial: FC = () => {
       the workspace, told as a <a className="signpost"
         href="https://initialcapacity.io/insights/user-story"
         target="_blank"
-        rel="noreferrer">user story</a>. Each of the four parts listed above is a page of its own, with the plan for that
-      chart and the steps that build it, using the real code from this site, so what you read is what runs. A chart’s
+        rel="noreferrer">user story</a>. Each of the five parts listed above is a page of its own: the first draws a line
+      by hand, and each of the other four builds one chart from its plan, with the steps that build it from this site’s
+      real code, so what you read is what runs. A chart’s
       steps link to earlier tabs and to MDN, Mozilla’s web reference, if you want more.
     </p>
     <Quotation>
