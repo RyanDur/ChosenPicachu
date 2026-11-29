@@ -1,14 +1,9 @@
-import type {Locator, Page} from '@playwright/test';
+import type {Page} from '@playwright/test';
+import {boxOf} from './box';
+import {inTheWindow} from './in-the-window';
 import {pillSwitch} from './pills';
 
 export type MenuStep = '1 · A popover' | '2 · Anchor it';
-
-type Box = {top: number; bottom: number; left: number; right: number};
-
-const boxOf = (shown: Locator): Promise<Box> => shown.evaluate(element => {
-  const {top, bottom, left, right} = element.getBoundingClientRect();
-  return {top, bottom, left, right};
-});
 
 export const menuBeside = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The menu, beside its button', exact: true});
@@ -27,13 +22,8 @@ export const menuBeside = (page: Page) => {
       littlePage.evaluate((shown, down) => shown.scrollBy(0, down), by),
     listTopOffItsButton: async (): Promise<number> => {
       const [button, shown] = [await boxOf(sortBy), await boxOf(list)];
-      return Math.round(Math.abs(shown.top - button.bottom));
+      return Math.round(Math.abs(shown.y - (button.y + button.height)));
     },
-    listCenterOffTheWindow: (): Promise<number> => list.evaluate(shown => {
-      const {left, right, top, bottom} = shown.getBoundingClientRect();
-      const {clientWidth, clientHeight} = document.documentElement;
-      const offCenter = (low: number, high: number, length: number): number => Math.abs((low + high) / 2 - length / 2);
-      return Math.round(Math.max(offCenter(left, right, clientWidth), offCenter(top, bottom, clientHeight)));
-    })
+    centeredInTheWindow: (): Promise<boolean> => inTheWindow.centered(list)
   };
 };

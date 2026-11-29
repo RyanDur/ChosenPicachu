@@ -1,4 +1,5 @@
 import type {Page} from '@playwright/test';
+import {inTheWindow} from './in-the-window';
 
 export const popoverExhibit = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The menu in the top layer', exact: true});
@@ -17,11 +18,6 @@ export const popoverExhibit = (page: Page) => {
       const {top, height} = card.getBoundingClientRect();
       window.scrollBy(0, top + height / 2 - document.documentElement.clientHeight / 2);
     }),
-    centeredInTheWindow: (): Promise<boolean> => list.evaluate(shown => {
-      const {left, right, top, bottom} = shown.getBoundingClientRect();
-      const {clientWidth, clientHeight} = document.documentElement;
-      const offCenter = (low: number, high: number, length: number): number => Math.abs((low + high) / 2 - length / 2);
-      return offCenter(left, right, clientWidth) <= 1 && offCenter(top, bottom, clientHeight) <= 1;
-    })
+    centeredInTheWindow: (): Promise<boolean> => inTheWindow.centered(list)
   };
 };
