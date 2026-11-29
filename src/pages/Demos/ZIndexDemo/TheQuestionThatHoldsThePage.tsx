@@ -33,7 +33,7 @@ const told: Record<Way, Told> = {
       box on the page. It stacks by the rules of <PartTermLink part="why-third-is-on-top">parts 1 to 4</PartTermLink>,
       and the page around it keeps working.</>,
     whereWeMeetIt: 'A panel that stays open while we keep working, such as a find box.',
-    tabOrder: 'Delete card, then Cancel and Delete, then Open.',
+    tabOrder: 'the little page, Delete card, then Cancel and Delete, then Open.',
     closing: 'the form with method="dialog" closes the dialog when we press either of its buttons, with no script.'
   },
   modal: {
@@ -41,8 +41,8 @@ const told: Record<Way, Told> = {
     verdict: 'The dialog opens in the middle of the window, over both cards, and the page behind it dims.',
     whatTheCallDid: 'showModal() moves the dialog to the top layer and centers it in the window. Behind it the browser draws a backdrop, a box that covers the window, and we style it with ::backdrop. The browser also makes the rest of the page inert: it takes no clicks, and the Tab key passes over it.',
     whereWeMeetIt: 'A question that needs an answer first: confirm a delete, sign in, discard changes.',
-    tabOrder: 'Cancel, then Delete, and round again. The buttons on the page get no stop until the dialog closes.',
-    closing: 'the same form closes it, and so does Escape. The browser then gives focus back to the button that opened it.'
+    tabOrder: 'Cancel, then Delete. The buttons on the page get no stop until the dialog closes.',
+    closing: 'the same form closes it, and so does Escape. The browser then gives focus back to what had it before the dialog opened: Delete card, when we pressed it from the keyboard.'
   }
 };
 
