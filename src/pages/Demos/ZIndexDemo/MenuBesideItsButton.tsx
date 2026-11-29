@@ -18,7 +18,7 @@ const steps: Choice<Step>[] = [
   {words: 'Anchor it', value: 'anchor'}
 ];
 
-type Told = {bar: string; placement: string; rules: Line[]; verdict: string; how: string};
+type Told = {bar: string; anchored: boolean; rules: Line[]; verdict: string; how: string};
 
 const markup: Line[] = [
   lines.plain('<button class="sort-by" popovertarget="sort">'),
@@ -27,35 +27,37 @@ const markup: Line[] = [
   lines.plain('<ul id="sort" class="sort-list" popover>…</ul>')
 ];
 
+const theListsMargin: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.sort-list {\n        margin'));
+
 const told: Record<Step, Told> = {
   popover: {
     bar: 'The window',
-    placement: 'placed-by-the-browser',
-    rules: [
-      ...theBrowsersOwnRule, lines.blank,
-      ...lines.fromTheExhibit(carve.unit(sheet, '.placed-by-the-browser .sort-list {'))
-    ],
+    anchored: false,
+    rules: [...theBrowsersOwnRule, lines.blank, ...theListsMargin],
     verdict: 'The list opens in the middle of the window and stays there when the page scrolls.',
-    how: 'The list is a popover. We have not placed it yet, so the browser’s own rule centers it in the window.'
+    how: 'The list is a popover. We have not placed it yet, so the browser’s own rule centers it in the window. This site’s reset zeroes a list’s margin and takes that centering away, so the list gets margin: auto back.'
   },
   anchor: {
     bar: 'The window · scroll the page inside it',
-    placement: 'anchored',
-    rules: lines.marked(lines.fromTheExhibit([
-      ...carve.unit(sheet, '.sort-by {'),
-      ...carve.unit(sheet, '.sort-list {\n            position-anchor')
-    ])),
+    anchored: true,
+    rules: [
+      ...theListsMargin, lines.blank,
+      ...lines.marked(lines.fromTheExhibit([
+        ...carve.unit(sheet, '.sort-by {'),
+        ...carve.unit(sheet, '.sort-list {\n            position-anchor')
+      ]))
+    ],
     verdict: 'The list opens below its button and follows it. Near the bottom of the window, the list runs past the edge.',
     how: 'anchor-name gives the button a name. position-anchor tells the list which name to place itself against, and position-area: block-end puts the list on the side below that anchor. Scroll the little page up and down: the list goes wherever the button goes, past the bottom edge of the window too.'
   }
 };
 
 const textsAbove = ['first', 'second'];
-const textsBelow = ['sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh'];
+const textsBelow = ['third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
 
 export const MenuBesideItsButton: FC = () => {
   const {step, numberedSteps, choose} = useExhibitStep('menu', steps, 'popover');
-  const {bar, placement, rules, verdict, how} = told[step];
+  const {bar, anchored, rules, verdict, how} = told[step];
   const sortById = useId();
   const listId = useId();
 
@@ -70,7 +72,7 @@ export const MenuBesideItsButton: FC = () => {
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">{bar}</p>
         <section className="little-view">
-          <section className={classNames('little-page tab-stops focus-ringed', placement)}
+          <section className={classNames('little-page tab-stops focus-ringed', anchored && 'anchored')}
             aria-label="The little page" tabIndex={0}>
             {textsAbove.map(text => <TextOnThePage key={text}/>)}
             <section className="little-card words-and-button plan-blue hairline-outline rounded-corners">
