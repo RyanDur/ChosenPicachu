@@ -113,6 +113,17 @@ test('a modal taken away by Back gives the focus back to Delete card', async ({p
   await expect.poll(exhibit.focusedName).toBe('Delete card');
 });
 
+test('a dialog opened with show() stays open when only the address’s fragment changes', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openTheDialog();
+
+  await page.evaluate(() => { location.hash = 'the-question'; });
+  await page.waitForURL(/#the-question$/);
+
+  await expect.poll(exhibit.dialogOpen).toBe(true);
+});
+
 test('a dialog opened with show() opens under its button, over card two', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
