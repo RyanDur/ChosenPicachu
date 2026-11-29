@@ -33,7 +33,6 @@ export const menuBeside = (page: Page) => {
       const [button, shown] = [await boxOf(sortBy), await boxOf(list)];
       return Math.round(Math.abs(button.y - (shown.y + shown.height)));
     },
-    listWholeInTheWindow: (): Promise<boolean> => inTheWindow.whole(list),
     centeredInTheWindow: (): Promise<boolean> => inTheWindow.centered(list)
   };
 };
