@@ -6,6 +6,7 @@ import {useSearchParamsObject} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
+import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuInTheTopLayer.css?sample';
 import './ZIndexDemo.css';
@@ -71,8 +72,8 @@ export const MenuInTheTopLayer: FC = () => {
         <section className="little-view">
           <section className={classNames('little-page focus-ringed', raised && 'card-one-raised')}
             aria-label="The little page" tabIndex={0}>
-            <p className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>
-            <section className="one little-card plan-blue hairline-outline rounded-corners">
+            <TextOnThePage/>
+            <section className="one little-card words-and-button plan-blue hairline-outline rounded-corners">
               <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
                 className="button card hairline-outline rounded-corners paragraph ink attentive reachable">Sort by</button>
               <p className="paragraph">Card one</p>
@@ -84,7 +85,7 @@ export const MenuInTheTopLayer: FC = () => {
                 </li>)}
               </ul>
             </section>
-            <section className="two little-card plan-rose hairline-outline rounded-corners">
+            <section className="two little-card words-and-button plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
               <button type="button" tabIndex={0}
                 className="button card hairline-outline rounded-corners paragraph ink attentive reachable">Open</button>
