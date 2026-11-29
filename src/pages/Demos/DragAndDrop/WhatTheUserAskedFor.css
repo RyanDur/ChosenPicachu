@@ -1,15 +1,14 @@
 .what-the-user-asked-for {
   display: grid;
   gap: var(--base-x-1_5);
+  padding-block: var(--base-x-2);
 
   .asked {
-    margin: 0;
     display: grid;
     gap: var(--base);
   }
 
   .quote {
-    margin: 0;
     padding-inline-start: var(--base-x-2);
     text-wrap: pretty;
   }
@@ -19,13 +18,8 @@
   }
 
   .clues {
-    margin: 0;
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
     gap: var(--base-x-0_75) var(--base-x-2);
-
-    dd {
-      margin: 0;
-    }
   }
 }

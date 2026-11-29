@@ -6,6 +6,7 @@ import {render, waitFor} from '@testing-library/react';
 import {listeningFeed} from '@pages/Demos/__test_support/feed';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {titleAbove} from '@__test_support/title-above';
+import {outOfReadingOrder} from '@__test_support/reading-order';
 import {dragSortTab, listControls, sortableList} from '@pages/Demos/DragAndDrop/__test_support';
 
 const nativeRecipe = async (): Promise<HTMLElement> => {
@@ -172,14 +173,6 @@ describe('the sortable list demo', () => {
     expect(recipeFolds.story(recipe, 'The user can arrange the list from the keyboard')).toBeInTheDocument();
   });
 
-  test('the recipe’s clues name their rows and columns', async () => {
-    await nativeRecipe();
-
-    const clues = dragSortTab.cluesIn(demoPage.part('Start with the need, and let it pick the element'));
-    expect(clues.columns).toHaveLength(2);
-    expect(clues.rows).toHaveLength(4);
-  });
-
   test('should hold what a design cannot tell you as a section of its own, its questions under its title', async () => {
     await nativeRecipe();
 
@@ -188,11 +181,9 @@ describe('the sortable list demo', () => {
     expect(titleAbove(firstQuestion)).toBe('what a design cannot tell you');
   });
 
-  test('should head the stations from need to design to layers, linking the user story and dataTransfer', async () => {
+  test('should head the stations from design to layers, linking the user story and dataTransfer', async () => {
     const recipe = await nativeRecipe();
 
-    expect(demoPage.title('Start with the need, and let it pick the element')).toBeVisible();
-    expect(demoPage.row(/pick it up and put it there/)).toBeVisible();
     expect(demoPage.title('Sketch a design from the need')).toBeVisible();
     expect(await explanation.part('what a design cannot tell you')).toBeVisible();
     expect(demoPage.title('The user can keep the list in the order they mean')).toBeVisible();
@@ -208,7 +199,7 @@ describe('the sortable list demo', () => {
 
     expect(demoPage.title('Slice the design into stories')).toBeVisible();
     expect(demoPage.sliceLinks())
-      .toEqual(['#station-4', '#station-4']);
+      .toEqual(['#station-3', '#station-3']);
     expect(demoPage.sliceLinksLandingNowhere()).toEqual([]);
   });
 
@@ -257,7 +248,7 @@ describe('the sortable list demo', () => {
 describe('arriving at a station', () => {
   test('should take the keyboard to the station the address names', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at={`${demosAt('drag-and-drop')}#station-4`} feed={feed}/>);
+    render(<TestApp at={`${demosAt('drag-and-drop')}#station-3`} feed={feed}/>);
     await feedIsSubscribed(feed);
 
     await demoPage.findTitle('Add features, in the order they were asked for');
@@ -301,6 +292,31 @@ describe('the native drag sort tutorial’s steps', () => {
 });
 
 describe('the drag sort tab’s introduction', () => {
+  test('should tell what the user asked for before the exhibit', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    const ask = await dragSortTab.ask();
+
+    expect(outOfReadingOrder([ask, await dragSortTab.exhibit()])).toEqual([]);
+  });
+
+  test('should set each of the four clues in what the user asked for beside its reading', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    expect(dragSortTab.cluesIn(await dragSortTab.ask())).toEqual([
+      '“the order is mine”',
+      '“belongs above something else”',
+      '“pick it up and put it there”',
+      '“see it stay where I dropped it”'
+    ]);
+  });
+
+  test('should tell what the user asked for once on the whole tab', async () => {
+    await nativeRecipe();
+
+    expect(dragSortTab.quotes()).toHaveLength(1);
+  });
+
   test('should say what it assumes from earlier tabs, linking each tab it names', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
