@@ -1,5 +1,4 @@
 import {FC, ReactNode} from 'react';
-import {needHeading} from '@pages/Demos/headings';
 import {ClueOverview} from './ClueOverview';
 
 type CluesProps = {
@@ -7,13 +6,10 @@ type CluesProps = {
   by: string;
   clues: [string, string][];
   verdict: ReactNode;
-  headedByThePart?: boolean;
 };
 
-export const Clues: FC<CluesProps> = ({quote, by, clues, verdict, headedByThePart = false}) => <>
-  <section className="phase card rounded-corners lifted"
-    aria-labelledby={headedByThePart ? undefined : needHeading.id}>
-    {headedByThePart ? null : <h3 id={needHeading.id} className="phase-title title">{needHeading.title}</h3>}
+export const Clues: FC<CluesProps> = ({quote, by, clues, verdict}) => <>
+  <section className="phase card rounded-corners lifted">
     <ClueOverview/>
     <figure className="feedback">
       <blockquote className="quote paragraph italic trim-bar-beside">{quote}</blockquote>
