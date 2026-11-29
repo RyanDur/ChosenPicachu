@@ -166,7 +166,7 @@ export const MenuInTheTopLayer: FC = () => {
       <ResultLine label="Compared with:">{raised ? comparedWith.cardOneRaised : comparedWith.cardOneAsItIs}</ResultLine>
       <p className="paragraph"><strong className="bold">Tab order:</strong> the little page, Sort by, then Newest and
         Oldest while the list is open, then Open. The list never leaves its place in the code, so the order stays
-        right.</p>
+        right. The red numbers count the stops after the little page.</p>
       <p className="paragraph"><strong className="bold">Opening and closing:</strong> the browser opens and closes the
         list with no script, closes it on Escape or a click outside, and gives focus back to the button when focus was
         in the list.</p>
