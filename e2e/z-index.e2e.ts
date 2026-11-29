@@ -68,8 +68,10 @@ test('every step of the tab’s pile offers a way to move each card’s line, an
 
   for (const [step, hint] of hints) {
     await pile.stepsTo(step);
+    await expect.soft(pile.arrow('First', 'down'), `${step}: First’s line moves down`).toBeVisible();
     await expect.soft(pile.arrow('Second', 'up'), `${step}: Second’s line moves up`).toBeVisible();
     await expect.soft(pile.arrow('Second', 'down'), `${step}: Second’s line moves down`).toBeVisible();
+    await expect.soft(pile.arrow('Third', 'up'), `${step}: Third’s line moves up`).toBeVisible();
     await expect.soft(pile.hint, `${step}: the hint`).toHaveText(hint);
   }
 });
