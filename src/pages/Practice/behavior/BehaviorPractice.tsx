@@ -239,13 +239,16 @@ export const BehaviorPractice: FC = () =>
         measured size, when nothing else gives them, such as an event, (3) to show a popover the site raises with no
         invoker, by <code className="monospaced">showPopover()</code>, or (4) to show a <code className="monospaced">dialog</code> that is not modal,
         by <code className="monospaced">show()</code>, where a tutorial’s sample calls it,
-        so the page runs what the sample shows.”</a> Four files are on the list
+        so the page runs what the sample shows.”</a> Five files are on the list
       today. <code className="monospaced">MeasuredPanel</code> reads the height its panel stands at,
       and <code className="monospaced">DialGroup</code> reads whether each dial’s name and pills fit side by side,
       both for the second reason. <code className="monospaced">Banners</code>, for the third, shows the site’s banner
       in the top layer when a trouble arrives. <code className="monospaced">Modal</code> holds the feedback dialog,
-      which opens as a modal, for the first: it closes the dialog when the page removes it. No other file needs the
-      first: the feedback dialog’s buttons open and close it with invoker commands, and the two scripts
-      that close it each find it from their own event, a click on the veil in a browser
+      which opens as a modal, for the first: it closes the dialog when the page removes
+      it. <code className="monospaced">TheQuestionThatHoldsThePage</code>, the Z-index tab’s dialog exhibit, holds the
+      dialog it opens both ways, for the first and the fourth: its samples
+      call <code className="monospaced">show()</code> and <code className="monospaced">showModal()</code>, so its page
+      does too. The feedback dialog needs no other ref: its buttons open and close it with invoker commands, and the
+      two scripts that close it each find it from their own event, a click on the veil in a browser
       without <code className="monospaced">closedby</code> and the form’s submit after a note is sent.</p>
   </>;
