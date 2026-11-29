@@ -109,6 +109,13 @@ describe('placing the list, in why the popover wins', () => {
     expect(await menuInTheTopLayer.listLine()).toBe('<ul id="sort" class="sort-list" popover>…</ul>');
   });
 
+  test('should say the list is in the top corner and card one rises, with both in a copied address', async () => {
+    render(<TestApp at={demosAt(popoverWins, '?card-one-z=9999&list-at=top-corner')}/>);
+
+    expect(await menuInTheTopLayer.whatTheListDid()).toHaveTextContent('The list opens in the window’s top right ' +
+      'corner, over the page. Card one now rises over card two’s edge, and the list stays above both.');
+  });
+
   test('should mark the top corner’s rule once the reader places the list there', async () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
 
