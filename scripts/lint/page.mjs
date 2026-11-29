@@ -26,6 +26,11 @@ const noPageGlobals = {
           context.report({node: member.property, messageId: 'climbed', data: {name: member.property.name}});
         }
       },
+      'ObjectPattern > Property'(property) {
+        if (not(property.computed) && wayToThePage.has(property.key.name)) {
+          context.report({node: property.key, messageId: 'climbed', data: {name: property.key.name}});
+        }
+      },
       'Program:exit'(program) {
         const scope = context.sourceCode.getScope(program);
         scope.through
