@@ -74,8 +74,7 @@ const HtmlListing: FC = () => {
       <PieceNote when="Changes when the highest or the lowest close changes.">A straight line from one point to
         another. <code className="monospaced">x1</code> and <code className="monospaced">x2</code> take it from the
         left edge to the right. <code className="monospaced">y1</code> and <code className="monospaced">y2</code> are
-        both the height of the first close, so it runs level. We write it by hand for now. Once the trades are live,
-        the script sets it.</PieceNote>
+        both the height of the first close, so it runs level. The script sets it from the first close.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={shown([
@@ -84,7 +83,7 @@ const HtmlListing: FC = () => {
       ])}/></PieceCode>
       <PieceNote when="Changes on every trade.">A line through a list of points. Each pair is across, then
         down. <code className="monospaced">{'fill="none"'}</code> stops the browser from filling the shape the line
-        encloses. We write the list by hand for now. Once the trades are live, the script sets it.</PieceNote>
+        encloses. The script sets the list from the closes.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={shown([
@@ -146,8 +145,7 @@ const CssListing: FC = () => {
       ])}/></PieceCode>
       <PieceNote when="The translate changes on every trade."><code className="monospaced">translate</code> moves
         the dot from 0,0 to the newest point: across, then down. When it changes, the browser moves the dot there
-        over 300 milliseconds. We write the place by hand for now. Once the trades are live, the script sets
-        it.</PieceNote>
+        over 300 milliseconds. The script sets the place from the newest close.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['.buy-side {', '  color: rgb(81, 99, 86);', '}'])}/>
@@ -202,8 +200,8 @@ const DrawnByHand: FC = () => {
     <TheDrawing/>
     <HtmlListing/>
     <CssListing/>
-    <p className="caption ink"><strong className="bold">Script:</strong> none yet. Every number above is written by
-      hand. Once the trades are live, the script works the numbers out and sets them.</p>
+    <p className="caption ink"><strong className="bold">Script:</strong> a few lines work out every number above from
+      the closes, each time a bucket is added. The listing shows what they wrote for the buckets drawn now.</p>
     <WorkingCode paths={['src/pages/Demos/Charts/sparkline.ts', 'src/pages/Demos/Charts/PriceChart/PriceChart.tsx']}/>
     <Verdict>{resultOf(drawing)}</Verdict>
     <p className="paragraph">A close becomes a point by proportion. Its time sets how far across the point is, with
