@@ -54,6 +54,20 @@ describe('drawing the chart', () => {
     expect(await drawTheChart.htmlListing()).toHaveTextContent('y1="22.5" y2="22.5"/>');
   });
 
+  test('should mark the drawing as the buy side while the newest close is at or above the first', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    expect(await drawTheChart.htmlListing()).toHaveTextContent('<svg class="buy-side"');
+  });
+
+  test('should mark the drawing as the sell side once the newest close falls below the first', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    await drawTheChart.addTheNextBucket();
+
+    expect(await drawTheChart.htmlListing()).toHaveTextContent('<svg class="sell-side"');
+  });
+
   test('should move the dot to the next bucket’s close, in the CSS listing', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
@@ -137,13 +151,13 @@ describe('the drawing’s listings', () => {
   test('should give each line of the HTML a note on what it means and a line under it on when we change it', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
-    expect(drawTheChart.linesUnderEachPiece(await drawTheChart.htmlListing())).toEqual([2, 2, 2, 2]);
+    expect(drawTheChart.linesUnderEachPiece(await drawTheChart.htmlListing())).toEqual([2, 2, 2, 2, 2]);
   });
 
   test('should give each piece of the CSS a note on what it means and a line under it on when we change it', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
-    expect(drawTheChart.linesUnderEachPiece(await drawTheChart.cssListing())).toEqual([2, 2, 2, 2, 2, 2]);
+    expect(drawTheChart.linesUnderEachPiece(await drawTheChart.cssListing())).toEqual([2, 2, 2, 2, 2, 2, 2, 2]);
   });
 
   test('should link the working code on the site', async () => {

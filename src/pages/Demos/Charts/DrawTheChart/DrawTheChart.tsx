@@ -42,11 +42,16 @@ const resultOf = ({prices, newestPrice, rising}: Drawing): string =>
   `${prices.length} closing prices, one line. The newest close is ${newestPrice}, ` +
   `${rising ? 'at or above' : 'below'} the first, so the line is ${rising ? 'green' : 'orange'}.`;
 
-const HtmlListing: FC<{readonly drawing: Drawing}> = ({drawing: {first, points}}) =>
+const HtmlListing: FC<{readonly drawing: Drawing}> = ({drawing: {first, points, side}}) =>
   <AnnotatedListing heading="HTML · what it means, and when we change it">
     <Piece>
+      <PieceCode><InkedLines label="HTML" lines={shown([`<svg class="${side}"`])}/></PieceCode>
+      <PieceNote when="Changes when the newest close crosses the first.">buy-side while the newest close is at or
+        above the first, sell-side below it.</PieceNote>
+    </Piece>
+    <Piece>
       <PieceCode><InkedLines label="HTML" lines={shown([
-        `<svg viewBox="0 0 ${handDrawn.width} ${handDrawn.height}"`,
+        `     viewBox="0 0 ${handDrawn.width} ${handDrawn.height}"`,
         '     preserveAspectRatio="none">'
       ])}/></PieceCode>
       <PieceNote when="Never changes."><code className="monospaced">viewBox</code> gives the drawing its own
@@ -91,9 +96,7 @@ const CssListing: FC<{readonly drawing: Drawing}> = ({drawing: {newest}}) =>
   <AnnotatedListing heading="CSS · what it means, and when we change it">
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['.trend {', '  stroke: currentColor;'])}/></PieceCode>
-      <PieceNote when="Changes when the newest close crosses the first.">Draws the line in the color of the text
-        around it. On this page that color is green or orange, by whether the newest close is at or above the
-        first.</PieceNote>
+      <PieceNote when="Never changes.">Draws the line in the color of the text around it.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['  vector-effect: non-scaling-stroke;', '}'])}/></PieceCode>
@@ -131,6 +134,16 @@ const CssListing: FC<{readonly drawing: Drawing}> = ({drawing: {newest}}) =>
         the dot from 0,0 to the newest point: across, then down. When it changes, the browser moves the dot there
         over 300 milliseconds. We write the place by hand for now. Once the trades are live, the script sets
         it.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown(['.buy-side {', '  color: rgb(81, 99, 86);', '}'])}/>
+      </PieceCode>
+      <PieceNote when="Never changes.">Green, for a newest close at or above the first.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown(['.sell-side {', '  color: rgb(186, 45, 11);', '}'])}/>
+      </PieceCode>
+      <PieceNote when="Never changes.">Orange, for a newest close below the first.</PieceNote>
     </Piece>
   </AnnotatedListing>;
 
