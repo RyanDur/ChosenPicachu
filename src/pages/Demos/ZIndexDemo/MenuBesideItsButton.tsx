@@ -61,7 +61,7 @@ const littleButton = 'button card hairline-outline rounded-corners paragraph ink
 const TextOnThePage: FC = () =>
   <p className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>;
 
-const textsAbove = ['first', 'second', 'third', 'fourth', 'fifth'];
+const textsAbove = ['first', 'second'];
 const textsBelow = ['sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh'];
 
 export const MenuBesideItsButton: FC = () => {

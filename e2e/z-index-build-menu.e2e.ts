@@ -4,6 +4,14 @@ import {menuBeside} from './__test_support';
 
 const address = 'demos/z-index/lets-build-this-feature/';
 
+test('the menu’s button shows in the little window before the reader scrolls it', async ({page}) => {
+  const menu = menuBeside(page);
+
+  await page.goto(address);
+
+  await expect.poll(menu.sortByInTheLittleWindow).toBe(true);
+});
+
 test('the menu built as a popover opens in the middle of the window and stays there when the little page scrolls', async ({page}) => {
   const menu = menuBeside(page);
   await page.goto(address);
