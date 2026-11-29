@@ -50,6 +50,11 @@ const HtmlListing: FC<{readonly drawing: Drawing}> = ({drawing: {first, points, 
         above the first, sell-side below it.</PieceNote>
     </Piece>
     <Piece>
+      <PieceCode><InkedLines label="HTML" lines={shown(['     aria-hidden="true"'])}/></PieceCode>
+      <PieceNote when="Never changes.">Hides the drawing from screen readers. The words around it say what it
+        shows.</PieceNote>
+    </Piece>
+    <Piece>
       <PieceCode><InkedLines label="HTML" lines={shown([
         `     viewBox="0 0 ${handDrawn.width} ${handDrawn.height}"`,
         '     preserveAspectRatio="none">'
@@ -153,8 +158,7 @@ const TheDrawing: FC<{readonly drawing: Drawing}> = ({drawing: {first, newest, p
     <section className="little-view">
       <p className="caption monospaced">highest close: {highest}</p>
       <svg className={classNames('hand-drawn-line', 'side-ink', side)}
-        viewBox={`0 0 ${handDrawn.width} ${handDrawn.height}`} preserveAspectRatio="none" role="img"
-        aria-label={exhibitName}>
+        viewBox={`0 0 ${handDrawn.width} ${handDrawn.height}`} preserveAspectRatio="none" aria-hidden="true">
         <line className="baseline drawn" x1={0} x2={handDrawn.width} y1={first.y} y2={first.y}/>
         <polyline className="trend current-stroke" fill="none" points={pairs(points)}/>
         <line className="marker current-stroke" strokeLinecap="round" vectorEffect="non-scaling-stroke"
