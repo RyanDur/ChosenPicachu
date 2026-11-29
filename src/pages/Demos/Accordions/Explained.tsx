@@ -80,25 +80,27 @@ export const AccordionsExplained: FC = () => {
     </Exhibit>
     <section aria-labelledby={tabHeadings.exhibitSource} className="exhibit-source">
       <h2 id={tabHeadings.exhibitSource} className="sub-title bold">The exhibit’s source</h2>
-      <NumberedListing heading="HTML · the exhibit’s source" source={htmlAloneSource}>
-        <PieceCode><InkedLines label="HTML" lines={numbered}/></PieceCode>
-        <NumberedNotes>{notes}</NumberedNotes>
-      </NumberedListing>
       <ol className={looks.runs}>
-        <li className="run">
-          <p className="paragraph">The fold type under the accordion is a dial: a control on the page that sets how a
-            build behaves.</p>
-        </li>
         <li className="run">
           <p className="paragraph">An HTML page is made of elements. Most are a pair of tags, such
             as <code className="monospaced">{'<details>'}</code> and <code className="monospaced">{'</details>'}</code>,
             around what they hold. A few, such as <code className="monospaced">{'<input>'}</code>, are a single tag
             and hold nothing.</p>
         </li>
+      </ol>
+      <NumberedListing heading="HTML · the exhibit’s source" source={htmlAloneSource}>
+        <PieceCode><InkedLines label="HTML" lines={numbered}/></PieceCode>
+        <NumberedNotes>{notes}</NumberedNotes>
+      </NumberedListing>
+      <ol className={looks.runs}>
         <li className="run">
           <p className="paragraph">Press a summary again and the browser hides what it showed. When a details is open,
             the browser marks it with an open attribute. An attribute is a name, often with a value, written inside an
             element’s opening tag. Write open on the details, as basalt has it, and the fold starts open.</p>
+        </li>
+        <li className="run">
+          <p className="paragraph">The fold type under the accordion is a dial: a control on the page that sets how a
+            build behaves.</p>
         </li>
         <li className="run">
           <p className="paragraph">The browser also remembers whether each fold is open, and says so to a screen
