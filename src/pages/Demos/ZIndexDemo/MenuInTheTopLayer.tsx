@@ -11,7 +11,7 @@ import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuInTheTopLayer.css?sample';
 import './ZIndexDemo.css';
-import './LittleWindow.css';
+import '../LittleWindow.css';
 import './MenuInTheTopLayer.css';
 
 type Place = 'left-alone' | 'top-corner' | 'bottom-middle' | 'bottom-corner';

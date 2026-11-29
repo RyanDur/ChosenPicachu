@@ -8,7 +8,7 @@ import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuBesideItsButton.css?sample';
 import './ZIndexDemo.css';
-import './LittleWindow.css';
+import '../LittleWindow.css';
 import './MenuBesideItsButton.css';
 
 type Step = 'popover' | 'anchor' | 'second-placement';
