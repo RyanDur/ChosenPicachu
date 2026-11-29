@@ -58,7 +58,8 @@ const placed: Record<Place, Placed> = {
     verdict: 'The list opens in the window’s top right corner, over the page.',
     howItGotThere: <><code className="monospaced">inset</code> moves the box’s edges: <code
       className="monospaced">--base-x-2</code>, the site’s 16px, from the top and from the right, and auto for the
-      other two. <code className="monospaced">margin: 0</code> stops the centering. {theAnchorComesLater}</>,
+      other two. Once an edge is auto, the browser treats the auto margins as zero, so the list is no longer
+      centered. {theAnchorComesLater}</>,
     whereWeMeetIt: 'A banner or a notice in the corner of the window.',
     rules: ourRule('.sort-list.top-corner {')
   },
