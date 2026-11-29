@@ -71,11 +71,6 @@ export const TheQuestionThatHoldsThePage: FC = () => {
     maybe(dialog.current).map(shown => way === 'modal' ? shown.showModal() : shown.show());
   };
 
-  const openWith = (chosen: Way): void => {
-    maybe(dialog.current).map(shown => shown.close());
-    updateSearchParams({'opens-with': chosen});
-  };
-
   return <Exhibit name="The question that holds the page">
     <figure className="the-question-that-holds-the-page field">
       <p className="paragraph">A modal is a box that asks a question and holds the page until we answer. “Delete this
@@ -85,7 +80,8 @@ export const TheQuestionThatHoldsThePage: FC = () => {
         it as one more box on the page. <code className="monospaced">showModal()</code> opens it in the top layer, the
         layer the popover used in part 6, and holds the rest of the page still.</p>
       <p className="caption uppercase" aria-hidden="true">Open the dialog with</p>
-      <PillGlider label="Open the dialog with" name="opens-with" choices={ways} chosen={way} onChosen={openWith}/>
+      <PillGlider label="Open the dialog with" name="opens-with" choices={ways} chosen={way}
+        onChosen={chosen => updateSearchParams({'opens-with': chosen})}/>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
         <section className="little-view">
@@ -96,7 +92,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
                 <LittleButton className="page-button" onClick={open}>Delete card</LittleButton>
                 <p className="paragraph">Card one</p>
               </header>
-              <dialog ref={dialog} aria-labelledby={questionId}
+              <dialog key={way} ref={dialog} aria-labelledby={questionId}
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
                 <p id={questionId} className="paragraph">Delete this card?</p>
                 <form method="dialog" className="answers">
