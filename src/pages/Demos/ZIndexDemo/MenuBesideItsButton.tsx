@@ -58,7 +58,7 @@ const told: Record<Step, Told> = {
     whyItLandsThere: 'anchor-name gives the button a name. position-anchor tells the list which name to place itself against, and position-area: block-end puts the list on the side below that anchor. Scroll the little page up and down: while the button is in view, the list goes wherever the button goes, past the bottom edge of the window too. These rules work because the list is a popover, which the browser’s own rule already positions; a list that isn’t one needs position: absolute or fixed of its own.'
   },
   'second-placement': {
-    windowCaption: 'The window · scroll the page inside it',
+    windowCaption: 'The window · scroll your own page to flip the list',
     anchored: true,
     flips: true,
     rules: [
