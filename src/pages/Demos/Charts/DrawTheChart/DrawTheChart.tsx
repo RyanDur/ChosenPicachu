@@ -221,9 +221,9 @@ export const DrawTheChart: FC = () => {
         on trust, and its own updates to keep up with. When the design asks for a line, some bars and a circle, the
         browser already has what we need.</p>
       <p className="paragraph">The charts below draw a short list of trades we made up, grouped into buckets of time.
-        In the later parts the numbers become live: every trade of bitcoin for US dollars on Coinbase, sent to the page
-        through a web socket, a connection that stays open so the exchange can send each trade the moment it is
-        made.</p>
+        A bucket’s close, or closing price, is the price of its last trade. In the later parts the numbers become live:
+        every trade of bitcoin for US dollars on Coinbase, sent to the page through a web socket, a connection that
+        stays open so the exchange can send each trade the moment it is made.</p>
     </PartLeadIn>
     <PartOpening>
       <p className="paragraph">The trader can watch the price move, live, so that the session reads at a glance.</p>
