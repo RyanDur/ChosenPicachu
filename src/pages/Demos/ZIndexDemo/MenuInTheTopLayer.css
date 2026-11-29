@@ -28,6 +28,21 @@
         margin: auto;
     }
 
+    .sort-list.top-corner {
+        inset: var(--base-x-2) var(--base-x-2) auto auto;
+        margin: 0;
+    }
+
+    .sort-list.bottom-middle {
+        margin: auto auto var(--base-x-2);
+    }
+
+    .sort-list.bottom-corner {
+        top: auto;
+        right: auto;
+        margin: var(--base-x-2);
+    }
+
     .raise-card-one {
         display: flex;
         align-items: center;

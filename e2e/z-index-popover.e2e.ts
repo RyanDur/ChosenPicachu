@@ -105,3 +105,55 @@ test('given the page before its script runs, the 9999 checkbox is disabled; once
 
   await expect(menu.nineThousand).toBeChecked();
 });
+
+test.describe('placing the list', {tag: ['@iPhone', '@desktop']}, () => {
+  test('a reader picks each place in turn, opens the list, and finds it there', async ({page}) => {
+    await page.goto(address);
+    await siteFrame(page).hydrated();
+    const menu = popoverExhibit(page);
+
+    await menu.placeTheList('top corner');
+    await menu.sortBy.click();
+    await expect.poll(menu.fromTheWindow).toMatchObject({top: 16, right: 16});
+    await page.keyboard.press('Escape');
+
+    await menu.placeTheList('bottom middle');
+    await menu.sortBy.click();
+    await expect.poll(menu.fromTheWindow).toMatchObject({bottom: 16, offCenter: 0});
+    await page.keyboard.press('Escape');
+
+    await menu.placeTheList('bottom corner');
+    await menu.sortBy.click();
+    await expect.poll(menu.fromTheWindow).toMatchObject({bottom: 16, left: 16});
+    await page.keyboard.press('Escape');
+
+    await menu.placeTheList('left alone');
+    await menu.sortBy.click();
+    await expect.poll(() => menu.centeredInTheWindow()).toBe(true);
+  });
+});
+
+test('with the list open and left alone, a keyboard reader picks top corner and the list moves to the window’s top right corner', async ({page}) => {
+  await page.goto(address);
+  await siteFrame(page).hydrated();
+  const menu = popoverExhibit(page);
+  await menu.sortBy.press('Enter');
+  await expect(menu.list).toBeVisible();
+
+  await menu.placePill('left alone').focus();
+  await page.keyboard.press('ArrowRight');
+
+  await expect(menu.placePill('top corner')).toBeChecked();
+  await expect(menu.list).toBeVisible();
+  await expect.poll(menu.fromTheWindow).toMatchObject({top: 16, right: 16});
+});
+
+test('a copied address with the list in the bottom middle opens the list there', async ({page}) => {
+  await page.goto(`${address}?list-at=bottom-middle`);
+  await siteFrame(page).hydrated();
+  const menu = popoverExhibit(page);
+
+  await menu.sortBy.click();
+
+  await expect.poll(menu.fromTheWindow).toMatchObject({bottom: 16, offCenter: 0});
+});
