@@ -292,14 +292,6 @@ describe('the native drag sort tutorial’s steps', () => {
 });
 
 describe('the drag sort tab’s introduction', () => {
-  test('should tell what the user asked for before the exhibit', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    const asked = await dragSortTab.whatTheUserAskedFor();
-
-    expect(outOfReadingOrder([asked, await dragSortTab.exhibit()])).toEqual([]);
-  });
-
   test('should head what comes before the build on its own, between what the user asked for and the exhibit', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
