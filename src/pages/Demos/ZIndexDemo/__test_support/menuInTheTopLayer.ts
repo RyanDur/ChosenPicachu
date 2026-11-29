@@ -26,6 +26,10 @@ export const menuInTheTopLayer = {
   paragraphOpening: async (opening: string): Promise<HTMLElement | undefined> =>
     within(await exhibitRegion()).getAllByRole('paragraph')
       .find(({textContent}) => (textContent ?? '').startsWith(opening)),
+  cssLines: async (): Promise<string[]> => {
+    const [css] = exhibitReads.cssSamples(await exhibitRegion());
+    return (within(css).getByRole('code').textContent ?? '').split('\n').map(line => line.trim()).filter(Boolean);
+  },
   markedRules: async (): Promise<string[]> => {
     const [css] = exhibitReads.cssSamples(await exhibitRegion());
     return exhibitReads.markedLines(css);
