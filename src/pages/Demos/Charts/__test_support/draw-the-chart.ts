@@ -50,5 +50,7 @@ export const drawTheChart = {
   buckets: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('group'),
   windowBar: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/ across, \d+ down$/),
   howItStretches: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^Nothing on the page /),
+  caption: async (): Promise<HTMLElement[]> => within(await theExhibit()).getAllByRole('paragraph')
+    .filter(paragraph => paragraph.textContent.startsWith('A line through the closing prices. ')),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit())
 };
