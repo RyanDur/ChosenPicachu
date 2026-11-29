@@ -17,7 +17,8 @@ const ownLines: Record<string, string[]> = {
   '/src/pages/Demos/Runs.css': ['92ch'],
   '/src/pages/Demos/TabSidecar.css': ['900px'],
   '/src/pages/Demos/PageWithParts.css': ['900px', '16em', '14em'],
-  '/src/pages/Demos/PartsIndex.css': ['900px']
+  '/src/pages/Demos/PartsIndex.css': ['900px'],
+  '/src/pages/Demos/Recipe/NumberedListing.css': ['760px']
 };
 
 const asLine = (length: string): string => length.endsWith('rem') ? `${Math.round(parseFloat(length) * 10)}px` : length;
