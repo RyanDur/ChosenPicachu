@@ -183,6 +183,33 @@ describe('the draw the chart part', () => {
     expect(await drawTheChart.place()).toHaveTextContent('Charts · part 1 of 5');
   });
 
+  test('should open on the trader watching the price move', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    expect(await drawTheChart.opening())
+      .toHaveTextContent(/^The trader can watch the price move, live, so that the session reads at a glance\.$/);
+  });
+
+  test('should name the bucket buttons the trades, in buckets of time', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    expect(await drawTheChart.buckets()).toHaveAccessibleName('The trades, in buckets of time');
+  });
+
+  test('should title the drawing’s window with its size, 240 across and 60 down', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    expect(await drawTheChart.windowBar()).toHaveTextContent(/^The drawing · 240 across, 60 down$/);
+  });
+
+  test('should say nothing is measured, and the browser stretches the drawing to its width', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    expect(await drawTheChart.howItStretches()).toHaveTextContent(new RegExp(
+      '^Nothing on the page is measured\\. The points are worked out in the drawing’s own 240 by 60, ' +
+      'and the browser stretches the drawing to the width it has\\.$'));
+  });
+
   test('should lead back to the drag sort tab and on to the price line', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
