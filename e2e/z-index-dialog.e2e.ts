@@ -107,3 +107,16 @@ test('a dialog opened with showModal() opens in the middle of the window', async
 
   await expect.poll(exhibit.centeredInTheWindow).toBe(true);
 });
+
+test('a dialog left open with show() opens with showModal() after Forward to the showModal() address', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openWith('showModal()');
+  await page.goBack();
+  await exhibit.openTheDialog();
+  await page.goForward();
+
+  await exhibit.openTheDialog();
+
+  await expect.poll(exhibit.centeredInTheWindow).toBe(true);
+});
