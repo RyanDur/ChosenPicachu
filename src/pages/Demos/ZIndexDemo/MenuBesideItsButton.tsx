@@ -18,7 +18,7 @@ const steps: Choice<Step>[] = [
   {words: 'Anchor it', value: 'anchor'}
 ];
 
-type Told = {bar: string; anchored: boolean; rules: Line[]; verdict: string; how: string};
+type Told = {windowCaption: string; anchored: boolean; rules: Line[]; verdict: string; whyItLandsThere: string};
 
 const markup: Line[] = [
   lines.plain('<button class="sort-by" popovertarget="sort">'),
@@ -31,14 +31,14 @@ const theListsMargin: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.sort-lis
 
 const told: Record<Step, Told> = {
   popover: {
-    bar: 'The window',
+    windowCaption: 'The window',
     anchored: false,
     rules: [...theBrowsersOwnRule, lines.blank, ...theListsMargin],
     verdict: 'The list opens in the middle of the window and stays there when the page scrolls.',
-    how: 'The list is a popover. We have not placed it yet, so the browser’s own rule centers it in the window. This site’s reset zeroes a list’s margin and takes that centering away, so the list gets margin: auto back.'
+    whyItLandsThere: 'The list is a popover. We have not placed it yet, so the browser’s own rule centers it in the window. This site’s reset zeroes a list’s margin and takes that centering away, so the list gets margin: auto back.'
   },
   anchor: {
-    bar: 'The window · scroll the page inside it',
+    windowCaption: 'The window · scroll the page inside it',
     anchored: true,
     rules: [
       ...theListsMargin, lines.blank,
@@ -48,7 +48,7 @@ const told: Record<Step, Told> = {
       ]))
     ],
     verdict: 'The list opens below its button and follows it. Near the bottom of the window, the list runs past the edge.',
-    how: 'anchor-name gives the button a name. position-anchor tells the list which name to place itself against, and position-area: block-end puts the list on the side below that anchor. Scroll the little page up and down: while the button is in view, the list goes wherever the button goes, past the bottom edge of the window too.'
+    whyItLandsThere: 'anchor-name gives the button a name. position-anchor tells the list which name to place itself against, and position-area: block-end puts the list on the side below that anchor. Scroll the little page up and down: while the button is in view, the list goes wherever the button goes, past the bottom edge of the window too.'
   }
 };
 
@@ -57,7 +57,7 @@ const textsBelow = ['third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
 
 export const MenuBesideItsButton: FC = () => {
   const {step, numberedSteps, choose} = useExhibitStep('menu', steps, 'popover');
-  const {bar, anchored, rules, verdict, how} = told[step];
+  const {windowCaption, anchored, rules, verdict, whyItLandsThere} = told[step];
   const sortById = useId();
   const listId = useId();
 
@@ -70,7 +70,7 @@ export const MenuBesideItsButton: FC = () => {
       <p className="caption uppercase" aria-hidden="true">Build the menu</p>
       <PillGlider label="Build the menu" name="menu" choices={numberedSteps} chosen={step} onChosen={choose} wraps/>
       <section className="little-window card hairline-outline rounded-corners">
-        <p className="little-bar caption uppercase field hairline-rule-below">{bar}</p>
+        <p className="little-bar caption uppercase field hairline-rule-below">{windowCaption}</p>
         <section className="little-view">
           <section className={classNames('little-page tab-stops focus-ringed', anchored && 'anchored')}
             aria-label="The little page" tabIndex={0}>
@@ -94,7 +94,7 @@ export const MenuBesideItsButton: FC = () => {
         <Snippet label="CSS" lines={rules}/>
       </section>
       <Verdict aria-label="what the list did">{verdict}</Verdict>
-      <p className="paragraph">{how}</p>
+      <p className="paragraph">{whyItLandsThere}</p>
       <ResultLine label="Tab order:">the little page, Sort by, then Newest and Oldest while the list is open. The list
         sits after its button in the code. The red numbers in the drawing show it.</ResultLine>
     </figure>
