@@ -8,14 +8,11 @@ export const whatCardAWears = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'What card A wears', exact: true});
   const drawing = exhibit.getByRole('region', {name: 'What the browser draws'});
   const wears = pillSwitch(page, 'Card A wears');
-  const css = exhibit.getByRole('figure').filter({hasText: /^CSS/});
   return {
     wears: (worn: Worn): Promise<void> => wears.choose(worn),
-    choices: (): Promise<string[]> => wears.names(),
     chosen: (): Promise<string> => wears.chosen(),
     onTopWhereTheListMeetsCardB: (): Promise<OnTop> => drawingReads.onTopWhereTheListMeetsCardB(drawing),
     cardA: drawing.getByText(/^Card A ·/),
-    markedRules: (): Promise<string[]> => drawingReads.markedRulesIn(css),
     verdict: exhibit.getByRole('status', {name: 'what the browser drew'})
   };
 };
