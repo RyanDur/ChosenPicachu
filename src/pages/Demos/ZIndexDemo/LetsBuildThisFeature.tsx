@@ -1,12 +1,20 @@
 import {FC} from 'react';
+import {DemoTopics} from '@pages/Demos';
+import {TabLink} from '@pages/Demos/TabLink';
 import {Stories} from '../Recipe';
 import {BannerControls} from './BannerControls';
+import {MenuBesideItsButton} from './MenuBesideItsButton';
 import {TopLayerRecipe} from './TopLayerRecipe';
 import {MultipleRecipe} from './MultipleRecipe';
 import '../Recipe/Recipe.css';
 import '../Tutorials.css';
 
 export const LetsBuildThisFeature: FC = () => <>
+  <MenuBesideItsButton/>
+  <p className="overview paragraph">We are going to build this site’s banner: the panel that carries the news,
+    whatever the news is. Elsewhere on this site it reports real trouble. On this page,
+    the <TabLink to={DemoTopics.accordions}>dials</TabLink> are controls that set how the banner behaves, and the Raise
+    a banner button under them raises random nonsense so you can watch the mechanics.</p>
   <BannerControls/>
   <figure className="feedback">
     <blockquote className="quote paragraph italic trim-bar-beside">

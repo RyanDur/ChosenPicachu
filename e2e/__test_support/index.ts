@@ -38,3 +38,4 @@ export {seedRandom} from './random';
 export {terms} from './terms';
 export {tutorialTable, type TutorialTableName} from './tutorial-tables';
 export {arrivalPatience} from './patience';
+export {menuBeside, type MenuStep} from './menu-beside';
