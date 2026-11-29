@@ -143,6 +143,10 @@
       'nav      ...... main   ...... filter'
       'feedback ...... main   ...... filter';
 
+    @media (width <= 1547px) {
+      grid-template-columns: max-content var(--side-room) 13fr var(--side-room) var(--base-x-16_75);
+    }
+
     .app-header {
       grid-template-columns: var(--side-room) 13fr var(--side-room);
       grid-template-areas: '. title search';
