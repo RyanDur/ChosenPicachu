@@ -2,6 +2,7 @@ import type {Page} from '@playwright/test';
 import {boxOf} from './box';
 import {inTheWindow} from './in-the-window';
 import {pillSwitch} from './pills';
+import {siteFrame} from './site';
 
 export type OpenedWith = 'show()' | 'showModal()';
 
@@ -22,6 +23,7 @@ export const dialogExhibit = (page: Page) => {
       await chosenPill(way).waitFor({state: 'attached'});
     },
     openTheDialog: async (): Promise<void> => {
+      await siteFrame(page).hydrated();
       await deleteCard.focus();
       await page.keyboard.press('Enter');
       await dialog.waitFor();
