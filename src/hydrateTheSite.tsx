@@ -1,6 +1,6 @@
 import {FC, startTransition, useEffect, useState} from 'react';
 import {createRoot, hydrateRoot} from 'react-dom/client';
-import {DataRouter, RouterProvider} from 'react-router';
+import {DataRouter, NavigationType, RouterProvider} from 'react-router';
 import {Arrival, arrival, ArrivalDrawn} from '@navigation/arrival';
 import {MovedInApp, PageFocus, PagePaints, popovers} from '@page';
 import {galleryForms} from '@pages/Gallery';
@@ -11,12 +11,7 @@ type RoutedSiteProps = {router: DataRouter; arrived: Arrival};
 const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
   const [movedInApp, moveInApp] = useState(false);
   useEffect(() => arrived.follow(router), [arrived, router]);
-  useEffect(() => {
-    const landing = router.state.location.key;
-    return router.subscribe(({location}) => {
-      if (location.key !== landing) moveInApp(true);
-    });
-  }, [router]);
+  useEffect(() => router.subscribe(({historyAction}) => moveInApp(historyAction === NavigationType.Push)), [router]);
   return <MovedInApp.Provider value={movedInApp}><Site><ArrivalDrawn.Provider value={arrived.drawn}>
     <PageFocus.Provider value={() => document.hasFocus()}>
       <PagePaints.Provider value={window}>
