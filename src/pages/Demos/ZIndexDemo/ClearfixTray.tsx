@@ -7,6 +7,7 @@ import {useSearchParamsObject} from '@navigation/search-params';
 import {carve, exhibitSteps, Line, lines, Snippet} from '../Recipe';
 import {Verdict} from '../Exhibit';
 import sheet from './ClearfixTray.css?sample';
+import './ZIndexDemo.css';
 import './ClearfixTray.css';
 
 type Step = 'in-the-flow' | 'float' | 'the-clearfix' | 'what-we-have-now';
