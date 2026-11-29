@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 
 export const dragSortTab = {
   exhibit: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Three items to put in order'}),
-  ask: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'What the user asked for'}),
+  whatTheUserAskedFor: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'What the user asked for'}),
   beforeWeBuild: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Before we build'}),
   cluesIn: (holder: HTMLElement): string[] => within(holder).getAllByRole('term').map(({textContent}) => textContent ?? ''),
   quotes: (): HTMLElement[] => screen.getAllByRole('blockquote'),
