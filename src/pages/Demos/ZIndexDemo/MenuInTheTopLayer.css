@@ -43,6 +43,10 @@
         margin: var(--base-x-2);
     }
 
+    .list-places {
+        container-type: inline-size;
+    }
+
     .raise-card-one {
         display: flex;
         align-items: center;
