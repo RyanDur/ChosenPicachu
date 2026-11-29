@@ -251,7 +251,7 @@ describe('the accordion in HTML alone', () => {
 });
 
 describe('the exhibit’s source', () => {
-  test('should open with the exhibit’s listing', async () => {
+  test('should hold the exhibit’s listing as its first figure', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
     const itsSource = await explanation.part(source);
