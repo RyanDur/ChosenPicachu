@@ -11,14 +11,17 @@ import './ZIndexDemo.css';
 import './LittleWindow.css';
 import './MenuBesideItsButton.css';
 
-type Step = 'popover' | 'anchor';
+type Step = 'popover' | 'anchor' | 'second-placement';
 
 const steps: Choice<Step>[] = [
   {words: 'A popover', value: 'popover'},
-  {words: 'Anchor it', value: 'anchor'}
+  {words: 'Anchor it', value: 'anchor'},
+  {words: 'A second placement', value: 'second-placement'}
 ];
 
-type Told = {windowCaption: string; anchored: boolean; rules: Line[]; verdict: string; whyItLandsThere: string};
+type Told = {
+  windowCaption: string; anchored: boolean; flips: boolean; rules: Line[]; verdict: string; whyItLandsThere: string;
+};
 
 const markup: Line[] = [
   lines.plain('<button class="sort-by" popovertarget="sort">'),
@@ -29,10 +32,16 @@ const markup: Line[] = [
 
 const theListsMargin: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.sort-list {\n        margin'));
 
+const theAnchor: Line[] = lines.fromTheExhibit([
+  ...carve.unit(sheet, '.sort-by {'),
+  ...carve.unit(sheet, '.sort-list {\n            position-anchor')
+]);
+
 const told: Record<Step, Told> = {
   popover: {
     windowCaption: 'The window',
     anchored: false,
+    flips: false,
     rules: [...theBrowsersOwnRule, lines.blank, ...theListsMargin],
     verdict: 'The list opens in the middle of the window and stays there when the page scrolls.',
     whyItLandsThere: 'The list is a popover. We have not placed it against its button yet, so the browser’s own rule centers it in the window. This site’s reset zeroes a list’s margin and takes that centering away, so the list gets margin: auto back.'
@@ -40,15 +49,25 @@ const told: Record<Step, Told> = {
   anchor: {
     windowCaption: 'The window · scroll the page inside it',
     anchored: true,
+    flips: false,
     rules: [
       ...theListsMargin, lines.blank,
-      ...lines.marked(lines.fromTheExhibit([
-        ...carve.unit(sheet, '.sort-by {'),
-        ...carve.unit(sheet, '.sort-list {\n            position-anchor')
-      ]))
+      ...lines.marked(theAnchor)
     ],
     verdict: 'The list opens below its button and follows it. Near the bottom of the window, the list runs past the edge.',
     whyItLandsThere: 'anchor-name gives the button a name. position-anchor tells the list which name to place itself against, and position-area: block-end puts the list on the side below that anchor. Scroll the little page up and down: while the button is in view, the list goes wherever the button goes, past the bottom edge of the window too. These rules work because the list is a popover, which the browser’s own rule already positions; a list that isn’t one needs position: absolute or fixed of its own.'
+  },
+  'second-placement': {
+    windowCaption: 'The window · scroll the page inside it',
+    anchored: true,
+    flips: true,
+    rules: [
+      ...theListsMargin, lines.blank,
+      ...theAnchor, lines.blank,
+      ...lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.sort-list {\n            position-try')))
+    ],
+    verdict: 'The list opens below its button. Where the button nears the bottom edge of your window, the list moves above it.',
+    whyItLandsThere: 'position-try-fallbacks gives the browser a second placement to try when the first one runs past the edge of your window. flip-block is the first placement turned over from top to bottom, so the second try is above the button. Both placements are measured from the anchor, which is why the anchor came first. Scroll the page until the little window nears the bottom of your window: the list runs out of room below and moves above its button.'
   }
 };
 
@@ -57,7 +76,7 @@ const textsBelow = ['third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
 
 export const MenuBesideItsButton: FC = () => {
   const {step, numberedSteps, choose} = useExhibitStep('menu', steps, 'popover');
-  const {windowCaption, anchored, rules, verdict, whyItLandsThere} = told[step];
+  const {windowCaption, anchored, flips, rules, verdict, whyItLandsThere} = told[step];
   const sortById = useId();
   const listId = useId();
 
@@ -72,7 +91,8 @@ export const MenuBesideItsButton: FC = () => {
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">{windowCaption}</p>
         <section className="little-view">
-          <section className={classNames('little-page tab-stops focus-ringed', anchored && 'anchored')}
+          <section
+            className={classNames('little-page tab-stops focus-ringed', anchored && 'anchored', flips && 'flips')}
             aria-label="The little page" tabIndex={0}>
             {textsAbove.map(text => <TextOnThePage key={text}/>)}
             <section className="words-and-button plan-blue hairline-outline rounded-corners">
@@ -99,7 +119,8 @@ export const MenuBesideItsButton: FC = () => {
         sits after its button in the code. The red numbers count the stops after the little page.</ResultLine>
     </figure>
     <ExhibitFoot>
-      <strong className="bold">The menu, beside its button.</strong> Two steps: a popover, then an anchor.
+      <strong className="bold">The menu, beside its button.</strong> Three steps: a popover, an anchor, and a second
+      placement for the edge of your window.
     </ExhibitFoot>
   </Exhibit>;
 };

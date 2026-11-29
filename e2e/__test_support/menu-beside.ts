@@ -3,7 +3,7 @@ import {boxOf} from './box';
 import {inTheWindow} from './in-the-window';
 import {pillSwitch} from './pills';
 
-export type MenuStep = '1 · A popover' | '2 · Anchor it';
+export type MenuStep = '1 · A popover' | '2 · Anchor it' | '3 · A second placement';
 
 export const menuBeside = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The menu, beside its button', exact: true});
@@ -18,12 +18,22 @@ export const menuBeside = (page: Page) => {
       await sortBy.click();
       await list.waitFor();
     },
+    openNearTheBottomOfTheWindow: async (): Promise<void> => {
+      await sortBy.evaluate(button => window.scrollBy(0, button.getBoundingClientRect().bottom - (innerHeight - 40)));
+      await sortBy.click();
+      await list.waitFor();
+    },
     scrollTheLittlePage: (by: number): Promise<void> =>
       littlePage.evaluate((shown, down) => shown.scrollBy(0, down), by),
     listTopOffItsButton: async (): Promise<number> => {
       const [button, shown] = [await boxOf(sortBy), await boxOf(list)];
       return Math.round(Math.abs(shown.y - (button.y + button.height)));
     },
+    listBottomOffItsButton: async (): Promise<number> => {
+      const [button, shown] = [await boxOf(sortBy), await boxOf(list)];
+      return Math.round(Math.abs(button.y - (shown.y + shown.height)));
+    },
+    listWholeInTheWindow: (): Promise<boolean> => inTheWindow.whole(list),
     centeredInTheWindow: (): Promise<boolean> => inTheWindow.centered(list)
   };
 };

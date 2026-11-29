@@ -30,4 +30,51 @@ describe('the menu beside its button, in let’s build this feature', () => {
 
     expect(await menuBesideItsButton.step('2 · Anchor it')).toBeChecked();
   });
+
+  test('should mark only the second placement once the reader adds it', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await menuBesideItsButton.stepsTo('3 · A second placement');
+
+    expect(await menuBesideItsButton.markedRules())
+      .toEqual(['.sort-list {', 'position-try-fallbacks: flip-block;', '}']);
+  });
+
+  test('should keep the anchor’s rules, unmarked, beside the second placement', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await menuBesideItsButton.stepsTo('3 · A second placement');
+
+    expect(await menuBesideItsButton.cssLines()).toEqual(expect.arrayContaining([
+      'anchor-name: --sort;', 'position-anchor: --sort;', 'position-area: block-end;'
+    ]));
+  });
+
+  test('should say the list moves above its button near the bottom of the reader’s window', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await menuBesideItsButton.stepsTo('3 · A second placement');
+
+    expect(await menuBesideItsButton.whatTheListDid()).toHaveTextContent('The list opens below its button. Where the ' +
+      'button nears the bottom edge of your window, the list moves above it.');
+  });
+
+  test('should say how the second placement moves the list, and how the reader sees it', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await menuBesideItsButton.stepsTo('3 · A second placement');
+
+    const howItGotThere = await menuBesideItsButton.howItGotThere(
+      'position-try-fallbacks gives the browser a second placement to try'
+    );
+
+    expect(howItGotThere).toHaveTextContent(new RegExp('Scroll the page until the little window nears the bottom of ' +
+      'your window: the list runs out of room below and moves above its button\\.$'));
+  });
+
+  test('should open at the second placement when a copied address says so', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?menu=second-placement')}/>);
+
+    expect(await menuBesideItsButton.step('3 · A second placement')).toBeChecked();
+  });
 });
