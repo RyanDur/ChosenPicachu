@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useId, useState} from 'react';
+import {FC, PropsWithChildren, useId} from 'react';
 import {not} from '@ryandur/sand';
 import {classNames, useHydrated} from '@components';
 import {useControls} from './Controls';
@@ -12,13 +12,9 @@ export const PageWithParts: FC<PropsWithChildren> = ({children}) => {
   const {parts, change} = useControls();
   const shown = parts === 'shown';
   const hydrated = useHydrated();
-  const [movedByHand, moveByHand] = useState(false);
-  const showOrHide = (): void => {
-    moveByHand(true);
-    change({parts: shown ? 'hidden' : 'shown'});
-  };
+  const showOrHide = (): void => change({parts: shown ? 'hidden' : 'shown'});
   return <>
-    <header className={classNames('parts-head', not(shown) && 'parts-away', movedByHand && 'moved-by-hand')}>
+    <header className={classNames('parts-head', not(shown) && 'parts-away')}>
       <PartsCount/>
       {/* Safari's plain Tab skips a button with no tabindex written, as the Tables part on focus teaches. */}
       <button type="button" tabIndex={0}
