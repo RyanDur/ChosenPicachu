@@ -94,8 +94,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
         it as one more box on the page. <code className="monospaced">showModal()</code> opens it in the top layer, the
         layer the popover used in <PartTermLink part="why-the-popover-wins">part {popoverPart}</PartTermLink>, and holds the rest of the page still.</p>
       <p className="caption uppercase" aria-hidden="true">Open the dialog with</p>
-      <PillGlider label="Open the dialog with" name="opens-with" choices={ways} chosen={way}
-        onChosen={choose}/>
+      <PillGlider label="Open the dialog with" name="opens-with" choices={ways} chosen={way} onChosen={choose}/>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
         <section className="little-view">
