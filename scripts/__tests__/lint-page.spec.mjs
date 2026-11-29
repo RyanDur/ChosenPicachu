@@ -22,6 +22,8 @@ tester.run('no-page-globals', page.rules['no-page-globals'], {
     {name: 'should refuse a read of the document', code: 'export const b = document.getElementById(\'banners\');', errors: [{messageId: 'reached', data: {name: 'document'}}]},
     {name: 'should refuse a read of the window', code: 'export const y = () => window.scrollY;', errors: [{messageId: 'reached', data: {name: 'window'}}]},
     {name: 'should refuse a walk to the page through ownerDocument', code: 'export const d = (el: Element) => el.ownerDocument;', errors: [{messageId: 'climbed', data: {name: 'ownerDocument'}}]},
+    {name: 'should refuse ownerDocument taken apart from an element', code: 'export const d = (el: Element) => { const {ownerDocument} = el; return ownerDocument; };', errors: [{messageId: 'climbed', data: {name: 'ownerDocument'}}]},
+    {name: 'should refuse getRootNode taken apart in a handler\'s parameters', code: 'export const r = ({currentTarget: {getRootNode}}: {currentTarget: Element}) => getRootNode;', errors: [{messageId: 'climbed', data: {name: 'getRootNode'}}]},
     {name: 'should refuse a walk to the page through getRootNode', code: 'export const r = (el: Element) => el.getRootNode();', errors: [{messageId: 'climbed', data: {name: 'getRootNode'}}]}
   ])
 });
