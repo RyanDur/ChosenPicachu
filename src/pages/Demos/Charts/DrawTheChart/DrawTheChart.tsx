@@ -161,9 +161,14 @@ const DrawnByHand: FC = () => {
 };
 
 export const DrawTheChart: FC = () => {
-  const {drawTheChart, names} = chartsBook;
-  const {place, previous, next} = usePlaceInTheBook()(drawTheChart);
-  const part = {heading: names[drawTheChart], headingId: `${drawTheChart}-heading`, place, previous, next};
+  const {place, previous, next} = usePlaceInTheBook()(chartsBook.drawTheChart);
+  const part = {
+    heading: chartsBook.names[chartsBook.drawTheChart],
+    headingId: `${chartsBook.drawTheChart}-heading`,
+    place,
+    previous,
+    next
+  };
   return <ThePart value={part}><PartSection>
     <PartLeadIn>
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for
