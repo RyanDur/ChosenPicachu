@@ -128,3 +128,29 @@
     display: grid;
     gap: var(--base-x-0_5);
 }
+
+.side-by-side {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--base-x-30)), 1fr));
+    gap: var(--base-x-2) var(--base-x-3);
+    align-items: start;
+}
+
+.tab-stops {
+    counter-reset: tab-stop;
+
+    .button {
+        counter-increment: tab-stop;
+        display: inline-flex;
+        align-items: center;
+
+        &::before {
+            content: counter(tab-stop) / '';
+            display: inline-grid;
+            place-items: center;
+            inline-size: var(--base-x-2_5);
+            block-size: var(--base-x-2_5);
+            margin-inline-end: var(--base);
+        }
+    }
+}

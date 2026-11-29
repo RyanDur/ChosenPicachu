@@ -90,7 +90,7 @@ export const ClearfixTray: FC = () => {
             onChosen={next => updateSearchParams({clearfix: next})} wraps/>
         </section>
         <p className="paragraph">{story}</p>
-        <section className="lost-height-stage">
+        <section className="side-by-side">
           <section className="lost-height-code">
             <Snippet label="HTML" lines={markup}/>
             <Snippet label="CSS" lines={rules}/>

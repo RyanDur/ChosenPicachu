@@ -110,7 +110,7 @@ export const MenuInTheTopLayer: FC = () => {
         <span>Curious whether a z-index changes any of this? Give card one <code
           className="monospaced">z-index: 9999</code>.</span>
       </label>
-      <section className="top-layer-code">
+      <section className="side-by-side">
         <Snippet label="HTML" lines={markup}/>
         <Snippet label="CSS" lines={rules}/>
       </section>
