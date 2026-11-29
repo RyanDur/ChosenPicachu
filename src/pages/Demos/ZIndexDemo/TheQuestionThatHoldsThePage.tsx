@@ -1,4 +1,4 @@
-import {FC, useId, useRef} from 'react';
+import {FC, ReactNode, useId, useRef} from 'react';
 import * as schema from 'schemawax';
 import {maybe, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
@@ -7,6 +7,7 @@ import {useSearchParamsObject} from '@navigation/search-params';
 import {Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {LittleButton} from './LittleButton';
+import {PartTermLink} from './PartTermLink';
 import {TextOnThePage} from './TextOnThePage';
 import './ZIndexDemo.css';
 import './LittleWindow.css';
@@ -20,14 +21,17 @@ const ways: Choice<Way>[] = [
 ];
 
 type Told = {
-  call: string; verdict: string; whatTheCallDid: string; whereWeMeetIt: string; tabOrder: string; closing: string;
+  call: string; verdict: string; whatTheCallDid: ReactNode; whereWeMeetIt: string; tabOrder: string; closing: string;
 };
 
 const told: Record<Way, Told> = {
   show: {
     call: 'dialog.show();',
     verdict: 'The dialog opens under its button, centered across the page, and overlaps card two.',
-    whatTheCallDid: 'show() opens the dialog where we wrote it. The browser’s own rule gives an open dialog position: absolute and centers it from side to side, so it leaves the flow and the cards stay where they were. It is still a box on the page. It stacks by the rules of parts 1 to 4, and the page around it keeps working.',
+    whatTheCallDid: <>show() opens the dialog where we wrote it. The browser’s own rule gives an open dialog position:
+      absolute and centers it from side to side, so it leaves the flow and the cards stay where they were. It is still a
+      box on the page. It stacks by the rules of <PartTermLink part="why-third-is-on-top">parts 1 to 4</PartTermLink>,
+      and the page around it keeps working.</>,
     whereWeMeetIt: 'A panel that stays open while we keep working, such as a find box.',
     tabOrder: 'Delete card, then Cancel and Delete, then Open.',
     closing: 'the form with method="dialog" closes the dialog when we press either of its buttons, with no script.'
@@ -80,7 +84,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
         we write it where the question belongs: here, inside card one, after the button that asks.</p>
       <p className="paragraph">We open a dialog from script, one of two ways. <code className="monospaced">show()</code> opens
         it as one more box on the page. <code className="monospaced">showModal()</code> opens it in the top layer, the
-        layer the popover used in part 6, and holds the rest of the page still.</p>
+        layer the popover used in <PartTermLink part="why-the-popover-wins">part 6</PartTermLink>, and holds the rest of the page still.</p>
       <p className="caption uppercase" aria-hidden="true">Open the dialog with</p>
       <PillGlider label="Open the dialog with" name="opens-with" choices={ways} chosen={way}
         onChosen={chosen => updateSearchParams({'opens-with': chosen})}/>
