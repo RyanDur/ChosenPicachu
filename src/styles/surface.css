@@ -121,7 +121,11 @@
   }
 }
 
-.field-inverse-filled { background: var(--field-inverse); }
+.field-inverse-filled {
+  --ring: var(--ink-inverse);
+
+  background: var(--field-inverse);
+}
 
 .pressable {
   &:hover,
