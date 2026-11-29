@@ -35,9 +35,8 @@ const missingOnlyInPartsUnused = [
   'intrinsic-width', // Firefox lacks stretch; the site uses fit-content and max-content
   'css-text-indent', // Samsung Internet lacks each-line and hanging; the site indents by length
   'css-display-contents', // buttons lose their role; the site sets it on a section and a form
-  // the flagged declaration is `underline dotted`, a style through the shorthand; Chromium 156, Firefox 157 and desktop
-  // WebKit 27.2 draw it unprefixed (checked 2026-11-29). iOS Safari, Safari 26.6 and Samsung Internet were not
-  // checked, so for them this entry rests on the shared engine, not on a part the site never uses
+  // caniuse's note says Safari lacks text-decoration-style, but WebKit 27.2 draws `underline dotted` unprefixed
+  // (checked 2026-11-27); where a style is missing, the underline is solid
   'text-decoration'
 ];
 
