@@ -22,11 +22,6 @@
 
   }
 
-  .overview {
-    margin: 0;
-    text-wrap: pretty;
-  }
-
   .build-steps,
   .controls {
     justify-self: stretch;

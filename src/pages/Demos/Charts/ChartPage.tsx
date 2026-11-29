@@ -86,7 +86,7 @@ export const ChartPage: FC<{readonly kind: ChartKind}> = ({kind}) => {
         <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> {foot}</ExhibitFoot>
       </Exhibit>
       <h3 className="title">let’s build this feature</h3>
-      <p className="overview paragraph">
+      <p className="paragraph pretty-wrapped">
         We are going to build the <a className="signpost"
           href={reference}
           target="_blank"
@@ -103,7 +103,7 @@ export const ChartPage: FC<{readonly kind: ChartKind}> = ({kind}) => {
         <blockquote className="quote paragraph italic trim-bar-beside">{quote}</blockquote>
         <figcaption className="attribution caption muted-ink">a trader</figcaption>
       </figure>
-      <p className="overview paragraph">
+      <p className="paragraph pretty-wrapped">
         If you want the exercise, stop here and build the story yourself first. The chart
         above is my interpretation of that; the card below tells how I built it. Open it
         to see the steps, or to compare them with yours.

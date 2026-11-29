@@ -39,7 +39,7 @@ export const Slices: FC<SlicesProps> = ({can, soThat, slices, sliced, headedByTh
   return <section className="phase card rounded-corners lifted"
     aria-labelledby={headedByThePart ? undefined : storiesHeading.id}>
     {headedByThePart ? null : <h3 id={storiesHeading.id} className="phase-title title">{storiesHeading.title}</h3>}
-    <p className="overview paragraph muted-ink">
+    <p className="paragraph pretty-wrapped muted-ink">
       Once the need is heard and the design has answered shape, I split the work into stories. Each is
       a <a className="signpost"
         href="https://initialcapacity.io/insights/user-story"
@@ -51,7 +51,7 @@ export const Slices: FC<SlicesProps> = ({can, soThat, slices, sliced, headedByTh
       <Can className="can paragraph bold">{can}</Can>
       <p className="so-that paragraph italic muted-ink">{soThat}</p>
     </hgroup>
-    <p className="overview paragraph muted-ink">{slices}</p>
+    <p className="paragraph pretty-wrapped muted-ink">{slices}</p>
     <ul className="sliced" aria-label="the slices">
       {placed.map(([slice, ordinal, place]) =>
         <li className="italic muted-ink" key={slice}>

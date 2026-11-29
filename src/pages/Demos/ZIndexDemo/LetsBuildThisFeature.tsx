@@ -11,7 +11,7 @@ import '../Tutorials.css';
 
 export const LetsBuildThisFeature: FC = () => <>
   <MenuBesideItsButton/>
-  <p className="overview paragraph">We are going to build this site’s banner: the panel that carries the news,
+  <p className="paragraph pretty-wrapped">We are going to build this site’s banner: the panel that carries the news,
     whatever the news is. Elsewhere on this site it reports real trouble. On this page,
     the <TabLink to={DemoTopics.accordions}>dials</TabLink> are controls that set how the banner behaves, and the Raise
     a banner button under them raises random nonsense so you can watch the mechanics.</p>
@@ -23,7 +23,7 @@ export const LetsBuildThisFeature: FC = () => <>
     </blockquote>
     <figcaption className="attribution caption muted-ink">a user</figcaption>
   </figure>
-  <p className="overview paragraph">
+  <p className="paragraph pretty-wrapped">
     A <a
       className="signpost"
       href="https://initialcapacity.io/insights/user-story"
@@ -35,20 +35,20 @@ export const LetsBuildThisFeature: FC = () => <>
   <p className="story walked-through card rounded-corners lifted">
     <span className="can paragraph bold">As a reader who missed the news, I want the banner to raise it,</span> <span className="so-that paragraph italic muted-ink">so that I do not go looking.</span>
   </p>
-  <p className="overview paragraph">
+  <p className="paragraph pretty-wrapped">
     The user’s words above settled two things. ‘Tell me’ means the banner speaks up on its own: it is an alert, so a
     screen reader, the program that reads a page aloud, announces a new note without the reader going to look. ‘Do not
     hide the note under the thing that broke’ means the banner is a popover. The browser shows it in the top layer,
     above every stacking context on the page, so no card is drawn over it.
   </p>
-  <p className="overview paragraph">
+  <p className="paragraph pretty-wrapped">
     Each phrase read that way is a clue: a line of what the user said, and what it commits the build to.
   </p>
-  <p className="overview paragraph">
+  <p className="paragraph pretty-wrapped">
     The user’s words left open where on the window the note sits, how it arrives, and how several stand at once. The
     dials are those answers, and the cards below settle them one at a time.
   </p>
-  <p className="overview paragraph">The confirmation is two lines a reader can check against the page.</p>
+  <p className="paragraph pretty-wrapped">The confirmation is two lines a reader can check against the page.</p>
   <ul className="confirmation" aria-label="the confirmation">
     <li className="paragraph">Given a page with the news raised, when a card with a z-index of its own scrolls past,
       then the note stays on top.
@@ -57,7 +57,7 @@ export const LetsBuildThisFeature: FC = () => <>
       the reader going to look.
     </li>
   </ul>
-  <p className="overview paragraph">
+  <p className="paragraph pretty-wrapped">
     Every card below is one of those stories, shortened. Its headline says who gets what and its second line says why;
     the steps inside say what each conversation settled, with the real code from this site, so what you read is what
     runs. Its confirmation is a journey this site runs. The dials place

@@ -13,7 +13,7 @@ export const Design: FC<DesignProps> = ({answers, unanswered, headedByThePart = 
   return <section className="phase card rounded-corners lifted"
     aria-labelledby={headedByThePart ? undefined : designHeading.id}>
     {headedByThePart ? null : <h3 id={designHeading.id} className="phase-title title">{designHeading.title}</h3>}
-    <p className="overview paragraph muted-ink">
+    <p className="paragraph pretty-wrapped muted-ink">
       The need has a visual answer, so the next artifact is a design: enough shape to argue
       with, before any code. What the sketch cannot answer goes back to the people asking, as
       questions, not guesses.
@@ -30,7 +30,7 @@ export const Design: FC<DesignProps> = ({answers, unanswered, headedByThePart = 
         {unanswered.map(question => <li key={question}>{question}</li>)}
       </ul>
     </section>
-    <p className="overview paragraph muted-ink">
+    <p className="paragraph pretty-wrapped muted-ink">
       These are questions for the people asking for the feature. Ask them, and keep building
       on your best interpretation in the meantime: markup organized well is cheap to change
       when the answers arrive.
