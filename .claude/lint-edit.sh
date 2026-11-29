@@ -13,11 +13,12 @@ esac
 git check-ignore -q "$file" && exit 0
 failed=
 # the session's direnv export reaches its Bash commands, not hooks, so the linters run under .nvmrc's Node through direnv
-if command -v direnv >/dev/null; then
-  direnv exec . true >/dev/null 2>&1 || { echo 'The lint-on-edit hook could not load .envrc; run direnv allow and install the .nvmrc Node to lint each file as it is written.' >&2; exit 1; }
-  run() { direnv exec . "$@"; }
+node_note=
+if command -v direnv >/dev/null && DIRENV_LOG_FORMAT= direnv exec . true >/dev/null 2>&1; then
+  run() { DIRENV_LOG_FORMAT= direnv exec . "$@"; }
 else
   run() { "$@"; }
+  node_note=$'\n(.envrc did not load, so these ran under the Node that started Claude Code, not .nvmrc\'s; run direnv allow.)'
 fi
 case "$file" in
   coverage/*) exit 0 ;;
@@ -29,5 +30,5 @@ case "$file" in
   *) exit 0 ;;
 esac
 [ -z "$failed" ] && exit 0
-printf 'The linters CI runs refuse %s:\n%s\n' "$file" "$report" >&2
+printf 'The linters CI runs refuse %s:\n%s%s\n' "$file" "$report" "$node_note" >&2
 exit 2
