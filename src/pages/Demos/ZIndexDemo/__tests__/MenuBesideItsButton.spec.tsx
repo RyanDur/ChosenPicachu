@@ -80,7 +80,21 @@ describe('the menu beside its button, in let’s build this feature', () => {
     );
 
     expect(howItGotThere).toHaveTextContent(new RegExp('Scroll the page until the Sort by button nears the bottom of ' +
-      'your window: the list runs out of room below and moves above its button\\.$'));
+      'your window: the list runs out of room below and moves above its button\\.'));
+  });
+
+  test('should tell the reader what to do when their window can’t show the second placement', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await menuBesideItsButton.stepsTo('3 · A second placement');
+
+    const howItGotThere = menuBesideItsButton.howItGotThere(
+      /^position-try-fallbacks gives the browser a second placement to try/
+    );
+
+    expect(howItGotThere).toHaveTextContent(new RegExp('If your window is too tall for the button to get that low, ' +
+      'make it shorter or zoom in\\. On a phone, the bars at the bottom of the screen cover that edge, so the list ' +
+      'opens over them instead\\.$'));
   });
 
   test('should open at the second placement when a copied address says so', async () => {
