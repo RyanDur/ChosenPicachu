@@ -5,13 +5,15 @@ import {ChartsIntroduction} from './Introduction';
 import {Workspace} from './Workspace';
 import {ChartsTutorial} from './Tutorial';
 import {ChartPage} from './ChartPage';
+import {DrawTheChart} from './DrawTheChart';
+import {chartKinds} from './chart-kinds';
 import {useShownChart} from './useShownChart';
 
 export const Room: FC = () => {
   const {tradeProduct} = useEnvironment();
 
   return useShownChart().either(
-    kind => <ChartPage kind={kind}/>,
+    part => chartKinds.is(part) ? <ChartPage kind={part}/> : <DrawTheChart/>,
     () => <PageWithParts>
       <ChartsIntroduction/>
       <Workspace product={tradeProduct}/>

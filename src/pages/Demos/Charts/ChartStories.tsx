@@ -7,7 +7,8 @@ import {tableParts} from '@pages/Demos/Tables';
 import {FC, ReactNode} from 'react';
 import {Link} from 'react-router';
 import {DemoTopics} from '@pages/Demos';
-import {ChartKind, chartKinds} from './chart-kinds';
+import {ChartKind} from './chart-kinds';
+import {chartsBook} from './charts-book';
 import {Codes, Mdn, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import candleShapesSource from './Candles/candle-shapes.ts?sample';
 import candleSeriesSource from '@pages/Demos/Market/candles.ts?sample';
@@ -438,7 +439,7 @@ const PressureStory: FC = () =>
           <Says>Each bar is drawn by <code className="monospaced">Bar</code>, the component the candles use: a function
             that writes a piece of the page, as taught in the z-index
             part <PartLink part="why-the-popover-wins"/>. <code className="monospaced">Bar</code> draws a bar and the
-            wall behind it, and <Link className="signpost" to={chartKinds.address('candles')}>the candles chart’s
+            wall behind it, and <Link className="signpost" to={chartsBook.address('candles')}>the candles chart’s
               steps</Link> show it in full. Each shape starts as a square one unit on a side, takes its four custom
             properties from <code className="monospaced">shapes.placed</code>, and moves by
             the <Mdn path="Web/CSS/transform">transform</Mdn> in <code className="monospaced">shape.css</code>. I move

@@ -1,0 +1,1 @@
+export {DrawTheChart} from './DrawTheChart';

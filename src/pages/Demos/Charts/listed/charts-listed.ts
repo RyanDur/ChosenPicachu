@@ -1,9 +1,9 @@
 import {PartsGroup} from '../../parts-listed';
-import {chartKinds} from '../chart-kinds';
+import {chartsBook} from '../charts-book';
 
 export const chartsListed: readonly PartsGroup[] = [
   {
-    entries: chartKinds.all.map(kind =>
-      ({to: chartKinds.address(kind), name: chartKinds.names[kind], ...chartKinds.told[kind]}))
+    entries: chartsBook.all.map(part =>
+      ({to: chartsBook.address(part), name: chartsBook.names[part], ...chartsBook.told[part]}))
   }
 ];

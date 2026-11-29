@@ -3,6 +3,7 @@ import {FC, useState} from 'react';
 import {Link} from 'react-router';
 import {maybe, Maybe, has, not} from '@ryandur/sand';
 import {chartKinds} from './chart-kinds';
+import {chartsBook} from './charts-book';
 import {feedStatus} from './feed-status';
 import {classNames, useHydrated} from '@components';
 import {marketReads} from '../Market';
@@ -87,7 +88,7 @@ export const Workspace: FC<Props> = ({product}) => {
         onDragOver={travel}
         onDrop={event => event.preventDefault()}
         onDragEnd={release}>
-        <Link className="doorway focal" to={chartKinds.address(kind)} onKeyDown={keys(at)}>
+        <Link className="doorway focal" to={chartsBook.address(kind)} onKeyDown={keys(at)}>
           <span className="off-screen">{`${chartKinds.names[kind]} tutorial`}</span>
         </Link>
         {plural && <Grip onPressed={() => arm(at)} onReleased={disarm}/>}

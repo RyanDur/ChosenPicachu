@@ -1,7 +1,7 @@
 import {Paths} from '@navigation';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
-import {chartKinds} from '@pages/Demos/Charts/chart-kinds';
+import {chartsBook} from '@pages/Demos/Charts/charts-book';
 import {practiceAddress} from '@pages/Practice';
 import {concerns} from '@pages/Record/concerns';
 import {not} from '@ryandur/sand';
@@ -30,7 +30,7 @@ describe('the pages drawn into the build', () => {
     `${Paths.demos}tables/the-slices/`,
     `${Paths.demos}tables/the-still-table/`,
     `${Paths.demos}tables/the-live-table-and-the-store/`,
-    ...chartKinds.all.map(kind => `${Paths.demos}charts/${kind}/`),
+    ...chartsBook.all.map(part => `${Paths.demos}charts/${part}/`),
     ...concerns.inOrder.map(practiceAddress.of)
   ])('include %s', address => {
     expect(prerender.pages).toContain(address);

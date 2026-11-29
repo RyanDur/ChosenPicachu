@@ -22,8 +22,8 @@ test('a desk reader goes from the Candles page to the Tables tab by its tab', {t
   await expect(page.getByRole('heading', {name: 'Demos Tables', level: 1})).toBeVisible();
 });
 
-test('a reader on the first chart’s page follows its foot back to the drag sort tab', async ({page}) => {
-  await page.goto('demos/charts/price/');
+test('a reader on the first chart part’s page follows its foot back to the drag sort tab', async ({page}) => {
+  await page.goto('demos/charts/draw-the-chart/');
   await siteFrame(page).hydrated();
 
   await partFoot(page).link('Previous tab: Drag sort').click();

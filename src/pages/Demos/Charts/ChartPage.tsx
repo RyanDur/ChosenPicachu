@@ -4,17 +4,16 @@ import {PartSection} from '@pages/Demos/PartSection';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartDemo} from '@pages/Demos/PartDemo';
-import {demoTab, DemoTopics} from '@pages/Demos';
+import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
-import {Behind, Beside, Onward, PartFoot} from '@pages/Demos/PartFoot';
-import {bookEnds} from '@pages/Demos/book-ends';
-import {useCarriedAddress} from '@pages/Demos/useCarriedAddress';
+import {PartFoot} from '@pages/Demos/PartFoot';
 import {PriceChart} from './PriceChart';
 import {Candles} from './Candles';
 import {Pressure} from './Pressure';
 import {Pie} from './Pie';
 import {ChartKind, chartKinds} from './chart-kinds';
+import {usePlaceInTheBook} from './usePlaceInTheBook';
 import {StoryDepth} from '../Recipe';
 import {ChartStories} from './ChartStories';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
@@ -66,19 +65,11 @@ const features: Record<ChartKind, Feature> = {
   }
 };
 
-const behindTheFirstPart: Behind = bookEnds.behind(DemoTopics.charts);
-const onwardFromTheLastPart: Onward = bookEnds.onward(DemoTopics.charts);
-
 export const ChartPage: FC<{readonly kind: ChartKind}> = ({kind}) => {
-  const carried = useCarriedAddress();
-  const besideKind = (beside: ChartKind): Beside =>
-    ({kind: 'part', title: chartKinds.numbered(beside), address: carried(chartKinds.address(beside))});
+  const {place, previous, next} = usePlaceInTheBook()(kind);
   const {exhibitName, foot, reference, quote, chart: Chart} = features[kind];
   const name = chartKinds.names[kind];
-  const place = `${demoTab.names[DemoTopics.charts]} · part ${chartKinds.ordinalOf(kind)} of ${chartKinds.all.length}`;
-  const behind = chartKinds.previous(kind).map((beside): Behind => besideKind(beside)).orElse(behindTheFirstPart);
-  const onward = chartKinds.next(kind).map((beside): Onward => besideKind(beside)).orElse(onwardFromTheLastPart);
-  const part = {heading: `${name} tutorial`, headingId: `${kind}-heading`, place, previous: behind, next: onward};
+  const part = {heading: `${name} tutorial`, headingId: `${kind}-heading`, place, previous, next};
   return <ThePart value={part}><PartSection>
     <PartOpening><p className="paragraph">{chartKinds.told[kind].says}</p></PartOpening>
     <PartDemo className="tutorials">

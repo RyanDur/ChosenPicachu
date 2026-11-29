@@ -1,1 +1,1 @@
-export {chartKinds} from './chart-kinds';
+export {chartsBook} from './charts-book';

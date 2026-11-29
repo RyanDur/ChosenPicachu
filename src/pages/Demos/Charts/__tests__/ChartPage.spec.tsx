@@ -33,7 +33,7 @@ describe('a chart’s page', () => {
 
     const page = await chartsDesk.findPage('Candles tutorial');
 
-    expect(await chartsDesk.sizeIn(page)).toHaveTextContent(/about 25 minutes/);
+    expect(await chartsDesk.sizeIn(page)).toHaveTextContent(/about 29 minutes/);
   });
 
   test('should list the charts once', async () => {

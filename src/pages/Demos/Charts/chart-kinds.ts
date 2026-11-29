@@ -1,6 +1,4 @@
-import {matchOn, maybe, Maybe} from '@ryandur/sand';
-import {generatePath} from 'react-router';
-import {Paths} from '@navigation';
+import {matchOn} from '@ryandur/sand';
 
 export type ChartKind = 'price' | 'candles' | 'pressure' | 'pie';
 
@@ -39,19 +37,4 @@ const is = (kind?: string): kind is ChartKind =>
 
 const match = matchOn([...all]);
 
-const previous = (kind: ChartKind): Maybe<ChartKind> => maybe(all[all.indexOf(kind) - 1]);
-
-const next = (kind: ChartKind): Maybe<ChartKind> => maybe(all[all.indexOf(kind) + 1]);
-
-const ordinalOf = (kind: ChartKind): number => all.indexOf(kind) + 1;
-
-const numbered = (kind: ChartKind): string => `${ordinalOf(kind)}. ${names[kind]}`;
-
-// generatePath drops the route's trailing slash, and the prerendered pages live at the slashed address.
-const address = (kind: ChartKind): string => `${generatePath(Paths.chartTutorial, {kind})}/`;
-
-const shownAt = (pathname: string): Maybe<ChartKind> => maybe(all.find(kind => pathname === address(kind)));
-
-export const chartKinds = {
-  all, is, hasPeriods, match, names, told, address, shownAt, previous, next, ordinalOf, numbered
-};
+export const chartKinds = {all, is, hasPeriods, match, names, told};

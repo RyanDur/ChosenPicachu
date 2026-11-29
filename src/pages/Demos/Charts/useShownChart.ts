@@ -1,5 +1,5 @@
 import {useLocation} from 'react-router';
 import {Maybe} from '@ryandur/sand';
-import {ChartKind, chartKinds} from './chart-kinds';
+import {ChartPart, chartsBook} from './charts-book';
 
-export const useShownChart = (): Maybe<ChartKind> => chartKinds.shownAt(useLocation().pathname);
+export const useShownChart = (): Maybe<ChartPart> => chartsBook.shownAt(useLocation().pathname);
