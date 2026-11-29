@@ -81,9 +81,9 @@ const HtmlListing: FC = () => {
         '  <polyline class="trend" fill="none"',
         ...pointsLines(points)
       ])}/></PieceCode>
-      <PieceNote when="Changes on every trade.">A line through a list of points. Each pair is across, then
-        down. <code className="monospaced">{'fill="none"'}</code> stops the browser from filling the shape the line
-        encloses. The script sets the list from the closes.</PieceNote>
+      <PieceNote when="Changes when a bucket is added or the drawing starts again.">A line through a list of points.
+        Each pair is across, then down. <code className="monospaced">{'fill="none"'}</code> stops the browser from
+        filling the shape the line encloses. The script sets the list from the closes.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={shown([
@@ -143,9 +143,10 @@ const CssListing: FC = () => {
         '  transition: translate 300ms ease-out;',
         '}'
       ])}/></PieceCode>
-      <PieceNote when="The translate changes on every trade."><code className="monospaced">translate</code> moves
-        the dot from 0,0 to the newest point: across, then down. When it changes, the browser moves the dot there
-        over 300 milliseconds. The script sets the place from the newest close.</PieceNote>
+      <PieceNote when="The translate changes when a bucket is added or the drawing starts again."><code
+        className="monospaced">translate</code> moves the dot from 0,0 to the newest point: across, then down. When
+        it changes, the browser moves the dot there over 300 milliseconds. The script sets the place from the newest
+        close.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['.buy-side {', '  color: rgb(81, 99, 86);', '}'])}/>
@@ -188,7 +189,7 @@ const DrawnByHand: FC = () => {
       stretches it to fit the space we give it. Inside it, a polyline is a line drawn through a list of points.</p>
     <p className="paragraph">Each closing price becomes a point by proportion. A dashed line marks the first close, so
       we can see at a glance whether the price has risen or fallen since. A dot marks the newest close, and it slides
-      to its new place when a trade moves it.</p>
+      to its new place when a bucket is added.</p>
     <fieldset className="buckets">
       <legend className="buckets-legend caption uppercase">The trades, in buckets of time</legend>
       <button type="button" tabIndex={0} onClick={addTheNextBucket} disabled={waiting} className={bucketButton}>add
