@@ -239,7 +239,7 @@ module.exports = [
     rules: {'no-restricted-imports': ['error', {paths: [{
       name: 'react',
       importNames: ['useRef', 'createRef', 'forwardRef'],
-      message: 'a ref holds a dialog shown as a modal, reads an element\'s details nothing else gives, shows a popover the site raises with no invoker, or shows a dialog without a modal by show() where a tutorial\'s sample calls it; list the file in refsWithAReason. An element an event hands over, and a walk from it among the component\'s own parts, needs no ref'
+      message: 'a ref holds a dialog shown as a modal, reads an element\'s details nothing else gives, shows a popover the site raises with no invoker, or shows a dialog without a modal by show() where a tutorial\'s sample calls it; list the file in refsWithAReason. An element an event hands over, and what a walk from it reaches among the component\'s own parts, need no ref'
     }]}]}
   },
   {
