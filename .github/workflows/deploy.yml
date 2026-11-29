@@ -43,13 +43,15 @@ jobs:
           fi
           unread() { echo "::error::$1 could not be read from GitHub, so it is not known which site is this commit's"; exit 1; }
           # GitHub's API fails now and then for a moment, so each read gets four tries
-          read_gh() { for wait in 0 5 15 30; do sleep "$wait"; gh "$@" && return 0; done; return 1; }
-          newest=$(read_gh run list -R "$GITHUB_REPOSITORY" --workflow deploy.yml --branch main --limit 1 \
-            --json headSha -q '.[0].headSha // empty') || unread "main's newest deploy"
-          if [ "$newest" != "$GITHUB_SHA" ]; then
-            echo "::notice::a newer deploy for $newest publishes main's site, so this run for $GITHUB_SHA publishes nothing"
-            exit 0
-          fi
+          # gh api prints a failed call's error body to stdout, so only a try that succeeds is kept
+          read_gh() {
+            local out wait
+            for wait in 0 5 15 30; do
+              sleep "$wait"
+              out=$(gh "$@") && { printf '%s\n' "$out"; return 0; }
+            done
+            return 1
+          }
           head=$(read_gh api "repos/$GITHUB_REPOSITORY/pulls/$pull" -q .head.sha) || unread "#$pull"
           theirs=$(read_gh api "repos/$GITHUB_REPOSITORY/commits/$head" -q .commit.tree.sha) || unread "$head's tree"
           ours=$(read_gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" -q .commit.tree.sha) || unread "$GITHUB_SHA's tree"
