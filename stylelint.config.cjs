@@ -27,8 +27,9 @@ const unneededWhereUnsupported = [
   'css3-cursors', 'css3-cursors-grab', // a phone has no pointer to draw a cursor for
   'css-resize', // iOS gives no resize handle; the field still scrolls
   'css-touch-action', // desktop Safari has no touch screen
-  'css-overflow-anchor', // Safari 26.6 has no scroll anchoring, so it already does what `none` asks; Safari 27 has it
-  // partly supported, and the part a browser lacks is one the site never uses:
+  'css-overflow-anchor' // Safari 26.6 has no scroll anchoring, so it already does what `none` asks; Safari 27 has it
+];
+const missingOnlyInPartsUnused = [
   'multicolumn', // column breaks; the site uses only column-gap, in grids and flex rows
   'css-relative-colors', // Samsung Internet lacks currentcolor as the origin; every origin here is a token
   'intrinsic-width', // Firefox lacks stretch; the site uses fit-content and max-content
@@ -65,7 +66,7 @@ module.exports = {
     'chosen/compositor-motion': true,
     'plugin/no-unsupported-browser-features': [true, {
       browsers: supportedBrowsers,
-      ignore: unneededWhereUnsupported
+      ignore: [...unneededWhereUnsupported, ...missingOnlyInPartsUnused]
     }],
     'selector-disallowed-list': [
       ['/(^|[\\s>+~,])(applet|acronym|big|blink|center|font|marquee|strike|tt)(?![\\w-])/'],
