@@ -292,12 +292,32 @@ describe('the native drag sort tutorial’s steps', () => {
 });
 
 describe('the drag sort tab’s introduction', () => {
-  test('should head what comes before the build on its own, between what the user asked for and the exhibit', async () => {
+  test('should open with the board’s three paragraphs, then what the user asked for, then what comes before the build, before the exhibit', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     const asked = await dragSortTab.whatTheUserAskedFor();
+    const opening = dragSortTab.paragraphsStarting([
+      /^This tab is about what the browser does when we drag\./,
+      /^The browser’s drag and drop API also tells the page what the pointer is over/,
+      /^We build that list here on the browser’s own drag\./
+    ]);
 
-    expect(outOfReadingOrder([asked, await dragSortTab.beforeWeBuild(), await dragSortTab.exhibit()])).toEqual([]);
+    expect(outOfReadingOrder([...opening, asked, await dragSortTab.beforeWeBuild(), await dragSortTab.exhibit()]))
+      .toEqual([]);
+  });
+
+  test('should attribute what the user asked for to a user', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    expect(dragSortTab.quotedBy(await dragSortTab.whatTheUserAskedFor(), 'a user')).toBeInTheDocument();
+  });
+
+  test('should close what the user asked for by naming the ordered list as the element built for it', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    expect(dragSortTab.lastParagraphIn(await dragSortTab.whatTheUserAskedFor())).toBe('Items whose position is the ' +
+      'meaning are a list, and an ordered list is the element built for it: entries a reader and a screen reader both ' +
+      'walk, in exactly the order the markup says.');
   });
 
   test('should name the four clues the user said in what the user asked for', async () => {
@@ -315,6 +335,17 @@ describe('the drag sort tab’s introduction', () => {
     await nativeRecipe();
 
     expect(dragSortTab.quotes()).toHaveLength(1);
+  });
+
+  test('should name each clue once on the whole tab', async () => {
+    await nativeRecipe();
+
+    expect([
+      '“the order is mine”',
+      '“belongs above something else”',
+      '“pick it up and put it there”',
+      '“see it stay where I dropped it”'
+    ].map(dragSortTab.timesSaid)).toEqual([1, 1, 1, 1]);
   });
 
   test('should say what it assumes from earlier tabs, linking each tab it names', async () => {
