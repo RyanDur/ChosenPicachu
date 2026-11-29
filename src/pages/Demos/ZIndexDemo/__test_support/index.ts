@@ -4,7 +4,6 @@ export {siteBanners} from './banners';
 export {cardAWears} from './cardAWears';
 export {stackingPile} from './pile';
 export {positionExhibit} from './position';
-export {exhibit} from './steps';
 export {zIndexTab} from './tab';
 export {clearfixTray} from './clearfix';
 export {menuInTheTopLayer} from './menuInTheTopLayer';
