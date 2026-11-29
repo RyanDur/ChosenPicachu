@@ -132,6 +132,13 @@ describe('each page is named where a search shows it', () => {
     expect(described()).toBe(names['z-index']['why-the-popover-wins'].description);
   });
 
+  test('should give the page for a modal with the dialog element its own title and description', async () => {
+    render(<TestApp at={demosAt('z-index/a-modal-with-the-dialog-element')}/>);
+
+    await waitFor(() => expect(document.title).toBe(names['z-index']['a-modal-with-the-dialog-element'].title));
+    expect(described()).toBe(names['z-index']['a-modal-with-the-dialog-element'].description);
+  });
+
   test('should give the page for why a fixed banner still loses its own title and description', async () => {
     render(<TestApp at={demosAt('z-index/why-a-fixed-banner-still-loses')}/>);
 
