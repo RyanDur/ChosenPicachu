@@ -4,6 +4,7 @@ import {classNames} from '@components';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
 import sheet from './AContextInsideAContext.css?sample';
+import './ZIndexDemo.css';
 import './AContextInsideAContext.css';
 
 type Step = 'the-page' | 'a-context-inside' | 'the-list-inside' | 'the-list-outside';
@@ -71,17 +72,17 @@ export const AContextInsideAContext: FC = () => {
   const {story, verdict, markup, rules} = told[step];
 
   return <Exhibit name="A context inside a context">
-    <figure className="context-inside field">
+    <figure className="context-inside code-beside-drawing field">
       <p className="caption uppercase" aria-hidden="true">Step</p>
       <section className="nesting-steps">
         <PillGlider label="Step" name="nesting" choices={numberedSteps} chosen={step} onChosen={chooseStep} wraps/>
       </section>
       <p className="paragraph">{story}</p>
-      <section className="nesting-code">
+      <section className="beside">
         <Snippet label="HTML" lines={markup}/>
         <Snippet label="CSS" lines={rules}/>
       </section>
-      <section className="nesting-code">
+      <section className="beside">
         <p className="caption uppercase" id={drawingName}>What the browser draws</p>
         <section className={classNames('nesting-drawing muted-dashed-outline rounded-corners',
           isolating && 'isolating')} aria-labelledby={drawingName}>

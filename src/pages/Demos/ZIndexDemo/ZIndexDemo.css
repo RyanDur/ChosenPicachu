@@ -4,6 +4,23 @@
     gap: var(--base-x-3);
 }
 
+.code-beside-drawing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--base-x-30), (100% - var(--base-x-3)) / 2)), 1fr));
+    gap: var(--base-x-2) var(--base-x-3);
+
+    > * {
+        grid-column: 1 / -1;
+    }
+
+    > .beside {
+        grid-column: auto;
+        display: grid;
+        gap: var(--base-x-1_5);
+        align-self: start;
+    }
+}
+
 .natural-z-index {
     display: flex;
     flex-direction: column;

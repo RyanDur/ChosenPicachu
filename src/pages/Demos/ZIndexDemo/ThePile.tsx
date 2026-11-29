@@ -9,6 +9,7 @@ import {PileLines} from './PileLines';
 import {Step, usePile} from './usePile';
 import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
 import sheet from './ThePile.css?sample';
+import './ZIndexDemo.css';
 import './ThePile.css';
 
 type Flow = Extract<Step, 'block' | 'inline'>;
@@ -69,19 +70,19 @@ export const ThePile: FC = () => {
   const said = <span className="off-screen">{moved.map(landedSentence(cardLines)).orElse('')}</span>;
 
   return <Exhibit name="The pile">
-    <figure className="the-pile field">
+    <figure className="the-pile code-beside-drawing field">
       <p className="caption uppercase" aria-hidden="true">Step</p>
       <section className="pile-steps">
         <PillGlider label="Step" name="pile" choices={steps} chosen={step} onChosen={chooseStep} wraps/>
       </section>
       <p className="paragraph">{stories[step]}</p>
-      <section className="pile-code">
+      <section className="beside">
         <PileLines/>
         <Snippet label="CSS" lines={flowing(step) ? flowRules[step] : rulesShown(raised)}/>
         <p className="paragraph">{hints[step]}</p>
       </section>
       {flowing(step)
-        ? <section className="pile-code">
+        ? <section className="beside">
           <p className="caption uppercase" id={drawingName}>What the browser draws</p>
           <section className={classNames('flow-drawing', step === 'inline' && 'along-a-line lines-for-padded-boxes')}
             aria-labelledby={drawingName}>
@@ -97,7 +98,7 @@ export const ThePile: FC = () => {
           </section>
           <Verdict>{said}{verdictOf(step, cardLines, raised)}</Verdict>
         </section>
-        : <section className="pile-code">
+        : <section className="beside">
           <p className="caption uppercase" id={drawingName}>What the browser draws · one stacking context</p>
           <section className="pile-drawing" aria-labelledby={drawingName}>
             {cardLines.map(card => <p key={card} className={classNames(
