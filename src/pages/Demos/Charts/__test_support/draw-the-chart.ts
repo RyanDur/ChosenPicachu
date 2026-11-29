@@ -42,7 +42,11 @@ export const drawTheChart = {
     return within(part).getAllByRole('paragraph').filter(between(parts, placeIn(part)));
   },
   place: async (): Promise<HTMLElement> => placeIn(await thePart()),
-  opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^The trader can /),
+  opening: async (): Promise<HTMLElement[]> => {
+    const part = await thePart();
+    const parts = within(part).getByRole('navigation', {name: 'Parts'});
+    return within(part).getAllByText(/^A few closing prices become /).filter(saying => not(parts.contains(saying)));
+  },
   buckets: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('group'),
   windowBar: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/ across, \d+ down$/),
   howItStretches: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^Nothing on the page /),
