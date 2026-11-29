@@ -90,18 +90,39 @@ const HtmlListing: FC<{readonly drawing: Drawing}> = ({drawing: {first, points}}
 const CssListing: FC<{readonly drawing: Drawing}> = ({drawing: {newest}}) =>
   <AnnotatedListing heading="CSS · what it means, and when we change it">
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['.trend {', '  vector-effect: non-scaling-stroke;', '}'])}/>
-      </PieceCode>
+      <PieceCode><InkedLines label="CSS" lines={shown(['.trend {', '  stroke: currentColor;'])}/></PieceCode>
+      <PieceNote when="Changes when the newest close crosses the first.">Draws the line in the color of the text
+        around it. On this page that color is green or orange, by whether the newest close is at or above the
+        first.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown(['  vector-effect: non-scaling-stroke;', '}'])}/></PieceCode>
       <PieceNote when="Never changes.">Keeps the line the same thickness however far the drawing is
         stretched.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['.baseline {', '  stroke-dasharray: 4 4;', '}'])}/></PieceCode>
+      <PieceCode><InkedLines label="CSS" lines={shown([
+        '.baseline {',
+        '  stroke: rgb(55, 55, 55);',
+        '  opacity: 0.35;'
+      ])}/></PieceCode>
+      <PieceNote when="Never changes.">Draws the first close’s line in charcoal, faded to about a third, so the price
+        line stands in front of it.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-dasharray: 4 4;', '}'])}/></PieceCode>
       <PieceNote when="Never changes.">Draws the line as dashes: 4 units of line, then 4 units of gap.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown([
         '.marker {',
+        '  stroke: currentColor;',
+        '  stroke-width: 8px;'
+      ])}/></PieceCode>
+      <PieceNote when="Never changes.">A stroke 8 across. The round cap makes it a dot 8 across.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown([
         `  translate: ${newest.x}px ${newest.y}px;`,
         '  transition: translate 300ms ease-out;',
         '}'
@@ -118,11 +139,12 @@ const TheDrawing: FC<{readonly drawing: Drawing}> = ({drawing: {first, newest, p
     <p className="little-bar caption uppercase field hairline-rule-below">The drawing · 240 across, 60 down</p>
     <section className="little-view">
       <p className="caption monospaced">highest close: {highest}</p>
-      <svg className={classNames('hand-drawn-line', side)} viewBox={`0 0 ${handDrawn.width} ${handDrawn.height}`}
-        preserveAspectRatio="none" role="img" aria-label={exhibitName}>
+      <svg className={classNames('hand-drawn-line', 'side-ink', side)}
+        viewBox={`0 0 ${handDrawn.width} ${handDrawn.height}`} preserveAspectRatio="none" role="img"
+        aria-label={exhibitName}>
         <line className="baseline drawn" x1={0} x2={handDrawn.width} y1={first.y} y2={first.y}/>
-        <polyline className="trend side-line" fill="none" points={pairs(points)}/>
-        <line className="marker side-line" strokeLinecap="round" vectorEffect="non-scaling-stroke"
+        <polyline className="trend current-stroke" fill="none" points={pairs(points)}/>
+        <line className="marker current-stroke" strokeLinecap="round" vectorEffect="non-scaling-stroke"
           style={{translate: `${newest.x}px ${newest.y}px`}}/>
       </svg>
       <p className="caption monospaced">lowest close: {lowest}. The dashed line is the first close, and the dot is
