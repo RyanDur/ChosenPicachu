@@ -93,6 +93,9 @@ const comparedWith = {
   cardOneRaised: 'nothing. Card two has no z-index, so card one’s 9999 has nothing to be compared with. Position alone lifts card one over card two’s edge, and the list is above both in the top layer.'
 };
 
+const buttonLook =
+  'button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before';
+
 export const MenuInTheTopLayer: FC = () => {
   const {'card-one-z': cardOneZ, updateSearchParams, removeSearchParams} = useSearchParamsObject({
     'card-one-z': schema.literalUnion('9999')
@@ -100,6 +103,7 @@ export const MenuInTheTopLayer: FC = () => {
   const raised = is(cardOneZ);
   const {step: place, choose} = useExhibitStep('list-at', places, 'left-alone');
   const {verdict, howItGotThere, whereWeMeetIt, rules} = placed[place];
+  const listLook = classNames('sort-list plan-mint hairline-outline rounded-corners lifted', place !== 'left-alone' && place);
   const hydrated = useHydrated();
   const sortById = useId();
   const listId = useId();
@@ -129,21 +133,19 @@ export const MenuInTheTopLayer: FC = () => {
             <TextOnThePage/>
             <section className="one little-card words-and-button plan-blue hairline-outline rounded-corners">
               <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
-                className="button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before">Sort by</button>
+                className={buttonLook}>Sort by</button>
               <p className="paragraph">Card one</p>
-              <ul id={listId} popover="auto" aria-labelledby={sortById}
-                className={classNames('sort-list plan-mint hairline-outline rounded-corners lifted',
-                  place !== 'left-alone' && place)}>
+              <ul id={listId} popover="auto" aria-labelledby={sortById} className={listLook}>
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <button type="button" tabIndex={0} popoverTarget={listId} popoverTargetAction="hide"
-                    className="button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before">{choice}</button>
+                    className={buttonLook}>{choice}</button>
                 </li>)}
               </ul>
             </section>
             <section className="two little-card words-and-button plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
               <button type="button" tabIndex={0}
-                className="button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before">Open</button>
+                className={buttonLook}>Open</button>
             </section>
           </section>
         </section>
