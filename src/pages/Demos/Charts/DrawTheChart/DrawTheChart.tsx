@@ -126,8 +126,8 @@ const CssListing: FC = () => {
         line stands in front of it.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-dasharray: 4 4;', '}'])}/></PieceCode>
-      <PieceNote when="Never changes.">Draws the line as dashes: 4 units of line, then 4 units of gap.</PieceNote>
+      <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-dasharray: 4 3;', '}'])}/></PieceCode>
+      <PieceNote when="Never changes.">Draws the line as dashes: 4 units of line, then 3 units of gap.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown([
@@ -169,7 +169,7 @@ const TheDrawing: FC = () => {
       <p className="caption monospaced">highest close: {highest}</p>
       <svg className={classNames('hand-drawn-line', 'side-ink', side)}
         viewBox={`0 0 ${handDrawn.width} ${handDrawn.height}`} preserveAspectRatio="none" aria-hidden="true">
-        <line className="baseline drawn" x1={0} x2={handDrawn.width} y1={first.y} y2={first.y}/>
+        <line className="baseline drawn drawn-line dashed-drawn" x1={0} x2={handDrawn.width} y1={first.y} y2={first.y}/>
         <polyline className="trend current-stroke" fill="none" points={pairs(points)}/>
         <line className="marker current-stroke" strokeLinecap="round" vectorEffect="non-scaling-stroke"
           style={{translate: `${newest.x}px ${newest.y}px`}}/>

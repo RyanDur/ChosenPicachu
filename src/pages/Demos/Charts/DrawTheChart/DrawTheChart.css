@@ -34,10 +34,7 @@
     overflow: visible;
 
     .baseline {
-      stroke-width: var(--hairline);
-      stroke-dasharray: 4 4;
       opacity: 0.35;
-      vector-effect: non-scaling-stroke;
     }
 
     .trend {
