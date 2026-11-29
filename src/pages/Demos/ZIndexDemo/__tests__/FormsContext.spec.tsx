@@ -1,12 +1,43 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt} from '@pages/Demos/__test_support';
+import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
+import {cardAWears} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const heading = 'What else forms a stacking context';
 const whatElseForms = 'z-index/what-else-forms-a-stacking-context';
 
 describe('the part on what else forms a stacking context', () => {
+  test('should offer, in order, the five things card A can wear, with nothing chosen at first', async () => {
+    render(<TestApp at={demosAt(whatElseForms)}/>);
+
+    const exhibit = await cardAWears.find();
+
+    expect(cardAWears.wearsOffered(exhibit))
+      .toEqual(['nothing', 'z-index: 1', 'opacity: 0.9', 'transform: rotate(-1deg)', 'isolation: isolate']);
+    expect(cardAWears.wear(exhibit, 'nothing')).toBeChecked();
+  });
+
+  test('should mark the rule card A wears in the CSS sample', async () => {
+    render(<TestApp at={demosAt(whatElseForms)}/>);
+    const exhibit = await cardAWears.find();
+
+    await cardAWears.putOn(exhibit, 'transform: rotate(-1deg)');
+
+    expect(cardAWears.markedRules(exhibit)).toEqual(['.a { transform: rotate(-1deg); }']);
+  });
+
+  test('should write the wear into the address, and bring it back from there', async () => {
+    const {unmount} = render(<TestApp at={demosAt(whatElseForms)}/>);
+    await cardAWears.putOn(await cardAWears.find(), 'transform: rotate(-1deg)');
+    expect(demoPage.urlSearch()).toHaveTextContent('wears=transform');
+    unmount();
+
+    render(<TestApp at={demosAt(whatElseForms, '?wears=transform')}/>);
+
+    expect(cardAWears.wear(await cardAWears.find(), 'transform: rotate(-1deg)')).toBeChecked();
+  });
+
   test('should send position: relative to its page at MDN', async () => {
     render(<TestApp at={demosAt(whatElseForms)}/>);
 

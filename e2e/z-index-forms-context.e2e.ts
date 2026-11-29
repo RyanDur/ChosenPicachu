@@ -6,16 +6,6 @@ import {whatCardAWears, type Worn} from './__test_support';
 const address = 'demos/z-index/what-else-forms-a-stacking-context/';
 const formsAContext: Worn[] = ['z-index: 1', 'opacity: 0.9', 'transform: rotate(-1deg)', 'isolation: isolate'];
 
-test('card A’s exhibit offers one pill of five things card A can wear, starting on nothing', async ({page}) => {
-  const exhibit = whatCardAWears(page);
-
-  await page.goto(address);
-
-  await expect.poll(exhibit.choices)
-    .toEqual(['nothing', 'z-index: 1', 'opacity: 0.9', 'transform: rotate(-1deg)', 'isolation: isolate']);
-  await expect.poll(exhibit.chosen).toBe('nothing');
-});
-
 test('card A wearing nothing leaves its list drawn over card B, and the drawing says card A forms no stacking context', {tag: ['@iPhone', '@desktop']}, async ({page}) => {
   const exhibit = whatCardAWears(page);
 
@@ -53,21 +43,11 @@ test('every property card A can wear drops its list under card B', async ({page}
   expect(wentWrong).toEqual([]);
 });
 
-test('the rule card A wears is the one marked in the CSS', async ({page}) => {
-  const exhibit = whatCardAWears(page);
-  await page.goto(address);
-
-  await exhibit.wears('transform: rotate(-1deg)');
-
-  await expect.poll(exhibit.markedRules).toEqual(['.a { transform: rotate(-1deg); }']);
-});
-
-test('a copied address opens card A wearing what it names, its list under card B', async ({page}) => {
+test('a copied address opens card A wearing what it names, so its list is drawn under card B', async ({page}) => {
   const exhibit = whatCardAWears(page);
 
   await page.goto(`${address}?wears=transform`);
 
-  await expect.poll(exhibit.chosen).toBe('transform: rotate(-1deg)');
   await expect.poll(exhibit.onTopWhereTheListMeetsCardB).toBe('card B');
 });
 
