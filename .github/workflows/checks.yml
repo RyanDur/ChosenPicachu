@@ -3,7 +3,6 @@ on:
   pull_request:
     branches:
       - main
-  workflow_dispatch:
 concurrency:
   group: checks-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
