@@ -1,4 +1,4 @@
-import {FC, ReactNode, useRef} from 'react';
+import {FC, ReactNode, useCallback, useRef} from 'react';
 import * as schema from 'schemawax';
 import {maybe, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
@@ -81,10 +81,10 @@ export const TheQuestionThatHoldsThePage: FC = () => {
     maybe(dialog.current).map(shown => way === 'modal' ? shown.showModal() : shown.show());
   };
 
-  const holdsTheDialog = (shown: HTMLDialogElement) => {
+  const holdsTheDialog = useCallback((shown: HTMLDialogElement) => {
     dialog.current = shown;
     return () => shown.close();
-  };
+  }, []);
 
   return <Exhibit name="The question that holds the page">
     <figure className="the-question-that-holds-the-page field">
