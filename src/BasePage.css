@@ -130,13 +130,13 @@
 
 @media (width > 1547px) {
   #root {
-    --gutter: minmax(0, 1fr);
+    --side-room: minmax(0, 1fr);
 
     grid-template-columns:
       [nav-start feedback-start] max-content
-      [nav-end feedback-end header-start footer-start] var(--gutter)
+      [nav-end feedback-end header-start footer-start] var(--side-room)
       [main-start] repeat(10, minmax(0, 1fr))
-      [main-end] var(--gutter)
+      [main-end] var(--side-room)
       [header-end footer-end filter-start] var(--base-x-16_5)
       [filter-end];
     grid-template-rows:

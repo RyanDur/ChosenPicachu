@@ -135,11 +135,11 @@
 
 @media (width > 1547px) and (height > 600px) {
   #root:has(.parts-head) {
-    --gutter: minmax(0, 0fr);
+    --side-room: minmax(0, 0fr);
   }
 
   #root:has(.parts-head.parts-away) {
-    --gutter: minmax(0, 1fr);
+    --side-room: minmax(0, 1fr);
   }
 
   #root:has(.parts-head.moved-by-hand) {
