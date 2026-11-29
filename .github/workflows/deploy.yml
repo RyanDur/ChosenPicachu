@@ -128,13 +128,30 @@ jobs:
           path: ./build/client
           run-id: ${{ needs.passed.outputs.run }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      # each attempt uploads under its own name, so a rerun finds one artifact, not two
       - name: Upload pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./build/client
+          name: github-pages-${{ github.run_attempt }}
+      # the artifact list lags the upload; deploy-pages reads it once and fails on an empty list
+      - name: Wait for the artifact to be listed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NAME: github-pages-${{ github.run_attempt }}
+        run: |
+          for _ in $(seq 30); do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              --jq ".artifacts[] | select(.name == \"$NAME\") | .id" | grep -q . && exit 0
+            sleep 2
+          done
+          echo "::error::$NAME was not listed after 60 seconds"
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
   smoke:
     needs: pages
