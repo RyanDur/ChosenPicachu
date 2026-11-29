@@ -21,5 +21,6 @@ export type Line = {
   text: string;
   dim?: boolean;
   marked?: boolean;
+  numbers?: readonly number[];
   from?: Origin;
 };

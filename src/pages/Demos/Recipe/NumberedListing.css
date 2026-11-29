@@ -1,0 +1,35 @@
+.numbered-listing {
+  margin: 0;
+  overflow: hidden;
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--base-x-1_5);
+    padding: var(--base-x-1_5) var(--base-x-3);
+  }
+
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--base-x-3);
+    margin: 0;
+    padding: var(--base-x-2_5) var(--base-x-3);
+
+    @media (width <= 760px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--base-x-1_5);
+
+    .number-mark {
+      margin-inline-start: 0;
+    }
+  }
+}

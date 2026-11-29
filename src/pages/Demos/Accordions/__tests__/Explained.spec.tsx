@@ -1,15 +1,16 @@
-import {render} from '@testing-library/react';
+import {render, within} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import names from '@navigation/names.json';
 import {appAddress} from '@__test_support/address';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {outOfReadingOrder} from '@__test_support/reading-order';
-import {explanation} from '@pages/Demos/Recipe/__test_support';
+import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
 import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 
 const htmlAlone = 'An accordion in HTML alone';
 const source = 'The exhibit’s source';
+const listingHeading = 'HTML · the exhibit’s source';
 
 const titles = [htmlAlone, 'A box remembers the fold, and a rule reads it', 'The max-height guess', 'The measured height',
   'What the platform gives now', 'How a sliding fold moves'];
@@ -247,21 +248,70 @@ describe('the accordion in HTML alone', () => {
     expect(accordionsTab.writtenInOf(exhibit)).toEqual(['HTML', 'no CSS', 'no script']);
   });
 
-  test('should open its source with its HTML', async () => {
-    render(<TestApp at={demosAt('accordions')}/>);
-
-    const firstRun = explanation.runsIn(await explanation.part(source))[0];
-
-    expect(explanation.samplesIn(firstRun)[0]).toHaveTextContent('<summary>basalt</summary>');
-  });
 });
 
-describe('the name that makes the first accordion exclusive', () => {
-  test('should, with exclusive chosen, link name to MDN beside the first accordion', async () => {
-    render(<TestApp at={demosAt('accordions', '?type=exclusive')}/>);
+describe('the exhibit’s source', () => {
+  test('should open with the exhibit’s listing', async () => {
+    render(<TestApp at={demosAt('accordions')}/>);
 
     const itsSource = await explanation.part(source);
 
-    expect(explanation.linksBeside(itsSource, /^Each of these details carries/)).toEqual([['name', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details#name']]);
+    expect(within(itsSource).getAllByRole('figure')[0]).toBe(listings.headed(itsSource, listingHeading));
+  });
+
+  test('should, with exclusive chosen, number the line that opens the first fold 1 and 3, and its summary 2', async () => {
+    render(<TestApp at={demosAt('accordions', '?type=exclusive')}/>);
+
+    const listing = listings.headed(await explanation.part(source), listingHeading);
+
+    expect(listings.numberedLines(listing)).toEqual([
+      ['<details name="html-alone" open>', ['1', '3']],
+      ['<summary>basalt</summary>', ['2']]
+    ]);
+  });
+
+  test('should, with exclusive chosen, give each number in the listing a note under it', async () => {
+    render(<TestApp at={demosAt('accordions', '?type=exclusive')}/>);
+
+    const listing = listings.headed(await explanation.part(source), listingHeading);
+
+    expect(listings.noteNumbers(listing)).toEqual(['1', '2', '3']);
+  });
+
+  test('should, with exclusive chosen, link the exclusive exhibit’s file on GitHub', async () => {
+    render(<TestApp at={demosAt('accordions', '?type=exclusive')}/>);
+
+    const listing = listings.headed(await explanation.part(source), listingHeading);
+
+    expect(listings.sourceLink(listing)).toEqual(['Accordions/ExclusiveHtmlAlone.tsx on GitHub',
+      expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/ExclusiveHtmlAlone\.tsx$/)]);
+  });
+
+  test('should, with inclusive chosen, number the line that opens the first fold 1, and its summary 2', async () => {
+    render(<TestApp at={demosAt('accordions', '?type=inclusive')}/>);
+
+    const listing = listings.headed(await explanation.part(source), listingHeading);
+
+    expect(listings.numberedLines(listing)).toEqual([
+      ['<details open>', ['1']],
+      ['<summary>basalt</summary>', ['2']]
+    ]);
+  });
+
+  test('should, with inclusive chosen, give each number in the listing a note under it', async () => {
+    render(<TestApp at={demosAt('accordions', '?type=inclusive')}/>);
+
+    const listing = listings.headed(await explanation.part(source), listingHeading);
+
+    expect(listings.noteNumbers(listing)).toEqual(['1', '2']);
+  });
+
+  test('should, with inclusive chosen, link the inclusive exhibit’s file on GitHub', async () => {
+    render(<TestApp at={demosAt('accordions', '?type=inclusive')}/>);
+
+    const listing = listings.headed(await explanation.part(source), listingHeading);
+
+    expect(listings.sourceLink(listing)).toEqual(['Accordions/InclusiveHtmlAlone.tsx on GitHub',
+      expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/InclusiveHtmlAlone\.tsx$/)]);
   });
 });

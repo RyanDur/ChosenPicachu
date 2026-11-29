@@ -1,8 +1,8 @@
-import {FC} from 'react';
+import {FC, ReactNode} from 'react';
 import {useControls} from '../Controls';
 import {Exhibit, ExhibitDials} from '../Exhibit';
 import {FoldType} from '../ReaderSettings';
-import {carve, Mdn, Sample, Snippet} from '../Recipe';
+import {carve, InkedLines, Line, lines, NumberedListing, NumberedNote, NumberedNotes, PieceCode, Sample} from '../Recipe';
 import inclusiveHtmlAloneSource from './InclusiveHtmlAlone.tsx?sample';
 import exclusiveHtmlAloneSource from './ExclusiveHtmlAlone.tsx?sample';
 import {InclusiveHtmlAloneAccordion} from './InclusiveHtmlAlone';
@@ -18,16 +18,41 @@ import './Explained.css';
 type HtmlAloneBuild = {
   readonly Accordion: FC;
   readonly source: Sample;
+  readonly numbered: readonly Line[];
+  readonly notes: ReactNode;
 };
 
+const listedFolds = (source: Sample): Line[] => carve.between(source, '<ul>', '</ul>');
+
+const theDetailsNote = <NumberedNote number={1}>A details element holds a summary and the content it
+  hides.</NumberedNote>;
+
+const theSummaryNote = <NumberedNote number={2}>The summary is the bar. Press one and the browser shows the
+  rest.</NumberedNote>;
+
 const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
-  inclusive: {Accordion: InclusiveHtmlAloneAccordion, source: inclusiveHtmlAloneSource},
-  exclusive: {Accordion: ExclusiveHtmlAloneAccordion, source: exclusiveHtmlAloneSource}
+  inclusive: {
+    Accordion: InclusiveHtmlAloneAccordion,
+    source: inclusiveHtmlAloneSource,
+    numbered: lines.numbered(lines.numbered(listedFolds(inclusiveHtmlAloneSource), '<details open>', [1]),
+      '<summary>basalt', [2]),
+    notes: <>{theDetailsNote}{theSummaryNote}</>
+  },
+  exclusive: {
+    Accordion: ExclusiveHtmlAloneAccordion,
+    source: exclusiveHtmlAloneSource,
+    numbered: lines.numbered(lines.numbered(listedFolds(exclusiveHtmlAloneSource), '<details name', [1, 3]),
+      '<summary>basalt', [2]),
+    notes: <>{theDetailsNote}{theSummaryNote}
+      <NumberedNote number={3}>Details that share a name close one another. It needs no CSS and no
+        script.</NumberedNote>
+    </>
+  }
 };
 
 export const AccordionsExplained: FC = () => {
   const {foldType} = useControls();
-  const {Accordion: HtmlAlone, source: htmlAloneSource} = htmlAloneBuilds[foldType];
+  const {Accordion: HtmlAlone, source: htmlAloneSource, numbered, notes} = htmlAloneBuilds[foldType];
   return <PageWithParts>
     <header className="tab-introduction accordions-opening">
       <p className="paragraph">This tab builds an accordion: a list of parts, each with a bar you press to show or hide
@@ -52,10 +77,11 @@ export const AccordionsExplained: FC = () => {
     </Exhibit>
     <section aria-labelledby={tabHeadings.exhibitSource} className="exhibit-source">
       <h2 id={tabHeadings.exhibitSource} className="sub-title bold">The exhibit’s source</h2>
+      <NumberedListing heading="HTML · the exhibit’s source" source={htmlAloneSource}>
+        <PieceCode><InkedLines label="HTML" lines={numbered}/></PieceCode>
+        <NumberedNotes>{notes}</NumberedNotes>
+      </NumberedListing>
       <ol className={looks.runs}>
-        <li className="run">
-          <Snippet label="HTML" lines={carve.between(htmlAloneSource, '<ul>', '</ul>')}/>
-        </li>
         <li className="run">
           <p className="paragraph">The fold type under the accordion is a dial: a control on the page that sets how a
             build behaves.</p>
@@ -67,18 +93,10 @@ export const AccordionsExplained: FC = () => {
             and hold nothing.</p>
         </li>
         <li className="run">
-          <p className="paragraph">A <Mdn path="Web/HTML/Element/details">details</Mdn> element holds
-            a <Mdn path="Web/HTML/Element/summary">summary</Mdn> and the content it hides. The summary is the bar.
-            Press one in the accordion at the top of this tab, and the browser shows the rest. Press it again and
-            the browser hides it. When a details is open, the browser marks it with an open attribute. An attribute
-            is a name, often with a value, written inside an element’s opening tag. Write open on the details, as
-            basalt has it, and the fold starts open.</p>
+          <p className="paragraph">Press a summary again and the browser hides what it showed. When a details is open,
+            the browser marks it with an open attribute. An attribute is a name, often with a value, written inside an
+            element’s opening tag. Write open on the details, as basalt has it, and the fold starts open.</p>
         </li>
-        {foldType === 'exclusive' && <li className="run">
-          <p className="paragraph">Each of these details carries
-            a <Mdn path="Web/HTML/Element/details#name">name</Mdn> attribute, and details that share a name close one
-            another: open one and the browser shuts the rest. It needs no CSS and no script.</p>
-        </li>}
         <li className="run">
           <p className="paragraph">The browser also remembers whether each fold is open, and says so to a screen
             reader, which is software that reads the page aloud. The fold does not slide. The parts in the list make
