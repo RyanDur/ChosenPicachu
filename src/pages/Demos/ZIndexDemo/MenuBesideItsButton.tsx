@@ -91,8 +91,7 @@ export const MenuBesideItsButton: FC = () => {
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">{windowCaption}</p>
         <section className="little-view">
-          <section
-            className={classNames('little-page tab-stops focus-ringed', anchored && 'anchored', flips && 'flips')}
+          <section className={classNames('little-page tab-stops focus-ringed', anchored && 'anchored', flips && 'flips')}
             aria-label="The little page" tabIndex={0}>
             {textsAbove.map(text => <TextOnThePage key={text}/>)}
             <section className="words-and-button plan-blue hairline-outline rounded-corners">
