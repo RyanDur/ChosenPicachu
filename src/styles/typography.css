@@ -207,8 +207,12 @@
 }
 
 .inverse-signpost {
-  color: var(--ink-inverse);
   text-decoration: underline;
+
+  &,
+  &:visited {
+    color: var(--ink-inverse);
+  }
 
   &:hover,
   &:focus-visible {
