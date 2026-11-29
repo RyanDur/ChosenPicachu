@@ -23,9 +23,9 @@ export const menuInTheTopLayer = {
     within(await exhibitRegion()).getByRole('status', {name: 'Compared with:'}),
   whereWeMeetIt: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'Where we meet it:'}),
-  paragraphOpening: async (opening: string): Promise<HTMLElement> =>
-    within(await exhibitRegion()).getByText((_, element) =>
-      element?.tagName === 'P' && (element.textContent ?? '').startsWith(opening)),
+  paragraphOpening: async (opening: string): Promise<HTMLElement | undefined> =>
+    within(await exhibitRegion()).getAllByRole('paragraph')
+      .find(({textContent}) => (textContent ?? '').startsWith(opening)),
   markedRules: async (): Promise<string[]> => {
     const [css] = exhibitReads.cssSamples(await exhibitRegion());
     return exhibitReads.markedLines(css);

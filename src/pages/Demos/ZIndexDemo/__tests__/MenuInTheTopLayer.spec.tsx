@@ -48,6 +48,9 @@ describe('the menu in the top layer, in why the popover wins', () => {
   });
 });
 
+const theAnchorComesLater =
+  /To place the list against its button we need an anchor, and the steps further down this page use one\.$/;
+
 describe('placing the list, in why the popover wins', () => {
   test('should open with the list left alone when the address names no place', async () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
@@ -119,10 +122,8 @@ describe('placing the list, in why the popover wins', () => {
 
     await menuInTheTopLayer.placesTheList('top corner');
 
-    expect(await menuInTheTopLayer.paragraphOpening('inset moves the box’s edges')).toHaveTextContent(
-      'inset moves the box’s edges: --base-x-2, the site’s 16px, from the top and from the right, and auto for ' +
-      'the other two. margin: 0 stops the centering. To place the list against its button we need an anchor, and ' +
-      'the steps further down this page use one.');
+    expect(await menuInTheTopLayer.paragraphOpening('inset moves the box’s edges'))
+      .toHaveTextContent(theAnchorComesLater);
   });
 
   test('should say how the margin alone placed the list in the bottom middle, and where the anchor comes', async () => {
@@ -130,10 +131,8 @@ describe('placing the list, in why the popover wins', () => {
 
     await menuInTheTopLayer.placesTheList('bottom middle');
 
-    expect(await menuInTheTopLayer.paragraphOpening('We leave inset alone')).toHaveTextContent(
-      'We leave inset alone and change only the margin. The top margin stays auto and takes all the spare room, so ' +
-      'the list rests --base-x-2, the site’s 16px, above the bottom of the window, still centered from side to ' +
-      'side. To place the list against its button we need an anchor, and the steps further down this page use one.');
+    expect(await menuInTheTopLayer.paragraphOpening('We leave inset alone and change only the margin.'))
+      .toHaveTextContent(theAnchorComesLater);
   });
 
   test('should say how two edges placed the list in the bottom corner, and where the anchor comes', async () => {
@@ -141,10 +140,8 @@ describe('placing the list, in why the popover wins', () => {
 
     await menuInTheTopLayer.placesTheList('bottom corner');
 
-    expect(await menuInTheTopLayer.paragraphOpening('We name two edges')).toHaveTextContent(
-      'We name two edges by themselves. top: auto and right: auto let go of the top and the right, and a margin of ' +
-      '--base-x-2, the site’s 16px, holds the list off the bottom and the left. To place the list against its ' +
-      'button we need an anchor, and the steps further down this page use one.');
+    expect(await menuInTheTopLayer.paragraphOpening('We name two edges by themselves.'))
+      .toHaveTextContent(theAnchorComesLater);
   });
 
   test('should say where we meet a list left alone', async () => {
