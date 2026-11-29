@@ -18,6 +18,11 @@ export const listings = {
     within(listing).getAllByRole('mark').map(line => [codeOf(line), numbersIn(line)]),
   noteNumbers: (listing: HTMLElement): string[] =>
     within(within(listing).getByRole('list')).getAllByRole('listitem').map(note => numbersIn(note)[0]),
+  linksInNote: (listing: HTMLElement, number: string): (string | null)[][] => {
+    const note = within(within(listing).getByRole('list')).getAllByRole('listitem')
+      .filter(item => numbersIn(item)[0] === number)[0];
+    return within(note).getAllByRole('link').map(link => [link.textContent, link.getAttribute('href')]);
+  },
   sourceLink: (listing: HTMLElement): (string | null)[] => {
     const link = within(listing).getByRole('link', {name: /on GitHub$/});
     return [link.textContent, link.getAttribute('href')];
