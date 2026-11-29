@@ -71,8 +71,7 @@ export const WhyThePopoverWins: FC = () => <>
         a menu that is also a popover. The placement is measured from an anchor, and a popover’s anchor is the button
         that opened it. A menu that is not a popover gets no anchor from the button that opens it, so
         the rule leaves
-        that menu out. Card one’s list in <PartLink part="what-else-forms-a-stacking-context"/> names
-        its own anchor.</p>
+        that menu out.</p>
       <Snippet label="CSS" lines={[
         ...carve.between(menuCss, '.menu {', 'position-try-fallbacks: flip-block;'), lines.blank,
         ...carve.unit(menuCss, '@supports not (position-area: block-end) {')
