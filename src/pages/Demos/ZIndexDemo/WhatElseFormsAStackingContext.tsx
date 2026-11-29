@@ -17,8 +17,8 @@ export const WhatElseFormsAStackingContext: FC = () => <>
     </li>
     <li className="run">
       <p className="paragraph">With nothing on it, card A is a plain grid item, a box laid out by a parent whose
-        display is grid. The drawing isolates itself, so its list’s 9999 is compared with card B’s 1 in the context
-        the drawing forms, and the list opens on top.</p>
+        display is grid. Its list’s 9999 is compared with card B’s 1 in the page’s context, so the list opens on
+        top. The drawing isolates itself only to keep its z-indexes to itself.</p>
       <Snippet label="CSS" lines={lines.fromTheExhibit([
         ...carve.between(zIndexCss, '.nesting-drawing {', '    padding: var(--base-x-1_5);'),
         lines.aside('    /* …the cards and the list */'),
