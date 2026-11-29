@@ -217,6 +217,13 @@ describe('the draw the chart part', () => {
       'and the browser stretches the drawing to the width it has\\.$'));
   });
 
+  test('should caption the drawing as one point for each bucket of trades, at its close', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    expect((await drawTheChart.caption()).map(paragraph => paragraph.textContent)).toEqual(
+      ['A line through the closing prices. Each point is one bucket of trades, at its close.']);
+  });
+
   test('should lead back to the drag sort tab and on to the price line', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
