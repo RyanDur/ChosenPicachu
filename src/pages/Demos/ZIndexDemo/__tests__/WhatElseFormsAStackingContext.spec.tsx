@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
-import {wearsChooser, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
+import {cardAWears, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const whatElseForms = 'z-index/what-else-forms-a-stacking-context';
 const title = 'What else forms a stacking context';
@@ -70,10 +70,10 @@ describe('what else forms a stacking context, on the tab', () => {
     expect(explanation.linkNamed(listing, title)).toHaveAttribute('href', demosAt(whatElseForms, '?wears=opacity'));
   });
 
-  test('should leave its chooser to its page', async () => {
+  test('should leave card A’s exhibit to its page', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
     await demoTabs.arrivedOn('Z-index');
 
-    expect(wearsChooser.query()).not.toBeInTheDocument();
+    expect(cardAWears.query()).not.toBeInTheDocument();
   });
 });

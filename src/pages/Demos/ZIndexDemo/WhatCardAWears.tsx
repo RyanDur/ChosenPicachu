@@ -1,0 +1,112 @@
+import {FC, useId} from 'react';
+import {Choice, PillGlider} from '@components/PillGlider';
+import {classNames} from '@components';
+import {Line, lines, Snippet} from '../Recipe';
+import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
+import {useControls} from '../Controls';
+import {inOrder, Worn} from '../ReaderSettings';
+import {TheList} from './TheList';
+import './ZIndexDemo.css';
+import './WhatCardAWears.css';
+
+type Wearing = {words: string; story: string; whereWeMeetIt: string; rule: string; wornAs: string};
+
+const wearing: Record<Worn, Wearing> = {
+  nothing: {
+    words: 'nothing',
+    story: 'Card A wears nothing. It forms no stacking context, so the browser compares the list’s 9999 with card B’s 1 in the page’s context.',
+    whereWeMeetIt: 'A plain card in a list or a grid.',
+    rule: '.a { }',
+    wornAs: ''
+  },
+  'z-index': {
+    words: 'z-index: 1',
+    story: 'z-index: 1 forms a stacking context on a positioned box, and on a grid or flex item, which card A is here. position: relative alone forms none. It takes the z-index. The list’s 9999 now counts only inside card A. Card B, also at 1 and later in the code, is drawn over card A.',
+    whereWeMeetIt: 'A card raised over its neighbors on hover, or a sticky header given a number.',
+    rule: '.a { z-index: 1; }',
+    wornAs: 'forms-context'
+  },
+  opacity: {
+    words: 'opacity: 0.9',
+    story: 'opacity: 0.9, like any opacity below 1, forms a context, because the browser draws the card as one layer and then fades it. A card that fades in traps its list, and nothing in the style sheet says z-index.',
+    whereWeMeetIt: 'A card that fades in, a dimmed or disabled card, or a hover that lightens it.',
+    rule: '.a { opacity: 0.9; }',
+    wornAs: 'faded'
+  },
+  transform: {
+    words: 'transform: rotate(-1deg)',
+    story: 'Any transform forms a context, even translate(0), for the same reason: the card becomes one layer. A card that slides in traps what it holds.',
+    whereWeMeetIt: 'A card that slides or scales in, lifts on hover, or is centered with translate.',
+    rule: '.a { transform: rotate(-1deg); }',
+    wornAs: 'turned'
+  },
+  isolation: {
+    words: 'isolation: isolate',
+    story: 'isolation: isolate forms a context and does nothing more. We use it to keep the z-indexes of one part of the page inside it on purpose, instead of as a side effect of opacity or a transform.',
+    whereWeMeetIt: 'A component whose z-indexes we want kept to itself.',
+    rule: '.a { isolation: isolate; }',
+    wornAs: 'isolated'
+  }
+};
+
+const choices: Choice<Worn>[] = inOrder.worn.map(worn => ({words: wearing[worn].words, value: worn}));
+
+const markup: Line[] = [
+  lines.plain('<section class="card a">'),
+  lines.plain('  Card A'),
+  lines.plain('  <ul class="list">…</ul>'),
+  lines.plain('</section>'),
+  lines.plain('<section class="card b">Card B</section>')
+];
+
+const rulesFor = (worn: Worn): Line[] => [
+  ...lines.marked([lines.plain(wearing[worn].rule)]),
+  lines.plain('.b { z-index: 1; }'),
+  lines.plain('.list { position: absolute; z-index: 9999; }')
+];
+
+export const WhatCardAWears: FC = () => {
+  const {wears: worn, change} = useControls();
+  const drawingName = useId();
+  const {story, whereWeMeetIt, wornAs} = wearing[worn];
+  const formsAContext = worn !== 'nothing';
+
+  return <Exhibit name="What card A wears">
+    <figure className="what-card-a-wears code-beside-drawing field">
+      <p className="caption uppercase" aria-hidden="true">Card A wears</p>
+      <section className="card-a-wears">
+        <PillGlider label="Card A wears" name="wears" choices={choices} chosen={worn}
+          onChosen={wears => change({wears})} wraps/>
+      </section>
+      <p className="paragraph">{story}</p>
+      <dl className="where-we-meet-it">
+        <dt className="caption uppercase">Where we meet it</dt>
+        <dd className="paragraph">{whereWeMeetIt}</dd>
+      </dl>
+      <section className="beside">
+        <Snippet label="HTML" lines={markup}/>
+        <Snippet label="CSS" lines={rulesFor(worn)}/>
+      </section>
+      <section className="beside">
+        <p className="caption uppercase" id={drawingName}>What the browser draws</p>
+        <section className="nesting-drawing muted-dashed-outline rounded-corners" aria-labelledby={drawingName}>
+          <section className={classNames('card-a nested-card shorter card rounded-corners plan-blue', wornAs,
+            formsAContext ? 'ink-dashed-outline' : 'hairline-edged')}>
+            {formsAContext ? 'Card A · a context' : 'Card A · no context'}
+            <TheList/>
+          </section>
+          <section className="card-b nested-card taller card hairline-edged rounded-corners plan-rose">
+            Card B · z-index: 1
+          </section>
+        </section>
+        <Verdict aria-label="what the browser drew">{formsAContext
+          ? 'The list drops under card B. Card A now forms a stacking context.'
+          : 'The list opens over card B. Card A forms no stacking context.'}</Verdict>
+      </section>
+    </figure>
+    <ExhibitFoot>
+      <strong className="bold">What card A wears.</strong> Start with nothing, then give card A one property and see
+      where its list opens.
+    </ExhibitFoot>
+  </Exhibit>;
+};

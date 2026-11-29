@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  bannerAtTheEdge, contextChooser, nestingExhibit, partFoot, pileSteps, popoverExhibit, siteFrame, stackingPile,
+  bannerAtTheEdge, nestingExhibit, partFoot, pileSteps, popoverExhibit, siteFrame, stackingPile, whatCardAWears,
   zIndexTab
 } from './__test_support';
 
@@ -99,7 +99,7 @@ test('a reader follows what else forms a stacking context from the z-index tab t
 
   await expect(page).toHaveURL(/demos\/z-index\/what-else-forms-a-stacking-context\/\?wears=opacity$/);
   await expect(page.getByText('Z-index · part 4 of 7', {exact: true})).toBeVisible();
-  await expect(contextChooser(page).chosen('opacity: 0.9')).toBeVisible();
+  expect(await whatCardAWears(page).chosen()).toBe('opacity: 0.9');
 });
 
 test('a reader follows why 9999 still loses’s foot on to the next part’s page, with the raised card kept in the address', async ({page}) => {

@@ -3,6 +3,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classNames} from '@components';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
+import {TheList} from './TheList';
 import sheet from './AContextInsideAContext.css?sample';
 import drawingSheet from './ZIndexDemo.css?sample';
 import './ZIndexDemo.css';
@@ -63,10 +64,6 @@ const told: Record<Step, Told> = {
     rules: rulesShown(cardBRule, cardARule, listRule)
   }
 };
-
-const TheList: FC = () => <ul className="list listed card hairline-edged rounded-corners plan-mint">
-  <li>List · 9999</li>
-</ul>;
 
 export const AContextInsideAContext: FC = () => {
   const {step, numberedSteps, choose: chooseStep} = useExhibitStep('nesting', steps, 'the-page');

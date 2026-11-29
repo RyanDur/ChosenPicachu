@@ -8,8 +8,8 @@ export const WhyAFixedBannerStillLoses: FC = () => <>
   <BannerAtTheEdge/>
   <ol className="runs card rounded-corners lifted padded">
     <li className="run">
-      <p className="paragraph">The banner in the exhibit is the old-way menu
-        in <PartLink part="what-else-forms-a-stacking-context"/> again, at the window’s edge: its 9999 counts only
+      <p className="paragraph">The banner in the exhibit meets what the list
+        in <PartLink part="what-else-forms-a-stacking-context"/> met, at the window’s edge: its 9999 counts only
         inside the card it is written in.
       </p>
     </li>

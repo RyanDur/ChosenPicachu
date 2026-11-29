@@ -29,7 +29,7 @@ describe('why the popover wins, on its own page', () => {
     expect(await menuInTheTopLayer.find()).toBeInTheDocument();
   });
 
-  test('should link the run on the menu’s placement to card one’s list in What else forms a stacking context', async () => {
+  test('should link the run on the menu’s placement to card A’s list in What else forms a stacking context', async () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
 
     const part = await explanation.part(title);

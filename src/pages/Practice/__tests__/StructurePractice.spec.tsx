@@ -96,13 +96,6 @@ describe('the Structure practice tab', () => {
       .toHaveAttribute('href', demosAt('z-index/why-a-fixed-banner-still-loses'));
   });
 
-  test('should send the old-way menu to the z-index page where script opens it', async () => {
-    render(<TestApp at={practiceAt('structure')}/>);
-    await practicePage.arrivedOn('Structure');
-
-    expect(practicePage.linkUnder('ARIA last', 'What else forms a stacking context')).toHaveAttribute('href', demosAt('z-index/what-else-forms-a-stacking-context'));
-  });
-
   test('should send the popover menu that carries no role to the z-index page that shows it', async () => {
     render(<TestApp at={practiceAt('structure')}/>);
     await practicePage.arrivedOn('Structure');

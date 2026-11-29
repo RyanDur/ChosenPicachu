@@ -222,11 +222,11 @@ describe('why a fixed banner still loses, on its own page', () => {
     expect(await demoTabs.currentButNotThePage()).toEqual(['Z-index']);
   });
 
-  test('should link the old menu it compares itself with to that menu’s page, with the raised card carried', async () => {
+  test('should link the list it compares itself with to that list’s page, with the raised card carried', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?raised=second')}/>);
 
     const part = await explanation.part(title);
-    const run = explanation.saying(part, /^The banner in the exhibit is the old-way menu in/);
+    const run = explanation.saying(part, /^The banner in the exhibit meets what the list in/);
 
     expect(explanation.linkNamed(run, 'What else forms a stacking context')).toHaveAttribute('href', demosAt('z-index/what-else-forms-a-stacking-context', '?raised=second'));
   });
