@@ -51,6 +51,7 @@ const told: Record<Way, Told> = {
 
 const markup: Line[] = [
   lines.plain('<section class="card one">'),
+  lines.plain('  <p>Card one</p>'),
   lines.plain('  <button>Delete card</button>'),
   ...lines.marked([
     lines.plain('  <dialog aria-labelledby="question">'),
@@ -102,8 +103,8 @@ export const TheQuestionThatHoldsThePage: FC = () => {
             <TextOnThePage/>
             <section className="plan-blue hairline-outline rounded-corners">
               <header className="words-and-button">
-                <LittleButton className="page-button" onClick={open} disabled={not(hydrated)}>Delete card</LittleButton>
                 <p className="paragraph">Card one</p>
+                <LittleButton className="page-button" onClick={open} disabled={not(hydrated)}>Delete card</LittleButton>
               </header>
               <dialog key={way} ref={holdsTheDialog} aria-labelledby={questionId}
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
