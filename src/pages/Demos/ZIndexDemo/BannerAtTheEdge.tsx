@@ -130,7 +130,7 @@ export const BannerAtTheEdge: FC = () => {
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
         <section className="little-view">
-          <section className="little-page focus-ringed" aria-label="The little page" tabIndex={0}>
+          <section className="little-page tab-stops focus-ringed" aria-label="The little page" tabIndex={0}>
             <section className="one little-card plan-blue ink-dashed-outline rounded-corners">
               <p className="paragraph">Card one</p>
               <LittleButton>Raise a banner</LittleButton>

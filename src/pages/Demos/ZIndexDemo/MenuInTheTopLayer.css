@@ -52,11 +52,4 @@
         gap: var(--base);
         justify-self: start;
     }
-
-    .top-layer-code {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--base-x-30)), 1fr));
-        gap: var(--base-x-2) var(--base-x-3);
-        align-items: start;
-    }
 }

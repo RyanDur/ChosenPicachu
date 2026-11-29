@@ -58,13 +58,6 @@
         container-type: inline-size;
     }
 
-    .lost-height-stage {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--base-x-30)), 1fr));
-        gap: var(--base-x-2) var(--base-x-3);
-        align-items: start;
-    }
-
     .lost-height-code {
         display: grid;
         gap: var(--base-x-1_5);
