@@ -1,0 +1,31 @@
+.what-the-user-asked-for {
+  display: grid;
+  gap: var(--base-x-1_5);
+
+  .asked {
+    margin: 0;
+    display: grid;
+    gap: var(--base);
+  }
+
+  .quote {
+    margin: 0;
+    padding-inline-start: var(--base-x-2);
+    text-wrap: pretty;
+  }
+
+  .attribution {
+    padding-inline-start: calc(var(--base-x-2) + var(--hairline-x-3));
+  }
+
+  .clues {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--base-x-0_75) var(--base-x-2);
+
+    dd {
+      margin: 0;
+    }
+  }
+}
