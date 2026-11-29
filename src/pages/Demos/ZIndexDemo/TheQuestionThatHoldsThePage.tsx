@@ -1,6 +1,7 @@
 import {FC, useId, useRef} from 'react';
 import * as schema from 'schemawax';
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
+import {useHydrated} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {useSearchParamsObject} from '@navigation/search-params';
 import {Line, lines, Snippet} from '../Recipe';
@@ -65,6 +66,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
   const way = maybe(ways.find(({value}) => value === named)).map(({value}) => value).orElse('show');
   const {call, verdict, whatTheCallDid, whereWeMeetIt, tabOrder, closing} = told[way];
   const dialog = useRef<HTMLDialogElement>(null);
+  const hydrated = useHydrated();
   const questionId = useId();
 
   const open = (): void => {
@@ -89,7 +91,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
             <TextOnThePage/>
             <section className="plan-blue hairline-outline rounded-corners">
               <header className="words-and-button">
-                <LittleButton className="page-button" onClick={open}>Delete card</LittleButton>
+                <LittleButton className="page-button" onClick={open} disabled={not(hydrated)}>Delete card</LittleButton>
                 <p className="paragraph">Card one</p>
               </header>
               <dialog key={way} ref={dialog} aria-labelledby={questionId}

@@ -1,8 +1,21 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {dialogExhibit} from './__test_support';
+import {dialogExhibit, hydration} from './__test_support';
 
 const address = 'demos/z-index/a-modal-with-the-dialog-element/';
+
+test('given part 7 before its script runs, Delete card is disabled; once the script runs, the first press opens the dialog', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await hydration(page).holdBack(address);
+  await page.goto(address);
+
+  await expect(exhibit.deleteCard).toBeDisabled();
+  await hydration(page).release();
+
+  await exhibit.openTheDialog();
+
+  await expect.poll(exhibit.dialogOpen).toBe(true);
+});
 
 test('a dialog opened with show() lets the Tab key go on past its buttons to Open, on the page behind it', async ({page}) => {
   const exhibit = dialogExhibit(page);

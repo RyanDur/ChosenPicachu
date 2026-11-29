@@ -18,6 +18,7 @@ export const dialogExhibit = (page: Page) => {
   const cardTwo = exhibit.getByText('Card two', {exact: true});
   const focusedName = (): Promise<string> => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '');
   return {
+    deleteCard,
     openWith: async (way: OpenedWith): Promise<void> => {
       await openedWith.choose(way);
       await chosenPill(way).waitFor({state: 'attached'});
