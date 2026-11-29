@@ -50,7 +50,7 @@ test('with a second placement and room below its button, the menu opens below th
   await page.goto(address);
   await menu.stepsTo('3 · A second placement');
 
-  await menu.open();
+  await menu.openWithRoomBelow();
 
   await expect.poll(menu.listTopOffItsButton).toBeLessThanOrEqual(1);
 });
