@@ -35,7 +35,7 @@ export const WhyThePopoverWins: FC = () => <>
         write one element each: a menu, an li, which is one item of a list, and a button.
         The <TabLink to={DemoTopics.charts}>Charts tab</TabLink> builds its period menu, over the price chart, from
         these three, so you can press one there. This list is not a Menu, because Menu places its list under the
-        button, and this exhibit shows a list with no placement.</p>
+        button, and this exhibit places its list only against the window.</p>
       <p className="paragraph"><code className="monospaced">Item</code> gives its button the site’s shared classes
         that set its look. I leave a menu’s look to the page that uses it.</p>
       <Snippet label="TS" lines={carve.unit(itemSource, 'export const Item')}/>
@@ -52,9 +52,9 @@ export const WhyThePopoverWins: FC = () => <>
     <li className="run">
       <p className="paragraph">Script adds one thing, and it waits for an event. An event is the browser telling the
         page that something happened, such as a click, a key or a popover opening, and script can ask to hear it. When
-        the reader ticks or clears the checkbox, the browser sends a change event. That choice is the exhibit’s state,
-        and the address holds it, so a copied link opens with card one raised. Script writes card-one-z into the
-        address, and the exhibit reads its words from there.</p>
+        the reader ticks or clears the checkbox, or picks a place for the list, the browser sends a change event. The
+        address holds both choices, so a copied link opens with card one raised or the list placed. Script writes
+        card-one-z and list-at into the address, and the exhibit reads its words from there.</p>
     </li>
     <li className="run">
       <p className="paragraph">With the old way, any card around the menu that forms a stacking context traps it, as
