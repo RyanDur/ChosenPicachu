@@ -11,6 +11,19 @@ const titles = ['Why Third is on top', 'How position places a box', 'Why 9999 st
   'A modal with the dialog element', 'Let’s build this feature'];
 
 describe('the z-index parts list', () => {
+  test('should walk the parts in order in the tab’s overview, the dialog element among what the browser gives now', async () => {
+    render(<TestApp at={demosAt('z-index')}/>);
+
+    expect(await zIndexTab.overview()).toHaveTextContent(
+      'The pile is one stacking context. The rest of this tab goes on from there, in the order of its parts. First we ' +
+      'place boxes, then put one stacking context inside another, where a menu at z-index 9999 can still open under a ' +
+      'card, and see what else forms one. Then we raise a banner the way we did for years, with a bigger number, and ' +
+      'watch where that stops working. Then we use what the browser gives now: the top layer, a layer it draws above ' +
+      'the whole page, the popover attribute, which puts an element in that layer while it shows, and the dialog ' +
+      'element, which showModal() opens in that layer to hold the page until we answer. The last part builds this ' +
+      'site’s banner the new way.');
+  });
+
   test('should list the eight parts in order, why Third is on top first', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
