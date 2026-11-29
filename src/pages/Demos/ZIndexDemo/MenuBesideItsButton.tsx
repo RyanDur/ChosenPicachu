@@ -96,7 +96,7 @@ export const MenuBesideItsButton: FC = () => {
       <Verdict aria-label="what the list did">{verdict}</Verdict>
       <p className="paragraph">{whyItLandsThere}</p>
       <ResultLine label="Tab order:">the little page, Sort by, then Newest and Oldest while the list is open. The list
-        sits after its button in the code. The red numbers in the drawing show it.</ResultLine>
+        sits after its button in the code. The red numbers count the stops after the little page.</ResultLine>
     </figure>
     <ExhibitFoot>
       <strong className="bold">The menu, beside its button.</strong> Two steps: a popover, then an anchor.
