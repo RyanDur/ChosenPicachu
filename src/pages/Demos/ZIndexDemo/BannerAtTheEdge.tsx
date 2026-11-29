@@ -8,7 +8,7 @@ import {LittleButton} from './LittleButton';
 import {TextOnThePage} from './TextOnThePage';
 import sheet from './BannerAtTheEdge.css?sample';
 import './ZIndexDemo.css';
-import './LittleWindow.css';
+import '../LittleWindow.css';
 import './BannerAtTheEdge.css';
 
 type Step = 'written-in-a-card' | 'moved-to-the-page' | 'a-bigger-number-arrives';

@@ -12,7 +12,7 @@ import {ParentPosition, Position} from '../ReaderSettings';
 import {MeasuredFrom, secondPosition} from './second-position';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import './ZIndexDemo.css';
-import './LittleWindow.css';
+import '../LittleWindow.css';
 import './WhereSecondGoes.css';
 
 type Words = {

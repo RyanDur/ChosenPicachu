@@ -9,7 +9,7 @@ import {PartTermLink} from './PartTermLink';
 import {zIndexParts} from './part-pages';
 import {TextOnThePage} from './TextOnThePage';
 import './ZIndexDemo.css';
-import './LittleWindow.css';
+import '../LittleWindow.css';
 import './TheQuestionThatHoldsThePage.css';
 
 type Way = 'show' | 'modal';
