@@ -15,12 +15,13 @@ describe('the part on what else forms a stacking context', () => {
     expect(explanation.linkNamed(part, 'position: relative')).toHaveAttribute('href', 'https://developer.mozilla.org/en-US/docs/Web/CSS/position');
   });
 
-  test('should send outline to its page at MDN', async () => {
+  test('should send the reader to how position places a box to press position’s values', async () => {
     render(<TestApp at={demosAt(whatElseForms)}/>);
 
     const part = await explanation.part(heading);
+    const run = explanation.runTelling(part, /is not enough on its own, and neither is absolute/);
 
-    expect(explanation.linkNamed(part, 'outline')).toHaveAttribute('href', 'https://developer.mozilla.org/en-US/docs/Web/CSS/outline');
+    expect(explanation.linkNamed(run, 'How position places a box')).toHaveAttribute('href', demosAt('z-index/how-position-places-a-box'));
   });
 
   test('should send z-index: 1 to its page at MDN', async () => {
@@ -60,7 +61,7 @@ describe('the part on what else forms a stacking context', () => {
     const part = await explanation.part(heading);
 
     expect(explanation.linksTo(part, 'https://developer.mozilla.org/').map(link => link.getAttribute('target')))
-      .toEqual(['_blank', '_blank', '_blank', '_blank', '_blank', '_blank', '_blank']);
+      .toEqual(['_blank', '_blank', '_blank', '_blank', '_blank', '_blank']);
   });
 
   test('should open its run on MDN’s whole list', async () => {

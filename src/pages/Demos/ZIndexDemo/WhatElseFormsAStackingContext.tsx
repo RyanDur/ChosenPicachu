@@ -3,7 +3,6 @@ import {carve, lines, Mdn, Snippet} from '../Recipe';
 import {WhatCardAWears} from './WhatCardAWears';
 import {PartLink} from './PartLink';
 import zIndexCss from './ZIndexDemo.css?sample';
-import surfaceCss from '../../../styles/surface.css?sample';
 import tabsCss from '@navigation/Tabs/Tabs.css?sample';
 import '../Runs.css';
 
@@ -13,7 +12,7 @@ export const WhatElseFormsAStackingContext: FC = () => <>
     <li className="run">
       <p className="paragraph">More properties than z-index form a stacking context. MDN, Mozilla’s web reference,
         keeps <Mdn path="Web/CSS/CSS_positioned_layout/Stacking_context">the whole
-          list</Mdn>, and these are the ones a page meets most. I put two that form none beside them because
+          list</Mdn>, and these are the ones a page meets most. I put one that forms none beside them because
         telling them apart is the lesson.</p>
     </li>
     <li className="run">
@@ -32,14 +31,9 @@ export const WhatElseFormsAStackingContext: FC = () => <>
         not enough on its own, and neither is absolute: an element positioned either way forms a context only together
         with a z-index other than auto. Fixed, which pins an element to the window, and sticky are
         different. Each forms a context by itself. Sticky
-        scrolls with the page until it reaches an edge and then stays there.</p>
+        scrolls with the page until it reaches an edge and then stays there. Press position’s values
+        in <PartLink part="how-position-places-a-box"/>.</p>
       <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(zIndexCss, '.card-b {'))}/>
-    </li>
-    <li className="run">
-      <p className="paragraph"><Mdn path="Web/CSS/outline"><code className="monospaced">outline</code></Mdn> is paint. An
-        outline, a border, a background or a shadow changes how a box looks and not how it stacks, so none of them
-        forms a context.</p>
-      <Snippet label="CSS" lines={carve.unit(surfaceCss, '.outlined {')}/>
     </li>
     <li className="run">
       <p className="paragraph"><Mdn path="Web/CSS/z-index"><code className="monospaced">z-index:
