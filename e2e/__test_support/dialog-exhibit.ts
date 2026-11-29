@@ -8,7 +8,7 @@ export type OpenedWith = 'show()' | 'showModal()';
 
 export type ClosedBy = 'Escape' | 'Cancel' | 'Delete';
 
-type FocusStop = {name: string; inTheDialog: boolean};
+type FocusStop = {name: string; onThePage: boolean; inTheDialog: boolean};
 
 export const dialogExhibit = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The question that holds the page', exact: true});
@@ -21,6 +21,7 @@ export const dialogExhibit = (page: Page) => {
   const cardTwo = exhibit.getByText('Card two', {exact: true});
   const focusStop = (): Promise<FocusStop> => page.evaluate(() => ({
     name: document.activeElement === document.body ? '' : document.activeElement?.textContent?.trim() ?? '',
+    onThePage: document.activeElement !== document.body,
     inTheDialog: Boolean(document.activeElement?.closest('dialog'))
   }));
   const focusedName = async (): Promise<string> => (await focusStop()).name;
