@@ -32,8 +32,8 @@ jobs:
         run: |
           pull=
           read=
-          # GitHub links a commit to its pull request a moment after the merge, so the lookup waits for it
-          for wait in 0 10 20 40; do
+          # GitHub links a commit to its pull request a moment after the merge, sometimes minutes after, so the lookup waits for it
+          for wait in 0 10 20 40 80 160; do
             sleep "$wait"
             if pull=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" -q '[.[] | select(.merged_at != null and .base.ref == "main")][0].number // empty'); then
               read=yes
@@ -47,7 +47,7 @@ jobs:
             exit 1
           fi
           if [ -z "$pull" ]; then
-            echo "::error::$GITHUB_SHA came from no merged pull request, so no passing checks built it"
+            echo "::error::$GITHUB_SHA came from no merged pull request, so no passing checks built it; if it did come from one, main's site is now stale, so rerun main's newest deploy"
             exit 1
           fi
           unread() { echo "::error::$1 could not be read from GitHub, so it is not known which site is this commit's"; exit 1; }
@@ -112,7 +112,6 @@ jobs:
 
   pages:
     needs: passed
-    if: needs.passed.outputs.run != ''
     runs-on: ubuntu-26.04
     permissions:
       pages: write
