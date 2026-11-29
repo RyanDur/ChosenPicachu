@@ -45,9 +45,11 @@ describe('the menu beside its button, in let’s build this feature', () => {
 
     await menuBesideItsButton.stepsTo('3 · A second placement');
 
-    expect(await menuBesideItsButton.cssLines()).toEqual(expect.arrayContaining([
-      'anchor-name: --sort;', 'position-anchor: --sort;', 'position-area: block-end;'
-    ]));
+    const theAnchor = ['anchor-name: --sort;', 'position-anchor: --sort;', 'position-area: block-end;'];
+    const marked = await menuBesideItsButton.markedRules();
+
+    expect(await menuBesideItsButton.cssLines()).toEqual(expect.arrayContaining(theAnchor));
+    expect(marked.filter(line => theAnchor.includes(line))).toEqual([]);
   });
 
   test('should say the list moves above its button near the bottom of the reader’s window', async () => {
