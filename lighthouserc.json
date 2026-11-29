@@ -907,6 +907,35 @@
           }
         },
         {
+          "matchingUrlPattern": "/ChosenPicachu/demos/z\\-index/a\\-modal\\-with\\-the\\-dialog\\-element/$",
+          "assertions": {
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "resource-summary:document:size": [
+              "error",
+              {
+                "maxNumericValue": 6144
+              }
+            ],
+            "resource-summary:stylesheet:size": [
+              "error",
+              {
+                "maxNumericValue": 23040
+              }
+            ],
+            "resource-summary:script:size": [
+              "error",
+              {
+                "maxNumericValue": 183808
+              }
+            ]
+          }
+        },
+        {
           "matchingUrlPattern": "/ChosenPicachu/demos/z\\-index/why\\-a\\-fixed\\-banner\\-still\\-loses/$",
           "assertions": {
             "categories:accessibility": [
