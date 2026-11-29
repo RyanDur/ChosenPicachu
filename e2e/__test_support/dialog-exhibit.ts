@@ -1,0 +1,49 @@
+import type {Page} from '@playwright/test';
+import {boxOf} from './box';
+import {inTheWindow} from './in-the-window';
+import {pillSwitch} from './pills';
+
+export type OpenedWith = 'show()' | 'showModal()';
+
+export type ClosedBy = 'Escape' | 'Cancel' | 'Delete';
+
+export const dialogExhibit = (page: Page) => {
+  const exhibit = page.getByRole('region', {name: 'The question that holds the page', exact: true});
+  const openedWith = pillSwitch(page, 'Open the dialog with');
+  const chosenPill = (way: OpenedWith) => page.getByRole('group', {name: 'Open the dialog with', exact: true})
+    .getByRole('radio', {name: way, exact: true, checked: true, includeHidden: true});
+  const deleteCard = exhibit.getByRole('button', {name: 'Delete card', exact: true});
+  const dialog = page.getByRole('dialog', {name: 'Delete this card?', exact: true});
+  const cardTwo = exhibit.getByText('Card two', {exact: true});
+  const focusedName = (): Promise<string> => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '');
+  return {
+    openWith: async (way: OpenedWith): Promise<void> => {
+      await openedWith.choose(way);
+      await chosenPill(way).waitFor({state: 'attached'});
+    },
+    openTheDialog: async (): Promise<void> => {
+      await deleteCard.focus();
+      await page.keyboard.press('Enter');
+      await dialog.waitFor();
+    },
+    tabStops: async (presses: number): Promise<string[]> => {
+      const stops: string[] = [];
+      for (let press = 0; press < presses; press++) {
+        await page.keyboard.press('Tab');
+        stops.push(await focusedName());
+      }
+      return stops;
+    },
+    focusedName,
+    closeBy: async (way: ClosedBy): Promise<void> => way === 'Escape'
+      ? page.keyboard.press('Escape')
+      : dialog.getByRole('button', {name: way, exact: true}).press('Enter'),
+    dialogOpen: (): Promise<boolean> => dialog.isVisible(),
+    centeredInTheWindow: (): Promise<boolean> => inTheWindow.centered(dialog),
+    underItsButtonOverCardTwo: async (): Promise<boolean> => {
+      const [button, shown, two] = [await boxOf(deleteCard), await boxOf(dialog), await boxOf(cardTwo)];
+      const overlapsCardTwo = shown.y + shown.height > two.y && shown.y < two.y + two.height;
+      return shown.y >= button.y + button.height && overlapsCardTwo;
+    }
+  };
+};

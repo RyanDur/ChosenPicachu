@@ -13,6 +13,7 @@ import {WhereSecondGoes} from './WhereSecondGoes';
 import {Why9999StillLoses} from './Why9999StillLoses';
 import {WhatElseFormsAStackingContext} from './WhatElseFormsAStackingContext';
 import {WhyThePopoverWins} from './WhyThePopoverWins';
+import {TheQuestionThatHoldsThePage} from './TheQuestionThatHoldsThePage';
 import {WhyAFixedBannerStillLoses} from './WhyAFixedBannerStillLoses';
 import {LetsBuildThisFeature} from './LetsBuildThisFeature';
 import {WhyThirdIsOnTopIntroduction} from './WhyThirdIsOnTopIntroduction';
@@ -20,6 +21,7 @@ import {HowPositionPlacesABoxIntroduction} from './HowPositionPlacesABoxIntroduc
 import {Why9999StillLosesIntroduction} from './Why9999StillLosesIntroduction';
 import {WhatElseFormsAStackingContextIntroduction} from './WhatElseFormsAStackingContextIntroduction';
 import {WhyThePopoverWinsIntroduction} from './WhyThePopoverWinsIntroduction';
+import {AModalWithTheDialogElementIntroduction} from './AModalWithTheDialogElementIntroduction';
 import {WhyAFixedBannerStillLosesIntroduction} from './WhyAFixedBannerStillLosesIntroduction';
 import {LetsBuildThisFeatureIntroduction} from './LetsBuildThisFeatureIntroduction';
 
@@ -48,6 +50,10 @@ const partWritings: Record<ZIndexPart, PartWriting> = {
   'why-the-popover-wins': {
     introduction: <WhyThePopoverWinsIntroduction/>,
     exhibitAndRuns: <WhyThePopoverWins/>
+  },
+  'a-modal-with-the-dialog-element': {
+    introduction: <AModalWithTheDialogElementIntroduction/>,
+    exhibitAndRuns: <TheQuestionThatHoldsThePage/>
   },
   'why-a-fixed-banner-still-loses': {
     introduction: <WhyAFixedBannerStillLosesIntroduction/>,

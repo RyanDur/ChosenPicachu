@@ -12,7 +12,7 @@ describe('why a fixed banner still loses, on its own page', () => {
   test('should say its place in the z-index book', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 5 of 7');
+    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 5 of 8');
   });
 
   test('should link why 9999 still loses, which it builds on, to its page with the raised card carried', async () => {

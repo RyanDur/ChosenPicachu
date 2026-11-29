@@ -8,10 +8,10 @@ import {zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const titles = ['Why Third is on top', 'How position places a box', 'Why 9999 still loses',
   'What else forms a stacking context', 'Why a fixed banner still loses', 'Why the popover wins',
-  'Let’s build this feature'];
+  'A modal with the dialog element', 'Let’s build this feature'];
 
 describe('the z-index parts list', () => {
-  test('should list the seven parts in order, why Third is on top first', async () => {
+  test('should list the eight parts in order, why Third is on top first', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
     const index = await partsIndex.find();
@@ -32,7 +32,7 @@ describe('the z-index parts list', () => {
     }).toEqual({
       'The order HTML gives': titles.slice(0, 4),
       'How we used to raise things': ['Why a fixed banner still loses'],
-      'What the platform gives now': ['Why the popover wins'],
+      'What the platform gives now': ['Why the popover wins', 'A modal with the dialog element'],
       'Apply it': ['Let’s build this feature']
     });
   });

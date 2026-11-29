@@ -30,6 +30,10 @@ export const pages: readonly SitePage[] = [
   {name: 'why 9999 still loses', path: 'demos/z-index/why-9999-still-loses/', ready: 'main', budgeted: true},
   {name: 'what else forms a stacking context', path: 'demos/z-index/what-else-forms-a-stacking-context/', ready: 'main', budgeted: true},
   {name: 'why the popover wins', path: 'demos/z-index/why-the-popover-wins/', ready: 'main', budgeted: true},
+  {
+    name: 'a modal with the dialog element', path: 'demos/z-index/a-modal-with-the-dialog-element/', ready: 'main',
+    budgeted: true
+  },
   {name: 'why a fixed banner still loses', path: 'demos/z-index/why-a-fixed-banner-still-loses/', ready: 'main', budgeted: true},
   {name: 'let’s build this feature', path: 'demos/z-index/lets-build-this-feature/', ready: 'main', budgeted: true},
   {name: 'charts', path: 'demos/charts/', ready: 'main', loaded: page => chartsPage(page).priceDelta},

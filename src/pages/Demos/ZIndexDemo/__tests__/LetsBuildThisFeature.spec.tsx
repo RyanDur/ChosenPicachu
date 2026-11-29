@@ -11,7 +11,7 @@ describe('let’s build this feature, on its own page', () => {
   test('should say its place in the z-index book', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
 
-    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 7 of 7');
+    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 8 of 8');
   });
 
   test('should link why Third is on top, the first part it assumes, to its page with the raised card carried', async () => {
@@ -36,11 +36,11 @@ describe('let’s build this feature, on its own page', () => {
     expect(await zIndexTab.findBannerControls()).toBeInTheDocument();
   });
 
-  test('should lead back to why the popover wins and on to the drag sort tab, with the raised card carried', async () => {
+  test('should lead back to a modal with the dialog element and on to the drag sort tab, with the raised card carried', async () => {
     render(<TestApp at={demosAt(buildThisFeature, '?raised=second')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 6. Why the popover wins', demosAt('z-index/why-the-popover-wins', '?raised=second')],
+      ['Previous: 7. A modal with the dialog element', demosAt('z-index/a-modal-with-the-dialog-element', '?raised=second')],
       ['Next tab: Drag sort', demosAt('drag-and-drop', '?raised=second')]
     ]);
   });

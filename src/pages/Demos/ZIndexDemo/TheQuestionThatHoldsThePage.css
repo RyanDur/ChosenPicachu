@@ -1,0 +1,27 @@
+.the-question-that-holds-the-page {
+    display: grid;
+    row-gap: var(--base-x-2);
+
+    .little-page {
+        padding-block: var(--base-x-1_5);
+    }
+
+    .question[open] {
+        display: grid;
+        gap: var(--base);
+        padding: var(--base-x-1_25) var(--base-x-1_75);
+
+        .answers {
+            display: flex;
+            gap: var(--base);
+        }
+    }
+
+    .little-page:has(.question:modal) .page-button {
+        counter-increment: none;
+
+        &::before {
+            content: none;
+        }
+    }
+}

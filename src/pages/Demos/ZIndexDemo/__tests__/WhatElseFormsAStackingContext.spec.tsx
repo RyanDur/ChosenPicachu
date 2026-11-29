@@ -11,7 +11,7 @@ describe('what else forms a stacking context, on its own page', () => {
   test('should say its place in the z-index book', async () => {
     render(<TestApp at={demosAt(whatElseForms)}/>);
 
-    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 4 of 7');
+    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 4 of 8');
   });
 
   test('should link why Third is on top, which it builds on, to its page with the wear carried', async () => {
