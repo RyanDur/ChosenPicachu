@@ -13,7 +13,12 @@ esac
 git check-ignore -q "$file" && exit 0
 failed=
 # the session's direnv export reaches its Bash commands, not hooks, so the linters run under .nvmrc's Node through direnv
-run() { if command -v direnv >/dev/null; then direnv exec . "$@"; else "$@"; fi; }
+if command -v direnv >/dev/null; then
+  direnv exec . true >/dev/null 2>&1 || { echo 'The lint-on-edit hook could not load .envrc; run direnv allow and install the .nvmrc Node to lint each file as it is written.' >&2; exit 1; }
+  run() { direnv exec . "$@"; }
+else
+  run() { "$@"; }
+fi
 case "$file" in
   coverage/*) exit 0 ;;
   src/*.css) report=$(run npx stylelint --max-warnings 0 "$file" 2>&1) || failed=1 ;;
