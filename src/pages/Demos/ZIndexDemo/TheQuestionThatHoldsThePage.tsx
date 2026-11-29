@@ -1,4 +1,4 @@
-import {FC, ReactNode, useCallback, useRef} from 'react';
+import {FC, ReactNode, useCallback, useId, useRef} from 'react';
 import * as schema from 'schemawax';
 import {maybe, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
@@ -75,6 +75,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
   const way = maybe(ways.find(({value}) => value === named)).map(({value}) => value).orElse('show');
   const {call, verdict, whatTheCallDid, whereWeMeetIt, tabOrder, closing} = told[way];
   const dialog = useRef<HTMLDialogElement>(null);
+  const questionId = useId();
   const hydrated = useHydrated();
 
   const open = (): void => {
@@ -107,9 +108,9 @@ export const TheQuestionThatHoldsThePage: FC = () => {
                 <LittleButton className="page-button" onClick={open} disabled={not(hydrated)}>Delete card</LittleButton>
                 <p className="paragraph">Card one</p>
               </header>
-              <dialog key={way} ref={holdsTheDialog} aria-labelledby="question"
+              <dialog key={way} ref={holdsTheDialog} aria-labelledby={questionId}
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
-                <p id="question" className="paragraph">Delete this card?</p>
+                <p id={questionId} className="paragraph">Delete this card?</p>
                 <form method="dialog" className="answers">
                   <LittleButton type="submit">Cancel</LittleButton>
                   <LittleButton type="submit">Delete</LittleButton>
