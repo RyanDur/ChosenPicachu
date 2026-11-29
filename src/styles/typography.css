@@ -206,6 +206,11 @@
   }
 }
 
+.inverse-signpost {
+  color: var(--ink-inverse);
+  text-decoration: underline;
+}
+
 .ellipsis {
   min-width: 0;
   text-overflow: ellipsis;
