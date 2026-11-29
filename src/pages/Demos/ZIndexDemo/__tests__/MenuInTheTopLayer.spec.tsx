@@ -64,6 +64,19 @@ describe('placing the list, in why the popover wins', () => {
     expect(await menuInTheTopLayer.placePill('bottom corner')).toBeChecked();
   });
 
+  test('should show the top corner’s rule under our rule, after the browser’s own rule', async () => {
+    render(<TestApp at={demosAt(popoverWins)}/>);
+
+    await menuInTheTopLayer.placesTheList('top corner');
+
+    expect(await menuInTheTopLayer.cssLines()).toEqual([
+      '/* the browser’s own rule */',
+      '[popover] {', 'position: fixed;', 'inset: 0;', 'width: fit-content;', 'height: fit-content;', 'margin: auto;', '}',
+      '/* our rule */',
+      '.sort-list.top-corner {', 'inset: var(--base-x-2) var(--base-x-2) auto auto;', 'margin: 0;', '}'
+    ]);
+  });
+
   test('should mark the top corner’s rule once the reader places the list there', async () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
 
