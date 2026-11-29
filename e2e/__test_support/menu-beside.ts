@@ -25,10 +25,6 @@ export const menuBeside = (page: Page) => {
     },
     scrollTheLittlePage: (by: number): Promise<void> =>
       littlePage.evaluate((shown, down) => shown.scrollBy(0, down), by),
-    sortByInTheLittleWindow: async (): Promise<boolean> => {
-      const [view, button] = [await boxOf(littlePage), await boxOf(sortBy)];
-      return button.top >= view.top && button.bottom <= view.bottom;
-    },
     listTopOffItsButton: async (): Promise<number> => {
       const [button, shown] = [await boxOf(sortBy), await boxOf(list)];
       return Math.round(Math.abs(shown.top - button.bottom));
