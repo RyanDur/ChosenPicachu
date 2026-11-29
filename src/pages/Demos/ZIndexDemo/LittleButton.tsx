@@ -9,6 +9,7 @@ type LittleButtonAttributes = PropsWithChildren<{
   popoverTarget?: string;
   popoverTargetAction?: 'hide';
   onClick?: () => void;
+  disabled?: boolean;
 }>;
 
 export const LittleButton: FC<LittleButtonAttributes> = ({
@@ -19,10 +20,11 @@ export const LittleButton: FC<LittleButtonAttributes> = ({
   'aria-label': named,
   popoverTarget,
   popoverTargetAction,
-  onClick
+  onClick,
+  disabled
 }) =>
   <button type={type} tabIndex={0} id={id} aria-label={named} popoverTarget={popoverTarget}
-    popoverTargetAction={popoverTargetAction} onClick={onClick}
+    popoverTargetAction={popoverTargetAction} onClick={onClick} disabled={disabled}
     className={classNames(className,
       'button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before')}>
     {children}
