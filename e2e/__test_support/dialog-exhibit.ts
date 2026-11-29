@@ -8,6 +8,8 @@ export type OpenedWith = 'show()' | 'showModal()';
 
 export type ClosedBy = 'Escape' | 'Cancel' | 'Delete';
 
+type FocusStop = {name: string; inTheDialog: boolean};
+
 export const dialogExhibit = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The question that holds the page', exact: true});
   const openedWith = pillSwitch(page, 'Open the dialog with');
@@ -17,9 +19,11 @@ export const dialogExhibit = (page: Page) => {
   const deleteCard = exhibit.getByRole('button', {name: 'Delete card', exact: true});
   const dialog = page.getByRole('dialog', {name: 'Delete this card?', exact: true});
   const cardTwo = exhibit.getByText('Card two', {exact: true});
-  const focusedName = (): Promise<string> => page.evaluate(() => document.activeElement === document.body
-    ? ''
-    : document.activeElement?.textContent?.trim() ?? '');
+  const focusStop = (): Promise<FocusStop> => page.evaluate(() => ({
+    name: document.activeElement === document.body ? '' : document.activeElement?.textContent?.trim() ?? '',
+    inTheDialog: Boolean(document.activeElement?.closest('dialog'))
+  }));
+  const focusedName = async (): Promise<string> => (await focusStop()).name;
   return {
     deleteCard,
     openWith: async (way: OpenedWith): Promise<void> => {
@@ -42,6 +46,14 @@ export const dialogExhibit = (page: Page) => {
       return stops;
     },
     focusedName,
+    focusStopsFromOpen: async (presses: number): Promise<FocusStop[]> => {
+      const stops = [await focusStop()];
+      for (let press = 0; press < presses; press++) {
+        await page.keyboard.press('Tab');
+        stops.push(await focusStop());
+      }
+      return stops;
+    },
     closeBy: async (way: ClosedBy): Promise<void> => way === 'Escape'
       ? page.keyboard.press('Escape')
       : dialog.getByRole('button', {name: way, exact: true}).press('Enter'),
