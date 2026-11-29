@@ -26,6 +26,6 @@ export const LittleButton: FC<LittleButtonAttributes> = ({
   <button type={type} tabIndex={0} id={id} aria-label={named} popoverTarget={popoverTarget}
     popoverTargetAction={popoverTargetAction} onClick={onClick} disabled={disabled}
     className={classNames(className,
-      'button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before')}>
+      'button little-button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before')}>
     {children}
   </button>;

@@ -36,7 +36,7 @@ const pointsLines = (points: readonly PrintedPoint[]): string[] => {
 const shown = (written: readonly string[]): Line[] => written.map(lines.plain);
 
 const bucketButton =
-  'button card hairline-outline rounded-corners caption ink attentive smoked-while-disabled reachable';
+  'button little-button card hairline-outline rounded-corners caption ink attentive smoked-while-disabled reachable';
 
 const resultOf = ({prices, newestPrice, rising}: Drawing): string =>
   `${prices.length} closing prices, one line. The newest close is ${newestPrice}, ` +
