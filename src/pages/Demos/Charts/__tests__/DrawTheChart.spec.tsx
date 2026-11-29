@@ -163,7 +163,8 @@ describe('the drawing’s listings', () => {
   test('should give each piece of the CSS a note on what it means and a line under it on when we change it', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
-    expect(drawTheChart.linesUnderEachPiece(await drawTheChart.cssListing())).toEqual([2, 2, 2, 2, 2, 2, 2, 2, 2]);
+    expect(drawTheChart.linesUnderEachPiece(await drawTheChart.cssListing()))
+      .toEqual([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]);
   });
 
   test('should link the working code on the site', async () => {
