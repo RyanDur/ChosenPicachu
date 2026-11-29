@@ -71,8 +71,8 @@ const told: Record<Step, Told> = {
   }
 };
 
-const textsAbove = ['first', 'second'];
-const textsBelow = ['third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
+const textsAbove = ['first', 'second', 'third'];
+const textsBelow = ['fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'];
 
 export const MenuBesideItsButton: FC = () => {
   const {step, numberedSteps, choose} = useExhibitStep('menu', steps, 'popover');
