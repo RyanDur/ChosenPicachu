@@ -70,7 +70,7 @@ describe('the menu beside its button, in let’s build this feature', () => {
       'position-try-fallbacks gives the browser a second placement to try'
     );
 
-    expect(howItGotThere).toHaveTextContent(new RegExp('Scroll the page until the little window nears the bottom of ' +
+    expect(howItGotThere).toHaveTextContent(new RegExp('Scroll the page until the Sort by button nears the bottom of ' +
       'your window: the list runs out of room below and moves above its button\\.$'));
   });
 

@@ -67,7 +67,7 @@ const told: Record<Step, Told> = {
       ...lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.sort-list {\n            position-try')))
     ],
     verdict: 'The list opens below its button. Where the button nears the bottom edge of your window, the list moves above it.',
-    whyItLandsThere: 'position-try-fallbacks gives the browser a second placement to try when the first one runs past the edge of your window. flip-block is the first placement turned over from top to bottom, so the second try is above the button. Both placements are measured from the anchor, which is why the anchor came first. Scroll the page until the little window nears the bottom of your window: the list runs out of room below and moves above its button.'
+    whyItLandsThere: 'position-try-fallbacks gives the browser a second placement to try when the first one runs past the edge of your window. flip-block is the first placement turned over from top to bottom, so the second try is above the button. Both placements are measured from the anchor, which is why the anchor came first. Scroll the page until the Sort by button nears the bottom of your window: the list runs out of room below and moves above its button.'
   }
 };
 
