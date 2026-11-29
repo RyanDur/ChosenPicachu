@@ -15,25 +15,27 @@ failed=
 # the session's direnv export reaches its Bash commands, not hooks, so the linters run under .nvmrc's Node through direnv
 case "$file" in
   coverage/*) exit 0 ;;
-  src/*.css | *.ts | *.tsx | *.js | *.mjs | *.cjs | src/*.html) ;;
+  src/*.css) linters=(stylelint) ;;
+  *.ts | *.tsx | *.js | *.mjs | *.cjs) linters=(oxlint eslint) ;;
+  src/*.html) linters=(eslint) ;;
   *) exit 0 ;;
 esac
-# the probe loads .envrc, so it runs only for a file that is linted
 node_note=
 if command -v direnv >/dev/null && DIRENV_LOG_FORMAT= direnv exec . true >/dev/null 2>&1; then
   run() { DIRENV_LOG_FORMAT= direnv exec . "$@"; }
 else
   run() { "$@"; }
-  node_note=$'\n(.envrc did not load, so these ran under the Node that started Claude Code; the session start note says why.)'
+  node_note=$'\n(.envrc did not load, so these ran under the Node that started Claude Code; run direnv status to see why.)'
 fi
-case "$file" in
-  src/*.css) report=$(run npx stylelint --max-warnings 0 "$file" 2>&1) || failed=1 ;;
-  *.ts | *.tsx | *.js | *.mjs | *.cjs)
-    report=$(run npx oxlint --type-aware --deny-warnings "$file" 2>&1) || failed=1
-    report="$report"$'\n'$(run npx eslint --no-warn-ignored --max-warnings 0 "$file" 2>&1) || failed=1 ;;
-  src/*.html) report=$(run npx eslint --no-warn-ignored --max-warnings 0 "$file" 2>&1) || failed=1 ;;
-  *) exit 0 ;;
-esac
+report=
+for linter in "${linters[@]}"; do
+  case "$linter" in
+    stylelint) out=$(run npx stylelint --max-warnings 0 "$file" 2>&1) || failed=1 ;;
+    oxlint) out=$(run npx oxlint --type-aware --deny-warnings "$file" 2>&1) || failed=1 ;;
+    eslint) out=$(run npx eslint --no-warn-ignored --max-warnings 0 "$file" 2>&1) || failed=1 ;;
+  esac
+  report="$report$out"$'\n'
+done
 [ -z "$failed" ] && exit 0
 printf 'The linters CI runs refuse %s:\n%s%s\n' "$file" "$report" "$node_note" >&2
 exit 2
