@@ -40,10 +40,14 @@ test('every property card A can wear drops its list under card B', async ({page}
   const exhibit = whatCardAWears(page);
   await page.goto(address);
 
+  const listNotUnderCardB: Worn[] = [];
   for (const worn of formsAContext) {
     await exhibit.wears(worn);
-    await expect.poll(exhibit.onTopWhereTheListMeetsCardB, {message: `${worn}: card B on top of the list`}).toBe('card B');
+    const under = await expect.poll(exhibit.onTopWhereTheListMeetsCardB).toBe('card B').then(() => true, () => false);
+    if (!under) listNotUnderCardB.push(worn);
   }
+
+  expect(listNotUnderCardB).toEqual([]);
 });
 
 test('the rule card A wears is the one marked in the CSS', async ({page}) => {
