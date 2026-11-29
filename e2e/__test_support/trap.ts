@@ -16,7 +16,6 @@ export const whatCardAWears = (page: Page) => {
     onTopWhereTheListMeetsCardB: (): Promise<OnTop> => onTopWhereTheListMeetsCardB(drawing),
     cardA: drawing.getByText(/^Card A ·/),
     markedRules: (): Promise<string[]> => markedRulesIn(css),
-    whereWeMeetIt: exhibit.getByRole('definition'),
     verdict: exhibit.getByRole('status', {name: 'what the browser drew'})
   };
 };

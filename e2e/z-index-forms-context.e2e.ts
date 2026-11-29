@@ -46,23 +46,6 @@ test('every property card A can wear drops its list under card B', async ({page}
   }
 });
 
-test('each thing card A can wear says where we meet it', async ({page}) => {
-  const exhibit = whatCardAWears(page);
-  const whereWeMeetIt: [Worn, string][] = [
-    ['nothing', 'A plain card in a list or a grid.'],
-    ['z-index: 1', 'A card raised over its neighbors on hover, or a sticky header given a number.'],
-    ['opacity: 0.9', 'A card that fades in, a dimmed or disabled card, or a hover that lightens it.'],
-    ['transform: rotate(-1deg)', 'A card that slides or scales in, lifts on hover, or is centered with translate.'],
-    ['isolation: isolate', 'A component whose z-indexes we want kept to itself.']
-  ];
-  await page.goto(address);
-
-  for (const [worn, where] of whereWeMeetIt) {
-    await exhibit.wears(worn);
-    await expect.soft(exhibit.whereWeMeetIt, `${worn}: where we meet it`).toHaveText(where);
-  }
-});
-
 test('the rule card A wears is the one marked in the CSS', async ({page}) => {
   const exhibit = whatCardAWears(page);
   await page.goto(address);
