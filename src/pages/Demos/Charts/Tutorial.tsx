@@ -161,7 +161,7 @@ export const ChartsTutorial: FC = () => {
   const titled = `tutorials${useId()}`;
   return <section aria-labelledby={titled} className="tutorials">
     <h2 id={titled} className="title">let’s build this feature</h2>
-    <p className="overview paragraph">
+    <p className="paragraph pretty-wrapped">
       We are going to build this site’s live charts, feature by feature. Here is how to use this page: the card below is
       the workspace, told as a <a className="signpost"
         href="https://initialcapacity.io/insights/user-story"
@@ -178,7 +178,7 @@ export const ChartsTutorial: FC = () => {
       </blockquote>
       <figcaption className="attribution caption muted-ink">a trader</figcaption>
     </figure>
-    <p className="overview paragraph">
+    <p className="paragraph pretty-wrapped">
       If you want the exercise, stop here and build the story yourself first. The charts are
       my interpretation of that; the stories break the interpretation into features. Open one to see how I built
       it, or to compare it with yours.
