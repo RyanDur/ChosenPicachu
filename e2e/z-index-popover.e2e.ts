@@ -107,28 +107,47 @@ test('given the page before its script runs, the 9999 checkbox is disabled; once
 });
 
 test.describe('placing the list', {tag: ['@iPhone', '@desktop']}, () => {
-  test('a reader picks each place in turn, opens the list, and finds it there', async ({page}) => {
+  test('a reader picks top corner, opens the list, and finds it 16px from the window’s top and right', async ({page}) => {
     await page.goto(address);
     await siteFrame(page).hydrated();
     const menu = popoverExhibit(page);
 
     await menu.placeTheList('top corner');
     await menu.sortBy.click();
+
     await expect.poll(menu.fromTheWindow).toMatchObject({top: 16, right: 16});
-    await page.keyboard.press('Escape');
+  });
+
+  test('a reader picks bottom middle, opens the list, and finds it 16px above the window’s bottom, centered', async ({page}) => {
+    await page.goto(address);
+    await siteFrame(page).hydrated();
+    const menu = popoverExhibit(page);
 
     await menu.placeTheList('bottom middle');
     await menu.sortBy.click();
+
     await expect.poll(menu.fromTheWindow).toMatchObject({bottom: 16, offCenter: 0});
-    await page.keyboard.press('Escape');
+  });
+
+  test('a reader picks bottom corner, opens the list, and finds it 16px from the window’s bottom and left', async ({page}) => {
+    await page.goto(address);
+    await siteFrame(page).hydrated();
+    const menu = popoverExhibit(page);
 
     await menu.placeTheList('bottom corner');
     await menu.sortBy.click();
+
     await expect.poll(menu.fromTheWindow).toMatchObject({bottom: 16, left: 16});
-    await page.keyboard.press('Escape');
+  });
+
+  test('a reader picks left alone after another place, opens the list, and finds it centered again', async ({page}) => {
+    await page.goto(`${address}?list-at=bottom-corner`);
+    await siteFrame(page).hydrated();
+    const menu = popoverExhibit(page);
 
     await menu.placeTheList('left alone');
     await menu.sortBy.click();
+
     await expect.poll(() => menu.centeredInTheWindow()).toBe(true);
   });
 });
