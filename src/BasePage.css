@@ -154,17 +154,18 @@
       }
     }
   }
-
-  #root.moved-in-app {
-    transition: grid-template-columns 0.3s ease;
-  }
-
   #root:not(:has(.app-footer)) {
     grid-template-rows:
       [nav-start header-start filter-start] var(--header-block)
       [header-end main-start] 1fr
       [nav-end feedback-start] auto
       [main-end feedback-end filter-end];
+  }
+}
+
+@media (width > 1547px) and (height > 600px) {
+  #root.moved-in-app {
+    transition: grid-template-columns 0.3s ease;
   }
 }
 
