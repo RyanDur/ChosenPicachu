@@ -57,17 +57,18 @@ const placed: Record<Place, Placed> = {
   'top-corner': {
     verdict: 'The list opens in the window’s top right corner, over the page.',
     howItGotThere: <><code className="monospaced">inset</code> moves the box’s edges: <code
-      className="monospaced">--base-x-2</code>, the site’s 16px, from the top and from the right, and auto for the
-      other two. Once an edge is auto, the browser treats the auto margins as zero, so the list is no longer
-      centered. {theAnchorComesLater}</>,
+      className="monospaced">--base-x-2</code>, 16px at the default text size, from the top and from the right, and
+      auto for the other two. Once an edge is auto, the browser treats the auto margins as zero, so the list is no
+      longer centered. {theAnchorComesLater}</>,
     whereWeMeetIt: 'A banner or a notice in the corner of the window.',
     rules: ourRule('.sort-list.top-corner {')
   },
   'bottom-middle': {
     verdict: 'The list opens at the bottom of the window, centered from side to side.',
     howItGotThere: <>We leave <code className="monospaced">inset</code> alone and change only the margin. The top margin
-      stays auto and takes all the spare room, so the list rests <code className="monospaced">--base-x-2</code>, the
-      site’s 16px, above the bottom of the window, still centered from side to side. {theAnchorComesLater}</>,
+      stays auto and takes all the spare room, so the list rests <code className="monospaced">--base-x-2</code>, 16px
+      at the default text size, above the bottom of the window, still centered from side to
+      side. {theAnchorComesLater}</>,
     whereWeMeetIt: 'A toast, the short message that rises from the bottom of the window.',
     rules: ourRule('.sort-list.bottom-middle {')
   },
@@ -75,7 +76,7 @@ const placed: Record<Place, Placed> = {
     verdict: 'The list opens in the window’s bottom left corner.',
     howItGotThere: <>We name two edges by themselves. <code className="monospaced">top: auto</code> and <code
       className="monospaced">right: auto</code> let go of the top and the right, and a margin of <code
-      className="monospaced">--base-x-2</code>, the site’s 16px, holds the list off the bottom and the
+      className="monospaced">--base-x-2</code>, 16px at the default text size, holds the list off the bottom and the
       left. {theAnchorComesLater}</>,
     whereWeMeetIt: 'A help button’s panel, or a cookie notice.',
     rules: ourRule('.sort-list.bottom-corner {')
