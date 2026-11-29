@@ -12,12 +12,15 @@ case "$file" in
 esac
 git check-ignore -q "$file" && exit 0
 failed=
+# the session's direnv export reaches its Bash commands, not hooks, so the linters run under .nvmrc's Node through direnv
+run() { if command -v direnv >/dev/null; then direnv exec . "$@"; else "$@"; fi; }
 case "$file" in
   coverage/*) exit 0 ;;
-  src/*.css) report=$(npx stylelint --max-warnings 0 "$file" 2>&1) || failed=1 ;;
+  src/*.css) report=$(run npx stylelint --max-warnings 0 "$file" 2>&1) || failed=1 ;;
   *.ts | *.tsx | *.js | *.mjs | *.cjs)
-    report=$(npx oxlint --type-aware --deny-warnings "$file" 2>&1) || failed=1
-    report="$report"$'\n'$(npx eslint --no-warn-ignored --max-warnings 0 "$file" 2>&1) || failed=1 ;;
+    report=$(run npx oxlint --type-aware --deny-warnings "$file" 2>&1) || failed=1
+    report="$report"$'\n'$(run npx eslint --no-warn-ignored --max-warnings 0 "$file" 2>&1) || failed=1 ;;
+  src/*.html) report=$(run npx eslint --no-warn-ignored --max-warnings 0 "$file" 2>&1) || failed=1 ;;
   *) exit 0 ;;
 esac
 [ -z "$failed" ] && exit 0
