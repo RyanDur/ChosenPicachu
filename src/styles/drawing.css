@@ -59,7 +59,7 @@
   --side-face: var(--mint-shade);
   --side-wall: var(--mint-ink);
   --side-ink: var(--mint-ink);
-  --side-line: var(--mint-dim);
+  --side-line: var(--mint-ink);
 }
 
 .sell-side {
@@ -81,8 +81,6 @@
 }
 
 .side-line { stroke: var(--side-line, var(--primary-blue)); }
-
-.side-ink-line { stroke: var(--side-ink, var(--primary-blue)); }
 
 .side-dot { fill: var(--side-line, var(--primary-blue)); }
 
