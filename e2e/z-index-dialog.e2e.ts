@@ -35,7 +35,7 @@ test('a dialog opened with showModal() gives the buttons on the page no Tab stop
 
   const stops = await exhibit.tabStops(4);
 
-  expect(stops.filter(stop => stop === 'Delete card' || stop === 'Open')).toEqual([]);
+  expect(new Set(stops.filter(stop => stop !== ''))).toEqual(new Set(['Cancel', 'Delete']));
 });
 
 test('a dialog opened with showModal() closes on Escape', async ({page}) => {

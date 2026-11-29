@@ -17,7 +17,9 @@ export const dialogExhibit = (page: Page) => {
   const deleteCard = exhibit.getByRole('button', {name: 'Delete card', exact: true});
   const dialog = page.getByRole('dialog', {name: 'Delete this card?', exact: true});
   const cardTwo = exhibit.getByText('Card two', {exact: true});
-  const focusedName = (): Promise<string> => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '');
+  const focusedName = (): Promise<string> => page.evaluate(() => document.activeElement === document.body
+    ? ''
+    : document.activeElement?.textContent?.trim() ?? '');
   return {
     deleteCard,
     openWith: async (way: OpenedWith): Promise<void> => {
