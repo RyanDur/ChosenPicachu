@@ -22,7 +22,7 @@ export const WhatTheUserAskedFor: FC = () => {
     </figure>
     <dl className="clues paragraph">
       {clues.map(([clue, tells]) => <Fragment key={clue}>
-        <dt className="italic">“{clue}”</dt>
+        <dt className="clue italic">“{clue}”</dt>
         <dd>{tells}</dd>
       </Fragment>)}
     </dl>

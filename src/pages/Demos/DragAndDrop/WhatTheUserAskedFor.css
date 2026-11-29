@@ -1,7 +1,7 @@
 .what-the-user-asked-for {
   display: grid;
   gap: var(--base-x-1_5);
-  padding-block: var(--base-x-2);
+  padding-block: var(--base-x-3);
 
   .asked {
     display: grid;
@@ -21,5 +21,14 @@
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
     gap: var(--base-x-0_75) var(--base-x-2);
+
+    @media (width <= 760px) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0;
+
+      .clue:not(:first-child) {
+        margin-block-start: var(--base-x-1_5);
+      }
+    }
   }
 }
