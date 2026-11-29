@@ -15,6 +15,7 @@ export {Says} from './Says';
 export {Reveal} from './Reveal';
 export {Defined} from './Defined';
 export {Clues} from './Clues';
+export {ClueOverview} from './ClueOverview';
 export {Design} from './Design';
 export {Slices} from './Slices';
 export {Codes} from './Codes';
