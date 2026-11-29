@@ -219,7 +219,7 @@ export const StructurePractice: FC = () =>
       hide the lettering of a glyph, a dial’s axis label and a code
       sample’s language label, since the button’s, the dial’s or the sample’s name already says it.</p>
     <p className="paragraph">So the rule, in one line: a name, always; a role, only where no element carries the
-      meaning or I have to take one away; a state, only where the platform has none.</p>
+      meaning; a state, only where the platform has none.</p>
     <h3 className="paragraph bold">The styles-off test</h3>
     <p className="paragraph">The test is to read the page with the styles turned off. It should still say
       everything it means, in order, because that is what search engines, reader modes and assistive technology
