@@ -86,6 +86,12 @@ test.describe('a finger that lands just off a pill\'s middle', {tag: ['@iPhone',
 
     expect(await pillsAFingerCannotChoose(page, 'Second’s position is')).toEqual([]);
   });
+
+  test('every card A wears pill on what else forms a stacking context is chosen by a finger that lands just off its middle', async ({page}) => {
+    await page.goto('demos/z-index/what-else-forms-a-stacking-context/');
+
+    expect(await pillsAFingerCannotChoose(page, 'Card A wears')).toEqual([]);
+  });
 });
 
 test('the pill chosen is checked, and the pill left behind is not', {tag: ['@iPhone', '@desktop']}, async ({page}) => {
