@@ -7,3 +7,4 @@ export {positionExhibit} from './position';
 export {zIndexTab} from './tab';
 export {clearfixTray} from './clearfix';
 export {menuInTheTopLayer} from './menuInTheTopLayer';
+export {menuBesideItsButton} from './menuBesideItsButton';
