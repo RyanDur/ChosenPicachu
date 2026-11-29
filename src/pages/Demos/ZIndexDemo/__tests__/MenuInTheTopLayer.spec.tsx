@@ -77,6 +77,38 @@ describe('placing the list, in why the popover wins', () => {
     ]);
   });
 
+  test('should give the list the top corner’s class in the HTML once the reader places it there', async () => {
+    render(<TestApp at={demosAt(popoverWins)}/>);
+
+    await menuInTheTopLayer.placesTheList('top corner');
+
+    expect(await menuInTheTopLayer.listLine()).toBe('<ul id="sort" class="sort-list top-corner" popover>…</ul>');
+  });
+
+  test('should give the list the bottom middle’s class in the HTML once the reader places it there', async () => {
+    render(<TestApp at={demosAt(popoverWins)}/>);
+
+    await menuInTheTopLayer.placesTheList('bottom middle');
+
+    expect(await menuInTheTopLayer.listLine()).toBe('<ul id="sort" class="sort-list bottom-middle" popover>…</ul>');
+  });
+
+  test('should give the list the bottom corner’s class in the HTML once the reader places it there', async () => {
+    render(<TestApp at={demosAt(popoverWins)}/>);
+
+    await menuInTheTopLayer.placesTheList('bottom corner');
+
+    expect(await menuInTheTopLayer.listLine()).toBe('<ul id="sort" class="sort-list bottom-corner" popover>…</ul>');
+  });
+
+  test('should give a list left alone only its own class in the HTML', async () => {
+    render(<TestApp at={demosAt(popoverWins, '?list-at=bottom-corner')}/>);
+
+    await menuInTheTopLayer.placesTheList('left alone');
+
+    expect(await menuInTheTopLayer.listLine()).toBe('<ul id="sort" class="sort-list" popover>…</ul>');
+  });
+
   test('should mark the top corner’s rule once the reader places the list there', async () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
 

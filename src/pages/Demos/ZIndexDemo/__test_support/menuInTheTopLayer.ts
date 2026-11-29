@@ -26,6 +26,12 @@ export const menuInTheTopLayer = {
   paragraphOpening: async (opening: string): Promise<HTMLElement | undefined> =>
     within(await exhibitRegion()).getAllByRole('paragraph')
       .find(({textContent}) => (textContent ?? '').startsWith(opening)),
+  listLine: async (): Promise<string | undefined> => {
+    const [html] = within(await exhibitRegion()).getAllByRole('figure')
+      .filter(sample => (sample.textContent ?? '').startsWith('HTML'));
+    return (within(html).getByRole('code').textContent ?? '').split('\n').map(line => line.trim())
+      .find(line => line.startsWith('<ul'));
+  },
   cssLines: async (): Promise<string[]> => {
     const [css] = exhibitReads.cssSamples(await exhibitRegion());
     return (within(css).getByRole('code').textContent ?? '').split('\n').map(line => line.trim()).filter(Boolean);

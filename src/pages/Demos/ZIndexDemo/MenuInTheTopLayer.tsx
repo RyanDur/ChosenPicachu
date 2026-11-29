@@ -25,13 +25,13 @@ const places: Choice<Place>[] = [
 
 type Placed = {verdict: string; howItGotThere: ReactNode; whereWeMeetIt: string; rules: Line[]};
 
-const markup: Line[] = [
+const markup = (place: Place): Line[] => [
   lines.plain('<section class="card one">'),
   ...lines.marked([
     lines.plain('  <button popovertarget="sort">'),
     lines.plain('    Sort by'),
     lines.plain('  </button>'),
-    lines.plain('  <ul id="sort" class="sort-list" popover>…</ul>')
+    lines.plain(`  <ul id="sort" class="${classNames('sort-list', place !== 'left-alone' && place)}" popover>…</ul>`)
   ]),
   lines.plain('</section>'),
   lines.plain('<section class="card two">…</section>')
@@ -155,7 +155,7 @@ export const MenuInTheTopLayer: FC = () => {
           className="monospaced">z-index: 9999</code>.</span>
       </label>
       <section className="side-by-side">
-        <Snippet label="HTML" lines={markup}/>
+        <Snippet label="HTML" lines={markup(place)}/>
         <Snippet label="CSS" lines={[...(raised ? [...cardOneRule, lines.blank] : []), ...theBrowsersOwnRule,
           lines.blank, ...rules]}/>
       </section>
