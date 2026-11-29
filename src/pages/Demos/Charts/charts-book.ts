@@ -3,7 +3,7 @@ import {generatePath} from 'react-router';
 import {Paths} from '@navigation';
 import {ChartKind, chartKinds} from './chart-kinds';
 
-const drawTheChart: 'draw-the-chart' = 'draw-the-chart';
+const drawTheChart = 'draw-the-chart' as const;
 
 export type ChartPart = typeof drawTheChart | ChartKind;
 
