@@ -135,16 +135,16 @@
 
 @media (width > 1100px) {
   #root:has(.parts-head) {
-    --gutter: minmax(0, 0fr);
+    --side-room: minmax(0, 0fr);
 
-    grid-template-columns: max-content var(--gutter) 13fr var(--gutter) var(--base-x-16_5);
+    grid-template-columns: max-content var(--side-room) 13fr var(--side-room) var(--base-x-16_5);
     grid-template-areas:
       'nav      header header header filter'
       'nav      ...... main   ...... filter'
       'feedback ...... main   ...... filter';
 
     .app-header {
-      grid-template-columns: var(--gutter) 13fr var(--gutter);
+      grid-template-columns: var(--side-room) 13fr var(--side-room);
       grid-template-areas: '. title search';
 
       .app-title {
@@ -154,7 +154,7 @@
   }
 
   #root:has(.parts-head.parts-away) {
-    --gutter: minmax(0, 2fr);
+    --side-room: minmax(0, 2fr);
   }
 
   #root:has(.parts-head.moved-by-hand) {
