@@ -300,7 +300,7 @@ describe('the drag sort tab’s introduction', () => {
     expect(outOfReadingOrder([ask, await dragSortTab.exhibit()])).toEqual([]);
   });
 
-  test('should set each of the four clues in what the user asked for beside its reading', async () => {
+  test('should name the four clues the user said in what the user asked for', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(dragSortTab.cluesIn(await dragSortTab.ask())).toEqual([
