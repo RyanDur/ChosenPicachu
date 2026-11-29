@@ -295,23 +295,23 @@ describe('the drag sort tab’s introduction', () => {
   test('should tell what the user asked for before the exhibit', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    const ask = await dragSortTab.ask();
+    const asked = await dragSortTab.whatTheUserAskedFor();
 
-    expect(outOfReadingOrder([ask, await dragSortTab.exhibit()])).toEqual([]);
+    expect(outOfReadingOrder([asked, await dragSortTab.exhibit()])).toEqual([]);
   });
 
   test('should head what comes before the build on its own, between what the user asked for and the exhibit', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    const ask = await dragSortTab.ask();
+    const asked = await dragSortTab.whatTheUserAskedFor();
 
-    expect(outOfReadingOrder([ask, await dragSortTab.beforeWeBuild(), await dragSortTab.exhibit()])).toEqual([]);
+    expect(outOfReadingOrder([asked, await dragSortTab.beforeWeBuild(), await dragSortTab.exhibit()])).toEqual([]);
   });
 
   test('should name the four clues the user said in what the user asked for', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(dragSortTab.cluesIn(await dragSortTab.ask())).toEqual([
+    expect(dragSortTab.cluesIn(await dragSortTab.whatTheUserAskedFor())).toEqual([
       '“the order is mine”',
       '“belongs above something else”',
       '“pick it up and put it there”',
