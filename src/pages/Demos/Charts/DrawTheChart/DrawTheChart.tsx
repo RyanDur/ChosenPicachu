@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {has} from '@ryandur/sand';
 import {classNames} from '@components';
 import {PartSection} from '@pages/Demos/PartSection';
 import {ThePart} from '@pages/Demos/the-part';
@@ -28,7 +29,7 @@ const pointsLines = (points: readonly PrintedPoint[]): string[] => {
   const rest = points.slice(pointsShownOnTheFirstLine);
   return [
     `    points="${pairs(shownFirst)}`,
-    rest.length > 0 ? `            ${pairs(rest)}"/>` : '    "/>'
+    has(rest) ? `            ${pairs(rest)}"/>` : '    "/>'
   ];
 };
 
