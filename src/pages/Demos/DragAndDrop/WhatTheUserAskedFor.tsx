@@ -1,4 +1,5 @@
 import {FC, Fragment, useId} from 'react';
+import {Attribution, Quotation, Quote} from '@components/Quotation';
 import {ClueOverview} from '../Recipe';
 import './WhatTheUserAskedFor.css';
 
@@ -14,12 +15,11 @@ export const WhatTheUserAskedFor: FC = () => {
   return <section className="what-the-user-asked-for" aria-labelledby={headingId}>
     <h2 id={headingId} className="caption uppercase">What the user asked for</h2>
     <ClueOverview/>
-    <figure className="asked">
-      <blockquote className="quote paragraph italic trim-bar-beside">These priorities are mine, and the order is mine.
-        When something belongs above something else, I want to pick it up and put it there, and see it stay where I
-        dropped it.</blockquote>
-      <figcaption className="attribution caption muted-ink">a user</figcaption>
-    </figure>
+    <Quotation>
+      <Quote voice="paragraph">These priorities are mine, and the order is mine. When something belongs above
+        something else, I want to pick it up and put it there, and see it stay where I dropped it.</Quote>
+      <Attribution>a user</Attribution>
+    </Quotation>
     <dl className="clues paragraph">
       {clues.map(([clue, tells]) => <Fragment key={clue}>
         <dt className="clue italic">“{clue}”</dt>
