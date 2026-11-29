@@ -1,4 +1,5 @@
 import {expect} from '@playwright/test';
+import {not} from '@ryandur/sand';
 import {test} from './__test_support/journey';
 import {whatCardAWears, type Worn} from './__test_support';
 
@@ -44,7 +45,7 @@ test('every property card A can wear drops its list under card B', async ({page}
   for (const worn of formsAContext) {
     await exhibit.wears(worn);
     const under = await expect.poll(exhibit.onTopWhereTheListMeetsCardB).toBe('card B').then(() => true, () => false);
-    if (!under) listNotUnderCardB.push(worn);
+    if (not(under)) listNotUnderCardB.push(worn);
   }
 
   expect(listNotUnderCardB).toEqual([]);
