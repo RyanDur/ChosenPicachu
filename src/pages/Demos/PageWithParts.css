@@ -148,7 +148,7 @@
       grid-template-areas: '. title search';
 
       .app-title {
-        padding-inline-start: 0;
+        padding-inline-start: var(--page-inset);
       }
     }
   }
