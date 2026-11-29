@@ -13,6 +13,7 @@ export const dialogExhibit = (page: Page) => {
   const openedWith = pillSwitch(page, 'Open the dialog with');
   const chosenPill = (way: OpenedWith) => page.getByRole('group', {name: 'Open the dialog with', exact: true})
     .getByRole('radio', {name: way, exact: true, checked: true, includeHidden: true});
+  const showsTheWay = (way: OpenedWith): Promise<void> => chosenPill(way).waitFor({state: 'attached'});
   const deleteCard = exhibit.getByRole('button', {name: 'Delete card', exact: true});
   const dialog = page.getByRole('dialog', {name: 'Delete this card?', exact: true});
   const cardTwo = exhibit.getByText('Card two', {exact: true});
@@ -21,8 +22,9 @@ export const dialogExhibit = (page: Page) => {
     deleteCard,
     openWith: async (way: OpenedWith): Promise<void> => {
       await openedWith.choose(way);
-      await chosenPill(way).waitFor({state: 'attached'});
+      await showsTheWay(way);
     },
+    showsTheWay,
     openTheDialog: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       await deleteCard.focus();

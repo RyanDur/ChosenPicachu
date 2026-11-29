@@ -139,6 +139,7 @@ test('a dialog left open with show() opens with showModal() after Forward to the
   await page.goBack();
   await exhibit.openTheDialog();
   await page.goForward();
+  await exhibit.showsTheWay('showModal()');
 
   await exhibit.openTheDialog();
 
