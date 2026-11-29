@@ -91,7 +91,7 @@ test('a reader follows why 9999 still loses from the z-index tab to its page and
   await expect(nestingExhibit(page).verdict).toHaveText('Card A forms no context yet.');
 });
 
-test('a reader follows what else forms a stacking context from the z-index tab to its page, with the wear in the address kept on the chooser', async ({page}) => {
+test('a reader follows what else forms a stacking context from the z-index tab to its page, with the wear in the address kept on card A', async ({page}) => {
   await page.goto('demos/z-index/?wears=opacity');
   await siteFrame(page).hydrated();
 
@@ -99,7 +99,7 @@ test('a reader follows what else forms a stacking context from the z-index tab t
 
   await expect(page).toHaveURL(/demos\/z-index\/what-else-forms-a-stacking-context\/\?wears=opacity$/);
   await expect(page.getByText('Z-index · part 4 of 7', {exact: true})).toBeVisible();
-  expect(await whatCardAWears(page).chosen()).toBe('opacity: 0.9');
+  await expect.poll(whatCardAWears(page).chosen).toBe('opacity: 0.9');
 });
 
 test('a reader follows why 9999 still loses’s foot on to the next part’s page, with the raised card kept in the address', async ({page}) => {
