@@ -314,4 +314,12 @@ describe('the exhibit’s source', () => {
     expect(listings.sourceLink(listing)).toEqual(['Accordions/InclusiveHtmlAlone.tsx on GitHub',
       expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/InclusiveHtmlAlone\.tsx$/)]);
   });
+
+  test('should, with exclusive chosen, link name to MDN in the note on the shared name', async () => {
+    render(<TestApp at={demosAt('accordions', '?type=exclusive')}/>);
+
+    const itsSource = await explanation.part(source);
+
+    expect(explanation.linksBeside(itsSource, /^Details that share a/)).toEqual([['name', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details#name']]);
+  });
 });
