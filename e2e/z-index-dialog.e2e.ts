@@ -27,7 +27,7 @@ test('a dialog opened with show() lets the Tab key go on past its buttons to Ope
   expect(stops).toEqual(['Delete', 'Open']);
 });
 
-test('a dialog opened with showModal() gives the buttons on the page no Tab stop until it closes', async ({page}) => {
+test('a dialog opened with showModal() gives the buttons on the page no Tab stop while it is open', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
   await exhibit.openWith('showModal()');
