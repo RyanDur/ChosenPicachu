@@ -20,7 +20,6 @@ export type Drawing = {
   points: readonly PrintedPoint[];
   first: PrintedPoint;
   newest: PrintedPoint;
-  firstPrice: number;
   newestPrice: number;
   highest: number;
   lowest: number;
@@ -32,15 +31,13 @@ const drawn = (buckets: number): Drawing => {
   const prices = closes.slice(0, buckets);
   const points = sparkline.points(prices.map((price, at) => ({at, price})), width, height, bucketsOfHeadroom)
     .map(({x, y}) => ({x: printed.tenths(x), y: printed.tenths(y)}));
-  const firstPrice = prices[0];
   const newestPrice = prices[prices.length - 1];
-  const rising = newestPrice >= firstPrice;
+  const rising = newestPrice >= prices[0];
   return {
     prices,
     points,
     first: points[0],
     newest: points[points.length - 1],
-    firstPrice,
     newestPrice,
     highest: Math.max(...prices),
     lowest: Math.min(...prices),
