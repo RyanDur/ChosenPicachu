@@ -94,7 +94,7 @@ const comparedWith = {
 };
 
 const buttonLook =
-  'button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before';
+  'button little-button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before';
 
 export const MenuInTheTopLayer: FC = () => {
   const {'card-one-z': cardOneZ, updateSearchParams, removeSearchParams} = useSearchParamsObject({

@@ -11,14 +11,6 @@
     .buckets-legend {
       margin-block-end: var(--base-x-0_75);
     }
-
-    .button {
-      padding: 0 var(--base-x-1_25);
-
-      @media (pointer: fine) {
-        min-block-size: var(--base-x-4);
-      }
-    }
   }
 
   .little-view {
