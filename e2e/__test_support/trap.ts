@@ -1,5 +1,5 @@
 import type {Page} from '@playwright/test';
-import {markedRulesIn, onTopWhereTheListMeetsCardB, type OnTop} from './nesting';
+import {drawingReads, type OnTop} from './drawing-reads';
 import {pillSwitch} from './pills';
 
 export type Worn = 'nothing' | 'z-index: 1' | 'opacity: 0.9' | 'transform: rotate(-1deg)' | 'isolation: isolate';
@@ -13,9 +13,9 @@ export const whatCardAWears = (page: Page) => {
     wears: (worn: Worn): Promise<void> => wears.choose(worn),
     choices: (): Promise<string[]> => wears.names(),
     chosen: (): Promise<string> => wears.chosen(),
-    onTopWhereTheListMeetsCardB: (): Promise<OnTop> => onTopWhereTheListMeetsCardB(drawing),
+    onTopWhereTheListMeetsCardB: (): Promise<OnTop> => drawingReads.onTopWhereTheListMeetsCardB(drawing),
     cardA: drawing.getByText(/^Card A ·/),
-    markedRules: (): Promise<string[]> => markedRulesIn(css),
+    markedRules: (): Promise<string[]> => drawingReads.markedRulesIn(css),
     verdict: exhibit.getByRole('status', {name: 'what the browser drew'})
   };
 };
