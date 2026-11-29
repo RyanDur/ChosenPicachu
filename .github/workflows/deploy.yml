@@ -10,7 +10,7 @@ on:
 
 # runs start in push order, and a newer run replaces one still waiting, so the last site published is main's
 concurrency:
-  group: deploy
+  group: deploy-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -31,12 +31,21 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           pull=
+          read=
           # GitHub links a commit to its pull request a moment after the merge, so the lookup waits for it
           for wait in 0 10 20 40; do
             sleep "$wait"
-            pull=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" -q '[.[] | select(.merged_at != null and .base.ref == "main")][0].number // empty') || pull=
+            if pull=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" -q '[.[] | select(.merged_at != null and .base.ref == "main")][0].number // empty'); then
+              read=yes
+            else
+              pull=
+            fi
             [ -n "$pull" ] && break
           done
+          if [ -z "$read" ]; then
+            echo "::error::$GITHUB_SHA's pull requests could not be read from GitHub, so it is not known which site is this commit's"
+            exit 1
+          fi
           if [ -z "$pull" ]; then
             echo "::error::$GITHUB_SHA came from no merged pull request, so no passing checks built it"
             exit 1
@@ -93,7 +102,8 @@ jobs:
             echo "::error::$source's head $head did not pass ready, so its site is not taken"
             exit 1
           fi
-          if [ -z "$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id')" ]; then
+          site=$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id') || unread "run $run's site"
+          if [ -z "$site" ]; then
             echo "::error::$source changed documents alone, so its checks built no site, or the site has expired; the site live now is the last one deployed"
             exit 1
           fi
