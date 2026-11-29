@@ -4,6 +4,7 @@ import {classNames} from '@components';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
 import sheet from './AContextInsideAContext.css?sample';
+import drawingSheet from './ZIndexDemo.css?sample';
 import './ZIndexDemo.css';
 import './AContextInsideAContext.css';
 
@@ -18,7 +19,9 @@ const steps: Choice<Step>[] = [
 
 type Told = {story: string; verdict: string; markup: Line[]; rules: Line[]};
 
-const ruleFor = (anchor: string): Line[] => carve.unit(sheet, anchor);
+const cardARule = carve.unit(sheet, '.card-a {');
+const cardBRule = carve.unit(drawingSheet, '.card-b {');
+const listRule = carve.unit(drawingSheet, '.list {');
 
 const rulesShown = (...rules: Line[][]): Line[] =>
   lines.fromTheExhibit(rules.flatMap((rule, at) => at === 0 ? rule : [lines.blank, ...rule]));
@@ -33,13 +36,13 @@ const told: Record<Step, Told> = {
     story: 'A stacking context is a group of boxes the browser orders together, as it did with the pile. Here the page holds two cards.',
     verdict: 'Card A forms no context yet.',
     markup: cardsBeside,
-    rules: rulesShown(ruleFor('.card-b {'))
+    rules: rulesShown(cardBRule)
   },
   'a-context-inside': {
     story: 'Contexts nest, the way elements do. Card A now forms a context of its own. The browser ranks the boxes inside card A only against each other, then stacks card A as one box in the page.',
     verdict: 'Card A is now a context inside the page.',
     markup: cardsBeside,
-    rules: rulesShown(ruleFor('.card-b {'), lines.marked(ruleFor('.card-a {')))
+    rules: rulesShown(cardBRule, lines.marked(cardARule))
   },
   'the-list-inside': {
     story: 'We write a list inside card A and give it a z-index of 9999. The browser ranks that 9999 only against what else is in card A. Then it stacks card A as one box against card B, and there card B’s 1 is the larger number.',
@@ -51,13 +54,13 @@ const told: Record<Step, Told> = {
       lines.plain('</section>'),
       lines.plain('<section class="card card-b">Card B</section>')
     ],
-    rules: rulesShown(ruleFor('.card-b {'), ruleFor('.card-a {'), lines.marked(ruleFor('.list {')))
+    rules: rulesShown(cardBRule, cardARule, lines.marked(listRule))
   },
   'the-list-outside': {
     story: 'Now we write the list at the page’s level, beside the cards. The browser compares its 9999 with card B’s 1, and the list wins. The number did not change. Where we wrote the list did.',
     verdict: 'The list opens over card B.',
     markup: [...cardsBeside, ...lines.marked([lines.plain('<ul class="list">…</ul>')])],
-    rules: rulesShown(ruleFor('.card-b {'), ruleFor('.card-a {'), ruleFor('.list {'))
+    rules: rulesShown(cardBRule, cardARule, listRule)
   }
 };
 

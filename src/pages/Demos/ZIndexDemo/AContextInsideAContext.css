@@ -1,53 +1,9 @@
 .context-inside {
     .nesting-steps { container-type: inline-size; }
 
-    .nesting-drawing {
-        position: relative;
-        isolation: isolate;
-        display: grid;
-        gap: var(--base-x-1_5);
-        padding: var(--base-x-1_5);
-
-        &.isolating {
-            .card-a {
-                isolation: isolate;
-            }
-        }
-
-        .card-b {
-            position: relative;
-            z-index: 1;
-        }
-
-        .list {
-            position: absolute;
-            z-index: 9999;
-        }
-
-        .nested-card {
-            box-sizing: border-box;
-            margin: 0;
-            padding: var(--base) var(--base-x-2);
-            text-align: end;
-        }
-
-        .shorter {
-            block-size: var(--base-x-9);
-        }
-
-        .taller {
-            block-size: var(--base-x-12);
-        }
-
-        .listed {
-            box-sizing: border-box;
-            inset-block-start: var(--base-x-5);
-            inset-inline-start: var(--base-x-2);
-            inline-size: 50%;
-            block-size: var(--base-x-14);
-            margin: 0;
-            padding: var(--base) var(--base-x-2);
-            text-align: start;
+    .nesting-drawing.isolating {
+        .card-a {
+            isolation: isolate;
         }
     }
 }
