@@ -66,8 +66,8 @@ describe('the menu beside its button, in let’s build this feature', () => {
 
     await menuBesideItsButton.stepsTo('3 · A second placement');
 
-    const howItGotThere = await menuBesideItsButton.howItGotThere(
-      'position-try-fallbacks gives the browser a second placement to try'
+    const howItGotThere = menuBesideItsButton.howItGotThere(
+      /^position-try-fallbacks gives the browser a second placement to try/
     );
 
     expect(howItGotThere).toHaveTextContent(new RegExp('Scroll the page until the Sort by button nears the bottom of ' +
