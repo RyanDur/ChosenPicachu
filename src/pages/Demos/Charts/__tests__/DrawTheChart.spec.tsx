@@ -120,6 +120,12 @@ describe('drawing the chart', () => {
     expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104$/);
   });
 
+  test('should draw the first four buckets when an address asks for fewer buckets than there are', async () => {
+    render(<TestApp at={chartPageAt('draw-the-chart', '?buckets=3')}/>);
+
+    expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104$/);
+  });
+
   test('should stay at seven buckets when the reader adds another', async () => {
     render(<TestApp at={chartPageAt('draw-the-chart', '?buckets=7')}/>);
 
