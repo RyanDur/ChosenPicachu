@@ -20,4 +20,10 @@
             position-area: block-end;
         }
     }
+
+    .flips {
+        .sort-list {
+            position-try-fallbacks: flip-block;
+        }
+    }
 }

@@ -7,6 +7,12 @@ const centered = (shown: Locator): Promise<boolean> => shown.evaluate(element =>
   return offCenter(left, right, clientWidth) <= 1 && offCenter(top, bottom, clientHeight) <= 1;
 });
 
-type InTheWindow = {centered: typeof centered};
+const whole = (shown: Locator): Promise<boolean> => shown.evaluate(element => {
+  const {left, right, top, bottom} = element.getBoundingClientRect();
+  const {clientWidth, clientHeight} = document.documentElement;
+  return left >= 0 && top >= 0 && right <= clientWidth && bottom <= clientHeight;
+});
 
-export const inTheWindow: InTheWindow = {centered};
+type InTheWindow = {centered: typeof centered; whole: typeof whole};
+
+export const inTheWindow: InTheWindow = {centered, whole};
