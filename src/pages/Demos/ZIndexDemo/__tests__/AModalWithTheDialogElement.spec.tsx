@@ -14,7 +14,15 @@ describe('a modal with the dialog element, on its own page', () => {
     expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 7 of 8');
   });
 
-  test('should link why the popover wins, the part it assumes, to its page with the raised card carried', async () => {
+  test('should link why Third is on top, the first part it assumes, to its page with the raised card carried', async () => {
+    render(<TestApp at={demosAt(aModal, '?raised=second')}/>);
+
+    const opener = explanation.opener(await explanation.part(title));
+
+    expect(explanation.linkNamed(opener, 'Why Third is on top')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?raised=second'));
+  });
+
+  test('should link why the popover wins, the last part it assumes, to its page with the raised card carried', async () => {
     render(<TestApp at={demosAt(aModal, '?raised=second')}/>);
 
     const opener = explanation.opener(await explanation.part(title));
