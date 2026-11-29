@@ -70,25 +70,25 @@ export const MenuInTheTopLayer: FC = () => {
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
         <section className="little-view">
-          <section className={classNames('little-page focus-ringed', raised && 'card-one-raised')}
+          <section className={classNames('little-page tab-stops focus-ringed', raised && 'card-one-raised')}
             aria-label="The little page" tabIndex={0}>
             <TextOnThePage/>
             <section className="one little-card words-and-button plan-blue hairline-outline rounded-corners">
               <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
-                className="button card hairline-outline rounded-corners paragraph ink attentive reachable">Sort by</button>
+                className="button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before">Sort by</button>
               <p className="paragraph">Card one</p>
               <ul id={listId} popover="auto" aria-labelledby={sortById}
                 className="sort-list plan-mint hairline-outline rounded-corners lifted">
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <button type="button" tabIndex={0} popoverTarget={listId} popoverTargetAction="hide"
-                    className="button card hairline-outline rounded-corners paragraph ink attentive reachable">{choice}</button>
+                    className="button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before">{choice}</button>
                 </li>)}
               </ul>
             </section>
             <section className="two little-card words-and-button plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
               <button type="button" tabIndex={0}
-                className="button card hairline-outline rounded-corners paragraph ink attentive reachable">Open</button>
+                className="button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before">Open</button>
             </section>
           </section>
         </section>
