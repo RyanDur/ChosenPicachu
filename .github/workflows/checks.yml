@@ -4,7 +4,7 @@ on:
     branches:
       - main
 concurrency:
-  group: checks-${{ github.event.pull_request.number || github.sha }}
+  group: checks-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 jobs:
   changes:
@@ -22,11 +22,9 @@ jobs:
           PULL: ${{ github.event.pull_request.number }}
         run: |
           site=true
-          if [ -n "$PULL" ]; then
-            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PULL/files" -q '.[] | .filename, (.previous_filename // empty)') || files=
-            # the files endpoint lists at most 3000 files and drops the rest without saying so
-            [ "$(wc -l <<< "$files")" -ge 3000 ] && files=
-          fi
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PULL/files" -q '.[] | .filename, (.previous_filename // empty)') || files=
+          # the files endpoint lists at most 3000 files and drops the rest without saying so
+          [ "$(wc -l <<< "$files")" -ge 3000 ] && files=
           if [ -n "${files:-}" ]; then
             if ! grep -qvE '^docs/|\.md$' <<< "$files"; then
               site=false
@@ -51,12 +49,11 @@ jobs:
     outputs:
       budgeted: ${{ steps.budgeted.outputs.matrix }}
     steps:
-      # the pull request's own head is built, never GitHub's temporary merge commit: the head stays on GitHub after the
-      # merge, so the samples' links to it keep working, and the branch is up to date with main, so its tree is the
-      # tree the rebase lands
+      # the pull request's own head is built, never GitHub's temporary merge commit, which is gone after the merge while
+      # the head stays, so the samples' links to it keep working
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -116,7 +113,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -159,7 +156,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -199,7 +196,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -221,7 +218,7 @@ jobs:
   review:
     needs: [changes, build_test]
     if: >-
-      !cancelled() && github.event_name == 'pull_request' && needs.changes.result == 'success'
+      !cancelled() && needs.changes.result == 'success'
       && contains(fromJSON('["success", "skipped"]'), needs.build_test.result)
     runs-on: ubuntu-26.04
     permissions:
@@ -236,7 +233,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v5
