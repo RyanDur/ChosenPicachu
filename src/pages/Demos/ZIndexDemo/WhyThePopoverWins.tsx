@@ -57,9 +57,9 @@ export const WhyThePopoverWins: FC = () => <>
         address, and the exhibit reads its words from there.</p>
     </li>
     <li className="run">
-      <p className="paragraph">With the old way, any card around the menu that forms a stacking context traps it, and
-        script has to open it, close it and watch for clicks outside, as card one’s list
-        in <PartLink part="what-else-forms-a-stacking-context"/> shows. The new way costs placement. A list in the top
+      <p className="paragraph">With the old way, any card around the menu that forms a stacking context traps it, as
+        card A’s list in <PartLink part="what-else-forms-a-stacking-context"/> shows, and script has to open it, close
+        it and watch for clicks outside. The new way costs placement. A list in the top
         layer is placed against the window, not its card, so it no longer sits under its button by itself.</p>
     </li>
     <li className="run">

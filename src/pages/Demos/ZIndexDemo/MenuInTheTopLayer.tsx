@@ -7,6 +7,7 @@ import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
 import sheet from './MenuInTheTopLayer.css?sample';
+import './ZIndexDemo.css';
 import './LittleWindow.css';
 import './MenuInTheTopLayer.css';
 

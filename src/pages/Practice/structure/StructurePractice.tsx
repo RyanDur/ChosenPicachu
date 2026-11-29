@@ -197,20 +197,12 @@ export const StructurePractice: FC = () =>
     <p className="paragraph">Here is what ARIA last looks like on this site. Every role it writes can be read in a
       minute. The banners are a section with role <code className="monospaced">alert</code>, and the old-style banner,
       a paragraph, carries the same role, because there is no alert element. The reader raises that banner in the
-      z-index part <PartLink part="why-a-fixed-banner-still-loses"/>. In the z-index
-      part <PartLink part="what-else-forms-a-stacking-context"/>, script opens an old-way menu to show what the
-      platform now does for free. That menu is a menu element holding a list of buttons, with
-      role <code className="monospaced">menu</code> and <code className="monospaced">menuitem</code>, and role <code className="monospaced">none</code> on each list item. A screen reader reads a menu element as a list, not as a menu, and
-      the list item’s own
-      role would get in the way. The popover menu in the z-index
+      z-index part <PartLink part="why-a-fixed-banner-still-loses"/>. The popover menu in the z-index
       part <PartLink part="why-the-popover-wins"/> carries no role at all. A term’s definition, the small card
       that opens from a word in a tutorial, has role <code className="monospaced">definition</code>. The Record’s period
       samples are a pre with
       role <code className="monospaced">group</code> and a name, so a screen reader can land on a sample as one thing.
-      That is the whole list. Each
-      role but <code className="monospaced">none</code> is there because no element carries that meaning; <code
-      className="monospaced">none</code> is there to take a meaning
-      away.</p>
+      That is the whole list. Each role is there because no element carries that meaning.</p>
     <p className="paragraph">Names are on the places that need them: every landmark that appears more than once, the
       feedback dialog, the rail, and every button whose text is a glyph, the dismiss on a banner, the grip on a row,
       the resize handle on a column.</p>
@@ -219,8 +211,7 @@ export const StructurePractice: FC = () =>
       I write four by hand, where the platform has none. <code className="monospaced">aria-sort</code> marks which way a th’s column is sorted, because a th has no sort state of
       its own. <code className="monospaced">aria-current</code> marks the one of several that is current: the rail’s page, a tab,
       a menu’s chosen item. <code className="monospaced">aria-expanded</code> says that a button has opened something the platform does not
-      know is open: the old-way
-      menu’s, the Expand button on the pile of cards in the z-index part <PartLink part="why-third-is-on-top"/>, and the Hide
+      know is open: the Expand button on the pile of cards in the z-index part <PartLink part="why-third-is-on-top"/>, and the Hide
       parts button beside each part. <code
       className="monospaced">aria-hidden</code> hides what a screen reader should not read as prose. An image’s <code className="monospaced">alt</code> is its text for a screen reader. I hide each drawing whole, since its
       caption says what it shows: a drawing in the page’s markup by <code className="monospaced">aria-hidden</code>,

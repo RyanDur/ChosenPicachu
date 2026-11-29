@@ -36,6 +36,22 @@
         block-size: var(--base-x-12);
     }
 
+    .forms-context {
+        z-index: 1;
+    }
+
+    .faded {
+        opacity: 0.9;
+    }
+
+    .turned {
+        transform: rotate(-1deg);
+    }
+
+    .isolated {
+        isolation: isolate;
+    }
+
     .listed {
         box-sizing: border-box;
         inset-block-start: var(--base-x-5);
@@ -108,102 +124,7 @@
     }
 }
 
-.trap-steps {
+.where-we-meet-it {
     display: grid;
     gap: var(--base-x-0_5);
-    list-style-type: decimal;
-
-    & > * {
-        margin-inline-start: var(--base-x-2_5);
-    }
-}
-
-.context-choice {
-    flex-basis: 100%;
-    display: flex;
-    align-items: center;
-    gap: var(--base);
-}
-
-.wears {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--base) var(--base-x-2_5);
-
-    .paragraph {
-        flex-basis: 100%;
-        float: inline-start;
-    }
-}
-
-.context-chooser {
-    display: grid;
-
-    & > :not(:first-child, :empty) {
-        margin-block-start: var(--base-x-1_25);
-    }
-
-    .old-way-cards {
-        display: grid;
-        gap: var(--base-x-2_5);
-    }
-
-    .old-way-cards:has(.sort-choices) {
-        padding-block-end: var(--base-x-7);
-    }
-
-    .old-way-card {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--base);
-        padding: var(--base-x-1_25);
-
-        .paragraph {
-            flex-basis: 100%;
-        }
-
-        .button {
-            max-inline-size: 100%;
-            padding: var(--base-x-0_5) var(--base-x-2);
-            white-space: normal;
-        }
-    }
-
-    .positioned {
-        position: relative;
-    }
-
-    .forms-context {
-        z-index: 1;
-    }
-
-    .sort-choices {
-        position: absolute;
-        z-index: 9999;
-        inset-block-start: calc(100% - var(--base-x-1_25));
-        inset-inline-start: var(--base-x-1_25);
-    }
-
-    .old-way-card .button {
-        anchor-name: --sort-by;
-    }
-
-    .old-way-card .sort-choices {
-        position-anchor: --sort-by;
-        inset-block-start: anchor(end);
-        inset-inline-start: anchor(start);
-    }
-
-    .faded {
-        opacity: 0.9;
-    }
-
-    .turned {
-        transform: rotate(-1deg);
-    }
-
-    .isolated {
-        isolation: isolate;
-    }
 }
