@@ -46,9 +46,9 @@ const HtmlListing: FC = () => {
   const {first, points, side} = useBuckets().drawing;
   return <AnnotatedListing heading="HTML · what it means, and when we change it">
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown([`<svg class="${side}"`])}/></PieceCode>
-      <PieceNote when="Changes when the newest close crosses the first.">buy-side while the newest close is at or
-        above the first, sell-side below it.</PieceNote>
+      <PieceCode><InkedLines label="HTML" lines={shown([`<svg class="hand-drawn-line ${side}"`])}/></PieceCode>
+      <PieceNote when="Changes when the newest close crosses the first.">hand-drawn-line never changes. buy-side
+        while the newest close is at or above the first, sell-side below it.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={shown(['     aria-hidden="true"'])}/></PieceCode>
@@ -102,6 +102,12 @@ const HtmlListing: FC = () => {
 const CssListing: FC = () => {
   const {newest} = useBuckets().drawing;
   return <AnnotatedListing heading="CSS · what it means, and when we change it">
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown(['.hand-drawn-line {', '  overflow: visible;', '}'])}/>
+      </PieceCode>
+      <PieceNote when="Never changes.">Lets the dot and the line draw past the drawing’s edge, so a close at the top
+        or bottom shows whole.</PieceNote>
+    </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['.trend {', '  stroke: currentColor;'])}/></PieceCode>
       <PieceNote when="Never changes.">Draws the line in the color of the text around it.</PieceNote>
