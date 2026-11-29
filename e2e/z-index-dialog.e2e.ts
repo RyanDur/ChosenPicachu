@@ -33,7 +33,7 @@ test('a dialog opened with showModal() gives the buttons on the page no Tab stop
   await exhibit.openWith('showModal()');
   await exhibit.openTheDialog();
 
-  const stops = (await exhibit.focusStopsFromOpen(4)).filter(({name}) => name !== '');
+  const stops = (await exhibit.focusStopsFromOpen(4)).filter(({onThePage}) => onThePage);
 
   expect(stops.filter(({inTheDialog}) => !inTheDialog)).toEqual([]);
   expect(stops.map(({name}) => name)).toEqual(expect.arrayContaining(['Cancel', 'Delete']));
