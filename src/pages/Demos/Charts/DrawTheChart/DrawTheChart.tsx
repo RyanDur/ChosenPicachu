@@ -1,0 +1,186 @@
+import {FC} from 'react';
+import {classNames} from '@components';
+import {PartSection} from '@pages/Demos/PartSection';
+import {ThePart} from '@pages/Demos/the-part';
+import {PartLeadIn} from '@pages/Demos/PartLeadIn';
+import {PartOpening} from '@pages/Demos/PartOpening';
+import {PartDemo} from '@pages/Demos/PartDemo';
+import {PartFoot} from '@pages/Demos/PartFoot';
+import {AnnotatedListing, InkedLines, Line, lines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
+import {Exhibit, ExhibitFoot, Verdict} from '../../Exhibit';
+import {chartsBook} from '../charts-book';
+import {usePlaceInTheBook} from '../usePlaceInTheBook';
+import {Drawing, handDrawn, PrintedPoint} from './hand-drawn';
+import {useBuckets} from './useBuckets';
+import '../../Recipe/Recipe.css';
+import '../../Tutorials.css';
+import '../../LittleWindow.css';
+import './DrawTheChart.css';
+
+const exhibitName = 'A line through the closing prices';
+
+const pointsShownOnTheFirstLine = 4;
+
+const pairs = (points: readonly PrintedPoint[]): string => points.map(({x, y}) => `${x},${y}`).join(' ');
+
+const pointsLines = (points: readonly PrintedPoint[]): string[] => {
+  const shownFirst = points.slice(0, pointsShownOnTheFirstLine);
+  const rest = points.slice(pointsShownOnTheFirstLine);
+  return [
+    `    points="${pairs(shownFirst)}`,
+    rest.length > 0 ? `            ${pairs(rest)}"/>` : '    "/>'
+  ];
+};
+
+const shown = (written: readonly string[]): Line[] => written.map(lines.plain);
+
+const resultOf = ({prices, newestPrice, rising}: Drawing): string =>
+  `${prices.length} closing prices, one line. The newest close is ${newestPrice}, ` +
+  `${rising ? 'at or above' : 'below'} the first, so the line is ${rising ? 'green' : 'orange'}.`;
+
+const HtmlListing: FC<{readonly drawing: Drawing}> = ({drawing: {first, points}}) =>
+  <AnnotatedListing heading="HTML · what it means, and when we change it">
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={shown([
+        `<svg viewBox="0 0 ${handDrawn.width} ${handDrawn.height}"`,
+        '     preserveAspectRatio="none">'
+      ])}/></PieceCode>
+      <PieceNote when="Never changes."><code className="monospaced">viewBox</code> gives the drawing its own
+        coordinates: it starts at 0,0 in the top left and is 240 across and 60 down. <code
+        className="monospaced">{'preserveAspectRatio="none"'}</code> lets the browser stretch that drawing to fill
+        its box without keeping its shape.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={shown([
+        '  <line class="baseline"',
+        `        x1="0" x2="${handDrawn.width}"`,
+        `        y1="${first.y}" y2="${first.y}"/>`
+      ])}/></PieceCode>
+      <PieceNote when="Changes when the highest or the lowest close changes.">A straight line from one point to
+        another. <code className="monospaced">x1</code> and <code className="monospaced">x2</code> take it from the
+        left edge to the right. <code className="monospaced">y1</code> and <code className="monospaced">y2</code> are
+        both the height of the first close, so it runs level. We write it by hand for now. Once the trades are live,
+        the script sets it.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={shown([
+        '  <polyline class="trend" fill="none"',
+        ...pointsLines(points)
+      ])}/></PieceCode>
+      <PieceNote when="Changes on every trade.">A line through a list of points. Each pair is across, then
+        down. <code className="monospaced">{'fill="none"'}</code> stops the browser from filling the shape the line
+        encloses. We write the list by hand for now. Once the trades are live, the script sets it.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={shown(['  <circle class="marker" r="3"/>', '</svg>'])}/></PieceCode>
+      <PieceNote when="Never changes.">A circle of radius 3, drawn at 0,0. The CSS below moves it to the newest
+        point.</PieceNote>
+    </Piece>
+  </AnnotatedListing>;
+
+const CssListing: FC<{readonly drawing: Drawing}> = ({drawing: {newest}}) =>
+  <AnnotatedListing heading="CSS · what it means, and when we change it">
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown(['.trend {', '  vector-effect: non-scaling-stroke;', '}'])}/>
+      </PieceCode>
+      <PieceNote when="Never changes.">Keeps the line the same thickness however far the drawing is
+        stretched.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown(['.baseline {', '  stroke-dasharray: 4 4;', '}'])}/></PieceCode>
+      <PieceNote when="Never changes.">Draws the line as dashes: 4 units of line, then 4 units of gap.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown([
+        '.marker {',
+        `  translate: ${newest.x}px ${newest.y}px;`,
+        '  transition: translate 300ms ease-out;',
+        '}'
+      ])}/></PieceCode>
+      <PieceNote when="The translate changes on every trade."><code className="monospaced">translate</code> moves
+        the dot from 0,0 to the newest point: across, then down. When it changes, the browser moves the dot there
+        over 300 milliseconds. We write the place by hand for now. Once the trades are live, the script sets
+        it.</PieceNote>
+    </Piece>
+  </AnnotatedListing>;
+
+const TheDrawing: FC<{readonly drawing: Drawing}> = ({drawing: {first, newest, points, highest, lowest, side}}) =>
+  <section className="little-window card hairline-outline rounded-corners">
+    <p className="little-bar caption uppercase field hairline-rule-below">The drawing · 240 across, 60 down</p>
+    <section className="little-view">
+      <p className="caption monospaced">highest close: {highest}</p>
+      <svg className={classNames('hand-drawn-line', side)} viewBox={`0 0 ${handDrawn.width} ${handDrawn.height}`}
+        preserveAspectRatio="none" role="img" aria-label={exhibitName}>
+        <line className="baseline drawn" x1={0} x2={handDrawn.width} y1={first.y} y2={first.y}/>
+        <polyline className="trend side-line" fill="none" points={pairs(points)}/>
+        <circle className="marker side-dot" r={3} style={{translate: `${newest.x}px ${newest.y}px`}}/>
+      </svg>
+      <p className="caption monospaced">lowest close: {lowest}. The dashed line is the first close, and the dot is
+        the newest.</p>
+    </section>
+  </section>;
+
+const DrawnByHand: FC = () => {
+  const {drawing, addTheNextBucket, startAgain} = useBuckets();
+  return <figure className="drawn-by-hand">
+    <p className="paragraph">An svg element is a drawing with its own coordinates. Its <code
+      className="monospaced">viewBox</code> says how big the drawing is, here 240 across and 60 down, and the browser
+      stretches it to fit the space we give it. Inside it, a polyline is a line drawn through a list of points.</p>
+    <p className="paragraph">Each closing price becomes a point by proportion. A dashed line marks the first close, so
+      we can see at a glance whether the price has risen or fallen since. A dot marks the newest close, and it slides
+      to its new place when a trade moves it.</p>
+    <fieldset className="buckets">
+      <legend className="buckets-legend caption uppercase">The trades, in buckets of time</legend>
+      <button type="button" tabIndex={0} onClick={addTheNextBucket}
+        className="button card hairline-outline rounded-corners caption ink attentive reachable">add the next
+        bucket</button>
+      <button type="button" tabIndex={0} onClick={startAgain}
+        className="button card hairline-outline rounded-corners caption ink attentive reachable">start again</button>
+      <p className="caption monospaced">closing prices: {drawing.prices.join(', ')}</p>
+    </fieldset>
+    <TheDrawing drawing={drawing}/>
+    <HtmlListing drawing={drawing}/>
+    <CssListing drawing={drawing}/>
+    <p className="caption ink"><strong className="bold">Script:</strong> none yet. Every number above is written by
+      hand. Once the trades are live, the script works the numbers out and sets them.</p>
+    <WorkingCode paths={['src/pages/Demos/Charts/sparkline.ts', 'src/pages/Demos/Charts/PriceChart/PriceChart.tsx']}/>
+    <Verdict>{resultOf(drawing)}</Verdict>
+    <p className="paragraph">A close becomes a point by proportion. Its time sets how far across the point is, with
+      room left at the right for two more buckets. Its size between the lowest close and the highest sets how far
+      down, counted from the top, because SVG counts down.</p>
+    <p className="paragraph">Nothing on the page is measured. The points are worked out in the drawing’s own 240 by
+      60, and the browser stretches the drawing to the width it has.</p>
+  </figure>;
+};
+
+export const DrawTheChart: FC = () => {
+  const {drawTheChart, names} = chartsBook;
+  const {place, previous, next} = usePlaceInTheBook()(drawTheChart);
+  const part = {heading: names[drawTheChart], headingId: `${drawTheChart}-heading`, place, previous, next};
+  return <ThePart value={part}><PartSection>
+    <PartLeadIn>
+      <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for
+        drawings, <code className="monospaced">{'<svg>'}</code>, and the arithmetic that turns a number into a place
+        on the page is short. This tab draws four charts that way, with no charting library.</p>
+      <p className="paragraph">A charting library is a good start when a design asks for a lot: many kinds of chart,
+        zooming, tooltips, export. It also brings its own weight to the page, its own look, its own code that we take
+        on trust, and its own updates to keep up with. When the design asks for a line, some bars and a circle, the
+        browser already has what we need.</p>
+      <p className="paragraph">The charts below draw a short list of trades we made up, grouped into buckets of time.
+        In the later parts the numbers become live: every trade of bitcoin for US dollars on Coinbase, sent to the page
+        through a web socket, a connection that stays open so the exchange can send each trade the moment it is
+        made.</p>
+    </PartLeadIn>
+    <PartOpening>
+      <p className="paragraph">The trader can watch the price move, live, so that the session reads at a glance.</p>
+    </PartOpening>
+    <PartDemo className="tutorials">
+      <Exhibit name={exhibitName}>
+        <DrawnByHand/>
+        <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Each point is one bucket of trades, at its
+          close.</ExhibitFoot>
+      </Exhibit>
+    </PartDemo>
+    <PartFoot/>
+  </PartSection></ThePart>;
+};

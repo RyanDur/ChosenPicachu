@@ -86,6 +86,12 @@ export const pages: readonly SitePage[] = [
     loaded: page => page.getByTitle('the living table, in vanilla'),
     budgeted: true
   },
+  {
+    name: 'draw the chart',
+    path: 'demos/charts/draw-the-chart/',
+    ready: 'main',
+    loaded: page => page.getByRole('region', {name: 'A line through the closing prices'})
+  },
   {name: 'price chart tutorial', path: 'demos/charts/price/', ready: 'main', loaded: page => demosPage(page).recipeStory},
   {name: 'candles chart tutorial', path: 'demos/charts/candles/', ready: 'main', loaded: page => demosPage(page).recipeStory},
   {name: 'pressure chart tutorial', path: 'demos/charts/pressure/', ready: 'main', loaded: page => demosPage(page).recipeStory},

@@ -43,6 +43,7 @@
     "why-third-is-on-top": {"title": "Why Third is on top · Z-index · Chosen Picachu", "description": "With no z-index, the browser paints positioned boxes in the order the code lists them, so the last one is on top."}
   },
   "charts": {
+    "draw-the-chart": {"title": "Draw the chart · Charts · Chosen Picachu", "description": "Draw a price line from a few buckets of trades, with no charting library."},
     "price": {"title": "Price line · Charts · Chosen Picachu", "description": "The trader can watch the price move, live."},
     "candles": {"title": "Candles · Charts · Chosen Picachu", "description": "The trader can read the same trades as candles."},
     "pressure": {"title": "Pressure · Charts · Chosen Picachu", "description": "The trader can see who is driving the move."},

@@ -837,19 +837,19 @@ describe('a chart page’s foot', () => {
     await chartsDesk.findTitle('Candles tutorial', 2);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 1. Price line', chartPageAt('price', '?wears=opacity')],
-      ['Next: 3. Pressure', chartPageAt('pressure', '?wears=opacity')]
+      ['Previous: 2. Price line', chartPageAt('price', '?wears=opacity')],
+      ['Next: 4. Pressure', chartPageAt('pressure', '?wears=opacity')]
     ]);
   });
 
-  test('should lead back to the drag sort tab and on to the next chart from the first chart', async () => {
+  test('should lead back to drawing the chart and on to the next chart from the price line', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await chartsDesk.findTitle('Price line tutorial', 2);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Drag sort', demosAt('drag-and-drop')],
-      ['Next: 2. Candles', chartPageAt('candles')]
+      ['Previous: 1. Draw the chart', chartPageAt('draw-the-chart')],
+      ['Next: 3. Candles', chartPageAt('candles')]
     ]);
   });
 
@@ -859,7 +859,7 @@ describe('a chart page’s foot', () => {
     await chartsDesk.findTitle('Pie tutorial', 2);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 3. Pressure', chartPageAt('pressure')],
+      ['Previous: 4. Pressure', chartPageAt('pressure')],
       ['Next tab: Tables', demosAt('tables')]
     ]);
   });
@@ -958,8 +958,7 @@ describe('the links to other tabs', () => {
 
     expect(demoPage.linksToTabsIn(page)).toEqual([
       ['accordions tab', `${Paths.demos}accordions/`],
-      ['accordions tab', `${Paths.demos}accordions/`],
-      ['Previous tab: Drag sort', `${Paths.demos}drag-and-drop/`]
+      ['accordions tab', `${Paths.demos}accordions/`]
     ]);
   });
 

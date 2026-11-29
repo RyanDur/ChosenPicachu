@@ -12,7 +12,7 @@ import {Trading} from './Market/Trading';
 import {tableParts, tableTutorials} from './Tables';
 import {accordionParts} from './Accordions/part-pages';
 import {zIndexParts} from './ZIndexDemo/part-pages';
-import {chartKinds} from './Charts';
+import {chartsBook} from './Charts';
 
 type Demo = {topic: DemoTopics; pageName: string; listed: Listing};
 
@@ -39,10 +39,10 @@ const demoAt = (pathname: string): Maybe<Demo> => tableTutorials.at(pathname)
     pageName: `${headingOf(DemoTopics.zIndex)} · ${zIndexParts.told(part).name}`,
     listed: names['z-index'][part]
   })))
-  .or(() => chartKinds.shownAt(pathname).map((kind): Demo => ({
+  .or(() => chartsBook.shownAt(pathname).map((part): Demo => ({
     topic: DemoTopics.charts,
-    pageName: `${headingOf(DemoTopics.charts)} · ${chartKinds.names[kind]}`,
-    listed: names.charts[kind]
+    pageName: `${headingOf(DemoTopics.charts)} · ${chartsBook.names[part]}`,
+    listed: names.charts[part]
   })))
   .or(() => demoTab.addressedAt(pathname)
     .map((topic): Demo => ({topic, pageName: headingOf(topic), listed: names.demos[topic]})));
