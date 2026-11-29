@@ -1,4 +1,5 @@
 .numbered-listing {
+  container-type: inline-size;
   margin: 0;
   overflow: hidden;
 
@@ -19,7 +20,7 @@
     margin: 0;
     padding: var(--base-x-2_5) var(--base-x-3);
 
-    @media (width <= 760px) {
+    @container (width <= 760px) {
       grid-auto-flow: row;
     }
   }
