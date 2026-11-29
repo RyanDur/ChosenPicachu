@@ -10,24 +10,6 @@
         padding-block: var(--base-x-1_5) var(--base-x-9);
     }
 
-    .little-card,
-    .banner {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: var(--base);
-        padding: var(--base-x-0_75) var(--base) var(--base-x-0_75) var(--base-x-1_75);
-
-        .button {
-            padding: 0 var(--base-x-1_25);
-
-            @media (pointer: fine) {
-                min-block-size: var(--base-x-4);
-            }
-        }
-    }
-
     .one,
     .two {
         flex-shrink: 0;

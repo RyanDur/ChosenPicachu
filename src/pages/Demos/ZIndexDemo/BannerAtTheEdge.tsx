@@ -1,9 +1,11 @@
-import {FC, PropsWithChildren, ReactNode} from 'react';
+import {FC, ReactNode} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {LittleButton} from './LittleButton';
+import {TextOnThePage} from './TextOnThePage';
 import sheet from './BannerAtTheEdge.css?sample';
 import './ZIndexDemo.css';
 import './LittleWindow.css';
@@ -90,16 +92,7 @@ const told: Record<Step, Told> = {
 
 const fourTexts = ['first', 'second', 'third', 'fourth'];
 
-const LittleButton: FC<PropsWithChildren<{'aria-label'?: string}>> = ({children, 'aria-label': named}) =>
-  <button type="button" tabIndex={0} aria-label={named}
-    className="button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before">
-    {children}
-  </button>;
-
-const TextOnThePage: FC = () =>
-  <p className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>;
-
-const TheBanner: FC = () => <p className="banner plan-mint hairline-outline rounded-corners caption">
+const TheBanner: FC = () => <p className="banner words-and-button plan-mint hairline-outline rounded-corners caption">
   <span>Banner · 9999</span>
   <LittleButton aria-label="Dismiss the banner">×</LittleButton>
 </p>;
@@ -131,13 +124,13 @@ export const BannerAtTheEdge: FC = () => {
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
         <section className="little-view">
           <section className="little-page tab-stops focus-ringed" aria-label="The little page" tabIndex={0}>
-            <section className="one little-card plan-blue ink-dashed-outline rounded-corners">
+            <section className="one little-card words-and-button plan-blue ink-dashed-outline rounded-corners">
               <p className="paragraph">Card one</p>
               <LittleButton>Raise a banner</LittleButton>
               {step === 'written-in-a-card' && <TheBanner/>}
             </section>
             <TextOnThePage/>
-            <section className="two little-card plan-rose hairline-outline rounded-corners">
+            <section className="two little-card words-and-button plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two · 1</p>
               <LittleButton>Open</LittleButton>
             </section>
