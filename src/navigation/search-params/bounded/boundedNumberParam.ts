@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {numberParam} from './numberParam';
+import {numberParam} from '../numberParam';
 
 export const boundedNumberParam = (least: number, most: number): schema.Decoder<number> =>
   numberParam.andThen(number => {

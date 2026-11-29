@@ -1,4 +1,5 @@
-import {boundedNumberParam, useSearchParamsObject} from '@navigation/search-params';
+import {useSearchParamsObject} from '@navigation/search-params';
+import {boundedNumberParam} from '@navigation/search-params/bounded';
 import {Drawing, handDrawn} from './hand-drawn';
 
 type Buckets = {
