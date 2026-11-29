@@ -1,10 +1,8 @@
 import {FC, ReactNode, useCallback, useId, useRef} from 'react';
-import * as schema from 'schemawax';
 import {maybe, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {useSearchParamsObject} from '@navigation/search-params';
-import {Line, lines, Snippet} from '../Recipe';
+import {Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {LittleButton} from './LittleButton';
 import {PartTermLink} from './PartTermLink';
@@ -71,8 +69,7 @@ const scriptFor = (call: string): Line[] =>
   [lines.plain('// when we press Delete card'), ...lines.marked([lines.plain(call)])];
 
 export const TheQuestionThatHoldsThePage: FC = () => {
-  const {'opens-with': named, updateSearchParams} = useSearchParamsObject({'opens-with': schema.string});
-  const way = maybe(ways.find(({value}) => value === named)).map(({value}) => value).orElse('show');
+  const {step: way, choose} = useExhibitStep('opens-with', ways, 'show');
   const {call, verdict, whatTheCallDid, whereWeMeetIt, tabOrder, closing} = told[way];
   const dialog = useRef<HTMLDialogElement>(null);
   const questionId = useId();
@@ -97,7 +94,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
         layer the popover used in <PartTermLink part="why-the-popover-wins">part {popoverPart}</PartTermLink>, and holds the rest of the page still.</p>
       <p className="caption uppercase" aria-hidden="true">Open the dialog with</p>
       <PillGlider label="Open the dialog with" name="opens-with" choices={ways} chosen={way}
-        onChosen={chosen => updateSearchParams({'opens-with': chosen})}/>
+        onChosen={choose}/>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
         <section className="little-view">
