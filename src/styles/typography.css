@@ -209,6 +209,11 @@
 .inverse-signpost {
   color: var(--ink-inverse);
   text-decoration: underline;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--plan-blue);
+  }
 }
 
 .ellipsis {
