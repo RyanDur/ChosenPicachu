@@ -10,6 +10,14 @@ const wayToThePage = new Set(['getRootNode', 'ownerDocument']);
 const isTypeMember = identifier =>
   has(identifier.parent) && identifier.parent.type.startsWith('TS') && identifier.parent.key === identifier;
 
+/**
+ * A property's name as written, plain or quoted; a name only known when the code runs has none.
+ * @param {import('estree').Node} key
+ * @param {boolean} computed
+ */
+const nameOf = (key, computed) =>
+  key.type === 'Literal' ? key.value : computed ? undefined : key.name;
+
 /** @type {import('eslint').Rule.RuleModule} */
 const noPageGlobals = {
   meta: {
@@ -22,14 +30,12 @@ const noPageGlobals = {
   create(context) {
     return {
       MemberExpression(member) {
-        if (not(member.computed) && wayToThePage.has(member.property.name)) {
-          context.report({node: member.property, messageId: 'climbed', data: {name: member.property.name}});
-        }
+        const name = nameOf(member.property, member.computed);
+        if (wayToThePage.has(name)) context.report({node: member.property, messageId: 'climbed', data: {name}});
       },
       'ObjectPattern > Property'(property) {
-        if (not(property.computed) && wayToThePage.has(property.key.name)) {
-          context.report({node: property.key, messageId: 'climbed', data: {name: property.key.name}});
-        }
+        const name = nameOf(property.key, property.computed);
+        if (wayToThePage.has(name)) context.report({node: property.key, messageId: 'climbed', data: {name}});
       },
       'Program:exit'(program) {
         const scope = context.sourceCode.getScope(program);
