@@ -52,6 +52,15 @@ describe('the menu beside its button, in let’s build this feature', () => {
     expect(marked.filter(line => theAnchor.includes(line))).toEqual([]);
   });
 
+  test('should tell the reader to scroll their own page at the second placement', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await menuBesideItsButton.stepsTo('3 · A second placement');
+
+    expect(await menuBesideItsButton.windowBar())
+      .toHaveTextContent('The window · scroll your own page to flip the list');
+  });
+
   test('should say the list moves above its button near the bottom of the reader’s window', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 

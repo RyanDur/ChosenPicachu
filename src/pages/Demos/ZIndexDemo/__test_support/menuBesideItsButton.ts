@@ -13,6 +13,7 @@ const step = async (named: Step): Promise<HTMLElement> =>
 export const menuBesideItsButton = {
   step,
   stepsTo: async (named: Step): Promise<void> => userEvent.click(await step(named)),
+  windowBar: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByText(/^The window/),
   whatTheListDid: async (): Promise<HTMLElement> => exhibitReads.whatTheListDid(await exhibitRegion()),
   howItGotThere: (opening: RegExp): HTMLElement => paragraphOpening(opening),
   cssLines: async (): Promise<string[]> => exhibitReads.cssLines(await exhibitRegion()),
