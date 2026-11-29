@@ -38,7 +38,6 @@
 
   --mint-ink: color-mix(in srgb, var(--mint) 45%, var(--black));
   --mint-shade: color-mix(in srgb, var(--mint) 85%, var(--black));
-  --mint-dim: color-mix(in srgb, var(--mint) 75%, var(--black));
   --international-orange-engineering-shade: color-mix(in srgb, var(--international-orange-engineering) 70%, var(--black));
   --faded-mint: rgb(from var(--mint) r g b / 0.5);
   --mint-shade-tint: color-mix(in srgb, var(--mint-shade) 55%, var(--card));
