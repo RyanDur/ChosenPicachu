@@ -6,29 +6,6 @@
         padding-block: var(--base-x-1_5);
     }
 
-    .little-card {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: var(--base);
-        padding: var(--base-x-0_75) var(--base) var(--base-x-0_75) var(--base-x-1_75);
-
-        .button {
-            padding: 0 var(--base-x-1_25);
-
-            @media (pointer: fine) {
-                min-block-size: var(--base-x-4);
-            }
-        }
-    }
-
-    .sort-list:popover-open {
-        display: grid;
-        gap: var(--base-x-0_5);
-        padding: var(--base-x-0_75);
-    }
-
     .placed-by-the-browser .sort-list {
         margin: auto;
     }

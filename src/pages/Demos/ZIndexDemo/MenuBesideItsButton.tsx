@@ -3,6 +3,9 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classNames} from '@components';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {LittleButton} from './LittleButton';
+import {TextOnThePage} from './TextOnThePage';
+import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuBesideItsButton.css?sample';
 import './ZIndexDemo.css';
 import './LittleWindow.css';
@@ -23,15 +26,6 @@ const markup: Line[] = [
   lines.plain('</button>'),
   lines.plain('<ul id="sort" class="sort-list" popover>…</ul>')
 ];
-
-const theBrowsersOwnRule: Line[] = [
-  '/* the browser’s own rule */',
-  '[popover] {',
-  '  position: fixed;',
-  '  inset: 0;',
-  '  margin: auto;',
-  '}'
-].map(lines.plain);
 
 const told: Record<Step, Told> = {
   popover: {
@@ -56,11 +50,6 @@ const told: Record<Step, Told> = {
   }
 };
 
-const littleButton = 'button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before';
-
-const TextOnThePage: FC = () =>
-  <p className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>;
-
 const textsAbove = ['first', 'second'];
 const textsBelow = ['sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh'];
 
@@ -84,15 +73,13 @@ export const MenuBesideItsButton: FC = () => {
           <section className={classNames('little-page tab-stops focus-ringed', placement)}
             aria-label="The little page" tabIndex={0}>
             {textsAbove.map(text => <TextOnThePage key={text}/>)}
-            <section className="little-card plan-blue hairline-outline rounded-corners">
-              <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
-                className={classNames('sort-by', littleButton)}>Sort by</button>
+            <section className="little-card words-and-button plan-blue hairline-outline rounded-corners">
+              <LittleButton id={sortById} popoverTarget={listId} className="sort-by">Sort by</LittleButton>
               <p className="paragraph">Card one</p>
               <ul id={listId} popover="auto" aria-labelledby={sortById}
                 className="sort-list plan-mint hairline-outline rounded-corners lifted">
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
-                  <button type="button" tabIndex={0} popoverTarget={listId} popoverTargetAction="hide"
-                    className={littleButton}>{choice}</button>
+                  <LittleButton popoverTarget={listId} popoverTargetAction="hide">{choice}</LittleButton>
                 </li>)}
               </ul>
             </section>

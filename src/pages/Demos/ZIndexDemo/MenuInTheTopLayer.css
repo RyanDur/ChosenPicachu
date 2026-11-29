@@ -40,12 +40,6 @@
         margin: auto;
     }
 
-    .sort-list:popover-open {
-        display: grid;
-        gap: var(--base-x-0_5);
-        padding: var(--base-x-0_75);
-    }
-
     .raise-card-one {
         display: flex;
         align-items: center;

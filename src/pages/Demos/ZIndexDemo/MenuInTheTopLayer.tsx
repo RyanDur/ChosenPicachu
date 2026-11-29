@@ -6,6 +6,7 @@ import {useSearchParamsObject} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
+import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuInTheTopLayer.css?sample';
 import './ZIndexDemo.css';
 import './LittleWindow.css';
@@ -24,17 +25,6 @@ const markup: Line[] = [
   lines.plain('</section>'),
   lines.plain('<section class="card two">…</section>')
 ];
-
-const theBrowsersOwnRule: Line[] = [
-  '/* the browser’s own rule */',
-  '[popover] {',
-  '  position: fixed;',
-  '  inset: 0;',
-  '  width: fit-content;',
-  '  height: fit-content;',
-  '  margin: auto;',
-  '}'
-].map(lines.plain);
 
 const theSitesMargin: Line[] = lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.sort-list {')));
 
