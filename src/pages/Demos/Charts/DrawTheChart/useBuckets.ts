@@ -12,7 +12,7 @@ export const useBuckets = (): Buckets => {
     {buckets: boundedNumberParam(handDrawn.fewest, handDrawn.most)},
     {buckets: handDrawn.fewest});
   return {
-    drawing: handDrawn.drawn(buckets),
+    drawing: handDrawn.ofBuckets(buckets),
     addTheNextBucket: () => updateSearchParams({buckets: Math.min(buckets + 1, handDrawn.most)}),
     startAgain: () => removeSearchParams(['buckets'])
   };

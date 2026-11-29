@@ -27,7 +27,7 @@ export type Drawing = {
   side: typeof sideOf.rising | typeof sideOf.falling;
 };
 
-const drawn = (buckets: number): Drawing => {
+const ofBuckets = (buckets: number): Drawing => {
   const prices = closes.slice(0, buckets);
   const points = sparkline.points(prices.map((price, at) => ({at, price})), width, height, bucketsOfHeadroom)
     .map(({x, y}) => ({x: printed.tenths(x), y: printed.tenths(y)}));
@@ -46,4 +46,4 @@ const drawn = (buckets: number): Drawing => {
   };
 };
 
-export const handDrawn = {width, height, fewest, most, drawn};
+export const handDrawn = {width, height, fewest, most, ofBuckets};
