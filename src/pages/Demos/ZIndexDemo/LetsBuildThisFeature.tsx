@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {Attribution, Quotation, Quote} from '@components/Quotation';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {Stories} from '../Recipe';
@@ -16,13 +17,13 @@ export const LetsBuildThisFeature: FC = () => <>
     the <TabLink to={DemoTopics.accordions}>dials</TabLink> are controls that set how the banner behaves, and the Raise
     a banner button under them raises random nonsense so you can watch the mechanics.</p>
   <BannerControls/>
-  <figure className="feedback">
-    <blockquote className="quote paragraph italic trim-bar-beside">
+  <Quotation>
+    <Quote voice="paragraph">
       When something breaks, tell me. Do not make me guess why the chart went quiet,
       and do not hide the note under the thing that broke.
-    </blockquote>
-    <figcaption className="attribution caption muted-ink">a user</figcaption>
-  </figure>
+    </Quote>
+    <Attribution>a user</Attribution>
+  </Quotation>
   <p className="paragraph pretty-wrapped">
     A <a
       className="signpost"
