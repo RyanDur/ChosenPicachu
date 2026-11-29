@@ -52,16 +52,19 @@ const wearing: Record<Worn, Wearing> = {
 const choices: Choice<Worn>[] = inOrder.worn.map(worn => ({words: wearing[worn].words, value: worn}));
 
 const markup: Line[] = [
-  lines.plain('<section class="card a">'),
-  lines.plain('  Card A'),
-  lines.plain('  <ul class="list">…</ul>'),
-  lines.plain('</section>'),
-  lines.plain('<section class="card b">Card B</section>')
+  lines.plain('<section class="cards">'),
+  lines.plain('  <section class="card a">'),
+  lines.plain('    Card A'),
+  lines.plain('    <ul class="list">…</ul>'),
+  lines.plain('  </section>'),
+  lines.plain('  <section class="card b">Card B</section>'),
+  lines.plain('</section>')
 ];
 
 const rulesFor = (worn: Worn): Line[] => [
+  lines.plain('.cards { display: grid; }'),
   ...lines.marked([lines.plain(wearing[worn].rule)]),
-  lines.plain('.b { z-index: 1; }'),
+  lines.plain('.b { position: relative; z-index: 1; }'),
   lines.plain('.list { position: absolute; z-index: 9999; }')
 ];
 
