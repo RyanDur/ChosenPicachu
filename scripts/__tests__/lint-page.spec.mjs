@@ -14,10 +14,14 @@ tester.run('no-page-globals', page.rules['no-page-globals'], {
     {name: 'should accept a type member named window', code: 'type W = {window: string}; export const w: W = {window: \'1m\'};'},
     {name: 'should accept an interface member named document', code: 'interface D {document: number}'},
     {name: 'should accept a property read named window', code: 'export const label = (row: {window: string}) => row.window;'},
-    {name: 'should accept a local binding of the same name', code: 'export const at = (document: string) => document.length;'}
+    {name: 'should accept a local binding of the same name', code: 'export const at = (document: string) => document.length;'},
+    {name: 'should accept a computed read', code: 'export const c = (el: Record<string, unknown>, k: string) => el[k];'},
+    {name: 'should accept a type member named ownerDocument', code: 'type O = {ownerDocument: string};'}
   ]),
   invalid: ts([
     {name: 'should refuse a read of the document', code: 'export const b = document.getElementById(\'banners\');', errors: [{messageId: 'reached', data: {name: 'document'}}]},
-    {name: 'should refuse a read of the window', code: 'export const y = () => window.scrollY;', errors: [{messageId: 'reached', data: {name: 'window'}}]}
+    {name: 'should refuse a read of the window', code: 'export const y = () => window.scrollY;', errors: [{messageId: 'reached', data: {name: 'window'}}]},
+    {name: 'should refuse a walk to the page through ownerDocument', code: 'export const d = (el: Element) => el.ownerDocument;', errors: [{messageId: 'climbed', data: {name: 'ownerDocument'}}]},
+    {name: 'should refuse a walk to the page through getRootNode', code: 'export const r = (el: Element) => el.getRootNode();', errors: [{messageId: 'climbed', data: {name: 'getRootNode'}}]}
   ])
 });

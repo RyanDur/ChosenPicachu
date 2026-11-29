@@ -1,5 +1,6 @@
 import {has, not} from '@ryandur/sand';
 const globals = new Set(['document', 'navigator', 'window']);
+const wayToThePage = new Set(['getRootNode', 'ownerDocument']);
 
 /**
  * A reference to the page's document or window. ESLint's no-restricted-globals did this until Babel's scope manager
@@ -13,10 +14,18 @@ const isTypeMember = identifier =>
 const noPageGlobals = {
   meta: {
     type: 'problem',
-    messages: {reached: 'React code never reaches for the {{name}}; a vanilla build lives in its own directory'}
+    messages: {
+      reached: 'React code never reaches for the {{name}}; a vanilla build lives in its own directory',
+      climbed: 'a walk from an element stays among the component\'s own parts; {{name}} reaches the page'
+    }
   },
   create(context) {
     return {
+      MemberExpression(member) {
+        if (not(member.computed) && wayToThePage.has(member.property.name)) {
+          context.report({node: member.property, messageId: 'climbed', data: {name: member.property.name}});
+        }
+      },
       'Program:exit'(program) {
         const scope = context.sourceCode.getScope(program);
         scope.through
