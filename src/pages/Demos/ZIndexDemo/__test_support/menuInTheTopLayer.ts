@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {exhibitReads} from './exhibit-reads';
 
 const exhibitRegion = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The menu in the top layer'});
 
@@ -10,13 +11,11 @@ export const menuInTheTopLayer = {
   find: exhibitRegion,
   raiseCardOne,
   togglesCardOne: async (): Promise<void> => userEvent.click(await raiseCardOne()),
-  whatTheListDid: async (): Promise<HTMLElement> =>
-    within(await exhibitRegion()).getByRole('status', {name: 'what the list did'}),
+  whatTheListDid: async (): Promise<HTMLElement> => exhibitReads.whatTheListDid(await exhibitRegion()),
   comparedWith: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'Compared with:'}),
   markedRules: async (): Promise<string[]> => {
-    const [css] = within(await exhibitRegion()).getAllByRole('figure')
-      .filter(sample => (sample.textContent ?? '').startsWith('CSS'));
-    return within(css).queryAllByRole('mark').map(({textContent}) => (textContent ?? '').trim());
+    const [css] = exhibitReads.cssSamples(await exhibitRegion());
+    return exhibitReads.markedLines(css);
   }
 };

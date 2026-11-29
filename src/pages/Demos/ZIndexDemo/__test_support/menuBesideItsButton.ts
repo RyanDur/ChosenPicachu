@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {exhibitReads} from './exhibit-reads';
 
 const exhibitRegion = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The menu, beside its button'});
 
@@ -9,11 +10,9 @@ const step = async (named: string): Promise<HTMLElement> =>
 export const menuBesideItsButton = {
   step,
   stepsTo: async (named: string): Promise<void> => userEvent.click(await step(named)),
-  whatTheListDid: async (): Promise<HTMLElement> =>
-    within(await exhibitRegion()).getByRole('status', {name: 'what the list did'}),
+  whatTheListDid: async (): Promise<HTMLElement> => exhibitReads.whatTheListDid(await exhibitRegion()),
   markedRules: async (): Promise<string[]> => {
-    const [css] = within(await exhibitRegion()).getAllByRole('figure')
-      .filter(sample => (sample.textContent ?? '').startsWith('CSS'));
-    return within(css).queryAllByRole('mark').map(({textContent}) => (textContent ?? '').trim());
+    const [css] = exhibitReads.cssSamples(await exhibitRegion());
+    return exhibitReads.markedLines(css);
   }
 };
