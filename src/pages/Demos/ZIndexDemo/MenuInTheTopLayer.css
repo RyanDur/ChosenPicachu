@@ -30,7 +30,6 @@
 
     .sort-list.top-corner {
         inset: var(--base-x-2) var(--base-x-2) auto auto;
-        margin: 0;
     }
 
     .sort-list.bottom-middle {

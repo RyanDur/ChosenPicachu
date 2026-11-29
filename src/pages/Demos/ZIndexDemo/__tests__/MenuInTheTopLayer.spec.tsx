@@ -73,7 +73,7 @@ describe('placing the list, in why the popover wins', () => {
       '/* the browser’s own rule */',
       '[popover] {', 'position: fixed;', 'inset: 0;', 'width: fit-content;', 'height: fit-content;', 'margin: auto;', '}',
       '/* our rule */',
-      '.sort-list.top-corner {', 'inset: var(--base-x-2) var(--base-x-2) auto auto;', 'margin: 0;', '}'
+      '.sort-list.top-corner {', 'inset: var(--base-x-2) var(--base-x-2) auto auto;', '}'
     ]);
   });
 
@@ -122,7 +122,7 @@ describe('placing the list, in why the popover wins', () => {
     await menuInTheTopLayer.placesTheList('top corner');
 
     expect(await menuInTheTopLayer.markedRules())
-      .toEqual(['.sort-list.top-corner {', 'inset: var(--base-x-2) var(--base-x-2) auto auto;', 'margin: 0;', '}']);
+      .toEqual(['.sort-list.top-corner {', 'inset: var(--base-x-2) var(--base-x-2) auto auto;', '}']);
   });
 
   test('should mark the bottom middle’s rule once the reader places the list there', async () => {
