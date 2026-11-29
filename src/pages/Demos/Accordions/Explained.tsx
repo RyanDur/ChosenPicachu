@@ -26,8 +26,9 @@ type HtmlAloneBuild = {
 
 const listedFolds = (source: Sample): Line[] => carve.between(source, '<ul>', '</ul>');
 
-const theDetailsNote = <NumberedNote number={1}>A <Mdn path="Web/HTML/Element/details" inverse>details</Mdn> element
-  holds a <Mdn path="Web/HTML/Element/summary" inverse>summary</Mdn> and the content it hides.</NumberedNote>;
+const theDetailsNote = <NumberedNote number={1}>A <Mdn path="Web/HTML/Element/details"
+  className="inverse-signpost">details</Mdn> element holds a <Mdn path="Web/HTML/Element/summary"
+  className="inverse-signpost">summary</Mdn> and the content it hides.</NumberedNote>;
 
 const theSummaryNote = <NumberedNote number={2}>The summary is the bar. Press one and the browser shows the
   rest.</NumberedNote>;
@@ -46,8 +47,8 @@ const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
     numbered: lines.numbered(lines.numbered(listedFolds(exclusiveHtmlAloneSource), '<details name', [1, 3]),
       '<summary>basalt', [2]),
     notes: <>{theDetailsNote}{theSummaryNote}
-      <NumberedNote number={3}>Details that share a <Mdn path="Web/HTML/Element/details#name" inverse>name</Mdn> close
-        one another. It needs no CSS and no script.</NumberedNote>
+      <NumberedNote number={3}>Details that share a <Mdn path="Web/HTML/Element/details#name"
+        className="inverse-signpost">name</Mdn> close one another. It needs no CSS and no script.</NumberedNote>
     </>
   }
 };
