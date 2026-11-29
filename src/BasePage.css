@@ -7,25 +7,15 @@
   width: 100%;
   display: grid;
   gap: var(--base);
-  grid-template-columns: max-content var(--base-x-16_5) 1fr repeat(2, var(--base-x-16_5));
   grid-template-rows:
     var(--header-block)
     1fr
     var(--base-x-12);
-  grid-template-areas:
-    'nav      header header header filter'
-    'nav      ...... main   ...... filter'
-    'feedback footer footer footer filter';
 
   .app-header {
     grid-area: header;
     display: grid;
     gap: var(--base);
-    grid-template-columns:
-      var(--base-x-16_5)
-      1fr
-      1fr;
-    grid-template-areas: '. title   search';
 
     .app-title {
       grid-area: title;
@@ -138,12 +128,40 @@
   grid-row: 1 / -1;
 }
 
-#root:not(:has(.app-footer)) {
-  grid-template-rows: var(--header-block) 1fr auto;
-  grid-template-areas:
-    'nav      header header header filter'
-    'nav      ...... main   ...... filter'
-    'feedback ...... main   ...... filter';
+@media (width > 1547px) {
+  #root {
+    --gutter: minmax(0, 1fr);
+
+    grid-template-columns:
+      [nav-start feedback-start] max-content
+      [nav-end feedback-end header-start footer-start] var(--gutter)
+      [main-start] repeat(10, minmax(0, 1fr))
+      [main-end] var(--gutter)
+      [header-end footer-end filter-start] var(--base-x-16_5)
+      [filter-end];
+    grid-template-rows:
+      [nav-start header-start filter-start] var(--header-block)
+      [header-end main-start] 1fr
+      [main-end nav-end feedback-start footer-start] var(--base-x-12)
+      [feedback-end footer-end filter-end];
+
+    .app-header {
+      grid-template-columns: subgrid;
+      grid-template-areas: '. title title title title title search search search search search search';
+
+      .app-title {
+        padding-inline-start: var(--page-inset);
+      }
+    }
+  }
+
+  #root:not(:has(.app-footer)) {
+    grid-template-rows:
+      [nav-start header-start filter-start] var(--header-block)
+      [header-end main-start] 1fr
+      [nav-end feedback-start] auto
+      [main-end feedback-end filter-end];
+  }
 }
 
 @media (width <= 1547px) {
