@@ -38,7 +38,7 @@ export const InkedLines: FC<Props> = ({label, lines}) => {
       {has(indent) && <span className="indent">{indent}</span>}
       {marked ? indented[at].code : inked[at].map(({text: piece, kind}, part) =>
         kind === 'plain' ? piece : <span className={inkOf[kind]} key={part}>{piece}</span>)}
-      {has(numbers) && <span className="numbers">
+      {has(numbers) && <span className="numbers" aria-hidden="true">
         {numbers.map(number => <NumberMark key={number}>{number}</NumberMark>)}</span>}
       {'\n'}
     </Holder>;

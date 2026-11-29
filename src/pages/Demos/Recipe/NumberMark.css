@@ -1,5 +1,6 @@
 .numbers {
   white-space: nowrap;
+  user-select: none;
 }
 
 .number-mark {
