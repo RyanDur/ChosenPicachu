@@ -20,7 +20,7 @@ import './Explained.css';
 type HtmlAloneBuild = {
   readonly Accordion: FC;
   readonly source: Sample;
-  readonly numbered: readonly Line[];
+  readonly listedLines: readonly Line[];
   readonly notes: ReactNode;
 };
 
@@ -37,14 +37,14 @@ const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
   inclusive: {
     Accordion: InclusiveHtmlAloneAccordion,
     source: inclusiveHtmlAloneSource,
-    numbered: lines.numbered(lines.numbered(listedFolds(inclusiveHtmlAloneSource), '<details open>', [1]),
+    listedLines: lines.numbered(lines.numbered(listedFolds(inclusiveHtmlAloneSource), '<details open>', [1]),
       '<summary>basalt', [2]),
     notes: <>{theDetailsNote}{theSummaryNote}</>
   },
   exclusive: {
     Accordion: ExclusiveHtmlAloneAccordion,
     source: exclusiveHtmlAloneSource,
-    numbered: lines.numbered(lines.numbered(listedFolds(exclusiveHtmlAloneSource), '<details name', [1, 3]),
+    listedLines: lines.numbered(lines.numbered(listedFolds(exclusiveHtmlAloneSource), '<details name', [1, 3]),
       '<summary>basalt', [2]),
     notes: <>{theDetailsNote}{theSummaryNote}
       <NumberedNote value={3}>Details that share a <Mdn path="Web/HTML/Element/details#name"
@@ -55,7 +55,7 @@ const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
 
 export const AccordionsExplained: FC = () => {
   const {foldType} = useControls();
-  const {Accordion: HtmlAlone, source: htmlAloneSource, numbered, notes} = htmlAloneBuilds[foldType];
+  const {Accordion: HtmlAlone, source: htmlAloneSource, listedLines, notes} = htmlAloneBuilds[foldType];
   return <PageWithParts>
     <header className="tab-introduction accordions-opening">
       <p className="paragraph">This tab builds an accordion: a list of parts, each with a bar you press to show or hide
@@ -89,7 +89,7 @@ export const AccordionsExplained: FC = () => {
         </li>
       </ol>
       <NumberedListing heading="HTML · the exhibit’s source" source={htmlAloneSource}>
-        <PieceCode><InkedLines label="HTML" lines={numbered}/></PieceCode>
+        <PieceCode><InkedLines label="HTML" lines={listedLines}/></PieceCode>
         <NumberedNotes>{notes}</NumberedNotes>
       </NumberedListing>
       <ol className={looks.runs}>

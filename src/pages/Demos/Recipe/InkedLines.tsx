@@ -30,7 +30,7 @@ const inkOf: Record<Exclude<Kind, 'plain'>, string> = {
 export const InkedLines: FC<Props> = ({label, lines}) => {
   const indented = lines.map(({text}) => splitIndent(text));
   const inked = excerpts.tokensOf(label, lines.map((line, at) => ({...line, text: indented[at].code})));
-  return <>{lines.map(({dim = false, marked = false, numbers = []}, at) => {
+  return <>{lines.map(({dim = false, marked = false, noteNumbers = []}, at) => {
     const {indent} = indented[at];
     const Holder = marked ? 'mark' : 'span';
     return <Holder className={classNames('line', dim && inkOf.comment, marked && 'code-marked-filled inverse-ink')}
@@ -38,8 +38,8 @@ export const InkedLines: FC<Props> = ({label, lines}) => {
       {has(indent) && <span className="indent">{indent}</span>}
       {marked ? indented[at].code : inked[at].map(({text: piece, kind}, part) =>
         kind === 'plain' ? piece : <span className={inkOf[kind]} key={part}>{piece}</span>)}
-      {has(numbers) && <span className="numbers" aria-hidden="true">
-        {numbers.map(number => <NumberMark key={number}>{number}</NumberMark>)}</span>}
+      {has(noteNumbers) && <span className="note-numbers" aria-hidden="true">
+        {noteNumbers.map(number => <NumberMark key={number}>{number}</NumberMark>)}</span>}
       {'\n'}
     </Holder>;
   })}</>;
