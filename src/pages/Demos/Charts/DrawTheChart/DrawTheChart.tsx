@@ -112,7 +112,7 @@ const TheDrawing: FC<{readonly drawing: Drawing}> = ({drawing: {first, newest, p
       <svg className={classNames('hand-drawn-line', side)} viewBox={`0 0 ${handDrawn.width} ${handDrawn.height}`}
         preserveAspectRatio="none" role="img" aria-label={exhibitName}>
         <line className="baseline drawn" x1={0} x2={handDrawn.width} y1={first.y} y2={first.y}/>
-        <polyline className="trend side-line" fill="none" points={pairs(points)}/>
+        <polyline className="trend side-ink-line" fill="none" points={pairs(points)}/>
         <circle className="marker side-dot" r={3} style={{translate: `${newest.x}px ${newest.y}px`}}/>
       </svg>
       <p className="caption monospaced">lowest close: {lowest}. The dashed line is the first close, and the dot is

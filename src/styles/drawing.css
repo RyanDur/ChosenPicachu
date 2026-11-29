@@ -82,6 +82,8 @@
 
 .side-line { stroke: var(--side-line, var(--primary-blue)); }
 
+.side-ink-line { stroke: var(--side-ink, var(--primary-blue)); }
+
 .side-dot { fill: var(--side-line, var(--primary-blue)); }
 
 .line-shadowed { filter: drop-shadow(0 var(--hairline-x-2) var(--hairline) var(--shadow)); }
