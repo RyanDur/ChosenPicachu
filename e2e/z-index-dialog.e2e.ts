@@ -102,6 +102,17 @@ test('a closed modal gives the focus back to Delete card', async ({page}) => {
   await expect.poll(exhibit.focusedName).toBe('Delete card');
 });
 
+test('a modal taken away by Back gives the focus back to Delete card', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openWith('showModal()');
+  await exhibit.openTheDialog();
+
+  await page.goBack();
+
+  await expect.poll(exhibit.focusedName).toBe('Delete card');
+});
+
 test('a dialog opened with show() opens under its button, over card two', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
