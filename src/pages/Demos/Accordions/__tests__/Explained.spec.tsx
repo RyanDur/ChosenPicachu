@@ -315,11 +315,11 @@ describe('the exhibit’s source', () => {
       expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/InclusiveHtmlAlone\.tsx$/)]);
   });
 
-  test('should, with exclusive chosen, link name to MDN in the note on the shared name', async () => {
+  test('should, with exclusive chosen, link name to MDN in note 3, on the shared name', async () => {
     render(<TestApp at={demosAt('accordions', '?type=exclusive')}/>);
 
-    const itsSource = await explanation.part(source);
+    const listing = listings.headed(await explanation.part(source), listingHeading);
 
-    expect(explanation.linksBeside(itsSource, /^Details that share a/)).toEqual([['name', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details#name']]);
+    expect(listings.linksInNote(listing, '3')).toEqual([['name', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details#name']]);
   });
 });
