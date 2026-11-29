@@ -25,10 +25,6 @@
     block-size: var(--base-x-18);
     overflow: visible;
 
-    .baseline {
-      opacity: 0.35;
-    }
-
     .trend {
       stroke-width: var(--hairline-x-2);
       stroke-linejoin: round;
