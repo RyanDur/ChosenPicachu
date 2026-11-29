@@ -112,6 +112,15 @@ const CssListing: FC = () => {
       <PieceNote when="Never changes.">Draws the line in the color of the text around it.</PieceNote>
     </Piece>
     <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-width: 2px;'])}/></PieceCode>
+      <PieceNote when="Never changes.">Draws the line 2 across.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-linejoin: round;', '  stroke-linecap: round;'])}/>
+      </PieceCode>
+      <PieceNote when="Never changes.">Rounds the line’s bends and its two ends.</PieceNote>
+    </Piece>
+    <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['  vector-effect: non-scaling-stroke;', '}'])}/></PieceCode>
       <PieceNote when="Never changes.">Keeps the line the same thickness however far the drawing is
         stretched.</PieceNote>
@@ -123,6 +132,14 @@ const CssListing: FC = () => {
       ])}/></PieceCode>
       <PieceNote when="Never changes.">Draws the first close’s line in charcoal; its dash tells it from the price
         line.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={shown([
+        '  stroke-width: 1px;',
+        '  vector-effect: non-scaling-stroke;'
+      ])}/></PieceCode>
+      <PieceNote when="Never changes.">Draws the first close’s line 1 across, and keeps it 1 across however far the
+        drawing is stretched.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-dasharray: 4 3;', '}'])}/></PieceCode>
