@@ -32,10 +32,7 @@ export const menuInTheTopLayer = {
     return (within(html).getByRole('code').textContent ?? '').split('\n').map(line => line.trim())
       .find(line => line.startsWith('<ul'));
   },
-  cssLines: async (): Promise<string[]> => {
-    const [css] = exhibitReads.cssSamples(await exhibitRegion());
-    return (within(css).getByRole('code').textContent ?? '').split('\n').map(line => line.trim()).filter(Boolean);
-  },
+  cssLines: async (): Promise<string[]> => exhibitReads.cssLines(await exhibitRegion()),
   markedRules: async (): Promise<string[]> => {
     const [css] = exhibitReads.cssSamples(await exhibitRegion());
     return exhibitReads.markedLines(css);
