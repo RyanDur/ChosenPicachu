@@ -141,7 +141,7 @@
     grid-template-areas:
       'nav      header header header filter'
       'nav      ...... main   ...... filter'
-      'feedback footer footer footer filter';
+      'feedback ...... main   ...... filter';
 
     .app-header {
       grid-template-columns: var(--gutter) 13fr var(--gutter);
