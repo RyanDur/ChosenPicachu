@@ -1,6 +1,6 @@
 import {sparkline} from '../sparkline';
 import {sideOf} from '../sides';
-import {tenths} from './tenths';
+import {printed} from './printed';
 
 const closes: readonly number[] = [103, 101, 106, 104, 98, 102, 109];
 
@@ -31,7 +31,7 @@ export type Drawing = {
 const drawn = (buckets: number): Drawing => {
   const prices = closes.slice(0, buckets);
   const points = sparkline.points(prices.map((price, at) => ({at, price})), width, height, bucketsOfHeadroom)
-    .map(({x, y}) => ({x: tenths(x), y: tenths(y)}));
+    .map(({x, y}) => ({x: printed.tenths(x), y: printed.tenths(y)}));
   const firstPrice = prices[0];
   const newestPrice = prices[prices.length - 1];
   const rising = newestPrice >= firstPrice;
