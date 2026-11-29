@@ -87,7 +87,7 @@ const cardOneRule: Line[] =
 const cardOneRises = 'Card one now rises over card two’s edge, and the list stays above both.';
 
 const comparedWith = {
-  leftAlone: 'nothing. The top layer is above every stacking context on the page.',
+  cardOneAsItIs: 'nothing. The top layer is above every stacking context on the page.',
   cardOneRaised: 'nothing. Card two has no z-index, so card one’s 9999 has nothing to be compared with. Position alone lifts card one over card two’s edge, and the list is above both in the top layer.'
 };
 
@@ -162,7 +162,7 @@ export const MenuInTheTopLayer: FC = () => {
       <Verdict aria-label="what the list did">{raised ? `${verdict} ${cardOneRises}` : verdict}</Verdict>
       <p className="paragraph">{howItGotThere}</p>
       <ResultLine label="Where we meet it:">{whereWeMeetIt}</ResultLine>
-      <ResultLine label="Compared with:">{raised ? comparedWith.cardOneRaised : comparedWith.leftAlone}</ResultLine>
+      <ResultLine label="Compared with:">{raised ? comparedWith.cardOneRaised : comparedWith.cardOneAsItIs}</ResultLine>
       <p className="paragraph"><strong className="bold">Tab order:</strong> the little page, Sort by, then Newest and
         Oldest while the list is open, then Open. The list never leaves its place in the code, so the order stays
         right.</p>
