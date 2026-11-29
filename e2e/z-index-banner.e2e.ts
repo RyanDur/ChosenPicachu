@@ -136,8 +136,8 @@ test('a site banner stays up through Back from the part before Let’s build thi
   const banners = zIndexTab(page);
   await banners.raisesABanner();
   await expect(banners.newestBanner()).toBeVisible();
-  await banners.followsTheFoot('Previous: 6. Why the popover wins');
-  await expect(page).toHaveURL(/why-the-popover-wins\/$/);
+  await banners.followsTheFoot('Previous: 7. A modal with the dialog element');
+  await expect(page).toHaveURL(/a-modal-with-the-dialog-element\/$/);
 
   await page.goBack();
 

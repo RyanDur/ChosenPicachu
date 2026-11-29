@@ -23,6 +23,9 @@ const book = {
     title: 'Why a fixed banner still loses', minutes: 3, group: 'How we used to raise things'
   },
   'why-the-popover-wins': {title: 'Why the popover wins', minutes: 4, group: 'What the platform gives now'},
+  'a-modal-with-the-dialog-element': {
+    title: 'A modal with the dialog element', minutes: 3, group: 'What the platform gives now'
+  },
   'lets-build-this-feature': {title: 'Let’s build this feature', minutes: 10, group: 'Apply it'}
 } satisfies Record<ZIndexPart, Part>;
 

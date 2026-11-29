@@ -11,6 +11,7 @@ const whyNineNineNineStillLoses = 'Why 9999 still loses';
 const whatElseForms = 'What else forms a stacking context';
 const whyThePopoverWins = 'Why the popover wins';
 const whyAFixedBannerStillLoses = 'Why a fixed banner still loses';
+const aModalWithTheDialogElement = 'A modal with the dialog element';
 const letsBuildThisFeature = 'Let’s build this feature';
 
 test('a reader follows why Third is on top from the z-index tab to its page and finds its pile', async ({page}) => {
@@ -21,7 +22,7 @@ test('a reader follows why Third is on top from the z-index tab to its page and 
 
   await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/$/);
   await expect(zIndexTab(page).partTitle(whyThirdIsOnTop)).toBeVisible();
-  await expect(page.getByText('Z-index · part 1 of 7', {exact: true})).toBeVisible();
+  await expect(page.getByText('Z-index · part 1 of 8', {exact: true})).toBeVisible();
   await expect(page.getByRole('region', {name: 'The pile'})).toBeVisible();
 });
 
@@ -56,7 +57,7 @@ test('a reader follows why Third is on top’s foot on to the next part’s page
 
   await expect(page).toHaveURL(/demos\/z-index\/how-position-places-a-box\/\?raised=second$/);
   await expect(zIndexTab(page).partTitle(howPositionPlacesABox)).toBeVisible();
-  await expect(page.getByText('Z-index · part 2 of 7', {exact: true})).toBeVisible();
+  await expect(page.getByText('Z-index · part 2 of 8', {exact: true})).toBeVisible();
 });
 
 test('a reader follows how position places a box from the z-index tab to its page and finds where Second goes', async ({page}) => {
@@ -87,7 +88,7 @@ test('a reader follows why 9999 still loses from the z-index tab to its page and
 
   await expect(page).toHaveURL(/demos\/z-index\/why-9999-still-loses\/$/);
   await expect(zIndexTab(page).partTitle(whyNineNineNineStillLoses)).toBeVisible();
-  await expect(page.getByText('Z-index · part 3 of 7', {exact: true})).toBeVisible();
+  await expect(page.getByText('Z-index · part 3 of 8', {exact: true})).toBeVisible();
   await expect(nestingExhibit(page).verdict).toHaveText('Card A forms no context yet.');
 });
 
@@ -98,7 +99,7 @@ test('a reader follows what else forms a stacking context from the z-index tab t
   await zIndexTab(page).partLink(whatElseForms).click();
 
   await expect(page).toHaveURL(/demos\/z-index\/what-else-forms-a-stacking-context\/\?wears=opacity$/);
-  await expect(page.getByText('Z-index · part 4 of 7', {exact: true})).toBeVisible();
+  await expect(page.getByText('Z-index · part 4 of 8', {exact: true})).toBeVisible();
   await expect.poll(whatCardAWears(page).chosen).toBe('opacity: 0.9');
 });
 
@@ -119,7 +120,7 @@ test('a reader follows why the popover wins from the z-index tab to its page and
   await zIndexTab(page).partLink(whyThePopoverWins).click();
 
   await expect(page).toHaveURL(/demos\/z-index\/why-the-popover-wins\/$/);
-  await expect(page.getByText('Z-index · part 6 of 7', {exact: true})).toBeVisible();
+  await expect(page.getByText('Z-index · part 6 of 8', {exact: true})).toBeVisible();
   await expect(popoverExhibit(page).sortBy).toBeVisible();
 });
 
@@ -140,7 +141,7 @@ test('a reader follows why a fixed banner still loses from the z-index tab to it
   await zIndexTab(page).partLink(whyAFixedBannerStillLoses).click();
 
   await expect(page).toHaveURL(/demos\/z-index\/why-a-fixed-banner-still-loses\/$/);
-  await expect(page.getByText('Z-index · part 5 of 7', {exact: true})).toBeVisible();
+  await expect(page.getByText('Z-index · part 5 of 8', {exact: true})).toBeVisible();
   await expect(bannerAtTheEdge(page).verdict).toBeVisible();
 });
 
@@ -161,15 +162,36 @@ test('a reader follows let’s build this feature from the z-index tab to its pa
   await zIndexTab(page).partLink(letsBuildThisFeature).click();
 
   await expect(page).toHaveURL(/demos\/z-index\/lets-build-this-feature\/$/);
-  await expect(page.getByText('Z-index · part 7 of 7', {exact: true})).toBeVisible();
+  await expect(page.getByText('Z-index · part 8 of 8', {exact: true})).toBeVisible();
   await expect(page.getByRole('region', {name: 'The banner, at the window’s edge'})).toBeVisible();
 });
 
-test('a reader follows why the popover wins’s foot on to the last part’s page, with the wear kept in the address', async ({page}) => {
+test('a reader follows why the popover wins’s foot on to the next part’s page, with the wear kept in the address', async ({page}) => {
   await page.goto('demos/z-index/why-the-popover-wins/?wears=opacity');
   await siteFrame(page).hydrated();
 
-  await zIndexTab(page).followsTheFoot('Next: 7. Let’s build this feature');
+  await zIndexTab(page).followsTheFoot('Next: 7. A modal with the dialog element');
+
+  await expect(page).toHaveURL(/demos\/z-index\/a-modal-with-the-dialog-element\/\?wears=opacity$/);
+  await expect(zIndexTab(page).partTitle(aModalWithTheDialogElement)).toBeVisible();
+});
+
+test('a reader follows a modal with the dialog element from the z-index tab to its page and finds the dialog it opens', async ({page}) => {
+  await page.goto('demos/z-index/');
+  await siteFrame(page).hydrated();
+
+  await zIndexTab(page).partLink(aModalWithTheDialogElement).click();
+
+  await expect(page).toHaveURL(/demos\/z-index\/a-modal-with-the-dialog-element\/$/);
+  await expect(page.getByText('Z-index · part 7 of 8', {exact: true})).toBeVisible();
+  await expect(page.getByRole('region', {name: 'The question that holds the page'})).toBeVisible();
+});
+
+test('a reader follows a modal with the dialog element’s foot on to the last part’s page, with the wear kept in the address', async ({page}) => {
+  await page.goto('demos/z-index/a-modal-with-the-dialog-element/?wears=opacity');
+  await siteFrame(page).hydrated();
+
+  await zIndexTab(page).followsTheFoot('Next: 8. Let’s build this feature');
 
   await expect(page).toHaveURL(/demos\/z-index\/lets-build-this-feature\/\?wears=opacity$/);
   await expect(zIndexTab(page).partTitle(letsBuildThisFeature)).toBeVisible();

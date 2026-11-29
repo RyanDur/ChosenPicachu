@@ -22,7 +22,7 @@ describe('why Third is on top, on its own page', () => {
   test('should say its place in the z-index book', async () => {
     render(<TestApp at={demosAt(thirdOnTop)}/>);
 
-    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 1 of 7');
+    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 1 of 8');
   });
 
   test('should raise the card the address names in its pile', async () => {
@@ -100,14 +100,14 @@ describe('why Third is on top, on its own page', () => {
 });
 
 describe('a z-index part’s page', () => {
-  test('holds the seven parts beside the part, as the tab does', async () => {
+  test('holds the eight parts beside the part, as the tab does', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses')}/>);
 
     const index = await partsIndex.find();
 
     expect(partsIndex.titlesIn(index)).toEqual(['Why Third is on top', 'How position places a box',
       'Why 9999 still loses', 'What else forms a stacking context', 'Why a fixed banner still loses',
-      'Why the popover wins', 'Let’s build this feature']);
+      'Why the popover wins', 'A modal with the dialog element', 'Let’s build this feature']);
   });
 
   test('marks the part the reader is on as the current page', async () => {
@@ -123,7 +123,7 @@ describe('a z-index part’s page', () => {
 
     const part = explanation.partIn(await explanation.part('Z-index'), 'Why 9999 still loses');
 
-    expect(await zIndexTab.sizeIn(part)).toHaveTextContent(/about 27 minutes/);
+    expect(await zIndexTab.sizeIn(part)).toHaveTextContent(/about 30 minutes/);
   });
 
   test('leads from the panel to every part, with the reader’s choices carried', async () => {
@@ -138,6 +138,7 @@ describe('a z-index part’s page', () => {
       demosAt('z-index/what-else-forms-a-stacking-context', '?raised=second'),
       demosAt('z-index/why-a-fixed-banner-still-loses', '?raised=second'),
       demosAt('z-index/why-the-popover-wins', '?raised=second'),
+      demosAt('z-index/a-modal-with-the-dialog-element', '?raised=second'),
       demosAt('z-index/lets-build-this-feature', '?raised=second')
     ]);
   });
@@ -173,6 +174,6 @@ describe('the z-index tab’s panel', () => {
   test('says how long the parts take together', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    expect(await demoPage.findSays('Seven parts, about 27 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Eight parts, about 30 minutes.')).toBeInTheDocument();
   });
 });

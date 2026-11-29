@@ -11,7 +11,7 @@ describe('why the popover wins, on its own page', () => {
   test('should say its place in the z-index book', async () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
 
-    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 6 of 7');
+    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 6 of 8');
   });
 
   test('should link why 9999 still loses, which it builds on, to its page with the raised card carried', async () => {
@@ -60,7 +60,7 @@ describe('why the popover wins, on its own page', () => {
 
     expect(await pageFoot.leadsOn()).toEqual([
       ['Previous: 5. Why a fixed banner still loses', demosAt('z-index/why-a-fixed-banner-still-loses', '?raised=second')],
-      ['Next: 7. Let’s build this feature', demosAt('z-index/lets-build-this-feature', '?raised=second')]
+      ['Next: 7. A modal with the dialog element', demosAt('z-index/a-modal-with-the-dialog-element', '?raised=second')]
     ]);
   });
 

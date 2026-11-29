@@ -12,7 +12,7 @@ describe('how position places a box, on its own page', () => {
   test('should say its place in the z-index book', async () => {
     render(<TestApp at={demosAt(howPosition)}/>);
 
-    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 2 of 7');
+    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 2 of 8');
   });
 
   test('should lead back to part one’s page and on to part three’s page, by number and title, with the raised card carried', async () => {

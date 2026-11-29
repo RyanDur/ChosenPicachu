@@ -1,0 +1,109 @@
+import {expect} from '@playwright/test';
+import {test} from './__test_support/journey';
+import {dialogExhibit} from './__test_support';
+
+const address = 'demos/z-index/a-modal-with-the-dialog-element/';
+
+test('a dialog opened with show() lets the Tab key go on past its buttons to Open, on the page behind it', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openTheDialog();
+
+  const stops = await exhibit.tabStops(2);
+
+  expect(stops).toEqual(['Delete', 'Open']);
+});
+
+test('a dialog opened with showModal() gives the buttons on the page no Tab stop until it closes', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openWith('showModal()');
+  await exhibit.openTheDialog();
+
+  const stops = await exhibit.tabStops(4);
+
+  expect(stops.filter(stop => stop === 'Delete card' || stop === 'Open')).toEqual([]);
+});
+
+test('a dialog opened with showModal() closes on Escape', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openWith('showModal()');
+  await exhibit.openTheDialog();
+
+  await exhibit.closeBy('Escape');
+
+  await expect.poll(exhibit.dialogOpen).toBe(false);
+});
+
+test('a dialog opened with showModal() closes on Cancel', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openWith('showModal()');
+  await exhibit.openTheDialog();
+
+  await exhibit.closeBy('Cancel');
+
+  await expect.poll(exhibit.dialogOpen).toBe(false);
+});
+
+test('a dialog opened with showModal() closes on Delete', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openWith('showModal()');
+  await exhibit.openTheDialog();
+
+  await exhibit.closeBy('Delete');
+
+  await expect.poll(exhibit.dialogOpen).toBe(false);
+});
+
+test('a dialog opened with show() closes on Cancel', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openTheDialog();
+
+  await exhibit.closeBy('Cancel');
+
+  await expect.poll(exhibit.dialogOpen).toBe(false);
+});
+
+test('a dialog opened with show() closes on Delete', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openTheDialog();
+
+  await exhibit.closeBy('Delete');
+
+  await expect.poll(exhibit.dialogOpen).toBe(false);
+});
+
+test('a closed modal gives the focus back to Delete card', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openWith('showModal()');
+  await exhibit.openTheDialog();
+
+  await exhibit.closeBy('Escape');
+
+  await expect.poll(exhibit.focusedName).toBe('Delete card');
+});
+
+test('a dialog opened with show() opens under its button, over card two', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+
+  await exhibit.openTheDialog();
+
+  await expect.poll(exhibit.underItsButtonOverCardTwo).toBe(true);
+});
+
+test('a dialog opened with showModal() opens in the middle of the window', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+  await exhibit.openWith('showModal()');
+
+  await exhibit.openTheDialog();
+
+  await expect.poll(exhibit.centeredInTheWindow).toBe(true);
+});

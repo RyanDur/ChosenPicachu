@@ -4,7 +4,7 @@ import {readingOf} from '@pages/Demos/Controls/__test_support/reading';
 
 const findExpand = (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Expand', expanded: false});
 
-const sizeLine = /^Seven parts, about \d+ minutes\.$/;
+const sizeLine = /^Eight parts, about \d+ minutes\.$/;
 
 export const zIndexTab = {
   opening: (): Promise<HTMLElement> => screen.findByText(/^A z-index moves a box/),

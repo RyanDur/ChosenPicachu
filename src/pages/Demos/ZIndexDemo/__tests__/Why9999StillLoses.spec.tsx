@@ -11,7 +11,7 @@ describe('why 9999 still loses, on its own page', () => {
   test('should say its place in the z-index book', async () => {
     render(<TestApp at={demosAt(stillLoses)}/>);
 
-    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 3 of 7');
+    expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 3 of 8');
   });
 
   test('should link why Third is on top, which it builds on, to its page with the raised card carried', async () => {
