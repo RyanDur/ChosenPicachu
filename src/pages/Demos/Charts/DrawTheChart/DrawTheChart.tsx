@@ -72,9 +72,14 @@ const HtmlListing: FC<{readonly drawing: Drawing}> = ({drawing: {first, points}}
         encloses. We write the list by hand for now. Once the trades are live, the script sets it.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown(['  <circle class="marker" r="3"/>', '</svg>'])}/></PieceCode>
-      <PieceNote when="Never changes.">A circle of radius 3, drawn at 0,0. The CSS below moves it to the newest
-        point.</PieceNote>
+      <PieceCode><InkedLines label="HTML" lines={shown([
+        '  <line class="marker"',
+        '        stroke-linecap="round"',
+        '        vector-effect="non-scaling-stroke"/>',
+        '</svg>'
+      ])}/></PieceCode>
+      <PieceNote when="Never changes.">A dot: a line with no length, drawn with a round cap. Its stroke keeps its
+        width however the drawing stretches, so the dot stays round.</PieceNote>
     </Piece>
   </AnnotatedListing>;
 
@@ -113,7 +118,8 @@ const TheDrawing: FC<{readonly drawing: Drawing}> = ({drawing: {first, newest, p
         preserveAspectRatio="none" role="img" aria-label={exhibitName}>
         <line className="baseline drawn" x1={0} x2={handDrawn.width} y1={first.y} y2={first.y}/>
         <polyline className="trend side-ink-line" fill="none" points={pairs(points)}/>
-        <circle className="marker side-dot" r={3} style={{translate: `${newest.x}px ${newest.y}px`}}/>
+        <line className="marker side-ink-line" strokeLinecap="round" vectorEffect="non-scaling-stroke"
+          style={{translate: `${newest.x}px ${newest.y}px`}}/>
       </svg>
       <p className="caption monospaced">lowest close: {lowest}. The dashed line is the first close, and the dot is
         the newest.</p>
