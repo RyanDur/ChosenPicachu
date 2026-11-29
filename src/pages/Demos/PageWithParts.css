@@ -141,10 +141,6 @@
   #root:has(.parts-head.parts-away) {
     --side-room: minmax(0, 1fr);
   }
-
-  #root:has(.parts-head.moved-by-hand) {
-    transition: grid-template-columns 0.3s ease;
-  }
 }
 
 @media (width > 900px) and (height > 600px) {
@@ -206,7 +202,7 @@
     }
   }
 
-  :is(.about, .part-page):has(> .parts-head.moved-by-hand) {
+  #root.moved-in-app :is(.about, .part-page):has(> .parts-head) {
     transition: grid-template-columns 0.3s ease, grid-template-rows 0.3s ease;
 
     & > .parts-head {

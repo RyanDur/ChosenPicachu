@@ -155,6 +155,10 @@
     }
   }
 
+  #root.moved-in-app {
+    transition: grid-template-columns 0.3s ease;
+  }
+
   #root:not(:has(.app-footer)) {
     grid-template-rows:
       [nav-start header-start filter-start] var(--header-block)

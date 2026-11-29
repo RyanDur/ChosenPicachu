@@ -4,14 +4,16 @@ import {FC, PropsWithChildren} from 'react';
 import './index.css';
 import './BasePage.css';
 import {environment} from '@transport';
-import {CenteredMain, Frame, Header, PageError} from '@page';
+import {CenteredMain, Frame, Header, PageError, useMovedInApp} from '@page';
+import {classNames} from '@components';
 import names from '@navigation/names.json';
 import {SiteProviders} from './SiteProviders';
 
 const base = import.meta.env.BASE_URL;
 
-export const Layout: FC<PropsWithChildren> = ({children}) =>
-  <html lang="en">
+export const Layout: FC<PropsWithChildren> = ({children}) => {
+  const movedInApp = useMovedInApp();
+  return <html lang="en">
     <head>
       <meta charSet="UTF-8"/>
       <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`}/>
@@ -22,7 +24,7 @@ export const Layout: FC<PropsWithChildren> = ({children}) =>
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
       <script src={`${base}env.js`}/>
     </head>
-    <body id="root" className="backdrop">
+    <body id="root" className={classNames('backdrop', movedInApp && 'moved-in-app')}>
       <SiteProviders environment={environment}>{children}</SiteProviders>
       <noscript className="frame-note">
         <p>
@@ -32,6 +34,7 @@ export const Layout: FC<PropsWithChildren> = ({children}) =>
       </noscript>
     </body>
   </html>;
+};
 
 export const ErrorBoundary: FC = () =>
   <BannerProvider>
