@@ -48,7 +48,7 @@ const told: Record<Step, Told> = {
       ]))
     ],
     verdict: 'The list opens below its button and follows it. Near the bottom of the window, the list runs past the edge.',
-    how: 'anchor-name gives the button a name. position-anchor tells the list which name to place itself against, and position-area: block-end puts the list on the side below that anchor. Scroll the little page up and down: the list goes wherever the button goes, past the bottom edge of the window too.'
+    how: 'anchor-name gives the button a name. position-anchor tells the list which name to place itself against, and position-area: block-end puts the list on the side below that anchor. Scroll the little page up and down: while the button is in view, the list goes wherever the button goes, past the bottom edge of the window too.'
   }
 };
 
