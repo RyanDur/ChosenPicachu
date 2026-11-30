@@ -1,6 +1,7 @@
 import {render} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
+import {repository} from '@navigation';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
 
@@ -11,6 +12,17 @@ describe('the workspace part', () => {
     expect(await theWorkspacePart.opening()).toHaveTextContent(new RegExp(
       '^The trader reads several charts of the same trades together, because each one answers a different '
       + 'question, and comes back to find them as they left them\\.$'));
+  });
+
+  test('should link the working code on the site', async () => {
+    render(<TestApp at={chartPageAt('the-workspace')}/>);
+
+    expect(await theWorkspacePart.workingCode()).toEqual([
+      ['Charts/desk.ts', repository.file('src/pages/Demos/Charts/desk.ts')],
+      ['Charts/useDesk.ts', repository.file('src/pages/Demos/Charts/useDesk.ts')],
+      ['Charts/TheWorkspace.tsx', repository.file('src/pages/Demos/Charts/TheWorkspace.tsx')],
+      ['Charts/useChartTravel.ts', repository.file('src/pages/Demos/Charts/useChartTravel.ts')]
+    ]);
   });
 
   test('should link the z-index tab, where the reader built a menu', async () => {
