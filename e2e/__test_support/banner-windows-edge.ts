@@ -15,8 +15,6 @@ export const bannerWindowsEdge = (page: Page) => {
     pressesTheLittlePage: (): Promise<void> =>
       exhibit.getByRole('region', {name: 'The banner’s little page', exact: true}).click({position: {x: 4, y: 4}}),
     dismisses: (): Promise<void> => dismiss.click(),
-    centeredInTheWindow: (): Promise<boolean> => inTheWindow.centered(banner),
-    slides: (): Promise<boolean> => banner.evaluate(shown => shown.getAnimations()
-      .some(running => running instanceof CSSTransition && running.transitionProperty === 'translate'))
+    centeredInTheWindow: (): Promise<boolean> => inTheWindow.centered(banner)
   };
 };
