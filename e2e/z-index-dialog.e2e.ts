@@ -28,7 +28,7 @@ test.describe('with script turned off', () => {
   });
 });
 
-test('the Tab key goes from the little page to Delete card, Safari included', async ({page}) => {
+test('the Tab key goes from the little page to Delete card', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
 
