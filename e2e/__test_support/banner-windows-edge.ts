@@ -8,6 +8,7 @@ export const bannerWindowsEdge = (page: Page) => {
   const dismiss = exhibit.getByRole('button', {name: 'dismiss Saved.', exact: true});
   return {
     banner,
+    whatItDid: exhibit.getByRole('status', {name: 'what the banner did', exact: true}),
     saves: async (): Promise<void> => {
       await exhibit.scrollIntoViewIfNeeded();
       await save.click();
