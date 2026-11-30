@@ -42,8 +42,7 @@ export const StartWithTheNeed: FC = () => {
         </Fragment>)}
       </dl>
     </section>
-    <p className="sub-title">These needs are what we design for. Nothing in them says what the page will look like
-      yet.</p>
+    <p className="sub-title">These needs are what we design for. None of them names an element yet.</p>
     <section className="what-this-tab-builds-on" aria-labelledby={buildsOnId}>
       <h3 id={buildsOnId} className={headingLook}>What this tab builds on</h3>
       <p className="paragraph">Most of what this table needs is already built, so this tab points to it and does not go
