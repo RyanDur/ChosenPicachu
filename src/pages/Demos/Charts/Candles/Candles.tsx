@@ -47,7 +47,14 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
         tickEveryMilliseconds={periodDisplay.tickEveryMilliseconds[period]}
         headroomMilliseconds={2 * bucketMilliseconds}>
         <ShapedCandles.Provider
-          value={{candles, bodies, bars, width: CHART_WIDTH, height: CANDLE_HEIGHT, volumeHeight: VOLUME_HEIGHT}}>
+          value={{
+            candles,
+            bodies,
+            bars,
+            drawingWidth: CHART_WIDTH,
+            candlesHeight: CANDLE_HEIGHT,
+            volumeHeight: VOLUME_HEIGHT
+          }}>
           <Candlesticks/>
         </ShapedCandles.Provider>
       </Axes>

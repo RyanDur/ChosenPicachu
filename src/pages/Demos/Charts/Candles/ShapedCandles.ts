@@ -6,11 +6,11 @@ export type ShapedCandles = {
   candles: readonly Candle[];
   bodies: readonly CandleShape[];
   bars: readonly VolumeShape[];
-  width: number;
-  height: number;
+  drawingWidth: number;
+  candlesHeight: number;
   volumeHeight: number;
 };
 
 export const ShapedCandles = createContext<ShapedCandles>({
-  candles: [], bodies: [], bars: [], width: 0, height: 0, volumeHeight: 0
+  candles: [], bodies: [], bars: [], drawingWidth: 0, candlesHeight: 0, volumeHeight: 0
 });

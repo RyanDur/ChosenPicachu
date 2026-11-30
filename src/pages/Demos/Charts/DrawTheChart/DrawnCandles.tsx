@@ -148,8 +148,8 @@ const TheDrawing: FC = () => {
         candles,
         bodies,
         bars: volumes,
-        width: handDrawnCandles.width,
-        height: handDrawnCandles.height,
+        drawingWidth: handDrawnCandles.width,
+        candlesHeight: handDrawnCandles.height,
         volumeHeight: handDrawnCandles.volumeHeight
       }}>
         <Candlesticks/>
