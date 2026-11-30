@@ -44,7 +44,7 @@ const aPressOpensTheTutorial = async (page: Page, byTouch: boolean, kind: string
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
   await (byTouch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
 
-  await expect(page).toHaveURL(new RegExp(`/demos/charts/${kind}/?$`));
+  await expect(page).toHaveURL(new RegExp(`/demos/charts/${kind}/\\?charts=${kind}$`));
 };
 
 test.describe('a press in the middle of a drawing', {tag: ['@iPhone', '@desktop']}, () => {
