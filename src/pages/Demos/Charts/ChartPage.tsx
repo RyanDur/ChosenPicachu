@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {classNames} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {PartSection} from '@pages/Demos/PartSection';
-import {PartBody} from '@pages/Demos/PartBody';
+import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {DemoTopics} from '@pages/Demos';
@@ -72,7 +72,7 @@ export const ChartPage: FC<{readonly kind: ChartKind}> = ({kind}) => {
   const name = chartKinds.names[kind];
   const part = {heading: `${name} tutorial`, headingId: `${kind}-heading`, place, previous, next};
   return <ThePart value={part}><PartSection>
-    <PartBody>
+    <PartItself>
       <PartOpening><p className="paragraph">{chartKinds.told[kind].says}</p></PartOpening>
       <section className="part-demo tutorials">
         <Exhibit name={exhibitName}>
@@ -109,6 +109,6 @@ export const ChartPage: FC<{readonly kind: ChartKind}> = ({kind}) => {
         </section>
       </section>
       <PartFoot/>
-    </PartBody>
+    </PartItself>
   </PartSection></ThePart>;
 };

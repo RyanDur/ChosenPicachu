@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
-import {PartBody} from '@pages/Demos/PartBody';
+import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
@@ -35,7 +35,7 @@ export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
   const {previous, next} = usePartsBeside()(part);
   const place = `${demoTab.names[DemoTopics.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
   return <ThePart value={{heading: name, headingId: `${part}-heading`, place, previous, next}}><PartSection>
-    <PartBody>
+    <PartItself>
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
       <WorldDial/>
       <section className="part-demo tutorials">
@@ -43,6 +43,6 @@ export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
         <Part/>
       </section>
       <PartFoot/>
-    </PartBody>
+    </PartItself>
   </PartSection></ThePart>;
 };
