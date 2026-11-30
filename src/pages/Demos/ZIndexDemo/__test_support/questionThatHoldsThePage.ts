@@ -26,5 +26,7 @@ export const questionThatHoldsThePage = {
     within(await exhibitRegion()).getByText((_, element) =>
       element?.tagName === 'P' && (element.textContent ?? '').startsWith(opening)),
   markedScript: async (): Promise<string[]> => (await samplesLabeled('TS')).flatMap(exhibitReads.markedLines),
-  markedMarkup: async (): Promise<string[]> => (await samplesLabeled('HTML')).flatMap(exhibitReads.markedLines)
+  markedMarkup: async (): Promise<string[]> => (await samplesLabeled('HTML')).flatMap(exhibitReads.markedLines),
+  scriptSamples: (): Promise<HTMLElement[]> => samplesLabeled('TS'),
+  markup: async (): Promise<string> => (await samplesLabeled('HTML')).map(({textContent}) => textContent ?? '').join('\n')
 };

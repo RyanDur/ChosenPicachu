@@ -60,13 +60,13 @@ describe('the question that holds the page, in a modal with the dialog element',
   test('should show no script while the reader opens the dialog with command="show-modal"', async () => {
     render(<TestApp at={demosAt(aModal)}/>);
 
-    expect(await questionThatHoldsThePage.markedScript()).toEqual([]);
+    expect(await questionThatHoldsThePage.scriptSamples()).toEqual([]);
   });
 
-  test('should mark no command in the HTML while the reader opens the dialog with show()', async () => {
+  test('should write no command in the HTML while the reader opens the dialog with show()', async () => {
     render(<TestApp at={demosAt(aModal, '?opens-with=show')}/>);
 
-    expect((await questionThatHoldsThePage.markedMarkup()).filter(line => line.includes('command'))).toEqual([]);
+    expect(await questionThatHoldsThePage.markup()).not.toContain('command');
   });
 
   test('should say the dialog opens in the middle of the window once the reader opens it with command="show-modal"', async () => {
