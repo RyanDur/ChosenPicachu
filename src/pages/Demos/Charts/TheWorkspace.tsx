@@ -44,7 +44,7 @@ export const TheWorkspace: FC = () => {
             address. A reload opens the same desk. A link sent to someone else opens the desk on their screen as it is
             on ours. A bookmark keeps the desk for another day. Many browsers share bookmarks between the devices we
             sign in on, so the desk follows us to each of them.</p>
-          <p className="paragraph">An aside. The <TabLink to={DemoTopics.accordions}>dials</TabLink> on this site are
+          <p className="paragraph">The <TabLink to={DemoTopics.accordions}>dials</TabLink> on this site are
             kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
         </Workspace>
