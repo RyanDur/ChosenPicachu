@@ -93,39 +93,49 @@ describe('the workspace part', () => {
   describe('copying the link to this desk', () => {
     const here = chartPageAt('the-workspace', '?charts=candles,price');
 
-    test('should copy this desk\'s link and say so', async () => {
+    test('should copy this desk\'s link and say so beside the button', async () => {
       const clipboard = clipboards.accepting();
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
 
-      await userEvent.click(await theWorkspacePart.copyButton('copy the link to this desk'));
+      await userEvent.click(await theWorkspacePart.copyButton());
 
       expect(clipboard.written).toEqual([`https://reader.example${here}`]);
-      expect(await theWorkspacePart.copyButton('link copied')).toBeVisible();
+      expect(await theWorkspacePart.copyOutcome('link copied')).toBeVisible();
     });
 
     test('should say when the browser refuses the copy', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.refusing}}/>);
 
-      await userEvent.click(await theWorkspacePart.copyButton('copy the link to this desk'));
+      await userEvent.click(await theWorkspacePart.copyButton());
 
-      expect(await theWorkspacePart.copyButton('the browser refused the copy')).toBeVisible();
+      expect(await theWorkspacePart.copyOutcome('the browser refused the copy')).toBeVisible();
     });
 
     test('should say the browser refused the copy when it offers no clipboard', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: undefined}}/>);
 
-      await userEvent.click(await theWorkspacePart.copyButton('copy the link to this desk'));
+      await userEvent.click(await theWorkspacePart.copyButton());
 
-      expect(await theWorkspacePart.copyButton('the browser refused the copy')).toBeVisible();
+      expect(await theWorkspacePart.copyOutcome('the browser refused the copy')).toBeVisible();
     });
 
-    test('should offer the copy again once the desk has changed', async () => {
+    test('should keep offering the copy by name once it has refused', async () => {
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.refusing}}/>);
+      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copyOutcome('the browser refused the copy');
+
+      expect(await theWorkspacePart.copyButton()).toBeEnabled();
+    });
+
+    test('should clear a copy once the desk has changed', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.accepting()}}/>);
-      await userEvent.click(await theWorkspacePart.copyButton('copy the link to this desk'));
+      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copyOutcome('link copied');
 
       await userEvent.click(await theWorkspacePart.tryLink());
+      await theWorkspacePart.description('What the page left out:');
 
-      expect(await theWorkspacePart.copyButton('copy the link to this desk')).toBeVisible();
+      expect(await theWorkspacePart.shownCopyOutcome('link copied')).toBeNull();
     });
   });
 });

@@ -94,7 +94,8 @@ export const chartsPage = (page: Page) => {
     deskCount: page.getByRole('term').filter({hasText: / on the desk:$/}),
     described: (words: RegExp): Locator => page.getByRole('definition').filter({hasText: words}),
     linkToThisDesk: page.getByRole('definition').getByRole('link'),
-    copyLink: (label: string): Locator => page.getByRole('button', {name: label, exact: true}),
+    copyLink: page.getByRole('button', {name: 'copy the link to this desk', exact: true}),
+    copyOutcome: (words: string): Locator => page.getByRole('status').filter({hasText: words}),
     messyDesk: page.getByRole('link', {name: 'try pie,bogus,pie,candles:day', exact: true})
   };
 };

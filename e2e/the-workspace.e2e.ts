@@ -39,9 +39,9 @@ test('a reader copies the link to their desk and has the address they are on', a
   await page.goto('demos/charts/the-workspace/?charts=pie,candles');
   await siteFrame(page).hydrated();
 
-  await chartsPage(page).copyLink('copy the link to this desk').click();
+  await chartsPage(page).copyLink.click();
 
-  await expect(chartsPage(page).copyLink('link copied')).toBeVisible();
+  await expect(chartsPage(page).copyOutcome('link copied')).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
 });
 
@@ -52,7 +52,7 @@ test('a reader whose browser refuses the copy is told so', async ({page}) => {
   await page.goto('demos/charts/the-workspace/?charts=pie,candles');
   await siteFrame(page).hydrated();
 
-  await chartsPage(page).copyLink('copy the link to this desk').click();
+  await chartsPage(page).copyLink.click();
 
-  await expect(chartsPage(page).copyLink('the browser refused the copy')).toBeVisible();
+  await expect(chartsPage(page).copyOutcome('the browser refused the copy')).toBeVisible();
 });
