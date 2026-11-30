@@ -10,7 +10,7 @@ export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, cla
   const width = useTableRead(tableReads.widthOfColumn(column));
 
   return <th {...th}
-    className={classNames(...looks.headerCell, className, ...looks.headerNeeds(false, width))}
+    className={classNames(className, ...looks.headerCell, ...looks.headerNeeds(false, width))}
     scope="col"
     aria-label={data.label}
     aria-sort={sorted}
