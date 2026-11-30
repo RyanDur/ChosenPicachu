@@ -228,7 +228,7 @@ const RankStory: FC = () => {
                 ...carve.between(headerSource, 'aria-sort={sorted}', 'aria-sort={sorted}')
               ]}/>
               : <Snippet label="HTML" lines={[
-                ...carve.between(frameTable, '<th scope="col" class="cell header-cell trades', 'aria-label="sort trades"></button>')
+                ...carve.between(frameTable, '<th scope="col" class="trades cell header-cell', 'aria-label="sort trades"></button>')
               ]}/>}
           </Codes>
         </Reveal>

@@ -11,7 +11,7 @@ const shareMarkup: Record<World, ReactNode> = {
     lines.plain('<button className="resize-handle" tabIndex={0} aria-label="resize trades, 24%"/>')
   ]}/>,
   vanilla: <Snippet label="HTML" lines={[
-    lines.plain('<th scope="col" class="cell header-cell lookback">'),
+    lines.plain('<th scope="col" class="lookback cell header-cell">'),
     lines.plain('<button type="button" tabindex="0" data-resize-handle class="resize-handle" aria-label="resize trades"></button>')
   ]}/>
 };

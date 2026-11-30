@@ -5,7 +5,7 @@ import {Snippet, lines, carve} from '@pages/Demos/Recipe';
 import './ColumnBesideCarve.css';
 
 const tradesHeader = [
-  ...carve.between(tableSource, '<th scope="col" class="cell header-cell trades', 'class="menu card rounded-corners lifted">'),
+  ...carve.between(tableSource, '<th scope="col" class="trades cell header-cell', 'class="menu card rounded-corners lifted">'),
   lines.aside('        <!-- …ascending, descending and reset… -->'),
   ...carve.between(tableSource, '</menu>', '</th>')
 ];
