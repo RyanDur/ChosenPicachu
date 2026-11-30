@@ -1,4 +1,4 @@
-import {candles} from '../../Market';
+import {candles, Period} from '../../Market';
 import {candleShapes} from '../Candles/candle-shapes';
 
 describe('bucketTrades', () => {
@@ -45,7 +45,7 @@ describe('mergeLive', () => {
     const seed = [candleAt(0, 50001), candleAt(60000, 50002), candleAt(120000, 50003)];
     const streamed = [candleAt(120000, 50009), candleAt(180000, 50010)];
 
-    expect(candles.mergeLive(seed, streamed, 60)).toEqual([
+    expect(candles.mergeLive(seed, streamed, Period.hour)).toEqual([
       candleAt(0, 50001),
       candleAt(60000, 50002),
       candleAt(120000, 50009),
@@ -53,11 +53,18 @@ describe('mergeLive', () => {
     ]);
   });
 
-  test('the chart keeps only the last sixty candles', () => {
+  test('the hour chart keeps only the last hour of candles', () => {
     const seed = Array.from({length: 70}, (_, index) => candleAt(index * 60000, 50000 + index));
 
-    expect(candles.mergeLive(seed, [], 60)).toHaveLength(60);
-    expect(candles.mergeLive(seed, [], 60)[0]).toEqual(candleAt(10 * 60000, 50010));
+    expect(candles.mergeLive(seed, [], Period.hour)).toHaveLength(60);
+    expect(candles.mergeLive(seed, [], Period.hour)[0]).toEqual(candleAt(10 * 60000, 50010));
+  });
+
+  test('the candles from before a gap drop off', () => {
+    const beforeTheGap = Array.from({length: 30}, (_, index) => candleAt(index * 60000, 50000));
+    const afterTheGap = Array.from({length: 30}, (_, index) => candleAt((8 * 60 + index) * 60000, 50100));
+
+    expect(candles.mergeLive(beforeTheGap, afterTheGap, Period.hour)).toEqual(afterTheGap);
   });
 });
 

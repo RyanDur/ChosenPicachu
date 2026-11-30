@@ -23,7 +23,7 @@ export const useShownCandles = (kind: PeriodChartKind): ShownCandles => {
     candles: candles.mergeLive(
       periodHistory.candlesOf(fetchedPast),
       candles.bucketTrades(trades, bucketMilliseconds),
-      periods.candleCap[period]
+      period
     )
   };
 };

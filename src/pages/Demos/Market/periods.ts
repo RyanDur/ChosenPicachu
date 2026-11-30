@@ -32,8 +32,6 @@ const lengthMilliseconds = perPeriod(lengths => lengths.lengthMilliseconds);
 
 const bucketMilliseconds = perPeriod(lengths => lengths.bucketSeconds * millisecondsInSecond);
 
-const candleCap = perPeriod(lengths => lengths.lengthMilliseconds / (lengths.bucketSeconds * millisecondsInSecond));
-
 type Opened = {readonly openedAt: number};
 
 const lastOf = <Bucket extends Opened>(period: Period, buckets: readonly Bucket[]): readonly Bucket[] =>
@@ -46,8 +44,7 @@ type Periods = {
   bucketSeconds: Record<Period, number>;
   lengthMilliseconds: Record<Period, number>;
   bucketMilliseconds: Record<Period, number>;
-  candleCap: Record<Period, number>;
   lastOf: <Bucket extends Opened>(period: Period, buckets: readonly Bucket[]) => readonly Bucket[];
 };
 
-export const periods: Periods = {bucketSeconds, lengthMilliseconds, bucketMilliseconds, candleCap, lastOf};
+export const periods: Periods = {bucketSeconds, lengthMilliseconds, bucketMilliseconds, lastOf};

@@ -98,7 +98,8 @@ const PriceStory: FC = () =>
             for recent candles, each the size the chosen period uses, and checks them as it checks the live
             messages.</Says>
           <Says>mergeLive joins the two. It takes the fetched candles up to where the live ones begin, then the live
-            ones, and keeps only as many as the chart shows.</Says>
+            ones, and keeps only those from the chart’s period: the last hour, day or week before the newest candle.
+            After a gap, such as a laptop asleep, the older candles drop off.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
@@ -161,7 +162,8 @@ const PriceStory: FC = () =>
             ...carve.unit(periodSource, 'type Lengths'), lines.blank,
             ...carve.unit(periodSource, 'const perPeriod'), lines.blank,
             ...carve.unit(periodSource, 'const bucketMilliseconds'), lines.blank,
-            ...carve.unit(periodSource, 'const candleCap'), lines.blank,
+            ...carve.unit(periodSource, 'type Opened'), lines.blank,
+            ...carve.unit(periodSource, 'const lastOf'), lines.blank,
             ...carve.unit(periodMenuSource, 'const spoken'), lines.blank,
             ...carve.between(periodMenuSource, '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();')
           ]}/>
