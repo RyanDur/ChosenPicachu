@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {Exhibit} from '../../Exhibit';
-import {CellHeading} from './CellHeading';
+import {cellHeadingLook} from './cellHeadingLook';
 
 const heading = {need: 'the need', choice: 'what we choose', why: 'why'};
 
@@ -107,8 +107,8 @@ export const DesignAsk: FC = () => {
         {choices.map(({need, choice, why}) =>
           <tr className="tutorial-row" key={choice}>
             <th className="tutorial-cell" scope="row">{need}</th>
-            <td className="tutorial-cell"><CellHeading>{heading.choice}</CellHeading>{' '}{choice}</td>
-            <td className="tutorial-cell muted-ink"><CellHeading>{heading.why}</CellHeading>{' '}{why}</td>
+            <td className="tutorial-cell"><span className={cellHeadingLook}>{heading.choice}</span>{' '}{choice}</td>
+            <td className="tutorial-cell muted-ink"><span className={cellHeadingLook}>{heading.why}</span>{' '}{why}</td>
           </tr>)}
       </tbody>
     </table>
