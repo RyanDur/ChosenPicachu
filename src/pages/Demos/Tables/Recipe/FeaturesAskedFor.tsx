@@ -7,10 +7,10 @@ const heading = {feature: 'the feature', askedFor: 'asked for by', mouse: 'by mo
 type Feature = Record<keyof typeof heading, string>;
 
 const features: Feature[] = [
-  {feature: 'Move a column', askedFor: '“comparing side by side”', mouse: 'drag the header', keyboard: 'nudge with arrows'},
-  {feature: 'Move a row', askedFor: '“arranged the way I think”', mouse: 'drag the grip', keyboard: 'nudge with arrows'},
-  {feature: 'Order the rows by a measure', askedFor: '“what matters most on top”', mouse: 'a menu on the header', keyboard: 'the same menu, focused'},
-  {feature: 'Widen a column', askedFor: 'precision they can actually read', mouse: 'drag the edge', keyboard: 'arrows on the handle'}
+  {feature: 'Move a column', askedFor: '“never next to each other”', mouse: 'drag the header', keyboard: 'nudge with arrows'},
+  {feature: 'Move a row', askedFor: '“changes through the day”', mouse: 'drag the grip', keyboard: 'nudge with arrows'},
+  {feature: 'Order the rows by a measure', askedFor: '“on top without hunting for it”', mouse: 'a menu on the header', keyboard: 'the same menu, focused'},
+  {feature: 'Widen a column', askedFor: '“can’t read them to the cent”', mouse: 'drag the edge', keyboard: 'arrows on the handle'}
 ];
 
 const CellHeading: FC<Required<PropsWithChildren>> = ({children}) =>
