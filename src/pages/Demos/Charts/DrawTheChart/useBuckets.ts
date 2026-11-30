@@ -19,19 +19,19 @@ type Buckets = {
 };
 
 export const useBuckets = (): Buckets => {
-  const {buckets, updateSearchParams, removeSearchParams} = useSearchParamsObject(
+  const {buckets: bucketsDrawn, updateSearchParams, removeSearchParams} = useSearchParamsObject(
     {buckets: boundedNumberParam(handDrawn.fewest, handDrawn.most)},
     {buckets: handDrawn.fewest});
-  const allDrawn = buckets === handDrawn.most;
+  const allDrawn = bucketsDrawn === handDrawn.most;
   return {
-    buckets: madeUpBuckets.slice(0, buckets),
-    drawing: handDrawn.ofBuckets(buckets),
-    candles: handDrawnCandles.ofBuckets(buckets),
-    pressure: handDrawnPressure.ofBuckets(buckets),
-    pie: handDrawnPie.ofBuckets(buckets),
+    buckets: madeUpBuckets.slice(0, bucketsDrawn),
+    drawing: handDrawn.ofBuckets(bucketsDrawn),
+    candles: handDrawnCandles.ofBuckets(bucketsDrawn),
+    pressure: handDrawnPressure.ofBuckets(bucketsDrawn),
+    pie: handDrawnPie.ofBuckets(bucketsDrawn),
     allDrawn,
     addTheNextBucket: () => {
-      if (not(allDrawn)) updateSearchParams({buckets: buckets + 1});
+      if (not(allDrawn)) updateSearchParams({buckets: bucketsDrawn + 1});
     },
     startAgain: () => removeSearchParams(['buckets'])
   };
