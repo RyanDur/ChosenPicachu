@@ -101,11 +101,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
       </section>
       <Verdict aria-label="what the banner did">The banner opens in the middle of the window{has(from) &&
         <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.</Verdict>
-      <p className="paragraph">As with the menu, this site’s reset takes that centering away, so the banner
-        gets margin: auto back.</p>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
         until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
         has to wait for its reader.</p>
+      <p className="paragraph">As with the menu, this site’s reset takes away the browser’s centering, so the banner
+        gets margin: auto back.</p>
       {has(from) && <>
         <ResultLine label="Where it comes from:">a closed banner is not drawn at all, so it has no place to slide from.
           translate gives it one outside the window: 100vh is the window’s height and 100vw is its width.
