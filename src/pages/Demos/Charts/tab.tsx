@@ -7,12 +7,12 @@ import {ChartsTutorial} from './Tutorial';
 import {ChartPage} from './ChartPage';
 import {DrawTheChart} from './DrawTheChart';
 import {chartKinds} from './chart-kinds';
-import {useShownChart} from './useShownChart';
+import {useShownPart} from './useShownPart';
 
 export const Room: FC = () => {
   const {tradeProduct} = useEnvironment();
 
-  return useShownChart().either(
+  return useShownPart().either(
     part => chartKinds.is(part) ? <ChartPage kind={part}/> : <DrawTheChart/>,
     () => <PageWithParts>
       <ChartsIntroduction/>
