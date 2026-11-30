@@ -103,7 +103,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
         <ResultLine label="Where it comes from:">a closed banner is not drawn at all, so it has no place to slide from.
           translate gives it one outside the window: 100vh is the window’s height and 100vw is its width.
           @starting-style says where an arriving banner starts, since it has no earlier style to start
-          from.</ResultLine>
+          from. Leaving, it would drop out of the top layer at once, so transition-property holds display and overlay,
+          with allow-discrete, until the slide out ends.</ResultLine>
         <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set
           the durations to 0s, and the banner opens in place.</ResultLine>
       </>}
