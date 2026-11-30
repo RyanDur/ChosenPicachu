@@ -8,6 +8,7 @@ import {chartsDesk} from '@pages/Demos/Charts/__test_support';
 import {Period, periods} from '@pages/Demos/Market';
 
 const HOUR_ALIGNED = 1699995600;
+const DAY_ALIGNED = HOUR_ALIGNED + 3 * 3600;
 
 const pricesOldestFirst = [
   [49970, 49995, 49985, 49990, 1.0],
@@ -23,8 +24,8 @@ const rowsSpaced = (stepSeconds: number): number[][] =>
       [HOUR_ALIGNED + index * stepSeconds, low, high, open, close, volume])
     .reverse();
 
-const flatRows = (count: number, stepSeconds: number): number[][] =>
-  Array.from({length: count}, (_, index) => [HOUR_ALIGNED + index * stepSeconds, 49990, 50010, 50000, 50005, 1])
+const flatRows = (count: number, stepSeconds: number, from = HOUR_ALIGNED): number[][] =>
+  Array.from({length: count}, (_, index) => [from + index * stepSeconds, 49990, 50010, 50000, 50005, 1])
     .reverse();
 
 const chartsWithHistory = async (stepSeconds: number): Promise<void> => {
@@ -104,6 +105,14 @@ describe('the chart periods', () => {
     render(<TestApp at={demosAt('charts', '?charts=candles:week')}/>);
 
     expect(await chartsDesk.findOnChart('Candles', '28 candles · 6h each')).toBeVisible();
+  });
+
+  test('the week chart marks its time every two days, so its labels stand apart', async () => {
+    server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(28, 21600, DAY_ALIGNED))));
+    render(<TestApp at={demosAt('charts', '?charts=candles:week')}/>);
+    await chartsDesk.findOnChart('Candles', '28 candles · 6h each');
+
+    expect(chartsDesk.ticksOn('Candles')).toHaveLength(4);
   });
 
   test('a period with one candle names it in the singular', async () => {
