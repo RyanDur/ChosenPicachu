@@ -1,3 +1,4 @@
+import {not} from '@ryandur/sand';
 import {useSearchParamsObject} from '@navigation/search-params';
 import {boundedNumberParam} from '@navigation/search-params/bounded';
 import {Drawing, handDrawn} from './hand-drawn';
@@ -13,10 +14,13 @@ export const useBuckets = (): Buckets => {
   const {buckets, updateSearchParams, removeSearchParams} = useSearchParamsObject(
     {buckets: boundedNumberParam(handDrawn.fewest, handDrawn.most)},
     {buckets: handDrawn.fewest});
+  const allDrawn = buckets === handDrawn.most;
   return {
     drawing: handDrawn.ofBuckets(buckets),
-    allDrawn: buckets === handDrawn.most,
-    addTheNextBucket: () => updateSearchParams({buckets: buckets + 1}),
+    allDrawn,
+    addTheNextBucket: () => {
+      if (not(allDrawn)) updateSearchParams({buckets: buckets + 1});
+    },
     startAgain: () => removeSearchParams(['buckets'])
   };
 };
