@@ -179,7 +179,7 @@ const TheDrawing: FC = () => {
 };
 
 export const DrawnPie: FC = () => {
-  const {buckets, cut: [bought], percents: [boughtPercent]} = useBuckets().pie;
+  const {cut: [bought], percents: [boughtPercent]} = useBuckets().pie;
   return <section className="drawn-by-hand">
     <p className="paragraph">The pie asks nothing about time. It adds up everything bought and everything sold, and
       shows each as its share of one circle.</p>
@@ -187,7 +187,7 @@ export const DrawnPie: FC = () => {
       one half of the circle, and a rotation swings it into view. A wedge up to half a turn needs the first half disc
       only. Past half a turn, the second swings in after it. One more rotation turns the whole wedge to where it
       starts.</p>
-    <BucketButtons><BoughtAndSold buckets={buckets}/></BucketButtons>
+    <BucketButtons><BoughtAndSold/></BucketButtons>
     <TheDrawing/>
     <HtmlListing/>
     <CssListing/>
