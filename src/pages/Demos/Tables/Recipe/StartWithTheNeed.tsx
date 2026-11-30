@@ -50,10 +50,11 @@ export const StartWithTheNeed: FC = () => {
         through it again. The live feed, the trades and Maybe are from the <TabLink to={DemoTopics.charts}>charts
           tab</TabLink>. The drag is from the <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink>. The popover,
         the top layer, and React with its component, state and event are from
-        the <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink>. So is reading the needs out of what someone
-        said, from the z-index part <ZIndexPartLink part="lets-build-this-feature"/>. A class and a dial are from
-        the <TabLink to={DemoTopics.accordions}>accordions tab</TabLink>. What is new here is the table element, the
-        store that keeps the table current, a drag inside a table, and a column that resizes.</p>
+        the <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink>. So is reading what someone said for what it
+        asks, from the z-index part <ZIndexPartLink part="lets-build-this-feature"/>, where each phrase becomes a clue
+        that commits the build to an element. Here each phrase becomes a need, which names no element yet. A class
+        and a dial are from the <TabLink to={DemoTopics.accordions}>accordions tab</TabLink>. What is new here is the
+        table element, the store that keeps the table current, a drag inside a table, and a column that resizes.</p>
     </section>
   </>;
 };
