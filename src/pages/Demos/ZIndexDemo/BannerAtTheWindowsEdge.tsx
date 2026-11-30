@@ -18,7 +18,7 @@ const sides = ['top', 'right', 'bottom', 'left'] as const;
 
 type Side = typeof sides[number];
 
-const sideLook = 'button card hairline-outline rounded-corners paragraph ink attentive reachable pressed-inverse-filled';
+const sideLook = 'button card hairline-outline rounded-corners paragraph attentive reachable';
 
 const theBanner = (from?: Side): string =>
   maybe(from).map(side => `<p id="saved" class="saved slides from-${side}" popover="manual">`)
@@ -66,7 +66,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
       <fieldset className="comes-from borderless">
         <legend className="comes-from-label caption uppercase">It comes from the</legend>
         {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side} disabled={not(hydrated)}
-          className={sideLook}
+          className={classNames(sideLook, from === side ? 'inverse-filled' : 'ink')}
           onClick={() => from === side ? removeSearchParams(['banner-from']) : updateSearchParams({'banner-from': side})}>
           {side}
         </DemoButton>)}

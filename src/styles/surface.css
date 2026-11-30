@@ -478,21 +478,6 @@
 
 .choice-inverse-ink:has(:checked) { color: var(--ink-inverse); }
 
-.pressed-inverse-filled:where([aria-pressed="true"]) {
-  color: var(--field);
-  background: var(--field-inverse);
-
-  &:focus-visible {
-    color: var(--ink);
-  }
-
-  @media (hover: hover) {
-    &:hover {
-      color: var(--ink);
-    }
-  }
-}
-
 @supports not (anchor-scope: --x) {
   .choice-filled-without-anchors:has(:checked) { background: var(--field-inverse); }
 }
@@ -516,7 +501,7 @@
     outline-color: var(--canvas-ink);
   }
 
-  .pressed-inverse-filled:where([aria-pressed="true"]) {
+  .inverse-filled[aria-pressed="true"] {
     &,
     &:hover,
     &:focus-visible {
