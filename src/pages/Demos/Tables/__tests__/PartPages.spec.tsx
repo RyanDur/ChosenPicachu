@@ -663,6 +663,13 @@ describe('a link saved to a story when it was on the tables tab', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(theStillTablesPage);
   });
 
+  test('should carry the reader’s desk on to the tutorial it names, with the desk’s commas plain', async () => {
+    const old = demosAt('tables', '?tut=menu&charts=candles,price');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu', '?charts=candles,price'));
+  });
+
   test('should land at the features on the tables tab when it points to their station, without the story', async () => {
     const old = demosAt('tables', '?world=vanilla&living=still');
     render(<TestApp at={`${old}#station-6`}/>);
