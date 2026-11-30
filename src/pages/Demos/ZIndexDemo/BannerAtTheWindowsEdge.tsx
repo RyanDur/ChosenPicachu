@@ -79,7 +79,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               <p id={bannerId} popover="manual"
-                className={classNames('saved plan-mint hairline-outline rounded-corners lifted caption',
+                className={classNames('saved saved-row plan-mint hairline-outline rounded-corners lifted caption',
                   has(from) && `slides from-${from}`)}>
                 <span>Saved.</span>
                 <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="hide" aria-label="dismiss Saved."
