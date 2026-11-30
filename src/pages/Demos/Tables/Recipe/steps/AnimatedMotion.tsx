@@ -76,12 +76,10 @@ export const AnimatedMotion: FC<{headerSource: Sample; cssSource: Sample; buildS
           ]}/>
           <Snippet label="CSS" lines={[
             ...carve.unit(cssSource, '.sortable.animated .settling {'), lines.blank,
-            ...carve.unit(cssSource, '.sortable.animated.hide .settling {'), lines.blank,
             ...carve.unit(cssSource, '.sortable.animated .shoved-start {'), lines.blank,
-            ...carve.unit(cssSource, '@keyframes settle {'), lines.blank,
             ...carve.unit(cssSource, '@keyframes settle-from-pointer {'), lines.blank,
             ...carve.unit(cssSource, '@keyframes shoved-start {'),
-            lines.aside('/* the only motion code there is; the table wears the word animated, and hide chooses where the settle starts */')
+            lines.aside('/* the only motion code there is; the table wears the class animated */')
           ]}/>
         </Codes>
       </Reveal>
