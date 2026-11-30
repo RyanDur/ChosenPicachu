@@ -30,7 +30,7 @@
 :where(.button).secondary {
   font-size: var(--text-title);
   font-weight: bold;
-  white-space: nowrap;
+  text-wrap: balance;
   text-transform: uppercase;
   padding: 0 var(--base-x-4);
   border-radius: var(--base-x-5);
