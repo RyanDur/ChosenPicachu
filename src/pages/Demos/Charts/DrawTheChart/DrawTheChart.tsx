@@ -156,7 +156,7 @@ const CssListing: FC = () => {
         '  stroke: currentColor;',
         '  stroke-width: 8px;'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">A stroke 8 across. The round cap makes it a dot 8 across.</PieceNote>
+      <PieceNote when="Never changes.">A stroke 8 pixels thick. The round cap makes it a dot 8 pixels wide.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown([
