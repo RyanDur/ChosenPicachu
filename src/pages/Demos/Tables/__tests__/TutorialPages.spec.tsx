@@ -174,6 +174,20 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
   });
 
+  test('a link saved to the old tutorial address with the row story open lands on the tutorial that tells it', async () => {
+    const old = demosAt('tables', '?tut=sort&sort=row');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/row'));
+  });
+
+  test('a link saved to the old tutorial address with both stories open lands on the first it names', async () => {
+    const old = demosAt('tables', '?tut=sort&sort=column,row');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+  });
+
   test('should open the tutorial it names when it also names a story, and carry neither on', async () => {
     const old = demosAt('tables', '?tut=menu&living=still');
     render(<TestApp at={old}/>);

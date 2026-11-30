@@ -11,6 +11,7 @@ import {stations} from '../headings';
 import {featuresPlace} from './features-place';
 
 const tutorialParam = 'tut';
+const openedStoriesParam = 'sort';
 
 const tellers = new Map<string, TablePart>([
   [livingStories.ids.still, 'the-still-table'],
@@ -21,8 +22,13 @@ const tellers = new Map<string, TablePart>([
 const carrying = (params: URLSearchParams, hash: string) => (pathname: string): Path =>
   ({pathname, search: addressQuery.from(readerSettings.keptFrom(params)), hash});
 
+const openedStories = (params: URLSearchParams): string[] =>
+  maybe(params.get(openedStoriesParam)).orElse('').split(',');
+
 const pageForNamedTutorial = (params: URLSearchParams, hash: string): Maybe<string> =>
-  maybe(params.get(tutorialParam)).mBind(name => tableTutorials.called(name, hash)).map(tableTutorials.addressOf);
+  maybe(params.get(tutorialParam))
+    .mBind(name => tableTutorials.called(name, hash, openedStories(params)))
+    .map(tableTutorials.addressOf);
 
 const pageTelling = (story: string): Maybe<string> => maybe(tellers.get(story)).map(tableParts.addressOf);
 
