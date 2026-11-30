@@ -65,7 +65,9 @@ const unanswered = [
 const headingLook = 'caption uppercase';
 
 const headerLook = 'header-cell cell muted-rule-after muted-bar-below';
-const cellLook = 'cell muted-rule-after muted-rule-below';
+const cellNeeds = 'muted-rule-after muted-rule-below';
+const cellLook = `cell ${cellNeeds}`;
+const rowHeaderLook = `row-header cell ${cellNeeds}`;
 
 const Sketch: FC = () =>
   <table className="sketched fancy-table">
@@ -80,7 +82,7 @@ const Sketch: FC = () =>
     <tbody className="body">
       {lookbacks.map(lookback =>
         <tr className="row" key={lookback}>
-          <th className={`sketched-lookback ${cellLook} row-header`} scope="row"><span className="grip"
+          <th className={`sketched-lookback ${rowHeaderLook}`} scope="row"><span className="grip"
             aria-hidden="true">=</span>{lookback}</th>
           {measures.map(measure => <td className={cellLook} key={measure}/>)}
         </tr>)}
