@@ -23,9 +23,12 @@ const between = (before: Element, after: Element) => (element: Element): boolean
   Boolean(before.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) &&
   Boolean(after.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_PRECEDING);
 
+const theNextBucket = async (): Promise<HTMLElement> =>
+  within(await theExhibit()).getByRole('button', {name: 'add the next bucket'});
+
 export const drawTheChart = {
-  addTheNextBucket: async (): Promise<void> =>
-    userEvent.click(within(await theExhibit()).getByRole('button', {name: 'add the next bucket'})),
+  addTheNextBucket: async (): Promise<void> => userEvent.click(await theNextBucket()),
+  theNextBucket,
   startAgain: async (): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('button', {name: 'start again'})),
   closingPrices: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^closing prices: /),

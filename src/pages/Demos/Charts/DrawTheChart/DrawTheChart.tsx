@@ -197,7 +197,7 @@ const TheDrawing: FC = () => {
 };
 
 const DrawnByHand: FC = () => {
-  const {drawing, addTheNextBucket, startAgain} = useBuckets();
+  const {drawing, allDrawn, addTheNextBucket, startAgain} = useBuckets();
   const waiting = not(useHydrated());
   return <figure className="drawn-by-hand">
     <p className="paragraph">An svg element is a drawing with its own coordinates. Its <code
@@ -208,8 +208,8 @@ const DrawnByHand: FC = () => {
       to its new place when a bucket is added.</p>
     <fieldset className="buckets">
       <legend className="buckets-legend caption uppercase">The trades, in buckets of time</legend>
-      <button type="button" tabIndex={0} onClick={addTheNextBucket} disabled={waiting} className={bucketButton}>add
-        the next bucket</button>
+      <button type="button" tabIndex={0} onClick={addTheNextBucket} disabled={waiting || allDrawn}
+        className={bucketButton}>add the next bucket</button>
       <button type="button" tabIndex={0} onClick={startAgain} disabled={waiting} className={bucketButton}>start
         again</button>
       <p className="caption monospaced">closing prices: {drawing.prices.join(', ')}</p>
