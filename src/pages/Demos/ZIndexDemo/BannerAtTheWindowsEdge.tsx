@@ -38,8 +38,12 @@ const markup = (from?: Side): Line[] => [
   ])
 ];
 
+const theBannersMargin: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.saved {'));
+
+const theCentering: Line[] = [...theBrowsersOwnRule, lines.blank, ...theBannersMargin];
+
 const theSlide = (from: Side): Line[] => [
-  ...theBrowsersOwnRule, lines.blank,
+  ...theCentering, lines.blank,
   ...lines.marked(lines.fromTheExhibit([
     ...carve.unit(sheet, '.slides {'),
     ...carve.unit(sheet, `.from-${from} {`)
@@ -93,9 +97,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
       </section>
       <section className="side-by-side">
         <Snippet label="HTML" lines={markup(from)}/>
-        <Snippet label="CSS" lines={maybe(from).map(theSlide).orElse(theBrowsersOwnRule)}/>
+        <Snippet label="CSS" lines={maybe(from).map(theSlide).orElse(theCentering)}/>
       </section>
       <Verdict aria-label="what the banner did">{`The banner opens in the middle of the window${sliding}, and stays until we press ×.`}</Verdict>
+      <p className="paragraph">As with the menu, this site’s reset takes that centering away, so the banner
+        gets margin: auto back.</p>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
         until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
         has to wait for its reader.</p>
