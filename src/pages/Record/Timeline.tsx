@@ -1,35 +1,6 @@
 import {FC} from 'react';
 import {some} from '@ryandur/sand';
-import {
-  BehaviorBorn,
-  BrowsersAgree,
-  BrowsersTakePen,
-  ConcernsInTheYear,
-  ConstantsNeedHome,
-  CssOne,
-  CssTwoOne,
-  DefaultsAgree,
-  DocumentComesBack,
-  EcmaScript,
-  ElementsArrive,
-  EsFive,
-  Frameworks,
-  FullerStory,
-  Html5SaysIt,
-  HtmlTwo,
-  MomentInBrief,
-  Need,
-  NeedOutrunsStandards,
-  OneDirection,
-  PageBecomesApplication,
-  PresentationLeavesHome,
-  SomeoneNeedsComponents,
-  spelled,
-  StructureArrives,
-  WebGoesPublic,
-  WiredRedesign,
-  ZenGarden
-} from './moments';
+import {BehaviorBorn, BrowsersAgree, BrowsersTakePen, ConcernsInTheYear, ConstantsNeedHome, CssOne, CssTwoOne, DefaultsAgree, DocumentComesBack, EcmaScript, ElementsArrive, EsFive, Frameworks, FullerStory, Html5SaysIt, HtmlTwo, momentInBriefLook, Need, NeedOutrunsStandards, OneDirection, PageBecomesApplication, PresentationLeavesHome, SomeoneNeedsComponents, spelled, StructureArrives, WebGoesPublic, WiredRedesign, ZenGarden} from './moments';
 import {MomentKey, moments, SharedYear} from './calendar';
 import {concerns} from './concerns';
 
@@ -104,7 +75,7 @@ const SharedYearFold: FC<{year: string; momentsInTheYear: readonly MomentKey[]; 
   return <li className="moment trim-rail-along">
     <time dateTime={year} className="year caption bold">{year}</time>
     <h3 className="moment-title sub-title void-dot-before">{heading}</h3>
-    <MomentInBrief>{inBrief}</MomentInBrief>
+    <p className={momentInBriefLook}>{inBrief}</p>
     <FullerStory>
       <ol className="moments-of-a-year timeline" aria-label={year}>
         {momentsInTheYear.map(key =>
