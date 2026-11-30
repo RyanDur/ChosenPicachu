@@ -126,8 +126,8 @@ const markupPieces: Record<World, ReactNode> = {
         and <code className="monospaced">sortable</code> is what <code
         className="monospaced">useDragSortable</code> returns, as the piece above shows. The rest arrive with later
         parts: <code
-        className="monospaced">DraggableColumn</code>, a header that can move, with part
-      {partNumbers.column}, <code className="monospaced">SortMenu</code> with part {partNumbers.menu} and <code
+        className="monospaced">DraggableColumn</code>, a header that can move, with
+        part {partNumbers.column}, <code className="monospaced">SortMenu</code> with part {partNumbers.menu} and <code
         className="monospaced">ResizeHandle</code> with part {partNumbers.resize}. No part
         explains <code className="monospaced">DirectionWord</code> and <code
         className="monospaced">data-ticked</code> yet.</PieceNote>
