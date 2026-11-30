@@ -136,10 +136,10 @@ const PriceStory: FC = () =>
           <Says>The period menu sits on the chart. It is a <Mdn path="Web/API/Popover_API">popover</Mdn>, the kind of
             menu taught in the z-index part <PartLink part="why-the-popover-wins"/>.</Says>
           <Says>Each period has a length of time, a bucket length for a candle, and its own spacing for the marks on
-            the time axis. The most candles the chart holds follows from the first two: the period’s length divided by
-            its bucket. The hour has candles of a minute, at most 60 of them, marked every ten minutes. The day has
-            candles of an hour, at most 24 of them, marked every four hours. The week has candles of six hours, at most
-            28 of them, marked every two days.</Says>
+            the time axis. The chart keeps the candles that opened within the period’s length of the newest one, so it
+            holds at most the length divided by the bucket. The hour has candles of a minute, at most 60 of them,
+            marked every ten minutes. The day has candles of an hour, at most 24 of them, marked every four hours. The
+            week has candles of six hours, at most 28 of them, marked every two days.</Says>
           <Says>Choosing a period fetches the past again at that period’s candle size.</Says>
           <Says>When a reader first arrives, the page is already drawn, made when the site was built, and its script
             hasn’t run yet. The browser could open the menu then, since a popover needs no script, but choosing a period
