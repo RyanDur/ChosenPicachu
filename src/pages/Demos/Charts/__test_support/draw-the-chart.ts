@@ -58,6 +58,9 @@ export const chartChooser = {
 
 export const drawTheCandles = {
   theExhibit: theCandles,
+  opening: async (): Promise<HTMLElement> =>
+    within(await thePart()).getByText(/^The trader can read the same trades as candles/),
+  drawingCaption: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^The drawing · /),
   addTheNextBucket: async (): Promise<void> =>
     userEvent.click(within(await theCandles()).getByRole('button', {name: 'add the next bucket'})),
   startAgain: async (): Promise<void> =>

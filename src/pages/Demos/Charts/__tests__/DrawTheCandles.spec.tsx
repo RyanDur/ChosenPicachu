@@ -7,6 +7,19 @@ import {repository} from '@navigation';
 const theCandlesPage = chartPageAt('draw-the-chart', '?builds=candles');
 
 describe('drawing the candles', () => {
+  test('should open the part with the need the candles answer', async () => {
+    render(<TestApp at={theCandlesPage}/>);
+
+    expect(await drawTheCandles.opening()).toHaveTextContent(/^The trader can read the same trades as candles, so that each bucket of time shows its open, its close, its high and low, and its volume\.$/);
+  });
+
+  test('should name the drawing by its size and the volume under it', async () => {
+    render(<TestApp at={theCandlesPage}/>);
+
+    expect(await drawTheCandles.drawingCaption()).toHaveTextContent(
+      /^The drawing · 240 across, 80 down, and the volume under it$/);
+  });
+
   test('should list each of the four buckets’ open, high, low, close and volume beside the buttons', async () => {
     render(<TestApp at={theCandlesPage}/>);
 
