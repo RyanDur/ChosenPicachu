@@ -9,7 +9,7 @@ import {BucketButtons} from './BucketButtons';
 import {BoughtAndSold} from './BoughtAndSold';
 import {listingLines} from './listing-lines';
 import {ShapeCssListing} from './ShapeCssListing';
-import {ScriptInTenths} from './ScriptInTenths';
+import {scriptInTenths} from './script-in-tenths';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 
@@ -123,7 +123,7 @@ export const DrawnPressure: FC = () => {
     <TheDrawing/>
     <HtmlListing/>
     <ShapeCssListing/>
-    <ScriptInTenths/>
+    <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>
     <WorkingCode paths={['src/pages/Demos/Charts/Pressure/pressure-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
     <Verdict>{`The tallest side is ${peak} bitcoin, and it reaches half the height.`}</Verdict>
     <p className="paragraph">A bar is placed by its foot. A bought bar stands on the middle line, so its foot is the
