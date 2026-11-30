@@ -9,6 +9,7 @@ import {TheImplementation} from './steps';
 import dealSource from '../Builds/EagerTable/EagerTable.tsx?sample';
 import columnSource from '@components/DragSortableTable/Column.tsx?sample';
 import tableCss from '@components/DragSortableTable/Table.css?sample';
+import surfaceCss from '../../../../styles/surface.css?sample';
 import widthsSource from '@pages/Demos/Tables/Aggregations.css?sample';
 import frameTable from '../Frame/table.html?sample';
 import '../../Recipe/Recipe.css';
@@ -228,8 +229,8 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
 </AnnotatedListing>;
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [dealSource, columnSource, widthsSource, tableCss].map(({path}) => path),
-  vanilla: [frameTable, widthsSource, tableCss].map(({path}) => path)
+  react: [dealSource, columnSource, widthsSource, tableCss, surfaceCss].map(({path}) => path),
+  vanilla: [frameTable, widthsSource, tableCss, surfaceCss].map(({path}) => path)
 };
 
 const scriptSays: Record<World, string> = {
