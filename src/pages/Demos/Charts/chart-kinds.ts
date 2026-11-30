@@ -46,4 +46,6 @@ const is = (kind?: string): kind is ChartKind =>
 
 const match = matchOn([...all]);
 
-export const chartKinds = {all, is, hasPeriods, match, names, told, candlesNeed};
+const matchBuilt = matchOn([...inOrder.chartsBuilt]);
+
+export const chartKinds = {all, is, hasPeriods, match, names, told, candlesNeed, matchBuilt};
