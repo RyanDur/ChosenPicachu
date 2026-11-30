@@ -15,7 +15,7 @@ type TableTutorials = {
   placeOf: (tutorial: Tutorial) => PartPlace;
   at: (pathname: string) => Maybe<Tutorial>;
   called: (name: string) => Maybe<Tutorial>;
-  retired: Readonly<Record<string, Tutorial>>;
+  retired: ReadonlyMap<string, Tutorial>;
   startingPart: TablePart;
 };
 
@@ -34,12 +34,12 @@ const named: Record<Tutorial, string> = {
 
 const minutes: Record<Tutorial, number> = {column: 9, row: 9, menu: 7, resize: 7};
 
-const retired: Record<string, Tutorial> = {sort: 'column'};
+const retired = new Map<string, Tutorial>([['sort', 'column']]);
 
 const addressOf = (slug: string): string => `${demoTab.address(DemoTopics.tables)}${slug}/`;
 
 const called = (name: string): Maybe<Tutorial> =>
-  maybe(inOrder.find(tutorial => tutorial === name) ?? retired[name]);
+  maybe(inOrder.find(tutorial => tutorial === name) ?? retired.get(name));
 
 const ordinalOf = (tutorial: Tutorial): number => tableParts.count + inOrder.indexOf(tutorial) + 1;
 
@@ -54,7 +54,7 @@ export const tableTutorials: TableTutorials = {
     title: tableParts.numbered(ordinalOf(tutorial), named[tutorial]),
     to: addressOf(tutorial)
   }),
-  at: pathname => maybe([...inOrder, ...Object.keys(retired)].find(slug => pathname === addressOf(slug))).mBind(called),
+  at: pathname => maybe([...inOrder, ...retired.keys()].find(slug => pathname === addressOf(slug))).mBind(called),
   called,
   retired,
   startingPart: 'the-live-table-and-the-store'
