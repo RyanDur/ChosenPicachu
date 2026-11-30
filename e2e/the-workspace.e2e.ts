@@ -33,16 +33,24 @@ test('a reader reads the link to their desk, and it is the address they are on',
   await expect(chartsPage(page).linkToThisDesk).toHaveText(page.url());
 });
 
-test('a reader copies the link to their desk and has the address they are on', async ({page, browserName}) => {
-  test.skip(browserName !== 'chromium', 'only Chromium grants a journey the clipboard');
-  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+test('a reader copies the link to their desk, and whoever opens it finds the same desk', async ({page, context}) => {
+  let copied = '';
+  await page.exposeFunction('copiedTo', (text: string) => {
+    copied = text;
+  });
+  await page.addInitScript(() => Object.defineProperty(navigator.clipboard, 'writeText', {
+    value: (text: string) => Promise.resolve(void Reflect.apply(Reflect.get(globalThis, 'copiedTo'), globalThis, [text]))
+  }));
   await page.goto('demos/charts/the-workspace/?charts=pie,candles');
   await siteFrame(page).hydrated();
 
   await chartsPage(page).copyLink.click();
-
   await expect(chartsPage(page).copyOutcome('link copied')).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+  const opened = await context.newPage();
+  await opened.goto(copied);
+  await siteFrame(opened).hydrated();
+
+  await expect(chartsPage(opened).described(/^Pie, Candles\.$/)).toBeVisible();
 });
 
 test('a reader whose browser refuses the copy is told so', async ({page}) => {
