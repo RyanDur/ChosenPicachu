@@ -17,9 +17,9 @@ const CellHeading: FC<Required<PropsWithChildren>> = ({children}) =>
 export const FeaturesAskedFor: FC = () =>
   <>
     <p className="paragraph pretty-wrapped">
-      Parts 1 to 3 find what the trader asked for. Parts 4 and 5 build the live table, and parts 6 to 8 add features,
-      each one traceable to something the trader said. The machine has a mouse and a keyboard, so every arrangement a
-      pointer can make, a key can make too.
+      Parts 1 to 3 find what the trader asked for, and parts 4 to 8 build it, one story to a part, each feature
+      traceable to something the trader said. The machine has a mouse and a keyboard, so every arrangement a pointer
+      can make, a key can make too.
     </p>
     <table className="tutorial-table contained">
       <caption className="off-screen">the features</caption>
