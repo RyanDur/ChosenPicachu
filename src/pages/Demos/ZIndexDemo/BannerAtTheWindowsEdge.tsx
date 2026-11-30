@@ -31,7 +31,7 @@ const markup = (from?: Side): Line[] => [
   ...lines.marked([
     lines.plain(theBanner(from)),
     lines.plain('  Saved.'),
-    lines.plain('  <button popovertarget="saved" popovertargetaction="hide">'),
+    lines.plain('  <button popovertarget="saved" popovertargetaction="hide" aria-label="dismiss Saved.">'),
     lines.plain('    ×'),
     lines.plain('  </button>'),
     lines.plain('</p>')
