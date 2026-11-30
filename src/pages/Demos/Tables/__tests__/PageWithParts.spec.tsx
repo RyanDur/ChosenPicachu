@@ -13,7 +13,8 @@ const everyPart = (build: string) => [
   demosAt('tables/the-slices', build),
   demosAt('tables/the-still-table', build),
   demosAt('tables/the-live-table-and-the-store', build),
-  demosAt('tables/sort', build),
+  demosAt('tables/column', build),
+  demosAt('tables/row', build),
   demosAt('tables/menu', build),
   demosAt('tables/resize', build)
 ];
@@ -23,7 +24,7 @@ describe('the tables parts panel', () => {
   test('should say on the tables tab how long the parts take together', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await demoPage.findSays('Eight parts, about 53 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Nine parts, about 53 minutes.')).toBeInTheDocument();
   });
 
   test('should say beside a part how long the parts take together', async () => {
@@ -32,14 +33,14 @@ describe('the tables parts panel', () => {
     expect(await tablesTab().size()).toHaveTextContent(howLong);
   });
 
-  test('should hold the eight parts beside a tutorial, as the tab does', async () => {
+  test('should hold the nine parts beside a tutorial, as the tab does', async () => {
     render(<TestApp at={demosAt(sortMenu)}/>);
 
     const index = await partsIndex.find();
 
     expect(partsIndex.titlesIn(index)).toEqual(['Start with the need, and let it pick the element',
       'Sketch a design from the need', 'Slice the design into stories', 'Read the market in a table',
-      'Watch the market live', 'Drag sort', 'Order the rows by a measure', 'Widen a column']);
+      'Watch the market live', 'Move a column', 'Move a row', 'Order the rows by a measure', 'Widen a column']);
   });
 
   test('should mark the tutorial the reader is on as the current page', async () => {

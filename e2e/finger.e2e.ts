@@ -1,6 +1,6 @@
 import {Locator, Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {accordions, chartsPage, demoSettings, fingerTap, foldsAFingerLeavesShut, galleryPage, popoverExhibit, recordPage, siteFrame, tablesDemo, zIndexTab} from './__test_support';
+import {accordions, chartsPage, fingerTap, foldsAFingerLeavesShut, galleryPage, popoverExhibit, recordPage, siteFrame, tablesDemo, zIndexTab} from './__test_support';
 const opensFromAFingerOnItsName = async (page: Page, name: string): Promise<void> => {
   await page.goto('demos/accordions/');
   const fold = accordions.tab(page).htmlAloneFold(name);
@@ -82,14 +82,6 @@ const opensEveryFoldOnTheRecord = async (page: Page): Promise<void> => {
     .toEqual([]);
 };
 
-const opensTheTablesSettings = async (page: Page): Promise<void> => {
-  await page.goto('demos/tables/sort/');
-  const settings = demoSettings(page).fold;
-  await expect(settings).toBeVisible();
-
-  await opensFromAFinger(page, settings);
-};
-
 const opensTheGallerySettings = async (page: Page): Promise<void> => {
   const gallery = galleryPage(page);
   await page.goto('gallery/?tab=vam');
@@ -141,8 +133,6 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
   test('gives card one z-index 9999 with a finger that lands just off the checkbox’s words', ({page}) => givesCardOneItsNineThousand(page));
 
   test('opens every fold on the record from a finger that lands just off its bar', ({page}) => opensEveryFoldOnTheRecord(page));
-
-  test('opens the settings fold on the tables tab from a finger that lands just off its bar', ({page}) => opensTheTablesSettings(page));
 
   test('opens the gallery settings from a finger that lands just off their tile', ({page}) => opensTheGallerySettings(page));
 

@@ -153,11 +153,18 @@ describe('each page is named where a search shows it', () => {
     expect(described()).toBe(names['z-index']['lets-build-this-feature'].description);
   });
 
-  test('should give the drag sort tutorial its own title and description', async () => {
-    render(<TestApp at={demosAt('tables/sort')}/>);
+  test('should give the tutorial Move a column its own title and description', async () => {
+    render(<TestApp at={demosAt('tables/column')}/>);
 
-    await waitFor(() => expect(document.title).toBe(names.tables.sort.title));
-    expect(described()).toBe(names.tables.sort.description);
+    await waitFor(() => expect(document.title).toBe(names.tables.column.title));
+    expect(described()).toBe(names.tables.column.description);
+  });
+
+  test('should give the tutorial Move a row its own title and description', async () => {
+    render(<TestApp at={demosAt('tables/row')}/>);
+
+    await waitFor(() => expect(document.title).toBe(names.tables.row.title));
+    expect(described()).toBe(names.tables.row.description);
   });
 
   test('should give the tutorial Order the rows by a measure its own title and description', async () => {

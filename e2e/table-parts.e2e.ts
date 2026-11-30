@@ -28,7 +28,7 @@ test('a reader at the end of the tables tab finds the foot saying it is the last
   await siteFrame(page).hydrated();
 
   await expect(partFoot(page).says('This is the last part.')).toBeVisible();
-  await expect(partFoot(page).links()).toHaveText(['Previous: 7. Order the rows by a measure']);
+  await expect(partFoot(page).links()).toHaveText(['Previous: 8. Order the rows by a measure']);
 });
 
 test('a reader follows a slice from the slices’ page to the part Read the market in a table, with the build kept and its story open', async ({page}) => {

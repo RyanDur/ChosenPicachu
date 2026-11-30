@@ -14,8 +14,8 @@ export const Tutorials: FC = () => {
     <h2 id={titled} className="title">let’s build this feature</h2>
     <FeaturesAskedFor/>
     <p className="paragraph">
-      <TutorialLink tutorial="sort"/> builds the first two features, moving a column and moving a
-      row. <TutorialLink tutorial="menu"/> builds the third, and <TutorialLink tutorial="resize"/> the fourth.
+      <TutorialLink tutorial="column"/> builds the first feature, <TutorialLink tutorial="row"/> the
+      second, <TutorialLink tutorial="menu"/> the third, and <TutorialLink tutorial="resize"/> the fourth.
     </p>
   </section>;
 };

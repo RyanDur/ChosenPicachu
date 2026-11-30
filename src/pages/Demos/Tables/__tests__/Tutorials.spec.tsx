@@ -27,7 +27,8 @@ describe('the table tutorials', () => {
     await demoPage.findTitle('let’s build this feature');
 
     expect(tablesTab().featureLinks()).toEqual([
-      ['Drag sort', demosAt('tables/sort')],
+      ['Move a column', demosAt('tables/column')],
+      ['Move a row', demosAt('tables/row')],
       ['Order the rows by a measure', demosAt('tables/menu')],
       ['Widen a column', demosAt('tables/resize')]
     ]);

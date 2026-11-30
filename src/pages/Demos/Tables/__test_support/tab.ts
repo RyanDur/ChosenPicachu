@@ -9,7 +9,7 @@ type Headers = {
   readonly rows: HTMLElement[];
 };
 
-const sizeLine = /^Eight parts, about \d+ minutes\.$/;
+const sizeLine = /^Nine parts, about \d+ minutes\.$/;
 
 const recipe = (part: string): Promise<HTMLElement> =>
   screen.findByRole('region', {name: `build it yourself: ${part}`}, untilTheTablesTabRenders);

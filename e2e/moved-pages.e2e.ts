@@ -38,6 +38,13 @@ test('a link saved to an old tables tutorial address lands on that tutorial, and
   await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
 });
 
+test('a link saved to the Drag sort part\'s address lands on Move a column, its build kept', async ({page}) => {
+  await page.goto('demos/tables/sort/?world=vanilla');
+
+  await expect(tablesDemo(page).tutorials.title('Move a column')).toBeVisible();
+  await expect(page).toHaveURL(/\/demos\/tables\/column\/\?world=vanilla$/);
+});
+
 test('Back from the story\'s page after a saved story link returns to the page the link was followed from', async ({page}) => {
   await page.goto('');
   await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
@@ -66,6 +73,12 @@ test.describe('a reader with script turned off', () => {
 
     await expect(partLink('Order the rows by a measure')).toBeVisible();
     await expect(tutorials.title('Order the rows by a measure')).toHaveCount(0);
+  });
+
+  test('follows a link saved to the Drag sort part\'s address to Move a column', async ({page}) => {
+    await page.goto('demos/tables/sort/');
+
+    await expect(tablesDemo(page).tutorials.title('Move a column')).toBeVisible();
   });
 
   test('follows a link saved to a story on the tables tab to the tables tab and its link to the story\'s page', async ({page}) => {
