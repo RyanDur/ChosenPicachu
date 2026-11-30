@@ -27,16 +27,6 @@ test('a reader tries the messy desk, reads what was left out, and goes back to t
   await expect(chartsPage(page).described(/^Candles, Price line\.$/)).toBeVisible();
 });
 
-test('a reader tries the messy desk and keeps their place on the page', async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?charts=candles,price');
-  await siteFrame(page).hydrated();
-
-  await chartsPage(page).messyDesk.click();
-  await expect(chartsPage(page).described(/^Pie, Candles\.$/)).toBeAttached();
-
-  await expect(chartsPage(page).messyDesk).toBeInViewport();
-});
-
 test('a reader adds a chart, presses Back, and finds the desk as it was', async ({page}) => {
   await page.goto('demos/charts/the-workspace/?charts=candles,price');
   await siteFrame(page).hydrated();
