@@ -188,4 +188,12 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await tablesTab().storyListed('Move a column')).toBeInTheDocument();
     expect(appAddress.shown()).toBe(old);
   });
+
+  test('should stay on the tables tab when the name it gives is one every object has, not a tutorial', async () => {
+    const old = demosAt('tables', '?tut=constructor');
+    render(<TestApp at={old}/>);
+
+    expect(await tablesTab().storyListed('Move a column')).toBeInTheDocument();
+    expect(appAddress.shown()).toBe(old);
+  });
 });

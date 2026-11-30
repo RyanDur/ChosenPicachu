@@ -21,7 +21,7 @@ const pages = [
   ...tabsOf(`${Paths.demos}z-index/`, names['z-index']),
   ...tabsOf(`${Paths.demos}charts/`, names.charts),
   ...tabsOf(`${Paths.demos}tables/`, names.tables),
-  ...tabsOf(`${Paths.demos}tables/`, tableTutorials.retired),
+  ...[...tableTutorials.retired.keys()].map(slug => `${Paths.demos}tables/${slug}/`),
   ...tabsOf(`${Paths.demos}tables/`, names.tableParts),
   ...tabsOf(Paths.practice, names.practice)
 ];
