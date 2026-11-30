@@ -101,4 +101,38 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       'For a reader who asks for less motion: inside @media (prefers-reduced-motion: reduce) we set the durations to ' +
       '0s, and the banner opens in place.');
   });
+
+  test('should say the banner is compared with nothing, since the top layer is above every stacking context', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.resultLine('Compared with:')).toHaveTextContent(
+      'Compared with: nothing. The top layer is above every stacking context on the page.');
+  });
+
+  test('should say what a banner is and where we write it', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.paragraphs()).toContain('A banner is a short message that opens over the ' +
+      'page and waits for its reader to close it. We write it after the button that raises it.');
+  });
+
+  test('should say the setting starts empty and how to empty it again', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.paragraphs()).toContain('The setting below starts empty. The code under the ' +
+      'window holds it only once we fill it in. Press the filled choice again to empty it.');
+  });
+
+  test('should tell the reader what to press in the window’s bar', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.paragraphs()).toContain('The window · press Save and ×');
+  });
+
+  test('should name the exhibit’s one setting in its foot', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.paragraphs()).toContain('The banner, at the window’s edge. One setting, ' +
+      'empty to start with: where the banner comes from.');
+  });
 });
