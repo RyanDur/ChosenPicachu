@@ -253,6 +253,32 @@ const DrawnByHand: FC = () => {
   </section>;
 };
 
+const BuildingThePriceLine: FC = () => <>
+  <PartOpening>
+    <p className="paragraph">{chartsBook.told[chartsBook.drawTheChart].says}</p>
+  </PartOpening>
+  <section className="part-demo tutorials">
+    <Exhibit name={lineName}>
+      <DrawnByHand/>
+      <ExhibitFoot><strong className="bold">{`${lineName}.`}</strong> Each point is one bucket of trades, at its
+        close.</ExhibitFoot>
+    </Exhibit>
+  </section>
+</>;
+
+const BuildingTheCandles: FC = () => <>
+  <PartOpening>
+    <p className="paragraph">{`${chartKinds.candlesNeed.can}, so that ${chartKinds.candlesNeed.soThat}.`}</p>
+  </PartOpening>
+  <section className="part-demo tutorials">
+    <Exhibit name={candlesName}>
+      <DrawnCandles/>
+      <ExhibitFoot><strong className="bold">{`${candlesName}.`}</strong> The same buckets of trades, drawn as the chart
+        this tutorial builds.</ExhibitFoot>
+    </Exhibit>
+  </section>
+</>;
+
 export const DrawTheChart: FC = () => {
   const {place, previous, next} = usePlaceInTheBook()(chartsBook.drawTheChart);
   const {builds} = useControls();
@@ -278,24 +304,10 @@ export const DrawTheChart: FC = () => {
         that stays open so the exchange can send each trade the moment it is made.</p>
     </header>
     <PartItself>
-      <PartOpening>
-        <p className="paragraph">{builds === 'candles'
-          ? `${chartKinds.candlesNeed.can}, so that ${chartKinds.candlesNeed.soThat}.`
-          : chartsBook.told[chartsBook.drawTheChart].says}</p>
-      </PartOpening>
-      <section className="part-demo tutorials">
-        {builds === 'candles'
-          ? <Exhibit name={candlesName}>
-            <DrawnCandles/>
-            <ExhibitFoot><strong className="bold">{`${candlesName}.`}</strong> The same buckets of trades, drawn as the
-              chart this tutorial builds.</ExhibitFoot>
-          </Exhibit>
-          : <Exhibit name={lineName}>
-            <DrawnByHand/>
-            <ExhibitFoot><strong className="bold">{`${lineName}.`}</strong> Each point is one bucket of trades, at its
-              close.</ExhibitFoot>
-          </Exhibit>}
-      </section>
+      {chartKinds.matchBuilt(builds, {
+        price: () => <BuildingThePriceLine/>,
+        candles: () => <BuildingTheCandles/>
+      }).orNull()}
       <PartFoot/>
     </PartItself>
   </PartSection></OffersAChart.Provider></ThePart>;
