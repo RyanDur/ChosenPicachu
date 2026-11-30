@@ -7,12 +7,12 @@ type Copy = {kind: 'unasked'} | {kind: 'copied'; link: string} | {kind: 'refused
 
 const offer = 'copy the link to this desk';
 
-const labelOf = (copy: Copy, link: string): string => {
+const outcomeOf = (copy: Copy, link: string): string => {
   switch (copy.kind) {
     case 'unasked':
-      return offer;
+      return '';
     case 'copied':
-      return copy.link === link ? 'link copied' : offer;
+      return copy.link === link ? 'link copied' : '';
     case 'refused':
       return 'the browser refused the copy';
   }
@@ -28,9 +28,10 @@ export const CopyDeskLink: FC = () => {
       .onSuccess(() => setCopy({kind: 'copied', link}))
       .onFailure(refused),
     refused);
-  return <button type="button" className="button primary reachable"
-    disabled={deskLink.either(() => false, () => true)}
-    onClick={() => deskLink.map(copies)}>
-    {deskLink.map(link => labelOf(copy, link)).orElse(offer)}
-  </button>;
+  return <>
+    <button type="button" className="button primary reachable"
+      disabled={deskLink.either(() => false, () => true)}
+      onClick={() => deskLink.map(copies)}>{offer}</button>
+    <output>{deskLink.map(link => outcomeOf(copy, link)).orElse('')}</output>
+  </>;
 };

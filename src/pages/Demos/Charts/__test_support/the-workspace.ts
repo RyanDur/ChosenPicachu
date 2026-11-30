@@ -19,7 +19,11 @@ export const theWorkspacePart = {
   description: async (term: string): Promise<HTMLElement> => describedBy(await termFor(term)),
   tryLink: async (): Promise<HTMLElement> =>
     within(await thePart()).findByRole('link', {name: 'try pie,bogus,pie,candles:day'}),
-  copyButton: async (name: string): Promise<HTMLElement> => within(await thePart()).findByRole('button', {name})
+  copyButton: async (): Promise<HTMLElement> =>
+    within(await thePart()).findByRole('button', {name: 'copy the link to this desk'}),
+  copyOutcome: async (words: string): Promise<HTMLElement> => within(await thePart()).findByText(words, {selector: 'output'}),
+  shownCopyOutcome: async (words: string): Promise<HTMLElement | null> =>
+    within(await thePart()).queryByText(words, {selector: 'output'})
 };
 
 export const clipboards = {
