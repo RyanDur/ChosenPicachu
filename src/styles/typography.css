@@ -1,6 +1,7 @@
 :root {
   --text-small-caption: var(--base-x-0_875);
   --text-caption: var(--base-x-1_5);
+  --caption-leading: 1.4;
   --text-body: var(--base-x-1_75);
   --text-large-body: var(--base-x-2);
   --text-title: var(--base-x-2_25);
@@ -40,7 +41,7 @@
 
 .caption {
   font-size: var(--text-caption);
-  line-height: 1.4;
+  line-height: var(--caption-leading);
   color: var(--ink-faint);
 }
 
