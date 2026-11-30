@@ -23,6 +23,18 @@ test('with nothing set, Save opens the banner in the middle of the window', asyn
   await expect.poll(exhibit.centeredInTheWindow).toBe(true);
 });
 
+test('with a side set, Save opens the banner in the middle of the window', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?banner-from=left`);
+  await siteFrame(page).hydrated();
+
+  await exhibit.saves();
+
+  await expect(exhibit.banner).toBeVisible();
+  await expect.poll(exhibit.centeredInTheWindow).toBe(true);
+});
+
 test('the banner stays open through a press elsewhere on the little page', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await page.goto(address);
