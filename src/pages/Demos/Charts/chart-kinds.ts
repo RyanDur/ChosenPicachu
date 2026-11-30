@@ -1,6 +1,5 @@
 import {matchOn} from '@ryandur/sand';
-
-export type ChartKind = 'price' | 'candles' | 'pressure' | 'pie';
+import {ChartKind, inOrder} from '../ReaderSettings';
 
 export type PeriodChartKind = Extract<ChartKind, 'price' | 'candles'>;
 
@@ -11,7 +10,7 @@ const names: Record<ChartKind, string> = {
   pie: 'Pie'
 };
 
-const all: readonly ChartKind[] = ['price', 'candles', 'pressure', 'pie'];
+const all: readonly ChartKind[] = inOrder.chartKinds;
 
 const periodic: readonly PeriodChartKind[] = ['price', 'candles'];
 

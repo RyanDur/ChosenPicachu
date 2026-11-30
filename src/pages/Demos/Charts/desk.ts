@@ -1,5 +1,6 @@
 import {has, is, Maybe, maybe, nothing, some, not} from '@ryandur/sand';
-import {ChartKind, chartKinds} from './chart-kinds';
+import {chartKinds} from './chart-kinds';
+import {ChartKind} from '../ReaderSettings';
 import {Period} from '../Market';
 
 export type Seat = {readonly kind: ChartKind; readonly period: Period};

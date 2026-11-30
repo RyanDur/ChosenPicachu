@@ -1,10 +1,9 @@
 import * as schema from 'schemawax';
 import {maybe} from '@ryandur/sand';
 import {useSearchParamsObject} from '@navigation/search-params';
-import {ChartKind} from './chart-kinds';
 import {Period} from '../Market';
 import {desk} from './desk';
-import {readerSettings} from '../ReaderSettings';
+import {ChartKind, readerSettings} from '../ReaderSettings';
 
 export const useDesk = () => {
   const {[readerSettings.deskParam]: charts = 'price', updateSearchParams} = useSearchParamsObject({[readerSettings.deskParam]: schema.string});
