@@ -1,8 +1,9 @@
 import {sparkline} from '../sparkline';
 import {sideOf} from '../sides';
 import {printed} from './printed';
+import {madeUpBuckets} from './made-up-buckets';
 
-const closes: readonly number[] = [103, 101, 106, 104, 98, 102, 109];
+const closes: readonly number[] = madeUpBuckets.map(bucket => bucket.close);
 
 const width = 240;
 const height = 60;

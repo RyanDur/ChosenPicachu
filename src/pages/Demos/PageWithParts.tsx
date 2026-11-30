@@ -1,7 +1,8 @@
-import {FC, PropsWithChildren, useId} from 'react';
+import {FC, PropsWithChildren, useContext, useId} from 'react';
 import {not} from '@ryandur/sand';
 import {classNames, useHydrated} from '@components';
-import {useControls} from './Controls';
+import {ChartDial, useControls} from './Controls';
+import {OffersAChart} from './OffersAChart';
 import {PartsCount} from './PartsCount';
 import {PartsIndex} from './PartsIndex';
 import {PartsList} from './PartsList';
@@ -12,10 +13,12 @@ export const PageWithParts: FC<PropsWithChildren> = ({children}) => {
   const {parts, change} = useControls();
   const shown = parts === 'shown';
   const hydrated = useHydrated();
+  const offersAChart = useContext(OffersAChart);
   const showOrHide = (): void => change({parts: shown ? 'hidden' : 'shown'});
   return <>
     <header className={classNames('parts-head', not(shown) && 'parts-away')}>
       <PartsCount/>
+      {offersAChart && <ChartDial/>}
       {/* Safari's plain Tab skips a button with no tabindex written, as the Tables part on focus teaches. */}
       <button type="button" tabIndex={0}
         className="parts-fold caption attentive field hairline-outline reachable smoked-while-disabled"

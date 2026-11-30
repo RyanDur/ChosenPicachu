@@ -3,5 +3,6 @@ export const inOrder = {
   worn: ['nothing', 'z-index', 'opacity', 'transform', 'isolation'],
   positions: ['static', 'relative', 'absolute', 'fixed', 'sticky'],
   parentPositions: ['positioned', 'not-positioned'],
-  chartKinds: ['price', 'candles', 'pressure', 'pie']
+  chartKinds: ['price', 'candles', 'pressure', 'pie'],
+  chartsBuilt: ['price', 'candles']
 } as const;

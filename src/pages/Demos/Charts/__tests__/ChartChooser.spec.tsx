@@ -1,0 +1,75 @@
+import {render} from '@testing-library/react';
+import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
+import {chartPageAt} from '@pages/Demos/__test_support';
+import {partsFold} from '@pages/Demos/__test_support/parts-fold';
+import {chartChooser, drawTheCandles} from '@pages/Demos/Charts/__test_support';
+
+const drawTheChartsPage = chartPageAt('draw-the-chart');
+
+describe('choosing the chart part 1 draws', () => {
+  test('should offer the charts built so far', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    expect(await chartChooser.offered()).toEqual(['the price line', 'candles']);
+  });
+
+  test('should choose the price line until the reader chooses another', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    expect(await chartChooser.chosen()).toHaveAccessibleName('the price line');
+  });
+
+  test('should draw a candle for each bucket once the reader chooses candles', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    await chartChooser.choose('candles');
+
+    expect(await drawTheCandles.theExhibit()).toBeInTheDocument();
+  });
+
+  test('should mark the chart the reader chose', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    await chartChooser.choose('candles');
+
+    expect(await chartChooser.chosen()).toHaveAccessibleName('candles');
+  });
+
+  test('should keep the chosen chart in the address', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    await chartChooser.choose('candles');
+
+    expect(await appAddress.movedOnFrom(drawTheChartsPage)).toBe(`${drawTheChartsPage}?chart=candles`);
+  });
+
+  test('should draw the chart a copied address chose', async () => {
+    render(<TestApp at={chartPageAt('draw-the-chart', '?chart=candles')}/>);
+
+    expect(await drawTheCandles.theExhibit()).toBeInTheDocument();
+  });
+
+  test('should choose the price line when an address chooses a chart not built yet', async () => {
+    render(<TestApp at={chartPageAt('draw-the-chart', '?chart=pie')}/>);
+
+    expect(await chartChooser.chosen()).toHaveAccessibleName('the price line');
+  });
+
+  test('should keep the chosen chart when the reader starts again', async () => {
+    const candlesAtFive = chartPageAt('draw-the-chart', '?chart=candles&buckets=5');
+    render(<TestApp at={candlesAtFive}/>);
+
+    await drawTheCandles.startAgain();
+
+    expect(await appAddress.movedOnFrom(candlesAtFive)).toBe(`${drawTheChartsPage}?chart=candles`);
+  });
+
+  test('should offer no chart on the parts after the first', async () => {
+    render(<TestApp at={chartPageAt('price')}/>);
+
+    await partsFold.offersHideParts();
+
+    expect(chartChooser.foundNow()).not.toBeInTheDocument();
+  });
+});
