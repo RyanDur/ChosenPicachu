@@ -32,10 +32,12 @@ const onTheClock = (
   return onTheRule;
 };
 
+const minuteByMinute = (kept: (minute: Date) => boolean): Ticks =>
+  onTheClock(startOfMinute, minute => addMinutes(minute, 1), kept);
+
 const ticks: Record<Period, Ticks> = {
-  [Period.hour]: times => times.filter(at => at % (10 * millisecondsInMinute) === 0),
-  [Period.day]: onTheClock(startOfMinute, minute => addMinutes(minute, 1),
-    minute => getMinutes(minute) === 0 && getHours(minute) % 4 === 0),
+  [Period.hour]: minuteByMinute(minute => getMinutes(minute) % 10 === 0),
+  [Period.day]: minuteByMinute(minute => getMinutes(minute) === 0 && getHours(minute) % 4 === 0),
   [Period.week]: onTheClock(startOfDay, day => startOfDay(addDays(day, 1)),
     day => differenceInCalendarDays(day, new Date(1970, 0, 1)) % 2 === 0)
 };

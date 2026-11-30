@@ -16,16 +16,44 @@ const inZone = (zone: string): void => {
 };
 
 describe('the hour', () => {
-  inZone('Asia/Kolkata');
-
   test('has no ticks in an empty window', () => {
     expect(ticksShown(Period.hour, [])).toEqual([]);
   });
 
-  test('ticks every ten minutes of the reader\'s clock', () => {
-    expect(ticksShown(Period.hour, every(60, millisecondsInMinute, '2023-11-14T21:00:00Z'))).toEqual([
-      'Nov 15 02:30', 'Nov 15 02:40', 'Nov 15 02:50', 'Nov 15 03:00', 'Nov 15 03:10', 'Nov 15 03:20'
-    ]);
+  describe('five and a half hours ahead of UTC', () => {
+    inZone('Asia/Kolkata');
+
+    test('ticks every ten minutes of the reader\'s clock', () => {
+      expect(ticksShown(Period.hour, every(60, millisecondsInMinute, '2023-11-14T21:00:00Z'))).toEqual([
+        'Nov 15 02:30', 'Nov 15 02:40', 'Nov 15 02:50', 'Nov 15 03:00', 'Nov 15 03:10', 'Nov 15 03:20'
+      ]);
+    });
+
+    test('ticks the minutes where no candle starts', () => {
+      expect(ticksShown(Period.hour, every(20, 3 * millisecondsInMinute, '2023-11-14T21:00:00Z'))).toEqual([
+        'Nov 15 02:30', 'Nov 15 02:40', 'Nov 15 02:50', 'Nov 15 03:00', 'Nov 15 03:10', 'Nov 15 03:20'
+      ]);
+    });
+  });
+
+  describe('five and three quarter hours ahead of UTC', () => {
+    inZone('Asia/Kathmandu');
+
+    test('ticks the reader\'s tens of minutes, not UTC\'s', () => {
+      expect(ticksShown(Period.hour, every(60, millisecondsInMinute, '2023-11-14T21:00:00Z'))).toEqual([
+        'Nov 15 02:50', 'Nov 15 03:00', 'Nov 15 03:10', 'Nov 15 03:20', 'Nov 15 03:30', 'Nov 15 03:40'
+      ]);
+    });
+  });
+
+  describe('five hours behind UTC', () => {
+    inZone('America/New_York');
+
+    test('ticks each pass of the hour that falls back', () => {
+      expect(ticksShown(Period.hour, every(60, millisecondsInMinute, '2023-11-05T05:30:00Z'))).toEqual([
+        'Nov 5 01:30', 'Nov 5 01:40', 'Nov 5 01:50', 'Nov 5 01:00', 'Nov 5 01:10', 'Nov 5 01:20'
+      ]);
+    });
   });
 });
 
