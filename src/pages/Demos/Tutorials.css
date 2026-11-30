@@ -175,6 +175,10 @@
     }
   }
 
+  .design-list {
+    padding-inline-start: var(--base-x-2_5);
+  }
+
   .sliced,
   .confirmation {
     margin: 0;
