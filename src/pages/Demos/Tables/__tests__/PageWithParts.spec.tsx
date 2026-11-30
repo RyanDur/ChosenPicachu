@@ -18,13 +18,13 @@ const everyPart = (build: string) => [
   demosAt('tables/menu', build),
   demosAt('tables/resize', build)
 ];
-const howLong = /about 54 minutes/;
+const howLong = /about 55 minutes/;
 
 describe('the tables parts panel', () => {
   test('should say on the tables tab how long the parts take together', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await demoPage.findSays('Nine parts, about 54 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Nine parts, about 55 minutes.')).toBeInTheDocument();
   });
 
   test('should say beside a part how long the parts take together', async () => {

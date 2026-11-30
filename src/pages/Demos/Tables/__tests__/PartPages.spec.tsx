@@ -305,10 +305,10 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab().titleShown(unanswered)).not.toBeInTheDocument();
   });
 
-  test('the tables tab gives the need its minutes, as 1 min', async () => {
+  test('the tables tab gives the need its minutes, as 2 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab().minutesOf(theNeed)).toHaveTextContent(/^1 min$/);
+    expect(await tablesTab().minutesOf(theNeed)).toHaveTextContent(/^2 min$/);
   });
 
   test('the tables tab gives the sketch its minutes, as 3 min', async () => {
