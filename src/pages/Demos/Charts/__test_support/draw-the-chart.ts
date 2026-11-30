@@ -66,6 +66,8 @@ export const drawThePressure = {
   drawingCaption: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^The drawing · /),
   addTheNextBucket: async (): Promise<void> =>
     userEvent.click(within(await thePressure()).getByRole('button', {name: 'add the next bucket'})),
+  startAgain: async (): Promise<void> =>
+    userEvent.click(within(await thePressure()).getByRole('button', {name: 'start again'})),
   listed: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^bought, sold: /),
   aboveTheLine: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^above the line: /),
   belowTheLine: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^below the line: /),
