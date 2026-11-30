@@ -36,7 +36,7 @@ describe('choosing the chart part 1 draws', () => {
     expect(await drawTheCandles.theExhibit()).toBeInTheDocument();
   });
 
-  test('should draw the bars, bought above the line and sold below it, once the reader chooses pressure', async () => {
+  test('should show the pressure exhibit once the reader chooses pressure', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
     await chartChooser.choose('pressure');
