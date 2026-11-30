@@ -13,6 +13,7 @@ export type Worn = typeof inOrder.worn[number];
 export type PartsShown = 'shown' | 'hidden';
 export type Position = typeof inOrder.positions[number];
 export type ParentPosition = typeof inOrder.parentPositions[number];
+export type ChartKind = typeof inOrder.chartKinds[number];
 
 export type Address = Placement & {
   pace: Pace;

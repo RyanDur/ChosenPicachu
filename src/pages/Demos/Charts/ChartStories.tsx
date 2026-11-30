@@ -7,7 +7,7 @@ import {tableParts} from '@pages/Demos/Tables';
 import {FC, ReactNode} from 'react';
 import {Link} from 'react-router';
 import {DemoTopics} from '@pages/Demos';
-import {ChartKind} from './chart-kinds';
+import {ChartKind} from '../ReaderSettings';
 import {chartsBook} from './charts-book';
 import {Codes, Mdn, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import candleShapesSource from './Candles/candle-shapes.ts?sample';

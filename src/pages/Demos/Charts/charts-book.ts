@@ -1,7 +1,8 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {generatePath} from 'react-router';
 import {Paths} from '@navigation';
-import {ChartKind, chartKinds} from './chart-kinds';
+import {chartKinds} from './chart-kinds';
+import {ChartKind} from '../ReaderSettings';
 
 const drawTheChart = 'draw-the-chart' as const;
 
