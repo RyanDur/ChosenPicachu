@@ -21,8 +21,8 @@ type Side = typeof sides[number];
 const sideLook = 'button card hairline-outline rounded-corners paragraph ink attentive reachable pressed-inverse-filled';
 
 const theBanner = (from?: Side): string =>
-  maybe(from).map(side => `<p id="saved" class="slides from-${side}" role="status" popover="manual">`)
-    .orElse('<p id="saved" role="status" popover="manual">');
+  maybe(from).map(side => `<p id="saved" class="slides from-${side}" popover="manual">`)
+    .orElse('<p id="saved" popover="manual">');
 
 const markup = (from?: Side): Line[] => [
   lines.plain('<button popovertarget="saved" popovertargetaction="show">'),
@@ -79,7 +79,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
-              <p id={bannerId} role="status" popover="manual"
+              <p id={bannerId} popover="manual"
                 className={classNames('saved words-and-button plan-mint hairline-outline rounded-corners lifted caption',
                   has(from) && `slides from-${from}`)}>
                 <span>Saved.</span>
@@ -116,6 +116,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
       </>}
       <ResultLine label="Tab order:">Save, then the banner’s ×, then Open. The banner sits after its button in the
         code.</ResultLine>
+      <ResultLine label="For a screen reader:">showing a popover announces nothing, so the site’s banner adds its news
+        to an alert that stays on the page.</ResultLine>
       <ResultLine label="Compared with:">nothing. The top layer is above every stacking context on the page.</ResultLine>
     </figure>
     <ExhibitFoot>

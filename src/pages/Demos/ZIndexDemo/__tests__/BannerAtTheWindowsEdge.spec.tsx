@@ -52,13 +52,13 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     await bannerAtTheWindowsEdge.comesFromThe('top');
 
-    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" class="slides from-top" role="status" popover="manual">');
+    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" class="slides from-top" popover="manual">');
   });
 
   test('should leave the banner without classes in the HTML while nothing is set', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
-    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" role="status" popover="manual">');
+    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" popover="manual">');
   });
 
   test('should name the banner’s × in the HTML, as the window’s × is named', async () => {
@@ -124,6 +124,13 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     expect(await bannerAtTheWindowsEdge.resultLine('Tab order:')).toHaveTextContent(
       'Tab order: Save, then the banner’s ×, then Open. The banner sits after its button in the code.');
+  });
+
+  test('should tell a screen reader’s user that showing a popover announces nothing', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.resultLine('For a screen reader:')).toHaveTextContent('For a screen reader: ' +
+      'showing a popover announces nothing, so the site’s banner adds its news to an alert that stays on the page.');
   });
 
   test('should say the banner is compared with nothing, since the top layer is above every stacking context', async () => {
