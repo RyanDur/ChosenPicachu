@@ -1,8 +1,8 @@
 import {createContext} from 'react';
-import {Pressure, PressureShape} from './pressure-shapes';
+import {PressureBucket, PressureShape} from './pressure-shapes';
 
 export type ShapedPressure = {
-  pressures: readonly Pressure[];
+  pressures: readonly PressureBucket[];
   bars: readonly PressureShape[];
   drawingWidth: number;
   drawingHeight: number;

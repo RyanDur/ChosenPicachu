@@ -3,7 +3,7 @@ import {candles, Trade} from '../../Market';
 import {bucketPlaces} from '../bucket-places';
 import {tally} from '../tally';
 
-export type Pressure = {
+export type PressureBucket = {
   openedAt: number;
   bought: number;
   sold: number;
@@ -18,23 +18,23 @@ export type PressureShape = {
   soldHeight: number;
 };
 
-const fold = (pressure: Pressure, trade: Trade): Pressure => ({...pressure, ...tally.add(pressure, trade)});
+const fold = (pressure: PressureBucket, trade: Trade): PressureBucket => ({...pressure, ...tally.add(pressure, trade)});
 
-const openedBy = (trade: Trade, bucketMilliseconds: number): Pressure =>
+const openedBy = (trade: Trade, bucketMilliseconds: number): PressureBucket =>
   fold({openedAt: candles.bucketOpening(trade.tradedAt, bucketMilliseconds), bought: 0, sold: 0}, trade);
 
-const buckets = (trades: readonly Trade[], bucketMilliseconds: number): readonly Pressure[] =>
-  trades.reduce<readonly Pressure[]>((pressures, trade) =>
+const buckets = (trades: readonly Trade[], bucketMilliseconds: number): readonly PressureBucket[] =>
+  trades.reduce<readonly PressureBucket[]>((pressures, trade) =>
     maybe(pressures.slice(-1)
       .find(({openedAt}) => openedAt === candles.bucketOpening(trade.tradedAt, bucketMilliseconds)))
       .map(current => [...pressures.slice(0, -1), fold(current, trade)])
       .orElse([...pressures, openedBy(trade, bucketMilliseconds)]), []);
 
-const heaviestSide = (pressures: readonly Pressure[]): number =>
+const heaviestSide = (pressures: readonly PressureBucket[]): number =>
   Math.max(0, ...pressures.flatMap(pressure => [pressure.bought, pressure.sold]));
 
 const drawn = (
-  pressures: readonly Pressure[],
+  pressures: readonly PressureBucket[],
   width: number,
   height: number,
   bucketMilliseconds: number
