@@ -33,8 +33,9 @@ const HtmlListing: FC = () => {
       <PieceCode><InkedLines label="HTML" lines={shown([`  <g class="candle first ${sideOf[first.direction]}">`])}/>
       </PieceCode>
       <PieceNote when="The side class changes when the candle changes direction.">A group. It draws nothing itself.
-        Its side class sets the colors of everything inside it: green when the bucket closed higher than it opened,
-        orange when it closed lower. first is a name for this candle, so the CSS can give it its numbers.</PieceNote>
+        Its side class colors the body and its wall: green when the bucket closed higher than it opened, orange when
+        it closed lower. The wick wears drawn, as every line in these drawings does. first is a name for this candle,
+        so the CSS can give it its numbers.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={shown([
@@ -46,8 +47,10 @@ const HtmlListing: FC = () => {
         It carries no place and no size of its own. This one is the wall, drawn first, so it sits behind.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown(['    <line class="wick shape"', '          y1="-1" y2="0"/>'])}/>
-      </PieceCode>
+      <PieceCode><InkedLines label="HTML" lines={shown([
+        '    <line class="wick shape drawn"',
+        '          y1="-1" y2="0"/>'
+      ])}/></PieceCode>
       <PieceNote when="Never changes.">The wick: a line one unit tall, with its foot at 0,0.</PieceNote>
     </Piece>
     <Piece>
@@ -180,7 +183,7 @@ export const DrawnCandles: FC = () => {
       green when the price rose and orange when it fell. The wick runs from high to low.</p>
     <p className="paragraph">Every bar on these charts is the same rect, one unit wide and one unit tall. CSS moves it
       to its place and stretches it to its size with a transform, and four custom properties carry the numbers.
-      Because the size is a transform, the browser slides a bar to its new size when a trade changes it. A second
+      Because the size is a transform, the browser slides a bar to its new size when a bucket is added. A second
       rect, set a little down and to the right, gives the bar its depth.</p>
     <BucketButtons><p className="caption monospaced">open, high, low, close: {buckets
       .map(({open, high, low, close}) => listed(open, high, low, close)).join(' | ')}</p></BucketButtons>
