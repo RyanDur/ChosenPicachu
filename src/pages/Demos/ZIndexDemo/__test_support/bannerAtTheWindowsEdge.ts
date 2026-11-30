@@ -27,6 +27,8 @@ export const bannerAtTheWindowsEdge = {
   },
   whatTheBannerDid: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the banner did'}),
+  paragraphs: async (): Promise<string[]> => within(await exhibitRegion()).getAllByRole('paragraph')
+    .map(({textContent}) => (textContent ?? '').replace(/\s+/g, ' ').trim()),
   resultLine: async (label: ResultLabel): Promise<HTMLElement> =>
     within(await exhibitRegion()).findByRole('status', {name: label}),
   missingResultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
