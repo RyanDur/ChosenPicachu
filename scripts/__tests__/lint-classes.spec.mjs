@@ -6,7 +6,7 @@ import {classes, classesOver} from '../lint/classes.mjs';
 
 const fancyField = join(process.cwd(), 'src/pages/Users/FancyFormElements/Probe.tsx');
 const banners = join(process.cwd(), 'src/banners/Probe.tsx');
-const frameBuild = join(process.cwd(), 'src/pages/Demos/Tables/Frame/builds/Probe.ts');
+const frameBuild = join(process.cwd(), 'src/pages/Demos/Tables/Frame/Probe.ts');
 const candle = join(process.cwd(), 'src/pages/Demos/Charts/Candles/Probe.tsx');
 
 const tester = new RuleTester({languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}}});
