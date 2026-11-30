@@ -6,6 +6,7 @@ import {
   secondsInHour,
   secondsInMinute
 } from 'date-fns/constants';
+import {maybe} from '@ryandur/sand';
 import {Period} from './Period';
 
 type Lengths = {
@@ -33,11 +34,20 @@ const bucketMilliseconds = perPeriod(lengths => lengths.bucketSeconds * millisec
 
 const candleCap = perPeriod(lengths => lengths.lengthMilliseconds / (lengths.bucketSeconds * millisecondsInSecond));
 
+type Opened = {readonly openedAt: number};
+
+const lastOf = <Bucket extends Opened>(period: Period, buckets: readonly Bucket[]): readonly Bucket[] =>
+  maybe(buckets[buckets.length - 1]).map(({openedAt}) => openedAt - lengthMilliseconds[period]).either(
+    since => buckets.filter(({openedAt}) => openedAt > since),
+    () => []
+  );
+
 type Periods = {
   bucketSeconds: Record<Period, number>;
   lengthMilliseconds: Record<Period, number>;
   bucketMilliseconds: Record<Period, number>;
   candleCap: Record<Period, number>;
+  lastOf: <Bucket extends Opened>(period: Period, buckets: readonly Bucket[]) => readonly Bucket[];
 };
 
-export const periods: Periods = {bucketSeconds, lengthMilliseconds, bucketMilliseconds, candleCap};
+export const periods: Periods = {bucketSeconds, lengthMilliseconds, bucketMilliseconds, candleCap, lastOf};
