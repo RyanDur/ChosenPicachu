@@ -1,4 +1,4 @@
-import {addDays, addHours, differenceInCalendarDays, getHours, startOfDay, startOfHour} from 'date-fns';
+import {addDays, addMinutes, differenceInCalendarDays, getHours, getMinutes, startOfDay, startOfMinute} from 'date-fns';
 import {millisecondsInHour, millisecondsInMinute} from 'date-fns/constants';
 import {empty} from '@ryandur/sand';
 import {Period, periods} from '../Market';
@@ -34,7 +34,8 @@ const onTheClock = (
 
 const ticks: Record<Period, Ticks> = {
   [Period.hour]: times => times.filter(at => at % (10 * millisecondsInMinute) === 0),
-  [Period.day]: onTheClock(startOfHour, hour => addHours(hour, 1), hour => getHours(hour) % 4 === 0),
+  [Period.day]: onTheClock(startOfMinute, minute => addMinutes(minute, 1),
+    minute => getMinutes(minute) === 0 && getHours(minute) % 4 === 0),
   [Period.week]: onTheClock(startOfDay, day => startOfDay(addDays(day, 1)),
     day => differenceInCalendarDays(day, new Date(1970, 0, 1)) % 2 === 0)
 };
