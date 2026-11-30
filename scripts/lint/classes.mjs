@@ -96,7 +96,12 @@ const firstWorn = node => {
   return [];
 };
 
+const looksName = /Look$/;
+
 const classPositions = visit => ({
+  VariableDeclarator: node => {
+    if (node.id.type === 'Identifier' && looksName.test(node.id.name)) visit(node.init);
+  },
   JSXAttribute: node => {
     if (node.name.name !== 'className' || empty(node.value)) return;
     visit(node.value.type === 'JSXExpressionContainer' ? node.value.expression : node.value);
