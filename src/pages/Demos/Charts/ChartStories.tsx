@@ -25,8 +25,9 @@ import barSource from './Bar.tsx?sample';
 import shapesSource from './shapes.ts?sample';
 import shapeCss from './shape.css?sample';
 import pressureShapesSource from './Pressure/pressure-shapes.ts?sample';
-import pressureComponent from './Pressure/Pressure.tsx?sample';
-import pressureCss from './Pressure/Pressure.css?sample';
+import pressureBarsSource from './Pressure/PressureBars.tsx?sample';
+import pressureBarsCss from './Pressure/PressureBars.css?sample';
+import pressureSource from './Pressure/Pressure.tsx?sample';
 import pieSource from './Pie/pie-shapes.ts?sample';
 import pieComponent from './Pie/Pie.tsx?sample';
 import pieCss from './Pie/Pie.css?sample';
@@ -450,15 +451,20 @@ const PressureStory: FC = () =>
             the <Mdn path="Web/CSS/transform">transform</Mdn> in <code className="monospaced">shape.css</code>. I move
             things only by transform and opacity, which spare the browser a new layout on every frame. When a minute’s
             sums change, its bars grow to their new size over 300 milliseconds.</Says>
+          <Says>Pressure works out every bar from the trades and hands them to PressureBars
+            through <code className="monospaced">ShapedPressure</code>, a
+            React <PartTermLink part="lets-build-this-feature">context</PartTermLink>. PressureBars reads them there
+            and draws.</Says>
           <Says>Axes takes a function for its labels on this chart, so the scale reads in bitcoin instead of dollars.
             The caption says how many minutes are on show, up to the last 1,500 trades.</Says>
         </Words>
         <Codes>
           <Snippet label="HTML" lines={[
-            ...carve.between(pressureComponent, '<svg className="pressures"', '</svg>')
+            ...carve.between(pressureSource, '<ShapedPressure.Provider', '</ShapedPressure.Provider>'), lines.blank,
+            ...carve.between(pressureBarsSource, '<svg className="pressures"', '</svg>')
           ]}/>
           <Snippet label="CSS" lines={[
-            ...carve.unit(pressureCss, '.midline {'), lines.blank,
+            ...carve.unit(pressureBarsCss, '.midline {'), lines.blank,
             ...carve.unit(shapeCss, '.shape {'), lines.blank,
             ...carve.unit(drawingCss, '.drawn {'), lines.blank,
             ...carve.unit(drawingCss, '.buy-side {'), lines.blank,
@@ -467,6 +473,7 @@ const PressureStory: FC = () =>
             ...carve.unit(drawingCss, '.side-wall {')
           ]}/>
           <Snippet label="TS" lines={[
+            ...carve.between(pressureBarsSource, 'const {pressures', 'useContext(ShapedPressure);'), lines.blank,
             ...carve.unit(moneySource, 'const bitcoin = ')
           ]}/>
         </Codes>
