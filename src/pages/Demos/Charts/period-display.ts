@@ -21,19 +21,19 @@ type Ticks = (times: readonly number[]) => readonly number[];
 const onTheClock = (
   begun: (at: number) => Date,
   next: (tick: Date) => Date,
-  kept: (tick: Date) => boolean
+  keeps: (tick: Date) => boolean
 ): Ticks => times => {
   if (empty(times)) return [];
   const first = times[0];
   const last = times[times.length - 1];
   const start = begun(first).getTime() < first ? next(begun(first)) : begun(first);
-  const onTheRule: number[] = [];
-  for (let tick = start; tick.getTime() <= last; tick = next(tick)) if (kept(tick)) onTheRule.push(tick.getTime());
-  return onTheRule;
+  const kept: number[] = [];
+  for (let tick = start; tick.getTime() <= last; tick = next(tick)) if (keeps(tick)) kept.push(tick.getTime());
+  return kept;
 };
 
-const minuteByMinute = (kept: (minute: Date) => boolean): Ticks =>
-  onTheClock(startOfMinute, minute => addMinutes(minute, 1), kept);
+const minuteByMinute = (keeps: (minute: Date) => boolean): Ticks =>
+  onTheClock(startOfMinute, minute => addMinutes(minute, 1), keeps);
 
 const ticks: Record<Period, Ticks> = {
   [Period.hour]: minuteByMinute(minute => getMinutes(minute) % 10 === 0),
