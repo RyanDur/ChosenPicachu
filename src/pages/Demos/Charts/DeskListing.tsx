@@ -1,0 +1,59 @@
+import {FC} from 'react';
+import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote} from '../Recipe';
+import deskSource from './desk.ts?sample';
+import useDeskSource from './useDesk.ts?sample';
+
+const drawn = 'Runs each time the page is drawn.';
+const changed = 'Run when the reader adds, removes or moves a chart.';
+
+export const DeskListing: FC = () =>
+  <AnnotatedListing heading="Script · what it means, and when it runs">
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(deskSource, 'export type Seat')}/></PieceCode>
+      <PieceNote when="Never runs. Types are checked before the script runs, and are gone when it does.">The type. A
+        seat is one chart on the desk: which chart it is, and how much time it covers.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(deskSource, 'const seatingOf'), lines.blank,
+        ...carve.unit(deskSource, 'const reading'), lines.blank,
+        ...carve.unit(deskSource, 'const dealt')
+      ]}/></PieceCode>
+      <PieceNote when={drawn}>Reads the address. The address is text anyone can type, so we check it as we checked
+        the messages in part 2, which explains Maybe. <code className="monospaced">seatingOf</code> hands back a Maybe:
+        an entry that names no chart becomes nothing, and <code className="monospaced">reading</code> leaves it out. A
+        chart named twice is kept once. If nothing is left, the desk gets the price line. Each entry it leaves out is
+        noted too, and the page lists them under “What the page left out”.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(deskSource, 'const entryOf'), lines.blank,
+        ...carve.unit(deskSource, 'const written')
+      ]}/></PieceCode>
+      <PieceNote when="Runs on every change to the desk.">Writes the address. Each seat becomes its chart’s name, with
+        the period after a colon when the period is not the hour. The seats are joined with commas, in
+        order.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(deskSource, 'const added'), lines.blank,
+        ...carve.unit(deskSource, 'const without'), lines.blank,
+        ...carve.unit(deskSource, 'const seated =')
+      ]}/></PieceCode>
+      <PieceNote when={changed}>The three changes. Each takes the seats as they are and hands back the next address as
+        text. A new chart goes first. None of the three changes the seats it was given.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(deskSource, 'const absent')}/></PieceCode>
+      <PieceNote when={drawn}>What the + menu offers: the charts that are not on the desk. When every chart is on the
+        desk, the page leaves the + button out.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.between(useDeskSource, 'add: (kind',
+        'desk.seated(from, to, seats)}, options)')}/></PieceCode>
+      <PieceNote when={changed}>Where a change goes. Each one writes the next address and does nothing else. The page
+        then reads the address again, through <code className="monospaced">dealt</code>, and draws what it says. A swap
+        made while dragging passes replace, so it rewrites the newest address in place, and a drag adds no step for
+        Back.</PieceNote>
+    </Piece>
+  </AnnotatedListing>;
