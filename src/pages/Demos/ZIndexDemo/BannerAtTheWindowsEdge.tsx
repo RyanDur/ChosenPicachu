@@ -21,8 +21,8 @@ type Side = typeof sides[number];
 const sideLook = 'button card hairline-outline rounded-corners paragraph ink attentive reachable pressed-inverse-filled';
 
 const theBanner = (from?: Side): string =>
-  maybe(from).map(side => `<p id="saved" class="slides from-${side}" popover="manual">`)
-    .orElse('<p id="saved" popover="manual">');
+  maybe(from).map(side => `<p id="saved" class="saved slides from-${side}" popover="manual">`)
+    .orElse('<p id="saved" class="saved" popover="manual">');
 
 const markup = (from?: Side): Line[] => [
   lines.plain('<button popovertarget="saved" popovertargetaction="show">'),
