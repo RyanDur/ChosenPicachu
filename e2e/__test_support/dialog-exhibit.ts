@@ -26,6 +26,11 @@ export const dialogExhibit = (page: Page) => {
     inTheDialog: Boolean(document.activeElement?.closest('dialog'))
   }));
   const focusedName = async (): Promise<string> => (await focusStop()).name;
+  const openTheDialogFromTheHTML = async (): Promise<void> => {
+    await deleteCard.focus();
+    await page.keyboard.press('Enter');
+    await dialog.waitFor();
+  };
   return {
     deleteCard,
     openWith: async (way: OpenedWith): Promise<void> => {
@@ -40,15 +45,9 @@ export const dialogExhibit = (page: Page) => {
     },
     openTheDialog: async (): Promise<void> => {
       await siteFrame(page).hydrated();
-      await deleteCard.focus();
-      await page.keyboard.press('Enter');
-      await dialog.waitFor();
+      await openTheDialogFromTheHTML();
     },
-    openTheDialogFromTheHTML: async (): Promise<void> => {
-      await deleteCard.focus();
-      await page.keyboard.press('Enter');
-      await dialog.waitFor();
-    },
+    openTheDialogFromTheHTML,
     tabStops: async (presses: number): Promise<string[]> => {
       const stops: string[] = [];
       for (let press = 0; press < presses; press++) {
