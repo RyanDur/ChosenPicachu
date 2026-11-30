@@ -34,8 +34,8 @@ const told: Record<Way, Told> = {
     whatTheWayDid: <>show() opens the dialog where we wrote it. The browser’s own rule gives an open dialog position:
       absolute and centers it from side to side, so it leaves the flow and the cards stay where they were. It is still a
       box on the page. It stacks by the rules of <PartTermLink part="why-third-is-on-top">parts {firstStackingPart} to {lastStackingPart}</PartTermLink>,
-      and the page around it keeps working. No command opens a dialog without making it modal, so this way still needs
-      script.</>,
+      and the page around it keeps working. No command opens a dialog as one more box on the page, so this way still
+      needs script.</>,
     whereWeMeetIt: 'A panel that stays open while we keep working, such as a find box.',
     tabOrder: 'the little page, Delete card, then Cancel and Delete, then Open.',
     closing: 'the form with method="dialog" closes the dialog when we press either of its buttons, with no script.'
