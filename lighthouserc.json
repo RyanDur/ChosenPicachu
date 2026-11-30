@@ -298,7 +298,7 @@
           }
         },
         {
-          "matchingUrlPattern": "/ChosenPicachu/demos/tables/sort/$",
+          "matchingUrlPattern": "/ChosenPicachu/demos/tables/column/$",
           "assertions": {
             "categories:accessibility": [
               "error",
@@ -309,7 +309,36 @@
             "resource-summary:document:size": [
               "error",
               {
-                "maxNumericValue": 25088
+                "maxNumericValue": 21504
+              }
+            ],
+            "resource-summary:stylesheet:size": [
+              "error",
+              {
+                "maxNumericValue": 23552
+              }
+            ],
+            "resource-summary:script:size": [
+              "error",
+              {
+                "maxNumericValue": 269312
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/ChosenPicachu/demos/tables/row/$",
+          "assertions": {
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "resource-summary:document:size": [
+              "error",
+              {
+                "maxNumericValue": 8192
               }
             ],
             "resource-summary:stylesheet:size": [
