@@ -7,16 +7,10 @@ type Copy = {kind: 'unasked'} | {kind: 'copied'; link: string} | {kind: 'refused
 
 const offer = 'copy the link to this desk';
 
-const outcomeOf = (copy: Copy, link: string): string => {
-  switch (copy.kind) {
-    case 'unasked':
-      return '';
-    case 'copied':
-      return copy.link === link ? 'link copied' : '';
-    case 'refused':
-      return copy.link === link ? 'the browser refused the copy' : '';
-  }
-};
+const outcomes = {copied: 'link copied', refused: 'the browser refused the copy'};
+
+const outcomeOf = (copy: Copy, link: string): string =>
+  copy.kind !== 'unasked' && copy.link === link ? outcomes[copy.kind] : '';
 
 export const CopyDeskLink: FC = () => {
   const {clipboard} = useEnvironment();
