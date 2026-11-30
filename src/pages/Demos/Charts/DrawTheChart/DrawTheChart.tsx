@@ -9,7 +9,7 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Exhibit, ExhibitFoot, Verdict} from '../../Exhibit';
 import {chartsBook} from '../charts-book';
-import {chartKinds, Need} from '../chart-kinds';
+import {chartKinds} from '../chart-kinds';
 import {usePlaceInTheBook} from '../usePlaceInTheBook';
 import {Drawing, handDrawn, PrintedPoint} from './hand-drawn';
 import {sideOf} from '../sides';
@@ -18,18 +18,13 @@ import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listing-lines';
 import {DrawnCandles} from './DrawnCandles';
 import {DrawnPressure} from './DrawnPressure';
+import {drawnCharts} from './drawn-charts';
 import {OffersAChart} from '@pages/Demos/OffersAChart';
 import {useControls} from '@pages/Demos/Controls';
 import '../../Recipe/Recipe.css';
 import '../../Tutorials.css';
 import '../../LittleWindow.css';
 import './DrawTheChart.css';
-
-const lineName = 'A line through the closing prices';
-
-const candlesName = 'A candle for each bucket';
-
-const pressureName = 'Bought above the line, sold below it';
 
 const pointsShownOnTheFirstLine = 4;
 
@@ -256,31 +251,20 @@ const DrawnByHand: FC = () => {
   </section>;
 };
 
-const BuildingThePriceLine: FC = () => <>
-  <PartOpening>
-    <p className="paragraph">{chartsBook.told[chartsBook.drawTheChart].says}</p>
-  </PartOpening>
-  <section className="part-demo tutorials">
-    <Exhibit name={lineName}>
-      <DrawnByHand/>
-      <ExhibitFoot><strong className="bold">{`${lineName}.`}</strong> Each point is one bucket of trades, at its
-        close.</ExhibitFoot>
-    </Exhibit>
-  </section>
-</>;
-
-const BuildingAChart: FC<PropsWithChildren<{need: Need; exhibitName: string}>> = ({need, exhibitName, children}) => <>
-  <PartOpening>
-    <p className="paragraph">{`${need.can}, so that ${need.soThat}.`}</p>
-  </PartOpening>
-  <section className="part-demo tutorials">
-    <Exhibit name={exhibitName}>
-      {children}
-      <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> The same buckets of trades, drawn as the
-        chart this tutorial builds.</ExhibitFoot>
-    </Exhibit>
-  </section>
-</>;
+const BuildingAChart: FC<PropsWithChildren> = ({children}) => {
+  const {opening, exhibitName, foot} = drawnCharts[useControls().builds];
+  return <>
+    <PartOpening>
+      <p className="paragraph">{opening}</p>
+    </PartOpening>
+    <section className="part-demo tutorials">
+      <Exhibit name={exhibitName}>
+        {children}
+        <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong>{` ${foot}`}</ExhibitFoot>
+      </Exhibit>
+    </section>
+  </>;
+};
 
 export const DrawTheChart: FC = () => {
   const {place, previous, next} = usePlaceInTheBook()(chartsBook.drawTheChart);
@@ -307,15 +291,13 @@ export const DrawTheChart: FC = () => {
         that stays open so the exchange can send each trade the moment it is made.</p>
     </header>
     <PartItself>
-      {chartKinds.matchBuilt(builds, {
-        price: () => <BuildingThePriceLine/>,
-        candles: () => <BuildingAChart need={chartKinds.candlesNeed} exhibitName={candlesName}>
-          <DrawnCandles/>
-        </BuildingAChart>,
-        pressure: () => <BuildingAChart need={chartKinds.pressureNeed} exhibitName={pressureName}>
-          <DrawnPressure/>
-        </BuildingAChart>
-      }).orNull()}
+      <BuildingAChart>
+        {chartKinds.matchBuilt(builds, {
+          price: () => <DrawnByHand/>,
+          candles: () => <DrawnCandles/>,
+          pressure: () => <DrawnPressure/>
+        }).orNull()}
+      </BuildingAChart>
       <PartFoot/>
     </PartItself>
   </PartSection></OffersAChart.Provider></ThePart>;
