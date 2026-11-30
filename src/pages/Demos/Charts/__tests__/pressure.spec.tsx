@@ -98,4 +98,19 @@ describe('pressure', () => {
     await waitFor(() => expect(chartsDesk.ticksOn('Pressure'))
       .toEqual([0, 10, 20].map(minutes => format(onTheTen + minutes * minute, 'HH:mm'))));
   });
+
+  test('the hour chart leaves behind the minutes from before a gap in the trades', async () => {
+    const minute = 60000;
+    const afterTheGap = now + 8 * 60 * minute;
+    const feed = await listeningFeed();
+    render(<TestApp at="/" feed={feed}><Trading><Pressure/></Trading></TestApp>);
+    await feedIsSubscribed(feed);
+
+    broadcast(feed, [
+      ...Array.from({length: 30}, (_, step) => tradeFrame(66001 + step, now + step * minute, '1', 'bought')),
+      ...Array.from({length: 30}, (_, step) => tradeFrame(66101 + step, afterTheGap + step * minute, '1', 'bought'))
+    ]);
+
+    expect(await chartsDesk.findOnChart('Pressure', '30 minutes · up to the last 1,500 trades')).toBeVisible();
+  });
 });
