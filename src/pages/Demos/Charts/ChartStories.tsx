@@ -1,6 +1,6 @@
 import {ClassGloss} from '@pages/Demos/Accordions';
 import {TabLink} from '@pages/Demos/TabLink';
-import {PartLink} from '@pages/Demos/ZIndexDemo';
+import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {tableParts} from '@pages/Demos/Tables';
@@ -262,6 +262,10 @@ const CandlesStory: FC = () =>
           <Says>Prices are placed by the same proportion the price line uses, with the highest high at the top and the
             lowest low at the bottom. Across the chart, <code className="monospaced">bucketPlaces.of</code> gives each candle an equal place and makes the body
             60% of that place wide, so two candles never touch.</Says>
+          <Says>Candles works out every shape from the trades and hands them to Candlesticks
+            through <code className="monospaced">ShapedCandles</code>, a
+            React <PartTermLink part="lets-build-this-feature">context</PartTermLink>. Candlesticks reads them there and
+            draws.</Says>
           <Says><ClassGloss/> Each candle’s group wears the class <code className="monospaced">candle</code>.</Says>
           <Says>Some of what a candle looks like is shared with the rest of the site. A shared class is a look that
             lives in the site’s shared style sheet and that an element wears by name; the chart’s own style sheet keeps
@@ -293,6 +297,8 @@ const CandlesStory: FC = () =>
             ...carve.between(barSource, 'export const Bar', '</g>;')
           ]}/>
           <Snippet label="HTML" lines={[
+            ...carve.between(candlesSource, '<ShapedCandles.Provider', '</ShapedCandles.Provider>'), lines.blank,
+            ...carve.between(candlesticksSource, 'const {candles', 'useContext(ShapedCandles);'), lines.blank,
             ...carve.between(candlesticksSource, '<svg className="candlesticks"', '</svg>')
           ]}/>
           <Snippet label="CSS" lines={[
