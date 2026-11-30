@@ -95,3 +95,13 @@ test('a reader whose browser refuses the copy is told so', async ({page}) => {
 
   await expect(chartsPage(page).copyOutcome('the browser refused the copy')).toBeVisible();
 });
+
+test.describe('a reader with script turned off', () => {
+  test.use({javaScriptEnabled: false});
+
+  test('reads the link to this desk as the page first draws', async ({page}) => {
+    await page.goto('demos/charts/the-workspace/');
+
+    await expect(chartsPage(page).linkToThisDesk).toHaveText(/\/demos\/charts\/the-workspace\/$/);
+  });
+});
