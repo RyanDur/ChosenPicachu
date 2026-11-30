@@ -29,7 +29,7 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
   const headingId = `${id}-heading`;
   const {period, fetchedPast, bucketMilliseconds, candles} = useShownCandles('candles');
   const bodies = candleShapes.drawn(candles, CHART_WIDTH, CANDLE_HEIGHT, bucketMilliseconds);
-  const bars = candleShapes.volumes(candles, CHART_WIDTH, VOLUME_HEIGHT, bucketMilliseconds);
+  const volumes = candleShapes.volumes(candles, CHART_WIDTH, VOLUME_HEIGHT, bucketMilliseconds);
   const extent = axisRange.of(
     candles.map(candle => candle.openedAt),
     Math.max(...candles.map(candle => candle.high)),
@@ -50,7 +50,7 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
           value={{
             candles,
             bodies,
-            bars,
+            volumes,
             drawingWidth: CHART_WIDTH,
             candlesHeight: CANDLE_HEIGHT,
             volumeHeight: VOLUME_HEIGHT

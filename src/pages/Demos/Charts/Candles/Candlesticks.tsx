@@ -7,7 +7,7 @@ import {ShapedCandles} from './ShapedCandles';
 import './Candlesticks.css';
 
 export const Candlesticks: FC = () => {
-  const {candles, bodies, bars, drawingWidth, candlesHeight, volumeHeight} = useContext(ShapedCandles);
+  const {candles, bodies, volumes, drawingWidth, candlesHeight, volumeHeight} = useContext(ShapedCandles);
   return <>
     <svg className="candlesticks" aria-hidden="true" viewBox={`0 0 ${drawingWidth} ${candlesHeight}`}
       preserveAspectRatio="none">
@@ -27,7 +27,8 @@ export const Candlesticks: FC = () => {
       preserveAspectRatio="none">
       {candles.map((candle, at) =>
         <Bar key={candle.openedAt}
-          x={bars[at].x} foot={bars[at].top + bars[at].height} width={bars[at].width} height={bars[at].height}/>)}
+          x={volumes[at].x} foot={volumes[at].top + volumes[at].height} width={volumes[at].width}
+          height={volumes[at].height}/>)}
     </svg>
   </>;
 };

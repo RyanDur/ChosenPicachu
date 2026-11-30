@@ -5,12 +5,12 @@ import {CandleShape, VolumeShape} from './candle-shapes';
 export type ShapedCandles = {
   candles: readonly Candle[];
   bodies: readonly CandleShape[];
-  bars: readonly VolumeShape[];
+  volumes: readonly VolumeShape[];
   drawingWidth: number;
   candlesHeight: number;
   volumeHeight: number;
 };
 
 export const ShapedCandles = createContext<ShapedCandles>({
-  candles: [], bodies: [], bars: [], drawingWidth: 0, candlesHeight: 0, volumeHeight: 0
+  candles: [], bodies: [], volumes: [], drawingWidth: 0, candlesHeight: 0, volumeHeight: 0
 });
