@@ -4,5 +4,6 @@ const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: '
 
 export const theWorkspacePart = {
   find: thePart,
-  opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^The trader reads several charts /)
+  opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^The trader reads several charts /),
+  verdict: async (): Promise<HTMLElement> => within(await thePart()).findByText(/ on the desk: /)
 };

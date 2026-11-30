@@ -39,4 +39,18 @@ describe('the workspace part', () => {
 
     expect(demoPage.linksToTabsIn(await theWorkspacePart.find())).toContainEqual(['dials', demosAt('accordions')]);
   });
+
+  describe('under the desk', () => {
+    test('should count the charts on the desk and name them in order', async () => {
+      render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')}/>);
+
+      expect(await theWorkspacePart.verdict()).toHaveTextContent(/^2 charts on the desk: Candles, Price line\.$/);
+    });
+
+    test('should count a lone chart as one chart', async () => {
+      render(<TestApp at={chartPageAt('the-workspace', '?charts=pie')}/>);
+
+      expect(await theWorkspacePart.verdict()).toHaveTextContent(/^1 chart on the desk: Pie\.$/);
+    });
+  });
 });
