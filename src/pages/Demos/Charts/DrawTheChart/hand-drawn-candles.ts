@@ -9,6 +9,7 @@ const oneBucket = 1;
 
 export type CandlesDrawing = {
   buckets: readonly MadeUpBucket[];
+  candles: readonly Candle[];
   bodies: readonly CandleShape[];
   volumes: readonly VolumeShape[];
   highest: number;
@@ -23,6 +24,7 @@ const ofBuckets = (count: number): CandlesDrawing => {
   const candles = buckets.map(asCandle);
   return {
     buckets,
+    candles,
     bodies: candleShapes.drawn(candles, width, height, oneBucket),
     volumes: candleShapes.volumes(candles, width, volumeHeight, oneBucket),
     highest: Math.max(...buckets.map(bucket => bucket.high)),
