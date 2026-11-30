@@ -1,9 +1,8 @@
 import {useSearchParamsObject} from '@navigation/search-params';
-import {Motion, Origin} from '@components/DragSortableTable';
 import {Placement, unplaced} from '@banners';
 import {
-  Address, ChartKind, FoldMotion, FoldType, Pace, ParentPosition, PartsShown, Position, RaisedCard, readerSettings,
-  Track, World, Worn
+  Address, ChartKind, FoldMotion, FoldType, Motion, Origin, Pace, ParentPosition, PartsShown, Position, RaisedCard,
+  readerSettings, Track, World, Worn
 } from '../ReaderSettings';
 
 export type {Motion, Origin};

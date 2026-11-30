@@ -15,7 +15,7 @@ describe('the two worlds deal the same table', () => {
 
   it('the frame markup stands exactly as the react table renders', () => {
     const rows = tradeTotals.perLookback([]).map(cells.from);
-    const {unmount} = render(<EagerTable caption="live aggregations" origin="hide" motion="animated" columns={cells.measures} rows={rows}/>);
+    const {unmount} = render(<EagerTable caption="live aggregations" columns={cells.measures} rows={rows}/>);
     const react = tableShape.read(document.body);
     unmount();
 
@@ -31,7 +31,7 @@ describe('the two worlds deal the same table', () => {
     const store = marketStore();
     [first, second].forEach(frame =>
       coinbase.decodeTrade(frame).map(trade => store.dispatch(marketActions.tradesArrived([trade]))));
-    const {unmount} = render(<EagerTable caption="live aggregations" origin="hide" motion="animated" columns={cells.measures} rows={marketReads.rows(store.state)}/>);
+    const {unmount} = render(<EagerTable caption="live aggregations" columns={cells.measures} rows={marketReads.rows(store.state)}/>);
     const react = tableShape.read(document.body);
     unmount();
 

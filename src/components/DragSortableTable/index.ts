@@ -7,7 +7,6 @@ export {Row} from './Row';
 export {Body} from './Body';
 export {DragSortable} from './DragSortable';
 export {useDragSortable} from './useDragSortable';
-export type {Motion, Origin} from './useDragSortable';
 export type {BodyEvents, ColumnMoved, HeaderEvents, RowMoved, Sorted} from './tableContexts';
 export {ResizeHandle} from './ResizeHandle';
 export {SortMenu} from './SortMenu';

@@ -1,5 +1,4 @@
-import {Motion, Origin} from '@components/DragSortableTable';
-import {Pace} from '../ReaderSettings';
+import {Motion, Origin, Pace} from '../ReaderSettings';
 
 export type Copy = {
   kind: 'list';

@@ -12,7 +12,7 @@ const LiveTable: FC = () => {
   const dispatch = useMarketDispatch();
   const columns = useMarketRead(marketReads.columns);
   const rows = useMarketRead(marketReads.rows);
-  return <EagerTable caption="Live totals by lookback" origin="hide" motion="animated" columns={columns} rows={rows}
+  return <EagerTable caption="Live totals by lookback" columns={columns} rows={rows}
     onColumnMoved={({column, to}) => dispatch(arrangements.columnMoved(column, to))}
     onSorted={({column, direction}) => dispatch(arrangements.sorted(column, direction))}
     onRowMoved={({row, to, standing}) => dispatch(arrangements.rowMoved(row, to, standing))}/>;

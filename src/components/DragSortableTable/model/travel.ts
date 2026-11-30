@@ -2,8 +2,6 @@ import {DOMAttributes} from 'react';
 import {Maybe} from '@ryandur/sand';
 import {survey} from './survey';
 
-export type DragStyle = 'eager-move' | 'lazy-move' | 'hide-eager-move' | 'hide-lazy-move';
-
 export type Drift = {
   x: number;
   y: number;
@@ -26,10 +24,6 @@ const eager = <Seat>(
 ) => (moving: Moving): void => {
   under(moving.clientX, moving.clientY, held).mBind(struck => survey.struckAway(held, struck)).map(settle);
 };
-
-const lazy = <Seat>(under: (x: number, y: number, held: Seat) => Maybe<Seat>) =>
-  (held: Seat, moving: Moving, landing: Maybe<Seat>): Maybe<Seat> =>
-    under(moving.clientX, moving.clientY, held).either(struck => survey.struckAway(held, struck), () => landing);
 
 type MoveEvent = {
   buttons: number;
@@ -81,7 +75,6 @@ export const travel = {
   still,
   drifted,
   eager,
-  lazy,
   pointer,
   whileHeld
 };

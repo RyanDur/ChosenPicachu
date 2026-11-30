@@ -85,10 +85,6 @@
   animation: shoved-down 200ms ease-out;
 }
 
-.sortable.static :is(.settling, .shoved-start, .shoved-end, .shoved-up, .shoved-down) {
-  animation: settle 0s;
-}
-
 @keyframes settle {
   from {
     translate: var(--settle-x) var(--settle-y);

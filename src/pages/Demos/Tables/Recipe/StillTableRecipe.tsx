@@ -50,7 +50,7 @@ const suppliedBy: Record<World, ReactNode> = {
     <Says>The behavior arrives through <code className="monospaced">useDragSortable</code>, a hook. A component is a
       function that writes a piece of the page, as taught in the z-index part <PartLink part="why-the-popover-wins"/>. A
       hook is a function a component calls while it renders. It calls one to keep something across renders, or to read
-      something kept outside React. The page calls the hook with its columns, its rows and the two choices.</Says>
+      something kept outside React. The page calls the hook with its columns and its rows.</Says>
     <Says>The hook makes the hand, a store of the table’s own. A store is one plain object that holds state and answers
       when asked. It takes actions, records of what happened, through its dispatch, and after each action it calls its
       subscribers, the functions that asked to hear of changes. The hand holds what is held, the widths, and the marks a
