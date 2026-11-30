@@ -131,7 +131,16 @@ describe('drawing the chart', () => {
 
     await drawTheChart.addTheNextBucket();
 
-    expect(await drawTheChart.theNextBucket()).toBeDisabled();
+    expect(await drawTheChart.theNextBucket()).toHaveAttribute('aria-disabled', 'true');
+    expect(await drawTheChart.theNextBucket()).toHaveFocus();
+  });
+
+  test('should keep the seven buckets when the reader presses for another', async () => {
+    render(<TestApp at={chartPageAt('draw-the-chart', '?buckets=7')}/>);
+
+    await drawTheChart.addTheNextBucket();
+
+    expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104, 98, 102, 109$/);
   });
 
   test('should go back to the first four buckets when the reader starts again', async () => {

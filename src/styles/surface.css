@@ -95,7 +95,7 @@
 
 .approached:has(~ :hover, ~ :focus) { background-color: var(--approach); }
 
-.smoked-while-disabled:disabled {
+.smoked-while-disabled:is(:disabled, [aria-disabled="true"]) {
   color: var(--field);
   background: var(--smoke);
 }

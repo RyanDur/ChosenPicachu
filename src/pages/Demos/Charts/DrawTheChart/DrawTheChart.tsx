@@ -216,7 +216,7 @@ const DrawnByHand: FC = () => {
       added.</p>
     <fieldset className="buckets">
       <legend className="buckets-legend caption uppercase">The trades, in buckets of time</legend>
-      <button type="button" tabIndex={0} onClick={addTheNextBucket} disabled={waiting || allDrawn}
+      <button type="button" tabIndex={0} onClick={addTheNextBucket} disabled={waiting} aria-disabled={allDrawn}
         className={bucketButton}>add the next bucket</button>
       <button type="button" tabIndex={0} onClick={startAgain} disabled={waiting} className={bucketButton}>start
         again</button>
