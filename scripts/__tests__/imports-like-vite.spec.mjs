@@ -9,7 +9,7 @@ describe('node with the vite-like import hook', () => {
     expect(underTheHook("const {expect} = await import('@playwright/test'); console.log(typeof expect);")).toBe('function\n');
   });
 
-  test('should load a TypeScript module named without its extension', () => {
-    expect(underTheHook("const {pages} = await import('./e2e/pages'); console.log(Array.isArray(pages));")).toBe('true\n');
+  test('should leave a require it cannot map to a TypeScript file to node', () => {
+    expect(underTheHook("const {default: said} = await import('./scripts/__tests__/fixtures/hook/requires.cjs'); console.log(said);")).toBe('plain\n');
   });
 });
