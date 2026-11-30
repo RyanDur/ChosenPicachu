@@ -1,7 +1,7 @@
 import {Explainer} from '@components/Explainer';
 import {FC, PropsWithChildren, useId} from 'react';
 import {notEmpty} from '@ryandur/sand';
-import {liveTrades, marketReads, money, Period, periods} from '../../Market';
+import {liveTrades, marketReads, money, periods} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
 import {Axes, axisRange} from '../Axes';
 import {pressureShapes} from './pressure-shapes';
@@ -10,16 +10,17 @@ import {ShapedPressure} from './ShapedPressure';
 import '../chart-card.css';
 import {chartKinds} from '../chart-kinds';
 import {ChartHeading} from '../ChartHeading';
+import {useDesk} from '../useDesk';
 
 const CHART_WIDTH = 240;
 const CHART_HEIGHT = 104;
-const BUCKET_MILLISECONDS = periods.bucketMilliseconds[Period.hour];
-const MOST_BUCKETS_SHOWN = 60;
 
 export const Pressure: FC<PropsWithChildren> = ({children}) => {
   const trades = useMarketRead(marketReads.liveTrades);
-  const pressures = pressureShapes.buckets(trades, BUCKET_MILLISECONDS).slice(-MOST_BUCKETS_SHOWN);
-  const bars = pressureShapes.drawn(pressures, CHART_WIDTH, CHART_HEIGHT, BUCKET_MILLISECONDS);
+  const period = useDesk().periodOf('pressure');
+  const bucketMilliseconds = periods.bucketMilliseconds[period];
+  const pressures = periods.lastOf(period, pressureShapes.buckets(trades, bucketMilliseconds));
+  const bars = pressureShapes.drawn(pressures, CHART_WIDTH, CHART_HEIGHT, bucketMilliseconds);
   const peak = pressureShapes.heaviestSide(pressures);
   const headingId = `pressure${useId()}`;
   return <section aria-labelledby={headingId} className="chart padded">
@@ -30,7 +31,7 @@ export const Pressure: FC<PropsWithChildren> = ({children}) => {
     <figure className="chart-stage paper-veiled-before">
       <Axes extent={axisRange.of(pressures.map(pressure => pressure.openedAt), peak, -peak)} scaleText={money.bitcoin}
         kind="pressure"
-        headroomMilliseconds={2 * BUCKET_MILLISECONDS}>
+        headroomMilliseconds={2 * bucketMilliseconds}>
         <ShapedPressure.Provider
           value={{pressures, bars, drawingWidth: CHART_WIDTH, drawingHeight: CHART_HEIGHT}}>
           <PressureBars/>
