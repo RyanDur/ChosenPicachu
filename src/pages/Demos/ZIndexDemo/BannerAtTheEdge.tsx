@@ -99,10 +99,10 @@ const TheBanner: FC = () => <p className="banner words-and-button plan-mint hair
 </p>;
 
 const TheHelpButton: FC = () =>
-  <button type="button" tabIndex={0}
+  <Button type="button"
     className="help button inverse-filled rounded-corners caption attentive reachable badge-before alarm-badge-before">
     Help · 10000
-  </button>;
+  </Button>;
 
 export const BannerAtTheEdge: FC = () => {
   const {step, numberedSteps, choose: chooseStep} = useExhibitStep('banner', steps, 'written-in-a-card');
