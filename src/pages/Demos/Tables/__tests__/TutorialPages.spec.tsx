@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
+import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {site} from '@pages/__test_support';
 
@@ -115,6 +115,24 @@ describe('the table tutorials, each on its own page', () => {
     await tablesTab().pick('Vanilla');
 
     expect(await appAddress.movedOnFrom(demosAt('tables/menu'))).toBe(demosAt('tables/menu', '?world=vanilla'));
+  });
+
+  test('the tutorial Move a column says it is the third story, built all the way through', async () => {
+    render(<TestApp at={demosAt('tables/column')}/>);
+
+    expect(await demoPage.findSays('The third story, built all the way through.')).toBeVisible();
+  });
+
+  test('the tutorial Move a row says it is the fourth story, built all the way through', async () => {
+    render(<TestApp at={demosAt('tables/row')}/>);
+
+    expect(await demoPage.findSays('The fourth story, built all the way through.')).toBeVisible();
+  });
+
+  test('the tutorial Move a row says every row can move, the first and the last included', async () => {
+    render(<TestApp at={demosAt('tables/row')}/>);
+
+    expect(await demoPage.findSays(/Every row can move, the first and the last included/)).toBeVisible();
   });
 
   test('the tutorial Move a row points back to Move a column for the drag', async () => {
