@@ -117,6 +117,15 @@ describe('the table tutorials, each on its own page', () => {
     expect(await appAddress.movedOnFrom(demosAt('tables/menu'))).toBe(demosAt('tables/menu', '?world=vanilla'));
   });
 
+  test('the tutorial Move a row points back to Move a column for the drag', async () => {
+    const from = demosAt('tables/row', '?world=vanilla');
+    render(<TestApp at={from}/>);
+
+    await tablesTab().follow('part 6');
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables/column', '?world=vanilla'));
+  });
+
   test('an address naming no tutorial says there is no room there', async () => {
     render(<TestApp at={demosAt('tables/scroll')}/>);
 
