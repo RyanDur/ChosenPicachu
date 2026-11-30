@@ -877,40 +877,40 @@ describe('a chart page’s foot', () => {
 });
 
 describe('the workspace’s doorways', () => {
-  test('should link the price line doorway to the price line page', async () => {
+  test('should link the price line doorway to the price line page, carrying the desk', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts', '?charts=price,candles,pressure,pie')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Price line')).toHaveAttribute('href', chartPageAt('price'));
+    expect(chartsDesk.doorway('Price line')).toHaveAttribute('href', chartPageAt('price', '?charts=price%2Ccandles%2Cpressure%2Cpie'));
   });
 
-  test('should link the candles doorway to the candles page', async () => {
+  test('should link the candles doorway to the candles page, carrying the desk', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts', '?charts=price,candles,pressure,pie')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Candles')).toHaveAttribute('href', chartPageAt('candles'));
+    expect(chartsDesk.doorway('Candles')).toHaveAttribute('href', chartPageAt('candles', '?charts=price%2Ccandles%2Cpressure%2Cpie'));
   });
 
-  test('should link the pressure doorway to the pressure page', async () => {
+  test('should link the pressure doorway to the pressure page, carrying the desk', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts', '?charts=price,candles,pressure,pie')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Pressure')).toHaveAttribute('href', chartPageAt('pressure'));
+    expect(chartsDesk.doorway('Pressure')).toHaveAttribute('href', chartPageAt('pressure', '?charts=price%2Ccandles%2Cpressure%2Cpie'));
   });
 
-  test('should link the pie doorway to the pie page', async () => {
+  test('should link the pie doorway to the pie page, carrying the desk', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts', '?charts=price,candles,pressure,pie')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Pie')).toHaveAttribute('href', chartPageAt('pie'));
+    expect(chartsDesk.doorway('Pie')).toHaveAttribute('href', chartPageAt('pie', '?charts=price%2Ccandles%2Cpressure%2Cpie'));
   });
 });
 

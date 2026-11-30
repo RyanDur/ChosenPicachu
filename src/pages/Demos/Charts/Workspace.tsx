@@ -3,6 +3,7 @@ import {FC, PropsWithChildren, useState} from 'react';
 import {Link} from 'react-router';
 import {maybe, Maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
+import {useCarriedAddress} from '@pages/Demos/useCarriedAddress';
 import {chartKinds} from './chart-kinds';
 import {chartsBook} from './charts-book';
 import {feedStatus} from './feed-status';
@@ -30,6 +31,7 @@ const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
 
 export const Workspace: FC<PropsWithChildren> = ({children}) => {
   const {tradeProduct} = useEnvironment();
+  const carried = useCarriedAddress();
   const status = useMarketRead(marketReads.feedStatus);
   const {seats, absentKinds, add, remove, reorder} = useDesk();
   const [report, setReport] = useState('');
@@ -87,7 +89,7 @@ export const Workspace: FC<PropsWithChildren> = ({children}) => {
         onDragOver={travel}
         onDrop={event => event.preventDefault()}
         onDragEnd={release}>
-        <Link className="doorway focal" to={chartsBook.address(kind)} onKeyDown={keys(at)}>
+        <Link className="doorway focal" to={carried(chartsBook.address(kind))} onKeyDown={keys(at)}>
           <span className="off-screen">{`${chartKinds.names[kind]} tutorial`}</span>
         </Link>
         {plural && <Grip onPressed={() => arm(at)} onReleased={disarm}/>}

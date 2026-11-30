@@ -42,3 +42,19 @@ test('a reader at the end of the pie part follows its foot on to the workspace, 
   await expect(partFoot(page).link('Previous: 5. Pie')).toBeVisible();
   await expect(page.getByRole('region', {name: 'A desk of charts, kept in the address'})).toBeVisible();
 });
+
+test('a reader opens the candles doorway on the workspace and comes back by the feet to the desk they left', async ({page}) => {
+  await page.goto('demos/charts/the-workspace/?charts=candles,price');
+  await siteFrame(page).hydrated();
+
+  await chartsPage(page).doorway('Candles').click();
+  await expect(page).toHaveURL(/demos\/charts\/candles\/\?charts=candles%2Cprice$/);
+  await partFoot(page).link('Next: 4. Pressure').click();
+  await partFoot(page).link('Next: 5. Pie').click();
+  await partFoot(page).link('Next: 6. The workspace').click();
+
+  await expect(page).toHaveURL(/demos\/charts\/the-workspace\/\?charts=candles%2Cprice$/);
+  await expect(chartsPage(page).doorway('Candles')).toBeAttached();
+  await expect(chartsPage(page).doorway('Price line')).toBeAttached();
+  await expect(chartsPage(page).doorway('Pressure')).not.toBeAttached();
+});
