@@ -269,7 +269,7 @@ export const DrawTheChart: FC = () => {
           ? <Exhibit name={candlesName}>
             <DrawnCandles/>
             <ExhibitFoot><strong className="bold">{`${candlesName}.`}</strong> The same buckets of trades, drawn as the
-              chart chosen above.</ExhibitFoot>
+              chart this tutorial builds.</ExhibitFoot>
           </Exhibit>
           : <Exhibit name={lineName}>
             <DrawnByHand/>
