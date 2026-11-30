@@ -4,6 +4,8 @@ import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
+import {TabLink} from '@pages/Demos/TabLink';
+import {DemoTopics} from '@pages/Demos';
 import {chartsBook} from './charts-book';
 import {usePlaceInTheBook} from './usePlaceInTheBook';
 import {Workspace} from './Workspace';
@@ -31,15 +33,17 @@ export const TheWorkspace: FC = () => {
             through them again. The + button opens a menu, and we built one in the Z-index tab. Each chart moves by its
             grip, as the items in the Drag sort tab do. The arrow keys and the report a screen reader hears are from its
             last part.</p>
-          <p className="paragraph">What is new is where the page keeps the layout. A page has to keep its state
-            somewhere: here, which charts are on the desk and in what order. We keep it in the address, after a
+          <p className="paragraph">What is new is where the page keeps the layout. A page has to keep
+            its <TabLink to={DemoTopics.zIndex}>state</TabLink> somewhere: here, which charts are on the desk and in
+            what order. We keep it in the address, after a
             question mark: <code className="monospaced unbroken">?charts=candles,price</code>. Every change writes a new
             address, and the page draws whatever the address says.</p>
           <p className="paragraph">The address stores the state, and the browser already knows what to do with an
             address. A reload opens the same desk. A link sent to someone else opens the desk on their screen as it is
             on ours. A bookmark keeps the desk for another day. Many browsers share bookmarks between the devices we
             sign in on, so the desk follows us to each of them.</p>
-          <p className="paragraph">An aside. The dials on this site are kept the same way. Each dial is one entry in the
+          <p className="paragraph">An aside. The <TabLink to={DemoTopics.accordions}>dials</TabLink> on this site are
+            kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
         </Workspace>
       </section>
