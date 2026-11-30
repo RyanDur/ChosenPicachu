@@ -7,11 +7,11 @@ import {repository} from '@navigation';
 const theCandlesPage = chartPageAt('draw-the-chart', '?chart=candles');
 
 describe('drawing the candles', () => {
-  test('should list each of the four buckets’ open, high, low and close beside the buttons', async () => {
+  test('should list each of the four buckets’ open, high, low, close and volume beside the buttons', async () => {
     render(<TestApp at={theCandlesPage}/>);
 
     expect(await drawTheCandles.listed()).toHaveTextContent(
-      /^open, high, low, close: 100 104 99 103 \| 103 105 100 101 \| 101 107 101 106 \| 106 106 103 104$/);
+      /^open, high, low, close, volume: 100 104 99 103 9 \| 103 105 100 101 7 \| 101 107 101 106 10 \| 106 106 103 104 7$/);
   });
 
   test('should say over the drawing the highest price of any bucket', async () => {
@@ -39,7 +39,7 @@ describe('drawing the candles', () => {
 
     await drawTheCandles.addTheNextBucket();
 
-    expect(await drawTheCandles.listed()).toHaveTextContent(/ \| 106 106 103 104 \| 104 104 97 98$/);
+    expect(await drawTheCandles.listed()).toHaveTextContent(/ \| 106 106 103 104 7 \| 104 104 97 98 11$/);
   });
 
   test('should mark the first candle as the buy side, since it closed above its open, in the HTML listing', async () => {

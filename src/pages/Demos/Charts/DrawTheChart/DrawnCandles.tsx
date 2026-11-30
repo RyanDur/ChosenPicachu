@@ -10,6 +10,7 @@ import {printed} from './printed';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listing-lines';
+import {MadeUpBucket} from './made-up-buckets';
 
 const styled = ({x, foot, width, height}: Place): string[] => [
   '        style="',
@@ -159,7 +160,8 @@ const TheDrawing: FC = () => {
   </figure>;
 };
 
-const listed = (open: number, high: number, low: number, close: number): string => `${open} ${high} ${low} ${close}`;
+const listed = ({open, high, low, close, bought, sold}: MadeUpBucket): string =>
+  `${open} ${high} ${low} ${close} ${bought + sold}`;
 
 export const DrawnCandles: FC = () => {
   const {buckets} = useBuckets().candles;
@@ -171,8 +173,8 @@ export const DrawnCandles: FC = () => {
       to its place and stretches it to its size with a transform, and four custom properties carry the numbers.
       Because the size is a transform, the browser slides a bar to its new size when a bucket is added. A second
       rect, set a little down and to the right, gives the bar its depth.</p>
-    <BucketButtons><p className="caption monospaced">open, high, low, close: {buckets
-      .map(({open, high, low, close}) => listed(open, high, low, close)).join(' | ')}</p></BucketButtons>
+    <BucketButtons><p className="caption monospaced">open, high, low, close, volume: {buckets
+      .map(listed).join(' | ')}</p></BucketButtons>
     <TheDrawing/>
     <HtmlListing/>
     <CssListing/>
