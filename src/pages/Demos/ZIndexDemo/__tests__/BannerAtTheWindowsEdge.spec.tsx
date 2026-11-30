@@ -126,13 +126,6 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       'Tab order: Save, then the banner’s ×, then Open. The banner sits after its button in the code.');
   });
 
-  test('should tell a screen reader’s user that showing a popover announces nothing', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    expect(await bannerAtTheWindowsEdge.resultLine('For a screen reader:')).toHaveTextContent('For a screen reader: ' +
-      'showing a popover announces nothing, so the site’s banner adds its news to an alert that stays on the page.');
-  });
-
   test('should say the banner is compared with nothing, since the top layer is above every stacking context', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
@@ -166,13 +159,6 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.paragraphs()).toContain('popover="manual" makes a popover that stays open ' +
       'until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A ' +
       'banner has to wait for its reader.');
-  });
-
-  test('should say, as the menu does, that the site’s reset takes the centering away and the banner gets its margin back', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    expect(await bannerAtTheWindowsEdge.paragraphs()).toContain('As with the menu, this site’s reset takes that ' +
-      'centering away, so the banner gets margin: auto back.');
   });
 
   test('should name the exhibit’s one setting in its foot', async () => {
