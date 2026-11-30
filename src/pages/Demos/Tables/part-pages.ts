@@ -15,9 +15,9 @@ type Told = {
 
 const askedFor = ['the-need-and-its-clues', 'the-sketch', 'the-slices'] as const satisfies readonly TablePart[];
 
-const storyParts = ['the-still-table', 'the-live-table-and-the-store'] as const satisfies readonly TablePart[];
+const stories = ['the-still-table', 'the-live-table-and-the-store'] as const satisfies readonly TablePart[];
 
-const inOrder: readonly TablePart[] = [...askedFor, ...storyParts];
+const inOrder: readonly TablePart[] = [...askedFor, ...stories];
 
 const titles: Record<TablePart, string> = {
   'the-need-and-its-clues': needHeading.title,
@@ -64,6 +64,6 @@ export const tableParts = {
   shownAt: (pathname: string): Maybe<TablePart> => maybe(inOrder.find(part => pathname === addressOf(part))),
   inOrder,
   askedFor,
-  storyParts,
+  stories,
   count: inOrder.length
 };
