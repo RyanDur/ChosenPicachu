@@ -114,7 +114,8 @@ export const TheQuestionThatHoldsThePage: FC = () => {
       <p className="paragraph">A modal is a box that asks a question and holds the page until we answer. “Delete this
         card?” is the usual kind. HTML has an element for it, <code className="monospaced">&lt;dialog&gt;</code>, and
         we write it where the question belongs: here, inside card one, after the button that asks.</p>
-      <p className="paragraph">We open a dialog one of two ways. A button with <code className="monospaced">command="show-modal"</code> opens
+      <p className="paragraph">We open a dialog one of two ways. A button whose <code className="monospaced">commandfor</code> names
+        the dialog and whose <code className="monospaced">command</code> is <code className="monospaced">show-modal</code> opens
         it as a modal, with no script: it lifts the dialog into the top layer, the layer the popover used
         in <PartTermLink part="why-the-popover-wins">part {popoverPart}</PartTermLink>, and the rest of the page takes
         no clicks until we answer. <code className="monospaced">show()</code> is a script call, and it opens the dialog
