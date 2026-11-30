@@ -47,6 +47,20 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       .toHaveTextContent('The banner opens in the middle of the window, sliding in from the left, and stays until we press ×.');
   });
 
+  test('should write the chosen side’s classes on the banner in the HTML, so the CSS’s rules match it', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.comesFromThe('top');
+
+    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" class="slides from-top" popover="manual">');
+  });
+
+  test('should leave the banner without classes in the HTML while nothing is set', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" popover="manual">');
+  });
+
   test('should empty where the banner comes from when the reader presses the chosen side again', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 

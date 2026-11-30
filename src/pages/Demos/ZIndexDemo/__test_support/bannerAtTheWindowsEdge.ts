@@ -20,6 +20,7 @@ export const bannerAtTheWindowsEdge = {
   pressedSides: async (): Promise<string[]> => within(await comesFrom()).queryAllByRole('button', {pressed: true})
     .map(({textContent}) => textContent ?? ''),
   cssLines: async (): Promise<string[]> => exhibitReads.cssLines(await exhibitRegion()),
+  htmlLines: async (): Promise<string[]> => exhibitReads.htmlLines(await exhibitRegion()),
   markedRules: async (): Promise<string[]> => {
     const [css] = exhibitReads.cssSamples(await exhibitRegion());
     return exhibitReads.markedLines(css);

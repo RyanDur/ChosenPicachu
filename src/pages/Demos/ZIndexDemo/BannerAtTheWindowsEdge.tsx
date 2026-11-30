@@ -20,12 +20,16 @@ type Side = typeof sides[number];
 
 const sideLook = 'button card hairline-outline rounded-corners paragraph ink attentive reachable pressed-inverse-filled';
 
-const markup: Line[] = [
+const theBanner = (from?: Side): string =>
+  maybe(from).map(side => `<p id="saved" class="slides from-${side}" popover="manual">`)
+    .orElse('<p id="saved" popover="manual">');
+
+const markup = (from?: Side): Line[] => [
   lines.plain('<button popovertarget="saved" popovertargetaction="show">'),
   lines.plain('  Save'),
   lines.plain('</button>'),
   ...lines.marked([
-    lines.plain('<p id="saved" popover="manual">'),
+    lines.plain(theBanner(from)),
     lines.plain('  Saved.'),
     lines.plain('  <button popovertarget="saved" popovertargetaction="hide">'),
     lines.plain('    ×'),
@@ -88,7 +92,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
         </section>
       </section>
       <section className="side-by-side">
-        <Snippet label="HTML" lines={markup}/>
+        <Snippet label="HTML" lines={markup(from)}/>
         <Snippet label="CSS" lines={maybe(from).map(theSlide).orElse(theBrowsersOwnRule)}/>
       </section>
       <Verdict aria-label="what the banner did">{`The banner opens in the middle of the window${sliding}, and stays until we press ×.`}</Verdict>
