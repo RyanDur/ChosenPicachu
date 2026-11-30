@@ -348,7 +348,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the still table’s page names its steps for what they build', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await tablesTab().recipe('still table')).toBeVisible();
+    expect(await tablesTab().recipe('Read the market in a table')).toBeVisible();
   });
 
   test('the still table’s page shows the live table, then only the still table', async () => {
@@ -367,7 +367,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab().place();
 
-    expect(demoPage.linksToPageIn(await tablesTab().recipe('still table'), demosAt('accordions/a-box-remembers-the-fold')))
+    expect(demoPage.linksToPageIn(await tablesTab().recipe('Read the market in a table'), demosAt('accordions/a-box-remembers-the-fold')))
       .toEqual([['A box remembers the fold, and a rule reads it', demosAt('accordions/a-box-remembers-the-fold')]]);
   });
 
@@ -376,7 +376,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab().place();
 
-    expect(demoPage.linksToPageIn(await tablesTab().recipe('still table'), demosAt('accordions/a-box-remembers-the-fold')))
+    expect(demoPage.linksToPageIn(await tablesTab().recipe('Read the market in a table'), demosAt('accordions/a-box-remembers-the-fold')))
       .toEqual([['A box remembers the fold, and a rule reads it', demosAt('accordions/a-box-remembers-the-fold')]]);
   });
 
@@ -385,14 +385,14 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab().place();
 
-    expect(demoPage.linksToPageIn(await tablesTab().recipe('still table'), demosAt('z-index/why-the-popover-wins')))
+    expect(demoPage.linksToPageIn(await tablesTab().recipe('Read the market in a table'), demosAt('z-index/why-the-popover-wins')))
       .toEqual([['Why the popover wins', demosAt('z-index/why-the-popover-wins')]]);
   });
 
   test('the still table’s page links each file of the React build’s working code to that file on GitHub', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
 
-    const recipe = await tablesTab().recipe('still table');
+    const recipe = await tablesTab().recipe('Read the market in a table');
 
     expect(listings.workingCode(recipe)).toEqual([
       ['EagerTable/EagerTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/EagerTable/EagerTable.tsx'],
@@ -405,7 +405,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the still table’s page links each file of the vanilla build’s working code to that file on GitHub', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
 
-    const recipe = await tablesTab().recipe('still table');
+    const recipe = await tablesTab().recipe('Read the market in a table');
 
     expect(listings.workingCode(recipe)).toEqual([
       ['Frame/table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/table.html'],
@@ -417,7 +417,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the still table’s page shows the React build’s listings when React is chosen', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
 
-    const recipe = await tablesTab().recipe('still table');
+    const recipe = await tablesTab().recipe('Read the market in a table');
 
     expect(listings.headings(recipe)).toEqual([
       'React · under each piece, what it means and when it runs',
@@ -428,7 +428,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the still table’s page shows the vanilla build’s listings when vanilla is chosen', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
 
-    const recipe = await tablesTab().recipe('still table');
+    const recipe = await tablesTab().recipe('Read the market in a table');
 
     expect(listings.headings(recipe)).toEqual([
       'HTML · under each piece, what it means and when it changes',
@@ -514,7 +514,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the live table’s page names its steps for what they build', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
 
-    expect(await tablesTab().recipe('live table')).toBeVisible();
+    expect(await tablesTab().recipe('Watch the market live')).toBeVisible();
   });
 
   test('the live table’s page shows the live table, then only the live table and the store', async () => {
@@ -535,7 +535,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab().place();
 
-    expect(demoPage.linksToTabsIn(await tablesTab().recipe('live table'))).toEqual([
+    expect(demoPage.linksToTabsIn(await tablesTab().recipe('Watch the market live'))).toEqual([
       ['charts tab', demosAt('charts')]
     ]);
   });

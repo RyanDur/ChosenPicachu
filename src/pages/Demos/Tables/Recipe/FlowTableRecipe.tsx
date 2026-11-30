@@ -17,6 +17,8 @@ import hydrateSource from '@pages/Demos/Market/recent-trades.ts?sample';
 import {DataPath} from './DataPath';
 import '../../Recipe/Recipe.css';
 import {Term} from './Term';
+import {tableParts} from '../part-pages';
+import {buildItYourself} from './build-it-yourself';
 
 const socketPlans: Record<World, string> = {
   react: 'One connection at page scope, so the stream survives every tab and dial below it.',
@@ -153,6 +155,6 @@ const FlowStory: FC = () => {
 };
 
 export const FlowTableRecipe: FC = () =>
-  <section aria-label="build the live table yourself" className="build-steps">
+  <section aria-label={buildItYourself(tableParts.told('the-live-table-and-the-store').name)} className="build-steps">
     <Stories><FlowStory/><StoreStory/></Stories>
   </section>;
