@@ -42,11 +42,12 @@ const told: Record<Way, Told> = {
   },
   modal: {
     verdict: 'The dialog opens in the middle of the window, over both cards, and the page behind it dims.',
-    whatTheWayDid: <><code className="monospaced">commandfor</code> names the dialog,
-      and <code className="monospaced">command="show-modal"</code> tells the browser to open it as a modal when we press
-      the button. The browser moves the dialog to the top layer and centers it in the window. Behind it the browser
-      draws a backdrop, a box that covers the window, and we style it with ::backdrop. The browser also makes the rest
-      of the page inert: it takes no clicks, and the Tab key passes over it.</>,
+    whatTheWayDid: <>Pressing a button
+      whose <code className="monospaced">command</code> is <code className="monospaced">show-modal</code> moves the
+      dialog to the top layer, the layer the popover used
+      in <PartTermLink part="why-the-popover-wins">part {popoverPart}</PartTermLink>, and centers it in the window.
+      Behind it the browser draws a backdrop, a box that covers the window, and we style it with ::backdrop. The
+      browser also makes the rest of the page inert: it takes no clicks, and the Tab key passes over it.</>,
     whereWeMeetIt: 'A question that needs an answer first: confirm a delete, sign in, discard changes.',
     tabOrder: 'Cancel, then Delete. The buttons on the page get no stop until the dialog closes.',
     closing: 'a form with method="dialog" inside the dialog closes it, with no script, when we press either of its buttons, and so does Escape. The browser then gives focus back to what had it before the dialog opened: Delete card, when we pressed it from the keyboard.'
@@ -116,14 +117,13 @@ export const TheQuestionThatHoldsThePage: FC = () => {
         card?” is the usual kind. HTML has an element for it, <code className="monospaced">&lt;dialog&gt;</code>, and
         we write it where the question belongs: here, inside card one, after the button that asks.</p>
       <p className="paragraph">We open a dialog one of two ways. A button can open it with no script, through two HTML
-        attributes from the <Mdn path="Web/API/Invoker_Commands_API">Invoker Commands API</Mdn>: <code
-        className="monospaced">commandfor</code> names the dialog by its <code className="monospaced">id</code>,
-        and <code className="monospaced">command</code> says what to do with it. When <code
-        className="monospaced">command</code> is <code className="monospaced">show-modal</code>, the button opens the
-        dialog as a modal: it lifts the dialog into the top layer, the layer the popover used
-        in <PartTermLink part="why-the-popover-wins">part {popoverPart}</PartTermLink>, and nothing else on the page
-        can be pressed until we answer. <code className="monospaced">show()</code> is a script call, and it opens the
-        dialog as one more box on the page.</p>
+        attributes from the <Mdn path="Web/API/Invoker_Commands_API">Invoker
+          Commands API</Mdn>: <code className="monospaced">commandfor</code> names the dialog by
+        its <code className="monospaced">id</code>, and <code className="monospaced">command</code> says what to do
+        with it. With <code className="monospaced">command</code> set to <code className="monospaced">show-modal</code>,
+        the button opens the dialog as a modal.</p>
+      <p className="paragraph">The other way is a script call, <code className="monospaced">show()</code>, which
+        opens the dialog as one more box on the page.</p>
       <p className="caption uppercase" aria-hidden="true">Open the dialog with</p>
       <PillGlider label="Open the dialog with" name="opens-with" choices={ways} chosen={way} onChosen={choose}/>
       <section className="little-window card hairline-outline rounded-corners">

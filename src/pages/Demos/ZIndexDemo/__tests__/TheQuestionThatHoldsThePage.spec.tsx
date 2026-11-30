@@ -72,11 +72,11 @@ describe('the question that holds the page, in a modal with the dialog element',
     expect(await questionThatHoldsThePage.markup()).not.toContain('command');
   });
 
-  test('should name command="show-modal" in how the modal way works', async () => {
+  test('should name show-modal in how the modal way works', async () => {
     render(<TestApp at={demosAt(aModal)}/>);
 
-    expect(await questionThatHoldsThePage.paragraphOpening('commandfor names the dialog'))
-      .toHaveTextContent('command="show-modal"');
+    expect(await questionThatHoldsThePage.paragraphOpening('Pressing a button whose command'))
+      .toHaveTextContent('whose command is show-modal moves the dialog');
   });
 
   test('should choose show() when a copied address says so', async () => {
