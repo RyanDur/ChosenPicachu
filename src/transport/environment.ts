@@ -23,6 +23,7 @@ export type Environment = {
   feedbackEndpoint: string;
   workers?: Workers;
   history?: {readonly state: unknown};
+  origin?: string;
 };
 
 declare global {
@@ -39,4 +40,9 @@ declare global {
 // from
 export const environment: Environment = import.meta.env.SSR
   ? __BUILT_ENVIRONMENT__
-  : {...window.__environment ?? unconfigured, workers: navigator.serviceWorker, history: window.history};
+  : {
+    ...window.__environment ?? unconfigured,
+    workers: navigator.serviceWorker,
+    history: window.history,
+    origin: window.location.origin
+  };

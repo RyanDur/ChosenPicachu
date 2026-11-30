@@ -14,6 +14,7 @@ import {ChartDesk} from './ChartDesk';
 import {BackLine} from './BackLine';
 import {DeskVerdict} from './DeskVerdict';
 import {LeftOutLine} from './LeftOutLine';
+import {LinkLine} from './LinkLine';
 import {MessyDeskLink} from './MessyDeskLink';
 import {deskExhibit} from './desk-exhibit';
 import '../Tutorials.css';
@@ -59,6 +60,7 @@ export const TheWorkspace: FC = () => {
           <DeskVerdict/>
           <LeftOutLine/>
           <BackLine/>
+          <LinkLine/>
           <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
         </Exhibit>
       </section>
