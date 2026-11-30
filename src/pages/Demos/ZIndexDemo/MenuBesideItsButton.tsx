@@ -1,6 +1,7 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {Button, classNames} from '@components';
+import {classNames} from '@components';
+import {Button} from '@components/Button';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {littleButtonLook} from './littleButtonLook';
