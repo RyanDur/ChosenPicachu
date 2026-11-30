@@ -107,10 +107,6 @@
 
 .parts-panel > .pill-glider {
   margin-block: calc(var(--text-caption) * var(--caption-leading) + var(--base)) var(--base-x-3);
-
-  & > .pill-glider-legend {
-    right: auto;
-  }
 }
 
 .parts-head.parts-away {
