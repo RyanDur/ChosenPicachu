@@ -31,7 +31,7 @@ export const Pressure: FC<PropsWithChildren> = ({children}) => {
     <figure className="chart-stage paper-veiled-before">
       <Axes extent={axisRange.of(pressures.map(pressure => pressure.openedAt), peak, -peak)} scaleText={money.bitcoin}
         timeFormat={periodDisplay.timePattern[Period.hour]}
-        tickEveryMilliseconds={periodDisplay.tickEveryMilliseconds[Period.hour]}
+        marks={periodDisplay.marks[Period.hour]}
         headroomMilliseconds={2 * BUCKET_MILLISECONDS}>
         <ShapedPressure.Provider
           value={{pressures, bars, drawingWidth: CHART_WIDTH, drawingHeight: CHART_HEIGHT}}>
