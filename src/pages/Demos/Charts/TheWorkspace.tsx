@@ -6,6 +6,7 @@ import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
+import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {chartsBook} from './charts-book';
 import {usePlaceInTheBook} from './usePlaceInTheBook';
 import {Workspace} from './Workspace';
@@ -36,8 +37,8 @@ export const TheWorkspace: FC = () => {
             tab’s story “The user can arrange the list from the keyboard” teaches, and a screen reader hears where it
             went, as it does on those lists.</p>
           <p className="paragraph">What is new is where the page keeps the layout. A page has to keep
-            its <TabLink to={DemoTopics.zIndex}>state</TabLink> somewhere: here, which charts are on the desk and in
-            what order. We keep it in the address, after a
+            its <PartTermLink part="why-the-popover-wins">state</PartTermLink> somewhere: here, which charts are on
+            the desk and in what order. We keep it in the address, after a
             question mark: <code className="monospaced unbroken">?charts=candles,price</code>. Every change writes a new
             address, and the page draws whatever the address says.</p>
           <p className="paragraph">The address stores the state, and the browser already knows what to do with an
