@@ -33,7 +33,7 @@ export const StartWithTheNeed: FC = () => {
           something, I don’t want to wait for it.</p></blockquote>
         <figcaption className={attributionLook}>a trader</figcaption>
       </figure>
-      <h3 className={headingLook}>The needs in it</h3>
+      <h4 className={headingLook}>The needs in it</h4>
       <dl className="needs-in-it">
         {needs.map(([words, need]) => <Fragment key={words}>
           <dt className="words-quoted paragraph italic">“{words}”</dt>
