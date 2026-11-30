@@ -25,10 +25,13 @@ describe('the workspace part', () => {
       .toContainEqual(['Drag sort tab', demosAt('drag-and-drop')]);
   });
 
-  test('should link the state it glosses to the z-index tab, which teaches it', async () => {
+  test('should link the state it glosses to the z-index part that defines it', async () => {
     render(<TestApp at={chartPageAt('the-workspace')}/>);
 
-    expect(demoPage.linksToTabsIn(await theWorkspacePart.find())).toContainEqual(['state', demosAt('z-index')]);
+    const whyThePopoverWins = demosAt('z-index/why-the-popover-wins');
+
+    expect(demoPage.linksToPageIn(await theWorkspacePart.find(), whyThePopoverWins))
+      .toContainEqual(['state', whyThePopoverWins]);
   });
 
   test('should link the dials it glosses to the accordions tab, which teaches them', async () => {
