@@ -57,13 +57,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
         in. Press the filled choice again to empty it.</p>
       <fieldset className="comes-from borderless">
         <legend className="comes-from-label caption uppercase">It comes from the</legend>
-        <section className="sides">
-          {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side}
-            className={sideLook}
-            onClick={() => from === side ? removeSearchParams(['banner-from']) : updateSearchParams({'banner-from': side})}>
-            {side}
-          </DemoButton>)}
-        </section>
+        {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side}
+          className={sideLook}
+          onClick={() => from === side ? removeSearchParams(['banner-from']) : updateSearchParams({'banner-from': side})}>
+          {side}
+        </DemoButton>)}
       </fieldset>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window · press Save and ×</p>
@@ -75,13 +73,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               <p id={bannerId} popover="manual"
-                className={classNames('saved plan-mint hairline-outline rounded-corners lifted caption',
+                className={classNames('saved words-and-button plan-mint hairline-outline rounded-corners lifted caption',
                   has(from) && `slides from-${from}`)}>
-                <span className="words-and-button">
-                  <span>Saved.</span>
-                  <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="hide" aria-label="dismiss Saved."
-                    className={littleButtonLook}>×</DemoButton>
-                </span>
+                <span>Saved.</span>
+                <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="hide" aria-label="dismiss Saved."
+                  className={littleButtonLook}>×</DemoButton>
               </p>
             </section>
             <section className="words-and-button plan-rose hairline-outline rounded-corners">

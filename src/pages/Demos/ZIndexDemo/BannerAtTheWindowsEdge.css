@@ -3,24 +3,23 @@
   row-gap: var(--base-x-2);
 
   .comes-from {
-    display: grid;
-    justify-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--base);
 
     .comes-from-label {
       margin-inline: auto;
     }
-
-    .sides {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--base);
-    }
   }
 
   .saved {
     margin: auto;
+
+    /* words-and-button's display would otherwise show a closed popover: author display beats the browser's hide */
+    &:not(:popover-open) {
+      display: none;
+    }
   }
 
   .slides {
