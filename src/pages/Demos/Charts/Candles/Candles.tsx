@@ -8,14 +8,12 @@ import {Loading} from '@components/Loading';
 import {periodDisplay} from '../period-display';
 import {PeriodMenu} from '../PeriodMenu';
 import {Axes, axisRange} from '../Axes';
-import {Bar} from '../Bar';
-import {shapes} from '../shapes';
 import '../chart-card.css';
 import './Candles.css';
-import {classNames} from '@components';
-import {sideOf} from '../sides';
 import {chartKinds} from '../chart-kinds';
 import {ChartHeading} from '../ChartHeading';
+import {Candlesticks} from './Candlesticks';
+import {ShapedCandles} from './ShapedCandles';
 
 const CHART_WIDTH = 240;
 const CANDLE_HEIGHT = 80;
@@ -48,24 +46,10 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
         timeFormat={periodDisplay.timePattern[period]}
         tickEveryMilliseconds={periodDisplay.tickEveryMilliseconds[period]}
         headroomMilliseconds={2 * bucketMilliseconds}>
-        <svg className="candlesticks" aria-hidden="true" viewBox={`0 0 ${CHART_WIDTH} ${CANDLE_HEIGHT}`}>
-          {candles.map((candle, at) => <g key={candle.openedAt} className={classNames('candle', sideOf[bodies[at].direction], bodies[at].direction)}>
-            <Bar x={bodies[at].x} foot={bodies[at].bodyTop + bodies[at].bodyHeight} width={bodies[at].width}
-              height={bodies[at].bodyHeight}>
-              <line className="wick shape drawn" y1={-1} y2={0} style={shapes.placed({
-                x: bodies[at].center,
-                foot: bodies[at].wickBottom,
-                width: 1,
-                height: bodies[at].wickBottom - bodies[at].wickTop
-              })}/>
-            </Bar>
-          </g>)}
-        </svg>
-        <svg className="volumes volume-side" aria-hidden="true" viewBox={`0 0 ${CHART_WIDTH} ${VOLUME_HEIGHT}`}>
-          {candles.map((candle, at) =>
-            <Bar key={candle.openedAt}
-              x={bars[at].x} foot={bars[at].top + bars[at].height} width={bars[at].width} height={bars[at].height}/>)}
-        </svg>
+        <ShapedCandles.Provider
+          value={{candles, bodies, bars, width: CHART_WIDTH, height: CANDLE_HEIGHT, volumeHeight: VOLUME_HEIGHT}}>
+          <Candlesticks/>
+        </ShapedCandles.Provider>
       </Axes>
       {periodHistory.stillComing(fetchedPast) && <Loading className="chart-loading"/>}
       <figcaption className="chart-caption caption">{chartCaption.of(fetchedPast, candles.length, period)}</figcaption>
