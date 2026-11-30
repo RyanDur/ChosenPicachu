@@ -1,7 +1,7 @@
 import {FC, ReactElement} from 'react';
 import {Outlet, useLocation} from 'react-router';
 import {Maybe} from '@ryandur/sand';
-import {Header, Listing, Main, PageError} from '@page';
+import {Header, Listing, mainLook, PageError} from '@page';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import names from '@navigation/names.json';
 import {DemoTopics} from './demo-topics';
@@ -62,10 +62,10 @@ const useAddressedDemo = (): AddressedDemo => addressed(demoAt(useLocation().pat
 const DemoHeader: FC = () => useAddressedDemo().whenShown(({topic, pageName, listed}) =>
   <Header pageName={pageName} heading={headingOf(topic)} listed={listed}/>);
 
-export const ErrorBoundary: FC = () => <><DemoHeader/><Main><PageError/></Main></>;
+export const ErrorBoundary: FC = () => <><DemoHeader/><main className={mainLook}><PageError/></main></>;
 
 export const Room: FC = () => useAddressedDemo().shownOr(
-  ({topic}) => <><DemoHeader/><Main><Trading>
+  ({topic}) => <><DemoHeader/><main className={mainLook}><Trading>
     <ShownTopic value={topic}><DemosPage><Outlet/></DemosPage></ShownTopic>
-  </Trading></Main></>,
+  </Trading></main></>,
   () => <NoSuchRoom/>);
