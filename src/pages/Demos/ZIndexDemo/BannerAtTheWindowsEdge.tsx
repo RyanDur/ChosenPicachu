@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import * as schema from 'schemawax';
-import {has, maybe} from '@ryandur/sand';
-import {classNames} from '@components';
+import {has, maybe, not} from '@ryandur/sand';
+import {classNames, useHydrated} from '@components';
 import {useSearchParamsObject} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
@@ -55,6 +55,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
     'banner-from': schema.literalUnion(...sides)
   });
   const bannerId = useId();
+  const hydrated = useHydrated();
 
   return <Exhibit name="The banner, at the window’s edge">
     <figure className="banner-at-the-windows-edge field">
@@ -64,7 +65,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
         in. Press the filled choice again to empty it.</p>
       <fieldset className="comes-from borderless">
         <legend className="comes-from-label caption uppercase">It comes from the</legend>
-        {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side}
+        {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side} disabled={not(hydrated)}
           className={sideLook}
           onClick={() => from === side ? removeSearchParams(['banner-from']) : updateSearchParams({'banner-from': side})}>
           {side}
