@@ -10,7 +10,7 @@ export const Candlesticks: FC = () => {
   const {candles, bodies, bars, width, height, volumeHeight} = useContext(ShapedCandles);
   return <>
     <svg className="candlesticks" aria-hidden="true" viewBox={`0 0 ${width} ${height}`}>
-      {candles.map((candle, at) => <g key={candle.openedAt} className={classNames('candle', sideOf[bodies[at].direction], bodies[at].direction)}>
+      {candles.map((candle, at) => <g key={candle.openedAt} className={classNames('candle', sideOf[bodies[at].direction])}>
         <Bar x={bodies[at].x} foot={bodies[at].bodyTop + bodies[at].bodyHeight} width={bodies[at].width}
           height={bodies[at].bodyHeight}>
           <line className="wick shape drawn" y1={-1} y2={0} style={shapes.placed({
