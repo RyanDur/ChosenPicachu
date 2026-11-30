@@ -29,7 +29,7 @@ const titles: Record<TablePart, string> = {
 
 const minutes: Record<TablePart, number> = {
   'the-need-and-its-clues': 1,
-  'the-sketch': 1,
+  'the-sketch': 3,
   'the-slices': 2,
   'the-still-table': 5,
   'the-live-table-and-the-store': 12
