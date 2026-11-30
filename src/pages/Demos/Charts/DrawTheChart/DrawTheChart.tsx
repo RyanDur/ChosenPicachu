@@ -204,9 +204,9 @@ const DrawnByHand: FC = () => {
     <p className="paragraph">An svg element is a drawing with its own coordinates. Its <code
       className="monospaced">viewBox</code> says how big the drawing is, here 240 across and 60 down, and the browser
       stretches it to fit the space we give it. Inside it, a polyline is a line drawn through a list of points.</p>
-    <p className="paragraph">Each closing price becomes a point by proportion. A dashed line marks the first close, so
-      we can see at a glance whether the price has risen or fallen since. A dot marks the newest close, and it slides
-      to its new place when a bucket is added.</p>
+    <p className="paragraph">A dashed line marks the first close, so we can see at a glance whether the price has
+      risen or fallen since. A dot marks the newest close, and it slides to its new place when a bucket is
+      added.</p>
     <fieldset className="buckets">
       <legend className="buckets-legend caption uppercase">The trades, in buckets of time</legend>
       <button type="button" tabIndex={0} onClick={addTheNextBucket} disabled={waiting || allDrawn}
