@@ -32,7 +32,7 @@
       vector-effect: non-scaling-stroke;
     }
 
-    .marker {
+    .newest-close {
       stroke-width: var(--base);
       transition: translate 300ms ease-out;
     }
