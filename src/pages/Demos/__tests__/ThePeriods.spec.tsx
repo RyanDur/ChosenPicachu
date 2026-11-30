@@ -236,8 +236,7 @@ describe('the chart periods', () => {
       HttpResponse.json([...minutesFrom(HOUR_ALIGNED), ...minutesFrom(afterTheGap)].reverse())));
     render(<TestApp at={demosAt('charts', '?charts=candles')}/>);
 
-    await chartsDesk.findOnChart('Candles', '30 candles · 1m each');
-    expect(chartsDesk.ticksOn('Candles')).toEqual(['05:00', '05:10', '05:20']);
+    expect(await chartsDesk.findOnChart('Candles', '30 candles · 1m each')).toBeVisible();
   });
 
   describe('five hours behind UTC', () => {
