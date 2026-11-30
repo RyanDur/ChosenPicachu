@@ -28,6 +28,26 @@ test('a story the reader opened by hand is closed again after a reload, and the 
   await expect(story).not.toHaveAttribute('open');
 });
 
+const lessMotionEntrance = 'If your system asks for less motion, a new banner appears in place, whichever entrance you choose.';
+
+test('the recipe’s entrance step says where the banner starts, and that a new banner appears in place once the reader asks for less motion', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await page.goto(`${buildPage}?enter=right`);
+  await siteFrame(page).hydrated();
+  const story = page.getByRole('group', {name: 'The user can have multiple banners', exact: true});
+  await story.getByText('The user can have multiple banners', {exact: true}).first().click();
+  const says = story.getByRole('paragraph').filter({hasText: 'The distance is'});
+  await says.scrollIntoViewIfNeeded();
+
+  await expect(says).toContainText('Here the banner starts a full window’s width to the right of its place.', {useInnerText: true});
+  await expect(says).not.toContainText(lessMotionEntrance, {useInnerText: true});
+
+  await page.emulateMedia({reducedMotion: 'reduce'});
+
+  await expect(says).toContainText(lessMotionEntrance, {useInnerText: true});
+  await expect(says).not.toContainText('Here the banner starts', {useInnerText: true});
+});
+
 test('a link that holds the panel to the window’s bottom edge raises the site’s banner there', async ({page}) => {
   await page.goto(`${buildPage}?side=bottom`);
   const banners = zIndexTab(page);
