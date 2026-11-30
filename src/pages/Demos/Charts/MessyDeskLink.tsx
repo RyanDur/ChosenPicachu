@@ -10,7 +10,7 @@ export const MessyDeskLink: FC = () => {
   const {pathname} = useLocation();
   const kept = readerSettings.keptFrom(shown);
   kept.set(readerSettings.deskParam, messyDesk);
-  return <Link className="signpost" to={`${pathname}${addressQuery.from(kept)}`}>
+  return <Link className="signpost" to={`${pathname}${addressQuery.from(kept)}`} preventScrollReset>
     try <code className="monospaced">{messyDesk}</code>
   </Link>;
 };
