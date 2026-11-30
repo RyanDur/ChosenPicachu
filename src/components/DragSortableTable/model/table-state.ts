@@ -47,10 +47,7 @@ type Flying = {
   readonly drift: Drift;
 };
 
-export type Drag = Flying & (
-  | {readonly axis: 'column'; readonly held: string; readonly landing: Maybe<string>}
-  | {readonly axis: 'row'; readonly held: string; readonly landing: Maybe<string>}
-);
+export type Drag = Flying & Carry;
 
 export type ColumnDrag = Extract<Drag, {axis: 'column'}>;
 export type RowDrag = Extract<Drag, {axis: 'row'}>;
@@ -195,19 +192,13 @@ const flying = (grab: Grab): Flying =>
   ({survey: grab.survey, box: grab.box, origin: grab.at, drift: travel.still});
 
 const dragOf = (carry: Carry, grab: Grab): Drag =>
-  ({...carry, ...flying(grab), landing: nothing()});
+  ({...carry, ...flying(grab)});
 
 const lift = (state: TableState, carry: Carry, grab: Grab): TableState =>
   ({...unmarked(state), drag: dragOf(carry, grab)});
 
 const drift = (state: TableState, moving: Moving): TableState =>
   has(state.drag) ? {...state, drag: {...state.drag, drift: travel.drifted(moving, state.drag.origin)}} : state;
-
-const landColumn = (state: TableState, landing: Maybe<string>): TableState =>
-  has(state.drag) && state.drag.axis === 'column' ? {...state, drag: {...state.drag, landing}} : state;
-
-const landRow = (state: TableState, landing: Maybe<string>): TableState =>
-  has(state.drag) && state.drag.axis === 'row' ? {...state, drag: {...state.drag, landing}} : state;
 
 const orderAtLift = (drag: Drag): readonly string[] =>
   Object.keys(drag.axis === 'column' ? drag.survey.columnWidths : drag.survey.rowHeights);
@@ -257,8 +248,6 @@ export const tableState = {
   dragOf,
   lift,
   drift,
-  landColumn,
-  landRow,
   orderAtLift,
   ground,
   seatOffset,
