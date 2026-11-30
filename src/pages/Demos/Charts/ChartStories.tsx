@@ -9,6 +9,7 @@ import {Link} from 'react-router';
 import {DemoTopics} from '@pages/Demos';
 import {ChartKind} from '../ReaderSettings';
 import {chartsBook} from './charts-book';
+import {chartKinds} from './chart-kinds';
 import {Codes, Mdn, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import candleShapesSource from './Candles/candle-shapes.ts?sample';
 import candleSeriesSource from '@pages/Demos/Market/candles.ts?sample';
@@ -222,9 +223,7 @@ const PriceStory: FC = () =>
   </Story>;
 
 const CandlesStory: FC = () =>
-  <Story titleId="graph-candles-story"
-    can="The trader can read the same trades as candles"
-    soThat="each bucket of time shows its open, its close, its high and low, and its volume">
+  <Story titleId="graph-candles-story" can={chartKinds.candlesNeed.can} soThat={chartKinds.candlesNeed.soThat}>
     <Tell>A line shows where the price went. A candle shows what each bucket of time did: where the price opened and
       closed, how high and how low it reached, and how much was traded.</Tell>
     <Tell>This chart needs no new data and keeps none of its own. It reads the same trades from the market as the

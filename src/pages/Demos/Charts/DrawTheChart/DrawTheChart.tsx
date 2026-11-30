@@ -9,6 +9,7 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Exhibit, ExhibitFoot, Verdict} from '../../Exhibit';
 import {chartsBook} from '../charts-book';
+import {chartKinds} from '../chart-kinds';
 import {usePlaceInTheBook} from '../usePlaceInTheBook';
 import {Drawing, handDrawn, PrintedPoint} from './hand-drawn';
 import {sideOf} from '../sides';
@@ -279,8 +280,7 @@ export const DrawTheChart: FC = () => {
     <PartItself>
       <PartOpening>
         <p className="paragraph">{chart === 'candles'
-          ? 'The trader can read the same trades as candles, so that each bucket of time shows its open, its close, '
-          + 'its high and low, and its volume.'
+          ? `${chartKinds.candlesNeed.can}, so that ${chartKinds.candlesNeed.soThat}.`
           : chartsBook.told[chartsBook.drawTheChart].says}</p>
       </PartOpening>
       <section className="part-demo tutorials">
