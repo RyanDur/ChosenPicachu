@@ -8,6 +8,6 @@ export const siteBanners = {
   pile: (): Promise<HTMLElement> => screen.findByRole('alert'),
   standingIn,
   raise: async (): Promise<void> => userEvent.click(within(
-    await screen.findByRole('region', {name: 'The banner, at the window’s edge'})
+    await screen.findByRole('region', {name: 'build the banners yourself'})
   ).getByRole('button', {name: 'Raise a banner'}))
 };

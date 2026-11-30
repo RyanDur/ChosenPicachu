@@ -1,8 +1,5 @@
 import {FC} from 'react';
-import {not} from '@ryandur/sand';
-import {useHydrated} from '@components';
-import {decked, news} from '@components/fibs';
-import {Align, bannerChange, Entrance, Side, Stack, useBannerDispatch} from '@banners';
+import {Align, Entrance, Side, Stack} from '@banners';
 import {
   AlignDial, DialGroup, DialRow, EntranceDial, Reading, SideDial, StackDial, useControls
 } from '../Controls';
@@ -40,12 +37,8 @@ const copy: Copy = {
   }
 };
 
-const nextNews = decked(news);
-
 export const BannerControls: FC = () => {
-  const hydrated = useHydrated();
   const {side, align, enter, stack} = useControls();
-  const dispatchBanner = useBannerDispatch();
   return <Exhibit name="The banner, at the window’s edge">
     <DialGroup>
       <DialRow label="side">
@@ -71,10 +64,6 @@ export const BannerControls: FC = () => {
     <p className="caption">
       <code className="monospaced broken-anywhere">{`?side=${side}&align=${align}&enter=${enter}&stack=${stack}`}</code>
     </p>
-    <button type="button" tabIndex={0} className="button primary reachable"
-      disabled={not(hydrated)} onClick={() => dispatchBanner(bannerChange.raised(nextNews()))}>
-      Raise a banner
-    </button>
     <ExhibitFoot>
       <strong className="bold">The banner, at the window’s edge.</strong> Four settings: which side the banner lands on,
       how it lines up there, where it comes from, and where a new banner goes.
