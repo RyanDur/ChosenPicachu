@@ -16,7 +16,7 @@ const bucketLabel: Record<Period, string> = {
 
 const tickEveryMilliseconds: Record<Period, number> = {
   [Period.hour]: 10 * millisecondsInMinute,
-  [Period.day]: millisecondsInHour,
+  [Period.day]: 4 * millisecondsInHour,
   [Period.week]: millisecondsInDay
 };
 

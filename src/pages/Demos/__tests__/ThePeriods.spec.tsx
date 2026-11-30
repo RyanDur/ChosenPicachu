@@ -91,6 +91,14 @@ describe('the chart periods', () => {
     expect(await chartsDesk.findOnChart('Candles', '24 candles · 1h each')).toBeVisible();
   });
 
+  test('the day chart marks its time every four hours, so its labels stand apart', async () => {
+    server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(24, 3600))));
+    render(<TestApp at={demosAt('charts', '?charts=candles:day')}/>);
+    await chartsDesk.findOnChart('Candles', '24 candles · 1h each');
+
+    expect(chartsDesk.ticksOn('Candles')).toHaveLength(6);
+  });
+
   test('the week chart draws at most 28 candles when the history holds more', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(35, 21600))));
     render(<TestApp at={demosAt('charts', '?charts=candles:week')}/>);
@@ -127,8 +135,7 @@ describe('the chart periods', () => {
     await waitFor(() => expect(chartsDesk.drawnPoints()).toBe(5));
     expect(chartsDesk.onPriceCard('$50,005.00')).toBeVisible();
     expect(chartsDesk.onPriceCard('5 candles · 1h each')).toBeVisible();
-    expect(chartsDesk.ticksOn('Price line'))
-      .toEqual([0, 1, 2, 3, 4].map(hour => format((HOUR_ALIGNED + hour * 3600) * 1000, 'HH:mm')));
+    expect(chartsDesk.ticksOn('Price line')).toEqual([format((HOUR_ALIGNED + 3 * 3600) * 1000, 'HH:mm')]);
   });
 
   test('the chosen period is marked as current', async () => {
