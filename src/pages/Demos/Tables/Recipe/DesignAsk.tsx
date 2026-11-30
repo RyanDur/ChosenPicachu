@@ -118,13 +118,13 @@ export const DesignAsk: FC = () => {
     <Exhibit kind="Sketch" name="The sketch: periods down the side, measures across the top"><Sketch/></Exhibit>
     <section aria-labelledby={settledId}>
       <h3 id={settledId} className={headingLook}>what the sketch settles</h3>
-      <ul className="bulleted">
+      <ul className="design-list bulleted">
         {settled.map(line => <li className="paragraph" key={line}>{line}</li>)}
       </ul>
     </section>
     <section aria-labelledby={unansweredId}>
       <h3 id={unansweredId} className={headingLook}>what a design cannot tell us</h3>
-      <ul className="bulleted">
+      <ul className="design-list bulleted">
         {unanswered.map(question => <li className="paragraph" key={question}>{question}</li>)}
       </ul>
     </section>

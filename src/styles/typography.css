@@ -190,7 +190,6 @@
 
 .bulleted {
   list-style: disc outside;
-  padding-inline-start: var(--base-x-2_5);
 }
 
 .prose {
