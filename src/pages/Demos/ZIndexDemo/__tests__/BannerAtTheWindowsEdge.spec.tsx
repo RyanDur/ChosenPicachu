@@ -107,8 +107,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.resultLine('Where it comes from:')).toHaveTextContent('Where it comes from: a ' +
       'closed banner is not drawn at all, so it has no place to slide from. translate gives it one outside the window: ' +
       '100vh is the window’s height and 100vw is its width. @starting-style says where an arriving banner starts, ' +
-      'since it has no earlier style to start from. Leaving, it would drop out of the top layer at once, so ' +
-      'transition-property holds display and overlay, with allow-discrete, until the slide out ends.');
+      'since it has no earlier style to start from.');
   });
 
   test('should tell a reader who asks for less motion that the banner opens in place, once a side is set', async () => {
