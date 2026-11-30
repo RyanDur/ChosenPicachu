@@ -24,18 +24,22 @@ const changesWithTheBucket = 'These numbers change when a bucket is added.';
 
 const HtmlListing: FC = () => {
   const [first] = useBuckets().candles.bodies;
+  const {width, height, volumeHeight} = handDrawnCandles;
   const body = {x: first.x, foot: first.bodyTop + first.bodyHeight, width: first.width, height: first.bodyHeight};
   const wall = {...body, x: body.x + barDepth.across, foot: body.foot + barDepth.down};
   const wick = {x: first.center, foot: first.wickBottom, width: 1, height: first.wickBottom - first.wickTop};
   return <AnnotatedListing heading="HTML · what it means, and when we change it">
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
-        '<svg class="candlesticks" viewBox="0 0 240 80"',
-        '     aria-hidden="true">'
+        '<svg class="candlesticks" aria-hidden="true"',
+        `     viewBox="0 0 ${width} ${height}"`,
+        '     preserveAspectRatio="none">'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">The drawing’s own coordinates: 240 across and 80 down, from 0,0 in the top
-        left. The volume under it is a second drawing, 240 by 24. aria-hidden keeps the shapes from a screen reader,
-        since the list beside the buttons says the same numbers in words.</PieceNote>
+      <PieceNote when="Never changes.">The drawing’s own coordinates: {width} across and {height} down, from 0,0 in
+        the top left. <code className="monospaced">preserveAspectRatio="none"</code> stretches them to fill the
+        drawing’s box. The volume under it is a second drawing, {width} by {volumeHeight}, stretched the same way, so
+        each bar sits under its candle. aria-hidden keeps the shapes from a screen reader, since the list beside the
+        buttons says the same numbers in words.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
