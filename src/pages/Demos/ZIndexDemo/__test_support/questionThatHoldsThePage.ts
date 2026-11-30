@@ -20,6 +20,8 @@ export const questionThatHoldsThePage = {
   opensWith: async (way: Way): Promise<void> => userEvent.click(await wayPill(way)),
   whatTheDialogDid: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the dialog did'}),
+  howTheWayWorks: async (): Promise<Element | null> =>
+    within(await exhibitRegion()).getByRole('status', {name: 'what the dialog did'}).nextElementSibling,
   resultLine: async (label: ResultLabel): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: label}),
   paragraphOpening: async (opening: string): Promise<HTMLElement> =>
