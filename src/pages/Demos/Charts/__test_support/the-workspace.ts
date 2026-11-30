@@ -1,5 +1,6 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {listings} from '@pages/Demos/Recipe/__test_support';
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The workspace'});
 
@@ -39,6 +40,7 @@ export const theWorkspacePart = {
   description: async (term: string): Promise<HTMLElement> => describedBy(await termFor(term)),
   tryLink,
   copyButton,
+  workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePart()),
   addButton: async (): Promise<HTMLElement> => within(await thePart()).findByRole('button', {name: 'Add a chart'}),
   copiesTheLink: async (): Promise<void> => userEvent.click(await copyButton()),
   triesTheMessyDesk: async (): Promise<void> => userEvent.click(await tryLink()),
