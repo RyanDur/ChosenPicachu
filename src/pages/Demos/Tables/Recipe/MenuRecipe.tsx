@@ -65,7 +65,7 @@ const RankStory: FC = () => {
   const {world} = useControls();
   const {headerSource, tableSource, rowSource, buildSource} = eagerBuild;
   const menuSource = sources.menu;
-  return <Story titleId="menu-rank-story"
+  return <Story titleId={tableTutorials.storyIdOf('menu')}
     can="The trader can sort the lookbacks by any measure, or take the order back"
     soThat="the table ranks itself, and the trader still outranks it">
     <TheImplementation react="Builds" vanilla="Frame/table/menus.ts"/>

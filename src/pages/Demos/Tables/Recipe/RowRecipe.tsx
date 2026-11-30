@@ -14,7 +14,7 @@ export const RowRecipe: FC = () => {
   return <section aria-label={buildRegion.named(tableTutorials.nameOf('row'))} className="build-steps">
     <TrackDial/>
     <Stories>
-      <Story titleId="sort-row-story"
+      <Story titleId={tableTutorials.storyIdOf('row')}
         can="The trader can sort by row"
         soThat="the lookbacks they watch closest sit on top">
         {track === 'pointer'

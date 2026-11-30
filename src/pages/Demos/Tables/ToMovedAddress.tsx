@@ -21,8 +21,8 @@ const tellers = new Map<string, TablePart>([
 const carrying = (params: URLSearchParams, hash: string) => (pathname: string): Path =>
   ({pathname, search: addressQuery.from(readerSettings.keptFrom(params)), hash});
 
-const pageForNamedTutorial = (params: URLSearchParams): Maybe<string> =>
-  maybe(params.get(tutorialParam)).mBind(tableTutorials.called).map(tableTutorials.addressOf);
+const pageForNamedTutorial = (params: URLSearchParams, hash: string): Maybe<string> =>
+  maybe(params.get(tutorialParam)).mBind(name => tableTutorials.called(name, hash)).map(tableTutorials.addressOf);
 
 const pageTelling = (story: string): Maybe<string> => maybe(tellers.get(story)).map(tableParts.addressOf);
 
@@ -55,7 +55,7 @@ export const ToMovedAddress: FC = () => {
   const keepingTheFragment = carrying(params, location.hash);
   const leavingAStation = carrying(params, stationed.has(location.hash) ? '' : location.hash);
   return pageForFragment(location.hash).map(keepingTheFragment)
-    .or(() => pageForNamedTutorial(params).map(leavingAStation))
+    .or(() => pageForNamedTutorial(params, location.hash).map(leavingAStation))
     .or(() => placeForStation(params, location.hash))
     .or(() => pageForNamedStory(params, location).map(keepingTheFragment))
     .either(
