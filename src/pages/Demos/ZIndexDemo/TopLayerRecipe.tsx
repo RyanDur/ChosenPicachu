@@ -80,7 +80,7 @@ export const TopLayerRecipe: FC = () => {
         </Words>
         <Codes>
           <Snippet label="HTML" lines={[
-            ...carve.between(bannersSource, '<section id="banners"', '</section>;')
+            ...carve.markup(bannersSource, '<section id="banners"', '</section>')
           ]}/>
           <Snippet label="CSS" lines={carve.unit(bannersCss, ':root:has(:modal) .banners {')}/>
         </Codes>

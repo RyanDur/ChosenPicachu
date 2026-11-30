@@ -72,6 +72,20 @@ const css = aSample(`.sortable .header-cell {
 }
 `, 'src/example.css');
 
+// language=TEXT
+const markup = aSample(`const Drawn = () => {
+    return <svg viewBox="0 0 1 1">
+        <line/>
+    </svg>;
+};
+
+const Kept = () => <>
+    <svg className="kept" aria-label="the return trip">
+        return trips;
+    </svg>
+</>;
+`, 'src/Example.tsx');
+
 describe('carving examples out of the source they teach', () => {
   test('every carved line remembers the file it was taken from', () => {
     const carved = [...carve.unit(source, 'const travel = '), ...carve.between(source, 'onPointerMove', 'onPointerUp')];
@@ -255,6 +269,24 @@ describe('carving examples out of the source they teach', () => {
     expect(carve.between(source, 'onPointerMove', 'onPointerUp').map(({text}) => text)).toEqual([
       'onPointerMove: travel,',
       'onPointerUp: drop'
+    ]);
+  });
+
+  test('a markup carve leaves out the return its first line opens on', () => {
+    expect(carve.markup(markup, '<svg viewBox', '</svg>')[0].text).toBe('<svg viewBox="0 0 1 1">');
+  });
+
+  test('a markup carve leaves out the semicolon its last line closes on', () => {
+    const carved = carve.markup(markup, '<svg viewBox', '</svg>');
+
+    expect(carved[carved.length - 1].text).toBe('</svg>');
+  });
+
+  test('a markup carve keeps markup that opens and closes on lines of its own as it stands', () => {
+    expect(carve.markup(markup, '<svg className="kept"', '</svg>').map(({text}) => text)).toEqual([
+      '<svg className="kept" aria-label="the return trip">',
+      '    return trips;',
+      '</svg>'
     ]);
   });
 

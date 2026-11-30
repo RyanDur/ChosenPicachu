@@ -89,6 +89,14 @@ const between = (sample: Sample, from: string, to: string): Line[] => {
   return dedented(lines, sample, lineAt(source, start));
 };
 
+const trimmedAt = (carved: Line[], at: number, pattern: RegExp): Line[] =>
+  carved.map((line, place) => place === at ? {...line, text: line.text.replace(pattern, '')} : line);
+
+const markup = (sample: Sample, from: string, to: string): Line[] => {
+  const carved = trimmedAt(between(sample, from, to), 0, /^return /);
+  return trimmedAt(carved, carved.length - 1, /;$/);
+};
+
 const withoutImports = (sample: Sample): Line[] => {
   const lines = sample.text.split('\n');
   const lastImport = lines.reduce((found, line, at) => line.startsWith('import ') ? at : found, -1);
@@ -121,8 +129,9 @@ const elided = (carved: Line[], from: string, until: string, note: string): Line
 type Carve = {
   unit: (sample: Sample, anchor: string) => Line[];
   between: (sample: Sample, from: string, to: string) => Line[];
+  markup: (sample: Sample, from: string, to: string) => Line[];
   withoutImports: (sample: Sample) => Line[];
   elided: (carved: Line[], from: string, until: string, note: string) => Line[];
 };
 
-export const carve: Carve = {unit, between, withoutImports, elided};
+export const carve: Carve = {unit, between, markup, withoutImports, elided};
