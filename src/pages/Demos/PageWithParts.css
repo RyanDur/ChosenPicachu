@@ -202,7 +202,7 @@
     }
   }
 
-  #root.moved-in-app :is(.about, .part-page):has(> .parts-head) {
+  #root.pushed-last :is(.about, .part-page):has(> .parts-head) {
     transition: grid-template-columns 0.3s ease, grid-template-rows 0.3s ease;
 
     & > .parts-head {

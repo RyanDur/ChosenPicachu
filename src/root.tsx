@@ -4,7 +4,7 @@ import {FC, PropsWithChildren} from 'react';
 import './index.css';
 import './BasePage.css';
 import {environment} from '@transport';
-import {CenteredMain, Frame, Header, PageError, useMovedInApp} from '@page';
+import {CenteredMain, Frame, Header, PageError, usePushedLast} from '@page';
 import {classNames} from '@components';
 import names from '@navigation/names.json';
 import {SiteProviders} from './SiteProviders';
@@ -12,7 +12,7 @@ import {SiteProviders} from './SiteProviders';
 const base = import.meta.env.BASE_URL;
 
 export const Layout: FC<PropsWithChildren> = ({children}) => {
-  const movedInApp = useMovedInApp();
+  const pushedLast = usePushedLast();
   return <html lang="en">
     <head>
       <meta charSet="UTF-8"/>
@@ -24,7 +24,7 @@ export const Layout: FC<PropsWithChildren> = ({children}) => {
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
       <script src={`${base}env.js`}/>
     </head>
-    <body id="root" className={classNames('backdrop', movedInApp && 'moved-in-app')}>
+    <body id="root" className={classNames('backdrop', pushedLast && 'pushed-last')}>
       <SiteProviders environment={environment}>{children}</SiteProviders>
       <noscript className="frame-note">
         <p>
