@@ -148,7 +148,7 @@ const CssListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-dasharray: 4 3;', '}'])}/></PieceCode>
-      <PieceNote when="Never changes.">Draws the line as dashes: 4 units of line, then 3 units of gap.</PieceNote>
+      <PieceNote when="Never changes.">Draws the line as dashes: 4 pixels of line, then 3 pixels of gap.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown([
