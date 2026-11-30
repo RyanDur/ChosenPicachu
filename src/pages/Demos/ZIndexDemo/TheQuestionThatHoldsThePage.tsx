@@ -132,7 +132,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
           <section className="little-page tab-stops focus-ringed" aria-label="The little page" tabIndex={0}>
             <TextOnThePage/>
             <section className="plan-blue hairline-outline rounded-corners">
-              <header className="words-and-button">
+              <header className="words-and-button wrapping-row">
                 <p className="paragraph">Card one</p>
                 <DemoButton type="button" {...opens[way]}
                   className={classNames('page-button', littleButtonLook)}>Delete card</DemoButton>
@@ -146,7 +146,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
                 </form>
               </dialog>
             </section>
-            <section className="words-and-button plan-rose hairline-outline rounded-corners">
+            <section className="words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
               <DemoButton type="button" className={classNames('page-button', littleButtonLook)}>Open</DemoButton>
             </section>

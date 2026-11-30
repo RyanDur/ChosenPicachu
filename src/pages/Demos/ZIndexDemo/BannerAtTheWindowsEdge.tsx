@@ -74,19 +74,19 @@ export const BannerAtTheWindowsEdge: FC = () => {
         <section className="little-view">
           <section className="little-page tab-stops focus-ringed" aria-label="The banner’s little page" tabIndex={0}>
             <TextOnThePage/>
-            <section className="words-and-button plan-blue hairline-outline rounded-corners">
+            <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               <p id={bannerId} popover="manual"
-                className={classNames('saved saved-row plan-mint hairline-outline rounded-corners lifted caption',
+                className={classNames('saved wrapping-row plan-mint hairline-outline rounded-corners lifted caption',
                   has(from) && `slides from-${from}`)}>
                 <span>Saved.</span>
                 <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="hide" aria-label="dismiss Saved."
                   className={littleButtonLook}>×</DemoButton>
               </p>
             </section>
-            <section className="words-and-button plan-rose hairline-outline rounded-corners">
+            <section className="words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
               <DemoButton type="button" className={littleButtonLook}>Open</DemoButton>
             </section>
