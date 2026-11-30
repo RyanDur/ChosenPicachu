@@ -127,6 +127,17 @@ describe('the workspace part', () => {
       expect(await theWorkspacePart.copyButton()).toBeEnabled();
     });
 
+    test('should clear a refusal once the desk has changed', async () => {
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.refusing}}/>);
+      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copyOutcome('the browser refused the copy');
+
+      await userEvent.click(await theWorkspacePart.tryLink());
+      await theWorkspacePart.description('What the page left out:');
+
+      expect(await theWorkspacePart.shownCopyOutcome('the browser refused the copy')).toBeNull();
+    });
+
     test('should clear a copy once the desk has changed', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.accepting()}}/>);
       await userEvent.click(await theWorkspacePart.copyButton());
