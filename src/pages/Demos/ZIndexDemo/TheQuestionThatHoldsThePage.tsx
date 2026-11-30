@@ -49,7 +49,7 @@ const told: Record<Way, Told> = {
       of the page inert: it takes no clicks, and the Tab key passes over it.</>,
     whereWeMeetIt: 'A question that needs an answer first: confirm a delete, sign in, discard changes.',
     tabOrder: 'Cancel, then Delete. The buttons on the page get no stop until the dialog closes.',
-    closing: 'the same form closes it, and so does Escape. The browser then gives focus back to what had it before the dialog opened: Delete card, when we pressed it from the keyboard.'
+    closing: 'a form with method="dialog" inside the dialog closes it, with no script, when we press either of its buttons, and so does Escape. The browser then gives focus back to what had it before the dialog opened: Delete card, when we pressed it from the keyboard.'
   }
 };
 
