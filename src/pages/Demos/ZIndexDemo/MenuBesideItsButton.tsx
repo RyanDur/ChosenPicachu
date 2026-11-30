@@ -1,9 +1,9 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {classNames} from '@components';
+import {Button, classNames} from '@components';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
-import {LittleButton} from './LittleButton';
+import {littleButtonLook} from './littleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuBesideItsButton.css?sample';
@@ -95,12 +95,12 @@ export const MenuBesideItsButton: FC = () => {
             aria-label="The little page" tabIndex={0}>
             {textsAbove.map(text => <TextOnThePage key={text}/>)}
             <section className="words-and-button plan-blue hairline-outline rounded-corners">
-              <LittleButton id={sortById} popoverTarget={listId} className="sort-by">Sort by</LittleButton>
+              <Button type="button" id={sortById} popoverTarget={listId} className={classNames(littleButtonLook, 'sort-by')}>Sort by</Button>
               <p className="paragraph">Card one</p>
               <ul id={listId} popover="auto" aria-labelledby={sortById}
                 className="sort-list plan-mint hairline-outline rounded-corners lifted">
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
-                  <LittleButton popoverTarget={listId} popoverTargetAction="hide">{choice}</LittleButton>
+                  <Button type="button" popoverTarget={listId} popoverTargetAction="hide" className={littleButtonLook}>{choice}</Button>
                 </li>)}
               </ul>
             </section>

@@ -17,6 +17,15 @@ test('given part 7 before its script runs, Delete card is disabled; once the scr
   await expect.poll(exhibit.dialogOpen).toBe(true);
 });
 
+test('the Tab key goes from the little page to Delete card, Safari included', async ({page}) => {
+  const exhibit = dialogExhibit(page);
+  await page.goto(address);
+
+  await exhibit.tabFromTheLittlePage();
+
+  await expect.poll(exhibit.focusedName).toBe('Delete card');
+});
+
 test('a dialog opened with show() lets the Tab key go on past its buttons to Open, on the page behind it', async ({page}) => {
   const exhibit = dialogExhibit(page);
   await page.goto(address);
