@@ -1,13 +1,26 @@
-import {screen, within} from '@testing-library/react';
+import {screen, waitFor, within} from '@testing-library/react';
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The workspace'});
 
-const termFor = async (words: string | RegExp): Promise<HTMLElement> =>
-  within(await thePart()).findByText(words, {selector: 'dt'});
+const says = (element: HTMLElement, words: string | RegExp): boolean =>
+  typeof words === 'string' ? element.textContent === words : words.test(element.textContent ?? '');
 
-const describedBy = (term: HTMLElement): HTMLElement => {
-  const description = term.nextElementSibling;
-  if (description instanceof HTMLElement && description.tagName === 'DD') return description;
+const saying = async (role: string, words: string | RegExp): Promise<HTMLElement> => {
+  const part = await thePart();
+  return waitFor(() => {
+    const found = within(part).getAllByRole(role).find(element => says(element, words));
+    if (found) return found;
+    throw new Error(`no ${role} says ${words}`);
+  });
+};
+
+const termFor = (words: string | RegExp): Promise<HTMLElement> => saying('term', words);
+
+const describedBy = async (term: HTMLElement): Promise<HTMLElement> => {
+  const part = await thePart();
+  const place = within(part).getAllByRole('term').indexOf(term);
+  const description = within(part).getAllByRole('definition').find((_, index) => index === place);
+  if (description) return description;
   throw new Error(`${term.textContent} describes nothing`);
 };
 
@@ -21,9 +34,9 @@ export const theWorkspacePart = {
     within(await thePart()).findByRole('link', {name: 'try pie,bogus,pie,candles:day'}),
   copyButton: async (): Promise<HTMLElement> =>
     within(await thePart()).findByRole('button', {name: 'copy the link to this desk'}),
-  copyOutcome: async (words: string): Promise<HTMLElement> => within(await thePart()).findByText(words, {selector: 'output'}),
-  shownCopyOutcome: async (words: string): Promise<HTMLElement | null> =>
-    within(await thePart()).queryByText(words, {selector: 'output'})
+  copyOutcome: (words: string): Promise<HTMLElement> => saying('status', words),
+  shownCopyOutcome: async (words: string): Promise<HTMLElement | undefined> =>
+    within(await thePart()).queryAllByRole('status').find(status => says(status, words))
 };
 
 export const clipboards = {
