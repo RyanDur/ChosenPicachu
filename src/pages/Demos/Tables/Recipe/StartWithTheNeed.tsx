@@ -18,10 +18,11 @@ const needs: [string, string][] = [
 ];
 
 export const StartWithTheNeed: FC = () => {
+  const toldId = useId();
   const buildsOnId = useId();
   return <>
-    <section className="what-the-trader-told-us" aria-label="What the trader asked for">
-      <h3 className={headingLook}>What the trader told us</h3>
+    <section className="what-the-trader-told-us" aria-labelledby={toldId}>
+      <h3 id={toldId} className={headingLook}>What the trader told us</h3>
       <p className="paragraph">We asked a trader how they follow the market through a day. This is part of what they
         said.</p>
       <figure className={quotationLook}>
