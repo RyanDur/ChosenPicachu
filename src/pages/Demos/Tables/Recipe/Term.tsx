@@ -9,8 +9,8 @@ export type Word =
   | 'provider' | 'hook' | 'effect' | 'hydrate' | 'ledger';
 
 const definitions: Record<Word, ReactNode> = {
-  aloft: 'whatever the pointer is carrying, a column by its name or a row by its key; the store holds it as the drag, absent until a lift',
-  survey: 'the one measurement taken at the grab: the table’s box, every column’s width, later the row heights',
+  aloft: 'whatever the pointer is carrying; the store holds it as the drag, absent until a lift',
+  survey: 'the one measurement taken at the grab: the table’s box and the size of everything that can move',
   drift: 'how far the pointer has moved since the grab; state on the drag, dispatched on every move',
   strike: 'the moment the pointer crosses far enough into a neighbor to count',
   settle: 'what a strike does: the reorder, and the shove it passes to the neighbors it crossed',

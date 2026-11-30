@@ -16,7 +16,7 @@ export const ListenersOnce: FC<{buildSource: Sample}> = ({buildSource}) => {
         all: it asks at event time and writes back through one dispatch.</Says>
       {world === 'vanilla' && <Says>Every vanilla listener attaches once, when boot
         calls <code className="monospaced">dragSortable</code>: the
-        table’s, and each grip’s, handle’s and menu’s. A move re-inserts cells, and a node keeps its listeners when it
+        table’s, and each header’s, handle’s and menu’s. A move re-inserts cells, and a node keeps its listeners when it
         is moved, so nothing is attached twice and nothing is lost.</Says>}
     </Words>
     <Reveal>

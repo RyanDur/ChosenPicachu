@@ -26,7 +26,7 @@ export const LiftOnce: FC<{headerSource: Sample; buildSource: Sample}> = ({heade
           scrolling, and then captures the pointer. Then the header takes the survey and lifts. The lift marks the
           header <code className="monospaced">carried</code>, and the grabbing hand follows that class. That is one
           dispatch, and after it the store
-          holds the drag beside the columns and the seats: the one mark of what
+          holds the drag beside the order: the one mark of what
           is <Term word="aloft">carried</Term>, a key a table with no carry never
           has. One word in the code comes from a small library
           called <a className="signpost"
@@ -41,7 +41,7 @@ export const LiftOnce: FC<{headerSource: Sample; buildSource: Sample}> = ({heade
           longer moves the focus, the claim moves it to the pressed header itself, without scrolling, and then captures
           the pointer. Then the listener takes the survey and calls the
           context’s <code className="monospaced">lifted</code>, which is the build’s lift, and one
-          dispatch puts the drag in the store beside the columns and the seats, the one mark of what is carried. The
+          dispatch puts the drag in the store beside the order, the one mark of what is carried. The
           grabbing hand follows the <code className="monospaced">carried</code> class it sets. One word in the code comes from a small library called <a className="signpost"
           href="https://ryandur.github.io/sand/"
           target="_blank"

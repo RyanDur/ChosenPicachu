@@ -28,8 +28,7 @@ export const ArrowsSpeak: FC<{headerSource: Sample; buildSource: Sample}> = ({he
             ...carve.unit(buildSource, "th.addEventListener('keydown'")
           ]}/>}
         <Snippet label="TS" lines={[
-          ...carve.unit(sources.survey, 'const nudgedColumn'), lines.blank,
-          ...carve.unit(sources.survey, 'const nudgedRow'),
+          ...carve.unit(sources.survey, 'const nudgedColumn'),
           lines.aside('// the anchors hold and the walk stops beside them; both worlds call the same walk')
         ]}/>
       </Codes>

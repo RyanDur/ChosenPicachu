@@ -37,7 +37,7 @@ export const HideOrigin: FC<{headerSource: Sample; cssSource: Sample; buildSourc
         {world === 'react'
           ? <>
             <Says>There is no flag anywhere in the table: each cell asks the reads whether its
-              column or its row is carried, and where its seat and its drift are, and sets the class
+              column is carried, and where its seat and its drift are, and sets the class
               and the properties from the answer. The table wears the word hide, and the style sheet reads
               it.</Says>
             <Says>A cell wears <code className="monospaced">paper-in-motion</code>, a shared class, a look from the
@@ -75,7 +75,8 @@ export const HideOrigin: FC<{headerSource: Sample; cssSource: Sample; buildSourc
               ...carve.between(sources.looks, "'--seat-x'", "'--drift-y'")
             ]}/>
             : <Snippet label="TS" lines={[
-              ...carve.unit(buildSource, 'const moved = '), lines.blank,
+              ...carve.elided(carve.unit(buildSource, 'const moved = '), "} else if (has(drag) && drag.axis === 'row')", '}',
+                "// … a row's branch"), lines.blank,
               ...carve.unit(sources.frameCarry, 'const dress'), lines.blank,
               ...carve.between(sources.frameSettle, 'type Toward', 'const motions'), lines.blank,
               ...carve.unit(sources.frameSettle, 'const changeMotion'),
