@@ -16,23 +16,23 @@ const bucketLabel: Record<Period, string> = {
   [Period.week]: bucketLabelOf(Period.week)
 };
 
-type Marks = (times: readonly number[]) => readonly number[];
+type Ticks = (times: readonly number[]) => readonly number[];
 
 const onTheClock = (
   begun: (at: number) => Date,
-  next: (mark: Date) => Date,
-  kept: (mark: Date) => boolean
-): Marks => times => {
+  next: (tick: Date) => Date,
+  kept: (tick: Date) => boolean
+): Ticks => times => {
   if (empty(times)) return [];
   const first = times[0];
   const last = times[times.length - 1];
   const start = begun(first).getTime() < first ? next(begun(first)) : begun(first);
   const onTheRule: number[] = [];
-  for (let mark = start; mark.getTime() <= last; mark = next(mark)) if (kept(mark)) onTheRule.push(mark.getTime());
+  for (let tick = start; tick.getTime() <= last; tick = next(tick)) if (kept(tick)) onTheRule.push(tick.getTime());
   return onTheRule;
 };
 
-const marks: Record<Period, Marks> = {
+const ticks: Record<Period, Ticks> = {
   [Period.hour]: times => times.filter(at => at % (10 * millisecondsInMinute) === 0),
   [Period.day]: onTheClock(startOfHour, hour => addHours(hour, 1), hour => getHours(hour) % 4 === 0),
   [Period.week]: onTheClock(startOfDay, day => startOfDay(addDays(day, 1)),
@@ -45,4 +45,4 @@ const timePattern: Record<Period, string> = {
   [Period.week]: 'MMM d'
 };
 
-export const periodDisplay = {bucketLabel, marks, timePattern};
+export const periodDisplay = {bucketLabel, ticks, timePattern};
