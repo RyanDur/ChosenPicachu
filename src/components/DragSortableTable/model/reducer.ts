@@ -58,8 +58,6 @@ const dragging = (state: TableState, action: TableAction): TableState => {
   switch (action.type) {
     case 'lifted': return tableState.lift(state, action.carry, action.grab);
     case 'drifted': return tableState.drift(state, action.moving);
-    case 'columnLandingFound': return tableState.landColumn(state, action.neighbor);
-    case 'rowLandingFound': return tableState.landRow(state, action.neighbor);
     case 'released':
     case 'dropped': return tableState.ground(state);
     default: return state;
