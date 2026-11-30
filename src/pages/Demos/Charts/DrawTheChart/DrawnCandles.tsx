@@ -113,8 +113,7 @@ const CssListing: FC = () => {
         className="monospaced">--shape-x</code> and <code className="monospaced">--shape-foot</code> say where its
         bottom left corner goes: how far across, and how far down its foot stands. <code
         className="monospaced">--shape-width</code> and <code className="monospaced">--shape-height</code> say how
-        many times wider and taller than one unit it is. We write them by hand for now. Once the trades are live, the
-        script sets them.</PieceNote>
+        many times wider and taller than one unit it is.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(placedLines('.first .side-wall', {
