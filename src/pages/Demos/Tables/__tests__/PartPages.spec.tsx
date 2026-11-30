@@ -51,7 +51,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(theNeedsPage);
     expect(await tablesTab().place()).toBeVisible();
-    expect(tablesTab().wordsQuoted()).toHaveLength(6);
+    expect(tablesTab().whatTheTraderToldShown()).toBeVisible();
   });
 
   test('the need’s page shows the live table, then only the need', async () => {

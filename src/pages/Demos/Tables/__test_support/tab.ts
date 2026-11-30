@@ -11,6 +11,9 @@ type Headers = {
 
 const sizeLine = /^Nine parts, about \d+ minutes\.$/;
 
+const traderToldUs = {name: 'What the trader told us'};
+const whatTheTraderTold = (): HTMLElement => screen.getByRole('region', traderToldUs);
+
 const recipe = (part: string): Promise<HTMLElement> =>
   screen.findByRole('region', {name: `build it yourself: ${part}`}, untilTheTablesTabRenders);
 const sketch = async (part: string): Promise<HTMLElement> =>
@@ -61,13 +64,10 @@ export const tablesTab = () => ({
   titlesIn: (page: HTMLElement): (string | null)[] =>
     within(page).getAllByRole('heading', {level: 2}).map(heading => heading.textContent),
   tableShown: (name: string): HTMLElement | null => screen.queryByRole('table', {name}),
-  wordsQuoted: (): HTMLElement[] =>
-    within(screen.getByRole('region', {name: 'What the trader told us'})).getAllByRole('term'),
-  traderSaid: (): HTMLElement =>
-    within(screen.getByRole('region', {name: 'What the trader told us'})).getByRole('blockquote'),
-  needsStated: (): HTMLElement[] =>
-    within(screen.getByRole('region', {name: 'What the trader told us'})).getAllByRole('definition'),
-  whatTheTraderToldShown: (): HTMLElement | null => screen.queryByRole('region', {name: 'What the trader told us'}),
+  wordsQuoted: (): HTMLElement[] => within(whatTheTraderTold()).getAllByRole('term'),
+  traderSaid: (): HTMLElement => within(whatTheTraderTold()).getByRole('blockquote'),
+  needsStated: (): HTMLElement[] => within(whatTheTraderTold()).getAllByRole('definition'),
+  whatTheTraderToldShown: (): HTMLElement | null => screen.queryByRole('region', traderToldUs),
   buildsOn: (): HTMLElement => screen.getByRole('region', {name: 'What this tab builds on'}),
   recipeShown: (part: string): HTMLElement | null => screen.queryByRole('region', {name: `build it yourself: ${part}`}),
   frame: (): HTMLElement | null => screen.queryByTitle('the living table, in vanilla'),
