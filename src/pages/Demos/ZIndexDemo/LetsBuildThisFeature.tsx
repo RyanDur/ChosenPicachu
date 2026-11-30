@@ -5,6 +5,7 @@ import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {Stories} from '../Recipe';
 import {BannerControls} from './BannerControls';
+import {RaiseABanner} from './RaiseABanner';
 import {MenuBesideItsButton} from './MenuBesideItsButton';
 import {TopLayerRecipe} from './TopLayerRecipe';
 import {MultipleRecipe} from './MultipleRecipe';
@@ -67,6 +68,7 @@ export const LetsBuildThisFeature: FC = () => <>
     step. The links go to MDN, if you want more.
   </p>
   <section aria-label="build the banners yourself" className="build-steps">
+    <RaiseABanner/>
     <Stories>
       <TopLayerRecipe/>
       <MultipleRecipe/>

@@ -3,7 +3,7 @@ import {partFoot} from './part-foot';
 
 export const zIndexTab = (page: Page) => {
   const partsNavigation = page.getByRole('navigation', {name: 'Parts', exact: true});
-  const raiser = page.getByRole('region', {name: 'The banner, at the window’s edge'})
+  const raiser = page.getByRole('region', {name: 'build the banners yourself', exact: true})
     .getByRole('button', {name: 'Raise a banner', exact: true});
   const banners = page.getByRole('alert').getByRole('listitem');
   return {
