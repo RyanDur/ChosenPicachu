@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {Location, Navigate, Path, useLocation, useSearchParams} from 'react-router';
 import {empty, Maybe, maybe} from '@ryandur/sand';
 import {useHydrated} from '@components';
+import {addressQuery} from '@navigation/search-params';
 import {tableTutorials} from './tutorial-pages';
 import {TablePart, tableParts} from './part-pages';
 import {livingStories} from './living-stories';
@@ -18,7 +19,7 @@ const tellers = new Map<string, TablePart>([
 ]);
 
 const carrying = (params: URLSearchParams, hash: string) => (pathname: string): Path =>
-  ({pathname, search: readerSettings.keptFrom(params).toString(), hash});
+  ({pathname, search: addressQuery.from(readerSettings.keptFrom(params)), hash});
 
 const pageForNamedTutorial = (params: URLSearchParams): Maybe<string> =>
   maybe(tableTutorials.all().find(tutorial => tutorial === params.get(tutorialParam))).map(tableTutorials.addressOf);
