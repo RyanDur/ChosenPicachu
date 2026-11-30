@@ -1,6 +1,6 @@
 import {CSSProperties} from 'react';
 
-type Place = {
+export type Place = {
   x: number;
   foot: number;
   width: number;

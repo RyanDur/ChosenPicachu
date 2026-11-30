@@ -18,7 +18,7 @@ export const PageWithParts: FC<PropsWithChildren> = ({children}) => {
   return <>
     <header className={classNames('parts-head', not(shown) && 'parts-away')}>
       <PartsCount/>
-      {offersAChart && <ChartDial/>}
+      {offersAChart && not(shown) && <ChartDial/>}
       {/* Safari's plain Tab skips a button with no tabindex written, as the Tables part on focus teaches. */}
       <button type="button" tabIndex={0}
         className="parts-fold caption attentive field hairline-outline reachable smoked-while-disabled"
@@ -28,6 +28,7 @@ export const PageWithParts: FC<PropsWithChildren> = ({children}) => {
         onClick={showOrHide}>{shown ? 'Hide parts' : 'Show parts'}</button>
     </header>
     <nav aria-label="Parts" className="parts-panel">
+      {offersAChart && shown && <ChartDial captioned/>}
       <PartsIndex id={listId}><PartsList/></PartsIndex>
     </nav>
     <section className="beside-the-parts">{children}</section>
