@@ -131,7 +131,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
               <header className="words-and-button">
                 <p className="paragraph">Card one</p>
                 <Button type="button" {...opens[way]}
-                  className={classNames(littleButtonLook, 'page-button')}>Delete card</Button>
+                  className={classNames('page-button', littleButtonLook)}>Delete card</Button>
               </header>
               <dialog key={way} ref={holdsTheDialog} id={dialogId} aria-labelledby={questionId}
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
@@ -144,7 +144,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
             </section>
             <section className="words-and-button plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
-              <Button type="button" className={classNames(littleButtonLook, 'page-button')}>Open</Button>
+              <Button type="button" className={classNames('page-button', littleButtonLook)}>Open</Button>
             </section>
           </section>
         </section>
