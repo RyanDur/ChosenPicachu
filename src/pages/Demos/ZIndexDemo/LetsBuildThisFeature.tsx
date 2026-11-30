@@ -1,6 +1,8 @@
 import {FC} from 'react';
 import {classNames} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
+import {DemoTopics} from '@pages/Demos';
+import {TabLink} from '@pages/Demos/TabLink';
 import {Stories} from '../Recipe';
 import {BannerAtTheWindowsEdge} from './BannerAtTheWindowsEdge';
 import {RaiseABanner} from './RaiseABanner';
@@ -45,8 +47,9 @@ export const LetsBuildThisFeature: FC = () => <>
     Each phrase read that way is a clue: a line of what the user said, and what it commits the build to.
   </p>
   <p className="paragraph pretty-wrapped">
-    The user’s words left open where on the window the note sits, how it arrives, and how several stand at once. The
-    dials are those answers, and the cards below settle them one at a time.
+    The user’s words left open where on the window the note sits, how it arrives, and how several stand at once.
+    The <TabLink to={DemoTopics.accordions}>dials</TabLink> on the steps below are those answers: each is a control
+    that sets how the banner behaves, and the cards settle them one at a time.
   </p>
   <p className="paragraph pretty-wrapped">The confirmation is two lines a reader can check against the page.</p>
   <ul className="confirmation" aria-label="the confirmation">
