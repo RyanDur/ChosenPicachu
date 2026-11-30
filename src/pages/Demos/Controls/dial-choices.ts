@@ -1,10 +1,8 @@
-import {ChartKind, inOrder} from '../ReaderSettings';
+import {BuiltChart, inOrder} from '../ReaderSettings';
 
-const chartWords: Record<ChartKind, string> = {
+const chartWords: Record<BuiltChart, string> = {
   price: 'the price line',
-  candles: 'candles',
-  pressure: 'pressure',
-  pie: 'the pie'
+  candles: 'candles'
 };
 
 export const dialChoices = {
