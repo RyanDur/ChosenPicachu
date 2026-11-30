@@ -20,6 +20,7 @@ import {Candles} from './Candles';
 import {Pressure} from './Pressure';
 import {Pie} from './Pie';
 import './ChartDesk.css';
+import {DemoButton} from '@pages/Demos/DemoButton';
 
 const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
   maybe(pressed.closest('li'))
@@ -58,10 +59,10 @@ export const ChartDesk: FC = () => {
       <output className="off-screen" aria-label="desk report">{report}</output>
       {has(absentKinds) &&
           <>
-            <button type="button" className="add-chart rounded-corners button secondary circular round-glyph"
+            <DemoButton type="button" className="add-chart rounded-corners button secondary circular round-glyph"
               popoverTarget="add-chart" disabled={not(hydrated)}
               aria-label="Add a chart">+
-            </button>
+            </DemoButton>
             <Menu id="add-chart" tabIndex={-1} popover="auto" className="card rounded-corners lifted"
               aria-label="charts to add">
               {absentKinds.map(kind =>

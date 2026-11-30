@@ -90,6 +90,13 @@ describe('the workspace part', () => {
       .toHaveAttribute('href', chartPageAt('the-workspace', '?pace=lazy&charts=pie,bogus,pie,candles:day'));
   });
 
+  test('should say its controls\' tab stop outright, so a browser that tabs only to fields still reaches them', async () => {
+    render(<TestApp at={chartPageAt('the-workspace')} environment={{origin: 'https://reader.example'}}/>);
+
+    expect(await theWorkspacePart.addButton()).toHaveAttribute('tabindex', '0');
+    expect(await theWorkspacePart.copyButton()).toHaveAttribute('tabindex', '0');
+  });
+
   describe('copying the link to this desk', () => {
     const here = chartPageAt('the-workspace', '?charts=candles,price');
 
