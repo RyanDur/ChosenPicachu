@@ -35,7 +35,7 @@ const pointsLines = (points: readonly PrintedPoint[]): string[] => {
 
 const shown = (written: readonly string[]): Line[] => written.map(lines.plain);
 
-const bucketButton =
+const bucketButtonLook =
   'button little-button card hairline-outline rounded-corners caption ink attentive smoked-while-disabled reachable';
 
 const verdictWordsOf: Record<Drawing['side'], {against: string; color: string}> = {
@@ -215,8 +215,8 @@ const DrawnByHand: FC = () => {
     <fieldset className="buckets">
       <legend className="buckets-legend caption uppercase">The trades, in buckets of time</legend>
       <button type="button" tabIndex={0} onClick={addTheNextBucket} disabled={waiting} aria-disabled={allDrawn}
-        className={bucketButton}>add the next bucket</button>
-      <button type="button" tabIndex={0} onClick={startAgain} disabled={waiting} className={bucketButton}>start
+        className={bucketButtonLook}>add the next bucket</button>
+      <button type="button" tabIndex={0} onClick={startAgain} disabled={waiting} className={bucketButtonLook}>start
         again</button>
       <p className="caption monospaced">closing prices: {drawing.prices.join(', ')}</p>
     </fieldset>
