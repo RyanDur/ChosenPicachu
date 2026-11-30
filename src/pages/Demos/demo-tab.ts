@@ -26,7 +26,7 @@ const points: Record<DemoTopics, string> = {
   [DemoTopics.zIndex]: 'a bigger number isn’t the fix; the stacking context decides',
   [DemoTopics.dragAndDrop]: 'the browser’s own drag, and script for what it lacks',
   [DemoTopics.charts]: 'a chart is arithmetic over data the page already holds',
-  [DemoTopics.tables]: 'builds one feature from those parts'
+  [DemoTopics.tables]: 'the arrangement is the state, and the data never moves'
 };
 
 const previous = (topic: DemoTopics): Maybe<DemoTopics> => maybe(course[course.indexOf(topic) - 1]);
