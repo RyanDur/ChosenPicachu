@@ -28,8 +28,8 @@ describe('the table tutorials', () => {
 
     expect(tablesTab().featureLinks()).toEqual([
       ['Drag sort', demosAt('tables/sort')],
-      ['Sort menu', demosAt('tables/menu')],
-      ['Drag resize', demosAt('tables/resize')]
+      ['Order the rows by a measure', demosAt('tables/menu')],
+      ['Widen a column', demosAt('tables/resize')]
     ]);
   });
 

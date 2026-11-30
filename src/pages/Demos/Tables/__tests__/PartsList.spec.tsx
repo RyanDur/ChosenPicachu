@@ -8,25 +8,25 @@ import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {tableTutorials} from '@pages/Demos/Tables/tutorial-pages';
 
 describe('the tables parts list', () => {
-  test('should list the five parts that build the live table, each a link to its page', async () => {
+  test('should list the three parts that find what the trader asked for, each a link to its page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab().partsIn('Build the live table')).toEqual([
+    expect(await tablesTab().partsIn('What the trader asked for')).toEqual([
       ['Start with the need, and let it pick the element', demosAt('tables/the-need-and-its-clues')],
       ['Sketch a design from the need', demosAt('tables/the-sketch')],
-      ['Slice the design into stories', demosAt('tables/the-slices')],
-      ['Build the still table', demosAt('tables/the-still-table')],
-      ['Make the table live', demosAt('tables/the-live-table-and-the-store')]
+      ['Slice the design into stories', demosAt('tables/the-slices')]
     ]);
   });
 
-  test('should list the three parts that add what the trader asked for, each a link to its page', async () => {
+  test('should list the five parts that build it, one story to a part, each a link to its page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab().partsIn('Add what the trader asked for')).toEqual([
+    expect(await tablesTab().partsIn('Build it, one story to a part')).toEqual([
+      ['Read the market in a table', demosAt('tables/the-still-table')],
+      ['Watch the market live', demosAt('tables/the-live-table-and-the-store')],
       ['Drag sort', demosAt('tables/sort')],
-      ['Sort menu', demosAt('tables/menu')],
-      ['Drag resize', demosAt('tables/resize')]
+      ['Order the rows by a measure', demosAt('tables/menu')],
+      ['Widen a column', demosAt('tables/resize')]
     ]);
   });
 
@@ -51,7 +51,7 @@ describe('the tables parts list', () => {
   test('should say under the sort menu what its part is about', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    const entry = partsIndex.entryOf(await partsIndex.find(), 'Sort menu');
+    const entry = partsIndex.entryOf(await partsIndex.find(), 'Order the rows by a measure');
 
     expect(explanation.saying(entry, tableTutorials.saysOf('menu'))).toBeInTheDocument();
   });
