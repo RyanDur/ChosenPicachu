@@ -16,7 +16,7 @@ type TableTutorials = {
   storyIdOf: (tutorial: Tutorial) => string;
   at: (pathname: string) => Maybe<Tutorial>;
   movedTo: (pathname: string, hash: string) => Maybe<Tutorial>;
-  called: (name: string, hash: string) => Maybe<Tutorial>;
+  called: (name: string, hash: string, opened: readonly string[]) => Maybe<Tutorial>;
   retired: ReadonlyMap<string, Tutorial>;
   startingPart: TablePart;
 };
@@ -47,20 +47,24 @@ const telling = (hash: string): Maybe<Tutorial> => maybe(inOrder.find(tutorial =
 
 const retired = new Map<string, Tutorial>([['sort', 'column']]);
 
-const heirOf = (slug: string, hash: string): Maybe<Tutorial> =>
-  maybe(retired.get(slug)).map(heir => telling(hash).orElse(heir));
+const firstOpened = (opened: readonly string[]): Maybe<Tutorial> =>
+  maybe(inOrder.find(tutorial => tutorial === opened[0]));
+
+const heirOf = (slug: string, hash: string, opened: readonly string[]): Maybe<Tutorial> =>
+  maybe(retired.get(slug)).map(heir => telling(hash).or(() => firstOpened(opened)).orElse(heir));
 
 const addressOf = (slug: string): string => `${demoTab.address(DemoTopics.tables)}${slug}/`;
 
 const slugAt = (pathname: string): Maybe<string> =>
   maybe([...inOrder, ...retired.keys()].find(slug => pathname === addressOf(slug)));
 
-const called = (name: string, hash: string): Maybe<Tutorial> =>
-  maybe(inOrder.find(tutorial => tutorial === name)).or(() => heirOf(name, hash));
+const called = (name: string, hash: string, opened: readonly string[]): Maybe<Tutorial> =>
+  maybe(inOrder.find(tutorial => tutorial === name)).or(() => heirOf(name, hash, opened));
 
 // the server never sees a fragment, so the page a path shows is chosen without one,
 // and only the move after hydration reads it
-const movedTo = (pathname: string, hash: string): Maybe<Tutorial> => slugAt(pathname).mBind(slug => called(slug, hash));
+const movedTo = (pathname: string, hash: string): Maybe<Tutorial> =>
+  slugAt(pathname).mBind(slug => called(slug, hash, []));
 
 const ordinalOf = (tutorial: Tutorial): number => tableParts.count + inOrder.indexOf(tutorial) + 1;
 
