@@ -20,22 +20,20 @@ type Side = typeof sides[number];
 
 const sideLook = 'button card hairline-outline rounded-corners paragraph attentive reachable';
 
-const theBanner = (from?: Side): string =>
-  maybe(from).map(side => `<p id="saved" class="saved slides from-${side}" popover="manual">`)
-    .orElse('<p id="saved" class="saved" popover="manual">');
+const theBanner = (from?: Side): Line[] =>
+  maybe(from).map(side => lines.marked([lines.plain(`<p id="saved" class="saved slides from-${side}" popover="manual">`)]))
+    .orElse([lines.plain('<p id="saved" class="saved" popover="manual">')]);
 
 const markup = (from?: Side): Line[] => [
   lines.plain('<button popovertarget="saved" popovertargetaction="show">'),
   lines.plain('  Save'),
   lines.plain('</button>'),
-  ...lines.marked([
-    lines.plain(theBanner(from)),
-    lines.plain('  Saved.'),
-    lines.plain('  <button popovertarget="saved" popovertargetaction="hide" aria-label="dismiss Saved.">'),
-    lines.plain('    ×'),
-    lines.plain('  </button>'),
-    lines.plain('</p>')
-  ])
+  ...theBanner(from),
+  lines.plain('  Saved.'),
+  lines.plain('  <button popovertarget="saved" popovertargetaction="hide" aria-label="dismiss Saved.">'),
+  lines.plain('    ×'),
+  lines.plain('  </button>'),
+  lines.plain('</p>')
 ];
 
 const theBannersMargin: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.saved {'));
