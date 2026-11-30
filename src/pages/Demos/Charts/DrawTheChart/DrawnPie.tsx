@@ -9,14 +9,14 @@ import {scriptInTenths} from './script-in-tenths';
 import {listingLines} from './listing-lines';
 import {printed} from './printed';
 
-const {size, radius, depth, push, lowering} = pieMeasures;
+const {size, radius, depth, partingGap, lowering} = pieMeasures;
 
 const changesWithTheBucket = 'These numbers change when a bucket is added.';
 
 const neverChanges = 'Never changes.';
 
 const pushedOut = (wedge: SideWedge): string => {
-  const {dx, dy} = pieShapes.explodedBy(wedge, push);
+  const {dx, dy} = pieShapes.explodedBy(wedge, partingGap);
   return `style="--explode-x: ${printed.tenths(dx)}px; --explode-y: ${printed.tenths(dy)}px;">`;
 };
 
