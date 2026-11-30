@@ -12,6 +12,7 @@ const theNeedsPage = demosAt('tables/the-need-and-its-clues');
 const theSketch = 'Sketch a design from the need';
 const theSketchsPage = demosAt('tables/the-sketch');
 const unanswered = 'what a design cannot tell us';
+const settled = 'what the sketch settles';
 const theSketchDrawn = 'The sketch: periods down the side, measures across the top';
 const theSlices = 'Slice the design into stories';
 const theSlicesPage = demosAt('tables/the-slices');
@@ -246,6 +247,47 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(tablesTab().designHeadings()).toEqual(['the need', 'what we choose', 'why']);
     expect(tablesTab().choices()).toHaveLength(7);
+  });
+
+  test('the sketch’s page says, under its name, that each need points to a piece of the design', async () => {
+    render(<TestApp at={theSketchsPage}/>);
+
+    expect(await demoPage.findSays('Each need points to a piece of the design.')).toBeVisible();
+  });
+
+  test('the sketch’s page makes its seven choices in the board’s order', async () => {
+    render(<TestApp at={theSketchsPage}/>);
+
+    await tablesTab().place();
+
+    expect(tablesTab().choices().map(choice => choice.textContent)).toEqual([
+      'A table.',
+      'The cells rewrite themselves in place.',
+      'A column moves by its header, with the pointer or the arrow keys.',
+      'A row moves by its grip, with the pointer or the arrow keys.',
+      'A menu on the column’s header.',
+      'A handle on the column’s edge.',
+      'No submit button and no reload.'
+    ].map(choice => expect.stringContaining(choice)));
+  });
+
+  test('the sketch’s page says what the sketch settles: the measures, the periods, the precision and the density', async () => {
+    render(<TestApp at={theSketchsPage}/>);
+
+    const lines = explanation.runsIn(await explanation.part(settled));
+
+    expect(lines.map(line => line.textContent)).toEqual([
+      'Which measures: trades, buys, sells, volume, vwap and change.',
+      'Which periods: this minute, the last 5 minutes, the last 15 minutes, this hour and the session.',
+      'How much precision each number shows.',
+      'How dense the table is.'
+    ]);
+  });
+
+  test('the sketch’s page closes on the questions going back to the people asking for the feature', async () => {
+    render(<TestApp at={theSketchsPage}/>);
+
+    expect(await demoPage.findSays(/^These are questions for the people asking for the feature\./)).toBeVisible();
   });
 
   test('the sketch’s page chooses the table itself first', async () => {
