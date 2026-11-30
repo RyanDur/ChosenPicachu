@@ -51,7 +51,9 @@
     outline: var(--hairline-x-2) solid var(--ring);
     outline-offset: calc(var(--hairline-x-2) * -1);
   }
+}
 
+.attentive:where(:not(:disabled, [aria-disabled="true"])) {
   @media (hover: hover) {
     &:hover {
       background-color: var(--approach);
