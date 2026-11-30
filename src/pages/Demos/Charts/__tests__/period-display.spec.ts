@@ -63,6 +63,20 @@ describe('the day', () => {
       ]);
     });
   });
+
+  describe('where the clocks move half an hour', () => {
+    inZone('Australia/Lord_Howe');
+
+    test('ticks on the hour after the clocks jump forward', () => {
+      expect(ticksShown(Period.day, every(8, millisecondsInHour, '2023-09-30T13:30:00Z')))
+        .toEqual(['Oct 1 00:00', 'Oct 1 04:00']);
+    });
+
+    test('ticks on the hour after the clocks fall back', () => {
+      expect(ticksShown(Period.day, every(8, millisecondsInHour, '2023-04-01T13:00:00Z')))
+        .toEqual(['Apr 2 00:00', 'Apr 2 04:00']);
+    });
+  });
 });
 
 describe('the week', () => {
