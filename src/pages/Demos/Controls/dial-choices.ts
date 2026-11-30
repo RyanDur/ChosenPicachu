@@ -2,7 +2,8 @@ import {BuiltChart, inOrder} from '../ReaderSettings';
 
 const chartWords: Record<BuiltChart, string> = {
   price: 'the price line',
-  candles: 'candles'
+  candles: 'candles',
+  pressure: 'pressure'
 };
 
 export const dialChoices = {

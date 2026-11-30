@@ -20,6 +20,9 @@ const theNextBucket = async (): Promise<HTMLElement> =>
 
 const theCandles = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A candle for each bucket'});
 
+const thePressure = (): Promise<HTMLElement> =>
+  screen.findByRole('region', {name: 'Bought above the line, sold below it'});
+
 const theChartChooser = (): Promise<HTMLElement> =>
   screen.findByRole('group', {name: 'The chart this tutorial builds'});
 
@@ -54,6 +57,13 @@ export const chartChooser = {
   amongTheParts: async (): Promise<HTMLElement | null> =>
     within(await screen.findByRole('navigation', {name: 'Parts'}))
       .queryByRole('group', {name: 'The chart this tutorial builds'})
+};
+
+export const drawThePressure = {
+  theExhibit: thePressure,
+  opening: async (): Promise<HTMLElement> =>
+    within(await thePart()).getByText(/^The trader can see who is driving the move/),
+  drawingCaption: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^The drawing · /)
 };
 
 export const drawTheCandles = {
