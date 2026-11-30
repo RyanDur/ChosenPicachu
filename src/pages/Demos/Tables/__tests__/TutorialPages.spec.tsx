@@ -227,6 +227,27 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
   });
 
+  test('a link saved to the old tutorial address with a story it never told open before the row story lands on the tutorial that tells the row story', async () => {
+    const old = demosAt('tables', '?tut=sort&sort=foo,row');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/row'));
+  });
+
+  test('a link saved to the old tutorial address at a story it never told lands on the tutorial Move a column', async () => {
+    const old = demosAt('tables', '?tut=sort#resize-widen-story');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+  });
+
+  test('a link saved to the old tutorial address naming no story lands on the tutorial Move a column', async () => {
+    const old = demosAt('tables', '?tut=sort');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+  });
+
   test('should open the tutorial it names when it also names a story, and carry neither on', async () => {
     const old = demosAt('tables', '?tut=menu&living=still');
     render(<TestApp at={old}/>);

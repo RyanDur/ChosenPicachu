@@ -17,7 +17,7 @@ type TableTutorials = {
   at: (pathname: string) => Maybe<Tutorial>;
   movedTo: (pathname: string, hash: string) => Maybe<Tutorial>;
   called: (name: string, hash: string, opened: readonly string[]) => Maybe<Tutorial>;
-  retired: ReadonlyMap<string, Tutorial>;
+  retired: ReadonlyMap<string, readonly Tutorial[]>;
   startingPart: TablePart;
 };
 
@@ -43,15 +43,17 @@ const stories: Record<Tutorial, string> = {
   resize: 'resize-widen-story'
 };
 
-const telling = (hash: string): Maybe<Tutorial> => maybe(inOrder.find(tutorial => `#${stories[tutorial]}` === hash));
+const retired = new Map<string, readonly Tutorial[]>([['sort', ['column', 'row']]]);
 
-const retired = new Map<string, Tutorial>([['sort', 'column']]);
+const telling = (heirs: readonly Tutorial[], hash: string): Maybe<Tutorial> =>
+  maybe(heirs.find(heir => `#${stories[heir]}` === hash));
 
-const firstOpened = (opened: readonly string[]): Maybe<Tutorial> =>
-  maybe(inOrder.find(tutorial => tutorial === opened[0]));
+const firstOpened = (heirs: readonly Tutorial[], opened: readonly string[]): Maybe<Tutorial> =>
+  maybe(opened.flatMap(name => heirs.filter(heir => heir === name))[0]);
 
 const heirOf = (slug: string, hash: string, opened: readonly string[]): Maybe<Tutorial> =>
-  maybe(retired.get(slug)).map(heir => telling(hash).or(() => firstOpened(opened)).orElse(heir));
+  maybe(retired.get(slug)).mBind(heirs =>
+    telling(heirs, hash).or(() => firstOpened(heirs, opened)).or(() => maybe(heirs[0])));
 
 const addressOf = (slug: string): string => `${demoTab.address(DemoTopics.tables)}${slug}/`;
 
