@@ -64,6 +64,26 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab().titleShown('Sketch a design from the need')).not.toBeInTheDocument();
   });
 
+  test('the need’s page quotes each need’s words from what the trader said', async () => {
+    render(<TestApp at={theNeedsPage}/>);
+
+    await tablesTab().place();
+    const said = tablesTab().traderSaid().textContent;
+    const phrases = tablesTab().wordsQuoted().map(words => (words.textContent ?? '').replace(/^“|”$/g, ''));
+
+    expect(phrases.filter(phrase => !said.includes(phrase))).toEqual([]);
+  });
+
+  test('no need on the need’s page names a table or any other element', async () => {
+    const elements =
+      /\b(elements?|tables?|columns?|rows?|cells?|headers?|lists?|grids?|charts?|menus?|buttons?|links?|dialogs?|inputs?|forms?)\b/i;
+    render(<TestApp at={theNeedsPage}/>);
+
+    await tablesTab().place();
+
+    expect(tablesTab().needsStated().map(need => need.textContent).filter(need => elements.test(need))).toEqual([]);
+  });
+
   test('the need’s page says its place among the parts', async () => {
     render(<TestApp at={theNeedsPage}/>);
 

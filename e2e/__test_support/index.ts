@@ -17,7 +17,6 @@ export {hydration} from './hydration';
 export {whichCardIsOnTop} from './asking';
 export {feedbackOn, github} from './feedback';
 export {tablesDemo} from './tables';
-export {theNeed} from './the-need';
 export {demosPage} from './demos';
 export {courseStations} from './stations';
 export {fingerTap, fingertipMiss, foldsAFingerLeavesShut} from './finger';
