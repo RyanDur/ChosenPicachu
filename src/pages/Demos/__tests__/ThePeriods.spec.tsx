@@ -228,6 +228,18 @@ describe('the chart periods', () => {
     expect(await chartsDesk.findOnPriceCard('waiting for the first trade')).toBeInTheDocument();
   });
 
+  test('after a gap in the candles, the hour chart holds only the hour since', async () => {
+    const afterTheGap = HOUR_ALIGNED + 8 * 3600;
+    const minutesFrom = (from: number): number[][] =>
+      Array.from({length: 30}, (_, index) => [from + index * 60, 49990, 50010, 50000, 50005, 1]);
+    server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () =>
+      HttpResponse.json([...minutesFrom(HOUR_ALIGNED), ...minutesFrom(afterTheGap)].reverse())));
+    render(<TestApp at={demosAt('charts', '?charts=candles')}/>);
+
+    await chartsDesk.findOnChart('Candles', '30 candles · 1m each');
+    expect(chartsDesk.ticksOn('Candles')).toEqual(['05:00', '05:10', '05:20']);
+  });
+
   describe('five hours behind UTC', () => {
     beforeEach(() => vi.stubEnv('TZ', 'America/New_York'));
     afterEach(() => vi.unstubAllEnvs());

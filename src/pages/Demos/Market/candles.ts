@@ -1,5 +1,7 @@
 import {has, maybe} from '@ryandur/sand';
 import {Trade} from './coinbase';
+import {Period} from './Period';
+import {periods} from './periods';
 
 export type Candle = {
   openedAt: number;
@@ -33,10 +35,10 @@ const openedBy = (trade: Trade, bucketMilliseconds: number): Candle => ({
 const mergeLive = (
   seed: readonly Candle[],
   streamed: readonly Candle[],
-  cap: number
+  period: Period
 ): readonly Candle[] => {
   const cut = maybe(streamed[0]).map(({openedAt}) => openedAt).orElse(Number.POSITIVE_INFINITY);
-  return [...seed.filter(candle => candle.openedAt < cut), ...streamed].slice(-cap);
+  return periods.lastOf(period, [...seed.filter(candle => candle.openedAt < cut), ...streamed]);
 };
 
 const bucketTrades = (trades: readonly Trade[], bucketMilliseconds: number): readonly Candle[] =>
@@ -50,7 +52,7 @@ const bucketTrades = (trades: readonly Trade[], bucketMilliseconds: number): rea
 
 type Candles = {
   bucketOpening: (tradedAt: number, bucketMilliseconds: number) => number;
-  mergeLive: (seed: readonly Candle[], streamed: readonly Candle[], cap: number) => readonly Candle[];
+  mergeLive: (seed: readonly Candle[], streamed: readonly Candle[], period: Period) => readonly Candle[];
   bucketTrades: (trades: readonly Trade[], bucketMilliseconds: number) => readonly Candle[];
 };
 
