@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {partFoot, pillSwitch, siteFrame} from './__test_support';
+import {partFoot, pillSwitch, pressTab, siteFrame} from './__test_support';
 
 const chooser = 'The chart this tutorial builds';
 
@@ -41,6 +41,17 @@ test('a reader with the parts hidden chooses candles from the bar', async ({page
   await pillSwitch(page, chooser).choose('candles');
 
   await expect(page.getByRole('region', theCandles)).toBeVisible();
+});
+
+test('a keyboard reader on a narrow phone with the parts hidden tabs from the chosen chart to Show parts', async ({page}) => {
+  await page.setViewportSize({width: 280, height: 800});
+  await page.goto('demos/charts/draw-the-chart/?parts=hidden');
+  await siteFrame(page).hydrated();
+  await page.getByRole('group', {name: chooser}).getByRole('radio', {checked: true}).focus();
+
+  await pressTab(page);
+
+  await expect(page.getByRole('button', {name: 'Show parts'})).toBeFocused();
 });
 
 test('a reader adds a bucket to the candles and watches the first candle slide to its new place', async ({page}) => {

@@ -16,7 +16,7 @@ const ownLines: Record<string, string[]> = {
   '/src/pages/Home/Home.css': ['688px'],
   '/src/pages/Demos/Runs.css': ['92ch'],
   '/src/pages/Demos/TabSidecar.css': ['900px'],
-  '/src/pages/Demos/PageWithParts.css': ['900px', '16em', '14em', '44em'],
+  '/src/pages/Demos/PageWithParts.css': ['900px', '16em', '14em', '44em', '22em'],
   '/src/pages/Demos/PartsIndex.css': ['900px'],
   '/src/pages/Demos/Recipe/NumberedListing.css': ['760px'],
   '/src/pages/Demos/DragAndDrop/WhatTheUserAskedFor.css': ['440px']
