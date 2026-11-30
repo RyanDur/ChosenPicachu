@@ -76,7 +76,7 @@ const FlowStory: FC = () => {
     can="The trader can watch the market live, one lookback beside another"
     soThat="the numbers stay current without a single refresh">
     <Tell>The still becomes a stream. The trader arrives mid-session, so the page starts with
-      one plain fetch of the recent history. And the numbers have to keep themselves current:
+      one plain fetch of the recent history. And the numbers have to stay current by themselves:
       polling is always a little late and mostly wasted requests. The exchange offers a stream, the same feed
       the <TabLink to={DemoTopics.charts}>charts tab</TabLink> draws, so a socket comes next, and from then on the
       trades arrive on their own, kept under a cap so a long session cannot grow forever. {refolds[world]}</Tell>
