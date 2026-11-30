@@ -293,11 +293,11 @@ const CandlesStory: FC = () =>
             ...carve.between(bucketPlacesSource, 'const of = (', 'export const bucketPlaces = {of};'), lines.blank,
             ...carve.unit(candleShapesSource, 'const drawn'), lines.blank,
             ...carve.between(shapesSource, 'const placed = (', 'export const shapes = {placed};'), lines.blank,
-            ...carve.between(barSource, 'export const Bar', '</g>;')
+            ...carve.between(barSource, 'export const Bar', '</g>;'), lines.blank,
+            ...carve.between(candlesticksSource, 'const {candles', 'useContext(ShapedCandles);')
           ]}/>
           <Snippet label="HTML" lines={[
             ...carve.between(candlesSource, '<ShapedCandles.Provider', '</ShapedCandles.Provider>'), lines.blank,
-            ...carve.between(candlesticksSource, 'const {candles', 'useContext(ShapedCandles);'), lines.blank,
             ...carve.between(candlesticksSource, '<svg className="candlesticks"', '</svg>')
           ]}/>
           <Snippet label="CSS" lines={[
