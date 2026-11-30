@@ -6,7 +6,8 @@ import './PressureBars.css';
 export const PressureBars: FC = () => {
   const {pressures, bars, drawingWidth, drawingHeight} = useContext(ShapedPressure);
   return (
-    <svg className="pressures" aria-hidden="true" viewBox={`0 0 ${drawingWidth} ${drawingHeight}`}>
+    <svg className="pressures" aria-hidden="true" viewBox={`0 0 ${drawingWidth} ${drawingHeight}`}
+      preserveAspectRatio="none">
       <line className="midline drawn" x1={0} y1={drawingHeight / 2} x2={drawingWidth} y2={drawingHeight / 2}/>
       {pressures.map((pressure, at) => <g key={pressure.openedAt}>
         <Bar className="buy-side"

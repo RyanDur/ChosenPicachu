@@ -35,10 +35,12 @@ const HtmlListing: FC = () => {
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '<svg class="pressures" aria-hidden="true"',
-        `     viewBox="0 0 ${width} ${height}">`
+        `     viewBox="0 0 ${width} ${height}"`,
+        '     preserveAspectRatio="none">'
       ])}/></PieceCode>
       <PieceNote when="Never changes.">The drawing’s own coordinates: {width} across and {height} down, from 0,0 in
-        the top left. aria-hidden keeps the shapes from a screen reader, since the list beside the buttons says the
+        the top left. <code className="monospaced">preserveAspectRatio="none"</code> stretches them to fill the
+        drawing’s box. aria-hidden keeps the shapes from a screen reader, since the list beside the buttons says the
         same numbers in words.</PieceNote>
     </Piece>
     <Piece>
