@@ -1,7 +1,7 @@
 import {FC, ReactElement} from 'react';
 import {useParams} from 'react-router';
 import {Maybe} from '@ryandur/sand';
-import {Header, Listing, Main, PageError} from '@page';
+import {Header, Listing, mainLook, PageError} from '@page';
 import {Concern} from '@pages/Record/concerns';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import names from '@navigation/names.json';
@@ -30,8 +30,8 @@ const useAddressedConcern = (): AddressedConcern =>
 const ConcernHeader: FC = () => useAddressedConcern().whenShown(concern =>
   <Header pageName={`Practice ${concern}`} listed={listings[concern]}/>);
 
-export const ErrorBoundary: FC = () => <><ConcernHeader/><Main><PageError/></Main></>;
+export const ErrorBoundary: FC = () => <><ConcernHeader/><main className={mainLook}><PageError/></main></>;
 
 export const Room: FC = () => useAddressedConcern().shownOr(
-  concern => <><ConcernHeader/><Main><PracticePage concern={concern}/></Main></>,
+  concern => <><ConcernHeader/><main className={mainLook}><PracticePage concern={concern}/></main></>,
   () => <NoSuchRoom/>);
