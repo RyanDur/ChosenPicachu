@@ -1,10 +1,10 @@
 import {BannerProvider, Banners} from '@banners';
 import {Outlet} from 'react-router';
-import {FC, PropsWithChildren} from 'react';
+import {FC, PropsWithChildren, useContext} from 'react';
 import './index.css';
 import './BasePage.css';
 import {environment} from '@transport';
-import {CenteredMain, Frame, Header, PageError, usePushedLast} from '@page';
+import {CenteredMain, Frame, Header, PageError, PushedLast} from '@page';
 import {classNames} from '@components';
 import names from '@navigation/names.json';
 import {SiteProviders} from './SiteProviders';
@@ -12,7 +12,7 @@ import {SiteProviders} from './SiteProviders';
 const base = import.meta.env.BASE_URL;
 
 export const Layout: FC<PropsWithChildren> = ({children}) => {
-  const pushedLast = usePushedLast();
+  const pushedLast = useContext(PushedLast);
   return <html lang="en">
     <head>
       <meta charSet="UTF-8"/>
