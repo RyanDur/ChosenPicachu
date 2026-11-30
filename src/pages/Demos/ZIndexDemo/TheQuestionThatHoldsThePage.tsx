@@ -161,8 +161,8 @@ export const TheQuestionThatHoldsThePage: FC = () => {
     </figure>
     <ExhibitFoot>
       <strong className="bold">The question that holds the page.</strong> One dialog, opened two
-      ways. <code className="monospaced">command="show-modal"</code> lifts it to the top layer with no script, and
-      show() leaves it in the page.
+      ways. <code className="monospaced">command="show-modal"</code> lifts it to the top layer with no
+      script, and <code className="monospaced">show()</code> leaves it in the page.
     </ExhibitFoot>
   </Exhibit>;
 };
