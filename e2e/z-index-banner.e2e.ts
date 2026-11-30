@@ -34,7 +34,7 @@ test('the recipe’s entrance step says where the banner starts, and that a new 
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto(`${buildPage}?enter=right`);
   const story = await zIndexTab(page).opensTheStory('The user can have multiple banners');
-  const says = story.getByRole('paragraph').filter({hasText: 'The distance is'});
+  const says = story.getByRole('paragraph').filter({hasText: 'The distance to the starting place is'});
   await says.scrollIntoViewIfNeeded();
 
   await expect(says).toContainText('Here the banner starts a full window’s width to the right of its place.', {useInnerText: true});
