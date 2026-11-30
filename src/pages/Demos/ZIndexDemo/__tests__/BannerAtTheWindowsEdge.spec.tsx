@@ -12,12 +12,12 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.pressedSides()).toEqual([]);
   });
 
-  test('should show only the browser’s own rule while nothing is set', async () => {
+  test('should show the browser’s own rule and the banner’s margin while nothing is set', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
     expect(await bannerAtTheWindowsEdge.cssLines()).toEqual([
       '/* the browser’s own rule */', '[popover] {', 'position: fixed;', 'inset: 0;', 'width: fit-content;',
-      'height: fit-content;', 'margin: auto;', '}'
+      'height: fit-content;', 'margin: auto;', '}', '.saved {', 'margin: auto;', '}'
     ]);
   });
 
@@ -78,7 +78,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     expect(await bannerAtTheWindowsEdge.cssLines()).toEqual([
       '/* the browser’s own rule */', '[popover] {', 'position: fixed;', 'inset: 0;', 'width: fit-content;',
-      'height: fit-content;', 'margin: auto;', '}'
+      'height: fit-content;', 'margin: auto;', '}', '.saved {', 'margin: auto;', '}'
     ]);
   });
 
@@ -152,6 +152,13 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.paragraphs()).toContain('popover="manual" makes a popover that stays open ' +
       'until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A ' +
       'banner has to wait for its reader.');
+  });
+
+  test('should say, as the menu does, that the site’s reset takes the centering away and the banner gets its margin back', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.paragraphs()).toContain('As with the menu, this site’s reset takes that ' +
+      'centering away, so the banner gets margin: auto back.');
   });
 
   test('should name the exhibit’s one setting in its foot', async () => {

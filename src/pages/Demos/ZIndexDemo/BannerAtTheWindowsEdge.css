@@ -15,11 +15,11 @@
 
   .saved {
     margin: auto;
+  }
 
-    /* words-and-button's display would otherwise show a closed popover: author display beats the browser's hide */
-    &:not(:popover-open) {
-      display: none;
-    }
+  /* words-and-button's display would otherwise show a closed popover: author display beats the browser's hide */
+  .saved:not(:popover-open) {
+    display: none;
   }
 
   .slides {
