@@ -3,24 +3,15 @@ import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} 
 import {Verdict} from '../../Exhibit';
 import {Candlesticks, ShapedCandles} from '../Candles';
 import {barDepth} from '../bar-depth';
-import {Place} from '../shapes';
 import {sideOf} from '../sides';
 import {handDrawnCandles} from './hand-drawn-candles';
-import {printed} from './printed';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listing-lines';
+import {ShapeCssListing} from './ShapeCssListing';
 import {MadeUpBucket} from './made-up-buckets';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/part-pages';
-
-const styleAttributeLines = ({x, foot, width, height}: Place): string[] => [
-  '        style="',
-  `          --shape-x: ${printed.tenths(x)}px;`,
-  `          --shape-foot: ${printed.tenths(foot)}px;`,
-  `          --shape-width: ${printed.tenths(width)};`,
-  `          --shape-height: ${printed.tenths(height)};"/>`
-];
 
 const changesWithTheBucket = 'These numbers change when a bucket is added.';
 
@@ -61,7 +52,7 @@ const HtmlListing: FC = () => {
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '      <rect class="shape side-wall"',
         '        y="-1" width="1" height="1"',
-        ...styleAttributeLines(wall)
+        ...listingLines.styleAttribute('        ', wall)
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>The unit rect, one unit wide and one tall. <code
         className="monospaced">y="-1"</code> puts its top one unit above zero, so its bottom left corner sits at 0,0.
@@ -76,7 +67,7 @@ const HtmlListing: FC = () => {
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '      <line class="wick shape drawn"',
         '        y1="-1" y2="0"',
-        ...styleAttributeLines(wick)
+        ...listingLines.styleAttribute('        ', wick)
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>The wick: a line one unit tall with its foot at 0,0, stood at the
         bucket’s lowest price and stretched to reach the highest.</PieceNote>
@@ -85,7 +76,7 @@ const HtmlListing: FC = () => {
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '      <rect class="shape side-face"',
         '        y="-1" width="1" height="1"',
-        ...styleAttributeLines(body)
+        ...listingLines.styleAttribute('        ', body)
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>The face: the same rect, at the body’s own place. It is drawn last, so it
         sits in front of the wall and the wick.</PieceNote>
@@ -101,47 +92,6 @@ const HtmlListing: FC = () => {
     </Piece>
   </AnnotatedListing>;
 };
-
-const CssListing: FC = () =>
-  <AnnotatedListing heading="CSS · what it means, and when we change it">
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
-        '.shape {',
-        '  transform-box: fill-box;',
-        '  transform-origin: 0 100%;'
-      ])}/></PieceCode>
-      <PieceNote when="Never changes.">The stretch grows from one corner. <code
-        className="monospaced">fill-box</code> makes that the shape’s own corner, and <code
-        className="monospaced">0 100%</code> is its bottom left.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
-        '  transform:',
-        '    translate(var(--shape-x),',
-        '              var(--shape-foot))',
-        '    scale(var(--shape-width),',
-        '          var(--shape-height));'
-      ])}/></PieceCode>
-      <PieceNote when="Never changes.">Stretches the unit rect to its size, then moves its corner to its place. It
-        reads the four custom properties each shape carries on its style attribute.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
-        '  transition: transform 300ms ease-out;',
-        '}'
-      ])}/></PieceCode>
-      <PieceNote when="Never changes.">When the properties change, the browser slides the bar to its new place and
-        size over 300 milliseconds.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
-        '.side-face { fill: var(--side-face); }',
-        '.side-wall { fill: var(--side-wall); }'
-      ])}/></PieceCode>
-      <PieceNote when="Never changes.">The side class on the group sets two colors, and the face and the wall each
-        take theirs.</PieceNote>
-    </Piece>
-  </AnnotatedListing>;
 
 const TheDrawing: FC = () => {
   const {candles, bodies, volumes, highest, lowest} = useBuckets().candles;
@@ -187,7 +137,7 @@ export const DrawnCandles: FC = () => {
       .map(bucketNumbers).join(' | ')}</p></BucketButtons>
     <TheDrawing/>
     <HtmlListing/>
-    <CssListing/>
+    <ShapeCssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> a few lines work out every number above from
       the buckets, each time a bucket is added. The listing shows what they wrote for the buckets drawn now, rounded to
       tenths.</p>
