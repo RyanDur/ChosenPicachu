@@ -56,6 +56,18 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.pressedSides()).toEqual([]);
   });
 
+  test('should take the slide’s lines out of the CSS when the reader empties where the banner comes from', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.comesFromThe('bottom');
+    await bannerAtTheWindowsEdge.comesFromThe('bottom');
+
+    expect(await bannerAtTheWindowsEdge.cssLines()).toEqual([
+      '/* the browser’s own rule */', '[popover] {', 'position: fixed;', 'inset: 0;', 'width: fit-content;',
+      'height: fit-content;', 'margin: auto;', '}'
+    ]);
+  });
+
   test('should open with the side a copied address names', async () => {
     render(<TestApp at={demosAt(letsBuild, '?banner-from=right')}/>);
 
