@@ -828,35 +828,31 @@ describe('a link saved to a story when it was on the tables tab', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(theStillTablesPage);
   });
 
-  test('should stay on the tables tab when it names no story a page tells', async () => {
+  test('should stay on the tables tab when it names no story a page tells, and leave the name behind', async () => {
     const old = demosAt('tables', '?living=nowhere');
     render(<TestApp at={old}/>);
 
     await tablesTab.partLink(theLiveTable);
-    expect(appAddress.shown()).toBe(old);
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables'));
   });
 });
 
 describe('a part page reached by a link saved with a story or a tutorial in its address', () => {
-  test('should stay on its own page when the address names a story', async () => {
+  test('should stay on its own page when the address names a story, and leave the story behind', async () => {
     const saved = demosAt('tables/the-need-and-its-clues', '?world=vanilla&living=still');
     render(<TestApp at={saved}/>);
 
-    await pageFoot.leadsOn();
-
-    expect(appAddress.shown()).toBe(saved);
+    expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/the-need-and-its-clues', '?world=vanilla'));
   });
 
-  test('should stay on its own page when the address names a tutorial', async () => {
+  test('should stay on its own page when the address names a tutorial, and leave the tutorial behind', async () => {
     const saved = demosAt('tables/the-need-and-its-clues', '?world=vanilla&tut=menu');
     render(<TestApp at={saved}/>);
 
-    await pageFoot.leadsOn();
-
-    expect(appAddress.shown()).toBe(saved);
+    expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/the-need-and-its-clues', '?world=vanilla'));
   });
 
-  test('should lead on without the story the address names', async () => {
+  test('a link from a page reached by an address naming a story leads on to the tab and the next part', async () => {
     render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&living=still')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
@@ -874,7 +870,7 @@ describe('a part page reached by a link saved with a story or a tutorial in its 
     ]);
   });
 
-  test('should lead on without the tutorial the address names', async () => {
+  test('a link from a page reached by an address naming a tutorial leads on to the tab and the next part', async () => {
     render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&tut=menu')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([

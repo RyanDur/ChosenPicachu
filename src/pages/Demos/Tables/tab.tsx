@@ -8,6 +8,8 @@ import {TutorialPage} from './TutorialPage';
 import {useShownTutorial} from './useShownTutorial';
 import {ToMovedAddress} from './ToMovedAddress';
 import {ToItsOwnAddress} from './ToItsOwnAddress';
+import {ToAddressWithout} from '@navigation/search-params';
+import {retiredChoices} from './retired-choices';
 import {PartPage} from './PartPage';
 import {useShownPart} from './useShownPart';
 
@@ -25,5 +27,7 @@ export const Room: FC = () => {
   const part = useShownPart();
   return useShownTutorial().either(
     () => <><ToItsOwnAddress/><TutorialPage/></>,
-    () => part.either(shown => <PartPage part={shown}/>, () => <TabContents/>));
+    () => part.either(
+      shown => <><ToAddressWithout names={retiredChoices.names}/><PartPage part={shown}/></>,
+      () => <TabContents/>));
 };

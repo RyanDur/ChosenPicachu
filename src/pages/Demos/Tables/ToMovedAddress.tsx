@@ -2,15 +2,13 @@ import {FC} from 'react';
 import {Location, Navigate, Path, useLocation, useSearchParams} from 'react-router';
 import {empty, Maybe, maybe} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {addressQuery} from '@navigation/search-params';
+import {addressQuery, ToAddressWithout} from '@navigation/search-params';
+import {retiredChoices} from './retired-choices';
 import {tableTutorials} from './tutorial-pages';
 import {TablePart, tableParts} from './part-pages';
 import {livingStories} from './living-stories';
 import {stations} from '../headings';
 import {featuresPlace} from './features-place';
-
-const tutorialParam = 'tut';
-const openedStoriesParam = 'sort';
 
 const tellers = new Map<string, TablePart>([
   [livingStories.ids.still, 'the-still-table'],
@@ -18,19 +16,17 @@ const tellers = new Map<string, TablePart>([
   [livingStories.ids.store, 'the-live-table-and-the-store']
 ]);
 
-const consumed = [tutorialParam, openedStoriesParam, livingStories.param];
-
 const carrying = (params: URLSearchParams, hash: string) => (pathname: string): Path => ({
   pathname,
-  search: addressQuery.from(new URLSearchParams([...params].filter(([name]) => !consumed.includes(name)))),
+  search: addressQuery.from(new URLSearchParams([...params].filter(([name]) => !retiredChoices.names.includes(name)))),
   hash
 });
 
 const openedStories = (params: URLSearchParams): string[] =>
-  maybe(params.get(openedStoriesParam)).orElse('').split(',');
+  maybe(params.get(retiredChoices.openedStories)).orElse('').split(',');
 
 const pageForNamedTutorial = (params: URLSearchParams, hash: string): Maybe<string> =>
-  maybe(params.get(tutorialParam))
+  maybe(params.get(retiredChoices.tutorial))
     .mBind(name => tableTutorials.called(name, hash, openedStories(params)))
     .map(tableTutorials.addressOf);
 
@@ -70,5 +66,5 @@ export const ToMovedAddress: FC = () => {
     .or(() => pageForNamedStory(params, location).map(keepingTheFragment))
     .either(
       moved => hydrated && <Navigate replace to={moved}/>,
-      () => null);
+      () => <ToAddressWithout names={retiredChoices.names}/>);
 };

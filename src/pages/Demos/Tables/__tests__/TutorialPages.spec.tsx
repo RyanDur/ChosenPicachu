@@ -277,12 +277,19 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(appAddress.fragment()).toBe('#sort-row-story');
   });
 
-  test('should stay on the tables tab and its list when it names no tutorial', async () => {
-    const old = demosAt('tables', '?tut=scroll');
+  test('should stay on the tables tab and its list when it names no tutorial, and leave the name behind', async () => {
+    const old = demosAt('tables', '?tut=scroll&world=vanilla');
     render(<TestApp at={old}/>);
 
     expect(await tablesTab.storyListed('Move a column')).toBeInTheDocument();
-    expect(appAddress.shown()).toBe(old);
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables', '?world=vanilla'));
+  });
+
+  test('a tutorial page reached by an address that still names a tutorial stays, and leaves the name behind', async () => {
+    const saved = demosAt('tables/resize', '?world=vanilla&tut=menu');
+    render(<TestApp at={saved}/>);
+
+    expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/resize', '?world=vanilla'));
   });
 
   test('should stay on the tables tab when the name it gives is one every object has, not a tutorial', async () => {
@@ -290,6 +297,6 @@ describe('a link saved to an old tables tutorial address', () => {
     render(<TestApp at={old}/>);
 
     expect(await tablesTab.storyListed('Move a column')).toBeInTheDocument();
-    expect(appAddress.shown()).toBe(old);
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables'));
   });
 });
