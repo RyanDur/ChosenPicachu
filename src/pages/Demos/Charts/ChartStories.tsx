@@ -137,8 +137,8 @@ const PriceStory: FC = () =>
           <Says>Each period has a length of time, a bucket length for a candle, and its own spacing for the marks on
             the time axis. The most candles the chart holds follows from the first two: the period’s length divided by
             its bucket. The hour has candles of a minute, at most 60 of them, marked every ten minutes. The day has
-            candles of an hour, at most 24 of them, marked every hour. The week has candles of six hours, at most 28 of
-            them, marked every day.</Says>
+            candles of an hour, at most 24 of them, marked every four hours. The week has candles of six hours, at most
+            28 of them, marked every two days.</Says>
           <Says>Choosing a period fetches the past again at that period’s candle size.</Says>
           <Says>When a reader first arrives, the page is already drawn, made when the site was built, and its script
             hasn’t run yet. The browser could open the menu then, since a popover needs no script, but choosing a period
@@ -210,8 +210,8 @@ const PriceStory: FC = () =>
             labels and has the time marks still after it. The <code className="monospaced">~</code> is the
             combinator that picks the siblings that come later, as taught in the accordions
             part <DemoLink to={remembersTheFoldAt}><cite>{remembersTheFoldTitle}</cite></DemoLink>.</Says>
-          <Says>How far apart the time marks sit comes from the period: every ten minutes on the hour chart, every hour
-            on the day chart, every day on the week chart.</Says>
+          <Says>How far apart the time marks sit comes from the period: every ten minutes on the hour chart, every four
+            hours on the day chart, every two days on the week chart.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
