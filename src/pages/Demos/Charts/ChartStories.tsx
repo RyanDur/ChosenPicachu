@@ -262,8 +262,7 @@ const CandlesStory: FC = () =>
           <Says>Prices are placed by the same proportion the price line uses, with the highest high at the top and the
             lowest low at the bottom. Across the chart, <code className="monospaced">bucketPlaces.of</code> gives each candle an equal place and makes the body
             60% of that place wide, so two candles never touch.</Says>
-          <Says><ClassGloss/> A candle that closed at or above its open gets the
-            class <code className="monospaced">up</code>, and one that closed lower gets <code className="monospaced">down</code>.</Says>
+          <Says><ClassGloss/> Each candle’s group wears the class <code className="monospaced">candle</code>.</Says>
           <Says>Some of what a candle looks like is shared with the rest of the site. A shared class is a look that
             lives in the site’s shared style sheet and that an element wears by name; the chart’s own style sheet keeps
             what is not a look: the chart’s size and the wick’s hairline width.</Says>
