@@ -194,7 +194,7 @@ describe('a list of charts', () => {
     await chartsDesk.keys('Price line', 'ArrowDown');
 
     expect(await chartsDesk.findPeriodShown('price', 'day')).toBeInTheDocument();
-    expect(demoPage.urlSearch()).toHaveTextContent('charts=candles%2Cprice%3Aday');
+    expect(demoPage.urlSearch()).toHaveTextContent('charts=candles,price:day');
   });
 
   test('a chart walked by keyboard says where it landed', async () => {
@@ -896,7 +896,7 @@ describe('the workspace’s doorways', () => {
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Price line')).toHaveAttribute('href', chartPageAt('price', '?charts=price%2Ccandles%2Cpressure%2Cpie'));
+    expect(chartsDesk.doorway('Price line')).toHaveAttribute('href', chartPageAt('price', '?charts=price,candles,pressure,pie'));
   });
 
   test('should link the candles doorway to the candles page, carrying the desk', async () => {
@@ -905,7 +905,7 @@ describe('the workspace’s doorways', () => {
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Candles')).toHaveAttribute('href', chartPageAt('candles', '?charts=price%2Ccandles%2Cpressure%2Cpie'));
+    expect(chartsDesk.doorway('Candles')).toHaveAttribute('href', chartPageAt('candles', '?charts=price,candles,pressure,pie'));
   });
 
   test('should link the pressure doorway to the pressure page, carrying the desk', async () => {
@@ -914,7 +914,7 @@ describe('the workspace’s doorways', () => {
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Pressure')).toHaveAttribute('href', chartPageAt('pressure', '?charts=price%2Ccandles%2Cpressure%2Cpie'));
+    expect(chartsDesk.doorway('Pressure')).toHaveAttribute('href', chartPageAt('pressure', '?charts=price,candles,pressure,pie'));
   });
 
   test('should link the pie doorway to the pie page, carrying the desk', async () => {
@@ -923,7 +923,7 @@ describe('the workspace’s doorways', () => {
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Pie')).toHaveAttribute('href', chartPageAt('pie', '?charts=price%2Ccandles%2Cpressure%2Cpie'));
+    expect(chartsDesk.doorway('Pie')).toHaveAttribute('href', chartPageAt('pie', '?charts=price,candles,pressure,pie'));
   });
 });
 
