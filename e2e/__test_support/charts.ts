@@ -93,6 +93,7 @@ export const chartsPage = (page: Page) => {
     report: page.getByRole('status', {name: 'desk report'}),
     verdict: page.getByText(/ on the desk: /),
     backLine: page.getByRole('paragraph').filter({hasText: /^Back: /}),
+    linkToThisDesk: page.getByRole('paragraph').filter({hasText: 'The link to this desk:'}).getByRole('link'),
     leftOut: page.getByRole('paragraph').filter({hasText: 'What the page left out:'}),
     messyDesk: page.getByRole('link', {name: 'try pie,bogus,pie,candles:day', exact: true})
   };

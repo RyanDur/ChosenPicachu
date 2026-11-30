@@ -1,4 +1,4 @@
-import {render} from '@testing-library/react';
+import {render, within} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {theWorkspacePart} from '@pages/Demos/Charts/__test_support';
@@ -72,6 +72,18 @@ describe('the workspace part', () => {
 
       expect(await theWorkspacePart.backLine()).toHaveTextContent(new RegExp('^Back: 3 earlier addresses to go back to\\. '
         + 'An add, a removal and a move with the arrow keys each leave one\\. A drag leaves none\\.$'));
+    });
+
+    test('should give the link to this desk, which opens these charts in this order', async () => {
+      const here = chartPageAt('the-workspace', '?charts=candles,price');
+      render(<TestApp at={here} environment={{origin: 'https://reader.example'}}/>);
+
+      const line = await theWorkspacePart.linkLine();
+
+      expect(line).toHaveTextContent(`The link to this desk: https://reader.example${here}. Anyone who opens it sees `
+        + 'these charts in this order. So does a bookmark of it.');
+      expect(within(line).getByRole('link', {name: `https://reader.example${here}`}))
+        .toHaveAttribute('href', here);
     });
   });
 

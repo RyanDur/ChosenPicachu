@@ -32,6 +32,13 @@ test('a reader who just arrived has no earlier address to go back to', async ({p
   await expect(chartsPage(page).backLine).toHaveText('Back: no earlier address yet. Change the desk, then press Back.');
 });
 
+test('a reader reads the link to their desk, and it is the address they are on', async ({page}) => {
+  await page.goto('demos/charts/the-workspace/?charts=pie,candles');
+  await siteFrame(page).hydrated();
+
+  await expect(chartsPage(page).linkToThisDesk).toHaveText(page.url());
+});
+
 test('a reader who changed the desk once has one earlier address to go back to', async ({page}) => {
   await page.goto('demos/charts/the-workspace/?charts=candles,price');
   await siteFrame(page).hydrated();
