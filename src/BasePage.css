@@ -154,6 +154,7 @@
       }
     }
   }
+
   #root:not(:has(.app-footer)) {
     grid-template-rows:
       [nav-start header-start filter-start] var(--header-block)
