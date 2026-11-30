@@ -11,7 +11,7 @@ const choices: Choice[] = [
   {
     need: 'The trader compares several measures over the same periods.',
     choice: 'A table.',
-    why: 'Measures compared across a shared set of periods is tabular data, and a table is the element built for it: one dimension per axis, headers that name both, and a reading order assistive tech already understands.'
+    why: 'Measures compared across a shared set of periods are tabular data, and a table is the element built for it: one dimension per axis, headers that name both, and a reading order assistive tech already understands.'
   },
   {
     need: 'The numbers stay current by themselves.',
