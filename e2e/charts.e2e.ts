@@ -37,6 +37,7 @@ test('removing a chart leaves focus on the next chart\'s link', async ({page}) =
 
 const aPressOpensTheTutorial = async (page: Page, byTouch: boolean, kind: string, region: string): Promise<void> => {
   await page.goto(`demos/charts/?charts=${kind}`);
+  await siteFrame(page).hydrated();
   const drawing = page.getByRole('region', {name: region, exact: true}).getByRole('figure');
   await drawing.scrollIntoViewIfNeeded();
   const box = await boxOf(drawing, `the ${kind} drawing is not shown`);
