@@ -50,7 +50,9 @@ export const PlatformGivesNow: FC = () => {
                 and <code className="monospaced">field-outlined</code> for the
                 hairline that draws the line between one bar and the next. Summary takes focus, which marks the
                 element the keyboard acts on, and hover itself, where the {input} build carried focus from the
-                hidden {input} to the label.</p>
+                hidden {input} to the label. A button marked unavailable with <code
+                className="monospaced">aria-disabled</code> stays focusable, so the first rule still draws its ring,
+                and the second leaves out the approach color and the glow.</p>
               <Snippet label="CSS" lines={[
                 ...carve.unit(accordionsCss, '.info-label {\n      display: flex;\n      padding'), lines.blank,
                 ...carve.unit(surfaceCss, '.inverse-filled {'), lines.blank,
