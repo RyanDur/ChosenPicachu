@@ -150,12 +150,13 @@ describe('the links to other tabs', () => {
     ]);
   });
 
-  test('should link, on let’s build this feature’s page, only the next tab', async () => {
+  test('should link, on let’s build this feature’s page, the dials it glosses to the tab that defines them', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
 
     const tab = await demoTabs.arrivedOn('Z-index');
 
     expect(demoPage.linksToTabsIn(tab)).toEqual([
+      ['dials', `${Paths.demos}accordions/`],
       ['Next tab: Drag sort', `${Paths.demos}drag-and-drop/`]
     ]);
   });
