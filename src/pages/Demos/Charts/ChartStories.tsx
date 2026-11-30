@@ -460,7 +460,7 @@ const PressureStory: FC = () =>
         <Codes>
           <Snippet label="HTML" lines={[
             ...carve.between(pressureSource, '<ShapedPressure.Provider', '</ShapedPressure.Provider>'), lines.blank,
-            ...carve.between(pressureBarsSource, '<svg className="pressures"', '</svg>')
+            ...carve.markup(pressureBarsSource, '<svg className="pressures"', '</svg>')
           ]}/>
           <Snippet label="CSS" lines={[
             ...carve.unit(pressureBarsCss, '.midline {'), lines.blank,
