@@ -18,5 +18,5 @@ export const dialChoices = {
     {words: 'Animate', value: 'animated'},
     {words: 'Static', value: 'static'}
   ],
-  chart: inOrder.chartsBuilt.map(value => ({words: chartWords[value], value}))
+  builds: inOrder.chartsBuilt.map(value => ({words: chartWords[value], value}))
 } as const;

@@ -4,7 +4,7 @@ import {chartPageAt} from '@pages/Demos/__test_support';
 import {drawTheCandles} from '@pages/Demos/Charts/__test_support';
 import {repository} from '@navigation';
 
-const theCandlesPage = chartPageAt('draw-the-chart', '?chart=candles');
+const theCandlesPage = chartPageAt('draw-the-chart', '?builds=candles');
 
 describe('drawing the candles', () => {
   test('should list each of the four buckets’ open, high, low, close and volume beside the buttons', async () => {
@@ -35,7 +35,7 @@ describe('drawing the candles', () => {
   });
 
   test('should stop asking the reader to add a bucket once every bucket is drawn', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?chart=candles&buckets=7')}/>);
+    render(<TestApp at={chartPageAt('draw-the-chart', '?builds=candles&buckets=7')}/>);
 
     expect(await drawTheCandles.result()).toHaveTextContent(/^7 buckets, 7 candles\.$/);
   });

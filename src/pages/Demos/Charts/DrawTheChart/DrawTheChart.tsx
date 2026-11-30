@@ -255,7 +255,7 @@ const DrawnByHand: FC = () => {
 
 export const DrawTheChart: FC = () => {
   const {place, previous, next} = usePlaceInTheBook()(chartsBook.drawTheChart);
-  const {chart} = useControls();
+  const {builds} = useControls();
   const part = {
     heading: chartsBook.names[chartsBook.drawTheChart],
     headingId: `${chartsBook.drawTheChart}-heading`,
@@ -279,12 +279,12 @@ export const DrawTheChart: FC = () => {
     </header>
     <PartItself>
       <PartOpening>
-        <p className="paragraph">{chart === 'candles'
+        <p className="paragraph">{builds === 'candles'
           ? `${chartKinds.candlesNeed.can}, so that ${chartKinds.candlesNeed.soThat}.`
           : chartsBook.told[chartsBook.drawTheChart].says}</p>
       </PartOpening>
       <section className="part-demo tutorials">
-        {chart === 'candles'
+        {builds === 'candles'
           ? <Exhibit name={candlesName}>
             <DrawnCandles/>
             <ExhibitFoot><strong className="bold">{`${candlesName}.`}</strong> The same buckets of trades, drawn as the

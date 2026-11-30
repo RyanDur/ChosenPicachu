@@ -17,14 +17,14 @@ test('a reader chooses candles on the first chart part and finds them again afte
 });
 
 test('a reader opens a copied address that chose candles and finds candles chosen', async ({page}) => {
-  await page.goto('demos/charts/draw-the-chart/?chart=candles');
+  await page.goto('demos/charts/draw-the-chart/?builds=candles');
   await siteFrame(page).hydrated();
 
   expect(await pillSwitch(page, chooser).chosen()).toBe('candles');
 });
 
 test('a reader who chose candles goes on to the next part and back by its foot, and finds candles still drawn', async ({page}) => {
-  await page.goto('demos/charts/draw-the-chart/?chart=candles');
+  await page.goto('demos/charts/draw-the-chart/?builds=candles');
   await siteFrame(page).hydrated();
 
   await partFoot(page).link('Next: 2. Price line').click();
