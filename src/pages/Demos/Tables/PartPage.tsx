@@ -37,11 +37,10 @@ export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
   const {previous, next} = usePartsBeside()(part);
   const place = `${demoTab.names[DemoTopics.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
   return <ThePart value={{heading: name, headingId: `${part}-heading`, place, previous, next}}><PartSection>
+    {opensTheTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader
+      about their day, and they tell us what gets in their way. We find the needs in what they said, write a story from
+      those needs, and build the story in pieces. After each piece we put the table in front of the trader again.</p>}
     <PartItself>
-      {opensTheTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader
-        about their day, and they tell us what gets in their way. We find the needs in what they said, write a story
-        from those needs, and build the story in pieces. After each piece we put the table in front of the trader
-        again.</p>}
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
       <WorldDial/>
       <section className="part-demo tutorials">

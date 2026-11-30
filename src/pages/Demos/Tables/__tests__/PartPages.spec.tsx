@@ -54,6 +54,14 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab().tabsOpeningLeads(theNeed)).toBe(true);
   });
 
+  test('the tab’s own opening on the need’s page stands outside the part, so the part opens with its own title', async () => {
+    render(<TestApp at={theNeedsPage}/>);
+
+    await tablesTab().place();
+
+    expect(tablesTab().tabsOpeningInPart(theNeed)).toBe(false);
+  });
+
   test('the sketch’s page leaves the tab’s own opening to the need’s page', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
