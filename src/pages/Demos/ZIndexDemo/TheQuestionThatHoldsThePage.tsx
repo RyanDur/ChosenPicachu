@@ -1,10 +1,10 @@
 import {FC, ReactNode, useCallback, useId, useRef} from 'react';
 import {maybe, not} from '@ryandur/sand';
-import {useHydrated} from '@components';
+import {Button, classNames, useHydrated} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
-import {LittleButton} from './LittleButton';
+import {littleButtonLook} from './littleButtonLook';
 import {PartTermLink} from './PartTermLink';
 import {zIndexParts} from './part-pages';
 import {TextOnThePage} from './TextOnThePage';
@@ -103,20 +103,21 @@ export const TheQuestionThatHoldsThePage: FC = () => {
             <section className="plan-blue hairline-outline rounded-corners">
               <header className="words-and-button">
                 <p className="paragraph">Card one</p>
-                <LittleButton className="page-button" onClick={open} disabled={not(hydrated)}>Delete card</LittleButton>
+                <Button type="button" onClick={open} disabled={not(hydrated)}
+                  className={classNames(littleButtonLook, 'page-button')}>Delete card</Button>
               </header>
               <dialog key={way} ref={holdsTheDialog} aria-labelledby={questionId}
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
                 <p id={questionId} className="paragraph">Delete this card?</p>
                 <form method="dialog" className="answers">
-                  <LittleButton type="submit">Cancel</LittleButton>
-                  <LittleButton type="submit">Delete</LittleButton>
+                  <Button type="submit" className={littleButtonLook}>Cancel</Button>
+                  <Button type="submit" className={littleButtonLook}>Delete</Button>
                 </form>
               </dialog>
             </section>
             <section className="words-and-button plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
-              <LittleButton className="page-button">Open</LittleButton>
+              <Button type="button" className={classNames(littleButtonLook, 'page-button')}>Open</Button>
             </section>
           </section>
         </section>

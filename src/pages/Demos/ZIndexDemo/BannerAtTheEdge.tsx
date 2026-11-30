@@ -1,10 +1,11 @@
 import {FC, ReactNode} from 'react';
+import {Button} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
-import {LittleButton} from './LittleButton';
+import {littleButtonLook} from './littleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import sheet from './BannerAtTheEdge.css?sample';
 import './ZIndexDemo.css';
@@ -94,7 +95,7 @@ const fourTexts = ['first', 'second', 'third', 'fourth'];
 
 const TheBanner: FC = () => <p className="banner words-and-button plan-mint hairline-outline rounded-corners caption">
   <span>Banner · 9999</span>
-  <LittleButton aria-label="Dismiss the banner">×</LittleButton>
+  <Button type="button" aria-label="Dismiss the banner" className={littleButtonLook}>×</Button>
 </p>;
 
 const TheHelpButton: FC = () =>
@@ -126,13 +127,13 @@ export const BannerAtTheEdge: FC = () => {
           <section className="little-page tab-stops focus-ringed" aria-label="The little page" tabIndex={0}>
             <section className="one little-card words-and-button plan-blue ink-dashed-outline rounded-corners">
               <p className="paragraph">Card one</p>
-              <LittleButton>Raise a banner</LittleButton>
+              <Button type="button" className={littleButtonLook}>Raise a banner</Button>
               {step === 'written-in-a-card' && <TheBanner/>}
             </section>
             <TextOnThePage/>
             <section className="two little-card words-and-button plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two · 1</p>
-              <LittleButton>Open</LittleButton>
+              <Button type="button" className={littleButtonLook}>Open</Button>
             </section>
             {fourTexts.map(text => <TextOnThePage key={text}/>)}
             {step !== 'written-in-a-card' && <TheBanner/>}

@@ -7,6 +7,7 @@ import {useSearchParamsObject} from '@navigation/search-params';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
+import {littleButtonLook} from './littleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuInTheTopLayer.css?sample';
@@ -93,9 +94,6 @@ const comparedWith = {
   cardOneRaised: 'nothing. Card two has no z-index, so card one’s 9999 has nothing to be compared with. Position alone lifts card one over card two’s edge, and the list is above both in the top layer.'
 };
 
-const buttonLook =
-  'button little-button card hairline-outline rounded-corners paragraph ink attentive reachable badge-before alarm-badge-before';
-
 export const MenuInTheTopLayer: FC = () => {
   const {'card-one-z': cardOneZ, updateSearchParams, removeSearchParams} = useSearchParamsObject({
     'card-one-z': schema.literalUnion('9999')
@@ -133,19 +131,19 @@ export const MenuInTheTopLayer: FC = () => {
             <TextOnThePage/>
             <section className="one little-card words-and-button plan-blue hairline-outline rounded-corners">
               <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
-                className={buttonLook}>Sort by</button>
+                className={littleButtonLook}>Sort by</button>
               <p className="paragraph">Card one</p>
               <ul id={listId} popover="auto" aria-labelledby={sortById} className={listLook}>
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <button type="button" tabIndex={0} popoverTarget={listId} popoverTargetAction="hide"
-                    className={buttonLook}>{choice}</button>
+                    className={littleButtonLook}>{choice}</button>
                 </li>)}
               </ul>
             </section>
             <section className="two little-card words-and-button plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
               <button type="button" tabIndex={0}
-                className={buttonLook}>Open</button>
+                className={littleButtonLook}>Open</button>
             </section>
           </section>
         </section>

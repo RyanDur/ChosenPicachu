@@ -17,6 +17,7 @@ export const dialogExhibit = (page: Page) => {
     .getByRole('radio', {name: way, exact: true, checked: true, includeHidden: true});
   const showsTheWay = (way: OpenedWith): Promise<void> => chosenPill(way).waitFor({state: 'attached'});
   const deleteCard = exhibit.getByRole('button', {name: 'Delete card', exact: true});
+  const littlePage = exhibit.getByRole('region', {name: 'The little page', exact: true});
   const dialog = page.getByRole('dialog', {name: 'Delete this card?', exact: true});
   const cardTwo = exhibit.getByText('Card two', {exact: true});
   const focusStop = (): Promise<FocusStop> => page.evaluate(() => ({
@@ -32,6 +33,11 @@ export const dialogExhibit = (page: Page) => {
       await showsTheWay(way);
     },
     showsTheWay,
+    tabFromTheLittlePage: async (): Promise<void> => {
+      await siteFrame(page).hydrated();
+      await littlePage.focus();
+      await page.keyboard.press('Tab');
+    },
     openTheDialog: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       await deleteCard.focus();
