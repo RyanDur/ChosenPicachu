@@ -32,6 +32,7 @@ export const Axes: FC<Props> = ({
   const period = useDesk().periodOf(kind);
   const ticksOf = periodDisplay.ticks[period];
   const timePattern = periodDisplay.timePattern[period];
+  const placedTicks = extent.map(({times}) => placed(times, ticksOf(times), headroomMilliseconds));
   return <>
     <p className="y-labels caption">{extent.map(({high, low}) => <>
       <data value={high}>{scaleText(high)}</data>
@@ -39,7 +40,7 @@ export const Axes: FC<Props> = ({
       <data value={low}>{scaleText(low)}</data>
     </>).orNull()}</p>
     {children}
-    <p className="x-labels caption">{extent.map(({times}) => placed(times, ticksOf(times), headroomMilliseconds).map(tick =>
+    <p className="x-labels caption">{placedTicks.map(ticks => ticks.map(tick =>
       <time key={tick.at}
         className="tick"
         dateTime={new Date(tick.at).toISOString()}
