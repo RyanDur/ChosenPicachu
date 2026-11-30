@@ -169,41 +169,9 @@
     gap: var(--base);
   }
 
-  .sketched {
-    inline-size: 100%;
-
-    .header-cell {
-      text-align: start;
-    }
-  }
-
-  /* width, not inline-size: a name turned on its side reads inline-size as its height */
-  .sketched-measure {
-    width: 14%;
-  }
-
-  .sketched-lookback {
-    white-space: nowrap;
-  }
-
   @media (width <= 600px) {
     .design-still {
       padding: var(--base);
-    }
-
-    .sketched .sketched-measure {
-      vertical-align: bottom;
-      text-align: center;
-    }
-
-    .sketched-name {
-      display: inline-block;
-      writing-mode: vertical-rl;
-      rotate: 180deg;
-    }
-
-    .sketched-lookback {
-      white-space: normal;
     }
   }
 

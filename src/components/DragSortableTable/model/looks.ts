@@ -31,7 +31,7 @@ const placement = ({seat, drift, settlingFrom, shove}: Placement): CSSProperties
   };
 };
 
-const rowHeaderCell = ['cell', 'row-header'] as const;
+const rowHeaderCell = ['row-header', 'cell'] as const;
 
 const headerCell = ['cell', 'header-cell'] as const;
 

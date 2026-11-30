@@ -1,6 +1,7 @@
 import {FC, useId} from 'react';
 import {Exhibit} from '../../Exhibit';
 import {cellHeadingLook} from './cellHeadingLook';
+import './DesignAsk.css';
 
 const heading = {need: 'the need', choice: 'what we choose', why: 'why'};
 
@@ -63,7 +64,7 @@ const unanswered = [
 
 const headingLook = 'caption uppercase';
 
-const headerLook = 'cell header-cell muted-rule-after muted-bar-below';
+const headerLook = 'header-cell cell muted-rule-after muted-bar-below';
 const cellLook = 'cell muted-rule-after muted-rule-below';
 
 const Sketch: FC = () =>

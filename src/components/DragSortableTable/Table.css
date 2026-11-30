@@ -1,4 +1,15 @@
 .fancy-table {
+  border-collapse: separate;
+  border-spacing: 0;
+
+  .cell {
+    padding: var(--base-x-1_25);
+  }
+
+  .body .cell {
+    vertical-align: middle;
+  }
+
   &.apportioned .body .cell {
     min-width: 0;
     text-overflow: ellipsis;
@@ -8,6 +19,9 @@
 
   .header-cell {
     position: relative;
+    height: var(--base-x-5);
+    vertical-align: middle;
+    padding: 0 0 0 var(--base-x-1_25);
 
     &:has(.resize-handle) {
       padding-inline-end: var(--base-x-2);
