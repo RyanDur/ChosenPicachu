@@ -38,7 +38,7 @@ describe('the tables parts panel', () => {
 
     const index = await partsIndex.find();
 
-    expect(partsIndex.titlesIn(index)).toEqual(['Start with the need, and let it pick the element',
+    expect(partsIndex.titlesIn(index)).toEqual(['Start with the need',
       'Sketch a design from the need', 'Slice the design into stories', 'Read the market in a table',
       'Watch the market live', 'Move a column', 'Move a row', 'Order the rows by a measure', 'Widen a column']);
   });

@@ -12,7 +12,7 @@ describe('the tables parts list', () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     expect(await tablesTab().partsIn('What the trader asked for')).toEqual([
-      ['Start with the need, and let it pick the element', demosAt('tables/the-need-and-its-clues')],
+      ['Start with the need', demosAt('tables/the-need-and-its-clues')],
       ['Sketch a design from the need', demosAt('tables/the-sketch')],
       ['Slice the design into stories', demosAt('tables/the-slices')]
     ]);

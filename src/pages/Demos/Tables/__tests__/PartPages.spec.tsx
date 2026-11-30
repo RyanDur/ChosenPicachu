@@ -6,7 +6,7 @@ import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {explanation, listings, recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {titleAbove} from '@__test_support/title-above';
 
-const theNeed = 'Start with the need, and let it pick the element';
+const theNeed = 'Start with the need';
 const theNeedsPage = demosAt('tables/the-need-and-its-clues');
 const theSketch = 'Sketch a design from the need';
 const theSketchsPage = demosAt('tables/the-sketch');
@@ -44,25 +44,23 @@ describe('the live table’s exhibit', () => {
 });
 
 describe('the tables tab’s parts, each on its own page', () => {
-  test('following the need and its clues from the tables tab opens its page', async () => {
+  test('following the need from the tables tab opens its page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab().followPart(theNeed);
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(theNeedsPage);
     expect(await tablesTab().place()).toBeVisible();
-    expect(tablesTab().table('the clues').rows).toHaveLength(5);
+    expect(tablesTab().wordsQuoted()).toHaveLength(6);
   });
 
-  test('the need’s page shows the live table, then only the need and its clues', async () => {
+  test('the need’s page shows the live table, then only the need', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     await tablesTab().place();
 
     expect(aggregations.card()).toBeVisible();
-    const clues = tablesTab().table('the clues');
-    expect(clues.columns).toHaveLength(2);
-    expect(clues.rows).toHaveLength(5);
+    expect(tablesTab().wordsQuoted()).toHaveLength(6);
     expect(tablesTab().titleShown('Sketch a design from the need')).not.toBeInTheDocument();
   });
 
@@ -81,12 +79,17 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab().titles(theNeed)).toHaveLength(1);
   });
 
-  test('the need’s page cites the z-index part that names its clues', async () => {
+  test('the need’s page links each tab it builds on to that tab', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     await tablesTab().place();
 
-    expect(demoPage.linksToPageIn(demoPage.part(theNeed), demosAt('z-index/lets-build-this-feature'))).toEqual([['Let’s build this feature', demosAt('z-index/lets-build-this-feature')]]);
+    expect(demoPage.linksToTabsIn(tablesTab().buildsOn())).toEqual([
+      ['charts tab', demosAt('charts')],
+      ['drag sort tab', demosAt('drag-and-drop')],
+      ['z-index tab', demosAt('z-index')],
+      ['accordions tab', demosAt('accordions')]
+    ]);
   });
 
   test('the build chosen on the tables tab carries into the part it opens', async () => {
@@ -106,12 +109,12 @@ describe('the tables tab’s parts, each on its own page', () => {
     ]);
   });
 
-  test('the tables tab leads to the need’s page instead of showing its clues', async () => {
+  test('the tables tab leads to the need’s page instead of showing what the trader told us', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab().partLink(theNeed);
 
-    expect(tablesTab().tableShown('the clues')).not.toBeInTheDocument();
+    expect(tablesTab().whatTheTraderToldShown()).not.toBeInTheDocument();
   });
 
   test('should title the need’s page with its tab', async () => {
@@ -143,7 +146,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(aggregations.card()).toBeVisible();
     expect(tablesTab().titleShown(unanswered)).toBeVisible();
-    expect(tablesTab().tableShown('the clues')).not.toBeInTheDocument();
+    expect(tablesTab().whatTheTraderToldShown()).not.toBeInTheDocument();
     expect(tablesTab().titleShown('Slice the design into stories')).not.toBeInTheDocument();
   });
 
@@ -192,7 +195,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     render(<TestApp at={demosAt('tables/the-sketch', '?world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 1. Start with the need, and let it pick the element', demosAt('tables/the-need-and-its-clues', '?world=vanilla')],
+      ['Previous: 1. Start with the need', demosAt('tables/the-need-and-its-clues', '?world=vanilla')],
       ['Next: 3. Slice the design into stories', demosAt('tables/the-slices', '?world=vanilla')]
     ]);
   });

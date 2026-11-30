@@ -1,0 +1,56 @@
+import {FC, Fragment, useId} from 'react';
+import {classNames} from '@components';
+import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
+import {DemoTopics} from '@pages/Demos';
+import {TabLink} from '@pages/Demos/TabLink';
+import './StartWithTheNeed.css';
+
+const headingLook = 'caption uppercase';
+
+const needs: [string, string][] = [
+  ['the numbers are old', 'The numbers have to stay current by themselves.'],
+  ['never next to each other', 'The trader compares measures with each other, and chooses which ones sit side by side.'],
+  ['changes through the day', 'The order belongs to the trader, and they change it while they work.'],
+  ['on top without hunting for it',
+    'What matters most has to reach the top, placed by the trader’s hand or ranked by a number they choose.'],
+  ['can’t read them to the cent', 'Every number has to be readable in full.'],
+  ['I don’t want to wait for it', 'A change shows at once, with nothing to submit and no page to reload.']
+];
+
+export const StartWithTheNeed: FC = () => {
+  const buildsOnId = useId();
+  return <>
+    <section className="what-the-trader-told-us" aria-label="What the trader asked for">
+      <h3 className={headingLook}>What the trader told us</h3>
+      <p className="paragraph">We asked a trader how they follow the market through a day. This is part of what they
+        said.</p>
+      <figure className={quotationLook}>
+        <blockquote><p className={classNames(quoteLook, 'paragraph')}>I watch the market all day. By the time I refresh
+          the page, the numbers are old. I’m always comparing the same few things, buys against sells, and they are
+          never next to each other. What matters most to me changes through the day, and I want it on top without
+          hunting for it. Some of the prices are cut off, so I can’t read them to the cent. And when I change
+          something, I don’t want to wait for it.</p></blockquote>
+        <figcaption className={attributionLook}>a trader</figcaption>
+      </figure>
+      <h3 className={headingLook}>The needs in it</h3>
+      <dl className="needs-in-it">
+        {needs.map(([words, need]) => <Fragment key={words}>
+          <dt className="paragraph italic">“{words}”</dt>
+          <dd className="paragraph">{need}</dd>
+        </Fragment>)}
+      </dl>
+    </section>
+    <p className="sub-title">These six needs are what we design for. Nothing in them says what the page will look like
+      yet.</p>
+    <section className="what-this-tab-builds-on" aria-labelledby={buildsOnId}>
+      <h3 id={buildsOnId} className={headingLook}>What this tab builds on</h3>
+      <p className="paragraph">Most of what this table needs is already built, so this tab points to it and does not go
+        through it again. The live feed, the trades and Maybe are from the <TabLink to={DemoTopics.charts}>charts
+          tab</TabLink>. The drag is from the <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink>. The popover,
+        the top layer, and React with its component, state and event are from
+        the <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink>. A class and a dial are from
+        the <TabLink to={DemoTopics.accordions}>accordions tab</TabLink>. What is new here is the table element, the
+        store that keeps the table current, a drag inside a table, and a column that resizes.</p>
+    </section>
+  </>;
+};
