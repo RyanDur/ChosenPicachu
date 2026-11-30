@@ -4,7 +4,7 @@ import {exhibitReads} from './exhibit-reads';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
-type ResultLabel = 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'For a screen reader:' | 'Compared with:';
+type ResultLabel = 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'Compared with:';
 
 const exhibitRegion = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'The banner, at the window’s edge'});
