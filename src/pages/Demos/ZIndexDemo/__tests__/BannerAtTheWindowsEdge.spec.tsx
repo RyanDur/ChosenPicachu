@@ -52,13 +52,13 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     await bannerAtTheWindowsEdge.comesFromThe('top');
 
-    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" class="slides from-top" popover="manual">');
+    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" class="saved slides from-top" popover="manual">');
   });
 
-  test('should leave the banner without classes in the HTML while nothing is set', async () => {
+  test('should write only the banner’s own class in the HTML while nothing is set, so the margin rule matches it', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
-    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" popover="manual">');
+    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" class="saved" popover="manual">');
   });
 
   test('should name the banner’s × in the HTML, as the window’s × is named', async () => {
