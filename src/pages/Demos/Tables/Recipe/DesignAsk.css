@@ -39,8 +39,11 @@
 }
 
 @media (width <= 600px) {
-  .sketched .header-cell.sketched-measure {
+  .sketched .row .header-cell {
     vertical-align: bottom;
+  }
+
+  .sketched .header-cell.sketched-measure {
     text-align: center;
   }
 
