@@ -53,4 +53,11 @@ describe('the workspace part', () => {
       expect(await theWorkspacePart.verdict()).toHaveTextContent(/^1 chart on the desk: Pie\.$/);
     });
   });
+
+  test('should offer a messy desk to try, keeping the reader\'s other dials', async () => {
+    render(<TestApp at={chartPageAt('the-workspace', '?pace=lazy&charts=candles')}/>);
+
+    expect(await theWorkspacePart.tryLink())
+      .toHaveAttribute('href', chartPageAt('the-workspace', '?pace=lazy&charts=pie,bogus,pie,candles:day'));
+  });
 });

@@ -13,6 +13,7 @@ import {usePlaceInTheBook} from './usePlaceInTheBook';
 import {ChartDesk} from './ChartDesk';
 import {DeskVerdict} from './DeskVerdict';
 import {LeftOutLine} from './LeftOutLine';
+import {MessyDeskLink} from './MessyDeskLink';
 import {deskExhibit} from './desk-exhibit';
 import '../Tutorials.css';
 
@@ -52,6 +53,7 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">The <TabLink to={DemoTopics.accordions}>dials</TabLink> on this site are
             kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
+          <p className="paragraph"><MessyDeskLink/></p>
           <ChartDesk/>
           <DeskVerdict/>
           <LeftOutLine/>
