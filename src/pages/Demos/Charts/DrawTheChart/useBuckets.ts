@@ -4,6 +4,7 @@ import {Drawing, handDrawn} from './hand-drawn';
 
 type Buckets = {
   drawing: Drawing;
+  allDrawn: boolean;
   addTheNextBucket: () => void;
   startAgain: () => void;
 };
@@ -14,7 +15,8 @@ export const useBuckets = (): Buckets => {
     {buckets: handDrawn.fewest});
   return {
     drawing: handDrawn.ofBuckets(buckets),
-    addTheNextBucket: () => updateSearchParams({buckets: Math.min(buckets + 1, handDrawn.most)}),
+    allDrawn: buckets === handDrawn.most,
+    addTheNextBucket: () => updateSearchParams({buckets: buckets + 1}),
     startAgain: () => removeSearchParams(['buckets'])
   };
 };

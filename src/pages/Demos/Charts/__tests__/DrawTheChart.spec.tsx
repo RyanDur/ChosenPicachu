@@ -126,12 +126,12 @@ describe('drawing the chart', () => {
     expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104$/);
   });
 
-  test('should stay at seven buckets when the reader adds another', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?buckets=7')}/>);
+  test('should stop offering the next bucket once the seventh is drawn', async () => {
+    render(<TestApp at={chartPageAt('draw-the-chart', '?buckets=6')}/>);
 
     await drawTheChart.addTheNextBucket();
 
-    expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104, 98, 102, 109$/);
+    expect(await drawTheChart.theNextBucket()).toBeDisabled();
   });
 
   test('should go back to the first four buckets when the reader starts again', async () => {
