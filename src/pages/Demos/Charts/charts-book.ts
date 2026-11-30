@@ -30,7 +30,7 @@ const ordinalOf = (part: ChartPart): number => all.indexOf(part) + 1;
 const numbered = (part: ChartPart): string => `${ordinalOf(part)}. ${names[part]}`;
 
 // generatePath drops the route's trailing slash, and the prerendered pages live at the slashed address.
-const address = (part: ChartPart): string => `${generatePath(Paths.chartTutorial, {kind: part})}/`;
+const address = (part: ChartPart): string => `${generatePath(Paths.chartTutorial, {part})}/`;
 
 const shownAt = (pathname: string): Maybe<ChartPart> => maybe(all.find(part => pathname === address(part)));
 
