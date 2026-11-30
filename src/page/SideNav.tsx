@@ -2,9 +2,9 @@ import {FC, MouseEvent, PropsWithChildren, useContext} from 'react';
 import {is, not} from '@ryandur/sand';
 import {Link, NavLink, useMatch} from 'react-router';
 import {Paths} from '@navigation';
+import {addressQuery} from '@navigation/search-params';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {practiceAddress} from '@pages/Practice';
-import {queryString} from '@transport';
 import {opening} from '@pages/Gallery';
 import {siteNav} from './siteNav';
 import {PageUnknown} from './PageUnknown';
@@ -43,7 +43,7 @@ export const SideNav: FC = () =>
     <SectionLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}>Demos</SectionLink>
     <RailLink id="navigate-users" to={Paths.users}>Users</RailLink>
     <RailLink id="navigate-form"
-      to={`${Paths.artGallery}${queryString.from({
+      to={`${Paths.artGallery}${addressQuery.from({
         page: opening.page,
         size: opening.size,
         tab: opening.museum

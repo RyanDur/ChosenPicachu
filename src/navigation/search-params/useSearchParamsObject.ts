@@ -1,8 +1,8 @@
-import {NavigateOptions, useSearchParams} from 'react-router';
-import {queryString} from '@transport';
+import {NavigateOptions, useNavigate, useSearchParams} from 'react-router';
 import {has, maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
+import {addressQuery} from './address-query';
 
 const filterEmpty = (params: {[key: string]: string | number}) =>
   Object.entries(params).reduce((kept, [key, value]) => has(value) ? {...kept, [key]: value} : kept, {});
@@ -47,26 +47,27 @@ export function useSearchParamsObject<T extends Params>(
   decoders: ParamDecoders<T>,
   defaults: Partial<T> = {}
 ): SearchParamsObject<T, Record<never, never>> {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [shown] = useSearchParamsOnceHydrated();
   const given: Partial<T> = {...defaults, ...decodeParams(decoders, Object.fromEntries(shown.entries()))};
 
   const searchFromShown = (params = {}): string =>
-    queryString.from({...Object.fromEntries(shown.entries()), ...filterEmpty(params)});
+    addressQuery.from({...Object.fromEntries(shown.entries()), ...filterEmpty(params)});
 
   const searchFromAddress = (params = {}): string =>
-    queryString.from({...Object.fromEntries(searchParams.entries()), ...filterEmpty(params)});
+    addressQuery.from({...Object.fromEntries(searchParams.entries()), ...filterEmpty(params)});
 
   const without = (params: string[]): [string, string][] =>
     Array.from(searchParams.entries()).filter(([key]) => not(params.includes(key)));
 
-  const searchWithout = (params: string[]): string => queryString.from(Object.fromEntries(without(params)));
+  const searchWithout = (params: string[]): string => addressQuery.from(Object.fromEntries(without(params)));
 
   const removeSearchParams = (params: string[], options?: NavigateOptions) =>
-    setSearchParams(without(params), {...keepingThePlace, ...options});
+    void navigate({search: searchWithout(params)}, {...keepingThePlace, ...options});
 
   const updateSearchParams = (params = {}, {without: dropped = [], ...options}: UpdateOptions = {}) =>
-    setSearchParams({...Object.fromEntries(without(dropped)), ...filterEmpty(params)},
+    void navigate({search: addressQuery.from({...Object.fromEntries(without(dropped)), ...filterEmpty(params)})},
       {...keepingThePlace, ...options});
 
   return {
