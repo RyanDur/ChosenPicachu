@@ -7,9 +7,11 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
+import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
 import {chartsBook} from './charts-book';
 import {usePlaceInTheBook} from './usePlaceInTheBook';
-import {Workspace} from './Workspace';
+import {ChartDesk} from './ChartDesk';
+import {deskExhibit} from './desk-exhibit';
 import '../Tutorials.css';
 
 export const TheWorkspace: FC = () => {
@@ -25,7 +27,7 @@ export const TheWorkspace: FC = () => {
     <PartItself>
       <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.theWorkspace].says}</p></PartOpening>
       <section className="part-demo tutorials">
-        <Workspace>
+        <Exhibit name={deskExhibit.name}>
           <p className="paragraph">Each chart answers one question about the same trades. The price line shows where the
             price went. Pressure shows whether buyers or sellers took it there. Read one above the other, the two answer
             a question that neither answers alone: the price rose, and buyers drove it. The workspace is where a trader
@@ -48,7 +50,9 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">The <TabLink to={DemoTopics.accordions}>dials</TabLink> on this site are
             kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
-        </Workspace>
+          <ChartDesk/>
+          <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
+        </Exhibit>
       </section>
       <PartFoot/>
     </PartItself>

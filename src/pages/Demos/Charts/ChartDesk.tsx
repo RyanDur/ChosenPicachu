@@ -1,5 +1,5 @@
 import {Entry, Item, Menu} from '@components/Menu';
-import {FC, PropsWithChildren, useState} from 'react';
+import {FC, useState} from 'react';
 import {Link} from 'react-router';
 import {maybe, Maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
@@ -20,8 +20,7 @@ import {Candles} from './Candles';
 import {Pressure} from './Pressure';
 import {Pie} from './Pie';
 import {LeftOutLine} from './LeftOutLine';
-import {Exhibit, ExhibitFoot} from '../Exhibit';
-import './Workspace.css';
+import './ChartDesk.css';
 
 const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
   maybe(pressed.closest('li'))
@@ -29,7 +28,7 @@ const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
     .mBind(list => maybe(list.children[at]))
     .mBind(neighbor => maybe([...neighbor.children].find(child => child instanceof HTMLAnchorElement)));
 
-export const Workspace: FC<PropsWithChildren> = ({children}) => {
+export const ChartDesk: FC = () => {
   const {tradeProduct} = useEnvironment();
   const carried = useCarriedAddress();
   const status = useMarketRead(marketReads.feedStatus);
@@ -53,8 +52,7 @@ export const Workspace: FC<PropsWithChildren> = ({children}) => {
     });
   const plural = seats.length > 1;
 
-  return <Exhibit name="A desk of charts, kept in the address">
-    {children}
+  return <>
     <header className="desk-controls veiled-rule-below">
       <p className="paragraph bold ink">{`Bitcoin, live: every ${tradeProduct} trade on Coinbase`}</p>
       <output className={classNames('status', 'muted-ink', 'tracked', feedStatus.lamp[status])} aria-label="feed">{feedStatus.words[status]}</output>
@@ -103,9 +101,5 @@ export const Workspace: FC<PropsWithChildren> = ({children}) => {
     })}
     </ol>
     <LeftOutLine/>
-    <ExhibitFoot>
-      <strong className="bold">A desk of charts, kept in the address.</strong> Add, move and remove charts, and the
-      address changes with them.
-    </ExhibitFoot>
-  </Exhibit>;
+  </>;
 };

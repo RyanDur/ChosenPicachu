@@ -7,13 +7,13 @@ import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {DemoTopics} from '@pages/Demos';
 import {Codes, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import {AThirdFromThePointer} from './Diagrams';
-import workspaceSource from './Workspace.tsx?sample';
+import workspaceSource from './ChartDesk.tsx?sample';
 import travelSource from './useChartTravel.ts?sample';
 import chartTravelSource from './chart-travel.ts?sample';
 import deskSource from './desk.ts?sample';
 import kindsSource from './chart-kinds.ts?sample';
 import crossingSource from '../DragAndDrop/crossing.ts?sample';
-import workspaceCss from './Workspace.css?sample';
+import workspaceCss from './ChartDesk.css?sample';
 import '../Recipe/Recipe.css';
 
 const WorkspaceStory: FC = () =>
