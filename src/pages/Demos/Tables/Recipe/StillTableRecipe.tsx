@@ -45,9 +45,8 @@ const suppliedBy: Record<World, ReactNode> = {
     <Says>The page writes the whole table itself: the <code className="monospaced">table</code>, its caption, the head
       and the body, and after it an <code className="monospaced">output</code>, the move report that tells a screen
       reader what moved, whose <code className="monospaced">for</code> names the
-      table it reports on. The two choices the later steps explain, <code className="monospaced">origin</code>, whether
-      a carried row’s or column’s cells stay visible in their place, and <code className="monospaced">motion</code>,
-      whether moves animate, are classes on the table.</Says>
+      table it reports on. The table wears two classes, <code className="monospaced">hide</code> and <code
+      className="monospaced">animated</code>, and the later steps show what each one does.</Says>
     <Says>The behavior arrives through <code className="monospaced">useDragSortable</code>, a hook. A component is a
       function that writes a piece of the page, as taught in the z-index part <PartLink part="why-the-popover-wins"/>. A
       hook is a function a component calls while it renders. It calls one to keep something across renders, or to read
@@ -70,11 +69,9 @@ const suppliedBy: Record<World, ReactNode> = {
       tells a screen reader what moved, whose <code className="monospaced">for</code> names the table it reports on. One
       attribute, <code className="monospaced">data-drag-sortable</code>, marks the table as
       one that drag-sorts. Each header cell carries <code className="monospaced">data-column</code>, which names its
-      column for the script, so the classes the page writes only dress the cell. The two choices the later steps
-      explain, <code
-      className="monospaced">origin</code>, whether a carried row’s or
-      column’s cells stay visible in their place, and <code className="monospaced">motion</code>, whether moves animate,
-      are classes on the table.</Says>
+      column for the script, so the classes the page writes only dress the cell. The table wears two
+      classes, <code className="monospaced">hide</code> and <code className="monospaced">animated</code>, and the later
+      steps show what each one does.</Says>
     <Says>At boot a script finds every table so marked and calls <code className="monospaced">dragSortable</code> on it.</Says>
     <Says>The call makes the hand, a store of the table’s own. A store is one plain object that holds state and answers
       when asked. It takes actions, records of what happened, through its dispatch, and after each action it calls its
