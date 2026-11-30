@@ -5,7 +5,8 @@ import {theNeed} from './__test_support';
 
 const theNeedsPage = 'demos/tables/the-need-and-its-clues/';
 
-const elements = /\b(elements?|tables?|lists?|grids?|charts?|menus?|buttons?|forms?)\b/i;
+const elements =
+  /\b(elements?|tables?|columns?|rows?|cells?|headers?|lists?|grids?|charts?|menus?|buttons?|links?|dialogs?|inputs?|forms?)\b/i;
 
 test('a reader finds the words each need quotes in what the trader said', async ({page}) => {
   await page.goto(theNeedsPage);
