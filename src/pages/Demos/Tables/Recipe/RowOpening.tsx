@@ -3,7 +3,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {tableTutorials} from '../tutorial-pages';
 
 export const RowOpening: FC = () => <>
-  <p className="paragraph">The trader watches some periods more closely than others, and wants those on top. So each
+  <p className="paragraph">The trader watches some lookbacks more closely than others, and wants those on top. So each
     row gets a grip: a button at the start of the row’s header cell. A button takes the keyboard’s focus, and it has a
     name a screen reader says, “move row 1”.</p>
   <p className="paragraph">The order of the rows goes where the order of the columns went
