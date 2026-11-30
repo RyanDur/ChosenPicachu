@@ -63,6 +63,10 @@ export const tablesTab = () => ({
   tableShown: (name: string): HTMLElement | null => screen.queryByRole('table', {name}),
   wordsQuoted: (): HTMLElement[] =>
     within(screen.getByRole('region', {name: 'What the trader told us'})).getAllByRole('term'),
+  traderSaid: (): HTMLElement =>
+    within(screen.getByRole('region', {name: 'What the trader told us'})).getByRole('blockquote'),
+  needsStated: (): HTMLElement[] =>
+    within(screen.getByRole('region', {name: 'What the trader told us'})).getAllByRole('definition'),
   whatTheTraderToldShown: (): HTMLElement | null => screen.queryByRole('region', {name: 'What the trader told us'}),
   buildsOn: (): HTMLElement => screen.getByRole('region', {name: 'What this tab builds on'}),
   recipeShown: (part: string): HTMLElement | null => screen.queryByRole('region', {name: `build it yourself: ${part}`}),
