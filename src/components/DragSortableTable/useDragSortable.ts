@@ -5,25 +5,16 @@ import {Labeled, Seated, TableColumn, tableStore} from './model';
 import './Table.css';
 import './sortable.css';
 
-export type Origin = 'keep' | 'hide';
-export type Motion = 'animated' | 'static';
-
-export type Choices = {
-  readonly origin: Origin;
-  readonly motion: Motion;
-};
-
 export type Sortable = TableContext & {
   readonly className: string;
 };
 
 export const useDragSortable = <C extends Labeled>(
   columns: readonly TableColumn<C>[],
-  rows: readonly Seated[],
-  {origin, motion}: Choices
+  rows: readonly Seated[]
 ): Sortable => {
   const [hand] = useState(() => tableStore());
   const held = () => hand.state;
   const state = useSyncExternalStore(hand.subscribe, held, held);
-  return {state, columns, rows, dispatch: hand.dispatch, className: classNames('fancy-table', 'sortable', 'apportioned', origin, motion)};
+  return {state, columns, rows, dispatch: hand.dispatch, className: classNames('fancy-table', 'sortable', 'apportioned', 'hide', 'animated')};
 };

@@ -1,9 +1,10 @@
 import * as schema from 'schemawax';
 import type {Placement} from '@banners';
-import type {Motion, Origin} from '@components/DragSortableTable';
 import {inOrder} from './in-order';
 
 export type Pace = 'eager' | 'lazy';
+export type Origin = 'keep' | 'hide';
+export type Motion = 'animated' | 'static';
 export type World = 'react' | 'vanilla';
 export type Track = 'pointer' | 'keyboard';
 export type FoldType = 'inclusive' | 'exclusive';

@@ -1,21 +1,19 @@
 import {FC} from 'react';
-import {Body, BodyEvents, Cell, Column, DraggableColumn, DragSortable, HeaderEvents, Headers, Motion, Origin, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
+import {Body, BodyEvents, Cell, Column, DraggableColumn, DragSortable, HeaderEvents, Headers, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
 import {Measured, Measures, cells} from '../../../Market';
 import {DirectionWord} from '../../DirectionWord';
 import {TableColumn, tableReports, tableReads} from '@components/DragSortableTable/model';
 
 type Props = HeaderEvents & BodyEvents & {
   caption: string;
-  origin: Origin;
-  motion: Motion;
   columns: readonly TableColumn<Measured>[];
   rows: readonly Measures[];
 };
 
 export const EagerTable: FC<Props> = ({
-  caption, origin, motion, columns, rows, onColumnMoved, onSorted, onRowMoved
+  caption, columns, rows, onColumnMoved, onSorted, onRowMoved
 }) => {
-  const sortable = useDragSortable(columns, cells.seated(rows), {origin, motion});
+  const sortable = useDragSortable(columns, cells.seated(rows));
   return <DragSortable value={sortable}>
     <table id="live-aggregations" className={sortable.className}>
       <caption className="off-screen">{caption}</caption>

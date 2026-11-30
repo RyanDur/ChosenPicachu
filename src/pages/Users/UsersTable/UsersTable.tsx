@@ -19,7 +19,7 @@ export const UsersTable: FC = () => {
   const users = useUsersSelector(usersSelectors.users);
   const columns = useUsersSelector(usersSelectors.columns);
 
-  const sortable = useDragSortable(columns, userColumns.seated(users), {origin: 'hide', motion: 'animated'});
+  const sortable = useDragSortable(columns, userColumns.seated(users));
 
   return <DragSortable value={sortable}>
     <table id="users-table" className={sortable.className}>
