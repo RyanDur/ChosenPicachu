@@ -43,11 +43,11 @@ export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({row
         {world === 'react'
           ? <Snippet label="HTML" lines={[
             ...carve.between(sources.grip, '<button', '</button>'),
-            lines.aside('{/* focusable by birth; the keyboard track builds on it */}')
+            lines.aside('{/* focusable by birth; the tabindex is for Safari, whose plain Tab skips buttons */}')
           ]}/>
           : <Snippet label="HTML" lines={[
             ...carve.between(sources.frameHtml, '<button type="button" tabindex="0" data-row-grip', '</button>this minute'),
-            lines.aside('<!-- focusable by birth; the keyboard track builds on it -->')
+            lines.aside('<!-- focusable by birth; the tabindex is for Safari, whose plain Tab skips buttons -->')
           ]}/>}
         {world === 'react'
           ? <Snippet label="TS" lines={[
