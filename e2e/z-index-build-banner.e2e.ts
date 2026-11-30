@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {bannerWindowsEdge, siteFrame} from './__test_support';
+import {bannerWindowsEdge, hydration, siteFrame} from './__test_support';
 
 const address = 'demos/z-index/lets-build-this-feature/';
 
@@ -62,4 +62,18 @@ test('with the side set for a reader who asks for less motion, the exhibit says 
 
   await expect(exhibit.whatItDid).toHaveText(
     'The banner opens in the middle of the window, and stays until we press ×.', {useInnerText: true});
+});
+
+test('before the page’s script runs, the sides the banner comes from are disabled; once it runs, a press sets one', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await hydration(page).holdBack(address);
+  await page.goto(address);
+
+  for (const side of await exhibit.sides.all()) await expect(side).toBeDisabled();
+  await hydration(page).release();
+
+  const left = exhibit.sides.filter({hasText: 'left'});
+  await left.click();
+
+  await expect(left).toHaveAttribute('aria-pressed', 'true');
 });

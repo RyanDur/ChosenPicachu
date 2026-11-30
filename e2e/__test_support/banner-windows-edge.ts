@@ -7,6 +7,7 @@ export const bannerWindowsEdge = (page: Page) => {
   const banner = exhibit.getByRole('paragraph').filter({hasText: /^Saved\./});
   const dismiss = exhibit.getByRole('button', {name: 'dismiss Saved.', exact: true});
   return {
+    sides: exhibit.getByRole('group', {name: 'It comes from the', exact: true}).getByRole('button'),
     banner,
     whatItDid: exhibit.getByRole('status', {name: 'what the banner did', exact: true}),
     saves: async (): Promise<void> => {
