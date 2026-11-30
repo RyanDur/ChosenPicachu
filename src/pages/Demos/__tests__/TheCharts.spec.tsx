@@ -16,6 +16,7 @@ import {format} from 'date-fns';
 import {tradeHistoryRefuses} from '@__test_support/server';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {outOfReadingOrder} from '@__test_support/reading-order';
+import {paragraphOpening} from '@__test_support/paragraph';
 
 describe('a list of charts', () => {
   test('the trader starts with one chart', async () => {
@@ -827,6 +828,18 @@ describe('the charts tab’s introduction', () => {
       ['z-index tab', `${Paths.demos}z-index/`],
       ['drag sort tab', `${Paths.demos}drag-and-drop/`]
     ]);
+  });
+});
+
+describe('the charts tab’s tutorial', () => {
+  test('should say what each of the six parts listed above it does', async () => {
+    render(<TestApp at={demosAt('charts')}/>);
+    await demoPage.findTitle('let’s build this feature');
+
+    expect(paragraphOpening(/^We are going to build this site’s live charts/)).toHaveTextContent(new RegExp(
+      'Each of the six parts listed above is a page of its own\\. The first draws a line by hand\\. Each of the next '
+      + 'four builds one chart from its plan, with the steps that build it from this site’s real code, so what you '
+      + 'read is what runs\\. The last puts them together on one desk\\.'));
   });
 });
 
