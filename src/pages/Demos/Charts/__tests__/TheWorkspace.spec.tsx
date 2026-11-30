@@ -64,25 +64,11 @@ describe('the workspace part', () => {
         .toHaveTextContent(/^“bogus” isn’t a chart\.$/);
     });
 
-    test('should say a reader who just arrived has no earlier address to go back to', async () => {
-      render(<TestApp at={chartPageAt('the-workspace')} environment={{history: {state: {idx: 0}}}}/>);
+    test('should say which changes leave an earlier address for Back', async () => {
+      render(<TestApp at={chartPageAt('the-workspace')}/>);
 
-      expect(await theWorkspacePart.description('Back:'))
-        .toHaveTextContent(/^no earlier address yet\. Change the desk, then press Back\.$/);
-    });
-
-    test('should count one earlier address to go back to', async () => {
-      render(<TestApp at={chartPageAt('the-workspace')} environment={{history: {state: {idx: 1}}}}/>);
-
-      expect(await theWorkspacePart.description('Back:')).toHaveTextContent(new RegExp('^1 earlier address to go back '
-        + 'to\\. An add, a removal and a move with the arrow keys each leave one\\. A drag leaves none\\.$'));
-    });
-
-    test('should count every earlier address to go back to', async () => {
-      render(<TestApp at={chartPageAt('the-workspace')} environment={{history: {state: {idx: 3}}}}/>);
-
-      expect(await theWorkspacePart.description('Back:')).toHaveTextContent(new RegExp('^3 earlier addresses to go back '
-        + 'to\\. An add, a removal and a move with the arrow keys each leave one\\. A drag leaves none\\.$'));
+      expect(await theWorkspacePart.description('Back:')).toHaveTextContent(new RegExp('^an add, a removal and a move '
+        + 'with the arrow keys each leave an earlier address to go back to\\. A drag leaves none\\.$'));
     });
 
     test('should give the link to this desk, which opens these charts in this order', async () => {
