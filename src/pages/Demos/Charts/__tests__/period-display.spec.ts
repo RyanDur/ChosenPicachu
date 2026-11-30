@@ -1,0 +1,106 @@
+import {format} from 'date-fns';
+import {millisecondsInHour, millisecondsInMinute} from 'date-fns/constants';
+import {vi} from 'vitest';
+import {Period} from '../../Market';
+import {periodDisplay} from '../period-display';
+
+const every = (count: number, stepMilliseconds: number, from: string): number[] =>
+  Array.from({length: count}, (_, index) => Date.parse(from) + index * stepMilliseconds);
+
+const ticksShown = (period: Period, times: readonly number[]): string[] =>
+  periodDisplay.ticks[period](times).map(at => format(at, 'MMM d HH:mm'));
+
+const inZone = (zone: string): void => {
+  beforeEach(() => vi.stubEnv('TZ', zone));
+  afterEach(() => vi.unstubAllEnvs());
+};
+
+describe('the hour', () => {
+  inZone('Asia/Kolkata');
+
+  test('has no ticks in an empty window', () => {
+    expect(ticksShown(Period.hour, [])).toEqual([]);
+  });
+
+  test('ticks every ten minutes of the reader\'s clock', () => {
+    expect(ticksShown(Period.hour, every(60, millisecondsInMinute, '2023-11-14T21:00:00Z'))).toEqual([
+      'Nov 15 02:30', 'Nov 15 02:40', 'Nov 15 02:50', 'Nov 15 03:00', 'Nov 15 03:10', 'Nov 15 03:20'
+    ]);
+  });
+});
+
+describe('the day', () => {
+  test('has no ticks in an empty window', () => {
+    expect(ticksShown(Period.day, [])).toEqual([]);
+  });
+
+  describe('five hours behind UTC', () => {
+    inZone('America/New_York');
+
+    test('ticks every fourth hour of the reader\'s day, on the hour', () => {
+      expect(ticksShown(Period.day, every(24, millisecondsInHour, '2023-11-14T21:00:00Z'))).toEqual([
+        'Nov 14 16:00', 'Nov 14 20:00', 'Nov 15 00:00', 'Nov 15 04:00', 'Nov 15 08:00', 'Nov 15 12:00'
+      ]);
+    });
+
+    test('ticks a first time that falls on the hour it keeps', () => {
+      expect(ticksShown(Period.day, every(5, millisecondsInHour, '2023-11-15T05:00:00Z')))
+        .toEqual(['Nov 15 00:00', 'Nov 15 04:00']);
+    });
+
+    test('ticks by the clock across the hour that falls back', () => {
+      expect(ticksShown(Period.day, every(8, millisecondsInHour, '2023-11-05T04:00:00Z')))
+        .toEqual(['Nov 5 00:00', 'Nov 5 04:00']);
+    });
+  });
+
+  describe('five and a half hours ahead of UTC', () => {
+    inZone('Asia/Kolkata');
+
+    test('ticks the reader\'s hours where no candle starts', () => {
+      expect(ticksShown(Period.day, every(24, millisecondsInHour, '2023-11-14T21:00:00Z'))).toEqual([
+        'Nov 15 04:00', 'Nov 15 08:00', 'Nov 15 12:00', 'Nov 15 16:00', 'Nov 15 20:00', 'Nov 16 00:00'
+      ]);
+    });
+  });
+});
+
+describe('the week', () => {
+  const quarterDay = 6 * millisecondsInHour;
+
+  test('has no ticks in an empty window', () => {
+    expect(ticksShown(Period.week, [])).toEqual([]);
+  });
+
+  describe('five hours behind UTC', () => {
+    inZone('America/New_York');
+
+    test('ticks every second midnight of the reader\'s calendar', () => {
+      expect(ticksShown(Period.week, every(28, quarterDay, '2023-11-15T00:00:00Z')))
+        .toEqual(['Nov 15 00:00', 'Nov 17 00:00', 'Nov 19 00:00', 'Nov 21 00:00']);
+    });
+
+    test('ticks a first time that falls on the midnight it keeps', () => {
+      expect(ticksShown(Period.week, every(9, quarterDay, '2023-11-15T05:00:00Z')))
+        .toEqual(['Nov 15 00:00', 'Nov 17 00:00']);
+    });
+  });
+
+  describe('five and a half hours ahead of UTC', () => {
+    inZone('Asia/Kolkata');
+
+    test('ticks the reader\'s midnights where no candle starts', () => {
+      expect(ticksShown(Period.week, every(28, quarterDay, '2023-11-15T00:00:00Z')))
+        .toEqual(['Nov 17 00:00', 'Nov 19 00:00', 'Nov 21 00:00']);
+    });
+  });
+
+  describe('where the clocks jump forward at midnight', () => {
+    inZone('America/Havana');
+
+    test('ticks the start of each day, at midnight again once the jump has passed', () => {
+      expect(ticksShown(Period.week, every(28, quarterDay, '2023-03-10T05:00:00Z')))
+        .toEqual(['Mar 10 00:00', 'Mar 12 01:00', 'Mar 14 00:00', 'Mar 16 00:00']);
+    });
+  });
+});
