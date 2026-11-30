@@ -15,8 +15,7 @@ export const Tutorials: FC = () => {
     <FeaturesAskedFor/>
     <p className="paragraph">
       <TutorialLink tutorial="sort"/> builds the first two features, moving a column and moving a
-      row. <TutorialLink tutorial="menu"/> builds the third, ranking by a measure,
-      and <TutorialLink tutorial="resize"/> builds the fourth, widening a column.
+      row. <TutorialLink tutorial="menu"/> builds the third, and <TutorialLink tutorial="resize"/> the fourth.
     </p>
   </section>;
 };

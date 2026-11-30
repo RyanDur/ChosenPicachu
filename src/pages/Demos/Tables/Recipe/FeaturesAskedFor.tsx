@@ -7,7 +7,7 @@ type Feature = Record<keyof typeof heading, string>;
 const features: Feature[] = [
   {feature: 'Move a column', askedFor: '“comparing side by side”', mouse: 'drag the header', keyboard: 'nudge with arrows'},
   {feature: 'Move a row', askedFor: '“arranged the way I think”', mouse: 'drag the grip', keyboard: 'nudge with arrows'},
-  {feature: 'Rank by a measure', askedFor: '“what matters most on top”', mouse: 'a menu on the header', keyboard: 'the same menu, focused'},
+  {feature: 'Order the rows by a measure', askedFor: '“what matters most on top”', mouse: 'a menu on the header', keyboard: 'the same menu, focused'},
   {feature: 'Widen a column', askedFor: 'precision they can actually read', mouse: 'drag the edge', keyboard: 'arrows on the handle'}
 ];
 
