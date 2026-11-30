@@ -23,8 +23,8 @@ export const ListenersOnce: FC<{buildSource: Sample}> = ({buildSource}) => {
       <Says>No listener here holds state. Where a handler needs the order, it takes the order
         as a function and calls it when the event fires. React remakes its handlers every render
         and never needed the discipline; the vanilla listeners are never remade, so they live by it.</Says>
-      {world === 'vanilla' && <Says><code className="monospaced">dragSortable</code> provides each handle and menu a context: the
-        mounted table and its verbs, <code className="monospaced">lifted</code>, <code className="monospaced">moved</code> and <code className="monospaced">dropped</code> for a drag. <code className="monospaced">dragSortable</code> gives each its context as it wires it; what the context answers about the order it still reads at event time, through the functions the page gave.</Says>}
+      {world === 'vanilla' && <Says><code className="monospaced">dragSortable</code> provides each header, handle and menu a context:
+        the mounted table and its verbs. A header uses <code className="monospaced">lifted</code>, <code className="monospaced">moved</code> and <code className="monospaced">dropped</code> for a drag. <code className="monospaced">dragSortable</code> gives each its context as it wires it; what the context answers about the order it still reads at event time, through the functions the page gave.</Says>}
       <Says>Writing back is the same shape in reverse. Every handler ends in a dispatch of an action
         (<code className="monospaced">columnMovedBeside</code>, <code className="monospaced">lifted</code>, <code className="monospaced">dropped</code>), a record of what happened that one reducer turns into the next state. Whatever changes the order goes up to the page as an event, <code className="monospaced">onColumnMoved</code> in React and <code className="monospaced">column-moved</code> from the table, and comes back down as the next order.</Says>
       {world === 'vanilla' && <Says>The context’s verbs are the build’s own functions, not the actions of the same
