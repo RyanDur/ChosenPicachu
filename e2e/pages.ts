@@ -66,14 +66,14 @@ export const pages: readonly SitePage[] = [
     budgeted: true
   },
   {
-    name: 'the still table',
+    name: 'Read the market in a table',
     path: 'demos/tables/the-still-table/',
     ready: 'main',
     loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: 'trades'}),
     budgeted: true
   },
   {
-    name: 'the live table and the store',
+    name: 'Watch the market live',
     path: 'demos/tables/the-live-table-and-the-store/',
     ready: 'main',
     loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: 'trades'}),

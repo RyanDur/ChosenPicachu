@@ -4,7 +4,7 @@ import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {MenuRecipe} from '../MenuRecipe';
 
-describe('the sort menu recipe', () => {
+describe('the recipe of the tutorial Order the rows by a measure', () => {
   test('the menu story stands in the html world', async () => {
     render(<TestApp at="/?world=vanilla"><MenuRecipe/></TestApp>);
 

@@ -12,13 +12,13 @@ describe('the table tutorials, each on its own page', () => {
     expect(await aggregations.framedBy('Columns and rows that move while the numbers keep arriving')).toBeInTheDocument();
   });
 
-  test('should frame the live table on the sort menu tutorial as a table that keeps its rows in order', async () => {
+  test('should frame the live table on the tutorial Order the rows by a measure as a table that keeps its rows in order', async () => {
     render(<TestApp at={demosAt('tables/menu')}/>);
 
     expect(await aggregations.framedBy('A table that keeps its rows in order')).toBeInTheDocument();
   });
 
-  test('should frame the live table on the drag resize tutorial as a column the trader can widen', async () => {
+  test('should frame the live table on the tutorial Widen a column as a column the trader can widen', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
     expect(await aggregations.framedBy('A column the trader can widen')).toBeInTheDocument();
@@ -43,7 +43,7 @@ describe('the table tutorials, each on its own page', () => {
     expect(tablesTab().recipeShown('Widen a column')).not.toBeInTheDocument();
   });
 
-  test('should give the sort menu its minutes on the tables tab, as 7 min', async () => {
+  test('should give the tutorial Order the rows by a measure its minutes on the tables tab, as 7 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     expect(await tablesTab().minutesOf('Order the rows by a measure')).toHaveTextContent(/^7 min$/);
@@ -79,7 +79,7 @@ describe('the table tutorials, each on its own page', () => {
     expect(await tablesTab().place()).toHaveTextContent('Tables · part 7 of 8');
   });
 
-  test('the first tutorial’s page leads back to the live table’s page and on to the next tutorial, with the build carried', async () => {
+  test('the first tutorial’s page leads back to the part Watch the market live and on to the next tutorial, with the build carried', async () => {
     render(<TestApp at={demosAt('tables/sort', '?world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
@@ -105,7 +105,7 @@ describe('the table tutorials, each on its own page', () => {
     ]);
   });
 
-  test('a tutorial’s page links to the live table’s page, where it starts, with the build carried and both stories open', async () => {
+  test('a tutorial’s page links to the part Watch the market live, where it starts, with the build carried and both stories open', async () => {
     const from = demosAt('tables/menu', '?world=vanilla');
     render(<TestApp at={from}/>);
 
