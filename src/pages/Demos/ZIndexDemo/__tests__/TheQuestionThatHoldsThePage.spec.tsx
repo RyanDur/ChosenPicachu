@@ -31,7 +31,7 @@ describe('the question that holds the page, in a modal with the dialog element',
   test('should say no command opens a dialog as one more box on the page, so show() still needs script', async () => {
     render(<TestApp at={demosAt(aModal, '?opens-with=show')}/>);
 
-    expect(await questionThatHoldsThePage.paragraphOpening('show() opens the dialog'))
+    expect(await questionThatHoldsThePage.howTheWayWorks())
       .toHaveTextContent('No command opens a dialog as one more box on the page, so this way still needs script.');
   });
 

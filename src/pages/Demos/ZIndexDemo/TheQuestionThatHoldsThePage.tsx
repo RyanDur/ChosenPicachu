@@ -158,7 +158,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
         {way === 'show' && <Snippet label="TS" lines={showScript}/>}
       </section>
       <Verdict aria-label="what the dialog did">{verdict}</Verdict>
-      <p className="paragraph">{whatTheWayDid}</p>
+      <output aria-label="how the way works" className="paragraph">{whatTheWayDid}</output>
       <ResultLine label="Where we meet it:">{whereWeMeetIt}</ResultLine>
       <ResultLine label="Tab order:">{tabOrder}</ResultLine>
       <ResultLine label="Closing:">{closing}</ResultLine>
