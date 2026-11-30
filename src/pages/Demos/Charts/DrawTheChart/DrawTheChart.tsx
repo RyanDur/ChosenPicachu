@@ -179,8 +179,9 @@ const CssListing: FC = () => {
 
 const TheDrawing: FC = () => {
   const {first, newest, points, highest, lowest, side} = useBuckets().drawing;
-  return <section className="little-window card hairline-outline rounded-corners">
-    <p className="little-bar caption uppercase field hairline-rule-below">The drawing · 240 across, 60 down</p>
+  return <figure className="little-window card hairline-outline rounded-corners">
+    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing · 240 across, 60
+      down</figcaption>
     <section className="little-view">
       <p className="caption monospaced">highest close: {highest}</p>
       <svg className={classNames('hand-drawn-line', 'side-ink', side)}
@@ -193,13 +194,13 @@ const TheDrawing: FC = () => {
       <p className="caption monospaced">lowest close: {lowest}. The dashed line is the first close, and the dot is
         the newest.</p>
     </section>
-  </section>;
+  </figure>;
 };
 
 const DrawnByHand: FC = () => {
   const {drawing, allDrawn, addTheNextBucket, startAgain} = useBuckets();
   const waiting = not(useHydrated());
-  return <figure className="drawn-by-hand">
+  return <section className="drawn-by-hand">
     <p className="paragraph">An svg element is a drawing with its own coordinates. Its <code
       className="monospaced">viewBox</code> says how big the drawing is, here 240 across and 60 down, and the browser
       stretches it to fit the space we give it. Inside it, a polyline is a line drawn through a list of points.</p>
@@ -230,7 +231,7 @@ const DrawnByHand: FC = () => {
       down, counted from the top, because SVG counts down.</p>
     <p className="paragraph">Nothing on the page is measured. The points are worked out in the drawing’s own 240 by
       60, and the browser stretches the drawing to the width it has.</p>
-  </figure>;
+  </section>;
 };
 
 export const DrawTheChart: FC = () => {
