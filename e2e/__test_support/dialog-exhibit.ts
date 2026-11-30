@@ -4,7 +4,7 @@ import {inTheWindow} from './in-the-window';
 import {pillSwitch} from './pills';
 import {siteFrame} from './site';
 
-export type OpenedWith = 'show()' | 'showModal()';
+export type OpenedWith = 'command="show-modal"' | 'show()';
 
 export type ClosedBy = 'Escape' | 'Cancel' | 'Delete';
 
@@ -40,6 +40,11 @@ export const dialogExhibit = (page: Page) => {
     },
     openTheDialog: async (): Promise<void> => {
       await siteFrame(page).hydrated();
+      await deleteCard.focus();
+      await page.keyboard.press('Enter');
+      await dialog.waitFor();
+    },
+    openTheDialogFromTheHTML: async (): Promise<void> => {
       await deleteCard.focus();
       await page.keyboard.press('Enter');
       await dialog.waitFor();
