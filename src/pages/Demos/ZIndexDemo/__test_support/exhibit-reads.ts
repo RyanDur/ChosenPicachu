@@ -1,15 +1,23 @@
 import {within} from '@testing-library/react';
 
-const cssSamples = (exhibit: HTMLElement): HTMLElement[] => within(exhibit).getAllByRole('figure')
-  .filter(sample => (sample.textContent ?? '').startsWith('CSS'));
+type SampleLabel = 'HTML' | 'CSS';
+
+const samplesLabeled = (exhibit: HTMLElement, label: SampleLabel): HTMLElement[] => within(exhibit).getAllByRole('figure')
+  .filter(sample => (sample.textContent ?? '').startsWith(label));
+
+const cssSamples = (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'CSS');
 
 const markedLines = (sample: HTMLElement): string[] =>
   within(sample).queryAllByRole('mark').map(({textContent}) => (textContent ?? '').trim());
 
-const cssLines = (exhibit: HTMLElement): string[] => {
-  const [css] = cssSamples(exhibit);
-  return (within(css).getByRole('code').textContent ?? '').split('\n').map(line => line.trim()).filter(Boolean);
+const linesOf = (exhibit: HTMLElement, label: SampleLabel): string[] => {
+  const [sample] = samplesLabeled(exhibit, label);
+  return (within(sample).getByRole('code').textContent ?? '').split('\n').map(line => line.trim()).filter(Boolean);
 };
+
+const cssLines = (exhibit: HTMLElement): string[] => linesOf(exhibit, 'CSS');
+
+const htmlLines = (exhibit: HTMLElement): string[] => linesOf(exhibit, 'HTML');
 
 const whatTheListDid = (exhibit: HTMLElement): HTMLElement =>
   within(exhibit).getByRole('status', {name: 'what the list did'});
@@ -18,7 +26,8 @@ type ExhibitReads = {
   cssSamples: typeof cssSamples;
   markedLines: typeof markedLines;
   cssLines: typeof cssLines;
+  htmlLines: typeof htmlLines;
   whatTheListDid: typeof whatTheListDid;
 };
 
-export const exhibitReads: ExhibitReads = {cssSamples, markedLines, cssLines, whatTheListDid};
+export const exhibitReads: ExhibitReads = {cssSamples, markedLines, cssLines, htmlLines, whatTheListDid};
