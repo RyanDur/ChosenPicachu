@@ -51,8 +51,6 @@ export const AnimatedMotion: FC<{headerSource: Sample; cssSource: Sample; buildS
             the style sheet, and settling is a dispatch the element makes when its keyframe ends.</Says>
           : <Says>The strike, the walk and the drop set the cells’ classes, and the slides are keyframes in
             the style sheet.</Says>}
-        <Says>Rows are the same motion turned vertical: a shoved row slides up or down by the
-          carried row’s height, and the dropped row settles from the drop height.</Says>
         <Codes>
           {world === 'react'
             ? <Snippet label="TS" lines={[

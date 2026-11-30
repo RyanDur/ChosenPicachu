@@ -23,10 +23,10 @@ export const ListenersOnce: FC<{buildSource: Sample}> = ({buildSource}) => {
       <Says>No listener here holds state. Where a handler needs the order, it takes the order
         as a function and calls it when the event fires. React remakes its handlers every render
         and never needed the discipline; the vanilla listeners are never remade, so they live by it.</Says>
-      {world === 'vanilla' && <Says><code className="monospaced">dragSortable</code> provides the parts a context: the
-        mounted table and its verbs, <code className="monospaced">lifted</code>, <code className="monospaced">moved</code> and <code className="monospaced">dropped</code> for a drag, and <code className="monospaced">rowNudged</code> and <code className="monospaced">rowMoved</code> for a row walked by the arrow keys. <code className="monospaced">dragSortable</code> gives each grip, handle and menu its context as it wires it; what the context answers about the order it still reads at event time, through the functions the page gave.</Says>}
+      {world === 'vanilla' && <Says><code className="monospaced">dragSortable</code> provides each handle and menu a context: the
+        mounted table and its verbs, <code className="monospaced">lifted</code>, <code className="monospaced">moved</code> and <code className="monospaced">dropped</code> for a drag. <code className="monospaced">dragSortable</code> gives each its context as it wires it; what the context answers about the order it still reads at event time, through the functions the page gave.</Says>}
       <Says>Writing back is the same shape in reverse. Every handler ends in a dispatch of an action
-        (<code className="monospaced">columnMovedBeside</code>, <code className="monospaced">lifted</code>, <code className="monospaced">dropped</code>), a record of what happened that one reducer turns into the next state. Whatever changes the order goes up to the page as an event, <code className="monospaced">onColumnMoved</code> or <code className="monospaced">onRowMoved</code> in React and <code className="monospaced">column-moved</code> or <code className="monospaced">row-moved</code> from the table, and comes back down as the next order.</Says>
+        (<code className="monospaced">columnMovedBeside</code>, <code className="monospaced">lifted</code>, <code className="monospaced">dropped</code>), a record of what happened that one reducer turns into the next state. Whatever changes the order goes up to the page as an event, <code className="monospaced">onColumnMoved</code> in React and <code className="monospaced">column-moved</code> from the table, and comes back down as the next order.</Says>
       {world === 'vanilla' && <Says>The context’s verbs are the build’s own functions, not the actions of the same
         name: <code className="monospaced">lifted</code> dispatches
         the <code className="monospaced">lifted</code> action, <code className="monospaced">moved</code> dispatches <code className="monospaced">drifted</code>, and <code className="monospaced">dropped</code> dispatches <code className="monospaced">released</code>.</Says>}
@@ -38,10 +38,10 @@ export const ListenersOnce: FC<{buildSource: Sample}> = ({buildSource}) => {
         function its world gives it. It keeps no state and changes no world’s state itself, which is why each is in one
         shared file and every shared block below appears in both worlds unchanged. In React that function dispatches to
         the table’s store or calls
-        the <code className="monospaced">onColumnMoved</code> or <code className="monospaced">onRowMoved</code> function
-        the page gave the headers or the body; in the vanilla build it dispatches to the table’s store, or raises the
+        the <code className="monospaced">onColumnMoved</code> function
+        the page gave the headers; in the vanilla build it dispatches to the table’s store, or raises the
         event, writes the move report and moves the cells. The move report is the output that tells a screen reader
-        where the moved column or row now sits.</Says>
+        where the moved column now sits.</Says>
       <Codes>
         <Snippet label="TS" lines={[
           ...carve.unit(sources.store, 'export type Store'), lines.blank,
