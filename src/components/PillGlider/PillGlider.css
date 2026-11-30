@@ -1,3 +1,9 @@
+.pill-glider-legend {
+  inset-block-end: 100%;
+  margin-block-end: var(--base);
+  white-space: nowrap;
+}
+
 .pill-glider {
   width: fit-content;
   position: relative;

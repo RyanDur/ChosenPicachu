@@ -99,12 +99,12 @@
   }
 }
 
-.parts-panel > .chart-dial-caption {
-  margin-block-end: var(--base);
-}
-
 .parts-panel > .pill-glider {
-  margin-block-end: var(--base-x-3);
+  margin-block: calc(var(--text-caption) * 1.4 + var(--base)) var(--base-x-3);
+
+  & > .pill-glider-legend {
+    right: auto;
+  }
 }
 
 .parts-head.parts-away {
