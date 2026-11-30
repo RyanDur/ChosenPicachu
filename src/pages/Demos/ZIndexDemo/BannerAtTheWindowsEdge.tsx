@@ -115,8 +115,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
       </>}
       <ResultLine label="For a screen reader:">showing a popover announces nothing, so the site’s banner adds its news
         to an alert that stays on the page.</ResultLine>
-      <ResultLine label="Tab order:">Save, then the banner’s ×, then Open. The banner sits after its button in the
-        code.</ResultLine>
+      <ResultLine label="Tab order:">the little page, Save, then the banner’s × while it is open, then Open. The banner
+        sits after its button in the code.</ResultLine>
       <ResultLine label="Compared with:">nothing. The top layer is above every stacking context on the page.</ResultLine>
     </figure>
     <ExhibitFoot>
