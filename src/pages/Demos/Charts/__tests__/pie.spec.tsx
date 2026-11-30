@@ -57,6 +57,12 @@ describe('the pie', () => {
     expect(dy).toBeCloseTo(0);
   });
 
+  test('a wedge that is the whole pie stays at the center', () => {
+    const [whole] = pieShapes.wedges([{weight: 2}]);
+
+    expect(pieShapes.explodedBy(whole, 4)).toEqual({dx: 0, dy: 0});
+  });
+
   test('the card cuts the session into a bought and a sold wedge, and says each share', async () => {
     const feed = await listeningFeed();
     render(<TestApp at="/" feed={feed}><Trading><Pie/></Trading></TestApp>);

@@ -30,7 +30,8 @@ import pressureBarsCss from './Pressure/PressureBars.css?sample';
 import pressureSource from './Pressure/Pressure.tsx?sample';
 import pieSource from './Pie/pie-shapes.ts?sample';
 import pieComponent from './Pie/Pie.tsx?sample';
-import pieCss from './Pie/Pie.css?sample';
+import pieWedgesSource from './Pie/PieWedges.tsx?sample';
+import pieWedgesCss from './Pie/PieWedges.css?sample';
 import tallySource from './tally.ts?sample';
 import drawingCss from '../../../styles/drawing.css?sample';
 import moneySource from '@pages/Demos/Market/money.ts?sample';
@@ -548,17 +549,18 @@ const PieStory: FC = () =>
         <Codes>
           <Snippet label="TS" lines={[
             ...carve.unit(pieSource, 'const wedges ='), lines.blank,
+            ...carve.unit(pieSource, 'const explodedBy ='), lines.blank,
             ...carve.unit(pieSource, 'const sweepGates =')
           ]}/>
           <Snippet label="TS" lines={[
-            ...carve.between(pieComponent, "{['wall', 'face'].map(dressed", '}))}')
+            ...carve.between(pieWedgesSource, '{dressings.map(dressed', '}))}')
           ]}/>
           <Snippet label="CSS" lines={[
-            ...carve.unit(pieCss, '@property --explode-x {'), lines.blank,
-            ...carve.unit(pieCss, '@property --explode-y {'), lines.blank,
-            ...carve.unit(pieCss, '@property --turn {'), lines.blank,
-            ...carve.unit(pieCss, '@property --swing {'), lines.blank,
-            ...carve.unit(pieCss, '.wedge {')
+            ...carve.unit(pieWedgesCss, '@property --explode-x {'), lines.blank,
+            ...carve.unit(pieWedgesCss, '@property --explode-y {'), lines.blank,
+            ...carve.unit(pieWedgesCss, '@property --turn {'), lines.blank,
+            ...carve.unit(pieWedgesCss, '@property --swing {'), lines.blank,
+            ...carve.unit(pieWedgesCss, '.wedge {')
           ]}/>
         </Codes>
       </Step>
