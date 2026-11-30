@@ -35,7 +35,7 @@ export const StartWithTheNeed: FC = () => {
       <h3 className={headingLook}>The needs in it</h3>
       <dl className="needs-in-it">
         {needs.map(([words, need]) => <Fragment key={words}>
-          <dt className="paragraph italic">“{words}”</dt>
+          <dt className="words-quoted paragraph italic">“{words}”</dt>
           <dd className="paragraph">{need}</dd>
         </Fragment>)}
       </dl>
