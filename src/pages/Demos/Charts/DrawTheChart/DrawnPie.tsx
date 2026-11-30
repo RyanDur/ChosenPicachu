@@ -20,7 +20,7 @@ const pushedOut = (wedge: SideWedge): string => {
   return `style="--explode-x: ${printed.tenths(dx)}px; --explode-y: ${printed.tenths(dy)}px;">`;
 };
 
-const turnedTo = (wedge: SideWedge): string => `${printed.tenths(pieShapes.degrees(wedge.from))}deg`;
+const turnedTo = (wedge: SideWedge): string => printed.tenths(pieShapes.degrees(wedge.from));
 
 const sweep = (wedge: SideWedge): string => printed.tenths(pieShapes.degrees(wedge.to - wedge.from));
 
@@ -64,7 +64,7 @@ const HtmlListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
-        `      <g class="spin" style="--turn: ${turnedTo(bought)};">`
+        `      <g class="spin" style="--turn: ${turnedTo(bought)}deg;">`
       ])}/></PieceCode>
       <PieceNote when={neverChanges}>The group the CSS turns, to bring the wedge round to the angle it starts at.
         Bought starts at the top, 0.</PieceNote>
@@ -103,13 +103,13 @@ const HtmlListing: FC = () => {
         '  <g class="wedge sell-side"',
         `     ${pushedOut(sold)}`,
         '    …',
-        `      <g class="spin" style="--turn: ${turnedTo(sold)};">`,
+        `      <g class="spin" style="--turn: ${turnedTo(sold)}deg;">`,
         '    …',
         '  </g>',
         '</svg>'
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>The sold wedge is built the same way. It starts where bought ends, so it
-        turns {turnedTo(sold).replace('deg', '')} degrees.</PieceNote>
+        turns {turnedTo(sold)} degrees.</PieceNote>
     </Piece>
   </AnnotatedListing>;
 };
