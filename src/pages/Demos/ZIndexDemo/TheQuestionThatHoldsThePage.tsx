@@ -1,4 +1,4 @@
-import {FC, ReactNode, useCallback, useId, useRef} from 'react';
+import {ComponentProps, FC, ReactNode, useCallback, useId, useRef} from 'react';
 import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classNames} from '@components';
@@ -99,6 +99,10 @@ export const TheQuestionThatHoldsThePage: FC = () => {
   const show = (): void => {
     maybe(dialog.current).map(shown => shown.show());
   };
+  const opens: Record<Way, ComponentProps<'button'>> = {
+    modal: {commandfor: dialogId, command: 'show-modal'},
+    show: {onClick: show}
+  };
 
   const holdsTheDialog = useCallback((shown: HTMLDialogElement) => {
     dialog.current = shown;
@@ -125,11 +129,8 @@ export const TheQuestionThatHoldsThePage: FC = () => {
             <section className="plan-blue hairline-outline rounded-corners">
               <header className="words-and-button">
                 <p className="paragraph">Card one</p>
-                {way === 'modal'
-                  ? <Button type="button" commandfor={dialogId} command="show-modal"
-                    className={classNames(littleButtonLook, 'page-button')}>Delete card</Button>
-                  : <Button type="button" onClick={show}
-                    className={classNames(littleButtonLook, 'page-button')}>Delete card</Button>}
+                <Button type="button" {...opens[way]}
+                  className={classNames(littleButtonLook, 'page-button')}>Delete card</Button>
               </header>
               <dialog key={way} ref={holdsTheDialog} id={dialogId} aria-labelledby={questionId}
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
