@@ -1,6 +1,11 @@
-import {expect} from '@playwright/test';
+import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {pillsAFingerCannotChoose, pillSwitch} from './__test_support';
+import {pillsAFingerCannotChoose, pillSwitch, siteFrame} from './__test_support';
+
+const opensTheStory = async (page: Page, story: string): Promise<void> => {
+  await siteFrame(page).hydrated();
+  await page.getByRole('group', {name: story, exact: true}).getByText(story, {exact: true}).first().click();
+};
 
 test.describe('a finger that lands just off a pill\'s middle', {tag: ['@iPhone', '@iPadUpright', '@phoneSideways']}, () => {
   test('every fold type pill on the accordions demo is chosen by a finger that lands just off its middle', async ({page}) => {
@@ -75,26 +80,30 @@ test.describe('a finger that lands just off a pill\'s middle', {tag: ['@iPhone',
     expect(await pillsAFingerCannotChoose(page, 'Place the list')).toEqual([]);
   });
 
-  test('every side pill on the z-index demo is chosen by a finger that lands just off its middle', async ({page}) => {
+  test('every side pill on the banner recipe’s dial is chosen by a finger that lands just off its middle', async ({page}) => {
     await page.goto('demos/z-index/lets-build-this-feature/');
+    await opensTheStory(page, 'The user sees the news over the page');
 
     expect(await pillsAFingerCannotChoose(page, 'side')).toEqual([]);
   });
 
-  test('every align pill on the z-index demo is chosen by a finger that lands just off its middle', async ({page}) => {
+  test('every align pill on the banner recipe’s dial is chosen by a finger that lands just off its middle', async ({page}) => {
     await page.goto('demos/z-index/lets-build-this-feature/');
+    await opensTheStory(page, 'The user sees the news over the page');
 
     expect(await pillsAFingerCannotChoose(page, 'align')).toEqual([]);
   });
 
-  test('every entrance pill on the z-index demo is chosen by a finger that lands just off its middle', async ({page}) => {
+  test('every entrance pill on the banner recipe’s dial is chosen by a finger that lands just off its middle', async ({page}) => {
     await page.goto('demos/z-index/lets-build-this-feature/');
+    await opensTheStory(page, 'The user can have multiple banners');
 
     expect(await pillsAFingerCannotChoose(page, 'entrance')).toEqual([]);
   });
 
-  test('every stack pill on the z-index demo is chosen by a finger that lands just off its middle', async ({page}) => {
+  test('every stack pill on the banner recipe’s dial is chosen by a finger that lands just off its middle', async ({page}) => {
     await page.goto('demos/z-index/lets-build-this-feature/');
+    await opensTheStory(page, 'The user can have multiple banners');
 
     expect(await pillsAFingerCannotChoose(page, 'stack')).toEqual([]);
   });
