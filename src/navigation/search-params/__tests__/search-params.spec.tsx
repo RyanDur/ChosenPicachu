@@ -48,3 +48,43 @@ describe('search params change in one step', () => {
     expect(appAddress.search()).toHaveTextContent(/^\?page=3&tab=aic$/);
   });
 });
+
+const ThePageDropped: FC = () => {
+  const {removeSearchParams} = useSearchParamsObject({page: numberParam});
+  return <button type="button" onClick={() => removeSearchParams(['page'])}>Drop the page</button>;
+};
+
+const HarvardChosen: FC = () => {
+  const {updateSearchParams} = useSearchParamsObject({tab: schema.string});
+  return <button type="button" onClick={() => updateSearchParams({tab: 'harvard'})}>Harvard</button>;
+};
+
+describe('search params keep every pair they are not asked to change', () => {
+  it('keeps each value of a repeated param when another param is dropped', async () => {
+    render(<TestApp at="/?a=1&a=2&page=3"><ThePageDropped/></TestApp>);
+
+    await userEvent.click(screen.getByRole('button', {name: 'Drop the page'}));
+    expect(appAddress.search()).toHaveTextContent(/^\?a=1&a=2$/);
+  });
+
+  it('keeps a param with an empty value when another param is dropped', async () => {
+    render(<TestApp at="/?search=&page=3"><ThePageDropped/></TestApp>);
+
+    await userEvent.click(screen.getByRole('button', {name: 'Drop the page'}));
+    expect(appAddress.search()).toHaveTextContent(/^\?search=$/);
+  });
+
+  it('keeps each value of a repeated param when another param is set', async () => {
+    render(<TestApp at="/?a=1&a=2&tab=aic"><HarvardChosen/></TestApp>);
+
+    await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
+    expect(appAddress.search()).toHaveTextContent(/^\?a=1&a=2&tab=harvard$/);
+  });
+
+  it('keeps a param with an empty value when another param is set', async () => {
+    render(<TestApp at="/?search=&tab=aic"><HarvardChosen/></TestApp>);
+
+    await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
+    expect(appAddress.search()).toHaveTextContent(/^\?search=&tab=harvard$/);
+  });
+});
