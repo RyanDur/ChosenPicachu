@@ -28,7 +28,7 @@ export const Pie: FC<PropsWithChildren> = ({children}) => {
       <ShapedPie.Provider value={{cut}}><PieWedges/></ShapedPie.Provider>
       <ul className="legend caption">
         {cut.map((wedge, seat) =>
-          <li key={wedge.side} className={classNames(sideOf[wedge.side], 'side-ink', wedge.side)}>
+          <li key={wedge.side} className={classNames(sideOf[wedge.side], 'side-ink')}>
             <data value={wedge.share}>{`${percents[seat]}% ${wedge.side}`}</data>
           </li>)}
       </ul>

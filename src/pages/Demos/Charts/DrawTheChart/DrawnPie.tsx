@@ -39,17 +39,17 @@ const HtmlListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
-        '  <g class="wedge buy-side bought" …>',
-        `    <g class="wall side-wall" transform="translate(${middle} ${middle + lowering.wall})">…</g>`,
+        '  <g class="wedge buy-side" …>',
+        `    <g class="side-wall" transform="translate(${middle} ${middle + lowering.wall})">…</g>`,
         '  </g>',
-        '  <g class="wedge sell-side sold" …>…</g>'
+        '  <g class="wedge sell-side" …>…</g>'
       ])}/></PieceCode>
       <PieceNote when={neverChanges}>The walls come first: the same wedges as below, each moved {depth} lower, so
         every face is drawn over every wall.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
-        '  <g class="wedge buy-side bought"',
+        '  <g class="wedge buy-side"',
         `     ${pushedOut(bought)}`
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>One wedge. Its side class sets its colors. Its style attribute carries
@@ -57,7 +57,7 @@ const HtmlListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
-        `    <g class="face side-face" transform="translate(${middle} ${middle + lowering.face})">`
+        `    <g class="side-face" transform="translate(${middle} ${middle + lowering.face})">`
       ])}/></PieceCode>
       <PieceNote when={neverChanges}>Moves 0,0 to the center of the circle, so every turn inside it turns about the
         center.</PieceNote>
@@ -100,7 +100,7 @@ const HtmlListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
-        '  <g class="wedge sell-side sold"',
+        '  <g class="wedge sell-side"',
         `     ${pushedOut(sold)}`,
         '    …',
         `      <g class="spin" style="--turn: ${turnedTo(sold)};">`,
