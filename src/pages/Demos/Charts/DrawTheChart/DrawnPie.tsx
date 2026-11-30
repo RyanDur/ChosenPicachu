@@ -8,8 +8,11 @@ import {BoughtAndSold} from './BoughtAndSold';
 import {scriptInTenths} from './script-in-tenths';
 import {listingLines} from './listing-lines';
 import {printed} from './printed';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 
 const {size, radius, depth, partingGap, lowering} = pieMeasures;
+const measuredHeightAt = accordionParts.addressOf('the-measured-height');
 
 const changesWithTheBucket = 'These numbers change when a bucket is added.';
 
@@ -53,7 +56,8 @@ const HtmlListing: FC = () => {
         `     ${pushedOut(bought)}`
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>One wedge. Its side class sets its colors. Its style attribute carries
-        the push that parts it from the other wedge, out from the center along its own middle.</PieceNote>
+        the push that parts it from the other wedge, out from the center along its own middle, as
+        two <DemoLink to={measuredHeightAt}>custom properties</DemoLink>.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
