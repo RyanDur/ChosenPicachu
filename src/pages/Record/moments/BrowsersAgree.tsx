@@ -14,9 +14,9 @@ const ieForMac = 'https://en.wikipedia.org/wiki/Internet_Explorer_for_Mac';
 export const BrowsersAgree: FC = () =>
   <YearMoment heading={moments.headings.browsersAgree}>
     <p className={momentInBriefLook}>In 1998 the standards were ahead of every browser. Todd Fahrner wrote
-      a page, <a className="signpost" href={boxAcidTest}>The Box Acid Test</a>, that a correct CSS1 browser renders to the
-      pixel, and no browser that year did. The browsers took a decade to catch up, pushed by tests, hacks and failures
-      named in public.</p>
+      a page, <a className="signpost" href={boxAcidTest}>The Box Acid Test</a>, that a correct CSS1 browser renders to
+      the pixel, and no browser that year did. The browsers took a decade to catch up, pushed by tests, hacks and
+      failures named in public.</p>
     <FullerStory>
       <p className="paragraph muted-ink hyphenated">The specifications were ahead of every browser. CSS2 became a
         Recommendation on 12 May 1998, edited by Bos and Lie. Its abstract lists what it
