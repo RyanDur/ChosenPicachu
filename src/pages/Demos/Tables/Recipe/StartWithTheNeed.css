@@ -4,8 +4,22 @@
   gap: var(--base);
 }
 
+.what-the-trader-told-us {
+  container-type: inline-size;
+  justify-self: stretch;
+}
+
 .needs-in-it {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: var(--base-x-0_5) var(--base-x-1_25);
+
+  @container (width < 440px) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+
+    .words-quoted:not(:first-child) {
+      margin-block-start: var(--base-x-1_25);
+    }
+  }
 }
