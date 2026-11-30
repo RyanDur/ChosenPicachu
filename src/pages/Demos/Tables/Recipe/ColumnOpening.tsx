@@ -9,7 +9,7 @@ export const ColumnOpening: FC = () => <>
     If the order of the columns lived only in the table’s cells, the next set of numbers could write a column back
     where it was.</p>
   <p className="paragraph">So the order goes where the trades went
-    in <DemoLink to={tableParts.addressOf('the-live-table-and-the-store')}>part 5</DemoLink>: into the store. The store
+    in <DemoLink to={tableParts.addressOf('the-live-table-and-the-store')}>part {tableParts.told('the-live-table-and-the-store').ordinal}</DemoLink>: into the store. The store
     holds the arrangement, which is the list of the columns in the trader’s order, apart from the trades. A drag never
     touches the data. It dispatches one action, “a column moved”, and the table asks the store for its columns
     again.</p>
