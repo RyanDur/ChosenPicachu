@@ -3,7 +3,7 @@ import {FC, useState} from 'react';
 import {Link} from 'react-router';
 import {maybe, Maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
-import {useCarriedAddress} from '@pages/Demos/useCarriedAddress';
+import {useCarriedAddress} from '@navigation/search-params';
 import {chartKinds} from './chart-kinds';
 import {chartsBook} from './charts-book';
 import {feedStatus} from './feed-status';

@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {DemoTopics} from '@pages/Demos';
 import {TablePart, tableParts} from '../part-pages';
 import {Tutorial, tableTutorials} from '../tutorial-pages';
-import {Place} from '@pages/Demos/useCarriedAddress';
+import {Place} from '@navigation/search-params';
 import {Exercise, Slices} from '../../Recipe';
 import {TabLink} from '@pages/Demos/TabLink';
 

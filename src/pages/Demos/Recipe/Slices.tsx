@@ -2,7 +2,7 @@ import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {FC, ReactNode} from 'react';
 import {Link} from 'react-router';
 import {maybe} from '@ryandur/sand';
-import {Place, useCarriedAddress} from '@pages/Demos/useCarriedAddress';
+import {Place, useCarriedAddress} from '@navigation/search-params';
 import {stations, storiesHeading} from '@pages/Demos/headings';
 
 type Slice = [slice: string, ordinal: number];
