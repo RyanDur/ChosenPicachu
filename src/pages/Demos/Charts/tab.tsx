@@ -1,7 +1,9 @@
 import {FC, ReactElement} from 'react';
 import {PageWithParts} from '../PageWithParts';
+import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {ChartsIntroduction} from './Introduction';
-import {Workspace} from './Workspace';
+import {ChartDesk} from './ChartDesk';
+import {deskExhibit} from './desk-exhibit';
 import {ChartsTutorial} from './Tutorial';
 import {ChartPage} from './ChartPage';
 import {DrawTheChart} from './DrawTheChart';
@@ -23,6 +25,9 @@ export const Room: FC = () =>
     },
     () => <PageWithParts>
       <ChartsIntroduction/>
-      <Workspace/>
+      <Exhibit name={deskExhibit.name}>
+        <ChartDesk/>
+        <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
+      </Exhibit>
       <ChartsTutorial/>
     </PageWithParts>);
