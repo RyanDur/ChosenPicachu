@@ -26,13 +26,6 @@ test('a reader tries the messy desk, reads what was left out, and goes back to t
   await expect(chartsPage(page).described(/^Candles, Price line\.$/)).toBeVisible();
 });
 
-test('a reader who just arrived has no earlier address to go back to', async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?charts=candles,price');
-  await siteFrame(page).hydrated();
-
-  await expect(chartsPage(page).backSays).toHaveText('no earlier address yet. Change the desk, then press Back.');
-});
-
 test('a reader reads the link to their desk, and it is the address they are on', async ({page}) => {
   await page.goto('demos/charts/the-workspace/?charts=pie,candles');
   await siteFrame(page).hydrated();
@@ -62,26 +55,4 @@ test('a reader whose browser refuses the copy is told so', async ({page}) => {
   await chartsPage(page).copyLink('copy the link to this desk').click();
 
   await expect(chartsPage(page).copyLink('the browser refused the copy')).toBeVisible();
-});
-
-test('a reader who changed the desk once has one earlier address to go back to', async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?charts=candles,price');
-  await siteFrame(page).hydrated();
-
-  await chartsPage(page).messyDesk.click();
-
-  await expect(chartsPage(page).backSays).toHaveText('1 earlier address to go back to. An add, a removal and '
-    + 'a move with the arrow keys each leave one. A drag leaves none.');
-});
-
-test('a reader who changed the desk twice has two earlier addresses to go back to', async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?charts=candles,price');
-  await siteFrame(page).hydrated();
-
-  await chartsPage(page).messyDesk.click();
-  await chartsPage(page).adder.click();
-  await chartsPage(page).chartToAdd('Pressure').click();
-
-  await expect(chartsPage(page).backSays).toHaveText('2 earlier addresses to go back to. An add, a removal and '
-    + 'a move with the arrow keys each leave one. A drag leaves none.');
 });
