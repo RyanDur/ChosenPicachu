@@ -17,7 +17,7 @@ const CellHeading: FC<Required<PropsWithChildren>> = ({children}) =>
 export const FeaturesAskedFor: FC = () =>
   <>
     <p className="paragraph pretty-wrapped">
-      Parts 1 to 3 find what the trader asked for, and parts 4 to 8 build it, one story to a part, each feature
+      Parts 1 to 3 find what the trader asked for, and parts 4 to 8 build it, one slice to a part, each feature
       traceable to something the trader said. The machine has a mouse and a keyboard, so every arrangement a pointer
       can make, a key can make too.
     </p>
