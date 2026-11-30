@@ -7,7 +7,6 @@ import {Candle, marketReads, money, periodHistory, Trade} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
 import {chartCaption} from '../chart-caption';
 import {useShownCandles} from '../useShownCandles';
-import {periodDisplay} from '../period-display';
 import {PeriodMenu} from '../PeriodMenu';
 import {sparkline, TimedPrice} from '../sparkline';
 import {Axes, axisRange} from '../Axes';
@@ -65,8 +64,7 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
     </header>
     <figure className="chart-stage paper-veiled-before">
       <Axes extent={view.mBind(({series, high, low}) => axisRange.of(series.map(timed => timed.at), high, low))}
-        timeFormat={periodDisplay.timePattern[period]}
-        marks={periodDisplay.marks[period]}
+        kind="price"
         headroomMilliseconds={2 * bucketMilliseconds}>
         <svg className="sparkline" aria-hidden="true"
           viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}

@@ -2,13 +2,15 @@ import {FC, PropsWithChildren} from 'react';
 import {Maybe} from '@ryandur/sand';
 import {format} from 'date-fns';
 import {money} from '../../Market';
+import {ChartKind} from '../../ReaderSettings';
+import {periodDisplay} from '../period-display';
+import {useDesk} from '../useDesk';
 import {AxisExtent} from './axis-range';
 import './Axes.css';
 
 type Props = PropsWithChildren<{
   extent: Maybe<AxisExtent>;
-  timeFormat: string;
-  marks: (times: readonly number[]) => readonly number[];
+  kind: ChartKind;
   headroomMilliseconds?: number;
   scaleText?: (value: number) => string;
 }>;
@@ -24,19 +26,24 @@ const placed = (
 };
 
 export const Axes: FC<Props> = ({
-  extent, timeFormat, marks, headroomMilliseconds = 0,
+  extent, kind, headroomMilliseconds = 0,
   scaleText = value => money.dollars.format(value), children
-}) => <>
-  <p className="y-labels caption">{extent.map(({high, low}) => <>
-    <data value={high}>{scaleText(high)}</data>
-    <data value={(high + low) / 2}>{scaleText((high + low) / 2)}</data>
-    <data value={low}>{scaleText(low)}</data>
-  </>).orNull()}</p>
-  {children}
-  <p className="x-labels caption">{extent.map(({times}) => placed(times, marks(times), headroomMilliseconds).map(tick =>
-    <time key={tick.at}
-      className="tick"
-      dateTime={new Date(tick.at).toISOString()}
-      style={{'--along': `${tick.along}%`}}>{format(tick.at, timeFormat)}</time>
-  )).orNull()}</p>
-</>;
+}) => {
+  const period = useDesk().periodOf(kind);
+  const marksAlong = periodDisplay.marks[period];
+  const timePattern = periodDisplay.timePattern[period];
+  return <>
+    <p className="y-labels caption">{extent.map(({high, low}) => <>
+      <data value={high}>{scaleText(high)}</data>
+      <data value={(high + low) / 2}>{scaleText((high + low) / 2)}</data>
+      <data value={low}>{scaleText(low)}</data>
+    </>).orNull()}</p>
+    {children}
+    <p className="x-labels caption">{extent.map(({times}) => placed(times, marksAlong(times), headroomMilliseconds).map(tick =>
+      <time key={tick.at}
+        className="tick"
+        dateTime={new Date(tick.at).toISOString()}
+        style={{'--along': `${tick.along}%`}}>{format(tick.at, timePattern)}</time>
+    )).orNull()}</p>
+  </>;
+};

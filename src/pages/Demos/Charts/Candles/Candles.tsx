@@ -5,7 +5,6 @@ import {candleShapes} from './candle-shapes';
 import {chartCaption} from '../chart-caption';
 import {useShownCandles} from '../useShownCandles';
 import {Loading} from '@components/Loading';
-import {periodDisplay} from '../period-display';
 import {PeriodMenu} from '../PeriodMenu';
 import {Axes, axisRange} from '../Axes';
 import '../chart-card.css';
@@ -43,8 +42,7 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
     </header>
     <figure className="chart-stage paper-veiled-before">
       <Axes extent={extent}
-        timeFormat={periodDisplay.timePattern[period]}
-        marks={periodDisplay.marks[period]}
+        kind="candles"
         headroomMilliseconds={2 * bucketMilliseconds}>
         <ShapedCandles.Provider
           value={{
