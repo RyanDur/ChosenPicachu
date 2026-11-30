@@ -417,9 +417,7 @@ const PressureStory: FC = () =>
             minute on the chart, and that sets the scale. <code
             className="monospaced">boughtPlace</code> puts a bought bar’s foot on the middle line, so it rises from
             there. <code className="monospaced">soldPlace</code> puts a sold bar’s foot below the line by the bar’s own
-            height, so it hangs from it. Bought
-            rises from the middle line and sold falls from it. A minute that bought four and sold two shows bars in that
-            proportion.</Says>
+            height, so it hangs from it. A minute that bought four and sold two shows bars in that proportion.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
