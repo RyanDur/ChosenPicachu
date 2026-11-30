@@ -183,7 +183,7 @@ const TheDrawing: FC = () => {
 };
 
 export const DrawnPie: FC = () => {
-  const {cut: [bought], percents: [boughtPercent]} = useBuckets().pie;
+  const {cut: [bought], totals} = useBuckets().pie;
   return <section className="drawn-by-hand">
     <p className="paragraph">The pie asks nothing about time. It adds up everything bought and everything sold, and
       shows each as its share of one circle.</p>
@@ -197,7 +197,8 @@ export const DrawnPie: FC = () => {
     <CssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>
     <WorkingCode paths={['src/pages/Demos/Charts/Pie/pie-shapes.ts', 'src/pages/Demos/Charts/Pie/PieWedges.tsx']}/>
-    <Verdict>{`Bought is ${boughtPercent}% of the total, so its wedge is ${sweep(bought)} degrees of the turn.`}</Verdict>
+    <Verdict>{`Bought is ${totals.bought} of the ${totals.bought + totals.sold} bitcoin traded, so its wedge is ${
+      sweep(bought)} degrees of the turn.`}</Verdict>
     <p className="paragraph">The first rotation runs from a half turn back, which hides the half disc, to zero, which
       shows all of it. The second runs from zero up to a half turn. Nothing here is a path worked out from sine and
       cosine, so the browser can turn each piece to its new angle when a trade changes the split. Only the small push
