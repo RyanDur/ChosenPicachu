@@ -13,8 +13,8 @@ const mediaQueries = 'https://www.w3.org/TR/2012/REC-css3-mediaqueries-20120619/
 
 export const CssTwoOne: FC = () =>
   <YearMoment heading={moments.headings.cssTwoOne}>
-    <p className={momentInBriefLook}>
-      CSS 2.1, the correction of 1998’s CSS 2, became a Recommendation on 7 June 2011, with more than nine
+    <p className={momentInBriefLook}>CSS 2.1, the correction of 1998’s CSS 2, became a Recommendation on 7 June 2011,
+      with more than nine
       thousand tests behind it, after what the W3C called <a className="signpost" href={cssInteroperability}>“many years for
         implementations and the specification to converge”</a>. From then on CSS has grown by modules, each advancing at
       its own pace.</p>
