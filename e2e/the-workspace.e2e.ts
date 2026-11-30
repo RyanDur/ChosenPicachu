@@ -70,7 +70,7 @@ test('a reader copies the link to their desk, and whoever opens it finds the sam
     copied = text;
   });
   await page.addInitScript(() => Object.defineProperty(navigator.clipboard, 'writeText', {
-    value: (text: string) => Promise.resolve(void Reflect.apply(Reflect.get(globalThis, 'copiedTo'), globalThis, [text]))
+    value: (text: string) => Reflect.apply(Reflect.get(globalThis, 'copiedTo'), globalThis, [text])
   }));
   await page.goto('demos/charts/the-workspace/?charts=pie,candles');
   await siteFrame(page).hydrated();
