@@ -16,4 +16,10 @@ const sentenceOf = (omission: LeftOut): string => {
   }
 };
 
-export const leftOutSaid = (leftOut: readonly LeftOut[]): string => leftOut.map(sentenceOf).join(' ');
+type Omissions = {
+  said: (leftOut: readonly LeftOut[]) => string;
+};
+
+export const omissions: Omissions = {
+  said: leftOut => leftOut.map(sentenceOf).join(' ')
+};
