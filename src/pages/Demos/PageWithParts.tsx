@@ -1,6 +1,7 @@
 import {FC, PropsWithChildren, useContext, useId} from 'react';
 import {not} from '@ryandur/sand';
 import {classNames, useHydrated} from '@components';
+import {LegendDrawn} from '@components/PillGlider';
 import {ChartDial, useControls} from './Controls';
 import {OffersAChart} from './OffersAChart';
 import {PartsCount} from './PartsCount';
@@ -28,7 +29,7 @@ export const PageWithParts: FC<PropsWithChildren> = ({children}) => {
         onClick={showOrHide}>{shown ? 'Hide parts' : 'Show parts'}</button>
     </header>
     <section className="parts-panel">
-      {offersAChart && shown && <ChartDial/>}
+      {offersAChart && shown && <LegendDrawn.Provider value={true}><ChartDial/></LegendDrawn.Provider>}
       <nav aria-label="Parts"><PartsIndex id={listId}><PartsList/></PartsIndex></nav>
     </section>
     <section className="beside-the-parts">{children}</section>

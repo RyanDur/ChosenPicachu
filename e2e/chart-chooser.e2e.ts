@@ -53,3 +53,17 @@ test('a keyboard reader on a narrow phone with the parts hidden tabs from the ch
 
   await expect(page.getByRole('button', {name: 'Show parts'})).toBeFocused();
 });
+
+test('a reader with the parts shown reads the chooser\'s caption above it in the panel', async ({page}) => {
+  await page.goto('demos/charts/draw-the-chart/');
+  await siteFrame(page).hydrated();
+
+  await expect(page.getByRole('group', {name: chooser}).getByText(chooser)).toBeInViewport();
+});
+
+test('a reader with the parts hidden finds the chooser in the bar without a caption', async ({page}) => {
+  await page.goto('demos/charts/draw-the-chart/?parts=hidden');
+  await siteFrame(page).hydrated();
+
+  await expect(page.getByRole('group', {name: chooser}).getByText(chooser)).not.toBeInViewport();
+});
