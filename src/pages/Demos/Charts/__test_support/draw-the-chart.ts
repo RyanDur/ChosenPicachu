@@ -70,6 +70,7 @@ export const drawThePressure = {
   aboveTheLine: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^above the line: /),
   belowTheLine: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^below the line: /),
   result: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^The tallest side is \d+ bitcoin, and/),
+  htmlListing: async (): Promise<HTMLElement> => listings.headed(await thePressure(), htmlListing),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePressure())
 };
 
