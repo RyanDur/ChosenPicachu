@@ -133,14 +133,18 @@ const CssListing: FC = () =>
         '  transform: translate(',
         '    var(--explode-x),',
         '    var(--explode-y));',
+        '  transition: transform 300ms ease-out;',
         '}'
       ])}/></PieceCode>
-      <PieceNote when={neverChanges}>Pushes each wedge a little way out from the center.</PieceNote>
+      <PieceNote when={neverChanges}>Pushes each wedge a little way out from the center. This piece and the two below
+        each carry the same transition line: when the split changes, the browser moves each to its new place over 300
+        milliseconds.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '.spin {',
         '  transform: rotate(var(--turn));',
+        '  transition: transform 300ms ease-out;',
         '}'
       ])}/></PieceCode>
       <PieceNote when={neverChanges}>Turns the wedge about the center of the circle.</PieceNote>
@@ -151,21 +155,13 @@ const CssListing: FC = () =>
         '  transform-box: fill-box;',
         '  transform-origin: left center;',
         '  transform: rotate(var(--swing));',
+        '  transition: transform 300ms ease-out;',
         '}'
       ])}/></PieceCode>
       <PieceNote when={neverChanges}>Swings the half disc about the middle of its straight edge. <code
         className="monospaced">fill-box</code> makes the origin the half disc’s own box, and <code
         className="monospaced">left center</code> is the middle of its left edge, which is the center of the
         circle.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
-        '.wedge, .spin, .half {',
-        '  transition: transform 300ms ease-out;',
-        '}'
-      ])}/></PieceCode>
-      <PieceNote when={neverChanges}>When a number changes, the browser turns each piece to its new angle over 300
-        milliseconds.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
