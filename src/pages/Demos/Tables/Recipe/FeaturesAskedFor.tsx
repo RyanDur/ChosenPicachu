@@ -1,4 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
+import {tableParts} from '../part-pages';
+import {tableTutorials} from '../tutorial-pages';
 
 const heading = {feature: 'the feature', askedFor: 'asked for by', mouse: 'by mouse', keyboard: 'by keyboard'};
 
@@ -17,7 +19,8 @@ const CellHeading: FC<Required<PropsWithChildren>> = ({children}) =>
 export const FeaturesAskedFor: FC = () =>
   <>
     <p className="paragraph pretty-wrapped">
-      Parts 1 to 3 find what the trader asked for, and parts 4 to 8 build it, one slice to a part, each feature
+      Parts {tableParts.told('the-need-and-its-clues').ordinal} to {tableParts.told('the-slices').ordinal} find what
+      the trader asked for, and parts {tableParts.told('the-still-table').ordinal} to {tableTutorials.ordinalOf('resize')} build it, one slice to a part, each feature
       traceable to something the trader said. The machine has a mouse and a keyboard, so every arrangement a pointer
       can make, a key can make too.
     </p>
