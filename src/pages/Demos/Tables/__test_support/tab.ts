@@ -50,6 +50,8 @@ export const tablesTab = () => ({
       .queryByRole('link', {name}),
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
   tabsOpening: (): HTMLElement | null => screen.queryByText(tabsOpening),
+  tabsOpeningInPart: (title: string): boolean =>
+    screen.getByRole('region', {name: title}).contains(screen.getByText(tabsOpening)),
   tabsOpeningLeads: (title: string): boolean =>
     (screen.getByText(tabsOpening).compareDocumentPosition(screen.getByRole('heading', {name: title}))
       & Node.DOCUMENT_POSITION_FOLLOWING) === Node.DOCUMENT_POSITION_FOLLOWING,
