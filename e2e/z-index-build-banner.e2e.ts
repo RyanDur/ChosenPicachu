@@ -69,10 +69,14 @@ test('before the page’s script runs, the sides the banner comes from are disab
   await hydration(page).holdBack(address);
   await page.goto(address);
 
-  for (const side of await exhibit.sides.all()) await expect(side).toBeDisabled();
+  await expect(exhibit.sides).toHaveCount(4);
+  await expect(exhibit.side('top')).toBeDisabled();
+  await expect(exhibit.side('right')).toBeDisabled();
+  await expect(exhibit.side('bottom')).toBeDisabled();
+  await expect(exhibit.side('left')).toBeDisabled();
   await hydration(page).release();
 
-  const left = exhibit.sides.filter({hasText: 'left'});
+  const left = exhibit.side('left');
   await left.click();
 
   await expect(left).toHaveAttribute('aria-pressed', 'true');

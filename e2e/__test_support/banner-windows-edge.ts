@@ -1,13 +1,15 @@
-import type {Page} from '@playwright/test';
+import type {Locator, Page} from '@playwright/test';
 import {inTheWindow} from './in-the-window';
 
 export const bannerWindowsEdge = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The banner, at the window’s edge', exact: true});
   const save = exhibit.getByRole('button', {name: 'Save', exact: true});
   const banner = exhibit.getByRole('paragraph').filter({hasText: /^Saved\./});
+  const sides = exhibit.getByRole('group', {name: 'It comes from the', exact: true}).getByRole('button');
   const dismiss = exhibit.getByRole('button', {name: 'dismiss Saved.', exact: true});
   return {
-    sides: exhibit.getByRole('group', {name: 'It comes from the', exact: true}).getByRole('button'),
+    sides,
+    side: (named: string): Locator => sides.getByText(named, {exact: true}),
     banner,
     whatItDid: exhibit.getByRole('status', {name: 'what the banner did', exact: true}),
     saves: async (): Promise<void> => {
