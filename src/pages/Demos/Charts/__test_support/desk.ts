@@ -109,7 +109,6 @@ export const chartsDesk = {
   saidIn: (holder: HTMLElement, told: string): HTMLElement => within(holder).getByText(told),
   opening: (): Promise<HTMLElement> => screen.findByText(/^A live chart draws numbers that are still arriving\./),
   size: (): Promise<HTMLElement> => screen.findByText(sizeLine),
-  sizeIn: (holder: HTMLElement): Promise<HTMLElement> => within(holder).findByText(sizeLine),
   findChartList: (): Promise<HTMLElement> => screen.findByRole('list', {name: 'charts'}),
   findDoorways: async (): Promise<HTMLElement[]> =>
     within(await screen.findByRole('list', {name: 'charts'})).findAllByRole('link', {name: / tutorial$/}),

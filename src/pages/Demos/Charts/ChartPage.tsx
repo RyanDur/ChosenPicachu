@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {classNames} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {PartSection} from '@pages/Demos/PartSection';
+import {PartBody} from '@pages/Demos/PartBody';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartDemo} from '@pages/Demos/PartDemo';
@@ -72,41 +73,43 @@ export const ChartPage: FC<{readonly kind: ChartKind}> = ({kind}) => {
   const name = chartKinds.names[kind];
   const part = {heading: `${name} tutorial`, headingId: `${kind}-heading`, place, previous, next};
   return <ThePart value={part}><PartSection>
-    <PartOpening><p className="paragraph">{chartKinds.told[kind].says}</p></PartOpening>
-    <PartDemo className="tutorials">
-      <Exhibit name={exhibitName}>
-        <Chart/>
-        <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> {foot}</ExhibitFoot>
-      </Exhibit>
-      <h3 className="title">let’s build this feature</h3>
-      <p className="paragraph pretty-wrapped">
-        We are going to build the <a className="signpost"
-          href={reference}
-          target="_blank"
-          rel="noreferrer">{name.toLowerCase()}</a> above. The card below tells it as a <a className="signpost"
-          href="https://initialcapacity.io/insights/user-story"
-          target="_blank"
-          rel="noreferrer">user story</a>, a card, a conversation and a confirmation, as taught in the z-index
-        part <PartLink part="lets-build-this-feature"/>. Open the card and you get the plan and the steps
-        that build it, with the real code from this site, so what you read is what runs. The steps build on
-        the <TabLink to={DemoTopics.accordions}>accordions tab</TabLink> and link to MDN, Mozilla’s web reference, if
-        you want more.
-      </p>
-      <figure className={quotationLook}>
-        <blockquote><p className={classNames(quoteLook, 'paragraph')}>{quote}</p></blockquote>
-        <figcaption className={attributionLook}>a trader</figcaption>
-      </figure>
-      <p className="paragraph pretty-wrapped">
-        If you want the exercise, stop here and build the story yourself first. The chart
-        above is my interpretation of that; the card below tells how I built it. Open it
-        to see the steps, or to compare them with yours.
-      </p>
-      <section aria-label={`build the ${name.toLowerCase()} yourself`} className="build-steps">
-        <StoryDepth.Provider value={4}>
-          <ChartStories kind={kind}/>
-        </StoryDepth.Provider>
-      </section>
-    </PartDemo>
-    <PartFoot/>
+    <PartBody>
+      <PartOpening><p className="paragraph">{chartKinds.told[kind].says}</p></PartOpening>
+      <PartDemo className="tutorials">
+        <Exhibit name={exhibitName}>
+          <Chart/>
+          <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> {foot}</ExhibitFoot>
+        </Exhibit>
+        <h3 className="title">let’s build this feature</h3>
+        <p className="paragraph pretty-wrapped">
+          We are going to build the <a className="signpost"
+            href={reference}
+            target="_blank"
+            rel="noreferrer">{name.toLowerCase()}</a> above. The card below tells it as a <a className="signpost"
+            href="https://initialcapacity.io/insights/user-story"
+            target="_blank"
+            rel="noreferrer">user story</a>, a card, a conversation and a confirmation, as taught in the z-index
+          part <PartLink part="lets-build-this-feature"/>. Open the card and you get the plan and the steps
+          that build it, with the real code from this site, so what you read is what runs. The steps build on
+          the <TabLink to={DemoTopics.accordions}>accordions tab</TabLink> and link to MDN, Mozilla’s web reference,
+          if you want more.
+        </p>
+        <figure className={quotationLook}>
+          <blockquote><p className={classNames(quoteLook, 'paragraph')}>{quote}</p></blockquote>
+          <figcaption className={attributionLook}>a trader</figcaption>
+        </figure>
+        <p className="paragraph pretty-wrapped">
+          If you want the exercise, stop here and build the story yourself first. The chart
+          above is my interpretation of that; the card below tells how I built it. Open it
+          to see the steps, or to compare them with yours.
+        </p>
+        <section aria-label={`build the ${name.toLowerCase()} yourself`} className="build-steps">
+          <StoryDepth.Provider value={4}>
+            <ChartStories kind={kind}/>
+          </StoryDepth.Provider>
+        </section>
+      </PartDemo>
+      <PartFoot/>
+    </PartBody>
   </PartSection></ThePart>;
 };
