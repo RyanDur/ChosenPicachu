@@ -22,7 +22,7 @@
   initial-value: -180deg;
 }
 
-.split {
+.tilted-pie {
   display: block;
   block-size: var(--base-x-32_5);
   margin-inline: auto;

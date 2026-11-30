@@ -34,7 +34,7 @@ const HtmlListing: FC = () => {
   return <AnnotatedListing heading="HTML · what it means, and when we change it">
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
-        `<svg class="split" aria-hidden="true" viewBox="0 0 ${size} ${size + depth}">`
+        `<svg class="tilted-pie" aria-hidden="true" viewBox="0 0 ${size} ${size + depth}">`
       ])}/></PieceCode>
       <PieceNote when={neverChanges}>The drawing’s own coordinates: a square of {size} for the circle,
         and {depth} more below it for the walls. aria-hidden keeps the shapes from a screen reader, since the words
@@ -122,7 +122,7 @@ const CssListing: FC = () =>
   <AnnotatedListing heading="CSS · what it means, and when we change it">
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
-        '.split {',
+        '.tilted-pie {',
         '  transform: scaleY(0.82);',
         '}'
       ])}/></PieceCode>
