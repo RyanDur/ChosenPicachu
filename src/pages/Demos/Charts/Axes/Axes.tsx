@@ -8,13 +8,10 @@ import './Axes.css';
 type Props = PropsWithChildren<{
   extent: Maybe<AxisExtent>;
   timeFormat: string;
-  tickEveryMilliseconds: number;
+  marks: (times: readonly number[]) => readonly number[];
   headroomMilliseconds?: number;
   scaleText?: (value: number) => string;
 }>;
-
-const chosenTicks = (times: readonly number[], tickEveryMilliseconds: number): readonly number[] =>
-  times.filter(at => at % tickEveryMilliseconds === 0);
 
 const placed = (
   times: readonly number[],
@@ -27,7 +24,7 @@ const placed = (
 };
 
 export const Axes: FC<Props> = ({
-  extent, timeFormat, tickEveryMilliseconds, headroomMilliseconds = 0,
+  extent, timeFormat, marks, headroomMilliseconds = 0,
   scaleText = value => money.dollars.format(value), children
 }) => <>
   <p className="y-labels caption">{extent.map(({high, low}) => <>
@@ -36,7 +33,7 @@ export const Axes: FC<Props> = ({
     <data value={low}>{scaleText(low)}</data>
   </>).orNull()}</p>
   {children}
-  <p className="x-labels caption">{extent.map(({times}) => placed(times, chosenTicks(times, tickEveryMilliseconds), headroomMilliseconds).map(tick =>
+  <p className="x-labels caption">{extent.map(({times}) => placed(times, marks(times), headroomMilliseconds).map(tick =>
     <time key={tick.at}
       className="tick"
       dateTime={new Date(tick.at).toISOString()}

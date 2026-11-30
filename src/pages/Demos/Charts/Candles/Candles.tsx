@@ -44,7 +44,7 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
     <figure className="chart-stage paper-veiled-before">
       <Axes extent={extent}
         timeFormat={periodDisplay.timePattern[period]}
-        tickEveryMilliseconds={periodDisplay.tickEveryMilliseconds[period]}
+        marks={periodDisplay.marks[period]}
         headroomMilliseconds={2 * bucketMilliseconds}>
         <ShapedCandles.Provider
           value={{

@@ -1,3 +1,4 @@
+import {vi} from 'vitest';
 import {TestApp} from '@__test_support/TestApp';
 import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
 import {render, waitFor} from '@testing-library/react';
@@ -92,27 +93,11 @@ describe('the chart periods', () => {
     expect(await chartsDesk.findOnChart('Candles', '24 candles · 1h each')).toBeVisible();
   });
 
-  test('the day chart marks its time every four hours, so its labels stand apart', async () => {
-    server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(24, 3600))));
-    render(<TestApp at={demosAt('charts', '?charts=candles:day')}/>);
-    await chartsDesk.findOnChart('Candles', '24 candles · 1h each');
-
-    expect(chartsDesk.ticksOn('Candles')).toHaveLength(6);
-  });
-
   test('the week chart draws at most 28 candles when the history holds more', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(35, 21600))));
     render(<TestApp at={demosAt('charts', '?charts=candles:week')}/>);
 
     expect(await chartsDesk.findOnChart('Candles', '28 candles · 6h each')).toBeVisible();
-  });
-
-  test('the week chart marks its time every two days, so its labels stand apart', async () => {
-    server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(28, 21600, DAY_ALIGNED))));
-    render(<TestApp at={demosAt('charts', '?charts=candles:week')}/>);
-    await chartsDesk.findOnChart('Candles', '28 candles · 6h each');
-
-    expect(chartsDesk.ticksOn('Candles')).toHaveLength(4);
   });
 
   test('a period with one candle names it in the singular', async () => {
@@ -144,7 +129,6 @@ describe('the chart periods', () => {
     await waitFor(() => expect(chartsDesk.drawnPoints()).toBe(5));
     expect(chartsDesk.onPriceCard('$50,005.00')).toBeVisible();
     expect(chartsDesk.onPriceCard('5 candles · 1h each')).toBeVisible();
-    expect(chartsDesk.ticksOn('Price line')).toEqual([format((HOUR_ALIGNED + 3 * 3600) * 1000, 'HH:mm')]);
   });
 
   test('the chosen period is marked as current', async () => {
@@ -243,5 +227,65 @@ describe('the chart periods', () => {
 
     expect(await chartsDesk.findOnChart('Candles', 'waiting for the first trade')).toBeInTheDocument();
     expect(await chartsDesk.findOnPriceCard('waiting for the first trade')).toBeInTheDocument();
+  });
+
+  describe('marked by the reader\'s own clock', () => {
+    const inZone = (zone: string): void => {
+      beforeEach(() => vi.stubEnv('TZ', zone));
+      afterEach(() => vi.unstubAllEnvs());
+    };
+    const dayOfHours = (): void => {
+      server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(24, 3600))));
+      render(<TestApp at={demosAt('charts', '?charts=candles:day')}/>);
+    };
+    const weekOfQuarterDays = (): void => {
+      server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(28, 21600, DAY_ALIGNED))));
+      render(<TestApp at={demosAt('charts', '?charts=candles:week')}/>);
+    };
+
+    describe('five hours behind UTC', () => {
+      inZone('America/New_York');
+
+      test('the day chart marks every fourth hour of the reader\'s day, on the hour', async () => {
+        dayOfHours();
+        await chartsDesk.findOnChart('Candles', '24 candles · 1h each');
+
+        expect(chartsDesk.ticksOn('Candles')).toEqual(['16:00', '20:00', '00:00', '04:00', '08:00', '12:00']);
+      });
+
+      test('the week chart marks every second midnight of the reader\'s calendar', async () => {
+        weekOfQuarterDays();
+        await chartsDesk.findOnChart('Candles', '28 candles · 6h each');
+
+        expect(chartsDesk.ticksOn('Candles')).toEqual(['Nov 15', 'Nov 17', 'Nov 19', 'Nov 21']);
+      });
+
+      test('the price line marks the day by the reader\'s clock too', async () => {
+        await chartsWithHistory(3600);
+
+        await chartsDesk.choosePeriod('price', 'day');
+
+        await waitFor(() => expect(chartsDesk.drawnPoints()).toBe(5));
+        expect(chartsDesk.ticksOn('Price line')).toEqual(['16:00', '20:00']);
+      });
+    });
+
+    describe('five and a half hours ahead of UTC', () => {
+      inZone('Asia/Kolkata');
+
+      test('the day chart marks every fourth hour of the reader\'s day, on the hour, where no candle starts', async () => {
+        dayOfHours();
+        await chartsDesk.findOnChart('Candles', '24 candles · 1h each');
+
+        expect(chartsDesk.ticksOn('Candles')).toEqual(['04:00', '08:00', '12:00', '16:00', '20:00', '00:00']);
+      });
+
+      test('the week chart marks every second midnight of the reader\'s calendar, where no candle starts', async () => {
+        weekOfQuarterDays();
+        await chartsDesk.findOnChart('Candles', '28 candles · 6h each');
+
+        expect(chartsDesk.ticksOn('Candles')).toEqual(['Nov 17', 'Nov 19', 'Nov 21']);
+      });
+    });
   });
 });
