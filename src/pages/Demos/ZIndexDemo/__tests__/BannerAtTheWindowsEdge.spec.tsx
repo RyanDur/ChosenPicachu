@@ -91,13 +91,14 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should leave out where the banner comes from while nothing is set', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
-    expect(await bannerAtTheWindowsEdge.resultLine('Where it comes from:')).not.toBeInTheDocument();
+    expect(await bannerAtTheWindowsEdge.missingResultLine('Where it comes from:')).not.toBeInTheDocument();
   });
 
   test('should tell a reader who asks for less motion that the banner opens in place, once a side is set', async () => {
     render(<TestApp at={demosAt(letsBuild, '?banner-from=top')}/>);
 
-    expect(await bannerAtTheWindowsEdge.resultLine('For a reader who asks for less motion:'))
-      .toHaveTextContent('the banner opens in place.');
+    expect(await bannerAtTheWindowsEdge.resultLine('For a reader who asks for less motion:')).toHaveTextContent(
+      'For a reader who asks for less motion: inside @media (prefers-reduced-motion: reduce) we set the durations to ' +
+      '0s, and the banner opens in place.');
   });
 });

@@ -27,6 +27,8 @@ export const bannerAtTheWindowsEdge = {
   },
   whatTheBannerDid: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the banner did'}),
-  resultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
+  resultLine: async (label: ResultLabel): Promise<HTMLElement> =>
+    within(await exhibitRegion()).findByRole('status', {name: label}),
+  missingResultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
     within(await exhibitRegion()).queryByRole('status', {name: label})
 };
