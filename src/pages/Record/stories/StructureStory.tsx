@@ -1,15 +1,15 @@
 import {FC} from 'react';
-import {Attribution, Quotation, Quote} from '@components/Quotation';
+import {classNames, quoteLook} from '@components';
 
 export const StructureStory: FC = () =>
   <>
-    <Quotation>
-      <Quote voice="paragraph">
+    <figure className="quotation">
+      <blockquote><p className={classNames(quoteLook, 'paragraph')}>
         It is not a programming language, but rather a language that identifies the meaning, purpose, and structure of
         text within a document.
-      </Quote>
-      <Attribution><a className="signpost" href="https://html.com/html5/">html.com, on HTML</a></Attribution>
-    </Quotation>
+      </p></blockquote>
+      <figcaption className="attribution caption"><a className="signpost" href="https://html.com/html5/">html.com, on HTML</a></figcaption>
+    </figure>
     <p className="paragraph">The rule this story ends on follows from that definition: choose the element that means
       what the content is. What follows is how HTML became that kind of language.</p>
     <p className="paragraph">In March 1989 Tim Berners-Lee had a problem to solve at CERN, and a language was the
