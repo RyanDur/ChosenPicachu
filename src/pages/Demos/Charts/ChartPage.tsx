@@ -5,7 +5,6 @@ import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
-import {PartDemo} from '@pages/Demos/PartDemo';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
@@ -75,7 +74,7 @@ export const ChartPage: FC<{readonly kind: ChartKind}> = ({kind}) => {
   return <ThePart value={part}><PartSection>
     <PartBody>
       <PartOpening><p className="paragraph">{chartKinds.told[kind].says}</p></PartOpening>
-      <PartDemo className="tutorials">
+      <section className="part-demo tutorials">
         <Exhibit name={exhibitName}>
           <Chart/>
           <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> {foot}</ExhibitFoot>
@@ -108,7 +107,7 @@ export const ChartPage: FC<{readonly kind: ChartKind}> = ({kind}) => {
             <ChartStories kind={kind}/>
           </StoryDepth.Provider>
         </section>
-      </PartDemo>
+      </section>
       <PartFoot/>
     </PartBody>
   </PartSection></ThePart>;

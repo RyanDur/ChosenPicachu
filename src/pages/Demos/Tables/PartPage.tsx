@@ -3,7 +3,6 @@ import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
-import {PartDemo} from '@pages/Demos/PartDemo';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {KeptCurrentTable} from './KeptCurrentTable';
@@ -13,7 +12,6 @@ import {tablesBook} from './tables-book';
 import {usePartsBeside} from './usePartsBeside';
 import {DesignAsk, FlowTableRecipe, StillTableRecipe, StoryClues, StorySlices} from './Recipe';
 import '../Tutorials.css';
-import './TutorialPage.css';
 
 const parts: Record<TablePart, FC> = {
   'the-need-and-its-clues': StoryClues,
@@ -40,10 +38,10 @@ export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
     <PartBody>
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
       <WorldDial/>
-      <PartDemo className="tutorial-page tutorials">
+      <section className="part-demo tutorials">
         <KeptCurrentTable/>
         <Part/>
-      </PartDemo>
+      </section>
       <PartFoot/>
     </PartBody>
   </PartSection></ThePart>;

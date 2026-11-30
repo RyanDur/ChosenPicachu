@@ -3,7 +3,6 @@ import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
-import {PartDemo} from '@pages/Demos/PartDemo';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {Aggregations} from './Aggregations';
@@ -17,7 +16,6 @@ import {useShownTutorial} from './useShownTutorial';
 import {WorldDial} from './WorldDial';
 import {usePartsBeside} from './usePartsBeside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
-import './TutorialPage.css';
 
 const recipes: Record<Tutorial, FC> = {
   sort: DragSortTutorial,
@@ -64,7 +62,7 @@ export const TutorialPage: FC = () => {
       <PartBody>
         <PartOpening><p className="paragraph">{introductions[tutorial]}</p></PartOpening>
         <WorldDial/>
-        <PartDemo className="tutorial-page">
+        <section className="part-demo">
           <Exhibit name={exhibit.name}>
             <Aggregations/>
             <ExhibitFoot><strong className="bold">{`${exhibit.name}.`}</strong> {exhibit.says}</ExhibitFoot>
@@ -76,7 +74,7 @@ export const TutorialPage: FC = () => {
             those are new to you, read that part first.
           </p>
           <TutorialRecipe/>
-        </PartDemo>
+        </section>
         <PartFoot/>
       </PartBody>
     </PartSection></ThePart>;

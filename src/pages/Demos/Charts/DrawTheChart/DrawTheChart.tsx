@@ -5,7 +5,6 @@ import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
-import {PartDemo} from '@pages/Demos/PartDemo';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {AnnotatedListing, InkedLines, Line, lines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Exhibit, ExhibitFoot, Verdict} from '../../Exhibit';
@@ -267,13 +266,13 @@ export const DrawTheChart: FC = () => {
       <PartOpening>
         <p className="paragraph">{chartsBook.told[chartsBook.drawTheChart].says}</p>
       </PartOpening>
-      <PartDemo className="tutorials">
+      <section className="part-demo tutorials">
         <Exhibit name={exhibitName}>
           <DrawnByHand/>
           <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Each point is one bucket of trades, at its
             close.</ExhibitFoot>
         </Exhibit>
-      </PartDemo>
+      </section>
       <PartFoot/>
     </PartBody>
   </PartSection></ThePart>;
