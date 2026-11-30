@@ -1,4 +1,5 @@
 import {expect} from '@playwright/test';
+import {not} from '@ryandur/sand';
 import {test} from './__test_support/journey';
 import {dialogExhibit} from './__test_support';
 
@@ -23,7 +24,7 @@ test.describe('with script turned off', () => {
 
     const stops = (await exhibit.focusStopsFromOpen(4)).filter(({onThePage}) => onThePage);
 
-    expect(stops.filter(({inTheDialog}) => !inTheDialog)).toEqual([]);
+    expect(stops.filter(({inTheDialog}) => not(inTheDialog))).toEqual([]);
     expect(stops.map(({name}) => name)).toEqual(expect.arrayContaining(['Cancel', 'Delete']));
   });
 });
@@ -55,7 +56,7 @@ test('a dialog opened with command="show-modal" gives the buttons on the page no
 
   const stops = (await exhibit.focusStopsFromOpen(4)).filter(({onThePage}) => onThePage);
 
-  expect(stops.filter(({inTheDialog}) => !inTheDialog)).toEqual([]);
+  expect(stops.filter(({inTheDialog}) => not(inTheDialog))).toEqual([]);
   expect(stops.map(({name}) => name)).toEqual(expect.arrayContaining(['Cancel', 'Delete']));
 });
 
