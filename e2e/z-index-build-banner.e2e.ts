@@ -45,6 +45,16 @@ test('the banner stays open through a press elsewhere on the little page', async
   await expect(exhibit.banner).toBeVisible();
 });
 
+test('the banner stays open when Save is pressed again', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(address);
+  await exhibit.saves();
+
+  await exhibit.saves();
+
+  await expect(exhibit.banner).toBeVisible();
+});
+
 test('the banner closes when its × is pressed', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await page.goto(address);
