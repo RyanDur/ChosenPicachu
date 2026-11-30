@@ -13,6 +13,7 @@ import {Exhibit, ExhibitFoot, Verdict} from '../../Exhibit';
 import {chartsBook} from '../charts-book';
 import {usePlaceInTheBook} from '../usePlaceInTheBook';
 import {Drawing, handDrawn, PrintedPoint} from './hand-drawn';
+import {sideOf} from '../sides';
 import {useBuckets} from './useBuckets';
 import '../../Recipe/Recipe.css';
 import '../../Tutorials.css';
@@ -39,9 +40,14 @@ const shown = (written: readonly string[]): Line[] => written.map(lines.plain);
 const bucketButton =
   'button little-button card hairline-outline rounded-corners caption ink attentive smoked-while-disabled reachable';
 
-const resultOf = ({prices, newestPrice, rising}: Drawing): string =>
+const told: Record<Drawing['side'], {against: string; color: string}> = {
+  [sideOf.rising]: {against: 'at or above', color: 'green'},
+  [sideOf.falling]: {against: 'below', color: 'orange'}
+};
+
+const resultOf = ({prices, newestPrice, side}: Drawing): string =>
   `${prices.length} closing prices, one line. The newest close is ${newestPrice}, ` +
-  `${rising ? 'at or above' : 'below'} the first, so the line is ${rising ? 'green' : 'orange'}.`;
+  `${told[side].against} the first, so the line is ${told[side].color}.`;
 
 const HtmlListing: FC = () => {
   const {first, points, side} = useBuckets().drawing;
