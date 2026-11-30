@@ -1,9 +1,8 @@
 import {FC} from 'react';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Verdict} from '../../Exhibit';
-import {PressureBars, PressureShape, ShapedPressure} from '../Pressure';
+import {PressureBars, pressureShapes, ShapedPressure} from '../Pressure';
 import {barDepth} from '../bar-depth';
-import {Place} from '../shapes';
 import {handDrawnPressure} from './hand-drawn-pressure';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
@@ -19,18 +18,11 @@ const measuredHeightAt = accordionParts.addressOf('the-measured-height');
 
 const changesWithTheBucket = 'These numbers change when a bucket is added.';
 
-const boughtFace = ({x, width, boughtTop, boughtHeight}: PressureShape): Place =>
-  ({x, foot: boughtTop + boughtHeight, width, height: boughtHeight});
-
-const soldFace = ({x, width, soldTop, soldHeight}: PressureShape): Place =>
-  ({x, foot: soldTop + soldHeight, width, height: soldHeight});
-
 const HtmlListing: FC = () => {
   const [first] = useBuckets().pressure.bars;
   const {width, height} = handDrawnPressure;
   const middle = height / 2;
-  const bought = boughtFace(first);
-  const wall = {...bought, x: bought.x + barDepth.across, foot: bought.foot + barDepth.down};
+  const bought = pressureShapes.boughtPlace(first);
   return <AnnotatedListing heading="HTML · what it means, and when we change it">
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
@@ -59,7 +51,7 @@ const HtmlListing: FC = () => {
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '    <rect class="shape side-wall"',
         '      y="-1" width="1" height="1"',
-        ...listingLines.styleAttribute('      ', wall)
+        ...listingLines.styleAttribute('      ', barDepth.walled(bought))
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>The unit rect, one unit wide and one tall. <code
         className="monospaced">y="-1"</code> puts its top one unit above zero, so its bottom left corner sits at 0,0.
@@ -86,7 +78,7 @@ const HtmlListing: FC = () => {
         '    <rect class="shape side-wall" …/>',
         '    <rect class="shape side-face"',
         '      y="-1" width="1" height="1"',
-        ...listingLines.styleAttribute('      ', soldFace(first)),
+        ...listingLines.styleAttribute('      ', pressureShapes.soldPlace(first)),
         '  </g>',
         '  …',
         '</svg>'

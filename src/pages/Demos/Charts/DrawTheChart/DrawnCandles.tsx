@@ -19,7 +19,6 @@ const HtmlListing: FC = () => {
   const [first] = useBuckets().candles.bodies;
   const {width, height, volumeHeight} = handDrawnCandles;
   const body = {x: first.x, foot: first.bodyTop + first.bodyHeight, width: first.width, height: first.bodyHeight};
-  const wall = {...body, x: body.x + barDepth.across, foot: body.foot + barDepth.down};
   const wick = {x: first.center, foot: first.wickBottom, width: 1, height: first.wickBottom - first.wickTop};
   return <AnnotatedListing heading="HTML · what it means, and when we change it">
     <Piece>
@@ -52,7 +51,7 @@ const HtmlListing: FC = () => {
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '      <rect class="shape side-wall"',
         '        y="-1" width="1" height="1"',
-        ...listingLines.styleAttribute('        ', wall)
+        ...listingLines.styleAttribute('        ', barDepth.walled(body))
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>The unit rect, one unit wide and one tall. <code
         className="monospaced">y="-1"</code> puts its top one unit above zero, so its bottom left corner sits at 0,0.

@@ -422,7 +422,9 @@ const PressureStory: FC = () =>
           <Snippet label="TS" lines={[
             ...carve.between(bucketPlacesSource, 'const of = (', 'export const bucketPlaces = {of};'), lines.blank,
             ...carve.unit(pressureShapesSource, 'const heaviestSide'), lines.blank,
-            ...carve.unit(pressureShapesSource, 'const drawn')
+            ...carve.unit(pressureShapesSource, 'const drawn'), lines.blank,
+            ...carve.unit(pressureShapesSource, 'const boughtPlace'), lines.blank,
+            ...carve.unit(pressureShapesSource, 'const soldPlace')
           ]}/>
         </Codes>
       </Step>

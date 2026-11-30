@@ -1,6 +1,7 @@
 import {empty, maybe} from '@ryandur/sand';
 import {candles, Trade} from '../../Market';
 import {bucketPlaces} from '../bucket-places';
+import {Place} from '../shapes';
 import {tally} from '../tally';
 
 export type PressureBucket = {
@@ -59,4 +60,10 @@ const drawn = (
   });
 };
 
-export const pressureShapes = {buckets, heaviestSide, drawn};
+const boughtPlace = ({x, width, boughtTop, boughtHeight}: PressureShape): Place =>
+  ({x, foot: boughtTop + boughtHeight, width, height: boughtHeight});
+
+const soldPlace = ({x, width, soldTop, soldHeight}: PressureShape): Place =>
+  ({x, foot: soldTop + soldHeight, width, height: soldHeight});
+
+export const pressureShapes = {buckets, heaviestSide, drawn, boughtPlace, soldPlace};
