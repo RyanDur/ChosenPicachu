@@ -499,7 +499,8 @@ describe('the tables tab’s parts, each on its own page', () => {
       ['EagerTable/EagerTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/EagerTable/EagerTable.tsx'],
       ['DragSortableTable/Column.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/DragSortableTable/Column.tsx'],
       ['Tables/Aggregations.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Aggregations.css'],
-      ['DragSortableTable/Table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/DragSortableTable/Table.css']
+      ['DragSortableTable/Table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/DragSortableTable/Table.css'],
+      ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
     ]);
   });
 
@@ -511,7 +512,8 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(listings.workingCode(recipe)).toEqual([
       ['Frame/table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/table.html'],
       ['Tables/Aggregations.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Aggregations.css'],
-      ['DragSortableTable/Table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/DragSortableTable/Table.css']
+      ['DragSortableTable/Table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/DragSortableTable/Table.css'],
+      ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
     ]);
   });
 
