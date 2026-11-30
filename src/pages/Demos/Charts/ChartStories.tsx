@@ -211,7 +211,9 @@ const PriceStory: FC = () =>
             combinator that picks the siblings that come later, as taught in the accordions
             part <DemoLink to={remembersTheFoldAt}><cite>{remembersTheFoldTitle}</cite></DemoLink>.</Says>
           <Says>How far apart the time marks sit comes from the period: every ten minutes on the hour chart, every four
-            hours on the day chart, every two days on the week chart.</Says>
+            hours on the day chart, every two days on the week chart. Axes reads its chart’s period from the address and
+            puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not
+            a candle starts there.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
