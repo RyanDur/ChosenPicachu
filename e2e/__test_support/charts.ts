@@ -91,10 +91,11 @@ export const chartsPage = (page: Page) => {
     adder: page.getByRole('button', {name: 'Add a chart', exact: true}),
     chartToAdd: (name: string): Locator => page.getByLabel('charts to add').getByRole('button', {name, exact: true}),
     report: page.getByRole('status', {name: 'desk report'}),
-    verdict: page.getByText(/ on the desk: /),
-    backLine: page.getByRole('paragraph').filter({hasText: /^Back: /}),
-    linkToThisDesk: page.getByRole('paragraph').filter({hasText: 'The link to this desk:'}).getByRole('link'),
-    leftOut: page.getByRole('paragraph').filter({hasText: 'What the page left out:'}),
+    deskCount: page.getByRole('term').filter({hasText: / on the desk:$/}),
+    described: (words: RegExp): Locator => page.getByRole('definition').filter({hasText: words}),
+    backSays: page.getByRole('definition').filter({hasText: /earlier address/}),
+    linkToThisDesk: page.getByRole('definition').getByRole('link'),
+    copyLink: (label: string): Locator => page.getByRole('button', {name: label, exact: true}),
     messyDesk: page.getByRole('link', {name: 'try pie,bogus,pie,candles:day', exact: true})
   };
 };

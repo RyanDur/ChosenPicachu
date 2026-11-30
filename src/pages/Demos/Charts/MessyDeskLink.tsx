@@ -10,7 +10,7 @@ export const MessyDeskLink: FC = () => {
   const {pathname} = useLocation();
   const kept = readerSettings.keptFrom(shown);
   kept.set(readerSettings.deskParam, messyDesk);
-  return <Link className="button secondary rounded-corners reachable" to={`${pathname}${addressQuery.from(kept)}`}>
-    {`try ${messyDesk}`}
+  return <Link className="signpost" to={`${pathname}${addressQuery.from(kept)}`}>
+    try <code className="monospaced">{messyDesk}</code>
   </Link>;
 };
