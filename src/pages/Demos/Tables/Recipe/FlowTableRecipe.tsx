@@ -18,7 +18,7 @@ import {DataPath} from './DataPath';
 import '../../Recipe/Recipe.css';
 import {Term} from './Term';
 import {tableParts} from '../part-pages';
-import {buildItYourself} from './build-it-yourself';
+import {buildRegion} from './build-region';
 
 const socketPlans: Record<World, string> = {
   react: 'One connection at page scope, so the stream survives every tab and dial below it.',
@@ -155,6 +155,6 @@ const FlowStory: FC = () => {
 };
 
 export const FlowTableRecipe: FC = () =>
-  <section aria-label={buildItYourself(tableParts.told('the-live-table-and-the-store').name)} className="build-steps">
+  <section aria-label={buildRegion.named(tableParts.told('the-live-table-and-the-store').name)} className="build-steps">
     <Stories><FlowStory/><StoreStory/></Stories>
   </section>;

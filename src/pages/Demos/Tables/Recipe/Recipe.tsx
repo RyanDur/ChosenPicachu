@@ -6,12 +6,12 @@ import {EagerPace, LazyPace} from './steps';
 import {eagerBuild} from './eagerBuild';
 import {lazyBuild} from './lazyBuild';
 import {tableTutorials} from '../tutorial-pages';
-import {buildItYourself} from './build-it-yourself';
+import {buildRegion} from './build-region';
 import '../../Recipe/Recipe.css';
 
 export const Recipe: FC = () => {
   const {pace} = useControls();
-  return <section aria-label={buildItYourself(tableTutorials.nameOf('sort'))} className="build-steps">
+  return <section aria-label={buildRegion.named(tableTutorials.nameOf('sort'))} className="build-steps">
     <TrackDial/>
     <Stories>{pace === 'eager'
       ? <SortStories build={eagerBuild}>

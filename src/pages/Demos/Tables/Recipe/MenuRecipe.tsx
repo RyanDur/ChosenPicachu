@@ -19,7 +19,7 @@ import {sources, TheImplementation} from './steps';
 import baseCss from '@components/DragSortableTable/Table.css?sample';
 import '../../Recipe/Recipe.css';
 import {tableTutorials} from '../tutorial-pages';
-import {buildItYourself} from './build-it-yourself';
+import {buildRegion} from './build-region';
 
 const SortedDirectly: FC = () => {
   const {world} = useControls();
@@ -358,6 +358,6 @@ const RankStory: FC = () => {
   </Story>;
 };
 
-export const MenuRecipe: FC = () => <section aria-label={buildItYourself(tableTutorials.nameOf('menu'))} className="build-steps">
+export const MenuRecipe: FC = () => <section aria-label={buildRegion.named(tableTutorials.nameOf('menu'))} className="build-steps">
   <Stories><RankStory/></Stories>
 </section>;

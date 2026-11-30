@@ -14,7 +14,7 @@ import '../../Recipe/Recipe.css';
 import {Term} from './Term';
 import {livingStories} from '../living-stories';
 import {tableParts} from '../part-pages';
-import {buildItYourself} from './build-it-yourself';
+import {buildRegion} from './build-region';
 
 const dealPlans: Record<World, ReactNode> = {
   react: <>
@@ -284,6 +284,6 @@ const StillStory: FC = () => {
 };
 
 export const StillTableRecipe: FC = () =>
-  <section aria-label={buildItYourself(tableParts.told('the-still-table').name)} className="build-steps">
+  <section aria-label={buildRegion.named(tableParts.told('the-still-table').name)} className="build-steps">
     <Stories><StillStory/></Stories>
   </section>;
