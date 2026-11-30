@@ -164,7 +164,7 @@
 }
 
 @media (width > 1547px) and (height > 600px) {
-  #root.moved-in-app {
+  #root.pushed-last {
     transition: grid-template-columns 0.3s ease;
   }
 }
