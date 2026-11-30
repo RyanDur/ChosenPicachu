@@ -155,8 +155,10 @@ const CssListing: FC = () =>
         '  transform: rotate(var(--swing));',
         '}'
       ])}/></PieceCode>
-      <PieceNote when={neverChanges}>Swings the half disc about the middle of its straight edge, which is the center
-        of the circle.</PieceNote>
+      <PieceNote when={neverChanges}>Swings the half disc about the middle of its straight edge. <code
+        className="monospaced">fill-box</code> makes the origin the half disc’s own box, and <code
+        className="monospaced">left center</code> is the middle of its left edge, which is the center of the
+        circle.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
@@ -166,6 +168,14 @@ const CssListing: FC = () =>
       ])}/></PieceCode>
       <PieceNote when={neverChanges}>When a number changes, the browser turns each piece to its new angle over 300
         milliseconds.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '.side-face { fill: var(--side-face); }',
+        '.side-wall { fill: var(--side-wall); }'
+      ])}/></PieceCode>
+      <PieceNote when={neverChanges}>The side class on the wedge sets two colors, and the face and the wall each take
+        theirs.</PieceNote>
     </Piece>
   </AnnotatedListing>;
 
