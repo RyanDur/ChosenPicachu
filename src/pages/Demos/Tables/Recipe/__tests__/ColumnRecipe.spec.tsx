@@ -6,7 +6,7 @@ import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {ColumnRecipe} from '../ColumnRecipe';
 
 const part = 'Move a column';
-const columnStory = 'The trader can sort by column';
+const columnStory = 'The trader can move a column';
 
 describe('the recipe of the tutorial Move a column', () => {
   test('should link the drag sort list demo and the charts tab, where its parts come from', async () => {
@@ -42,7 +42,7 @@ describe('the recipe of the tutorial Move a column', () => {
   test('should teach nothing about rows', async () => {
     render(<TestApp at="/"><ColumnRecipe/></TestApp>);
 
-    expect(recipeFolds.queryStory(await tablesTab().recipe(part), 'The trader can sort by row')).not.toBeInTheDocument();
+    expect(recipeFolds.queryStory(await tablesTab().recipe(part), 'The trader can move a row')).not.toBeInTheDocument();
   });
 
   test('opening the story shows the drag build with its steps closed', async () => {

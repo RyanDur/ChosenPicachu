@@ -67,7 +67,7 @@ export const ColumnRecipe: FC = () => {
     <TrackDial/>
     <Stories>
       <Story titleId={tableTutorials.storyIdOf('column')}
-        can="The trader can sort by column"
+        can="The trader can move a column"
         soThat="the measures they compare sit beside each other">
         {track === 'pointer' ? byPointer : byKeys}
       </Story>

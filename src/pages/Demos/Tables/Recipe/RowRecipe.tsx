@@ -15,7 +15,7 @@ export const RowRecipe: FC = () => {
     <TrackDial/>
     <Stories>
       <Story titleId={tableTutorials.storyIdOf('row')}
-        can="The trader can sort by row"
+        can="The trader can move a row"
         soThat="the lookbacks they watch closest sit on top">
         {track === 'pointer'
           ? <>
