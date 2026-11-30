@@ -102,6 +102,13 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       '0s, and the banner opens in place.');
   });
 
+  test('should give the tab order through the little window', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.resultLine('Tab order:')).toHaveTextContent(
+      'Tab order: Save, then the banner’s ×, then Open. The banner sits after its button in the code.');
+  });
+
   test('should say the banner is compared with nothing, since the top layer is above every stacking context', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 

@@ -107,8 +107,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
         <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set
           the durations to 0s, and the banner opens in place.</ResultLine>
       </>}
-      <ResultLine label="Tab order:">Save, then the × of each banner, then Open. The banners sit after their button in
-        the code.</ResultLine>
+      <ResultLine label="Tab order:">Save, then the banner’s ×, then Open. The banner sits after its button in the
+        code.</ResultLine>
       <ResultLine label="Compared with:">nothing. The top layer is above every stacking context on the page.</ResultLine>
     </figure>
     <ExhibitFoot>
