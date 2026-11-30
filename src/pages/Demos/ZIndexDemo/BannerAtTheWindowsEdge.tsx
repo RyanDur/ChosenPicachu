@@ -1,0 +1,119 @@
+import {FC, useId} from 'react';
+import * as schema from 'schemawax';
+import {has, maybe} from '@ryandur/sand';
+import {classNames} from '@components';
+import {useSearchParamsObject} from '@navigation/search-params';
+import {carve, Line, lines, Snippet} from '../Recipe';
+import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {DemoButton} from '@pages/Demos/DemoButton';
+import {littleButtonLook} from './littleButtonLook';
+import {TextOnThePage} from './TextOnThePage';
+import {theBrowsersOwnRule} from './the-browsers-own-rule';
+import sheet from './BannerAtTheWindowsEdge.css?sample';
+import './ZIndexDemo.css';
+import '../LittleWindow.css';
+import './BannerAtTheWindowsEdge.css';
+
+const sides = ['top', 'right', 'bottom', 'left'] as const;
+
+type Side = typeof sides[number];
+
+const sideLook = 'button card hairline-outline rounded-corners paragraph ink attentive reachable pressed-inverse-filled';
+
+const markup: Line[] = [
+  lines.plain('<button popovertarget="saved" popovertargetaction="show">'),
+  lines.plain('  Save'),
+  lines.plain('</button>'),
+  ...lines.marked([
+    lines.plain('<p id="saved" popover="manual">'),
+    lines.plain('  Saved.'),
+    lines.plain('  <button popovertarget="saved" popovertargetaction="hide">'),
+    lines.plain('    ×'),
+    lines.plain('  </button>'),
+    lines.plain('</p>')
+  ])
+];
+
+const theSlide = (from: Side): Line[] => [
+  ...theBrowsersOwnRule, lines.blank,
+  ...lines.marked(lines.fromTheExhibit([
+    ...carve.unit(sheet, '.slides {'),
+    ...carve.unit(sheet, `.from-${from} {`)
+  ]))
+];
+
+export const BannerAtTheWindowsEdge: FC = () => {
+  const {'banner-from': from, updateSearchParams, removeSearchParams} = useSearchParamsObject({
+    'banner-from': schema.literalUnion(...sides)
+  });
+  const bannerId = useId();
+  const sliding = maybe(from).map(side => `, sliding in from the ${side}`).orElse('');
+
+  return <Exhibit name="The banner, at the window’s edge">
+    <figure className="banner-at-the-windows-edge field">
+      <p className="paragraph">A banner is a short message that opens over the page and waits for its reader to close
+        it. We write it after the button that raises it.</p>
+      <p className="paragraph">The setting below starts empty. The code under the window holds it only once we fill it
+        in. Press the filled choice again to empty it.</p>
+      <fieldset className="comes-from borderless">
+        <legend className="comes-from-label caption uppercase">It comes from the</legend>
+        <section className="sides">
+          {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side}
+            className={sideLook}
+            onClick={() => from === side ? removeSearchParams(['banner-from']) : updateSearchParams({'banner-from': side})}>
+            {side}
+          </DemoButton>)}
+        </section>
+      </fieldset>
+      <section className="little-window card hairline-outline rounded-corners">
+        <p className="little-bar caption uppercase field hairline-rule-below">The window · press Save and ×</p>
+        <section className="little-view">
+          <section className="little-page tab-stops focus-ringed" aria-label="The banner’s little page" tabIndex={0}>
+            <TextOnThePage/>
+            <section className="words-and-button plan-blue hairline-outline rounded-corners">
+              <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
+                className={littleButtonLook}>Save</DemoButton>
+              <p className="paragraph">Card one</p>
+              <p id={bannerId} popover="manual"
+                className={classNames('saved plan-mint hairline-outline rounded-corners lifted caption',
+                  has(from) && `slides from-${from}`)}>
+                <span className="words-and-button">
+                  <span>Saved.</span>
+                  <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="hide" aria-label="dismiss Saved."
+                    className={littleButtonLook}>×</DemoButton>
+                </span>
+              </p>
+            </section>
+            <section className="words-and-button plan-rose hairline-outline rounded-corners">
+              <p className="paragraph">Card two</p>
+              <DemoButton type="button" className={littleButtonLook}>Open</DemoButton>
+            </section>
+          </section>
+        </section>
+      </section>
+      <section className="side-by-side">
+        <Snippet label="HTML" lines={markup}/>
+        <Snippet label="CSS" lines={maybe(from).map(theSlide).orElse(theBrowsersOwnRule)}/>
+      </section>
+      <Verdict aria-label="what the banner did">{`The banner opens in the middle of the window${sliding}, and stays until we press ×.`}</Verdict>
+      <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
+        until we close it. A plain popover closes on the next click anywhere, which suits a menu. A banner has to wait
+        for its reader.</p>
+      {has(from) && <>
+        <ResultLine label="Where it comes from:">a closed banner is not drawn at all, so it has no place to slide from.
+          translate gives it one outside the window: 100vh is the window’s height and 100vw is its width.
+          @starting-style says where an arriving banner starts, since it has no earlier style to start
+          from.</ResultLine>
+        <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set
+          the durations to 0s, and the banner opens in place.</ResultLine>
+      </>}
+      <ResultLine label="Tab order:">Save, then the × of each banner, then Open. The banners sit after their button in
+        the code.</ResultLine>
+      <ResultLine label="Compared with:">nothing. The top layer is above every stacking context on the page.</ResultLine>
+    </figure>
+    <ExhibitFoot>
+      <strong className="bold">The banner, at the window’s edge.</strong> One setting, empty to start with: where the
+      banner comes from.
+    </ExhibitFoot>
+  </Exhibit>;
+};

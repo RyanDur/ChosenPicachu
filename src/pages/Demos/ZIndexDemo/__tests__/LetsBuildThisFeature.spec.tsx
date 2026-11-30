@@ -30,10 +30,10 @@ describe('let’s build this feature, on its own page', () => {
     expect(explanation.linkNamed(opener, 'Why the popover wins')).toHaveAttribute('href', demosAt('z-index/why-the-popover-wins', '?raised=second'));
   });
 
-  test('should show the banner dials it builds with', async () => {
+  test('should show the banner it builds', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
 
-    expect(await zIndexTab.findBannerControls()).toBeInTheDocument();
+    expect(await zIndexTab.findBannerExhibit()).toBeInTheDocument();
   });
 
   test('should lead back to a modal with the dialog element and on to the drag sort tab, with the raised card carried', async () => {

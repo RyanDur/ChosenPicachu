@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/history-writes';
 import {
-  boxOf, dialRow, feedbackOn, hydration, pillSwitch, siteFrame, wholeOnTop, zIndexTab
+  boxOf, feedbackOn, hydration, siteFrame, wholeOnTop, zIndexTab
 } from './__test_support';
 
 const buildPage = 'demos/z-index/lets-build-this-feature/';
@@ -26,30 +26,6 @@ test('a story the reader opened by hand is closed again after a reload, and the 
   await siteFrame(page).hydrated();
 
   await expect(story).not.toHaveAttribute('open');
-});
-
-test('on let’s build this feature’s page, a reader chooses an entrance and raises a banner under the dials', async ({page}) => {
-  await page.goto('demos/z-index/lets-build-this-feature/');
-  await pillSwitch(page, 'entrance').choose('Left');
-
-  await zIndexTab(page).raisesABanner();
-
-  await expect(zIndexTab(page).newestBanner()).toBeVisible();
-});
-
-const lessMotionEntrance = 'If your system asks for less motion, a new banner appears in place, whichever entrance you choose.';
-
-test('the entrance reads the chosen side, and reads that a new banner appears in place once the reader asks for less motion', async ({page}) => {
-  await page.emulateMedia({reducedMotion: 'no-preference'});
-  await page.goto('demos/z-index/lets-build-this-feature/?enter=right');
-  const {reading} = dialRow(page, 'entrance');
-  await reading.scrollIntoViewIfNeeded();
-
-  await expect(reading).toHaveText('A new banner slides in from past the window’s right edge.', {useInnerText: true});
-
-  await page.emulateMedia({reducedMotion: 'reduce'});
-
-  await expect(reading).toHaveText(lessMotionEntrance, {useInnerText: true});
 });
 
 test('a link that holds the panel to the window’s bottom edge raises the site’s banner there', async ({page}) => {

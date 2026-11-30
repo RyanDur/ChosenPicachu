@@ -478,6 +478,11 @@
 
 .choice-inverse-ink:has(:checked) { color: var(--ink-inverse); }
 
+.pressed-inverse-filled[aria-pressed="true"] {
+  color: var(--field);
+  background: var(--field-inverse);
+}
+
 @supports not (anchor-scope: --x) {
   .choice-filled-without-anchors:has(:checked) { background: var(--field-inverse); }
 }
@@ -499,6 +504,12 @@
     forced-color-adjust: none;
     color: var(--highlight-ink);
     outline-color: var(--canvas-ink);
+  }
+
+  .pressed-inverse-filled[aria-pressed="true"] {
+    forced-color-adjust: none;
+    color: var(--highlight-ink);
+    background: var(--highlight);
   }
 
   .alarm-dot,
