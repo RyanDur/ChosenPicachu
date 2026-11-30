@@ -304,6 +304,8 @@ module.exports = defineConfig(({mode}) => ({
     environment: 'jsdom',
     setupFiles: ['./test-setup.ts'],
     slowTestThreshold: 200,
+    // dates format in the runner's own zone, so every spec reads one zone unless it stubs another
+    env: {TZ: 'UTC'},
     execArgv: ['--no-experimental-webstorage']
   }
 }));
