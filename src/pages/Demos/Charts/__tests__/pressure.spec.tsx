@@ -99,7 +99,7 @@ describe('pressure', () => {
       .toEqual([0, 10, 20].map(minutes => format(onTheTen + minutes * minute, 'HH:mm'))));
   });
 
-  test('the hour chart leaves behind the minutes from before a gap in the trades', async () => {
+  test('the pressure chart leaves behind the minutes from before a gap in the trades', async () => {
     const minute = 60000;
     const afterTheGap = now + 8 * 60 * minute;
     const feed = await listeningFeed();
