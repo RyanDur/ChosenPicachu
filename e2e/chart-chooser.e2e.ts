@@ -42,3 +42,14 @@ test('a reader with the parts hidden chooses candles from the bar', async ({page
 
   await expect(page.getByRole('region', theCandles)).toBeVisible();
 });
+
+test('a reader adds a bucket to the candles and watches the first candle slide to its new place', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await page.goto('demos/charts/draw-the-chart/?chart=candles');
+  await siteFrame(page).hydrated();
+  const drawing = page.getByRole('figure', {name: /^The drawing · 240 across, 80 down/});
+
+  await page.getByRole('region', theCandles).getByRole('button', {name: 'add the next bucket'}).click();
+
+  expect(await drawing.evaluate(figure => figure.querySelector('.side-face')?.getAnimations().length)).toBeGreaterThan(0);
+});

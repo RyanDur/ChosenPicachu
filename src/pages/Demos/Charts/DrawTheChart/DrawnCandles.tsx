@@ -139,7 +139,7 @@ const CssListing: FC = () => {
 };
 
 const TheDrawing: FC = () => {
-  const {bodies, volumes, highest, lowest} = useBuckets().candles;
+  const {candles, bodies, volumes, highest, lowest} = useBuckets().candles;
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing · 240 across, 80 down,
       and the volume under it</figcaption>
@@ -147,7 +147,8 @@ const TheDrawing: FC = () => {
       <p className="caption monospaced">highest: {highest}</p>
       <svg className="candlesticks" aria-hidden="true"
         viewBox={`0 0 ${handDrawnCandles.width} ${handDrawnCandles.height}`}>
-        {bodies.map(body => <g key={body.x} className={classNames('candle', sideOf[body.direction], body.direction)}>
+        {bodies.map((body, at) => <g key={candles[at].openedAt}
+          className={classNames('candle', sideOf[body.direction], body.direction)}>
           <Bar x={body.x} foot={body.bodyTop + body.bodyHeight} width={body.width} height={body.bodyHeight}>
             <line className="wick shape drawn" y1={-1} y2={0} style={shapes.placed({
               x: body.center,
@@ -160,8 +161,8 @@ const TheDrawing: FC = () => {
       </svg>
       <svg className="volumes volume-side" aria-hidden="true"
         viewBox={`0 0 ${handDrawnCandles.width} ${handDrawnCandles.volumeHeight}`}>
-        {volumes.map(volume =>
-          <Bar key={volume.x} x={volume.x} foot={volume.top + volume.height} width={volume.width}
+        {volumes.map((volume, at) =>
+          <Bar key={candles[at].openedAt} x={volume.x} foot={volume.top + volume.height} width={volume.width}
             height={volume.height}/>)}
       </svg>
       <p className="caption monospaced">lowest: {lowest}. Under the candles: how much changed hands in each
