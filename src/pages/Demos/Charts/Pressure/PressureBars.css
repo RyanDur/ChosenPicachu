@@ -1,7 +1,7 @@
 .pressures {
   display: block;
-  width: 100%;
-  height: var(--base-x-32_5);
+  inline-size: 100%;
+  block-size: var(--base-x-32_5);
   padding: var(--base) 0 var(--base-x-0_5);
 
   .midline {
