@@ -29,6 +29,8 @@ const introductions: Record<TablePart, string> = {
   'the-live-table-and-the-store': 'The second story, built all the way through.'
 };
 
+const opensTheTab = (part: TablePart): boolean => part === tableParts.inOrder[0];
+
 export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
   const {name, ordinal} = tableParts.told(part);
   const Part = parts[part];
@@ -36,6 +38,10 @@ export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
   const place = `${demoTab.names[DemoTopics.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
   return <ThePart value={{heading: name, headingId: `${part}-heading`, place, previous, next}}><PartSection>
     <PartItself>
+      {opensTheTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader
+        about their day, and they tell us what gets in their way. We find the needs in what they said, write a story
+        from those needs, and build the story in pieces. After each piece we put the table in front of the trader
+        again.</p>}
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
       <WorldDial/>
       <section className="part-demo tutorials">

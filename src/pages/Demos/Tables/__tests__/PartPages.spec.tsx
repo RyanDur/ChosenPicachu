@@ -44,6 +44,23 @@ describe('the live table’s exhibit', () => {
 });
 
 describe('the tables tab’s parts, each on its own page', () => {
+  test('the need’s page opens with the tab’s own opening, above the part’s title', async () => {
+    render(<TestApp at={theNeedsPage}/>);
+
+    await tablesTab().place();
+
+    expect(tablesTab().tabsOpening()).toBeVisible();
+    expect(tablesTab().tabsOpeningLeads(theNeed)).toBe(true);
+  });
+
+  test('the sketch’s page leaves the tab’s own opening to the need’s page', async () => {
+    render(<TestApp at={theSketchsPage}/>);
+
+    await tablesTab().place();
+
+    expect(tablesTab().tabsOpening()).not.toBeInTheDocument();
+  });
+
   test('following the need from the tables tab opens its page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
