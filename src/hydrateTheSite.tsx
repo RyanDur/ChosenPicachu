@@ -11,7 +11,9 @@ type RoutedSiteProps = {router: DataRouter; arrived: Arrival};
 const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
   const [movedInApp, moveInApp] = useState(false);
   useEffect(() => arrived.follow(router), [arrived, router]);
-  useEffect(() => router.subscribe(({historyAction}) => moveInApp(historyAction === NavigationType.Push)), [router]);
+  useEffect(() => router.subscribe(({historyAction}) => {
+    if (historyAction !== NavigationType.Replace) moveInApp(historyAction === NavigationType.Push);
+  }), [router]);
   return <MovedInApp.Provider value={movedInApp}><Site><ArrivalDrawn.Provider value={arrived.drawn}>
     <PageFocus.Provider value={() => document.hasFocus()}>
       <PagePaints.Provider value={window}>
