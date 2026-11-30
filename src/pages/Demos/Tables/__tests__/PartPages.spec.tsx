@@ -1,4 +1,5 @@
 import {render, waitFor} from '@testing-library/react';
+import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
@@ -88,7 +89,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     const said = tablesTab().traderSaid().textContent;
     const phrases = tablesTab().wordsQuoted().map(words => (words.textContent ?? '').replace(/^“|”$/g, ''));
 
-    expect(phrases.filter(phrase => !said.includes(phrase))).toEqual([]);
+    expect(phrases.filter(phrase => not(said.includes(phrase)))).toEqual([]);
   });
 
   test('no need on the need’s page names a table or any other element', async () => {
