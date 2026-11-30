@@ -104,7 +104,7 @@ describe('the tables parts panel', () => {
     expect(demoPage.entriesLinking(/Drag resize$/)).toHaveLength(1);
   });
 
-  test('should sit inside a part’s page, which holds its own title', async () => {
+  test('should name a part’s page by its one title', async () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
     const page = await tablesTab().page('Slice the design into stories');
@@ -112,7 +112,7 @@ describe('the tables parts panel', () => {
     expect(tablesTab().titlesIn(page)).toEqual(['Slice the design into stories']);
   });
 
-  test('should sit inside a tutorial’s page, which holds its own title', async () => {
+  test('should name a tutorial’s page by its one title', async () => {
     render(<TestApp at={demosAt(sortMenu)}/>);
 
     const page = await tablesTab().page('Sort menu');
