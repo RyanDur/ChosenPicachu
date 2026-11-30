@@ -19,7 +19,6 @@ import {PriceChart} from './PriceChart';
 import {Candles} from './Candles';
 import {Pressure} from './Pressure';
 import {Pie} from './Pie';
-import {LeftOutLine} from './LeftOutLine';
 import './ChartDesk.css';
 
 const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
@@ -100,6 +99,5 @@ export const ChartDesk: FC = () => {
       </li>;
     })}
     </ol>
-    <LeftOutLine/>
   </>;
 };

@@ -11,6 +11,7 @@ import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
 import {chartsBook} from './charts-book';
 import {usePlaceInTheBook} from './usePlaceInTheBook';
 import {ChartDesk} from './ChartDesk';
+import {LeftOutLine} from './LeftOutLine';
 import {deskExhibit} from './desk-exhibit';
 import '../Tutorials.css';
 
@@ -51,6 +52,7 @@ export const TheWorkspace: FC = () => {
             kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
           <ChartDesk/>
+          <LeftOutLine/>
           <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
         </Exhibit>
       </section>
