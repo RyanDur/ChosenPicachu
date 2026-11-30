@@ -1,4 +1,5 @@
 import {expect} from '@playwright/test';
+import {not} from '@ryandur/sand';
 import {test} from './__test_support/journey';
 import {theNeed} from './__test_support';
 
@@ -11,9 +12,10 @@ test('a reader finds the words each need quotes in what the trader said', async 
   const {quote, wordsQuoted} = theNeed(page);
 
   await expect(wordsQuoted).toHaveCount(6);
-  for (const words of await wordsQuoted.allTextContents()) {
-    await expect(quote).toContainText(words.replace(/^“|”$/g, ''));
-  }
+  const said = await quote.innerText();
+  const phrases = (await wordsQuoted.allInnerTexts()).map(words => words.replace(/^“|”$/g, ''));
+
+  expect(phrases.filter(phrase => not(said.includes(phrase)))).toEqual([]);
 });
 
 test('a reader of the need meets no need that names a table or any other element', async ({page}) => {
@@ -21,9 +23,8 @@ test('a reader of the need meets no need that names a table or any other element
   const {needs} = theNeed(page);
 
   await expect(needs).toHaveCount(6);
-  for (const need of await needs.all()) {
-    await expect(need).not.toHaveText(elements);
-  }
+
+  expect((await needs.allInnerTexts()).filter(need => elements.test(need))).toEqual([]);
 });
 
 test('a reader follows what this tab builds on to the charts tab', async ({page}) => {
