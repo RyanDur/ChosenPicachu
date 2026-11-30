@@ -2,7 +2,7 @@ import {ComponentProps, FC, ReactNode, useCallback, useId, useRef} from 'react';
 import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classNames} from '@components';
-import {Button} from '@components/Button';
+import {Button} from './Button';
 import {Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {littleButtonLook} from './littleButtonLook';
