@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {useEnvironment} from '@environment';
 import {PageWithParts} from '../PageWithParts';
 import {ChartsIntroduction} from './Introduction';
 import {Workspace} from './Workspace';
@@ -12,8 +11,6 @@ import {chartsBook} from './charts-book';
 import {useShownPart} from './useShownPart';
 
 export const Room: FC = () => {
-  const {tradeProduct} = useEnvironment();
-
   return useShownPart().either(
     part => {
       if (chartKinds.is(part)) return <ChartPage kind={part}/>;
@@ -21,7 +18,7 @@ export const Room: FC = () => {
     },
     () => <PageWithParts>
       <ChartsIntroduction/>
-      <Workspace product={tradeProduct}/>
+      <Workspace/>
       <ChartsTutorial/>
     </PageWithParts>);
 };
