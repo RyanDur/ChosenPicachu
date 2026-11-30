@@ -13,8 +13,8 @@ import '../Tutorials.css';
 export const LetsBuildThisFeature: FC = () => <>
   <MenuBesideItsButton/>
   <p className="paragraph pretty-wrapped">We are going to build this site’s banner: the panel that carries the news,
-    whatever the news is. Elsewhere on this site it reports real trouble. On this page it opens in a little window of
-    its own, and the Raise a banner button by the recipe raises the real one so you can watch it work.</p>
+    whatever the news is. Elsewhere on this site it reports real trouble. On this page a Save button in a little window
+    raises one, and the Raise a banner button by the recipe raises the real one so you can watch it work.</p>
   <BannerAtTheWindowsEdge/>
   <figure className={quotationLook}>
     <blockquote><p className={classNames(quoteLook, 'paragraph')}>
