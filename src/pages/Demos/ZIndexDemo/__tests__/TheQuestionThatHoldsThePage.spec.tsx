@@ -88,6 +88,12 @@ describe('the question that holds the page, in a modal with the dialog element',
     expect(await questionThatHoldsThePage.wayPill('show()')).toBeChecked();
   });
 
+  test('should choose command="show-modal" when a copied address says so', async () => {
+    render(<TestApp at={demosAt(aModal, '?opens-with=modal')}/>);
+
+    expect(await questionThatHoldsThePage.wayPill('command="show-modal"')).toBeChecked();
+  });
+
   test('should choose command="show-modal" when the address names a way it doesn’t know', async () => {
     render(<TestApp at={demosAt(aModal, '?opens-with=sideways')}/>);
 
