@@ -44,12 +44,11 @@ tester.run('own-class-first', classes.rules['own-class-first'], {
     {name: 'should accept an element that wears only shared words', code: '<p className="muted-ink bold"/>', filename: fancyField},
     {name: 'should not judge the order of a classNames call that opens with a condition', code: "const p = <p className={classNames(on && 'muted-ink', 'fancy')}/>;", filename: fancyField},
     {name: 'should accept an own class before a look constant', code: "const p = <p className={classNames('fancy', cardLook)}/>;", filename: fancyField},
-    {name: 'should not judge a classNames call that opens with a name not ending in Look', code: "const p = <p className={classNames(shown, 'fancy')}/>;", filename: fancyField}
+    {name: 'should not judge a classNames call that opens with a look constant, whose first word it cannot see', code: "const p = <p className={classNames(cardLook, 'fancy')}/>;", filename: fancyField}
   ],
   invalid: [
     {name: 'should refuse an own class behind a shared word', code: '<p className="muted-ink fancy"/>', filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
     {name: 'should refuse it in a className function too', code: "const p = <NavLink className={() => 'muted-ink fancy'}/>;", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
-    {name: 'should refuse an own class behind a look constant', code: "const p = <p className={classNames(cardLook, 'fancy')}/>;", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
     {name: 'should refuse it in a classNames call too', code: "const p = <p className={classNames('muted-ink', 'fancy')}/>;", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
     {name: 'should refuse it in a look constant too', code: "const cardLook = 'muted-ink fancy';", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
     {name: 'should refuse it in an html class attribute too', code: "__htmlClass('muted-ink fancy');", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]}
@@ -111,6 +110,11 @@ describe('the class rules in a process that keeps running', () => {
     expect(await findingsIn(code)).toEqual(['classes/class-defined']);
     reads('lint-probe-word');
     expect(await findingsIn(code)).toEqual([]);
+  });
+
+  test('should keep a word src/styles defines shared when a component sheet also reads it', async () => {
+    writeFileSync(sheetAt(), '.lint-probe-noun {\n  display: block;\n}\n\n.lint-probe-noun .muted-ink {\n  color: black;\n}\n');
+    expect(await findingsIn('<p className="muted-ink lint-probe-noun"/>;')).toEqual(['classes/own-class-first']);
   });
 
   test('should read a sheet again after it is edited', async () => {
