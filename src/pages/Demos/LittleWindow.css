@@ -32,6 +32,9 @@
 
 .words-and-button {
     display: flex;
+}
+
+.wrapping-row {
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;

@@ -129,7 +129,7 @@ export const MenuInTheTopLayer: FC = () => {
           <section className={classNames('little-page tab-stops focus-ringed', raised && 'card-one-raised')}
             aria-label="The little page" tabIndex={0}>
             <TextOnThePage/>
-            <section className="one little-card words-and-button plan-blue hairline-outline rounded-corners">
+            <section className="one little-card words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
                 className={littleButtonLook}>Sort by</button>
               <p className="paragraph">Card one</p>
@@ -140,7 +140,7 @@ export const MenuInTheTopLayer: FC = () => {
                 </li>)}
               </ul>
             </section>
-            <section className="two little-card words-and-button plan-rose hairline-outline rounded-corners">
+            <section className="two little-card words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
               <button type="button" tabIndex={0}
                 className={littleButtonLook}>Open</button>

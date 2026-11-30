@@ -95,7 +95,7 @@ export const MenuBesideItsButton: FC = () => {
           <section className={classNames('little-page tab-stops focus-ringed', anchored && 'anchored', flips && 'flips')}
             aria-label="The little page" tabIndex={0}>
             {textsAbove.map(text => <TextOnThePage key={text}/>)}
-            <section className="words-and-button plan-blue hairline-outline rounded-corners">
+            <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" id={sortById} popoverTarget={listId} className={classNames('sort-by', littleButtonLook)}>Sort by</DemoButton>
               <p className="paragraph">Card one</p>
               <ul id={listId} popover="auto" aria-labelledby={sortById}
