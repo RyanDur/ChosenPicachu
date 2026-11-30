@@ -11,7 +11,7 @@ import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
 import tradeTotalsSource from '@pages/Demos/Market/trade-totals.ts?sample';
 import cellsSource from '@pages/Demos/Market/cells.ts?sample';
 import marketReadsSource from '@pages/Demos/Market/marketReads.ts?sample';
-import buildSource from '../Frame/builds/Eager.ts?sample';
+import buildSource from '../Frame/Eager.ts?sample';
 import frameRows from '../Frame/table/rows.ts?sample';
 import hydrateSource from '@pages/Demos/Market/recent-trades.ts?sample';
 import {DataPath} from './DataPath';

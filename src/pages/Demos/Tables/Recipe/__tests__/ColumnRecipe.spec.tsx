@@ -60,7 +60,7 @@ describe('the recipe of the tutorial Move a column', () => {
     render(<TestApp at="/?world=vanilla"><ColumnRecipe/></TestApp>);
     await tablesTab().recipe(part);
 
-    expect((await tablesTab().linksIn(part, 'the implementation'))[0]).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/builds/Eager.ts');
+    expect((await tablesTab().linksIn(part, 'the implementation'))[0]).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/Eager.ts');
   });
 
   test('should link the drag build out to the drag sort list demo, its implementation and insertBefore', async () => {

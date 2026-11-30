@@ -15,7 +15,7 @@ import {
   moveReport,
   frameRows,
   settle
-} from '../table';
+} from './table';
 
 const columnShoving = (context: MountedTable, name: string, to: number, widths: PixelSizes): void => {
   const current = context.order();

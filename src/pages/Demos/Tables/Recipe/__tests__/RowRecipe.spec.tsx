@@ -51,6 +51,6 @@ describe('the recipe of the tutorial Move a row', () => {
 
     const vertical = await recipeFolds.revealed(recipeFolds.stepHeaded(recipe, 'Turn the carry vertical'));
 
-    expect(recipeFolds.sourceLink(vertical, 'Frame/builds/Eager.ts on GitHub')).toBeInTheDocument();
+    expect(recipeFolds.sourceLink(vertical, 'Frame/Eager.ts on GitHub')).toBeInTheDocument();
   });
 });

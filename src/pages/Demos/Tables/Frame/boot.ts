@@ -2,7 +2,7 @@ import {maybe} from '@ryandur/sand';
 import {unconfigured} from '@transport';
 import {arrangements} from '@components/DragSortableTable/model';
 import {exchange, marketActions, marketReads, marketStore, Measures} from '@pages/Demos/Market';
-import {dragSortable} from './builds';
+import {dragSortable} from './Eager';
 
 const keyOfLookbackNamed = (rows: readonly Measures[]) => (name: string): string =>
   maybe(rows.find(({lookback}) => lookback.display === name)).map(({lookback}) => lookback.key).orElse(name);

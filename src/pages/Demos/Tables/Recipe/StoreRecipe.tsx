@@ -16,7 +16,7 @@ import marketStoreSource from '@pages/Demos/Market/marketStore.ts?sample';
 import exchangeSource from '@pages/Demos/Market/exchange.ts?sample';
 import openingSource from '@pages/Demos/Market/Trading/useExchange.ts?sample';
 import headerSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
-import buildSource from '../Frame/builds/Eager.ts?sample';
+import buildSource from '../Frame/Eager.ts?sample';
 import bootSource from '../Frame/boot.ts?sample';
 import {livingStories} from '../living-stories';
 
