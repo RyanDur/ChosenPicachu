@@ -48,7 +48,7 @@ describe('the tables parts list', () => {
     expect(titleAbove(await aggregations.findExhibitTitle())).toBe('Demos Tables');
   });
 
-  test('should say under the sort menu what its part is about', async () => {
+  test('should say under the tutorial Order the rows by a measure what its part is about', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     const entry = partsIndex.entryOf(await partsIndex.find(), 'Order the rows by a measure');

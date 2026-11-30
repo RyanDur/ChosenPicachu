@@ -4,7 +4,7 @@ import {demoPage} from '@pages/Demos/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {ResizeRecipe} from '../ResizeRecipe';
 
-describe('the drag resize recipe', () => {
+describe('the recipe of the tutorial Widen a column', () => {
   test('should link the resize step’s :has() to MDN', async () => {
     render(<TestApp at="/"><ResizeRecipe/></TestApp>);
 

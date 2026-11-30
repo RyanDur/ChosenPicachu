@@ -160,14 +160,14 @@ describe('each page is named where a search shows it', () => {
     expect(described()).toBe(names.tables.sort.description);
   });
 
-  test('should give the sort menu tutorial its own title and description', async () => {
+  test('should give the tutorial Order the rows by a measure its own title and description', async () => {
     render(<TestApp at={demosAt('tables/menu')}/>);
 
     await waitFor(() => expect(document.title).toBe(names.tables.menu.title));
     expect(described()).toBe(names.tables.menu.description);
   });
 
-  test('should give the drag resize tutorial its own title and description', async () => {
+  test('should give the tutorial Widen a column its own title and description', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
     await waitFor(() => expect(document.title).toBe(names.tables.resize.title));
