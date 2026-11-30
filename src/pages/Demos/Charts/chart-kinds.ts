@@ -31,9 +31,19 @@ const told: Record<ChartKind, Told> = {
   pie: {says: 'One circle at the session’s end shows who owned it.', minutes: 5}
 };
 
+type Need = {
+  can: string;
+  soThat: string;
+};
+
+const candlesNeed: Need = {
+  can: 'The trader can read the same trades as candles',
+  soThat: 'each bucket of time shows its open, its close, its high and low, and its volume'
+};
+
 const is = (kind?: string): kind is ChartKind =>
   all.some(candidate => candidate === kind);
 
 const match = matchOn([...all]);
 
-export const chartKinds = {all, is, hasPeriods, match, names, told};
+export const chartKinds = {all, is, hasPeriods, match, names, told, candlesNeed};
