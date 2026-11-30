@@ -61,6 +61,13 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" role="status" popover="manual">');
   });
 
+  test('should name the banner’s × in the HTML, as the window’s × is named', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.htmlLines())
+      .toContain('<button popovertarget="saved" popovertargetaction="hide" aria-label="dismiss Saved.">');
+  });
+
   test('should empty where the banner comes from when the reader presses the chosen side again', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
