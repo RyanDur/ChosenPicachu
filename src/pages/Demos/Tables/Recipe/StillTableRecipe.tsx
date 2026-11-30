@@ -1,5 +1,6 @@
 import {ClassGloss} from '@pages/Demos/Accordions';
-import {PartLink} from '@pages/Demos/ZIndexDemo';
+import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
+import {PartLink} from '../PartLink';
 import {FC, ReactNode} from 'react';
 import {AnnotatedListing, InkedLines, Mdn, Piece, PieceCode, PieceNote, Reveal, Says, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, WorkingCode, lines, carve} from '../../Recipe';
 import {useControls} from '../../Controls';
@@ -57,7 +58,7 @@ const suppliedBy: Record<World, ReactNode> = {
       table it reports on. The table wears two classes, <code className="monospaced">hide</code> and <code
       className="monospaced">animated</code>, and the later steps show what each one does.</Says>
     <Says>The behavior arrives through <code className="monospaced">useDragSortable</code>, a hook. A component is a
-      function that writes a piece of the page, as taught in the z-index part <PartLink part="why-the-popover-wins"/>. A
+      function that writes a piece of the page, as taught in the z-index part <ZIndexPartLink part="why-the-popover-wins"/>. A
       hook is a function a component calls while it renders. It calls one to keep something across renders, or to read
       something kept outside React. The page calls the hook with its columns and its rows.</Says>
     <Says>The hook makes the hand, a store of the table’s own. A store is one plain object that holds state and answers
@@ -252,7 +253,7 @@ const StillStory: FC = () => {
     can="The trader can read the market in a table"
     soThat="the shape is right before anything moves">
     <TheImplementation react="Aggregations" vanilla="Frame/frame.main.ts"/>
-    <Tell>The shape comes from the design, in the element the clues pointed at: a few measures
+    <Tell>The shape comes from the design in the part <PartLink part="the-sketch"/>: a few measures
       across a few lookbacks, numbers on two axes. That is what a table is for. I build it first as a still, from
       whatever trades the page holds: headers on both axes, and the
       reading order correct before a single interaction exists.</Tell>
