@@ -6,13 +6,12 @@ import {barDepth} from '../bar-depth';
 import {handDrawnPressure} from './hand-drawn-pressure';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
-import {MadeUpBucket} from './made-up-buckets';
+import {BoughtAndSold} from './BoughtAndSold';
 import {listingLines} from './listing-lines';
 import {ShapeCssListing} from './ShapeCssListing';
+import {ScriptInTenths} from './ScriptInTenths';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/part-pages';
-
-const bucketNumbers = ({bought, sold}: MadeUpBucket): string => `${bought} ${sold}`;
 
 const measuredHeightAt = accordionParts.addressOf('the-measured-height');
 
@@ -120,14 +119,11 @@ export const DrawnPressure: FC = () => {
       without moving anything around it, and <DemoLink to={measuredHeightAt}>custom properties</DemoLink> carry the
       numbers. Both sides share one scale: the tallest side of any bucket gets half the height, and every other bar is
       its share of that.</p>
-    <BucketButtons><p className="caption monospaced">bought, sold: {buckets
-      .map(bucketNumbers).join(' | ')}</p></BucketButtons>
+    <BucketButtons><BoughtAndSold buckets={buckets}/></BucketButtons>
     <TheDrawing/>
     <HtmlListing/>
     <ShapeCssListing/>
-    <p className="caption ink"><strong className="bold">Script:</strong> a few lines work out every number above from
-      the buckets, each time a bucket is added. The listing shows what they wrote for the buckets drawn now, rounded to
-      tenths.</p>
+    <ScriptInTenths/>
     <WorkingCode paths={['src/pages/Demos/Charts/Pressure/pressure-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
     <Verdict>{`The tallest side is ${peak} bitcoin, and it reaches half the height.`}</Verdict>
     <p className="paragraph">A bar is placed by its foot. A bought bar stands on the middle line, so its foot is the

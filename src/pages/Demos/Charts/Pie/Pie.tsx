@@ -13,12 +13,10 @@ import {sideOf} from '../sides';
 import {chartKinds} from '../chart-kinds';
 import {ChartHeading} from '../ChartHeading';
 
-const sides = ['bought', 'sold'] as const;
-
 export const Pie: FC<PropsWithChildren> = ({children}) => {
   const trades = useMarketRead(marketReads.liveTrades);
   const totals = pieShapes.sideTotals(trades);
-  const cut = pieShapes.wedges(sides.map(side => ({side, weight: totals[side]})));
+  const cut = pieShapes.sideWedges(totals);
   const percents = pieShapes.wholePercents(cut);
   const headingId = `pie${useId()}`;
   return <section aria-labelledby={headingId} className="pie chart padded">

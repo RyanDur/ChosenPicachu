@@ -23,6 +23,8 @@ const theCandles = (): Promise<HTMLElement> => screen.findByRole('region', {name
 const thePressure = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'Bought above the line, sold below it'});
 
+const thePie = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'One circle, cut with rotations'});
+
 const theChartChooser = (): Promise<HTMLElement> =>
   screen.findByRole('group', {name: 'The chart this tutorial builds'});
 
@@ -74,6 +76,21 @@ export const drawThePressure = {
   result: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^The tallest side is \d+ bitcoin, and/),
   htmlListing: async (): Promise<HTMLElement> => listings.headed(await thePressure(), htmlListing),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePressure())
+};
+
+export const drawThePie = {
+  theExhibit: thePie,
+  opening: async (): Promise<HTMLElement> =>
+    within(await thePart()).getByText(/^The trader can see who owns the session/),
+  drawingCaption: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^The drawing · /),
+  addTheNextBucket: async (): Promise<void> =>
+    userEvent.click(within(await thePie()).getByRole('button', {name: 'add the next bucket'})),
+  listed: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^bought, sold: /),
+  bought: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^\d+% bought, /),
+  sold: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^\d+% sold, /),
+  result: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^Bought is \d+% of the total/),
+  htmlListing: async (): Promise<HTMLElement> => listings.headed(await thePie(), htmlListing),
+  workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePie())
 };
 
 export const drawTheCandles = {

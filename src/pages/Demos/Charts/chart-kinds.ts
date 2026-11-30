@@ -46,6 +46,11 @@ const pressureNeed: Need = {
   soThat: 'a push and a retreat stop looking alike'
 };
 
+const pieNeed: Need = {
+  can: 'The trader can see who owns the session',
+  soThat: 'the whole pot reads in one circle'
+};
+
 const is = (kind?: string): kind is ChartKind =>
   all.some(candidate => candidate === kind);
 
@@ -53,4 +58,4 @@ const match = matchOn([...all]);
 
 const matchBuilt = matchOn([...inOrder.chartsBuilt]);
 
-export const chartKinds = {all, is, hasPeriods, match, names, told, candlesNeed, pressureNeed, matchBuilt};
+export const chartKinds = {all, is, hasPeriods, match, names, told, candlesNeed, pressureNeed, pieNeed, matchBuilt};

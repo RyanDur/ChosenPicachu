@@ -1,8 +1,5 @@
 import {createContext} from 'react';
-import {SideTotals} from '../tally';
-import {Wedge} from './pie-shapes';
-
-export type SideWedge = Wedge & {side: keyof SideTotals};
+import {SideWedge} from './pie-shapes';
 
 export type ShapedPie = {
   cut: readonly SideWedge[];

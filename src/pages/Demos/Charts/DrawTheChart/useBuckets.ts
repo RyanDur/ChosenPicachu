@@ -4,11 +4,13 @@ import {boundedNumberParam} from '@navigation/search-params/bounded';
 import {Drawing, handDrawn} from './hand-drawn';
 import {CandlesDrawing, handDrawnCandles} from './hand-drawn-candles';
 import {handDrawnPressure, PressureDrawing} from './hand-drawn-pressure';
+import {handDrawnPie, PieDrawing} from './hand-drawn-pie';
 
 type Buckets = {
   drawing: Drawing;
   candles: CandlesDrawing;
   pressure: PressureDrawing;
+  pie: PieDrawing;
   allDrawn: boolean;
   addTheNextBucket: () => void;
   startAgain: () => void;
@@ -23,6 +25,7 @@ export const useBuckets = (): Buckets => {
     drawing: handDrawn.ofBuckets(buckets),
     candles: handDrawnCandles.ofBuckets(buckets),
     pressure: handDrawnPressure.ofBuckets(buckets),
+    pie: handDrawnPie.ofBuckets(buckets),
     allDrawn,
     addTheNextBucket: () => {
       if (not(allDrawn)) updateSearchParams({buckets: buckets + 1});
