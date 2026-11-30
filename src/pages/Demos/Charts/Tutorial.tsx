@@ -7,13 +7,13 @@ import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {DemoTopics} from '@pages/Demos';
 import {Codes, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import {AThirdFromThePointer} from './Diagrams';
-import workspaceSource from './ChartDesk.tsx?sample';
+import chartDeskSource from './ChartDesk.tsx?sample';
 import travelSource from './useChartTravel.ts?sample';
 import chartTravelSource from './chart-travel.ts?sample';
 import deskSource from './desk.ts?sample';
 import kindsSource from './chart-kinds.ts?sample';
 import crossingSource from '../DragAndDrop/crossing.ts?sample';
-import workspaceCss from './ChartDesk.css?sample';
+import chartDeskCss from './ChartDesk.css?sample';
 import '../Recipe/Recipe.css';
 
 const WorkspaceStory: FC = () =>
@@ -60,7 +60,7 @@ const WorkspaceStory: FC = () =>
             ...carve.unit(deskSource, 'const added =')
           ]}/>
           <Snippet label="HTML" lines={[
-            ...carve.between(workspaceSource, '<Menu id="add-chart"', '</Menu>')
+            ...carve.between(chartDeskSource, '<Menu id="add-chart"', '</Menu>')
           ]}/>
         </Codes>
       </Step>
@@ -107,7 +107,7 @@ const WorkspaceStory: FC = () =>
           ]}/>
           <AThirdFromThePointer/>
           <Snippet label="CSS" lines={[
-            ...carve.unit(workspaceCss, '@keyframes chart-pushed')
+            ...carve.unit(chartDeskCss, '@keyframes chart-pushed')
           ]}/>
         </Codes>
       </Step>
@@ -136,8 +136,8 @@ const WorkspaceStory: FC = () =>
           <Snippet label="TS" lines={[
             ...carve.unit(travelSource, 'const keys'), lines.blank,
             ...carve.unit(deskSource, 'const atAfterRemoval ='), lines.blank,
-            ...carve.unit(workspaceSource, 'const doorwayAt'), lines.blank,
-            ...carve.unit(workspaceSource, '  const removed')
+            ...carve.unit(chartDeskSource, 'const doorwayAt'), lines.blank,
+            ...carve.unit(chartDeskSource, '  const removed')
           ]}/>
         </Codes>
       </Step>
@@ -150,9 +150,9 @@ const WorkspaceStory: FC = () =>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
-            ...carve.unit(workspaceSource, 'const plural'), lines.blank,
-            ...carve.unit(workspaceSource, 'const dismissal'), lines.blank,
-            ...carve.between(workspaceSource, '{chartKinds.match(kind, {', '}).orNull()}')
+            ...carve.unit(chartDeskSource, 'const plural'), lines.blank,
+            ...carve.unit(chartDeskSource, 'const dismissal'), lines.blank,
+            ...carve.between(chartDeskSource, '{chartKinds.match(kind, {', '}).orNull()}')
           ]}/>
         </Codes>
       </Step>
