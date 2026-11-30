@@ -127,6 +127,24 @@
   }
 }
 
+.pressed-filled[aria-pressed="true"] {
+  --ring: var(--ink-inverse);
+
+  &,
+  &:hover,
+  &:focus-visible {
+    color: var(--field);
+    background: var(--field-inverse);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      outline: var(--hairline-x-2) solid var(--ring);
+      outline-offset: calc(var(--hairline-x-2) * -1);
+    }
+  }
+}
+
 .field-inverse-filled {
   --ring: var(--ink-inverse);
 
@@ -501,7 +519,7 @@
     outline-color: var(--canvas-ink);
   }
 
-  .inverse-filled[aria-pressed="true"] {
+  .pressed-filled[aria-pressed="true"] {
     &,
     &:hover,
     &:focus-visible {

@@ -64,7 +64,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
       <fieldset className="comes-from borderless">
         <legend className="comes-from-label caption uppercase">It comes from the</legend>
         {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side} disabled={not(hydrated)}
-          className={classNames(sideLook, from === side ? 'inverse-filled' : 'ink')}
+          className={classNames(sideLook, from === side ? 'pressed-filled' : 'ink')}
           onClick={() => from === side ? removeSearchParams(['banner-from']) : updateSearchParams({'banner-from': side})}>
           {side}
         </DemoButton>)}
