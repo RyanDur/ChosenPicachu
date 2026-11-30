@@ -55,6 +55,7 @@ export const PlatformGivesNow: FC = () => {
                 ...carve.unit(accordionsCss, '.info-label {\n      display: flex;\n      padding'), lines.blank,
                 ...carve.unit(surfaceCss, '.inverse-filled {'), lines.blank,
                 ...carve.unit(surfaceCss, '.attentive:where(:not(:disabled)) {'), lines.blank,
+                ...carve.unit(surfaceCss, '.attentive:where(:not(:disabled, [aria-disabled="true"])) {'), lines.blank,
                 ...carve.unit(surfaceCss, '.field-outlined {')
               ]}/>
             </li>
