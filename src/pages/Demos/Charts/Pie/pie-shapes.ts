@@ -35,7 +35,7 @@ export type Explosion = {
 
 const explodedBy = (wedge: Wedge, by: number): Explosion => {
   const middle = (wedge.from + wedge.to) / 2;
-  return {dx: by * Math.sin(middle), dy: -by * Math.cos(middle)};
+  return wedge.share === 1 ? {dx: 0, dy: 0} : {dx: by * Math.sin(middle), dy: -by * Math.cos(middle)};
 };
 
 const degrees = (radians: number): number => (radians * 180) / Math.PI;
