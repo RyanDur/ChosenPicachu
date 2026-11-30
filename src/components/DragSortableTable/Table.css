@@ -1,19 +1,4 @@
 .fancy-table {
-  border-collapse: separate;
-  border-spacing: 0;
-
-  .cell {
-    padding: var(--base-x-1_25);
-
-    &:last-child {
-      border-inline-end-width: 0;
-    }
-  }
-
-  .body .cell {
-    vertical-align: middle;
-  }
-
   &.apportioned .body .cell {
     min-width: 0;
     text-overflow: ellipsis;
@@ -21,15 +6,8 @@
     white-space: nowrap;
   }
 
-  .body .row:last-child .cell {
-    border-block-end-width: 0;
-  }
-
   .header-cell {
     position: relative;
-    height: var(--base-x-5);
-    vertical-align: middle;
-    padding: 0 0 0 var(--base-x-1_25);
 
     &:has(.resize-handle) {
       padding-inline-end: var(--base-x-2);
@@ -42,25 +20,27 @@
     &:has(.menu-toggle) {
       padding-inline-end: var(--base-x-5_5);
     }
+  }
+}
 
-    @media (pointer: coarse) {
-      --lifting-row: var(--base-x-9);
+.sortable .header-cell {
+  @media (pointer: coarse) {
+    --lifting-row: var(--base-x-9);
 
-      &,
-      &:has(.resize-handle),
-      &:has(.menu-toggle) {
-        height: calc(var(--lifting-row) + var(--finger-reach));
-        vertical-align: top;
-        padding-block: var(--base) var(--finger-reach);
-        padding-inline-end: var(--base);
-      }
+    &,
+    &:has(.resize-handle),
+    &:has(.menu-toggle) {
+      height: calc(var(--lifting-row) + var(--finger-reach));
+      vertical-align: top;
+      padding-block: var(--base) var(--finger-reach);
+      padding-inline-end: var(--base);
     }
   }
+}
 
-  &.apportioned .header-cell {
-    overflow: hidden;
-    overflow-wrap: break-word;
-  }
+.fancy-table.apportioned .header-cell {
+  overflow: hidden;
+  overflow-wrap: break-word;
 }
 
 .resize-handle {

@@ -359,6 +359,41 @@
 .card-banded { background: linear-gradient(var(--card-clear), var(--card), var(--card-clear)); }
 
 .fancy-table {
+  border-collapse: separate;
+  border-spacing: 0;
+
+  .cell {
+    padding: var(--base-x-1_25);
+
+    &:last-child {
+      border-inline-end-width: 0;
+    }
+  }
+
+  .body .cell {
+    vertical-align: middle;
+  }
+
+  .body .row:last-child .cell {
+    border-block-end-width: 0;
+  }
+
+  .header-cell {
+    height: var(--base-x-5);
+    vertical-align: middle;
+    padding: 0 0 0 var(--base-x-1_25);
+  }
+
+  .cell.row-header {
+    vertical-align: middle;
+    text-align: left;
+
+    .grip {
+      vertical-align: middle;
+      margin-inline-end: var(--base);
+    }
+  }
+
   [data-ticked='up'] {
     background: var(--mint-shade-tint);
     box-shadow:
