@@ -246,9 +246,9 @@ export const BehaviorPractice: FC = () =>
       in the top layer when a trouble arrives. <code className="monospaced">Modal</code> holds the feedback dialog,
       which opens as a modal, for the first: it closes the dialog when the page removes
       it. <code className="monospaced">TheQuestionThatHoldsThePage</code>, the Z-index tab’s dialog exhibit, holds the
-      dialog it opens both ways, for the first and the fourth: its samples
-      call <code className="monospaced">show()</code> and <code className="monospaced">showModal()</code>, so its page
-      does too. The feedback dialog needs no other ref: its buttons open and close it with invoker commands, and the
-      two scripts that close it each find it from their own event, a click on the veil in a browser
-      without <code className="monospaced">closedby</code> and the form’s submit after a note is sent.</p>
+      dialog it opens, for the first and the fourth: its sample calls <code className="monospaced">show()</code>, so its
+      page does too, and it closes the dialog when the page removes it. The feedback dialog needs no other ref: its
+      buttons open and close it with invoker commands, and the two scripts that close it each find it from their own
+      event, a click on the veil in a browser without <code className="monospaced">closedby</code> and the form’s
+      submit after a note is sent.</p>
   </>;
