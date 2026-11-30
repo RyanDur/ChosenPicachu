@@ -1,14 +1,15 @@
 import {FC} from 'react';
-import {classNames, quoteLook} from '@components';
+import {classNames} from '@components';
+import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 
 export const StructureStory: FC = () =>
   <>
-    <figure className="quotation">
+    <figure className={quotationLook}>
       <blockquote><p className={classNames(quoteLook, 'paragraph')}>
         It is not a programming language, but rather a language that identifies the meaning, purpose, and structure of
         text within a document.
       </p></blockquote>
-      <figcaption className="attribution caption"><a className="signpost" href="https://html.com/html5/">html.com, on HTML</a></figcaption>
+      <figcaption className={attributionLook}><a className="signpost" href="https://html.com/html5/">html.com, on HTML</a></figcaption>
     </figure>
     <p className="paragraph">The rule this story ends on follows from that definition: choose the element that means
       what the content is. What follows is how HTML became that kind of language.</p>
