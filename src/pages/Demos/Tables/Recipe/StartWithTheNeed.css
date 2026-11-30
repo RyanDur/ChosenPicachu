@@ -1,0 +1,11 @@
+.what-the-trader-told-us,
+.what-this-tab-builds-on {
+  display: grid;
+  gap: var(--base);
+}
+
+.needs-in-it {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--base-x-0_5) var(--base-x-1_25);
+}

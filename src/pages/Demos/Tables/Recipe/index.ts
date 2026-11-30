@@ -5,7 +5,7 @@ export {RowOpening} from './RowOpening';
 export {RowRecipe} from './RowRecipe';
 export {ResizeRecipe} from './ResizeRecipe';
 export {FeaturesAskedFor} from './FeaturesAskedFor';
-export {StoryClues} from './StoryClues';
+export {StartWithTheNeed} from './StartWithTheNeed';
 export {DesignAsk} from './DesignAsk';
 export {StorySlices} from './StorySlices';
 export {FlowTableRecipe} from './FlowTableRecipe';

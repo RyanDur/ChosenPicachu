@@ -10,11 +10,11 @@ import {TablePart, tableParts} from './part-pages';
 import {WorldDial} from './WorldDial';
 import {tablesBook} from './tables-book';
 import {usePartsBeside} from './usePartsBeside';
-import {DesignAsk, FlowTableRecipe, StillTableRecipe, StoryClues, StorySlices} from './Recipe';
+import {DesignAsk, FlowTableRecipe, StartWithTheNeed, StillTableRecipe, StorySlices} from './Recipe';
 import '../Tutorials.css';
 
 const parts: Record<TablePart, FC> = {
-  'the-need-and-its-clues': StoryClues,
+  'the-need-and-its-clues': StartWithTheNeed,
   'the-sketch': DesignAsk,
   'the-slices': StorySlices,
   'the-still-table': StillTableRecipe,

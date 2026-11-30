@@ -45,7 +45,7 @@ export const pages: readonly SitePage[] = [
     budgeted: true
   },
   {
-    name: 'the need and its clues',
+    name: 'start with the need',
     path: 'demos/tables/the-need-and-its-clues/',
     ready: 'main',
     loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: 'trades'}),

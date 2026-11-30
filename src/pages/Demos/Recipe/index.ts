@@ -14,7 +14,6 @@ export {Want} from './Want';
 export {Says} from './Says';
 export {Reveal} from './Reveal';
 export {Defined} from './Defined';
-export {Clues} from './Clues';
 export {ClueOverview} from './ClueOverview';
 export {Design} from './Design';
 export {Slices} from './Slices';

@@ -13,7 +13,7 @@ test('a desk reader who chooses Vanilla beside the opening finds the part Read t
   await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();
 });
 
-test('a reader follows the need and its clues’ foot on to the sketch’s page with the build kept', async ({page}) => {
+test('a reader follows the need’s foot on to the sketch’s page with the build kept', async ({page}) => {
   await page.goto('demos/tables/the-need-and-its-clues/?world=vanilla');
   await siteFrame(page).hydrated();
 

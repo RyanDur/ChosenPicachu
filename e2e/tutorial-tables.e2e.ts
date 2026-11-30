@@ -9,8 +9,5 @@ const tabPassesOver = async (page: Page, address: string, name: TutorialTableNam
 };
 
 test.describe('the Tab key', {tag: '@iPhone'}, () => {
-  test('passes over the clues on the need and its clues page', ({page}) =>
-    tabPassesOver(page, 'demos/tables/the-need-and-its-clues/', 'the clues'));
-
   test('passes over the features on the tables tab', ({page}) => tabPassesOver(page, 'demos/tables/', 'the features'));
 });
