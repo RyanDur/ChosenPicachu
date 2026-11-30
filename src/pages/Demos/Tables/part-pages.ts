@@ -17,11 +17,9 @@ const askedFor = ['the-need-and-its-clues', 'the-sketch', 'the-slices'] as const
 
 const storyParts = ['the-still-table', 'the-live-table-and-the-store'] as const satisfies readonly TablePart[];
 
-const buildParts = [...askedFor, ...storyParts] as const;
+const inOrder: readonly TablePart[] = [...askedFor, ...storyParts];
 
-type BuildPart = typeof buildParts[number];
-
-const titles: Record<BuildPart, string> = {
+const titles: Record<TablePart, string> = {
   'the-need-and-its-clues': needHeading.title,
   'the-sketch': designHeading.title,
   'the-slices': storiesHeading.title,
@@ -29,7 +27,7 @@ const titles: Record<BuildPart, string> = {
   'the-live-table-and-the-store': 'Watch the market live'
 };
 
-const minutes: Record<BuildPart, number> = {
+const minutes: Record<TablePart, number> = {
   'the-need-and-its-clues': 1,
   'the-sketch': 1,
   'the-slices': 2,
@@ -45,7 +43,7 @@ const tabAddress = demoTab.address(DemoTopics.tables);
 
 const addressOf = (part: TablePart): string => `${tabAddress}${part}/`;
 
-const ordinalOf = (part: TablePart): number => buildParts.indexOf(part) + 1;
+const ordinalOf = (part: TablePart): number => inOrder.indexOf(part) + 1;
 
 const numbered = (ordinal: number, title: string): string => `${ordinal}. ${title}`;
 
@@ -63,9 +61,9 @@ export const tableParts = {
   addressOf,
   placeOf,
   numbered,
-  shownAt: (pathname: string): Maybe<TablePart> => maybe(buildParts.find(part => pathname === addressOf(part))),
-  inOrder: buildParts,
+  shownAt: (pathname: string): Maybe<TablePart> => maybe(inOrder.find(part => pathname === addressOf(part))),
+  inOrder,
   askedFor,
   storyParts,
-  count: buildParts.length
+  count: inOrder.length
 };
