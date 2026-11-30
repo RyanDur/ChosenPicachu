@@ -1,5 +1,6 @@
 import {FC, ReactNode} from 'react';
-import {classNames, quoteLook} from '@components';
+import {classNames} from '@components';
+import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {ClueOverview} from './ClueOverview';
 
 type CluesProps = {
@@ -12,9 +13,9 @@ type CluesProps = {
 export const Clues: FC<CluesProps> = ({quote, by, clues, verdict}) => <>
   <section className="phase card rounded-corners lifted">
     <ClueOverview/>
-    <figure className="quotation">
+    <figure className={quotationLook}>
       <blockquote><p className={classNames(quoteLook, 'paragraph')}>{quote}</p></blockquote>
-      <figcaption className="attribution caption">{by}</figcaption>
+      <figcaption className={attributionLook}>{by}</figcaption>
     </figure>
     <table className="tutorial-table contained">
       <caption className="off-screen">the clues</caption>

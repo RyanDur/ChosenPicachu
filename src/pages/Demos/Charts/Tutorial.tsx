@@ -2,7 +2,8 @@ import {ClassGloss} from '@pages/Demos/Accordions';
 import {TabLink} from '@pages/Demos/TabLink';
 import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {FC, useId} from 'react';
-import {classNames, quoteLook} from '@components';
+import {classNames} from '@components';
+import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {DemoTopics} from '@pages/Demos';
 import {Codes, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import {AThirdFromThePointer} from './Diagrams';
@@ -172,13 +173,13 @@ export const ChartsTutorial: FC = () => {
       real code, so what you read is what runs. A chart’s
       steps link to earlier tabs and to MDN, Mozilla’s web reference, if you want more.
     </p>
-    <figure className="quotation">
+    <figure className={quotationLook}>
       <blockquote><p className={classNames(quoteLook, 'paragraph')}>
         Numbers tell me where the price is; I need to see where it has been to feel where it
         is going. One glance, the shape of the session. And I arrange my own desk: the charts
         I watch, in the order I watch them.
       </p></blockquote>
-      <figcaption className="attribution caption">a trader</figcaption>
+      <figcaption className={attributionLook}>a trader</figcaption>
     </figure>
     <p className="paragraph pretty-wrapped">
       If you want the exercise, stop here and build the story yourself first. The charts are
