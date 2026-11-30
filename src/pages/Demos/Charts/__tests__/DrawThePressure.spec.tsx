@@ -60,7 +60,7 @@ describe('drawing the pressure', () => {
     render(<TestApp at={thePressurePage}/>);
 
     expect(await drawThePressure.result()).toHaveTextContent(
-      /^The tallest side is 8 bitcoin, and it reaches half the height\. Every other bar is its share of that\.$/);
+      /^The tallest side is 8 bitcoin, and it reaches half the height\.$/);
   });
 
   test('should rescale to the heavier side once the next bucket sells more', async () => {
