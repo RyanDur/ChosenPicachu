@@ -31,6 +31,7 @@ import pressureSource from './Pressure/Pressure.tsx?sample';
 import pieSource from './Pie/pie-shapes.ts?sample';
 import pieComponent from './Pie/Pie.tsx?sample';
 import pieWedgesSource from './Pie/PieWedges.tsx?sample';
+import pieMeasuresSource from './Pie/pie-measures.ts?sample';
 import pieWedgesCss from './Pie/PieWedges.css?sample';
 import tallySource from './tally.ts?sample';
 import drawingCss from '../../../styles/drawing.css?sample';
@@ -552,6 +553,8 @@ const PieStory: FC = () =>
             ...carve.unit(pieSource, 'const sweepGates =')
           ]}/>
           <Snippet label="TS" lines={[
+            ...carve.unit(pieMeasuresSource, 'const dressings'),
+            ...carve.unit(pieMeasuresSource, 'const lowering'), lines.blank,
             ...carve.between(pieWedgesSource, '{dressings.map(dressed', '}))}')
           ]}/>
           <Snippet label="CSS" lines={[
