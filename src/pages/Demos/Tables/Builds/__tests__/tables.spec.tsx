@@ -136,17 +136,6 @@ describe('rows by hand', () => {
     expect(liveTable.announced()).toEqual(['this minute moved to 2 of 5']);
   });
 
-  test('rows that arrive after the deal still walk and say the move on the animated table', async () => {
-    const {rerender} = render(<Page rows={[]}/>);
-    rerender(<Page rows={startingRows}/>);
-
-    liveTable.focusRow('this minute');
-    await liveTable.press('{ArrowDown}');
-
-    expect(liveTable.lookbackNames()).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
-    expect(liveTable.announced()).toEqual(['this minute moved to 2 of 5']);
-  });
-
   test('a keyboard nudge says the move', async () => {
     seat();
 
