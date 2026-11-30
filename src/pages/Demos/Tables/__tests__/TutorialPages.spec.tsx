@@ -198,7 +198,7 @@ describe('a link saved to an old tables tutorial address', () => {
     const old = demosAt('tables', '?tut=scroll');
     render(<TestApp at={old}/>);
 
-    expect(await tablesTab().storiesList()).toBeInTheDocument();
+    expect(await tablesTab().storyListed('Drag sort')).toBeInTheDocument();
     expect(appAddress.shown()).toBe(old);
   });
 });
