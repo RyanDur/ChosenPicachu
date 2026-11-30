@@ -24,6 +24,6 @@ const TabContents: FC = () => <>
 export const Room: FC = () => {
   const part = useShownPart();
   return useShownTutorial().either(
-    tutorial => <><ToItsOwnAddress tutorial={tutorial}/><TutorialPage/></>,
+    () => <><ToItsOwnAddress/><TutorialPage/></>,
     () => part.either(shown => <PartPage part={shown}/>, () => <TabContents/>));
 };
