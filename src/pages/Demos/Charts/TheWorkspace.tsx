@@ -11,7 +11,6 @@ import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
 import {chartsBook} from './charts-book';
 import {usePlaceInTheBook} from './usePlaceInTheBook';
 import {ChartDesk} from './ChartDesk';
-import {BackLine} from './BackLine';
 import {DeskVerdict} from './DeskVerdict';
 import {LeftOutEntry} from './LeftOutEntry';
 import {LinkLine} from './LinkLine';
@@ -62,7 +61,8 @@ export const TheWorkspace: FC = () => {
           <dl className="desk-result paragraph">
             <DeskVerdict/>
             <LeftOutEntry/>
-            <BackLine/>
+            <dt className="desk-term bold">Back:</dt> <dd className="desk-says">an add, a removal and a move with the arrow
+              keys each leave an earlier address to go back to. A drag leaves none.</dd>
             <LinkLine/>
           </dl>
           <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
