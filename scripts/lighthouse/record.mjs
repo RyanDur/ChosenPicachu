@@ -47,12 +47,12 @@ page.on('websocket', socket => {
 });
 
 console.log('recording the gallery…');
-await page.goto(`${site}gallery/?tab=vam`);
+await page.goto(`${site}gallery/?gallery-tab=vam`);
 await page.waitForSelector('figure img', {timeout: 30_000});
 await page.waitForTimeout(2000);
 
 console.log('recording a piece…');
-await page.goto(`${site}gallery/O9138?tab=vam`);
+await page.goto(`${site}gallery/O9138?gallery-tab=vam`);
 await page.waitForSelector('figure.art-work img', {timeout: 30_000});
 await page.waitForTimeout(2000);
 

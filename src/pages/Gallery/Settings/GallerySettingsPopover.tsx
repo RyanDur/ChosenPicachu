@@ -45,14 +45,14 @@ const pageFieldShows = (page: number) => (sentFrom: HTMLElement): void => {
 };
 
 const MuseumRow: FC = () => {
-  const {tab} = useGallery();
+  const {'gallery-tab': tab} = useGallery();
   const address = useGalleryAddress();
   const known = useKnownDoors();
   const offered = museums.all.filter(({param}) => known[param] === 'open' || param === tab);
   const choice = useId();
   const chosen = ({currentTarget}: ChangeEvent<HTMLSelectElement>) =>
     maybe(sourceParam.decode(currentTarget.value)).map(museum => {
-      address.update({tab: museum, page: opening.page});
+      address.update({'gallery-tab': museum, page: opening.page});
       pageFieldShows(opening.page)(currentTarget);
     });
   return <>
@@ -66,7 +66,7 @@ const MuseumRow: FC = () => {
 };
 
 const SearchRow: FC = () => {
-  const {tab, search} = useGallery();
+  const {'gallery-tab': tab, search} = useGallery();
   const leftForThePage = whenLeftForThePage(usePageFocus());
   const address = useGalleryAddress();
   const searched = maybe(search).orElse('');

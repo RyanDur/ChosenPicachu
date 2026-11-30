@@ -334,7 +334,7 @@ describe('the rail goes straight to the first tab', () => {
 
     await site.nav();
 
-    expect(site.railLink('Gallery')).toHaveAttribute('href', `${Paths.artGallery}?page=1&size=8&tab=aic`);
+    expect(site.railLink('Gallery')).toHaveAttribute('href', `${Paths.artGallery}?page=1&size=8&gallery-tab=aic`);
   });
 });
 
@@ -364,7 +364,7 @@ describe('the rail says which page the reader is on', () => {
   });
 
   test('should announce Gallery as the current page on a page of a museum, and no other', async () => {
-    render(<TestApp at={`${Paths.artGallery}?page=3&size=8&tab=aic`}/>);
+    render(<TestApp at={`${Paths.artGallery}?page=3&size=8&gallery-tab=aic`}/>);
 
     expect(await site.currentPages()).toEqual(['Gallery']);
   });

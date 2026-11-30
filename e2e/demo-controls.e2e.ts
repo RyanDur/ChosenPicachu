@@ -40,7 +40,7 @@ test.describe('a reader on a phone held sideways', {tag: '@phoneSideways'}, () =
   test('runs a search on a piece\'s page from a finger that lands just off submit', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
-    await page.goto('gallery/O9138?tab=vam');
+    await page.goto('gallery/O9138?gallery-tab=vam');
     await siteFrame(page).hydrated();
     await gallery.searchField.fill('flowers');
 
@@ -51,7 +51,7 @@ test.describe('a reader on a phone held sideways', {tag: '@phoneSideways'}, () =
 
   test('clears the search on a piece\'s page from a finger that lands just off reset', async ({page}) => {
     const gallery = galleryPage(page);
-    await page.goto('gallery/O9138?tab=vam&search=lilies');
+    await page.goto('gallery/O9138?gallery-tab=vam&search=lilies');
     await siteFrame(page).hydrated();
 
     await fingerTap(page, gallery.resetSearch);

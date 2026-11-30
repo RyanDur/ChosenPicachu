@@ -79,7 +79,7 @@ const opensEveryFoldOnTheRecord = async (page: Page): Promise<void> => {
 
 const opensTheGallerySettings = async (page: Page): Promise<void> => {
   const gallery = galleryPage(page);
-  await page.goto('gallery/?tab=vam');
+  await page.goto('gallery/?gallery-tab=vam');
   await expect(gallery.settings).toBeVisible();
 
   await fingerTap(page, gallery.settings.getByText(/\S/).first());

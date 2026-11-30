@@ -20,14 +20,14 @@ test('every door the gallery offers hangs art from its museum', async ({page}) =
 
 test('the V&A wall hangs its art', async ({page}) => {
   const gallery = galleryPage(page);
-  await page.goto('gallery?page=1&size=8&tab=vam');
+  await page.goto('gallery?page=1&size=8&gallery-tab=vam');
 
   await expect(gallery.firstPainting).toBeVisible({timeout: 30_000});
 });
 
 test('a piece on the V&A wall opens into its own page', async ({page}) => {
   const gallery = galleryPage(page);
-  await page.goto('gallery?page=1&size=8&tab=vam');
+  await page.goto('gallery?page=1&size=8&gallery-tab=vam');
   await expect(gallery.firstPainting).toBeVisible({timeout: 30_000});
 
   await gallery.firstPainting.click();
@@ -56,7 +56,7 @@ test('a search typed into the box lands in the address and the wall stays hung',
 });
 
 test('a piece page names the artwork it shows', async ({page}) => {
-  await page.goto('gallery/O9138?tab=vam');
+  await page.goto('gallery/O9138?gallery-tab=vam');
 
   await expect(page.getByRole('banner')).toContainText('Great Bed of Ware', {timeout: 30_000});
 });

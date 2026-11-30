@@ -211,7 +211,7 @@
           }
         },
         {
-          "matchingUrlPattern": "/ChosenPicachu/gallery/\\?tab=vam$",
+          "matchingUrlPattern": "/ChosenPicachu/gallery/\\?gallery-tab=vam$",
           "assertions": {
             "categories:accessibility": [
               "error",
