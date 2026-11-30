@@ -110,7 +110,7 @@ const TheDrawing: FC = () => {
 };
 
 export const DrawnPressure: FC = () => {
-  const {buckets, peak} = useBuckets().pressure;
+  const {peak} = useBuckets().pressure;
   return <section className="drawn-by-hand">
     <p className="paragraph">Every trade has a side: someone bought, or someone sold. Pressure adds up each side for
       each bucket. What was bought rises above a line across the middle, and what was sold falls below it.</p>
@@ -119,7 +119,7 @@ export const DrawnPressure: FC = () => {
       without moving anything around it, and <DemoLink to={measuredHeightAt}>custom properties</DemoLink> carry the
       numbers. Both sides share one scale: the tallest side of any bucket gets half the height, and every other bar is
       its share of that.</p>
-    <BucketButtons><BoughtAndSold buckets={buckets}/></BucketButtons>
+    <BucketButtons><BoughtAndSold/></BucketButtons>
     <TheDrawing/>
     <HtmlListing/>
     <ShapeCssListing/>
