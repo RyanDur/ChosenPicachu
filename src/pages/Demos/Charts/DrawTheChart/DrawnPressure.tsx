@@ -129,8 +129,7 @@ export const DrawnPressure: FC = () => {
       the buckets, each time a bucket is added. The listing shows what they wrote for the buckets drawn now, rounded to
       tenths.</p>
     <WorkingCode paths={['src/pages/Demos/Charts/Pressure/pressure-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
-    <Verdict>{`The tallest side is ${peak} bitcoin, and it reaches half the height.`
-      + ' Every other bar is its share of that.'}</Verdict>
+    <Verdict>{`The tallest side is ${peak} bitcoin, and it reaches half the height.`}</Verdict>
     <p className="paragraph">A bar is placed by its foot. A bought bar stands on the middle line, so its foot is the
       line. A sold bar hangs from the line, so its foot is the line plus its own height.</p>
   </section>;
