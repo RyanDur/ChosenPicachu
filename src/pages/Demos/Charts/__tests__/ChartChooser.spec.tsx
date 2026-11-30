@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt} from '@pages/Demos/__test_support';
 import {partsFold} from '@pages/Demos/__test_support/parts-fold';
-import {chartChooser, drawTheCandles, drawThePressure} from '@pages/Demos/Charts/__test_support';
+import {chartChooser, drawTheCandles, drawThePie, drawThePressure} from '@pages/Demos/Charts/__test_support';
 
 const drawTheChartsPage = chartPageAt('draw-the-chart');
 
@@ -11,7 +11,7 @@ describe('choosing the chart part 1 draws', () => {
   test('should offer the charts built so far', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
-    expect(await chartChooser.offered()).toEqual(['the price line', 'candles', 'pressure']);
+    expect(await chartChooser.offered()).toEqual(['the price line', 'candles', 'pressure', 'the pie']);
   });
 
   test('should choose the price line until the reader chooses another', async () => {
@@ -44,6 +44,14 @@ describe('choosing the chart part 1 draws', () => {
     expect(await drawThePressure.theExhibit()).toBeInTheDocument();
   });
 
+  test('should show the pie exhibit once the reader chooses the pie', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    await chartChooser.choose('the pie');
+
+    expect(await drawThePie.theExhibit()).toBeInTheDocument();
+  });
+
   test('should mark the chart the reader chose', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
@@ -66,8 +74,8 @@ describe('choosing the chart part 1 draws', () => {
     expect(await drawTheCandles.theExhibit()).toBeInTheDocument();
   });
 
-  test('should choose the price line when an address chooses a chart not built yet', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?builds=pie')}/>);
+  test('should choose the price line when an address names a chart the tutorial doesn’t build', async () => {
+    render(<TestApp at={chartPageAt('draw-the-chart', '?builds=volume')}/>);
 
     expect(await chartChooser.chosen()).toHaveAccessibleName('the price line');
   });

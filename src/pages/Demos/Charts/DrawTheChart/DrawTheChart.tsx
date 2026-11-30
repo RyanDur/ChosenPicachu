@@ -18,6 +18,7 @@ import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listing-lines';
 import {DrawnCandles} from './DrawnCandles';
 import {DrawnPressure} from './DrawnPressure';
+import {DrawnPie} from './DrawnPie';
 import {drawnCharts} from './drawn-charts';
 import {OffersAChart} from '@pages/Demos/OffersAChart';
 import {useControls} from '@pages/Demos/Controls';
@@ -295,7 +296,8 @@ export const DrawTheChart: FC = () => {
         {chartKinds.matchBuilt(builds, {
           price: () => <DrawnByHand/>,
           candles: () => <DrawnCandles/>,
-          pressure: () => <DrawnPressure/>
+          pressure: () => <DrawnPressure/>,
+          pie: () => <DrawnPie/>
         }).orNull()}
       </BuildingAChart>
       <PartFoot/>

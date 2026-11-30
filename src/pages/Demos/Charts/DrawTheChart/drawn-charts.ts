@@ -23,5 +23,6 @@ export const drawnCharts: Record<BuiltChart, DrawnChart> = {
     opening: opensOn(chartKinds.pressureNeed),
     exhibitName: 'Bought above the line, sold below it',
     foot: theSameBuckets
-  }
+  },
+  pie: {opening: opensOn(chartKinds.pieNeed), exhibitName: 'One circle, cut with rotations', foot: theSameBuckets}
 };

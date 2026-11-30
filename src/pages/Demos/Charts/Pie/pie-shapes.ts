@@ -11,6 +11,8 @@ export type Wedge = {
   to: number;
 };
 
+export type SideWedge = Wedge & {side: keyof SideTotals};
+
 const TAU = 2 * Math.PI;
 
 export type Weighed = {
@@ -50,10 +52,15 @@ const sweepGates = (wedge: Wedge): Gates => {
   return {opening: Math.min(sweep, 180) - 180, closing: Math.max(sweep - 180, 0)};
 };
 
+const sides = ['bought', 'sold'] as const;
+
+const sideWedges = (totals: SideTotals): readonly SideWedge[] =>
+  wedges(sides.map(side => ({side, weight: totals[side]})));
+
 const wholePercents = (cut: readonly Wedge[]): readonly number[] => {
   const rounded = cut.slice(0, -1).map(wedge => Math.round(wedge.share * 100));
   const leftOf100 = 100 - rounded.reduce((sum, percent) => sum + percent, 0);
   return empty(cut) ? [] : [...rounded, leftOf100];
 };
 
-export const pieShapes = {sideTotals, wedges, explodedBy, degrees, sweepGates, wholePercents};
+export const pieShapes = {sideTotals, wedges, sideWedges, explodedBy, degrees, sweepGates, wholePercents};

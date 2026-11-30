@@ -486,8 +486,7 @@ const PressureStory: FC = () =>
 
 const PieStory: FC = () =>
   <Story titleId="graph-pie-story"
-    can="The trader can see who owns the session"
-    soThat="the whole pot reads in one circle">
+    can={chartKinds.pieNeed.can} soThat={chartKinds.pieNeed.soThat}>
     <Tell>The pie sums up to the last 1,500 trades as a whole: one wedge for the size buyers took and one for the size
       sellers took.</Tell>
     <Tell>It counts only the trades that arrive while the page is open. The fetched past is candles, and a candle

@@ -9,6 +9,7 @@ import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listing-lines';
 import {ShapeCssListing} from './ShapeCssListing';
+import {ScriptInTenths} from './ScriptInTenths';
 import {MadeUpBucket} from './made-up-buckets';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/part-pages';
@@ -137,9 +138,7 @@ export const DrawnCandles: FC = () => {
     <TheDrawing/>
     <HtmlListing/>
     <ShapeCssListing/>
-    <p className="caption ink"><strong className="bold">Script:</strong> a few lines work out every number above from
-      the buckets, each time a bucket is added. The listing shows what they wrote for the buckets drawn now, rounded to
-      tenths.</p>
+    <ScriptInTenths/>
     <WorkingCode paths={['src/pages/Demos/Charts/Candles/candle-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
     <Verdict>{`${buckets.length} buckets, ${buckets.length} candles.`
       + (allDrawn ? '' : ' Add a bucket, and every candle slides to its new place and size.')}</Verdict>

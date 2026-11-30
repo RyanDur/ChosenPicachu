@@ -1,0 +1,202 @@
+import {FC} from 'react';
+import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
+import {Verdict} from '../../Exhibit';
+import {pieMeasures, pieShapes, PieWedges, ShapedPie, SideWedge} from '../Pie';
+import {useBuckets} from './useBuckets';
+import {BucketButtons} from './BucketButtons';
+import {BoughtAndSold} from './BoughtAndSold';
+import {ScriptInTenths} from './ScriptInTenths';
+import {listingLines} from './listing-lines';
+import {printed} from './printed';
+
+const {size, radius, depth, push, lowering} = pieMeasures;
+
+const changesWithTheBucket = 'These numbers change when a bucket is added.';
+
+const neverChanges = 'Never changes.';
+
+const pushedOut = (wedge: SideWedge): string => {
+  const {dx, dy} = pieShapes.explodedBy(wedge, push);
+  return `style="--explode-x: ${printed.tenths(dx)}px; --explode-y: ${printed.tenths(dy)}px;">`;
+};
+
+const turnedTo = (wedge: SideWedge): string => `${printed.tenths(pieShapes.degrees(wedge.from))}deg`;
+
+const sweep = (wedge: SideWedge): string => printed.tenths(pieShapes.degrees(wedge.to - wedge.from));
+
+const HtmlListing: FC = () => {
+  const [bought, sold] = useBuckets().pie.cut;
+  const {opening, closing} = pieShapes.sweepGates(bought);
+  const middle = size / 2;
+  return <AnnotatedListing heading="HTML · what it means, and when we change it">
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        `<svg class="split" aria-hidden="true" viewBox="0 0 ${size} ${size + depth}">`
+      ])}/></PieceCode>
+      <PieceNote when={neverChanges}>The drawing’s own coordinates: a square of {size} for the circle,
+        and {depth} more below it for the walls. aria-hidden keeps the shapes from a screen reader, since the words
+        above and below the drawing say the same split.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        '  <g class="wedge buy-side bought" …>',
+        `    <g class="wall side-wall" transform="translate(${middle} ${middle + lowering.wall})">…</g>`,
+        '  </g>',
+        '  <g class="wedge sell-side sold" …>…</g>'
+      ])}/></PieceCode>
+      <PieceNote when={neverChanges}>The walls come first: the same wedges as below, each moved {depth} lower, so
+        every face is drawn over every wall.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        '  <g class="wedge buy-side bought"',
+        `     ${pushedOut(bought)}`
+      ])}/></PieceCode>
+      <PieceNote when={changesWithTheBucket}>One wedge. Its side class sets its colors. Its style attribute carries
+        the push that parts it from the other wedge, out from the center along its own middle.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        `    <g class="face side-face" transform="translate(${middle} ${middle + lowering.face})">`
+      ])}/></PieceCode>
+      <PieceNote when={neverChanges}>Moves 0,0 to the center of the circle, so every turn inside it turns about the
+        center.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        `      <g class="spin" style="--turn: ${turnedTo(bought)};">`
+      ])}/></PieceCode>
+      <PieceNote when={neverChanges}>The group the CSS turns, to bring the wedge round to the angle it starts at.
+        Bought starts at the top, 0.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        `        <svg x="0" y="${-radius}" width="${radius}" height="${2 * radius}"`,
+        `             viewBox="0 ${-radius} ${radius} ${2 * radius}">`,
+        '          <path class="half"',
+        `            d="M 0 0 L 0 ${-radius} A ${radius} ${radius} 0 0 1 0 ${radius} Z"`,
+        `            style="--swing: ${printed.tenths(opening)}deg;"/>`,
+        '        </svg>'
+      ])}/></PieceCode>
+      <PieceNote when={changesWithTheBucket}>A drawing inside the drawing. It shows only what falls inside its box, so
+        it works as a window onto the right half of the circle. Behind it is a half disc: M moves to the center, L
+        draws a line to the top, A draws an arc of radius {radius} round to the bottom, and Z closes the
+        shape. <code className="monospaced">--swing</code> is how far the half disc has swung into its window: -180
+        degrees hides it, and 0 shows all of it.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        `        <svg x="${-radius}" y="${-radius}" width="${radius}" height="${2 * radius}"`,
+        `             viewBox="${-radius} ${-radius} ${radius} ${2 * radius}">`,
+        `          <path class="half" d="…" style="--swing: ${printed.tenths(closing)}deg;"/>`,
+        '        </svg>',
+        '      </g>',
+        '    </g>',
+        '  </g>'
+      ])}/></PieceCode>
+      <PieceNote when={changesWithTheBucket}>A second window, onto the left half of the circle, with the same half
+        disc behind it. At 0 the half disc sits outside this window. Past half a turn, it swings in by the
+        rest.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        '  <g class="wedge sell-side sold"',
+        `     ${pushedOut(sold)}`,
+        '    …',
+        `      <g class="spin" style="--turn: ${turnedTo(sold)};">`,
+        '    …',
+        '  </g>',
+        '</svg>'
+      ])}/></PieceCode>
+      <PieceNote when={changesWithTheBucket}>The sold wedge is built the same way. It starts where bought ends, so it
+        turns {turnedTo(sold).replace('deg', '')} degrees.</PieceNote>
+    </Piece>
+  </AnnotatedListing>;
+};
+
+const CssListing: FC = () =>
+  <AnnotatedListing heading="CSS · what it means, and when we change it">
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '.split {',
+        '  transform: scaleY(0.82);',
+        '}'
+      ])}/></PieceCode>
+      <PieceNote when={neverChanges}>Squashes the whole drawing to 82% of its height, which tilts the circle away
+        from us.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '.wedge {',
+        '  transform: translate(',
+        '    var(--explode-x),',
+        '    var(--explode-y));',
+        '}'
+      ])}/></PieceCode>
+      <PieceNote when={neverChanges}>Pushes each wedge a little way out from the center.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '.spin {',
+        '  transform: rotate(var(--turn));',
+        '}'
+      ])}/></PieceCode>
+      <PieceNote when={neverChanges}>Turns the wedge about the center of the circle.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '.half {',
+        '  transform-box: fill-box;',
+        '  transform-origin: left center;',
+        '  transform: rotate(var(--swing));',
+        '}'
+      ])}/></PieceCode>
+      <PieceNote when={neverChanges}>Swings the half disc about the middle of its straight edge, which is the center
+        of the circle.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '.wedge, .spin, .half {',
+        '  transition: transform 300ms ease-out;',
+        '}'
+      ])}/></PieceCode>
+      <PieceNote when={neverChanges}>When a number changes, the browser turns each piece to its new angle over 300
+        milliseconds.</PieceNote>
+    </Piece>
+  </AnnotatedListing>;
+
+const TheDrawing: FC = () => {
+  const {cut, totals, percents: [boughtPercent, soldPercent]} = useBuckets().pie;
+  return <figure className="little-window card hairline-outline rounded-corners">
+    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
+      · {size} across</figcaption>
+    <section className="little-view">
+      <p className="caption monospaced">{`${boughtPercent}% bought, ${totals.bought} bitcoin`}</p>
+      <ShapedPie.Provider value={{cut}}><PieWedges/></ShapedPie.Provider>
+      <p className="caption monospaced">{`${soldPercent}% sold, ${totals.sold} bitcoin`}</p>
+    </section>
+  </figure>;
+};
+
+export const DrawnPie: FC = () => {
+  const {buckets, cut: [bought], percents: [boughtPercent]} = useBuckets().pie;
+  return <section className="drawn-by-hand">
+    <p className="paragraph">The pie asks nothing about time. It adds up everything bought and everything sold, and
+      shows each as its share of one circle.</p>
+    <p className="paragraph">A wedge is made from two half discs. Each sits behind a window, a nested svg that shows
+      one half of the circle, and a rotation swings it into view. A wedge up to half a turn needs the first half disc
+      only. Past half a turn, the second swings in after it. One more rotation turns the whole wedge to where it
+      starts.</p>
+    <BucketButtons><BoughtAndSold buckets={buckets}/></BucketButtons>
+    <TheDrawing/>
+    <HtmlListing/>
+    <CssListing/>
+    <ScriptInTenths/>
+    <WorkingCode paths={['src/pages/Demos/Charts/Pie/pie-shapes.ts', 'src/pages/Demos/Charts/Pie/PieWedges.tsx']}/>
+    <Verdict>{`Bought is ${boughtPercent}% of the total, so its wedge is ${sweep(bought)} degrees of the turn.`}</Verdict>
+    <p className="paragraph">The first rotation runs from a half turn back, which hides the half disc, to zero, which
+      shows all of it. The second runs from zero up to a half turn. Nothing here is a path worked out from sine and
+      cosine, so the browser can turn each piece to its new angle when a trade changes the split. Only the small push
+      that parts the wedges uses them.</p>
+  </section>;
+};
