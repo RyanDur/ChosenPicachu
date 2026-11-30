@@ -63,7 +63,14 @@ export const drawThePressure = {
   theExhibit: thePressure,
   opening: async (): Promise<HTMLElement> =>
     within(await thePart()).getByText(/^The trader can see who is driving the move/),
-  drawingCaption: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^The drawing · /)
+  drawingCaption: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^The drawing · /),
+  addTheNextBucket: async (): Promise<void> =>
+    userEvent.click(within(await thePressure()).getByRole('button', {name: 'add the next bucket'})),
+  listed: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^bought, sold: /),
+  aboveTheLine: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^above the line: /),
+  belowTheLine: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^below the line: /),
+  result: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^The tallest side is \d+ bitcoin, and/),
+  workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePressure())
 };
 
 export const drawTheCandles = {
