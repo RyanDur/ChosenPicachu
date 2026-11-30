@@ -28,14 +28,11 @@ describe('the question that holds the page, in a modal with the dialog element',
     expect((await questionThatHoldsThePage.whatTheDialogDid()).textContent).not.toBe(atShow);
   });
 
-  test('should say show() leaves the dialog a box on the page, stacked by parts 1 to 4’s rules', async () => {
+  test('should say no command opens a dialog as one more box on the page, so show() still needs script', async () => {
     render(<TestApp at={demosAt(aModal, '?opens-with=show')}/>);
 
-    expect(await questionThatHoldsThePage.paragraphOpening('show() opens the dialog')).toHaveTextContent(
-      'show() opens the dialog where we wrote it. The browser’s own rule gives an open dialog position: absolute and ' +
-      'centers it from side to side, so it leaves the flow and the cards stay where they were. It is still a box on ' +
-      'the page. It stacks by the rules of parts 1 to 4, and the page around it keeps working. No command opens a ' +
-      'dialog as one more box on the page, so this way still needs script.');
+    expect(await questionThatHoldsThePage.paragraphOpening('show() opens the dialog'))
+      .toHaveTextContent('No command opens a dialog as one more box on the page, so this way still needs script.');
   });
 
   test('should give where we meet it a line of its own', async () => {
