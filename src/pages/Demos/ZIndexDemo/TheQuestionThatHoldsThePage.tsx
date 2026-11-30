@@ -3,7 +3,7 @@ import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classNames} from '@components';
 import {Button} from './Button';
-import {Line, lines, Snippet, useExhibitStep} from '../Recipe';
+import {Line, lines, Mdn, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {littleButtonLook} from './littleButtonLook';
 import {PartTermLink} from './PartTermLink';
@@ -115,12 +115,15 @@ export const TheQuestionThatHoldsThePage: FC = () => {
       <p className="paragraph">A modal is a box that asks a question and holds the page until we answer. “Delete this
         card?” is the usual kind. HTML has an element for it, <code className="monospaced">&lt;dialog&gt;</code>, and
         we write it where the question belongs: here, inside card one, after the button that asks.</p>
-      <p className="paragraph">We open a dialog one of two ways. A button whose <code className="monospaced">commandfor</code> names
-        the dialog and whose <code className="monospaced">command</code> is <code className="monospaced">show-modal</code> opens
-        it as a modal, with no script: it lifts the dialog into the top layer, the layer the popover used
-        in <PartTermLink part="why-the-popover-wins">part {popoverPart}</PartTermLink>, and the rest of the page takes
-        no clicks until we answer. <code className="monospaced">show()</code> is a script call, and it opens the dialog
-        as one more box on the page.</p>
+      <p className="paragraph">We open a dialog one of two ways. A button can open it with no script, through two HTML
+        attributes from the <Mdn path="Web/API/Invoker_Commands_API">Invoker Commands API</Mdn>: <code
+        className="monospaced">commandfor</code> names the dialog by its <code className="monospaced">id</code>,
+        and <code className="monospaced">command</code> says what to do with it. When <code
+        className="monospaced">command</code> is <code className="monospaced">show-modal</code>, the button opens the
+        dialog as a modal: it lifts the dialog into the top layer, the layer the popover used
+        in <PartTermLink part="why-the-popover-wins">part {popoverPart}</PartTermLink>, and nothing else on the page
+        can be pressed until we answer. <code className="monospaced">show()</code> is a script call, and it opens the
+        dialog as one more box on the page.</p>
       <p className="caption uppercase" aria-hidden="true">Open the dialog with</p>
       <PillGlider label="Open the dialog with" name="opens-with" choices={ways} chosen={way} onChosen={choose}/>
       <section className="little-window card hairline-outline rounded-corners">
