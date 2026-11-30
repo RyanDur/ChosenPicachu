@@ -1,5 +1,5 @@
-import {vi} from 'vitest';
 import {TestApp} from '@__test_support/TestApp';
+import {readerZone} from '@__test_support/reader-zone';
 import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
 import {render, waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
@@ -241,8 +241,7 @@ describe('the chart periods', () => {
   });
 
   describe('five hours behind UTC', () => {
-    beforeEach(() => vi.stubEnv('TZ', 'America/New_York'));
-    afterEach(() => vi.unstubAllEnvs());
+    readerZone.is('America/New_York');
 
     test('the candles mark the day by the reader\'s own clock', async () => {
       server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(24, 3600))));
