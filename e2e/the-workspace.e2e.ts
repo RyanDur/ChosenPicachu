@@ -19,11 +19,42 @@ test('a reader tries the messy desk, reads what was left out, and goes back to t
   await expect(page).toHaveURL(/the-workspace\/\?charts=pie,bogus,pie,candles:day$/);
   await expect(chartsPage(page).described(/^Pie, Candles\.$/)).toBeVisible();
   await expect(chartsPage(page).described(/^“bogus” isn’t a chart\. /)).toBeVisible();
+  await expect(chartsPage(page).periodShown('candle', 'day')).toBeVisible();
 
   await page.goBack();
 
   await expect(page).toHaveURL(/the-workspace\/\?charts=candles,price$/);
   await expect(chartsPage(page).described(/^Candles, Price line\.$/)).toBeVisible();
+});
+
+test('a reader adds a chart, presses Back, and finds the desk as it was', async ({page}) => {
+  await page.goto('demos/charts/the-workspace/?charts=candles,price');
+  await siteFrame(page).hydrated();
+  await chartsPage(page).adder.click();
+  await chartsPage(page).chartToAdd('Pie').click();
+  await expect(chartsPage(page).described(/^Pie, Candles, Price line\.$/)).toBeVisible();
+
+  await page.goBack();
+
+  await expect(page).toHaveURL(/the-workspace\/\?charts=candles,price$/);
+  await expect(chartsPage(page).described(/^Candles, Price line\.$/)).toBeVisible();
+});
+
+test.describe('a mouse dragging a chart on the desk', {tag: '@desktop'}, () => {
+  test('leaves no earlier address, so Back returns to the address before the drag', async ({page}) => {
+    await page.goto('demos/charts/the-workspace/?charts=candles');
+    await siteFrame(page).hydrated();
+    await page.goto('demos/charts/the-workspace/?charts=price,pie');
+    await siteFrame(page).hydrated();
+    const carried = await chartsPage(page).carryByTheGrip('Price line');
+    await carried.pointerWhenTheyTrade(1);
+    await page.mouse.up();
+    await expect(chartsPage(page).described(/^Pie, Price line\.$/)).toBeVisible();
+
+    await page.goBack();
+
+    await expect(page).toHaveURL(/the-workspace\/\?charts=candles$/);
+  });
 });
 
 test('a reader reads the link to their desk, and it is the address they are on', async ({page}) => {
