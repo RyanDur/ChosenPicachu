@@ -3,7 +3,6 @@ import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
-import {PartDemo} from '@pages/Demos/PartDemo';
 import {Behind, Beside, Onward, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
 import {useCarriedAddress} from '@pages/Demos/useCarriedAddress';
@@ -74,7 +73,7 @@ export const PartPage: FC<{readonly part: AccordionPart}> = ({part}) => {
       <PartBody>
         <PartOpening>{introduction}</PartOpening>
         {offersTheFoldDials && <FoldDials/>}
-        <PartDemo>{exhibitAndRuns}</PartDemo>
+        <section className="part-demo">{exhibitAndRuns}</section>
         <PartFoot/>
       </PartBody>
     </PartSection>
