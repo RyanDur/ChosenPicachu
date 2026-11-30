@@ -1,4 +1,4 @@
-import {BuiltChart} from '../../ReaderSettings';
+import {ChartKind} from '../../ReaderSettings';
 import {chartKinds, Need} from '../chart-kinds';
 import {chartsBook} from '../charts-book';
 
@@ -12,7 +12,7 @@ const opensOn = ({can, soThat}: Need): string => `${can}, so that ${soThat}.`;
 
 const theSameBuckets = 'The same buckets of trades, drawn as the chart this tutorial builds.';
 
-export const drawnCharts: Record<BuiltChart, DrawnChart> = {
+export const drawnCharts: Record<ChartKind, DrawnChart> = {
   price: {
     opening: chartsBook.told[chartsBook.drawTheChart].says,
     exhibitName: 'A line through the closing prices',

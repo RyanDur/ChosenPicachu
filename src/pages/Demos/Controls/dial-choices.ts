@@ -1,6 +1,6 @@
-import {BuiltChart, inOrder} from '../ReaderSettings';
+import {ChartKind, inOrder} from '../ReaderSettings';
 
-const chartWords: Record<BuiltChart, string> = {
+const chartWords: Record<ChartKind, string> = {
   price: 'the price line',
   candles: 'candles',
   pressure: 'pressure',
@@ -20,5 +20,5 @@ export const dialChoices = {
     {words: 'Animate', value: 'animated'},
     {words: 'Static', value: 'static'}
   ],
-  builds: inOrder.chartsBuilt.map(value => ({words: chartWords[value], value}))
+  builds: inOrder.chartKinds.map(value => ({words: chartWords[value], value}))
 } as const;
