@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {not} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {untilTheTablesTabRenders} from './patience';
 
 type Headers = {
@@ -18,8 +18,11 @@ const whatTheTraderTold = (): HTMLElement => screen.getByRole('region', traderTo
 
 const recipe = (part: string): Promise<HTMLElement> =>
   screen.findByRole('region', {name: `build it yourself: ${part}`}, untilTheTablesTabRenders);
-const sketch = async (part: string): Promise<HTMLElement> =>
-  within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders)).getByRole('figure');
+const sketch = async (exhibit: string): Promise<HTMLElement> =>
+  within(await screen.findByRole('region', {name: exhibit}, untilTheTablesTabRenders)).getByRole('table');
+const designTable = (): HTMLElement => screen.getByRole('table', {name: 'what we choose for each need'});
+const choicesIn = (table: HTMLElement): HTMLElement[] =>
+  within(table).getAllByRole('row').slice(1).map(row => within(row).getAllByRole('cell')[0]);
 const link = async (name: string | RegExp): Promise<HTMLElement> => {
   const index = await screen.findByRole('navigation', {name: 'Parts'}, untilTheTablesTabRenders);
   const links = await within(await screen.findByRole('region', {name: 'Tables'}, untilTheTablesTabRenders))
@@ -87,10 +90,18 @@ export const tablesTab = () => ({
   },
   columnHeader: (name: string): HTMLElement => screen.getByRole('columnheader', {name}),
   table: (name: string): Headers => headersOf(screen.getByRole('table', {name})),
-  sketchHeaders: async (part: string): Promise<Headers> => headersOf(await sketch(part)),
+  sketchHeaders: async (exhibit: string): Promise<Headers> => headersOf(await sketch(exhibit)),
+  sketchCells: async (exhibit: string): Promise<(string | null)[]> =>
+    within(await sketch(exhibit)).getAllByRole('cell').map(cell => cell.textContent),
+  designHeadings: (): string[] =>
+    within(designTable()).getAllByRole('columnheader').map(column => computeAccessibleName(column)),
+  choices: (): HTMLElement[] => choicesIn(designTable()),
+  lastTitleIn: async (part: string): Promise<string | null> =>
+    maybe(within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders)).getAllByRole('heading').pop())
+      .map(heading => heading.textContent).orNull(),
   drawnSketch: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
-  sketchColumns: async (part: string): Promise<string[]> =>
-    within(await sketch(part)).getAllByRole('columnheader').map(column => computeAccessibleName(column)),
+  sketchColumns: async (exhibit: string): Promise<string[]> =>
+    within(await sketch(exhibit)).getAllByRole('columnheader').map(column => computeAccessibleName(column)),
   linksIn: async (part: string, name: string | RegExp): Promise<HTMLElement[]> =>
     within(await recipe(part)).getAllByRole('link', {name}),
   radioIn: async (part: string, name: string): Promise<HTMLElement | null> => within(await recipe(part)).queryByRole('radio', {name}),

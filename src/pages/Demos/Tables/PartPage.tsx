@@ -23,7 +23,7 @@ const parts: Record<TablePart, FC> = {
 
 const introductions: Record<TablePart, string> = {
   'the-need-and-its-clues': 'Before a design and before a story, someone tells us what gets in their way.',
-  'the-sketch': 'The needs from part 1, drawn as a sketch.',
+  'the-sketch': 'Each need points to a piece of the design.',
   'the-slices': 'A story says what a person will be able to do, and why they want it.',
   'the-still-table': 'The first story, built all the way through.',
   'the-live-table-and-the-store': 'The second story, built all the way through.'

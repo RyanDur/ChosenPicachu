@@ -11,7 +11,8 @@ const theNeed = 'Start with the need';
 const theNeedsPage = demosAt('tables/the-need-and-its-clues');
 const theSketch = 'Sketch a design from the need';
 const theSketchsPage = demosAt('tables/the-sketch');
-const unanswered = 'what a design cannot tell you';
+const unanswered = 'what a design cannot tell us';
+const theSketchDrawn = 'The sketch: periods down the side, measures across the top';
 const theSlices = 'Slice the design into stories';
 const theSlicesPage = demosAt('tables/the-slices');
 const theStillTable = 'Read the market in a table';
@@ -40,7 +41,7 @@ describe('the live table’s exhibit', () => {
   test('should frame the sketch on its page as a sketch of periods and measures', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
-    expect(await tablesTab().drawnSketch('The sketch: periods down the side, measures across the top')).toBeInTheDocument();
+    expect(await tablesTab().drawnSketch(theSketchDrawn)).toBeInTheDocument();
   });
 });
 
@@ -210,9 +211,9 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab().place();
 
-    expect(await tablesTab().sketchColumns(theSketch))
+    expect(await tablesTab().sketchColumns(theSketchDrawn))
       .toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
-    expect((await tablesTab().sketchHeaders(theSketch)).rows).toHaveLength(5);
+    expect((await tablesTab().sketchHeaders(theSketchDrawn)).rows).toHaveLength(5);
   });
 
   test('the sketch’s page says its place among the parts', async () => {
@@ -230,15 +231,56 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab().titles(theSketch)).toHaveLength(1);
   });
 
-  test('the sketch’s page heads what a design cannot tell you one level under its title', async () => {
+  test('the sketch’s page heads what a design cannot tell us one level under its title', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     await tablesTab().place();
 
-    expect(tablesTab().titles('what a design cannot tell you', 3)).toHaveLength(1);
+    expect(tablesTab().titles(unanswered, 3)).toHaveLength(1);
   });
 
-  test('the sketch’s page holds what a design cannot tell you as a section of its own, its questions under its title', async () => {
+  test('the sketch’s page sets out what we choose for each need, under the need, what we choose and why', async () => {
+    render(<TestApp at={theSketchsPage}/>);
+
+    await tablesTab().place();
+
+    expect(tablesTab().designHeadings()).toEqual(['the need', 'what we choose', 'why']);
+    expect(tablesTab().choices()).toHaveLength(7);
+  });
+
+  test('the sketch’s page chooses the table itself first', async () => {
+    render(<TestApp at={theSketchsPage}/>);
+
+    await tablesTab().place();
+
+    expect(tablesTab().choices()[0]).toHaveTextContent(/A table\.$/);
+  });
+
+  test('the sketch’s page chooses moving a column and moving a row in rows of their own', async () => {
+    render(<TestApp at={theSketchsPage}/>);
+
+    await tablesTab().place();
+    const choices = tablesTab().choices().map(choice => choice.textContent);
+
+    expect(choices.filter(choice => /A column moves by its header/.test(choice ?? ''))).toHaveLength(1);
+    expect(choices.filter(choice => /A row moves by its grip/.test(choice ?? ''))).toHaveLength(1);
+  });
+
+  test('the sketch leaves every number’s cell empty', async () => {
+    render(<TestApp at={theSketchsPage}/>);
+
+    await tablesTab().place();
+
+    expect(new Set(await tablesTab().sketchCells(theSketchDrawn))).toEqual(new Set(['']));
+  });
+
+  test('the sketch’s page ends on what a design cannot tell us', async () => {
+    render(<TestApp at={theSketchsPage}/>);
+
+    expect(await tablesTab().lastTitleIn(theSketch)).toBe(unanswered);
+  });
+
+  test('the sketch’s page holds what a design cannot tell us as a section of its own, its questions under its title', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     const [firstQuestion] = explanation.runsIn(await explanation.part(unanswered));
