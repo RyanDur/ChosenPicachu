@@ -15,7 +15,7 @@ const fileFor = path => {
 registerHooks({
   resolve(specifier, context, next) {
     if (not(specifier.startsWith('.')) || empty(context.parentURL)) return next(specifier, context);
-    const path = fileURLToPath(new URL(specifier, context.parentURL));
-    return next(pathToFileURL(fileFor(path)).href, context);
+    if (context.parentURL.includes('/node_modules/')) return next(specifier, context);
+    return next(pathToFileURL(fileFor(fileURLToPath(new URL(specifier, context.parentURL)))).href, context);
   }
 });
