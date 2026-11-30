@@ -129,6 +129,14 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.paragraphs()).toContain('The window · press Save and ×');
   });
 
+  test('should say why the banner is a manual popover', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.paragraphs()).toContain('popover="manual" makes a popover that stays open ' +
+      'until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A ' +
+      'banner has to wait for its reader.');
+  });
+
   test('should name the exhibit’s one setting in its foot', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
