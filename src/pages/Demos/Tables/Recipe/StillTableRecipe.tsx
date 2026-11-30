@@ -14,7 +14,16 @@ import '../../Recipe/Recipe.css';
 import {Term} from './Term';
 import {livingStories} from '../living-stories';
 import {tableParts} from '../part-pages';
+import {tableTutorials} from '../tutorial-pages';
 import {buildRegion} from './build-region';
+
+const partNumbers = {
+  live: tableParts.told('the-live-table-and-the-store').ordinal,
+  column: tableTutorials.ordinalOf('column'),
+  row: tableTutorials.ordinalOf('row'),
+  menu: tableTutorials.ordinalOf('menu'),
+  resize: tableTutorials.ordinalOf('resize')
+};
 
 const dealPlans: Record<World, ReactNode> = {
   react: <>
@@ -118,8 +127,8 @@ const markupPieces: Record<World, ReactNode> = {
         className="monospaced">useDragSortable</code> returns, as the piece above shows. The rest arrive with later
         parts: <code
         className="monospaced">DraggableColumn</code>, a header that can move, with part
-        6, <code className="monospaced">SortMenu</code> with part 7 and <code
-        className="monospaced">ResizeHandle</code> with part 8. No part
+      {partNumbers.column}, <code className="monospaced">SortMenu</code> with part {partNumbers.menu} and <code
+        className="monospaced">ResizeHandle</code> with part {partNumbers.resize}. No part
         explains <code className="monospaced">DirectionWord</code> and <code
         className="monospaced">data-ticked</code> yet.</PieceNote>
     </Piece>
@@ -132,7 +141,8 @@ const markupPieces: Record<World, ReactNode> = {
         classes come from <code className="monospaced">looks</code>: <code className="monospaced">cell</code> and <code
         className="monospaced">header-cell</code>, then the rule after the cell, the bar below it and the focus
         ring. <code className="monospaced">aria-sort</code> and <code className="monospaced">--share</code> are for
-        part 7 and part 8: the first says whether the rows are ranked by this column, and the second is a width the
+        part {partNumbers.menu} and part {partNumbers.resize}: the first says whether the rows are ranked by this
+        column, and the second is a width the
         trader has set.</PieceNote>
     </Piece>
   </AnnotatedListing>,
@@ -144,7 +154,7 @@ const markupPieces: Record<World, ReactNode> = {
         the caption when its reader enters the table, and the class <code className="monospaced">off-screen</code> keeps
         it out of sight. The class <code className="monospaced">apportioned</code> says the columns are given their
         widths. The classes <code className="monospaced">sortable</code>, <code className="monospaced">hide</code> and <code
-        className="monospaced">animated</code> are used from part 6.</PieceNote>
+        className="monospaced">animated</code> are used from part {partNumbers.column}.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.elided(carve.elided(carve.elided(
@@ -159,8 +169,8 @@ const markupPieces: Record<World, ReactNode> = {
         classes draw the rule after the cell and the bar below it. <code
         className="monospaced">data-column</code> names the column for the script, as the step above says. <code
         className="monospaced">focus-ringed</code> and <code
-        className="monospaced">aria-label</code> are for the later parts: part 6 moves the columns, part 7 sorts
-        them and part 8 resizes them.</PieceNote>
+        className="monospaced">aria-label</code> are for the later parts: part {partNumbers.column} moves the columns, part {partNumbers.menu} sorts
+        them and part {partNumbers.resize} resizes them.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={[
@@ -168,17 +178,17 @@ const markupPieces: Record<World, ReactNode> = {
         lines.aside('    <!-- … one for each measure -->'), lines.plain('</tr>'),
         lines.aside('<!-- … one row for each lookback -->'), lines.plain('</tbody>')
       ]}/></PieceCode>
-      <PieceNote when="The page is written with zeros and dashes in the cells, and part 5 fills them in from the trades.">The body:
+      <PieceNote when={`The page is written with zeros and dashes in the cells, and part ${partNumbers.live} fills them in from the trades.`}>The body:
         one row for each lookback. Each row starts with a header cell of its own. <code
         className="monospaced">scope="row"</code> says it names every cell beside it, so the lookback is said with
         each number in the row. <code className="monospaced">hover-approached</code> tints the row under the pointer.
-        The row header also holds the grip of part 6, and an <code className="monospaced">aria-label</code> that names
+        The row header also holds the grip of part {partNumbers.row}, and an <code className="monospaced">aria-label</code> that names
         the row.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(frameTable, '<output class="off-screen"', '</section>')}/>
       </PieceCode>
-      <PieceNote when="Empty on this part’s page. Part 6 writes into it when a row or column moves.">After the table comes the move
+      <PieceNote when={`Empty on this part’s page. Part ${partNumbers.column} writes into it when a column moves, and part ${partNumbers.row} when a row does.`}>After the table comes the move
         report the step above describes.</PieceNote>
     </Piece>
   </AnnotatedListing>
@@ -201,7 +211,7 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
       ...carve.between(widthsSource, '.lookback { width', '.change { width'),
       lines.aside('/* … other shares on a touch screen */')
     ]}/></PieceCode>
-    <PieceNote when="Never changes. In part 8, a width the trader sets replaces it.">The width each column opens at, as a share
+    <PieceNote when={`Never changes. In part ${partNumbers.resize}, a width the trader sets replaces it.`}>The width each column opens at, as a share
       of the table. The widths are in the style sheet because a width is layout, and the HTML holds only the
       data.</PieceNote>
   </Piece>
@@ -222,8 +232,8 @@ const workingCode: Record<World, readonly string[]> = {
 };
 
 const scriptSays: Record<World, string> = {
-  react: 'the rows are whatever trades the page holds when it is drawn. Part 5 updates them as trades arrive.',
-  vanilla: 'the numbers are not read yet. Part 5 brings them in from the trades.'
+  react: `the rows are whatever trades the page holds when it is drawn. Part ${partNumbers.live} updates them as trades arrive.`,
+  vanilla: `the numbers are not read yet. Part ${partNumbers.live} brings them in from the trades.`
 };
 
 const ListedCode: FC = () => {
