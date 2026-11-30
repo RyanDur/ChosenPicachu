@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {classNames} from '@components';
 import {PartSection} from '@pages/Demos/PartSection';
-import {PartBody} from '@pages/Demos/PartBody';
+import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {Behind, Beside, Onward, PartFoot} from '@pages/Demos/PartFoot';
@@ -81,11 +81,11 @@ export const PartPage: FC<{readonly part: ZIndexPart}> = ({part}) => {
   const place = `${demoTab.names[DemoTopics.zIndex]} · part ${ordinal} of ${zIndexParts.inTheBook}`;
   return <ThePart value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>
     <PartSection>
-      <PartBody>
+      <PartItself>
         <PartOpening>{partWritings[part].introduction}</PartOpening>
         <section className={classNames('part-demo', partWears[part])}>{partWritings[part].exhibitAndRuns}</section>
         <PartFoot/>
-      </PartBody>
+      </PartItself>
     </PartSection>
   </ThePart>;
 };

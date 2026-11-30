@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
 import {classNames, useHydrated} from '@components';
 import {PartSection} from '@pages/Demos/PartSection';
-import {PartBody} from '@pages/Demos/PartBody';
+import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
@@ -262,7 +262,7 @@ export const DrawTheChart: FC = () => {
         live: every trade of bitcoin for US dollars on Coinbase, sent to the page through a web socket, a connection
         that stays open so the exchange can send each trade the moment it is made.</p>
     </header>
-    <PartBody>
+    <PartItself>
       <PartOpening>
         <p className="paragraph">{chartsBook.told[chartsBook.drawTheChart].says}</p>
       </PartOpening>
@@ -274,6 +274,6 @@ export const DrawTheChart: FC = () => {
         </Exhibit>
       </section>
       <PartFoot/>
-    </PartBody>
+    </PartItself>
   </PartSection></ThePart>;
 };
