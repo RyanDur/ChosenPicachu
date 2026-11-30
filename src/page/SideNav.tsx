@@ -46,7 +46,7 @@ export const SideNav: FC = () =>
       to={`${Paths.artGallery}${addressQuery.from({
         page: opening.page,
         size: opening.size,
-        tab: opening.museum
+        'gallery-tab': opening.museum
       })}`}>Gallery</RailLink>
     <RailLink id="navigate-games" to={Paths.games}>Games</RailLink>
     <a id="navigate-repo" className="path rail-path bold attentive field reachable" href={Paths.repo}

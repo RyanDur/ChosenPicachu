@@ -11,7 +11,7 @@ import './Gallery.css';
 import {StandIn} from '@pages/Gallery/StandIn';
 
 export const ArtGallery: FC = () => {
-  const {wall, dispatch, page, size, search, tab} = useGallery();
+  const {wall, dispatch, page, size, search, 'gallery-tab': tab} = useGallery();
   const dispatchBanner = useBannerDispatch();
 
   useEffect(() => museumReply.ask(

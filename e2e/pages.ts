@@ -117,7 +117,7 @@ export const pages: readonly SitePage[] = [
   {name: 'users', path: 'users/', ready: 'table', budgeted: true},
   {
     name: 'gallery',
-    path: 'gallery/?tab=vam',
+    path: 'gallery/?gallery-tab=vam',
     ready: 'main',
     loaded: page => page.getByRole('figure').first(),
     budgeted: true

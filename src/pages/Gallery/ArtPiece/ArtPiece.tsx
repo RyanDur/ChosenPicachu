@@ -16,7 +16,7 @@ import {StandIn} from '@pages/Gallery/StandIn';
 export const ArtPiece = () => {
   const {easel, dispatch} = useArtPiece();
   const dispatchBanner = useBannerDispatch();
-  const {tab} = useGallery();
+  const {'gallery-tab': tab} = useGallery();
   const {id} = useParams<{id: string}>();
 
   useEffect(() => museumReply.ask(

@@ -38,9 +38,9 @@ export const Image: FC<ImageProps> = (
     lazy = false
   }) => {
   const [arrival, arrived] = useState<Arrival>('arriving');
-  const {tab} = useGallery();
+  const {'gallery-tab': tab} = useGallery();
   const {gallery} = useContext(GalleryLinks);
-  const link = maybe(linkEnabled ? `${gallery}${piece.id}${addressQuery.from({tab})}` : undefined);
+  const link = maybe(linkEnabled ? `${gallery}${piece.id}${addressQuery.from({'gallery-tab': tab})}` : undefined);
 
   return arrival === 'missing' ?
     <StandIn alt={`${piece.title} would not load`}

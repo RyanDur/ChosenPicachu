@@ -62,7 +62,8 @@ export const Feedback: FC = () => {
     return null;
   }
 
-  const pageThread = maybe(params.get('tab')).map(tab => `${pathname}?tab=${tab}`).orElse(pathname);
+  // the discussions on GitHub are titled with each museum's address from before its name became gallery-tab
+  const pageThread = maybe(params.get('gallery-tab')).map(museum => `${pathname}?tab=${museum}`).orElse(pathname);
 
   const opening = (event: MouseEvent<HTMLButtonElement>) => {
     event.currentTarget.focus();

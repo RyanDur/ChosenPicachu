@@ -4,7 +4,7 @@ import {pages} from './pages';
 import {accordions, siteFrame, twoFramesLater} from './__test_support';
 
 const addressesBesideThePages = [
-  'gallery/?page=1&size=8&tab=aic', 'gallery/O9138?tab=vam', 'games/colorGame', 'demos/tables/sort/', 'demos/tables/sort/#sort-row-story'
+  'gallery/?page=1&size=8&gallery-tab=aic', 'gallery/O9138?gallery-tab=vam', 'games/colorGame', 'demos/tables/sort/', 'demos/tables/sort/#sort-row-story'
 ];
 
 for (const path of [...pages.map(({path}) => path), ...addressesBesideThePages]) {
@@ -54,7 +54,7 @@ test('the script at an address with no page draws its own room, with its page ma
   theScriptDrawsItsRoom(page, 'games/colorGame', 'No such room', 'Games'));
 
 test('a reader whose script has yet to arrive at a piece’s address sees the site under its own name, and not the words kept for a reader without it', ({page}) =>
-  theSiteNameBeforeTheScript(page, 'gallery/O9138?tab=vam'));
+  theSiteNameBeforeTheScript(page, 'gallery/O9138?gallery-tab=vam'));
 
 test('the script at a piece’s address draws its own room, with its page marked on the rail', ({page}) =>
-  theScriptDrawsItsRoom(page, 'gallery/O9138?tab=vam', 'Great Bed of Ware', 'Gallery'));
+  theScriptDrawsItsRoom(page, 'gallery/O9138?gallery-tab=vam', 'Great Bed of Ware', 'Gallery'));

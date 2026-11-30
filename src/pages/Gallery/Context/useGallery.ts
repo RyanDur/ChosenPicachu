@@ -6,7 +6,12 @@ import {museumReply, sourceParam} from '@pages/Gallery/museums';
 import {opening} from '@pages/Gallery/opening';
 import {Wall} from './wall';
 
-const address = {page: addressNumbers.page, size: addressNumbers.size, tab: sourceParam, search: schema.string};
+const address = {
+  page: addressNumbers.page,
+  size: addressNumbers.size,
+  'gallery-tab': sourceParam,
+  search: schema.string
+};
 const firstShown = {page: opening.page, size: opening.size};
 
 export const useGallery = () => {

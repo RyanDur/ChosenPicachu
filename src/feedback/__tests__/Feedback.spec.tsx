@@ -1,4 +1,5 @@
 import {TestApp} from '@__test_support/TestApp';
+import {Paths} from '@navigation';
 import {render, waitFor} from '@testing-library/react';
 import {site} from '@pages/__test_support';
 import {demosAt, demoTabs} from '@pages/Demos/__test_support';
@@ -238,6 +239,16 @@ describe('Feedback about the page', () => {
   test('should find the thread a demos tab already has, kept under the tab\'s own address', async () => {
     githubHoldingAThread('Feedback: Demos Tables (/demos/tables/)');
     render(<TestApp at={demosAt('tables')}/>);
+
+    await feedback.open();
+
+    expect(await feedback.pageThread()).toHaveAttribute('href', 'https://github.test/discussions/9');
+  });
+
+  test('should find the thread a museum already has, kept under the museum’s address from before it was renamed', async () => {
+    setupAICAllArtResponse(aicArtResponse);
+    githubHoldingAThread('Feedback: Gallery (/gallery/?tab=aic)');
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
 
     await feedback.open();
 

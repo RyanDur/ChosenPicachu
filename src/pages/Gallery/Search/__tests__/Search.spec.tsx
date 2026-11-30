@@ -17,7 +17,7 @@ describe('search', () => {
   });
 
   it('the search field holds the word searched for, 100% and all', async () => {
-    render(<TestApp at={`${Paths.artGallery}?tab=${Source.AIC}&search=100%25`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&search=100%25`}/>);
 
     await waitFor(() => expect(searchPage.bar.query()).toHaveValue('100%'));
   });
@@ -33,7 +33,7 @@ describe('search', () => {
   });
 
   it('a searched phrase holding an ampersand reads whole in the search field', async () => {
-    render(<TestApp at={`${Paths.artGallery}?tab=${Source.AIC}&search=rock%20%26%20roll`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&search=rock%20%26%20roll`}/>);
 
     await waitFor(() => expect(searchPage.bar.query()).toHaveValue('rock & roll'));
   });
@@ -48,7 +48,7 @@ describe('search', () => {
   });
 
   it('sending the search already shown keeps the reader on their page', async () => {
-    render(<TestApp at={`${Paths.artGallery}?tab=${Source.AIC}&search=cats&page=5`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&search=cats&page=5`}/>);
     await waitFor(() => expect(searchPage.bar.query()).toHaveValue('cats'));
 
     await searchPage.bar.submit();
@@ -57,7 +57,7 @@ describe('search', () => {
   });
 
   it('a word added to the searched word searches for both', async () => {
-    render(<TestApp at={`${Paths.artGallery}?tab=${Source.AIC}&search=cat`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&search=cat`}/>);
 
     await searchPage.bar.type('s');
     await searchPage.bar.submit();
@@ -77,25 +77,25 @@ describe('search', () => {
   });
 
   it('a search keeps the museum it was made on', async () => {
-    render(<TestApp at={`${Paths.artGallery}?tab=aic`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
 
     await searchPage.bar.type('a');
     await searchPage.bar.submit();
 
-    expect(appAddress.search()).toHaveTextContent('tab=aic');
+    expect(appAddress.search()).toHaveTextContent('gallery-tab=aic');
   });
 
   it('should be able to reset the query', async () => {
-    render(<TestApp at={`${Paths.artGallery}?search=cat&tab=aic`}/>);
+    render(<TestApp at={`${Paths.artGallery}?search=cat&gallery-tab=aic`}/>);
 
     await searchPage.bar.reset();
 
     await waitFor(() => expect(appAddress.search()).not.toHaveTextContent('search'));
-    expect(appAddress.search()).toHaveTextContent('tab=aic');
+    expect(appAddress.search()).toHaveTextContent('gallery-tab=aic');
   });
 
   it('a reset over words never sent keeps the reader on their page', async () => {
-    render(<TestApp at={`${Paths.artGallery}?tab=aic&page=40`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&page=40`}/>);
     await searchPage.bar.type('lil');
 
     await searchPage.bar.reset();
@@ -104,7 +104,7 @@ describe('search', () => {
   });
 
   it('a reset empties the box, and the browser holds the empty box invalid', async () => {
-    render(<TestApp at={`${Paths.artGallery}?tab=aic`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await searchPage.bar.type('A');
     expect(searchPage.bar.query()).toBeValid();
 
@@ -121,7 +121,7 @@ describe('search', () => {
 
     it('should give suggestions for completion', async () => {
       const search = searchPage.held();
-      render(<TestApp at={`${Paths.artGallery}?tab=${Source.AIC}`}/>);
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}`}/>);
 
       await search.type(searchWord);
       await search.pauseEnds();
@@ -132,7 +132,7 @@ describe('search', () => {
     it('a title the museum suggests twice is offered once', async () => {
       anyRequestRespondsWith(JSON.stringify(aicSuggestionsOf([searchWord, searchWord])));
       const search = searchPage.held();
-      render(<TestApp at={`${Paths.artGallery}?tab=${Source.AIC}`}/>);
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}`}/>);
 
       await search.type(searchWord);
       await search.pauseEnds();
@@ -142,7 +142,7 @@ describe('search', () => {
 
     it("a museum that refuses the new word clears the old word's suggestions", async () => {
       const search = searchPage.held();
-      render(<TestApp at={`${Paths.artGallery}?tab=${Source.AIC}`}/>);
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}`}/>);
       await search.type(searchWord);
       await search.pauseEnds();
       await waitFor(() => expect(search.suggestions()).toHaveTextContent(searchWord));
@@ -157,7 +157,7 @@ describe('search', () => {
     it('a word asks the museum for suggestions once, and not again while it stands', async () => {
       const suggestionsAsked = requestsAsked(asked => asked.href.includes('suggest_autocomplete_all') ? asked.href : null);
       const search = searchPage.held();
-      render(<TestApp at={`${Paths.artGallery}?tab=aic`}/>);
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
       await search.type(searchWord);
       await search.pauseEnds();
       await waitFor(() => expect(search.suggestions()).toHaveTextContent(searchWord));
@@ -172,7 +172,7 @@ describe('search', () => {
       const monk = heldAICSuggestions('mon', aicSuggestionsOf(['MONK']));
       const monet = heldAICSuggestions('monet', aicSuggestionsOf(['MONET']));
       const search = searchPage.held();
-      render(<TestApp at={`${Paths.artGallery}?tab=aic`}/>);
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
 
       await search.type('mon');
       await search.pauseEnds();

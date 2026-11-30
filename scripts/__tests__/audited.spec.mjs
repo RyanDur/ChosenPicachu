@@ -32,6 +32,6 @@ describe('the pages under a performance budget', () => {
   });
 
   test('the gallery is audited on the museum the stage has recorded', () => {
-    expect(audited().find(({page}) => page === 'gallery')?.url).toContain('tab=vam');
+    expect(audited().find(({page}) => page === 'gallery')?.url).toContain('gallery-tab=vam');
   });
 });
