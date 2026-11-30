@@ -4,7 +4,6 @@ import {classNames, useHydrated} from '@components';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartBody} from '@pages/Demos/PartBody';
 import {ThePart} from '@pages/Demos/the-part';
-import {PartLeadIn} from '@pages/Demos/PartLeadIn';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartDemo} from '@pages/Demos/PartDemo';
 import {PartFoot} from '@pages/Demos/PartFoot';
@@ -251,7 +250,7 @@ export const DrawTheChart: FC = () => {
     next
   };
   return <ThePart value={part}><PartSection>
-    <PartLeadIn>
+    <header className="tab-introduction">
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for
         drawings, <code className="monospaced">{'<svg>'}</code>, and the arithmetic that turns a number into a place
         on the page is short. This tab draws five charts that way, with no charting library.</p>
@@ -263,7 +262,7 @@ export const DrawTheChart: FC = () => {
         A bucket’s close, or closing price, is the price of its last trade. In the later parts the numbers become
         live: every trade of bitcoin for US dollars on Coinbase, sent to the page through a web socket, a connection
         that stays open so the exchange can send each trade the moment it is made.</p>
-    </PartLeadIn>
+    </header>
     <PartBody>
       <PartOpening>
         <p className="paragraph">{chartsBook.told[chartsBook.drawTheChart].says}</p>
