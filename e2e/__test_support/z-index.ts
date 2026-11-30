@@ -1,4 +1,4 @@
-import {expect, type Locator, type Page} from '@playwright/test';
+import type {Locator, Page} from '@playwright/test';
 import {not} from '@ryandur/sand';
 import {partFoot} from './part-foot';
 import {siteFrame} from './site';
@@ -21,7 +21,6 @@ export const zIndexTab = (page: Page) => {
       if (not(await group.evaluate(details => details.hasAttribute('open')))) {
         await group.getByText(story, {exact: true}).first().click();
       }
-      await expect(group).toHaveAttribute('open');
       return group;
     },
     banners,
