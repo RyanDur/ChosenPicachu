@@ -24,7 +24,6 @@
   }
 }
 
-/* Below 44em the centered dial meets the count, so the dial takes a second row of the bar, and all that clears the bar clears it. */
 :root:has(.parts-head > .pill-glider) {
   --parts-dial-reach: var(--base-x-5);
 
