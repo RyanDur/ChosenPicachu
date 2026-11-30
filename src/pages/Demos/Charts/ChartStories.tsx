@@ -365,8 +365,7 @@ const CandlesStory: FC = () =>
 
 const PressureStory: FC = () =>
   <Story titleId="graph-pressure-story"
-    can="The trader can see who is driving the move"
-    soThat="a push and a retreat stop looking alike">
+    can={chartKinds.pressureNeed.can} soThat={chartKinds.pressureNeed.soThat}>
     <Tell>We could guess who is pushing from the direction of the price. But a rise on heavy buying and a rise because
       sellers stepped back draw the same line.</Tell>
     <Tell>So this chart reads something the feed already carries. Every trade has an order that was waiting and one that

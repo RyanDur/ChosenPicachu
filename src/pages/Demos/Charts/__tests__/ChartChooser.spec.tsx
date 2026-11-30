@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt} from '@pages/Demos/__test_support';
 import {partsFold} from '@pages/Demos/__test_support/parts-fold';
-import {chartChooser, drawTheCandles} from '@pages/Demos/Charts/__test_support';
+import {chartChooser, drawTheCandles, drawThePressure} from '@pages/Demos/Charts/__test_support';
 
 const drawTheChartsPage = chartPageAt('draw-the-chart');
 
@@ -11,7 +11,7 @@ describe('choosing the chart part 1 draws', () => {
   test('should offer the charts built so far', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
-    expect(await chartChooser.offered()).toEqual(['the price line', 'candles']);
+    expect(await chartChooser.offered()).toEqual(['the price line', 'candles', 'pressure']);
   });
 
   test('should choose the price line until the reader chooses another', async () => {
@@ -34,6 +34,14 @@ describe('choosing the chart part 1 draws', () => {
     await chartChooser.choose('candles');
 
     expect(await drawTheCandles.theExhibit()).toBeInTheDocument();
+  });
+
+  test('should draw the bars, bought above the line and sold below it, once the reader chooses pressure', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    await chartChooser.choose('pressure');
+
+    expect(await drawThePressure.theExhibit()).toBeInTheDocument();
   });
 
   test('should mark the chart the reader chose', async () => {
