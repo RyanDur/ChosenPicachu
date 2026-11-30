@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import {OriginDial, useControls} from '../../../Controls';
-import {Codes, Mdn, Reveal, Says, Snippet, DialStep, StepHeading, Want, Words, lines, carve, Sample} from '../../../Recipe';
+import {useControls} from '../../../Controls';
+import {Codes, Mdn, Reveal, Says, Snippet, Step, StepHeading, Want, Words, lines, carve, Sample} from '../../../Recipe';
 import {Term} from '../Term';
 import {sources} from './sources';
 import {WhatACustomPropertyIs} from '../WhatACustomPropertyIs';
@@ -10,8 +10,8 @@ import {carriedProperties} from './carriedProperties';
 export const HideOrigin: FC<{headerSource: Sample; cssSource: Sample; buildSource: Sample}> =
   ({headerSource, cssSource, buildSource}) => {
     const {world} = useControls();
-    return <DialStep>
-      <StepHeading title="Carry the real thing"><OriginDial name="step-origin"/></StepHeading>
+    return <Step>
+      <StepHeading title="Carry the real thing"/>
       <Words>
         <Want>The trader wants the column they grabbed in their hand, buttons and all, and a gap where it came from that
           says where the drop will land.</Want>
@@ -32,8 +32,7 @@ export const HideOrigin: FC<{headerSource: Sample; cssSource: Sample; buildSourc
           changes, the gap moves by the crossed neighbor’s width, and the seat number changes by that width the
           other way, so the carried
           cells stay under the pointer. The style sheet adds the two and does
-          the moving, but only when the table wears hide. Under keep the same cells wear the same numbers
-          and never leave their place. <SheetDeclaresSeatAndDrift/>, so a carried cell with no numbers on it
+          the moving. <SheetDeclaresSeatAndDrift/>, so a carried cell with no numbers on it
           yet stays in its place.</Says>
         {world === 'react'
           ? <>
@@ -98,5 +97,5 @@ export const HideOrigin: FC<{headerSource: Sample; cssSource: Sample; buildSourc
           ]}/>
         </Codes>
       </Reveal>
-    </DialStep>;
+    </Step>;
   };

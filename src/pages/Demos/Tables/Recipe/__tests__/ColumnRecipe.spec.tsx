@@ -25,6 +25,20 @@ describe('the recipe of the tutorial Move a column', () => {
     expect(recipeFolds.story(recipe, columnStory)).not.toHaveAttribute('open');
   });
 
+  test('should count the steps of the pointer track on the story’s card', async () => {
+    render(<TestApp at="/"><ColumnRecipe/></TestApp>);
+
+    expect(recipeFolds.tally(recipeFolds.story(await tablesTab().recipe(part), columnStory))).toHaveTextContent(/^9 steps$/);
+  });
+
+  test('should count the steps of the keyboard track on the story’s card', async () => {
+    render(<TestApp at="/"><ColumnRecipe/></TestApp>);
+
+    await tablesTab().pick('By keyboard');
+
+    expect(recipeFolds.tally(recipeFolds.story(await tablesTab().recipe(part), columnStory))).toHaveTextContent(/^3 steps$/);
+  });
+
   test('should teach nothing about rows', async () => {
     render(<TestApp at="/"><ColumnRecipe/></TestApp>);
 

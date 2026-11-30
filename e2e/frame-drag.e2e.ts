@@ -2,18 +2,6 @@ import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {type FingerPress, type Stage, tableWorlds} from './__test_support';
 
-for (const stage of tableWorlds.stagesWith('origin=keep')) {
-  test(`a column and a row still land in their new seats while their origin stays in place, in ${stage.name}`, async ({page}) => {
-    const trades = await tableWorlds.opened(page, stage);
-
-    await trades.dragColumnPast('trades', 'vwap');
-    await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'buys', 'sells', 'volume', 'vwap', 'trades', 'change']);
-
-    await trades.dragRowPast(1, /last 15 minutes/);
-    await expect.poll(() => trades.rowOrder()).toEqual(['last 5 minutes', 'last 15 minutes', 'this minute', 'this hour', 'session']);
-  });
-}
-
 for (const stage of tableWorlds.stages) {
   test(`a column dragged past two neighbors is reported once, where it lands, in ${stage.name}`, async ({page}) => {
     const trades = await tableWorlds.opened(page, stage);

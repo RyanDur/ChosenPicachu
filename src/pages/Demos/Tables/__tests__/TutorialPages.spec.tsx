@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
-import {aggregations, tableControls, tablesTab} from '@pages/Demos/Tables/__test_support';
+import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {site} from '@pages/__test_support';
 
 describe('the table tutorials, each on its own page', () => {
@@ -58,14 +58,6 @@ describe('the table tutorials, each on its own page', () => {
     expect(tablesTab().recipeShown('Move a column')).not.toBeInTheDocument();
     expect(tablesTab().recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
     expect(tablesTab().titleShown('Slice the design into stories')).not.toBeInTheDocument();
-  });
-
-  test('the tutorial Move a column brings no dials for the table', async () => {
-    render(<TestApp at={demosAt('tables/column')}/>);
-
-    await tablesTab().recipe('Move a column');
-
-    expect(tableControls.shown()).not.toBeInTheDocument();
   });
 
   test('a tutorial’s page says its place in the book', async () => {

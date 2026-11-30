@@ -3,7 +3,6 @@ import {asyncResult, has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classNames} from '@components';
 import {useEnvironment} from '@environment';
 import {bannerChange, useBannerDispatch} from '@banners';
-import {useControls} from '../../Controls';
 import {tableFrame} from './table-frame';
 import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import './TableFrame.css';
@@ -19,7 +18,6 @@ const measured = (body: HTMLElement, dispatch: (change: TableFrameChange) => voi
 };
 
 export const TableFrame: FC<PropsWithChildren> = ({children}) => {
-  const {pace, origin, motion} = useControls();
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
   const [{frameMarkup, frame, height}, dispatch] = useReducer(tableFrame.reduce, tableFrame.initial);
@@ -27,9 +25,9 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => asyncResult(import('./assemble'))
     .onSuccess(({frameAssembly}) =>
       dispatch(tableFrameChange.assembled(
-        frameAssembly.document({tradeFeed, tradeHistory, tradeProduct}, {pace, origin, motion}))))
+        frameAssembly.document({tradeFeed, tradeHistory, tradeProduct}))))
     .onFailure(() => dispatchBanner(bannerChange.raised('the table could not be assembled')))
-    .cancel, [pace, origin, motion, tradeFeed, tradeHistory, tradeProduct, dispatchBanner]);
+    .cancel, [tradeFeed, tradeHistory, tradeProduct, dispatchBanner]);
 
   useEffect(() => maybe(frame).map(watched => {
     const watcher = new ResizeObserver(() => bodyOf(watched).map(body => measured(body, dispatch)));

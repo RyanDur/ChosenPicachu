@@ -75,9 +75,7 @@ const suppliedBy: Record<World, ReactNode> = {
       className="monospaced">origin</code>, whether a carried row’s or
       column’s cells stay visible in their place, and <code className="monospaced">motion</code>, whether moves animate,
       are classes on the table.</Says>
-    <Says>At boot a script finds every table so marked and calls <code className="monospaced">dragSortable</code> on it.
-      There are two builds of <code className="monospaced">dragSortable</code>, eager and lazy, one file each, and the
-      pace is which one boot calls.</Says>
+    <Says>At boot a script finds every table so marked and calls <code className="monospaced">dragSortable</code> on it.</Says>
     <Says>The call makes the hand, a store of the table’s own. A store is one plain object that holds state and answers
       when asked. It takes actions, records of what happened, through its dispatch, and after each action it calls its
       subscribers, the functions that asked to hear of changes. The hand holds what is held and the

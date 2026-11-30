@@ -1,7 +1,6 @@
 import {Explainer} from '@components/Explainer';
 import {FC, useEffect} from 'react';
 import {EagerTable} from '../Builds/EagerTable';
-import {LazyTable} from '../Builds/LazyTable';
 import {useControls} from '../../Controls';
 import {prefetch, TableFrame} from '../Frame';
 import {marketReads} from '../../Market';
@@ -10,12 +9,10 @@ import {arrangements} from '@components/DragSortableTable/model';
 import '../Aggregations.css';
 
 const LiveTable: FC = () => {
-  const {pace, origin, motion} = useControls();
-  const Table = pace === 'eager' ? EagerTable : LazyTable;
   const dispatch = useMarketDispatch();
   const columns = useMarketRead(marketReads.columns);
   const rows = useMarketRead(marketReads.rows);
-  return <Table caption="Live totals by lookback" origin={origin} motion={motion} columns={columns} rows={rows}
+  return <EagerTable caption="Live totals by lookback" origin="hide" motion="animated" columns={columns} rows={rows}
     onColumnMoved={({column, to}) => dispatch(arrangements.columnMoved(column, to))}
     onSorted={({column, direction}) => dispatch(arrangements.sorted(column, direction))}
     onRowMoved={({row, to, standing}) => dispatch(arrangements.rowMoved(row, to, standing))}/>;

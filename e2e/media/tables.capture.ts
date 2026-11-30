@@ -18,38 +18,27 @@ import {
 
 const demos = '/ChosenPicachu/demos/';
 
-const variants = ['eager', 'lazy'].flatMap(pace =>
-  ['keep', 'hide'].flatMap(origin =>
-    ['animated', 'static'].map(motion => ({pace, origin, motion}))));
+test('sort reel', async ({browser}) => {
+  const {page, finish} = await recording(browser, `${demos}tables/`);
+  const card = await livingCard(page);
+  const frame = await tableFrame(card);
+  await shot(page, frame, `${mediaRoot}/sort/poster.png`);
 
-const urlOf = (params: {pace: string; origin: string; motion: string}) =>
-  `${demos}tables/?pace=${params.pace}&origin=${params.origin}&motion=${params.motion}`;
+  const trades = card.getByRole('columnheader', {name: /^trades/});
+  const sells = card.getByRole('columnheader', {name: /^sells/});
+  const from = await grabbed(page, trades);
+  const past = await boxFor(sells);
+  await slowDrag(page, from, past.x + past.width * 0.8);
+  await page.waitForTimeout(700);
+  await page.mouse.up();
+  await page.waitForTimeout(1400);
 
-for (const variant of variants) {
-  const name = `${variant.pace}-${variant.origin}-${variant.motion}`;
-
-  test(`sort reel: ${name}`, async ({browser}) => {
-    const {page, finish} = await recording(browser, urlOf(variant));
-    const card = await livingCard(page);
-    const frame = await tableFrame(card);
-    await shot(page, frame, `${mediaRoot}/sort/poster-${name}.png`);
-
-    const trades = card.getByRole('columnheader', {name: /^trades/});
-    const sells = card.getByRole('columnheader', {name: /^sells/});
-    const from = await grabbed(page, trades);
-    const past = await boxFor(sells);
-    await slowDrag(page, from, past.x + past.width * 0.8);
-    await page.waitForTimeout(700);
-    await page.mouse.up();
-    await page.waitForTimeout(1400);
-
-    expect(await headerOrder(card)).toEqual(['lookback', 'buys', 'sells', 'trades', 'volume', 'vwap', 'change']);
-    await finish(`${mediaRoot}/sort/${name}.webm`, frame);
-  });
-}
+  expect(await headerOrder(card)).toEqual(['lookback', 'buys', 'sells', 'trades', 'volume', 'vwap', 'change']);
+  await finish(`${mediaRoot}/sort/reel.webm`, frame);
+});
 
 test('sort stills: the lift, the strike, the slide', async ({browser}) => {
-  const page = await staged(browser, `${demos}tables/?pace=eager&origin=hide&motion=animated`);
+  const page = await staged(browser, `${demos}tables/`);
   const card = await livingCard(page);
   const frame = await tableFrame(card);
 
@@ -87,26 +76,24 @@ test('sort stills: the lift, the strike, the slide', async ({browser}) => {
   expect(await headerOrder(card)).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
 });
 
-for (const motion of ['animated', 'static']) {
-  test(`menu reel: ${motion}`, async ({browser}) => {
-    const {page, finish} = await recording(browser, `${demos}tables/?motion=${motion}`);
-    const card = await livingCard(page);
-    const frame = await tableFrame(card);
-    await shot(page, frame, `${mediaRoot}/menu/poster-${motion}.png`);
+test('menu reel', async ({browser}) => {
+  const {page, finish} = await recording(browser, `${demos}tables/`);
+  const card = await livingCard(page);
+  const frame = await tableFrame(card);
+  await shot(page, frame, `${mediaRoot}/menu/poster.png`);
 
-    const toggle = card.getByRole('button', {name: 'sort trades'});
-    await toggle.hover();
-    await page.waitForTimeout(400);
-    await toggle.click();
-    await page.waitForTimeout(700);
-    await page.getByRole('button', {name: 'descending'}).click();
-    await page.waitForTimeout(1800);
+  const toggle = card.getByRole('button', {name: 'sort trades'});
+  await toggle.hover();
+  await page.waitForTimeout(400);
+  await toggle.click();
+  await page.waitForTimeout(700);
+  await page.getByRole('button', {name: 'descending'}).click();
+  await page.waitForTimeout(1800);
 
-    await expect(card.getByRole('columnheader', {name: /^trades/}))
-      .toHaveAttribute('aria-sort', 'descending');
-    await finish(`${mediaRoot}/menu/${motion}.webm`, frame);
-  });
-}
+  await expect(card.getByRole('columnheader', {name: /^trades/}))
+    .toHaveAttribute('aria-sort', 'descending');
+  await finish(`${mediaRoot}/menu/reel.webm`, frame);
+});
 
 test('resize reel', async ({browser}) => {
   const {page, finish} = await recording(browser, `${demos}tables/`);

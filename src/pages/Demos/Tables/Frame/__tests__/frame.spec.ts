@@ -153,7 +153,7 @@ describe('the frame table', () => {
 
   it('a column walks right to the end and left back home, keypress after keypress, keeping the focus the moves take', async () => {
     blurFocusOnMoves();
-    vanillaFrame.stand({pace: 'eager'});
+    vanillaFrame.stand();
 
     const trades = vanillaFrame.header('trades');
     vanillaFrame.focusColumn('trades');
@@ -167,7 +167,7 @@ describe('the frame table', () => {
 
   it('a row walks to the bottom and back to the top, keypress after keypress, keeping the focus the moves take', async () => {
     blurFocusOnMoves();
-    vanillaFrame.stand({pace: 'eager'});
+    vanillaFrame.stand();
 
     const grip = vanillaFrame.grip('this minute');
     vanillaFrame.focusRow('this minute');

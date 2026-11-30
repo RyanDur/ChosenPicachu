@@ -30,7 +30,7 @@ import '../../Recipe/Recipe.css';
 
 const {react, vanilla, tableSource, buildSource, headerSource} = eagerBuild;
 
-const ByPointer: FC = () => <>
+const byPointer = <>
   <NamesInTheCode/>
   <TwoRoads/>
   <TheImplementation react={react} vanilla={vanilla}/>
@@ -50,7 +50,7 @@ const ByPointer: FC = () => <>
   </Steps>
 </>;
 
-const ByKeys: FC = () => <>
+const byKeys = <>
   <NamesInTheCode/>
   <AccessTrack/>
   <TheImplementation react={react} vanilla={vanilla}/>
@@ -69,7 +69,7 @@ export const ColumnRecipe: FC = () => {
       <Story titleId="sort-column-story"
         can="The trader can sort by column"
         soThat="the measures they compare sit beside each other">
-        {track === 'pointer' ? <ByPointer/> : <ByKeys/>}
+        {track === 'pointer' ? byPointer : byKeys}
       </Story>
     </Stories>
   </section>;

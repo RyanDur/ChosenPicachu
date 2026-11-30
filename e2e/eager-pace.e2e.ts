@@ -1,18 +1,25 @@
-import {expect} from '@playwright/test';
+import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {tableWorlds} from './__test_support';
+import {type Stage, tableWorlds} from './__test_support';
 
-for (const stage of tableWorlds.stagesWith('pace=eager')) {
-  test.describe(`an eager table, in ${stage.name}`, () => {
-    test('a held column takes each seat it crosses before it is dropped', async ({page}) => {
-      const trades = await tableWorlds.opened(page, stage);
+const aHeldColumnTakesEachSeatItCrosses = async (page: Page, stage: Stage): Promise<void> => {
+  const trades = await tableWorlds.opened(page, stage);
 
-      const hold = await trades.holdColumn('trades');
-      await hold.carryTo(trades.columnHeader('vwap'));
+  const hold = await trades.holdColumn('trades');
+  await hold.carryTo(trades.columnHeader('vwap'));
 
-      await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'buys', 'sells', 'volume', 'vwap', 'trades', 'change']);
-      await hold.drop();
-    });
+  await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'buys', 'sells', 'volume', 'vwap', 'trades', 'change']);
+  await hold.drop();
+};
+
+for (const stage of tableWorlds.stagesWith('pace=lazy&origin=keep&motion=static')) {
+  test(`a link saved with the dials the table no longer has still moves a held column through each seat it crosses, in ${stage.name}`,
+    ({page}) => aHeldColumnTakesEachSeatItCrosses(page, stage));
+}
+
+for (const stage of tableWorlds.stages) {
+  test.describe(`the table, in ${stage.name}`, () => {
+    test('a held column takes each seat it crosses before it is dropped', ({page}) => aHeldColumnTakesEachSeatItCrosses(page, stage));
 
     test('a column whose button is let go outside the page lands where it was carried', async ({page, browserName}) => {
       test.skip(browserName !== 'chromium', 'only Chromium\'s DevTools protocol moves a pointer whose button was let go elsewhere');

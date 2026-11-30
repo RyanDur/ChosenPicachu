@@ -13,8 +13,7 @@ import arrangementSource from '@components/DragSortableTable/model/arrangement.t
 import arrangedViewSource from '@pages/Demos/Market/arrangedView.ts?sample';
 import frameMenus from '../Frame/table/menus.ts?sample';
 import frameColumns from '../Frame/table/columns.ts?sample';
-import {buildSources} from './buildSources';
-import {paceSources} from './sources';
+import {eagerBuild} from './eagerBuild';
 import {sources, TheImplementation} from './steps';
 import baseCss from '@components/DragSortableTable/Table.css?sample';
 import '../../Recipe/Recipe.css';
@@ -35,7 +34,7 @@ const SortedDirectly: FC = () => {
       {world === 'react'
         ? <Says><code className="monospaced">SortMenu</code> is the whole chooser: three buttons naming the three
           choices, raising <code className="monospaced">onSorted</code> with which column asked for what. React draws the
-          new order on the next frame, in the animated table and the static one alike.</Says>
+          new order on the next frame.</Says>
         : <>
           <Says>The toggle and its menu are the button and the menu the page writes,
             marked <code className="monospaced">data-sort-toggle</code> and <code className="monospaced">data-sort-menu</code>. When boot calls <code className="monospaced">dragSortable</code> it finds the menu’s direction buttons and wires each.</Says>
@@ -46,7 +45,7 @@ const SortedDirectly: FC = () => {
           <Says>The handler passes <code className="monospaced">sortMenus.choose</code> the context <code className="monospaced">dragSortable</code> gave it: what the table knows about itself and the functions the table answers with. <code className="monospaced">sortMenus.choose</code> raises <code className="monospaced">sorted</code> to the
             page and writes the move report, the output that tells a screen reader what happened. The page
             dispatches the sort into its arrangement and calls <code className="monospaced">reconcile</code>, which
-            reseats the rows the same way in the animated build and the static one.</Says>
+            reseats the rows.</Says>
         </>}
       <Codes>
         {world === 'react'
@@ -63,12 +62,9 @@ const SortedDirectly: FC = () => {
 };
 
 const RankStory: FC = () => {
-  const {world, pace} = useControls();
-  const headerSource = paceSources.header[pace];
+  const {world} = useControls();
+  const {headerSource, tableSource, rowSource, buildSource} = eagerBuild;
   const menuSource = sources.menu;
-  const tableSource = paceSources.table[pace];
-  const rowSource = paceSources.row[pace];
-  const buildSource = buildSources[pace];
   return <Story titleId="menu-rank-story"
     can="The trader can sort the lookbacks by any measure, or take the order back"
     soThat="the table ranks itself, and the trader still outranks it">

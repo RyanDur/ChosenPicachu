@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import type {Copy} from './Controls';
+import type {Copy} from './copy';
 import {DialGroup} from './DialGroup';
 import {DialRow} from './DialRow';
 import {Reading} from './Reading';

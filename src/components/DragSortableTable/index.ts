@@ -11,8 +11,3 @@ export type {Motion, Origin} from './useDragSortable';
 export type {BodyEvents, ColumnMoved, HeaderEvents, RowMoved, Sorted} from './tableContexts';
 export {ResizeHandle} from './ResizeHandle';
 export {SortMenu} from './SortMenu';
-export {RowGrip} from './RowGrip';
-export {useBodyEvents} from './useBodyEvents';
-export {useHeaderEvents} from './useHeaderEvents';
-export {useTableDispatch} from './useTableDispatch';
-export {useTableRead} from './useTableRead';

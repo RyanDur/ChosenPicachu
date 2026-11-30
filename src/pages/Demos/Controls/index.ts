@@ -1,6 +1,5 @@
-export type {Copy, Dials} from './Controls';
+export type {Copy} from './copy';
 export type {Motion, Origin} from './useControls';
-export {Controls} from './Controls';
 export {ControlDials} from './ControlDials';
 export {useControls} from './useControls';
 export {DialGroup} from './DialGroup';

@@ -1,13 +1,13 @@
 import {FC} from 'react';
-import {MotionDial, useControls} from '../../../Controls';
-import {carve, Codes, DialStep, lines, Reveal, Sample, Says, Snippet, StepHeading, Want, Words} from '../../../Recipe';
+import {useControls} from '../../../Controls';
+import {carve, Codes, Step, lines, Reveal, Sample, Says, Snippet, StepHeading, Want, Words} from '../../../Recipe';
 import {sources} from './sources';
 
 export const AnimatedMotion: FC<{headerSource: Sample; cssSource: Sample; buildSource: Sample}> =
   ({headerSource, cssSource, buildSource}) => {
     const {world} = useControls();
-    return <DialStep id="step-motion">
-      <StepHeading title="Let the column settle"><MotionDial name="step-motion"/></StepHeading>
+    return <Step>
+      <StepHeading title="Let the column settle"/>
       <Words>
         <Want>The trader must see where the column went and what it pushed aside. A column that snaps back to where it
           started on release, over a neighbor that has already jumped, leaves the reader to work out both.</Want>
@@ -48,12 +48,9 @@ export const AnimatedMotion: FC<{headerSource: Sample; cssSource: Sample; buildS
           </>}
         {world === 'react'
           ? <Says>The strike, the walk and the drop are dispatches, the slides are keyframes in
-            the style sheet, and settling is a dispatch the element makes when its keyframe ends.
-            The static table wears the same marks and classes; the style sheet gives them an animation
-            of zero length, so the marks clear on the same animationend and nothing visibly moves.</Says>
+            the style sheet, and settling is a dispatch the element makes when its keyframe ends.</Says>
           : <Says>The strike, the walk and the drop set the cells’ classes, and the slides are keyframes in
-            the style sheet. The static build sets the same classes; the style sheet gives them an
-            animation of zero length, so they clear on the same animationend and nothing visibly moves.</Says>}
+            the style sheet.</Says>}
         <Says>Rows are the same motion turned vertical: a shoved row slides up or down by the
           carried row’s height, and the dropped row settles from the drop height.</Says>
         <Codes>
@@ -83,11 +80,10 @@ export const AnimatedMotion: FC<{headerSource: Sample; cssSource: Sample; buildS
             ...carve.unit(cssSource, '.sortable.animated .shoved-start {'), lines.blank,
             ...carve.unit(cssSource, '@keyframes settle {'), lines.blank,
             ...carve.unit(cssSource, '@keyframes settle-from-pointer {'), lines.blank,
-            ...carve.unit(cssSource, '@keyframes shoved-start {'), lines.blank,
-            ...carve.unit(cssSource, '.sortable.static :is(.settling, .shoved-start, .shoved-end, .shoved-up, .shoved-down) {'),
+            ...carve.unit(cssSource, '@keyframes shoved-start {'),
             lines.aside('/* the only motion code there is; the table wears the word animated, and hide chooses where the settle starts */')
           ]}/>
         </Codes>
       </Reveal>
-    </DialStep>;
+    </Step>;
   };

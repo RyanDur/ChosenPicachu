@@ -2,7 +2,7 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {not} from '@ryandur/sand';
-import {untilTheTablesTabRenders} from './controls';
+import {untilTheTablesTabRenders} from './patience';
 
 type Headers = {
   readonly columns: HTMLElement[];

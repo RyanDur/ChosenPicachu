@@ -1,4 +1,4 @@
-import {Locator, Page, expect} from '@playwright/test';
+import {Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {accordions, chartsPage, fingerTap, foldsAFingerLeavesShut, galleryPage, popoverExhibit, recordPage, siteFrame, tablesDemo, zIndexTab} from './__test_support';
 const opensFromAFingerOnItsName = async (page: Page, name: string): Promise<void> => {
@@ -19,11 +19,6 @@ const closesBasaltFromAFingerOnItsName = async (page: Page): Promise<void> => {
   await fingerTap(page, accordions.nameOn(basalt.fold));
 
   await expect.poll(basalt.isOpen).toBe(false);
-};
-
-const opensFromAFinger = async (page: Page, fold: Locator): Promise<void> => {
-  await fingerTap(page, fold.getByText(/\S/).first());
-  await expect(fold).toHaveAttribute('open', '');
 };
 
 const opensAndClosesTheExplainer = async (page: Page): Promise<void> => {
