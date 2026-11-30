@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, ReactElement} from 'react';
 import {PageWithParts} from '../PageWithParts';
 import {ChartsIntroduction} from './Introduction';
 import {Workspace} from './Workspace';
@@ -12,9 +12,14 @@ import {useShownPart} from './useShownPart';
 
 export const Room: FC = () => {
   return useShownPart().either(
-    part => {
+    (part): ReactElement => {
       if (chartKinds.is(part)) return <ChartPage kind={part}/>;
-      return part === chartsBook.theWorkspace ? <TheWorkspace/> : <DrawTheChart/>;
+      switch (part) {
+        case chartsBook.drawTheChart:
+          return <DrawTheChart/>;
+        case chartsBook.theWorkspace:
+          return <TheWorkspace/>;
+      }
     },
     () => <PageWithParts>
       <ChartsIntroduction/>
