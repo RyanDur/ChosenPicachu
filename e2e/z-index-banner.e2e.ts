@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/history-writes';
 import {
-  boxOf, feedbackOn, hydration, siteFrame, wholeOnTop, zIndexTab
+  boxOf, feedbackOn, hydration, pillSwitch, siteFrame, wholeOnTop, zIndexTab
 } from './__test_support';
 
 const buildPage = 'demos/z-index/lets-build-this-feature/';
@@ -26,6 +26,16 @@ test('a story the reader opened by hand is closed again after a reload, and the 
   await siteFrame(page).hydrated();
 
   await expect(story).not.toHaveAttribute('open');
+});
+
+test('a reader opens the story that holds the entrance dial, chooses an entrance and raises the site’s banner', async ({page}) => {
+  await page.goto(buildPage);
+  await zIndexTab(page).opensTheStory('The user can have multiple banners');
+  await pillSwitch(page, 'entrance').choose('Left');
+
+  await zIndexTab(page).raisesABanner();
+
+  await expect(zIndexTab(page).newestBanner()).toBeVisible();
 });
 
 const lessMotionEntrance = 'If your system asks for less motion, a new banner appears in place, whichever entrance you choose.';
