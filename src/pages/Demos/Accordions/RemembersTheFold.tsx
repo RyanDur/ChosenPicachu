@@ -142,7 +142,9 @@ export const RemembersTheFold: FC = () => {
                 bar, and <code className="monospaced">attentive</code> adds a glow while the bar is pressed. The fold’s
                 margin holds the bars a hairline apart. The bar’s own
                 style sheet keeps the structure, the row and the padding. The samples that follow show
-                both, the style sheet’s rule and then the shared classes.</p>
+                both, the style sheet’s rule and then the shared classes. A button marked unavailable with <code
+                className="monospaced">aria-disabled</code> stays focusable but draws no approach color or glow, so
+                the attentive rule leaves it out.</p>
               <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '&:not(.close) .info-label {'))}/>
               <Snippet label="CSS" lines={[
                 ...carve.between(surfaceCss, '.inverse-filled {', 'background: var(--field-inverse);'),
