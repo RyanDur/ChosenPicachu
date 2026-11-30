@@ -97,8 +97,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
       </section>
       <Verdict aria-label="what the banner did">{`The banner opens in the middle of the window${sliding}, and stays until we press ×.`}</Verdict>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
-        until we close it. A plain popover closes on the next click anywhere, which suits a menu. A banner has to wait
-        for its reader.</p>
+        until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
+        has to wait for its reader.</p>
       {has(from) && <>
         <ResultLine label="Where it comes from:">a closed banner is not drawn at all, so it has no place to slide from.
           translate gives it one outside the window: 100vh is the window’s height and 100vw is its width.
