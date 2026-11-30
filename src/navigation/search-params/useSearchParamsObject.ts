@@ -4,8 +4,14 @@ import * as schema from 'schemawax';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
 import {addressQuery} from './address-query';
 
-const filterEmpty = (params: {[key: string]: string | number}) =>
+const filterEmpty = (params: {[key: string]: string | number}): {[key: string]: string | number} =>
   Object.entries(params).reduce((kept, [key, value]) => has(value) ? {...kept, [key]: value} : kept, {});
+
+const keptAndSet = (kept: [string, string][], params: {[key: string]: string | number}): URLSearchParams => {
+  const search = new URLSearchParams(kept);
+  Object.entries(filterEmpty(params)).forEach(([key, value]) => search.set(key, String(value)));
+  return search;
+};
 
 const keepingThePlace: NavigateOptions = {preventScrollReset: true};
 
@@ -61,13 +67,13 @@ export function useSearchParamsObject<T extends Params>(
   const without = (params: string[]): [string, string][] =>
     Array.from(searchParams.entries()).filter(([key]) => not(params.includes(key)));
 
-  const searchWithout = (params: string[]): string => addressQuery.from(Object.fromEntries(without(params)));
+  const searchWithout = (params: string[]): string => addressQuery.from(new URLSearchParams(without(params)));
 
   const removeSearchParams = (params: string[], options?: NavigateOptions) =>
     void navigate({search: searchWithout(params)}, {...keepingThePlace, ...options});
 
   const updateSearchParams = (params = {}, {without: dropped = [], ...options}: UpdateOptions = {}) =>
-    void navigate({search: addressQuery.from({...Object.fromEntries(without(dropped)), ...filterEmpty(params)})},
+    void navigate({search: addressQuery.from(keptAndSet(without(dropped), params))},
       {...keepingThePlace, ...options});
 
   return {
