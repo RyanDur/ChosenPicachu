@@ -35,9 +35,9 @@ export const StartWithTheNeed: FC = () => {
         <figcaption className={attributionLook}>a trader</figcaption>
       </figure>
       <h4 className={headingLook}>The needs in it</h4>
-      <dl className="needs-in-it">
+      <dl className="quoted-terms">
         {needs.map(([words, need]) => <Fragment key={words}>
-          <dt className="words-quoted paragraph italic">“{words}”</dt>
+          <dt className="quoted-term paragraph italic">“{words}”</dt>
           <dd className="paragraph">{need}</dd>
         </Fragment>)}
       </dl>

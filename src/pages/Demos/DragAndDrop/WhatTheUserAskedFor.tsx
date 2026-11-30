@@ -22,9 +22,9 @@ export const WhatTheUserAskedFor: FC = () => {
         dropped it.</p></blockquote>
       <figcaption className={attributionLook}>a user</figcaption>
     </figure>
-    <dl className="clues paragraph">
+    <dl className="quoted-terms paragraph">
       {clues.map(([clue, tells]) => <Fragment key={clue}>
-        <dt className="clue italic">“{clue}”</dt>
+        <dt className="quoted-term italic">“{clue}”</dt>
         <dd>{tells}</dd>
       </Fragment>)}
     </dl>
