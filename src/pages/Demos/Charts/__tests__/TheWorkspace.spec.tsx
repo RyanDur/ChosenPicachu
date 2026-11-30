@@ -48,7 +48,7 @@ describe('the workspace part', () => {
       const count = await theWorkspacePart.termFor(/ on the desk:$/);
 
       expect(count).toHaveTextContent(/^2 charts on the desk:$/);
-      expect(theWorkspacePart.describedBy(count)).toHaveTextContent(/^Candles, Price line\.$/);
+      expect(await theWorkspacePart.describedBy(count)).toHaveTextContent(/^Candles, Price line\.$/);
     });
 
     test('should count a lone chart as one chart', async () => {
@@ -135,7 +135,7 @@ describe('the workspace part', () => {
       await userEvent.click(await theWorkspacePart.tryLink());
       await theWorkspacePart.description('What the page left out:');
 
-      expect(await theWorkspacePart.shownCopyOutcome('the browser refused the copy')).toBeNull();
+      expect(await theWorkspacePart.shownCopyOutcome('the browser refused the copy')).toBeUndefined();
     });
 
     test('should clear a copy once the desk has changed', async () => {
@@ -146,7 +146,7 @@ describe('the workspace part', () => {
       await userEvent.click(await theWorkspacePart.tryLink());
       await theWorkspacePart.description('What the page left out:');
 
-      expect(await theWorkspacePart.shownCopyOutcome('link copied')).toBeNull();
+      expect(await theWorkspacePart.shownCopyOutcome('link copied')).toBeUndefined();
     });
   });
 });
