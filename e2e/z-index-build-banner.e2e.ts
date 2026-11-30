@@ -9,7 +9,8 @@ test('the banner starts closed', async ({page}) => {
 
   await page.goto(address);
 
-  await expect(exhibit.banner).toBeHidden();
+  await expect(exhibit.closedBanner).toHaveCount(1);
+  await expect(exhibit.closedBanner).toBeHidden();
 });
 
 test('with nothing set, Save opens the banner in the middle of the window', async ({page}) => {
