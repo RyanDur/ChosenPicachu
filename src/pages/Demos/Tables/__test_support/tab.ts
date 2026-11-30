@@ -9,6 +9,8 @@ type Headers = {
   readonly rows: HTMLElement[];
 };
 
+const tabsOpening = /^This tab is about how a feature gets built/;
+
 const sizeLine = /^Nine parts, about \d+ minutes\.$/;
 
 const traderToldUs = {name: 'What the trader told us'};
@@ -47,6 +49,10 @@ export const tablesTab = () => ({
     within(await screen.findByRole('list', {name: 'Build it, one story to a part'}, untilTheTablesTabRenders))
       .queryByRole('link', {name}),
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
+  tabsOpening: (): HTMLElement | null => screen.queryByText(tabsOpening),
+  tabsOpeningLeads: (title: string): boolean =>
+    (screen.getByText(tabsOpening).compareDocumentPosition(screen.getByRole('heading', {name: title}))
+      & Node.DOCUMENT_POSITION_FOLLOWING) === Node.DOCUMENT_POSITION_FOLLOWING,
   opening: (): Promise<HTMLElement> =>
     screen.findByText(/^A table of live trades is the hardest thing on this site/, {}, untilTheTablesTabRenders),
   size: (): Promise<HTMLElement> => screen.findByText(sizeLine, {}, untilTheTablesTabRenders),
