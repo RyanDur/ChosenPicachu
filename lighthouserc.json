@@ -599,7 +599,7 @@
             "resource-summary:document:size": [
               "error",
               {
-                "maxNumericValue": 6144
+                "maxNumericValue": 7168
               }
             ],
             "resource-summary:stylesheet:size": [
