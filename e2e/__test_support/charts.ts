@@ -96,6 +96,7 @@ export const chartsPage = (page: Page) => {
     linkToThisDesk: page.getByRole('definition').getByRole('link'),
     copyLink: page.getByRole('button', {name: 'copy the link to this desk', exact: true}),
     copyOutcome: (words: string): Locator => page.getByRole('status').filter({hasText: words}),
+    periodShown: (chart: string, period: string): Locator => page.getByRole('button', {name: new RegExp(`^${chart} period ${period}\\b`)}),
     messyDesk: page.getByRole('link', {name: 'try pie,bogus,pie,candles:day', exact: true})
   };
 };
