@@ -41,7 +41,8 @@ export const EagerPace: FC<{headerSource: Sample; buildSource: Sample}> = ({head
           ]}/>
           : <Snippet label="TS" lines={[
             ...carve.unit(buildSource, 'const columnBeside = '), lines.blank,
-            ...carve.unit(buildSource, 'const moved = ')
+            ...carve.elided(carve.unit(buildSource, 'const moved = '), "} else if (has(drag) && drag.axis === 'row')", '}',
+              "// … a row's branch")
           ]}/>}
         {world === 'react'
           ? <Snippet label="HTML" lines={[

@@ -41,7 +41,10 @@ const movingTable: ExhibitWords = {
 };
 
 const exhibits: Record<Tutorial, ExhibitWords> = {
-  column: movingTable,
+  column: {
+    name: 'A column that moves while the numbers keep arriving',
+    says: 'The order lives in the store, and the drag is measured once.'
+  },
   row: movingTable,
   menu: {
     name: 'A table that keeps its rows in order',
