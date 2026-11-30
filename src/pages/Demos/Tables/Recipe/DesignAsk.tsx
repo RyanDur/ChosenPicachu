@@ -65,9 +65,9 @@ const unanswered = [
 const headingLook = 'caption uppercase';
 
 const headerLook = 'header-cell cell muted-rule-after muted-bar-below';
-const cellNeeds = 'muted-rule-after muted-rule-below';
-const cellLook = `cell ${cellNeeds}`;
-const rowHeaderLook = `row-header cell ${cellNeeds}`;
+const cellNeedsLook = 'muted-rule-after muted-rule-below';
+const cellLook = `cell ${cellNeedsLook}`;
+const rowHeaderLook = `row-header cell ${cellNeedsLook}`;
 
 const Sketch: FC = () =>
   <table className="sketched fancy-table">
