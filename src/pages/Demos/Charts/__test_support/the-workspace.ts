@@ -3,5 +3,6 @@ import {screen, within} from '@testing-library/react';
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The workspace'});
 
 export const theWorkspacePart = {
+  find: thePart,
   opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^The trader reads several charts /)
 };

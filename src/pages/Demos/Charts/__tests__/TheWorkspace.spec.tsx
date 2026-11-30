@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {chartPageAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {theWorkspacePart} from '@pages/Demos/Charts/__test_support';
 
 describe('the workspace part', () => {
@@ -10,5 +10,17 @@ describe('the workspace part', () => {
     expect(await theWorkspacePart.opening()).toHaveTextContent(new RegExp(
       '^The trader reads several charts of the same trades together, because each one answers a different '
       + 'question, and comes back to find them as they left them\\.$'));
+  });
+
+  test('should link the state it glosses to the z-index tab, which teaches it', async () => {
+    render(<TestApp at={chartPageAt('the-workspace')}/>);
+
+    expect(demoPage.linksToTabsIn(await theWorkspacePart.find())).toContainEqual(['state', demosAt('z-index')]);
+  });
+
+  test('should link the dials it glosses to the accordions tab, which teaches them', async () => {
+    render(<TestApp at={chartPageAt('the-workspace')}/>);
+
+    expect(demoPage.linksToTabsIn(await theWorkspacePart.find())).toContainEqual(['dials', demosAt('accordions')]);
   });
 });
