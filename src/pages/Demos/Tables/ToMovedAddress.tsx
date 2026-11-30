@@ -6,7 +6,6 @@ import {addressQuery} from '@navigation/search-params';
 import {tableTutorials} from './tutorial-pages';
 import {TablePart, tableParts} from './part-pages';
 import {livingStories} from './living-stories';
-import {readerSettings} from '../ReaderSettings';
 import {stations} from '../headings';
 import {featuresPlace} from './features-place';
 
@@ -19,8 +18,13 @@ const tellers = new Map<string, TablePart>([
   [livingStories.ids.store, 'the-live-table-and-the-store']
 ]);
 
-const carrying = (params: URLSearchParams, hash: string) => (pathname: string): Path =>
-  ({pathname, search: addressQuery.from(readerSettings.keptFrom(params)), hash});
+const consumed = [tutorialParam, openedStoriesParam, livingStories.param];
+
+const carrying = (params: URLSearchParams, hash: string) => (pathname: string): Path => ({
+  pathname,
+  search: addressQuery.from(new URLSearchParams([...params].filter(([name]) => !consumed.includes(name)))),
+  hash
+});
 
 const openedStories = (params: URLSearchParams): string[] =>
   maybe(params.get(openedStoriesParam)).orElse('').split(',');

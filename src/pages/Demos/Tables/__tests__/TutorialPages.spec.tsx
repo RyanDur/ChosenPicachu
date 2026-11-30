@@ -191,11 +191,11 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/resize', '?world=vanilla'));
   });
 
-  test('should carry the dials alone, leaving what else the address holds', async () => {
+  test('should carry everything else the address holds, leaving the tutorial it named', async () => {
     const old = demosAt('tables', '?tut=resize&world=vanilla&note=a%26b&col=a&col=b');
     render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/resize', '?world=vanilla'));
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/resize', '?world=vanilla&note=a%26b&col=a&col=b'));
   });
 
   test('a link saved to the retired sort address carries the reader’s desk on to Move a column, with the desk’s commas plain', async () => {
@@ -203,6 +203,13 @@ describe('a link saved to an old tables tutorial address', () => {
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column', '?charts=candles,price'));
+  });
+
+  test('a link saved to the retired sort address carries everything else the address holds', async () => {
+    const old = demosAt('tables/sort', '?world=vanilla&gallery-tab=harvard&page=2');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column', '?world=vanilla&gallery-tab=harvard&page=2'));
   });
 
   test('should leave behind a station of the old tab, which names no place on the tutorial’s page', async () => {
