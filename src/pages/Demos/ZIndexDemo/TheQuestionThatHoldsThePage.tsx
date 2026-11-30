@@ -53,13 +53,12 @@ const told: Record<Way, Told> = {
   }
 };
 
-const dialogBody: Line[] = [
+const questionAndAnswers: Line[] = [
   lines.plain('    <p id="question">Delete this card?</p>'),
   lines.plain('    <form method="dialog">'),
   lines.plain('      <button>Cancel</button>'),
   lines.plain('      <button>Delete</button>'),
-  lines.plain('    </form>'),
-  lines.plain('  </dialog>')
+  lines.plain('    </form>')
 ];
 
 const markup: Record<Way, Line[]> = {
@@ -69,7 +68,8 @@ const markup: Record<Way, Line[]> = {
     ...lines.marked([
       lines.plain('  <button commandfor="delete-this-card" command="show-modal">Delete card</button>'),
       lines.plain('  <dialog id="delete-this-card" aria-labelledby="question">'),
-      ...dialogBody
+      ...questionAndAnswers,
+      lines.plain('  </dialog>')
     ]),
     lines.plain('</section>'),
     lines.plain('<section class="card two">…</section>')
@@ -80,7 +80,8 @@ const markup: Record<Way, Line[]> = {
     lines.plain('  <button>Delete card</button>'),
     ...lines.marked([
       lines.plain('  <dialog aria-labelledby="question">'),
-      ...dialogBody
+      ...questionAndAnswers,
+      lines.plain('  </dialog>')
     ]),
     lines.plain('</section>'),
     lines.plain('<section class="card two">…</section>')
