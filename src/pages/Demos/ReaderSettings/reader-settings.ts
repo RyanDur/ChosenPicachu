@@ -14,6 +14,7 @@ export type PartsShown = 'shown' | 'hidden';
 export type Position = typeof inOrder.positions[number];
 export type ParentPosition = typeof inOrder.parentPositions[number];
 export type ChartKind = typeof inOrder.chartKinds[number];
+export type BuiltChart = typeof inOrder.chartsBuilt[number];
 
 export type Address = Placement & {
   pace: Pace;
@@ -26,7 +27,7 @@ export type Address = Placement & {
   type: FoldType;
   style: FoldMotion;
   parts: PartsShown;
-  chart: ChartKind;
+  chart: BuiltChart;
   'second-position': Position;
   'parent-position': ParentPosition;
 };
