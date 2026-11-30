@@ -10,7 +10,7 @@ const {size, radius, depth, partingGap, halfDisc, dressings, lowering} = pieMeas
 
 export const PieWedges: FC = () => {
   const {cut} = useContext(ShapedPie);
-  return <svg className="split" aria-hidden="true" viewBox={`0 0 ${size} ${size + depth}`}>
+  return <svg className="tilted-pie" aria-hidden="true" viewBox={`0 0 ${size} ${size + depth}`}>
     {dressings.map(dressed => cut.map(wedge => {
       const {dx, dy} = pieShapes.explodedBy(wedge, partingGap);
       const {opening, closing} = pieShapes.sweepGates(wedge);
