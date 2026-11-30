@@ -4,7 +4,7 @@ import {inTheWindow} from './in-the-window';
 export const bannerWindowsEdge = (page: Page) => {
   const exhibit = page.getByRole('region', {name: 'The banner, at the window’s edge', exact: true});
   const save = exhibit.getByRole('button', {name: 'Save', exact: true});
-  const banner = exhibit.getByRole('status').filter({hasText: /^Saved\./});
+  const banner = exhibit.getByRole('paragraph').filter({hasText: /^Saved\./});
   const dismiss = exhibit.getByRole('button', {name: 'dismiss Saved.', exact: true});
   return {
     banner,
