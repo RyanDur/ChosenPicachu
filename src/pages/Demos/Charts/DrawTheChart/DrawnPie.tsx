@@ -7,16 +7,14 @@ import {BucketButtons} from './BucketButtons';
 import {BoughtAndSold} from './BoughtAndSold';
 import {scriptInTenths} from './script-in-tenths';
 import {listingLines} from './listing-lines';
+import {listingNotes} from './listing-notes';
+import {customPropertiesTaughtAt} from './custom-properties-taught';
 import {printed} from './printed';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
+
+const {changesWithTheBucket, neverChanges} = listingNotes;
 
 const {size, radius, depth, partingGap, lowering} = pieMeasures;
-const measuredHeightAt = accordionParts.addressOf('the-measured-height');
-
-const changesWithTheBucket = 'These numbers change when a bucket is added.';
-
-const neverChanges = 'Never changes.';
 
 const pushedOut = (wedge: SideWedge): string => {
   const {dx, dy} = pieShapes.explodedBy(wedge, partingGap);
@@ -57,7 +55,7 @@ const HtmlListing: FC = () => {
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>One wedge. Its side class sets its colors. Its style attribute carries
         the push that parts it from the other wedge, out from the center along its own middle, as
-        two <DemoLink to={measuredHeightAt}>custom properties</DemoLink>.</PieceNote>
+        two <DemoLink to={customPropertiesTaughtAt}>custom properties</DemoLink>.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
