@@ -68,6 +68,20 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       .toContain('<button popovertarget="saved" popovertargetaction="hide" aria-label="dismiss Saved.">');
   });
 
+  test('should mark only the banner’s opening tag in the HTML once a side is set, since that is all the side adds', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.comesFromThe('top');
+
+    expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual(['<p id="saved" class="saved slides from-top" popover="manual">']);
+  });
+
+  test('should mark nothing in the HTML while nothing is set', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([]);
+  });
+
   test('should empty where the banner comes from when the reader presses the chosen side again', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 

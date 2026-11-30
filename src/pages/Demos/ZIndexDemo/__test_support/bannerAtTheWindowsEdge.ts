@@ -21,6 +21,10 @@ export const bannerAtTheWindowsEdge = {
     .map(({textContent}) => textContent ?? ''),
   cssLines: async (): Promise<string[]> => exhibitReads.cssLines(await exhibitRegion()),
   htmlLines: async (): Promise<string[]> => exhibitReads.htmlLines(await exhibitRegion()),
+  markedHtml: async (): Promise<string[]> => {
+    const [html] = exhibitReads.htmlSamples(await exhibitRegion());
+    return exhibitReads.markedLines(html);
+  },
   markedRules: async (): Promise<string[]> => {
     const [css] = exhibitReads.cssSamples(await exhibitRegion());
     return exhibitReads.markedLines(css);
