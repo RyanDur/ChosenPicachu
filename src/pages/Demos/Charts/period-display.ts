@@ -20,22 +20,23 @@ type Marks = (times: readonly number[]) => readonly number[];
 
 const onTheClock = (
   begun: (at: number) => Date,
-  next: (mark: Date, steps: number) => Date,
+  next: (mark: Date) => Date,
   kept: (mark: Date) => boolean
 ): Marks => times => {
   if (empty(times)) return [];
   const first = times[0];
   const last = times[times.length - 1];
-  const start = begun(first).getTime() < first ? next(begun(first), 1) : begun(first);
+  const start = begun(first).getTime() < first ? next(begun(first)) : begun(first);
   const onTheRule: number[] = [];
-  for (let mark = start; mark.getTime() <= last; mark = next(mark, 1)) if (kept(mark)) onTheRule.push(mark.getTime());
+  for (let mark = start; mark.getTime() <= last; mark = next(mark)) if (kept(mark)) onTheRule.push(mark.getTime());
   return onTheRule;
 };
 
 const marks: Record<Period, Marks> = {
   [Period.hour]: times => times.filter(at => at % (10 * millisecondsInMinute) === 0),
-  [Period.day]: onTheClock(startOfHour, addHours, mark => getHours(mark) % 4 === 0),
-  [Period.week]: onTheClock(startOfDay, addDays, mark => differenceInCalendarDays(mark, new Date(1970, 0, 1)) % 2 === 0)
+  [Period.day]: onTheClock(startOfHour, hour => addHours(hour, 1), hour => getHours(hour) % 4 === 0),
+  [Period.week]: onTheClock(startOfDay, day => startOfDay(addDays(day, 1)),
+    day => differenceInCalendarDays(day, new Date(1970, 0, 1)) % 2 === 0)
 };
 
 const timePattern: Record<Period, string> = {
