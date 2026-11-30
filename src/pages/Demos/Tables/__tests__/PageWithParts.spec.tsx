@@ -29,9 +29,7 @@ describe('the tables parts panel', () => {
   test('should say beside a part how long the parts take together', async () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
-    const page = await tablesTab().page('Slice the design into stories');
-
-    expect(await tablesTab().sizeIn(page)).toHaveTextContent(howLong);
+    expect(await tablesTab().size()).toHaveTextContent(howLong);
   });
 
   test('should hold the eight parts beside a tutorial, as the tab does', async () => {

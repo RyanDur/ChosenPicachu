@@ -1,5 +1,6 @@
 import {FC} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
+import {PartBody} from '@pages/Demos/PartBody';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartDemo} from '@pages/Demos/PartDemo';
@@ -60,22 +61,24 @@ export const TutorialPage: FC = () => {
     const place = `${demoTab.names[DemoTopics.tables]} · part ${tableTutorials.ordinalOf(tutorial)} of ${tablesBook.inTheBook}`;
     const part = {heading: tableTutorials.nameOf(tutorial), headingId: `${tutorial}-heading`, place, ...partsBeside(tutorial)};
     return <ThePart value={part}><PartSection>
-      <PartOpening><p className="paragraph">{introductions[tutorial]}</p></PartOpening>
-      <WorldDial/>
-      <PartDemo className="tutorial-page">
-        <Exhibit name={exhibit.name}>
-          <Aggregations/>
-          <ExhibitFoot><strong className="bold">{`${exhibit.name}.`}</strong> {exhibit.says}</ExhibitFoot>
-        </Exhibit>
-        <p className="paragraph">
-          This tutorial builds on the live table above. It starts where part {startingAt.ordinal} of the tables tab,
-          “<DemoLink to={to}>{startingAt.name}</DemoLink>”, ends,
-          with the page’s store, the table’s own store and the actions each one takes through its dispatch. If
-          those are new to you, read that part first.
-        </p>
-        <TutorialRecipe/>
-      </PartDemo>
-      <PartFoot/>
+      <PartBody>
+        <PartOpening><p className="paragraph">{introductions[tutorial]}</p></PartOpening>
+        <WorldDial/>
+        <PartDemo className="tutorial-page">
+          <Exhibit name={exhibit.name}>
+            <Aggregations/>
+            <ExhibitFoot><strong className="bold">{`${exhibit.name}.`}</strong> {exhibit.says}</ExhibitFoot>
+          </Exhibit>
+          <p className="paragraph">
+            This tutorial builds on the live table above. It starts where part {startingAt.ordinal} of the tables tab,
+            “<DemoLink to={to}>{startingAt.name}</DemoLink>”, ends,
+            with the page’s store, the table’s own store and the actions each one takes through its dispatch. If
+            those are new to you, read that part first.
+          </p>
+          <TutorialRecipe/>
+        </PartDemo>
+        <PartFoot/>
+      </PartBody>
     </PartSection></ThePart>;
   }, () => null);
 };

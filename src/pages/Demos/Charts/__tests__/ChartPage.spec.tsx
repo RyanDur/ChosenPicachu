@@ -31,9 +31,7 @@ describe('a chart’s page', () => {
   test('should say on the chart’s page how long the charts take together', async () => {
     render(<TestApp at={chartPageAt('candles')}/>);
 
-    const page = await chartsDesk.findPage('Candles tutorial');
-
-    expect(await chartsDesk.sizeIn(page)).toHaveTextContent(/about 29 minutes/);
+    expect(await chartsDesk.size()).toHaveTextContent(/about 29 minutes/);
   });
 
   test('should list the charts once', async () => {

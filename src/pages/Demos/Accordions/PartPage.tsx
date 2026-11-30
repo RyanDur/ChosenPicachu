@@ -1,5 +1,6 @@
 import {FC, ReactNode} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
+import {PartBody} from '@pages/Demos/PartBody';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartDemo} from '@pages/Demos/PartDemo';
@@ -70,10 +71,12 @@ export const PartPage: FC<{readonly part: AccordionPart}> = ({part}) => {
   const {introduction, exhibitAndRuns, offersTheFoldDials} = partContents[part];
   return <ThePart value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>
     <PartSection>
-      <PartOpening>{introduction}</PartOpening>
-      {offersTheFoldDials && <FoldDials/>}
-      <PartDemo>{exhibitAndRuns}</PartDemo>
-      <PartFoot/>
+      <PartBody>
+        <PartOpening>{introduction}</PartOpening>
+        {offersTheFoldDials && <FoldDials/>}
+        <PartDemo>{exhibitAndRuns}</PartDemo>
+        <PartFoot/>
+      </PartBody>
     </PartSection>
   </ThePart>;
 };

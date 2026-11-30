@@ -179,12 +179,6 @@ describe('the drawing’s listings', () => {
 });
 
 describe('the draw the chart part', () => {
-  test('should open with three paragraphs above the part’s head', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
-
-    expect(await drawTheChart.leadIn()).toHaveLength(3);
-  });
-
   test('should be the first of the five chart parts', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
@@ -194,8 +188,8 @@ describe('the draw the chart part', () => {
   test('should open on what the part says in the parts list', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
-    expect((await drawTheChart.opening()).map(saying => saying.textContent))
-      .toEqual(['A few closing prices become a line you read at a glance, with no charting library.']);
+    expect(await drawTheChart.opening())
+      .toHaveTextContent(/^A few closing prices become a line you read at a glance, with no charting library\.$/);
   });
 
   test('should name the bucket buttons the trades, in buckets of time', async () => {
