@@ -1,7 +1,7 @@
 import {FC, ReactNode, useCallback, useId, useRef} from 'react';
-import {maybe, not} from '@ryandur/sand';
-import {Button, classNames, useHydrated} from '@components';
+import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
+import {Button, classNames} from '@components';
 import {Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {littleButtonLook} from './littleButtonLook';
@@ -12,72 +12,91 @@ import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './TheQuestionThatHoldsThePage.css';
 
-type Way = 'show' | 'modal';
+type Way = 'modal' | 'show';
 
 const popoverPart = zIndexParts.told('why-the-popover-wins').ordinal;
 const firstStackingPart = zIndexParts.told('why-third-is-on-top').ordinal;
 const lastStackingPart = zIndexParts.told('what-else-forms-a-stacking-context').ordinal;
 
 const ways: Choice<Way>[] = [
-  {words: 'show()', value: 'show'},
-  {words: 'showModal()', value: 'modal'}
+  {words: 'command="show-modal"', value: 'modal'},
+  {words: 'show()', value: 'show'}
 ];
 
 type Told = {
-  call: string; verdict: string; whatTheCallDid: ReactNode; whereWeMeetIt: string; tabOrder: string; closing: string;
+  verdict: string; whatTheWayDid: ReactNode; whereWeMeetIt: string; tabOrder: string; closing: string;
 };
 
 const told: Record<Way, Told> = {
   show: {
-    call: 'dialog.show();',
     verdict: 'The dialog opens under its button, centered across the page, and overlaps card two.',
-    whatTheCallDid: <>show() opens the dialog where we wrote it. The browser’s own rule gives an open dialog position:
+    whatTheWayDid: <>show() opens the dialog where we wrote it. The browser’s own rule gives an open dialog position:
       absolute and centers it from side to side, so it leaves the flow and the cards stay where they were. It is still a
       box on the page. It stacks by the rules of <PartTermLink part="why-third-is-on-top">parts {firstStackingPart} to {lastStackingPart}</PartTermLink>,
-      and the page around it keeps working.</>,
+      and the page around it keeps working. No command opens a dialog without making it modal, so this way still needs
+      script.</>,
     whereWeMeetIt: 'A panel that stays open while we keep working, such as a find box.',
     tabOrder: 'the little page, Delete card, then Cancel and Delete, then Open.',
     closing: 'the form with method="dialog" closes the dialog when we press either of its buttons, with no script.'
   },
   modal: {
-    call: 'dialog.showModal();',
     verdict: 'The dialog opens in the middle of the window, over both cards, and the page behind it dims.',
-    whatTheCallDid: 'showModal() moves the dialog to the top layer and centers it in the window. Behind it the browser draws a backdrop, a box that covers the window, and we style it with ::backdrop. The browser also makes the rest of the page inert: it takes no clicks, and the Tab key passes over it.',
+    whatTheWayDid: <><code className="monospaced">commandfor</code> names the dialog,
+      and <code className="monospaced">command="show-modal"</code> tells the browser to open it as a modal when we press
+      the button. The browser moves the dialog to the top layer and centers it in the window. Behind it the browser
+      draws a backdrop, a box that covers the window, and we style it with ::backdrop. The browser also makes the rest
+      of the page inert: it takes no clicks, and the Tab key passes over it.</>,
     whereWeMeetIt: 'A question that needs an answer first: confirm a delete, sign in, discard changes.',
     tabOrder: 'Cancel, then Delete. The buttons on the page get no stop until the dialog closes.',
     closing: 'the same form closes it, and so does Escape. The browser then gives focus back to what had it before the dialog opened: Delete card, when we pressed it from the keyboard.'
   }
 };
 
-const markup: Line[] = [
-  lines.plain('<section class="card one">'),
-  lines.plain('  <p>Card one</p>'),
-  lines.plain('  <button>Delete card</button>'),
-  ...lines.marked([
-    lines.plain('  <dialog aria-labelledby="question">'),
-    lines.plain('    <p id="question">Delete this card?</p>'),
-    lines.plain('    <form method="dialog">'),
-    lines.plain('      <button>Cancel</button>'),
-    lines.plain('      <button>Delete</button>'),
-    lines.plain('    </form>'),
-    lines.plain('  </dialog>')
-  ]),
-  lines.plain('</section>'),
-  lines.plain('<section class="card two">…</section>')
+const dialogBody: Line[] = [
+  lines.plain('    <p id="question">Delete this card?</p>'),
+  lines.plain('    <form method="dialog">'),
+  lines.plain('      <button>Cancel</button>'),
+  lines.plain('      <button>Delete</button>'),
+  lines.plain('    </form>'),
+  lines.plain('  </dialog>')
 ];
 
-const scriptFor = (call: string): Line[] =>
-  [lines.plain('// when we press Delete card'), ...lines.marked([lines.plain(call)])];
+const markup: Record<Way, Line[]> = {
+  modal: [
+    lines.plain('<section class="card one">'),
+    lines.plain('  <p>Card one</p>'),
+    ...lines.marked([
+      lines.plain('  <button commandfor="delete-this-card" command="show-modal">Delete card</button>'),
+      lines.plain('  <dialog id="delete-this-card" aria-labelledby="question">'),
+      ...dialogBody
+    ]),
+    lines.plain('</section>'),
+    lines.plain('<section class="card two">…</section>')
+  ],
+  show: [
+    lines.plain('<section class="card one">'),
+    lines.plain('  <p>Card one</p>'),
+    lines.plain('  <button>Delete card</button>'),
+    ...lines.marked([
+      lines.plain('  <dialog aria-labelledby="question">'),
+      ...dialogBody
+    ]),
+    lines.plain('</section>'),
+    lines.plain('<section class="card two">…</section>')
+  ]
+};
+
+const showScript: Line[] = [lines.plain('// when we press Delete card'), ...lines.marked([lines.plain('dialog.show();')])];
 
 export const TheQuestionThatHoldsThePage: FC = () => {
-  const {step: way, choose} = useExhibitStep('opens-with', ways, 'show');
-  const {call, verdict, whatTheCallDid, whereWeMeetIt, tabOrder, closing} = told[way];
+  const {step: way, choose} = useExhibitStep('opens-with', ways, 'modal');
+  const {verdict, whatTheWayDid, whereWeMeetIt, tabOrder, closing} = told[way];
   const dialog = useRef<HTMLDialogElement>(null);
+  const dialogId = useId();
   const questionId = useId();
-  const hydrated = useHydrated();
 
-  const open = (): void => {
-    maybe(dialog.current).map(shown => way === 'modal' ? shown.showModal() : shown.show());
+  const show = (): void => {
+    maybe(dialog.current).map(shown => shown.show());
   };
 
   const holdsTheDialog = useCallback((shown: HTMLDialogElement) => {
@@ -90,9 +109,11 @@ export const TheQuestionThatHoldsThePage: FC = () => {
       <p className="paragraph">A modal is a box that asks a question and holds the page until we answer. “Delete this
         card?” is the usual kind. HTML has an element for it, <code className="monospaced">&lt;dialog&gt;</code>, and
         we write it where the question belongs: here, inside card one, after the button that asks.</p>
-      <p className="paragraph">We open a dialog from script, one of two ways. <code className="monospaced">show()</code> opens
-        it as one more box on the page. <code className="monospaced">showModal()</code> opens it in the top layer, the
-        layer the popover used in <PartTermLink part="why-the-popover-wins">part {popoverPart}</PartTermLink>, and holds the rest of the page still.</p>
+      <p className="paragraph">We open a dialog one of two ways. A button with <code className="monospaced">command="show-modal"</code> opens
+        it as a modal, with no script: it lifts the dialog into the top layer, the layer the popover used
+        in <PartTermLink part="why-the-popover-wins">part {popoverPart}</PartTermLink>, and the rest of the page takes
+        no clicks until we answer. <code className="monospaced">show()</code> is a script call, and it opens the dialog
+        as one more box on the page.</p>
       <p className="caption uppercase" aria-hidden="true">Open the dialog with</p>
       <PillGlider label="Open the dialog with" name="opens-with" choices={ways} chosen={way} onChosen={choose}/>
       <section className="little-window card hairline-outline rounded-corners">
@@ -103,10 +124,13 @@ export const TheQuestionThatHoldsThePage: FC = () => {
             <section className="plan-blue hairline-outline rounded-corners">
               <header className="words-and-button">
                 <p className="paragraph">Card one</p>
-                <Button type="button" onClick={open} disabled={not(hydrated)}
-                  className={classNames(littleButtonLook, 'page-button')}>Delete card</Button>
+                {way === 'modal'
+                  ? <Button type="button" commandfor={dialogId} command="show-modal"
+                    className={classNames(littleButtonLook, 'page-button')}>Delete card</Button>
+                  : <Button type="button" onClick={show}
+                    className={classNames(littleButtonLook, 'page-button')}>Delete card</Button>}
               </header>
-              <dialog key={way} ref={holdsTheDialog} aria-labelledby={questionId}
+              <dialog key={way} ref={holdsTheDialog} id={dialogId} aria-labelledby={questionId}
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
                 <p id={questionId} className="paragraph">Delete this card?</p>
                 <form method="dialog" className="answers">
@@ -123,18 +147,19 @@ export const TheQuestionThatHoldsThePage: FC = () => {
         </section>
       </section>
       <section className="side-by-side">
-        <Snippet label="HTML" lines={markup}/>
-        <Snippet label="TS" lines={scriptFor(call)}/>
+        <Snippet label="HTML" lines={markup[way]}/>
+        {way === 'show' && <Snippet label="TS" lines={showScript}/>}
       </section>
       <Verdict aria-label="what the dialog did">{verdict}</Verdict>
-      <p className="paragraph">{whatTheCallDid}</p>
+      <p className="paragraph">{whatTheWayDid}</p>
       <ResultLine label="Where we meet it:">{whereWeMeetIt}</ResultLine>
       <ResultLine label="Tab order:">{tabOrder}</ResultLine>
       <ResultLine label="Closing:">{closing}</ResultLine>
     </figure>
     <ExhibitFoot>
-      <strong className="bold">The question that holds the page.</strong> One dialog, opened two ways. show() leaves
-      it in the page, and showModal() lifts it to the top layer.
+      <strong className="bold">The question that holds the page.</strong> One dialog, opened two
+      ways. <code className="monospaced">command="show-modal"</code> lifts it to the top layer with no script, and
+      show() leaves it in the page.
     </ExhibitFoot>
   </Exhibit>;
 };

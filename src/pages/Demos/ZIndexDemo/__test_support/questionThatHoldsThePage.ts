@@ -2,7 +2,7 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {exhibitReads} from './exhibit-reads';
 
-type Way = 'show()' | 'showModal()';
+type Way = 'command="show-modal"' | 'show()';
 
 type ResultLabel = 'Where we meet it:' | 'Tab order:' | 'Closing:';
 
@@ -11,6 +11,9 @@ const exhibitRegion = (): Promise<HTMLElement> =>
 
 const wayPill = async (way: Way): Promise<HTMLElement> =>
   within(within(await exhibitRegion()).getByRole('group', {name: 'Open the dialog with'})).getByRole('radio', {name: way});
+
+const samplesLabeled = async (label: 'HTML' | 'TS'): Promise<HTMLElement[]> =>
+  within(await exhibitRegion()).getAllByRole('figure').filter(sample => (sample.textContent ?? '').startsWith(label));
 
 export const questionThatHoldsThePage = {
   wayPill,
@@ -22,9 +25,6 @@ export const questionThatHoldsThePage = {
   paragraphOpening: async (opening: string): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByText((_, element) =>
       element?.tagName === 'P' && (element.textContent ?? '').startsWith(opening)),
-  markedScript: async (): Promise<string[]> => {
-    const script = within(await exhibitRegion()).getAllByRole('figure')
-      .filter(sample => (sample.textContent ?? '').startsWith('TS'));
-    return script.flatMap(exhibitReads.markedLines);
-  }
+  markedScript: async (): Promise<string[]> => (await samplesLabeled('TS')).flatMap(exhibitReads.markedLines),
+  markedMarkup: async (): Promise<string[]> => (await samplesLabeled('HTML')).flatMap(exhibitReads.markedLines)
 };
