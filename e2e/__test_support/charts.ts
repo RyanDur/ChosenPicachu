@@ -90,6 +90,9 @@ export const chartsPage = (page: Page) => {
     period: (name: string): Locator => periodMenu.getByRole('button', {name}),
     adder: page.getByRole('button', {name: 'Add a chart', exact: true}),
     chartToAdd: (name: string): Locator => page.getByLabel('charts to add').getByRole('button', {name, exact: true}),
-    report: page.getByRole('status', {name: 'desk report'})
+    report: page.getByRole('status', {name: 'desk report'}),
+    verdict: page.getByText(/ on the desk: /),
+    leftOut: page.getByRole('paragraph').filter({hasText: 'What the page left out:'}),
+    messyDesk: page.getByRole('link', {name: 'try pie,bogus,pie,candles:day', exact: true})
   };
 };
