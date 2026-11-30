@@ -2,6 +2,7 @@ import {Entry, Item, Menu} from '@components/Menu';
 import {FC, PropsWithChildren, useState} from 'react';
 import {Link} from 'react-router';
 import {maybe, Maybe, has, not} from '@ryandur/sand';
+import {useEnvironment} from '@environment';
 import {chartKinds} from './chart-kinds';
 import {chartsBook} from './charts-book';
 import {feedStatus} from './feed-status';
@@ -27,11 +28,8 @@ const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
     .mBind(list => maybe(list.children[at]))
     .mBind(neighbor => maybe([...neighbor.children].find(child => child instanceof HTMLAnchorElement)));
 
-type Props = PropsWithChildren<{
-  product: string;
-}>;
-
-export const Workspace: FC<Props> = ({product, children}) => {
+export const Workspace: FC<PropsWithChildren> = ({children}) => {
+  const {tradeProduct} = useEnvironment();
   const status = useMarketRead(marketReads.feedStatus);
   const {seats, absentKinds, add, remove, reorder} = useDesk();
   const [report, setReport] = useState('');
@@ -56,7 +54,7 @@ export const Workspace: FC<Props> = ({product, children}) => {
   return <Exhibit name="A desk of charts, kept in the address">
     {children}
     <header className="desk-controls veiled-rule-below">
-      <p className="paragraph bold ink">{`Bitcoin, live: every ${product} trade on Coinbase`}</p>
+      <p className="paragraph bold ink">{`Bitcoin, live: every ${tradeProduct} trade on Coinbase`}</p>
       <output className={classNames('status', 'muted-ink', 'tracked', feedStatus.lamp[status])} aria-label="feed">{feedStatus.words[status]}</output>
       <output className="off-screen" aria-label="desk report">{report}</output>
       {has(absentKinds) &&

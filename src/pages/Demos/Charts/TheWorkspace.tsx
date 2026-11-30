@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {useEnvironment} from '@environment';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
@@ -11,7 +10,6 @@ import {Workspace} from './Workspace';
 import '../Tutorials.css';
 
 export const TheWorkspace: FC = () => {
-  const {tradeProduct} = useEnvironment();
   const {place, previous, next} = usePlaceInTheBook()(chartsBook.theWorkspace);
   const part = {
     heading: chartsBook.names[chartsBook.theWorkspace],
@@ -24,7 +22,7 @@ export const TheWorkspace: FC = () => {
     <PartItself>
       <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.theWorkspace].says}</p></PartOpening>
       <section className="part-demo tutorials">
-        <Workspace product={tradeProduct}>
+        <Workspace>
           <p className="paragraph">Each chart answers one question about the same trades. The price line shows where the
             price went. Pressure shows whether buyers or sellers took it there. Read one above the other, the two answer
             a question that neither answers alone: the price rose, and buyers drove it. The workspace is where a trader
