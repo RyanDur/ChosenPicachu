@@ -102,7 +102,7 @@ export const ThePile: FC = () => {
           <p className="caption uppercase" id={drawingName}>What the browser draws · one stacking context</p>
           <section className="pile-drawing" aria-labelledby={drawingName}>
             {cardLines.map(card => <p key={card} className={classNames(
-              'card piled hairline-edged rounded-corners floating', raised === card && 'raised')}>
+              'piled card hairline-edged rounded-corners floating', raised === card && 'raised')}>
               {names[card]}</p>)}
           </section>
           <Verdict>{said}{verdictOf(step, cardLines, raised)}</Verdict>

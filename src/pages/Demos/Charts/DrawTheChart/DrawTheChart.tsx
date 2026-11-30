@@ -36,7 +36,7 @@ const pointsLines = (points: readonly PrintedPoint[]): string[] => {
 const shown = (written: readonly string[]): Line[] => written.map(lines.plain);
 
 const bucketButtonLook =
-  'button little-button card hairline-outline rounded-corners caption ink attentive smoked-while-disabled reachable';
+  'little-button button card hairline-outline rounded-corners caption ink attentive smoked-while-disabled reachable';
 
 const verdictWordsOf: Record<Drawing['side'], {against: string; color: string}> = {
   [sideOf.rising]: {against: 'at or above', color: 'green'},
