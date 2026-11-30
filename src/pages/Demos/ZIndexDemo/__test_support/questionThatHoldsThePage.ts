@@ -1,4 +1,5 @@
 import {screen, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {exhibitReads} from './exhibit-reads';
 
 type Way = 'command="show-modal"' | 'show()';
@@ -16,6 +17,7 @@ const samplesLabeled = async (label: 'HTML' | 'TS'): Promise<HTMLElement[]> =>
 
 export const questionThatHoldsThePage = {
   wayPill,
+  opensWith: async (way: Way): Promise<void> => userEvent.click(await wayPill(way)),
   whatTheDialogDid: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the dialog did'}),
   resultLine: async (label: ResultLabel): Promise<HTMLElement> =>

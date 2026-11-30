@@ -18,6 +18,15 @@ describe('the question that holds the page, in a modal with the dialog element',
     expect(await questionThatHoldsThePage.whatTheDialogDid()).toBeInTheDocument();
   });
 
+  test('should tell something else in that line once the reader chooses the other way', async () => {
+    render(<TestApp at={demosAt(aModal, '?opens-with=show')}/>);
+    const atShow = (await questionThatHoldsThePage.whatTheDialogDid()).textContent;
+
+    await questionThatHoldsThePage.opensWith('command="show-modal"');
+
+    expect(await questionThatHoldsThePage.whatTheDialogDid()).not.toHaveTextContent(atShow ?? '');
+  });
+
   test('should say show() leaves the dialog a box on the page, stacked by parts 1 to 4’s rules', async () => {
     render(<TestApp at={demosAt(aModal, '?opens-with=show')}/>);
 
