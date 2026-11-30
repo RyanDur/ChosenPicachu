@@ -13,11 +13,13 @@ import {usePlaceInTheBook} from './usePlaceInTheBook';
 import {ChartDesk} from './ChartDesk';
 import {BackLine} from './BackLine';
 import {DeskVerdict} from './DeskVerdict';
-import {LeftOutLine} from './LeftOutLine';
+import {LeftOutEntry} from './LeftOutEntry';
 import {LinkLine} from './LinkLine';
 import {MessyDeskLink} from './MessyDeskLink';
+import {CopyDeskLink} from './CopyDeskLink';
 import {deskExhibit} from './desk-exhibit';
 import '../Tutorials.css';
+import './TheWorkspace.css';
 
 export const TheWorkspace: FC = () => {
   const {place, previous, next} = usePlaceInTheBook()(chartsBook.theWorkspace);
@@ -55,12 +57,14 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">The <TabLink to={DemoTopics.accordions}>dials</TabLink> on this site are
             kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
-          <p className="paragraph"><MessyDeskLink/></p>
+          <p className="desk-links"><MessyDeskLink/><CopyDeskLink/></p>
           <ChartDesk/>
-          <DeskVerdict/>
-          <LeftOutLine/>
-          <BackLine/>
-          <LinkLine/>
+          <dl className="desk-result paragraph">
+            <DeskVerdict/>
+            <LeftOutEntry/>
+            <BackLine/>
+            <LinkLine/>
+          </dl>
           <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
         </Exhibit>
       </section>

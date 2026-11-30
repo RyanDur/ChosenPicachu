@@ -24,6 +24,7 @@ export type Environment = {
   workers?: Workers;
   history?: {readonly state: unknown};
   origin?: string;
+  clipboard?: {readonly writeText: (text: string) => Promise<void>};
 };
 
 declare global {
@@ -44,5 +45,6 @@ export const environment: Environment = import.meta.env.SSR
     ...window.__environment ?? unconfigured,
     workers: navigator.serviceWorker,
     history: window.history,
-    origin: window.location.origin
+    origin: window.location.origin,
+    clipboard: navigator.clipboard
   };

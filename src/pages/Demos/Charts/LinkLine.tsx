@@ -1,18 +1,14 @@
-import {FC} from 'react';
-import {Link, useHref, useLocation} from 'react-router';
-import {maybe, Maybe, nothing} from '@ryandur/sand';
-import {useEnvironment} from '@environment';
-import {useHydrated} from '@components';
+import {FC, Fragment} from 'react';
+import {useLocation} from 'react-router';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {useDeskLink} from './useDeskLink';
 
 export const LinkLine: FC = () => {
-  const {origin} = useEnvironment();
-  const {pathname, search} = useLocation();
-  const here = useHref({pathname, search});
-  const hydrated = useHydrated();
-  const shown: Maybe<string> = hydrated ? maybe(origin) : nothing();
-  return shown.map(site => <p key={site} className="paragraph">
-    <strong className="bold">The link to this desk:</strong> <Link className="broken-anywhere"
-      to={{pathname, search}}>{`${site}${here}`}</Link>. Anyone who opens it sees these charts in this order. So
-    does a bookmark of it.
-  </p>).orNull();
+  const {pathname} = useLocation();
+  return useDeskLink().map(link => <Fragment key={link}>
+    <dt className="desk-term bold">The link to this desk:</dt> <dd className="desk-says">
+      <DemoLink className="broken-anywhere" to={pathname}>{link}</DemoLink>. Anyone who opens it sees these charts in
+      this order. So does a bookmark of it.
+    </dd>
+  </Fragment>).orNull();
 };

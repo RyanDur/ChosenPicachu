@@ -1,7 +1,8 @@
 import {render, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {TestApp} from '@__test_support/TestApp';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
-import {theWorkspacePart} from '@pages/Demos/Charts/__test_support';
+import {clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
 
 describe('the workspace part', () => {
   test('should open on what the part says in the parts list', async () => {
@@ -44,46 +45,55 @@ describe('the workspace part', () => {
     test('should count the charts on the desk and name them in order', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')}/>);
 
-      expect(await theWorkspacePart.verdict()).toHaveTextContent(/^2 charts on the desk: Candles, Price line\.$/);
+      const count = await theWorkspacePart.termFor(/ on the desk:$/);
+
+      expect(count).toHaveTextContent(/^2 charts on the desk:$/);
+      expect(theWorkspacePart.describedBy(count)).toHaveTextContent(/^Candles, Price line\.$/);
     });
 
     test('should count a lone chart as one chart', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?charts=pie')}/>);
 
-      expect(await theWorkspacePart.verdict()).toHaveTextContent(/^1 chart on the desk: Pie\.$/);
+      expect(await theWorkspacePart.termFor(/ on the desk:$/)).toHaveTextContent(/^1 chart on the desk:$/);
+    });
+
+    test('should say what the page left out of the address', async () => {
+      render(<TestApp at={chartPageAt('the-workspace', '?charts=pie,bogus')}/>);
+
+      expect(await theWorkspacePart.description('What the page left out:'))
+        .toHaveTextContent(/^“bogus” isn’t a chart\.$/);
     });
 
     test('should say a reader who just arrived has no earlier address to go back to', async () => {
       render(<TestApp at={chartPageAt('the-workspace')} environment={{history: {state: {idx: 0}}}}/>);
 
-      expect(await theWorkspacePart.backLine())
-        .toHaveTextContent(/^Back: no earlier address yet\. Change the desk, then press Back\.$/);
+      expect(await theWorkspacePart.description('Back:'))
+        .toHaveTextContent(/^no earlier address yet\. Change the desk, then press Back\.$/);
     });
 
     test('should count one earlier address to go back to', async () => {
       render(<TestApp at={chartPageAt('the-workspace')} environment={{history: {state: {idx: 1}}}}/>);
 
-      expect(await theWorkspacePart.backLine()).toHaveTextContent(new RegExp('^Back: 1 earlier address to go back to\\. '
-        + 'An add, a removal and a move with the arrow keys each leave one\\. A drag leaves none\\.$'));
+      expect(await theWorkspacePart.description('Back:')).toHaveTextContent(new RegExp('^1 earlier address to go back '
+        + 'to\\. An add, a removal and a move with the arrow keys each leave one\\. A drag leaves none\\.$'));
     });
 
     test('should count every earlier address to go back to', async () => {
       render(<TestApp at={chartPageAt('the-workspace')} environment={{history: {state: {idx: 3}}}}/>);
 
-      expect(await theWorkspacePart.backLine()).toHaveTextContent(new RegExp('^Back: 3 earlier addresses to go back to\\. '
-        + 'An add, a removal and a move with the arrow keys each leave one\\. A drag leaves none\\.$'));
+      expect(await theWorkspacePart.description('Back:')).toHaveTextContent(new RegExp('^3 earlier addresses to go back '
+        + 'to\\. An add, a removal and a move with the arrow keys each leave one\\. A drag leaves none\\.$'));
     });
 
     test('should give the link to this desk, which opens these charts in this order', async () => {
       const here = chartPageAt('the-workspace', '?charts=candles,price');
       render(<TestApp at={here} environment={{origin: 'https://reader.example'}}/>);
 
-      const line = await theWorkspacePart.linkLine();
+      const link = await theWorkspacePart.description('The link to this desk:');
 
-      expect(line).toHaveTextContent(`The link to this desk: https://reader.example${here}. Anyone who opens it sees `
-        + 'these charts in this order. So does a bookmark of it.');
-      expect(within(line).getByRole('link', {name: `https://reader.example${here}`}))
-        .toHaveAttribute('href', here);
+      expect(link).toHaveTextContent(`https://reader.example${here}. Anyone who opens it sees these charts in this `
+        + 'order. So does a bookmark of it.');
+      expect(within(link).getByRole('link', {name: `https://reader.example${here}`})).toHaveAttribute('href', here);
     });
   });
 
@@ -92,5 +102,44 @@ describe('the workspace part', () => {
 
     expect(await theWorkspacePart.tryLink())
       .toHaveAttribute('href', chartPageAt('the-workspace', '?pace=lazy&charts=pie,bogus,pie,candles:day'));
+  });
+
+  describe('copying the link to this desk', () => {
+    const here = chartPageAt('the-workspace', '?charts=candles,price');
+
+    test('should copy this desk\'s link and say so', async () => {
+      const clipboard = clipboards.accepting();
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
+
+      await userEvent.click(await theWorkspacePart.copyButton('copy the link to this desk'));
+
+      expect(clipboard.written).toEqual([`https://reader.example${here}`]);
+      expect(await theWorkspacePart.copyButton('link copied')).toBeVisible();
+    });
+
+    test('should say when the browser refuses the copy', async () => {
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.refusing}}/>);
+
+      await userEvent.click(await theWorkspacePart.copyButton('copy the link to this desk'));
+
+      expect(await theWorkspacePart.copyButton('the browser refused the copy')).toBeVisible();
+    });
+
+    test('should say the browser refused the copy when it offers no clipboard', async () => {
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: undefined}}/>);
+
+      await userEvent.click(await theWorkspacePart.copyButton('copy the link to this desk'));
+
+      expect(await theWorkspacePart.copyButton('the browser refused the copy')).toBeVisible();
+    });
+
+    test('should offer the copy again once the desk has changed', async () => {
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.accepting()}}/>);
+      await userEvent.click(await theWorkspacePart.copyButton('copy the link to this desk'));
+
+      await userEvent.click(await theWorkspacePart.tryLink());
+
+      expect(await theWorkspacePart.copyButton('copy the link to this desk')).toBeVisible();
+    });
   });
 });

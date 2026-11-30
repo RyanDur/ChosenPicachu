@@ -1,0 +1,19 @@
+.desk-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--base);
+}
+
+.desk-result {
+  .desk-term,
+  .desk-says {
+    display: inline;
+  }
+
+  .desk-says:not(:last-child)::after {
+    content: '';
+    display: block;
+    margin-block-end: var(--base-x-0_5);
+  }
+}

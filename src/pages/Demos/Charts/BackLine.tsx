@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, Fragment} from 'react';
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {useHydrated} from '@components';
@@ -24,7 +24,7 @@ export const BackLine: FC = () => {
   const {history} = useEnvironment();
   const hydrated = useHydrated();
   const earlier: Maybe<number> = hydrated ? maybe(history).mBind(({state}) => earlierAddressesIn(state)) : nothing();
-  return earlier.map(count => <p key={count} className="paragraph">
-    <strong className="bold">Back:</strong> {sentenceFor(count)}
-  </p>).orNull();
+  return earlier.map(count => <Fragment key={count}>
+    <dt className="desk-term bold">Back:</dt> <dd className="desk-says">{sentenceFor(count)}</dd>
+  </Fragment>).orNull();
 };
