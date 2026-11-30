@@ -12,6 +12,19 @@ describe('the workspace part', () => {
       + 'question, and comes back to find them as they left them\\.$'));
   });
 
+  test('should link the z-index tab, where the reader built a menu', async () => {
+    render(<TestApp at={chartPageAt('the-workspace')}/>);
+
+    expect(demoPage.linksToTabsIn(await theWorkspacePart.find())).toContainEqual(['Z-index tab', demosAt('z-index')]);
+  });
+
+  test('should link the drag sort tab, whose items move by their grip', async () => {
+    render(<TestApp at={chartPageAt('the-workspace')}/>);
+
+    expect(demoPage.linksToTabsIn(await theWorkspacePart.find()))
+      .toContainEqual(['Drag sort tab', demosAt('drag-and-drop')]);
+  });
+
   test('should link the state it glosses to the z-index tab, which teaches it', async () => {
     render(<TestApp at={chartPageAt('the-workspace')}/>);
 
