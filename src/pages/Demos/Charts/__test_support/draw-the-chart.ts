@@ -62,7 +62,7 @@ export const drawTheCandles = {
     userEvent.click(within(await theCandles()).getByRole('button', {name: 'add the next bucket'})),
   startAgain: async (): Promise<void> =>
     userEvent.click(within(await theCandles()).getByRole('button', {name: 'start again'})),
-  listed: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^open, high, low, close: /),
+  listed: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^open, high, low, close, volume: /),
   highest: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^highest: /),
   lowest: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^lowest: /),
   result: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/ candles\. Add a bucket, /),
