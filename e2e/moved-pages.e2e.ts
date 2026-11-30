@@ -30,7 +30,7 @@ test('a link saved to an old tables tutorial address lands on that tutorial, and
 
   await page.goto('demos/tables/?tut=menu&world=vanilla');
 
-  await expect(tablesDemo(page).tutorials.title('Sort menu')).toBeVisible();
+  await expect(tablesDemo(page).tutorials.title('Order the rows by a measure')).toBeVisible();
   await expect(page).toHaveURL(/\/demos\/tables\/menu\/\?world=vanilla$/);
 
   await page.goBack();
@@ -64,8 +64,8 @@ test.describe('a reader with script turned off', () => {
 
     await page.goto('demos/tables/?tut=menu');
 
-    await expect(partLink('Sort menu')).toBeVisible();
-    await expect(tutorials.title('Sort menu')).toHaveCount(0);
+    await expect(partLink('Order the rows by a measure')).toBeVisible();
+    await expect(tutorials.title('Order the rows by a measure')).toHaveCount(0);
   });
 
   test('follows a link saved to a story on the tables tab to the tables tab and its link to the story\'s page', async ({page}) => {
@@ -73,8 +73,8 @@ test.describe('a reader with script turned off', () => {
 
     await page.goto('demos/tables/?living=still');
 
-    await expect(partLink('Build the still table')).toBeVisible();
-    await expect(tutorials.title('Build the still table')).toHaveCount(0);
+    await expect(partLink('Read the market in a table')).toBeVisible();
+    await expect(tutorials.title('Read the market in a table')).toHaveCount(0);
   });
 });
 

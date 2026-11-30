@@ -25,8 +25,8 @@ const inOrder: readonly Tutorial[] = Object.keys(places)
 
 const named: Record<Tutorial, string> = {
   sort: 'Drag sort',
-  menu: 'Sort menu',
-  resize: 'Drag resize'
+  menu: 'Order the rows by a measure',
+  resize: 'Widen a column'
 };
 
 const minutes: Record<Tutorial, number> = {sort: 18, menu: 7, resize: 7};

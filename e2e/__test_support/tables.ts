@@ -11,6 +11,9 @@ export const tablesDemo = (page: Page) => ({
   },
   partLink: (name: string): Locator =>
     page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name, exact: true}),
+  partLinks: page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link'),
+  partsUnder: (heading: string): Locator =>
+    page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('list', {name: heading, exact: true}).getByRole('link'),
   controls: page.getByRole('region', {name: 'table controls'}),
   howIBuiltItInTheFirstStory: async (): Promise<Locator> => {
     await siteFrame(page).hydrated();

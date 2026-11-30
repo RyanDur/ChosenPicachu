@@ -13,11 +13,11 @@ const theSketchsPage = demosAt('tables/the-sketch');
 const unanswered = 'what a design cannot tell you';
 const theSlices = 'Slice the design into stories';
 const theSlicesPage = demosAt('tables/the-slices');
-const theStillTable = 'Build the still table';
+const theStillTable = 'Read the market in a table';
 const theStillStory = 'The trader can read the market in a table';
 const theStillTablesPage = demosAt('tables/the-still-table');
 const theStory = 'The trader can watch the live market over lookbacks they arrange';
-const theLiveTable = 'Make the table live';
+const theLiveTable = 'Watch the market live';
 const theFlowStory = 'The trader can watch the market live, one lookback beside another';
 const theStoreStory = 'The page is a store, and so is the table';
 const theLiveTablesPage = demosAt('tables/the-live-table-and-the-store');
@@ -303,7 +303,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(await pageFoot.leadsOn()).toEqual([
       ['Previous: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?world=vanilla')],
-      ['Next: 4. Build the still table', demosAt('tables/the-still-table', '?world=vanilla')]
+      ['Next: 4. Read the market in a table', demosAt('tables/the-still-table', '?world=vanilla')]
     ]);
   });
 
@@ -456,7 +456,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(await pageFoot.leadsOn()).toEqual([
       ['Previous: 3. Slice the design into stories', demosAt('tables/the-slices', '?world=vanilla')],
-      ['Next: 5. Make the table live', demosAt('tables/the-live-table-and-the-store', '?world=vanilla')]
+      ['Next: 5. Watch the market live', demosAt('tables/the-live-table-and-the-store', '?world=vanilla')]
     ]);
   });
 
@@ -565,7 +565,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 4. Build the still table', demosAt('tables/the-still-table', '?world=vanilla')],
+      ['Previous: 4. Read the market in a table', demosAt('tables/the-still-table', '?world=vanilla')],
       ['Next: 6. Drag sort', demosAt('tables/sort', '?world=vanilla')]
     ]);
   });

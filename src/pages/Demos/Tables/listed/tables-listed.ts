@@ -1,19 +1,24 @@
-import {PartsGroup} from '../../parts-listed';
-import {tableParts} from '../part-pages';
+import {PartsGroup, PartsEntry} from '../../parts-listed';
+import {TablePart, tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
+
+const entryOf = (part: TablePart): PartsEntry => ({to: tableParts.addressOf(part), ...tableParts.told(part)});
 
 export const tablesListed: readonly PartsGroup[] = [
   {
-    label: 'Build the live table',
-    entries: tableParts.inOrder.map(part => ({to: tableParts.addressOf(part), ...tableParts.told(part)}))
+    label: 'What the trader asked for',
+    entries: tableParts.askedFor.map(entryOf)
   },
   {
-    label: 'Add what the trader asked for',
-    entries: tableTutorials.all().map(tutorial => ({
-      to: tableTutorials.addressOf(tutorial),
-      name: tableTutorials.nameOf(tutorial),
-      minutes: tableTutorials.minutesOf(tutorial),
-      says: tableTutorials.saysOf(tutorial)
-    }))
+    label: 'Build it, one story to a part',
+    entries: [
+      ...tableParts.storyParts.map(entryOf),
+      ...tableTutorials.all().map(tutorial => ({
+        to: tableTutorials.addressOf(tutorial),
+        name: tableTutorials.nameOf(tutorial),
+        minutes: tableTutorials.minutesOf(tutorial),
+        says: tableTutorials.saysOf(tutorial)
+      }))
+    ]
   }
 ];

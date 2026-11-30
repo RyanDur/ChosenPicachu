@@ -13,13 +13,11 @@ type Told = {
   ordinal: number;
 };
 
-const buildParts = [
-  'the-need-and-its-clues',
-  'the-sketch',
-  'the-slices',
-  'the-still-table',
-  'the-live-table-and-the-store'
-] as const satisfies readonly TablePart[];
+const askedFor = ['the-need-and-its-clues', 'the-sketch', 'the-slices'] as const satisfies readonly TablePart[];
+
+const storyParts = ['the-still-table', 'the-live-table-and-the-store'] as const satisfies readonly TablePart[];
+
+const buildParts = [...askedFor, ...storyParts] as const;
 
 type BuildPart = typeof buildParts[number];
 
@@ -27,8 +25,8 @@ const titles: Record<BuildPart, string> = {
   'the-need-and-its-clues': needHeading.title,
   'the-sketch': designHeading.title,
   'the-slices': storiesHeading.title,
-  'the-still-table': 'Build the still table',
-  'the-live-table-and-the-store': 'Make the table live'
+  'the-still-table': 'Read the market in a table',
+  'the-live-table-and-the-store': 'Watch the market live'
 };
 
 const minutes: Record<BuildPart, number> = {
@@ -67,5 +65,7 @@ export const tableParts = {
   numbered,
   shownAt: (pathname: string): Maybe<TablePart> => maybe(buildParts.find(part => pathname === addressOf(part))),
   inOrder: buildParts,
+  askedFor,
+  storyParts,
   count: buildParts.length
 };

@@ -27,7 +27,7 @@ describe('the table tutorials, each on its own page', () => {
   test('following a tutorial from the tables tab opens that tutorial’s page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab().followPart('Sort menu');
+    await tablesTab().followPart('Order the rows by a measure');
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(demosAt('tables/menu'));
     expect(await tablesTab().recipe('sort menu')).toBeVisible();
@@ -46,7 +46,7 @@ describe('the table tutorials, each on its own page', () => {
   test('should give the sort menu its minutes on the tables tab, as 7 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab().minutesOf('Sort menu')).toHaveTextContent(/^7 min$/);
+    expect(await tablesTab().minutesOf('Order the rows by a measure')).toHaveTextContent(/^7 min$/);
   });
 
   test('a tutorial’s page shows the live table, then only that tutorial', async () => {
@@ -83,8 +83,8 @@ describe('the table tutorials, each on its own page', () => {
     render(<TestApp at={demosAt('tables/sort', '?world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 5. Make the table live', demosAt('tables/the-live-table-and-the-store', '?world=vanilla')],
-      ['Next: 7. Sort menu', demosAt('tables/menu', '?world=vanilla')]
+      ['Previous: 5. Watch the market live', demosAt('tables/the-live-table-and-the-store', '?world=vanilla')],
+      ['Next: 7. Order the rows by a measure', demosAt('tables/menu', '?world=vanilla')]
     ]);
   });
 
@@ -93,7 +93,7 @@ describe('the table tutorials, each on its own page', () => {
 
     expect(await pageFoot.leadsOn()).toEqual([
       ['Previous: 6. Drag sort', demosAt('tables/sort', '?world=vanilla')],
-      ['Next: 8. Drag resize', demosAt('tables/resize', '?world=vanilla')]
+      ['Next: 8. Widen a column', demosAt('tables/resize', '?world=vanilla')]
     ]);
   });
 
@@ -101,7 +101,7 @@ describe('the table tutorials, each on its own page', () => {
     render(<TestApp at={demosAt('tables/resize', '?world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 7. Sort menu', demosAt('tables/menu', '?world=vanilla')]
+      ['Previous: 7. Order the rows by a measure', demosAt('tables/menu', '?world=vanilla')]
     ]);
   });
 
@@ -109,7 +109,7 @@ describe('the table tutorials, each on its own page', () => {
     const from = demosAt('tables/menu', '?world=vanilla');
     render(<TestApp at={from}/>);
 
-    await tablesTab().follow('Make the table live');
+    await tablesTab().follow('Watch the market live');
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables/the-live-table-and-the-store', '?world=vanilla'));
   });
@@ -117,7 +117,7 @@ describe('the table tutorials, each on its own page', () => {
   test('the build chosen on the tables tab carries into the tutorial it opens', async () => {
     render(<TestApp at={demosAt('tables', '?world=vanilla')}/>);
 
-    await tablesTab().followPart('Drag resize');
+    await tablesTab().followPart('Widen a column');
 
     expect(await appAddress.movedOnFrom(demosAt('tables', '?world=vanilla'))).toBe(demosAt('tables/resize', '?world=vanilla'));
   });
@@ -198,7 +198,8 @@ describe('a link saved to an old tables tutorial address', () => {
     const old = demosAt('tables', '?tut=scroll');
     render(<TestApp at={old}/>);
 
-    expect(await tablesTab().tutorialsListed()).toEqual(['Drag sort', 'Sort menu', 'Drag resize']);
+    expect(await tablesTab().storyPartsListed()).toEqual(['Read the market in a table', 'Watch the market live', 'Drag sort',
+      'Order the rows by a measure', 'Widen a column']);
     expect(appAddress.shown()).toBe(old);
   });
 });

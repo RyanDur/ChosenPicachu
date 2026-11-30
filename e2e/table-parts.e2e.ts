@@ -7,7 +7,7 @@ test('a desk reader who chooses Vanilla beside the opening finds the still table
   await siteFrame(page).hydrated();
   await pillSwitch(page, 'world').choose('Vanilla');
 
-  await tablesDemo(page).partLink('Build the still table').click();
+  await tablesDemo(page).partLink('Read the market in a table').click();
 
   await expect(page).toHaveURL(/demos\/tables\/the-still-table\/\?world=vanilla$/);
   await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();
@@ -28,7 +28,7 @@ test('a reader at the end of the tables tab finds the foot saying it is the last
   await siteFrame(page).hydrated();
 
   await expect(partFoot(page).says('This is the last part.')).toBeVisible();
-  await expect(partFoot(page).links()).toHaveText(['Previous: 7. Sort menu']);
+  await expect(partFoot(page).links()).toHaveText(['Previous: 7. Order the rows by a measure']);
 });
 
 test('a reader follows a slice from the slices’ page to the still table’s page, with the build kept and its story open', async ({page}) => {
@@ -51,7 +51,7 @@ test('a reader who follows a link out of the live table’s page and comes Back 
   await page.goBack();
 
   await expect(page).toHaveURL(/demos\/tables\/the-live-table-and-the-store\/\?world=vanilla$/);
-  await expect(page.getByRole('heading', {level: 2, name: 'Make the table live', exact: true})).toBeVisible();
+  await expect(page.getByRole('heading', {level: 2, name: 'Watch the market live', exact: true})).toBeVisible();
 });
 
 test.describe('a reader with script turned off', () => {

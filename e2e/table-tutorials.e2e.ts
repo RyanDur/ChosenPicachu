@@ -7,16 +7,16 @@ test('a reader picks a tutorial from the tables tab, and Back and Forward step t
   await page.goto('demos/tables/');
   await siteFrame(page).hydrated();
 
-  await partLink('Sort menu').click();
+  await partLink('Order the rows by a measure').click();
   await expect(page).toHaveURL(/demos\/tables\/menu\/$/);
-  await expect(tutorials.title('Sort menu')).toBeVisible();
+  await expect(tutorials.title('Order the rows by a measure')).toBeVisible();
 
   await page.goBack();
   await expect(page).toHaveURL(/demos\/tables\/$/);
-  await expect(partLink('Sort menu')).toBeVisible();
+  await expect(partLink('Order the rows by a measure')).toBeVisible();
 
   await page.goForward();
-  await expect(tutorials.title('Sort menu')).toBeVisible();
+  await expect(tutorials.title('Order the rows by a measure')).toBeVisible();
 });
 
 test.describe('a reader with script turned off', () => {
@@ -26,10 +26,10 @@ test.describe('a reader with script turned off', () => {
     const {tutorials, partLink} = tablesDemo(page);
     await page.goto('demos/tables/');
 
-    await partLink('Drag resize').click();
+    await partLink('Widen a column').click();
 
     await expect(page).toHaveURL(/demos\/tables\/resize\/$/);
-    await expect(tutorials.title('Drag resize')).toBeVisible();
+    await expect(tutorials.title('Widen a column')).toBeVisible();
     await expect(tutorials.firstStory).toBeVisible();
   });
 });
