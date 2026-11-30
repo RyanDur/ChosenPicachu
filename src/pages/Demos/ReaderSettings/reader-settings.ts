@@ -14,7 +14,6 @@ export type PartsShown = 'shown' | 'hidden';
 export type Position = typeof inOrder.positions[number];
 export type ParentPosition = typeof inOrder.parentPositions[number];
 export type ChartKind = typeof inOrder.chartKinds[number];
-export type BuiltChart = typeof inOrder.chartsBuilt[number];
 
 export type Address = Placement & {
   pace: Pace;
@@ -27,7 +26,7 @@ export type Address = Placement & {
   type: FoldType;
   style: FoldMotion;
   parts: PartsShown;
-  builds: BuiltChart;
+  builds: ChartKind;
   'second-position': Position;
   'parent-position': ParentPosition;
 };
@@ -47,7 +46,7 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   raised: schema.literalUnion(...inOrder.raisedCards),
   wears: schema.literalUnion(...inOrder.worn),
   parts: schema.literalUnion('shown', 'hidden'),
-  builds: schema.literalUnion(...inOrder.chartsBuilt),
+  builds: schema.literalUnion(...inOrder.chartKinds),
   'second-position': schema.literalUnion(...inOrder.positions),
   'parent-position': schema.literalUnion(...inOrder.parentPositions)
 };

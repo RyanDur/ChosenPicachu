@@ -293,7 +293,7 @@ export const DrawTheChart: FC = () => {
     </header>
     <PartItself>
       <BuildingAChart>
-        {chartKinds.matchBuilt(builds, {
+        {chartKinds.match(builds, {
           price: () => <DrawnByHand/>,
           candles: () => <DrawnCandles/>,
           pressure: () => <DrawnPressure/>,
