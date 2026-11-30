@@ -63,8 +63,6 @@ const slugAt = (pathname: string): Maybe<string> =>
 const called = (name: string, hash: string, opened: readonly string[]): Maybe<Tutorial> =>
   maybe(inOrder.find(tutorial => tutorial === name)).or(() => heirOf(name, hash, opened));
 
-// the server never sees a fragment, so the page a path shows is chosen without one,
-// and only the move after hydration reads it
 const movedTo = (pathname: string, hash: string): Maybe<Tutorial> =>
   slugAt(pathname).mBind(slug => called(slug, hash, []));
 
@@ -82,6 +80,8 @@ export const tableTutorials: TableTutorials = {
     to: addressOf(tutorial)
   }),
   storyIdOf: tutorial => stories[tutorial],
+  // the server never sees a fragment, so the page a path shows is chosen without one,
+  // and only the move after hydration reads it
   at: pathname => movedTo(pathname, ''),
   movedTo,
   called,
