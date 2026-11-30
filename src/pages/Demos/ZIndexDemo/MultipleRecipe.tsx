@@ -137,7 +137,7 @@ export const MultipleRecipe: FC = () => {
             screen.</Want>
           <Says><span className="when-motion-allowed">{enterFact[enter]}</span> <span className="when-less-motion">If
             your system asks for less motion, a new banner appears in place, whichever entrance you
-            choose.</span> The distance is
+            choose.</span> The distance to the starting place is
             a <DemoLink to={accordionParts.addressOf('the-measured-height')}>custom property</DemoLink>,
             here <code className="monospaced">--arrive</code>: a value named once in the style sheet and read back
             with <code className="monospaced">var()</code> wherever it is needed. The starting style reads it to place
