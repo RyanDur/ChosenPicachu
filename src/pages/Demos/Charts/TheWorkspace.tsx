@@ -1,0 +1,51 @@
+import {FC} from 'react';
+import {useEnvironment} from '@environment';
+import {PartSection} from '@pages/Demos/PartSection';
+import {PartItself} from '@pages/Demos/PartItself';
+import {ThePart} from '@pages/Demos/the-part';
+import {PartOpening} from '@pages/Demos/PartOpening';
+import {PartFoot} from '@pages/Demos/PartFoot';
+import {chartsBook} from './charts-book';
+import {usePlaceInTheBook} from './usePlaceInTheBook';
+import {Workspace} from './Workspace';
+import '../Tutorials.css';
+
+export const TheWorkspace: FC = () => {
+  const {tradeProduct} = useEnvironment();
+  const {place, previous, next} = usePlaceInTheBook()(chartsBook.theWorkspace);
+  const part = {
+    heading: chartsBook.names[chartsBook.theWorkspace],
+    headingId: `${chartsBook.theWorkspace}-heading`,
+    place,
+    previous,
+    next
+  };
+  return <ThePart value={part}><PartSection>
+    <PartItself>
+      <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.theWorkspace].says}</p></PartOpening>
+      <section className="part-demo tutorials">
+        <Workspace product={tradeProduct}>
+          <p className="paragraph">Each chart answers one question about the same trades. The price line shows where the
+            price went. Pressure shows whether buyers or sellers took it there. Read one above the other, the two answer
+            a question that neither answers alone: the price rose, and buyers drove it. The workspace is where a trader
+            puts the charts they want to compare, in the order they want to read them.</p>
+          <p className="paragraph">We build it from parts the earlier tabs have already built, so this part does not go
+            through them again. The + button opens a menu, and we built one in the Z-index tab. Each chart moves by its
+            grip, as the items in the Drag sort tab do. The arrow keys and the report a screen reader hears are from its
+            last part.</p>
+          <p className="paragraph">What is new is where the page keeps the layout. A page has to keep its state
+            somewhere: here, which charts are on the desk and in what order. We keep it in the address, after a
+            question mark: <code className="monospaced unbroken">?charts=candles,price</code>. Every change writes a new
+            address, and the page draws whatever the address says.</p>
+          <p className="paragraph">The address stores the state, and the browser already knows what to do with an
+            address. A reload opens the same desk. A link sent to someone else opens the desk on their screen as it is
+            on ours. A bookmark keeps the desk for another day. Many browsers share bookmarks between the devices we
+            sign in on, so the desk follows us to each of them.</p>
+          <p className="paragraph">An aside. The dials on this site are kept the same way. Each dial is one entry in the
+            address, so a link to a tutorial opens it with the dials where the sender left them.</p>
+        </Workspace>
+      </section>
+      <PartFoot/>
+    </PartItself>
+  </PartSection></ThePart>;
+};

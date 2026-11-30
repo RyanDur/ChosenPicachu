@@ -30,3 +30,15 @@ test('a reader on the first chart part’s page follows its foot back to the dra
 
   await expect(page).toHaveURL(/demos\/drag-and-drop\/$/);
 });
+
+test('a reader at the end of the pie part follows its foot on to the workspace, the sixth of six parts, and finds the desk', async ({page}) => {
+  await page.goto('demos/charts/pie/');
+  await siteFrame(page).hydrated();
+
+  await partFoot(page).link('Next: 6. The workspace').click();
+
+  await expect(page).toHaveURL(/demos\/charts\/the-workspace\/$/);
+  await expect(page.getByRole('region', {name: 'The workspace'})).toContainText('Charts · part 6 of 6');
+  await expect(partFoot(page).link('Previous: 5. Pie')).toBeVisible();
+  await expect(page.getByRole('region', {name: 'A desk of charts, kept in the address'})).toBeVisible();
+});

@@ -6,14 +6,19 @@ import {Workspace} from './Workspace';
 import {ChartsTutorial} from './Tutorial';
 import {ChartPage} from './ChartPage';
 import {DrawTheChart} from './DrawTheChart';
+import {TheWorkspace} from './TheWorkspace';
 import {chartKinds} from './chart-kinds';
+import {chartsBook} from './charts-book';
 import {useShownPart} from './useShownPart';
 
 export const Room: FC = () => {
   const {tradeProduct} = useEnvironment();
 
   return useShownPart().either(
-    part => chartKinds.is(part) ? <ChartPage kind={part}/> : <DrawTheChart/>,
+    part => {
+      if (chartKinds.is(part)) return <ChartPage kind={part}/>;
+      return part === chartsBook.theWorkspace ? <TheWorkspace/> : <DrawTheChart/>;
+    },
     () => <PageWithParts>
       <ChartsIntroduction/>
       <Workspace product={tradeProduct}/>

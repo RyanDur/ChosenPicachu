@@ -5,21 +5,31 @@ import {chartKinds} from './chart-kinds';
 import {ChartKind} from '../ReaderSettings';
 
 const drawTheChart = 'draw-the-chart' as const;
+const theWorkspace = 'the-workspace' as const;
 
-export type ChartPart = typeof drawTheChart | ChartKind;
+export type ChartPart = typeof drawTheChart | ChartKind | typeof theWorkspace;
 
-const all: readonly ChartPart[] = [drawTheChart, ...chartKinds.all];
+const all: readonly ChartPart[] = [drawTheChart, ...chartKinds.all, theWorkspace];
 
 type Told = {
   says: string;
   minutes: number;
 };
 
-const names: Record<ChartPart, string> = {[drawTheChart]: 'Draw the chart', ...chartKinds.names};
+const names: Record<ChartPart, string> = {
+  [drawTheChart]: 'Draw the chart',
+  ...chartKinds.names,
+  [theWorkspace]: 'The workspace'
+};
 
 const told: Record<ChartPart, Told> = {
   [drawTheChart]: {says: 'A few closing prices become a line you read at a glance, with no charting library.', minutes: 4},
-  ...chartKinds.told
+  ...chartKinds.told,
+  [theWorkspace]: {
+    says: 'The trader reads several charts of the same trades together, because each one answers a different '
+      + 'question, and comes back to find them as they left them.',
+    minutes: 2
+  }
 };
 
 const previous = (part: ChartPart): Maybe<ChartPart> => maybe(all[all.indexOf(part) - 1]);
@@ -35,4 +45,6 @@ const address = (part: ChartPart): string => `${generatePath(Paths.chartTutorial
 
 const shownAt = (pathname: string): Maybe<ChartPart> => maybe(all.find(part => pathname === address(part)));
 
-export const chartsBook = {drawTheChart, all, names, told, address, shownAt, previous, next, ordinalOf, numbered};
+export const chartsBook = {
+  drawTheChart, theWorkspace, all, names, told, address, shownAt, previous, next, ordinalOf, numbered
+};

@@ -96,6 +96,7 @@ export const pages: readonly SitePage[] = [
   {name: 'candles chart tutorial', path: 'demos/charts/candles/', ready: 'main', loaded: page => demosPage(page).recipeStory},
   {name: 'pressure chart tutorial', path: 'demos/charts/pressure/', ready: 'main', loaded: page => demosPage(page).recipeStory},
   {name: 'pie chart tutorial', path: 'demos/charts/pie/', ready: 'main', loaded: page => demosPage(page).recipeStory},
+  {name: 'workspace part', path: 'demos/charts/the-workspace/', ready: 'main', loaded: page => chartsPage(page).priceDelta},
   {name: 'sort tutorial', path: 'demos/tables/sort/', ready: 'main', loaded: page => demosPage(page).recipeStory, budgeted: true},
   {name: 'menu tutorial', path: 'demos/tables/menu/', ready: 'main', loaded: page => demosPage(page).recipeStory, budgeted: true},
   {name: 'resize tutorial', path: 'demos/tables/resize/', ready: 'main', loaded: page => demosPage(page).recipeStory, budgeted: true},
