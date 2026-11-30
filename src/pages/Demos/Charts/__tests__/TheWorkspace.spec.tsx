@@ -128,6 +128,20 @@ describe('the workspace part', () => {
       expect(await theWorkspacePart.copyButton()).toBeEnabled();
     });
 
+    test('should empty the outcome while a second copy is asked, so its answer is said anew', async () => {
+      const clipboard = clipboards.answeringWhenTold();
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
+      await userEvent.click(await theWorkspacePart.copyButton());
+      clipboard.answer();
+      await theWorkspacePart.copyOutcome('link copied');
+
+      await userEvent.click(await theWorkspacePart.copyButton());
+
+      expect(await theWorkspacePart.shownCopyOutcome('link copied')).toBeUndefined();
+      clipboard.answer();
+      expect(await theWorkspacePart.copyOutcome('link copied')).toBeVisible();
+    });
+
     test('should not say an earlier copy again when the reader comes back to that desk', async () => {
       render(<TestApp cameFrom="/" at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.accepting()}}/>);
       await userEvent.click(await theWorkspacePart.copyButton());
