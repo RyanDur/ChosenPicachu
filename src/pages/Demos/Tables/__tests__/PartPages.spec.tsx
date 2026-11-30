@@ -285,6 +285,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       demosAt('tables/the-still-table', '?world=vanilla'),
       demosAt('tables/the-live-table-and-the-store', '?world=vanilla'),
       demosAt('tables/column', '?world=vanilla'),
+      demosAt('tables/row', '?world=vanilla'),
       demosAt('tables/menu', '?world=vanilla'),
       demosAt('tables/resize', '?world=vanilla')
     ]);
@@ -295,7 +296,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab().place();
 
-    expect(demoPage.sliceLinkNames()).toEqual(['part 4', 'part 5', 'part 6', 'part 8', 'part 9']);
+    expect(demoPage.sliceLinkNames()).toEqual(['part 4', 'part 5', 'part 6', 'part 7', 'part 8', 'part 9']);
   });
 
   test('the slices’ page leads back to the sketch’s page and on to the part Read the market in a table, by number and title, with the build carried', async () => {

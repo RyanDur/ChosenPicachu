@@ -14,7 +14,8 @@ const atTutorial = (tutorial: Tutorial): [number, Place] =>
 const placed: [string, number, Place][] = [
   ['The trader can read the market in a table', ...atPart('the-still-table')],
   ['The trader can watch the market live, one lookback beside another', ...atPart('the-live-table-and-the-store')],
-  ['The trader can sort by column, and by row', ...atTutorial('column')],
+  ['The trader can move a column', ...atTutorial('column')],
+  ['The trader can move a row', ...atTutorial('row')],
   ['The trader can sort the lookbacks by any measure, or take the order back', ...atTutorial('menu')],
   ['The trader can widen a column', ...atTutorial('resize')]
 ];
