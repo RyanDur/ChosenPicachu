@@ -69,8 +69,8 @@ const HtmlListing: FC = () => {
         className="monospaced">--shape-x</code> and <code className="monospaced">--shape-foot</code> say where its
         bottom left corner goes: how far across, and how far down its foot stands. <code
         className="monospaced">--shape-width</code> and <code className="monospaced">--shape-height</code> say how
-        many times wider and taller than one unit it is. The wall sits 1 further across and 1.5 further down than
-        the face.</PieceNote>
+        many times wider and taller than one unit it is. The wall sits {barDepth.across} further across
+        and {barDepth.down} further down than the face.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
@@ -146,8 +146,8 @@ const CssListing: FC = () =>
 const TheDrawing: FC = () => {
   const {candles, bodies, volumes, highest, lowest} = useBuckets().candles;
   return <figure className="little-window card hairline-outline rounded-corners">
-    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing · 240 across, 80 down,
-      and the volume under it</figcaption>
+    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
+      · {handDrawnCandles.width} across, {handDrawnCandles.height} down, and the volume under it</figcaption>
     <section className="little-view">
       <p className="caption monospaced">highest: {highest}</p>
       <ShapedCandles.Provider value={{
@@ -197,7 +197,7 @@ export const DrawnCandles: FC = () => {
     <p className="paragraph">All the heights come from one scale, the lowest price of any bucket at the bottom and the
       highest at the top. A body always gets at least one unit of height, so a bucket that closed where it opened
       still shows.</p>
-    <p className="paragraph">The volume under the candles is the same unit rect again, in its own drawing 24 units
-      tall, scaled by the heaviest bucket.</p>
+    <p className="paragraph">The volume under the candles is the same unit rect again, in its own
+      drawing {handDrawnCandles.volumeHeight} units tall, scaled by the heaviest bucket.</p>
   </section>;
 };
