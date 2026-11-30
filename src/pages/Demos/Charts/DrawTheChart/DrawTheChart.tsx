@@ -68,7 +68,7 @@ const HtmlListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={shown([
-        '  <line class="baseline"',
+        '  <line class="first-close"',
         `        x1="0" x2="${handDrawn.width}"`,
         `        y1="${first.y}" y2="${first.y}"/>`
       ])}/></PieceCode>
@@ -88,7 +88,7 @@ const HtmlListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={shown([
-        '  <line class="marker"',
+        '  <line class="newest-close"',
         '        stroke-linecap="round"',
         '        vector-effect="non-scaling-stroke"/>',
         '</svg>'
@@ -128,7 +128,7 @@ const CssListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown([
-        '.baseline {',
+        '.first-close {',
         '  stroke: rgb(55, 55, 55);'
       ])}/></PieceCode>
       <PieceNote when="Never changes.">Draws the first close’s line in charcoal; its dash tells it from the price
@@ -148,7 +148,7 @@ const CssListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown([
-        '.marker {',
+        '.newest-close {',
         '  stroke: currentColor;',
         '  stroke-width: 8px;'
       ])}/></PieceCode>
@@ -189,7 +189,7 @@ const TheDrawing: FC = () => {
         viewBox={`0 0 ${handDrawn.width} ${handDrawn.height}`} preserveAspectRatio="none" aria-hidden="true">
         <line className="drawn drawn-line dashed-drawn" x1={0} x2={handDrawn.width} y1={first.y} y2={first.y}/>
         <polyline className="trend current-stroke" fill="none" points={pairs(points)}/>
-        <line className="marker current-stroke" strokeLinecap="round" vectorEffect="non-scaling-stroke"
+        <line className="newest-close current-stroke" strokeLinecap="round" vectorEffect="non-scaling-stroke"
           style={{translate: `${newest.x}px ${newest.y}px`}}/>
       </svg>
       <p className="caption monospaced">lowest close: {lowest}. The dashed line is the first close, and the dot is
