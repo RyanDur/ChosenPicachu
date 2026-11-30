@@ -4,7 +4,6 @@ import {notEmpty} from '@ryandur/sand';
 import {liveTrades, marketReads, money, Period, periods} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
 import {Axes, axisRange} from '../Axes';
-import {periodDisplay} from '../period-display';
 import {pressureShapes} from './pressure-shapes';
 import {PressureBars} from './PressureBars';
 import {ShapedPressure} from './ShapedPressure';
@@ -30,8 +29,7 @@ export const Pressure: FC<PropsWithChildren> = ({children}) => {
     </header>
     <figure className="chart-stage paper-veiled-before">
       <Axes extent={axisRange.of(pressures.map(pressure => pressure.openedAt), peak, -peak)} scaleText={money.bitcoin}
-        timeFormat={periodDisplay.timePattern[Period.hour]}
-        marks={periodDisplay.marks[Period.hour]}
+        kind="pressure"
         headroomMilliseconds={2 * BUCKET_MILLISECONDS}>
         <ShapedPressure.Provider
           value={{pressures, bars, drawingWidth: CHART_WIDTH, drawingHeight: CHART_HEIGHT}}>
