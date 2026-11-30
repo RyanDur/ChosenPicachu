@@ -34,6 +34,12 @@ describe('drawing the candles', () => {
       /^4 buckets, 4 candles\. Add a bucket, and every candle slides to its new place and size\.$/);
   });
 
+  test('should stop asking the reader to add a bucket once every bucket is drawn', async () => {
+    render(<TestApp at={chartPageAt('draw-the-chart', '?chart=candles&buckets=7')}/>);
+
+    expect(await drawTheCandles.result()).toHaveTextContent(/^7 buckets, 7 candles\.$/);
+  });
+
   test('should add the next bucket to the list', async () => {
     render(<TestApp at={theCandlesPage}/>);
 

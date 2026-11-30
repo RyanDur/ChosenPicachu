@@ -164,7 +164,7 @@ const listed = ({open, high, low, close, bought, sold}: MadeUpBucket): string =>
   `${open} ${high} ${low} ${close} ${bought + sold}`;
 
 export const DrawnCandles: FC = () => {
-  const {buckets} = useBuckets().candles;
+  const {candles: {buckets}, allDrawn} = useBuckets();
   return <section className="drawn-by-hand">
     <p className="paragraph">A candle is one mark that carries four numbers for a bucket of time: the price the bucket
       opened at, the price it closed at, and the highest and the lowest it reached. The body runs from open to close,
@@ -182,8 +182,8 @@ export const DrawnCandles: FC = () => {
       the buckets, each time a bucket is added. The listing shows what they wrote for the buckets drawn now, rounded to
       tenths.</p>
     <WorkingCode paths={['src/pages/Demos/Charts/Candles/candle-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
-    <Verdict>{`${buckets.length} buckets, ${buckets.length} candles. Add a bucket, and every candle slides to its new `
-      + 'place and size.'}</Verdict>
+    <Verdict>{`${buckets.length} buckets, ${buckets.length} candles.`
+      + (allDrawn ? '' : ' Add a bucket, and every candle slides to its new place and size.')}</Verdict>
     <p className="paragraph">All the heights come from one scale, the lowest price of any bucket at the bottom and the
       highest at the top. A body always gets at least one unit of height, so a bucket that closed where it opened
       still shows.</p>
