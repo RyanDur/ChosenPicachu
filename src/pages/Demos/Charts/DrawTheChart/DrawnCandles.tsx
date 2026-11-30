@@ -11,6 +11,8 @@ import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listing-lines';
 import {MadeUpBucket} from './made-up-buckets';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 
 const styleAttributeLines = ({x, foot, width, height}: Place): string[] => [
   '        style="',
@@ -167,16 +169,19 @@ const TheDrawing: FC = () => {
 const bucketNumbers = ({open, high, low, close, bought, sold}: MadeUpBucket): string =>
   `${open} ${high} ${low} ${close} ${bought + sold}`;
 
+const measuredHeightAt = accordionParts.addressOf('the-measured-height');
+
 export const DrawnCandles: FC = () => {
   const {candles: {buckets}, allDrawn} = useBuckets();
   return <section className="drawn-by-hand">
     <p className="paragraph">A candle is one mark that carries four numbers for a bucket of time: the price the bucket
       opened at, the price it closed at, and the highest and the lowest it reached. The body runs from open to close,
       green when the price rose and orange when it fell. The wick runs from high to low.</p>
-    <p className="paragraph">Every bar on these charts is the same rect, one unit wide and one unit tall. CSS moves it
-      to its place and stretches it to its size with a transform, and four custom properties carry the numbers.
-      Because the size is a transform, the browser slides a bar to its new size when a bucket is added. A second
-      rect, set a little down and to the right, gives the bar its depth.</p>
+    <p className="paragraph">Every bar on these charts is the same rect, the SVG element for a rectangle, one unit wide
+      and one unit tall. CSS moves it to its place and stretches it to its size with a transform, which moves and
+      scales a shape without moving anything around it, and four <DemoLink to={measuredHeightAt}>custom
+        properties</DemoLink> carry the numbers. Because the size is a transform, the browser slides a bar to its
+      new size when a bucket is added. A second rect, set a little down and to the right, gives the bar its depth.</p>
     <BucketButtons><p className="caption monospaced">open, high, low, close, volume: {buckets
       .map(bucketNumbers).join(' | ')}</p></BucketButtons>
     <TheDrawing/>
