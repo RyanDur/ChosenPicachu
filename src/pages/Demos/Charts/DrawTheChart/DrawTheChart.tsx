@@ -14,7 +14,7 @@ import {Drawing, handDrawn, PrintedPoint} from './hand-drawn';
 import {sideOf} from '../sides';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
-import {shown} from './shown';
+import {listingLines} from './listing-lines';
 import {DrawnCandles} from './DrawnCandles';
 import {OffersAChart} from '@pages/Demos/OffersAChart';
 import {useControls} from '@pages/Demos/Controls';
@@ -53,17 +53,19 @@ const HtmlListing: FC = () => {
   const {first, points, side} = useBuckets().drawing;
   return <AnnotatedListing heading="HTML · what it means, and when we change it">
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown([`<svg class="hand-drawn-line ${side}"`])}/></PieceCode>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        `<svg class="hand-drawn-line ${side}"`
+      ])}/></PieceCode>
       <PieceNote when="Changes when the newest close crosses the first.">hand-drawn-line never changes. buy-side
         while the newest close is at or above the first, sell-side below it.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown(['     aria-hidden="true"'])}/></PieceCode>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['     aria-hidden="true"'])}/></PieceCode>
       <PieceNote when="Never changes.">Hides the drawing from screen readers. The words around it say what it
         shows.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown([
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         `     viewBox="0 0 ${handDrawn.width} ${handDrawn.height}"`,
         '     preserveAspectRatio="none">'
       ])}/></PieceCode>
@@ -73,7 +75,7 @@ const HtmlListing: FC = () => {
         its box without keeping its shape.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown([
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '  <line class="first-close"',
         `        x1="0" x2="${handDrawn.width}"`,
         `        y1="${first.y}" y2="${first.y}"/>`
@@ -84,7 +86,7 @@ const HtmlListing: FC = () => {
         both the height of the first close, so it runs level. The script sets it from the first close.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown([
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '  <polyline class="trend" fill="none"',
         ...pointsLines(points)
       ])}/></PieceCode>
@@ -93,7 +95,7 @@ const HtmlListing: FC = () => {
         filling the shape the line encloses. The script sets the list from the closes.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown([
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '  <line class="newest-close"',
         '        stroke-linecap="round"',
         '        vector-effect="non-scaling-stroke"/>',
@@ -109,31 +111,44 @@ const CssListing: FC = () => {
   const {newest} = useBuckets().drawing;
   return <AnnotatedListing heading="CSS · what it means, and when we change it">
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['.hand-drawn-line {', '  overflow: visible;', '}'])}/>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '.hand-drawn-line {',
+        '  overflow: visible;',
+        '}'
+      ])}/>
       </PieceCode>
       <PieceNote when="Never changes.">Lets the dot and the line draw past the drawing’s edge, so a close at the top
         or bottom shows whole.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['.trend {', '  stroke: currentColor;'])}/></PieceCode>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '.trend {',
+        '  stroke: currentColor;'
+      ])}/></PieceCode>
       <PieceNote when="Never changes.">Draws the line in the color of the text around it.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-width: 2px;'])}/></PieceCode>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain(['  stroke-width: 2px;'])}/></PieceCode>
       <PieceNote when="Never changes.">Draws the line 2 pixels thick.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-linejoin: round;', '  stroke-linecap: round;'])}/>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '  stroke-linejoin: round;',
+        '  stroke-linecap: round;'
+      ])}/>
       </PieceCode>
       <PieceNote when="Never changes.">Rounds the line’s bends and its two ends.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['  vector-effect: non-scaling-stroke;', '}'])}/></PieceCode>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '  vector-effect: non-scaling-stroke;',
+        '}'
+      ])}/></PieceCode>
       <PieceNote when="Never changes.">Keeps the line the same thickness however far the drawing is
         stretched.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown([
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '.first-close {',
         '  stroke: rgb(55, 55, 55);'
       ])}/></PieceCode>
@@ -141,7 +156,7 @@ const CssListing: FC = () => {
         line.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown([
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '  stroke-width: 1px;',
         '  vector-effect: non-scaling-stroke;'
       ])}/></PieceCode>
@@ -149,11 +164,11 @@ const CssListing: FC = () => {
         far the drawing is stretched.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-dasharray: 4 3;', '}'])}/></PieceCode>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain(['  stroke-dasharray: 4 3;', '}'])}/></PieceCode>
       <PieceNote when="Never changes.">Draws the line as dashes: 4 pixels of line, then 3 pixels of gap.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown([
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '.newest-close {',
         '  stroke: currentColor;',
         '  stroke-width: 8px;'
@@ -161,7 +176,7 @@ const CssListing: FC = () => {
       <PieceNote when="Never changes.">A stroke 8 pixels thick. The round cap makes it a dot 8 pixels wide.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown([
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         `  translate: ${newest.x}px ${newest.y}px;`,
         '  transition: translate 300ms ease-out;',
         '}'
@@ -172,12 +187,16 @@ const CssListing: FC = () => {
         close.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['.buy-side {', '  color: rgb(81, 99, 86);', '}'])}/>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain(['.buy-side {', '  color: rgb(81, 99, 86);', '}'])}/>
       </PieceCode>
       <PieceNote when="Never changes.">Green, for a newest close at or above the first.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['.sell-side {', '  color: rgb(186, 45, 11);', '}'])}/>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '.sell-side {',
+        '  color: rgb(186, 45, 11);',
+        '}'
+      ])}/>
       </PieceCode>
       <PieceNote when="Never changes.">Orange, for a newest close below the first.</PieceNote>
     </Piece>

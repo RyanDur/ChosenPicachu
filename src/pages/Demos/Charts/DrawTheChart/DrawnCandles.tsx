@@ -10,7 +10,7 @@ import {handDrawnCandles} from './hand-drawn-candles';
 import {printed} from './printed';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
-import {shown} from './shown';
+import {listingLines} from './listing-lines';
 
 const placedLines = (selector: string, {x, foot, width, height}: Place): string[] => [
   `${selector} {`,
@@ -25,12 +25,14 @@ const HtmlListing: FC = () => {
   const [first] = useBuckets().candles.bodies;
   return <AnnotatedListing heading="HTML · what it means, and when we change it">
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown(['<svg viewBox="0 0 240 80">'])}/></PieceCode>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['<svg viewBox="0 0 240 80">'])}/></PieceCode>
       <PieceNote when="Never changes.">The drawing’s own coordinates: 240 across and 80 down, from 0,0 in the top
         left. The volume under it is a second drawing, 240 by 24.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown([`  <g class="candle first ${sideOf[first.direction]}">`])}/>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        `  <g class="candle first ${sideOf[first.direction]}">`
+      ])}/>
       </PieceCode>
       <PieceNote when="The side class changes when the candle changes direction.">A group. It draws nothing itself.
         Its side class colors the body and its wall: green when the bucket closed higher than it opened, orange when
@@ -38,7 +40,7 @@ const HtmlListing: FC = () => {
         so the CSS can give it its numbers.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown([
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '    <rect class="shape side-wall"',
         '          y="-1" width="1" height="1"/>'
       ])}/></PieceCode>
@@ -47,14 +49,14 @@ const HtmlListing: FC = () => {
         It carries no place and no size of its own. This one is the wall, drawn first, so it sits behind.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown([
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '    <line class="wick shape drawn"',
         '          y1="-1" y2="0"/>'
       ])}/></PieceCode>
       <PieceNote when="Never changes.">The wick: a line one unit tall, with its foot at 0,0.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown([
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '    <rect class="shape side-face"',
         '          y="-1" width="1" height="1"/>'
       ])}/></PieceCode>
@@ -62,7 +64,7 @@ const HtmlListing: FC = () => {
         wall and the wick.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={shown(['  </g>', '  …', '</svg>'])}/></PieceCode>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['  </g>', '  …', '</svg>'])}/></PieceCode>
       <PieceNote when="A new group arrives with each new bucket.">One group like this for each bucket.</PieceNote>
     </Piece>
   </AnnotatedListing>;
@@ -74,7 +76,7 @@ const CssListing: FC = () => {
   const changesWithTheBucket = 'These numbers change when a trade changes the bucket, and when a bucket is added.';
   return <AnnotatedListing heading="CSS · what it means, and when we change it">
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown([
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '.shape {',
         '  transform-box: fill-box;',
         '  transform-origin: 0 100%;'
@@ -84,7 +86,7 @@ const CssListing: FC = () => {
         className="monospaced">0 100%</code> is its bottom left.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown([
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '  transform:',
         '    translate(var(--shape-x),',
         '              var(--shape-foot))',
@@ -95,12 +97,15 @@ const CssListing: FC = () => {
         place. It reads four custom properties, values we name ourselves and set further down.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(['  transition: transform 300ms ease-out;', '}'])}/></PieceCode>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '  transition: transform 300ms ease-out;',
+        '}'
+      ])}/></PieceCode>
       <PieceNote when="Never changes.">When the properties change, the browser slides the bar to its new place and
         size over 300 milliseconds.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown([
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '.side-face { fill: var(--side-face); }',
         '.side-wall { fill: var(--side-wall); }'
       ])}/></PieceCode>
@@ -109,7 +114,7 @@ const CssListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS"
-        lines={shown(placedLines('.first .side-face',
+        lines={listingLines.plain(placedLines('.first .side-face',
           {x: first.x, foot: bodyFoot, width: first.width, height: first.bodyHeight}))}/>
       </PieceCode>
       <PieceNote when={changesWithTheBucket}>The first candle’s body. <code
@@ -119,7 +124,7 @@ const CssListing: FC = () => {
         many times wider and taller than one unit it is.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(placedLines('.first .side-wall', {
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain(placedLines('.first .side-wall', {
         x: first.x + barDepth.across,
         foot: bodyFoot + barDepth.down,
         width: first.width,
@@ -128,7 +133,7 @@ const CssListing: FC = () => {
       <PieceNote when={changesWithTheBucket}>Its wall: the same size, 1 further across and 1.5 further down.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(placedLines('.first .wick', {
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain(placedLines('.first .wick', {
         x: first.center,
         foot: first.wickBottom,
         width: 1,
