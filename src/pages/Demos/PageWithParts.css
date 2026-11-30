@@ -25,15 +25,16 @@
 }
 
 :root:has(.parts-head > .pill-glider) {
-  --parts-dial-reach: var(--base-x-5);
+  --parts-dial-rows: 1;
+  --parts-dial-reach: calc(var(--base-x-5) * var(--parts-dial-rows));
+  --parts-head-reach: calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--base-x-2));
 
   @media (pointer: coarse) {
-    --parts-dial-reach: var(--finger-reach);
+    --parts-dial-reach: calc(var(--finger-reach) * var(--parts-dial-rows));
   }
 
   @media (width < 44em) {
-    --parts-head-reach:
-      calc(var(--parts-count-reach) + max(var(--parts-dial-reach), var(--parts-button-reach)) + var(--base-x-2));
+    --parts-dial-rows: 2;
   }
 
   @media (width < 22em) {
@@ -95,13 +96,15 @@
 }
 
 .parts-head > .pill-glider {
-  justify-self: center;
-  align-self: center;
+  grid-row: 2;
+  justify-self: start;
+  margin-block: var(--base);
+}
 
+:is(.parts-head, .parts-panel) > .pill-glider {
   @media (width < 44em) {
-    grid-row: 2;
-    justify-self: start;
-    margin-block: var(--base);
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -162,9 +165,7 @@
 }
 
 .parts-head:has(> .pill-glider) {
-  @media (width < 44em) {
-    grid-template-rows: var(--parts-count-reach) auto;
-  }
+  grid-template-rows: var(--parts-count-reach) auto;
 
   @media (width < 22em) {
     grid-template-rows: var(--parts-count-reach) auto auto;
@@ -221,6 +222,13 @@
       pointer-events: auto;
       grid-column: 3;
       inline-size: calc(100cqi * 7 / 21);
+    }
+
+    @media (pointer: coarse) {
+      & > .pill-glider {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
   }
 
