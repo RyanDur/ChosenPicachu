@@ -224,11 +224,9 @@
       inline-size: calc(100cqi * 7 / 21);
     }
 
-    @media (pointer: coarse) {
-      & > .pill-glider {
-        grid-auto-flow: row;
-        grid-template-columns: repeat(2, 1fr);
-      }
+    & > .pill-glider {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
