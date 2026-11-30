@@ -27,10 +27,10 @@ export const PageWithParts: FC<PropsWithChildren> = ({children}) => {
         aria-controls={listId}
         onClick={showOrHide}>{shown ? 'Hide parts' : 'Show parts'}</button>
     </header>
-    <nav aria-label="Parts" className="parts-panel">
+    <section className="parts-panel">
       {offersAChart && shown && <ChartDial captioned/>}
-      <PartsIndex id={listId}><PartsList/></PartsIndex>
-    </nav>
+      <nav aria-label="Parts"><PartsIndex id={listId}><PartsList/></PartsIndex></nav>
+    </section>
     <section className="beside-the-parts">{children}</section>
   </>;
 };

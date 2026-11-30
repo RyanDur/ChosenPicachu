@@ -20,6 +20,14 @@ describe('choosing the chart part 1 draws', () => {
     expect(await chartChooser.chosen()).toHaveAccessibleName('the price line');
   });
 
+  test('should offer the chooser beside the parts navigation, not among its links', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    await chartChooser.offered();
+
+    expect(await chartChooser.amongTheParts()).not.toBeInTheDocument();
+  });
+
   test('should draw a candle for each bucket once the reader chooses candles', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
