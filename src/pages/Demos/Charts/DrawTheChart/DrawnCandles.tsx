@@ -12,7 +12,7 @@ import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listing-lines';
 import {MadeUpBucket} from './made-up-buckets';
 
-const styled = ({x, foot, width, height}: Place): string[] => [
+const styleAttributeLines = ({x, foot, width, height}: Place): string[] => [
   '        style="',
   `          --shape-x: ${printed.tenths(x)}px;`,
   `          --shape-foot: ${printed.tenths(foot)}px;`,
@@ -59,7 +59,7 @@ const HtmlListing: FC = () => {
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '      <rect class="shape side-wall"',
         '        y="-1" width="1" height="1"',
-        ...styled(wall)
+        ...styleAttributeLines(wall)
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>The unit rect, one unit wide and one tall. <code
         className="monospaced">y="-1"</code> puts its top one unit above zero, so its bottom left corner sits at 0,0.
@@ -74,7 +74,7 @@ const HtmlListing: FC = () => {
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '      <line class="wick shape drawn"',
         '        y1="-1" y2="0"',
-        ...styled(wick)
+        ...styleAttributeLines(wick)
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>The wick: a line one unit tall with its foot at 0,0, stood at the
         bucket’s lowest price and stretched to reach the highest.</PieceNote>
@@ -83,7 +83,7 @@ const HtmlListing: FC = () => {
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '      <rect class="shape side-face"',
         '        y="-1" width="1" height="1"',
-        ...styled(body)
+        ...styleAttributeLines(body)
       ])}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>The face: the same rect, at the body’s own place. It is drawn last, so it
         sits in front of the wall and the wick.</PieceNote>
@@ -151,7 +151,7 @@ const TheDrawing: FC = () => {
       <ShapedCandles.Provider value={{
         candles,
         bodies,
-        bars: volumes,
+        volumes,
         drawingWidth: handDrawnCandles.width,
         candlesHeight: handDrawnCandles.height,
         volumeHeight: handDrawnCandles.volumeHeight
@@ -164,7 +164,7 @@ const TheDrawing: FC = () => {
   </figure>;
 };
 
-const listed = ({open, high, low, close, bought, sold}: MadeUpBucket): string =>
+const bucketNumbers = ({open, high, low, close, bought, sold}: MadeUpBucket): string =>
   `${open} ${high} ${low} ${close} ${bought + sold}`;
 
 export const DrawnCandles: FC = () => {
@@ -178,7 +178,7 @@ export const DrawnCandles: FC = () => {
       Because the size is a transform, the browser slides a bar to its new size when a bucket is added. A second
       rect, set a little down and to the right, gives the bar its depth.</p>
     <BucketButtons><p className="caption monospaced">open, high, low, close, volume: {buckets
-      .map(listed).join(' | ')}</p></BucketButtons>
+      .map(bucketNumbers).join(' | ')}</p></BucketButtons>
     <TheDrawing/>
     <HtmlListing/>
     <CssListing/>
