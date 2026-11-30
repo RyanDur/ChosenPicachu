@@ -92,6 +92,15 @@ describe('the tables tab’s parts, each on its own page', () => {
     ]);
   });
 
+  test('the need’s page links the z-index part that reads needs out of what someone said', async () => {
+    render(<TestApp at={theNeedsPage}/>);
+
+    await tablesTab().place();
+
+    expect(demoPage.linksToPageIn(tablesTab().buildsOn(), demosAt('z-index/lets-build-this-feature')))
+      .toEqual([['Let’s build this feature', demosAt('z-index/lets-build-this-feature')]]);
+  });
+
   test('the build chosen on the tables tab carries into the part it opens', async () => {
     render(<TestApp at={demosAt('tables', '?world=vanilla')}/>);
 
