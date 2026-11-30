@@ -52,6 +52,27 @@ describe('the workspace part', () => {
 
       expect(await theWorkspacePart.verdict()).toHaveTextContent(/^1 chart on the desk: Pie\.$/);
     });
+
+    test('should say a reader who just arrived has no earlier address to go back to', async () => {
+      render(<TestApp at={chartPageAt('the-workspace')} environment={{history: {state: {idx: 0}}}}/>);
+
+      expect(await theWorkspacePart.backLine())
+        .toHaveTextContent(/^Back: no earlier address yet\. Change the desk, then press Back\.$/);
+    });
+
+    test('should count one earlier address to go back to', async () => {
+      render(<TestApp at={chartPageAt('the-workspace')} environment={{history: {state: {idx: 1}}}}/>);
+
+      expect(await theWorkspacePart.backLine()).toHaveTextContent(new RegExp('^Back: 1 earlier address to go back to\\. '
+        + 'An add, a removal and a move with the arrow keys each leave one\\. A drag leaves none\\.$'));
+    });
+
+    test('should count every earlier address to go back to', async () => {
+      render(<TestApp at={chartPageAt('the-workspace')} environment={{history: {state: {idx: 3}}}}/>);
+
+      expect(await theWorkspacePart.backLine()).toHaveTextContent(new RegExp('^Back: 3 earlier addresses to go back to\\. '
+        + 'An add, a removal and a move with the arrow keys each leave one\\. A drag leaves none\\.$'));
+    });
   });
 
   test('should offer a messy desk to try, keeping the reader\'s other dials', async () => {
