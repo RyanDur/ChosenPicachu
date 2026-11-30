@@ -274,7 +274,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(new Set(await tablesTab().sketchCells(theSketchDrawn))).toEqual(new Set(['']));
   });
 
-  test('the sketch’s page ends on what a design cannot tell us', async () => {
+  test('the sketch’s page puts what a design cannot tell us last among its headings', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     expect(await tablesTab().lastTitleIn(theSketch)).toBe(unanswered);
