@@ -39,7 +39,7 @@ describe('the recipe of the tutorial Move a column', () => {
     expect(recipeFolds.tally(recipeFolds.story(await tablesTab().recipe(part), columnStory))).toHaveTextContent(/^3 steps$/);
   });
 
-  test('should teach nothing about rows', async () => {
+  test('should leave out the row story', async () => {
     render(<TestApp at="/"><ColumnRecipe/></TestApp>);
 
     expect(recipeFolds.queryStory(await tablesTab().recipe(part), 'The trader can move a row')).not.toBeInTheDocument();
