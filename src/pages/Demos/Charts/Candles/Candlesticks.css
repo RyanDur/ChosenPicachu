@@ -2,6 +2,7 @@
   display: block;
   inline-size: 100%;
   block-size: var(--base-x-32_5);
+  padding: var(--base) 0 var(--base-x-0_5);
 
   .candle {
     .wick {
@@ -15,4 +16,5 @@
   display: block;
   inline-size: 100%;
   block-size: var(--base-x-7_5);
+  padding: var(--base) 0 var(--base-x-0_5);
 }
