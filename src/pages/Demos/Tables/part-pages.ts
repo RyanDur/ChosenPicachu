@@ -2,7 +2,7 @@ import {Maybe, maybe} from '@ryandur/sand';
 import names from '@navigation/names.json';
 import {demoTab, DemoTopics} from '@pages/Demos';
 import {designHeading, needHeading, storiesHeading} from '@pages/Demos/headings';
-import type {Place} from '@pages/Demos/useCarriedAddress';
+import type {Place} from '@navigation/search-params';
 
 export type TablePart = keyof typeof names.tableParts;
 

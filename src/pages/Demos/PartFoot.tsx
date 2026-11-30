@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {Link} from 'react-router';
 import {DemoTopics} from './demo-topics';
 import {demoTab} from './demo-tab';
-import {useCarriedAddress} from './useCarriedAddress';
+import {useCarriedAddress} from '@navigation/search-params';
 import {useThePart} from './useThePart';
 import './PartFoot.css';
 

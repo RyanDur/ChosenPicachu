@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Link, useLocation} from 'react-router';
 import {demoTab} from './demo-tab';
-import {useCarriedAddress} from './useCarriedAddress';
+import {useCarriedAddress} from '@navigation/search-params';
 import {useShownTopic} from './useShownTopic';
 import './TabPager.css';
 

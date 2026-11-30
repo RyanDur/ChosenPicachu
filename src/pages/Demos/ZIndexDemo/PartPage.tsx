@@ -6,7 +6,7 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {Behind, Beside, Onward, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
-import {useCarriedAddress} from '@pages/Demos/useCarriedAddress';
+import {useCarriedAddress} from '@navigation/search-params';
 import {demoTab, DemoTopics} from '@pages/Demos';
 import {ZIndexPart, zIndexParts} from './part-pages';
 import {WhyThirdIsOnTop} from './WhyThirdIsOnTop';

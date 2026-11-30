@@ -2,7 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {Link} from 'react-router';
 import {not} from '@ryandur/sand';
 import {classNames, PropsWithClassName} from '@components';
-import {useCarriedAddress} from '@pages/Demos/useCarriedAddress';
+import {useCarriedAddress} from '@navigation/search-params';
 
 type Props = PropsWithClassName<PropsWithChildren<{to: string; heading?: string; 'aria-current'?: 'page'}>>;
 

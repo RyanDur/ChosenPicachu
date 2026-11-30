@@ -1,7 +1,7 @@
 import {Behind, Beside, Onward} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
 import {DemoTopics} from '@pages/Demos';
-import {useCarriedAddress} from '@pages/Demos/useCarriedAddress';
+import {useCarriedAddress} from '@navigation/search-params';
 import {PartPlace} from './part-pages';
 import {BookPart, tablesBook} from './tables-book';
 

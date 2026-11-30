@@ -1,7 +1,7 @@
 import {Behind, Beside, Onward} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
 import {demoTab, DemoTopics} from '@pages/Demos';
-import {useCarriedAddress} from '@pages/Demos/useCarriedAddress';
+import {useCarriedAddress} from '@navigation/search-params';
 import {ChartPart, chartsBook} from './charts-book';
 
 type PlaceInTheBook = {place: string; previous: Behind; next: Onward};

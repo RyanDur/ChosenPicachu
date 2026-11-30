@@ -1,7 +1,7 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import names from '@navigation/names.json';
 import {demoTab, DemoTopics} from '@pages/Demos';
-import type {Place} from '@pages/Demos/useCarriedAddress';
+import type {Place} from '@navigation/search-params';
 
 export type AccordionPart = keyof typeof names.accordions;
 
