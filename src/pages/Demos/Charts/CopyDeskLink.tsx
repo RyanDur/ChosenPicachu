@@ -1,6 +1,7 @@
 import {FC, useState} from 'react';
 import {asyncTryCatch, maybe} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
+import {DemoButton} from '@pages/Demos/DemoButton';
 import {useDeskLink} from './useDeskLink';
 
 type Copy = 'unasked' | 'asked' | 'copied' | 'refused';
@@ -27,9 +28,9 @@ export const CopyDeskLink: FC = () => {
       answered('refused'));
   };
   return <>
-    <button type="button" className="button primary reachable"
+    <DemoButton type="button" className="button primary reachable"
       disabled={deskLink.either(() => false, () => true)}
-      onClick={() => deskLink.map(copies)}>{offer}</button>
+      onClick={() => deskLink.map(copies)}>{offer}</DemoButton>
     <output>{outcomes[press.copy]}</output>
   </>;
 };
