@@ -12,7 +12,7 @@ export const tablesListed: readonly PartsGroup[] = [
   {
     label: 'Build it, one story to a part',
     entries: [
-      ...tableParts.storyParts.map(entryOf),
+      ...tableParts.stories.map(entryOf),
       ...tableTutorials.all().map(tutorial => ({
         to: tableTutorials.addressOf(tutorial),
         name: tableTutorials.nameOf(tutorial),

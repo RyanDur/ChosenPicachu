@@ -40,7 +40,7 @@ export const tablesTab = () => ({
   partLink,
   follow: async (name: string): Promise<void> => userEvent.click(await link(name)),
   followPart: async (name: string): Promise<void> => userEvent.click(await partLink(name)),
-  storyPartsListed: async (): Promise<string[]> =>
+  storiesListed: async (): Promise<string[]> =>
     within(await screen.findByRole('list', {name: 'Build it, one story to a part'}, untilTheTablesTabRenders))
       .getAllByRole('link').map(anchor => computeAccessibleName(anchor)),
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
