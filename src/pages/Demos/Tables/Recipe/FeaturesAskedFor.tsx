@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
-import {CellHeading} from './CellHeading';
+import {cellHeadingLook} from './cellHeadingLook';
 
 const heading = {feature: 'the feature', askedFor: 'asked for by', mouse: 'by mouse', keyboard: 'by keyboard'};
 
@@ -34,9 +34,9 @@ export const FeaturesAskedFor: FC = () =>
         {features.map(({feature, askedFor, mouse, keyboard}) =>
           <tr className="tutorial-row" key={feature}>
             <th className="tutorial-cell" scope="row">{feature}</th>
-            <td className="tutorial-cell clue"><CellHeading>{heading.askedFor}</CellHeading>{' '}<span className="italic">{askedFor}</span></td>
-            <td className="tutorial-cell muted-ink"><CellHeading>{heading.mouse}</CellHeading>{' '}{mouse}</td>
-            <td className="tutorial-cell muted-ink"><CellHeading>{heading.keyboard}</CellHeading>{' '}{keyboard}</td>
+            <td className="tutorial-cell clue"><span className={cellHeadingLook}>{heading.askedFor}</span>{' '}<span className="italic">{askedFor}</span></td>
+            <td className="tutorial-cell muted-ink"><span className={cellHeadingLook}>{heading.mouse}</span>{' '}{mouse}</td>
+            <td className="tutorial-cell muted-ink"><span className={cellHeadingLook}>{heading.keyboard}</span>{' '}{keyboard}</td>
           </tr>)}
       </tbody>
     </table>
