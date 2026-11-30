@@ -10,7 +10,7 @@ describe('the drag sort recipe', () => {
   test('should link the drag sort tab where it explains the row grip, after the tabs its other parts come from', async () => {
     render(<TestApp at="/"><Recipe/></TestApp>);
 
-    expect(demoPage.linksToTabsIn(await tablesTab().recipe('drag sort'))).toEqual([
+    expect(demoPage.linksToTabsIn(await tablesTab().recipe('Drag sort'))).toEqual([
       ['Drag sort list demo', demosAt('drag-and-drop')],
       ['Charts tab', demosAt('charts')],
       ['drag sort tab', demosAt('drag-and-drop')]
@@ -19,7 +19,7 @@ describe('the drag sort recipe', () => {
 
   test('should open the recipe with its stories closed', async () => {
     render(<TestApp at="/"><Recipe/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
 
     expect(recipe).toBeVisible();
     expect(recipeFolds.story(recipe, 'The trader can sort by column')).not.toHaveAttribute('open');
@@ -28,7 +28,7 @@ describe('the drag sort recipe', () => {
 
   test('opening the sort by column story shows the drag build with its steps closed', async () => {
     render(<TestApp at="/"><Recipe/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
 
     await recipeFolds.press(recipe, 'The trader can sort by column');
 
@@ -39,29 +39,29 @@ describe('the drag sort recipe', () => {
 
   test('the drag build in plain HTML links its implementation to its file on GitHub', async () => {
     render(<TestApp at="/?world=vanilla"><Recipe/></TestApp>);
-    await tablesTab().recipe('drag sort');
+    await tablesTab().recipe('Drag sort');
 
-    expect((await tablesTab().linksIn('drag sort', 'the implementation'))[0]).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/builds/Eager.ts');
+    expect((await tablesTab().linksIn('Drag sort', 'the implementation'))[0]).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/builds/Eager.ts');
   });
 
   test('should link the drag build out to the drag sort list demo, its implementation and insertBefore', async () => {
     render(<TestApp at="/"><Recipe/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
 
     await recipeFolds.press(recipe, 'The trader can sort by column');
 
-    expect((await tablesTab().linksIn('drag sort', /Drag sort list demo/))[0]).toHaveAttribute('href', '/demos/drag-and-drop/');
-    expect((await tablesTab().linksIn('drag sort', 'the implementation'))[0]).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/tree/main/src/pages/Demos/Tables/Builds/EagerTable');
-    expect((await tablesTab().linksIn('drag sort', 'insertBefore'))[0]).toHaveAttribute('href', expect.stringContaining('developer.mozilla.org/en-US/docs/Web/API/Node/insertBefore'));
+    expect((await tablesTab().linksIn('Drag sort', /Drag sort list demo/))[0]).toHaveAttribute('href', '/demos/drag-and-drop/');
+    expect((await tablesTab().linksIn('Drag sort', 'the implementation'))[0]).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/tree/main/src/pages/Demos/Tables/Builds/EagerTable');
+    expect((await tablesTab().linksIn('Drag sort', 'insertBefore'))[0]).toHaveAttribute('href', expect.stringContaining('developer.mozilla.org/en-US/docs/Web/API/Node/insertBefore'));
   });
 
   test('the recipe teaches whatever the dials are set to', async () => {
     render(<TestApp at="/"><Recipe/><TableControls/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
     await recipeFolds.press(recipe, 'The trader can sort by column');
     await recipeFolds.press(recipe, 'The trader can sort by row');
 
-    await tablesTab().chooseInRecipe('drag sort', 'Lazy', 'Keep', 'Static');
+    await tablesTab().chooseInRecipe('Drag sort', 'Lazy', 'Keep', 'Static');
 
     expect(recipeFolds.story(recipe, 'The trader can sort by row')).toHaveAttribute('open');
     expect(recipeFolds.stepTitled(recipe, 'Hold still, dispatch on release')).toBeInTheDocument();
@@ -73,7 +73,7 @@ describe('the drag sort recipe', () => {
 
   test('with no dials in the address, the recipe teaches the build the table controls read out', async () => {
     render(<TestApp at="/"><Recipe/><TableControls/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
 
     await recipeFolds.press(recipe, 'The trader can sort by column');
 
@@ -85,8 +85,8 @@ describe('the drag sort recipe', () => {
 
   test('the keyboard track teaches the same sort with the arrow keys', async () => {
     render(<TestApp at="/"><Recipe/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
-    await tablesTab().chooseInRecipe('drag sort', 'By keyboard');
+    const recipe = await tablesTab().recipe('Drag sort');
+    await tablesTab().chooseInRecipe('Drag sort', 'By keyboard');
 
     expect(recipeFolds.stepTitled(recipe, 'Give focus a place to land')).toBeInTheDocument();
     expect(recipeFolds.stepTitled(recipe, 'The arrows give the direction')).toBeInTheDocument();
@@ -95,15 +95,15 @@ describe('the drag sort recipe', () => {
     await recipeFolds.press(recipe, 'The trader can sort by column');
     expect(recipeFolds.stepTitled(recipe, 'Turn the arrows vertical')).toBeInTheDocument();
     expect(recipeFolds.story(recipe, 'The trader can sort by row')).toBeInTheDocument();
-    expect(await tablesTab().radioIn('drag sort', 'Lazy')).not.toBeInTheDocument();
+    expect(await tablesTab().radioIn('Drag sort', 'Lazy')).not.toBeInTheDocument();
   });
 
   test('the keyboard track answers the motion dial', async () => {
     render(<TestApp at="/?track=keyboard"><Recipe/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
     expect(recipeFolds.stepTitled(recipe, 'Both parties slide')).toBeInTheDocument();
 
-    await tablesTab().chooseInRecipe('drag sort', 'Static');
+    await tablesTab().chooseInRecipe('Drag sort', 'Static');
 
     expect(recipeFolds.stepTitled(recipe, 'Cut on the keypress')).toBeInTheDocument();
     expect(recipeFolds.queryStepTitled(recipe, 'Both parties slide')).not.toBeInTheDocument();
@@ -111,23 +111,23 @@ describe('the drag sort recipe', () => {
 
   test('switching back to the pointer track restores its road', async () => {
     render(<TestApp at="/?track=keyboard"><Recipe/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
 
-    await tablesTab().chooseInRecipe('drag sort', 'By pointer');
+    await tablesTab().chooseInRecipe('Drag sort', 'By pointer');
 
     expect(recipeFolds.stepTitled(recipe, 'Hold the pointer from the lift')).toBeInTheDocument();
   });
 
   test('the chosen track travels in the url', async () => {
     render(<TestApp at="/?track=keyboard"><Recipe/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
     expect(recipeFolds.stepTitled(recipe, 'The arrows give the direction')).toBeInTheDocument();
     expect(recipeFolds.queryStepTitled(recipe, 'Hold the pointer from the lift')).not.toBeInTheDocument();
   });
 
   test('a story folds shut without folding the story beside it', async () => {
     render(<TestApp at="/"><Recipe/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
     await recipeFolds.press(recipe, 'The trader can sort by column');
     await recipeFolds.press(recipe, 'The trader can sort by row');
 
@@ -139,7 +139,7 @@ describe('the drag sort recipe', () => {
 
   test('at the lazy pace, carrying the real thing with motion shows the lazy build’s column', async () => {
     render(<TestApp at="/?pace=lazy&origin=hide&motion=animated"><Recipe/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
     await recipeFolds.press(recipe, 'The trader can sort by column');
 
     const carry = await recipeFolds.revealed(recipeFolds.stepHeaded(recipe, 'Carry the real thing'));
@@ -151,7 +151,7 @@ describe('the drag sort recipe', () => {
 
   test('at the lazy pace in plain HTML, the drag steps show the lazy build', async () => {
     render(<TestApp at="/?pace=lazy&world=vanilla"><Recipe/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
     await recipeFolds.press(recipe, 'The trader can sort by column');
     await recipeFolds.press(recipe, 'The trader can sort by row');
 
@@ -164,7 +164,7 @@ describe('the drag sort recipe', () => {
 
   test('on the keyboard track at the lazy pace, the arrow steps show the lazy build', async () => {
     render(<TestApp at="/?pace=lazy&track=keyboard"><Recipe/></TestApp>);
-    const recipe = await tablesTab().recipe('drag sort');
+    const recipe = await tablesTab().recipe('Drag sort');
     await recipeFolds.press(recipe, 'The trader can sort by column');
     await recipeFolds.press(recipe, 'The trader can sort by row');
 
@@ -178,7 +178,7 @@ describe('the drag sort recipe', () => {
   test('the sort tutorial stands on both tracks in the react world', async () => {
     render(<TestApp at="/?world=react"><Recipe/></TestApp>);
 
-    expect(recipeFolds.story(await tablesTab().recipe('drag sort'), 'The trader can sort by column')).toBeInTheDocument();
+    expect(recipeFolds.story(await tablesTab().recipe('Drag sort'), 'The trader can sort by column')).toBeInTheDocument();
     await tablesTab().pick('By keyboard');
     expect(await demoPage.findTitle('Give focus a place to land')).toBeInTheDocument();
   });
@@ -186,7 +186,7 @@ describe('the drag sort recipe', () => {
   test('the sort tutorial stands on both tracks in the vanilla world', async () => {
     render(<TestApp at="/?world=vanilla"><Recipe/></TestApp>);
 
-    expect(recipeFolds.story(await tablesTab().recipe('drag sort'), 'The trader can sort by column')).toBeInTheDocument();
+    expect(recipeFolds.story(await tablesTab().recipe('Drag sort'), 'The trader can sort by column')).toBeInTheDocument();
     await tablesTab().pick('By keyboard');
     expect(await demoPage.findTitle('Give focus a place to land')).toBeInTheDocument();
   });

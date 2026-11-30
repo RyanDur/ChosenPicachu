@@ -11,8 +11,8 @@ type Headers = {
 
 const sizeLine = /^Eight parts, about \d+ minutes\.$/;
 
-const recipe = (build: string): Promise<HTMLElement> =>
-  screen.findByRole('region', {name: `build the ${build} yourself`}, untilTheTablesTabRenders);
+const recipe = (part: string): Promise<HTMLElement> =>
+  screen.findByRole('region', {name: `build it yourself: ${part}`}, untilTheTablesTabRenders);
 const sketch = async (part: string): Promise<HTMLElement> =>
   within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders)).getByRole('figure');
 const link = async (name: string | RegExp): Promise<HTMLElement> => {
@@ -61,7 +61,7 @@ export const tablesTab = () => ({
   titlesIn: (page: HTMLElement): (string | null)[] =>
     within(page).getAllByRole('heading', {level: 2}).map(heading => heading.textContent),
   tableShown: (name: string): HTMLElement | null => screen.queryByRole('table', {name}),
-  recipeShown: (build: string): HTMLElement | null => screen.queryByRole('region', {name: `build the ${build} yourself`}),
+  recipeShown: (part: string): HTMLElement | null => screen.queryByRole('region', {name: `build it yourself: ${part}`}),
   frame: (): HTMLElement | null => screen.queryByTitle('the living table, in vanilla'),
   findRadios: (name: string): Promise<HTMLElement[]> => screen.findAllByRole('radio', {name, hidden: true}),
   pick: async (...radios: string[]): Promise<void> => {
@@ -75,14 +75,14 @@ export const tablesTab = () => ({
   drawnSketch: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
   sketchColumns: async (part: string): Promise<string[]> =>
     within(await sketch(part)).getAllByRole('columnheader').map(column => computeAccessibleName(column)),
-  linksIn: async (build: string, name: string | RegExp): Promise<HTMLElement[]> =>
-    within(await recipe(build)).getAllByRole('link', {name}),
-  radioIn: async (build: string, name: string): Promise<HTMLElement | null> => within(await recipe(build)).queryByRole('radio', {name}),
-  chooseInRecipe: async (build: string, ...dials: string[]): Promise<void> => {
+  linksIn: async (part: string, name: string | RegExp): Promise<HTMLElement[]> =>
+    within(await recipe(part)).getAllByRole('link', {name}),
+  radioIn: async (part: string, name: string): Promise<HTMLElement | null> => within(await recipe(part)).queryByRole('radio', {name}),
+  chooseInRecipe: async (part: string, ...dials: string[]): Promise<void> => {
     for (const name of dials) {
-      await userEvent.click(within(await recipe(build)).getByRole('radio', {name}));
+      await userEvent.click(within(await recipe(part)).getByRole('radio', {name}));
     }
   },
-  linkIn: async (build: string, name: string): Promise<HTMLElement> =>
-    within(await recipe(build)).getByRole('link', {name, hidden: true})
+  linkIn: async (part: string, name: string): Promise<HTMLElement> =>
+    within(await recipe(part)).getByRole('link', {name, hidden: true})
 });

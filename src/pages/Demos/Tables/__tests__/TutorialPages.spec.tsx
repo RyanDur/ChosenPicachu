@@ -30,7 +30,7 @@ describe('the table tutorials, each on its own page', () => {
     await tablesTab().followPart('Order the rows by a measure');
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(demosAt('tables/menu'));
-    expect(await tablesTab().recipe('sort menu')).toBeVisible();
+    expect(await tablesTab().recipe('Order the rows by a measure')).toBeVisible();
   });
 
   test('the tables tab shows none of the tutorials it lists', async () => {
@@ -38,9 +38,9 @@ describe('the table tutorials, each on its own page', () => {
 
     await tablesTab().partLink('Drag sort');
 
-    expect(tablesTab().recipeShown('drag sort')).not.toBeInTheDocument();
-    expect(tablesTab().recipeShown('sort menu')).not.toBeInTheDocument();
-    expect(tablesTab().recipeShown('drag resize')).not.toBeInTheDocument();
+    expect(tablesTab().recipeShown('Drag sort')).not.toBeInTheDocument();
+    expect(tablesTab().recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
+    expect(tablesTab().recipeShown('Widen a column')).not.toBeInTheDocument();
   });
 
   test('should give the sort menu its minutes on the tables tab, as 7 min', async () => {
@@ -52,10 +52,10 @@ describe('the table tutorials, each on its own page', () => {
   test('a tutorial’s page shows the live table, then only that tutorial', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
-    expect(await tablesTab().recipe('drag resize')).toBeVisible();
+    expect(await tablesTab().recipe('Widen a column')).toBeVisible();
     expect(aggregations.card()).toBeVisible();
-    expect(tablesTab().recipeShown('drag sort')).not.toBeInTheDocument();
-    expect(tablesTab().recipeShown('sort menu')).not.toBeInTheDocument();
+    expect(tablesTab().recipeShown('Drag sort')).not.toBeInTheDocument();
+    expect(tablesTab().recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
     expect(tablesTab().titleShown('Slice the design into stories')).not.toBeInTheDocument();
   });
 
@@ -68,7 +68,7 @@ describe('the table tutorials, each on its own page', () => {
   test('the drag sort tutorial’s page links the dials it glosses to the accordions tab', async () => {
     render(<TestApp at={demosAt('tables/sort')}/>);
 
-    await tablesTab().recipe('drag sort');
+    await tablesTab().recipe('Drag sort');
 
     expect(demoPage.linksToTabsIn(demoPage.part('Drag sort'))).toContainEqual(['dials', demosAt('accordions')]);
   });
@@ -155,7 +155,7 @@ describe('a link saved to an old tables tutorial address', () => {
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu'));
-    expect(await tablesTab().recipe('sort menu')).toBeVisible();
+    expect(await tablesTab().recipe('Order the rows by a measure')).toBeVisible();
   });
 
   test('should open the tutorial in the build the address carries', async () => {

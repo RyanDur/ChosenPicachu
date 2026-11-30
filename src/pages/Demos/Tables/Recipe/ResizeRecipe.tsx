@@ -18,6 +18,8 @@ import {TheImplementation} from './steps';
 import {WhatACustomPropertyIs} from './WhatACustomPropertyIs';
 import {WhatTheDomIs} from './WhatTheDomIs';
 import '../../Recipe/Recipe.css';
+import {tableTutorials} from '../tutorial-pages';
+import {buildItYourself} from './build-it-yourself';
 
 const ledgerCodes: Record<World, ReactNode> = {
   react: <Codes>
@@ -336,6 +338,6 @@ const WidenStory: FC = () => {
   </Story>;
 };
 
-export const ResizeRecipe: FC = () => <section aria-label="build the drag resize yourself" className="build-steps">
+export const ResizeRecipe: FC = () => <section aria-label={buildItYourself(tableTutorials.nameOf('resize'))} className="build-steps">
   <Stories><WidenStory/></Stories>
 </section>;

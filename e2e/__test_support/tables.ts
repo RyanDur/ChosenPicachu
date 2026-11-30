@@ -7,7 +7,7 @@ const storyAt = (page: Page, position: number): Locator =>
 export const tablesDemo = (page: Page) => ({
   tutorials: {
     title: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
-    firstStory: page.getByRole('region', {name: /yourself$/}).getByRole('group').first()
+    firstStory: page.getByRole('region', {name: /^build it yourself: /}).getByRole('group').first()
   },
   partLink: (name: string): Locator =>
     page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name, exact: true}),

@@ -18,6 +18,8 @@ import {paceSources} from './sources';
 import {sources, TheImplementation} from './steps';
 import baseCss from '@components/DragSortableTable/Table.css?sample';
 import '../../Recipe/Recipe.css';
+import {tableTutorials} from '../tutorial-pages';
+import {buildItYourself} from './build-it-yourself';
 
 const SortedDirectly: FC = () => {
   const {world} = useControls();
@@ -356,6 +358,6 @@ const RankStory: FC = () => {
   </Story>;
 };
 
-export const MenuRecipe: FC = () => <section aria-label="build the sort menu yourself" className="build-steps">
+export const MenuRecipe: FC = () => <section aria-label={buildItYourself(tableTutorials.nameOf('menu'))} className="build-steps">
   <Stories><RankStory/></Stories>
 </section>;

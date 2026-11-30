@@ -13,6 +13,8 @@ import frameTable from '../Frame/table.html?sample';
 import '../../Recipe/Recipe.css';
 import {Term} from './Term';
 import {livingStories} from '../living-stories';
+import {tableParts} from '../part-pages';
+import {buildItYourself} from './build-it-yourself';
 
 const dealPlans: Record<World, ReactNode> = {
   react: <>
@@ -282,6 +284,6 @@ const StillStory: FC = () => {
 };
 
 export const StillTableRecipe: FC = () =>
-  <section aria-label="build the still table yourself" className="build-steps">
+  <section aria-label={buildItYourself(tableParts.told('the-still-table').name)} className="build-steps">
     <Stories><StillStory/></Stories>
   </section>;
