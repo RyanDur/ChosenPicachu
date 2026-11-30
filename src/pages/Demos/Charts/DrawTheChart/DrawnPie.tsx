@@ -5,7 +5,7 @@ import {pieMeasures, pieShapes, PieWedges, ShapedPie, SideWedge} from '../Pie';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {BoughtAndSold} from './BoughtAndSold';
-import {ScriptInTenths} from './ScriptInTenths';
+import {scriptInTenths} from './script-in-tenths';
 import {listingLines} from './listing-lines';
 import {printed} from './printed';
 
@@ -191,7 +191,7 @@ export const DrawnPie: FC = () => {
     <TheDrawing/>
     <HtmlListing/>
     <CssListing/>
-    <ScriptInTenths/>
+    <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>
     <WorkingCode paths={['src/pages/Demos/Charts/Pie/pie-shapes.ts', 'src/pages/Demos/Charts/Pie/PieWedges.tsx']}/>
     <Verdict>{`Bought is ${boughtPercent}% of the total, so its wedge is ${sweep(bought)} degrees of the turn.`}</Verdict>
     <p className="paragraph">The first rotation runs from a half turn back, which hides the half disc, to zero, which

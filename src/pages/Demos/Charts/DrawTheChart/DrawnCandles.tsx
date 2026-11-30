@@ -9,7 +9,7 @@ import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listing-lines';
 import {ShapeCssListing} from './ShapeCssListing';
-import {ScriptInTenths} from './ScriptInTenths';
+import {scriptInTenths} from './script-in-tenths';
 import {MadeUpBucket} from './made-up-buckets';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/part-pages';
@@ -138,7 +138,7 @@ export const DrawnCandles: FC = () => {
     <TheDrawing/>
     <HtmlListing/>
     <ShapeCssListing/>
-    <ScriptInTenths/>
+    <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>
     <WorkingCode paths={['src/pages/Demos/Charts/Candles/candle-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
     <Verdict>{`${buckets.length} buckets, ${buckets.length} candles.`
       + (allDrawn ? '' : ' Add a bucket, and every candle slides to its new place and size.')}</Verdict>
