@@ -66,7 +66,7 @@ export const ColumnRecipe: FC = () => {
   return <section aria-label={buildRegion.named(tableTutorials.nameOf('column'))} className="build-steps">
     <TrackDial/>
     <Stories>
-      <Story titleId="sort-column-story"
+      <Story titleId={tableTutorials.storyIdOf('column')}
         can="The trader can sort by column"
         soThat="the measures they compare sit beside each other">
         {track === 'pointer' ? byPointer : byKeys}

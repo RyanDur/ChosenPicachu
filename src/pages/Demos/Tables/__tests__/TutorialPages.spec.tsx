@@ -181,6 +181,14 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu'));
   });
 
+  test('a link saved to the old tutorial address at the row story lands on the tutorial that tells it, at the story', async () => {
+    const old = demosAt('tables', '?tut=sort#sort-row-story');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/row'));
+    expect(appAddress.fragment()).toBe('#sort-row-story');
+  });
+
   test('should stay on the tables tab and its list when it names no tutorial', async () => {
     const old = demosAt('tables', '?tut=scroll');
     render(<TestApp at={old}/>);

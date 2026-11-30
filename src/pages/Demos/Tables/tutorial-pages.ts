@@ -13,8 +13,10 @@ type TableTutorials = {
   addressOf: (tutorial: Tutorial) => string;
   ordinalOf: (tutorial: Tutorial) => number;
   placeOf: (tutorial: Tutorial) => PartPlace;
+  storyIdOf: (tutorial: Tutorial) => string;
   at: (pathname: string) => Maybe<Tutorial>;
-  called: (name: string) => Maybe<Tutorial>;
+  movedTo: (pathname: string, hash: string) => Maybe<Tutorial>;
+  called: (name: string, hash: string) => Maybe<Tutorial>;
   retired: ReadonlyMap<string, Tutorial>;
   startingPart: TablePart;
 };
@@ -34,12 +36,31 @@ const named: Record<Tutorial, string> = {
 
 const minutes: Record<Tutorial, number> = {column: 9, row: 9, menu: 7, resize: 7};
 
+const stories: Record<Tutorial, string> = {
+  column: 'sort-column-story',
+  row: 'sort-row-story',
+  menu: 'menu-rank-story',
+  resize: 'resize-widen-story'
+};
+
+const telling = (hash: string): Maybe<Tutorial> => maybe(inOrder.find(tutorial => `#${stories[tutorial]}` === hash));
+
 const retired = new Map<string, Tutorial>([['sort', 'column']]);
+
+const heirOf = (slug: string, hash: string): Maybe<Tutorial> =>
+  maybe(retired.get(slug)).map(heir => telling(hash).orElse(heir));
 
 const addressOf = (slug: string): string => `${demoTab.address(DemoTopics.tables)}${slug}/`;
 
-const called = (name: string): Maybe<Tutorial> =>
-  maybe(inOrder.find(tutorial => tutorial === name) ?? retired.get(name));
+const slugAt = (pathname: string): Maybe<string> =>
+  maybe([...inOrder, ...retired.keys()].find(slug => pathname === addressOf(slug)));
+
+const called = (name: string, hash: string): Maybe<Tutorial> =>
+  maybe(inOrder.find(tutorial => tutorial === name)).or(() => heirOf(name, hash));
+
+// the server never sees a fragment, so the page a path shows is chosen without one,
+// and only the move after hydration reads it
+const movedTo = (pathname: string, hash: string): Maybe<Tutorial> => slugAt(pathname).mBind(slug => called(slug, hash));
 
 const ordinalOf = (tutorial: Tutorial): number => tableParts.count + inOrder.indexOf(tutorial) + 1;
 
@@ -54,7 +75,9 @@ export const tableTutorials: TableTutorials = {
     title: tableParts.numbered(ordinalOf(tutorial), named[tutorial]),
     to: addressOf(tutorial)
   }),
-  at: pathname => maybe([...inOrder, ...retired.keys()].find(slug => pathname === addressOf(slug))).mBind(called),
+  storyIdOf: tutorial => stories[tutorial],
+  at: pathname => movedTo(pathname, ''),
+  movedTo,
   called,
   retired,
   startingPart: 'the-live-table-and-the-store'

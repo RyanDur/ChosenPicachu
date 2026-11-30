@@ -45,6 +45,13 @@ test('a link saved to the Drag sort part\'s address lands on Move a column, its 
   await expect(page).toHaveURL(/\/demos\/tables\/column\/\?world=vanilla$/);
 });
 
+test('a link saved to the Drag sort part\'s row story lands on Move a row, at the story', async ({page}) => {
+  await page.goto('demos/tables/sort/#sort-row-story');
+
+  await expect(tablesDemo(page).tutorials.title('Move a row')).toBeVisible();
+  await expect(page).toHaveURL(/\/demos\/tables\/row\/#sort-row-story$/);
+});
+
 test('Back from the story\'s page after a saved story link returns to the page the link was followed from', async ({page}) => {
   await page.goto('');
   await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
