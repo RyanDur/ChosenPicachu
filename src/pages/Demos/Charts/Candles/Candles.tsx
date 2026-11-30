@@ -63,9 +63,9 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
     </figure>
     <Explainer>
       The same measurement, grouped: each candle summarizes one bucket of time. The body runs from the first to the
-      last price, green when it rose and orange when it fell. The wick runs from the bucket’s high to its low. The bars
-      beneath show how much bitcoin changed hands in each bucket. New trades keep filling the newest
-      candle; the period menu sets how much time the chart covers.
+      last price, green when the last is at or above the first and orange when the last is below. The wick runs from
+      the bucket’s high to its low. The bars beneath show how much bitcoin changed hands in each bucket. New trades
+      keep filling the newest candle; the period menu sets how much time the chart covers.
     </Explainer>
   </section>;
 };

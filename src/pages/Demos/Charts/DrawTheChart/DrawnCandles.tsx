@@ -48,8 +48,8 @@ const HtmlListing: FC = () => {
         `  <g class="candle ${sideOf[first.direction]}">`
       ])}/></PieceCode>
       <PieceNote when="The side class changes when the candle changes direction.">A group for one bucket. It draws
-        nothing itself. Its side class colors the body and its wall: buy-side, green, when the bucket closed higher
-        than it opened, and sell-side, orange, when it closed lower. The wick wears drawn, as every line in these
+        nothing itself. Its side class colors the body and its wall: buy-side, green, when the bucket closed at or
+        above its open, and sell-side, orange, when it closed below. The wick wears drawn, as every line in these
         drawings does.</PieceNote>
     </Piece>
     <Piece>
@@ -176,7 +176,8 @@ export const DrawnCandles: FC = () => {
   return <section className="drawn-by-hand">
     <p className="paragraph">A candle is one mark that carries four numbers for a bucket of time: the price the bucket
       opened at, the price it closed at, and the highest and the lowest it reached. The body runs from open to close,
-      green when the price rose and orange when it fell. The wick runs from high to low.</p>
+      green when the bucket closed at or above its open and orange when it closed below. The wick runs from high to
+      low.</p>
     <p className="paragraph">Every bar on these charts is the same rect, the SVG element for a rectangle, one unit wide
       and one unit tall. CSS moves it to its place and stretches it to its size with a transform, which moves and
       scales a shape without moving anything around it, and four <DemoLink to={measuredHeightAt}>custom
