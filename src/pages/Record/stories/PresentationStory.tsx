@@ -1,17 +1,17 @@
 import {FC} from 'react';
-import {Attribution, Quotation, Quote} from '@components/Quotation';
+import {classNames, quoteLook} from '@components';
 import {Link} from 'react-router';
 import {practiceAddress} from '@pages/Practice';
 
 export const PresentationStory: FC = () =>
   <>
-    <Quotation>
-      <Quote voice="paragraph">
+    <figure className="quotation">
+      <blockquote><p className={classNames(quoteLook, 'paragraph')}>
         The separation of HTML from CSS makes it easier to maintain sites, share style sheets across pages, and tailor
         pages to different environments.
-      </Quote>
-      <Attribution><a className="signpost" href="https://web.archive.org/web/20141221170539/https://www.w3.org/standards/webdesign/htmlcss.html">the W3C, on HTML and CSS</a></Attribution>
-    </Quotation>
+      </p></blockquote>
+      <figcaption className="attribution caption"><a className="signpost" href="https://web.archive.org/web/20141221170539/https://www.w3.org/standards/webdesign/htmlcss.html">the W3C, on HTML and CSS</a></figcaption>
+    </figure>
     <p className="paragraph">That separation is the rule this story ends on: the look lives in the style sheet. What
       follows is how the web came to keep it.</p>
     <p className="paragraph">In February 1994 Paul Wain of Brunel University asked the www-talk list, then the web’s

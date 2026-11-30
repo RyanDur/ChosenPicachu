@@ -17,7 +17,7 @@ The map was first made from the code on `main` at 82efb32b and is redrawn as the
 - **Parts**: the site's own controls, used by several contexts, in `src/components` behind its index: `Menu`, `PillGlider`, `Loading`, `DragSortableTable` (its `model` holds the column-width arithmetic, `shares`), `store` (the store, its reducers and its slices), `arrays.ts`, `grip.svg`, and whether the script has taken over the page: the `hydration` context and `useHydrated` (`hydration.ts`, `useHydrated.ts`). Their provider, `HydrationProvider`, sits in `src/environment` beside `EnvironmentProvider`, so `SiteProviders` takes both providers from one place. A part moves into a context once only one context uses it.
 - **Home**: `pages/Home`.
   - *Plates*: the drawing's data and the parts it is drawn from, in `pages/Home/plates`. It stays in Home, which owns the drawing, though Record reads it to hang a flat plate beside each story's heading, as Record keeps `concerns` and `calendar` though Practice reads them.
-- **Record**: `pages/Record`, made up of its stories, moments, the concert, the timeline and the research shelf (`sources`). `concerns`, the three concerns the site is built by, has a folder of its own, because Practice and the rail read it and must not carry the moments with it. `calendar`, each moment’s key, date and heading, has a folder of its own for the same reason: Home and Practice link into the record through it. `components/Quotation` joins it once #311 leaves the home without a quotation.
+- **Record**: `pages/Record`, made up of its stories, moments, the concert, the timeline and the research shelf (`sources`). `concerns`, the three concerns the site is built by, has a folder of its own, because Practice and the rail read it and must not carry the moments with it. `calendar`, each moment’s key, date and heading, has a folder of its own for the same reason: Home and Practice link into the record through it.
 - **Practice**: `pages/Practice`: the page, its address (`practiceAddress`) and its drawings (`drawings`).
   - *Structure*, *Presentation*, *Behavior*: one subdomain per tab, in `structure`, `presentation` and `behavior`. Each holds its tab's prose and the parts only that tab shows: the landmark map and the table carves; the class list and where a rule lives; the carves and the drawn loops.
 - **Demos**: `pages/Demos`.
@@ -39,6 +39,5 @@ A page's `route.tsx` sits in a directory of its own, since `routes.ts` finds pag
 | `components/room.ts` | the gallery only | Gallery › Settings |
 | `components/fibs` | Z-index and the demos' tab routes | Demos › Course |
 | `components/Explainer` | Charts and Tables | Demos › Course |
-| `components/Quotation` | Home and Record (Record only after #311) | Record |
 
 `components` is a directory named by kind. The review's design rubric already calls that a finding (`scripts/review/design.md`). Once every file above has moved, it holds only Parts, and it takes that name.

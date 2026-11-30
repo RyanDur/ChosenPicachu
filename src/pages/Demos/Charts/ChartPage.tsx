@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Attribution, Quotation, Quote} from '@components/Quotation';
+import {classNames, quoteLook} from '@components';
 import {PartSection} from '@pages/Demos/PartSection';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
@@ -91,10 +91,10 @@ export const ChartPage: FC<{readonly kind: ChartKind}> = ({kind}) => {
         the <TabLink to={DemoTopics.accordions}>accordions tab</TabLink> and link to MDN, Mozilla’s web reference, if
         you want more.
       </p>
-      <Quotation>
-        <Quote voice="paragraph">{quote}</Quote>
-        <Attribution>a trader</Attribution>
-      </Quotation>
+      <figure className="quotation">
+        <blockquote><p className={classNames(quoteLook, 'paragraph')}>{quote}</p></blockquote>
+        <figcaption className="attribution caption">a trader</figcaption>
+      </figure>
       <p className="paragraph pretty-wrapped">
         If you want the exercise, stop here and build the story yourself first. The chart
         above is my interpretation of that; the card below tells how I built it. Open it

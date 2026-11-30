@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Attribution, Quotation, Quote} from '@components/Quotation';
+import {classNames, quoteLook} from '@components';
 import {Timeline} from './Timeline';
 import {Stories} from './stories';
 import {Concert} from './Concert';
@@ -9,13 +9,13 @@ import './Record.css';
 
 export const RecordPage: FC = () =>
   <article className="record-page">
-    <Quotation>
-      <Quote voice="sub-title">
+    <figure className="quotation">
+      <blockquote><p className={classNames(quoteLook, 'sub-title')}>
         HyperText is a way to link and access information of various kinds as a web of nodes in which the user can
         browse at will.
-      </Quote>
-      <Attribution>Tim Berners-Lee and Robert Cailliau, <a className="signpost" href="https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Proposal.html">proposing the WorldWideWeb, 1990</a></Attribution>
-    </Quotation>
+      </p></blockquote>
+      <figcaption className="attribution caption">Tim Berners-Lee and Robert Cailliau, <a className="signpost" href="https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Proposal.html">proposing the WorldWideWeb, 1990</a></figcaption>
+    </figure>
     <p className="lede sub-title">The home page says what each language is for. This page tells how each one came to its
       job, from the sources. The Record argues three things from them. First, each language got its job from a need.
       Second, when one language did another’s job, the page worked from the start and the costs showed as it grew, and
