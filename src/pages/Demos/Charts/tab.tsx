@@ -3,6 +3,7 @@ import {PageWithParts} from '../PageWithParts';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {ChartsIntroduction} from './Introduction';
 import {ChartDesk} from './ChartDesk';
+import {LeftOutLine} from './LeftOutLine';
 import {deskExhibit} from './desk-exhibit';
 import {ChartsTutorial} from './Tutorial';
 import {ChartPage} from './ChartPage';
@@ -27,6 +28,7 @@ export const Room: FC = () =>
       <ChartsIntroduction/>
       <Exhibit name={deskExhibit.name}>
         <ChartDesk/>
+        <LeftOutLine/>
         <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
       </Exhibit>
       <ChartsTutorial/>
