@@ -6,7 +6,7 @@ import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {RowRecipe} from '../RowRecipe';
 
 const part = 'Move a row';
-const rowStory = 'The trader can sort by row';
+const rowStory = 'The trader can move a row';
 
 describe('the recipe of the tutorial Move a row', () => {
   test('should link the drag sort tab where it explains the row grip', async () => {
@@ -22,7 +22,7 @@ describe('the recipe of the tutorial Move a row', () => {
     const recipe = await tablesTab().recipe(part);
 
     expect(recipeFolds.story(recipe, rowStory)).not.toHaveAttribute('open');
-    expect(recipeFolds.queryStory(recipe, 'The trader can sort by column')).not.toBeInTheDocument();
+    expect(recipeFolds.queryStory(recipe, 'The trader can move a column')).not.toBeInTheDocument();
   });
 
   test('the pointer track teaches the carry turned vertical, by the grip', async () => {
