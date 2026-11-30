@@ -1,13 +1,13 @@
 import {FC} from 'react';
-import {PaceDial, useControls} from '../../../Controls';
-import {Codes, Reveal, Says, Snippet, DialStep, StepHeading, Want, Words, lines, carve, Sample} from '../../../Recipe';
+import {useControls} from '../../../Controls';
+import {Codes, Reveal, Says, Snippet, Step, StepHeading, Want, Words, lines, carve, Sample} from '../../../Recipe';
 import {Term} from '../Term';
 import {sources} from './sources';
 
 export const EagerPace: FC<{headerSource: Sample; buildSource: Sample}> = ({headerSource, buildSource}) => {
   const {world} = useControls();
-  return <DialStep>
-    <StepHeading title="Commit inside the move"><PaceDial name="step-pace"/></StepHeading>
+  return <Step>
+    <StepHeading title="Commit inside the move"/>
     <Words>
       <Want>The trader wants the table to answer inside the move, so they can change their mind before the drop.</Want>
       <Says>Answering mid-drag means a <Term word="strike">strike</Term> is simply a dispatch: the same state change a
@@ -19,19 +19,19 @@ export const EagerPace: FC<{headerSource: Sample; buildSource: Sample}> = ({head
         ? <Says><Term word="settle">Settle</Term> as soon as a neighbor is struck: the order updates mid-drag, the
           markup renders through it, and the same key finds its new place. Carrying the column back is
           just more crossings: where it started is always reachable. The only style that moves between them is
-          the shove the animated builds mark, and that is the motion step’s story.</Says>
+          the shove, and that is the motion step’s story.</Says>
         : <Says>Tell the page as soon as a neighbor is struck: the table
           raises <code className="monospaced">column-moved</code>, the page writes the new
           order into its arrangement and calls <code className="monospaced">reconcile</code>, which moves the real
           cells to match it. Carrying the
           column back is just more crossings: where it started is always reachable. The only style that
-          moves between them is the shove the animated builds mark, and that is the motion step’s
+          moves between them is the shove, and that is the motion step’s
           story.</Says>}
       {world === 'react'
-        ? <Says>This is the whole of the eager table’s travel, and there is no landing to keep
+        ? <Says>This is the whole of the table’s travel, and there is no landing to keep
           anywhere in it: the header keeps the pointer capture, columnUnder reads the
           survey, and a strike dispatches on the spot.</Says>
-        : <Says>This is the whole travel of the eager build, and there is no landing state to keep
+        : <Says>This is the whole travel of the build, and there is no landing state to keep
           anywhere in it: columnUnder reads the survey, and a strike dispatches on the
           spot; the buttons-at-zero recovery is in the shared pointer travel, once, for every
           build.</Says>}
@@ -61,5 +61,5 @@ export const EagerPace: FC<{headerSource: Sample; buildSource: Sample}> = ({head
         ]}/>
       </Codes>
     </Reveal>
-  </DialStep>;
+  </Step>;
 };

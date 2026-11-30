@@ -6,7 +6,6 @@ import {BodyEvents, Column, DragSortable, HeaderEvents, Motion, Origin, useDragS
 import {TableColumn, arrangements} from '@components/DragSortableTable/model';
 import {arrangedView} from '@pages/Demos/Market';
 import {EagerTable} from '../EagerTable';
-import {LazyTable} from '../LazyTable';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {liveTable} from '../__test_support/table';
 
@@ -78,18 +77,8 @@ describe('columns by hand', () => {
     expect(liveTable.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
   });
 
-  test('the lazy table says a column move', async () => {
-    seat(LazyTable, {origin: 'keep', motion: 'static'});
-
-    liveTable.focusColumn('trades');
-    await liveTable.press('{ArrowRight}');
-
-    expect(liveTable.announced()).toEqual(['trades moved to column 3 of 7']);
-  });
-
-  // eslint-disable-next-line tests/parameterized-for-drift -- drift: the eager and lazy builds of one table
-  test.each([['eager', EagerTable], ['lazy', LazyTable]])('every header of the %s table reads its column’s name and nothing more', (_, Table) => {
-    seat(Table, {origin: 'keep', motion: 'static'});
+  test('every header reads its column’s name and nothing more', () => {
+    seat(EagerTable);
 
     expect(liveTable.columnsNotReadingTheirName()).toEqual([]);
   });
@@ -169,15 +158,6 @@ describe('rows by hand', () => {
     expect(liveTable.announced()).toEqual(['this minute moved to 2 of 5']);
   });
 
-  test('the lazy table says a row move', async () => {
-    seat(LazyTable, {origin: 'keep', motion: 'static'});
-
-    liveTable.focusRow('this minute');
-    await liveTable.press('{ArrowDown}');
-
-    expect(liveTable.announced()).toEqual(['this minute moved to 2 of 5']);
-  });
-
   test('a keyboard nudge says the move', async () => {
     seat(EagerTable, {origin: 'keep', motion: 'static'});
 
@@ -245,18 +225,6 @@ describe('sort criteria menus', () => {
     seat(EagerTable, {origin: 'keep', motion: 'static'});
 
     expect(liveTable.moveReports()).toHaveLength(1);
-  });
-
-  test('an arrow at the edge of a sorted lazy table keeps the sort and adds no report', async () => {
-    seat(LazyTable, {origin: 'keep', motion: 'static'});
-    await liveTable.choose('trades', 'descending');
-
-    liveTable.focusRow('last 5 minutes');
-    await liveTable.press('{ArrowUp}');
-
-    expect(liveTable.header('trades')).toHaveAttribute('aria-sort', 'descending');
-    expect(liveTable.lookbackNames()).toEqual(['last 5 minutes', 'this hour', 'last 15 minutes', 'this minute', 'session']);
-    expect(liveTable.announced()).toEqual(['trades sorted descending']);
   });
 
   test('reset returns the rows to the order before the sort', async () => {

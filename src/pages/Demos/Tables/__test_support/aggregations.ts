@@ -5,7 +5,7 @@ import {sortableTable} from '@components/DragSortableTable/__test_support';
 import {broadcast, Feed} from '@pages/Demos/__test_support/feed';
 import {feedIsSubscribed} from '@pages/Demos/__test_support/subscription';
 import {ticked} from './ticked';
-import {untilTheTablesTabRenders} from './controls';
+import {untilTheTablesTabRenders} from './patience';
 
 const card = (): HTMLElement => screen.getByRole('region', {name: 'live aggregations'});
 

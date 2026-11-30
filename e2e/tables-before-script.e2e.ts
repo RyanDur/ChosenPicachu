@@ -48,13 +48,3 @@ test('given the tables tab before its script runs, Tab passes over a movable col
   await page.keyboard.press('ArrowRight');
   await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
 });
-
-test('at the lazy pace, Tab stops on a movable column header and an arrow moves the column', async ({page}) => {
-  const trades = await tableWorlds.opened(page, {at: `/ChosenPicachu/${address}&pace=lazy`, holder: page => tableWorlds.card(page).card});
-
-  await trades.resizeHandle('lookback').focus();
-  await tabsTo(page, trades.columnHeader('trades'));
-  await expect(trades.columnHeader('trades')).toBeFocused();
-  await page.keyboard.press('ArrowRight');
-  await expect.poll(() => trades.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
-});

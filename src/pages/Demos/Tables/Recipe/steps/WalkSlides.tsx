@@ -1,12 +1,12 @@
 import {FC} from 'react';
-import {MotionDial, useControls} from '../../../Controls';
-import {carve, Codes, DialStep, lines, Reveal, Sample, Says, Snippet, StepHeading, Want, Words} from '../../../Recipe';
+import {useControls} from '../../../Controls';
+import {carve, Codes, Step, lines, Reveal, Sample, Says, Snippet, StepHeading, Want, Words} from '../../../Recipe';
 import {sources} from './sources';
 
 export const WalkSlides: FC<{headerSource: Sample; buildSource: Sample}> = ({headerSource, buildSource}) => {
   const {world} = useControls();
-  return <DialStep>
-    <StepHeading title="Both parties slide"><MotionDial name="step-motion"/></StepHeading>
+  return <Step>
+    <StepHeading title="Both parties slide"/>
     <Words>
       <Want>A pointer swap explains itself with the column in hand; the trader’s keyboard swap has no pointer, and if
         only the neighbor slid, the walked column would simply jump.</Want>
@@ -37,5 +37,5 @@ export const WalkSlides: FC<{headerSource: Sample; buildSource: Sample}> = ({hea
           ]}/>}
       </Codes>
     </Reveal>
-  </DialStep>;
+  </Step>;
 };

@@ -3,17 +3,12 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {environment} from '@transport';
 import {Feed} from '@pages/Demos/__test_support/feed';
-import type {Motion, Origin} from '../../../Controls';
-import type {Pace} from '../../../ReaderSettings';
-import {startingTable} from '../starting';
+import tableHtml from '../table.html?raw';
 import {boot} from '../boot';
 import {ticked} from '../../__test_support/ticked';
 
 type Stage = {
   readonly feed?: Feed;
-  readonly pace?: Pace;
-  readonly origin?: Origin;
-  readonly motion?: Motion;
 };
 
 type MenuChoice = 'ascending' | 'descending' | 'reset';
@@ -34,26 +29,23 @@ const press = async (...keys: string[]): Promise<void> => {
 };
 
 export const vanillaFrame = {
-  arrive: ({origin = 'hide', motion = 'animated'}: Stage = {}): void => {
-    document.body.innerHTML = startingTable({origin, motion});
+  arrive: (): void => {
+    document.body.innerHTML = tableHtml;
   },
-  stand: ({feed, pace = 'eager', origin = 'hide', motion = 'animated'}: Stage = {}): void => {
+  stand: ({feed}: Stage = {}): void => {
     window.__environment = {...environment, tradeFeed: has(feed) ? feed.url : ''};
-    window.__frame = {pace, origin, motion};
-    document.body.innerHTML = startingTable({origin, motion});
+    document.body.innerHTML = tableHtml;
     boot(document);
   },
   standWithAHeaderUnnamed: (column: string): void => {
     window.__environment = {...environment, tradeFeed: ''};
-    window.__frame = {pace: 'eager', origin: 'hide', motion: 'animated'};
-    document.body.innerHTML = startingTable({origin: 'hide', motion: 'animated'});
+    document.body.innerHTML = tableHtml;
     header(column).removeAttribute('data-column');
     boot(document);
   },
   standWithASortChoiceWorded: (column: string, choice: MenuChoice, words: string): void => {
     window.__environment = {...environment, tradeFeed: ''};
-    window.__frame = {pace: 'eager', origin: 'hide', motion: 'animated'};
-    document.body.innerHTML = startingTable({origin: 'hide', motion: 'animated'});
+    document.body.innerHTML = tableHtml;
     menuItem(column, choice).textContent = words;
     boot(document);
   },

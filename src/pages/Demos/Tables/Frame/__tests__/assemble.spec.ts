@@ -36,8 +36,7 @@ describe('the frame assembly', () => {
 
   const document = () =>
     frameAssembly.document(
-      {tradeFeed: 'wss://feed.test/', tradeHistory: 'http://history.test', tradeProduct: 'BTC-USD'},
-      {pace: 'eager', origin: 'hide', motion: 'animated'});
+      {tradeFeed: 'wss://feed.test/', tradeHistory: 'http://history.test', tradeProduct: 'BTC-USD'});
 
   it('the document carries the whole cascade', () => {
     frameAssembly.sheets.forEach(({css}) => expect(document()).toContain(css));
@@ -45,18 +44,7 @@ describe('the frame assembly', () => {
     expect(document()).not.toContain('@import');
   });
 
-  it('the document carries the starting table dressed by the dials', () => {
-    const dressed = frameAssembly.document(
-      {tradeFeed: 'wss://feed.test/', tradeHistory: 'http://history.test', tradeProduct: 'BTC-USD'},
-      {pace: 'eager', origin: 'keep', motion: 'static'});
-
-    const table = new DOMParser().parseFromString(dressed, 'text/html').querySelector('table[data-drag-sortable]');
-
-    expect([...table?.classList ?? []]).toEqual(expect.arrayContaining(['keep', 'static']));
-  });
-
   it('the document carries its environment', () => {
     expect(document()).toContain('"tradeFeed":"wss://feed.test/"');
-    expect(document()).toContain('"pace":"eager"');
   });
 });

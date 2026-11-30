@@ -3,8 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {Trading} from '@pages/Demos/Market/Trading';
-import {aggregations, tableControls} from '@pages/Demos/Tables/__test_support';
-import {TableControls} from '../../TableControls';
+import {aggregations} from '@pages/Demos/Tables/__test_support';
 import {Aggregations} from '../Aggregations';
 
 const now = 1700000000000;
@@ -54,19 +53,5 @@ describe('the live aggregations', () => {
     await waitFor(() => expect(aggregations.spokenIn('this minute', 'sells')).toBe('2 up'));
 
     expect(aggregations.spokenIn('this minute', 'buys')).toBe('1 up');
-  });
-
-  test('the arrangement survives a change of table: the order belongs to the page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at="/" feed={feed}><Trading><Aggregations/></Trading><TableControls/></TestApp>);
-    await feedIsSubscribed(feed);
-    await aggregations.arrived();
-    await aggregations.moveWindowByKey(1, '{ArrowDown}');
-    await aggregations.moveColumnByKey('trades', '{ArrowRight}');
-
-    await tableControls.choose('Lazy', 'Static');
-
-    expect(aggregations.lookbacks().slice(0, 2)).toEqual(['last 5 minutes', 'this minute']);
-    expect(aggregations.columns().slice(0, 3)).toEqual(['lookback', 'buys', 'trades']);
   });
 });

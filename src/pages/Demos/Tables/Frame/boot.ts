@@ -1,27 +1,15 @@
 import {maybe} from '@ryandur/sand';
 import {unconfigured} from '@transport';
 import {arrangements} from '@components/DragSortableTable/model';
-import type {Dials} from '../../Controls';
-import type {Pace} from '../../ReaderSettings';
 import {exchange, marketActions, marketReads, marketStore, Measures} from '@pages/Demos/Market';
-import {builds} from './builds';
-
-declare global {
-  // augmenting Window only works through interface merging — a type alias cannot merge
-  // oxlint-disable-next-line typescript/consistent-type-definitions
-  interface Window {
-    __frame?: Dials;
-  }
-}
-
-const pace = (): Pace => window.__frame?.pace ?? 'eager';
+import {dragSortable} from './builds';
 
 const keyOfLookbackNamed = (rows: readonly Measures[]) => (name: string): string =>
   maybe(rows.find(({lookback}) => lookback.display === name)).map(({lookback}) => lookback.key).orElse(name);
 
-const fed = (table: HTMLTableElement, told: Pace): void => {
+const fed = (table: HTMLTableElement): void => {
   const page = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
-  const reconcile = builds[told](table, {
+  const reconcile = dragSortable(table, {
     columns: () => marketReads.columns(page.state),
     rows: () => marketReads.rows(page.state)
   });
@@ -36,11 +24,11 @@ const fed = (table: HTMLTableElement, told: Pace): void => {
   page.dispatch(marketActions.feedRequested());
 };
 
-const feed = (document: Document, told: Pace): void =>
+const feed = (document: Document): void =>
   [...document.querySelectorAll('table[data-drag-sortable]')]
     .filter(table => table instanceof HTMLTableElement)
-    .forEach(table => fed(table, told));
+    .forEach(fed);
 
 export const boot = (document: Document): void => {
-  feed(document, pace());
+  feed(document);
 };
