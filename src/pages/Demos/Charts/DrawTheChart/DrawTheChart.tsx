@@ -16,6 +16,7 @@ import {sideOf} from '../sides';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listing-lines';
+import {listingNotes} from './listing-notes';
 import {DrawnCandles} from './DrawnCandles';
 import {DrawnPressure} from './DrawnPressure';
 import {DrawnPie} from './DrawnPie';
@@ -26,6 +27,8 @@ import '../../Recipe/Recipe.css';
 import '../../Tutorials.css';
 import '../../LittleWindow.css';
 import './DrawTheChart.css';
+
+const {neverChanges} = listingNotes;
 
 const pointsShownOnTheFirstLine = 4;
 
@@ -61,7 +64,7 @@ const HtmlListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['     aria-hidden="true"'])}/></PieceCode>
-      <PieceNote when="Never changes.">Hides the drawing from screen readers. The words around it say what it
+      <PieceNote when={neverChanges}>Hides the drawing from screen readers. The words around it say what it
         shows.</PieceNote>
     </Piece>
     <Piece>
@@ -69,7 +72,7 @@ const HtmlListing: FC = () => {
         `     viewBox="0 0 ${handDrawn.width} ${handDrawn.height}"`,
         '     preserveAspectRatio="none">'
       ])}/></PieceCode>
-      <PieceNote when="Never changes."><code className="monospaced">viewBox</code> gives the drawing its own
+      <PieceNote when={neverChanges}><code className="monospaced">viewBox</code> gives the drawing its own
         coordinates: it starts at 0,0 in the top left and is 240 across and 60 down. <code
         className="monospaced">{'preserveAspectRatio="none"'}</code> lets the browser stretch that drawing to fill
         its box without keeping its shape.</PieceNote>
@@ -101,7 +104,7 @@ const HtmlListing: FC = () => {
         '        vector-effect="non-scaling-stroke"/>',
         '</svg>'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">A dot: a line with no length, drawn with a round cap. Its stroke keeps its
+      <PieceNote when={neverChanges}>A dot: a line with no length, drawn with a round cap. Its stroke keeps its
         width however the drawing stretches, so the dot stays round.</PieceNote>
     </Piece>
   </AnnotatedListing>;
@@ -117,7 +120,7 @@ const CssListing: FC = () => {
         '}'
       ])}/>
       </PieceCode>
-      <PieceNote when="Never changes.">Lets the dot and the line draw past the drawing’s edge, so a close at the top
+      <PieceNote when={neverChanges}>Lets the dot and the line draw past the drawing’s edge, so a close at the top
         or bottom shows whole.</PieceNote>
     </Piece>
     <Piece>
@@ -125,11 +128,11 @@ const CssListing: FC = () => {
         '.trend {',
         '  stroke: currentColor;'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">Draws the line in the color of the text around it.</PieceNote>
+      <PieceNote when={neverChanges}>Draws the line in the color of the text around it.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain(['  stroke-width: 2px;'])}/></PieceCode>
-      <PieceNote when="Never changes.">Draws the line 2 pixels thick.</PieceNote>
+      <PieceNote when={neverChanges}>Draws the line 2 pixels thick.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
@@ -137,14 +140,14 @@ const CssListing: FC = () => {
         '  stroke-linecap: round;'
       ])}/>
       </PieceCode>
-      <PieceNote when="Never changes.">Rounds the line’s bends and its two ends.</PieceNote>
+      <PieceNote when={neverChanges}>Rounds the line’s bends and its two ends.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '  vector-effect: non-scaling-stroke;',
         '}'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">Keeps the line the same thickness however far the drawing is
+      <PieceNote when={neverChanges}>Keeps the line the same thickness however far the drawing is
         stretched.</PieceNote>
     </Piece>
     <Piece>
@@ -152,7 +155,7 @@ const CssListing: FC = () => {
         '.first-close {',
         '  stroke: rgb(55, 55, 55);'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">Draws the first close’s line in charcoal; its dash tells it from the price
+      <PieceNote when={neverChanges}>Draws the first close’s line in charcoal; its dash tells it from the price
         line.</PieceNote>
     </Piece>
     <Piece>
@@ -160,12 +163,12 @@ const CssListing: FC = () => {
         '  stroke-width: 1px;',
         '  vector-effect: non-scaling-stroke;'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">Draws the first close’s line 1 pixel thick, and keeps it 1 pixel thick however
+      <PieceNote when={neverChanges}>Draws the first close’s line 1 pixel thick, and keeps it 1 pixel thick however
         far the drawing is stretched.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain(['  stroke-dasharray: 4 3;', '}'])}/></PieceCode>
-      <PieceNote when="Never changes.">Draws the line as dashes: 4 pixels of line, then 3 pixels of gap.</PieceNote>
+      <PieceNote when={neverChanges}>Draws the line as dashes: 4 pixels of line, then 3 pixels of gap.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
@@ -173,7 +176,7 @@ const CssListing: FC = () => {
         '  stroke: currentColor;',
         '  stroke-width: 8px;'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">A stroke 8 pixels thick. The round cap makes it a dot 8 pixels wide.</PieceNote>
+      <PieceNote when={neverChanges}>A stroke 8 pixels thick. The round cap makes it a dot 8 pixels wide.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
@@ -189,7 +192,7 @@ const CssListing: FC = () => {
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain(['.buy-side {', '  color: rgb(81, 99, 86);', '}'])}/>
       </PieceCode>
-      <PieceNote when="Never changes.">Green, for a newest close at or above the first.</PieceNote>
+      <PieceNote when={neverChanges}>Green, for a newest close at or above the first.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
@@ -198,7 +201,7 @@ const CssListing: FC = () => {
         '}'
       ])}/>
       </PieceCode>
-      <PieceNote when="Never changes.">Orange, for a newest close below the first.</PieceNote>
+      <PieceNote when={neverChanges}>Orange, for a newest close below the first.</PieceNote>
     </Piece>
   </AnnotatedListing>;
 };

@@ -8,13 +8,14 @@ import {handDrawnCandles} from './hand-drawn-candles';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listing-lines';
+import {listingNotes} from './listing-notes';
+import {customPropertiesTaughtAt} from './custom-properties-taught';
 import {ShapeCssListing} from './ShapeCssListing';
 import {scriptInTenths} from './script-in-tenths';
 import {MadeUpBucket} from './made-up-buckets';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 
-const changesWithTheBucket = 'These numbers change when a bucket is added.';
+const {changesWithTheBucket, neverChanges} = listingNotes;
 
 const HtmlListing: FC = () => {
   const [first] = useBuckets().candles.bodies;
@@ -28,7 +29,7 @@ const HtmlListing: FC = () => {
         `     viewBox="0 0 ${width} ${height}"`,
         '     preserveAspectRatio="none">'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">The drawing’s own coordinates: {width} across and {height} down, from 0,0 in
+      <PieceNote when={neverChanges}>The drawing’s own coordinates: {width} across and {height} down, from 0,0 in
         the top left. <code className="monospaced">preserveAspectRatio="none"</code> stretches them to fill the
         drawing’s box. The volume under it is a second drawing, {width} by {volumeHeight}, stretched the same way, so
         each bar sits under its candle. aria-hidden keeps the shapes from a screen reader, since the list beside the
@@ -45,7 +46,7 @@ const HtmlListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['    <g>'])}/></PieceCode>
-      <PieceNote when="Never changes.">The bar’s own group. It holds the wall, the wick and the face, in that order,
+      <PieceNote when={neverChanges}>The bar’s own group. It holds the wall, the wick and the face, in that order,
         so the face is drawn last and sits in front.</PieceNote>
     </Piece>
     <Piece>
@@ -119,8 +120,6 @@ const TheDrawing: FC = () => {
 const bucketNumbers = ({open, high, low, close, bought, sold}: MadeUpBucket): string =>
   `${open} ${high} ${low} ${close} ${bought + sold}`;
 
-const measuredHeightAt = accordionParts.addressOf('the-measured-height');
-
 export const DrawnCandles: FC = () => {
   const {candles: {buckets}, allDrawn} = useBuckets();
   return <section className="drawn-by-hand">
@@ -130,7 +129,7 @@ export const DrawnCandles: FC = () => {
       low.</p>
     <p className="paragraph">Every bar on these charts is the same rect, the SVG element for a rectangle, one unit wide
       and one unit tall. CSS moves it to its place and stretches it to its size with a transform, which moves and
-      scales a shape without moving anything around it, and four <DemoLink to={measuredHeightAt}>custom
+      scales a shape without moving anything around it, and four <DemoLink to={customPropertiesTaughtAt}>custom
         properties</DemoLink> carry the numbers. Because the size is a transform, the browser slides a bar to its
       new size when a bucket is added. A second rect, set a little down and to the right, gives the bar its depth.</p>
     <BucketButtons><p className="caption monospaced">open, high, low, close, volume: {buckets

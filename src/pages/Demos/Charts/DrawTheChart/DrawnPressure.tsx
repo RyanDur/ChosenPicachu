@@ -8,14 +8,13 @@ import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {BoughtAndSold} from './BoughtAndSold';
 import {listingLines} from './listing-lines';
+import {listingNotes} from './listing-notes';
+import {customPropertiesTaughtAt} from './custom-properties-taught';
 import {ShapeCssListing} from './ShapeCssListing';
 import {scriptInTenths} from './script-in-tenths';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 
-const measuredHeightAt = accordionParts.addressOf('the-measured-height');
-
-const changesWithTheBucket = 'These numbers change when a bucket is added.';
+const {changesWithTheBucket, neverChanges} = listingNotes;
 
 const HtmlListing: FC = () => {
   const [first] = useBuckets().pressure.bars;
@@ -29,7 +28,7 @@ const HtmlListing: FC = () => {
         `     viewBox="0 0 ${width} ${height}"`,
         '     preserveAspectRatio="none">'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">The drawing’s own coordinates: {width} across and {height} down, from 0,0 in
+      <PieceNote when={neverChanges}>The drawing’s own coordinates: {width} across and {height} down, from 0,0 in
         the top left. <code className="monospaced">preserveAspectRatio="none"</code> stretches them to fill the
         drawing’s box. aria-hidden keeps the shapes from a screen reader, since the list beside the buttons says the
         same numbers in words.</PieceNote>
@@ -39,11 +38,11 @@ const HtmlListing: FC = () => {
         '  <line class="midline drawn"',
         `        x1="0" y1="${middle}" x2="${width}" y2="${middle}"/>`
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">The line both sides start from. {middle} is half of {height}.</PieceNote>
+      <PieceNote when={neverChanges}>The line both sides start from. {middle} is half of {height}.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['  <g class="buy-side">'])}/></PieceCode>
-      <PieceNote when="Never changes.">What was bought in the first bucket. The group draws nothing itself. Its side
+      <PieceNote when={neverChanges}>What was bought in the first bucket. The group draws nothing itself. Its side
         class colors the bar and its wall green.</PieceNote>
     </Piece>
     <Piece>
@@ -116,9 +115,9 @@ export const DrawnPressure: FC = () => {
       each bucket. What was bought rises above a line across the middle, and what was sold falls below it.</p>
     <p className="paragraph">The bars are rects, the SVG element for a rectangle, each one unit wide and one unit tall.
       CSS moves each bar to its place and stretches it to its size with a transform, which moves and scales a shape
-      without moving anything around it, and <DemoLink to={measuredHeightAt}>custom properties</DemoLink> carry the
-      numbers. Both sides share one scale: the tallest side of any bucket gets half the height, and every other bar is
-      its share of that.</p>
+      without moving anything around it, and <DemoLink to={customPropertiesTaughtAt}>custom properties</DemoLink> carry
+      the numbers. Both sides share one scale: the tallest side of any bucket gets half the height, and every other bar
+      is its share of that.</p>
     <BucketButtons><BoughtAndSold/></BucketButtons>
     <TheDrawing/>
     <HtmlListing/>
