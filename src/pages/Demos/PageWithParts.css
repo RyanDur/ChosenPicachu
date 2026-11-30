@@ -32,7 +32,13 @@
   }
 
   @media (width < 44em) {
-    --parts-head-reach: calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--base-x-2));
+    --parts-head-reach:
+      calc(var(--parts-count-reach) + max(var(--parts-dial-reach), var(--parts-button-reach)) + var(--base-x-2));
+  }
+
+  @media (width < 22em) {
+    --parts-head-reach:
+      calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--parts-button-reach) + var(--base-x-4));
   }
 }
 
@@ -157,6 +163,34 @@
 
 .parts-head.parts-away ~ .parts-panel {
   display: none;
+}
+
+.parts-head:has(> .pill-glider) {
+  @media (width < 44em) {
+    grid-template-rows: var(--parts-count-reach) auto;
+  }
+
+  @media (width < 22em) {
+    grid-template-rows: var(--parts-count-reach) auto auto;
+  }
+
+  & > .parts-count {
+    @media (width < 44em) {
+      grid-row: 1;
+      padding-inline-end: var(--base);
+    }
+  }
+
+  & > .parts-fold {
+    @media (width < 44em) {
+      grid-row: 2;
+      margin-block: var(--base);
+    }
+
+    @media (width < 22em) {
+      grid-row: 3;
+    }
+  }
 }
 
 :root:has(.parts-head.parts-away) {
