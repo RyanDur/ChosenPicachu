@@ -130,7 +130,7 @@ const reconciled = (context: MountedTable, before: readonly TableColumn<Labeled>
 const wired = (context: TableContext): void => {
   const {table, store: hand, order, standing} = context;
   hand.subscribe((previous, current) => dress(context, previous, current()));
-  frameColumns.markGrips(table);
+  frameColumns.markMovableHeaders(table);
   wireParts(context);
   frameColumns.headers(table).forEach(th => {
     const held = mountedTable.columnOfHeader(th);
