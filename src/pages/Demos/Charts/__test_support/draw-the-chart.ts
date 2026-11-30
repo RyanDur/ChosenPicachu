@@ -51,7 +51,7 @@ export const drawTheChart = {
     return within(part).getAllByText(/^A few closing prices become /).filter(saying => not(parts.contains(saying)));
   },
   buckets: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('group'),
-  windowBar: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/ across, \d+ down$/),
+  figureNamed: async (name: string): Promise<HTMLElement> => within(await theExhibit()).getByRole('figure', {name}),
   howItStretches: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^Nothing on the page /),
   caption: async (): Promise<HTMLElement[]> => within(await theExhibit()).getAllByRole('paragraph')
     .filter(paragraph => paragraph.textContent.startsWith('A line through the closing prices. ')),
