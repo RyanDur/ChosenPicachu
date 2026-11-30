@@ -1,5 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {Button} from '@components/Button';
+import {Button} from './Button';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
