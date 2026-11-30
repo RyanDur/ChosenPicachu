@@ -25,7 +25,7 @@ describe('the charts parts list', () => {
     ]);
   });
 
-  test('should come after the size line, and before the opening, the live chart and the workspace story', async () => {
+  test('should come after the size line, and before the opening and the live chart', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
@@ -33,7 +33,7 @@ describe('the charts parts list', () => {
     const index = await partsIndex.list();
 
     expect(outOfReadingOrder([await chartsDesk.size(), index, await chartsDesk.opening(),
-      await chartsDesk.findChartList(), await chartsDesk.findFeatureStories()])).toEqual([]);
+      await chartsDesk.findChartList()])).toEqual([]);
   });
 
   test('should say on its tab that the six parts take about 31 minutes', async () => {

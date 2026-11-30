@@ -5,7 +5,6 @@ import {ChartsIntroduction} from './Introduction';
 import {ChartDesk} from './ChartDesk';
 import {LeftOutLine} from './LeftOutLine';
 import {deskExhibit} from './desk-exhibit';
-import {ChartsTutorial} from './Tutorial';
 import {ChartPage} from './ChartPage';
 import {DrawTheChart} from './DrawTheChart';
 import {TheWorkspace} from './TheWorkspace';
@@ -31,5 +30,4 @@ export const Room: FC = () =>
         <LeftOutLine/>
         <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
       </Exhibit>
-      <ChartsTutorial/>
     </PageWithParts>);
