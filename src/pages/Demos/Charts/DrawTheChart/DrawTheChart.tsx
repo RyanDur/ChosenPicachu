@@ -120,7 +120,7 @@ const CssListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-width: 2px;'])}/></PieceCode>
-      <PieceNote when="Never changes.">Draws the line 2 across.</PieceNote>
+      <PieceNote when="Never changes.">Draws the line 2 pixels thick.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-linejoin: round;', '  stroke-linecap: round;'])}/>
@@ -145,8 +145,8 @@ const CssListing: FC = () => {
         '  stroke-width: 1px;',
         '  vector-effect: non-scaling-stroke;'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">Draws the first close’s line 1 across, and keeps it 1 across however far the
-        drawing is stretched.</PieceNote>
+      <PieceNote when="Never changes.">Draws the first close’s line 1 pixel thick, and keeps it 1 pixel thick however
+        far the drawing is stretched.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={shown(['  stroke-dasharray: 4 3;', '}'])}/></PieceCode>
