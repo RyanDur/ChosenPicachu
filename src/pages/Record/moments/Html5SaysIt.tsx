@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {MonthMoment} from './MonthMoment';
-import {MomentInBrief} from './MomentInBrief';
+import {momentInBriefLook} from './momentInBriefLook';
 import {moments} from '../calendar';
 
 const htmlCom = 'https://html.com/html5/';
@@ -12,14 +12,15 @@ const htmlSyntax = 'https://html.spec.whatwg.org/multipage/syntax.html';
 
 export const Html5SaysIt: FC = () =>
   <MonthMoment heading={moments.headings.html5SaysIt}>
-    <MomentInBrief>The W3C’s HTML working group published its <a className="signpost" href={htmlDesignPrinciples}>HTML Design
-      Principles</a> as a working draft on 26 November 2007, with its priority of
+    <p className={momentInBriefLook}>
+      The W3C’s HTML working group published its <a className="signpost" href={htmlDesignPrinciples}>HTML Design
+        Principles</a> as a working draft on 26 November 2007, with its priority of
       constituencies, <a className="signpost" href={htmlDesignPrinciples}>“users over authors over implementors over specifiers
         over theoretical purity”</a>, and HTML5 became a Recommendation
       on <a className="signpost" href={html5Recommendation}>28 October 2014</a>. html.com’s summary lists the
       objectives: semantic markup, separation of design from content,
       and <a className="signpost" href={htmlCom}>“reducing the overlap between HTML, CSS, and
-        JavaScript”</a>.</MomentInBrief>
+        JavaScript”</a>.</p>
     <p className="paragraph muted-ink hyphenated">The objectives, as html.com summarizes them: encouraging semantic
       markup; separating design from content; promoting accessibility and responsiveness; reducing the overlap between
       the three languages; and supporting rich media without plugins. html.com gives the reasoning: content is

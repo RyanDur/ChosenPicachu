@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
-import {MomentInBrief} from './MomentInBrief';
+import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 
@@ -16,10 +16,10 @@ const eichPopularity = 'https://brendaneich.com/2008/04/popularity/';
 
 export const EsFive: FC = () =>
   <YearMoment heading={moments.headings.esFive}>
-    <MomentInBrief>Ten years after the third edition, the language’s standard moved. The fourth edition was never
-      published as a standard; a draft of it had already shipped in Flash as ActionScript 3, and the committee set it
-      aside in 2008. The fifth, published on 3 December 2009, was the smaller step: strict mode, JSON, accessor
-      properties. From 2015 an edition has come every year.</MomentInBrief>
+    <p className={momentInBriefLook}>Ten years after the third edition, the language’s standard moved. The fourth
+      edition was never published as a standard; a draft of it had already shipped in Flash as ActionScript 3, and the
+      committee set it aside in 2008. The fifth, published on 3 December 2009, was the smaller step: strict mode, JSON,
+      accessor properties. From 2015 an edition has come every year.</p>
     <FullerStory>
       <p className="paragraph muted-ink hyphenated">Ecma never published a fourth edition. Its own page records that the
         number <a className="signpost" href={ecma262Editions}>“was reserved but not used in the Ecma publication process”</a>,

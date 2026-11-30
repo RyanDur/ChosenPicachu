@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {YearMoment} from './YearMoment';
-import {MomentInBrief} from './MomentInBrief';
+import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 
@@ -12,11 +12,11 @@ const nextThirteenFour = 'https://nextjs.org/blog/next-13-4';
 
 export const DocumentComesBack: FC = () =>
   <YearMoment heading={moments.headings.documentComesBack}>
-    <MomentInBrief>The question this time was where the page is rendered. In October 2016 Next.js opened as a framework
-      for server-rendered pages, sending real HTML first and attaching behavior after; static generation (pages rendered
-      once, at build time), islands and server components refine it: the document first, the program where the page
-      needs one. Single-page applications went on alongside them; the Practice page weighs the two ways, and the
-      Behavior story counts the costs.</MomentInBrief>
+    <p className={momentInBriefLook}>The question this time was where the page is rendered. In October 2016 Next.js
+      opened as a framework for server-rendered pages, sending real HTML first and attaching behavior after; static
+      generation (pages rendered once, at build time), islands and server components refine it: the document first, the
+      program where the page needs one. Single-page applications went on alongside them; the Practice page weighs the
+      two ways, and the Behavior story counts the costs.</p>
     <FullerStory>
       <p className="paragraph muted-ink hyphenated">Next.js opened on 25 October 2016
         as <a className="signpost" href={nextJsAnnouncement}>“a small framework for server-rendered universal JavaScript webapps”</a>,
