@@ -36,6 +36,12 @@ export const pages: readonly SitePage[] = [
   },
   {name: 'why a fixed banner still loses', path: 'demos/z-index/why-a-fixed-banner-still-loses/', ready: 'main', budgeted: true},
   {name: 'let’s build this feature', path: 'demos/z-index/lets-build-this-feature/', ready: 'main', budgeted: true},
+  {
+    name: 'let’s build this feature, with the banner coming from the left',
+    path: 'demos/z-index/lets-build-this-feature/?banner-from=left',
+    ready: 'main',
+    loaded: page => page.getByRole('button', {name: 'left', exact: true, pressed: true})
+  },
   {name: 'charts', path: 'demos/charts/', ready: 'main', loaded: page => chartsPage(page).priceDelta},
   {
     name: 'tables',
