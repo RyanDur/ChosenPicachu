@@ -18,6 +18,11 @@ const piecesOf = (listing: HTMLElement): HTMLElement[] =>
 const theNextBucket = async (): Promise<HTMLElement> =>
   within(await theExhibit()).getByRole('button', {name: 'add the next bucket'});
 
+const theCandles = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A candle for each bucket'});
+
+const theChartChooser = (): Promise<HTMLElement> =>
+  screen.findByRole('group', {name: 'The chart this tutorial builds'});
+
 export const drawTheChart = {
   addTheNextBucket: async (): Promise<void> => userEvent.click(await theNextBucket()),
   theNextBucket,
@@ -37,4 +42,28 @@ export const drawTheChart = {
   figureNamed: async (name: string): Promise<HTMLElement> => within(await theExhibit()).getByRole('figure', {name}),
   howItStretches: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^Nothing on the page /),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit())
+};
+
+export const chartChooser = {
+  offered: async (): Promise<string[]> =>
+    within(await theChartChooser()).getAllByRole('radio').map(choice => choice.closest('label')?.textContent ?? ''),
+  chosen: async (): Promise<HTMLElement> => within(await theChartChooser()).getByRole('radio', {checked: true}),
+  choose: async (name: string): Promise<void> =>
+    userEvent.click(within(await theChartChooser()).getByRole('radio', {name})),
+  foundNow: (): HTMLElement | null => screen.queryByRole('group', {name: 'The chart this tutorial builds'})
+};
+
+export const drawTheCandles = {
+  theExhibit: theCandles,
+  addTheNextBucket: async (): Promise<void> =>
+    userEvent.click(within(await theCandles()).getByRole('button', {name: 'add the next bucket'})),
+  startAgain: async (): Promise<void> =>
+    userEvent.click(within(await theCandles()).getByRole('button', {name: 'start again'})),
+  listed: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^open, high, low, close: /),
+  highest: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^highest: /),
+  lowest: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^lowest: /),
+  result: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/ candles\. Add a bucket, /),
+  htmlListing: async (): Promise<HTMLElement> => listings.headed(await theCandles(), htmlListing),
+  cssListing: async (): Promise<HTMLElement> => listings.headed(await theCandles(), cssListing),
+  workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theCandles())
 };

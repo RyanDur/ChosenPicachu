@@ -1,3 +1,12 @@
+import {ChartKind, inOrder} from '../ReaderSettings';
+
+const chartWords: Record<ChartKind, string> = {
+  price: 'the price line',
+  candles: 'candles',
+  pressure: 'pressure',
+  pie: 'the pie'
+};
+
 export const dialChoices = {
   pace: [
     {words: 'Eager', value: 'eager'},
@@ -10,5 +19,6 @@ export const dialChoices = {
   motion: [
     {words: 'Animate', value: 'animated'},
     {words: 'Static', value: 'static'}
-  ]
+  ],
+  chart: inOrder.chartsBuilt.map(value => ({words: chartWords[value], value}))
 } as const;

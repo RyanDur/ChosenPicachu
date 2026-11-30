@@ -1,24 +1,31 @@
 import {FC} from 'react';
-import {has, not} from '@ryandur/sand';
-import {classNames, useHydrated} from '@components';
+import {has} from '@ryandur/sand';
+import {classNames} from '@components';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
-import {AnnotatedListing, InkedLines, Line, lines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
+import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Exhibit, ExhibitFoot, Verdict} from '../../Exhibit';
 import {chartsBook} from '../charts-book';
 import {usePlaceInTheBook} from '../usePlaceInTheBook';
 import {Drawing, handDrawn, PrintedPoint} from './hand-drawn';
 import {sideOf} from '../sides';
 import {useBuckets} from './useBuckets';
+import {BucketButtons} from './BucketButtons';
+import {shown} from './shown';
+import {DrawnCandles} from './DrawnCandles';
+import {OffersAChart} from '@pages/Demos/OffersAChart';
+import {useControls} from '@pages/Demos/Controls';
 import '../../Recipe/Recipe.css';
 import '../../Tutorials.css';
 import '../../LittleWindow.css';
 import './DrawTheChart.css';
 
-const exhibitName = 'A line through the closing prices';
+const lineName = 'A line through the closing prices';
+
+const candlesName = 'A candle for each bucket';
 
 const pointsShownOnTheFirstLine = 4;
 
@@ -32,11 +39,6 @@ const pointsLines = (points: readonly PrintedPoint[]): string[] => {
     has(rest) ? `            ${pairs(rest)}"/>` : '    "/>'
   ];
 };
-
-const shown = (written: readonly string[]): Line[] => written.map(lines.plain);
-
-const bucketButtonLook =
-  'little-button button card hairline-outline rounded-corners caption ink attentive smoked-while-disabled reachable';
 
 const verdictWordsOf: Record<Drawing['side'], {against: string; color: string}> = {
   [sideOf.rising]: {against: 'at or above', color: 'green'},
@@ -203,8 +205,7 @@ const TheDrawing: FC = () => {
 };
 
 const DrawnByHand: FC = () => {
-  const {drawing, allDrawn, addTheNextBucket, startAgain} = useBuckets();
-  const waiting = not(useHydrated());
+  const {drawing} = useBuckets();
   return <section className="drawn-by-hand">
     <p className="paragraph">An svg element is a drawing with its own coordinates. Its <code
       className="monospaced">viewBox</code> says how big the drawing is, here 240 across and 60 down, and the browser
@@ -212,14 +213,7 @@ const DrawnByHand: FC = () => {
     <p className="paragraph">A dashed line marks the first close, so we can see at a glance whether the price has
       risen or fallen since. A dot marks the newest close, and it slides to its new place when a bucket is
       added.</p>
-    <fieldset className="buckets">
-      <legend className="buckets-legend caption uppercase">The trades, in buckets of time</legend>
-      <button type="button" tabIndex={0} onClick={addTheNextBucket} disabled={waiting} aria-disabled={allDrawn}
-        className={bucketButtonLook}>add the next bucket</button>
-      <button type="button" tabIndex={0} onClick={startAgain} disabled={waiting} className={bucketButtonLook}>start
-        again</button>
-      <p className="caption monospaced">closing prices: {drawing.prices.join(', ')}</p>
-    </fieldset>
+    <BucketButtons><p className="caption monospaced">closing prices: {drawing.prices.join(', ')}</p></BucketButtons>
     <TheDrawing/>
     <HtmlListing/>
     <CssListing/>
@@ -241,6 +235,7 @@ const DrawnByHand: FC = () => {
 
 export const DrawTheChart: FC = () => {
   const {place, previous, next} = usePlaceInTheBook()(chartsBook.drawTheChart);
+  const {chart} = useControls();
   const part = {
     heading: chartsBook.names[chartsBook.drawTheChart],
     headingId: `${chartsBook.drawTheChart}-heading`,
@@ -248,7 +243,7 @@ export const DrawTheChart: FC = () => {
     previous,
     next
   };
-  return <ThePart value={part}><PartSection>
+  return <ThePart value={part}><OffersAChart.Provider value={true}><PartSection>
     <header className="tab-introduction">
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for
         drawings, <code className="monospaced">{'<svg>'}</code>, and the arithmetic that turns a number into a place
@@ -264,16 +259,25 @@ export const DrawTheChart: FC = () => {
     </header>
     <PartItself>
       <PartOpening>
-        <p className="paragraph">{chartsBook.told[chartsBook.drawTheChart].says}</p>
+        <p className="paragraph">{chart === 'candles'
+          ? 'The trader can read the same trades as candles, so that each bucket of time shows its open, its close, '
+          + 'its high and low, and its volume.'
+          : chartsBook.told[chartsBook.drawTheChart].says}</p>
       </PartOpening>
       <section className="part-demo tutorials">
-        <Exhibit name={exhibitName}>
-          <DrawnByHand/>
-          <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Each point is one bucket of trades, at its
-            close.</ExhibitFoot>
-        </Exhibit>
+        {chart === 'candles'
+          ? <Exhibit name={candlesName}>
+            <DrawnCandles/>
+            <ExhibitFoot><strong className="bold">{`${candlesName}.`}</strong> The same buckets of trades, drawn as the
+              chart chosen above.</ExhibitFoot>
+          </Exhibit>
+          : <Exhibit name={lineName}>
+            <DrawnByHand/>
+            <ExhibitFoot><strong className="bold">{`${lineName}.`}</strong> Each point is one bucket of trades, at its
+              close.</ExhibitFoot>
+          </Exhibit>}
       </section>
       <PartFoot/>
     </PartItself>
-  </PartSection></ThePart>;
+  </PartSection></OffersAChart.Provider></ThePart>;
 };

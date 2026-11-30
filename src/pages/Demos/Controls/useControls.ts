@@ -2,8 +2,8 @@ import {useSearchParamsObject} from '@navigation/search-params';
 import {Motion, Origin} from '@components/DragSortableTable';
 import {Placement, unplaced} from '@banners';
 import {
-  Address, FoldMotion, FoldType, Pace, ParentPosition, PartsShown, Position, RaisedCard, readerSettings, Track, World,
-  Worn
+  Address, ChartKind, FoldMotion, FoldType, Pace, ParentPosition, PartsShown, Position, RaisedCard, readerSettings,
+  Track, World, Worn
 } from '../ReaderSettings';
 
 export type {Motion, Origin};
@@ -18,6 +18,7 @@ export type Settings = Placement & {
   raised: RaisedCard;
   wears: Worn;
   parts: PartsShown;
+  chart: ChartKind;
   chosenPosition: Position;
   chosenParentPosition: ParentPosition;
 };
@@ -35,6 +36,7 @@ const defaults: Address = {
   raised: 'none',
   wears: 'nothing',
   parts: 'shown',
+  chart: 'price',
   'second-position': 'static',
   'parent-position': 'positioned',
   ...unplaced

@@ -26,6 +26,7 @@ export type Address = Placement & {
   type: FoldType;
   style: FoldMotion;
   parts: PartsShown;
+  chart: ChartKind;
   'second-position': Position;
   'parent-position': ParentPosition;
 };
@@ -45,6 +46,7 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   raised: schema.literalUnion(...inOrder.raisedCards),
   wears: schema.literalUnion(...inOrder.worn),
   parts: schema.literalUnion('shown', 'hidden'),
+  chart: schema.literalUnion(...inOrder.chartsBuilt),
   'second-position': schema.literalUnion(...inOrder.positions),
   'parent-position': schema.literalUnion(...inOrder.parentPositions)
 };
