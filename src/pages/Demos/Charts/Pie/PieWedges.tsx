@@ -6,13 +6,13 @@ import {pieMeasures} from './pie-measures';
 import {ShapedPie} from './ShapedPie';
 import './PieWedges.css';
 
-const {size, radius, depth, push, halfDisc, dressings, lowering} = pieMeasures;
+const {size, radius, depth, partingGap, halfDisc, dressings, lowering} = pieMeasures;
 
 export const PieWedges: FC = () => {
   const {cut} = useContext(ShapedPie);
   return <svg className="split" aria-hidden="true" viewBox={`0 0 ${size} ${size + depth}`}>
     {dressings.map(dressed => cut.map(wedge => {
-      const {dx, dy} = pieShapes.explodedBy(wedge, push);
+      const {dx, dy} = pieShapes.explodedBy(wedge, partingGap);
       const {opening, closing} = pieShapes.sweepGates(wedge);
       return <g key={`${wedge.side}-${dressed}`} className={classNames('wedge', sideOf[wedge.side])}
         style={{'--explode-x': `${dx}px`, '--explode-y': `${dy}px`}}>
