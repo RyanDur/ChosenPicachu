@@ -1,5 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {partFoot} from './part-foot';
+import {siteFrame} from './site';
 
 export const zIndexTab = (page: Page) => {
   const partsNavigation = page.getByRole('navigation', {name: 'Parts', exact: true});
@@ -13,6 +14,12 @@ export const zIndexTab = (page: Page) => {
       partFoot(page).link(name).click(),
     raiser,
     raisesABanner: (): Promise<void> => raiser.click(),
+    opensTheStory: async (story: string): Promise<Locator> => {
+      await siteFrame(page).hydrated();
+      const group = page.getByRole('group', {name: story, exact: true});
+      await group.getByText(story, {exact: true}).first().click();
+      return group;
+    },
     banners,
     newestBanner: (): Locator => banners.last()
   };
