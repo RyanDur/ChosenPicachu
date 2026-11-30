@@ -57,7 +57,7 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">The <TabLink to={DemoTopics.accordions}>dials</TabLink> on this site are
             kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
-          <p className="desk-links"><MessyDeskLink/><CopyDeskLink/></p>
+          <p className="desk-links paragraph"><MessyDeskLink/><CopyDeskLink/></p>
           <ChartDesk/>
           <dl className="desk-result paragraph">
             <DeskVerdict/>
