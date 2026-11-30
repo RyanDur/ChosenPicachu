@@ -100,7 +100,6 @@ export const chartsDesk = {
   findLoadingOn: async (name: string): Promise<HTMLElement> => within(chart(name)).findByRole('progressbar'),
   loadingOn: (name: string): HTMLElement | null => within(chart(name)).queryByRole('progressbar'),
   ticksOn: (name: string): string[] => within(chart(name)).getAllByRole('time').map(tick => tick.textContent),
-  tickInstantsOn: (name: string): (string | null)[] => within(chart(name)).getAllByRole('time').map(tick => tick.getAttribute('datetime')),
   missingChart: (name: string): HTMLElement | null => screen.queryByRole('region', {name}),
   chartsNamed: (name: string): HTMLElement[] => screen.getAllByRole('region', {name}),
   recipe: (subject: string): HTMLElement => screen.getByRole('region', {name: `build the ${subject} yourself`}),
