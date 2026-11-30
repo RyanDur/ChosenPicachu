@@ -21,8 +21,8 @@ type Side = typeof sides[number];
 const sideLook = 'button card hairline-outline rounded-corners paragraph ink attentive reachable pressed-inverse-filled';
 
 const theBanner = (from?: Side): string =>
-  maybe(from).map(side => `<p id="saved" class="slides from-${side}" popover="manual">`)
-    .orElse('<p id="saved" popover="manual">');
+  maybe(from).map(side => `<p id="saved" class="slides from-${side}" role="status" popover="manual">`)
+    .orElse('<p id="saved" role="status" popover="manual">');
 
 const markup = (from?: Side): Line[] => [
   lines.plain('<button popovertarget="saved" popovertargetaction="show">'),
@@ -76,7 +76,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
-              <p id={bannerId} popover="manual"
+              <p id={bannerId} role="status" popover="manual"
                 className={classNames('saved words-and-button plan-mint hairline-outline rounded-corners lifted caption',
                   has(from) && `slides from-${from}`)}>
                 <span>Saved.</span>
