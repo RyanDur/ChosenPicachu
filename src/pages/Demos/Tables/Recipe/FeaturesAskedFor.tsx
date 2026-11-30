@@ -1,6 +1,7 @@
-import {FC, PropsWithChildren} from 'react';
+import {FC} from 'react';
 import {tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
+import {CellHeading} from './CellHeading';
 
 const heading = {feature: 'the feature', askedFor: 'asked for by', mouse: 'by mouse', keyboard: 'by keyboard'};
 
@@ -12,9 +13,6 @@ const features: Feature[] = [
   {feature: 'Order the rows by a measure', askedFor: '“on top without hunting for it”', mouse: 'a menu on the header', keyboard: 'the same menu, focused'},
   {feature: 'Widen a column', askedFor: '“can’t read them to the cent”', mouse: 'drag the edge', keyboard: 'arrows on the handle'}
 ];
-
-const CellHeading: FC<Required<PropsWithChildren>> = ({children}) =>
-  <span className="cell-heading caption uppercase">{children}</span>;
 
 export const FeaturesAskedFor: FC = () =>
   <>

@@ -169,25 +169,20 @@
     gap: var(--base);
   }
 
-  .design-table {
+  .sketched {
     inline-size: 100%;
-    border-collapse: separate;
-    border-spacing: var(--base);
-    margin: calc(-1 * var(--base));
+
+    .header-cell {
+      text-align: start;
+    }
   }
 
   /* width, not inline-size: a name turned on its side reads inline-size as its height */
-  .design-column {
+  .sketched-measure {
     width: 14%;
   }
 
-  .design-measure {
-    text-align: start;
-  }
-
-  .design-lookback {
-    text-align: start;
-    vertical-align: middle;
+  .sketched-lookback {
     white-space: nowrap;
   }
 
@@ -196,26 +191,18 @@
       padding: var(--base);
     }
 
-    .design-table {
-      border-spacing: var(--base-x-0_5);
-      margin: calc(-1 * var(--base-x-0_5));
-    }
-
-    .design-measure {
+    .sketched .sketched-measure {
       vertical-align: bottom;
-    }
-
-    .design-table .design-column.design-measure {
       text-align: center;
     }
 
-    .design-name {
+    .sketched-name {
       display: inline-block;
       writing-mode: vertical-rl;
       rotate: 180deg;
     }
 
-    .design-lookback {
+    .sketched-lookback {
       white-space: normal;
     }
   }
@@ -242,10 +229,6 @@
   .design-line {
     flex: 1;
     height: var(--base-x-1_5);
-  }
-
-  .design-cell {
-    height: var(--base-x-2_5);
   }
 
   .unanswered {
