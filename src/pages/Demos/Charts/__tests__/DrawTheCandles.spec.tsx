@@ -45,33 +45,33 @@ describe('drawing the candles', () => {
   test('should mark the first candle as the buy side, since it closed above its open, in the HTML listing', async () => {
     render(<TestApp at={theCandlesPage}/>);
 
-    expect(await drawTheCandles.htmlListing()).toHaveTextContent('<g class="candle first buy-side">');
+    expect(await drawTheCandles.htmlListing()).toHaveTextContent('<g class="candle buy-side">');
   });
 
-  test('should stand the first candle’s body on its open, in the CSS listing', async () => {
+  test('should stand the first candle’s body on its open, in the HTML listing', async () => {
     render(<TestApp at={theCandlesPage}/>);
 
-    expect(await drawTheCandles.cssListing()).toHaveTextContent('--shape-foot: 70px;');
+    expect(await drawTheCandles.htmlListing()).toHaveTextContent('--shape-foot: 70px;');
   });
 
-  test('should stretch the first candle’s body from its open to its close, in the CSS listing', async () => {
+  test('should stretch the first candle’s body from its open to its close, in the HTML listing', async () => {
     render(<TestApp at={theCandlesPage}/>);
 
-    expect(await drawTheCandles.cssListing()).toHaveTextContent('--shape-height: 30;');
+    expect(await drawTheCandles.htmlListing()).toHaveTextContent('--shape-height: 30;');
   });
 
-  test('should stand the first candle’s wick in the middle of its bucket, in the CSS listing', async () => {
+  test('should stand the first candle’s wick in the middle of its bucket, in the HTML listing', async () => {
     render(<TestApp at={theCandlesPage}/>);
 
-    expect(await drawTheCandles.cssListing()).toHaveTextContent('--shape-x: 24px;');
+    expect(await drawTheCandles.htmlListing()).toHaveTextContent('--shape-x: 24px;');
   });
 
-  test('should rescale the first candle once the next bucket reaches lower, in the CSS listing', async () => {
+  test('should rescale the first candle once the next bucket reaches lower, in the HTML listing', async () => {
     render(<TestApp at={theCandlesPage}/>);
 
     await drawTheCandles.addTheNextBucket();
 
-    expect(await drawTheCandles.cssListing()).toHaveTextContent('--shape-foot: 56px;');
+    expect(await drawTheCandles.htmlListing()).toHaveTextContent('--shape-foot: 56px;');
   });
 
   test('should link the working code on the site', async () => {

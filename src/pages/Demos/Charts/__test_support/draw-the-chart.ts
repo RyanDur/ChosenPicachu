@@ -67,6 +67,5 @@ export const drawTheCandles = {
   lowest: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^lowest: /),
   result: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/ candles\. Add a bucket, /),
   htmlListing: async (): Promise<HTMLElement> => listings.headed(await theCandles(), htmlListing),
-  cssListing: async (): Promise<HTMLElement> => listings.headed(await theCandles(), cssListing),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theCandles())
 };
