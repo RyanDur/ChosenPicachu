@@ -34,6 +34,15 @@ describe('drawing the pressure', () => {
     expect(await drawThePressure.listed()).toHaveTextContent(/ \| 3 4 \| 2 9$/);
   });
 
+  test('should list the four buckets again once the reader starts again', async () => {
+    render(<TestApp at={thePressurePage}/>);
+    await drawThePressure.addTheNextBucket();
+
+    await drawThePressure.startAgain();
+
+    expect(await drawThePressure.listed()).toHaveTextContent(/^bought, sold: 6 3 \| 2 5 \| 8 2 \| 3 4$/);
+  });
+
   test('should say over the drawing that bought is above the line, and the tallest side', async () => {
     render(<TestApp at={thePressurePage}/>);
 
