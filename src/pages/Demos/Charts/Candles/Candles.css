@@ -1,11 +1,3 @@
-.candles {
-  .candlesticks {
-    padding: var(--base) 0 var(--base-x-0_5);
-  }
-
-  .volumes {
-    margin-top: var(--base-x-0_5);
-    padding: var(--base) 0 var(--base-x-0_5);
-  }
-
+.candles .volumes {
+  margin-top: var(--base-x-0_5);
 }
