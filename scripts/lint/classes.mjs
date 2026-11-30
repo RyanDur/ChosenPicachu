@@ -91,7 +91,9 @@ const firstWorn = node => {
   if (node.type === 'CallExpression' && node.callee.name === 'classNames') {
     const statics = node.arguments.filter(argument => argument.type === 'Literal' && typeof argument.value === 'string');
     const [first] = node.arguments;
-    return is(first) && first.type === 'Literal' ? statics.flatMap(argument => argument.value.split(/\s+/)) : [];
+    const words = statics.flatMap(argument => argument.value.split(/\s+/));
+    if (is(first) && first.type === 'Identifier' && looksName.test(first.name)) return [first.name, ...words];
+    return is(first) && first.type === 'Literal' ? words : [];
   }
   return [];
 };
@@ -143,6 +145,7 @@ export const classesOver = src => {
       bySheet.set(sheet, names);
       names.forEach(name => (isShared(sheet) ? shared : own).add(name));
     }
+    shared.forEach(name => own.delete(name));
     return {own, shared, bySheet};
   };
 

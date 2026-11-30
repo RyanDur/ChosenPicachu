@@ -42,11 +42,14 @@ tester.run('own-class-first', classes.rules['own-class-first'], {
   valid: [
     {name: 'should accept an own class first', code: '<p className="fancy muted-ink"/>', filename: fancyField},
     {name: 'should accept an element that wears only shared words', code: '<p className="muted-ink bold"/>', filename: fancyField},
-    {name: 'should not judge the order of a classNames call that opens with a condition', code: "const p = <p className={classNames(on && 'muted-ink', 'fancy')}/>;", filename: fancyField}
+    {name: 'should not judge the order of a classNames call that opens with a condition', code: "const p = <p className={classNames(on && 'muted-ink', 'fancy')}/>;", filename: fancyField},
+    {name: 'should accept an own class before a look constant', code: "const p = <p className={classNames('fancy', cardLook)}/>;", filename: fancyField},
+    {name: 'should not judge a classNames call that opens with a name not ending in Look', code: "const p = <p className={classNames(shown, 'fancy')}/>;", filename: fancyField}
   ],
   invalid: [
     {name: 'should refuse an own class behind a shared word', code: '<p className="muted-ink fancy"/>', filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
     {name: 'should refuse it in a className function too', code: "const p = <NavLink className={() => 'muted-ink fancy'}/>;", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
+    {name: 'should refuse an own class behind a look constant', code: "const p = <p className={classNames(cardLook, 'fancy')}/>;", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
     {name: 'should refuse it in a classNames call too', code: "const p = <p className={classNames('muted-ink', 'fancy')}/>;", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
     {name: 'should refuse it in a look constant too', code: "const cardLook = 'muted-ink fancy';", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
     {name: 'should refuse it in an html class attribute too', code: "__htmlClass('muted-ink fancy');", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]}
