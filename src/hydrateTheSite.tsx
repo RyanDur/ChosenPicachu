@@ -8,6 +8,9 @@ import {Site} from './Site';
 
 type RoutedSiteProps = {router: DataRouter; arrived: Arrival};
 
+const pageHasFocus = (): boolean => document.hasFocus();
+const logError = (error: unknown): void => console.error(error);
+
 const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
   const [pushedLast, notePush] = useState(false);
   useEffect(() => arrived.follow(router), [arrived, router]);
@@ -15,9 +18,9 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
     if (historyAction !== NavigationType.Replace) notePush(historyAction === NavigationType.Push);
   }), [router]);
   return <PushedLast.Provider value={pushedLast}><Site><ArrivalDrawn.Provider value={arrived.drawn}>
-    <PageFocus.Provider value={() => document.hasFocus()}>
+    <PageFocus.Provider value={pageHasFocus}>
       <PagePaints.Provider value={window}>
-        <RouterProvider router={router} onError={error => console.error(error)}/>
+        <RouterProvider router={router} onError={logError}/>
       </PagePaints.Provider>
     </PageFocus.Provider>
   </ArrivalDrawn.Provider></Site></PushedLast.Provider>;
