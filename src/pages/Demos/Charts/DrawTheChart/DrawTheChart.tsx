@@ -40,14 +40,14 @@ const shown = (written: readonly string[]): Line[] => written.map(lines.plain);
 const bucketButton =
   'button little-button card hairline-outline rounded-corners caption ink attentive smoked-while-disabled reachable';
 
-const told: Record<Drawing['side'], {against: string; color: string}> = {
+const verdictWordsOf: Record<Drawing['side'], {against: string; color: string}> = {
   [sideOf.rising]: {against: 'at or above', color: 'green'},
   [sideOf.falling]: {against: 'below', color: 'orange'}
 };
 
 const resultOf = ({prices, newestPrice, side}: Drawing): string =>
   `${prices.length} closing prices, one line. The newest close is ${newestPrice}, ` +
-  `${told[side].against} the first, so the line is ${told[side].color}.`;
+  `${verdictWordsOf[side].against} the first, so the line is ${verdictWordsOf[side].color}.`;
 
 const HtmlListing: FC = () => {
   const {first, points, side} = useBuckets().drawing;
