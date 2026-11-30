@@ -1,10 +1,8 @@
 import {FC} from 'react';
 import {classNames} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
-import {DemoTopics} from '@pages/Demos';
-import {TabLink} from '@pages/Demos/TabLink';
 import {Stories} from '../Recipe';
-import {BannerControls} from './BannerControls';
+import {BannerAtTheWindowsEdge} from './BannerAtTheWindowsEdge';
 import {RaiseABanner} from './RaiseABanner';
 import {MenuBesideItsButton} from './MenuBesideItsButton';
 import {TopLayerRecipe} from './TopLayerRecipe';
@@ -15,10 +13,9 @@ import '../Tutorials.css';
 export const LetsBuildThisFeature: FC = () => <>
   <MenuBesideItsButton/>
   <p className="paragraph pretty-wrapped">We are going to build this site’s banner: the panel that carries the news,
-    whatever the news is. Elsewhere on this site it reports real trouble. On this page,
-    the <TabLink to={DemoTopics.accordions}>dials</TabLink> are controls that set how the banner behaves, and the Raise
-    a banner button under them raises random nonsense so you can watch the mechanics.</p>
-  <BannerControls/>
+    whatever the news is. Elsewhere on this site it reports real trouble. On this page it opens in a little window of
+    its own, and the Raise a banner button by the recipe raises the real one so you can watch it work.</p>
+  <BannerAtTheWindowsEdge/>
   <figure className={quotationLook}>
     <blockquote><p className={classNames(quoteLook, 'paragraph')}>
       When something breaks, tell me. Do not make me guess why the chart went quiet,

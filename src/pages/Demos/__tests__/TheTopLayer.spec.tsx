@@ -37,27 +37,14 @@ describe('the top layer', () => {
     expect(await demoPage.findTitle('The user can have multiple banners')).toBeVisible();
   });
 
-  test('the dials explain themselves and say their url', async () => {
+  test('the tutorial follows its stack dial', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
-    const controls = await zIndexTab.findBannerControls();
+    const tutorial = await zIndexTab.findFeatureStories();
 
-    await zIndexTab.choose(controls, 'side', 'Bottom');
-    await zIndexTab.choose(controls, 'align', 'Right');
-    await zIndexTab.choose(controls, 'entrance', 'Below');
-    await zIndexTab.choose(controls, 'stack', 'Left');
-
-    expect(zIndexTab.readingOf(controls, 'side')).toHaveTextContent('The panel holds to the window’s bottom edge.');
-    expect(explanation.saying(controls, '?side=bottom&align=right&enter=below&stack=left')).toBeVisible();
-  });
-
-  test('the tutorial follows the dials', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
-    const controls = await zIndexTab.findBannerControls();
-
-    const many = recipeFolds.story(await zIndexTab.findFeatureStories(), 'The user can have multiple banners');
+    const many = recipeFolds.story(tutorial, 'The user can have multiple banners');
     expect(many).toHaveTextContent('the stack grows downward, so the track is a row.');
 
-    await zIndexTab.choose(controls, 'stack', 'Left');
+    await zIndexTab.choose(tutorial, 'stack', 'Left');
 
     expect(many).toHaveTextContent('the stack grows leftward, so the track is a column.');
   });
@@ -91,11 +78,11 @@ describe('the banner tutorial’s walked-through story', () => {
     expect(explanation.linkNamed(paragraphOpening(/^A user story is a card, a conversation and a confirmation/), 'user story')).toHaveAttribute('href', 'https://initialcapacity.io/insights/user-story');
   });
 
-  test('should put the dials before the first story', async () => {
+  test('should put the banner’s exhibit before the first story', async () => {
     const tutorial = await arriveAtTheTutorial();
 
     expect(outOfReadingOrder([
-      await zIndexTab.findBannerControls(),
+      await zIndexTab.findBannerExhibit(),
       recipeFolds.story(tutorial, 'The user sees the news over the page')
     ])).toEqual([]);
   });
@@ -152,92 +139,6 @@ describe('the z-index tab’s introduction', () => {
   });
 });
 
-describe('the banner dials’ readings', () => {
-  test('should read, with side=top chosen, “The panel holds to the window’s top edge.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?side=top')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'side')).toHaveTextContent('The panel holds to the window’s top edge.');
-  });
-
-  test('should read, with side=middle chosen, “The panel sits in the window’s middle.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?side=middle')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'side')).toHaveTextContent('The panel sits in the window’s middle.');
-  });
-
-  test('should read, with side=bottom chosen, “The panel holds to the window’s bottom edge.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?side=bottom')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'side')).toHaveTextContent('The panel holds to the window’s bottom edge.');
-  });
-
-  test('should read, with align=left chosen, “The panel holds to the window’s left edge.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?align=left')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'align')).toHaveTextContent('The panel holds to the window’s left edge.');
-  });
-
-  test('should read, with align=center chosen, “The browser centers the panel across the window.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?align=center')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'align')).toHaveTextContent('The browser centers the panel across the window.');
-  });
-
-  test('should read, with align=right chosen, “The panel holds to the window’s right edge.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?align=right')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'align')).toHaveTextContent('The panel holds to the window’s right edge.');
-  });
-
-  test('should read, with enter=above chosen, “A new banner slides in from above the window’s top edge.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?enter=above')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'entrance')).toHaveTextContent('A new banner slides in from above the window’s top edge.');
-  });
-
-  test('should read, with enter=below chosen, “A new banner slides in from below the window’s bottom edge.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?enter=below')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'entrance')).toHaveTextContent('A new banner slides in from below the window’s bottom edge.');
-  });
-
-  test('should read, with enter=left chosen, “A new banner slides in from past the window’s left edge.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?enter=left')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'entrance')).toHaveTextContent('A new banner slides in from past the window’s left edge.');
-  });
-
-  test('should read, with enter=right chosen, “A new banner slides in from past the window’s right edge.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?enter=right')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'entrance')).toHaveTextContent('A new banner slides in from past the window’s right edge.');
-  });
-
-  test('should read, with stack=down chosen, “Each new banner goes below the ones already up.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?stack=down')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'stack')).toHaveTextContent('Each new banner goes below the ones already up.');
-  });
-
-  test('should read, with stack=up chosen, “Each new banner goes above the ones already up.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?stack=up')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'stack')).toHaveTextContent('Each new banner goes above the ones already up.');
-  });
-
-  test('should read, with stack=left chosen, “The stack grows leftward, with the newest banner at the left.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?stack=left')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'stack')).toHaveTextContent('The stack grows leftward, with the newest banner at the left.');
-  });
-
-  test('should read, with stack=right chosen, “The stack grows rightward, with the newest banner at the right.”', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?stack=right')}/>);
-
-    expect(zIndexTab.readingOf(await zIndexTab.findBannerControls(), 'stack')).toHaveTextContent('The stack grows rightward, with the newest banner at the right.');
-  });
-});
-
 describe('the links to other tabs', () => {
   test('should link the accordions tab it names to that tab', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
@@ -249,13 +150,12 @@ describe('the links to other tabs', () => {
     ]);
   });
 
-  test('should link, on let’s build this feature’s page, the dials it glosses to the tab that defines them', async () => {
+  test('should link, on let’s build this feature’s page, only the next tab', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
 
     const tab = await demoTabs.arrivedOn('Z-index');
 
     expect(demoPage.linksToTabsIn(tab)).toEqual([
-      ['dials', `${Paths.demos}accordions/`],
       ['Next tab: Drag sort', `${Paths.demos}drag-and-drop/`]
     ]);
   });

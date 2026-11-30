@@ -1,0 +1,48 @@
+.banner-at-the-windows-edge {
+  display: grid;
+  row-gap: var(--base-x-2);
+
+  .comes-from {
+    display: grid;
+    justify-items: center;
+    gap: var(--base);
+
+    .comes-from-label {
+      margin-inline: auto;
+    }
+
+    .sides {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--base);
+    }
+  }
+
+  .saved {
+    margin: auto;
+  }
+
+  .slides {
+    transition-property:
+      translate, display, overlay;
+    transition-duration: 0.6s;
+    transition-behavior: allow-discrete;
+    translate: var(--away);
+
+    &:popover-open {
+      translate: 0 0;
+    }
+
+    @starting-style {
+      &:popover-open {
+        translate: var(--away);
+      }
+    }
+  }
+
+  .from-top { --away: 0 -100vh; }
+  .from-right { --away: 100vw 0; }
+  .from-bottom { --away: 0 100vh; }
+  .from-left { --away: -100vw 0; }
+}
