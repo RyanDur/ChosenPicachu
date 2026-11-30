@@ -10,8 +10,7 @@ const hamToHamster = 'https://adactio.com/journal/1595';
 
 export const BehaviorBorn: FC = () =>
   <MonthMoment heading={moments.headings.behaviorBorn}>
-    <p className={momentInBriefLook}>
-      Brendan Eich <a className="signpost" href={computerworldInterview}>wrote the interpreter in about ten days</a> in May
+    <p className={momentInBriefLook}>Brendan Eich <a className="signpost" href={computerworldInterview}>wrote the interpreter in about ten days</a> in May
       1995, for a scripting language that could <a className="signpost" href={computerworldInterview}>“touch elements of the page,
         change their properties, and respond to events”</a>: a <a className="signpost" href={computerworldInterview}>glue
           language</a> for web designers and part-time programmers, beside Java for the components.</p>

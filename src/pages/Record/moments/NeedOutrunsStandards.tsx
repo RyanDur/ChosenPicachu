@@ -14,8 +14,8 @@ const computerworldInterview = 'https://web.archive.org/web/20191215100745/https
 
 export const NeedOutrunsStandards: FC = () =>
   <MonthMoment heading={moments.headings.needOutrunsStandards}>
-    <p className={momentInBriefLook}>
-      Markup carried presentation for years because nothing else could, columns and fonts written as tags,
+    <p className={momentInBriefLook}>Markup carried presentation for years because nothing else could, columns and
+      fonts written as tags,
       and in the chaotic years of mixed browser support <a className="signpost" href={riseOfCss}>designers leaned on tables
         and spacer gifs</a>: vendor tags on every side, and in Navigator 4, which came the next year, CSS
       itself <a className="signpost" href={cssSaga}>run as JavaScript</a>. The same page looked one way in one browser

@@ -13,8 +13,7 @@ const w3cHistory = 'https://www.w3.org/History.html';
 
 export const PresentationLeavesHome: FC = () =>
   <YearMoment heading={moments.headings.presentationLeavesHome}>
-    <p className={momentInBriefLook}>
-      Håkon Wium Lie <a className="signpost" href={lieProposal}>drafted Cascading HTML Style Sheets</a> in October
+    <p className={momentInBriefLook}>Håkon Wium Lie <a className="signpost" href={lieProposal}>drafted Cascading HTML Style Sheets</a> in October
       1994, encouraged by Dave Raggett, who had realized HTML should <a className="signpost" href={cssSaga}>never become a
         page-description language</a>. The draft gave the author and the reader the same notation and a share of
       influence each. At the “Mosaic and the Web” conference in Chicago, some argued style needed a full programming
