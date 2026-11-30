@@ -1,6 +1,6 @@
-import {TabLink} from '@pages/Demos/TabLink';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
-import {DemoTopics} from '@pages/Demos';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {maybeTaughtAt} from '@pages/Demos/Charts';
 import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {Codes, Mdn, Reveal, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../../Recipe';
@@ -39,8 +39,9 @@ const SortedDirectly: FC = () => {
           <Says>The toggle and its menu are the button and the menu the page writes,
             marked <code className="monospaced">data-sort-toggle</code> and <code className="monospaced">data-sort-menu</code>. When boot calls <code className="monospaced">dragSortable</code> it finds the menu’s direction buttons and wires each.</Says>
           <Says>When the reader chooses a direction, the handler <code className="monospaced">dragSortable</code> wired
-            to that button reads the button’s <code className="monospaced">value</code> attribute. <code className="monospaced">sorting.choiceOf</code> looks the value up and answers with a Maybe, as
-            the <TabLink to={DemoTopics.charts}>Charts tab</TabLink> explains: the Maybe holds a choice or nothing. <code className="monospaced">map</code> calls <code className="monospaced">sortMenus.choose</code> only
+            to that button reads the button’s <code className="monospaced">value</code> attribute. <code className="monospaced">sorting.choiceOf</code> looks the value up and answers with a Maybe, which
+            the Charts tab explains in its <DemoLink to={maybeTaughtAt}>Pressure</DemoLink> part: the Maybe holds a
+            choice or nothing. <code className="monospaced">map</code> calls <code className="monospaced">sortMenus.choose</code> only
             when the Maybe holds one.</Says>
           <Says>The handler passes <code className="monospaced">sortMenus.choose</code> the context <code className="monospaced">dragSortable</code> gave it: what the table knows about itself and the functions the table answers with. <code className="monospaced">sortMenus.choose</code> raises <code className="monospaced">sorted</code> to the
             page and writes the move report, the output that tells a screen reader what happened. The page

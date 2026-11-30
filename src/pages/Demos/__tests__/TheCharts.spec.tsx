@@ -933,7 +933,7 @@ describe('the links to other tabs', () => {
     ]);
   });
 
-  test('should link each tab it names, and each term a tab teaches, to that tab, on the pressure chart’s page', async () => {
+  test('should link each tab it names to that tab, on the pressure chart’s page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
     await feedIsSubscribed(feed);
@@ -941,7 +941,6 @@ describe('the links to other tabs', () => {
 
     expect(demoPage.linksToTabsIn(page)).toEqual([
       ['accordions tab', `${Paths.demos}accordions/`],
-      ['Maybe', `${Paths.demos}charts/`],
       ['accordions tab', `${Paths.demos}accordions/`]
     ]);
   });

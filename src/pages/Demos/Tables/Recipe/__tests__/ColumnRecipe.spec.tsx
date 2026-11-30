@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {ColumnRecipe} from '../ColumnRecipe';
@@ -9,13 +9,19 @@ const part = 'Move a column';
 const columnStory = 'The trader can move a column';
 
 describe('the recipe of the tutorial Move a column', () => {
-  test('should link the drag sort list demo and the charts tab, where its parts come from', async () => {
+  test('should link the drag sort list demo, where its parts come from', async () => {
     render(<TestApp at="/"><ColumnRecipe/></TestApp>);
 
     expect(demoPage.linksToTabsIn(await tablesTab.recipe(part))).toEqual([
-      ['Drag sort list demo', demosAt('drag-and-drop')],
-      ['Charts tab', demosAt('charts')]
+      ['Drag sort list demo', demosAt('drag-and-drop')]
     ]);
+  });
+
+  test('should link the charts’ pressure part, where Maybe is taught', async () => {
+    render(<TestApp at="/"><ColumnRecipe/></TestApp>);
+
+    expect(demoPage.linksToPageIn(await tablesTab.recipe(part), chartPageAt('pressure')))
+      .toEqual([['Pressure', chartPageAt('pressure')]]);
   });
 
   test('should open the recipe with its story closed', async () => {

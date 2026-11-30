@@ -1,5 +1,5 @@
-import {TabLink} from '@pages/Demos/TabLink';
-import {DemoTopics} from '@pages/Demos';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {maybeTaughtAt} from '@pages/Demos/Charts';
 import {FC} from 'react';
 import {Codes, Mdn, Reveal, Says, Snippet, Step, StepHeading, Want, Words, carve, lines} from '../../../Recipe';
 import {DeadZoneFigure} from '../DeadZoneFigure';
@@ -27,7 +27,8 @@ export const DeadZone: FC = () =>
       <Says>After a switch the pointer is over the carried column itself, which does nothing. Going back means crossing
         the neighbor’s dead zone again.</Says>
       <Says>The decision is in struckPast, one function that doesn’t know which axis it is on.</Says>
-      <Says>struckPast answers with a Maybe, as the <TabLink to={DemoTopics.charts}>Charts tab</TabLink> explains. It
+      <Says>struckPast answers with a Maybe, which the Charts tab explains in its <DemoLink
+        to={maybeTaughtAt}>Pressure</DemoLink> part. It
         holds the column that counts as under the pointer, or nothing while the pointer is still in a dead zone or past
         the table’s far edge.</Says>
       <DeadZoneFigure/>
