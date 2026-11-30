@@ -11,69 +11,92 @@ import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listing-lines';
 
-const placedLines = (selector: string, {x, foot, width, height}: Place): string[] => [
-  `${selector} {`,
-  `  --shape-x: ${printed.tenths(x)}px;`,
-  `  --shape-foot: ${printed.tenths(foot)}px;`,
-  `  --shape-width: ${printed.tenths(width)};`,
-  `  --shape-height: ${printed.tenths(height)};`,
-  '}'
+const styled = ({x, foot, width, height}: Place): string[] => [
+  '        style="',
+  `          --shape-x: ${printed.tenths(x)}px;`,
+  `          --shape-foot: ${printed.tenths(foot)}px;`,
+  `          --shape-width: ${printed.tenths(width)};`,
+  `          --shape-height: ${printed.tenths(height)};"/>`
 ];
+
+const changesWithTheBucket = 'These numbers change when a bucket is added.';
 
 const HtmlListing: FC = () => {
   const [first] = useBuckets().candles.bodies;
+  const body = {x: first.x, foot: first.bodyTop + first.bodyHeight, width: first.width, height: first.bodyHeight};
+  const wall = {...body, x: body.x + barDepth.across, foot: body.foot + barDepth.down};
+  const wick = {x: first.center, foot: first.wickBottom, width: 1, height: first.wickBottom - first.wickTop};
   return <AnnotatedListing heading="HTML · what it means, and when we change it">
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['<svg viewBox="0 0 240 80">'])}/></PieceCode>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        '<svg class="candlesticks" viewBox="0 0 240 80"',
+        '     aria-hidden="true">'
+      ])}/></PieceCode>
       <PieceNote when="Never changes.">The drawing’s own coordinates: 240 across and 80 down, from 0,0 in the top
-        left. The volume under it is a second drawing, 240 by 24.</PieceNote>
+        left. The volume under it is a second drawing, 240 by 24. aria-hidden keeps the shapes from a screen reader,
+        since the list beside the buttons says the same numbers in words.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
-        `  <g class="candle first ${sideOf[first.direction]}">`
-      ])}/>
-      </PieceCode>
-      <PieceNote when="The side class changes when the candle changes direction.">A group. It draws nothing itself.
-        Its side class colors the body and its wall: green when the bucket closed higher than it opened, orange when
-        it closed lower. The wick wears drawn, as every line in these drawings does. first is a name for this candle,
-        so the CSS can give it its numbers.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
-        '    <rect class="shape side-wall"',
-        '          y="-1" width="1" height="1"/>'
+        `  <g class="candle ${sideOf[first.direction]}">`
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">The unit rect: one unit wide and one tall. <code
+      <PieceNote when="The side class changes when the candle changes direction.">A group for one bucket. It draws
+        nothing itself. Its side class colors the body and its wall: buy-side, green, when the bucket closed higher
+        than it opened, and sell-side, orange, when it closed lower. The wick wears drawn, as every line in these
+        drawings does.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['    <g>'])}/></PieceCode>
+      <PieceNote when="Never changes.">The bar’s own group. It holds the wall, the wick and the face, in that order,
+        so the face is drawn last and sits in front.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        '      <rect class="shape side-wall"',
+        '        y="-1" width="1" height="1"',
+        ...styled(wall)
+      ])}/></PieceCode>
+      <PieceNote when={changesWithTheBucket}>The unit rect, one unit wide and one tall. <code
         className="monospaced">y="-1"</code> puts its top one unit above zero, so its bottom left corner sits at 0,0.
-        It carries no place and no size of its own. This one is the wall, drawn first, so it sits behind.</PieceNote>
+        Its style attribute carries its place and size as four custom properties, values we name ourselves. <code
+        className="monospaced">--shape-x</code> and <code className="monospaced">--shape-foot</code> say where its
+        bottom left corner goes: how far across, and how far down its foot stands. <code
+        className="monospaced">--shape-width</code> and <code className="monospaced">--shape-height</code> say how
+        many times wider and taller than one unit it is. The wall sits 1 further across and 1.5 further down than
+        the face.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
-        '    <line class="wick shape drawn"',
-        '          y1="-1" y2="0"/>'
+        '      <line class="wick shape drawn"',
+        '        y1="-1" y2="0"',
+        ...styled(wick)
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">The wick: a line one unit tall, with its foot at 0,0.</PieceNote>
+      <PieceNote when={changesWithTheBucket}>The wick: a line one unit tall with its foot at 0,0, stood at the
+        bucket’s lowest price and stretched to reach the highest.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
-        '    <rect class="shape side-face"',
-        '          y="-1" width="1" height="1"/>'
+        '      <rect class="shape side-face"',
+        '        y="-1" width="1" height="1"',
+        ...styled(body)
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">The face: the same rect again. It is drawn last, so it sits in front of the
-        wall and the wick.</PieceNote>
+      <PieceNote when={changesWithTheBucket}>The face: the same rect, at the body’s own place. It is drawn last, so it
+        sits in front of the wall and the wick.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={listingLines.plain(['  </g>', '  …', '</svg>'])}/></PieceCode>
+      <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
+        '    </g>',
+        '  </g>',
+        '  …',
+        '</svg>'
+      ])}/></PieceCode>
       <PieceNote when="A new group arrives with each new bucket.">One group like this for each bucket.</PieceNote>
     </Piece>
   </AnnotatedListing>;
 };
 
-const CssListing: FC = () => {
-  const [first] = useBuckets().candles.bodies;
-  const bodyFoot = first.bodyTop + first.bodyHeight;
-  const changesWithTheBucket = 'These numbers change when a trade changes the bucket, and when a bucket is added.';
-  return <AnnotatedListing heading="CSS · what it means, and when we change it">
+const CssListing: FC = () =>
+  <AnnotatedListing heading="CSS · what it means, and when we change it">
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '.shape {',
@@ -92,8 +115,8 @@ const CssListing: FC = () => {
         '    scale(var(--shape-width),',
         '          var(--shape-height));'
       ])}/></PieceCode>
-      <PieceNote when="Never changes.">Stretches the unit rect to the bar’s size, then moves its corner to the bar’s
-        place. It reads four custom properties, values we name ourselves and set further down.</PieceNote>
+      <PieceNote when="Never changes.">Stretches the unit rect to its size, then moves its corner to its place. It
+        reads the four custom properties each shape carries on its style attribute.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
@@ -111,38 +134,7 @@ const CssListing: FC = () => {
       <PieceNote when="Never changes.">The side class on the group sets two colors, and the face and the wall each
         take theirs.</PieceNote>
     </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS"
-        lines={listingLines.plain(placedLines('.first .side-face',
-          {x: first.x, foot: bodyFoot, width: first.width, height: first.bodyHeight}))}/>
-      </PieceCode>
-      <PieceNote when={changesWithTheBucket}>The first candle’s body. <code
-        className="monospaced">--shape-x</code> and <code className="monospaced">--shape-foot</code> say where its
-        bottom left corner goes: how far across, and how far down its foot stands. <code
-        className="monospaced">--shape-width</code> and <code className="monospaced">--shape-height</code> say how
-        many times wider and taller than one unit it is.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain(placedLines('.first .side-wall', {
-        x: first.x + barDepth.across,
-        foot: bodyFoot + barDepth.down,
-        width: first.width,
-        height: first.bodyHeight
-      }))}/></PieceCode>
-      <PieceNote when={changesWithTheBucket}>Its wall: the same size, 1 further across and 1.5 further down.</PieceNote>
-    </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="CSS" lines={listingLines.plain(placedLines('.first .wick', {
-        x: first.center,
-        foot: first.wickBottom,
-        width: 1,
-        height: first.wickBottom - first.wickTop
-      }))}/></PieceCode>
-      <PieceNote when="These numbers change when the bucket’s high or low changes.">Its wick: 1 wide, with its foot at
-        the bucket’s lowest price, and tall enough to reach the highest.</PieceNote>
-    </Piece>
   </AnnotatedListing>;
-};
 
 const TheDrawing: FC = () => {
   const {candles, bodies, volumes, highest, lowest} = useBuckets().candles;
