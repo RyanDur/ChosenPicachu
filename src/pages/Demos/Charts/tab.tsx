@@ -10,8 +10,8 @@ import {chartKinds} from './chart-kinds';
 import {chartsBook} from './charts-book';
 import {useShownPart} from './useShownPart';
 
-export const Room: FC = () => {
-  return useShownPart().either(
+export const Room: FC = () =>
+  useShownPart().either(
     (part): ReactElement => {
       if (chartKinds.is(part)) return <ChartPage kind={part}/>;
       switch (part) {
@@ -26,4 +26,3 @@ export const Room: FC = () => {
       <Workspace/>
       <ChartsTutorial/>
     </PageWithParts>);
-};
