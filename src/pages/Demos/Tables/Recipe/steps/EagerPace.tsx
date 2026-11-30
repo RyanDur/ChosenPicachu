@@ -28,13 +28,10 @@ export const EagerPace: FC<{headerSource: Sample; buildSource: Sample}> = ({head
           moves between them is the shove, and that is the motion step’s
           story.</Says>}
       {world === 'react'
-        ? <Says>This is the whole of the table’s travel, and there is no landing to keep
-          anywhere in it: the header keeps the pointer capture, columnUnder reads the
+        ? <Says>This is the whole of the table’s travel: the header keeps the pointer capture, columnUnder reads the
           survey, and a strike dispatches on the spot.</Says>
-        : <Says>This is the whole travel of the build, and there is no landing state to keep
-          anywhere in it: columnUnder reads the survey, and a strike dispatches on the
-          spot; the buttons-at-zero recovery is in the shared pointer travel, once, for every
-          build.</Says>}
+        : <Says>This is the whole travel of the build: columnUnder reads the survey, and a strike dispatches on the
+          spot; the buttons-at-zero recovery is in the shared pointer travel.</Says>}
       <Codes>
         {world === 'react'
           ? <Snippet label="TS" lines={[
