@@ -62,8 +62,8 @@ export const tablesTab = () => ({
     within(page).getAllByRole('heading', {level: 2}).map(heading => heading.textContent),
   tableShown: (name: string): HTMLElement | null => screen.queryByRole('table', {name}),
   wordsQuoted: (): HTMLElement[] =>
-    within(screen.getByRole('region', {name: 'What the trader asked for'})).getAllByRole('term'),
-  whatTheTraderToldShown: (): HTMLElement | null => screen.queryByRole('region', {name: 'What the trader asked for'}),
+    within(screen.getByRole('region', {name: 'What the trader told us'})).getAllByRole('term'),
+  whatTheTraderToldShown: (): HTMLElement | null => screen.queryByRole('region', {name: 'What the trader told us'}),
   buildsOn: (): HTMLElement => screen.getByRole('region', {name: 'What this tab builds on'}),
   recipeShown: (part: string): HTMLElement | null => screen.queryByRole('region', {name: `build it yourself: ${part}`}),
   frame: (): HTMLElement | null => screen.queryByTitle('the living table, in vanilla'),
