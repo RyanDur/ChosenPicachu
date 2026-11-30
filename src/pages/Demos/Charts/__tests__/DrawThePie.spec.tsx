@@ -42,7 +42,7 @@ describe('drawing the pie', () => {
     render(<TestApp at={thePiePage}/>);
 
     expect(await drawThePie.result()).toHaveTextContent(
-      /^Bought is 58% of the total, so its wedge is 207\.3 degrees of the turn\.$/);
+      /^Bought is 19 of the 33 bitcoin traded, so its wedge is 207\.3 degrees of the turn\.$/);
   });
 
   test('should recut the circle once the next bucket sells more than it buys', async () => {
@@ -51,7 +51,7 @@ describe('drawing the pie', () => {
     await drawThePie.addTheNextBucket();
 
     expect(await drawThePie.result()).toHaveTextContent(
-      /^Bought is 48% of the total, so its wedge is 171\.8 degrees of the turn\.$/);
+      /^Bought is 21 of the 44 bitcoin traded, so its wedge is 171\.8 degrees of the turn\.$/);
   });
 
   test('should push the bought wedge out along its own middle, in the HTML listing', async () => {

@@ -88,7 +88,7 @@ export const drawThePie = {
   listed: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^bought, sold: /),
   bought: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^\d+% bought, /),
   sold: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^\d+% sold, /),
-  result: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^Bought is \d+% of the total/),
+  result: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^Bought is \d+ of the \d+ bitcoin traded/),
   htmlListing: async (): Promise<HTMLElement> => listings.headed(await thePie(), htmlListing),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePie())
 };
