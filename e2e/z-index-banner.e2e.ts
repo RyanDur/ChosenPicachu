@@ -33,9 +33,7 @@ const lessMotionEntrance = 'If your system asks for less motion, a new banner ap
 test('the recipe’s entrance step says where the banner starts, and that a new banner appears in place once the reader asks for less motion', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto(`${buildPage}?enter=right`);
-  await siteFrame(page).hydrated();
-  const story = page.getByRole('group', {name: 'The user can have multiple banners', exact: true});
-  await story.getByText('The user can have multiple banners', {exact: true}).first().click();
+  const story = await zIndexTab(page).opensTheStory('The user can have multiple banners');
   const says = story.getByRole('paragraph').filter({hasText: 'The distance is'});
   await says.scrollIntoViewIfNeeded();
 
