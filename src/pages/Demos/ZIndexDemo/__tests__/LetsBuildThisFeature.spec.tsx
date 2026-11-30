@@ -14,6 +14,13 @@ describe('let’s build this feature, on its own page', () => {
     expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 8 of 8');
   });
 
+  test('should say, in its lead-in, which button raises which banner', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+
+    expect(await zIndexTab.leadIn()).toHaveTextContent('On this page a Save button in a little window raises one, ' +
+      'and the Raise a banner button by the recipe raises the real one so you can watch it work.');
+  });
+
   test('should link why Third is on top, the first part it assumes, to its page with the raised card carried', async () => {
     render(<TestApp at={demosAt(buildThisFeature, '?raised=second')}/>);
 
