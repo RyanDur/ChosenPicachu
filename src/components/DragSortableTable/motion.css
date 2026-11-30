@@ -62,11 +62,7 @@
 }
 
 .sortable.animated .settling {
-  animation: settle 200ms ease-out;
-}
-
-.sortable.animated.hide .settling {
-  animation-name: settle-from-pointer;
+  animation: settle-from-pointer 200ms ease-out;
 }
 
 .sortable.animated .shoved-start {
@@ -83,12 +79,6 @@
 
 .sortable.animated .shoved-down {
   animation: shoved-down 200ms ease-out;
-}
-
-@keyframes settle {
-  from {
-    translate: var(--settle-x) var(--settle-y);
-  }
 }
 
 @keyframes settle-from-pointer {
