@@ -150,8 +150,8 @@ export const RemembersTheFold: FC = () => {
                 ...carve.between(surfaceCss, '.inverse-filled {', 'background: var(--field-inverse);'),
                 lines.aside('  /* …its focus, hover and disabled rules */'), lines.plain('}'), lines.blank,
                 ...carve.unit(surfaceCss, '.field-outlined {'), lines.blank,
-                ...carve.elided(carve.unit(surfaceCss, '.attentive:where(:not(:disabled, [aria-disabled="true"])) {'), '@media (hover: hover)',
-                  '&:active {', '/* …its hover rule */')
+                ...carve.elided(carve.unit(surfaceCss, '.attentive:where(:not(:disabled, [aria-disabled="true"])) {'), '&:focus-visible,',
+                  '&:active {', '/* …its focus and hover rules */')
               ]}/>
             </li>
             <li className="run">
