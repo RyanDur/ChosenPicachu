@@ -4,11 +4,11 @@ import {notEmpty} from '@ryandur/sand';
 import {liveTrades, marketReads, money, Period, periods} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
 import {Axes, axisRange} from '../Axes';
-import {Bar} from '../Bar';
 import {periodDisplay} from '../period-display';
 import {pressureShapes} from './pressure-shapes';
+import {PressureBars} from './PressureBars';
+import {ShapedPressure} from './ShapedPressure';
 import '../chart-card.css';
-import './Pressure.css';
 import {chartKinds} from '../chart-kinds';
 import {ChartHeading} from '../ChartHeading';
 
@@ -23,7 +23,7 @@ export const Pressure: FC<PropsWithChildren> = ({children}) => {
   const bars = pressureShapes.drawn(pressures, CHART_WIDTH, CHART_HEIGHT, BUCKET_MILLISECONDS);
   const peak = pressureShapes.heaviestSide(pressures);
   const headingId = `pressure${useId()}`;
-  return <section aria-labelledby={headingId} className="pressure chart padded">
+  return <section aria-labelledby={headingId} className="chart padded">
     <ChartHeading id={headingId}>{chartKinds.names.pressure}</ChartHeading>
     <header className="chart-header">
       {children}
@@ -33,17 +33,10 @@ export const Pressure: FC<PropsWithChildren> = ({children}) => {
         timeFormat={periodDisplay.timePattern[Period.hour]}
         tickEveryMilliseconds={periodDisplay.tickEveryMilliseconds[Period.hour]}
         headroomMilliseconds={2 * BUCKET_MILLISECONDS}>
-        <svg className="pressures" aria-hidden="true" viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}>
-          <line className="midline drawn" x1={0} y1={CHART_HEIGHT / 2} x2={CHART_WIDTH} y2={CHART_HEIGHT / 2}/>
-          {pressures.map((pressure, at) => <g key={pressure.openedAt}>
-            <Bar className="buy-side"
-              x={bars[at].x} foot={bars[at].boughtTop + bars[at].boughtHeight} width={bars[at].width}
-              height={bars[at].boughtHeight}/>
-            <Bar className="sell-side"
-              x={bars[at].x} foot={bars[at].soldTop + bars[at].soldHeight} width={bars[at].width}
-              height={bars[at].soldHeight}/>
-          </g>)}
-        </svg>
+        <ShapedPressure.Provider
+          value={{pressures, bars, drawingWidth: CHART_WIDTH, drawingHeight: CHART_HEIGHT}}>
+          <PressureBars/>
+        </ShapedPressure.Provider>
       </Axes>
       <figcaption className="chart-caption caption">
         {notEmpty(pressures)
