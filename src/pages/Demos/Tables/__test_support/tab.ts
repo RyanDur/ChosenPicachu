@@ -40,8 +40,9 @@ export const tablesTab = () => ({
   partLink,
   follow: async (name: string): Promise<void> => userEvent.click(await link(name)),
   followPart: async (name: string): Promise<void> => userEvent.click(await partLink(name)),
-  storiesList: (): Promise<HTMLElement> =>
-    screen.findByRole('list', {name: 'Build it, one story to a part'}, untilTheTablesTabRenders),
+  storyListed: async (name: string): Promise<HTMLElement | null> =>
+    within(await screen.findByRole('list', {name: 'Build it, one story to a part'}, untilTheTablesTabRenders))
+      .queryByRole('link', {name}),
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
   opening: (): Promise<HTMLElement> =>
     screen.findByText(/^A table of live trades is the hardest thing on this site/, {}, untilTheTablesTabRenders),
