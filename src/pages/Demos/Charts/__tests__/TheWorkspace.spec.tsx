@@ -68,8 +68,8 @@ describe('the workspace part', () => {
     test('should say which changes leave an earlier address for Back', async () => {
       render(<TestApp at={chartPageAt('the-workspace')}/>);
 
-      expect(await theWorkspacePart.description('Back:')).toHaveTextContent(new RegExp('^an add, a removal and a move '
-        + 'with the arrow keys each leave an earlier address to go back to\\. A drag leaves none\\.$'));
+      expect(await theWorkspacePart.description('Back:')).toHaveTextContent(new RegExp('^an add, a removal, a move '
+        + 'with the arrow keys and a chosen period each leave an earlier address to go back to\\. A drag leaves none\\.$'));
     });
 
     test('should give the link to this desk, which opens these charts in this order', async () => {
