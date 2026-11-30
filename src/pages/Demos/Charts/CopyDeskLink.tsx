@@ -9,22 +9,27 @@ const offer = 'copy the link to this desk';
 
 const outcomes: Record<Copy, string> = {unasked: '', asked: '', copied: 'link copied', refused: 'the browser refused the copy'};
 
+type Press = {readonly copy: Copy; readonly number: number};
+
 export const CopyDeskLink: FC = () => {
   const {clipboard} = useEnvironment();
   const deskLink = useDeskLink();
-  const [copy, setCopy] = useState<Copy>('unasked');
+  const [press, setPress] = useState<Press>({copy: 'unasked', number: 0});
   const copies = (link: string): void => {
-    setCopy('asked');
+    const number = press.number + 1;
+    const answered = (copy: Copy) => (): void =>
+      setPress(latest => latest.number === number ? {copy, number} : latest);
+    setPress({copy: 'asked', number});
     maybe(clipboard).either(
       board => void asyncTryCatch(() => board.writeText(link), () => 'refused')
-        .onSuccess(() => setCopy('copied'))
-        .onFailure(() => setCopy('refused')),
-      () => setCopy('refused'));
+        .onSuccess(answered('copied'))
+        .onFailure(answered('refused')),
+      answered('refused'));
   };
   return <>
     <button type="button" className="button primary reachable"
       disabled={deskLink.either(() => false, () => true)}
       onClick={() => deskLink.map(copies)}>{offer}</button>
-    <output>{outcomes[copy]}</output>
+    <output>{outcomes[press.copy]}</output>
   </>;
 };

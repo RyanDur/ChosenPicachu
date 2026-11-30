@@ -131,13 +131,27 @@ describe('the workspace part', () => {
       const clipboard = clipboards.answeringWhenTold();
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
       await theWorkspacePart.copiesTheLink();
-      clipboard.answer();
+      clipboard.copies(0);
       await theWorkspacePart.copyOutcome('link copied');
 
       await theWorkspacePart.copiesTheLink();
 
       expect(await theWorkspacePart.shownCopyOutcome('link copied')).toBeUndefined();
-      clipboard.answer();
+      clipboard.copies(1);
+      expect(await theWorkspacePart.copyOutcome('link copied')).toBeVisible();
+    });
+
+    test('should say the latest press\'s answer when an earlier one lands after it', async () => {
+      const clipboard = clipboards.answeringWhenTold();
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
+      await theWorkspacePart.copiesTheLink();
+      await theWorkspacePart.copiesTheLink();
+
+      clipboard.copies(1);
+      await theWorkspacePart.copyOutcome('link copied');
+      clipboard.refuses(0);
+
+      expect(await theWorkspacePart.shownCopyOutcome('the browser refused the copy')).toBeUndefined();
       expect(await theWorkspacePart.copyOutcome('link copied')).toBeVisible();
     });
 
