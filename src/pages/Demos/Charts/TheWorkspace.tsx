@@ -30,9 +30,11 @@ export const TheWorkspace: FC = () => {
             a question that neither answers alone: the price rose, and buyers drove it. The workspace is where a trader
             puts the charts they want to compare, in the order they want to read them.</p>
           <p className="paragraph">We build it from parts the earlier tabs have already built, so this part does not go
-            through them again. The + button opens a menu, and we built one in the Z-index tab. Each chart moves by its
-            grip, as the items in the Drag sort tab do. The arrow keys and the report a screen reader hears are from its
-            last part.</p>
+            through them again. The + button opens a menu, and we built one in
+            the <TabLink to={DemoTopics.zIndex}>Z-index tab</TabLink>. Each chart moves by its grip, as the items in
+            the <TabLink to={DemoTopics.dragAndDrop}>Drag sort tab</TabLink> do. The arrow keys move it too, as that
+            tab’s story “The user can arrange the list from the keyboard” teaches, and a screen reader hears where it
+            went, as it does on those lists.</p>
           <p className="paragraph">What is new is where the page keeps the layout. A page has to keep
             its <TabLink to={DemoTopics.zIndex}>state</TabLink> somewhere: here, which charts are on the desk and in
             what order. We keep it in the address, after a
