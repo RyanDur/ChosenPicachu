@@ -16,12 +16,14 @@ import {LeftOutEntry} from './LeftOutEntry';
 import {LinkLine} from './LinkLine';
 import {MessyDeskLink} from './MessyDeskLink';
 import {CopyDeskLink} from './CopyDeskLink';
+import {useDeskLink} from './useDeskLink';
 import {deskExhibit} from './desk-exhibit';
 import '../Tutorials.css';
 import './TheWorkspace.css';
 
 export const TheWorkspace: FC = () => {
   const {place, previous, next} = usePlaceInTheBook()(chartsBook.theWorkspace);
+  const deskLink = useDeskLink();
   const part = {
     heading: chartsBook.names[chartsBook.theWorkspace],
     headingId: `${chartsBook.theWorkspace}-heading`,
@@ -56,7 +58,7 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">The <TabLink to={DemoTopics.accordions}>dials</TabLink> on this site are
             kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
-          <p className="desk-links paragraph"><MessyDeskLink/><CopyDeskLink/></p>
+          <p className="desk-links paragraph"><MessyDeskLink/><CopyDeskLink key={deskLink.orElse('')}/></p>
           <ChartDesk/>
           <dl className="desk-result paragraph">
             <DeskVerdict/>

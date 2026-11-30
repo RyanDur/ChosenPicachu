@@ -1,5 +1,6 @@
 import {render, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
@@ -125,6 +126,19 @@ describe('the workspace part', () => {
       await theWorkspacePart.copyOutcome('the browser refused the copy');
 
       expect(await theWorkspacePart.copyButton()).toBeEnabled();
+    });
+
+    test('should not say an earlier copy again when the reader comes back to that desk', async () => {
+      render(<TestApp cameFrom="/" at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.accepting()}}/>);
+      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copyOutcome('link copied');
+      await userEvent.click(await theWorkspacePart.tryLink());
+      await theWorkspacePart.description('What the page left out:');
+
+      await appAddress.back();
+      await theWorkspacePart.description('The link to this desk:');
+
+      expect(await theWorkspacePart.shownCopyOutcome('link copied')).toBeUndefined();
     });
 
     test('should clear a refusal once the desk has changed', async () => {
