@@ -172,17 +172,13 @@
   }
 
   & > .parts-count {
-    @media (width < 44em) {
-      grid-row: 1;
-      padding-inline-end: var(--base);
-    }
+    grid-row: 1;
+    padding-inline-end: var(--base);
   }
 
   & > .parts-fold {
-    @media (width < 44em) {
-      grid-row: 2;
-      margin-block: var(--base);
-    }
+    grid-row: 2;
+    margin-block: var(--base);
 
     @media (width < 22em) {
       grid-row: 3;
