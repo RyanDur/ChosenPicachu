@@ -188,10 +188,10 @@ describe('the drawing’s listings', () => {
 });
 
 describe('the draw the chart part', () => {
-  test('should be the first of the five chart parts', async () => {
+  test('should be the first of the six chart parts', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
-    expect(await drawTheChart.place()).toHaveTextContent('Charts · part 1 of 5');
+    expect(await drawTheChart.place()).toHaveTextContent('Charts · part 1 of 6');
   });
 
   test('should open on what the part says in the parts list', async () => {

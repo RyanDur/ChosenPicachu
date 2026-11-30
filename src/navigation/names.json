@@ -47,7 +47,8 @@
     "price": {"title": "Price line · Charts · Chosen Picachu", "description": "The trader can watch the price move, live."},
     "candles": {"title": "Candles · Charts · Chosen Picachu", "description": "The trader can read the same trades as candles."},
     "pressure": {"title": "Pressure · Charts · Chosen Picachu", "description": "The trader can see who is driving the move."},
-    "pie": {"title": "Pie · Charts · Chosen Picachu", "description": "The trader can see who owns the session."}
+    "pie": {"title": "Pie · Charts · Chosen Picachu", "description": "The trader can see who owns the session."},
+    "the-workspace": {"title": "The workspace · Charts · Chosen Picachu", "description": "The trader can compare several charts and come back to find them as they left them."}
   },
   "tables": {
     "sort": {"title": "Drag sort · Tables · Chosen Picachu", "description": "The trader can drag the columns and rows into the order they think in."},

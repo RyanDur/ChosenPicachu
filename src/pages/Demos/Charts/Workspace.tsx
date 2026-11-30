@@ -1,5 +1,5 @@
 import {Entry, Item, Menu} from '@components/Menu';
-import {FC, useState} from 'react';
+import {FC, PropsWithChildren, useState} from 'react';
 import {Link} from 'react-router';
 import {maybe, Maybe, has, not} from '@ryandur/sand';
 import {chartKinds} from './chart-kinds';
@@ -27,11 +27,11 @@ const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
     .mBind(list => maybe(list.children[at]))
     .mBind(neighbor => maybe([...neighbor.children].find(child => child instanceof HTMLAnchorElement)));
 
-type Props = {
+type Props = PropsWithChildren<{
   product: string;
-};
+}>;
 
-export const Workspace: FC<Props> = ({product}) => {
+export const Workspace: FC<Props> = ({product, children}) => {
   const status = useMarketRead(marketReads.feedStatus);
   const {seats, absentKinds, add, remove, reorder} = useDesk();
   const [report, setReport] = useState('');
@@ -54,6 +54,7 @@ export const Workspace: FC<Props> = ({product}) => {
   const plural = seats.length > 1;
 
   return <Exhibit name="A desk of charts, kept in the address">
+    {children}
     <header className="desk-controls veiled-rule-below">
       <p className="paragraph bold ink">{`Bitcoin, live: every ${product} trade on Coinbase`}</p>
       <output className={classNames('status', 'muted-ink', 'tracked', feedStatus.lamp[status])} aria-label="feed">{feedStatus.words[status]}</output>
