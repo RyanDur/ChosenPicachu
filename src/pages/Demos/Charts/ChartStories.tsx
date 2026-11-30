@@ -215,7 +215,7 @@ const PriceStory: FC = () =>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
-            ...carve.between(axesSource, 'export const Axes', '</>;')
+            ...carve.unit(axesSource, 'export const Axes')
           ]}/>
           <Snippet label="CSS" lines={[
             ...carve.unit(axesCss, '.chart-stage:has(> .y-labels) {')
