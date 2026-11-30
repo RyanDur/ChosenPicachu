@@ -15,4 +15,5 @@ export {PushedLast} from './PushedLast';
 export {typedValues} from './typedValues';
 export {usePageFocus} from './usePageFocus';
 export {usePagePaints} from './usePagePaints';
+export {usePushedLast} from './usePushedLast';
 export {WaitingRoom} from './WaitingRoom';
