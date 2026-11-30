@@ -155,7 +155,7 @@ test('a reader follows why a fixed banner still loses’s foot on to the popover
   await expect(zIndexTab(page).partTitle(whyThePopoverWins)).toBeVisible();
 });
 
-test('a reader follows let’s build this feature from the z-index tab to its page and finds the dials it builds with', async ({page}) => {
+test('a reader follows let’s build this feature from the z-index tab to its page and finds the banner it builds', async ({page}) => {
   await page.goto('demos/z-index/');
   await siteFrame(page).hydrated();
 

@@ -11,6 +11,7 @@ export const bannerWindowsEdge = (page: Page) => {
     sides,
     side: (named: string): Locator => sides.getByText(named, {exact: true}),
     banner,
+    closedBanner: exhibit.getByRole('paragraph', {includeHidden: true}).filter({hasText: /^Saved\./}),
     whatItDid: exhibit.getByRole('status', {name: 'what the banner did', exact: true}),
     saves: async (): Promise<void> => {
       await exhibit.scrollIntoViewIfNeeded();
