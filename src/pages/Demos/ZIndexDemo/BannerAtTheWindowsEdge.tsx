@@ -55,7 +55,6 @@ export const BannerAtTheWindowsEdge: FC = () => {
     'banner-from': schema.literalUnion(...sides)
   });
   const bannerId = useId();
-  const sliding = maybe(from).map(side => `, sliding in from the ${side}`).orElse('');
 
   return <Exhibit name="The banner, at the window’s edge">
     <figure className="banner-at-the-windows-edge field">
@@ -99,7 +98,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
         <Snippet label="HTML" lines={markup(from)}/>
         <Snippet label="CSS" lines={maybe(from).map(theSlide).orElse(theCentering)}/>
       </section>
-      <Verdict aria-label="what the banner did">{`The banner opens in the middle of the window${sliding}, and stays until we press ×.`}</Verdict>
+      <Verdict aria-label="what the banner did">The banner opens in the middle of the window{has(from) &&
+        <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.</Verdict>
       <p className="paragraph">As with the menu, this site’s reset takes that centering away, so the banner
         gets margin: auto back.</p>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open

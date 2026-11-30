@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {bannerWindowsEdge} from './__test_support';
+import {bannerWindowsEdge, siteFrame} from './__test_support';
 
 const address = 'demos/z-index/lets-build-this-feature/';
 
@@ -40,4 +40,26 @@ test('the banner closes when its × is pressed', async ({page}) => {
   await exhibit.dismisses();
 
   await expect(exhibit.banner).toBeHidden();
+});
+
+test('with the side set and motion allowed, the exhibit says the banner slides in from that side', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  const exhibit = bannerWindowsEdge(page);
+
+  await page.goto(`${address}?banner-from=left`);
+  await siteFrame(page).hydrated();
+
+  await expect(exhibit.whatItDid).toHaveText(
+    'The banner opens in the middle of the window, sliding in from the left, and stays until we press ×.', {useInnerText: true});
+});
+
+test('with the side set for a reader who asks for less motion, the exhibit says the banner opens without a slide', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'reduce'});
+  const exhibit = bannerWindowsEdge(page);
+
+  await page.goto(`${address}?banner-from=left`);
+  await siteFrame(page).hydrated();
+
+  await expect(exhibit.whatItDid).toHaveText(
+    'The banner opens in the middle of the window, and stays until we press ×.', {useInnerText: true});
 });
