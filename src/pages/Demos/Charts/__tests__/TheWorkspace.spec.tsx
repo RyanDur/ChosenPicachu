@@ -1,5 +1,4 @@
-import {render, within} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import {render} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
@@ -80,7 +79,7 @@ describe('the workspace part', () => {
 
       expect(link).toHaveTextContent(`https://reader.example${here}. Anyone who opens it sees these charts in this `
         + 'order. So does a bookmark of it.');
-      expect(within(link).getByRole('link', {name: `https://reader.example${here}`})).toHaveAttribute('href', here);
+      expect(theWorkspacePart.linkIn(link, `https://reader.example${here}`)).toHaveAttribute('href', here);
     });
   });
 
@@ -98,7 +97,7 @@ describe('the workspace part', () => {
       const clipboard = clipboards.accepting();
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
 
-      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copiesTheLink();
 
       expect(clipboard.written).toEqual([`https://reader.example${here}`]);
       expect(await theWorkspacePart.copyOutcome('link copied')).toBeVisible();
@@ -107,7 +106,7 @@ describe('the workspace part', () => {
     test('should say when the browser refuses the copy', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.refusing}}/>);
 
-      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copiesTheLink();
 
       expect(await theWorkspacePart.copyOutcome('the browser refused the copy')).toBeVisible();
     });
@@ -115,14 +114,14 @@ describe('the workspace part', () => {
     test('should say the browser refused the copy when it offers no clipboard', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: undefined}}/>);
 
-      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copiesTheLink();
 
       expect(await theWorkspacePart.copyOutcome('the browser refused the copy')).toBeVisible();
     });
 
     test('should keep offering the copy by name once it has refused', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.refusing}}/>);
-      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copiesTheLink();
       await theWorkspacePart.copyOutcome('the browser refused the copy');
 
       expect(await theWorkspacePart.copyButton()).toBeEnabled();
@@ -131,11 +130,11 @@ describe('the workspace part', () => {
     test('should empty the outcome while a second copy is asked, so its answer is said anew', async () => {
       const clipboard = clipboards.answeringWhenTold();
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
-      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copiesTheLink();
       clipboard.answer();
       await theWorkspacePart.copyOutcome('link copied');
 
-      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copiesTheLink();
 
       expect(await theWorkspacePart.shownCopyOutcome('link copied')).toBeUndefined();
       clipboard.answer();
@@ -144,9 +143,9 @@ describe('the workspace part', () => {
 
     test('should not say an earlier copy again when the reader comes back to that desk', async () => {
       render(<TestApp cameFrom="/" at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.accepting()}}/>);
-      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copiesTheLink();
       await theWorkspacePart.copyOutcome('link copied');
-      await userEvent.click(await theWorkspacePart.tryLink());
+      await theWorkspacePart.triesTheMessyDesk();
       await theWorkspacePart.description('What the page left out:');
 
       await appAddress.back();
@@ -157,10 +156,10 @@ describe('the workspace part', () => {
 
     test('should clear a refusal once the desk has changed', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.refusing}}/>);
-      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copiesTheLink();
       await theWorkspacePart.copyOutcome('the browser refused the copy');
 
-      await userEvent.click(await theWorkspacePart.tryLink());
+      await theWorkspacePart.triesTheMessyDesk();
       await theWorkspacePart.description('What the page left out:');
 
       expect(await theWorkspacePart.shownCopyOutcome('the browser refused the copy')).toBeUndefined();
@@ -168,10 +167,10 @@ describe('the workspace part', () => {
 
     test('should clear a copy once the desk has changed', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.accepting()}}/>);
-      await userEvent.click(await theWorkspacePart.copyButton());
+      await theWorkspacePart.copiesTheLink();
       await theWorkspacePart.copyOutcome('link copied');
 
-      await userEvent.click(await theWorkspacePart.tryLink());
+      await theWorkspacePart.triesTheMessyDesk();
       await theWorkspacePart.description('What the page left out:');
 
       expect(await theWorkspacePart.shownCopyOutcome('link copied')).toBeUndefined();

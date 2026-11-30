@@ -1,4 +1,5 @@
 import {screen, waitFor, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The workspace'});
 
@@ -24,16 +25,23 @@ const describedBy = async (term: HTMLElement): Promise<HTMLElement> => {
   throw new Error(`${term.textContent} describes nothing`);
 };
 
+const tryLink = async (): Promise<HTMLElement> =>
+  within(await thePart()).findByRole('link', {name: 'try pie,bogus,pie,candles:day'});
+
+const copyButton = async (): Promise<HTMLElement> =>
+  within(await thePart()).findByRole('button', {name: 'copy the link to this desk'});
+
 export const theWorkspacePart = {
   find: thePart,
   opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^The trader reads several charts /),
   termFor,
   describedBy,
   description: async (term: string): Promise<HTMLElement> => describedBy(await termFor(term)),
-  tryLink: async (): Promise<HTMLElement> =>
-    within(await thePart()).findByRole('link', {name: 'try pie,bogus,pie,candles:day'}),
-  copyButton: async (): Promise<HTMLElement> =>
-    within(await thePart()).findByRole('button', {name: 'copy the link to this desk'}),
+  tryLink,
+  copyButton,
+  copiesTheLink: async (): Promise<void> => userEvent.click(await copyButton()),
+  triesTheMessyDesk: async (): Promise<void> => userEvent.click(await tryLink()),
+  linkIn: (description: HTMLElement, name: string): HTMLElement => within(description).getByRole('link', {name}),
   copyOutcome: (words: string): Promise<HTMLElement> => saying('status', words),
   shownCopyOutcome: async (words: string): Promise<HTMLElement | undefined> =>
     within(await thePart()).queryAllByRole('status').find(status => says(status, words))
