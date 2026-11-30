@@ -270,6 +270,21 @@ describe('the chart periods', () => {
       });
     });
 
+    describe('where the clocks jump forward at midnight', () => {
+      inZone('America/Havana');
+
+      test('the week chart marks the start of each day, at midnight once the jump has passed', async () => {
+        server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () =>
+          HttpResponse.json(flatRows(28, 21600, Date.UTC(2023, 2, 10, 5) / 1000))));
+        render(<TestApp at={demosAt('charts', '?charts=candles:week')}/>);
+        await chartsDesk.findOnChart('Candles', '28 candles · 6h each');
+
+        expect(chartsDesk.tickInstantsOn('Candles')).toEqual([
+          '2023-03-10T05:00:00.000Z', '2023-03-12T05:00:00.000Z', '2023-03-14T04:00:00.000Z', '2023-03-16T04:00:00.000Z'
+        ]);
+      });
+    });
+
     describe('five and a half hours ahead of UTC', () => {
       inZone('Asia/Kolkata');
 
