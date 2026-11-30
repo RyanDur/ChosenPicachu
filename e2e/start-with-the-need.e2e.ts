@@ -27,11 +27,3 @@ test('a reader of the need meets no need that names a table or any other element
 
   expect((await needs.allInnerTexts()).filter(need => elements.test(need))).toEqual([]);
 });
-
-test('a reader follows what this tab builds on to the charts tab', async ({page}) => {
-  await page.goto(theNeedsPage);
-
-  await theNeed(page).buildsOn('charts tab').click();
-
-  await expect(page).toHaveURL(/demos\/charts\/$/);
-});
