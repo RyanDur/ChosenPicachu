@@ -18,7 +18,7 @@ export type Settings = Placement & {
   raised: RaisedCard;
   wears: Worn;
   parts: PartsShown;
-  chart: BuiltChart;
+  builds: BuiltChart;
   chosenPosition: Position;
   chosenParentPosition: ParentPosition;
 };
@@ -36,7 +36,7 @@ const defaults: Address = {
   raised: 'none',
   wears: 'nothing',
   parts: 'shown',
-  chart: 'price',
+  builds: 'price',
   'second-position': 'static',
   'parent-position': 'positioned',
   ...unplaced
