@@ -44,5 +44,12 @@ export const clipboards = {
     const written: string[] = [];
     return {written, writeText: async text => void written.push(text)};
   },
+  answeringWhenTold: (): {writeText: (text: string) => Promise<void>; answer: () => void} => {
+    const waiting: (() => void)[] = [];
+    return {
+      writeText: () => new Promise(resolve => waiting.push(resolve)),
+      answer: () => waiting.shift()?.()
+    };
+  },
   refusing: {writeText: (): Promise<void> => Promise.reject(new Error('the browser refused the copy'))}
 };
