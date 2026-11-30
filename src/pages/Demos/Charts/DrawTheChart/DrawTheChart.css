@@ -37,21 +37,4 @@
       transition: translate 300ms ease-out;
     }
   }
-
-  .candlesticks {
-    display: block;
-    inline-size: 100%;
-    block-size: var(--base-x-32_5);
-
-    .candle .wick {
-      stroke-width: var(--hairline);
-      vector-effect: non-scaling-stroke;
-    }
-  }
-
-  .volumes {
-    display: block;
-    inline-size: 100%;
-    block-size: var(--base-x-7_5);
-  }
 }

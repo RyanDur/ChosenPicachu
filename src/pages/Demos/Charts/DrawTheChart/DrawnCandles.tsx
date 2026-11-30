@@ -1,10 +1,9 @@
 import {FC} from 'react';
-import {classNames} from '@components';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Verdict} from '../../Exhibit';
-import {Bar} from '../Bar';
+import {Candlesticks, ShapedCandles} from '../Candles';
 import {barDepth} from '../bar-depth';
-import {Place, shapes} from '../shapes';
+import {Place} from '../shapes';
 import {sideOf} from '../sides';
 import {handDrawnCandles} from './hand-drawn-candles';
 import {printed} from './printed';
@@ -152,26 +151,16 @@ const TheDrawing: FC = () => {
       and the volume under it</figcaption>
     <section className="little-view">
       <p className="caption monospaced">highest: {highest}</p>
-      <svg className="candlesticks" aria-hidden="true"
-        viewBox={`0 0 ${handDrawnCandles.width} ${handDrawnCandles.height}`}>
-        {bodies.map((body, at) => <g key={candles[at].openedAt}
-          className={classNames('candle', sideOf[body.direction], body.direction)}>
-          <Bar x={body.x} foot={body.bodyTop + body.bodyHeight} width={body.width} height={body.bodyHeight}>
-            <line className="wick shape drawn" y1={-1} y2={0} style={shapes.placed({
-              x: body.center,
-              foot: body.wickBottom,
-              width: 1,
-              height: body.wickBottom - body.wickTop
-            })}/>
-          </Bar>
-        </g>)}
-      </svg>
-      <svg className="volumes volume-side" aria-hidden="true"
-        viewBox={`0 0 ${handDrawnCandles.width} ${handDrawnCandles.volumeHeight}`}>
-        {volumes.map((volume, at) =>
-          <Bar key={candles[at].openedAt} x={volume.x} foot={volume.top + volume.height} width={volume.width}
-            height={volume.height}/>)}
-      </svg>
+      <ShapedCandles.Provider value={{
+        candles,
+        bodies,
+        bars: volumes,
+        width: handDrawnCandles.width,
+        height: handDrawnCandles.height,
+        volumeHeight: handDrawnCandles.volumeHeight
+      }}>
+        <Candlesticks/>
+      </ShapedCandles.Provider>
       <p className="caption monospaced">lowest: {lowest}. Under the candles: how much changed hands in each
         bucket.</p>
     </section>

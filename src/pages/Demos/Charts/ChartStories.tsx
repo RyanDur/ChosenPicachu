@@ -18,7 +18,8 @@ import candlesHook from './usePeriodCandles.ts?sample';
 import priceSource from './PriceChart/PriceChart.tsx?sample';
 import periodMenuSource from './PeriodMenu.tsx?sample';
 import candlesSource from './Candles/Candles.tsx?sample';
-import candlesCss from './Candles/Candles.css?sample';
+import candlesticksSource from './Candles/Candlesticks.tsx?sample';
+import candlesticksCss from './Candles/Candlesticks.css?sample';
 import barSource from './Bar.tsx?sample';
 import shapesSource from './shapes.ts?sample';
 import shapeCss from './shape.css?sample';
@@ -293,10 +294,10 @@ const CandlesStory: FC = () =>
             ...carve.between(barSource, 'export const Bar', '</g>;')
           ]}/>
           <Snippet label="HTML" lines={[
-            ...carve.between(candlesSource, '<svg className="candlesticks"', '</svg>')
+            ...carve.between(candlesticksSource, '<svg className="candlesticks"', '</svg>')
           ]}/>
           <Snippet label="CSS" lines={[
-            ...carve.unit(candlesCss, '.wick {'), lines.blank,
+            ...carve.unit(candlesticksCss, '.wick {'), lines.blank,
             ...carve.unit(shapeCss, '.shape {'), lines.blank,
             ...carve.unit(drawingCss, '.drawn {'), lines.blank,
             ...carve.unit(drawingCss, '.buy-side {'), lines.blank,
@@ -328,7 +329,7 @@ const CandlesStory: FC = () =>
             ...carve.unit(candleShapesSource, 'const volumes')
           ]}/>
           <Snippet label="HTML" lines={[
-            ...carve.between(candlesSource, '<svg className="volumes volume-side"', '</svg>')
+            ...carve.between(candlesticksSource, '<svg className="volumes volume-side"', '</svg>')
           ]}/>
           <Snippet label="CSS" lines={[
             ...carve.unit(shapeCss, '.shape {'), lines.blank,
