@@ -346,7 +346,8 @@ const RankStory: FC = () => {
               ...carve.unit(sources.surfaceCss, '.borderless {'), lines.blank,
               ...carve.unit(sources.surfaceCss, '.unfilled {'), lines.blank,
               ...carve.unit(sources.surfaceCss, '.muted-ink {'), lines.blank,
-              ...carve.unit(sources.surfaceCss, '.attentive:where(')
+              ...carve.unit(sources.surfaceCss, '.attentive:where(:not(:disabled)) {'), lines.blank,
+              ...carve.unit(sources.surfaceCss, '.attentive:where(:not(:disabled, [aria-disabled="true"])) {')
             ]}/>
           </Codes>
         </Reveal>
