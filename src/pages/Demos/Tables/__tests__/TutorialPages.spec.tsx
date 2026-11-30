@@ -6,7 +6,7 @@ import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {site} from '@pages/__test_support';
 
 describe('the table tutorials, each on its own page', () => {
-  test('should frame the live table on the tutorial Move a column as columns and rows that move', async () => {
+  test('should frame the live table on the tutorial Move a column as a column that moves', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
     expect(await aggregations.framedBy('A column that moves while the numbers keep arriving')).toBeInTheDocument();
