@@ -2,6 +2,8 @@ import {FC} from 'react';
 import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote} from '../Recipe';
 import deskSource from './desk.ts?sample';
 import useDeskSource from './useDesk.ts?sample';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {maybeTaughtAt} from './maybe-taught';
 
 const drawn = 'Runs each time the page is drawn.';
 const changed = 'Run when the reader adds, removes or moves a chart.';
@@ -19,11 +21,12 @@ export const DeskListing: FC = () =>
         ...carve.unit(deskSource, 'const reading'), lines.blank,
         ...carve.unit(deskSource, 'const dealt')
       ]}/></PieceCode>
-      <PieceNote when={drawn}>Reads the address. The address is text anyone can type, so we check it as we checked
-        the messages in part 2, which explains Maybe. <code className="monospaced">seatingOf</code> hands back a Maybe:
-        an entry that names no chart becomes nothing, and <code className="monospaced">reading</code> leaves it out. A
-        chart named twice is kept once. If nothing is left, the desk gets the price line. Each entry it leaves out is
-        noted too, and the page lists them under “What the page left out”.</PieceNote>
+      <PieceNote when={drawn}>Reads the address. The address is text anyone can type, so we check it before we use
+        it. <code className="monospaced">seatingOf</code> hands back a Maybe, which the <DemoLink
+        to={maybeTaughtAt}>pressure part</DemoLink> explains: an entry that names no chart becomes nothing,
+        and <code className="monospaced">reading</code> leaves it out. A chart named twice is kept once. If nothing is
+        left, the desk gets the price line. Each entry it leaves out is noted too, and the page lists them under “What
+        the page left out”.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
