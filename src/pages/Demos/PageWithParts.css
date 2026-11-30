@@ -24,6 +24,19 @@
   }
 }
 
+/* Below 44em the centered dial meets the count, so the dial takes a second row of the bar, and all that clears the bar clears it. */
+:root:has(.parts-head > .pill-glider) {
+  --parts-dial-reach: var(--base-x-5);
+
+  @media (pointer: coarse) {
+    --parts-dial-reach: var(--finger-reach);
+  }
+
+  @media (width < 44em) {
+    --parts-head-reach: calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--base-x-2));
+  }
+}
+
 :is(.about, .part-page):has(> .parts-head) {
   display: grid;
   grid-template-rows: minmax(0, 0fr) auto auto;
@@ -74,6 +87,25 @@
   @media (width < 16em) {
     grid-template-rows: var(--parts-count-reach) auto;
   }
+}
+
+.parts-head > .pill-glider {
+  justify-self: center;
+  align-self: center;
+
+  @media (width < 44em) {
+    grid-row: 2;
+    justify-self: start;
+    margin-block: var(--base);
+  }
+}
+
+.parts-panel > .chart-dial-caption {
+  margin-block-end: var(--base);
+}
+
+.parts-panel > .pill-glider {
+  margin-block-end: var(--base-x-3);
 }
 
 .parts-head.parts-away {

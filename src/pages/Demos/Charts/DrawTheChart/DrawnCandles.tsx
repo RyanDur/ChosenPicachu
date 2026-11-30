@@ -4,7 +4,7 @@ import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} 
 import {Verdict} from '../../Exhibit';
 import {Bar} from '../Bar';
 import {barDepth} from '../bar-depth';
-import {shapes} from '../shapes';
+import {Place, shapes} from '../shapes';
 import {sideOf} from '../sides';
 import {handDrawnCandles} from './hand-drawn-candles';
 import {printed} from './printed';
@@ -12,7 +12,7 @@ import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {shown} from './shown';
 
-const placedLines = (selector: string, x: number, foot: number, width: number, height: number): string[] => [
+const placedLines = (selector: string, {x, foot, width, height}: Place): string[] => [
   `${selector} {`,
   `  --shape-x: ${printed.tenths(x)}px;`,
   `  --shape-foot: ${printed.tenths(foot)}px;`,
@@ -106,7 +106,8 @@ const CssListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS"
-        lines={shown(placedLines('.first .side-face', first.x, bodyFoot, first.width, first.bodyHeight))}/>
+        lines={shown(placedLines('.first .side-face',
+          {x: first.x, foot: bodyFoot, width: first.width, height: first.bodyHeight}))}/>
       </PieceCode>
       <PieceNote when={changesWithTheBucket}>The first candle’s body. <code
         className="monospaced">--shape-x</code> and <code className="monospaced">--shape-foot</code> say where its
@@ -116,13 +117,21 @@ const CssListing: FC = () => {
         script sets them.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(placedLines('.first .side-wall',
-        first.x + barDepth.across, bodyFoot + barDepth.down, first.width, first.bodyHeight))}/></PieceCode>
+      <PieceCode><InkedLines label="CSS" lines={shown(placedLines('.first .side-wall', {
+        x: first.x + barDepth.across,
+        foot: bodyFoot + barDepth.down,
+        width: first.width,
+        height: first.bodyHeight
+      }))}/></PieceCode>
       <PieceNote when={changesWithTheBucket}>Its wall: the same size, 1 further across and 1.5 further down.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="CSS" lines={shown(placedLines('.first .wick',
-        first.center, first.wickBottom, 1, first.wickBottom - first.wickTop))}/></PieceCode>
+      <PieceCode><InkedLines label="CSS" lines={shown(placedLines('.first .wick', {
+        x: first.center,
+        foot: first.wickBottom,
+        width: 1,
+        height: first.wickBottom - first.wickTop
+      }))}/></PieceCode>
       <PieceNote when="These numbers change when the bucket’s high or low changes.">Its wick: 1 wide, with its foot at
         the bucket’s lowest price, and tall enough to reach the highest.</PieceNote>
     </Piece>
