@@ -1,0 +1,56 @@
+.sketched {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  .cell {
+    padding: var(--base-x-1_25);
+  }
+
+  .body .cell {
+    vertical-align: middle;
+  }
+
+  .header-cell {
+    height: var(--base-x-5);
+    vertical-align: middle;
+    padding: 0 0 0 var(--base-x-1_25);
+    text-align: start;
+  }
+
+  .row-header {
+    vertical-align: middle;
+    text-align: left;
+  }
+
+  .grip {
+    vertical-align: middle;
+    margin-inline-end: var(--base);
+  }
+}
+
+/* width, not inline-size: a name turned on its side reads inline-size as its height */
+.sketched-measure {
+  width: 14%;
+}
+
+.sketched-lookback {
+  white-space: nowrap;
+}
+
+@media (width <= 600px) {
+  .sketched .header-cell.sketched-measure {
+    vertical-align: bottom;
+    text-align: center;
+  }
+
+  .sketched-name {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+
+  .sketched-lookback {
+    white-space: normal;
+  }
+}

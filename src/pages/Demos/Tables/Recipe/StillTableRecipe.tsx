@@ -218,7 +218,8 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
-      ...carve.between(tableCss, '.fancy-table {', 'white-space: nowrap;'),
+      ...carve.elided(carve.between(tableCss, '.fancy-table {', 'white-space: nowrap;'),
+        'border-collapse', '&.apportioned', '/* … */'),
       lines.plain('  }'), lines.plain('}')
     ]}/></PieceCode>
     <PieceNote when="Never changes.">What a cell does with a number longer than its column: it keeps to one line and
