@@ -2,7 +2,7 @@ import {ComponentProps, FC, ReactNode, useCallback, useId, useRef} from 'react';
 import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classNames} from '@components';
-import {Button} from './Button';
+import {DemoButton} from '@pages/Demos/DemoButton';
 import {Line, lines, Mdn, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {littleButtonLook} from './littleButtonLook';
@@ -134,21 +134,21 @@ export const TheQuestionThatHoldsThePage: FC = () => {
             <section className="plan-blue hairline-outline rounded-corners">
               <header className="words-and-button">
                 <p className="paragraph">Card one</p>
-                <Button type="button" {...opens[way]}
-                  className={classNames('page-button', littleButtonLook)}>Delete card</Button>
+                <DemoButton type="button" {...opens[way]}
+                  className={classNames('page-button', littleButtonLook)}>Delete card</DemoButton>
               </header>
               <dialog key={way} ref={holdsTheDialog} id={dialogId} aria-labelledby={questionId}
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
                 <p id={questionId} className="paragraph">Delete this card?</p>
                 <form method="dialog" className="answers">
-                  <Button type="submit" className={littleButtonLook}>Cancel</Button>
-                  <Button type="submit" className={littleButtonLook}>Delete</Button>
+                  <DemoButton type="submit" className={littleButtonLook}>Cancel</DemoButton>
+                  <DemoButton type="submit" className={littleButtonLook}>Delete</DemoButton>
                 </form>
               </dialog>
             </section>
             <section className="words-and-button plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
-              <Button type="button" className={classNames('page-button', littleButtonLook)}>Open</Button>
+              <DemoButton type="button" className={classNames('page-button', littleButtonLook)}>Open</DemoButton>
             </section>
           </section>
         </section>

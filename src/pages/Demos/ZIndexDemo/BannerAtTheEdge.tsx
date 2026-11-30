@@ -1,5 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {Button} from './Button';
+import {DemoButton} from '@pages/Demos/DemoButton';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
@@ -95,14 +95,14 @@ const fourTexts = ['first', 'second', 'third', 'fourth'];
 
 const TheBanner: FC = () => <p className="banner words-and-button plan-mint hairline-outline rounded-corners caption">
   <span>Banner · 9999</span>
-  <Button type="button" aria-label="Dismiss the banner" className={littleButtonLook}>×</Button>
+  <DemoButton type="button" aria-label="Dismiss the banner" className={littleButtonLook}>×</DemoButton>
 </p>;
 
 const TheHelpButton: FC = () =>
-  <Button type="button"
+  <DemoButton type="button"
     className="help button inverse-filled rounded-corners caption attentive reachable badge-before alarm-badge-before">
     Help · 10000
-  </Button>;
+  </DemoButton>;
 
 export const BannerAtTheEdge: FC = () => {
   const {step, numberedSteps, choose: chooseStep} = useExhibitStep('banner', steps, 'written-in-a-card');
@@ -127,13 +127,13 @@ export const BannerAtTheEdge: FC = () => {
           <section className="little-page tab-stops focus-ringed" aria-label="The little page" tabIndex={0}>
             <section className="one little-card words-and-button plan-blue ink-dashed-outline rounded-corners">
               <p className="paragraph">Card one</p>
-              <Button type="button" className={littleButtonLook}>Raise a banner</Button>
+              <DemoButton type="button" className={littleButtonLook}>Raise a banner</DemoButton>
               {step === 'written-in-a-card' && <TheBanner/>}
             </section>
             <TextOnThePage/>
             <section className="two little-card words-and-button plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two · 1</p>
-              <Button type="button" className={littleButtonLook}>Open</Button>
+              <DemoButton type="button" className={littleButtonLook}>Open</DemoButton>
             </section>
             {fourTexts.map(text => <TextOnThePage key={text}/>)}
             {step !== 'written-in-a-card' && <TheBanner/>}
