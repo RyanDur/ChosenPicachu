@@ -14,24 +14,32 @@ type TableTutorials = {
   ordinalOf: (tutorial: Tutorial) => number;
   placeOf: (tutorial: Tutorial) => PartPlace;
   at: (pathname: string) => Maybe<Tutorial>;
+  called: (name: string) => Maybe<Tutorial>;
+  retired: Readonly<Record<string, Tutorial>>;
   startingPart: TablePart;
 };
 
-const places: Record<Tutorial, number> = {sort: 1, menu: 2, resize: 3};
+const places: Record<Tutorial, number> = {column: 1, row: 2, menu: 3, resize: 4};
 
 const inOrder: readonly Tutorial[] = Object.keys(places)
   .filter((key): key is Tutorial => key in places)
   .sort((one, other) => places[one] - places[other]);
 
 const named: Record<Tutorial, string> = {
-  sort: 'Drag sort',
+  column: 'Move a column',
+  row: 'Move a row',
   menu: 'Order the rows by a measure',
   resize: 'Widen a column'
 };
 
-const minutes: Record<Tutorial, number> = {sort: 18, menu: 7, resize: 7};
+const minutes: Record<Tutorial, number> = {column: 9, row: 9, menu: 7, resize: 7};
 
-const addressOf = (tutorial: Tutorial): string => `${demoTab.address(DemoTopics.tables)}${tutorial}/`;
+const retired: Record<string, Tutorial> = {sort: 'column'};
+
+const addressOf = (slug: string): string => `${demoTab.address(DemoTopics.tables)}${slug}/`;
+
+const called = (name: string): Maybe<Tutorial> =>
+  maybe(inOrder.find(tutorial => tutorial === name) ?? retired[name]);
 
 const ordinalOf = (tutorial: Tutorial): number => tableParts.count + inOrder.indexOf(tutorial) + 1;
 
@@ -46,6 +54,8 @@ export const tableTutorials: TableTutorials = {
     title: tableParts.numbered(ordinalOf(tutorial), named[tutorial]),
     to: addressOf(tutorial)
   }),
-  at: pathname => maybe(inOrder.find(tutorial => pathname === addressOf(tutorial))),
+  at: pathname => maybe([...inOrder, ...Object.keys(retired)].find(slug => pathname === addressOf(slug))).mBind(called),
+  called,
+  retired,
   startingPart: 'the-live-table-and-the-store'
 };

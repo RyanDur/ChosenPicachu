@@ -4,6 +4,7 @@ import {is, maybe, not} from '@ryandur/sand';
 
 export const recipeFolds = {
   story: (root: HTMLElement, title: string): HTMLElement => within(root).getByRole('group', {name: title}),
+  queryStory: (root: HTMLElement, title: string): HTMLElement | null => within(root).queryByRole('group', {name: title}),
   itemOf: (story: HTMLElement): HTMLElement => maybe(within(document.body).getAllByRole('listitem').find(item =>
     item.contains(story) && not(within(item).queryAllByRole('listitem').some(inner => inner.contains(story))))).either(
     item => item,

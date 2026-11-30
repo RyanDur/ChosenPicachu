@@ -69,7 +69,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the need’s page says its place among the parts', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
-    expect(await tablesTab().place()).toHaveTextContent('Tables · part 1 of 8');
+    expect(await tablesTab().place()).toHaveTextContent('Tables · part 1 of 9');
   });
 
   test('the need’s page heads the need once, as its title', async () => {
@@ -160,7 +160,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the sketch’s page says its place among the parts', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
-    expect(await tablesTab().place()).toHaveTextContent('Tables · part 2 of 8');
+    expect(await tablesTab().place()).toHaveTextContent('Tables · part 2 of 9');
   });
 
   test('the sketch’s page heads the sketch once, as its title', async () => {
@@ -256,7 +256,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the slices’ page says its place among the parts', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
-    expect(await tablesTab().place()).toHaveTextContent('Tables · part 3 of 8');
+    expect(await tablesTab().place()).toHaveTextContent('Tables · part 3 of 9');
   });
 
   test('the slices’ page heads the slices once, as its title', async () => {
@@ -284,7 +284,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(demoPage.sliceLinks()).toEqual([
       demosAt('tables/the-still-table', '?world=vanilla'),
       demosAt('tables/the-live-table-and-the-store', '?world=vanilla'),
-      demosAt('tables/sort', '?world=vanilla'),
+      demosAt('tables/column', '?world=vanilla'),
       demosAt('tables/menu', '?world=vanilla'),
       demosAt('tables/resize', '?world=vanilla')
     ]);
@@ -295,7 +295,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab().place();
 
-    expect(demoPage.sliceLinkNames()).toEqual(['part 4', 'part 5', 'part 6', 'part 7', 'part 8']);
+    expect(demoPage.sliceLinkNames()).toEqual(['part 4', 'part 5', 'part 6', 'part 8', 'part 9']);
   });
 
   test('the slices’ page leads back to the sketch’s page and on to the part Read the market in a table, by number and title, with the build carried', async () => {
@@ -439,7 +439,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the part Read the market in a table says its place among the parts', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await tablesTab().place()).toHaveTextContent('Tables · part 4 of 8');
+    expect(await tablesTab().place()).toHaveTextContent('Tables · part 4 of 9');
   });
 
   test('the part Read the market in a table heads its page once, with its title', async () => {
@@ -549,7 +549,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the part Watch the market live says its place among the parts', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
 
-    expect(await tablesTab().place()).toHaveTextContent('Tables · part 5 of 8');
+    expect(await tablesTab().place()).toHaveTextContent('Tables · part 5 of 9');
   });
 
   test('the part Watch the market live heads its page once, with its title', async () => {
@@ -566,7 +566,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(await pageFoot.leadsOn()).toEqual([
       ['Previous: 4. Read the market in a table', demosAt('tables/the-still-table', '?world=vanilla')],
-      ['Next: 6. Drag sort', demosAt('tables/sort', '?world=vanilla')]
+      ['Next: 6. Move a column', demosAt('tables/column', '?world=vanilla')]
     ]);
   });
 

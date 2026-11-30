@@ -1,0 +1,110 @@
+import {render} from '@testing-library/react';
+import {TestApp} from '@__test_support/TestApp';
+import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {recipeFolds} from '@pages/Demos/Recipe/__test_support';
+import {tablesTab} from '@pages/Demos/Tables/__test_support';
+import {ColumnRecipe} from '../ColumnRecipe';
+
+const part = 'Move a column';
+const columnStory = 'The trader can sort by column';
+
+describe('the recipe of the tutorial Move a column', () => {
+  test('should link the drag sort list demo and the charts tab, where its parts come from', async () => {
+    render(<TestApp at="/"><ColumnRecipe/></TestApp>);
+
+    expect(demoPage.linksToTabsIn(await tablesTab().recipe(part))).toEqual([
+      ['Drag sort list demo', demosAt('drag-and-drop')],
+      ['Charts tab', demosAt('charts')]
+    ]);
+  });
+
+  test('should open the recipe with its story closed', async () => {
+    render(<TestApp at="/"><ColumnRecipe/></TestApp>);
+    const recipe = await tablesTab().recipe(part);
+
+    expect(recipeFolds.story(recipe, columnStory)).not.toHaveAttribute('open');
+  });
+
+  test('should teach nothing about rows', async () => {
+    render(<TestApp at="/"><ColumnRecipe/></TestApp>);
+
+    expect(recipeFolds.queryStory(await tablesTab().recipe(part), 'The trader can sort by row')).not.toBeInTheDocument();
+  });
+
+  test('opening the story shows the drag build with its steps closed', async () => {
+    render(<TestApp at="/"><ColumnRecipe/></TestApp>);
+    const recipe = await tablesTab().recipe(part);
+
+    await recipeFolds.press(recipe, columnStory);
+
+    expect(recipeFolds.story(recipe, columnStory)).toHaveAttribute('open');
+    expect(recipeFolds.reveals(recipe).length).toBeGreaterThan(0);
+    expect(recipeFolds.opened(recipeFolds.reveals(recipe))).toHaveLength(0);
+  });
+
+  test('the drag build in plain HTML links its implementation to its file on GitHub', async () => {
+    render(<TestApp at="/?world=vanilla"><ColumnRecipe/></TestApp>);
+    await tablesTab().recipe(part);
+
+    expect((await tablesTab().linksIn(part, 'the implementation'))[0]).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/builds/Eager.ts');
+  });
+
+  test('should link the drag build out to the drag sort list demo, its implementation and insertBefore', async () => {
+    render(<TestApp at="/"><ColumnRecipe/></TestApp>);
+    const recipe = await tablesTab().recipe(part);
+
+    await recipeFolds.press(recipe, columnStory);
+
+    expect((await tablesTab().linksIn(part, /Drag sort list demo/))[0]).toHaveAttribute('href', '/demos/drag-and-drop/');
+    expect((await tablesTab().linksIn(part, 'the implementation'))[0]).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/tree/main/src/pages/Demos/Tables/Builds/EagerTable');
+    expect((await tablesTab().linksIn(part, 'insertBefore'))[0]).toHaveAttribute('href', expect.stringContaining('developer.mozilla.org/en-US/docs/Web/API/Node/insertBefore'));
+  });
+
+  test('should teach the one build the table runs, whatever pace the address names', async () => {
+    render(<TestApp at="/?pace=lazy&origin=keep&motion=static"><ColumnRecipe/></TestApp>);
+    const recipe = await tablesTab().recipe(part);
+
+    await recipeFolds.press(recipe, columnStory);
+
+    expect(recipeFolds.stepTitled(recipe, 'Commit inside the move')).toBeInTheDocument();
+    expect(recipeFolds.stepTitled(recipe, 'Carry the real thing')).toBeInTheDocument();
+    expect(recipeFolds.stepTitled(recipe, 'Let the column settle')).toBeInTheDocument();
+  });
+
+  test('the keyboard track teaches the move with the left and right arrows', async () => {
+    render(<TestApp at="/"><ColumnRecipe/></TestApp>);
+    const recipe = await tablesTab().recipe(part);
+
+    await tablesTab().chooseInRecipe(part, 'By keyboard');
+
+    expect(recipeFolds.stepTitled(recipe, 'Give focus a place to land')).toBeInTheDocument();
+    expect(recipeFolds.stepTitled(recipe, 'The arrows give the direction')).toBeInTheDocument();
+    expect(recipeFolds.stepTitled(recipe, 'Both parties slide')).toBeInTheDocument();
+    expect(recipeFolds.queryStepTitled(recipe, 'Hold the pointer from the lift')).not.toBeInTheDocument();
+  });
+
+  test('switching back to the pointer track restores its road', async () => {
+    render(<TestApp at="/?track=keyboard"><ColumnRecipe/></TestApp>);
+    const recipe = await tablesTab().recipe(part);
+
+    await tablesTab().chooseInRecipe(part, 'By pointer');
+
+    expect(recipeFolds.stepTitled(recipe, 'Hold the pointer from the lift')).toBeInTheDocument();
+  });
+
+  test('the chosen track travels in the url', async () => {
+    render(<TestApp at="/?track=keyboard"><ColumnRecipe/></TestApp>);
+    const recipe = await tablesTab().recipe(part);
+
+    expect(recipeFolds.stepTitled(recipe, 'The arrows give the direction')).toBeInTheDocument();
+    expect(recipeFolds.queryStepTitled(recipe, 'Hold the pointer from the lift')).not.toBeInTheDocument();
+  });
+
+  test('should stand on both tracks in the vanilla world', async () => {
+    render(<TestApp at="/?world=vanilla"><ColumnRecipe/></TestApp>);
+
+    expect(recipeFolds.story(await tablesTab().recipe(part), columnStory)).toBeInTheDocument();
+    await tablesTab().pick('By keyboard');
+    expect(await demoPage.findTitle('Give focus a place to land')).toBeInTheDocument();
+  });
+});

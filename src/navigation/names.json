@@ -51,7 +51,8 @@
     "the-workspace": {"title": "The workspace · Charts · Chosen Picachu", "description": "The trader can compare several charts and come back to find them as they left them."}
   },
   "tables": {
-    "sort": {"title": "Drag sort · Tables · Chosen Picachu", "description": "The trader can drag the columns and rows into the order they think in."},
+    "column": {"title": "Move a column · Tables · Chosen Picachu", "description": "The trader can move a column so that the measures they compare sit beside each other."},
+    "row": {"title": "Move a row · Tables · Chosen Picachu", "description": "The trader can move a row so that the periods they watch closest sit on top."},
     "menu": {"title": "Order the rows by a measure · Tables · Chosen Picachu", "description": "The trader can sort the lookbacks by any measure, or take the order back."},
     "resize": {"title": "Widen a column · Tables · Chosen Picachu", "description": "The trader can widen a column, and its neighbor gives up the room."}
   },

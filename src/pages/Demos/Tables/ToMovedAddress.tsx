@@ -22,7 +22,7 @@ const carrying = (params: URLSearchParams, hash: string) => (pathname: string): 
   ({pathname, search: addressQuery.from(readerSettings.keptFrom(params)), hash});
 
 const pageForNamedTutorial = (params: URLSearchParams): Maybe<string> =>
-  maybe(tableTutorials.all().find(tutorial => tutorial === params.get(tutorialParam))).map(tableTutorials.addressOf);
+  maybe(params.get(tutorialParam)).mBind(tableTutorials.called).map(tableTutorials.addressOf);
 
 const pageTelling = (story: string): Maybe<string> => maybe(tellers.get(story)).map(tableParts.addressOf);
 

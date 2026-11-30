@@ -7,6 +7,7 @@ import {FallbackPage} from '@page';
 import {Site} from './Site';
 import {is, not} from '@ryandur/sand';
 import {lazily, siteOpenedBy} from './routes';
+import {tableTutorials} from '@pages/Demos/Tables';
 
 const basename = import.meta.env.BASE_URL;
 
@@ -20,6 +21,7 @@ const pages = [
   ...tabsOf(`${Paths.demos}z-index/`, names['z-index']),
   ...tabsOf(`${Paths.demos}charts/`, names.charts),
   ...tabsOf(`${Paths.demos}tables/`, names.tables),
+  ...tabsOf(`${Paths.demos}tables/`, tableTutorials.retired),
   ...tabsOf(`${Paths.demos}tables/`, names.tableParts),
   ...tabsOf(Paths.practice, names.practice)
 ];

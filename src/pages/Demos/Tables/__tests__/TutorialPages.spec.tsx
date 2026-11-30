@@ -1,13 +1,13 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
+import {demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, tableControls, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {site} from '@pages/__test_support';
 
 describe('the table tutorials, each on its own page', () => {
-  test('should frame the live table on the drag sort tutorial as columns and rows that move', async () => {
-    render(<TestApp at={demosAt('tables/sort')}/>);
+  test('should frame the live table on the tutorial Move a column as columns and rows that move', async () => {
+    render(<TestApp at={demosAt('tables/column')}/>);
 
     expect(await aggregations.framedBy('Columns and rows that move while the numbers keep arriving')).toBeInTheDocument();
   });
@@ -36,9 +36,10 @@ describe('the table tutorials, each on its own page', () => {
   test('the tables tab shows none of the tutorials it lists', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab().partLink('Drag sort');
+    await tablesTab().partLink('Move a column');
 
-    expect(tablesTab().recipeShown('Drag sort')).not.toBeInTheDocument();
+    expect(tablesTab().recipeShown('Move a column')).not.toBeInTheDocument();
+    expect(tablesTab().recipeShown('Move a row')).not.toBeInTheDocument();
     expect(tablesTab().recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
     expect(tablesTab().recipeShown('Widen a column')).not.toBeInTheDocument();
   });
@@ -54,37 +55,31 @@ describe('the table tutorials, each on its own page', () => {
 
     expect(await tablesTab().recipe('Widen a column')).toBeVisible();
     expect(aggregations.card()).toBeVisible();
-    expect(tablesTab().recipeShown('Drag sort')).not.toBeInTheDocument();
+    expect(tablesTab().recipeShown('Move a column')).not.toBeInTheDocument();
     expect(tablesTab().recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
     expect(tablesTab().titleShown('Slice the design into stories')).not.toBeInTheDocument();
   });
 
-  test('the drag sort tutorial’s page brings the table’s controls', async () => {
-    render(<TestApp at={demosAt('tables/sort')}/>);
+  test('the tutorial Move a column brings no dials for the table', async () => {
+    render(<TestApp at={demosAt('tables/column')}/>);
 
-    expect(await tableControls.readout('<EagerTable className="hide animated"/>')).toBeVisible();
-  });
+    await tablesTab().recipe('Move a column');
 
-  test('the drag sort tutorial’s page links the dials it glosses to the accordions tab', async () => {
-    render(<TestApp at={demosAt('tables/sort')}/>);
-
-    await tablesTab().recipe('Drag sort');
-
-    expect(demoPage.linksToTabsIn(demoPage.part('Drag sort'))).toContainEqual(['dials', demosAt('accordions')]);
+    expect(tableControls.shown()).not.toBeInTheDocument();
   });
 
   test('a tutorial’s page says its place in the book', async () => {
     render(<TestApp at={demosAt('tables/menu')}/>);
 
-    expect(await tablesTab().place()).toHaveTextContent('Tables · part 7 of 8');
+    expect(await tablesTab().place()).toHaveTextContent('Tables · part 8 of 9');
   });
 
   test('the first tutorial’s page leads back to the part Watch the market live and on to the next tutorial, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/sort', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/column', '?world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
       ['Previous: 5. Watch the market live', demosAt('tables/the-live-table-and-the-store', '?world=vanilla')],
-      ['Next: 7. Order the rows by a measure', demosAt('tables/menu', '?world=vanilla')]
+      ['Next: 7. Move a row', demosAt('tables/row', '?world=vanilla')]
     ]);
   });
 
@@ -92,8 +87,8 @@ describe('the table tutorials, each on its own page', () => {
     render(<TestApp at={demosAt('tables/menu', '?world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 6. Drag sort', demosAt('tables/sort', '?world=vanilla')],
-      ['Next: 8. Widen a column', demosAt('tables/resize', '?world=vanilla')]
+      ['Previous: 7. Move a row', demosAt('tables/row', '?world=vanilla')],
+      ['Next: 9. Widen a column', demosAt('tables/resize', '?world=vanilla')]
     ]);
   });
 
@@ -101,7 +96,7 @@ describe('the table tutorials, each on its own page', () => {
     render(<TestApp at={demosAt('tables/resize', '?world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 7. Order the rows by a measure', demosAt('tables/menu', '?world=vanilla')]
+      ['Previous: 8. Order the rows by a measure', demosAt('tables/menu', '?world=vanilla')]
     ]);
   });
 
@@ -184,7 +179,7 @@ describe('a link saved to an old tables tutorial address', () => {
     const old = demosAt('tables', '?tut=sort&sort=column');
     render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/sort'));
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
   });
 
   test('should open the tutorial it names when it also names a story, and carry neither on', async () => {
@@ -198,7 +193,7 @@ describe('a link saved to an old tables tutorial address', () => {
     const old = demosAt('tables', '?tut=scroll');
     render(<TestApp at={old}/>);
 
-    expect(await tablesTab().storyListed('Drag sort')).toBeInTheDocument();
+    expect(await tablesTab().storyListed('Move a column')).toBeInTheDocument();
     expect(appAddress.shown()).toBe(old);
   });
 });
