@@ -3,7 +3,7 @@ import {Lookback} from '@pages/Demos/Market';
 import {measuresFor} from '../../Aggregations/__test_support';
 import {StillTable} from '../StillTable';
 import {stillTable} from '../__test_support/still-table';
-import {madeUpRows} from '../StillTable/made-up';
+import {marketSnapshot} from '../StillTable/snapshot';
 import stillHtml from '../StillTable/still-table.html?raw';
 import {tableShape} from '../../Frame/__test_support';
 
@@ -13,31 +13,31 @@ const rows = [12, 58, 171, 702, 4118].map((trades, at) => measuresFor(keys[at], 
 
 describe('the still table', () => {
   test('heads each column with its measure', () => {
-    render(<StillTable caption="Totals by lookback" rows={rows}/>);
+    render(<StillTable caption="Totals by lookback" rows={rows} busy={false}/>);
 
     expect(stillTable.columnNames()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
   });
 
   test('heads each row with its lookback', () => {
-    render(<StillTable caption="Totals by lookback" rows={rows}/>);
+    render(<StillTable caption="Totals by lookback" rows={rows} busy={false}/>);
 
     expect(stillTable.rowNames()).toEqual(lookbacks);
   });
 
   test('a number sits where its lookback and its measure cross', () => {
-    render(<StillTable caption="Totals by lookback" rows={rows}/>);
+    render(<StillTable caption="Totals by lookback" rows={rows} busy={false}/>);
 
     expect(stillTable.numberAt('this hour', 'trades')).toBe('702');
   });
 
   test('holds no grip, no menu and no handle', () => {
-    render(<StillTable caption="Totals by lookback" rows={rows}/>);
+    render(<StillTable caption="Totals by lookback" rows={rows} busy={false}/>);
 
     expect(stillTable.controls()).toEqual([]);
   });
 
   test('Vanilla stands the same table React renders', () => {
-    const {unmount} = render(<StillTable caption="Totals by lookback" rows={madeUpRows}/>);
+    const {unmount} = render(<StillTable caption="Totals by lookback" rows={marketSnapshot.waitingRows} busy/>);
     const react = tableShape.read(document.body);
     unmount();
 

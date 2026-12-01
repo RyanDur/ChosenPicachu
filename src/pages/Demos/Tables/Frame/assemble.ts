@@ -25,7 +25,7 @@ const sheets: Sheet[] = [
 const assembled = (environment: Exchange): string => framed({
   sheets,
   html: tableHtml,
-  scripts: `<script>window.__environment = ${JSON.stringify(environment)};</script>\n<script type="module">${frameJs}</script>`
+  script: {environment, module: frameJs}
 });
 
 type FrameAssembly = {

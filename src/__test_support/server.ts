@@ -1,5 +1,5 @@
 import {setupServer} from 'msw/node';
-import {http, HttpResponse, ws} from 'msw';
+import {delay, http, HttpResponse, ws} from 'msw';
 import {environment} from '@transport';
 
 export const FEED = 'wss://feed.test';
@@ -30,6 +30,12 @@ const tradeHistory = `${HISTORY}/products/${environment.tradeProduct}/trades`;
 
 export const tradeHistoryAnswers = (rows: readonly unknown[]) =>
   server.use(http.get(tradeHistory, () => HttpResponse.json(rows)));
+
+export const tradeHistoryKeepsQuiet = () =>
+  server.use(http.get(tradeHistory, async () => {
+    await delay('infinite');
+    return HttpResponse.json([]);
+  }));
 
 export const tradeHistoryRefuses = (status = 500) =>
   server.use(http.get(tradeHistory, () => HttpResponse.json([], {status})));

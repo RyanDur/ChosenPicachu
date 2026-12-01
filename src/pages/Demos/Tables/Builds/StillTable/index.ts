@@ -1,3 +1,3 @@
 export {StillTable} from './StillTable';
-export {madeUpRows} from './made-up';
+export {marketSnapshot} from './snapshot';
 export {stillDocument} from './still-document';

@@ -1,19 +1,10 @@
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
-import {coinbaseSide} from '@pages/Demos/__test_support/feed';
+import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {render, waitFor} from '@testing-library/react';
 import {tradeHistoryAnswers, tradeHistoryUnreachable} from '@__test_support/server';
 import {sortableTable} from '@components/DragSortableTable/__test_support';
-
-const NOW = 1700000000000;
-
-const recentTradesNewestFirst = [
-  {trade_id: 4, price: '50004.00', size: '0.01', side: coinbaseSide('bought'), time: new Date(NOW).toISOString()},
-  {trade_id: 3, price: '50003.00', size: '0.05', side: coinbaseSide('bought'), time: new Date(NOW - 3 * 60000).toISOString()},
-  {trade_id: 2, price: '50002.00', size: '0.25', side: coinbaseSide('sold'), time: new Date(NOW - 10 * 60000).toISOString()},
-  {trade_id: 1, price: '50001.00', size: '0.10', side: coinbaseSide('bought'), time: new Date(NOW - 30 * 60000).toISOString()}
-];
 
 describe('the lookbacks hydrate from history', () => {
   test('a pull of recent trades fills the lookbacks before the socket speaks', async () => {
