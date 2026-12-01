@@ -13,12 +13,18 @@ import {heldTrades} from './held-trades';
 
 export type HistoryStatus = 'waiting' | 'arrived' | 'refused' | 'unasked';
 
+export type Delivery = {
+  readonly trades: number;
+  readonly newest?: Trade;
+};
+
 export type TradesState = LiveTradesState & {
   readonly historyStatus: HistoryStatus;
   readonly history: readonly Trade[];
   readonly streamed: readonly Trade[];
   readonly agedOut: Tally;
   readonly rowsLastShown: readonly Measures[];
+  readonly lastDelivery: Delivery;
 };
 
 export type CandlesState = Readonly<Record<Period, PeriodHistory>>;
@@ -33,7 +39,8 @@ const noTrades: TradesState = {
   ...liveTrades.opening,
   historyStatus: 'waiting',
   ...heldTrades.none,
-  rowsLastShown: heldTrades.rows(heldTrades.none)
+  rowsLastShown: heldTrades.rows(heldTrades.none),
+  lastDelivery: {trades: 0}
 };
 
 const settled = (trades: TradesState, history: readonly Trade[], streamed: readonly Trade[]): TradesState => {
@@ -55,7 +62,11 @@ const tradesReducer = (trades: TradesState, action: MarketAction): TradesState =
     case 'feedOpened': return {...trades, status: 'streaming'};
     case 'feedFailed': return {...trades, status: 'failed'};
     case 'tradesArrived': return settled(
-      {...trades, trades: [...trades.trades, ...action.trades].slice(-liveTrades.cap)},
+      {
+        ...trades,
+        trades: [...trades.trades, ...action.trades].slice(-liveTrades.cap),
+        lastDelivery: {trades: action.trades.length, newest: action.trades[action.trades.length - 1]}
+      },
       trades.history,
       [...trades.streamed, ...action.trades]);
     case 'historyArrived': {

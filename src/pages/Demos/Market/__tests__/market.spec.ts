@@ -23,6 +23,19 @@ describe('the market store', () => {
     expect(marketReads.rows(store.state)[0]?.trades?.display).toBe('1');
   });
 
+  it('keeps the last delivery of trades: how many came, and the newest', () => {
+    const store = marketStore();
+    store.dispatch(marketActions.tradesArrived([trade(1, 100)]));
+
+    store.dispatch(marketActions.tradesArrived([trade(2, 100), trade(3, 101), trade(4, 102)]));
+
+    expect(marketReads.lastDelivery(store.state)).toEqual({trades: 3, newest: trade(4, 102)});
+  });
+
+  it('holds no delivery before the first trade arrives', () => {
+    expect(marketReads.lastDelivery(marketStore().state)).toEqual({trades: 0});
+  });
+
   it('the trades of the recent past are waited for until they arrive', () => {
     const store = marketStore();
     expect(marketReads.historyStatus(store.state)).toBe('waiting');
