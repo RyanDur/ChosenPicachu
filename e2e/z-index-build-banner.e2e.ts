@@ -286,3 +286,29 @@ test('with “to the left” chosen, Tab from Save meets the newest banner first
   await expect(exhibit.dismissOf('Sent.')).toBeFocused();
   await expect.poll(exhibit.eachRightOfTheOneBefore).toBe(true);
 });
+
+test('with “below” in the address, a banner opened before the page’s script runs is still shown once it runs', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await hydration(page).holdBack(`${address}?demos-banner-goes=down`);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await exhibit.saves();
+
+  await hydration(page).release();
+  await siteFrame(page).hydrated();
+
+  await expect(exhibit.news).toHaveText([/^Saved\./]);
+});
+
+test('with “below” in the address and a banner opened before the page’s script ran, the next Save adds a second below it', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await hydration(page).holdBack(`${address}?demos-banner-goes=down`);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await exhibit.saves();
+  await hydration(page).release();
+  await siteFrame(page).hydrated();
+
+  await exhibit.saves();
+
+  await expect(exhibit.news).toHaveText([/^Saved\./, /^Copied\./]);
+  await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
+});
