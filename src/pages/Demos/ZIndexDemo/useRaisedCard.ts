@@ -1,6 +1,6 @@
 import {useSearchParamsObject} from '@navigation/search-params';
 import {RaisedCard} from '../ReaderSettings';
-import {raisedCardParam} from './raised-card-param';
+import {raisedCardChoice} from './raised-card-choice';
 
 type RaisedChoice = {
   raised: RaisedCard;
@@ -8,6 +8,6 @@ type RaisedChoice = {
 };
 
 export const useRaisedCard = (): RaisedChoice => {
-  const {raised, updateSearchParams} = useSearchParamsObject({raised: raisedCardParam}, {raised: 'none'});
+  const {raised, updateSearchParams} = useSearchParamsObject(raisedCardChoice.decoders, raisedCardChoice.defaults);
   return {raised, raise: card => updateSearchParams({raised: card})};
 };
