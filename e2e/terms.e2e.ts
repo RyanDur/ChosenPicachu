@@ -1,6 +1,6 @@
 import {Locator, Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {pressTab, siteFrame, terms} from './__test_support';
+import {apart, boxOf, pressTab, siteFrame, terms} from './__test_support';
 
 const aTapShows = async ({word, definition}: {word: Locator; definition: Locator}): Promise<void> => {
   await word.tap();
@@ -57,8 +57,11 @@ test.describe('with a definition open', {tag: '@iPhone'}, () => {
   test('a tap on the page closes it', async ({page}) => {
     const {definition} = await opened(page);
     const shut = await terms(page).timesShut(definition);
+    const place = page.getByRole('heading', {level: 2, name: 'Watch the market live', exact: true});
+    await place.scrollIntoViewIfNeeded();
+    expect(apart(await boxOf(place), await boxOf(definition)), 'the definition covers the place tapped').toBe(true);
 
-    await page.getByRole('heading', {level: 1}).tap();
+    await place.tap();
 
     await expect(definition).toBeHidden();
     expect(await shut(), 'times the definition shut on the tap').toBe(1);

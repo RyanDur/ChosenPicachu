@@ -65,6 +65,11 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
     await page.mouse.move(x + width / 2, y + height / 2);
     await page.mouse.wheel(0, 200);
     await risesAbove(held, shut);
+    await expect.poll(async () => {
+      const moving = await topOf(held);
+      await twoFramesLater(page);
+      return await topOf(held) === moving;
+    }, {message: 'the wheel comes to rest'}).toBe(true);
     await clickWhereItIs(page, feedbackOn(page).open);
     await expect(feedbackOn(page).dialog).toBeVisible();
     const open = await topOf(held);

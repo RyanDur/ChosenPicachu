@@ -1,4 +1,4 @@
-export {boxOf} from './box';
+export {apart, boxOf} from './box';
 export {wholeOnTop} from './whole-on-top';
 export {popoverExhibit} from './popover-exhibit';
 export {chartsPage} from './charts';
