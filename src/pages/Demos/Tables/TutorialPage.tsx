@@ -13,7 +13,7 @@ import {tableParts} from './part-pages';
 import {tablesBook} from './tables-book';
 import {useShownTutorial} from './useShownTutorial';
 import {WorldDial} from './WorldDial';
-import {usePartsBeside} from './usePartsBeside';
+import {partsBeside} from './parts-beside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {StillTableAbove} from './StillTableAbove';
 
@@ -65,9 +65,8 @@ const openings: Record<Tutorial, FC> = {
   resize: StartsWhereTheStoreWasBuilt
 };
 
-export const TutorialPage: FC = () => {
-  const partsBeside = usePartsBeside();
-  return useShownTutorial().either(tutorial => {
+export const TutorialPage: FC = () =>
+  useShownTutorial().either(tutorial => {
     const TutorialRecipe = recipes[tutorial];
     const Opening = openings[tutorial];
     const Table = tables[tutorial];
@@ -86,4 +85,3 @@ export const TutorialPage: FC = () => {
       </PartItself>
     </PartSection></ThePart>;
   }, () => null);
-};

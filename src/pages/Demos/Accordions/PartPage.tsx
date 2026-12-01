@@ -5,7 +5,7 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {Behind, Beside, Onward, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
-import {useCarriedAddress} from '@navigation/search-params';
+import {placeAddress} from '@navigation/search-params';
 import {demoTab, DemoTopics} from '@pages/Demos';
 import {AccordionPart, accordionParts, BookPart} from './part-pages';
 import {MaxHeightGuess} from './MaxHeightGuess';
@@ -58,11 +58,8 @@ const behindTheFirstPart: Behind = bookEnds.behind(DemoTopics.accordions);
 const onwardFromTheLastPart: Onward = bookEnds.onward(DemoTopics.accordions);
 
 export const PartPage: FC<{readonly part: AccordionPart}> = ({part}) => {
-  const carried = useCarriedAddress();
-  const besidePart = (beside: BookPart): Beside => {
-    const {to, heading} = accordionParts.whereIs(beside);
-    return {kind: 'part', title: accordionParts.numbered(beside), address: carried(to, heading)};
-  };
+  const besidePart = (beside: BookPart): Beside =>
+    ({kind: 'part', title: accordionParts.numbered(beside), address: placeAddress(accordionParts.whereIs(beside))});
   const {name, ordinal} = accordionParts.told(part);
   const behind = accordionParts.previousOf(part).map((beside): Behind => besidePart(beside)).orElse(behindTheFirstPart);
   const onward = accordionParts.nextOf(part).map((beside): Onward => besidePart(beside)).orElse(onwardFromTheLastPart);

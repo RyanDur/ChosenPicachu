@@ -6,7 +6,6 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {Behind, Beside, Onward, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
-import {useCarriedAddress} from '@navigation/search-params';
 import {demoTab, DemoTopics} from '@pages/Demos';
 import {ZIndexPart, zIndexParts} from './part-pages';
 import {WhyThirdIsOnTop} from './WhyThirdIsOnTop';
@@ -72,9 +71,8 @@ const behindTheFirstPart: Behind = bookEnds.behind(DemoTopics.zIndex);
 const onwardFromTheLastPart: Onward = bookEnds.onward(DemoTopics.zIndex);
 
 export const PartPage: FC<{readonly part: ZIndexPart}> = ({part}) => {
-  const carried = useCarriedAddress();
   const besidePart = (beside: ZIndexPart): Beside =>
-    ({kind: 'part', title: zIndexParts.numbered(beside), address: carried(zIndexParts.addressOf(beside))});
+    ({kind: 'part', title: zIndexParts.numbered(beside), address: zIndexParts.addressOf(beside)});
   const behind = zIndexParts.previousOf(part).map((beside): Behind => besidePart(beside)).orElse(behindTheFirstPart);
   const onward = zIndexParts.nextOf(part).map((beside): Onward => besidePart(beside)).orElse(onwardFromTheLastPart);
   const {name, ordinal} = zIndexParts.told(part);
