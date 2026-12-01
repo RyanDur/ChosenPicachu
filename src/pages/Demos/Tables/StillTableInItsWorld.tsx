@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {useControls} from '../Controls';
 import {StillSnapshot, StillTable, useStillSnapshot} from './Builds/StillTable';
-import {marketRefusal} from './Builds/MarketRefusal';
+import {marketRefusal} from './Builds';
 import {stillTableFrame} from './Builds/StillTable/Vanilla';
 import {TableFrame, TableFrameSource} from './Frame';
 import {useMarketSnapshot} from './useMarketSnapshot';

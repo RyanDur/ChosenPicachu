@@ -1,10 +1,12 @@
 import {onTestFinished} from 'vitest';
+import {FC, useEffect} from 'react';
 import {render, screen, waitFor, within} from '@testing-library/react';
+import {arrangements} from '@components/DragSortableTable/model';
 import {TestApp} from '@__test_support/TestApp';
-import {tradeHistoryAnswers, tradeHistoryKeepsQuiet} from '@__test_support/server';
+import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
-import {Trading} from '@pages/Demos/Market/Trading';
+import {Trading, useMarketDispatch} from '@pages/Demos/Market/Trading';
 import {ticked} from '../../__test_support/ticked';
 import {LiveTable} from '../LiveTable';
 import {stillTable} from '../__test_support/still-table';
@@ -13,16 +15,12 @@ import {tableShape} from '../../Frame/__test_support';
 
 const now = 1700000000000;
 
-const theLiveTableStreaming = async () => {
+const theLiveTableStreaming = async (environment: {tradeHistory?: string} = {}) => {
   const feed = await listeningFeed();
-  render(<TestApp at="/" feed={feed}><Trading><LiveTable/></Trading></TestApp>);
+  render(<TestApp at="/" feed={feed} environment={environment}><Trading><LiveTable/></Trading></TestApp>);
   await feedIsSubscribed(feed);
   return feed;
 };
-
-const cellAt = (lookback: string, measure: string): HTMLElement =>
-  within(screen.getByRole('row', {name: new RegExp(`^${lookback}`)})).getAllByRole('cell')[
-    stillTable.columnNames().indexOf(measure) - 1];
 
 describe('the live table', () => {
   test('stands in a region named for it', async () => {
@@ -60,7 +58,41 @@ describe('the live table', () => {
 
     broadcast(feed, [tradeFrame(50002, now, '0.10', 'bought')]);
 
-    await waitFor(() => expect(ticked.heardIn(cellAt('this minute', 'trades'))).toBe('up'));
+    await waitFor(() => expect(ticked.heardIn(stillTable.cellAt('this minute', 'trades'))).toBe('up'));
+  });
+
+  test('after the market refuses the recent past, counts only the trades that stream in', async () => {
+    tradeHistoryRefuses();
+    const feed = await theLiveTableStreaming();
+    await waitFor(() => expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'false'));
+
+    broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
+
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
+      .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
+  });
+
+  test('with no recent past to ask, counts the trades that stream in without waiting', async () => {
+    const feed = await theLiveTableStreaming({tradeHistory: ''});
+
+    broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
+
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
+      .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
+    expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'false');
+  });
+
+  test('keeps its lookbacks in their order when another table on the market moves a row', async () => {
+    tradeHistoryAnswers([]);
+    const MovesTheSession: FC = () => {
+      const dispatch = useMarketDispatch();
+      useEffect(() => dispatch(arrangements.rowMoved('session', 0, ['minute', 'five-minutes', 'fifteen-minutes', 'hour', 'session'])), [dispatch]);
+      return null;
+    };
+    render(<TestApp at="/"><Trading><MovesTheSession/><LiveTable/></Trading></TestApp>);
+    await waitFor(() => expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'false'));
+
+    expect(stillTable.rowNames()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session']);
   });
 
   test('while it waits, Vanilla stands the same table React renders', async () => {

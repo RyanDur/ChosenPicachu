@@ -8,8 +8,7 @@ import {liveTableFrame} from './live-table-frame';
 
 const sheets: readonly Sheet[] = [...siteSheets, {name: 'still-table.css', css: stillCss}];
 
-export const liveFrame = {
-  sheets,
+export const liveTableAssembly = {
   document: (environment: Exchange): string =>
     frameScaffold.document({
       title: liveTableFrame.title,

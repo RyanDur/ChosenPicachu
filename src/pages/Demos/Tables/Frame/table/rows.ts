@@ -1,7 +1,7 @@
 import {maybe, not} from '@ryandur/sand';
 import {grip} from '@components/DragSortableTable/model';
 import {cells, Measure} from '@pages/Demos/Market';
-import {numberCell} from '../../Builds/NumberCell';
+import {numberCell} from './number-cell';
 import {MountedTable} from './table-state';
 import {orders} from './orders';
 import {keepingFocus} from './focus';
