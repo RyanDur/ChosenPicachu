@@ -9,6 +9,8 @@ export const zIndexTab = {
   opening: (): Promise<HTMLElement> => screen.findByText(/^A z-index moves a box/),
   leadIn: (): Promise<HTMLElement> => screen.findByText(/^We are going to build this site’s banner/),
   pile: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The pile'}),
+  pileVerdict: async (): Promise<HTMLElement> =>
+    within(await screen.findByRole('region', {name: 'The pile'})).findByRole('status'),
   findStep: async (name: string): Promise<HTMLElement> =>
     within(await screen.findByRole('group', {name: 'Step'})).getByRole('radio', {name}),
   size: (): Promise<HTMLElement> => screen.findByText(sizeLine),

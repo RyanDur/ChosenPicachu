@@ -36,22 +36,6 @@ test('stepping the tab’s pile on from inline to the overlap draws the cards ov
   await expect(pile.css).toContainText('position: absolute;');
 });
 
-test('the tab’s pile saved with the old name for its step opens at that step, and reads with the new name', async ({page}) => {
-  const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=overlap');
-
-  await expect(page).toHaveURL(/\/demos\/z-index\/\?demos-pile=overlap$/);
-  await expect(pile.verdict).toHaveText('Third is on top. It comes last in the code.');
-});
-
-test('the tab’s pile saved with the old name for its lines opens with the lines in that order, and reads with the new name', async ({page}) => {
-  const pile = pileSteps(page);
-  await page.goto('demos/z-index/?demos-pile=overlap&lines=third,first,second');
-
-  await expect(page).toHaveURL(/\/demos\/z-index\/\?demos-pile=overlap&demos-lines=third,first,second$/);
-  await expect(pile.verdict).toHaveText('Second is on top. It comes last in the code.');
-});
-
 test('stepping the tab’s pile back from a z-index to inline takes the card raised out of the address', async ({page}) => {
   const pile = pileSteps(page);
   await page.goto('demos/z-index/?demos-pile=z-index&demos-raised=first');
