@@ -25,12 +25,14 @@ test('the feed says it is connecting, then that it is live', async ({page}) => {
 });
 
 test('a link saved with an old name keeps the page it drew while the address takes the new name', async ({page}) => {
-  await page.goto('demos/charts/?charts=price', {waitUntil: 'commit'});
-  const drawn = await page.getByRole('heading', {level: 1, name: 'Demos Charts'}).elementHandle();
+  const {charts, release} = await chartsTabWithItsScriptHeldBack(page, 'demos/charts/?charts=price');
+  await charts.markTheDrawnHeading();
+
+  await release();
 
   await expect(page).toHaveURL(/\/demos\/charts\/\?demos-charts=price$/);
   await siteFrame(page).hydrated();
-  expect(await drawn.evaluate(heading => heading.isConnected)).toBe(true);
+  expect(await charts.keptTheDrawnHeading()).toBe(true);
 });
 
 test('removing a chart leaves focus on the next chart\'s link', async ({page}) => {
@@ -95,8 +97,7 @@ test('a finger pressed on a chart\'s grip and taken over by the browser leaves t
   await expect(charts.seat('Price line')).not.toHaveAttribute('draggable', 'true');
 });
 
-const chartsTabWithItsScriptHeldBack = async (page: Page) => {
-  const address = 'demos/charts/';
+const chartsTabWithItsScriptHeldBack = async (page: Page, address = 'demos/charts/') => {
   const script = hydration(page);
   await script.holdBack(address);
   await page.goto(address);
