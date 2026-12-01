@@ -1,8 +1,8 @@
 import {FC} from 'react';
-import {Link} from 'react-router';
 import {MonthMoment} from './MonthMoment';
 import {momentInBriefLook} from './momentInBriefLook';
 import {moments} from '../calendar';
+import {CarriedLink} from '@navigation/search-params';
 
 const fluxOverview = 'https://facebookarchive.github.io/flux/docs/in-depth-overview';
 const elmArchitecture = 'https://guide.elm-lang.org/architecture/';
@@ -25,7 +25,8 @@ export const OneDirection: FC = () =>
       than being invented. Redux, whose 1.0 came out in August 2015, wrote it down for JavaScript in three
       principles, among them that <a className="signpost" href={reduxPrinciples}>“The only way to change the state is to emit
         an action, an object describing what happened.”</a></p>
-    <p className="paragraph muted-ink hyphenated"><Link className="signpost" to={`#${moments.headings.frameworks.id}`}>The 2010
-      moment</Link> tells the binding Flux answered. This site keeps the direction and none of the libraries: an event
-      goes in, a pure function returns the next state, and the page is drawn from it.</p>
+    <p className="paragraph muted-ink hyphenated"><CarriedLink className="signpost"
+      to={`#${moments.headings.frameworks.id}`}>The 2010 moment</CarriedLink> tells the binding Flux answered. This site
+      keeps the direction and none of the libraries: an event goes in, a pure function returns the next state, and the
+      page is drawn from it.</p>
   </MonthMoment>;

@@ -1,7 +1,7 @@
 import {FC} from 'react';
-import {Link} from 'react-router';
 import {moments} from './calendar';
 import {concertParagraphs} from './concertParagraphs';
+import {CarriedLink} from '@navigation/search-params';
 
 export const Concert: FC = () =>
   <section className="concert trim-rule-above" aria-labelledby="the-concert">
@@ -49,7 +49,7 @@ export const Concert: FC = () =>
         content and presentation.”</a> HTML allowed it once there was a language to separate presentation into.</p>
     <p id={concertParagraphs.styleInScript} className="paragraph hyphenated" tabIndex={-1}>Script covered for style twice. The
       first time was Navigator 4, which ran CSS as script,
-      as <Link className="signpost" to={`#${moments.headings.needOutrunsStandards.id}`}>the 1996 moment</Link> tells, and
+      as <CarriedLink className="signpost" to={`#${moments.headings.needOutrunsStandards.id}`}>the 1996 moment</CarriedLink> tells, and
       also let developers write JavaScript Style Sheets, bypassing CSS entirely. JavaScript Style Sheets did not survive
       the browser. The second time was 2014, when Christopher Chedeau listed Facebook’s <a className="signpost"
       href="https://speakerdeck.com/vjeux/react-css-in-js">“Problems

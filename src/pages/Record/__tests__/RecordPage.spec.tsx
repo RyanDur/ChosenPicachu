@@ -8,6 +8,16 @@ import {homePage} from '@pages/Home/__test_support/home';
 import {maybe, not} from '@ryandur/sand';
 import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
 
+describe('the concert', () => {
+  test('the concert’s link to the 1996 moment keeps the reader’s choices', async () => {
+    render(<TestApp at={`${Paths.record}?demos-world=vanilla`}/>);
+    await recordPage.arrived();
+
+    expect(recordPage.concertLink('the 1996 moment'))
+      .toHaveAttribute('href', `${Paths.record}?demos-world=vanilla#the-pages-need-to-look-the-same`);
+  });
+});
+
 describe('the 1989 moment', () => {
   beforeEach(async () => {
     render(<TestApp at={Paths.record}/>);

@@ -1,9 +1,9 @@
 import {FC} from 'react';
-import {Link} from 'react-router';
 import {YearMoment} from './YearMoment';
 import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
+import {CarriedLink} from '@navigation/search-params';
 
 const whyReact = 'https://legacy.reactjs.org/blog/2013/06/05/why-react.html';
 const chedeauTalk = 'https://blog.vjeux.com/2014/javascript/react-css-in-js-nationjs.html';
@@ -27,7 +27,7 @@ export const SomeoneNeedsComponents: FC = () =>
         component’s render returns <a className="signpost" href={whyReact}>“neither a string nor a DOM node — it’s a
           lightweight description of what the DOM should look like”</a>, and React redraws the page from it.
         Components arrived in script, and the single-page application, the shape
-        of <Link className="signpost" to={`#${moments.headings.frameworks.id}`}>the 2010 moment</Link>, moved the whole
+        of <CarriedLink className="signpost" to={`#${moments.headings.frameworks.id}`}>the 2010 moment</CarriedLink>, moved the whole
         document there with them: the server sent an empty body and a bundle, and until the script ran there
         was no page. The application now emitted the document.</p>
       <p className="paragraph muted-ink hyphenated">Style followed structure into script as CSS-in-JS. The term’s start
