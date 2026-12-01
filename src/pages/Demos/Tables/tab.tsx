@@ -1,8 +1,6 @@
 import {FC} from 'react';
 import {PageWithParts} from '../PageWithParts';
 import {TablesIntroduction} from './Introduction';
-import {WorldDial} from './WorldDial';
-import {KeptCurrentTable} from './KeptCurrentTable';
 import {Tutorials} from './Tutorials';
 import {TutorialPage} from './TutorialPage';
 import {useShownTutorial} from './useShownTutorial';
@@ -16,8 +14,6 @@ const TabContents: FC = () => <>
   <ToMovedAddress/>
   <PageWithParts>
     <TablesIntroduction/>
-    <WorldDial/>
-    <KeptCurrentTable/>
     <Tutorials/>
   </PageWithParts>
 </>;

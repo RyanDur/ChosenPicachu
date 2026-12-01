@@ -15,6 +15,7 @@ import {useShownTutorial} from './useShownTutorial';
 import {WorldDial} from './WorldDial';
 import {usePartsBeside} from './usePartsBeside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
+import {StillExhibit} from './StillExhibit';
 
 const recipes: Record<Tutorial, FC> = {
   column: ColumnRecipe,
@@ -30,37 +31,27 @@ const introductions: Record<Tutorial, string> = {
   resize: 'The sixth story, built all the way through.'
 };
 
-type ExhibitWords = {
-  name: string;
-  says: string;
+const widenedName = 'A column the trader can widen';
+
+const WidenedTable: FC = () =>
+  <Exhibit name={widenedName}>
+    <Aggregations/>
+    <ExhibitFoot><strong className="bold">{`${widenedName}.`}</strong> A width is a share of the table, and a column
+      widens by taking from its neighbor.</ExhibitFoot>
+  </Exhibit>;
+
+const tables: Record<Tutorial, FC> = {
+  column: StillExhibit,
+  row: StillExhibit,
+  menu: StillExhibit,
+  resize: WidenedTable
 };
 
-const movingTable: ExhibitWords = {
-  name: 'Columns and rows that move while the numbers keep arriving',
-  says: 'The order of each lives in the store, and a drag is measured once.'
-};
-
-const exhibits: Record<Tutorial, ExhibitWords> = {
-  column: {
-    name: 'A column that moves while the numbers keep arriving',
-    says: 'The order lives in the store, and the drag is measured once.'
-  },
-  row: movingTable,
-  menu: {
-    name: 'A table that keeps its rows in order',
-    says: 'The ordering is one fact in the store, and reset gives the trader’s order back.'
-  },
-  resize: {
-    name: 'A column the trader can widen',
-    says: 'A width is a share of the table, and a column widens by taking from its neighbor.'
-  }
-};
-
-const BuildsOnTheLiveTable: FC = () => {
+const BuildsOnTheTable: FC<{table: string}> = ({table}) => {
   const startingAt = tableParts.told(tableTutorials.startingPart);
   const to = tableParts.addressOf(tableTutorials.startingPart);
   return <p className="paragraph">
-    This tutorial builds on the live table above. It starts where part {startingAt.ordinal} of the tables tab,
+    This tutorial builds on the {table} above. It starts where part {startingAt.ordinal} of the tables tab,
     “<DemoLink to={to}>{startingAt.name}</DemoLink>”, ends,
     with the page’s store, the table’s own store and the actions each one takes through its dispatch. If
     those are new to you, read that part first.
@@ -70,8 +61,8 @@ const BuildsOnTheLiveTable: FC = () => {
 const openings: Record<Tutorial, FC> = {
   column: ColumnOpening,
   row: RowOpening,
-  menu: BuildsOnTheLiveTable,
-  resize: BuildsOnTheLiveTable
+  menu: () => <BuildsOnTheTable table="table"/>,
+  resize: () => <BuildsOnTheTable table="live table"/>
 };
 
 export const TutorialPage: FC = () => {
@@ -79,18 +70,15 @@ export const TutorialPage: FC = () => {
   return useShownTutorial().either(tutorial => {
     const TutorialRecipe = recipes[tutorial];
     const Opening = openings[tutorial];
-    const exhibit = exhibits[tutorial];
+    const Table = tables[tutorial];
     const place = `${demoTab.names[DemoTopics.tables]} · part ${tableTutorials.ordinalOf(tutorial)} of ${tablesBook.inTheBook}`;
     const part = {heading: tableTutorials.nameOf(tutorial), headingId: `${tutorial}-heading`, place, ...partsBeside(tutorial)};
     return <ThePart value={part}><PartSection>
       <PartItself>
         <PartOpening><p className="paragraph">{introductions[tutorial]}</p></PartOpening>
-        <WorldDial/>
         <section className="part-demo">
-          <Exhibit name={exhibit.name}>
-            <Aggregations/>
-            <ExhibitFoot><strong className="bold">{`${exhibit.name}.`}</strong> {exhibit.says}</ExhibitFoot>
-          </Exhibit>
+          <Table/>
+          <WorldDial/>
           <Opening/>
           <TutorialRecipe/>
         </section>

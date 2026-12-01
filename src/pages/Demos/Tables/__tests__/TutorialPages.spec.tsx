@@ -6,16 +6,16 @@ import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {site} from '@pages/__test_support';
 
 describe('the table tutorials, each on its own page', () => {
-  test('should frame the live table on the tutorial Move a column as a column that moves', async () => {
+  test('should show the tutorial Move a column the table standing still, until that tutorial builds its own', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
-    expect(await aggregations.framedBy('A column that moves while the numbers keep arriving')).toBeInTheDocument();
+    expect(await tablesTab.stillTableFramedBy('The table, standing still')).toBeInTheDocument();
   });
 
-  test('should frame the live table on the tutorial Order the rows by a measure as a table that keeps its rows in order', async () => {
+  test('should show the tutorial Order the rows by a measure the table standing still, until that tutorial builds its own', async () => {
     render(<TestApp at={demosAt('tables/menu')}/>);
 
-    expect(await aggregations.framedBy('A table that keeps its rows in order')).toBeInTheDocument();
+    expect(await tablesTab.stillTableFramedBy('The table, standing still')).toBeInTheDocument();
   });
 
   test('should frame the live table on the tutorial Widen a column as a column the trader can widen', async () => {

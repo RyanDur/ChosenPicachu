@@ -1,8 +1,9 @@
 import {FC, PropsWithChildren, useEffect, useReducer} from 'react';
-import {asyncResult, has, is, Maybe, maybe, not} from '@ryandur/sand';
+import {has, is, Maybe, maybe, not, Result} from '@ryandur/sand';
 import {classNames} from '@components';
 import {useEnvironment} from '@environment';
 import {bannerChange, useBannerDispatch} from '@banners';
+import {Exchange} from '@pages/Demos/Market';
 import {tableFrame} from './table-frame';
 import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import './TableFrame.css';
@@ -17,17 +18,20 @@ const measured = (body: HTMLElement, dispatch: (change: TableFrameChange) => voi
   }
 };
 
-export const TableFrame: FC<PropsWithChildren> = ({children}) => {
+type Props = PropsWithChildren<{
+  title: string;
+  assembled: (environment: Exchange) => Result.Async<string, unknown>;
+}>;
+
+export const TableFrame: FC<Props> = ({title, assembled, children}) => {
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
   const [{frameMarkup, frame, height}, dispatch] = useReducer(tableFrame.reduce, tableFrame.initial);
 
-  useEffect(() => asyncResult(import('./assemble'))
-    .onSuccess(({frameAssembly}) =>
-      dispatch(tableFrameChange.assembled(
-        frameAssembly.document({tradeFeed, tradeHistory, tradeProduct}))))
+  useEffect(() => assembled({tradeFeed, tradeHistory, tradeProduct})
+    .onSuccess(frameMarkup => dispatch(tableFrameChange.assembled(frameMarkup)))
     .onFailure(() => dispatchBanner(bannerChange.raised('the table could not be assembled')))
-    .cancel, [tradeFeed, tradeHistory, tradeProduct, dispatchBanner]);
+    .cancel, [assembled, tradeFeed, tradeHistory, tradeProduct, dispatchBanner]);
 
   useEffect(() => maybe(frame).map(watched => {
     const watcher = new ResizeObserver(() => bodyOf(watched).map(body => measured(body, dispatch)));
@@ -39,7 +43,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
 
   return <>
     {has(frameMarkup) && <iframe className={classNames('table-frame', not(stood) && 'concealed')}
-      title="the living table, in vanilla"
+      title={title}
       style={has(height) ? {'--stage-block-size': `${height}px`} : undefined}
       onLoad={event => {
         dispatch(tableFrameChange.loaded(event.currentTarget));

@@ -37,9 +37,10 @@ export const aggregations = {
   afterItsFirstTrade,
   framedBy: async (exhibit: string): Promise<HTMLElement> =>
     within(await screen.findByRole('region', {name: exhibit}, untilTheTablesTabRenders)).getByRole('region', {name: 'live aggregations'}),
-  findExhibitTitle: (): Promise<HTMLElement> =>
-    screen.findByRole('heading', {name: 'The table, kept current by a store'}, untilTheTablesTabRenders),
+  findExhibitTitle: (name: string): Promise<HTMLElement> =>
+    screen.findByRole('heading', {name}, untilTheTablesTabRenders),
   card,
+  shown: (): HTMLElement | null => screen.queryByRole('region', {name: /^(live aggregations|the still table)$/}),
   header: (measure: string): HTMLElement => within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}),
   rows: (): HTMLElement[] => within(card()).getAllByRole('row'),
   row: rowOf,

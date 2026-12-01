@@ -64,7 +64,6 @@ export const tablesTab = {
   opening: (): Promise<HTMLElement> =>
     screen.findByText(/^A table of live trades is the hardest thing on this site/, {}, untilTheTablesTabRenders),
   size: (): Promise<HTMLElement> => screen.findByText(sizeLine, {}, untilTheTablesTabRenders),
-  worldDial: (): Promise<HTMLElement> => screen.findByRole('group', {name: 'world'}, untilTheTablesTabRenders),
   partsIn: async (group: string): Promise<(string | null)[][]> =>
     within(await screen.findByRole('list', {name: group}, untilTheTablesTabRenders)).getAllByRole('link')
       .map(anchor => [computeAccessibleName(anchor), anchor.getAttribute('href')]),
@@ -77,6 +76,9 @@ export const tablesTab = {
   page: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
   titlesIn: (page: HTMLElement): (string | null)[] =>
     within(page).getAllByRole('heading', {level: 2}).map(heading => heading.textContent),
+  stillTable: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'the still table'}, untilTheTablesTabRenders),
+  stillTableFramedBy: async (exhibit: string): Promise<HTMLElement> =>
+    within(await screen.findByRole('region', {name: exhibit}, untilTheTablesTabRenders)).getByRole('region', {name: 'the still table'}),
   tableShown: (name: string): HTMLElement | null => screen.queryByRole('table', {name}),
   wordsQuoted: (): HTMLElement[] => within(whatTheTraderTold()).getAllByRole('term'),
   traderSaid: (): HTMLElement => within(whatTheTraderTold()).getByRole('blockquote'),

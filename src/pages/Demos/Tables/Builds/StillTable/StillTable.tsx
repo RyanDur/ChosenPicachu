@@ -11,7 +11,7 @@ type Props = {
 };
 
 export const StillTable: FC<Props> = ({caption, rows}) =>
-  <section aria-label="live aggregations" className="still-table">
+  <section aria-label="the still table" className="still-table focus-ringed" tabIndex={0}>
     <table className="fancy-table">
       <caption className="off-screen">{caption}</caption>
       <thead>

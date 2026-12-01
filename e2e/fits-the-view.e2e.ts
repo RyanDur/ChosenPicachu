@@ -16,8 +16,8 @@ test.describe('a width between a phone\'s and a desk\'s', {tag: ['@iPadUpright',
   });
 
   test('scrolls the wide table to its last column', async ({page}) => {
-    await page.goto('demos/tables/');
-    const table = page.getByRole('table', {name: 'Live totals by lookback'});
+    await page.goto('demos/tables/the-still-table/');
+    const table = page.getByRole('table', {name: 'Totals by lookback'});
     await table.hover();
 
     await page.mouse.wheel(2000, 0);

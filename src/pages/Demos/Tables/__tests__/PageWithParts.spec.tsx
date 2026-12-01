@@ -7,6 +7,7 @@ import {titleAbove} from '@__test_support/title-above';
 
 const sortMenu = 'tables/menu';
 const theSlices = 'tables/the-slices';
+const theStillTable = 'tables/the-still-table';
 const everyPart = (build: string) => [
   demosAt('tables/the-need-and-its-clues', build),
   demosAt('tables/the-sketch', build),
@@ -121,29 +122,29 @@ describe('the tables parts panel', () => {
     expect(tablesTab.titlesIn(page)).toEqual(['Order the rows by a measure']);
   });
 
-  test('should come before a part’s title and its live table', async () => {
-    render(<TestApp at={demosAt(theSlices)}/>);
+  test('should come before a part’s title and its table', async () => {
+    render(<TestApp at={demosAt(theStillTable)}/>);
 
-    const [title] = tablesTab.titles('Slice the design into stories', 2);
+    const [title] = tablesTab.titles('Read the market in a table', 2);
     const index = await partsIndex.find();
-    const liveTable = await aggregations.arrived();
+    const table = await tablesTab.stillTable();
 
-    expect(outOfReadingOrder([index, title, liveTable])).toEqual([]);
+    expect(outOfReadingOrder([index, title, table])).toEqual([]);
   });
 
-  test('should come before a tutorial’s title and its live table', async () => {
+  test('should come before a tutorial’s title and its table', async () => {
     render(<TestApp at={demosAt(sortMenu)}/>);
 
     const index = await partsIndex.find();
     const [title] = tablesTab.titles('Order the rows by a measure', 2);
-    const liveTable = await aggregations.arrived();
+    const table = await tablesTab.stillTable();
 
-    expect(outOfReadingOrder([index, title, liveTable])).toEqual([]);
+    expect(outOfReadingOrder([index, title, table])).toEqual([]);
   });
 
-  test('should leave a part’s live table’s exhibit under the part’s own title, not under the parts', async () => {
-    render(<TestApp at={demosAt(theSlices)}/>);
+  test('should leave a part’s table’s exhibit under the part’s own title, not under the parts', async () => {
+    render(<TestApp at={demosAt(theStillTable)}/>);
 
-    expect(titleAbove(await aggregations.findExhibitTitle())).toBe('Slice the design into stories');
+    expect(titleAbove(await aggregations.findExhibitTitle('The table, standing still'))).toBe('Read the market in a table');
   });
 });
