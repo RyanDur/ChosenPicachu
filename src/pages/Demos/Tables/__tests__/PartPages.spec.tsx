@@ -286,7 +286,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the sketch’s page closes on the questions going back to the people asking for the feature', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
-    expect(await demoPage.findSays(/^These are questions for the people asking for the feature\./)).toBeVisible();
+    expect(await tablesTab().lastRunIn(theSketch)).toMatch(/^These are questions for the people asking for the feature\./);
   });
 
   test('the sketch leaves every number’s cell empty', async () => {

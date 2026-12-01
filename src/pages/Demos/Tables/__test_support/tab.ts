@@ -9,6 +9,9 @@ type Headers = {
   readonly rows: HTMLElement[];
 };
 
+const inDocumentOrder = (one: HTMLElement, other: HTMLElement): number =>
+  one.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+
 const tabsOpening = /^This tab is about how a feature gets built/;
 
 const sizeLine = /^Nine parts, about \d+ minutes\.$/;
@@ -99,6 +102,11 @@ export const tablesTab = () => ({
   lastTitleIn: async (part: string): Promise<string | null> =>
     maybe(within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders)).getAllByRole('heading').pop())
       .map(heading => heading.textContent).orNull(),
+  lastRunIn: async (part: string): Promise<string | null> => {
+    const region = within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders));
+    const runs = [...region.getAllByRole('paragraph'), ...region.queryAllByRole('listitem')].sort(inDocumentOrder);
+    return maybe(runs.pop()).mBind(run => maybe(run.textContent)).orNull();
+  },
   drawnSketch: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
   sketchColumns: async (exhibit: string): Promise<string[]> =>
     within(await sketch(exhibit)).getAllByRole('columnheader').map(column => computeAccessibleName(column)),
