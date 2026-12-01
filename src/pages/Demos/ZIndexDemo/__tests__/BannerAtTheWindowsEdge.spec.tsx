@@ -299,7 +299,8 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     expect(await bannerAtTheWindowsEdge.markedRules()).toEqual([
       '.goes-up { flex-direction: column; }', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
-      'align-items: center;', 'gap: var(--base);', '}', '.banner-item.closed {', 'display: none;', '}'
+      'align-items: center;', 'gap: var(--base);', 'overflow: visible;', '}', '.banner-item.closed {', 'display: none;',
+      '}'
     ]);
   });
 

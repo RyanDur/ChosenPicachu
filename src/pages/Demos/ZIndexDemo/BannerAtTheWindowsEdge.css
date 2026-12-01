@@ -73,6 +73,7 @@
   :where(.goes-down, .goes-up, .goes-right, .goes-left) {
     align-items: center;
     gap: var(--base);
+    overflow: visible;
   }
 
   .banner-item.closed {
