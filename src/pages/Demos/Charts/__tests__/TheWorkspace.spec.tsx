@@ -1,5 +1,6 @@
 import {render} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
+import {outOfReadingOrder} from '@__test_support/reading-order';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
@@ -66,7 +67,7 @@ describe('the workspace part', () => {
 
       const count = await theWorkspacePart.termFor(/ on the desk:$/);
 
-      expect(theWorkspacePart.comesBefore(count, await theWorkspacePart.scriptListing())).toBe(true);
+      expect(outOfReadingOrder([count, await theWorkspacePart.scriptListing()])).toEqual([]);
     });
 
     test('should name the desk before any of its code', async () => {
@@ -74,7 +75,7 @@ describe('the workspace part', () => {
 
       const caption = await theWorkspacePart.caption();
 
-      expect(theWorkspacePart.comesBefore(caption, await theWorkspacePart.scriptListing())).toBe(true);
+      expect(outOfReadingOrder([caption, await theWorkspacePart.scriptListing()])).toEqual([]);
     });
 
     test('should count the charts on the desk and name them in order', async () => {
