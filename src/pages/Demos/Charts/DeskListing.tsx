@@ -6,7 +6,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {maybeTaughtAt} from './maybe-taught';
 
 const drawn = 'Runs each time the page is drawn.';
-const changed = 'Run when the reader adds, removes or moves a chart.';
+const changed = 'Run when the reader adds, removes or moves a chart, or chooses its period.';
 
 export const DeskListing: FC = () =>
   <AnnotatedListing heading="Script · what it means, and when it runs">
@@ -41,10 +41,12 @@ export const DeskListing: FC = () =>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'const added'), lines.blank,
         ...carve.unit(deskSource, 'const without'), lines.blank,
-        ...carve.unit(deskSource, 'const seated =')
+        ...carve.unit(deskSource, 'const seated ='), lines.blank,
+        ...carve.unit(deskSource, 'const periodChosen')
       ]}/></PieceCode>
-      <PieceNote when={changed}>The three changes. Each takes the seats as they are and hands back the next address as
-        text. A new chart goes first. None of the three changes the seats it was given.</PieceNote>
+      <PieceNote when={changed}>The four changes. Each takes the seats as they are and hands back the next address as
+        text. A new chart goes first, and a chosen period stays with its chart. None of the four changes the seats it
+        was given.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(deskSource, 'const absent')}/></PieceCode>
@@ -52,7 +54,7 @@ export const DeskListing: FC = () =>
         desk, the page leaves the + button out.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.between(useDeskSource, 'add: (kind',
+      <PieceCode><InkedLines label="TS" lines={carve.between(useDeskSource, 'choosePeriod: (kind',
         'desk.seated(from, to, seats)}, options)')}/></PieceCode>
       <PieceNote when={changed}>Where a change goes. Each one writes the next address and does nothing else. The page
         then reads the address again, through <code className="monospaced">dealt</code>, and draws what it says. A swap
