@@ -1,0 +1,49 @@
+.still-table {
+  position: relative;
+  overflow-x: auto;
+
+  .fancy-table {
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    min-width: 75.3rem;
+  }
+
+  .cell {
+    padding: var(--base-x-1_25);
+  }
+
+  .header-cell {
+    height: var(--base-x-5);
+    vertical-align: middle;
+    padding: 0 0 0 var(--base-x-1_25);
+  }
+
+  .row-header {
+    vertical-align: middle;
+    text-align: left;
+  }
+
+  .body .cell {
+    vertical-align: middle;
+    min-width: 0;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .lookback { width: 20.3%; }
+  .trades { width: 13.25%; }
+  .buys { width: 11.83%; }
+  .sells { width: 11.59%; }
+  .volume { width: 14.19%; }
+  .vwap { width: 14.66%; }
+  .change { width: 14.18%; }
+
+  @media (width <= 600px) {
+    .cell {
+      padding: var(--base-x-0_75);
+    }
+  }
+}
