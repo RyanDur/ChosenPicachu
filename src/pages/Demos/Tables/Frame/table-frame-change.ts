@@ -1,11 +1,11 @@
 type Assembled = {readonly type: 'assembled'; readonly frameMarkup: string};
-type Loaded = {readonly type: 'loaded'; readonly frame: HTMLIFrameElement};
+type Loaded = {readonly type: 'loaded'; readonly frame: HTMLIFrameElement; readonly body: HTMLElement};
 type Grown = {readonly type: 'grown'; readonly height: number};
 
 export type TableFrameChange = Assembled | Loaded | Grown;
 
 export const tableFrameChange = {
   assembled: (frameMarkup: string): Assembled => ({type: 'assembled', frameMarkup}),
-  loaded: (frame: HTMLIFrameElement): Loaded => ({type: 'loaded', frame}),
+  loaded: (frame: HTMLIFrameElement, body: HTMLElement): Loaded => ({type: 'loaded', frame, body}),
   grown: (height: number): Grown => ({type: 'grown', height})
 };

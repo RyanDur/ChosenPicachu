@@ -27,19 +27,19 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const {title, assembled} = useContext(TableFrameSource);
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
-  const [{frameMarkup, frame, height}, dispatch] = useReducer(tableFrame.reduce, tableFrame.initial);
+  const [{frameMarkup, frame, body, height}, dispatch] = useReducer(tableFrame.reduce, tableFrame.initial);
 
   useEffect(() => assembled({tradeFeed, tradeHistory, tradeProduct})
     .onSuccess(frameMarkup => dispatch(tableFrameChange.assembled(frameMarkup)))
     .onFailure(() => dispatchBanner(bannerChange.raised('the table could not be assembled')))
     .cancel, [assembled, tradeFeed, tradeHistory, tradeProduct, dispatchBanner]);
 
-  useEffect(() => maybe(frame).map(watched => {
-    const watcher = new ResizeObserver(() => bodyOf(watched).map(body => measured(watched, body, dispatch)));
+  useEffect(() => maybe(frame).mBind(watched => maybe(body).map(content => {
+    const watcher = new ResizeObserver(() => measured(watched, content, dispatch));
     watcher.observe(watched);
-    bodyOf(watched).map(body => watcher.observe(body));
+    watcher.observe(content);
     return () => watcher.disconnect();
-  }).orElse(() => undefined), [frame]);
+  })).orElse(() => undefined), [frame, body]);
 
   const stood = is(frame);
 
@@ -47,10 +47,10 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     {has(frameMarkup) && <iframe className={classNames('table-frame', not(stood) && 'concealed')}
       title={title}
       style={has(height) ? {'--stage-block-size': `${height}px`} : undefined}
-      onLoad={event => {
-        dispatch(tableFrameChange.loaded(event.currentTarget));
-        bodyOf(event.currentTarget).map(body => measured(event.currentTarget, body, dispatch));
-      }}
+      onLoad={({currentTarget}) => bodyOf(currentTarget).map(content => {
+        dispatch(tableFrameChange.loaded(currentTarget, content));
+        measured(currentTarget, content, dispatch);
+      })}
       srcDoc={frameMarkup}/>}
     {not(stood) && children}
   </>;
