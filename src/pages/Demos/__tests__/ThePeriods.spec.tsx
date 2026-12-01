@@ -240,7 +240,7 @@ describe('the chart periods', () => {
   });
 
   describe('five hours behind UTC', () => {
-    readerZone.is('America/New_York');
+    readerZone.setTo('America/New_York');
 
     test('the candles mark the day by the reader\'s own clock', async () => {
       server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(24, 3600))));
