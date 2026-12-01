@@ -13,5 +13,5 @@ const RenamingAsWritten: FC<Renamed> = ({renamed}) => {
 // lands after it
 export const RenamedChoices: FC<PropsWithChildren<Renamed>> = ({renamed, children}) => <>
   <RenamingAsWritten renamed={renamed}/>
-  <renamedNames.Given.Provider value={renamed}>{children}</renamedNames.Given.Provider>
+  <renamedNames.OldToNew.Provider value={renamed}>{children}</renamedNames.OldToNew.Provider>
 </>;
