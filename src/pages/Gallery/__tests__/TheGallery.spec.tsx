@@ -37,6 +37,25 @@ const secondPiece = aicArtResponse.data[1];
 
 const aicArtPieceResponse = anAICPieceResponse(firstPiece);
 
+const theWallIsTheOneThingLoadingWhenOpenedOn = async (page: number, address: string): Promise<void> => {
+  const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page});
+  const vamAnswers = heldVAMPictures();
+  render(<TestApp at={address}/>);
+  await galleryPage.museumsAppear();
+
+  expect(galleryWall.loadingSigns()).toHaveLength(1);
+
+  wallArrives();
+  await galleryWall.framesAppear();
+
+  expect(galleryWall.loadingSigns()).toHaveLength(0);
+
+  vamAnswers();
+  await galleryPage.museumAppears('The Victoria and Albert Museum');
+
+  expect(galleryWall.loadingSigns()).toHaveLength(0);
+};
+
 describe('The gallery.', () => {
   test('the wall hangs a full page of works once the art has loaded', async () => {
     setupAICAllArtResponse(aicArtResponse);
@@ -401,43 +420,11 @@ describe('The gallery.', () => {
     expect(galleryPage.museumsIfAny()).not.toBeInTheDocument();
   });
 
-  test('opened on a museum while another museum is still asked, the wall is the one thing loading, and stays the only one', async () => {
-    const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 1});
-    const vamAnswers = heldVAMPictures();
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
-    await galleryPage.museumsAppear();
+  test('opened on a museum while another museum is still asked, the wall is the one thing loading, and stays the only one', () =>
+    theWallIsTheOneThingLoadingWhenOpenedOn(1, `${Paths.artGallery}?gallery-tab=aic`));
 
-    expect(galleryWall.loadingSigns()).toHaveLength(1);
-
-    wallArrives();
-    await galleryWall.framesAppear();
-
-    expect(galleryWall.loadingSigns()).toHaveLength(0);
-
-    vamAnswers();
-    await galleryPage.museumAppears('The Victoria and Albert Museum');
-
-    expect(galleryWall.loadingSigns()).toHaveLength(0);
-  });
-
-  test('opened on a link to a museum’s page 2 while another museum is still asked, the wall is the one thing loading, and stays the only one', async () => {
-    const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 2});
-    const vamAnswers = heldVAMPictures();
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=2`}/>);
-    await galleryPage.museumsAppear();
-
-    expect(galleryWall.loadingSigns()).toHaveLength(1);
-
-    wallArrives();
-    await galleryWall.framesAppear();
-
-    expect(galleryWall.loadingSigns()).toHaveLength(0);
-
-    vamAnswers();
-    await galleryPage.museumAppears('The Victoria and Albert Museum');
-
-    expect(galleryWall.loadingSigns()).toHaveLength(0);
-  });
+  test('opened on a link to a museum’s page 2 while another museum is still asked, the wall is the one thing loading, and stays the only one', () =>
+    theWallIsTheOneThingLoadingWhenOpenedOn(2, `${Paths.artGallery}?gallery-tab=aic&gallery-page=2`));
 
   test('switching museums while another is still asked keeps one thing loading until the new wall is hung', async () => {
     setupAICAllArtResponse(aicArtResponse);
