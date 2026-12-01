@@ -219,7 +219,7 @@ export const PresentationPractice: FC = () =>
     <p className="paragraph">The value a class stands for lives in the style sheet, so the name still fits when the
       value changes. A class list reads left to right: nouns, then needs, then states.</p>
     <ColumnHeaderClassList/>
-    <p className="paragraph">The nouns say what the element is: <code className="monospaced">cell</code> and <code className="monospaced">header-cell</code> name a part of the table, and the table’s own style sheet, kept
+    <p className="paragraph">The nouns say what the element is: <code className="monospaced">header-cell</code> and <code className="monospaced">cell</code> name a part of the table, and the table’s own style sheet, kept
       beside it, says how that part is laid out. The needs say what the element asks of the design: <code className="monospaced">muted-bar-below</code> and <code className="monospaced">focus-ringed</code> are
       words from the shared style sheets, each resolved through a token, so the style sheet decides what a muted bar or
       a focus ring is today and every element that asks for one follows. The states say what is true right now. The
