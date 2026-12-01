@@ -49,8 +49,8 @@ export const StartWithTheNeed: FC = () => {
       <h3 id={buildsOnId} className={headingLook}>What this tab builds on</h3>
       <p className="paragraph">Most of what this table needs is already built, so this tab points to it and does not go
         through it again. The live feed and the trades are from the <TabLink to={DemoTopics.charts}>charts
-          tab</TabLink>, and Maybe from its <DemoLink to={maybeTaughtAt}>Pressure part</DemoLink>. The drag is
-        from the <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink>. The popover,
+          tab</TabLink>, and Maybe from the first step of its <DemoLink to={maybeTaughtAt}>Pressure part</DemoLink>.
+        The drag is from the <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink>. The popover,
         the top layer, and React with its component, state and event are from
         the <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink>. So is reading what someone said for what it
         asks, from the z-index part <ZIndexPartLink part="lets-build-this-feature"/>, where each phrase becomes a clue
