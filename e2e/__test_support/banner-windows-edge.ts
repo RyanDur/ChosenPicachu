@@ -7,7 +7,7 @@ export const bannerWindowsEdge = (page: Page) => {
   const banner = exhibit.getByRole('paragraph').filter({hasText: /^Saved\./});
   const sides = exhibit.getByRole('group', {name: 'It comes from the', exact: true}).getByRole('button');
   const places = exhibit.getByRole('group', {name: 'It lands', exact: true});
-  const dismiss = exhibit.getByRole('button', {name: 'dismiss Saved.', exact: true});
+  const dismissOf = (words: string): Locator => exhibit.getByRole('button', {name: `dismiss ${words}`, exact: true});
   const directions = exhibit.getByRole('group', {name: 'A new banner goes', exact: true});
   const news = exhibit.getByRole('paragraph').filter({hasText: /^(Saved|Copied|Sent|Synced)\./});
   return {
@@ -19,12 +19,11 @@ export const bannerWindowsEdge = (page: Page) => {
     eachBelowTheOneBefore: (): Promise<boolean> => news.evaluateAll(shown => shown.every((item, index) =>
       index === 0 || item.getBoundingClientRect().top >= shown[index - 1].getBoundingClientRect().bottom)),
     goes: (named: string): Promise<void> => directions.getByRole('button', {name: named, exact: true}).click(),
-    dismissesThe: (words: string): Promise<void> =>
-      exhibit.getByRole('button', {name: `dismiss ${words}`, exact: true}).click(),
+    dismissesThe: (words: string): Promise<void> => dismissOf(words).click(),
     save,
-    dismissOf: (words: string): Locator => exhibit.getByRole('button', {name: `dismiss ${words}`, exact: true}),
+    dismissOf,
     dismissesByKeyboardThe: async (words: string): Promise<void> => {
-      await exhibit.getByRole('button', {name: `dismiss ${words}`, exact: true}).focus();
+      await dismissOf(words).focus();
       await page.keyboard.press('Enter');
     },
     tabsOnFromSave: async (): Promise<void> => {
@@ -38,7 +37,7 @@ export const bannerWindowsEdge = (page: Page) => {
     },
     pressesTheLittlePage: (): Promise<void> =>
       exhibit.getByRole('region', {name: 'The banner’s little page', exact: true}).click({position: {x: 4, y: 4}}),
-    dismisses: (): Promise<void> => dismiss.click(),
+    dismisses: (): Promise<void> => dismissOf('Saved.').click(),
     landsAt: (named: string): Promise<void> => places.getByRole('button', {name: named, exact: true}).click(),
     atTheBottomRight: (): Promise<boolean> => inTheWindow.atTheBottomRight(banner),
     centeredInTheWindow: (): Promise<boolean> => inTheWindow.centered(banner)
