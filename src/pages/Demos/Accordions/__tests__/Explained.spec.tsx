@@ -17,7 +17,7 @@ const titles = [htmlAlone, 'A box remembers the fold, and a rule reads it', 'The
 
 describe('the accordions tab', () => {
   test('should name no two regions the same, with inclusive chosen, so every landmark is its own', async () => {
-    render(<TestApp at={demosAt('accordions', '?demos-type=inclusive')}/>);
+    render(<TestApp at={demosAt('accordions', '?demos-fold-type=inclusive')}/>);
 
     await explanation.part('Accordions');
     const names = explanation.partNames();
@@ -26,7 +26,7 @@ describe('the accordions tab', () => {
   });
 
   test('should name no two regions the same, with exclusive chosen, so every landmark is its own', async () => {
-    render(<TestApp at={demosAt('accordions', '?demos-type=exclusive')}/>);
+    render(<TestApp at={demosAt('accordions', '?demos-fold-type=exclusive')}/>);
 
     await explanation.part('Accordions');
     const names = explanation.partNames();
@@ -49,7 +49,7 @@ describe('the accordions tab', () => {
 
     await accordionsTab.choose('fold type', 'Inclusive');
 
-    expect(demoPage.urlSearch()).toHaveTextContent('type=inclusive');
+    expect(demoPage.urlSearch()).toHaveTextContent(/[?&]demos-fold-type=inclusive(&|$)/);
     expect(accordionsTab.option(types, 'Inclusive')).toBeChecked();
   });
 
@@ -146,12 +146,12 @@ describe('the parts index', () => {
   });
 
   test('following a box remembers the fold, and a rule reads it opens its page, with the fold choices carried', async () => {
-    const from = demosAt('accordions', '?demos-type=inclusive&demos-style=drawer');
+    const from = demosAt('accordions', '?demos-fold-type=inclusive&demos-fold-motion=drawer');
     render(<TestApp at={from}/>);
 
     await accordionsTab.openPart('A box remembers the fold, and a rule reads it');
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/a-box-remembers-the-fold', '?demos-type=inclusive&demos-style=drawer'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/a-box-remembers-the-fold', '?demos-fold-type=inclusive&demos-fold-motion=drawer'));
   });
 
   test('should say what the part “A box remembers the fold, and a rule reads it” does, under its title, on a one-column page', async () => {
@@ -163,12 +163,12 @@ describe('the parts index', () => {
   });
 
   test('following the max-height guess opens its page, with the fold choices carried', async () => {
-    const from = demosAt('accordions', '?demos-type=inclusive&demos-style=drawer');
+    const from = demosAt('accordions', '?demos-fold-type=inclusive&demos-fold-motion=drawer');
     render(<TestApp at={from}/>);
 
     await accordionsTab.openPart('The max-height guess');
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/the-max-height-guess', '?demos-type=inclusive&demos-style=drawer'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/the-max-height-guess', '?demos-fold-type=inclusive&demos-fold-motion=drawer'));
   });
 
   test('should say what the part “The max-height guess” does, under its title, on a one-column page', async () => {
@@ -180,12 +180,12 @@ describe('the parts index', () => {
   });
 
   test('following the measured height opens its page, with the fold choices carried', async () => {
-    const from = demosAt('accordions', '?demos-type=inclusive&demos-style=drawer');
+    const from = demosAt('accordions', '?demos-fold-type=inclusive&demos-fold-motion=drawer');
     render(<TestApp at={from}/>);
 
     await accordionsTab.openPart('The measured height');
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/the-measured-height', '?demos-type=inclusive&demos-style=drawer'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/the-measured-height', '?demos-fold-type=inclusive&demos-fold-motion=drawer'));
   });
 
   test('should say what the part “The measured height” does, under its title, on a one-column page', async () => {
@@ -197,12 +197,12 @@ describe('the parts index', () => {
   });
 
   test('following what the platform gives now opens its page, with the fold choices carried', async () => {
-    const from = demosAt('accordions', '?demos-type=inclusive&demos-style=drawer');
+    const from = demosAt('accordions', '?demos-fold-type=inclusive&demos-fold-motion=drawer');
     render(<TestApp at={from}/>);
 
     await accordionsTab.openPart('What the platform gives now');
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/what-the-platform-gives-now', '?demos-type=inclusive&demos-style=drawer'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/what-the-platform-gives-now', '?demos-fold-type=inclusive&demos-fold-motion=drawer'));
   });
 
   test('should say what the part “What the platform gives now” does, under its title, on a one-column page', async () => {
@@ -214,12 +214,12 @@ describe('the parts index', () => {
   });
 
   test('following how a sliding fold moves opens its page, with the fold choices carried', async () => {
-    const from = demosAt('accordions', '?demos-type=inclusive&demos-style=drawer');
+    const from = demosAt('accordions', '?demos-fold-type=inclusive&demos-fold-motion=drawer');
     render(<TestApp at={from}/>);
 
     await accordionsTab.openPart('How a sliding fold moves');
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/how-a-sliding-fold-moves', '?demos-type=inclusive&demos-style=drawer'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/how-a-sliding-fold-moves', '?demos-fold-type=inclusive&demos-fold-motion=drawer'));
   });
 
   test('should say what the part “How a sliding fold moves” does, under its title, on a one-column page', async () => {
@@ -260,7 +260,7 @@ describe('the exhibit’s source', () => {
   });
 
   test('should, with exclusive chosen, number the line that opens the first fold 1 and 3, and its summary 2', async () => {
-    render(<TestApp at={demosAt('accordions', '?demos-type=exclusive')}/>);
+    render(<TestApp at={demosAt('accordions', '?demos-fold-type=exclusive')}/>);
 
     const listing = listings.headed(await explanation.part(source), listingHeading);
 
@@ -271,7 +271,7 @@ describe('the exhibit’s source', () => {
   });
 
   test('should, with exclusive chosen, give each number in the listing a note under it', async () => {
-    render(<TestApp at={demosAt('accordions', '?demos-type=exclusive')}/>);
+    render(<TestApp at={demosAt('accordions', '?demos-fold-type=exclusive')}/>);
 
     const listing = listings.headed(await explanation.part(source), listingHeading);
 
@@ -279,7 +279,7 @@ describe('the exhibit’s source', () => {
   });
 
   test('should, with exclusive chosen, link the exclusive exhibit’s file on GitHub', async () => {
-    render(<TestApp at={demosAt('accordions', '?demos-type=exclusive')}/>);
+    render(<TestApp at={demosAt('accordions', '?demos-fold-type=exclusive')}/>);
 
     const listing = listings.headed(await explanation.part(source), listingHeading);
 
@@ -288,7 +288,7 @@ describe('the exhibit’s source', () => {
   });
 
   test('should, with inclusive chosen, number the line that opens the first fold 1, and its summary 2', async () => {
-    render(<TestApp at={demosAt('accordions', '?demos-type=inclusive')}/>);
+    render(<TestApp at={demosAt('accordions', '?demos-fold-type=inclusive')}/>);
 
     const listing = listings.headed(await explanation.part(source), listingHeading);
 
@@ -299,7 +299,7 @@ describe('the exhibit’s source', () => {
   });
 
   test('should, with inclusive chosen, give each number in the listing a note under it', async () => {
-    render(<TestApp at={demosAt('accordions', '?demos-type=inclusive')}/>);
+    render(<TestApp at={demosAt('accordions', '?demos-fold-type=inclusive')}/>);
 
     const listing = listings.headed(await explanation.part(source), listingHeading);
 
@@ -307,7 +307,7 @@ describe('the exhibit’s source', () => {
   });
 
   test('should, with inclusive chosen, link the inclusive exhibit’s file on GitHub', async () => {
-    render(<TestApp at={demosAt('accordions', '?demos-type=inclusive')}/>);
+    render(<TestApp at={demosAt('accordions', '?demos-fold-type=inclusive')}/>);
 
     const listing = listings.headed(await explanation.part(source), listingHeading);
 
@@ -316,7 +316,7 @@ describe('the exhibit’s source', () => {
   });
 
   test('should, with exclusive chosen, link name to MDN in note 3, on the shared name', async () => {
-    render(<TestApp at={demosAt('accordions', '?demos-type=exclusive')}/>);
+    render(<TestApp at={demosAt('accordions', '?demos-fold-type=exclusive')}/>);
 
     const listing = listings.headed(await explanation.part(source), listingHeading);
 

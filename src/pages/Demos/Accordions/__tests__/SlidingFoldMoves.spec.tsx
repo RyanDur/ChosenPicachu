@@ -7,7 +7,7 @@ import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
 
 const slidingFold = 'accordions/how-a-sliding-fold-moves';
 const title = 'How a sliding fold moves';
-const build = '?demos-type=inclusive&demos-style=drawer';
+const build = '?demos-fold-type=inclusive&demos-fold-motion=drawer';
 
 describe('how a sliding fold moves, on its own page', () => {
   test('should say its place in the accordions book', async () => {
@@ -17,7 +17,7 @@ describe('how a sliding fold moves, on its own page', () => {
   });
 
   test('should build part five’s details fold at its top, inclusive for a reader who arrives with inclusive', async () => {
-    render(<TestApp at={demosAt(slidingFold, '?demos-type=inclusive')}/>);
+    render(<TestApp at={demosAt(slidingFold, '?demos-fold-type=inclusive')}/>);
 
     const part = await explanation.part(title);
 
@@ -25,7 +25,7 @@ describe('how a sliding fold moves, on its own page', () => {
   });
 
   test('should build part five’s details fold at its top, exclusive for a reader who arrives with exclusive', async () => {
-    render(<TestApp at={demosAt(slidingFold, '?demos-type=exclusive')}/>);
+    render(<TestApp at={demosAt(slidingFold, '?demos-fold-type=exclusive')}/>);
 
     const part = await explanation.part(title);
 
@@ -33,7 +33,7 @@ describe('how a sliding fold moves, on its own page', () => {
   });
 
   test('a reader who arrives with inclusive can choose exclusive on the page, and gets the exclusive details build', async () => {
-    render(<TestApp at={demosAt(slidingFold, '?demos-type=inclusive')}/>);
+    render(<TestApp at={demosAt(slidingFold, '?demos-fold-type=inclusive')}/>);
     const part = await explanation.part(title);
 
     await accordionsTab.choose('fold type', 'Exclusive');

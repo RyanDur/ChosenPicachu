@@ -59,19 +59,19 @@ describe('a link saved with the old name of a reader setting', () => {
   test('opens with the fold type it saved, and the fold type dial writes the new name', async () => {
     render(<TestApp at={demosAt('accordions', '?type=inclusive')}/>);
 
-    await readsAs(/^\?demos-type=inclusive$/);
+    await readsAs(/^\?demos-fold-type=inclusive$/);
     expect(await dials.option('fold type', 'Inclusive')).toBeChecked();
     await dials.choose('fold type', 'Exclusive');
-    await readsAs(/^\?demos-type=exclusive$/);
+    await readsAs(/^\?demos-fold-type=exclusive$/);
   });
 
   test('opens with the fold motion it saved, and the fold motion dial writes the new name', async () => {
     render(<TestApp at={demosAt('accordions/the-measured-height', '?style=drawer')}/>);
 
-    await readsAs(/^\?demos-style=drawer$/);
+    await readsAs(/^\?demos-fold-motion=drawer$/);
     expect(await dials.option('fold motion', 'Drawer')).toBeChecked();
     await dials.choose('fold motion', 'Static');
-    await readsAs(/^\?demos-style=static$/);
+    await readsAs(/^\?demos-fold-motion=static$/);
   });
 
   test('opens with the side it saved, and the side dial writes the new name', async () => {
