@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {ToSavedTab} from '@navigation/Tabs';
-import {RenamingAsWritten} from '@navigation/renamed-choices';
+import {RenamingAsWritten} from '@navigation/renaming';
 import {renamedNames} from '@navigation/search-params';
 import {demoTab} from '../demo-tab';
 import {renamedChoices} from '../renamed-choices';

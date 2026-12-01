@@ -6,7 +6,7 @@ import userEvent from '@testing-library/user-event';
 import {appAddress} from '@__test_support/address';
 import * as schema from 'schemawax';
 import {numberParam, renamedNames, useSearchParamsObject} from '@navigation/search-params';
-import {RenamingAsWritten} from '@navigation/renamed-choices';
+import {RenamingAsWritten} from '@navigation/renaming';
 import {decodedParams} from '@navigation/search-params/__test_support/decodedParams';
 import {useHydrated} from '@components';
 
