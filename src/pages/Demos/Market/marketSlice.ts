@@ -14,7 +14,7 @@ import {heldTrades} from './held-trades';
 export type HistoryStatus = 'waiting' | 'arrived' | 'refused' | 'unasked';
 
 export type Delivery = {
-  readonly trades: number;
+  readonly tradeCount: number;
   readonly newest?: Trade;
 };
 
@@ -40,7 +40,7 @@ const noTrades: TradesState = {
   historyStatus: 'waiting',
   ...heldTrades.none,
   rowsLastShown: heldTrades.rows(heldTrades.none),
-  lastDelivery: {trades: 0}
+  lastDelivery: {tradeCount: 0}
 };
 
 const settled = (trades: TradesState, history: readonly Trade[], streamed: readonly Trade[]): TradesState => {
@@ -65,7 +65,7 @@ const tradesReducer = (trades: TradesState, action: MarketAction): TradesState =
       {
         ...trades,
         trades: [...trades.trades, ...action.trades].slice(-liveTrades.cap),
-        lastDelivery: {trades: action.trades.length, newest: action.trades[action.trades.length - 1]}
+        lastDelivery: {tradeCount: action.trades.length, newest: action.trades[action.trades.length - 1]}
       },
       trades.history,
       [...trades.streamed, ...action.trades]);
