@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {useAddingPlace} from '../useAddingPlace';
 import {maybe} from '@ryandur/sand';
 import {age} from '../age';
 import {FriendsList} from '../FriendsList';
@@ -16,6 +17,7 @@ import {profile} from '../profile';
 
 export const UsersTable: FC = () => {
   const dispatch = useUsersDispatch();
+  const addingPlace = useAddingPlace();
   const users = useUsersSelector(usersSelectors.users);
   const columns = useUsersSelector(usersSelectors.columns);
 
@@ -50,7 +52,8 @@ export const UsersTable: FC = () => {
             </Cell>
             <Cell column="works-from-home" row={user.id} className="last-column">
               {userColumns.worksFromHome(user)}
-              <UserMenu user={user} name={name} onRemoved={() => dispatch(usersActions.userRemoved(user))}/>
+              <UserMenu user={user} name={name}
+                onRemoved={() => dispatch(usersActions.userRemoved(user, addingPlace))}/>
             </Cell>
           </Row>;
         })}
