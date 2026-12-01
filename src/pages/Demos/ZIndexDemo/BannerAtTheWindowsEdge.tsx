@@ -1,4 +1,4 @@
-import {FC, useId, useState} from 'react';
+import {FC, MouseEvent, useId, useState} from 'react';
 import * as schema from 'schemawax';
 import {has, Maybe, maybe, not} from '@ryandur/sand';
 import {classNames, useHydrated} from '@components';
@@ -64,6 +64,19 @@ const newestFirst: ReadonlySet<Direction> = new Set(['up', 'left']);
 
 const asTheEyeReads = (banners: readonly Banner[], direction: Direction): readonly Banner[] =>
   newestFirst.has(direction) ? [...banners].reverse() : banners;
+
+const openNeighbor = (item: Element, toward: 'nextElementSibling' | 'previousElementSibling'): Maybe<Element> =>
+  maybe(item[toward]).mBind(neighbor =>
+    neighbor.classList.contains('closed') ? openNeighbor(neighbor, toward) : maybe(neighbor));
+
+const focusAfterClosing = ({currentTarget}: MouseEvent<HTMLButtonElement>): void => {
+  maybe(currentTarget.closest('li')).mBind(item => openNeighbor(item, 'nextElementSibling')
+    .or(() => openNeighbor(item, 'previousElementSibling'))
+    .mBind(neighbor => maybe(neighbor.querySelector('button')))
+    .or(() => maybe(item.parentElement).mBind(list => maybe(list.parentElement))
+      .mBind(card => maybe(card.querySelector<HTMLButtonElement>('[popovertarget]')))))
+    .map(next => next.focus());
+};
 
 const bannerLook = 'wrapping-row plan-mint hairline-outline rounded-corners lifted caption';
 
@@ -259,7 +272,10 @@ export const BannerAtTheWindowsEdge: FC = () => {
                   <p className={bannerLook}>
                     <span>{item}</span>
                     <DemoButton type="button" aria-label={`dismiss ${item}`} className={littleButtonLook}
-                      onClick={() => setBanners(closing(item))}>×</DemoButton>
+                      onClick={event => {
+                        focusAfterClosing(event);
+                        setBanners(closing(item));
+                      }}>×</DemoButton>
                   </p>
                 </li>)}
               </ul>, () => <p id={bannerId} popover="manual" className={classNames(bannerClasses({lands, from}), bannerLook)}>
