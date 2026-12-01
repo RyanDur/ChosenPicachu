@@ -8,7 +8,7 @@ type FrameScript = {
   module: string;
 };
 
-export type FrameStep = {
+export type FrameContents = {
   title: string;
   sheets: readonly Sheet[];
   html: string;
@@ -18,10 +18,10 @@ export type FrameStep = {
 const tagsFor = ({environment, module}: FrameScript): string =>
   `<script>window.__environment = ${JSON.stringify(environment)};</script>\n<script type="module">${module}</script>`;
 
-const framed = ({title, sheets, html, script}: FrameStep): string => scaffold
-  .replace('<!-- the title -->', () => title)
-  .replace('/* the cascade */', () => sheets.map(({css}) => css).join('\n'))
-  .replace('<!-- the table as it starts -->', () => html)
-  .replace('<!-- the scripts -->', () => maybe(script).map(tagsFor).orElse(''));
-
-export const frameScaffold = {framed};
+export const frameScaffold = {
+  document: ({title, sheets, html, script}: FrameContents): string => scaffold
+    .replace('<!-- the title -->', () => title)
+    .replace('/* the cascade */', () => sheets.map(({css}) => css).join('\n'))
+    .replace('<!-- the table as it starts -->', () => html)
+    .replace('<!-- the scripts -->', () => maybe(script).map(tagsFor).orElse(''))
+};

@@ -22,7 +22,7 @@ const sheets: Sheet[] = [
   {name: 'Aggregations.css', css: aggregationsCss}
 ];
 
-const assembled = (environment: Exchange): string => frameScaffold.framed({
+const assembled = (environment: Exchange): string => frameScaffold.document({
   title: 'the living table',
   sheets,
   html: tableHtml,
