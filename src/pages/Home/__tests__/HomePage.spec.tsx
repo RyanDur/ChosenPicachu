@@ -59,3 +59,16 @@ describe('the home page', () => {
     expect(homePage.letteringHeard(['structure', '.rail', 'toggle', 'rows.sort(by(column))'])).toEqual([]);
   });
 });
+
+describe('the home page, with the reader’s choices in its address', () => {
+  test('should send the reader through each door with their choices', async () => {
+    render(<TestApp at={`${Paths.home}?demos-world=vanilla`}/>);
+    await homePage.arrived();
+
+    expect(homePage.pageLinks().slice(1)).toEqual([
+      ['Read the Record', `${Paths.record}?demos-world=vanilla`],
+      ['Read the Practice', `${Paths.practice}?demos-world=vanilla`],
+      ['Open the Demos', `${Paths.demos}?demos-world=vanilla`]
+    ]);
+  });
+});
