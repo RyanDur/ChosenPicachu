@@ -17,7 +17,9 @@ export type FrameStep = {
 const tagsFor = ({environment, module}: FrameScript): string =>
   `<script>window.__environment = ${JSON.stringify(environment)};</script>\n<script type="module">${module}</script>`;
 
-export const framed = ({sheets, html, script}: FrameStep): string => scaffold
+const framed = ({sheets, html, script}: FrameStep): string => scaffold
   .replace('/* the cascade */', () => sheets.map(({css}) => css).join('\n'))
   .replace('<!-- the table as it starts -->', () => html)
   .replace('<!-- the scripts -->', () => maybe(script).map(tagsFor).orElse(''));
+
+export const frameScaffold = {framed};
