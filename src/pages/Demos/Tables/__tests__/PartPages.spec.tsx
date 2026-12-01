@@ -524,7 +524,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
       ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
       ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
-      ['StillTable/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/still-table.css'],
+      ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
       ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
     ]);
   });
@@ -540,7 +540,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
       ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
       ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
-      ['StillTable/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/still-table.css'],
+      ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
       ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
     ]);
   });

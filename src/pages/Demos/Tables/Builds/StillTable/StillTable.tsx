@@ -3,7 +3,7 @@ import {headerCellLook} from './headerCellLook';
 import {rowHeaderLook} from './rowHeaderLook';
 import {numberCellLook} from './numberCellLook';
 import {useStillSnapshot} from './useStillSnapshot';
-import './still-table.css';
+import '../still-table.css';
 
 export const StillTable: FC = () => {
   const {rows, busy} = useStillSnapshot();
