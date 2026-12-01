@@ -22,19 +22,17 @@ const travels = ['down', 'up', 'left', 'right'] as const;
 
 type Travel = typeof travels[number];
 
-const addedBesides: Record<Travel, string> = {
-  down: 'below',
-  up: 'above',
-  left: 'to the left of',
-  right: 'to the right of'
-};
-
 const travelNames: Record<Travel, string> = {
   down: 'below',
   up: 'above',
   left: 'to the left',
   right: 'to the right'
 };
+
+const sideways: ReadonlySet<Travel> = new Set(['left', 'right']);
+
+const addedBesides = (travel: Travel): string =>
+  sideways.has(travel) ? `${travelNames[travel]} of` : travelNames[travel];
 
 const news = ['Saved.', 'Copied.', 'Sent.', 'Synced.'] as const;
 
@@ -296,7 +294,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
       <Verdict aria-label="what the banner did">The banner
         opens {landingName.orElse('in the middle')} of the window{has(from) &&
         <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.{maybe(goes)
-        .map(travel => ` Each Save adds a banner ${addedBesides[travel]} the ones already up.`).orElse('')}</Verdict>
+        .map(travel => ` Each Save adds a banner ${addedBesides(travel)} the ones already up.`).orElse('')}</Verdict>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
         until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
         has to wait for its reader.</p>
@@ -323,11 +321,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
           the durations to 0s, and the banner opens in place.</ResultLine>}
       <ResultLine label="For a screen reader:">showing a popover announces nothing, so the site’s banner panel is also
         an alert, and a screen reader reads out the news it holds.</ResultLine>
-      {maybe(goes).either(
-        () => <ResultLine label="Tab order:">the little page, Save, then the × of each open banner, then Open. The
-          banners sit after their button in the code.</ResultLine>,
-        () => <ResultLine label="Tab order:">the little page, Save, then the banner’s × while it is open, then Open. The
-          banner sits after its button in the code.</ResultLine>)}
+      <ResultLine label="Tab order:">the little page, Save, then {maybe(goes).either(
+        () => 'the × of each open banner', () => 'the banner’s × while it is open')}, then Open. The {maybe(goes).either(
+        () => 'banners sit after their', () => 'banner sits after its')} button in the code.</ResultLine>
       <ResultLine label="Compared with:">nothing. The top layer is above every stacking context on the page.</ResultLine>
     </figure>
     <ExhibitFoot>
