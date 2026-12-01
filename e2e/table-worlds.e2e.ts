@@ -4,7 +4,7 @@ import {pillSwitch, tableWorlds} from './__test_support';
 
 test('in the vanilla world, the live table arrives in the card’s own frame and the card holds no second table', async ({page}) => {
   const tables = tableWorlds.card(page);
-  await page.goto('demos/tables/resize/?world=vanilla');
+  await page.goto('demos/tables/resize/?demos-world=vanilla');
 
   await expect(tables.vanillaTable).toBeVisible();
   await expect(tables.ownTables).toHaveCount(0);
@@ -35,7 +35,7 @@ test('the vanilla table reads to a screen reader as the react table does: its ca
 test('the part Widen a column says the table could not be assembled when its script never arrives', async ({page}) => {
   await page.route('**/assets/assemble-*.js', route => route.abort());
 
-  await page.goto('demos/tables/resize/?world=vanilla');
+  await page.goto('demos/tables/resize/?demos-world=vanilla');
 
   await expect(page.getByRole('alert')).toContainText('the table could not be assembled');
 });

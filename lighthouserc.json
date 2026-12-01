@@ -704,7 +704,7 @@
           }
         },
         {
-          "matchingUrlPattern": "/ChosenPicachu/demos/tables/the\\-live\\-table\\-and\\-the\\-store/\\?world=vanilla$",
+          "matchingUrlPattern": "/ChosenPicachu/demos/tables/the\\-live\\-table\\-and\\-the\\-store/\\?demos-world=vanilla$",
           "assertions": {
             "categories:accessibility": [
               "error",
@@ -733,7 +733,7 @@
           }
         },
         {
-          "matchingUrlPattern": "/ChosenPicachu/demos/tables/the\\-still\\-table/\\?world=vanilla$",
+          "matchingUrlPattern": "/ChosenPicachu/demos/tables/the\\-still\\-table/\\?demos-world=vanilla$",
           "assertions": {
             "categories:accessibility": [
               "error",
@@ -762,7 +762,7 @@
           }
         },
         {
-          "matchingUrlPattern": "/ChosenPicachu/demos/tables/resize/\\?world=vanilla$",
+          "matchingUrlPattern": "/ChosenPicachu/demos/tables/resize/\\?demos-world=vanilla$",
           "assertions": {
             "categories:accessibility": [
               "error",

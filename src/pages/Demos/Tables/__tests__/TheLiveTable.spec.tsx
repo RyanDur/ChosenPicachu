@@ -6,7 +6,7 @@ import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {stillTable} from '../Builds/__test_support/still-table';
 import {ticked} from '../__test_support/ticked';
 
-const theLivePart = demosAt('tables/the-live-table-and-the-store', '?world=react');
+const theLivePart = demosAt('tables/the-live-table-and-the-store', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
 
 describe('the live table on its part', () => {
@@ -30,6 +30,6 @@ describe('the live table on its part', () => {
   test('links to the charts part that opens the socket', async () => {
     render(<TestApp at={theLivePart}/>);
 
-    expect(await screen.findByRole('link', {name: 'Charts part 2'})).toHaveAttribute('href', '/demos/charts/price/?world=react');
+    expect(await screen.findByRole('link', {name: 'Charts part 2'})).toHaveAttribute('href', '/demos/charts/price/?demos-world=react');
   });
 });

@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import type {Placement} from '@banners';
+import type {Align, Entrance, Side, Stack} from '@banners';
 import {inOrder} from './in-order';
 
 export type Pace = 'eager' | 'lazy';
@@ -16,38 +16,42 @@ export type Position = typeof inOrder.positions[number];
 export type ParentPosition = typeof inOrder.parentPositions[number];
 export type ChartKind = typeof inOrder.chartKinds[number];
 
-export type Address = Placement & {
-  pace: Pace;
-  origin: Origin;
-  motion: Motion;
-  world: World;
-  track: Track;
-  wears: Worn;
-  type: FoldType;
-  style: FoldMotion;
-  parts: PartsShown;
-  builds: ChartKind;
-  'second-position': Position;
-  'parent-position': ParentPosition;
+export type Address = {
+  'demos-pace': Pace;
+  'demos-origin': Origin;
+  'demos-motion': Motion;
+  'demos-world': World;
+  'demos-track': Track;
+  'demos-type': FoldType;
+  'demos-style': FoldMotion;
+  'demos-side': Side;
+  'demos-align': Align;
+  'demos-enter': Entrance;
+  'demos-stack': Stack;
+  'demos-wears': Worn;
+  'demos-parts': PartsShown;
+  'demos-builds': ChartKind;
+  'demos-second-position': Position;
+  'demos-parent-position': ParentPosition;
 };
 
 const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
-  pace: schema.literalUnion('eager', 'lazy'),
-  origin: schema.literalUnion('keep', 'hide'),
-  motion: schema.literalUnion('animated', 'static'),
-  world: schema.literalUnion('react', 'vanilla'),
-  track: schema.literalUnion('pointer', 'keyboard'),
-  type: schema.literalUnion('inclusive', 'exclusive'),
-  style: schema.literalUnion('reveal', 'drawer', 'static'),
-  side: schema.literalUnion('top', 'middle', 'bottom'),
-  align: schema.literalUnion('left', 'center', 'right'),
-  enter: schema.literalUnion('above', 'below', 'left', 'right'),
-  stack: schema.literalUnion('down', 'up', 'left', 'right'),
-  wears: schema.literalUnion(...inOrder.worn),
-  parts: schema.literalUnion('shown', 'hidden'),
-  builds: schema.literalUnion(...inOrder.chartKinds),
-  'second-position': schema.literalUnion(...inOrder.positions),
-  'parent-position': schema.literalUnion(...inOrder.parentPositions)
+  'demos-pace': schema.literalUnion('eager', 'lazy'),
+  'demos-origin': schema.literalUnion('keep', 'hide'),
+  'demos-motion': schema.literalUnion('animated', 'static'),
+  'demos-world': schema.literalUnion('react', 'vanilla'),
+  'demos-track': schema.literalUnion('pointer', 'keyboard'),
+  'demos-type': schema.literalUnion('inclusive', 'exclusive'),
+  'demos-style': schema.literalUnion('reveal', 'drawer', 'static'),
+  'demos-side': schema.literalUnion('top', 'middle', 'bottom'),
+  'demos-align': schema.literalUnion('left', 'center', 'right'),
+  'demos-enter': schema.literalUnion('above', 'below', 'left', 'right'),
+  'demos-stack': schema.literalUnion('down', 'up', 'left', 'right'),
+  'demos-wears': schema.literalUnion(...inOrder.worn),
+  'demos-parts': schema.literalUnion('shown', 'hidden'),
+  'demos-builds': schema.literalUnion(...inOrder.chartKinds),
+  'demos-second-position': schema.literalUnion(...inOrder.positions),
+  'demos-parent-position': schema.literalUnion(...inOrder.parentPositions)
 };
 
 const deskParam = 'demos-charts';

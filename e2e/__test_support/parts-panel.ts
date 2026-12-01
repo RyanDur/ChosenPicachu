@@ -13,7 +13,7 @@ export const partsPanel = (page: Page) => ({
   },
   goToTheTab: async (): Promise<void> => {
     await page.getByRole('navigation', {name: 'demos', exact: true}).getByRole('link', {name: 'Tables', exact: true}).click();
-    await page.waitForURL(/demos\/tables\/\?parts=hidden$/);
+    await page.waitForURL(/demos\/tables\/\?demos-parts=hidden$/);
   },
   hideTheParts: async (): Promise<void> => {
     await page.getByRole('button', {name: 'Hide parts'}).click();

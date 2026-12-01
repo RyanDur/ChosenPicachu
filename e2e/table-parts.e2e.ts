@@ -9,17 +9,17 @@ test('a desk reader who chooses Vanilla under the still table finds the next par
 
   await partFoot(page).link('Next: 5. Watch the market live').click();
 
-  await expect(page).toHaveURL(/demos\/tables\/the-live-table-and-the-store\/\?world=vanilla$/);
+  await expect(page).toHaveURL(/demos\/tables\/the-live-table-and-the-store\/\?demos-world=vanilla$/);
   await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();
 });
 
 test('a reader follows the need’s foot on to the sketch’s page with the build kept', async ({page}) => {
-  await page.goto('demos/tables/the-need-and-its-clues/?world=vanilla');
+  await page.goto('demos/tables/the-need-and-its-clues/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
   await partFoot(page).link('Next: 2. Sketch a design from the need').click();
 
-  await expect(page).toHaveURL(/demos\/tables\/the-sketch\/\?world=vanilla$/);
+  await expect(page).toHaveURL(/demos\/tables\/the-sketch\/\?demos-world=vanilla$/);
 });
 
 test('a reader at the end of the tables tab finds the foot saying it is the last part, with no part to go on to', async ({page}) => {
@@ -31,24 +31,24 @@ test('a reader at the end of the tables tab finds the foot saying it is the last
 });
 
 test('a reader follows a slice from the slices’ page to the part Read the market in a table, with the build kept', async ({page}) => {
-  await page.goto('demos/tables/the-slices/?world=vanilla');
+  await page.goto('demos/tables/the-slices/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
   await page.getByRole('list', {name: 'the slices'}).getByRole('link', {name: 'part 4'}).click();
 
-  await expect(page).toHaveURL(/demos\/tables\/the-still-table\/\?world=vanilla$/);
+  await expect(page).toHaveURL(/demos\/tables\/the-still-table\/\?demos-world=vanilla$/);
   await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();
 });
 
 test('a reader who follows a link out of the part Watch the market live and comes Back is on that part', async ({page}) => {
-  await page.goto('demos/tables/the-live-table-and-the-store/?world=vanilla');
+  await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
   await page.getByRole('link', {name: 'Charts part 2', exact: true}).click();
-  await expect(page).toHaveURL(/demos\/charts\/price\/\?world=vanilla$/);
+  await expect(page).toHaveURL(/demos\/charts\/price\/\?demos-world=vanilla$/);
   await page.goBack();
 
-  await expect(page).toHaveURL(/demos\/tables\/the-live-table-and-the-store\/\?world=vanilla$/);
+  await expect(page).toHaveURL(/demos\/tables\/the-live-table-and-the-store\/\?demos-world=vanilla$/);
   await expect(page.getByRole('heading', {level: 2, name: 'Watch the market live', exact: true})).toBeVisible();
 });
 

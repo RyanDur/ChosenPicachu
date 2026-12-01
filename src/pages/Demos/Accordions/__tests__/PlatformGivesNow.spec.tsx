@@ -7,7 +7,7 @@ import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
 
 const platformWay = 'accordions/what-the-platform-gives-now';
 const title = 'What the platform gives now';
-const build = '?type=inclusive&style=drawer';
+const build = '?demos-type=inclusive&demos-style=drawer';
 const remembers = demosAt('accordions/a-box-remembers-the-fold', build);
 
 describe('what the platform gives now, on its own page', () => {
@@ -47,7 +47,7 @@ describe('what the platform gives now, on its own page', () => {
   });
 
   test('a reader who arrives with inclusive can choose exclusive on the page, and gets the exclusive details build', async () => {
-    render(<TestApp at={demosAt(platformWay, '?type=inclusive')}/>);
+    render(<TestApp at={demosAt(platformWay, '?demos-type=inclusive')}/>);
     const part = await explanation.part(title);
 
     await accordionsTab.choose('fold type', 'Exclusive');
@@ -71,7 +71,7 @@ describe('what the platform gives now, on its own page', () => {
   });
 
   test('should show, with inclusive chosen, the inclusive details build under the platform', async () => {
-    render(<TestApp at={demosAt(platformWay, '?type=inclusive')}/>);
+    render(<TestApp at={demosAt(platformWay, '?demos-type=inclusive')}/>);
 
     const explained = await explanation.part(title);
 
@@ -79,7 +79,7 @@ describe('what the platform gives now, on its own page', () => {
   });
 
   test('should show, with exclusive chosen, the exclusive details build under the platform', async () => {
-    render(<TestApp at={demosAt(platformWay, '?type=exclusive')}/>);
+    render(<TestApp at={demosAt(platformWay, '?demos-type=exclusive')}/>);
 
     const explained = await explanation.part(title);
 
@@ -87,7 +87,7 @@ describe('what the platform gives now, on its own page', () => {
   });
 
   test('should link, with inclusive chosen, the run that introduces details to the build’s source on GitHub', async () => {
-    render(<TestApp at={demosAt(platformWay, '?type=inclusive')}/>);
+    render(<TestApp at={demosAt(platformWay, '?demos-type=inclusive')}/>);
 
     const explained = await explanation.part(title);
 
@@ -95,7 +95,7 @@ describe('what the platform gives now, on its own page', () => {
   });
 
   test('should link, with exclusive chosen, the run that introduces details to the build’s source on GitHub', async () => {
-    render(<TestApp at={demosAt(platformWay, '?type=exclusive')}/>);
+    render(<TestApp at={demosAt(platformWay, '?demos-type=exclusive')}/>);
 
     const explained = await explanation.part(title);
 
@@ -103,7 +103,7 @@ describe('what the platform gives now, on its own page', () => {
   });
 
   test('should answer the drawer, through the fold motion dial, with what it does and what a reader who asks for less motion gets', async () => {
-    render(<TestApp at={demosAt(platformWay, '?style=drawer')}/>);
+    render(<TestApp at={demosAt(platformWay, '?demos-style=drawer')}/>);
 
     const reading = accordionsTab.readingIn(await accordionsTab.choiceRow('fold motion'));
 
@@ -122,7 +122,7 @@ describe('what the platform gives now, on its own page', () => {
   });
 
   test('should draw, with inclusive chosen, under the platform, each mechanism in order, found by its name', async () => {
-    render(<TestApp at={demosAt(platformWay, '?type=inclusive')}/>);
+    render(<TestApp at={demosAt(platformWay, '?demos-type=inclusive')}/>);
 
     const platform = await explanation.part(title);
 
@@ -130,7 +130,7 @@ describe('what the platform gives now, on its own page', () => {
   });
 
   test('should draw, with exclusive chosen, under the platform, each mechanism in order, found by its name', async () => {
-    render(<TestApp at={demosAt(platformWay, '?type=exclusive')}/>);
+    render(<TestApp at={demosAt(platformWay, '?demos-type=exclusive')}/>);
 
     const platform = await explanation.part(title);
 
@@ -170,7 +170,7 @@ describe('what the platform gives now, on its own page', () => {
   });
 
   test('should show, with exclusive chosen, what the closed fold "How details works" holds once its bar is pressed', async () => {
-    render(<TestApp at={demosAt(platformWay, '?type=exclusive')}/>);
+    render(<TestApp at={demosAt(platformWay, '?demos-type=exclusive')}/>);
     const fold = recipeFolds.story(await explanation.part(title), 'How details works');
     const depth = explanation.runsIn(fold)[0];
     expect(depth).not.toBeVisible();

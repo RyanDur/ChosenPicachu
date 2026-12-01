@@ -53,7 +53,7 @@ test('a keyboard reader moves through the radio build from its first fold to its
 });
 
 test('a link to the inclusive type opens the tab on it, and it stays after a reload', async ({page}) => {
-  await page.goto('demos/accordions/?type=inclusive');
+  await page.goto('demos/accordions/?demos-type=inclusive');
   const inclusive = page.getByRole('group', {name: 'fold type'}).getByRole('radio', {name: 'Inclusive'});
   await expect(inclusive).toBeChecked();
 
@@ -97,7 +97,7 @@ everyBuildJourneys(accordions.builds);
 openAndCloseJourneys(['the checkbox build', 'the radio build']);
 
 test('with exclusive chosen, opening a second fold of the accordion in HTML alone closes the first', async ({page}) => {
-  await page.goto('demos/accordions/?type=exclusive');
+  await page.goto('demos/accordions/?demos-type=exclusive');
   await siteFrame(page).hydrated();
   const [cinder, meadow] = [accordions.tab(page).htmlAloneFold('cinder'), accordions.tab(page).htmlAloneFold('meadow')];
 
@@ -109,7 +109,7 @@ test('with exclusive chosen, opening a second fold of the accordion in HTML alon
 });
 
 test('with inclusive chosen, the accordion in HTML alone keeps two folds open', async ({page}) => {
-  await page.goto('demos/accordions/?type=inclusive');
+  await page.goto('demos/accordions/?demos-type=inclusive');
   await siteFrame(page).hydrated();
   const [cinder, meadow] = [accordions.tab(page).htmlAloneFold('cinder'), accordions.tab(page).htmlAloneFold('meadow')];
 
@@ -186,7 +186,7 @@ test.describe('the fold choices', {tag: ['@iPhone', '@desktop']}, () => {
 
   test('the fold motion on a part’s page reads the chosen pill, and reads that no fold moves once the reader asks for less motion', async ({page}) => {
     await page.emulateMedia({reducedMotion: 'no-preference'});
-    await page.goto('demos/accordions/the-measured-height/?style=drawer');
+    await page.goto('demos/accordions/the-measured-height/?demos-style=drawer');
     const {reading} = dialRow(page, 'fold motion');
     await reading.scrollIntoViewIfNeeded();
 

@@ -17,20 +17,20 @@ test('a link saved to the old Development address lands on its Practice tab, and
 });
 
 test('a link saved to an old demos tab lands on that tab\'s own address, its dials kept', async ({page}) => {
-  await page.goto('demos/?tab=tables&world=vanilla');
+  await page.goto('demos/?tab=tables&demos-world=vanilla');
 
   await expect(page.getByRole('heading', {level: 1, name: 'Demos Tables'})).toBeVisible();
-  await expect(page).toHaveURL(/\/demos\/tables\/\?world=vanilla$/);
+  await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
 });
 
 test('a link saved to an old tables tutorial address lands on that tutorial, and Back returns to where it was followed from', async ({page}) => {
   await page.goto('');
   await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
 
-  await page.goto('demos/tables/?tut=menu&world=vanilla');
+  await page.goto('demos/tables/?tut=menu&demos-world=vanilla');
 
   await expect(tablesDemo(page).tutorials.title('Order the rows by a measure')).toBeVisible();
-  await expect(page).toHaveURL(/\/demos\/tables\/menu\/\?world=vanilla$/);
+  await expect(page).toHaveURL(/\/demos\/tables\/menu\/\?demos-world=vanilla$/);
 
   await page.goBack();
 
@@ -38,10 +38,10 @@ test('a link saved to an old tables tutorial address lands on that tutorial, and
 });
 
 test('a link saved to the Drag sort part\'s address lands on Move a column, its build kept', async ({page}) => {
-  await page.goto('demos/tables/sort/?world=vanilla');
+  await page.goto('demos/tables/sort/?demos-world=vanilla');
 
   await expect(tablesDemo(page).tutorials.title('Move a column')).toBeVisible();
-  await expect(page).toHaveURL(/\/demos\/tables\/column\/\?world=vanilla$/);
+  await expect(page).toHaveURL(/\/demos\/tables\/column\/\?demos-world=vanilla$/);
 });
 
 test('a link saved to the Drag sort part\'s row story lands on Move a row, at the story', async ({page}) => {

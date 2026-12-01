@@ -114,7 +114,7 @@ const pageOf: Record<Build, string> = {
 };
 
 const showing = (build: Build, style: 'reveal' | 'drawer' | 'static' = 'reveal'): string =>
-  `${pageOf[build]}?type=${exclusiveBuilds.includes(build) ? 'exclusive' : 'inclusive'}&style=${style}`;
+  `${pageOf[build]}?demos-type=${exclusiveBuilds.includes(build) ? 'exclusive' : 'inclusive'}&demos-style=${style}`;
 
 const detailsBuilds: Build[] = ['the inclusive details build', 'the details build'];
 

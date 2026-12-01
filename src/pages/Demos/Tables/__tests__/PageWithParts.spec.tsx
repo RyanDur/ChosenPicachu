@@ -61,11 +61,11 @@ describe('the tables parts panel', () => {
   });
 
   test('should lead beside a part to every part, with the build carried', async () => {
-    render(<TestApp at={demosAt(theSlices, '?world=vanilla')}/>);
+    render(<TestApp at={demosAt(theSlices, '?demos-world=vanilla')}/>);
 
     const index = await partsIndex.find();
 
-    expect(partsIndex.addressesIn(index)).toEqual(everyPart('?world=vanilla'));
+    expect(partsIndex.addressesIn(index)).toEqual(everyPart('?demos-world=vanilla'));
   });
 
   test('should carry the build a reader chooses on a tutorial’s page to every part', async () => {
@@ -73,7 +73,7 @@ describe('the tables parts panel', () => {
 
     await tablesTab.pick('Vanilla');
 
-    expect(partsIndex.addressesIn(await partsIndex.find())).toEqual(everyPart('?world=vanilla'));
+    expect(partsIndex.addressesIn(await partsIndex.find())).toEqual(everyPart('?demos-world=vanilla'));
   });
 
   test('should offer beside a part to hide the parts, said as expanded', async () => {

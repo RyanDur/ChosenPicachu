@@ -14,12 +14,12 @@ test('a reader follows a box remembers the fold from the accordions tab to its p
 });
 
 test('a box remembers the fold’s page builds its fold with the fold type chosen on the tab', async ({page}) => {
-  await page.goto('demos/accordions/?type=inclusive&style=drawer');
+  await page.goto('demos/accordions/?demos-type=inclusive&demos-style=drawer');
   await siteFrame(page).hydrated();
 
   await accordions.tab(page).partLink('A box remembers the fold, and a rule reads it').click();
 
-  await expect(page).toHaveURL(/demos\/accordions\/a-box-remembers-the-fold\/\?type=inclusive&style=drawer$/);
+  await expect(page).toHaveURL(/demos\/accordions\/a-box-remembers-the-fold\/\?demos-type=inclusive&demos-style=drawer$/);
   await expect(page.getByRole('heading', {name: 'Accordion using checkboxes and a known height', exact: true})).toBeVisible();
 });
 
@@ -35,54 +35,54 @@ test('a reader follows the measured height from the accordions tab to its page, 
 });
 
 test('the measured height’s page builds its fold with the fold type chosen on the tab', async ({page}) => {
-  await page.goto('demos/accordions/?type=inclusive&style=drawer');
+  await page.goto('demos/accordions/?demos-type=inclusive&demos-style=drawer');
   await siteFrame(page).hydrated();
 
   await accordions.tab(page).partLink('The measured height').click();
   await page.getByText('How this page builds it', {exact: true}).click();
 
-  await expect(page).toHaveURL(/demos\/accordions\/the-measured-height\/\?type=inclusive&style=drawer$/);
+  await expect(page).toHaveURL(/demos\/accordions\/the-measured-height\/\?demos-type=inclusive&demos-style=drawer$/);
   await expect(page.getByRole('heading', {name: 'Accordion using checkboxes and a measured height', exact: true})).toBeVisible();
 });
 
 test('a reader follows the measured height’s foot on to what the platform gives now, with the dials kept', async ({page}) => {
-  await page.goto('demos/accordions/the-measured-height/?type=exclusive&style=drawer');
+  await page.goto('demos/accordions/the-measured-height/?demos-type=exclusive&demos-style=drawer');
   await siteFrame(page).hydrated();
 
   await partFoot(page).link('Next: 5. What the platform gives now').click();
 
-  await expect(page).toHaveURL(/demos\/accordions\/what-the-platform-gives-now\/\?type=exclusive&style=drawer$/);
+  await expect(page).toHaveURL(/demos\/accordions\/what-the-platform-gives-now\/\?demos-type=exclusive&demos-style=drawer$/);
   await expect(page.getByRole('heading', {name: 'Exclusive accordion using details elements', exact: true})).toBeVisible();
 });
 
 test('a reader follows what the platform gives now’s foot on to how a sliding fold moves, with the dials kept', async ({page}) => {
-  await page.goto('demos/accordions/what-the-platform-gives-now/?type=exclusive&style=drawer');
+  await page.goto('demos/accordions/what-the-platform-gives-now/?demos-type=exclusive&demos-style=drawer');
   await siteFrame(page).hydrated();
 
   await partFoot(page).link('Next: 6. How a sliding fold moves').click();
 
-  await expect(page).toHaveURL(/demos\/accordions\/how-a-sliding-fold-moves\/\?type=exclusive&style=drawer$/);
+  await expect(page).toHaveURL(/demos\/accordions\/how-a-sliding-fold-moves\/\?demos-type=exclusive&demos-style=drawer$/);
   await expect(accordions.tab(page).partTitle('How a sliding fold moves')).toBeVisible();
 });
 
 test('a reader opens how a sliding fold moves from the tab, and its details fold is built with the dials chosen there', async ({page}) => {
-  await page.goto('demos/accordions/?type=inclusive&style=drawer');
+  await page.goto('demos/accordions/?demos-type=inclusive&demos-style=drawer');
   await siteFrame(page).hydrated();
 
   await accordions.tab(page).partLink('How a sliding fold moves').click();
 
-  await expect(page).toHaveURL(/demos\/accordions\/how-a-sliding-fold-moves\/\?type=inclusive&style=drawer$/);
+  await expect(page).toHaveURL(/demos\/accordions\/how-a-sliding-fold-moves\/\?demos-type=inclusive&demos-style=drawer$/);
   await expect(page.getByRole('heading', {name: 'Inclusive accordion using details elements', exact: true})).toBeVisible();
 });
 
 test('a reader follows the panel from the max-height guess to what the platform gives now, with the fold choices carried', async ({page}) => {
-  await page.goto('demos/accordions/the-max-height-guess/?type=inclusive&style=drawer');
+  await page.goto('demos/accordions/the-max-height-guess/?demos-type=inclusive&demos-style=drawer');
   await siteFrame(page).hydrated();
 
   await page.getByRole('navigation', {name: 'Parts', exact: true})
     .getByRole('link', {name: 'What the platform gives now'}).click();
 
-  await expect(page).toHaveURL(/demos\/accordions\/what-the-platform-gives-now\/\?type=inclusive&style=drawer$/);
+  await expect(page).toHaveURL(/demos\/accordions\/what-the-platform-gives-now\/\?demos-type=inclusive&demos-style=drawer$/);
   await expect(page.getByRole('heading', {name: 'Inclusive accordion using details elements', exact: true})).toBeVisible();
 });
 
@@ -96,17 +96,17 @@ test('a reader on the max-height guess finds no fold dial, since it has no fold 
 });
 
 test('a reader who chooses Exclusive and Static on a box remembers the fold keeps them through the max-height guess to the measured height', async ({page}) => {
-  await page.goto('demos/accordions/a-box-remembers-the-fold/?type=inclusive&style=drawer');
+  await page.goto('demos/accordions/a-box-remembers-the-fold/?demos-type=inclusive&demos-style=drawer');
   await pillSwitch(page, 'fold type').choose('Exclusive');
   await pillSwitch(page, 'fold motion').choose('Static');
-  await expect(page).toHaveURL(/\?type=exclusive&style=static$/);
+  await expect(page).toHaveURL(/\?demos-type=exclusive&demos-style=static$/);
   const foot = partFoot(page);
 
   await foot.link('Next: 3. The max-height guess').click();
   await expect(accordions.tab(page).partTitle('The max-height guess')).toBeVisible();
   await foot.link('Next: 4. The measured height').click();
 
-  await expect(page).toHaveURL(/demos\/accordions\/the-measured-height\/\?type=exclusive&style=static$/);
+  await expect(page).toHaveURL(/demos\/accordions\/the-measured-height\/\?demos-type=exclusive&demos-style=static$/);
   await expect.poll(pillSwitch(page, 'fold type').chosen).toBe('Exclusive');
   await expect.poll(pillSwitch(page, 'fold motion').chosen).toBe('Static');
 });

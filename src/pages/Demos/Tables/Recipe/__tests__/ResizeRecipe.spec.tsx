@@ -12,7 +12,7 @@ describe('the recipe of the tutorial Widen a column', () => {
   });
 
   test('the resize story stands in the html world', async () => {
-    render(<TestApp at="/?world=vanilla"><ResizeRecipe/></TestApp>);
+    render(<TestApp at="/?demos-world=vanilla"><ResizeRecipe/></TestApp>);
 
     expect(await demoPage.findTitle('The trader can widen a column')).toBeInTheDocument();
   });

@@ -33,7 +33,7 @@ describe('the part on what else forms a stacking context', () => {
     expect(demoPage.urlSearch()).toHaveTextContent('wears=transform');
     unmount();
 
-    render(<TestApp at={demosAt(whatElseForms, '?wears=transform')}/>);
+    render(<TestApp at={demosAt(whatElseForms, '?demos-wears=transform')}/>);
 
     expect(cardAWears.wear(await cardAWears.find(), 'transform: rotate(-1deg)')).toBeChecked();
   });

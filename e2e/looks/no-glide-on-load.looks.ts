@@ -28,10 +28,10 @@ const landingOnceHydrated = async (radio: Locator): Promise<Landing> => {
   }
 };
 
-test('part 2 opened on ?second-position=fixed has its highlight on fixed at hydration, with nothing gliding', async ({browser}) => {
+test('part 2 opened on ?demos-second-position=fixed has its highlight on fixed at hydration, with nothing gliding', async ({browser}) => {
   const context = await browser.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'no-preference'});
   const page = await context.newPage();
-  await page.goto(`${stage}demos/z-index/how-position-places-a-box/?second-position=fixed`);
+  await page.goto(`${stage}demos/z-index/how-position-places-a-box/?demos-second-position=fixed`);
   test.skip(!await page.evaluate(() => CSS.supports('anchor-scope: --x')),
     'without anchor positioning the chosen pill fills itself, so there is no highlight to glide');
   const fixed = page.getByRole('group', {name: 'Second’s position is'}).getByRole('radio', {name: 'fixed', exact: true});

@@ -347,21 +347,21 @@ describe('the rail goes straight to the first tab', () => {
   });
 
   test('should leave the open user out of the rail’s users link, which opens an empty form to add one', async () => {
-    render(<TestApp at={`${Paths.users}?world=vanilla&id=X&mode=edit`}/>);
+    render(<TestApp at={`${Paths.users}?demos-world=vanilla&id=X&mode=edit`}/>);
 
     await site.nav();
 
-    expect(site.railLink('Users')).toHaveAttribute('href', `${Paths.users}?world=vanilla`);
+    expect(site.railLink('Users')).toHaveAttribute('href', `${Paths.users}?demos-world=vanilla`);
   });
 
   test('should carry everything the address holds on every page link, the gallery link setting its own choices', async () => {
-    render(<TestApp at={demosAt('tables', '?world=vanilla&gallery-tab=harvard&page=2')}/>);
+    render(<TestApp at={demosAt('tables', '?demos-world=vanilla&gallery-tab=harvard&page=2')}/>);
 
     await site.nav();
 
-    expect(site.railLink('Users')).toHaveAttribute('href', `${Paths.users}?world=vanilla&gallery-tab=harvard&page=2`);
+    expect(site.railLink('Users')).toHaveAttribute('href', `${Paths.users}?demos-world=vanilla&gallery-tab=harvard&page=2`);
     expect(site.railLink('Gallery'))
-      .toHaveAttribute('href', `${Paths.artGallery}?world=vanilla&page=1&size=8&gallery-tab=aic`);
+      .toHaveAttribute('href', `${Paths.artGallery}?demos-world=vanilla&page=1&size=8&gallery-tab=aic`);
   });
 });
 

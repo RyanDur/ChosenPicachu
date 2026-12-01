@@ -16,7 +16,7 @@ test('with Second absolute, the foot of the exhibit asks whether a parent box ha
 
 test('with Second at any other position, the exhibit offers no clearfix', async ({page}) => {
   const tray = clearfixTray(page);
-  await page.goto(`${address}?second-position=absolute`);
+  await page.goto(`${address}?demos-second-position=absolute`);
   await expect(tray.opener).toBeVisible();
 
   await positionExhibit(page).chooses('sticky');
@@ -26,7 +26,7 @@ test('with Second at any other position, the exhibit offers no clearfix', async 
 
 test('stepping the open tray from in the flow to float collapses the parent to a line', async ({page}) => {
   const tray = clearfixTray(page);
-  await page.goto(`${address}?second-position=absolute`);
+  await page.goto(`${address}?demos-second-position=absolute`);
   await tray.opens();
   await expect(tray.whatTheParentDid).toHaveText('The parent wraps First and Second.');
 
@@ -38,7 +38,7 @@ test('stepping the open tray from in the flow to float collapses the parent to a
 
 test('stepping from float to the clearfix gives the parent its floats back', async ({page}) => {
   const tray = clearfixTray(page);
-  await page.goto(`${address}?second-position=absolute&demos-clearfix=float`);
+  await page.goto(`${address}?demos-second-position=absolute&demos-clearfix=float`);
 
   await tray.stepsTo('3 · The clearfix');
 
@@ -47,7 +47,7 @@ test('stepping from float to the clearfix gives the parent its floats back', asy
 
 test('stepping from the clearfix to what we have now leaves the parent holding its floats', async ({page}) => {
   const tray = clearfixTray(page);
-  await page.goto(`${address}?second-position=absolute&demos-clearfix=the-clearfix`);
+  await page.goto(`${address}?demos-second-position=absolute&demos-clearfix=the-clearfix`);
 
   await tray.stepsTo('4 · What we have now');
 
@@ -56,7 +56,7 @@ test('stepping from the clearfix to what we have now leaves the parent holding i
 
 test('pressing the same control, now reading Close, takes the tray away and leaves the focus on it', async ({page}) => {
   const tray = clearfixTray(page);
-  await page.goto(`${address}?second-position=absolute`);
+  await page.goto(`${address}?demos-second-position=absolute`);
   await tray.opens();
   await expect(tray.steps).toBeVisible();
 

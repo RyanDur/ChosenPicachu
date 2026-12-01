@@ -18,7 +18,7 @@ export const pages: readonly SitePage[] = [
   {name: 'practice presentation', path: 'practice/presentation/', ready: 'main', budgeted: true},
   {name: 'practice behavior', path: 'practice/behavior/', ready: 'main', budgeted: true},
   {name: 'demos', path: 'demos/accordions/', ready: 'main', budgeted: true},
-  {name: 'demos, inclusive folds', path: 'demos/accordions/?type=inclusive', ready: 'main'},
+  {name: 'demos, inclusive folds', path: 'demos/accordions/?demos-type=inclusive', ready: 'main'},
   {name: 'a box remembers the fold', path: 'demos/accordions/a-box-remembers-the-fold/', ready: 'main', budgeted: true},
   {name: 'the max-height guess', path: 'demos/accordions/the-max-height-guess/', ready: 'main', budgeted: true},
   {name: 'the measured height', path: 'demos/accordions/the-measured-height/', ready: 'main', budgeted: true},
@@ -87,21 +87,21 @@ export const pages: readonly SitePage[] = [
   },
   {
     name: 'the live table in vanilla',
-    path: 'demos/tables/the-live-table-and-the-store/?world=vanilla',
+    path: 'demos/tables/the-live-table-and-the-store/?demos-world=vanilla',
     ready: 'main',
     loaded: page => page.getByTitle('the live table, in vanilla'),
     budgeted: true
   },
   {
     name: 'tables in vanilla',
-    path: 'demos/tables/the-still-table/?world=vanilla',
+    path: 'demos/tables/the-still-table/?demos-world=vanilla',
     ready: 'main',
     loaded: page => page.getByTitle('the still table, in vanilla'),
     budgeted: true
   },
   {
     name: 'the living table in vanilla',
-    path: 'demos/tables/resize/?world=vanilla',
+    path: 'demos/tables/resize/?demos-world=vanilla',
     ready: 'main',
     loaded: page => page.getByTitle('the living table, in vanilla'),
     budgeted: true

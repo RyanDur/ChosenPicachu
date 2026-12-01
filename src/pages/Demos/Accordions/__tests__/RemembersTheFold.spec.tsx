@@ -29,7 +29,7 @@ describe('a box remembers the fold, on its own page', () => {
   });
 
   test('should build the known-height fold with checkboxes when inclusive is carried to it', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=inclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=inclusive')}/>);
 
     const part = await explanation.part(title);
 
@@ -37,7 +37,7 @@ describe('a box remembers the fold, on its own page', () => {
   });
 
   test('should build the known-height fold with a radio group when exclusive is carried to it', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=exclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=exclusive')}/>);
 
     const part = await explanation.part(title);
 
@@ -45,7 +45,7 @@ describe('a box remembers the fold, on its own page', () => {
   });
 
   test('a reader who arrives with inclusive can choose exclusive on the page, and gets the radio group build', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=inclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=inclusive')}/>);
     const part = await explanation.part(title);
 
     await accordionsTab.choose('fold type', 'Exclusive');
@@ -54,11 +54,11 @@ describe('a box remembers the fold, on its own page', () => {
   });
 
   test('should lead back to part one on the tab and on to part three’s page, by number and title, with the fold choices carried', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=inclusive&style=drawer')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=inclusive&demos-style=drawer')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 1. An accordion in HTML alone', `${demosAt('accordions', '?type=inclusive&style=drawer')}#html-alone-heading`],
-      ['Next: 3. The max-height guess', demosAt('accordions/the-max-height-guess', '?type=inclusive&style=drawer')]
+      ['Previous: 1. An accordion in HTML alone', `${demosAt('accordions', '?demos-type=inclusive&demos-style=drawer')}#html-alone-heading`],
+      ['Next: 3. The max-height guess', demosAt('accordions/the-max-height-guess', '?demos-type=inclusive&demos-style=drawer')]
     ]);
   });
 
@@ -75,12 +75,12 @@ describe('a box remembers the fold, on its own page', () => {
   });
 
   test('should link the exhibit’s source on the tab, where style sheets and rules are defined, with the fold choices carried', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=inclusive&style=drawer')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=inclusive&demos-style=drawer')}/>);
 
     const part = await explanation.part(title);
 
     expect(explanation.linkNamed(explanation.opener(part), 'The exhibit’s source'))
-      .toHaveAttribute('href', `${demosAt('accordions', '?type=inclusive&style=drawer')}#exhibit-source-heading`);
+      .toHaveAttribute('href', `${demosAt('accordions', '?demos-type=inclusive&demos-style=drawer')}#exhibit-source-heading`);
   });
 
   test('should link React to the z-index part that defines it', async () => {
@@ -96,7 +96,7 @@ describe('a box remembers the fold, on its own page', () => {
 
 describe('the box that remembers the fold, chosen by type', () => {
   test('should, with inclusive chosen, show a sample beside the run on the box that links no file on GitHub', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=inclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=inclusive')}/>);
 
     const part = await explanation.part(title);
 
@@ -105,7 +105,7 @@ describe('the box that remembers the fold, chosen by type', () => {
   });
 
   test('should, with exclusive chosen, show a sample beside the run on the box that links no file on GitHub', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=exclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=exclusive')}/>);
 
     const part = await explanation.part(title);
 
@@ -116,19 +116,19 @@ describe('the box that remembers the fold, chosen by type', () => {
 
 describe('the attribute part 2 leans on', () => {
   test('should, with inclusive chosen, link attribute to where the tab defines it, with the fold choices carried', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=inclusive&style=drawer')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=inclusive&demos-style=drawer')}/>);
 
     const part = await explanation.part(title);
 
-    expect(explanation.linkNamed(part, 'attribute')).toHaveAttribute('href', `${demosAt('accordions', '?type=inclusive&style=drawer')}#exhibit-source-heading`);
+    expect(explanation.linkNamed(part, 'attribute')).toHaveAttribute('href', `${demosAt('accordions', '?demos-type=inclusive&demos-style=drawer')}#exhibit-source-heading`);
   });
 
   test('should, with exclusive chosen, link attribute to where the tab defines it, with the fold choices carried', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=exclusive&style=drawer')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=exclusive&demos-style=drawer')}/>);
 
     const part = await explanation.part(title);
 
-    expect(explanation.linkNamed(part, 'attribute')).toHaveAttribute('href', `${demosAt('accordions', '?type=exclusive&style=drawer')}#exhibit-source-heading`);
+    expect(explanation.linkNamed(part, 'attribute')).toHaveAttribute('href', `${demosAt('accordions', '?demos-type=exclusive&demos-style=drawer')}#exhibit-source-heading`);
   });
 });
 
@@ -140,7 +140,7 @@ describe('the rule that reads the box', () => {
   ];
 
   test('should link the pseudo-class and the combinator to MDN, with inclusive chosen', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=inclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=inclusive')}/>);
 
     const part = await explanation.part(title);
 
@@ -148,7 +148,7 @@ describe('the rule that reads the box', () => {
   });
 
   test('should link the pseudo-class and the combinator to MDN, with exclusive chosen', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=exclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=exclusive')}/>);
 
     const part = await explanation.part(title);
 
@@ -158,7 +158,7 @@ describe('the rule that reads the box', () => {
 
 describe('the drawings of a box remembering the fold', () => {
   test('should draw, with inclusive chosen, each mechanism in order, found by its name', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=inclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=inclusive')}/>);
 
     const part = await explanation.part(title);
 
@@ -167,7 +167,7 @@ describe('the drawings of a box remembering the fold', () => {
   });
 
   test('should draw, with exclusive chosen, each mechanism in order, ending on the one name, found by its name', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=exclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=exclusive')}/>);
 
     const part = await explanation.part(title);
 
@@ -180,7 +180,7 @@ describe('how the known height works', () => {
   const threeParts = /^The fold is the three parts from the runs above/;
 
   test('should show, with exclusive chosen, what the closed fold holds once its bar is pressed', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=exclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=exclusive')}/>);
     const fold = recipeFolds.story(await explanation.part(title), knownHeightWorks);
     const depth = explanation.runsIn(fold)[0];
     expect(depth).not.toBeVisible();
@@ -202,7 +202,7 @@ describe('how the known height works', () => {
   });
 
   test('should show, with inclusive chosen, the build’s source beside the fold’s run linked to its file', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=inclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=inclusive')}/>);
 
     const folded = recipeFolds.story(await explanation.part(title), knownHeightWorks);
 
@@ -210,7 +210,7 @@ describe('how the known height works', () => {
   });
 
   test('should show, with exclusive chosen, the build’s source beside the fold’s run linked to its file', async () => {
-    render(<TestApp at={demosAt(remembers, '?type=exclusive')}/>);
+    render(<TestApp at={demosAt(remembers, '?demos-type=exclusive')}/>);
 
     const folded = recipeFolds.story(await explanation.part(title), knownHeightWorks);
 
