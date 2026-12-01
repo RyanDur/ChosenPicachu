@@ -1,5 +1,5 @@
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
-import {cells, exchange, Exchange, marketActions, marketReads, marketStore, Measures} from '../../../../Market';
+import {cells, exchange, Exchange, marketActions, marketReads, MarketState, marketStore, Measures} from '../../../../Market';
 import {marketRefusal} from '../..';
 import {numberCell} from '../../../Frame/table';
 
@@ -12,14 +12,20 @@ const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>
   maybe(document.querySelector('table')).mBind(table => table instanceof HTMLTableElement ? some(table) : nothing());
 
+const feedStopped = 'The feed stopped. Reload to try again.';
+
+const troubleIn = (state: MarketState): string => {
+  if (marketReads.feedStatus(state) === 'failed') return feedStopped;
+  return marketReads.historyStatus(state) === 'refused' ? marketRefusal : '';
+};
+
 const fill = (table: HTMLTableElement, status: Element, environment: Exchange): void => {
   const market = marketStore(exchange(environment, window, () => undefined));
   market.subscribe(() => {
-    const historyStatus = marketReads.historyStatus(market.state);
-    if (historyStatus === 'waiting') return;
+    status.textContent = troubleIn(market.state);
+    if (marketReads.historyStatus(market.state) === 'waiting') return;
     write(table, marketReads.lookbackRows(market.state));
     table.setAttribute('aria-busy', 'false');
-    if (historyStatus === 'refused') status.textContent = marketRefusal;
   });
   market.dispatch(marketActions.feedRequested());
 };

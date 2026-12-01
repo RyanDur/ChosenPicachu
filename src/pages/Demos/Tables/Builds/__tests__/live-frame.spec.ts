@@ -3,7 +3,7 @@ import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
-import {broadcast, Feed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {broadcast, Feed, hangUp, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import liveHtml from '../LiveTable/Vanilla/live-table.html?raw';
 import {liveFill} from '../LiveTable/Vanilla';
 import {stillTable} from '../__test_support/still-table';
@@ -73,6 +73,15 @@ describe('the live frame', () => {
     await standStreaming();
 
     expect(await screen.findByRole('status')).toHaveTextContent(refusal);
+  });
+
+  test('says the feed stopped when it hangs up', async () => {
+    tradeHistoryAnswers([]);
+    const feed = await standStreaming();
+
+    hangUp(feed);
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('The feed stopped. Reload to try again.'));
   });
 
   test('after the market refuses the recent past, counts only the trades that stream in', async () => {
