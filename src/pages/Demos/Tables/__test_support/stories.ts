@@ -1,0 +1,14 @@
+import {screen, within} from '@testing-library/react';
+
+const theStories = (): HTMLElement => screen.getByRole('list', {name: 'the stories'});
+
+const linesOf = (card: HTMLElement): string[] => Array.from(card.children).map(line => line.textContent ?? '');
+
+export const tableStories = {
+  cards: (): string[][] => within(theStories()).getAllByRole('listitem').map(linesOf),
+  links: (): string[][] => within(theStories()).getAllByRole('link')
+    .map(link => [link.textContent ?? '', link.getAttribute('href') ?? '']),
+  wholeStory: (): HTMLElement => screen.getByRole('region', {name: 'The story'}),
+  wholeStoryComesFirst: (): boolean => Boolean(
+    tableStories.wholeStory().compareDocumentPosition(theStories()) & Node.DOCUMENT_POSITION_FOLLOWING)
+};
