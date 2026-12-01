@@ -1,4 +1,4 @@
-import {FC, MouseEvent, PropsWithChildren, useId, useState} from 'react';
+import {FC, MouseEvent, PropsWithChildren, useId, useReducer} from 'react';
 import * as schema from 'schemawax';
 import {has, Maybe, maybe, not} from '@ryandur/sand';
 import {classNames, useHydrated} from '@components';
@@ -56,13 +56,35 @@ const nextArrival = (banners: readonly Banner[]): number => Math.max(-1, ...bann
 const atTheNewestEnd = (travel: Travel, banners: readonly Banner[], opening: Banner): readonly Banner[] =>
   newestFirst.has(travel) ? [opening, ...banners] : [...banners, opening];
 
-const withTheNext = (travel: Travel) => (banners: readonly Banner[]): readonly Banner[] =>
+const withTheNext = (banners: readonly Banner[], travel: Travel): readonly Banner[] =>
   nextToOpen(openNews(banners))
     .map(opening => atTheNewestEnd(travel, banners, {arrival: nextArrival(banners), news: opening, open: true}))
     .orElse(banners);
 
-const closing = (closed: Banner) => (banners: readonly Banner[]): readonly Banner[] =>
+const closing = (banners: readonly Banner[], closed: Banner): readonly Banner[] =>
   banners.map(banner => banner.arrival === closed.arrival ? {...banner, open: false} : banner);
+
+type OpenedNext = {readonly type: 'openedNext'; readonly travel: Travel};
+type Closed = {readonly type: 'closed'; readonly banner: Banner};
+type Emptied = {readonly type: 'emptied'};
+
+type BannerChange = OpenedNext | Closed | Emptied;
+
+const bannerChange = {
+  openedNext: (travel: Travel): OpenedNext => ({type: 'openedNext', travel}),
+  closed: (banner: Banner): Closed => ({type: 'closed', banner}),
+  emptied: (): Emptied => ({type: 'emptied'})
+};
+
+const reduce = (banners: readonly Banner[], change: BannerChange): readonly Banner[] => {
+  switch (change.type) {
+    case 'openedNext': return withTheNext(banners, change.travel);
+    case 'closed': return closing(banners, change.banner);
+    case 'emptied': return [];
+  }
+};
+
+const noBanners: readonly Banner[] = [];
 
 const isOpen = (banner: Banner): boolean => banner.open;
 
@@ -218,8 +240,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
     'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, updateSearchParams,
     removeSearchParams
   } = useSearchParamsObject(theSettings);
-  const [banners, setBanners] = useState<readonly Banner[]>([]);
-  if (not(has(goes)) && has(banners)) setBanners([]);
+  const [banners, dispatch] = useReducer(reduce, noBanners);
+  if (not(has(goes)) && has(banners)) dispatch(bannerChange.emptied());
   const landingName = maybe(lands).map(landing => landingNames[landing]);
   const bannerId = useId();
   const hydrated = useHydrated();
@@ -259,7 +281,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
             <TextOnThePage/>
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
-                onClick={() => maybe(goes).map(travel => setBanners(withTheNext(travel)))}
+                onClick={() => maybe(goes).map(travel => dispatch(bannerChange.openedNext(travel)))}
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               {maybe(goes).either(travel => <ul id={bannerId} popover="manual"
@@ -271,7 +293,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                     <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={littleButtonLook}
                       onClick={event => {
                         focusAfterClosing(event, banners, banner);
-                        setBanners(closing(banner));
+                        dispatch(bannerChange.closed(banner));
                       }}>×</DemoButton>
                   </p>
                 </li>)}
