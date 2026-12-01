@@ -56,8 +56,8 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">What is new is where the page keeps the layout. A page has to keep
             its <PartTermLink part="why-the-popover-wins">state</PartTermLink> somewhere: here, which charts are on
             the desk and in what order. We keep it in the address, after a
-            question mark: <code className="monospaced unbroken">?charts=candles,price</code>. Every change writes a new
-            address, and the page draws whatever the address says.</p>
+            question mark: <code className="monospaced unbroken">?demos-charts=candles,price</code>. Every change
+            writes a new address, and the page draws whatever the address says.</p>
           <p className="paragraph">The address stores the state, and the browser already knows what to do with an
             address. A reload opens the same desk. A link sent to someone else opens the desk on their screen as it is
             on ours. A bookmark keeps the desk for another day. Many browsers share bookmarks between the devices we
