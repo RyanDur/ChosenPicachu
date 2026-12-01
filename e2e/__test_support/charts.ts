@@ -96,15 +96,11 @@ export const chartsPage = (page: Page) => {
     described: (words: RegExp): Locator => page.getByRole('definition').filter({hasText: words}),
     linkToThisDesk,
     listenToTheDeskLink: (): Promise<void> => linkToThisDesk.evaluate(link => {
-      const holder = link.parentElement ?? link;
       const said: string[] = [];
-      const listen = (): void => {
-        const shown = holder.querySelector('a');
-        said.push(shown?.textContent ?? '', shown?.getAttribute('href') ?? '');
-      };
+      const listen = (): void => void said.push(link.textContent ?? '', link.getAttribute('href') ?? '');
       listen();
       new MutationObserver(listen)
-        .observe(holder, {childList: true, characterData: true, subtree: true, attributes: true});
+        .observe(link, {childList: true, characterData: true, subtree: true, attributes: true});
       Reflect.set(globalThis, 'deskLinkSaid', said);
     }),
     whatTheDeskLinkSaid: (): Promise<unknown[]> => page.evaluate(() => {
