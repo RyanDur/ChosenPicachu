@@ -26,7 +26,7 @@ test('the feed says it is connecting, then that it is live', async ({page}) => {
 
 test('removing a chart leaves focus on the next chart\'s link', async ({page}) => {
   const charts = chartsPage(page);
-  await page.goto('demos/charts/?charts=price,candles');
+  await page.goto('demos/charts/?demos-charts=price,candles');
   await siteFrame(page).hydrated();
   await charts.doorway('Price line').focus();
 
@@ -36,7 +36,7 @@ test('removing a chart leaves focus on the next chart\'s link', async ({page}) =
 });
 
 const aPressOpensTheTutorial = async (page: Page, byTouch: boolean, kind: string, region: string): Promise<void> => {
-  await page.goto(`demos/charts/?charts=${kind}`);
+  await page.goto(`demos/charts/?demos-charts=${kind}`);
   await siteFrame(page).hydrated();
   const drawing = page.getByRole('region', {name: region, exact: true}).getByRole('figure');
   await drawing.scrollIntoViewIfNeeded();
@@ -45,7 +45,7 @@ const aPressOpensTheTutorial = async (page: Page, byTouch: boolean, kind: string
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
   await (byTouch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
 
-  await expect(page).toHaveURL(new RegExp(`/demos/charts/${kind}/\\?charts=${kind}$`));
+  await expect(page).toHaveURL(new RegExp(`/demos/charts/${kind}/\\?demos-charts=${kind}$`));
 };
 
 test.describe('a press in the middle of a drawing', {tag: ['@iPhone', '@desktop']}, () => {
@@ -60,7 +60,7 @@ test.describe('a press in the middle of a drawing', {tag: ['@iPhone', '@desktop'
 
 test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, () => {
   test('the chart swaps back only once the pointer has come a third of its height back', async ({page}) => {
-    await page.goto('demos/charts/?charts=price,pie');
+    await page.goto('demos/charts/?demos-charts=price,pie');
     const charts = chartsPage(page);
     const carried = await charts.carryByTheGrip('Price line');
 
@@ -76,7 +76,7 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
 
 test('a finger pressed on a chart\'s grip and taken over by the browser leaves the chart at rest', {tag: '@iPhone'}, async ({page, browserName}) => {
   test.skip(browserName !== 'chromium', 'only Chromium\'s DevTools protocol cancels a finger');
-  await page.goto('demos/charts/?charts=price,candles');
+  await page.goto('demos/charts/?demos-charts=price,candles');
   const charts = chartsPage(page);
 
   const finger = await charts.fingerOnTheGrip('Price line');

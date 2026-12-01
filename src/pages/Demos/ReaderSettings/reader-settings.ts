@@ -50,7 +50,7 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'parent-position': schema.literalUnion(...inOrder.parentPositions)
 };
 
-const deskParam = 'charts';
+const deskParam = 'demos-charts';
 
 type ReaderSettings = {
   decoders: typeof decoders;

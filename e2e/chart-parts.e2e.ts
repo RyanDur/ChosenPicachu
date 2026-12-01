@@ -44,16 +44,16 @@ test('a reader at the end of the pie part follows its foot on to the workspace, 
 });
 
 test('a reader opens the candles doorway on the workspace and comes back by the feet to the desk they left', async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?charts=candles,price');
+  await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
   await siteFrame(page).hydrated();
 
   await chartsPage(page).doorway('Candles').click();
-  await expect(page).toHaveURL(/demos\/charts\/candles\/\?charts=candles,price$/);
+  await expect(page).toHaveURL(/demos\/charts\/candles\/\?demos-charts=candles,price$/);
   await partFoot(page).link('Next: 4. Pressure').click();
   await partFoot(page).link('Next: 5. Pie').click();
   await partFoot(page).link('Next: 6. The workspace').click();
 
-  await expect(page).toHaveURL(/demos\/charts\/the-workspace\/\?charts=candles,price$/);
+  await expect(page).toHaveURL(/demos\/charts\/the-workspace\/\?demos-charts=candles,price$/);
   await expect(chartsPage(page).doorway('Candles')).toBeAttached();
   await expect(chartsPage(page).doorway('Price line')).toBeAttached();
   await expect(chartsPage(page).doorway('Pressure')).not.toBeAttached();

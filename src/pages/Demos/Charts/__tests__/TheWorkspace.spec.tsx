@@ -1,4 +1,4 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 import {TestApp} from '@__test_support/TestApp';
@@ -63,7 +63,7 @@ describe('the workspace part', () => {
 
   describe('under the desk', () => {
     test('should tell what the desk holds before any of its code', async () => {
-      render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')}/>);
+      render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles,price')}/>);
 
       const count = await theWorkspacePart.termFor(/ on the desk:$/);
 
@@ -79,7 +79,7 @@ describe('the workspace part', () => {
     });
 
     test('should count the charts on the desk and name them in order', async () => {
-      render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')}/>);
+      render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles,price')}/>);
 
       const count = await theWorkspacePart.termFor(/ on the desk:$/);
 
@@ -88,13 +88,20 @@ describe('the workspace part', () => {
     });
 
     test('should count a lone chart as one chart', async () => {
-      render(<TestApp at={chartPageAt('the-workspace', '?charts=pie')}/>);
+      render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie')}/>);
 
       expect(await theWorkspacePart.termFor(/ on the desk:$/)).toHaveTextContent(/^1 chart on the desk:$/);
     });
 
+    test('a desk saved with the old name for its charts holds those charts, and reads with the new name', async () => {
+      render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')}/>);
+
+      await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-charts=candles,price$/));
+      expect(await theWorkspacePart.termFor(/ on the desk:$/)).toHaveTextContent(/^2 charts on the desk:$/);
+    });
+
     test('should say what the page left out of the address', async () => {
-      render(<TestApp at={chartPageAt('the-workspace', '?charts=pie,bogus')}/>);
+      render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie,bogus')}/>);
 
       expect(await theWorkspacePart.description('What the page left out:'))
         .toHaveTextContent(/^“bogus” isn’t a chart\.$/);
@@ -108,7 +115,7 @@ describe('the workspace part', () => {
     });
 
     test('should give the link to this desk, which opens these charts in this order', async () => {
-      const here = chartPageAt('the-workspace', '?charts=candles,price');
+      const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
       render(<TestApp at={here} environment={{origin: 'https://reader.example'}}/>);
 
       const link = await theWorkspacePart.description('The link to this desk:');
@@ -120,10 +127,10 @@ describe('the workspace part', () => {
   });
 
   test('should offer a messy desk to try, keeping the reader\'s other dials', async () => {
-    render(<TestApp at={chartPageAt('the-workspace', '?pace=lazy&charts=candles')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?pace=lazy&demos-charts=candles')}/>);
 
     expect(await theWorkspacePart.tryLink())
-      .toHaveAttribute('href', chartPageAt('the-workspace', '?pace=lazy&charts=pie,bogus,pie,candles:day'));
+      .toHaveAttribute('href', chartPageAt('the-workspace', '?pace=lazy&demos-charts=pie,bogus,pie,candles:day'));
   });
 
   test('should say its controls\' tab stop outright, so a browser that tabs only to fields still reaches them', async () => {
@@ -134,7 +141,7 @@ describe('the workspace part', () => {
   });
 
   describe('copying the link to this desk', () => {
-    const here = chartPageAt('the-workspace', '?charts=candles,price');
+    const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
 
     test('should copy this desk\'s link and say so beside the button', async () => {
       const clipboard = clipboards.accepting();

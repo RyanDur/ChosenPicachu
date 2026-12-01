@@ -165,14 +165,14 @@ describe('The Demos page', () => {
   });
 
   test('the charts a reader set up come back when they return to the charts tab', async () => {
-    render(<TestApp at={demosAt('charts', '?charts=price,candles:day')}/>);
+    render(<TestApp at={demosAt('charts', '?demos-charts=price,candles:day')}/>);
     await demoTabs.open('Tables');
     await demoTabs.arrivedOn('Tables');
 
     await demoTabs.open('Charts');
 
     await demoTabs.arrivedOn('Charts');
-    expect(new URLSearchParams(appAddress.search().textContent).get('charts')).toBe('price,candles:day');
+    expect(new URLSearchParams(appAddress.search().textContent).get('demos-charts')).toBe('price,candles:day');
   });
 
   test('the demos page’s own address lands on the Accordions tab', async () => {

@@ -19,9 +19,9 @@ type Buckets = {
 };
 
 export const useBuckets = (): Buckets => {
-  const {buckets: bucketsDrawn, updateSearchParams, removeSearchParams} = useSearchParamsObject(
-    {buckets: boundedNumberParam(handDrawn.fewest, handDrawn.most)},
-    {buckets: handDrawn.fewest});
+  const {'demos-buckets': bucketsDrawn, updateSearchParams, removeSearchParams} = useSearchParamsObject(
+    {'demos-buckets': boundedNumberParam(handDrawn.fewest, handDrawn.most)},
+    {'demos-buckets': handDrawn.fewest});
   const allDrawn = bucketsDrawn === handDrawn.most;
   return {
     buckets: madeUpBuckets.slice(0, bucketsDrawn),
@@ -31,8 +31,8 @@ export const useBuckets = (): Buckets => {
     pie: handDrawnPie.ofBuckets(bucketsDrawn),
     allDrawn,
     addTheNextBucket: () => {
-      if (not(allDrawn)) updateSearchParams({buckets: bucketsDrawn + 1});
+      if (not(allDrawn)) updateSearchParams({'demos-buckets': bucketsDrawn + 1});
     },
-    startAgain: () => removeSearchParams(['buckets'])
+    startAgain: () => removeSearchParams(['demos-buckets'])
   };
 };

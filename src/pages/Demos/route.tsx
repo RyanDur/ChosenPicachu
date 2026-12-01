@@ -8,6 +8,7 @@ import {DemoTopics} from './demo-topics';
 import {demoTab} from './demo-tab';
 import {DemosPage} from './DemosPage';
 import {ShownTopic} from './shown-topic';
+import {ToRenamedChoices} from './ToRenamedChoices';
 import {Trading} from './Market/Trading';
 import {tableParts, tableTutorials} from './Tables';
 import {accordionParts} from './Accordions/part-pages';
@@ -65,7 +66,7 @@ const DemoHeader: FC = () => useAddressedDemo().whenShown(({topic, pageName, lis
 export const ErrorBoundary: FC = () => <><DemoHeader/><main className={mainLook}><PageError/></main></>;
 
 export const Room: FC = () => useAddressedDemo().shownOr(
-  ({topic}) => <><DemoHeader/><main className={mainLook}><Trading>
+  ({topic}) => <ToRenamedChoices><DemoHeader/><main className={mainLook}><Trading>
     <ShownTopic value={topic}><DemosPage><Outlet/></DemosPage></ShownTopic>
-  </Trading></main></>,
+  </Trading></main></ToRenamedChoices>,
   () => <NoSuchRoom/>);
