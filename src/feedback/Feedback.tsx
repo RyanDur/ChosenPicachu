@@ -1,10 +1,11 @@
 import {FC, KeyboardEvent, MouseEvent, SubmitEvent, SyntheticEvent, useContext} from 'react';
-import {useHref, useLocation, useMatch, useSearchParams} from 'react-router';
+import {useHref, useLocation, useMatch} from 'react-router';
 import {empty, has, is, maybe, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {usePageName} from '@page-name';
 import {useHydrated} from '@components';
 import {Paths} from '@navigation';
+import {useSearchParamsWithNewNames} from '@navigation/search-params';
 import {trouble} from '@transport';
 import {github} from './github';
 import {feedbackChange} from './feedbackChange';
@@ -57,7 +58,7 @@ export const Feedback: FC = () => {
   const location = useLocation();
   const {pathname} = location;
   const sentFrom = `${Paths.site}${useHref(location)}`;
-  const [params] = useSearchParams();
+  const params = useSearchParamsWithNewNames();
   const onTheGallery = is(useMatch({path: Paths.artGallery, end: false}));
   const threadPath = is(useMatch({path: Paths.artGallery, end: true})) ? withItsSlash(pathname) : pathname;
   const pageName = usePageName();
