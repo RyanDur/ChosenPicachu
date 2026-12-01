@@ -6,7 +6,7 @@ import {
 } from '../ReaderSettings';
 
 export type {Motion, Origin};
-export type Settings = Pick<Placement, 'enter' | 'stack'> & {
+export type Settings = Placement & {
   pace: Pace;
   origin: Origin;
   motion: Motion;

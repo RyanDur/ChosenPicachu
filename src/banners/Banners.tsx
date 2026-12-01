@@ -11,7 +11,7 @@ const raisedOverThePage = (banner: HTMLElement | null) => {
 };
 
 export const Banners: FC = () => {
-  const {banners, placement: {side, align, enter, stack}} = useBanners();
+  const {banners, placement: {enter, stack}} = useBanners();
   const dispatchBanner = useBannerDispatch();
 
   const left = ({id, leaving}: Banner) => (event: TransitionEvent<HTMLLIElement>) => {
@@ -24,7 +24,7 @@ export const Banners: FC = () => {
 
   return has(banners) &&
     <section id="banners" role="alert" popover="manual" ref={raisedOverThePage}
-      className={classNames('banners unfilled', side, align, `from-${enter}`, `stack-${stack}`)}>
+      className={classNames('banners unfilled top center', `from-${enter}`, `stack-${stack}`)}>
       <ul className="troubles">
         {banners.map(banner =>
           <li key={banner.id} onTransitionEnd={left(banner)}
