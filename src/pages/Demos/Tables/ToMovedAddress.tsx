@@ -1,8 +1,7 @@
 import {FC} from 'react';
 import {Location, Navigate, Path, useLocation, useSearchParams} from 'react-router';
-import {empty, Maybe, maybe, not} from '@ryandur/sand';
+import {empty, Maybe, maybe} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {addressQuery} from '@navigation/search-params';
 import {retiredChoices} from './retired-choices';
 import {ToLiveChoices} from './ToLiveChoices';
 import {tableTutorials} from './tutorial-pages';
@@ -19,7 +18,7 @@ const tellers = new Map<string, TablePart>([
 
 const carrying = (params: URLSearchParams, hash: string) => (pathname: string): Path => ({
   pathname,
-  search: addressQuery.from(new URLSearchParams([...params].filter(([name]) => not(retiredChoices.has(name))))),
+  search: retiredChoices.searchWithout(params),
   hash
 });
 
