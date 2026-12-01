@@ -4,6 +4,9 @@ import {exhibitReads} from './exhibit-reads';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
+type Place = 'at the top left corner' | 'at the top edge' | 'at the top right corner' | 'at the left edge' | 'in the middle'
+  | 'at the right edge' | 'at the bottom left corner' | 'at the bottom edge' | 'at the bottom right corner';
+
 type ResultLabel = 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'Compared with:';
 
 const exhibitRegion = (): Promise<HTMLElement> =>
@@ -12,9 +15,20 @@ const exhibitRegion = (): Promise<HTMLElement> =>
 const comesFrom = async (): Promise<HTMLElement> =>
   within(await exhibitRegion()).getByRole('group', {name: 'It comes from the'});
 
+const itLands = async (): Promise<HTMLElement> =>
+  within(await exhibitRegion()).getByRole('group', {name: 'It lands'});
+
+const place = async (named: Place): Promise<HTMLElement> => within(await itLands()).getByRole('button', {name: named});
+
 const side = async (named: Side): Promise<HTMLElement> => within(await comesFrom()).getByRole('button', {name: named});
 
 export const bannerAtTheWindowsEdge = {
+  places: async (): Promise<string[]> => within(await itLands()).getAllByRole('button')
+    .map(cell => cell.getAttribute('aria-label') ?? ''),
+  pressedPlaces: async (): Promise<string[]> => within(await itLands()).queryAllByRole('button', {pressed: true})
+    .map(cell => cell.getAttribute('aria-label') ?? ''),
+  landsAt: async (named: Place): Promise<void> => userEvent.click(await place(named)),
+  landingName: async (): Promise<string> => within(await itLands()).getByRole('status').textContent ?? '',
   side,
   comesFromThe: async (named: Side): Promise<void> => userEvent.click(await side(named)),
   pressedSides: async (): Promise<string[]> => within(await comesFrom()).queryAllByRole('button', {pressed: true})
