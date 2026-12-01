@@ -11,10 +11,15 @@ import './TableFrame.css';
 const bodyOf = (frame: HTMLIFrameElement): Maybe<HTMLElement> =>
   maybe(frame.contentDocument).mBind(({body}) => maybe(body));
 
-const measured = (body: HTMLElement, dispatch: (change: TableFrameChange) => void): void => {
-  const height = Math.ceil(body.getBoundingClientRect().height);
-  if (height > 0) {
-    dispatch(tableFrameChange.grown(height));
+const blockPaddingOf = (frame: HTMLIFrameElement): number => {
+  const {paddingBlockStart, paddingBlockEnd} = getComputedStyle(frame);
+  return parseFloat(paddingBlockStart) + parseFloat(paddingBlockEnd);
+};
+
+const measured = (frame: HTMLIFrameElement, body: HTMLElement, dispatch: (change: TableFrameChange) => void): void => {
+  const contentHeight = Math.ceil(body.getBoundingClientRect().height);
+  if (contentHeight > 0) {
+    dispatch(tableFrameChange.grown(contentHeight + blockPaddingOf(frame)));
   }
 };
 
@@ -30,8 +35,9 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     .cancel, [assembled, tradeFeed, tradeHistory, tradeProduct, dispatchBanner]);
 
   useEffect(() => maybe(frame).map(watched => {
-    const watcher = new ResizeObserver(() => bodyOf(watched).map(body => measured(body, dispatch)));
+    const watcher = new ResizeObserver(() => bodyOf(watched).map(body => measured(watched, body, dispatch)));
     watcher.observe(watched);
+    bodyOf(watched).map(body => watcher.observe(body));
     return () => watcher.disconnect();
   }).orElse(() => undefined), [frame]);
 
@@ -43,7 +49,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       style={has(height) ? {'--stage-block-size': `${height}px`} : undefined}
       onLoad={event => {
         dispatch(tableFrameChange.loaded(event.currentTarget));
-        bodyOf(event.currentTarget).map(body => measured(body, dispatch));
+        bodyOf(event.currentTarget).map(body => measured(event.currentTarget, body, dispatch));
       }}
       srcDoc={frameMarkup}/>}
     {not(stood) && children}
