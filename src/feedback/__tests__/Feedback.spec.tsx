@@ -263,6 +263,15 @@ describe('Feedback about the page', () => {
 
     expect(await feedback.pageThread()).toHaveAttribute('href', 'https://github.test/discussions/9');
   });
+  test('should find a museum’s thread from the gallery’s address written without its last slash', async () => {
+    setupAICAllArtResponse(aicArtResponse);
+    githubHoldingAThread('Feedback: Gallery (/gallery/?tab=aic)');
+    render(<TestApp at="/gallery?gallery-tab=aic"/>);
+
+    await feedback.open();
+
+    expect(await feedback.pageThread()).toHaveAttribute('href', 'https://github.test/discussions/9');
+  });
 });
 
 describe('Feedback when GitHub refuses', () => {

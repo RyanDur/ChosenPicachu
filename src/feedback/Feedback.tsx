@@ -1,6 +1,6 @@
 import {FC, KeyboardEvent, MouseEvent, SubmitEvent, SyntheticEvent, useContext} from 'react';
-import {useHref, useLocation, useSearchParams} from 'react-router';
-import {empty, has, maybe, not} from '@ryandur/sand';
+import {useHref, useLocation, useMatch, useSearchParams} from 'react-router';
+import {empty, has, is, maybe, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {usePageName} from '@page-name';
 import {useHydrated} from '@components';
@@ -49,6 +49,8 @@ const NoteStatus: FC = () => {
   return <SentNoteLink/>;
 };
 
+const withItsSlash = (pathname: string): string => pathname.endsWith('/') ? pathname : `${pathname}/`;
+
 export const Feedback: FC = () => {
   const hydrated = useHydrated();
   const {feedbackToken, feedbackEndpoint} = useEnvironment();
@@ -56,16 +58,16 @@ export const Feedback: FC = () => {
   const {pathname} = location;
   const sentFrom = `${Paths.site}${useHref(location)}`;
   const [params] = useSearchParams();
+  const onTheGallery = is(useMatch({path: Paths.artGallery, end: false}));
   const pageName = usePageName();
   const [draft, dispatch] = useContext(drafting);
   if (empty(feedbackToken)) {
     return null;
   }
 
-  const onTheGallery = pathname.startsWith(Paths.artGallery);
   // the discussions on GitHub are titled with each museum's address from before its name became gallery-tab
   const pageThread = maybe(onTheGallery ? params.get('gallery-tab') : undefined)
-    .map(museum => `${pathname}?tab=${museum}`).orElse(pathname);
+    .map(museum => `${withItsSlash(pathname)}?tab=${museum}`).orElse(pathname);
 
   const opening = (event: MouseEvent<HTMLButtonElement>) => {
     event.currentTarget.focus();
