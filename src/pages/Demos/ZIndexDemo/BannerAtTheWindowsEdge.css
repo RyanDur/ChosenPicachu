@@ -4,26 +4,24 @@
 
   .lands {
     display: grid;
-    justify-items: center;
-    gap: var(--base);
+    grid-template-columns: repeat(3, max-content);
+    justify-content: center;
+    gap: var(--base-x-0_5);
 
     .lands-label {
       margin-inline: auto;
     }
 
-    .lands-grid {
-      display: grid;
-      grid-template-columns: repeat(3, max-content);
-      gap: var(--base-x-0_5);
-
-      .lands-cell {
-        inline-size: var(--base-x-3);
-        block-size: var(--base-x-3);
-        padding: 0;
-      }
+    .lands-cell {
+      inline-size: var(--base-x-3);
+      block-size: var(--base-x-3);
+      padding: 0;
     }
 
     .lands-name {
+      grid-column: 1 / -1;
+      justify-self: center;
+      margin-block-start: var(--base-x-0_5);
       min-block-size: 1lh;
     }
   }
