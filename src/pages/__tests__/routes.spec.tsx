@@ -329,6 +329,27 @@ describe('the rail goes straight to the first tab', () => {
     expect(site.railLink('Practice')).toHaveAttribute('href', practiceAt('structure'));
   });
 
+  test('should open Practice on the tab the reader left for the Record', async () => {
+    render(<TestApp at={practiceAt('behavior')}/>);
+    await site.followRail('Record');
+    await site.arrivedAt('Record');
+
+    await site.followRail('Practice');
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
+  });
+
+  test('should leave the Practice place out of the address once Practice is open again', async () => {
+    render(<TestApp at={practiceAt('behavior')}/>);
+    await site.followRail('Record');
+    await site.arrivedAt('Record');
+
+    await site.followRail('Practice');
+
+    await site.arrivedAt('Practice');
+    expect(appAddress.search()).not.toHaveTextContent('practice-place');
+  });
+
   test('should link Gallery to the Art Institute\'s first page of eight works', async () => {
     render(<TestApp at={Paths.home}/>);
 
@@ -361,7 +382,7 @@ describe('the rail goes straight to the first tab', () => {
 
     expect(site.railLink('Users')).toHaveAttribute('href', `${Paths.users}?demos-world=vanilla&gallery-tab=harvard&gallery-page=2`);
     expect(site.railLink('Gallery'))
-      .toHaveAttribute('href', `${Paths.artGallery}?demos-world=vanilla&gallery-page=1&gallery-size=8&gallery-tab=aic`);
+      .toHaveAttribute('href', `${Paths.artGallery}?demos-world=vanilla&demos-place=tables&gallery-page=1&gallery-size=8&gallery-tab=aic`);
   });
 });
 

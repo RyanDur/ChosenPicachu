@@ -5,6 +5,8 @@ import {demosAt} from '@pages/Demos/__test_support';
 import {recordAddress} from '@pages/Record';
 import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
 
+const leftOnStructure = '?practice-place=structure';
+
 const tableOfContents = 'The page’s table of contents. Each landmark, with its element and, where it has one, its name.';
 
 describe('the Structure practice tab', () => {
@@ -93,21 +95,21 @@ describe('the Structure practice tab', () => {
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linkUnder('ARIA last', 'Why a fixed banner still loses'))
-      .toHaveAttribute('href', demosAt('z-index/why-a-fixed-banner-still-loses'));
+      .toHaveAttribute('href', demosAt('z-index/why-a-fixed-banner-still-loses', leftOnStructure));
   });
 
   test('should send the popover menu that carries no role to the z-index page that shows it', async () => {
     render(<TestApp at={practiceAt('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
-    expect(practicePage.linkUnder('ARIA last', 'Why the popover wins')).toHaveAttribute('href', demosAt('z-index/why-the-popover-wins'));
+    expect(practicePage.linkUnder('ARIA last', 'Why the popover wins')).toHaveAttribute('href', demosAt('z-index/why-the-popover-wins', leftOnStructure));
   });
 
   test('should send the pile’s Expand button to the z-index page that draws the pile', async () => {
     render(<TestApp at={practiceAt('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
-    expect(practicePage.linkUnder('ARIA last', 'Why Third is on top')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top'));
+    expect(practicePage.linkUnder('ARIA last', 'Why Third is on top')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', leftOnStructure));
   });
 
   test('should send each part of the drag-sortable table to its source, and the menu’s three components to the z-index page that defines a component', async () => {
@@ -119,7 +121,7 @@ describe('the Structure practice tab', () => {
       ['ResizeHandle', `${Paths.repo}/blob/main/src/components/DragSortableTable/ResizeHandle.tsx`],
       ['SortMenu', `${Paths.repo}/blob/main/src/components/DragSortableTable/SortMenu.tsx`],
       ['DraggableColumn', `${Paths.repo}/blob/main/src/components/DragSortableTable/DraggableColumn.tsx`],
-      ['Why the popover wins', demosAt('z-index/why-the-popover-wins')]
+      ['Why the popover wins', demosAt('z-index/why-the-popover-wins', leftOnStructure)]
     ]));
   });
 
@@ -183,7 +185,7 @@ describe('the Structure practice tab', () => {
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linksUnder('The skeleton, and a name where a landmark repeats')).toEqual(expect.arrayContaining([
-      ['Let’s build this feature', demosAt('z-index/lets-build-this-feature')]
+      ['Let’s build this feature', demosAt('z-index/lets-build-this-feature', leftOnStructure)]
     ]));
   });
 
