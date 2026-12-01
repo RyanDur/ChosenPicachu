@@ -96,6 +96,7 @@ export const tablesTab = {
   },
   columnHeader: (name: string): HTMLElement => screen.getByRole('columnheader', {name}),
   table: (name: string): Headers => headersOf(screen.getByRole('table', {name})),
+  sketchNamed: (name: string): Promise<HTMLElement> => screen.findByRole('table', {name}, untilTheTablesTabRenders),
   sketchHeaders: async (exhibit: string): Promise<Headers> => headersOf(await sketch(exhibit)),
   sketchCells: async (exhibit: string): Promise<(string | null)[]> =>
     within(await sketch(exhibit)).getAllByRole('cell').map(cell => cell.textContent),

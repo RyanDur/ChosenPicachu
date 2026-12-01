@@ -234,6 +234,12 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect((await tablesTab.sketchHeaders(theSketchDrawn)).rows).toHaveLength(5);
   });
 
+  test('the sketch’s table is named for what it shows', async () => {
+    render(<TestApp at={theSketchsPage}/>);
+
+    expect(await tablesTab.sketchNamed(theSketchDrawn)).toBeVisible();
+  });
+
   test('the sketch’s page says its place among the parts', async () => {
     render(<TestApp at={theSketchsPage}/>);
 

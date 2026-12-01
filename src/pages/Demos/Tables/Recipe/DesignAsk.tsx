@@ -69,8 +69,11 @@ const cellNeedsLook = 'muted-rule-after muted-rule-below';
 const cellLook = `cell ${cellNeedsLook}`;
 const rowHeaderLook = `row-header cell ${cellNeedsLook}`;
 
+const sketchName = 'The sketch: periods down the side, measures across the top';
+
 const Sketch: FC = () =>
   <table className="sketched fancy-table">
+    <caption className="off-screen">{sketchName}</caption>
     <thead>
       <tr className="row">
         <th className={headerLook} scope="col">lookback</th>
@@ -115,7 +118,7 @@ export const DesignAsk: FC = () => {
           </tr>)}
       </tbody>
     </table>
-    <Exhibit kind="Sketch" name="The sketch: periods down the side, measures across the top"><Sketch/></Exhibit>
+    <Exhibit kind="Sketch" name={sketchName}><Sketch/></Exhibit>
     <section aria-labelledby={settledId}>
       <h3 id={settledId} className={headingLook}>what the sketch settles</h3>
       <ul className="design-list bulleted">
