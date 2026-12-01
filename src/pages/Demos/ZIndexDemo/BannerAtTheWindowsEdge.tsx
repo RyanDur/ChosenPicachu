@@ -182,7 +182,7 @@ const theListsRules = (direction: Direction): Line[] => [
   ...lines.marked(lines.fromTheExhibit([
     ...carve.unit(sheet, `.goes-${direction} {`),
     ...carve.unit(sheet, ':where(.goes-down'),
-    ...carve.unit(sheet, '.banner-item.leaving {')
+    ...carve.unit(sheet, '.banner-item.closed {')
   ]))
 ];
 
@@ -238,7 +238,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
                 className={classNames(listClasses({lands, from}, direction), 'unfilled')}>
                 {news.map(item => <li key={item}
-                  className={classNames(itemClasses(from), not(open.includes(item)) && 'leaving')}>
+                  className={classNames(itemClasses(from), not(open.includes(item)) && 'closed')}>
                   <p className={bannerLook}>
                     <span>{item}</span>
                     <DemoButton type="button" aria-label={`dismiss ${item}`} className={littleButtonLook}
@@ -281,7 +281,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
         from. Leaving, it would drop out of the top layer at once, so transition-property holds display and overlay,
         with allow-discrete, until the slide out ends, where the browser supports overlay.</ResultLine>}
       {has(goes) && <ResultLine label="More than one:">the popover becomes a panel, and each banner is an item in its
-        list. Script shows the panel and opens an item. When we press ×, script gives that item the class leaving.
+        list. Script shows the panel and opens an item. When we press ×, script gives that item the class closed.
         The style sheet hides it with display: none, and allow-discrete makes that wait until any slide has
         ended.</ResultLine>}
       {has(from) &&

@@ -75,7 +75,7 @@
     gap: var(--base);
   }
 
-  .banner-item.leaving {
+  .banner-item.closed {
     display: none;
   }
 
@@ -84,7 +84,7 @@
       translate 0.6s,
       display 0.6s allow-discrete;
 
-    &.leaving {
+    &.closed {
       translate: var(--away);
     }
 
