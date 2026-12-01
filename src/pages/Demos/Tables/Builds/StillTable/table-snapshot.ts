@@ -8,4 +8,4 @@ export type Snapshot = {
   refused: boolean;
 };
 
-export const StillSnapshot = createContext<Snapshot>({rows: marketSnapshot.waitingRows, busy: true, refused: false});
+export const TableSnapshot = createContext<Snapshot>({rows: marketSnapshot.waitingRows, busy: true, refused: false});

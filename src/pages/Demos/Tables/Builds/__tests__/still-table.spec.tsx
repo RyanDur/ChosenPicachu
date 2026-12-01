@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {Lookback} from '@pages/Demos/Market';
 import {measuresFor} from '../../Aggregations/__test_support';
-import {StillSnapshot, StillTable} from '../StillTable';
+import {TableSnapshot, StillTable} from '../StillTable';
 import {stillTable} from '../__test_support/still-table';
 import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
 import {tableShape} from '../../Frame/__test_support';
@@ -12,25 +12,25 @@ const rows = [12, 58, 171, 702, 4118].map((trades, at) => measuresFor(keys[at], 
 
 describe('the still table', () => {
   test('heads each column with its measure', () => {
-    render(<StillSnapshot value={{rows, busy: false, refused: false}}><StillTable/></StillSnapshot>);
+    render(<TableSnapshot value={{rows, busy: false, refused: false}}><StillTable/></TableSnapshot>);
 
     expect(stillTable.columnNames()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
   });
 
   test('heads each row with its lookback', () => {
-    render(<StillSnapshot value={{rows, busy: false, refused: false}}><StillTable/></StillSnapshot>);
+    render(<TableSnapshot value={{rows, busy: false, refused: false}}><StillTable/></TableSnapshot>);
 
     expect(stillTable.rowNames()).toEqual(lookbacks);
   });
 
   test('a number sits where its lookback and its measure cross', () => {
-    render(<StillSnapshot value={{rows, busy: false, refused: false}}><StillTable/></StillSnapshot>);
+    render(<TableSnapshot value={{rows, busy: false, refused: false}}><StillTable/></TableSnapshot>);
 
     expect(stillTable.numberAt('this hour', 'trades')).toBe('702');
   });
 
   test('holds no grip, no menu and no handle', () => {
-    render(<StillSnapshot value={{rows, busy: false, refused: false}}><StillTable/></StillSnapshot>);
+    render(<TableSnapshot value={{rows, busy: false, refused: false}}><StillTable/></TableSnapshot>);
 
     expect(stillTable.controls()).toEqual([]);
   });

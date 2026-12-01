@@ -2,11 +2,11 @@ import {FC} from 'react';
 import {headerCellLook} from './headerCellLook';
 import {rowHeaderLook} from './rowHeaderLook';
 import {numberCellLook} from './numberCellLook';
-import {useStillSnapshot} from './useStillSnapshot';
+import {useTableSnapshot} from './useTableSnapshot';
 import '../still-table.css';
 
 export const StillTable: FC = () => {
-  const {rows, busy} = useStillSnapshot();
+  const {rows, busy} = useTableSnapshot();
   return <section aria-label="the still table" className="still-table focus-ringed" tabIndex={0}>
     <table className="fancy-table" aria-busy={busy}>
       <caption className="off-screen">Totals by lookback</caption>
