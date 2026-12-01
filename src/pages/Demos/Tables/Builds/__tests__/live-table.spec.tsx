@@ -6,9 +6,12 @@ import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
-import {Trading, useMarketDispatch} from '@pages/Demos/Market/Trading';
+import {Trading, useMarketDispatch, useMarketRead} from '@pages/Demos/Market/Trading';
+import {marketReads} from '@pages/Demos/Market';
+import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {ticked} from '../../__test_support/ticked';
 import {LiveTable} from '../LiveTable';
+import {LiveTableInItsWorld} from '../../LiveTableInItsWorld';
 import {stillTable} from '../__test_support/still-table';
 import liveHtml from '../LiveTable/Vanilla/live-table.html?raw';
 import {tableShape} from '../../Frame/__test_support';
@@ -17,7 +20,7 @@ const now = 1700000000000;
 
 const theLiveTableStreaming = async (environment: {tradeHistory?: string} = {}) => {
   const feed = await listeningFeed();
-  render(<TestApp at="/" feed={feed} environment={environment}><Trading><LiveTable/></Trading></TestApp>);
+  render(<TestApp at="/" feed={feed} environment={environment}><Trading><LiveTableInItsWorld/></Trading></TestApp>);
   await feedIsSubscribed(feed);
   return feed;
 };
@@ -89,10 +92,20 @@ describe('the live table', () => {
       useEffect(() => dispatch(arrangements.rowMoved('session', 0, ['minute', 'five-minutes', 'fifteen-minutes', 'hour', 'session'])), [dispatch]);
       return null;
     };
-    render(<TestApp at="/"><Trading><MovesTheSession/><LiveTable/></Trading></TestApp>);
+    render(<TestApp at="/"><Trading><MovesTheSession/><LiveTableInItsWorld/></Trading></TestApp>);
     await waitFor(() => expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'false'));
 
     expect(stillTable.rowNames()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session']);
+  });
+
+  test('as the Vanilla frame’s stand-in, keeps part 4’s dashes though the page’s store has the recent past', async () => {
+    tradeHistoryAnswers(recentTradesNewestFirst);
+    const SaysTheRecentPast: FC = () => <p>{useMarketRead(marketReads.historyStatus)}</p>;
+    render(<TestApp at="/"><Trading><SaysTheRecentPast/><LiveTable/></Trading></TestApp>);
+    await screen.findByText('arrived');
+
+    expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
+    expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'true');
   });
 
   test('while it waits, Vanilla stands the same table React renders', async () => {
