@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {siteFrame, tablesDemo} from './__test_support';
+import {documentScrollY, hydration, siteFrame, tablesDemo} from './__test_support';
 
 test('a link saved to the old Development address lands on its Practice tab, and Back returns to where it was followed from', async ({page}) => {
   await page.goto('');
@@ -67,6 +67,22 @@ test('a link saved to one story while the address named another lands on the par
 
   await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
   await expect(page.getByRole('heading', {level: 2, name: 'Read the market in a table'})).toBeVisible();
+});
+
+test('a reader who scrolls a tables part opened from a link with a retired choice keeps their place once the choice is dropped', async ({page}) => {
+  const address = 'demos/tables/the-still-table/?sort=menu';
+  const script = hydration(page);
+  await script.holdBack(address);
+  await page.goto(address);
+  await page.mouse.wheel(0, 400);
+  await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
+  const scrolledTo = await documentScrollY(page);
+
+  await script.release();
+
+  await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
+  await siteFrame(page).hydrated();
+  expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
 });
 
 test.describe('a reader with script turned off', () => {
