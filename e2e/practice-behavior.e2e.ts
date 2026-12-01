@@ -7,7 +7,7 @@ test('a reader who follows the tables demo link on the Behavior tab lands where 
 
   await practicePage(page).link('tables demo').click();
 
-  await expect(page).toHaveURL(/\/demos\/tables\/resize\/$/);
+  await expect(page).toHaveURL(/\/demos\/tables\/resize\/\?practice-place=behavior$/);
   const world = pillSwitch(page, 'world');
   await expect(world.wordsOf('React')).toBeVisible();
   await expect(world.wordsOf('Vanilla')).toBeVisible();

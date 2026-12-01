@@ -434,7 +434,8 @@ describe('the rail goes straight to the first tab', () => {
 
     await site.nav();
 
-    expect(site.railLink('Users')).toHaveAttribute('href', `${Paths.users}?demos-world=vanilla&gallery-tab=harvard&gallery-page=2`);
+    expect(site.railLink('Users'))
+      .toHaveAttribute('href', `${Paths.users}?demos-world=vanilla&gallery-tab=harvard&gallery-page=2&demos-place=tables`);
     expect(site.railLink('Gallery'))
       .toHaveAttribute('href', `${Paths.artGallery}?demos-world=vanilla&demos-place=tables&gallery-page=1&gallery-size=8&gallery-tab=aic`);
   });

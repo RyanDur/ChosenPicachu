@@ -1,18 +1,16 @@
-import {not} from '@ryandur/sand';
+import {createSearchParams} from 'react-router';
 import {Paths} from '@navigation';
-import {addressQuery, useSearchParamsOnceHydrated} from '@navigation/search-params';
+import {CarriedAddress, useCarriedAddress} from '@navigation/search-params';
 
 type AddingPlaces = {
-  adding: string;
-  copying: (id: string) => string;
+  adding: CarriedAddress;
+  copying: (id: string) => CarriedAddress;
 };
 
-const theUsersOwn = ['id', 'mode'];
-
 export const useAddingPlaces = (): AddingPlaces => {
-  const shown = useSearchParamsOnceHydrated();
-  const others = [...shown].filter(([name]) => not(theUsersOwn.includes(name)));
-  const placeWith = (chosen: [string, string][]): string =>
-    `${Paths.users}${addressQuery.from(new URLSearchParams([...others, ...chosen]))}`;
-  return {adding: placeWith([]), copying: id => placeWith([['id', id]])};
+  const leavingTheOpenUser = useCarriedAddress().without(['id', 'mode']);
+  return {
+    adding: leavingTheOpenUser.at(Paths.users),
+    copying: id => leavingTheOpenUser.at(`${Paths.users}?${createSearchParams({id})}`)
+  };
 };

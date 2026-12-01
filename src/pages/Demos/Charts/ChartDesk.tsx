@@ -1,9 +1,8 @@
 import {Entry, Item, Menu} from '@components/Menu';
 import {FC, useState} from 'react';
-import {Link} from 'react-router';
 import {maybe, Maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
-import {useCarriedAddress} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/search-params';
 import {chartKinds} from './chart-kinds';
 import {chartsBook} from './charts-book';
 import {feedStatus} from './feed-status';
@@ -30,7 +29,6 @@ const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
 
 export const ChartDesk: FC = () => {
   const {tradeProduct} = useEnvironment();
-  const carried = useCarriedAddress();
   const status = useMarketRead(marketReads.feedStatus);
   const {seats, absentKinds, add, remove, reorder} = useDesk();
   const [report, setReport] = useState('');
@@ -87,9 +85,9 @@ export const ChartDesk: FC = () => {
         onDragOver={travel}
         onDrop={event => event.preventDefault()}
         onDragEnd={release}>
-        <Link className="doorway focal" to={carried(chartsBook.address(kind))} onKeyDown={keys(at)}>
+        <CarriedLink className="doorway focal" to={chartsBook.address(kind)} onKeyDown={keys(at)}>
           <span className="off-screen">{`${chartKinds.names[kind]} tutorial`}</span>
-        </Link>
+        </CarriedLink>
         {plural && <Grip onPressed={() => arm(at)} onReleased={disarm}/>}
         {chartKinds.match(kind, {
           price: () => <PriceChart id={`chart-${kind}`}>{dismissal}</PriceChart>,

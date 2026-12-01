@@ -1,16 +1,14 @@
 import {FC} from 'react';
-import {Link, useLocation} from 'react-router';
-import {addressQuery, useSearchParamsOnceHydrated} from '@navigation/search-params';
+import {createSearchParams, useLocation} from 'react-router';
+import {CarriedLink} from '@navigation/search-params';
 import {readerSettings} from '../ReaderSettings';
 
 const messyDesk = 'pie,bogus,pie,candles:day';
 
 export const MessyDeskLink: FC = () => {
-  const shown = useSearchParamsOnceHydrated();
   const {pathname} = useLocation();
-  const kept = new URLSearchParams(shown);
-  kept.set(readerSettings.deskParam, messyDesk);
-  return <Link className="signpost" to={`${pathname}${addressQuery.from(kept)}`} preventScrollReset>
+  return <CarriedLink className="signpost"
+    to={`${pathname}?${createSearchParams({[readerSettings.deskParam]: messyDesk})}`} preventScrollReset>
     try <code className="monospaced">{messyDesk}</code>
-  </Link>;
+  </CarriedLink>;
 };
