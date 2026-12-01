@@ -46,14 +46,19 @@ const nextToOpen = (open: readonly News[]): Maybe<News> => {
   return maybe(closed.find(item => news.indexOf(item) > last)).or(() => maybe(closed[0]));
 };
 
-const withTheNext = (open: readonly News[]): readonly News[] =>
-  nextToOpen(open).map(item => [...open, item]).orElse(open);
+type Banner = {news: News; open: boolean};
 
-const without = (closing: News) => (open: readonly News[]): readonly News[] =>
-  open.filter(item => item !== closing);
+const allClosed: readonly Banner[] = news.map(item => ({news: item, open: false}));
 
-const inArrivalOrder = (open: readonly News[]): readonly News[] =>
-  [...open, ...news.filter(item => not(open.includes(item)))];
+const openNews = (banners: readonly Banner[]): readonly News[] =>
+  banners.filter(banner => banner.open).map(banner => banner.news);
+
+const withTheNext = (banners: readonly Banner[]): readonly Banner[] => nextToOpen(openNews(banners))
+  .map(opening => [...banners.filter(banner => banner.news !== opening), {news: opening, open: true}])
+  .orElse(banners);
+
+const closing = (closed: News) => (banners: readonly Banner[]): readonly Banner[] =>
+  banners.map(banner => banner.news === closed ? {...banner, open: false} : banner);
 
 const bannerLook = 'wrapping-row plan-mint hairline-outline rounded-corners lifted caption';
 
@@ -201,8 +206,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
     'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, updateSearchParams,
     removeSearchParams
   } = useSearchParamsObject(theSettings);
-  const [open, setOpen] = useState<readonly News[]>([]);
-  if (not(has(goes)) && has(open)) setOpen([]);
+  const [banners, setBanners] = useState(allClosed);
+  if (not(has(goes)) && has(openNews(banners))) setBanners(allClosed);
   const landingName = maybe(lands).map(landing => landingNames[landing]);
   const bannerId = useId();
   const hydrated = useHydrated();
@@ -235,17 +240,17 @@ export const BannerAtTheWindowsEdge: FC = () => {
             <TextOnThePage/>
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
-                onClick={() => maybe(goes).map(() => setOpen(withTheNext))}
+                onClick={() => maybe(goes).map(() => setBanners(withTheNext))}
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
                 className={classNames(listClasses({lands, from}, direction), 'unfilled')}>
-                {inArrivalOrder(open).map(item => <li key={item} inert={not(open.includes(item))}
-                  className={classNames(itemClasses(from), not(open.includes(item)) && 'closed')}>
+                {banners.map(({news: item, open}) => <li key={item} inert={not(open)}
+                  className={classNames(itemClasses(from), not(open) && 'closed')}>
                   <p className={bannerLook}>
                     <span>{item}</span>
                     <DemoButton type="button" aria-label={`dismiss ${item}`} className={littleButtonLook}
-                      onClick={() => setOpen(without(item))}>×</DemoButton>
+                      onClick={() => setBanners(closing(item))}>×</DemoButton>
                   </p>
                 </li>)}
               </ul>, () => <p id={bannerId} popover="manual" className={classNames(bannerClasses({lands, from}), bannerLook)}>
