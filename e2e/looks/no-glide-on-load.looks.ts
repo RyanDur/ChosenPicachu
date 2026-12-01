@@ -30,14 +30,16 @@ const landingOnceHydrated = async (radio: Locator): Promise<Landing> => {
 
 const fixedLandingOn = async (browser: Browser, query: string): Promise<Landing> => {
   const context = await browser.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'no-preference'});
-  const page = await context.newPage();
-  await page.goto(`${stage}demos/z-index/how-position-places-a-box/${query}`);
-  test.skip(!await page.evaluate(() => CSS.supports('anchor-scope: --x')),
-    'without anchor positioning the chosen pill fills itself, so there is no highlight to glide');
-  const fixed = page.getByRole('group', {name: 'Second’s position is'}).getByRole('radio', {name: 'fixed', exact: true});
-  const landing = await landingOnceHydrated(fixed);
-  await context.close();
-  return landing;
+  try {
+    const page = await context.newPage();
+    await page.goto(`${stage}demos/z-index/how-position-places-a-box/${query}`);
+    test.skip(!await page.evaluate(() => CSS.supports('anchor-scope: --x')),
+      'without anchor positioning the chosen pill fills itself, so there is no highlight to glide');
+    const fixed = page.getByRole('group', {name: 'Second’s position is'}).getByRole('radio', {name: 'fixed', exact: true});
+    return await landingOnceHydrated(fixed);
+  } finally {
+    await context.close();
+  }
 };
 
 test('part 2 opened on ?demos-second-position=fixed has its highlight on fixed at hydration, with nothing gliding', async ({browser}) => {
