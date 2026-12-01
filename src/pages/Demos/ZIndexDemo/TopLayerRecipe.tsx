@@ -92,10 +92,11 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
           needs. The site’s reset sets every section’s margins to 0, so the banner’s own two classes place
           it: <code className="monospaced">top</code> and <code className="monospaced">center</code>.</Says>
         <Says>On this page <code className="monospaced">margin-block</code> is the margins above and below the panel,
-          and <code className="monospaced">margin-inline</code> is the ones to its left and right. <code className="monospaced">top</code> sets the margin above the
-          panel to a gap and the one below to auto, so the auto margin takes the spare room and the panel holds to the
-          top edge. <code className="monospaced">center</code> sets the margins to its left and right to auto, so the two share the spare room
-          and the panel sits in the center.</Says>
+          and <code className="monospaced">margin-inline</code> is the ones to its left and
+          right. <code className="monospaced">top</code> sets the margin above the panel to a gap and the one below to
+          auto, so the auto margin takes the spare room and the panel holds to the top
+          edge. <code className="monospaced">center</code> sets the margins to its left and right to auto, so the two
+          share the spare room and the panel sits in the center.</Says>
         <Says>The sample is the component’s line: the two class names arrive as side and align, and on this page the
           browser’s element reads top center. The class unfilled clears the
           background the browser gives a popover. overflow: visible undoes the popover’s own overflow: auto, so a
