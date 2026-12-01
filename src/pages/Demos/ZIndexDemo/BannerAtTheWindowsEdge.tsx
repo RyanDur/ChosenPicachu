@@ -104,8 +104,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
     <figure className="banner-at-the-windows-edge field">
       <p className="paragraph">A banner is a short message that opens over the page and waits for its reader to close
         it. We write it after the button that raises it.</p>
-      <p className="paragraph">The setting below starts empty. The code under the window holds it only once we fill it
-        in. Press the filled choice again to empty it.</p>
+      <p className="paragraph">Two settings follow, and each starts empty. The code under the window holds only the
+        settings we have filled in. Press a filled choice again to empty it.</p>
       <fieldset className="lands borderless">
         <legend className="lands-label caption uppercase">It lands</legend>
         <span className="lands-grid">
@@ -183,8 +183,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
       <ResultLine label="Compared with:">nothing. The top layer is above every stacking context on the page.</ResultLine>
     </figure>
     <ExhibitFoot>
-      <strong className="bold">The banner, at the window’s edge.</strong> One setting, empty to start with: where the
-      banner comes from.
+      <strong className="bold">The banner, at the window’s edge.</strong> Two settings, each empty to start with: where
+      the banner lands and where it comes from.
     </ExhibitFoot>
   </Exhibit>;
 };
