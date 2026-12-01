@@ -5,7 +5,7 @@ import {arrangements} from '@components/DragSortableTable/model';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
-import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {broadcast, hangUp, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {Trading, useMarketDispatch} from '@pages/Demos/Market/Trading';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {ticked} from '../../__test_support/ticked';
@@ -95,6 +95,15 @@ describe('the live table', () => {
     await waitFor(() => expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'false'));
 
     expect(stillTable.rowNames()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session']);
+  });
+
+  test('in React, says the feed stopped when it hangs up, as the Vanilla frame does', async () => {
+    tradeHistoryAnswers([]);
+    const feed = await theLiveTableStreaming();
+
+    hangUp(feed);
+
+    expect(await screen.findByText('The feed stopped. Reload to try again.')).toBeVisible();
   });
 
   test('as the Vanilla frame’s stand-in, keeps part 4’s dashes though the page’s store has the recent past', async () => {
