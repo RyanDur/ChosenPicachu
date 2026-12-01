@@ -82,7 +82,7 @@ test.describe('a reader on a desk or a phone', {tag: ['@desktop', '@iPhone']}, (
 
   test('keeps the world dial on the page when the parts hide', async ({page}) => {
     const panel = partsPanel(page);
-    await panel.openTheTab('demos/tables/the-still-table/');
+    await panel.openTheStillTable();
 
     await panel.hideTheParts();
 
