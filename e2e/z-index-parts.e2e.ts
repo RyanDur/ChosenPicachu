@@ -26,7 +26,7 @@ test('a reader follows why Third is on top from the z-index tab to its page and 
   await expect(page.getByRole('region', {name: 'The pile'})).toBeVisible();
 });
 
-test('a card raised on the z-index tab is still raised on the page for why Third is on top', async ({page}) => {
+test('a card raised on the z-index tab is still raised on the page for why Third is on top, with the tab’s pile carried', async ({page}) => {
   await page.goto('demos/z-index/');
   await pileSteps(page).stepsTo('4 · Z-index');
   await pileSteps(page).givesAZIndexTo('Second');
@@ -34,7 +34,7 @@ test('a card raised on the z-index tab is still raised on the page for why Third
 
   await zIndexTab(page).partLink(whyThirdIsOnTop).click();
 
-  await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/\?raised=second$/);
+  await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/\?pile=z-index&raised=second$/);
   await expect.poll(() => stackingPile(page).cardsFromTheTop()).toEqual(['Second', 'Third', 'First']);
 });
 
@@ -45,7 +45,7 @@ test('a reader who steps the tab’s pile back to the overlap finds no card rais
 
   await zIndexTab(page).partLink(whyThirdIsOnTop).click();
 
-  await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/$/);
+  await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/\?pile=overlap$/);
   await expect.poll(() => stackingPile(page).cardsFromTheTop()).toEqual(['Third', 'Second', 'First']);
 });
 
