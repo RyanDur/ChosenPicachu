@@ -67,7 +67,7 @@ const opening = <>
     up the volume, and finds the vwap and the first and last price. A lookback is measured back from the newest trade,
     so “this minute” is every trade less than a minute older than the newest one.</p>
   <p className="paragraph">Each time the state changes, we write the rows into the table, and only into the cells whose
-    text changed.</p>
+    number or mark changed.</p>
 </>;
 
 const storePieces = <>
