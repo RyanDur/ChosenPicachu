@@ -61,6 +61,7 @@ describe('viewing a piece', () => {
     render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?tab=${Source.AIC}&search=cats`}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(new RegExp(`^\\?gallery-tab=${Source.AIC}&search=cats$`)));
+    expect(await piecePage.artistAppears(pieceResponse.data.artist_display)).toBeInTheDocument();
   });
 
   test('a piece opened with a museum the gallery does not know is shown from the Art Institute', async () => {
