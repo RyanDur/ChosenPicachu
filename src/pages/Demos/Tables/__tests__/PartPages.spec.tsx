@@ -524,9 +524,9 @@ describe('the tables tab’s parts, each on its own page', () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
 
     expect(listings.workingCode(await tablesTab.exhibit(standingStill))).toEqual([
-      ['StillTable/still-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/still-table.html'],
-      ['StillTable/still.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/still.main.ts'],
-      ['StillTable/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/fill.ts'],
+      ['Vanilla/still-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still-table.html'],
+      ['Vanilla/still.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still.main.ts'],
+      ['Vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/fill.ts'],
       ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
       ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
       ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],

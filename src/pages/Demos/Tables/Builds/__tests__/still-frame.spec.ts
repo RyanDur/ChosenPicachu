@@ -2,8 +2,8 @@ import {screen, waitFor} from '@testing-library/react';
 import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
-import stillHtml from '../StillTable/still-table.html?raw';
-import {marketFill} from '../StillTable/fill';
+import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
+import {marketFill} from '../StillTable/Vanilla';
 import {stillTable} from '../__test_support/still-table';
 
 const refusal = 'The market didn’t answer. Reload to try again.';
