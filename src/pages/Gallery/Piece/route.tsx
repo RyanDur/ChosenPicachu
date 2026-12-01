@@ -8,7 +8,6 @@ import {Search} from '@pages/Gallery/Search';
 import names from '@navigation/names.json';
 import {ArtGalleryPiecePage} from '../ArtGalleryPiecePage';
 import {GalleryError} from '../GalleryError';
-import {ToRenamedChoices} from '../ToRenamedChoices';
 import {Art} from '@pages/Gallery/museums';
 
 const listingOf = ({title, artistInfo}: Art): Listing => ({
@@ -29,9 +28,7 @@ const PieceHeader = () => {
 export const ErrorBoundary = GalleryError;
 
 export const Room: FC = () =>
-  <ToRenamedChoices>
-    <GalleryProviders gallery={Paths.artGallery}>
-      <PieceHeader/>
-      <main className={mainLook}><ArtGalleryPiecePage/></main>
-    </GalleryProviders>
-  </ToRenamedChoices>;
+  <GalleryProviders gallery={Paths.artGallery}>
+    <PieceHeader/>
+    <main className={mainLook}><ArtGalleryPiecePage/></main>
+  </GalleryProviders>;
