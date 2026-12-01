@@ -1,11 +1,12 @@
+import {useSearchParams} from 'react-router';
+import {useHydrated} from '@components';
 import {addressQuery} from './address-query';
 import {renamedNames} from './renamed-names';
-import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
 import {useSearchReplaced} from './useSearchReplaced';
 
 export const useRenamedAddress = (renamed: ReadonlyMap<string, string>): boolean => {
-  const [shown] = useSearchParamsOnceHydrated();
-  const renaming = renamedNames.foundIn(shown, renamed);
-  useSearchReplaced(renaming, addressQuery.from(renamedNames.appliedTo(shown, renamed)));
+  const [written] = useSearchParams();
+  const renaming = useHydrated() && renamedNames.foundIn(written, renamed);
+  useSearchReplaced(renaming, addressQuery.from(renamedNames.appliedTo(written, renamed)));
   return renaming;
 };
