@@ -23,7 +23,7 @@ const edgeSpace = 4;
 const opening = '<th scope="col" class="';
 const closing = '">trades</th>';
 
-const nouns: Run = {classes: 'cell header-cell', word: 'nouns', look: 'faded-mint-filled'};
+const nouns: Run = {classes: 'header-cell cell', word: 'nouns', look: 'faded-mint-filled'};
 const needs: Run = {classes: 'muted-rule-after muted-bar-below focus-ringed', word: 'needs', look: 'paper-filled'};
 const states: Run = {classes: 'carried', word: 'states', look: 'faded-leather-filled'};
 
