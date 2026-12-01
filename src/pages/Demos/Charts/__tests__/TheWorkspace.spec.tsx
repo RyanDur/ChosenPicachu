@@ -61,6 +61,22 @@ describe('the workspace part', () => {
   });
 
   describe('under the desk', () => {
+    test('should tell what the desk holds before any of its code', async () => {
+      render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')}/>);
+
+      const count = await theWorkspacePart.termFor(/ on the desk:$/);
+
+      expect(theWorkspacePart.comesBefore(count, await theWorkspacePart.scriptListing())).toBe(true);
+    });
+
+    test('should name the desk before any of its code', async () => {
+      render(<TestApp at={chartPageAt('the-workspace')}/>);
+
+      const caption = await theWorkspacePart.caption();
+
+      expect(theWorkspacePart.comesBefore(caption, await theWorkspacePart.scriptListing())).toBe(true);
+    });
+
     test('should count the charts on the desk and name them in order', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')}/>);
 

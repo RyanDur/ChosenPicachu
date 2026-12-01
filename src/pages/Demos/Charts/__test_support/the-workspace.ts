@@ -41,6 +41,11 @@ export const theWorkspacePart = {
   tryLink,
   copyButton,
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePart()),
+  scriptListing: async (): Promise<HTMLElement> =>
+    listings.headed(await thePart(), 'Script · what it means, and when it runs'),
+  caption: (): Promise<HTMLElement> => saying('paragraph', /^A desk of charts, kept in the address\. Add, move and remove /),
+  comesBefore: (first: HTMLElement, second: HTMLElement): boolean =>
+    Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING),
   addButton: async (): Promise<HTMLElement> => within(await thePart()).findByRole('button', {name: 'Add a chart'}),
   copiesTheLink: async (): Promise<void> => userEvent.click(await copyButton()),
   triesTheMessyDesk: async (): Promise<void> => userEvent.click(await tryLink()),

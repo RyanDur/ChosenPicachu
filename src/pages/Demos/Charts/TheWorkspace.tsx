@@ -63,13 +63,6 @@ export const TheWorkspace: FC = () => {
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
           <p className="desk-links paragraph"><MessyDeskLink/><CopyDeskLink key={deskLink.orElse('')}/></p>
           <ChartDesk/>
-          <DeskListing/>
-          <WorkingCode paths={[
-            'src/pages/Demos/Charts/desk.ts',
-            'src/pages/Demos/Charts/useDesk.ts',
-            'src/pages/Demos/Charts/ChartDesk.tsx',
-            'src/pages/Demos/Charts/useChartTravel.ts'
-          ]}/>
           <dl className="desk-result paragraph">
             <DeskVerdict/>
             <LeftOutEntry/>
@@ -79,6 +72,13 @@ export const TheWorkspace: FC = () => {
           </dl>
           <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
         </Exhibit>
+        <DeskListing/>
+        <WorkingCode paths={[
+          'src/pages/Demos/Charts/desk.ts',
+          'src/pages/Demos/Charts/useDesk.ts',
+          'src/pages/Demos/Charts/ChartDesk.tsx',
+          'src/pages/Demos/Charts/useChartTravel.ts'
+        ]}/>
       </section>
       <PartFoot/>
     </PartItself>
