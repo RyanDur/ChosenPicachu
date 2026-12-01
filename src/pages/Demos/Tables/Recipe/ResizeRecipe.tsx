@@ -89,7 +89,7 @@ const handleSays: Record<World, ReactNode> = {
     drag it on a touchscreen. Until the page’s script runs the handle is disabled. It takes no focus and no press,
     offers no resize cursor, and draws no line under the pointer. The sample’s <code
     className="monospaced">hydrated</code> is <code className="monospaced">useHydrated()</code>, true once the page’s
-    script has run; it has nothing to do with the trades the flow table hydrates.</Says>,
+    script has run.</Says>,
   vanilla: <>
     <Says>The handle is focusable from the start, announced by the name the markup gives it, and
       once the ledger exists <code className="monospaced">dressColumn</code> rewrites that label to state
