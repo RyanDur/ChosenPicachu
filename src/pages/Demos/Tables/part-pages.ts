@@ -32,7 +32,7 @@ const minutes: Record<TablePart, number> = {
   'the-sketch': 3,
   'the-slices': 2,
   'the-still-table': 5,
-  'the-live-table-and-the-store': 4
+  'the-live-table-and-the-store': 8
 };
 
 export type PartPlace = Place & {
