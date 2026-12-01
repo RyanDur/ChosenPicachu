@@ -5,8 +5,8 @@ import useDeskSource from './useDesk.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {maybeTaughtAt} from './maybe-taught';
 
-const drawn = 'Runs each time the page is drawn.';
-const changed = 'Run when the reader adds, removes or moves a chart, or chooses its period.';
+const runsOnEveryDraw = 'Runs each time the page is drawn.';
+const runsOnEveryChange = 'Run when the reader adds, removes or moves a chart, or chooses its period.';
 
 export const DeskListing: FC = () =>
   <AnnotatedListing heading="Script · what it means, and when it runs">
@@ -22,8 +22,8 @@ export const DeskListing: FC = () =>
         ...carve.unit(deskSource, 'const reading'), lines.blank,
         ...carve.unit(deskSource, 'const dealt')
       ]}/></PieceCode>
-      <PieceNote when={drawn}>Reads the address. The address is text anyone can type, so we check it before we use
-        it. <code className="monospaced">seatingOf</code> hands back a Maybe, which the <DemoLink
+      <PieceNote when={runsOnEveryDraw}>Reads the address. The address is text anyone can type, so we check it before we
+        use it. <code className="monospaced">seatingOf</code> hands back a Maybe, which the <DemoLink
         to={maybeTaughtAt}>Pressure part</DemoLink> explains: an entry that names no chart becomes nothing,
         and <code className="monospaced">reading</code> leaves it out. An entry is a chart’s name, with its period
         after a colon when it isn’t the hour. A period given to a chart that has none, or a period the page doesn’t
@@ -48,21 +48,21 @@ export const DeskListing: FC = () =>
         ...carve.unit(deskSource, 'const seated ='), lines.blank,
         ...carve.unit(deskSource, 'const periodChosen')
       ]}/></PieceCode>
-      <PieceNote when={changed}>The four changes. Each takes the seats as they are and hands back the next address as
-        text. A new chart goes first, and a chosen period stays with its chart. None of the four changes the seats it
-        was given.</PieceNote>
+      <PieceNote when={runsOnEveryChange}>The four changes. Each takes the seats as they are and hands back the next
+        address as text. A new chart goes first, and a chosen period stays with its chart. None of the four changes the
+        seats it was given.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(deskSource, 'const absent')}/></PieceCode>
-      <PieceNote when={drawn}>What the + menu offers: the charts that are not on the desk. When every chart is on the
-        desk, the page leaves the + button out.</PieceNote>
+      <PieceNote when={runsOnEveryDraw}>What the + menu offers: the charts that are not on the desk. When every chart
+        is on the desk, the page leaves the + button out.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.between(useDeskSource, 'choosePeriod: (kind',
         'desk.seated(from, to, seats)}, options)')}/></PieceCode>
-      <PieceNote when={changed}>Where a change goes. Each one writes the next address and does nothing else. The page
-        then reads the address again, through <code className="monospaced">dealt</code>, and draws what it says. A swap
-        made while dragging passes replace, so it rewrites the newest address in place, and a drag adds no step for
-        Back.</PieceNote>
+      <PieceNote when={runsOnEveryChange}>Where a change goes. Each one writes the next address and does nothing
+        else. The page then reads the address again, through <code className="monospaced">dealt</code>, and draws what
+        it says. A swap made while dragging passes replace, so it rewrites the newest address in place, and a drag adds
+        no step for Back.</PieceNote>
     </Piece>
   </AnnotatedListing>;
