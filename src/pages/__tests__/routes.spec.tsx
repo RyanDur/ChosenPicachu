@@ -337,6 +337,15 @@ describe('the rail goes straight to the first tab', () => {
     expect(site.railLink('Gallery')).toHaveAttribute('href', `${Paths.artGallery}?page=1&size=8&gallery-tab=aic`);
   });
 
+  test('should keep the reader’s gallery search on the rail’s gallery link, since a search is one of their choices', async () => {
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=harvard&page=5&search=lilies`}/>);
+
+    await site.nav();
+
+    expect(site.railLink('Gallery'))
+      .toHaveAttribute('href', `${Paths.artGallery}?search=lilies&page=1&size=8&gallery-tab=aic`);
+  });
+
   test('should carry everything the address holds on every page link, the gallery link setting its own choices', async () => {
     render(<TestApp at={demosAt('tables', '?world=vanilla&gallery-tab=harvard&page=2')}/>);
 
