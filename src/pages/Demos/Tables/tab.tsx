@@ -6,7 +6,8 @@ import {TutorialPage} from './TutorialPage';
 import {useShownTutorial} from './useShownTutorial';
 import {ToMovedAddress} from './ToMovedAddress';
 import {ToItsOwnAddress} from './ToItsOwnAddress';
-import {ToLiveChoices} from './ToLiveChoices';
+import {ToLiveChoices} from '../ToLiveChoices';
+import {retiredChoices} from './retired-choices';
 import {PartPage} from './PartPage';
 import {useShownPart} from './useShownPart';
 
@@ -23,6 +24,6 @@ export const Room: FC = () => {
   return useShownTutorial().either(
     () => <><ToItsOwnAddress/><TutorialPage/></>,
     () => part.either(
-      shown => <><ToLiveChoices/><PartPage part={shown}/></>,
+      shown => <><ToLiveChoices retired={retiredChoices}/><PartPage part={shown}/></>,
       () => <TabContents/>));
 };
