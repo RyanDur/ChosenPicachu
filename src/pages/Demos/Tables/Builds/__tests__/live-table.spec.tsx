@@ -1,3 +1,4 @@
+import {onTestFinished} from 'vitest';
 import {render, screen, waitFor, within} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet} from '@__test_support/server';
@@ -7,6 +8,8 @@ import {Trading} from '@pages/Demos/Market/Trading';
 import {ticked} from '../../__test_support/ticked';
 import {LiveTable} from '../LiveTable';
 import {stillTable} from '../__test_support/still-table';
+import liveHtml from '../LiveTable/Vanilla/live-table.html?raw';
+import {tableShape} from '../../Frame/__test_support';
 
 const now = 1700000000000;
 
@@ -58,6 +61,21 @@ describe('the live table', () => {
     broadcast(feed, [tradeFrame(50002, now, '0.10', 'bought')]);
 
     await waitFor(() => expect(ticked.heardIn(cellAt('this minute', 'trades'))).toBe('up'));
+  });
+
+  test('while it waits, Vanilla stands the same table React renders', async () => {
+    tradeHistoryKeepsQuiet();
+    const {unmount} = render(<TestApp at="/"><Trading><LiveTable/></Trading></TestApp>);
+    await stillTable.found();
+    const react = tableShape.read(document.body);
+    unmount();
+    onTestFinished(() => {
+      document.body.innerHTML = '';
+    });
+
+    document.body.innerHTML = liveHtml;
+
+    expect(tableShape.read(document.body)).toEqual(react);
   });
 
   test('holds no grip, no menu and no handle', async () => {

@@ -2,7 +2,7 @@ import {has, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {cells, Exchange, Measures} from '../../../../Market';
 import {marketSnapshot} from '../snapshot';
 
-import {marketRefusal} from '../market-refusal';
+import {marketRefusal} from '../../MarketRefusal';
 
 const numberNames = cells.measures.map(({name}) => name).filter(name => name !== 'lookback');
 
