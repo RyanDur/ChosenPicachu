@@ -312,3 +312,16 @@ test('with “below” in the address and a banner opened before the page’s sc
   await expect(exhibit.news).toHaveText([/^Saved\./, /^Copied\./]);
   await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
 });
+
+test('with one banner up, choosing “below” and pressing Save adds a second banner below the first', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(address);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+  await exhibit.goes('below');
+
+  await exhibit.saves();
+
+  await expect(exhibit.news).toHaveText([/^Saved\./, /^Copied\./]);
+  await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
+});
