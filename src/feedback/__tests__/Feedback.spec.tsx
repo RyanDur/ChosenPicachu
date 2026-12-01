@@ -10,8 +10,8 @@ import {
   githubLosingThePageThread
 } from '../__test_support/github';
 import {feedback} from '../__test_support/feedback';
-import {setupAICAllArtResponse} from '@pages/Gallery/__test_support';
-import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
+import {setupAICAllArtResponse, setupAICArtPieceResponse} from '@pages/Gallery/__test_support';
+import {aicArtResponse, anAICPieceResponse} from '@pages/Gallery/__test_support/fixtures';
 
 describe('Feedback opened and closed by its buttons', () => {
   beforeEach(() => {
@@ -267,6 +267,17 @@ describe('Feedback about the page', () => {
     setupAICAllArtResponse(aicArtResponse);
     githubHoldingAThread('Feedback: Gallery (/gallery/?tab=aic)');
     render(<TestApp at="/gallery?gallery-tab=aic"/>);
+
+    await feedback.open();
+
+    expect(await feedback.pageThread()).toHaveAttribute('href', 'https://github.test/discussions/9');
+  });
+
+  test('should find the thread a piece already has, under the piece’s address as it is', async () => {
+    const piece = anAICPieceResponse();
+    setupAICArtPieceResponse(piece, piece.data.id);
+    githubHoldingAThread(`Feedback: A piece (/gallery/${piece.data.id}?tab=aic)`);
+    render(<TestApp at={`${Paths.artGallery}${piece.data.id}?gallery-tab=aic`}/>);
 
     await feedback.open();
 

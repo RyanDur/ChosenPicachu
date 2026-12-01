@@ -59,6 +59,7 @@ export const Feedback: FC = () => {
   const sentFrom = `${Paths.site}${useHref(location)}`;
   const [params] = useSearchParams();
   const onTheGallery = is(useMatch({path: Paths.artGallery, end: false}));
+  const threadPath = is(useMatch({path: Paths.artGallery, end: true})) ? withItsSlash(pathname) : pathname;
   const pageName = usePageName();
   const [draft, dispatch] = useContext(drafting);
   if (empty(feedbackToken)) {
@@ -67,7 +68,7 @@ export const Feedback: FC = () => {
 
   // the discussions on GitHub are titled with each museum's address from before its name became gallery-tab
   const pageThread = maybe(onTheGallery ? params.get('gallery-tab') : undefined)
-    .map(museum => `${withItsSlash(pathname)}?tab=${museum}`).orElse(pathname);
+    .map(museum => `${threadPath}?tab=${museum}`).orElse(pathname);
 
   const opening = (event: MouseEvent<HTMLButtonElement>) => {
     event.currentTarget.focus();
