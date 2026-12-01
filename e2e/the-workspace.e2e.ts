@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chartsPage, siteFrame} from './__test_support';
+import {chartsPage, hydration, siteFrame} from './__test_support';
 
 test('a reader types a desk into the address bar and the workspace opens on it', async ({page}) => {
   await page.goto('demos/charts/the-workspace/?demos-charts=pressure,pie');
@@ -62,6 +62,22 @@ test('a reader reads the link to their desk, and it is the address they are on',
   await siteFrame(page).hydrated();
 
   await expect(chartsPage(page).linkToThisDesk).toHaveText(page.url());
+});
+
+test('a reader opens a desk saved with the old name for its charts, and its link never shows the old name', async ({page}) => {
+  const saved = 'demos/charts/the-workspace/?charts=candles,price';
+  const script = hydration(page);
+  await script.holdBack(saved);
+  await page.goto(saved);
+  await chartsPage(page).listenToTheDeskLink();
+
+  await script.release();
+
+  await expect(page).toHaveURL(/the-workspace\/\?demos-charts=candles,price$/);
+  await expect(chartsPage(page).linkToThisDesk).toHaveText(page.url());
+  const said = await chartsPage(page).whatTheDeskLinkSaid();
+  expect(said).toContain(page.url());
+  expect(said.filter(words => String(words).includes('?charts='))).toEqual([]);
 });
 
 test('a reader copies the link to their desk, and whoever opens it finds the same desk', async ({page, context}) => {
