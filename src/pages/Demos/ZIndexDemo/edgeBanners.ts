@@ -11,16 +11,22 @@ type News = typeof news[number];
 
 export type EdgeBanner = {readonly arrival: number; readonly news: News; readonly open: boolean};
 
-const nextToOpen = (open: readonly News[]): Maybe<News> => {
-  const last = Math.max(-1, ...open.map(item => news.indexOf(item)));
+const isOpen = (banner: EdgeBanner): boolean => banner.open;
+
+const newestOpen = (banners: readonly EdgeBanner[]): Maybe<EdgeBanner> => {
+  const open = banners.filter(isOpen);
+  const newest = Math.max(...open.map(banner => banner.arrival));
+  return maybe(open.find(banner => banner.arrival === newest));
+};
+
+const nextToOpen = (banners: readonly EdgeBanner[]): Maybe<News> => {
+  const last = newestOpen(banners).map(banner => news.indexOf(banner.news)).orElse(-1);
+  const open = banners.filter(isOpen).map(banner => banner.news);
   const closed = news.filter(item => not(open.includes(item)));
   return maybe(closed.find(item => news.indexOf(item) > last)).or(() => maybe(closed[0]));
 };
 
 const newestFirst = (travel: Travel): boolean => travel === 'up' || travel === 'left';
-
-const openNews = (banners: readonly EdgeBanner[]): readonly News[] =>
-  banners.filter(banner => banner.open).map(banner => banner.news);
 
 const nextArrival = (banners: readonly EdgeBanner[]): number =>
   Math.max(-1, ...banners.map(banner => banner.arrival)) + 1;
@@ -29,7 +35,7 @@ const atTheNewestEnd = (travel: Travel, banners: readonly EdgeBanner[], opening:
   newestFirst(travel) ? [opening, ...banners] : [...banners, opening];
 
 const withTheNext = (banners: readonly EdgeBanner[], travel: Travel): readonly EdgeBanner[] =>
-  nextToOpen(openNews(banners))
+  nextToOpen(banners)
     .map(opening => atTheNewestEnd(travel, banners, {arrival: nextArrival(banners), news: opening, open: true}))
     .orElse(banners);
 
@@ -46,8 +52,6 @@ const reduce = (banners: readonly EdgeBanner[], change: EdgeBannerChange): reado
     case 'emptied': return [];
   }
 };
-
-const isOpen = (banner: EdgeBanner): boolean => banner.open;
 
 const nextOpen = (banners: readonly EdgeBanner[], closed: EdgeBanner): Maybe<number> => {
   const at = banners.indexOf(closed);
