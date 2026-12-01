@@ -43,7 +43,7 @@ import directionWordSource from './DirectionWord.tsx?sample';
 import liveScriptSource from './Builds/LiveTable/Vanilla/live.main.ts?sample';
 import stillCss from './Builds/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
-import {DataPath, StoreRecipe, Term} from './Recipe';
+import {StoreRecipe, Term, TradePath} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableInItsWorld} from './LiveTableInItsWorld';
@@ -201,7 +201,7 @@ const TheCode: FC = () => {
 export const LiveTablePart: FC = () => <>
   <LiveExhibit>
     {opening}
-    <DataPath/>
+    <TradePath/>
     <p className="caption uppercase muted-ink">The table · a number the newest trade raised is green, and one it
       lowered is orange</p>
     <LiveTableInItsWorld/>

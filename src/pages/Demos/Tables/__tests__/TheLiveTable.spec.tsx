@@ -1,4 +1,4 @@
-import {render, screen, waitFor} from '@testing-library/react';
+import {render, screen, waitFor, within} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryRefuses} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
@@ -25,6 +25,15 @@ describe('the live table on its part', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/the trade history/);
     expect(screen.queryByText(refusal)).not.toBeInTheDocument();
+  });
+
+  test('names the five steps of a trade’s path, in order', async () => {
+    render(<TestApp at={theLivePart}/>);
+
+    const path = await screen.findByRole('list', {name: 'The path of a trade'});
+
+    expect(within(path).getAllByRole('listitem').map(step => within(step).getByRole('strong').textContent))
+      .toEqual(['1 · the socket', '2 · an action', '3 · the store', '4 · a read', '5 · the table']);
   });
 
   test('links to the charts part that opens the socket', async () => {
