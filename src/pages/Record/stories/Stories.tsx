@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {Link} from 'react-router';
 import {PropsWithClassName} from '@components';
 import {BehaviorPlate, PresentationPlate, StructurePlate} from '@pages/Home/plates';
 import {Concern, concerns} from '../concerns';
@@ -8,6 +7,7 @@ import {recordAddress} from '../addresses';
 import {StructureStory} from './StructureStory';
 import {PresentationStory} from './PresentationStory';
 import {BehaviorStory} from './BehaviorStory';
+import {CarriedLink} from '@navigation/search-params';
 
 const stories: Record<Concern, FC> = {
   'Structure': StructureStory,
@@ -32,11 +32,11 @@ const StoryOf: FC<{concern: Concern}> = ({concern}) => {
     <ol className="story-moments" aria-label={`${concern}, the moments it rests on`}>
       {moments.inOrder.filter(key => concerns.momentsByConcern[concern].includes(key)).map(key =>
         <li key={key}>
-          <Link className="story-moment paragraph signpost" to={recordAddress.ofMoment(key)}>
+          <CarriedLink className="story-moment paragraph signpost" to={recordAddress.ofMoment(key)}>
             <time className="story-moment-year caption bold" dateTime={moments.headings[key].date.year}>
               {moments.headings[key].date.year}
             </time> {moments.headings[key].title}
-          </Link>
+          </CarriedLink>
         </li>)}
     </ol>
   </section>;
