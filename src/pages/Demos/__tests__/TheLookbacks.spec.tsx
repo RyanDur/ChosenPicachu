@@ -19,7 +19,7 @@ describe('the lookbacks hydrate from history', () => {
   test('a pull of recent trades fills the lookbacks before the socket speaks', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
 
-    render(<TestApp at={demosAt('tables')}/>);
+    render(<TestApp at={demosAt('tables/resize')}/>);
 
     await aggregations.arrived();
     await waitFor(() => expect(sortableTable.texts(aggregations.row('this minute'))).toEqual(
@@ -31,7 +31,7 @@ describe('the lookbacks hydrate from history', () => {
   test('a history that cannot be reached leaves the lookbacks empty, and the page says so', async () => {
     tradeHistoryUnreachable();
 
-    render(<TestApp at={demosAt('tables')}/>);
+    render(<TestApp at={demosAt('tables/resize')}/>);
 
     await aggregations.arrived();
     const sessionRow = await aggregations.findRow('session');

@@ -13,31 +13,31 @@ const rows = [12, 58, 171, 702, 4118].map((trades, at) => measuresFor(keys[at], 
 
 describe('the still table', () => {
   test('heads each column with its measure', () => {
-    render(<StillTable caption="Live totals by lookback" rows={rows}/>);
+    render(<StillTable caption="Totals by lookback" rows={rows}/>);
 
     expect(stillTable.columnNames()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
   });
 
   test('heads each row with its lookback', () => {
-    render(<StillTable caption="Live totals by lookback" rows={rows}/>);
+    render(<StillTable caption="Totals by lookback" rows={rows}/>);
 
     expect(stillTable.rowNames()).toEqual(lookbacks);
   });
 
   test('a number sits where its lookback and its measure cross', () => {
-    render(<StillTable caption="Live totals by lookback" rows={rows}/>);
+    render(<StillTable caption="Totals by lookback" rows={rows}/>);
 
     expect(stillTable.numberAt('this hour', 'trades')).toBe('702');
   });
 
   test('holds no grip, no menu and no handle', () => {
-    render(<StillTable caption="Live totals by lookback" rows={rows}/>);
+    render(<StillTable caption="Totals by lookback" rows={rows}/>);
 
     expect(stillTable.controls()).toEqual([]);
   });
 
   test('Vanilla stands the same table React renders', () => {
-    const {unmount} = render(<StillTable caption="Live totals by lookback" rows={madeUpRows}/>);
+    const {unmount} = render(<StillTable caption="Totals by lookback" rows={madeUpRows}/>);
     const react = tableShape.read(document.body);
     unmount();
 

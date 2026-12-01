@@ -24,19 +24,27 @@ const theLiveTable = 'Watch the market live';
 const theFlowStory = 'The trader can watch the market live, one lookback beside another';
 const theStoreStory = 'The page is a store, and so is the table';
 const theLiveTablesPage = demosAt('tables/the-live-table-and-the-store');
-const keptByAStore = 'The table, kept current by a store';
+const standingStill = 'The table, standing still';
 
-describe('the live table’s exhibit', () => {
-  test('should frame the live table on the tables tab as the table kept current by a store', async () => {
+describe('the table’s exhibit', () => {
+  test('the tables tab shows no table', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await aggregations.framedBy(keptByAStore)).toBeInTheDocument();
+    await tablesTab.opening();
+
+    expect(aggregations.shown()).not.toBeInTheDocument();
   });
 
-  test('should frame the live table on a part page as the table kept current by a store', async () => {
-    render(<TestApp at={theNeedsPage}/>);
+  test('the part Read the market in a table frames the table standing still', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await aggregations.framedBy(keptByAStore)).toBeInTheDocument();
+    expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
+  });
+
+  test('the part Watch the market live shows the table standing still, until it builds its own', async () => {
+    render(<TestApp at={theLiveTablesPage}/>);
+
+    expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
   });
 
   test('should frame the sketch on its page as a sketch of periods and measures', async () => {
@@ -82,12 +90,12 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.whatTheTraderToldShown()).toBeVisible();
   });
 
-  test('the need’s page shows the live table, then only the need', async () => {
+  test('the need’s page shows no table, only the need', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     await tablesTab.place();
 
-    expect(aggregations.card()).toBeVisible();
+    expect(aggregations.shown()).not.toBeInTheDocument();
     expect(tablesTab.wordsQuoted()).toHaveLength(6);
     expect(tablesTab.titleShown('Sketch a design from the need')).not.toBeInTheDocument();
   });
@@ -205,12 +213,12 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titleShown(unanswered)).toBeVisible();
   });
 
-  test('the sketch’s page shows the live table, then only the sketch', async () => {
+  test('the sketch’s page shows no table, only the sketch', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     await tablesTab.place();
 
-    expect(aggregations.card()).toBeVisible();
+    expect(aggregations.shown()).not.toBeInTheDocument();
     expect(tablesTab.titleShown(unanswered)).toBeVisible();
     expect(tablesTab.whatTheTraderToldShown()).not.toBeInTheDocument();
     expect(tablesTab.titleShown('Slice the design into stories')).not.toBeInTheDocument();
@@ -365,12 +373,12 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(demoPage.title(theStory)).toBeVisible();
   });
 
-  test('the slices’ page shows the live table, then only the story and its slices', async () => {
+  test('the slices’ page shows no table, only the story and its slices', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
     await tablesTab.place();
 
-    expect(aggregations.card()).toBeVisible();
+    expect(aggregations.shown()).not.toBeInTheDocument();
     expect(demoPage.title(theStory)).toBeVisible();
     expect(tablesTab.titleShown(unanswered)).not.toBeInTheDocument();
     expect(tablesTab.tableShown('the features')).not.toBeInTheDocument();
@@ -484,12 +492,12 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await tablesTab.recipe('Read the market in a table')).toBeVisible();
   });
 
-  test('the part Read the market in a table shows the live table, then only that part', async () => {
+  test('the part Read the market in a table shows the table, then only that part', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     await tablesTab.place();
 
-    expect(aggregations.card()).toBeVisible();
+    expect(await tablesTab.stillTable()).toBeVisible();
     expect(demoPage.part(theStillTable)).toBeVisible();
     expect(tablesTab.titleShown(theStory)).not.toBeInTheDocument();
     expect(tablesTab.titleShown(theFlowStory)).not.toBeInTheDocument();
@@ -652,12 +660,12 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await tablesTab.recipe('Watch the market live')).toBeVisible();
   });
 
-  test('the part Watch the market live shows the live table, then only that part', async () => {
+  test('the part Watch the market live shows the table, then only that part', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
 
     await tablesTab.place();
 
-    expect(aggregations.card()).toBeVisible();
+    expect(await tablesTab.stillTable()).toBeVisible();
     const live = demoPage.part(theLiveTable);
     expect(recipeFolds.story(live, theFlowStory)).toBeInTheDocument();
     expect(recipeFolds.story(live, theStoreStory)).toBeInTheDocument();

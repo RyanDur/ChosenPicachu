@@ -1,15 +1,15 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {partFoot, pillSwitch, siteFrame, tablesDemo} from './__test_support';
+import {partFoot, pillSwitch, siteFrame} from './__test_support';
 
-test('a desk reader who chooses Vanilla beside the opening finds the part Read the market in a table in the Vanilla build', {tag: '@desktop'}, async ({page}) => {
-  await page.goto('demos/tables/');
+test('a desk reader who chooses Vanilla under the still table finds the next part in the Vanilla build', {tag: '@desktop'}, async ({page}) => {
+  await page.goto('demos/tables/the-still-table/');
   await siteFrame(page).hydrated();
   await pillSwitch(page, 'world').choose('Vanilla');
 
-  await tablesDemo(page).partLink('Read the market in a table').click();
+  await partFoot(page).link('Next: 5. Watch the market live').click();
 
-  await expect(page).toHaveURL(/demos\/tables\/the-still-table\/\?world=vanilla$/);
+  await expect(page).toHaveURL(/demos\/tables\/the-live-table-and-the-store\/\?world=vanilla$/);
   await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();
 });
 
@@ -20,7 +20,6 @@ test('a reader follows the need’s foot on to the sketch’s page with the buil
   await partFoot(page).link('Next: 2. Sketch a design from the need').click();
 
   await expect(page).toHaveURL(/demos\/tables\/the-sketch\/\?world=vanilla$/);
-  await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();
 });
 
 test('a reader at the end of the tables tab finds the foot saying it is the last part, with no part to go on to', async ({page}) => {

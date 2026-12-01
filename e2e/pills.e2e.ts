@@ -16,7 +16,7 @@ test.describe('a finger that lands just off a pill\'s middle', {tag: ['@iPhone',
   });
 
   test('every world pill on the tables demo is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/tables/');
+    await page.goto('demos/tables/the-still-table/');
 
     expect(await pillsAFingerCannotChoose(page, 'world')).toEqual([]);
   });
@@ -123,7 +123,7 @@ test.describe('a finger that lands just off a pill\'s middle', {tag: ['@iPhone',
 });
 
 test('the pill chosen is checked, and the pill left behind is not', {tag: ['@iPhone', '@desktop']}, async ({page}) => {
-  await page.goto('demos/tables/');
+  await page.goto('demos/tables/the-still-table/');
   const world = pillSwitch(page, 'world');
   await expect(world.pill('React')).toBeChecked();
 

@@ -17,8 +17,8 @@ const tablesCard = (page: Page) => {
 };
 
 const stages: readonly Stage[] = [
-  {name: 'react', at: '/ChosenPicachu/demos/tables/?world=react', holder: page => tablesCard(page).card},
-  {name: 'vanilla', at: '/ChosenPicachu/demos/tables/?world=vanilla', holder: page => tablesCard(page).vanillaFrame}
+  {name: 'react', at: '/ChosenPicachu/demos/tables/resize/?world=react', holder: page => tablesCard(page).card},
+  {name: 'vanilla', at: '/ChosenPicachu/demos/tables/resize/?world=vanilla', holder: page => tablesCard(page).vanillaFrame}
 ];
 
 const stagesWith = (dials: string): readonly Stage[] =>

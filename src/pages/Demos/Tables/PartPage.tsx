@@ -5,7 +5,7 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
-import {KeptCurrentTable} from './KeptCurrentTable';
+import {StillExhibit} from './StillExhibit';
 import {TablePart, tableParts} from './part-pages';
 import {WorldDial} from './WorldDial';
 import {tablesBook} from './tables-book';
@@ -31,6 +31,9 @@ const introductions: Record<TablePart, string> = {
 
 const opensTheTab = (part: TablePart): boolean => part === tableParts.inOrder[0];
 
+const buildsATable = (part: TablePart): boolean =>
+  tableParts.inOrder.indexOf(part) >= tableParts.inOrder.indexOf('the-still-table');
+
 export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
   const {name, ordinal} = tableParts.told(part);
   const Part = parts[part];
@@ -42,9 +45,8 @@ export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
       those needs, and build the story in pieces. After each piece we put the table in front of the trader again.</p>}
     <PartItself>
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
-      <WorldDial/>
       <section className="part-demo tutorials">
-        <KeptCurrentTable/>
+        {buildsATable(part) && <><StillExhibit/><WorldDial/></>}
         <Part/>
       </section>
       <PartFoot/>

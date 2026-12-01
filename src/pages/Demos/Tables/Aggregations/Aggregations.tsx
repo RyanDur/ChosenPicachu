@@ -2,7 +2,7 @@ import {Explainer} from '@components/Explainer';
 import {FC, useEffect} from 'react';
 import {EagerTable} from '../Builds/EagerTable';
 import {useControls} from '../../Controls';
-import {prefetch, TableFrame} from '../Frame';
+import {liveFrame, TableFrame} from '../Frame';
 import {marketReads} from '../../Market';
 import {useMarketDispatch, useMarketRead} from '../../Market/Trading';
 import {arrangements} from '@components/DragSortableTable/model';
@@ -20,11 +20,11 @@ const LiveTable: FC = () => {
 
 export const Aggregations: FC = () => {
   const {world} = useControls();
-  useEffect(() => prefetch.assembly(), []);
+  useEffect(() => liveFrame.prefetch(), []);
 
   return <section aria-label="live aggregations" className="aggregations padded contained">
     {world === 'vanilla'
-      ? <TableFrame><LiveTable/></TableFrame>
+      ? <TableFrame title={liveFrame.title} assembled={liveFrame.assembled}><LiveTable/></TableFrame>
       : <LiveTable/>}
     <Explainer>
       The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per

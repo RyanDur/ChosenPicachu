@@ -47,49 +47,49 @@ export const pages: readonly SitePage[] = [
     name: 'tables',
     path: 'demos/tables/',
     ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: 'trades'}),
+    loaded: page => page.getByRole('heading', {level: 2, name: 'let’s build this feature'}),
     budgeted: true
   },
   {
     name: 'start with the need',
     path: 'demos/tables/the-need-and-its-clues/',
     ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: 'trades'}),
+    loaded: page => page.getByRole('heading', {level: 2, name: 'Start with the need'}),
     budgeted: true
   },
   {
     name: 'the sketch',
     path: 'demos/tables/the-sketch/',
     ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: 'trades'}),
+    loaded: page => page.getByRole('heading', {level: 2, name: 'Sketch a design from the need'}),
     budgeted: true
   },
   {
     name: 'the slices',
     path: 'demos/tables/the-slices/',
     ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: 'trades'}),
+    loaded: page => page.getByRole('heading', {level: 2, name: 'Slice the design into stories'}),
     budgeted: true
   },
   {
     name: 'Read the market in a table',
     path: 'demos/tables/the-still-table/',
     ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: 'trades'}),
+    loaded: page => page.getByRole('region', {name: 'the still table'}).getByRole('columnheader', {name: 'trades'}),
     budgeted: true
   },
   {
     name: 'Watch the market live',
     path: 'demos/tables/the-live-table-and-the-store/',
     ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: 'trades'}),
+    loaded: page => page.getByRole('region', {name: 'the still table'}).getByRole('columnheader', {name: 'trades'}),
     budgeted: true
   },
   {
     name: 'tables in vanilla',
-    path: 'demos/tables/?world=vanilla',
+    path: 'demos/tables/the-still-table/?world=vanilla',
     ready: 'main',
-    loaded: page => page.getByTitle('the living table, in vanilla'),
+    loaded: page => page.getByTitle('the still table, in vanilla'),
     budgeted: true
   },
   {

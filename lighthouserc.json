@@ -704,7 +704,7 @@
           }
         },
         {
-          "matchingUrlPattern": "/ChosenPicachu/demos/tables/\\?world=vanilla$",
+          "matchingUrlPattern": "/ChosenPicachu/demos/tables/the\\-still\\-table/\\?world=vanilla$",
           "assertions": {
             "categories:accessibility": [
               "error",

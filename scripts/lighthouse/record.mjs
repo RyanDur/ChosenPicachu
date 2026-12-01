@@ -74,7 +74,7 @@ await bodiesStored();
 
 console.log('recording the feed…');
 framing = true;
-await page.goto(`${site}demos/tables/`);
+await page.goto(`${site}demos/tables/resize/`);
 await page.waitForSelector('table th', {timeout: 30_000});
 await page.waitForTimeout(6000);
 
