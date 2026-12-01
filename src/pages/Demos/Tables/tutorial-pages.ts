@@ -1,6 +1,7 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import names from '@navigation/names.json';
-import {DemoTopics, demoTab} from '@pages/Demos';
+import {DemoTopics} from '@pages/Demos/demo-topics';
+import {demoTab} from '@pages/Demos/demo-tab';
 import {PartPlace, TablePart, tableParts} from './part-pages';
 
 export type Tutorial = keyof typeof names.tables;
