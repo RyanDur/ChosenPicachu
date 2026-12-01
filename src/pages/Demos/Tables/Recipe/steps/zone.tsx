@@ -28,9 +28,8 @@ export const DeadZone: FC = () =>
         the neighbor’s dead zone again.</Says>
       <Says>The decision is in struckPast, one function that doesn’t know which axis it is on.</Says>
       <Says>struckPast answers with a Maybe, which the Charts tab explains in its <DemoLink
-        to={maybeTaughtAt}>Pressure part</DemoLink>. It
-        holds the column that counts as under the pointer, or nothing while the pointer is still in a dead zone or past
-        the table’s far edge.</Says>
+        to={maybeTaughtAt}>Pressure part</DemoLink>. It holds the column that counts as under the pointer, or nothing
+        while the pointer is still in a dead zone or past the table’s far edge.</Says>
       <DeadZoneFigure/>
       <Codes>
         <Snippet label="TS" lines={[
