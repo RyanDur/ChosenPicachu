@@ -1,6 +1,6 @@
 import {FC, MouseEvent, PropsWithChildren, useId, useReducer} from 'react';
 import * as schema from 'schemawax';
-import {has, Maybe, maybe, not} from '@ryandur/sand';
+import {has, maybe, not} from '@ryandur/sand';
 import {classNames, useHydrated} from '@components';
 import {useSearchParamsObject} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
@@ -9,6 +9,8 @@ import {DemoButton} from '@pages/Demos/DemoButton';
 import {littleButtonLook} from './littleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
+import {EdgeBanner, edgeBanners, Travel} from './edgeBanners';
+import {edgeBannerChange} from './edgeBannerChange';
 import sheet from './BannerAtTheWindowsEdge.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
@@ -17,10 +19,6 @@ import './BannerAtTheWindowsEdge.css';
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 
 type Side = typeof sides[number];
-
-const travels = ['down', 'up', 'left', 'right'] as const;
-
-type Travel = typeof travels[number];
 
 const travelNames: Record<Travel, string> = {
   down: 'below',
@@ -34,77 +32,14 @@ const sideways: ReadonlySet<Travel> = new Set(['left', 'right']);
 const placedBeside = (travel: Travel): string =>
   sideways.has(travel) ? `${travelNames[travel]} of` : travelNames[travel];
 
-const news = ['Saved.', 'Copied.', 'Sent.', 'Synced.'] as const;
-
-type News = typeof news[number];
-
-const nextToOpen = (open: readonly News[]): Maybe<News> => {
-  const last = Math.max(-1, ...open.map(item => news.indexOf(item)));
-  const closed = news.filter(item => not(open.includes(item)));
-  return maybe(closed.find(item => news.indexOf(item) > last)).or(() => maybe(closed[0]));
-};
-
-type Banner = {arrival: number; news: News; open: boolean};
-
-const newestFirst: ReadonlySet<Travel> = new Set(['up', 'left']);
-
-const openNews = (banners: readonly Banner[]): readonly News[] =>
-  banners.filter(banner => banner.open).map(banner => banner.news);
-
-const nextArrival = (banners: readonly Banner[]): number => Math.max(-1, ...banners.map(banner => banner.arrival)) + 1;
-
-const atTheNewestEnd = (travel: Travel, banners: readonly Banner[], opening: Banner): readonly Banner[] =>
-  newestFirst.has(travel) ? [opening, ...banners] : [...banners, opening];
-
-const withTheNext = (banners: readonly Banner[], travel: Travel): readonly Banner[] =>
-  nextToOpen(openNews(banners))
-    .map(opening => atTheNewestEnd(travel, banners, {arrival: nextArrival(banners), news: opening, open: true}))
-    .orElse(banners);
-
-const closing = (banners: readonly Banner[], closed: Banner): readonly Banner[] =>
-  banners.map(banner => banner.arrival === closed.arrival ? {...banner, open: false} : banner);
-
-type OpenedNext = {readonly type: 'openedNext'; readonly travel: Travel};
-type Closed = {readonly type: 'closed'; readonly banner: Banner};
-type Carried = {readonly type: 'carried'};
-type Emptied = {readonly type: 'emptied'};
-
-type BannerChange = OpenedNext | Closed | Carried | Emptied;
-
-const bannerChange = {
-  openedNext: (travel: Travel): OpenedNext => ({type: 'openedNext', travel}),
-  closed: (banner: Banner): Closed => ({type: 'closed', banner}),
-  carried: (): Carried => ({type: 'carried'}),
-  emptied: (): Emptied => ({type: 'emptied'})
-};
-
-const reduce = (banners: readonly Banner[], change: BannerChange): readonly Banner[] => {
-  switch (change.type) {
-    case 'openedNext': return withTheNext(banners, change.travel);
-    case 'closed': return closing(banners, change.banner);
-    case 'carried': return [...banners, {arrival: nextArrival(banners), news: news[0], open: true}];
-    case 'emptied': return [];
-  }
-};
-
-const noBanners: readonly Banner[] = [];
-
-const singleBannerOpen = ({currentTarget}: MouseEvent<HTMLButtonElement>, banners: readonly Banner[]): boolean =>
+const singleBannerOpen = ({currentTarget}: MouseEvent<HTMLButtonElement>, banners: readonly EdgeBanner[]): boolean =>
   not(has(banners)) && maybe(currentTarget.popoverTargetElement).either(
     banner => banner.matches(':popover-open'), () => false);
 
-const isOpen = (banner: Banner): boolean => banner.open;
-
-const nextOpen = (banners: readonly Banner[], closed: Banner): Maybe<number> => {
-  const at = banners.indexOf(closed);
-  return maybe(banners.slice(at + 1).find(isOpen)).or(() => maybe(banners.slice(0, at).reverse().find(isOpen)))
-    .map(banner => banners.indexOf(banner));
-};
-
 const focusAfterClosing = (
-  {currentTarget}: MouseEvent<HTMLButtonElement>, banners: readonly Banner[], closed: Banner
+  {currentTarget}: MouseEvent<HTMLButtonElement>, banners: readonly EdgeBanner[], closed: EdgeBanner
 ): void => {
-  maybe(currentTarget.closest('ul')).mBind(list => nextOpen(banners, closed)
+  maybe(currentTarget.closest('ul')).mBind(list => edgeBanners.nextOpen(banners, closed)
     .mBind(at => maybe(list.children[at]).mBind(listItem => maybe(listItem.querySelector('button'))))
     .or(() => maybe(list.parentElement)
       .mBind(card => maybe(card.querySelector<HTMLButtonElement>('[popovertarget]')))))
@@ -142,7 +77,7 @@ const choiceLook = 'button card hairline-outline rounded-corners paragraph atten
 
 const theSettings = {
   'demos-banner-from': schema.literalUnion(...sides),
-  'demos-banner-goes': schema.literalUnion(...travels),
+  'demos-banner-goes': schema.literalUnion(...edgeBanners.travels),
   'demos-banner-lands': schema.literalUnion(...landings)
 };
 
@@ -177,7 +112,7 @@ const theBanner = (settings: Settings): Line[] => {
 };
 
 const asWritten = (travel: Travel, first: Line[], later: Line[]): Line[] =>
-  newestFirst.has(travel) ? [...later, ...first] : [...first, ...later];
+  edgeBanners.newestFirst(travel) ? [...later, ...first] : [...first, ...later];
 
 const theList = (settings: Settings, travel: Travel): Line[] => [
   lines.plain('<button popovertarget="banners" popovertargetaction="show">'),
@@ -247,8 +182,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
     'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, updateSearchParams,
     removeSearchParams
   } = useSearchParamsObject(theSettings);
-  const [banners, dispatch] = useReducer(reduce, noBanners);
-  if (not(has(goes)) && has(banners)) dispatch(bannerChange.emptied());
+  const [banners, dispatch] = useReducer(edgeBanners.reduce, edgeBanners.initial);
+  if (not(has(goes)) && has(banners)) dispatch(edgeBannerChange.emptied());
   const listed = maybe(goes).and(maybe(banners[0])).map(([travel]) => travel);
   const landingName = maybe(lands).map(landing => landingNames[landing]);
   const bannerId = useId();
@@ -279,7 +214,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
       </fieldset>
       <fieldset className="choices borderless">
         <legend className="choices-label caption uppercase">A new banner goes</legend>
-        {travels.map(travel =>
+        {edgeBanners.travels.map(travel =>
           <Choice key={travel} name="demos-banner-goes" value={travel}>{travelNames[travel]}</Choice>)}
       </fieldset>
       <section className="little-window card hairline-outline rounded-corners">
@@ -290,8 +225,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
                 onClick={event => maybe(goes).map(travel => {
-                  if (singleBannerOpen(event, banners)) dispatch(bannerChange.carried());
-                  dispatch(bannerChange.openedNext(travel));
+                  if (singleBannerOpen(event, banners)) dispatch(edgeBannerChange.carried());
+                  dispatch(edgeBannerChange.openedNext(travel));
                 })}
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
@@ -304,7 +239,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                     <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={littleButtonLook}
                       onClick={event => {
                         focusAfterClosing(event, banners, banner);
-                        dispatch(bannerChange.closed(banner));
+                        dispatch(edgeBannerChange.closed(banner));
                       }}>×</DemoButton>
                   </p>
                 </li>)}
