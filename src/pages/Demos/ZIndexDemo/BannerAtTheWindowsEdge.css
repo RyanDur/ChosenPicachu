@@ -65,10 +65,8 @@
     display: flex;
   }
 
-  .goes-down { flex-direction: column; }
-  .goes-up { flex-direction: column; }
-  .goes-right { flex-direction: row; }
-  .goes-left { flex-direction: row; }
+  .goes-down, .goes-up { flex-direction: column; }
+  .goes-right, .goes-left { flex-direction: row; }
 
   :where(.goes-down, .goes-up, .goes-right, .goes-left) {
     align-items: center;

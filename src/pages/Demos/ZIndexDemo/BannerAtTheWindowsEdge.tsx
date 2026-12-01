@@ -229,7 +229,7 @@ const theListsRules = (travel: Travel): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
     ...carve.unit(sheet, '.saved:popover-open {'),
-    ...carve.unit(sheet, `.goes-${travel} {`),
+    ...carve.unit(sheet, sideways.has(travel) ? '.goes-right, .goes-left {' : '.goes-down, .goes-up {'),
     ...carve.unit(sheet, ':where(.goes-down'),
     ...carve.unit(sheet, '.banner-item.closed {')
   ]))
