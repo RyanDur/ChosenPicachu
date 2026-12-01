@@ -4,10 +4,19 @@ import {Paths} from '@navigation';
 import {practiceAddress} from '@pages/Practice';
 import {demoPages} from '@pages/Demos';
 
+const inPractice = (place: string): Maybe<string> =>
+  maybe(matchPath(Paths.practiceTab, place)?.params.concern)
+    .mBind(practiceAddress.concernFromSegment)
+    .map(practiceAddress.of);
+
+const inTheDemos = (place: string): Maybe<string> => demoPages.at(place).map(() => place);
+
+const readers = new Map<string, (place: string) => Maybe<string>>([
+  [Paths.practice, inPractice],
+  [Paths.demos, inTheDemos]
+]);
+
 export const placesLeft = {
-  inPractice: (place: string): Maybe<string> =>
-    maybe(matchPath(Paths.practiceTab, place)?.params.concern)
-      .mBind(practiceAddress.concernFromSegment)
-      .map(practiceAddress.of),
-  inTheDemos: (place: string): Maybe<string> => demoPages.at(place).map(() => place)
+  inSection: (section: string, place: string): Maybe<string> =>
+    maybe(readers.get(section)).mBind(read => read(place))
 };
