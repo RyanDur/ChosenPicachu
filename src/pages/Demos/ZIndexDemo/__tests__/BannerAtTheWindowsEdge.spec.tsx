@@ -271,6 +271,15 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     ]);
   });
 
+  test('should write the later banners first in the HTML when a new banner goes above, as the eye reads them', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=up')}/>);
+
+    expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([
+      '<ul id="banners" class="saved goes-up" popover="manual">', '<li class="banner-item">…</li>',
+      '<li class="banner-item">', '<p>Saved. <button aria-label="dismiss Saved.">×</button></p>', '</li>', '</ul>'
+    ]);
+  });
+
   test('should point Save at the list in the HTML once a direction is chosen', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
 
@@ -289,7 +298,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=up')}/>);
 
     expect(await bannerAtTheWindowsEdge.markedRules()).toEqual([
-      '.goes-up { flex-direction: column-reverse; }', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
+      '.goes-up { flex-direction: column; }', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
       'align-items: center;', 'gap: var(--base);', '}', '.banner-item.closed {', 'display: none;', '}'
     ]);
   });
