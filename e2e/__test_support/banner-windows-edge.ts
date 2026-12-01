@@ -22,7 +22,7 @@ export const bannerWindowsEdge = (page: Page) => {
       exhibit.getByRole('region', {name: 'The banner’s little page', exact: true}).click({position: {x: 4, y: 4}}),
     dismisses: (): Promise<void> => dismiss.click(),
     landsAt: (named: string): Promise<void> => places.getByRole('button', {name: named, exact: true}).click(),
-    gapsToTheBottomRight: () => inTheWindow.gapsToTheBottomRight(banner),
+    atTheBottomRight: (): Promise<boolean> => inTheWindow.atTheBottomRight(banner),
     centeredInTheWindow: (): Promise<boolean> => inTheWindow.centered(banner)
   };
 };
