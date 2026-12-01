@@ -1,1 +1,1 @@
-export {RenamedChoices} from './RenamedChoices';
+export {RenamingAsWritten} from './RenamingAsWritten';
