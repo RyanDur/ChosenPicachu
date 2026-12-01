@@ -86,18 +86,16 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
     <Step>
       <StepHeading title="Place the panel with two class names"/>
       <Words>
-        <Want>Nine places, and no arithmetic: auto margins center the panel.</Want>
+        <Want>The panel at the top of the window, centered, with no arithmetic: auto margins put it there.</Want>
         <Says>The browser’s own rule for a popover gives it a fixed position, inset: 0 and a size that fits its
           content. inset: 0 lets the panel reach each edge of the window, and it takes only the room its content
-          needs. The site’s reset sets every section’s margins to 0, so the banner’s own classes place it: one
-          class chooses the side and one the alignment.</Says>
-        <Says>A class for an edge sets the margin on that edge to a fixed gap and the margin opposite to auto, so
-          the auto margin takes the spare room and the panel holds to that
-          edge. <code className="monospaced">middle</code> and <code className="monospaced">center</code> set both
-          margins on their axis to auto, so the two share the spare room and the panel sits in the center.</Says>
-        <Says>On this page margin-block is the margins above and below the panel, and margin-inline is the ones to
-          its left and right. Here, top sets the margin above the panel to a gap and the one below to auto. And
-          center sets the margins to the left and right to auto.</Says>
+          needs. The site’s reset sets every section’s margins to 0, so the banner’s own two classes place
+          it: <code className="monospaced">top</code> and <code className="monospaced">center</code>.</Says>
+        <Says>On this page <code className="monospaced">margin-block</code> is the margins above and below the panel,
+          and <code className="monospaced">margin-inline</code> is the ones to its left and right. <code className="monospaced">top</code> sets the margin above the
+          panel to a gap and the one below to auto, so the auto margin takes the spare room and the panel holds to the
+          top edge. <code className="monospaced">center</code> sets the margins to its left and right to auto, so the two share the spare room
+          and the panel sits in the center.</Says>
         <Says>The sample is the component’s line: the two class names arrive as side and align, and on this page the
           browser’s element reads top center. The class unfilled clears the
           background the browser gives a popover. overflow: visible undoes the popover’s own overflow: auto, so a
