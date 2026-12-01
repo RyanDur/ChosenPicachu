@@ -4,7 +4,7 @@ import {dragSortTable, hydration, tableWorlds, tabsTo} from './__test_support';
 
 const address = 'demos/tables/resize/?world=react';
 
-test('given the tables tab before its script runs, a row grip is disabled; once the script runs, a drag from it moves the row', async ({page}) => {
+test('given the part Widen a column before its script runs, a row grip is disabled; once the script runs, a drag from it moves the row', async ({page}) => {
   await hydration(page).holdBack(address);
   await page.goto(address);
   const trades = dragSortTable(page, tableWorlds.card(page).card);
@@ -18,7 +18,7 @@ test('given the tables tab before its script runs, a row grip is disabled; once 
   await expect.poll(() => trades.rowOrder()).toEqual(['last 5 minutes', 'last 15 minutes', 'this minute', 'this hour', 'session']);
 });
 
-test('given the tables tab before its script runs, a resize handle is disabled; once the script runs, a drag on it resizes the column', async ({page}) => {
+test('given the part Widen a column before its script runs, a resize handle is disabled; once the script runs, a drag on it resizes the column', async ({page}) => {
   await hydration(page).holdBack(address);
   await page.goto(address);
   const trades = dragSortTable(page, tableWorlds.card(page).card);
@@ -32,7 +32,7 @@ test('given the tables tab before its script runs, a resize handle is disabled; 
   await expect.poll(() => trades.announcedShare('volume')).toBeGreaterThan(before);
 });
 
-test('given the tables tab before its script runs, Tab passes over a movable column header; once the script runs, Tab stops on it and an arrow moves the column', async ({page}) => {
+test('given the part Widen a column before its script runs, Tab passes over a movable column header; once the script runs, Tab stops on it and an arrow moves the column', async ({page}) => {
   await hydration(page).holdBack(address);
   await page.goto(address);
   const trades = dragSortTable(page, tableWorlds.card(page).card);
