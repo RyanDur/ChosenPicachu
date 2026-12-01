@@ -150,9 +150,9 @@ const PriceStory: FC = () =>
             hasn’t run yet. The browser could open the menu then, since a popover needs no script, but choosing a period
             needs the script, so until then the button is disabled. <code className="monospaced">useHydrated()</code> answers
             false until the page’s script first runs, and true from then on.</Says>
-          <Says>The choice is written into the address, in its <code className="monospaced">charts</code> value, so a
-            link opens the chart at the same period. <code className="monospaced">candles:day</code> is the candle chart
-            at a day, and a chart at the hour, the default, is written as its kind alone.</Says>
+          <Says>The choice is written into the address, in its <code className="monospaced">demos-charts</code> value,
+            so a link opens the chart at the same period. <code className="monospaced">candles:day</code> is the
+            candle chart at a day, and a chart at the hour, the default, is written as its kind alone.</Says>
           <Says>The period menu is built from Menu, Entry and Item. Each is a component, a function that writes a piece
             of the page, as taught in the z-index part <PartLink part="why-the-popover-wins"/>. They write a menu, an
             li, which is one item of a list, and a button.</Says>
