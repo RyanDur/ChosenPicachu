@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {explanation, listings, recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {titleAbove} from '@__test_support/title-above';
@@ -138,6 +138,15 @@ describe('the tables tab’s parts, each on its own page', () => {
       ['z-index tab', demosAt('z-index')],
       ['accordions tab', demosAt('accordions')]
     ]);
+  });
+
+  test('the need’s page links the charts’ pressure part, where Maybe is taught, among what it builds on', async () => {
+    render(<TestApp at={theNeedsPage}/>);
+
+    await tablesTab.place();
+
+    expect(demoPage.linksToPageIn(tablesTab.buildsOn(), chartPageAt('pressure')))
+      .toEqual([['Pressure', chartPageAt('pressure')]]);
   });
 
   test('the need’s page links the z-index part that reads needs out of what someone said', async () => {
