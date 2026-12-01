@@ -3,8 +3,7 @@ import {Link} from 'react-router';
 import {maybe, Maybe} from '@ryandur/sand';
 import {classNames, PropsWithClassName} from '@components';
 import {Loading} from '@components/Loading';
-import {addressQuery} from '@navigation/search-params';
-import {useGallery} from '@pages/Gallery/Context';
+import {useCarriedAddress} from '@navigation/search-params';
 import {GalleryLinks} from '@pages/Gallery/Links';
 import noImage from '../../../assets/icons/missing-art.svg?url';
 import './Image.css';
@@ -38,9 +37,9 @@ export const Image: FC<ImageProps> = (
     lazy = false
   }) => {
   const [arrival, arrived] = useState<Arrival>('arriving');
-  const {'gallery-tab': tab} = useGallery();
   const {gallery} = useContext(GalleryLinks);
-  const link = maybe(linkEnabled ? `${gallery}${piece.id}${addressQuery.from({'gallery-tab': tab})}` : undefined);
+  const carried = useCarriedAddress();
+  const link = maybe(linkEnabled ? carried(`${gallery}${piece.id}`) : undefined);
 
   return arrival === 'missing' ?
     <StandIn alt={`${piece.title} would not load`}

@@ -7,8 +7,17 @@ export type Place = {
   heading?: string;
 };
 
+const carriedWith = (shown: URLSearchParams, own: URLSearchParams): URLSearchParams => {
+  const carried = new URLSearchParams([...shown].filter(([name]) => !own.has(name)));
+  own.forEach((value, name) => carried.append(name, value));
+  return carried;
+};
+
 export const useCarriedAddress = (): ((to: string, heading?: string) => string) => {
   const [shown] = useSearchParamsOnceHydrated();
-  const search = addressQuery.from(shown);
-  return (to, heading) => `${to}${search}${maybe(heading).map(id => `#${id}`).orElse('')}`;
+  return (to, heading) => {
+    const [path, own = ''] = to.split('?');
+    const search = addressQuery.from(carriedWith(shown, new URLSearchParams(own)));
+    return `${path}${search}${maybe(heading).map(id => `#${id}`).orElse('')}`;
+  };
 };

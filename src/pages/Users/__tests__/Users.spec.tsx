@@ -263,6 +263,43 @@ describe('the users page', () => {
       expect(userForm.updateButtonIfAny()).not.toBeInTheDocument();
     });
 
+    it('Clone from a person open to edit opens the form to add a copy, not to edit', async () => {
+      const kai = aUser();
+      const aiko = aUser();
+      setupUsersResponse([kai, aiko]);
+      render(<TestApp at={openings.at(kai.id, 'edit')}/>);
+      await usersTable.roster();
+
+      await usersTable.clone(profile.fullName(aiko));
+
+      expect(userForm.addButton()).toBeVisible();
+      expect(userForm.field('First Name')).toHaveDisplayValue(aiko.person.firstName);
+    });
+
+    it('Edit carries everything else the address holds', async () => {
+      const kai = aUser();
+      setupUsersResponse([kai]);
+      render(<TestApp at={`${Paths.users}?world=vanilla`}/>);
+      await usersTable.roster();
+
+      await usersTable.edit(profile.fullName(kai));
+
+      await waitFor(() => expect(appAddress.search())
+        .toHaveTextContent(`?world=vanilla&${createSearchParams({id: kai.id, mode: 'edit'})}`));
+    });
+
+    it('Add New User from a person open to view opens an empty form to add', async () => {
+      const kai = aUser();
+      setupUsersResponse([kai]);
+      render(<TestApp at={openings.at(kai.id, 'view')}/>);
+      await usersTable.roster();
+
+      await usersTable.startANewUser();
+
+      expect(userForm.addButton()).toBeVisible();
+      expect(userForm.field('First Name')).toHaveDisplayValue('');
+    });
+
     it('Clone opens the form to add a copy of the person', async () => {
       const kai = aUser();
       setupUsersResponse([kai]);

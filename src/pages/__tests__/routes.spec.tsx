@@ -336,6 +336,16 @@ describe('the rail goes straight to the first tab', () => {
 
     expect(site.railLink('Gallery')).toHaveAttribute('href', `${Paths.artGallery}?page=1&size=8&gallery-tab=aic`);
   });
+
+  test('should carry everything the address holds on every page link, the gallery link setting its own choices', async () => {
+    render(<TestApp at={demosAt('tables', '?world=vanilla&gallery-tab=harvard&page=2')}/>);
+
+    await site.nav();
+
+    expect(site.railLink('Users')).toHaveAttribute('href', `${Paths.users}?world=vanilla&gallery-tab=harvard&page=2`);
+    expect(site.railLink('Gallery'))
+      .toHaveAttribute('href', `${Paths.artGallery}?world=vanilla&page=1&size=8&gallery-tab=aic`);
+  });
 });
 
 describe('the rail says which page the reader is on', () => {
