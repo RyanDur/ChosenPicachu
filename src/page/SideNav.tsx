@@ -45,6 +45,7 @@ export const SideNav: FC = () => {
   const carried = useCarriedAddress();
   const shown = useSearchParamsOnceHydrated();
   const practiceOpening = practiceAddress.of('Structure');
+  const demosOpening = demoTab.address(DemoTopics.accordions);
   const {adding} = useAddingPlaces();
   return <nav id={siteNav.id} popover="auto" className="side-nav phone-popover field backdrop-separated veiled"
     aria-label="site" onClick={closedOnAPageChosen}>
@@ -54,8 +55,10 @@ export const SideNav: FC = () => {
       leftAt={placesKept.leftIn(Paths.practice, shown).mBind(placesLeft.inPractice).orElse(practiceOpening)}>
       Practice
     </SectionLink>
-    <SectionLink id="navigate-demos" page={Paths.demos} opening={demoTab.address(DemoTopics.accordions)}
-      leftAt={demoTab.address(DemoTopics.accordions)}>Demos</SectionLink>
+    <SectionLink id="navigate-demos" page={Paths.demos} opening={demosOpening}
+      leftAt={placesKept.leftIn(Paths.demos, shown).mBind(placesLeft.inTheDemos).orElse(demosOpening)}>
+      Demos
+    </SectionLink>
     <PathLink id="navigate-users" to={adding}>Users</PathLink>
     <PathLink id="navigate-form"
       to={carried(`${Paths.artGallery}${addressQuery.from({
