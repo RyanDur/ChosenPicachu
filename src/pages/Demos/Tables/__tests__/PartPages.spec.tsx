@@ -246,7 +246,6 @@ describe('the tables tab’s parts, each on its own page', () => {
     await tablesTab().place();
 
     expect(tablesTab().designHeadings()).toEqual(['the need', 'what we choose', 'why']);
-    expect(tablesTab().choices()).toHaveLength(7);
   });
 
   test('the sketch’s page says, under its name, that each need points to a piece of the design', async () => {
@@ -255,7 +254,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await demoPage.findSays('Each need points to a piece of the design.')).toBeVisible();
   });
 
-  test('the sketch’s page makes its seven choices in the board’s order', async () => {
+  test('the sketch’s page makes its seven choices in the board’s order, the table first and moving a column and moving a row in rows of their own', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     await tablesTab().place();
@@ -288,24 +287,6 @@ describe('the tables tab’s parts, each on its own page', () => {
     render(<TestApp at={theSketchsPage}/>);
 
     expect(await demoPage.findSays(/^These are questions for the people asking for the feature\./)).toBeVisible();
-  });
-
-  test('the sketch’s page chooses the table itself first', async () => {
-    render(<TestApp at={theSketchsPage}/>);
-
-    await tablesTab().place();
-
-    expect(tablesTab().choices()[0]).toHaveTextContent(/A table\.$/);
-  });
-
-  test('the sketch’s page chooses moving a column and moving a row in rows of their own', async () => {
-    render(<TestApp at={theSketchsPage}/>);
-
-    await tablesTab().place();
-    const choices = tablesTab().choices().map(choice => choice.textContent);
-
-    expect(choices.filter(choice => /A column moves by its header/.test(choice ?? ''))).toHaveLength(1);
-    expect(choices.filter(choice => /A row moves by its grip/.test(choice ?? ''))).toHaveLength(1);
   });
 
   test('the sketch leaves every number’s cell empty', async () => {
