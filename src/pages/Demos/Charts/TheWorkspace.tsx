@@ -47,7 +47,8 @@ export const TheWorkspace: FC = () => {
             the <TabLink to={DemoTopics.zIndex}>Z-index tab</TabLink>. Each chart moves by its grip, as the items in
             the <TabLink to={DemoTopics.dragAndDrop}>Drag sort tab</TabLink> do. The arrow keys move it too, as that
             tab’s story “The user can arrange the list from the keyboard” teaches, and a screen reader hears where it
-            went, as it does on those lists.</p>
+            went, as it does on those lists. Delete or Backspace removes the chart in focus, unless it is the last one
+            on the desk.</p>
           <p className="paragraph">What is new is where the page keeps the layout. A page has to keep
             its <PartTermLink part="why-the-popover-wins">state</PartTermLink> somewhere: here, which charts are on
             the desk and in what order. We keep it in the address, after a
