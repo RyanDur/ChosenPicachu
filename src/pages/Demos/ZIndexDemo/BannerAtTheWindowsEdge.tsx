@@ -210,6 +210,7 @@ const theSlide = (sliding: string) => (from: Side): Line[] => [
 const theListsRules = (direction: Direction): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
+    ...carve.unit(sheet, '.saved:popover-open {'),
     ...carve.unit(sheet, `.goes-${direction} {`),
     ...carve.unit(sheet, ':where(.goes-down'),
     ...carve.unit(sheet, '.banner-item.closed {')
