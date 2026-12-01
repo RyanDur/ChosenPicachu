@@ -4,8 +4,7 @@
 
   .lands {
     display: grid;
-    grid-template-columns: repeat(3, max-content);
-    justify-content: center;
+    grid-template-columns: 1fr repeat(3, auto) 1fr;
     gap: var(--base-x-0_5);
 
     .lands-label {
@@ -16,6 +15,10 @@
       inline-size: var(--base-x-3);
       block-size: var(--base-x-3);
       padding: 0;
+
+      &:nth-of-type(3n + 1) {
+        grid-column-start: 2;
+      }
     }
 
     .lands-name {
