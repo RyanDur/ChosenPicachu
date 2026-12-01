@@ -449,6 +449,23 @@ describe('the rail opens each section where the reader left it', () => {
 
     expect(site.railLink('Practice')).toHaveAttribute('href', practiceAt('structure'));
   });
+
+  test('should open the Demos on their first tab from a part that crashed, so the reader can leave it', async () => {
+    const Boom = () => {
+      throw new Error('boom');
+    };
+    render(
+      <TestApp at={demosAt('tables/menu')}>
+        <Route Component={DemosLayout} ErrorBoundary={DemosLayoutBoundary}>
+          <Route path={demosAt('tables/menu')} element={<Boom/>}/>
+        </Route>
+      </TestApp>,
+      {onCaughtError: () => undefined}
+    );
+    await site.roomSays('This room is closed.');
+
+    expect(site.railLink('Demos')).toHaveAttribute('href', demosAt('accordions'));
+  });
 });
 
 describe('the rail says which page the reader is on', () => {
