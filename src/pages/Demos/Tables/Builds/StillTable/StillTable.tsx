@@ -1,20 +1,15 @@
 import {FC} from 'react';
-import {Measures} from '../../../Market';
 import {headerCellLook} from './headerCellLook';
 import {rowHeaderLook} from './rowHeaderLook';
 import {numberCellLook} from './numberCellLook';
+import {useStillSnapshot} from './useStillSnapshot';
 import './still-table.css';
 
-type Props = {
-  caption: string;
-  rows: readonly Measures[];
-  busy: boolean;
-};
-
-export const StillTable: FC<Props> = ({caption, rows, busy}) =>
-  <section aria-label="the still table" className="still-table focus-ringed" tabIndex={0}>
+export const StillTable: FC = () => {
+  const {rows, busy} = useStillSnapshot();
+  return <section aria-label="the still table" className="still-table focus-ringed" tabIndex={0}>
     <table className="fancy-table" aria-busy={busy}>
-      <caption className="off-screen">{caption}</caption>
+      <caption className="off-screen">Totals by lookback</caption>
       <thead>
         <tr className="row">
           <th scope="col" className={`lookback ${headerCellLook}`}>lookback</th>
@@ -40,3 +35,4 @@ export const StillTable: FC<Props> = ({caption, rows, busy}) =>
       </tbody>
     </table>
   </section>;
+};

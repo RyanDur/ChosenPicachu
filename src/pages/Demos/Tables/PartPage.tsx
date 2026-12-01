@@ -5,7 +5,7 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
-import {StillExhibit} from './StillExhibit';
+import {StillTableAbove} from './StillTableAbove';
 import {TablePart, tableParts} from './part-pages';
 import {WorldDial} from './WorldDial';
 import {tablesBook} from './tables-book';
@@ -46,7 +46,7 @@ export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
     <PartItself>
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
       <section className="part-demo tutorials">
-        {showsTheStillTableAbove(part) && <><StillExhibit/><WorldDial/></>}
+        {showsTheStillTableAbove(part) && <><StillTableAbove/><WorldDial/></>}
         <Part/>
       </section>
       <PartFoot/>

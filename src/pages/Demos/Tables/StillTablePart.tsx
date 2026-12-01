@@ -17,6 +17,7 @@ import recentTradesSource from '../Market/recent-trades.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
 import cellsSource from '../Market/cells.ts?sample';
 import {StillExhibit} from './StillExhibit';
+import {StillTableInItsWorld} from './StillTableInItsWorld';
 import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
 
@@ -201,4 +202,4 @@ const TheCode: FC = () => {
   </>;
 };
 
-export const StillTablePart: FC = () => <StillExhibit opening={opening}><TheCode/></StillExhibit>;
+export const StillTablePart: FC = () => <StillExhibit>{opening}<StillTableInItsWorld/><TheCode/></StillExhibit>;
