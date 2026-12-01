@@ -52,7 +52,7 @@ test('Back closes Feedback and gives focus back to it', async ({page}) => {
   await page.goto('demos/accordions/');
   await site.hydrated();
   await site.home.click();
-  await expect(page).toHaveURL(/\/ChosenPicachu\/$/);
+  await expect(page).toHaveURL(/\/ChosenPicachu\/\?demos-place=accordions$/);
   await feedback.open.click();
   await expect(feedback.words).toBeFocused();
 
