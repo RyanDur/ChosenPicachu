@@ -23,6 +23,7 @@ const sheets: Sheet[] = [
 ];
 
 const assembled = (environment: Exchange): string => frameScaffold.framed({
+  title: 'the living table',
   sheets,
   html: tableHtml,
   script: {environment, module: frameJs}
