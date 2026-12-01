@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support';
 import {appAddress} from '@__test_support/address';
 import {heldClock} from '@__test_support/heldClock';
-import {render, waitFor} from '@testing-library/react';
+import {act, render, waitFor} from '@testing-library/react';
 import {createSearchParams} from 'react-router';
 import {profile} from '../profile';
 import {
@@ -646,10 +646,9 @@ describe('the users page', () => {
     await site.arrivedAt('Practice');
 
     removal.answer();
-    await removal.rosterServed;
+    await act(() => removal.rosterAnswered);
 
-    await expect(waitFor(() => expect(appAddress.shown()).toContain(Paths.users), {timeout: 300}))
-      .rejects.toThrow(`to contain '${Paths.users}'`);
+    expect(appAddress.shown()).not.toContain(Paths.users);
   });
 
   test('a cloned user stands once more in the roster', async () => {

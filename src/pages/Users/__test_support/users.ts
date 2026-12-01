@@ -76,25 +76,28 @@ export const userAddsHeld = (rosterAfter: readonly User[] = []): {heard: () => n
 
 export const userRemovalHeld = (id: string, rosterAfter: readonly User[]): {
   answer: () => void;
-  rosterServed: Promise<void>;
+  rosterAnswered: Promise<void>;
 } => {
   let answer: () => void = () => undefined;
-  let served: () => void = () => undefined;
   const answered = new Promise<void>(resolve => {
     answer = resolve;
   });
-  const rosterServed = new Promise<void>(resolve => {
-    served = resolve;
+  let rosterHeard: () => void = () => undefined;
+  const rosterAnswered = new Promise<void>(resolve => {
+    rosterHeard = resolve;
   });
+  const noted = ({request}: {request: Request}): void => {
+    if (request.method !== 'GET' || request.url !== usersDomain) return;
+    server.events.removeListener('response:mocked', noted);
+    rosterHeard();
+  };
   server.use(http.delete(`${usersDomain}/${id}`, async () => {
     await answered;
-    server.use(http.get(usersDomain, () => {
-      served();
-      return HttpResponse.json(rosterAfter);
-    }));
+    server.use(rosterAnswers(rosterAfter));
+    server.events.on('response:mocked', noted);
     return noContent();
   }));
-  return {answer: () => answer(), rosterServed};
+  return {answer: () => answer(), rosterAnswered};
 };
 
 export const setupUserUpdatedResponse = (id: string, rosterAfter: readonly User[]): () => unknown => {
