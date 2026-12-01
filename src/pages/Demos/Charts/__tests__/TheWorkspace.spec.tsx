@@ -29,7 +29,7 @@ describe('the workspace part', () => {
     render(<TestApp at={chartPageAt('the-workspace')}/>);
 
     expect(demoPage.linksToPageIn(await theWorkspacePart.find(), chartPageAt('pressure')))
-      .toContainEqual(['pressure part', chartPageAt('pressure')]);
+      .toContainEqual(['Pressure part', chartPageAt('pressure')]);
   });
 
   test('should link the z-index tab, where the reader built a menu', async () => {

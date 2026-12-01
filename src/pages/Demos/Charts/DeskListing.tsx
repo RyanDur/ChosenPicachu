@@ -23,7 +23,7 @@ export const DeskListing: FC = () =>
       ]}/></PieceCode>
       <PieceNote when={drawn}>Reads the address. The address is text anyone can type, so we check it before we use
         it. <code className="monospaced">seatingOf</code> hands back a Maybe, which the <DemoLink
-        to={maybeTaughtAt}>pressure part</DemoLink> explains: an entry that names no chart becomes nothing,
+        to={maybeTaughtAt}>Pressure part</DemoLink> explains: an entry that names no chart becomes nothing,
         and <code className="monospaced">reading</code> leaves it out. A chart named twice is kept once. If nothing is
         left, the desk gets the price line. Each entry it leaves out is noted too, and the page lists them under “What
         the page left out”.</PieceNote>
