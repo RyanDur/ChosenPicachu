@@ -7,7 +7,7 @@ const priceChange = (traded?: Traded): Measure =>
   has(traded) ? {display: money.deltaLabel(traded.opened, traded.closed), value: traded.closed - traded.opened} : {display: '—'};
 
 const averaged = (traded?: Traded): Measure =>
-  has(traded) ? {display: money.cents(traded.vwap), value: traded.vwap} : {display: '—'};
+  has(traded) ? {display: money.dollarsAndCents(traded.vwap), value: traded.vwap} : {display: '—'};
 
 export type Measure = {
   display: string;
