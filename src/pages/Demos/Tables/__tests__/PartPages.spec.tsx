@@ -556,6 +556,27 @@ describe('the tables tab’s parts, each on its own page', () => {
     ]);
   });
 
+  test('the part Read the market in a table leads its React reader to the z-index part that teaches a component', async () => {
+    render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
+
+    expect(demoPage.linksToPageIn(await tablesTab.exhibit(standingStill), demosAt('z-index/why-the-popover-wins')))
+      .toEqual([['Why the popover wins', demosAt('z-index/why-the-popover-wins')]]);
+  });
+
+  test('the part Read the market in a table leads its React reader to the accordions part that teaches a class', async () => {
+    render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
+
+    expect(demoPage.linksToPageIn(await tablesTab.exhibit(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+      .toHaveLength(1);
+  });
+
+  test('the part Read the market in a table leads its vanilla reader to the accordions part that teaches a class', async () => {
+    render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
+
+    expect(demoPage.linksToPageIn(await tablesTab.exhibit(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+      .toHaveLength(1);
+  });
+
   test('the part Read the market in a table leads to Apple’s and Microsoft’s guides for reading a table aloud', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
