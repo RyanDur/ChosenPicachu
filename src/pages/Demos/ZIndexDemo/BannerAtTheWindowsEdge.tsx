@@ -294,7 +294,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
       <Verdict aria-label="what the banner did">The banner
         opens {landingName.orElse('in the middle')} of the window{has(from) &&
         <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.{maybe(goes)
-        .map(travel => ` Each Save adds a banner ${placedBeside(travel)} the ones already up.`).orElse('')}</Verdict>
+        .map(travel => ` Each Save adds a banner ${placedBeside(travel)} the ones already up, until all four are.`).orElse('')}</Verdict>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
         until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
         has to wait for its reader.</p>

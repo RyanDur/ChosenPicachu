@@ -206,7 +206,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=left')}/>);
 
     expect(await bannerAtTheWindowsEdge.whatTheBannerDid()).toHaveTextContent('The banner opens in the middle of the ' +
-      'window, and stays until we press ×. Each Save adds a banner to the left of the ones already up.');
+      'window, and stays until we press ×. Each Save adds a banner to the left of the ones already up, until all four are.');
   });
 
   test('should leave out more than one while no direction is chosen', async () => {
