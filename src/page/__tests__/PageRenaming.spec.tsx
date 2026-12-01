@@ -1,13 +1,8 @@
-import {FC} from 'react';
-import {render, screen, waitFor} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {useSearchParamsOnceHydrated} from '@navigation/search-params';
 import {StartedAgainOnceHydrated} from '@navigation/search-params/__test_support/StartedAgainOnceHydrated';
-
-const ShownSearch: FC = () => <output aria-label="shown search">{useSearchParamsOnceHydrated().toString()}</output>;
-
-const shownSearch = (): Promise<HTMLElement> => screen.findByRole('status', {name: 'shown search'});
+import {ShownSearch, shownSearch} from '../__test_support';
 
 describe('a link saved with an old name', () => {
   it('is renamed with the Demos’ names on a Demos page', async () => {
@@ -31,7 +26,7 @@ describe('a link saved with an old name', () => {
   it('keeps its names on a page that renamed none of them', async () => {
     render(<TestApp at="/users/?world=vanilla"><ShownSearch/></TestApp>);
 
-    await waitFor(async () => expect(await shownSearch()).toHaveTextContent(/^world=vanilla$/));
+    expect(await shownSearch.onceHydrated()).toHaveTextContent(/^world=vanilla$/);
     expect(appAddress.search()).toHaveTextContent(/^\?world=vanilla$/);
   });
 
