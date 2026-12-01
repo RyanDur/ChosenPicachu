@@ -18,6 +18,8 @@ const tabTo = async (button: HTMLElement): Promise<void> => {
 export const partsFold = {
   offersHideParts: (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Hide parts', expanded: true}),
   offersShowParts: (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Show parts', expanded: false}),
+  showParts: async (): Promise<void> =>
+    userEvent.click(await screen.findByRole('button', {name: 'Show parts', expanded: false})),
   panelControlled: async (): Promise<HTMLElement | null> =>
     maybe((await hideParts()).getAttribute('aria-controls')).mBind(id => maybe(document.getElementById(id))).orNull(),
   enterOnHideParts: async (): Promise<void> => {
