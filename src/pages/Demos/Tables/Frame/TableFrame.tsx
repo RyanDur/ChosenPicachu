@@ -17,9 +17,9 @@ const blockPaddingOf = (frame: HTMLIFrameElement): number => {
 };
 
 const measured = (frame: HTMLIFrameElement, body: HTMLElement, dispatch: (change: TableFrameChange) => void): void => {
-  const contentHeight = Math.ceil(body.getBoundingClientRect().height);
-  if (contentHeight > 0) {
-    dispatch(tableFrameChange.grown(contentHeight + blockPaddingOf(frame)));
+  const bodyHeight = Math.ceil(body.getBoundingClientRect().height);
+  if (bodyHeight > 0) {
+    dispatch(tableFrameChange.grown(bodyHeight + blockPaddingOf(frame)));
   }
 };
 
@@ -34,10 +34,10 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     .onFailure(() => dispatchBanner(bannerChange.raised('the table could not be assembled')))
     .cancel, [assembled, tradeFeed, tradeHistory, tradeProduct, dispatchBanner]);
 
-  useEffect(() => maybe(frame).mBind(watched => maybe(body).map(content => {
-    const watcher = new ResizeObserver(() => measured(watched, content, dispatch));
+  useEffect(() => maybe(frame).mBind(watched => maybe(body).map(frameBody => {
+    const watcher = new ResizeObserver(() => measured(watched, frameBody, dispatch));
     watcher.observe(watched);
-    watcher.observe(content);
+    watcher.observe(frameBody);
     return () => watcher.disconnect();
   })).orElse(() => undefined), [frame, body]);
 
@@ -47,9 +47,9 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     {has(frameMarkup) && <iframe className={classNames('table-frame', not(stood) && 'concealed')}
       title={title}
       style={has(height) ? {'--stage-block-size': `${height}px`} : undefined}
-      onLoad={({currentTarget}) => bodyOf(currentTarget).map(content => {
-        dispatch(tableFrameChange.loaded(currentTarget, content));
-        measured(currentTarget, content, dispatch);
+      onLoad={({currentTarget}) => bodyOf(currentTarget).map(frameBody => {
+        dispatch(tableFrameChange.loaded(currentTarget, frameBody));
+        measured(currentTarget, frameBody, dispatch);
       })}
       srcDoc={frameMarkup}/>}
     {not(stood) && children}
