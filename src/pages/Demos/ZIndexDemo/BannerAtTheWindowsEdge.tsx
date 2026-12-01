@@ -22,6 +22,13 @@ const directions = ['down', 'up', 'left', 'right'] as const;
 
 type Direction = typeof directions[number];
 
+const addedBesides: Record<Direction, string> = {
+  down: 'below',
+  up: 'above',
+  left: 'to the left of',
+  right: 'to the right of'
+};
+
 const directionNames: Record<Direction, string> = {
   down: 'below',
   up: 'above',
@@ -261,7 +268,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
       </section>
       <Verdict aria-label="what the banner did">The banner
         opens {landingName.orElse('in the middle')} of the window{has(from) &&
-        <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.</Verdict>
+        <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.{maybe(goes)
+        .map(direction => ` Each Save adds a banner ${addedBesides[direction]} the ones already up.`).orElse('')}</Verdict>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
         until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
         has to wait for its reader.</p>
@@ -271,24 +279,30 @@ export const BannerAtTheWindowsEdge: FC = () => {
         site’s 16px gap, var(--base-x-2), holds the banner near that edge, and a side with auto gives way. The banner
         needs no anchor, because it belongs to the window and not to its button. On a phone, the site lifts the bottom
         places above its own bars.</ResultLine>}
-      {has(from) && <>
-        <ResultLine label="Where it comes from:">a closed banner is not drawn at all, so it has no place to slide from.
-          translate gives it one outside the window: 100vh is the window’s height and 100vw is its width.
-          @starting-style says where an arriving banner starts, since it has no earlier style to start
-          from. Leaving, it would drop out of the top layer at once, so transition-property holds display and overlay,
-          with allow-discrete, until the slide out ends, where the browser supports overlay.</ResultLine>
+      {has(from) && <ResultLine label="Where it comes from:">a closed banner is not drawn at all, so it has no place to slide from.
+        translate gives it one outside the window: 100vh is the window’s height and 100vw is its width.
+        @starting-style says where an arriving banner starts, since it has no earlier style to start
+        from. Leaving, it would drop out of the top layer at once, so transition-property holds display and overlay,
+        with allow-discrete, until the slide out ends, where the browser supports overlay.</ResultLine>}
+      {has(goes) && <ResultLine label="More than one:">the popover becomes a panel, and each banner is an item in its
+        list. Script shows the panel and opens an item. When we press ×, script gives that item the class leaving.
+        The style sheet hides it with display: none, and allow-discrete makes that wait until any slide has
+        ended.</ResultLine>}
+      {has(from) &&
         <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set
-          the durations to 0s, and the banner opens in place.</ResultLine>
-      </>}
+          the durations to 0s, and the banner opens in place.</ResultLine>}
       <ResultLine label="For a screen reader:">showing a popover announces nothing, so the site’s banner adds its news
         to an alert that stays on the page.</ResultLine>
-      <ResultLine label="Tab order:">the little page, Save, then the banner’s × while it is open, then Open. The banner
-        sits after its button in the code.</ResultLine>
+      {maybe(goes).either(
+        () => <ResultLine label="Tab order:">the little page, Save, then the × of each open banner, then Open. The
+          banners sit after their button in the code.</ResultLine>,
+        () => <ResultLine label="Tab order:">the little page, Save, then the banner’s × while it is open, then Open. The
+          banner sits after its button in the code.</ResultLine>)}
       <ResultLine label="Compared with:">nothing. The top layer is above every stacking context on the page.</ResultLine>
     </figure>
     <ExhibitFoot>
-      <strong className="bold">The banner, at the window’s edge.</strong> Two settings, each empty to start with: where
-      the banner lands and where it comes from.
+      <strong className="bold">The banner, at the window’s edge.</strong> Three settings, each empty to start with:
+      where the banner lands, where it comes from, and where a new banner goes.
     </ExhibitFoot>
   </Exhibit>;
 };
