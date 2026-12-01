@@ -59,6 +59,18 @@ test('with a place chosen, picking the middle opens the banner in the middle of 
   await expect.poll(exhibit.centeredInTheWindow).toBe(true);
 });
 
+test('pressing the middle while the banner already lands there adds no step for Back to undo', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto('demos/z-index/');
+  await page.goto(address);
+  await siteFrame(page).hydrated();
+
+  await exhibit.landsAt('in the middle');
+  await page.goBack();
+
+  await expect(page).toHaveURL(/\/demos\/z-index\/$/);
+});
+
 test('the banner stays open through a press elsewhere on the little page', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await page.goto(address);

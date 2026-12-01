@@ -116,7 +116,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               chosen => chosen === lands
                 ? removeSearchParams(['demos-banner-lands'])
                 : updateSearchParams({'demos-banner-lands': chosen}),
-              () => removeSearchParams(['demos-banner-lands']))}/>)}
+              () => maybe(lands).map(() => removeSearchParams(['demos-banner-lands'])))}/>)}
         </span>
         <output className="lands-name caption">{landingName.orElse('')}</output>
       </fieldset>
