@@ -715,19 +715,19 @@
             "resource-summary:document:size": [
               "error",
               {
-                "maxNumericValue": 17920
+                "maxNumericValue": 9728
               }
             ],
             "resource-summary:stylesheet:size": [
               "error",
               {
-                "maxNumericValue": 24064
+                "maxNumericValue": 25088
               }
             ],
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 269312
+                "maxNumericValue": 267264
               }
             ]
           }
