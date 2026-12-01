@@ -29,11 +29,11 @@ describe('the market store', () => {
 
     store.dispatch(marketActions.tradesArrived([trade(2, 100), trade(3, 101), trade(4, 102)]));
 
-    expect(marketReads.lastDelivery(store.state)).toEqual({trades: 3, newest: trade(4, 102)});
+    expect(marketReads.lastDelivery(store.state)).toEqual({tradeCount: 3, newest: trade(4, 102)});
   });
 
   it('holds no delivery before the first trade arrives', () => {
-    expect(marketReads.lastDelivery(marketStore().state)).toEqual({trades: 0});
+    expect(marketReads.lastDelivery(marketStore().state)).toEqual({tradeCount: 0});
   });
 
   it('the trades of the recent past are waited for until they arrive', () => {
