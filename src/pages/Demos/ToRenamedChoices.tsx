@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren} from 'react';
+import {FC} from 'react';
 import {Navigate} from 'react-router';
 import {useRenamedAddress} from '@navigation/search-params';
 
@@ -7,5 +7,5 @@ const renamed: ReadonlyMap<string, string> = new Map([
   ['charts', 'demos-charts']
 ]);
 
-export const ToRenamedChoices: FC<PropsWithChildren> = ({children}) =>
-  useRenamedAddress(renamed).either(to => <Navigate replace to={to}/>, () => children);
+export const ToRenamedChoices: FC = () =>
+  useRenamedAddress(renamed).either(to => <Navigate replace to={to}/>, () => null);
