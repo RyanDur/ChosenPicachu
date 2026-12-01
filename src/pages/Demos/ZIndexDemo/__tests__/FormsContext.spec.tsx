@@ -30,7 +30,7 @@ describe('the part on what else forms a stacking context', () => {
   test('should write the wear into the address, and bring it back from there', async () => {
     const {unmount} = render(<TestApp at={demosAt(whatElseForms)}/>);
     await cardAWears.putOn(await cardAWears.find(), 'transform: rotate(-1deg)');
-    expect(demoPage.urlSearch()).toHaveTextContent('wears=transform');
+    expect(demoPage.urlSearch()).toHaveTextContent(/[?&]demos-wears=transform(&|$)/);
     unmount();
 
     render(<TestApp at={demosAt(whatElseForms, '?demos-wears=transform')}/>);

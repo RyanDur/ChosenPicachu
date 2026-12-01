@@ -21,7 +21,7 @@ test('a tab on a page reached with a dial carries the dial along once the script
   await page.goto('demos/tables/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
-  await expect(page.getByRole('navigation', {name: 'demos'}).getByRole('link', {name: 'Accordions'})).toHaveAttribute('href', /world=vanilla/);
+  await expect(page.getByRole('navigation', {name: 'demos'}).getByRole('link', {name: 'Accordions'})).toHaveAttribute('href', /[?&]demos-world=vanilla(&|$)/);
 });
 
 test('a reader on a part’s page follows the charts tab to its page', async ({page}) => {
