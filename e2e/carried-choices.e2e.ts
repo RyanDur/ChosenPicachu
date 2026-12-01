@@ -2,20 +2,16 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {galleryPage, hydration, siteFrame} from './__test_support';
 
-test('a build chosen on the tables tab travels to the gallery and back, and the demos open on their own first tab', async ({page}) => {
+test('a build chosen on the tables tab travels to the gallery and back, and the demos open on the tables tab the reader left', async ({page}) => {
   await page.goto('demos/tables/?demos-world=vanilla');
   const site = siteFrame(page);
   await site.hydrated();
 
   await site.nav.getByRole('link', {name: 'Gallery', exact: true}).click();
 
-  await expect(page).toHaveURL(/\/gallery\/\?demos-world=vanilla&gallery-page=1&gallery-size=8&gallery-tab=aic$/);
+  await expect(page).toHaveURL(/\/gallery\/\?demos-world=vanilla&demos-place=tables&gallery-page=1&gallery-size=8&gallery-tab=aic$/);
 
   await site.nav.getByRole('link', {name: 'Demos', exact: true}).click();
-
-  await expect(page.getByRole('heading', {level: 1, name: 'Demos Accordions'})).toBeVisible();
-
-  await page.getByRole('navigation', {name: 'demos', exact: true}).getByRole('link', {name: 'Tables', exact: true}).click();
 
   await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla&gallery-page=1&gallery-size=8&gallery-tab=aic$/);
   await expect(page.getByRole('heading', {level: 1, name: 'Demos Tables'})).toBeVisible();
