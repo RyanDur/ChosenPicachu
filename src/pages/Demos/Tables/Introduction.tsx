@@ -29,6 +29,5 @@ export const TablesIntroduction: FC = () =>
       z-index part <PartLink part="why-the-popover-wins"/>.</p>
     <p className="paragraph">By the end you can drag a column or a row with the pointer or the arrow keys while trades
       keep landing, resize a column by drag or by keyboard, sort and end a sort by moving a row, and say why the table
-      never fights the data. The exhibit below is live; grab a header between the first and the last, or any row’s grip,
-      and move it.</p>
+      never fights the data.</p>
   </header>;
