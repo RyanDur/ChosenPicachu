@@ -17,11 +17,11 @@ describe('the recipe of the tutorial Move a column', () => {
     ]);
   });
 
-  test('should link the charts’ pressure part, where Maybe is taught', async () => {
+  test('should link the charts’ price line part, where Maybe is taught', async () => {
     render(<TestApp at="/"><ColumnRecipe/></TestApp>);
 
-    expect(demoPage.linksToPageIn(await tablesTab.recipe(part), chartPageAt('pressure')))
-      .toEqual([['Pressure part', chartPageAt('pressure')]]);
+    expect(demoPage.linksToPageIn(await tablesTab.recipe(part), chartPageAt('price')))
+      .toEqual([['Price line part', chartPageAt('price')]]);
   });
 
   test('should open the recipe with its story closed', async () => {

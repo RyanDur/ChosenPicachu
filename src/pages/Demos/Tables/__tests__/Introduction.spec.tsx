@@ -10,7 +10,7 @@ describe('the tables tab’s introduction', () => {
 
     expect(demoPage.assumedLinks()).toEqual([
       ['charts tab', `${Paths.demos}charts/`],
-      ['Pressure part', chartPageAt('pressure')],
+      ['Price line part', chartPageAt('price')],
       ['drag sort tab', `${Paths.demos}drag-and-drop/`],
       ['z-index tab', `${Paths.demos}z-index/`],
       ['accordions tab', `${Paths.demos}accordions/`]

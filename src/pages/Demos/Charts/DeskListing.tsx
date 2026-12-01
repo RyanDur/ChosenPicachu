@@ -23,8 +23,8 @@ export const DeskListing: FC = () =>
         ...carve.unit(deskSource, 'const dealt')
       ]}/></PieceCode>
       <PieceNote when={runsOnEveryDraw}>Reads the address. The address is text anyone can type, so we check it before we
-        use it. <code className="monospaced">seatingOf</code> hands back a Maybe, which the first step of the <DemoLink
-        to={maybeTaughtAt}>Pressure part</DemoLink> explains: an entry that names no chart becomes nothing,
+        use it. <code className="monospaced">seatingOf</code> hands back a Maybe, which the second step of the <DemoLink
+        to={maybeTaughtAt}>Price line part</DemoLink> explains: an entry that names no chart becomes nothing,
         and <code className="monospaced">reading</code> leaves it out. An entry is a chart’s name, with its period
         after a colon when it isn’t the hour. A period given to a chart that has none, or a period the page doesn’t
         know, leaves the chart on the hour, and that is noted too. <code className="monospaced">either</code> takes two

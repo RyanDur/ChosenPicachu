@@ -26,11 +26,11 @@ describe('the workspace part', () => {
     ]);
   });
 
-  test('should link the pressure part, where Maybe is taught', async () => {
+  test('should link the price line part, where Maybe is taught', async () => {
     render(<TestApp at={chartPageAt('the-workspace')}/>);
 
-    expect(demoPage.linksToPageIn(await theWorkspacePart.find(), chartPageAt('pressure')))
-      .toContainEqual(['Pressure part', chartPageAt('pressure')]);
+    expect(demoPage.linksToPageIn(await theWorkspacePart.find(), chartPageAt('price')))
+      .toContainEqual(['Price line part', chartPageAt('price')]);
   });
 
   test('should link the z-index tab, where the reader built a menu', async () => {

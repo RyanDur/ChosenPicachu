@@ -1,3 +1,3 @@
 import {chartsBook} from './charts-book';
 
-export const maybeTaughtAt = chartsBook.address('pressure');
+export const maybeTaughtAt = chartsBook.address('price');

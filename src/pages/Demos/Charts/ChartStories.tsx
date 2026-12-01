@@ -10,6 +10,7 @@ import {DemoTopics} from '@pages/Demos';
 import {ChartKind} from '../ReaderSettings';
 import {chartsBook} from './charts-book';
 import {chartKinds} from './chart-kinds';
+import {maybeTaughtAt} from './maybe-taught';
 import {Codes, Mdn, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import candleShapesSource from './Candles/candle-shapes.ts?sample';
 import candleSeriesSource from '@pages/Demos/Market/candles.ts?sample';
@@ -100,6 +101,10 @@ const PriceStory: FC = () =>
           <Says>mergeLive joins the two. It takes the fetched candles up to where the live ones begin, then the live
             ones, and keeps only those from the chart’s period: the last hour, day or week before the newest candle.
             After a gap, such as a laptop asleep, the older candles drop off.</Says>
+          <Says>The live candles may not have begun yet. <code className="monospaced">maybe</code> wraps the first
+            live candle in a Maybe, a value that holds one thing or nothing. <code className="monospaced">map</code> takes
+            the candle’s opening time when it holds one, and <code className="monospaced">orElse</code> gives the answer when
+            it holds nothing: with no live candles yet, every fetched candle is kept.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
@@ -394,10 +399,10 @@ const PressureStory: FC = () =>
           <Says><code className="monospaced">candles.bucketOpening</code> rounds a trade’s time down to the start of
             its minute, the same way the candles find theirs. For each
             trade, <code className="monospaced">buckets</code> looks at the last minute it has kept and finds it only
-            when it started at that same time. <code className="monospaced">maybe</code> turns that find, which may
-            come back empty, into a Maybe, a value that may be missing. <code className="monospaced">map</code> adds the
-            trade to the minute when there is one, and <code className="monospaced">orElse</code> handles the case with
-            none: <code className="monospaced">openedBy</code> starts a new minute with the trade.</Says>
+            when it started at that same time. <code className="monospaced">maybe</code> wraps that find, which
+            can come back empty, in a Maybe, as the <DemoLink to={maybeTaughtAt}>Price line part</DemoLink> explains.
+          <code className="monospaced">map</code> adds the trade to the minute when it holds one,
+            and <code className="monospaced">orElse</code> handles nothing: <code className="monospaced">openedBy</code> starts a new minute with the trade.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
