@@ -2,13 +2,14 @@ import {FC, MouseEvent, PropsWithChildren, useContext} from 'react';
 import {is, not} from '@ryandur/sand';
 import {Link, NavLink, useMatch} from 'react-router';
 import {Paths} from '@navigation';
-import {addressQuery, useCarriedAddress} from '@navigation/search-params';
+import {addressQuery, placesKept, useCarriedAddress, useSearchParamsOnceHydrated} from '@navigation/search-params';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {practiceAddress} from '@pages/Practice';
 import {opening} from '@pages/Gallery';
 import {useAddingPlaces} from '@pages/Users';
 import {siteNav} from './siteNav';
 import {PageUnknown} from './PageUnknown';
+import {placesLeft} from './placesLeft';
 
 const railPath = () => 'path rail-path bold attentive field void-dot-before reachable';
 
@@ -18,12 +19,17 @@ const PathLink: FC<RailLinkProps> = ({id, to, end, children}) => useContext(Page
   ? <Link id={id} className={railPath()} to={to}>{children}</Link>
   : <NavLink id={id} className={railPath} to={to} end={end}>{children}</NavLink>;
 
-type SectionLinkProps = PropsWithChildren<{readonly id: string; readonly page: string; readonly to: string}>;
+type SectionLinkProps = PropsWithChildren<{
+  readonly id: string;
+  readonly page: string;
+  readonly opening: string;
+  readonly leftAt: string;
+}>;
 
-const SectionLink: FC<SectionLinkProps> = ({id, page, to, children}) => {
+const SectionLink: FC<SectionLinkProps> = ({id, page, opening, leftAt, children}) => {
   const pageUnknown = useContext(PageUnknown);
   const onThePage = is(useMatch({path: page, end: false})) && not(pageUnknown);
-  return <Link id={id} className={railPath()} to={useCarriedAddress()(to)}
+  return <Link id={id} className={railPath()} to={useCarriedAddress()(onThePage ? opening : leftAt)}
     aria-current={onThePage ? 'page' : undefined}>{children}</Link>;
 };
 
@@ -37,13 +43,19 @@ const closedOnAPageChosen = (event: MouseEvent<HTMLElement>) => {
 
 export const SideNav: FC = () => {
   const carried = useCarriedAddress();
+  const shown = useSearchParamsOnceHydrated();
+  const practiceOpening = practiceAddress.of('Structure');
   const {adding} = useAddingPlaces();
   return <nav id={siteNav.id} popover="auto" className="side-nav phone-popover field backdrop-separated veiled"
     aria-label="site" onClick={closedOnAPageChosen}>
     <PathLink id="navigate-home" to={carried(Paths.home)} end>Home</PathLink>
     <PathLink id="navigate-record" to={carried(Paths.record)}>Record</PathLink>
-    <SectionLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}>Practice</SectionLink>
-    <SectionLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}>Demos</SectionLink>
+    <SectionLink id="navigate-practice" page={Paths.practice} opening={practiceOpening}
+      leftAt={placesKept.leftIn(Paths.practice, shown).mBind(placesLeft.inPractice).orElse(practiceOpening)}>
+      Practice
+    </SectionLink>
+    <SectionLink id="navigate-demos" page={Paths.demos} opening={demoTab.address(DemoTopics.accordions)}
+      leftAt={demoTab.address(DemoTopics.accordions)}>Demos</SectionLink>
     <PathLink id="navigate-users" to={adding}>Users</PathLink>
     <PathLink id="navigate-form"
       to={carried(`${Paths.artGallery}${addressQuery.from({
