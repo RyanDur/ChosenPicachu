@@ -15,7 +15,7 @@ const showingWhatWasSent = (field: Element | RadioNodeList | null, sent: number)
 };
 
 export const PageControl = () => {
-  const {pagination, page, size, updateSearchParams} = useGallery();
+  const {pagination, 'gallery-page': page, 'gallery-size': size, updateSearchParams} = useGallery();
   const goTo = useId();
   const perPage = useId();
   const formKey = keptForm.useKey('pages');
@@ -27,11 +27,11 @@ export const PageControl = () => {
     event.preventDefault();
     const {elements} = event.currentTarget;
     const typedIn = new FormData(event.currentTarget);
-    const sizeChosen = typed(typedIn, 'size').orElse(size);
-    const pageSent = pages.withinTheEnd(typed(typedIn, 'page').orElse(page), sizeChosen, pagination);
-    showingWhatWasSent(elements.namedItem('page'), pageSent);
-    showingWhatWasSent(elements.namedItem('size'), sizeChosen);
-    updateSearchParams({page: pageSent, size: sizeChosen},
+    const sizeChosen = typed(typedIn, 'gallery-size').orElse(size);
+    const pageSent = pages.withinTheEnd(typed(typedIn, 'gallery-page').orElse(page), sizeChosen, pagination);
+    showingWhatWasSent(elements.namedItem('gallery-page'), pageSent);
+    showingWhatWasSent(elements.namedItem('gallery-size'), sizeChosen);
+    updateSearchParams({'gallery-page': pageSent, 'gallery-size': sizeChosen},
       {preventScrollReset: false, state: keptForm.across('pages', formKey)});
   };
 
@@ -41,7 +41,7 @@ export const PageControl = () => {
       id={goTo}
       defaultValue={pageShown}
       min={firstPage}
-      name="page"
+      name="gallery-page"
       className="go-to control borderless focus-ringed"/>
     <label className="per-page-label control-label field next-approached bold" htmlFor={perPage}>Per page</label>
     <input type="number"
@@ -50,7 +50,7 @@ export const PageControl = () => {
       min={1}
       max={100}
       id={perPage}
-      name="size"/>
+      name="gallery-size"/>
     <button type="submit" className="submit-page control borderless field bold square-cornered attentive">Go
     </button>
   </form>;

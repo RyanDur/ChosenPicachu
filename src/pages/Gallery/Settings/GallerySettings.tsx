@@ -7,7 +7,7 @@ import {GallerySettingsPopover} from './GallerySettingsPopover';
 import './GallerySettings.css';
 
 const SettingsButton: FC<{readonly popover: string}> = ({popover}) => {
-  const {search, 'gallery-tab': museum} = useGallery();
+  const {'gallery-search': search, 'gallery-tab': museum} = useGallery();
   const museumName = maybe(museum).map(museums.named).orElse('the gallery');
   const shown = has(search) ? `${museumName}, ${search}` : museumName;
   return <button type="button" popoverTarget={popover} aria-label={`Gallery settings: ${shown}`}

@@ -9,7 +9,7 @@ test('a build chosen on the tables tab travels to the gallery and back, and the 
 
   await site.nav.getByRole('link', {name: 'Gallery', exact: true}).click();
 
-  await expect(page).toHaveURL(/\/gallery\/\?demos-world=vanilla&page=1&size=8&gallery-tab=aic$/);
+  await expect(page).toHaveURL(/\/gallery\/\?demos-world=vanilla&gallery-page=1&gallery-size=8&gallery-tab=aic$/);
 
   await site.nav.getByRole('link', {name: 'Demos', exact: true}).click();
 
@@ -17,7 +17,7 @@ test('a build chosen on the tables tab travels to the gallery and back, and the 
 
   await page.getByRole('navigation', {name: 'demos', exact: true}).getByRole('link', {name: 'Tables', exact: true}).click();
 
-  await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla&page=1&size=8&gallery-tab=aic$/);
+  await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla&gallery-page=1&gallery-size=8&gallery-tab=aic$/);
   await expect(page.getByRole('heading', {level: 1, name: 'Demos Tables'})).toBeVisible();
 });
 
@@ -35,7 +35,7 @@ test('a gallery link saved with the old name for its museum opens as it was save
 
   await page.goto('gallery/?tab=vam&page=2');
 
-  await expect(page).toHaveURL(/\/gallery\/\?gallery-tab=vam&page=2$/);
+  await expect(page).toHaveURL(/\/gallery\/\?gallery-tab=vam&gallery-page=2$/);
   await expect(gallery.count).toHaveText(/^Page 2 of /);
 });
 

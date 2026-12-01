@@ -47,8 +47,8 @@ export const SideNav: FC = () => {
     <PathLink id="navigate-users" to={adding}>Users</PathLink>
     <PathLink id="navigate-form"
       to={carried(`${Paths.artGallery}${addressQuery.from({
-        page: opening.page,
-        size: opening.size,
+        'gallery-page': opening.page,
+        'gallery-size': opening.size,
         'gallery-tab': opening.museum
       })}`)}>Gallery</PathLink>
     <PathLink id="navigate-games" to={carried(Paths.games)}>Games</PathLink>

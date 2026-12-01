@@ -9,7 +9,7 @@ type Props = {
 };
 
 export const GalleryNav: FC<Props> = ({id}) => {
-  const {pagination, page, searchFromShown} = useGallery();
+  const {pagination, 'gallery-page': page, searchFromShown} = useGallery();
   const location = useLocation();
   const path = location.pathname;
   const firstPage = 1;
@@ -23,10 +23,10 @@ export const GalleryNav: FC<Props> = ({id}) => {
 
   return <nav className="pagination backdrop field-before field-after" aria-label="pagination" id={id}>
     {hasPrevPage && <>
-      <Link to={`${path}${searchFromShown({page: firstPage})}`}
+      <Link to={`${path}${searchFromShown({'gallery-page': firstPage})}`}
         className="page first field attentive bold">
         <span className="off-screen-on-a-phone">first page</span>
-      </Link> <Link to={`${path}${searchFromShown({page: prevPage})}`}
+      </Link> <Link to={`${path}${searchFromShown({'gallery-page': prevPage})}`}
         className="page prev field attentive bold">
         <span className="off-screen-on-a-phone">previous page</span>
       </Link> </>}
@@ -35,10 +35,10 @@ export const GalleryNav: FC<Props> = ({id}) => {
         Page {currentPage.toLocaleString()} of {totalPages.toLocaleString()}
       </output>).orNull()}
     {hasNextPage && <>
-      {' '}<Link to={`${path}${searchFromShown({page: nextPage})}`}
+      {' '}<Link to={`${path}${searchFromShown({'gallery-page': nextPage})}`}
         className="page next field attentive bold">
         <span className="off-screen-on-a-phone">next page</span>
-      </Link> <Link to={`${path}${searchFromShown({page: lastPage})}`}
+      </Link> <Link to={`${path}${searchFromShown({'gallery-page': lastPage})}`}
         className="page last field attentive bold">
         <span className="off-screen-on-a-phone">last page</span>
       </Link>

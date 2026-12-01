@@ -46,16 +46,16 @@ test.describe('a reader on a phone held sideways', {tag: '@phoneSideways'}, () =
 
     await fingerTap(page, gallery.submitSearch);
 
-    await expect(page).toHaveURL(/search=flowers/);
+    await expect(page).toHaveURL(/gallery-search=flowers/);
   });
 
   test('clears the search on a piece\'s page from a finger that lands just off reset', async ({page}) => {
     const gallery = galleryPage(page);
-    await page.goto('gallery/O9138?gallery-tab=vam&search=lilies');
+    await page.goto('gallery/O9138?gallery-tab=vam&gallery-search=lilies');
     await siteFrame(page).hydrated();
 
     await fingerTap(page, gallery.resetSearch);
 
-    await expect(page).not.toHaveURL(/search=/);
+    await expect(page).not.toHaveURL(/gallery-search=/);
   });
 });

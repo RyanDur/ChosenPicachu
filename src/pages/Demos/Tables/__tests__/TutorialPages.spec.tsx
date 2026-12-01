@@ -206,10 +206,10 @@ describe('a link saved to an old tables tutorial address', () => {
   });
 
   test('a link saved to the retired sort address carries everything else the address holds', async () => {
-    const old = demosAt('tables/sort', '?world=vanilla&gallery-tab=harvard&page=2');
+    const old = demosAt('tables/sort', '?world=vanilla&gallery-tab=harvard&gallery-page=2');
     render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column', '?demos-world=vanilla&gallery-tab=harvard&page=2'));
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column', '?demos-world=vanilla&gallery-tab=harvard&gallery-page=2'));
   });
 
   test('should leave behind a station of the old tab, which names no place on the tutorial’s page', async () => {

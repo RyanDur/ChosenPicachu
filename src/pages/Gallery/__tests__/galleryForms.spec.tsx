@@ -17,7 +17,7 @@ beforeAll(() => galleryForms(window).putBackOnBackAndForward());
 describe('moving back through history', () => {
   test('the gallery search drops words typed and shows the address\'s words', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?search=roses`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-search=roses`}/>);
     await galleryWall.framesAppear();
     await searchPage.bar.type(' and lilies');
 
@@ -28,7 +28,7 @@ describe('moving back through history', () => {
 
   test('the gallery page field drops a page typed and shows the address\'s page', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?page=2`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=2`}/>);
     await galleryWall.framesAppear();
     await pageControl.typePage('5');
 

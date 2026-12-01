@@ -14,9 +14,9 @@ const theKeyboardReaches = async (page: Page, at: string, control: Locator): Pro
 test.describe('reaching a control by keyboard', {tag: '@desktop'}, () => {
   test('the keyboard reaches Feedback in the rail', ({page}) => theKeyboardReaches(page, '', feedbackOn(page).open));
 
-  test('the keyboard reaches the gallery’s Go', ({page}) => theKeyboardReaches(page, 'gallery/?page=1&size=8&gallery-tab=aic', galleryPage(page).go));
+  test('the keyboard reaches the gallery’s Go', ({page}) => theKeyboardReaches(page, 'gallery/?gallery-page=1&gallery-size=8&gallery-tab=aic', galleryPage(page).go));
 
-  test('the keyboard reaches the gallery’s reset search', ({page}) => theKeyboardReaches(page, 'gallery/?page=1&size=8&gallery-tab=aic', galleryPage(page).resetSearch));
+  test('the keyboard reaches the gallery’s reset search', ({page}) => theKeyboardReaches(page, 'gallery/?gallery-page=1&gallery-size=8&gallery-tab=aic', galleryPage(page).resetSearch));
 
   test('the keyboard reaches Same as Home on the users form', ({page}) => theKeyboardReaches(page, 'users/', usersPage(page).sameAsHome));
 

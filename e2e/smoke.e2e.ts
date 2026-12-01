@@ -4,7 +4,7 @@ import {galleryPage, piecePage} from './__test_support';
 
 test('every door the gallery offers hangs art from its museum', async ({page}) => {
   const gallery = galleryPage(page);
-  await page.goto('gallery?page=1&size=8');
+  await page.goto('gallery?gallery-page=1&gallery-size=8');
   await expect(gallery.doors.first()).toBeVisible({timeout: 30_000});
 
   const offered = await gallery.doors.count();
@@ -20,14 +20,14 @@ test('every door the gallery offers hangs art from its museum', async ({page}) =
 
 test('the V&A wall hangs its art', async ({page}) => {
   const gallery = galleryPage(page);
-  await page.goto('gallery?page=1&size=8&gallery-tab=vam');
+  await page.goto('gallery?gallery-page=1&gallery-size=8&gallery-tab=vam');
 
   await expect(gallery.firstPainting).toBeVisible({timeout: 30_000});
 });
 
 test('a piece on the V&A wall opens into its own page', async ({page}) => {
   const gallery = galleryPage(page);
-  await page.goto('gallery?page=1&size=8&gallery-tab=vam');
+  await page.goto('gallery?gallery-page=1&gallery-size=8&gallery-tab=vam');
   await expect(gallery.firstPainting).toBeVisible({timeout: 30_000});
 
   await gallery.firstPainting.click();
@@ -38,7 +38,7 @@ test('a piece on the V&A wall opens into its own page', async ({page}) => {
 
 test('a search still hangs art', async ({page}) => {
   const gallery = galleryPage(page);
-  await page.goto('gallery?page=1&size=8&search=monet');
+  await page.goto('gallery?gallery-page=1&gallery-size=8&gallery-search=monet');
 
   await expect(gallery.wall).toHaveCount(8, {timeout: 30_000});
   await expect(gallery.emptyWall).toHaveCount(0);
@@ -46,12 +46,12 @@ test('a search still hangs art', async ({page}) => {
 
 test('a search typed into the box lands in the address and the wall stays hung', async ({page}) => {
   const gallery = galleryPage(page);
-  await page.goto('gallery?page=1&size=8');
+  await page.goto('gallery?gallery-page=1&gallery-size=8');
   await expect(gallery.wall).toHaveCount(8, {timeout: 30_000});
 
   await gallery.searchFor('monet');
 
-  await expect(page).toHaveURL(/search=monet/);
+  await expect(page).toHaveURL(/gallery-search=monet/);
   await expect(gallery.wall).toHaveCount(8, {timeout: 30_000});
 });
 

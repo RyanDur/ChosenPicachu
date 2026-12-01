@@ -13,14 +13,14 @@ import searchIcon from '../../../assets/icons/search.svg?url';
 import resetIcon from '../../../assets/icons/reset.svg?url';
 
 const wordsIn = (form: HTMLFormElement): string => {
-  const words = new FormData(form).get('search');
+  const words = new FormData(form).get('gallery-search');
   return typeof words === 'string' ? words : '';
 };
 
 export const Search: FC<PropsWithClassName> = ({className}) => {
   const navigate = useNavigate();
   const {gallery} = useContext(GalleryLinks);
-  const {'gallery-tab': museum, search, removeSearchParams, searchFromAddress} = useGallery();
+  const {'gallery-tab': museum, 'gallery-search': search, removeSearchParams, searchFromAddress} = useGallery();
   const {suggestions, typed, cleared} = useSuggestions(museum);
   const query = useId();
   const options = useId();
@@ -31,19 +31,19 @@ export const Search: FC<PropsWithClassName> = ({className}) => {
     event.preventDefault();
     const words = wordsIn(event.currentTarget);
     if (words === search && onTheGallery) return;
-    void navigate({pathname: gallery, search: searchFromAddress({search: words, page: opening.page})},
+    void navigate({pathname: gallery, search: searchFromAddress({'gallery-search': words, 'gallery-page': opening.page})},
       {preventScrollReset: true, state: keptForm.across('search', formKey)});
   };
 
   const reset = () => {
     cleared();
-    if (has(search)) removeSearchParams(['search', 'page'], {state: keptForm.across('search', formKey)});
+    if (has(search)) removeSearchParams(['gallery-search', 'gallery-page'], {state: keptForm.across('search', formKey)});
   };
 
   return <search className={classNames('search', 'backdrop', className)}>
     <form key={formKey} className="search-form" onSubmit={submitted}>
       <label className="query-label field next-approached ellipsis bold" htmlFor={query}>Search</label>
-      <input type="search" name="search" autoComplete="off" list={options} id={query} required
+      <input type="search" name="gallery-search" autoComplete="off" list={options} id={query} required
         defaultValue={search}
         className="query bare card borderless"
         onInput={event => typed(event.currentTarget.value)}/>

@@ -55,7 +55,7 @@ describe('The gallery.', () => {
 
   test('a museum with nothing to show leaves the wall empty', async () => {
     setupAICAllArtResponse({...aicArtResponse, data: []}, {page: 1, search: 'g', limit: 8});
-    render(<TestApp at={`${Paths.artGallery}?page=1&search=g&size=8&gallery-tab=${Source.AIC}`}><GalleryProviders gallery={Paths.artGallery}><ArtGallery/></GalleryProviders></TestApp>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=1&gallery-search=g&gallery-size=8&gallery-tab=${Source.AIC}`}><GalleryProviders gallery={Paths.artGallery}><ArtGallery/></GalleryProviders></TestApp>);
 
     expect(await galleryWall.standIn('the museum answered with nothing')).toBeInTheDocument();
     expect(galleryWall.frames()).toEqual([]);
@@ -65,7 +65,7 @@ describe('The gallery.', () => {
   test('a museum that cannot be reached leaves the wall empty, and says so', async () => {
     anyRequestFailsToConnect();
 
-    render(<TestApp at={`${Paths.artGallery}?page=23&search=g&size=8&gallery-tab=${Source.HARVARD}`}><GalleryProviders gallery={Paths.artGallery}><ArtGallery/></GalleryProviders></TestApp>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=23&gallery-search=g&gallery-size=8&gallery-tab=${Source.HARVARD}`}><GalleryProviders gallery={Paths.artGallery}><ArtGallery/></GalleryProviders></TestApp>);
 
     expect(await galleryWall.standIn('the museum refused to answer')).toBeInTheDocument();
     expect(galleryWall.frames()).toEqual([]);
