@@ -3,8 +3,9 @@ import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import * as schema from 'schemawax';
 import {useSearchParamsObject} from '@navigation/search-params';
-import {RaisedCard, readerSettings} from '../ReaderSettings';
+import {RaisedCard} from '../ReaderSettings';
 import {Card, CardLines, pileLines, Way} from './pile-lines';
+import {raisedCard} from './raised-card';
 
 export type Step = 'block' | 'inline' | 'overlap' | 'z-index';
 
@@ -25,7 +26,7 @@ export const usePile = (): Pile => {
   const {pile, raised: chosen, lines: written, updateSearchParams, removeSearchParams} = useSearchParamsObject(
     {
       pile: schema.literalUnion('block', 'inline', 'overlap', 'z-index'),
-      raised: readerSettings.decoders.raised,
+      raised: raisedCard,
       lines: schema.string
     },
     {raised: 'none'});
