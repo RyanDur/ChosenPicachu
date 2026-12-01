@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {ToRenamedChoices} from '@navigation/search-params';
 import {maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {Header, Listing, mainLook} from '@page';
@@ -25,12 +24,12 @@ const PieceHeader = () => {
     <Search className="header-settings"/>
   </Header>;
 };
-import {renamedChoices} from '../renamed-choices';
+import {ToRenamedChoices} from '../ToRenamedChoices';
 
 export const ErrorBoundary = GalleryError;
 
 export const Room: FC = () =>
-  <ToRenamedChoices renamed={renamedChoices}>
+  <ToRenamedChoices>
     <GalleryProviders gallery={Paths.artGallery}>
       <PieceHeader/>
       <main className={mainLook}><ArtGalleryPiecePage/></main>
