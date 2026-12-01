@@ -1,5 +1,5 @@
 import {Exchange} from '../../../../Market';
-import stillCss from '../still-table.css?frame';
+import stillCss from '../../still-table.css?frame';
 import stillHtml from './still-table.html?raw';
 import stillJs from './still.main.ts?frame';
 import {Sheet, siteSheets} from '../../../../Stage';

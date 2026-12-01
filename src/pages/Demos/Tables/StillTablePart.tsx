@@ -9,7 +9,7 @@ import headerCellLookSource from './Builds/StillTable/headerCellLook.ts?sample';
 import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
 import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';
 import stillHtml from './Builds/StillTable/Vanilla/still-table.html?sample';
-import stillCss from './Builds/StillTable/still-table.css?sample';
+import stillCss from './Builds/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
 import snapshotSource from './Builds/StillTable/snapshot.ts?sample';
 import fillSource from './Builds/StillTable/Vanilla/fill.ts?sample';
