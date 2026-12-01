@@ -5,7 +5,7 @@ import {useSearchReplaced} from './useSearchReplaced';
 
 export const useRenamedAddress = (renamed: ReadonlyMap<string, string>): boolean => {
   const [shown] = useSearchParamsOnceHydrated();
-  const renaming = renamedNames.holdsAnOldName(shown, renamed);
-  useSearchReplaced(renaming, addressQuery.from(renamedNames.withNewNames(shown, renamed)));
+  const renaming = renamedNames.foundIn(shown, renamed);
+  useSearchReplaced(renaming, addressQuery.from(renamedNames.appliedTo(shown, renamed)));
   return renaming;
 };
