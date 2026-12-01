@@ -317,7 +317,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
           + 'display and overlay, with allow-discrete, until the slide out ends, where the browser supports overlay.')}
       </ResultLine>}
       {has(goes) && <ResultLine label="More than one:">the popover becomes a panel, and each banner is an item in its
-        list. Script shows the panel and opens an item. When we press ×, script gives that item the class closed.
+        list. Save’s popovertarget shows the panel, and script opens an item. When we press ×, script gives that
+        item the class closed.
         The style sheet hides it with display: none, and allow-discrete makes that wait until any slide has
         ended.</ResultLine>}
       {has(from) &&
