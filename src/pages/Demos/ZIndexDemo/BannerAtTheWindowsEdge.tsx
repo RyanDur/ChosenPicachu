@@ -241,7 +241,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
-                className={listClasses({lands, from}, direction)}>
+                className={classNames(listClasses({lands, from}, direction), 'unfilled')}>
                 {news.map(item => <li key={item}
                   className={classNames(itemClasses(from), not(open.includes(item)) && 'leaving')}>
                   <p className={bannerLook}>
