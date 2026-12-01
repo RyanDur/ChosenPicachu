@@ -21,6 +21,14 @@ test('a build chosen on the tables tab travels to the gallery and back, and the 
   await expect(page.getByTitle('the living table, in vanilla')).toBeAttached();
 });
 
+test('the rail’s users link on a page opened with a build chosen carries that build, for a reader who opens it in a new tab', async ({page}) => {
+  await page.goto('demos/tables/?world=vanilla');
+  const site = siteFrame(page);
+  await site.hydrated();
+
+  await expect(site.nav.getByRole('link', {name: 'Users', exact: true})).toHaveAttribute('href', /\/users\/\?world=vanilla$/);
+});
+
 test('a gallery link saved with the old name for its museum opens as it was saved, with the new name', async ({page}) => {
   const gallery = galleryPage(page);
   await gallery.answerEveryWallFromTheRecording();
