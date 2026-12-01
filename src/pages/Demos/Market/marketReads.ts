@@ -6,14 +6,15 @@ import {PeriodHistory} from './period-history';
 import {Measured, Measures, cells} from './cells';
 import {arrangedView} from './arrangedView';
 import {HistoryStatus, MarketState, TradesState} from './marketSlice';
-import {heldRows} from './held-rows';
+import {holdings} from './holdings';
 
 const markedRows = (trades: TradesState): Measures[] =>
-  heldRows(trades).map((now, at) => cells.markedAgainst(trades.rowsLastShown[at], now));
+  holdings.rows(trades).map((now, at) => cells.markedAgainst(trades.rowsLastShown[at], now));
 
 type MarketReads = {
   columns: (state: MarketState) => readonly TableColumn<Measured>[];
   rows: (state: MarketState) => readonly Measures[];
+  lookbackRows: (state: MarketState) => readonly Measures[];
   liveTrades: (state: MarketState) => readonly Trade[];
   feedStatus: (state: MarketState) => LiveTradesState['status'];
   historyStatus: (state: MarketState) => HistoryStatus;
@@ -23,6 +24,7 @@ type MarketReads = {
 export const marketReads: MarketReads = {
   columns: ({arrangement}) => arrangedView.columnsOf(arrangement),
   rows: ({arrangement, trades}) => arrangedView.rowsOf(arrangement, markedRows(trades)),
+  lookbackRows: ({trades}) => markedRows(trades),
   liveTrades: ({trades}) => trades.trades,
   feedStatus: ({trades}) => trades.status,
   historyStatus: ({trades}) => trades.historyStatus,

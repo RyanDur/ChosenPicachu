@@ -40,6 +40,14 @@ describe('the market store', () => {
     expect(marketReads.historyStatus(store.state)).toBe('refused');
   });
 
+  it('the trades of the recent past can go unasked', () => {
+    const store = marketStore();
+
+    store.dispatch(marketActions.historyUnasked());
+
+    expect(marketReads.historyStatus(store.state)).toBe('unasked');
+  });
+
   it('history arriving folds into the measures too', () => {
     const store = marketStore();
 
