@@ -364,6 +364,24 @@ describe('the rail goes straight to the first tab', () => {
     expect(appAddress.search()).toHaveTextContent(/[?&]demos-world=vanilla(&|$)/);
   });
 
+  test('should open the Demos on the part a shared Gallery link holds', async () => {
+    setupAICAllArtResponse(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&demos-place=tables%2Fthe-still-table`}/>);
+
+    await site.nav();
+
+    expect(site.railLink('Demos')).toHaveAttribute('href', demosAt('tables/the-still-table', '?gallery-tab=aic'));
+  });
+
+  test('should open the Demos on their first tab when the place a link holds names no demo', async () => {
+    setupAICAllArtResponse(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&demos-place=tables%2Fno-such-part`}/>);
+
+    await site.nav();
+
+    expect(site.railLink('Demos')).toHaveAttribute('href', demosAt('accordions', '?gallery-tab=aic'));
+  });
+
   test('should link Gallery to the Art Institute\'s first page of eight works', async () => {
     render(<TestApp at={Paths.home}/>);
 
