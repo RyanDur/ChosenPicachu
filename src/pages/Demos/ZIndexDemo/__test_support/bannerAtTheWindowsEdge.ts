@@ -28,6 +28,10 @@ export const bannerAtTheWindowsEdge = {
   pressedPlaces: async (): Promise<string[]> => within(await itLands()).queryAllByRole('button', {pressed: true})
     .map(cell => cell.getAttribute('aria-label') ?? ''),
   landsAt: async (named: Place): Promise<void> => userEvent.click(await place(named)),
+  landsByKeyboardAt: async (named: Place): Promise<void> => {
+    (await place(named)).focus();
+    await userEvent.keyboard('{Enter}');
+  },
   landingName: async (): Promise<string> => within(await itLands()).getByRole('status').textContent ?? '',
   side,
   comesFromThe: async (named: Side): Promise<void> => userEvent.click(await side(named)),

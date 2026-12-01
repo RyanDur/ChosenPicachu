@@ -55,6 +55,23 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
   });
 
+  test('should send the banner back to the middle when the reader picks the middle with a corner chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right')}/>);
+
+    await bannerAtTheWindowsEdge.landsAt('in the middle');
+
+    expect(await bannerAtTheWindowsEdge.pressedPlaces()).toEqual(['in the middle']);
+    await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
+  });
+
+  test('should choose the place the reader presses from the keyboard', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.landsByKeyboardAt('at the top right corner');
+
+    expect(await bannerAtTheWindowsEdge.pressedPlaces()).toEqual(['at the top right corner']);
+  });
+
   test('should keep the middle when the reader presses it while it is chosen', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 

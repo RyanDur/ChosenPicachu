@@ -112,9 +112,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
           {places.map(({name, landing}) => <DemoButton type="button" key={name} aria-label={name}
             aria-pressed={lands === landing} disabled={not(hydrated)}
             className="lands-cell card hairline-outline pressed-filled ink reachable"
-            onClick={() => maybe(landing).map(chosen => lands === chosen
-              ? removeSearchParams(['demos-banner-lands'])
-              : updateSearchParams({'demos-banner-lands': chosen}))}/>)}
+            onClick={() => maybe(landing).either(
+              chosen => chosen === lands
+                ? removeSearchParams(['demos-banner-lands'])
+                : updateSearchParams({'demos-banner-lands': chosen}),
+              () => removeSearchParams(['demos-banner-lands']))}/>)}
         </span>
         <output className="lands-name caption">{landingName.orElse('')}</output>
       </fieldset>
