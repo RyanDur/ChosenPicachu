@@ -202,6 +202,16 @@ describe('the exchange as middleware', () => {
     expect(told.map(({type}) => type)).toEqual(['historyRefused']);
   });
 
+  it('a market with no history of trades to ask leaves it unasked, and no trouble is told', () => {
+    const told: FeedTrouble[] = [];
+    const store = marketStore(exchange({tradeFeed: '', tradeHistory: '', tradeProduct: 'BTC-USD'}, window, trouble => told.push(trouble)));
+
+    store.dispatch(marketActions.feedRequested());
+
+    expect(marketReads.historyStatus(store.state)).toBe('unasked');
+    expect(told).toEqual([]);
+  });
+
   it('a period whose history is refused is unavailable, and the trouble is told', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json([], {status: 500})));
     const told: FeedTrouble[] = [];

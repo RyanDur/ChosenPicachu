@@ -146,7 +146,10 @@ const opened = (
   dispatch: Dispatch,
   onTrouble: Trouble
 ): readonly Closer[] => [
-  ...history.either(base => [historyOf(base, product, dispatch, onTrouble)], () => []),
+  ...history.either(base => [historyOf(base, product, dispatch, onTrouble)], () => {
+    dispatch(marketActions.historyUnasked());
+    return [];
+  }),
   ...feed.either(address => [streamOf({address, product}, paints, dispatch, onTrouble)], () => [])
 ];
 

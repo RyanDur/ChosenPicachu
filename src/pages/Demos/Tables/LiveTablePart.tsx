@@ -8,7 +8,7 @@ import marketActionsSource from '../Market/marketActions.ts?sample';
 import exchangeSource from '../Market/exchange.ts?sample';
 import marketSliceSource from '../Market/marketSlice.ts?sample';
 import marketStoreSource from '../Market/marketStore.ts?sample';
-import heldRowsSource from '../Market/held-rows.ts?sample';
+import holdingsSource from '../Market/holdings.ts?sample';
 import marketReadsSource from '../Market/marketReads.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
 import cellsSource from '../Market/cells.ts?sample';
@@ -16,7 +16,11 @@ import liveTableSource from './Builds/LiveTable/LiveTable.tsx?sample';
 import liveSnapshotSource from './Builds/LiveTable/useLiveSnapshot.ts?sample';
 import liveHtml from './Builds/LiveTable/Vanilla/live-table.html?sample';
 import fillSource from './Builds/LiveTable/Vanilla/fill.ts?sample';
-import numberCellSource from './Builds/NumberCell/number-cell.ts?sample';
+import numberCellSource from './Frame/table/number-cell.ts?sample';
+import headerCellLookSource from './Builds/StillTable/headerCellLook.ts?sample';
+import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
+import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';
+import directionWordSource from './DirectionWord.tsx?sample';
 import liveScriptSource from './Builds/LiveTable/Vanilla/live.main.ts?sample';
 import stillCss from './Builds/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
@@ -82,7 +86,7 @@ const storePieces = <>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...carve.unit(heldRowsSource, 'export const heldRows ='), lines.blank,
+      ...carve.unit(holdingsSource, 'export const holdings ='), lines.blank,
       ...carve.unit(marketReadsSource, 'const markedRows =')
     ]}/></PieceCode>
     <PieceNote when="Runs each time the state changes.">The rows are worked out when they are asked for. The store
@@ -150,11 +154,12 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
   </Piece>
 </AnnotatedListing>;
 
-const marketCode = [marketActionsSource, exchangeSource, marketSliceSource, marketStoreSource, heldRowsSource,
+const marketCode = [marketActionsSource, exchangeSource, marketSliceSource, marketStoreSource, holdingsSource,
   marketReadsSource, tradeTotalsSource, cellsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [liveTableSource, liveSnapshotSource, ...marketCode, stillCss, surfaceCss].map(({path}) => path),
+  react: [liveTableSource, headerCellLookSource, rowHeaderLookSource, numberCellLookSource, directionWordSource,
+    liveSnapshotSource, ...marketCode, stillCss, surfaceCss].map(({path}) => path),
   vanilla: [liveHtml, liveScriptSource, fillSource, numberCellSource, ...marketCode, stillCss, surfaceCss]
     .map(({path}) => path)
 };
