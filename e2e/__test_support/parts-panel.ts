@@ -7,6 +7,10 @@ export const partsPanel = (page: Page) => ({
     await page.goto('demos/tables/the-sketch/');
     await siteFrame(page).hydrated();
   },
+  openTheStillTable: async (): Promise<void> => {
+    await page.goto('demos/tables/the-still-table/');
+    await siteFrame(page).hydrated();
+  },
   openTheTab: async (address = 'demos/tables/'): Promise<void> => {
     await page.goto(address);
     await siteFrame(page).hydrated();
