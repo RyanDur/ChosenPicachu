@@ -129,7 +129,7 @@ describe('a link saved with the old name of a reader setting', () => {
   });
 
   test('opens on the chart it saved, and the chart dial writes the new name', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-parts=hidden&builds=candles')}/>);
+    render(<TestApp at={chartPageAt('draw-the-chart', '?parts=hidden&builds=candles')}/>);
 
     await readsAs(/^\?demos-parts=hidden&demos-builds=candles$/);
     expect(await dials.option('The chart this tutorial builds', 'candles')).toBeChecked();
@@ -147,7 +147,7 @@ describe('a link saved with the old name of a reader setting', () => {
   });
 
   test('opens with Second’s parent as it saved it, and the parent dial writes the new name', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&parent-position=not-positioned')}/>);
+    render(<TestApp at={demosAt(howPosition, '?second-position=absolute&parent-position=not-positioned')}/>);
 
     await readsAs(/^\?demos-second-position=absolute&demos-parent-position=not-positioned$/);
     expect(await dials.option('And its parent is', 'not positioned')).toBeChecked();
