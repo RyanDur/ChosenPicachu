@@ -25,6 +25,18 @@ test('a link saved to an old demos tab lands on that tab\'s own address, its dia
   expect(trail.searchesAt('/demos/tables/')).toEqual(['?demos-world=vanilla']);
 });
 
+test('a link saved with an old name and a setting the demos no longer offer settles with the new name, and the old name never comes back', async ({page}) => {
+  const trail = addressTrail(page);
+  const saved = '?style=static&demos-side=bottom';
+  await page.goto(`demos/accordions/${saved}`);
+
+  await expect(page).toHaveURL(/\/demos\/accordions\/\?demos-fold-motion=static$/);
+  await siteFrame(page).hydrated();
+  const [opened, ...after] = trail.searchesAt('/demos/accordions/');
+  expect(opened).toBe(saved);
+  expect(after.filter(search => /[?&]style=/.test(search))).toEqual([]);
+});
+
 test('a link saved to an old tables tutorial address lands on that tutorial, and Back returns to where it was followed from', async ({page}) => {
   await page.goto('');
   await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
