@@ -13,6 +13,8 @@ import marketReadsSource from '../Market/marketReads.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
 import cellsSource from '../Market/cells.ts?sample';
 import recentTradesSource from '../Market/recent-trades.ts?sample';
+import liveTradesSource from '../Market/live-trades.ts?sample';
+import marketReadSource from '../Market/Trading/useMarketRead.ts?sample';
 import marketRefusalSource from './Builds/market-refusal.ts?sample';
 import stillSnapshotSource from './Builds/StillTable/snapshot.ts?sample';
 import liveTableSource from './Builds/LiveTable/LiveTable.tsx?sample';
@@ -159,12 +161,13 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
   </Piece>
 </AnnotatedListing>;
 
-const marketCode = [marketActionsSource, exchangeSource, recentTradesSource, marketSliceSource, marketStoreSource,
-  heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource, marketRefusalSource];
+const marketCode = [marketActionsSource, exchangeSource, liveTradesSource, recentTradesSource, marketSliceSource,
+  marketStoreSource, heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource, marketRefusalSource];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [liveTableSource, headerCellLookSource, rowHeaderLookSource, numberCellLookSource, directionWordSource,
-    liveSnapshotSource, stillSnapshotSource, ...marketCode, stillCss, surfaceCss].map(({path}) => path),
+    liveSnapshotSource, marketReadSource, stillSnapshotSource, ...marketCode, stillCss, surfaceCss]
+    .map(({path}) => path),
   vanilla: [liveHtml, liveScriptSource, fillSource, numberCellSource, ...marketCode, stillCss, surfaceCss]
     .map(({path}) => path)
 };
