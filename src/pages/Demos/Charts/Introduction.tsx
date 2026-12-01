@@ -9,8 +9,8 @@ export const ChartsIntroduction: FC = () =>
     <p className="paragraph">This tab assumes what three earlier tabs teach.
       The <TabLink to={DemoTopics.accordions}>accordions tab</TabLink> defines a class.
       The <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink> explains a popover, a component, its state and an event.
-      The <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink> explains the keyframe animation and the dragover
-      event. The rest is new here.</p>
+      The <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink> moves an item by its grip and by the arrow keys.
+      The rest is new here.</p>
     <p className="paragraph">Drawing is the easy part. The hard parts are in the data. Trades arrive faster than anyone
       can read them. The past has to be fetched and joined to what is arriving now. And two charts of the same trades
       must not disagree.</p>
@@ -21,6 +21,6 @@ export const ChartsIntroduction: FC = () =>
     <p className="paragraph">By the end you can draw four charts from one feed. The first is a live line.
       The second is candles, which show where the price opened and closed and how far it reached in each bucket of time.
       The last two show who is buying and who is selling. You can
-      also let a reader add, sort and remove charts. The exhibit below starts with one chart, the price line. Press + to
-      add another.</p>
+      also let a reader add, move and remove charts, and keep the desk in the address. The exhibit below starts with
+      one chart, the price line. Press + to add another.</p>
   </header>;
