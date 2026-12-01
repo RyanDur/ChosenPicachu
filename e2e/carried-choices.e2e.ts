@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {galleryPage, siteFrame} from './__test_support';
+import {galleryPage, hydration, siteFrame} from './__test_support';
 
 test('a build chosen on the tables tab travels to the gallery and back, and the demos open on their own first tab', async ({page}) => {
   await page.goto('demos/tables/?demos-world=vanilla');
@@ -37,4 +37,23 @@ test('a gallery link saved with the old name for its museum opens as it was save
 
   await expect(page).toHaveURL(/\/gallery\/\?gallery-tab=vam&page=2$/);
   await expect(gallery.count).toHaveText(/^Page 2 of /);
+});
+
+test('the rail on a page opened from a link saved with an old name carries the new name from the moment the script runs', async ({page}) => {
+  const saved = 'demos/tables/?world=vanilla';
+  const script = hydration(page);
+  await script.holdBack(saved);
+  await page.goto(saved);
+  const site = siteFrame(page);
+  await site.listenToTheRailLink('Users');
+  await site.listenToTheRailLink('Gallery');
+
+  await script.release();
+
+  await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
+  await expect(site.nav.getByRole('link', {name: 'Users', exact: true, includeHidden: true}))
+    .toHaveAttribute('href', /\/users\/\?demos-world=vanilla$/);
+  const said = [...await site.whatTheRailLinkSaid('Users'), ...await site.whatTheRailLinkSaid('Gallery')];
+  expect(said.filter(href => String(href).includes('demos-world=vanilla'))).toHaveLength(2);
+  expect(said.filter(href => /[?&]world=/.test(String(href)))).toEqual([]);
 });

@@ -5,8 +5,7 @@ import {render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {appAddress} from '@__test_support/address';
 import * as schema from 'schemawax';
-import {numberParam, renamedNames, useSearchParamsObject} from '@navigation/search-params';
-import {RenamingAsWritten} from '@navigation/renaming';
+import {numberParam, useSearchParamsObject} from '@navigation/search-params';
 import {decodedParams} from '@navigation/search-params/__test_support/decodedParams';
 import {useHydrated} from '@components';
 
@@ -52,8 +51,6 @@ describe('search params change in one step', () => {
   });
 });
 
-const renamed: ReadonlyMap<string, string> = new Map([['tab', 'gallery-tab']]);
-
 const MuseumsDrawnOnceHydrated: FC<{drew: (museum: string) => void}> = ({drew}) => {
   const {'gallery-tab': museum} = useSearchParamsObject({'gallery-tab': schema.string}, {'gallery-tab': 'aic'});
   const hydrated = useHydrated();
@@ -79,20 +76,16 @@ const StartedAgainOnceHydrated: FC = () => {
 describe('an address saved with an old name', () => {
   it('is read with the new name from the first draw after hydration, so the default is never drawn over it', async () => {
     const drawn = new Set<string>();
-    render(<TestApp at="/?tab=harvard"><renamedNames.OldToNew.Provider value={renamed}>
-      <RenamingAsWritten/>
+    render(<TestApp at="/gallery/?tab=harvard">
       <MuseumsDrawnOnceHydrated drew={museum => void drawn.add(museum)}/>
-    </renamedNames.OldToNew.Provider></TestApp>);
+    </TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard$/));
     expect(drawn).toEqual(new Set(['harvard']));
   });
 
   it('drops a choice by its new name, even before the address is renamed', async () => {
-    render(<TestApp at="/?buckets=5"><renamedNames.OldToNew.Provider value={new Map([['buckets', 'demos-buckets']])}>
-      <RenamingAsWritten/>
-      <StartedAgainOnceHydrated/>
-    </renamedNames.OldToNew.Provider></TestApp>);
+    render(<TestApp at="/demos/?buckets=5"><StartedAgainOnceHydrated/></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
   });
