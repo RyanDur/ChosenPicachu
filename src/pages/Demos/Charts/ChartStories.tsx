@@ -399,10 +399,9 @@ const PressureStory: FC = () =>
           <Says><code className="monospaced">candles.bucketOpening</code> rounds a trade’s time down to the start of
             its minute, the same way the candles find theirs. For each
             trade, <code className="monospaced">buckets</code> looks at the last minute it has kept and finds it only
-            when it started at that same time. <code className="monospaced">maybe</code> wraps that find, which
-            can come back empty, in a Maybe, as the <DemoLink to={maybeTaughtAt}>Price line part</DemoLink> explains.
-          <code className="monospaced">map</code> adds the trade to the minute when it holds one,
-            and <code className="monospaced">orElse</code> handles nothing: <code className="monospaced">openedBy</code> starts a new minute with the trade.</Says>
+            when it started at that same time. <code className="monospaced">maybe</code> wraps that find, which can come back
+            empty, in a Maybe, as the <DemoLink to={maybeTaughtAt}>Price line part</DemoLink> explains. <code className="monospaced">map</code> adds
+            the trade to the minute when it holds one, and <code className="monospaced">orElse</code> handles nothing: <code className="monospaced">openedBy</code> starts a new minute with the trade.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
