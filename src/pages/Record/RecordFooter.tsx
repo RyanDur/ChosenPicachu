@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
-import {Link} from 'react-router';
 import {Paths} from '@navigation';
 import {DemoTopics, demoTab} from '@pages/Demos';
+import {CarriedLink} from '@navigation/search-params';
 
 export const RecordFooter: FC<PropsWithChildren> = ({children}) =>
   <footer className="record-footer">
@@ -9,12 +9,13 @@ export const RecordFooter: FC<PropsWithChildren> = ({children}) =>
       The Record ends here, and the practice begins. Each feature on this site starts from what someone needs. The clues
       in that need point at an element the platform already has. The design is built around that element and cut into
       thin slices, each something a reader can use, and the feature grows one slice at a time. How each concern is
-      organized, and why, is on <Link className="signpost" to={Paths.practice}>the Practice page</Link>, one tab for
-      each.
+      organized, and why, is on <CarriedLink className="signpost"
+        to={Paths.practice}>the Practice page</CarriedLink>, one tab for each.
     </p>
     <p className="sub-title">
-      <Link className="signpost" to={Paths.demos}>The Demos</Link> run from simple to
-      expert, <Link className="signpost" to={demoTab.address(DemoTopics.accordions)}>the accordions</Link> first.
+      <CarriedLink className="signpost" to={Paths.demos}>The Demos</CarriedLink> run from simple to
+      expert, <CarriedLink className="signpost"
+        to={demoTab.address(DemoTopics.accordions)}>the accordions</CarriedLink> first.
       A reader new to HTML, CSS and JavaScript starts there; a reader who came with a bug goes to its tab. Every tab
       opens by saying what the thing is, the bug most of us have met with it, and the page’s view, before anything is
       built. The first tabs compare the trick used before the platform could do the job with what it does now; the later
