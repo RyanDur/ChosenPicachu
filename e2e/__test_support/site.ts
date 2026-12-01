@@ -17,7 +17,7 @@ export const siteFrame = (page: Page) => {
       const said: string[] = [];
       const listen = (): void => void said.push(link.getAttribute('href') ?? '');
       listen();
-      new MutationObserver(listen).observe(link, {attributes: true});
+      new MutationObserver(listen).observe(link, {attributes: true, attributeFilter: ['href']});
       Reflect.set(globalThis, key, said);
     }, `railLinkSaid ${name}`),
     whatTheRailLinkSaid: (name: string): Promise<unknown[]> => page.evaluate(key => {
