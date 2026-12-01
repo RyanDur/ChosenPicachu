@@ -17,14 +17,14 @@ test('a reader chooses candles on the first chart part and finds them again afte
 });
 
 test('a reader opens a copied address that chose candles and finds candles chosen', async ({page}) => {
-  await page.goto('demos/charts/draw-the-chart/?builds=candles');
+  await page.goto('demos/charts/draw-the-chart/?demos-builds=candles');
   await siteFrame(page).hydrated();
 
   expect(await pillSwitch(page, chooser).chosen()).toBe('candles');
 });
 
 test('a reader who chose candles goes on to the next part and back by its foot, and finds candles still drawn', async ({page}) => {
-  await page.goto('demos/charts/draw-the-chart/?builds=candles');
+  await page.goto('demos/charts/draw-the-chart/?demos-builds=candles');
   await siteFrame(page).hydrated();
 
   await partFoot(page).link('Next: 2. Price line').click();
@@ -36,7 +36,7 @@ test('a reader who chose candles goes on to the next part and back by its foot, 
 });
 
 test('a reader with the parts hidden chooses candles from the bar', async ({page}) => {
-  await page.goto('demos/charts/draw-the-chart/?parts=hidden');
+  await page.goto('demos/charts/draw-the-chart/?demos-parts=hidden');
 
   await pillSwitch(page, chooser).choose('candles');
 
@@ -45,7 +45,7 @@ test('a reader with the parts hidden chooses candles from the bar', async ({page
 
 test('a keyboard reader on a narrow phone with the parts hidden tabs from the chosen chart to Show parts', async ({page}) => {
   await page.setViewportSize({width: 280, height: 800});
-  await page.goto('demos/charts/draw-the-chart/?parts=hidden');
+  await page.goto('demos/charts/draw-the-chart/?demos-parts=hidden');
   await siteFrame(page).hydrated();
   await page.getByRole('group', {name: chooser}).getByRole('radio', {checked: true}).focus();
 

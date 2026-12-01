@@ -4,7 +4,7 @@ import {market, pillSwitch, siteFrame} from './__test_support';
 
 test('a reader of the still table in React finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
-  await page.goto('demos/tables/the-still-table/?world=react');
+  await page.goto('demos/tables/the-still-table/?demos-world=react');
   await siteFrame(page).hydrated();
 
   const thisHour = page.getByRole('table', {name: 'Totals by lookback'}).getByRole('row', {name: /this hour/});
@@ -14,7 +14,7 @@ test('a reader of the still table in React finds the market’s numbers in its c
 
 test('a reader of the still table in Vanilla finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
-  await page.goto('demos/tables/the-still-table/?world=vanilla');
+  await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
   await siteFrame(page).hydrated();
   await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();
 
@@ -30,7 +30,7 @@ test('a reader of the still table in Vanilla whose market refuses after the tabl
     await refused.promise;
     await route.fulfill({status: 500, json: []});
   });
-  await page.goto('demos/tables/the-still-table/?world=vanilla');
+  await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
   await siteFrame(page).hydrated();
   const stillTable = page.getByTitle('the still table, in vanilla');
   await stillTable.contentFrame().getByRole('table', {name: 'Totals by lookback'}).waitFor();

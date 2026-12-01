@@ -65,28 +65,28 @@ describe('choosing the chart part 1 draws', () => {
 
     await chartChooser.choose('candles');
 
-    expect(await appAddress.movedOnFrom(drawTheChartsPage)).toBe(`${drawTheChartsPage}?builds=candles`);
+    expect(await appAddress.movedOnFrom(drawTheChartsPage)).toBe(`${drawTheChartsPage}?demos-builds=candles`);
   });
 
   test('should draw the chart a copied address chose', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?builds=candles')}/>);
+    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-builds=candles')}/>);
 
     expect(await drawTheCandles.theExhibit()).toBeInTheDocument();
   });
 
   test('should choose the price line when an address names a chart the tutorial doesn’t build', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?builds=volume')}/>);
+    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-builds=volume')}/>);
 
     expect(await chartChooser.chosen()).toHaveAccessibleName('the price line');
   });
 
   test('should keep the chosen chart when the reader starts again', async () => {
-    const candlesAtFive = chartPageAt('draw-the-chart', '?builds=candles&demos-buckets=5');
+    const candlesAtFive = chartPageAt('draw-the-chart', '?demos-builds=candles&demos-buckets=5');
     render(<TestApp at={candlesAtFive}/>);
 
     await drawTheCandles.startAgain();
 
-    expect(await appAddress.movedOnFrom(candlesAtFive)).toBe(`${drawTheChartsPage}?builds=candles`);
+    expect(await appAddress.movedOnFrom(candlesAtFive)).toBe(`${drawTheChartsPage}?demos-builds=candles`);
   });
 
   test('should offer no chart on the parts after the first', async () => {

@@ -63,7 +63,7 @@ describe('the recipe of the tutorial Move a column', () => {
   });
 
   test('the drag build in plain HTML links its implementation to its file on GitHub', async () => {
-    render(<TestApp at="/?world=vanilla"><ColumnRecipe/></TestApp>);
+    render(<TestApp at="/?demos-world=vanilla"><ColumnRecipe/></TestApp>);
     await tablesTab.recipe(part);
 
     expect((await tablesTab.linksIn(part, 'the implementation'))[0]).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/Eager.ts');
@@ -81,7 +81,7 @@ describe('the recipe of the tutorial Move a column', () => {
   });
 
   test('should teach the one build the table runs, whatever pace the address names', async () => {
-    render(<TestApp at="/?pace=lazy&origin=keep&motion=static"><ColumnRecipe/></TestApp>);
+    render(<TestApp at="/?demos-pace=lazy&demos-origin=keep&demos-motion=static"><ColumnRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
     await recipeFolds.press(recipe, columnStory);
@@ -104,7 +104,7 @@ describe('the recipe of the tutorial Move a column', () => {
   });
 
   test('switching back to the pointer track restores its road', async () => {
-    render(<TestApp at="/?track=keyboard"><ColumnRecipe/></TestApp>);
+    render(<TestApp at="/?demos-track=keyboard"><ColumnRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
     await tablesTab.chooseInRecipe(part, 'By pointer');
@@ -113,7 +113,7 @@ describe('the recipe of the tutorial Move a column', () => {
   });
 
   test('the chosen track travels in the url', async () => {
-    render(<TestApp at="/?track=keyboard"><ColumnRecipe/></TestApp>);
+    render(<TestApp at="/?demos-track=keyboard"><ColumnRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
     expect(recipeFolds.stepTitled(recipe, 'The arrows give the direction')).toBeInTheDocument();
@@ -121,7 +121,7 @@ describe('the recipe of the tutorial Move a column', () => {
   });
 
   test('should stand on both tracks in the vanilla world', async () => {
-    render(<TestApp at="/?world=vanilla"><ColumnRecipe/></TestApp>);
+    render(<TestApp at="/?demos-world=vanilla"><ColumnRecipe/></TestApp>);
 
     expect(recipeFolds.story(await tablesTab.recipe(part), columnStory)).toBeInTheDocument();
     await tablesTab.pick('By keyboard');

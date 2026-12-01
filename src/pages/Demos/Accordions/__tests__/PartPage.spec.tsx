@@ -11,21 +11,21 @@ const measuredHeight = 'accordions/the-measured-height';
 
 describe('the measured height, on its own page', () => {
   test('following the part the measured height answers opens that part’s page, with the fold choices carried', async () => {
-    const from = demosAt(measuredHeight, '?type=inclusive&style=drawer');
+    const from = demosAt(measuredHeight, '?demos-type=inclusive&demos-style=drawer');
     render(<TestApp at={from}/>);
 
     await accordionsTab.followInIntroduction('The measured height', 'The max-height guess');
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/the-max-height-guess', '?type=inclusive&style=drawer'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/the-max-height-guess', '?demos-type=inclusive&demos-style=drawer'));
   });
 
   test('following the part it builds on for the input and its label opens that part’s page, with the fold choices carried', async () => {
-    const from = demosAt(measuredHeight, '?type=inclusive&style=drawer');
+    const from = demosAt(measuredHeight, '?demos-type=inclusive&demos-style=drawer');
     render(<TestApp at={from}/>);
 
     await accordionsTab.followInIntroduction('The measured height', 'A box remembers the fold, and a rule reads it');
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/a-box-remembers-the-fold', '?type=inclusive&style=drawer'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/a-box-remembers-the-fold', '?demos-type=inclusive&demos-style=drawer'));
   });
 
   test('should be named by the title its region holds, so a reader who jumps to the part hears which part it is', async () => {
@@ -43,11 +43,11 @@ describe('the measured height, on its own page', () => {
   });
 
   test('the measured height’s page links class to part 2’s page, where it is defined, with the fold choices carried', async () => {
-    render(<TestApp at={demosAt(measuredHeight, '?type=inclusive&style=drawer')}/>);
+    render(<TestApp at={demosAt(measuredHeight, '?demos-type=inclusive&demos-style=drawer')}/>);
 
     const measured = await explanation.part('The measured height');
 
-    expect(explanation.linkNamed(measured, 'class')).toHaveAttribute('href', demosAt('accordions/a-box-remembers-the-fold', '?type=inclusive&style=drawer'));
+    expect(explanation.linkNamed(measured, 'class')).toHaveAttribute('href', demosAt('accordions/a-box-remembers-the-fold', '?demos-type=inclusive&demos-style=drawer'));
   });
 
   test('the measured height’s page shows the fold measured by plain script under its title', async () => {
@@ -59,7 +59,7 @@ describe('the measured height, on its own page', () => {
   });
 
   test('the measured height’s page builds its fold with the fold type carried to it', async () => {
-    render(<TestApp at={demosAt(measuredHeight, '?type=inclusive')}/>);
+    render(<TestApp at={demosAt(measuredHeight, '?demos-type=inclusive')}/>);
 
     const measured = await explanation.part('The measured height');
 
@@ -78,11 +78,11 @@ describe('the measured height, on its own page', () => {
   });
 
   test('should lead back to part three’s page and on to part five’s, by number and title, with the fold choices carried', async () => {
-    render(<TestApp at={demosAt(measuredHeight, '?type=inclusive&style=drawer')}/>);
+    render(<TestApp at={demosAt(measuredHeight, '?demos-type=inclusive&demos-style=drawer')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 3. The max-height guess', demosAt('accordions/the-max-height-guess', '?type=inclusive&style=drawer')],
-      ['Next: 5. What the platform gives now', demosAt('accordions/what-the-platform-gives-now', '?type=inclusive&style=drawer')]
+      ['Previous: 3. The max-height guess', demosAt('accordions/the-max-height-guess', '?demos-type=inclusive&demos-style=drawer')],
+      ['Next: 5. What the platform gives now', demosAt('accordions/what-the-platform-gives-now', '?demos-type=inclusive&demos-style=drawer')]
     ]);
   });
 
@@ -103,7 +103,7 @@ describe('the measured height, on its own page', () => {
   });
 
   test('should show, with exclusive chosen, what the closed fold "How this page builds it" holds once its bar is pressed', async () => {
-    render(<TestApp at={demosAt(measuredHeight, '?type=exclusive')}/>);
+    render(<TestApp at={demosAt(measuredHeight, '?demos-type=exclusive')}/>);
     const fold = recipeFolds.story(await explanation.part('The measured height'), 'How this page builds it');
     const depth = explanation.runsIn(fold)[0];
     expect(depth).not.toBeVisible();
@@ -172,7 +172,7 @@ describe('the fold motion on a part’s page', () => {
     expect(accordionsTab.option(motions, 'Drawer')).toBeChecked();
   });
   test('should read Reveal as the fold motion once it is chosen over static', async () => {
-    render(<TestApp at={demosAt(measuredHeight, '?style=static')}/>);
+    render(<TestApp at={demosAt(measuredHeight, '?demos-style=static')}/>);
 
     const row = await accordionsTab.choiceRow('fold motion');
     await accordionsTab.choose('fold motion', 'Reveal');
@@ -181,7 +181,7 @@ describe('the fold motion on a part’s page', () => {
   });
 
   test('should read Drawer as the fold motion once it is chosen over static', async () => {
-    render(<TestApp at={demosAt(measuredHeight, '?style=static')}/>);
+    render(<TestApp at={demosAt(measuredHeight, '?demos-style=static')}/>);
 
     const row = await accordionsTab.choiceRow('fold motion');
     await accordionsTab.choose('fold motion', 'Drawer');
@@ -190,7 +190,7 @@ describe('the fold motion on a part’s page', () => {
   });
 
   test('should read Static as the fold motion once it is chosen over reveal', async () => {
-    render(<TestApp at={demosAt(measuredHeight, '?style=reveal')}/>);
+    render(<TestApp at={demosAt(measuredHeight, '?demos-style=reveal')}/>);
 
     const row = await accordionsTab.choiceRow('fold motion');
     await accordionsTab.choose('fold motion', 'Static');

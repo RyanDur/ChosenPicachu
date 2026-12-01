@@ -4,7 +4,7 @@ import {chartPageAt} from '@pages/Demos/__test_support';
 import {drawThePie} from '@pages/Demos/Charts/__test_support';
 import {repository} from '@navigation';
 
-const thePiePage = chartPageAt('draw-the-chart', '?builds=pie');
+const thePiePage = chartPageAt('draw-the-chart', '?demos-builds=pie');
 
 describe('drawing the pie', () => {
   test('should open the part with the need the pie answers', async () => {

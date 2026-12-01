@@ -12,7 +12,7 @@ const aHeldColumnTakesEachSeatItCrosses = async (page: Page, stage: Stage): Prom
   await hold.drop();
 };
 
-for (const stage of tableWorlds.stagesWith('pace=lazy&origin=keep&motion=static')) {
+for (const stage of tableWorlds.stagesWith('pace=lazy&demos-origin=keep&demos-motion=static')) {
   test(`a link saved with the dials the table no longer has still moves a held column through each seat it crosses, in ${stage.name}`,
     ({page}) => aHeldColumnTakesEachSeatItCrosses(page, stage));
 }

@@ -5,7 +5,7 @@ import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {stillTable} from '../Builds/__test_support/still-table';
 
-const theStillTablesPage = demosAt('tables/the-still-table', '?world=react');
+const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
 
 describe('the still table on its part', () => {

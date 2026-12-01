@@ -19,7 +19,7 @@ test('an eager list takes the new order the moment the carried item crosses a ne
 });
 
 test('an arrow key walks an item in an animated list past its neighbor, and back', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?motion=animated');
+  await page.goto('demos/drag-and-drop/?demos-motion=animated');
   const list = sortableList(page);
 
   await list.stepByKey('A', 'ArrowRight');
@@ -32,7 +32,7 @@ test('an arrow key walks an item in an animated list past its neighbor, and back
 });
 
 test('a lazy list holds its order while an item is carried, and takes the new order when it is dropped', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?pace=lazy');
+  await page.goto('demos/drag-and-drop/?demos-pace=lazy');
   const list = sortableList(page);
 
   const carried = await list.carry('A', 'C');
@@ -43,7 +43,7 @@ test('a lazy list holds its order while an item is carried, and takes the new or
 });
 
 test('an eager list keeps following a carried item back across a neighbor, so the drag has not ended under the reader', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?pace=eager');
+  await page.goto('demos/drag-and-drop/?demos-pace=eager');
   const list = sortableList(page);
   const carried = await list.carry('A', 'C');
   await expect(list.moveReport).toHaveText('A moved to 3 of 3');
@@ -55,7 +55,7 @@ test('an eager list keeps following a carried item back across a neighbor, so th
 });
 
 test('a dragged item in an eager list says where it landed', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?pace=eager');
+  await page.goto('demos/drag-and-drop/?demos-pace=eager');
   const list = sortableList(page);
 
   await (await list.carry('A', 'C')).drop();
@@ -65,7 +65,7 @@ test('a dragged item in an eager list says where it landed', async ({page}) => {
 });
 
 test('a dragged item in a lazy list says where it landed', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?pace=lazy');
+  await page.goto('demos/drag-and-drop/?demos-pace=lazy');
   const list = sortableList(page);
 
   await (await list.carry('A', 'C')).drop();

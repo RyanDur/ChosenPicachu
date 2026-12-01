@@ -57,7 +57,7 @@ test.describe('a reader on a desk or a phone', {tag: ['@desktop', '@iPhone']}, (
 
   test('opens a shared link with the parts hidden, and brings them back with Show parts', async ({page}) => {
     const panel = partsPanel(page);
-    await panel.openTheTab('demos/tables/?parts=hidden');
+    await panel.openTheTab('demos/tables/?demos-parts=hidden');
 
     await panel.showTheParts();
 

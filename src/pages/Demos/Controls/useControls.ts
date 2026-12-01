@@ -24,36 +24,63 @@ export type Settings = Placement & {
 export type Controls = Settings & {change: (next: Partial<Settings>) => void};
 
 const defaults: Address = {
-  pace: 'eager',
-  origin: 'hide',
-  motion: 'animated',
-  world: 'react',
-  track: 'pointer',
-  type: 'exclusive',
-  style: 'reveal',
-  wears: 'nothing',
-  parts: 'shown',
-  builds: 'price',
-  'second-position': 'static',
-  'parent-position': 'positioned',
-  ...unplaced
+  'demos-pace': 'eager',
+  'demos-origin': 'hide',
+  'demos-motion': 'animated',
+  'demos-world': 'react',
+  'demos-track': 'pointer',
+  'demos-type': 'exclusive',
+  'demos-style': 'reveal',
+  'demos-side': unplaced.side,
+  'demos-align': unplaced.align,
+  'demos-enter': unplaced.enter,
+  'demos-stack': unplaced.stack,
+  'demos-wears': 'nothing',
+  'demos-parts': 'shown',
+  'demos-builds': 'price',
+  'demos-second-position': 'static',
+  'demos-parent-position': 'positioned'
 };
 
+const settingsFrom = (address: Address): Settings => ({
+  pace: address['demos-pace'],
+  origin: address['demos-origin'],
+  motion: address['demos-motion'],
+  world: address['demos-world'],
+  track: address['demos-track'],
+  foldType: address['demos-type'],
+  foldMotion: address['demos-style'],
+  side: address['demos-side'],
+  align: address['demos-align'],
+  enter: address['demos-enter'],
+  stack: address['demos-stack'],
+  wears: address['demos-wears'],
+  parts: address['demos-parts'],
+  builds: address['demos-builds'],
+  chosenPosition: address['demos-second-position'],
+  chosenParentPosition: address['demos-parent-position']
+});
+
+const addressFrom = (settings: Partial<Settings>): Partial<Address> => ({
+  'demos-pace': settings.pace,
+  'demos-origin': settings.origin,
+  'demos-motion': settings.motion,
+  'demos-world': settings.world,
+  'demos-track': settings.track,
+  'demos-type': settings.foldType,
+  'demos-style': settings.foldMotion,
+  'demos-side': settings.side,
+  'demos-align': settings.align,
+  'demos-enter': settings.enter,
+  'demos-stack': settings.stack,
+  'demos-wears': settings.wears,
+  'demos-parts': settings.parts,
+  'demos-builds': settings.builds,
+  'demos-second-position': settings.chosenPosition,
+  'demos-parent-position': settings.chosenParentPosition
+});
+
 export const useControls = (): Controls => {
-  const {
-    type, style, 'second-position': chosenPosition, 'parent-position': chosenParentPosition, ...found
-  } = useSearchParamsObject(readerSettings.decoders, defaults);
-  return {
-    ...found,
-    foldType: type,
-    foldMotion: style,
-    chosenPosition,
-    chosenParentPosition,
-    change: ({
-      foldType, foldMotion, chosenPosition: nextSecond, chosenParentPosition: nextParent, ...next
-    }) => found.updateSearchParams({
-      ...next, type: foldType, style: foldMotion,
-      'second-position': nextSecond, 'parent-position': nextParent
-    })
-  };
+  const {updateSearchParams, ...address} = useSearchParamsObject(readerSettings.decoders, defaults);
+  return {...settingsFrom(address), change: next => updateSearchParams(addressFrom(next))};
 };

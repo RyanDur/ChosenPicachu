@@ -161,19 +161,19 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the build chosen on the tables tab carries into the part it opens', async () => {
-    render(<TestApp at={demosAt('tables', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables', '?demos-world=vanilla')}/>);
 
     await tablesTab.followPart(theNeed);
 
-    expect(await appAddress.movedOnFrom(demosAt('tables', '?world=vanilla'))).toBe(demosAt('tables/the-need-and-its-clues', '?world=vanilla'));
+    expect(await appAddress.movedOnFrom(demosAt('tables', '?demos-world=vanilla'))).toBe(demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla'));
   });
 
   test('the need’s page leads back to the charts tab and on to the sketch’s page, by number and title, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Charts', demosAt('charts', '?world=vanilla')],
-      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?world=vanilla')]
+      ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
+      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
     ]);
   });
 
@@ -329,11 +329,11 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the sketch’s page leads back to the need’s page and on to the slices’ page, by number and title, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-sketch', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/the-sketch', '?demos-world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 1. Start with the need', demosAt('tables/the-need-and-its-clues', '?world=vanilla')],
-      ['Next: 3. Slice the design into stories', demosAt('tables/the-slices', '?world=vanilla')]
+      ['Previous: 1. Start with the need', demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla')],
+      ['Next: 3. Slice the design into stories', demosAt('tables/the-slices', '?demos-world=vanilla')]
     ]);
   });
 
@@ -426,17 +426,17 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the slices on their page point at the pages of the parts that build them, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-slices', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/the-slices', '?demos-world=vanilla')}/>);
 
     await tablesTab.place();
 
     expect(demoPage.sliceLinks()).toEqual([
-      demosAt('tables/the-still-table', '?world=vanilla'),
-      demosAt('tables/the-live-table-and-the-store', '?world=vanilla'),
-      demosAt('tables/column', '?world=vanilla'),
-      demosAt('tables/row', '?world=vanilla'),
-      demosAt('tables/menu', '?world=vanilla'),
-      demosAt('tables/resize', '?world=vanilla')
+      demosAt('tables/the-still-table', '?demos-world=vanilla'),
+      demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'),
+      demosAt('tables/column', '?demos-world=vanilla'),
+      demosAt('tables/row', '?demos-world=vanilla'),
+      demosAt('tables/menu', '?demos-world=vanilla'),
+      demosAt('tables/resize', '?demos-world=vanilla')
     ]);
   });
 
@@ -449,11 +449,11 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the slices’ page leads back to the sketch’s page and on to the part Read the market in a table, by number and title, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-slices', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/the-slices', '?demos-world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?world=vanilla')],
-      ['Next: 4. Read the market in a table', demosAt('tables/the-still-table', '?world=vanilla')]
+      ['Previous: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')],
+      ['Next: 4. Read the market in a table', demosAt('tables/the-still-table', '?demos-world=vanilla')]
     ]);
   });
 
@@ -506,7 +506,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the part Read the market in a table links each file of the React build’s working code to that file on GitHub', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
     expect(listings.workingCode(await tablesTab.region(standingStill))).toEqual([
       ['StillTable/StillTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/StillTable.tsx'],
@@ -524,7 +524,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the part Read the market in a table links each file of the vanilla build’s working code to that file on GitHub', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
     expect(listings.workingCode(await tablesTab.region(standingStill))).toEqual([
       ['Vanilla/still-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still-table.html'],
@@ -540,7 +540,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the part Read the market in a table shows the React build’s listings when React is chosen', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
     expect(listings.headings(await tablesTab.region(standingStill))).toEqual([
       'React · under each piece, what it means and when it runs',
@@ -550,7 +550,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the part Read the market in a table shows the vanilla build’s listings when vanilla is chosen', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
     expect(listings.headings(await tablesTab.region(standingStill))).toEqual([
       'HTML · under each piece, what it means and when it changes',
@@ -560,21 +560,21 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the part Read the market in a table leads its React reader to the z-index part that teaches a component', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
     expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('z-index/why-the-popover-wins')))
       .toEqual([['Why the popover wins', demosAt('z-index/why-the-popover-wins')]]);
   });
 
   test('the part Read the market in a table leads its React reader to the accordions part that teaches a class', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
     expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
       .toHaveLength(1);
   });
 
   test('the part Read the market in a table leads its vanilla reader to the accordions part that teaches a class', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
     expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
       .toHaveLength(1);
@@ -607,11 +607,11 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the part Read the market in a table leads back to the slices’ page and on to the part Watch the market live, by number and title, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 3. Slice the design into stories', demosAt('tables/the-slices', '?world=vanilla')],
-      ['Next: 5. Watch the market live', demosAt('tables/the-live-table-and-the-store', '?world=vanilla')]
+      ['Previous: 3. Slice the design into stories', demosAt('tables/the-slices', '?demos-world=vanilla')],
+      ['Next: 5. Watch the market live', demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')]
     ]);
   });
 
@@ -653,11 +653,11 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the part Watch the market live leads back to the part Read the market in a table and on to the first tutorial, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 4. Read the market in a table', demosAt('tables/the-still-table', '?world=vanilla')],
-      ['Next: 6. Move a column', demosAt('tables/column', '?world=vanilla')]
+      ['Previous: 4. Read the market in a table', demosAt('tables/the-still-table', '?demos-world=vanilla')],
+      ['Next: 6. Move a column', demosAt('tables/column', '?demos-world=vanilla')]
     ]);
   });
 
@@ -670,7 +670,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the part Watch the market live links each file of the React build’s working code to that file on GitHub', async () => {
-    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?world=react')}/>);
+    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=react')}/>);
 
     expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
       ['Tables/LiveTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/LiveTableInItsWorld.tsx'],
@@ -700,7 +700,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the part Watch the market live links each file of the vanilla build’s working code to that file on GitHub', async () => {
-    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
     expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
       ['Vanilla/live-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/live-table.html'],
@@ -733,7 +733,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   });
 
   test('the part Watch the market live tells the table’s own store in the vanilla world too', async () => {
-    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
     expect(await demoPage.findTitle(theStoreStory)).toBeInTheDocument();
   });
@@ -761,10 +761,10 @@ describe('a link saved to a story when it was on the tables tab', () => {
   });
 
   test('should open the part Watch the market live when it names the flow story, in the build the address carries', async () => {
-    const old = demosAt('tables', '?world=vanilla&living=flow');
+    const old = demosAt('tables', '?demos-world=vanilla&living=flow');
     render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-live-table-and-the-store', '?world=vanilla'));
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'));
   });
 
   test('should open the part Watch the market live when it names the store story', async () => {
@@ -830,18 +830,18 @@ describe('a link saved to a story when it was on the tables tab', () => {
   });
 
   test('should land at the features on the tables tab when it points to their station, without the story', async () => {
-    const old = demosAt('tables', '?world=vanilla&living=still');
+    const old = demosAt('tables', '?demos-world=vanilla&living=still');
     render(<TestApp at={`${old}#station-6`}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables', '?world=vanilla'));
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables', '?demos-world=vanilla'));
     expect(appAddress.fragment()).toBe('#features-asked-for');
   });
 
   test('should open the part page of a build station it points to, with the dials', async () => {
-    const old = demosAt('tables', '?world=vanilla');
+    const old = demosAt('tables', '?demos-world=vanilla');
     render(<TestApp at={`${old}#station-2`}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-sketch', '?world=vanilla'));
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-sketch', '?demos-world=vanilla'));
     expect(appAddress.fragment()).toBe('');
   });
 
@@ -863,43 +863,43 @@ describe('a link saved to a story when it was on the tables tab', () => {
 
 describe('a part page reached by a link saved with a story or a tutorial in its address', () => {
   test('should stay on its own page when the address names a story, and leave the story behind', async () => {
-    const saved = demosAt('tables/the-need-and-its-clues', '?world=vanilla&living=still');
+    const saved = demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla&living=still');
     render(<TestApp at={saved}/>);
 
-    expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/the-need-and-its-clues', '?world=vanilla'));
+    expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla'));
   });
 
   test('should stay on its own page when the address names a tutorial, and leave the tutorial behind', async () => {
-    const saved = demosAt('tables/the-need-and-its-clues', '?world=vanilla&tut=menu');
+    const saved = demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla&tut=menu');
     render(<TestApp at={saved}/>);
 
-    expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/the-need-and-its-clues', '?world=vanilla'));
+    expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla'));
   });
 
   test('a link from a page reached by an address naming a story leads on to the tab and the next part', async () => {
-    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&living=still')}/>);
+    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla&living=still')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Charts', demosAt('charts', '?world=vanilla')],
-      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?world=vanilla')]
+      ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
+      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
     ]);
   });
 
   test('should lead on with everything the address holds, the gallery’s choices too', async () => {
-    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&gallery-tab=harvard&page=2')}/>);
+    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla&gallery-tab=harvard&page=2')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Charts', demosAt('charts', '?world=vanilla&gallery-tab=harvard&page=2')],
-      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?world=vanilla&gallery-tab=harvard&page=2')]
+      ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla&gallery-tab=harvard&page=2')],
+      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla&gallery-tab=harvard&page=2')]
     ]);
   });
 
   test('a link from a page reached by an address naming a tutorial leads on to the tab and the next part', async () => {
-    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&tut=menu')}/>);
+    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla&tut=menu')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Charts', demosAt('charts', '?world=vanilla')],
-      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?world=vanilla')]
+      ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
+      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
     ]);
   });
 });

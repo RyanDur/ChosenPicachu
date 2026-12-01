@@ -813,12 +813,12 @@ describe('the charts tab’s introduction', () => {
 describe('a chart page’s foot', () => {
   test('should lead to the chart before it and the chart after it, by number and title, with the reader’s dials carried', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('candles', '?wears=opacity')} feed={feed}/>);
+    render(<TestApp at={chartPageAt('candles', '?demos-wears=opacity')} feed={feed}/>);
     await chartsDesk.findTitle('Candles tutorial', 2);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 2. Price line', chartPageAt('price', '?wears=opacity')],
-      ['Next: 4. Pressure', chartPageAt('pressure', '?wears=opacity')]
+      ['Previous: 2. Price line', chartPageAt('price', '?demos-wears=opacity')],
+      ['Next: 4. Pressure', chartPageAt('pressure', '?demos-wears=opacity')]
     ]);
   });
 

@@ -37,7 +37,7 @@ describe('the sortable list demo', () => {
 
   test('a finger pressed and lifted without a drag leaves a kept item at rest', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?origin=keep')} feed={feed}/>);
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-origin=keep')} feed={feed}/>);
     await feedIsSubscribed(feed);
     const first = sortableList.itemsIn(await sortableList.arrived())[0];
 
@@ -60,7 +60,7 @@ describe('the sortable list demo', () => {
 
   test('should read the motion dial, animated, in plain words', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?motion=animated')} feed={feed}/>);
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=animated')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await sortableList.arrived();
 
@@ -69,7 +69,7 @@ describe('the sortable list demo', () => {
 
   test('should read the motion dial, static, in plain words', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?motion=static')} feed={feed}/>);
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await sortableList.arrived();
 
@@ -78,7 +78,7 @@ describe('the sortable list demo', () => {
 
   test('a step taken while the item still slides says it stays where it is', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?motion=animated')} feed={feed}/>);
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=animated')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await sortableList.arrived();
     await sortableList.moveByKey('A', '{ArrowRight}');
@@ -127,7 +127,7 @@ describe('the sortable list demo', () => {
   test('the dials travel in the url', async () => {
     const feed = await listeningFeed();
 
-    render(<TestApp at={demosAt('drag-and-drop', '?pace=lazy&origin=keep&motion=static')} feed={feed}/>);
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-pace=lazy&demos-origin=keep&demos-motion=static')} feed={feed}/>);
 
     await feedIsSubscribed(feed);
     await sortableList.arrived();
@@ -140,7 +140,7 @@ describe('the sortable list demo', () => {
   test('an arrow key walks an item past its neighbor, and back', async () => {
     const feed = await listeningFeed();
 
-    render(<TestApp at={demosAt('drag-and-drop', '?motion=static')} feed={feed}/>);
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
 
     await feedIsSubscribed(feed);
     await sortableList.arrived();

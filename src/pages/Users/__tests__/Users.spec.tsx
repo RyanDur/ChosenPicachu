@@ -281,25 +281,25 @@ describe('the users page', () => {
       const kai = aUser();
       const aiko = aUser();
       setupUsersResponse([kai, aiko]);
-      render(<TestApp at={`${Paths.users}?world=vanilla&${createSearchParams({id: kai.id, mode: 'edit'})}`}/>);
+      render(<TestApp at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: kai.id, mode: 'edit'})}`}/>);
       await usersTable.roster();
 
       await usersTable.clone(profile.fullName(aiko));
 
       await waitFor(() => expect(appAddress.shown())
-        .toBe(`${Paths.users}?world=vanilla&${createSearchParams({id: aiko.id})}`));
+        .toBe(`${Paths.users}?demos-world=vanilla&${createSearchParams({id: aiko.id})}`));
     });
 
     it('Edit carries everything else the address holds', async () => {
       const kai = aUser();
       setupUsersResponse([kai]);
-      render(<TestApp at={`${Paths.users}?world=vanilla`}/>);
+      render(<TestApp at={`${Paths.users}?demos-world=vanilla`}/>);
       await usersTable.roster();
 
       await usersTable.edit(profile.fullName(kai));
 
       await waitFor(() => expect(appAddress.search())
-        .toHaveTextContent(`?world=vanilla&${createSearchParams({id: kai.id, mode: 'edit'})}`));
+        .toHaveTextContent(`?demos-world=vanilla&${createSearchParams({id: kai.id, mode: 'edit'})}`));
     });
 
     it('Add New User from a person open to view opens an empty form to add', async () => {
@@ -614,32 +614,32 @@ describe('the users page', () => {
     const user = aUser();
     setupUsersResponse([user]);
     setupUserUpdatedResponse(user.id, [{...user, person: {...user.person, lastName: `${user.person.lastName} Jr`}}]);
-    render(<TestApp at={`${Paths.users}?world=vanilla&${createSearchParams({id: user.id, mode: 'edit'})}`}/>);
+    render(<TestApp at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: user.id, mode: 'edit'})}`}/>);
     await userForm.showing(user);
 
     await userForm.typeInto('Last Name', ' Jr');
     await userForm.update();
 
-    await waitFor(() => expect(appAddress.shown()).toBe(`${Paths.users}?world=vanilla`));
+    await waitFor(() => expect(appAddress.shown()).toBe(`${Paths.users}?demos-world=vanilla`));
   });
 
   test('a removal leaves the person behind and keeps everything else the address holds', async () => {
     const person = aUser();
     setupUsersResponse([person]);
     setupUserRemovedResponse(person.id, []);
-    render(<TestApp at={`${Paths.users}?world=vanilla&${createSearchParams({id: person.id, mode: 'view'})}`}/>);
+    render(<TestApp at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: person.id, mode: 'view'})}`}/>);
     await userForm.showing(person);
 
     await usersTable.remove(profile.fullName(person));
 
-    await waitFor(() => expect(appAddress.shown()).toBe(`${Paths.users}?world=vanilla`));
+    await waitFor(() => expect(appAddress.shown()).toBe(`${Paths.users}?demos-world=vanilla`));
   });
 
   test('a removal answered after the reader has left the users page leaves them where they went', async () => {
     const person = aUser();
     setupUsersResponse([person]);
     const removal = userRemovalHeld(person.id, []);
-    render(<TestApp at={`${Paths.users}?world=vanilla&${createSearchParams({id: person.id, mode: 'view'})}`}/>);
+    render(<TestApp at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: person.id, mode: 'view'})}`}/>);
     await userForm.showing(person);
     await usersTable.remove(profile.fullName(person));
     await site.followRail('Practice');

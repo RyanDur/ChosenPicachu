@@ -46,7 +46,7 @@ test('every property card A can wear drops its list under card B', async ({page}
 test('a copied address opens card A wearing what it names, so its list is drawn under card B', async ({page}) => {
   const exhibit = whatCardAWears(page);
 
-  await page.goto(`${address}?wears=transform`);
+  await page.goto(`${address}?demos-wears=transform`);
 
   await expect.poll(exhibit.onTopWhereTheListMeetsCardB).toBe('card B');
 });

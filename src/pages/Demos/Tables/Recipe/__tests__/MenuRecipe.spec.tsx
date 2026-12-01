@@ -6,7 +6,7 @@ import {MenuRecipe} from '../MenuRecipe';
 
 describe('the recipe of the tutorial Order the rows by a measure', () => {
   test('the menu story stands in the html world', async () => {
-    render(<TestApp at="/?world=vanilla"><MenuRecipe/></TestApp>);
+    render(<TestApp at="/?demos-world=vanilla"><MenuRecipe/></TestApp>);
 
     expect(await demoPage.findTitle('The trader can sort the lookbacks by any measure, or take the order back')).toBeInTheDocument();
   });
@@ -21,7 +21,7 @@ describe('the recipe of the tutorial Order the rows by a measure', () => {
   });
 
   test('should link the charts’ price line part, where Maybe is taught, in the html world', async () => {
-    render(<TestApp at="/?world=vanilla"><MenuRecipe/></TestApp>);
+    render(<TestApp at="/?demos-world=vanilla"><MenuRecipe/></TestApp>);
 
     expect(demoPage.linksToPageIn(await tablesTab.recipe('Order the rows by a measure'), chartPageAt('price')))
       .toEqual([['Price line part', chartPageAt('price')]]);

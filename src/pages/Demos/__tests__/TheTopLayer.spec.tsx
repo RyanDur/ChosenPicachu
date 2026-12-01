@@ -129,7 +129,7 @@ describe('the banner tutorial’s second story', () => {
   const story = 'The user can have multiple banners';
 
   test('should head each step with what happens', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?stack=left')}/>);
+    render(<TestApp at={demosAt(buildThisFeature, '?demos-stack=left')}/>);
     const many = await recipeFolds.press(await zIndexTab.findFeatureStories(), story);
 
     expect(recipeFolds.stepTitles(many)).toEqual([

@@ -2,7 +2,7 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {dragSortTable, hydration, tableWorlds, tabsTo} from './__test_support';
 
-const address = 'demos/tables/resize/?world=react';
+const address = 'demos/tables/resize/?demos-world=react';
 
 test('given the part Widen a column before its script runs, a row grip is disabled; once the script runs, a drag from it moves the row', async ({page}) => {
   await hydration(page).holdBack(address);

@@ -35,7 +35,7 @@ describe('the recipe of the tutorial Move a row', () => {
   });
 
   test('the keyboard track teaches the up and down arrows', async () => {
-    render(<TestApp at="/?track=keyboard"><RowRecipe/></TestApp>);
+    render(<TestApp at="/?demos-track=keyboard"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
     await recipeFolds.press(recipe, rowStory);
@@ -45,7 +45,7 @@ describe('the recipe of the tutorial Move a row', () => {
   });
 
   test('the row build in plain HTML shows the build the table runs', async () => {
-    render(<TestApp at="/?world=vanilla&pace=lazy"><RowRecipe/></TestApp>);
+    render(<TestApp at="/?demos-world=vanilla&demos-pace=lazy"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
     await recipeFolds.press(recipe, rowStory);
 

@@ -183,24 +183,24 @@ describe('The Demos page', () => {
   });
 
   test('the demos page’s address with a world lands on the Accordions tab with its world kept', async () => {
-    const from = `${Paths.demos}?world=vanilla`;
+    const from = `${Paths.demos}?demos-world=vanilla`;
     render(<TestApp at={from}/>);
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions', '?world=vanilla'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions', '?demos-world=vanilla'));
   });
 
   test('an old tables address with its dials lands on the Tables tab with its dials kept', async () => {
-    const from = `${Paths.demos}?tab=tables&world=vanilla`;
+    const from = `${Paths.demos}?tab=tables&demos-world=vanilla`;
     render(<TestApp at={from}/>);
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables', '?world=vanilla'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables', '?demos-world=vanilla'));
   });
 
   test('an old drag sort address with its pace lands on the Drag sort tab with its pace kept', async () => {
-    const from = `${Paths.demos}?tab=dragAndDrop&pace=lazy`;
+    const from = `${Paths.demos}?tab=dragAndDrop&demos-pace=lazy`;
     render(<TestApp at={from}/>);
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?pace=lazy'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-pace=lazy'));
   });
 
   test('an old tables address pointing to a station lands on that station’s part page', async () => {
@@ -239,10 +239,10 @@ describe('The Demos page', () => {
   });
 
   test('each tab links to its own address and carries the dials along', async () => {
-    render(<TestApp at={demosAt('tables', '?world=vanilla')}/>);
+    render(<TestApp at={demosAt('tables', '?demos-world=vanilla')}/>);
 
     expect(await demoTabs.addresses()).toEqual(
-      ['accordions', 'z-index', 'drag-and-drop', 'charts', 'tables'].map(topic => demosAt(topic, '?world=vanilla')));
+      ['accordions', 'z-index', 'drag-and-drop', 'charts', 'tables'].map(topic => demosAt(topic, '?demos-world=vanilla')));
   });
 
   test('returning to the Accordions tab shows the exhibits it showed before', async () => {

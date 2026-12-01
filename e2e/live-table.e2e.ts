@@ -5,7 +5,7 @@ import {market, pillSwitch, siteFrame} from './__test_support';
 test('a reader of the live table in React finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
   await market(page).keepsItsFeedQuiet();
-  await page.goto('demos/tables/the-live-table-and-the-store/?world=react');
+  await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=react');
   await siteFrame(page).hydrated();
 
   const thisHour = page.getByRole('region', {name: 'the live table'})
@@ -17,7 +17,7 @@ test('a reader of the live table in React finds the market’s numbers in its ce
 test('a reader of the live table in Vanilla finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
   await market(page).keepsItsFeedQuiet();
-  await page.goto('demos/tables/the-live-table-and-the-store/?world=vanilla');
+  await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
   await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();
 
@@ -30,7 +30,7 @@ test('a reader of the live table in Vanilla finds the market’s numbers in its 
 
 test('a reader of the live table in Vanilla whose market refuses sees the line saying so', async ({page}) => {
   await market(page).refuses();
-  await page.goto('demos/tables/the-live-table-and-the-store/?world=vanilla');
+  await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
   const frame = page.getByTitle('the live table, in vanilla').contentFrame();

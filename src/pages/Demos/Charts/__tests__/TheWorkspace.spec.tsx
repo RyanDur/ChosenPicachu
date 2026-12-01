@@ -127,10 +127,10 @@ describe('the workspace part', () => {
   });
 
   test('should offer a messy desk to try, keeping the reader\'s other dials', async () => {
-    render(<TestApp at={chartPageAt('the-workspace', '?pace=lazy&demos-charts=candles')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-pace=lazy&demos-charts=candles')}/>);
 
     expect(await theWorkspacePart.tryLink())
-      .toHaveAttribute('href', chartPageAt('the-workspace', '?pace=lazy&demos-charts=pie,bogus,pie,candles:day'));
+      .toHaveAttribute('href', chartPageAt('the-workspace', '?demos-pace=lazy&demos-charts=pie,bogus,pie,candles:day'));
   });
 
   test('should say its controls\' tab stop outright, so a browser that tabs only to fields still reaches them', async () => {

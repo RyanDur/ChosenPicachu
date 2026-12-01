@@ -77,18 +77,18 @@ describe('let’s build this feature, on the tab', () => {
 
 describe('the gap step, on a term part one defines', () => {
   test('should link selector, with the stack growing downward, to part one’s page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second&stack=down')}/>);
+    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second&demos-stack=down')}/>);
 
     const step = await recipeSteps.findWords('Open a gap in the stack first');
 
-    expect(explanation.linkNamed(step, 'selector')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second&stack=down'));
+    expect(explanation.linkNamed(step, 'selector')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second&demos-stack=down'));
   });
 
   test('should link selector, with the stack growing leftward, to part one’s page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second&stack=left')}/>);
+    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second&demos-stack=left')}/>);
 
     const step = await recipeSteps.findWords('Open a gap in the stack first');
 
-    expect(explanation.linkNamed(step, 'selector')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second&stack=left'));
+    expect(explanation.linkNamed(step, 'selector')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second&demos-stack=left'));
   });
 });

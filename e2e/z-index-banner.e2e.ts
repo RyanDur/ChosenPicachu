@@ -42,7 +42,7 @@ const lessMotionEntrance = 'If your system asks for less motion, a new banner ap
 
 test('the recipe’s entrance step says where the banner starts, and that a new banner appears in place once the reader asks for less motion', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
-  await page.goto(`${buildPage}?enter=right`);
+  await page.goto(`${buildPage}?demos-enter=right`);
   const story = await zIndexTab(page).opensTheStory('The user can have multiple banners');
   const says = story.getByRole('paragraph').filter({hasText: 'The distance to the starting place is'});
   await says.scrollIntoViewIfNeeded();
@@ -57,7 +57,7 @@ test('the recipe’s entrance step says where the banner starts, and that a new 
 });
 
 test('a link that holds the panel to the window’s bottom edge raises the site’s banner there', async ({page}) => {
-  await page.goto(`${buildPage}?side=bottom`);
+  await page.goto(`${buildPage}?demos-side=bottom`);
   const banners = zIndexTab(page);
 
   await banners.raisesABanner();
@@ -82,7 +82,7 @@ test('a reader who dismisses the site’s only banner is left with no site banne
 });
 
 test('the site’s banners, first shown while the site menu is open, go whole over the menu, and the menu stays open', {tag: '@iPhone'}, async ({page}) => {
-  await page.goto(`${buildPage}?side=bottom`);
+  await page.goto(`${buildPage}?demos-side=bottom`);
   await siteFrame(page).hydrated();
   const banners = zIndexTab(page);
   await siteFrame(page).menu.tap();
@@ -165,7 +165,7 @@ test('a reader who dismisses one of two site banners is left with the other', as
 });
 
 test('in a stack that grows sideways, a dismissed banner leaves', async ({page}) => {
-  await page.goto(`${buildPage}?stack=left`);
+  await page.goto(`${buildPage}?demos-stack=left`);
   const banners = zIndexTab(page);
   await banners.raisesABanner();
   await expect(banners.banners).toHaveCount(1);
