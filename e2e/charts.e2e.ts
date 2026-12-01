@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, chartsPage, hydration, siteFrame} from './__test_support';
+import {boxOf, chartsPage, documentScrollY, hydration, siteFrame} from './__test_support';
 
 test('the price period menu stays hidden until the reader asks for it', async ({page}) => {
   const charts = chartsPage(page);
@@ -27,11 +27,16 @@ test('the feed says it is connecting, then that it is live', async ({page}) => {
 test('a link saved with an old name keeps the reader’s place on the page while the address takes the new name', async ({page}) => {
   const {charts, release} = await chartsTabWithItsScriptHeldBack(page, 'demos/charts/?charts=price');
   await charts.doorway('Price line').focus();
+  await page.mouse.wheel(0, 400);
+  await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
+  const scrolledTo = await documentScrollY(page);
 
   await release();
 
   await expect(page).toHaveURL(/\/demos\/charts\/\?demos-charts=price$/);
   await expect(charts.doorway('Price line')).toBeFocused();
+  await siteFrame(page).hydrated();
+  expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
 });
 
 test('removing a chart leaves focus on the next chart\'s link', async ({page}) => {

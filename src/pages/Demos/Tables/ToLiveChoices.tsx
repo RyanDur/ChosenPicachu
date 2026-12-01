@@ -1,12 +1,11 @@
 import {FC} from 'react';
-import {Navigate, useLocation, useSearchParams} from 'react-router';
-import {useHydrated} from '@components';
+import {maybe, nothing} from '@ryandur/sand';
+import {useSearchParamsOnceHydrated, useSearchReplaced} from '@navigation/search-params';
 import {retiredChoices} from './retired-choices';
 
 export const ToLiveChoices: FC = () => {
-  const [params] = useSearchParams();
-  const {pathname, hash} = useLocation();
-  const hydrated = useHydrated();
-  return hydrated && [...params.keys()].some(retiredChoices.named) &&
-    <Navigate replace to={{pathname, search: retiredChoices.searchWithout(params), hash}}/>;
+  const [shown] = useSearchParamsOnceHydrated();
+  const retired = [...shown.keys()].some(retiredChoices.named);
+  useSearchReplaced(retired ? maybe(retiredChoices.searchWithout(shown)) : nothing());
+  return null;
 };

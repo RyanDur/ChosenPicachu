@@ -3,6 +3,7 @@ import {has, maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
 import {addressQuery} from './address-query';
+import {keepingThePlace} from './keeping-the-place';
 
 const filterEmpty = (params: {[key: string]: string | number}): {[key: string]: string | number} =>
   Object.entries(params).reduce((kept, [key, value]) => has(value) ? {...kept, [key]: value} : kept, {});
@@ -12,8 +13,6 @@ const keptAndSet = (kept: [string, string][], params: {[key: string]: string | n
   Object.entries(filterEmpty(params)).forEach(([key, value]) => search.set(key, String(value)));
   return search;
 };
-
-const keepingThePlace: NavigateOptions = {preventScrollReset: true};
 
 type ParamDecoders<T> = {[K in keyof T]: schema.Decoder<T[K]>};
 
