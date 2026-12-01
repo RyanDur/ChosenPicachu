@@ -104,8 +104,7 @@ const journeys = Object.fromEntries([
 ].map(rule => [`playwright/${rule}`, 'error']));
 
 const vanilla = ['src/pages/Demos/Tables/Frame/**', 'src/pages/Demos/Accordions/Plain/**',
-  'src/pages/Demos/Tables/Builds/StillTable/Vanilla/**', 'src/pages/Demos/Tables/Builds/LiveTable/Vanilla/**',
-  'src/pages/Demos/Tables/Builds/NumberCell/**'];
+  'src/pages/Demos/Tables/Builds/StillTable/Vanilla/**', 'src/pages/Demos/Tables/Builds/LiveTable/Vanilla/**'];
 
 const refsWithAReason = [
   'src/banners/Banners.tsx', 'src/components/Modal/Modal.tsx', 'src/pages/Demos/Accordions/MeasuredPanel.tsx',

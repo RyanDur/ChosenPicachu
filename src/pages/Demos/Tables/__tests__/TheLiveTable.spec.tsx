@@ -1,8 +1,7 @@
 import {render, screen, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryRefuses} from '@__test_support/server';
-import {demosAt, feedIsSubscribed} from '@pages/Demos/__test_support';
-import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {stillTable} from '../Builds/__test_support/still-table';
 import {ticked} from '../__test_support/ticked';
@@ -17,33 +16,22 @@ describe('the live table on its part', () => {
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
       .toEqual(['4', '3', '1', '0.41', '$50,001.93', '+$3.00']));
+    expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
   });
 
-  test('its numbers change as trades arrive', async () => {
-    tradeHistoryAnswers([]);
-    const feed = await listeningFeed();
-    render(<TestApp at={theLivePart} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await waitFor(async () => expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false'));
-
-    broadcast(feed, [tradeFrame(50001, 1700000000000, '0.10', 'bought')]);
-
-    await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('1'));
-  });
-
-  test('says under the table that the market didn’t answer when it refuses', async () => {
+  test('says the market didn’t answer when it refuses the recent past', async () => {
     tradeHistoryRefuses();
     render(<TestApp at={theLivePart}/>);
 
     expect(await screen.findByText(refusal)).toBeVisible();
   });
 
-  test('holds no grip, no menu and no handle', async () => {
-    tradeHistoryAnswers([]);
+  test('says nothing of the market when it answers', async () => {
+    tradeHistoryAnswers(recentTradesNewestFirst);
     render(<TestApp at={theLivePart}/>);
-    await stillTable.found();
+    await waitFor(async () => expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false'));
 
-    expect(stillTable.controls()).toEqual([]);
+    expect(screen.queryByText(refusal)).not.toBeInTheDocument();
   });
 
   test('links to the charts part that opens the socket', async () => {

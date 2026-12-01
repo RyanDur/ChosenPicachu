@@ -1,7 +1,7 @@
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {cells, exchange, Exchange, marketActions, marketReads, marketStore, Measures} from '../../../../Market';
-import {marketRefusal} from '../../MarketRefusal';
-import {numberCell} from '../../NumberCell';
+import {marketRefusal} from '../..';
+import {numberCell} from '../../../Frame/table';
 
 const numberNames = cells.measures.map(({name}) => name).filter(name => name !== 'lookback');
 
@@ -15,11 +15,11 @@ const tableIn = (document: Document): Maybe<HTMLTableElement> =>
 const fill = (table: HTMLTableElement, status: Element, environment: Exchange): void => {
   const market = marketStore(exchange(environment, window, () => undefined));
   market.subscribe(() => {
-    const history = marketReads.historyStatus(market.state);
-    if (history === 'waiting') return;
-    write(table, marketReads.rows(market.state));
+    const historyStatus = marketReads.historyStatus(market.state);
+    if (historyStatus === 'waiting') return;
+    write(table, marketReads.lookbackRows(market.state));
     table.setAttribute('aria-busy', 'false');
-    if (history === 'refused') status.textContent = marketRefusal;
+    if (historyStatus === 'refused') status.textContent = marketRefusal;
   });
   market.dispatch(marketActions.feedRequested());
 };

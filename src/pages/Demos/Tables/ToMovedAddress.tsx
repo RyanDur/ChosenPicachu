@@ -16,8 +16,6 @@ const tellers = new Map<string, TablePart>([
   [livingStories.ids.store, 'the-live-table-and-the-store']
 ]);
 
-const storiesNotOnTheirPage = new Set([livingStories.ids.still, livingStories.ids.flow, livingStories.ids.store]);
-
 const carrying = (params: URLSearchParams, hash: string) => (pathname: string): Path => ({
   pathname,
   search: retiredChoices.searchWithout(params),
@@ -40,7 +38,7 @@ const pageForFragment = (hash: string): Maybe<string> =>
   maybe([...tellers.keys()].find(story => fragmentOf(story) === hash)).mBind(pageTelling);
 
 const fragmentOnItsPage = (hash: string): string =>
-  [...storiesNotOnTheirPage].some(story => fragmentOf(story) === hash) ? '' : hash;
+  [...tellers.keys()].some(story => fragmentOf(story) === hash) ? '' : hash;
 
 type StationPlace = Omit<Path, 'search'>;
 
