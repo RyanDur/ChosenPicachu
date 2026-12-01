@@ -4,7 +4,7 @@ import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 import {presentation} from '../sources';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 
 const {resetReasoning, resetReloaded, resetCss, aboutNormalizeCss, normalizeTags} = presentation;
 

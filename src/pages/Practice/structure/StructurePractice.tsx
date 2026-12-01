@@ -7,7 +7,7 @@ import {LandmarkMap} from './LandmarkMap';
 import {AttachmentCarve, ColumnBesideCarve, HeaderCellCarve} from './TableCarves';
 import {practiceAddress} from '@pages/Practice';
 import {structureParts} from './structureParts';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 
 const understanding = (criterion: string): string => `https://www.w3.org/WAI/WCAG22/Understanding/${criterion}.html`;
 const survey = 'https://webaim.org/projects/screenreadersurvey10/';

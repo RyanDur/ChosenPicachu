@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useContext, useState} from 'react';
 import {maybe, Maybe} from '@ryandur/sand';
 import {classNames, PropsWithClassName} from '@components';
 import {Loading} from '@components/Loading';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 import {GalleryLinks} from '@pages/Gallery/Links';
 import noImage from '../../../assets/icons/missing-art.svg?url';
 import './Image.css';

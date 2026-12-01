@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {createSearchParams, useLocation} from 'react-router';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 import {readerSettings} from '../ReaderSettings';
 
 const messyDesk = 'pie,bogus,pie,candles:day';

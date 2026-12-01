@@ -44,7 +44,7 @@ import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
 import axesSource from './Axes/Axes.tsx?sample';
 import axesCss from './Axes/Axes.css?sample';
 import '../Recipe/Recipe.css';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 
 const remembersTheFold = 'a-box-remembers-the-fold';
 const remembersTheFoldTitle = accordionParts.told(remembersTheFold).name;

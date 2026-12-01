@@ -3,7 +3,7 @@ import {FC} from 'react';
 import {useGallery} from '@pages/Gallery/Context';
 import {pages} from '@pages/Gallery/pages';
 import './GalleryNav.css';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 
 type Props = {
   id?: string;

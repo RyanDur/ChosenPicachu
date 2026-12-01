@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {recordAddress} from '@pages/Record';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 
 export const WhereThePageIsMade: FC = () =>
   <section className="practice-trade trim-rule-above" aria-labelledby="where-the-page-is-made">

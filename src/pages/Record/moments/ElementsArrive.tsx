@@ -3,7 +3,7 @@ import {YearMoment} from './YearMoment';
 import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 
 const detailsElement = 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details';
 const dialogElement = 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog';

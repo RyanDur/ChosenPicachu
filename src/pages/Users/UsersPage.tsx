@@ -5,7 +5,7 @@ import {UsersProvider} from './UsersProvider';
 import {UserInformation} from './UserInformation';
 import {useOpened} from './useOpened';
 import './UsersPage.css';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 
 const FormAndRoster: FC = () => {
   const open = useOpened();
