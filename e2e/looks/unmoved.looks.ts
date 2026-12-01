@@ -27,10 +27,16 @@ const looked = async (
   const page: Page = await context.newPage();
   const settled = await heldStill(page);
   if (view.held) await page.route(view.held, () => new Promise(() => undefined));
+  const refusal = Promise.withResolvers<void>();
+  if (view.refused) await page.route(view.refused, async route => {
+    await refusal.promise;
+    await route.fulfill({status: 500, json: []});
+  });
   await page.goto(base + view.page.path);
   await page.getByRole(view.page.ready).first().waitFor();
   if (view.page.loaded) await view.page.loaded(page).waitFor();
   await settled();
+  refusal.resolve();
   if (view.into) await view.into(page);
   await settled();
   const look = await steadyLookOf(page);

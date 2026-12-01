@@ -8,6 +8,7 @@ export type View = {
   readonly into?: (page: Page) => Promise<void>;
   readonly withoutWorkers?: true;
   readonly held?: RegExp;
+  readonly refused?: RegExp;
   readonly atWidths?: readonly number[];
 };
 
@@ -143,5 +144,12 @@ export const views: readonly View[] = [
     name: 'a pill hovered',
     page: named('Read the market in a table'),
     into: page => hovered(page, () => page.getByText('Vanilla', {exact: true}).first())
+  },
+  {
+    name: 'its still table refused by the market',
+    page: named('tables in vanilla'),
+    refused: /\/trade-history\//,
+    into: page => page.getByTitle('the still table, in vanilla').contentFrame()
+      .getByText('The market didn’t answer. Reload to try again.').waitFor()
   }
 ];
