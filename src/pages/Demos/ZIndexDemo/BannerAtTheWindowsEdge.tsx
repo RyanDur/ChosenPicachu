@@ -52,6 +52,9 @@ const withTheNext = (open: readonly News[]): readonly News[] =>
 const without = (closing: News) => (open: readonly News[]): readonly News[] =>
   open.filter(item => item !== closing);
 
+const inArrivalOrder = (open: readonly News[]): readonly News[] =>
+  [...open, ...news.filter(item => not(open.includes(item)))];
+
 const bannerLook = 'wrapping-row plan-mint hairline-outline rounded-corners lifted caption';
 
 const landings = [
@@ -237,7 +240,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               <p className="paragraph">Card one</p>
               {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
                 className={classNames(listClasses({lands, from}, direction), 'unfilled')}>
-                {news.map(item => <li key={item}
+                {inArrivalOrder(open).map(item => <li key={item}
                   className={classNames(itemClasses(from), not(open.includes(item)) && 'closed')}>
                   <p className={bannerLook}>
                     <span>{item}</span>
