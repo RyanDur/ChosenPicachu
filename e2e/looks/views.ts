@@ -141,7 +141,7 @@ export const views: readonly View[] = [
   },
   {
     name: 'a pill hovered',
-    page: named('tables'),
+    page: named('Read the market in a table'),
     into: page => hovered(page, () => page.getByText('Vanilla', {exact: true}).first())
   }
 ];
