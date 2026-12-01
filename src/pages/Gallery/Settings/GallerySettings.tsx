@@ -7,13 +7,13 @@ import {GallerySettingsPopover} from './GallerySettingsPopover';
 import './GallerySettings.css';
 
 const SettingsButton: FC<{readonly popover: string}> = ({popover}) => {
-  const {search, 'gallery-tab': tab} = useGallery();
-  const museum = maybe(tab).map(museums.named).orElse('the gallery');
-  const shown = has(search) ? `${museum}, ${search}` : museum;
+  const {search, 'gallery-tab': museum} = useGallery();
+  const museumName = maybe(museum).map(museums.named).orElse('the gallery');
+  const shown = has(search) ? `${museumName}, ${search}` : museumName;
   return <button type="button" popoverTarget={popover} aria-label={`Gallery settings: ${shown}`}
     className="header-settings gallery-readout backdrop borderless reachable">
     <span className="gallery-readout-tile field bold attentive">
-      <span className="ellipsis">{museum}</span>
+      <span className="ellipsis">{museumName}</span>
       {has(search) && <span className="searched ellipsis italic">“{search}”</span>}
     </span>
   </button>;

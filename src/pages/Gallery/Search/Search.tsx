@@ -20,8 +20,8 @@ const wordsIn = (form: HTMLFormElement): string => {
 export const Search: FC<PropsWithClassName> = ({className}) => {
   const navigate = useNavigate();
   const {gallery} = useContext(GalleryLinks);
-  const {'gallery-tab': tab, search, removeSearchParams, searchFromAddress} = useGallery();
-  const {suggestions, typed, cleared} = useSuggestions(tab);
+  const {'gallery-tab': museum, search, removeSearchParams, searchFromAddress} = useGallery();
+  const {suggestions, typed, cleared} = useSuggestions(museum);
   const query = useId();
   const options = useId();
   const formKey = keptForm.useKey('search');

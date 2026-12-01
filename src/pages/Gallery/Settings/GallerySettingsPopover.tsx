@@ -45,33 +45,33 @@ const pageFieldShows = (page: number) => (sentFrom: HTMLElement): void => {
 };
 
 const MuseumRow: FC = () => {
-  const {'gallery-tab': tab} = useGallery();
+  const {'gallery-tab': museum} = useGallery();
   const address = useGalleryAddress();
   const known = useKnownDoors();
-  const offered = museums.all.filter(({param}) => known[param] === 'open' || param === tab);
+  const offered = museums.all.filter(({param}) => known[param] === 'open' || param === museum);
   const choice = useId();
   const chosen = ({currentTarget}: ChangeEvent<HTMLSelectElement>) =>
-    maybe(sourceParam.decode(currentTarget.value)).map(museum => {
-      address.update({'gallery-tab': museum, page: opening.page});
+    maybe(sourceParam.decode(currentTarget.value)).map(picked => {
+      address.update({'gallery-tab': picked, page: opening.page});
       pageFieldShows(opening.page)(currentTarget);
     });
   return <>
     <label className="settings-label field bold" htmlFor={choice}>Museum</label>
-    <select id={choice} className="settings-field card ellipsis" value={maybe(tab).orElse('')}
+    <select id={choice} className="settings-field card ellipsis" value={maybe(museum).orElse('')}
       onChange={chosen}>
-      {has(tab) || <option value="" disabled>Choose a museum</option>}
+      {has(museum) || <option value="" disabled>Choose a museum</option>}
       {offered.map(({display, param}) => <option key={param} value={param}>{display}</option>)}
     </select>
   </>;
 };
 
 const SearchRow: FC = () => {
-  const {'gallery-tab': tab, search} = useGallery();
+  const {'gallery-tab': museum, search} = useGallery();
   const leftForThePage = whenLeftForThePage(usePageFocus());
   const address = useGalleryAddress();
   const searched = maybe(search).orElse('');
   const onTheGallery = useOnTheGallery();
-  const {suggestions, typed: suggestFor} = useSuggestions(tab);
+  const {suggestions, typed: suggestFor} = useSuggestions(museum);
   const fieldId = useId();
   const options = useId();
 

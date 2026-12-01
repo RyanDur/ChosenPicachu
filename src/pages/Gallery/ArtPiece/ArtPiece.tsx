@@ -16,14 +16,14 @@ import {StandIn} from '@pages/Gallery/StandIn';
 export const ArtPiece = () => {
   const {easel, dispatch} = useArtPiece();
   const dispatchBanner = useBannerDispatch();
-  const {'gallery-tab': tab} = useGallery();
+  const {'gallery-tab': museum} = useGallery();
   const {id} = useParams<{id: string}>();
 
   useEffect(() => museumReply.ask(
-    maybe(id).map(chosen => () => art.get({id: chosen, source: maybe(tab).orElse(opening.museum)})),
+    maybe(id).map(chosen => () => art.get({id: chosen, source: maybe(museum).orElse(opening.museum)})),
     dispatch,
     error => dispatchBanner(bannerChange.raised(trouble.with('the museum')(error)))
-  ), [id, tab, dispatch, dispatchBanner]);
+  ), [id, museum, dispatch, dispatchBanner]);
 
   return <>
     {museumReply.awaited(easel) && <Loading label="loading piece"/>}
