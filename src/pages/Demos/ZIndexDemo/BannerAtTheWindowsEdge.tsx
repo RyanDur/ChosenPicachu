@@ -1,6 +1,6 @@
-import {FC, useId} from 'react';
+import {FC, useId, useState} from 'react';
 import * as schema from 'schemawax';
-import {has, maybe, not} from '@ryandur/sand';
+import {has, Maybe, maybe, not} from '@ryandur/sand';
 import {classNames, useHydrated} from '@components';
 import {useSearchParamsObject} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
@@ -28,6 +28,24 @@ const directionNames: Record<Direction, string> = {
   left: 'to the left',
   right: 'to the right'
 };
+
+const news = ['Saved.', 'Copied.', 'Sent.', 'Synced.'] as const;
+
+type News = typeof news[number];
+
+const nextToOpen = (open: readonly News[]): Maybe<News> => {
+  const last = Math.max(-1, ...open.map(item => news.indexOf(item)));
+  const closed = news.filter(item => not(open.includes(item)));
+  return maybe(closed.find(item => news.indexOf(item) > last)).or(() => maybe(closed[0]));
+};
+
+const withTheNext = (open: readonly News[]): readonly News[] =>
+  nextToOpen(open).map(item => [...open, item]).orElse(open);
+
+const without = (closing: News) => (open: readonly News[]): readonly News[] =>
+  open.filter(item => item !== closing);
+
+const bannerLook = 'wrapping-row plan-mint hairline-outline rounded-corners lifted caption';
 
 const landings = [
   'top-left', 'top', 'top-right', 'left', 'right', 'bottom-left', 'bottom', 'bottom-right'
@@ -130,6 +148,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
     'demos-banner-goes': schema.literalUnion(...directions),
     'demos-banner-lands': schema.literalUnion(...landings)
   });
+  const [open, setOpen] = useState<readonly News[]>([]);
+  if (not(has(goes)) && has(open)) setOpen([]);
   const landingName = maybe(lands).map(landing => landingNames[landing]);
   const bannerId = useId();
   const hydrated = useHydrated();
@@ -169,15 +189,23 @@ export const BannerAtTheWindowsEdge: FC = () => {
             <TextOnThePage/>
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
+                onClick={() => maybe(goes).map(() => setOpen(withTheNext))}
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
-              <p id={bannerId} popover="manual"
-                className={classNames(bannerClasses({lands, from}),
-                  'wrapping-row plan-mint hairline-outline rounded-corners lifted caption')}>
+              {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
+                className={classNames(bannerClasses({lands}), `goes-${direction}`)}>
+                {news.map(item => <li key={item} className={classNames('banner-item', not(open.includes(item)) && 'leaving')}>
+                  <p className={bannerLook}>
+                    <span>{item}</span>
+                    <DemoButton type="button" aria-label={`dismiss ${item}`} className={littleButtonLook}
+                      onClick={() => setOpen(without(item))}>×</DemoButton>
+                  </p>
+                </li>)}
+              </ul>, () => <p id={bannerId} popover="manual" className={classNames(bannerClasses({lands, from}), bannerLook)}>
                 <span>Saved.</span>
                 <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="hide" aria-label="dismiss Saved."
                   className={littleButtonLook}>×</DemoButton>
-              </p>
+              </p>)}
             </section>
             <section className="words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
