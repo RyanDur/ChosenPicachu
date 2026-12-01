@@ -202,3 +202,16 @@ test('choosing a direction again after emptying it starts over from one banner',
 
   await expect(exhibit.news).toHaveText([/^Saved\./]);
 });
+
+test('with four banners up and “below” chosen, closing the first and pressing Save adds the new banner below the last', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  for (const _ of [1, 2, 3, 4]) await exhibit.saves();
+  await exhibit.dismissesThe('Saved.');
+
+  await exhibit.saves();
+
+  await expect(exhibit.news).toHaveText([/^Copied\./, /^Sent\./, /^Synced\./, /^Saved\./]);
+  await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
+});
