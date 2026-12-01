@@ -1,14 +1,18 @@
+import {not} from '@ryandur/sand';
 import {Paths} from '@navigation';
-import {addressQuery, useSearchParamsObject} from '@navigation/search-params';
+import {addressQuery, useSearchParamsOnceHydrated} from '@navigation/search-params';
 
 type AddingPlaces = {
   adding: string;
   copying: (id: string) => string;
 };
 
+const theUsersOwn = ['id', 'mode'];
+
 export const useAddingPlaces = (): AddingPlaces => {
-  const others = useSearchParamsObject({}).searchWithout(['id', 'mode']);
+  const [shown] = useSearchParamsOnceHydrated();
+  const others = [...shown].filter(([name]) => not(theUsersOwn.includes(name)));
   const placeWith = (chosen: [string, string][]): string =>
-    `${Paths.users}${addressQuery.from(new URLSearchParams([...new URLSearchParams(others), ...chosen]))}`;
+    `${Paths.users}${addressQuery.from(new URLSearchParams([...others, ...chosen]))}`;
   return {adding: placeWith([]), copying: id => placeWith([['id', id]])};
 };

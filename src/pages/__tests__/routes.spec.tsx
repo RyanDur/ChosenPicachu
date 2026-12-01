@@ -346,6 +346,14 @@ describe('the rail goes straight to the first tab', () => {
       .toHaveAttribute('href', `${Paths.artGallery}?search=lilies&page=1&size=8&gallery-tab=aic`);
   });
 
+  test('should leave the open user out of the rail’s users link, which opens an empty form to add one', async () => {
+    render(<TestApp at={`${Paths.users}?world=vanilla&id=X&mode=edit`}/>);
+
+    await site.nav();
+
+    expect(site.railLink('Users')).toHaveAttribute('href', `${Paths.users}?world=vanilla`);
+  });
+
   test('should carry everything the address holds on every page link, the gallery link setting its own choices', async () => {
     render(<TestApp at={demosAt('tables', '?world=vanilla&gallery-tab=harvard&page=2')}/>);
 

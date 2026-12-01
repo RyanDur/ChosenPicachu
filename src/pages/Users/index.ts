@@ -1,1 +1,1 @@
-export {};
+export {useAddingPlaces} from './useAddingPlaces';
