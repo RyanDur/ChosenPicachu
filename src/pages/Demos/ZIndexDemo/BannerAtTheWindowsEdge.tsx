@@ -66,13 +66,15 @@ const closing = (banners: readonly Banner[], closed: Banner): readonly Banner[] 
 
 type OpenedNext = {readonly type: 'openedNext'; readonly travel: Travel};
 type Closed = {readonly type: 'closed'; readonly banner: Banner};
+type Carried = {readonly type: 'carried'};
 type Emptied = {readonly type: 'emptied'};
 
-type BannerChange = OpenedNext | Closed | Emptied;
+type BannerChange = OpenedNext | Closed | Carried | Emptied;
 
 const bannerChange = {
   openedNext: (travel: Travel): OpenedNext => ({type: 'openedNext', travel}),
   closed: (banner: Banner): Closed => ({type: 'closed', banner}),
+  carried: (): Carried => ({type: 'carried'}),
   emptied: (): Emptied => ({type: 'emptied'})
 };
 
@@ -80,11 +82,16 @@ const reduce = (banners: readonly Banner[], change: BannerChange): readonly Bann
   switch (change.type) {
     case 'openedNext': return withTheNext(banners, change.travel);
     case 'closed': return closing(banners, change.banner);
+    case 'carried': return [...banners, {arrival: nextArrival(banners), news: news[0], open: true}];
     case 'emptied': return [];
   }
 };
 
 const noBanners: readonly Banner[] = [];
+
+const singleBannerOpen = ({currentTarget}: MouseEvent<HTMLButtonElement>, banners: readonly Banner[]): boolean =>
+  not(has(banners)) && maybe(currentTarget.popoverTargetElement).either(
+    banner => banner.matches(':popover-open'), () => false);
 
 const isOpen = (banner: Banner): boolean => banner.open;
 
@@ -242,6 +249,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
   } = useSearchParamsObject(theSettings);
   const [banners, dispatch] = useReducer(reduce, noBanners);
   if (not(has(goes)) && has(banners)) dispatch(bannerChange.emptied());
+  const listed = maybe(goes).and(maybe(banners[0])).map(([travel]) => travel);
   const landingName = maybe(lands).map(landing => landingNames[landing]);
   const bannerId = useId();
   const hydrated = useHydrated();
@@ -281,10 +289,13 @@ export const BannerAtTheWindowsEdge: FC = () => {
             <TextOnThePage/>
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
-                onClick={() => maybe(goes).map(travel => dispatch(bannerChange.openedNext(travel)))}
+                onClick={event => maybe(goes).map(travel => {
+                  if (singleBannerOpen(event, banners)) dispatch(bannerChange.carried());
+                  dispatch(bannerChange.openedNext(travel));
+                })}
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
-              {maybe(goes).either(travel => <ul id={bannerId} popover="manual"
+              {listed.either(travel => <ul id={bannerId} popover="manual"
                 className={classNames(listClasses({lands, from}, travel), 'unfilled')}>
                 {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
                   className={classNames(itemClasses(from), not(banner.open) && 'closed')}>
