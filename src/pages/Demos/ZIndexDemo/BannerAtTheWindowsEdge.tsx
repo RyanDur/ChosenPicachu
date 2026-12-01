@@ -104,8 +104,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
     <figure className="banner-at-the-windows-edge field">
       <p className="paragraph">A banner is a short message that opens over the page and waits for its reader to close
         it. We write it after the button that raises it.</p>
-      <p className="paragraph">Two settings follow, and each starts empty. The code under the window holds only the
-        settings we have filled in. Press a filled choice again to empty it.</p>
+      <p className="paragraph">Two settings follow. Until we choose, the banner opens in the middle of the window, and
+        neither setting adds a line to the code under it. Press a chosen place or side again to undo it.</p>
       <fieldset className="lands borderless">
         <legend className="lands-label caption uppercase">It lands</legend>
         <span className="lands-grid">
