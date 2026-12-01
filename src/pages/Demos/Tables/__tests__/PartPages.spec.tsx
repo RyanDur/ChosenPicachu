@@ -740,12 +740,12 @@ describe('a link saved to a story when it was on the tables tab', () => {
     expect(appAddress.fragment()).toBe('#living-flow-story');
   });
 
-  test('should open the page of the story its place points to, whatever story it names', async () => {
+  test('should open the page of the story its place points to, whatever story it names, without a place that page lacks', async () => {
     const old = demosAt('tables', '?living=flow');
     render(<TestApp at={`${old}#living-still-story`}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(theStillTablesPage);
-    expect(appAddress.fragment()).toBe('#living-still-story');
+    expect(appAddress.fragment()).toBe('');
   });
 
   test('should open the page of the story its place points to, over the tutorial it names', async () => {
