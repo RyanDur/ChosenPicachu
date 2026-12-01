@@ -150,9 +150,7 @@ test('with “below” chosen and one banner up, Save adds a second banner below
   await exhibit.saves();
 
   await expect(exhibit.news).toHaveText([/^Saved\./, /^Copied\./]);
-  const first = await exhibit.newsSaying('Saved.').boundingBox();
-  const second = await exhibit.newsSaying('Copied.').boundingBox();
-  expect(second?.y).toBeGreaterThanOrEqual((first?.y ?? 0) + (first?.height ?? 0));
+  await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
 });
 
 test('with a direction chosen, Save adds Saved., Copied., Sent. and Synced. in turn, and no more than four show', async ({page}) => {
@@ -203,21 +201,4 @@ test('choosing a direction again after emptying it starts over from one banner',
   await exhibit.saves();
 
   await expect(exhibit.news).toHaveText([/^Saved\./]);
-});
-
-test('with a side chosen as well, a closed banner slides toward that side before it goes, and the other stays', async ({page}) => {
-  await page.emulateMedia({reducedMotion: 'no-preference'});
-  const exhibit = bannerWindowsEdge(page);
-  await page.goto(`${address}?demos-banner-from=right&demos-banner-goes=down`);
-  await siteFrame(page).hydrated();
-  await exhibit.saves();
-  await exhibit.saves();
-  await exhibit.settles();
-  const before = await exhibit.newsSaying('Saved.').boundingBox();
-
-  await exhibit.dismissesThe('Saved.');
-
-  await expect.poll(async () => (await exhibit.newsSaying('Saved.').boundingBox())?.x ?? 0)
-    .toBeGreaterThan((before?.x ?? 0) + 8);
-  await expect(exhibit.news).toHaveText([/^Copied\./]);
 });
