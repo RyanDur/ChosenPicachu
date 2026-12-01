@@ -95,7 +95,7 @@ const perLookback = (trades: readonly Trade[], agedOut: Tally = noTally): readon
     const inside = maybe(trades[trades.length - 1])
       .map(({tradedAt: now}) => trades.filter(trade => now - trade.tradedAt < lookback.milliseconds))
       .orElse([]);
-    return totalsOf(lookback, lookback.milliseconds > heldFor ? joined(agedOut, tallied(inside)) : tallied(inside));
+    return totalsOf(lookback, lookback.lookback === 'session' ? joined(agedOut, tallied(inside)) : tallied(inside));
   });
 
 type TradeTotals = {
