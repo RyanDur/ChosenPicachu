@@ -7,7 +7,7 @@ type Side = 'top' | 'right' | 'bottom' | 'left';
 type Place = 'at the top left corner' | 'at the top edge' | 'at the top right corner' | 'at the left edge' | 'in the middle'
   | 'at the right edge' | 'at the bottom left corner' | 'at the bottom edge' | 'at the bottom right corner';
 
-type ResultLabel = 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'Compared with:';
+type ResultLabel = 'Where it lands:' | 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'Compared with:';
 
 const exhibitRegion = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'The banner, at the window’s edge'});

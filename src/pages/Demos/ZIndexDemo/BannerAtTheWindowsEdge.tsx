@@ -45,15 +45,21 @@ const places: readonly Place[] = [
 
 const sideLook = 'button card hairline-outline rounded-corners paragraph attentive reachable';
 
-const theBanner = (from?: Side): Line[] =>
-  maybe(from).map(side => lines.marked([lines.plain(`<p id="saved" class="saved slides from-${side}" popover="manual">`)]))
-    .orElse([lines.plain('<p id="saved" class="saved" popover="manual">')]);
+type Settings = {lands?: Landing; from?: Side};
 
-const markup = (from?: Side): Line[] => [
+const bannerClasses = ({lands, from}: Settings): string => classNames('saved',
+  has(lands) && `lands-${lands}`, has(from) && `slides from-${from}`);
+
+const theBanner = (settings: Settings): Line[] => {
+  const opening = lines.plain(`<p id="saved" class="${bannerClasses(settings)}" popover="manual">`);
+  return has(settings.lands) || has(settings.from) ? lines.marked([opening]) : [opening];
+};
+
+const markup = (settings: Settings): Line[] => [
   lines.plain('<button popovertarget="saved" popovertargetaction="show">'),
   lines.plain('  Save'),
   lines.plain('</button>'),
-  ...theBanner(from),
+  ...theBanner(settings),
   lines.plain('  Saved.'),
   lines.plain('  <button popovertarget="saved" popovertargetaction="hide" aria-label="dismiss Saved.">'),
   lines.plain('    ×'),
@@ -65,12 +71,22 @@ const theBannersMargin: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.saved 
 
 const theCentering: Line[] = [...theBrowsersOwnRule, lines.blank, ...theBannersMargin];
 
+const theLanding = (lands: Landing): Line[] => [
+  lines.blank, ...lines.marked(lines.fromTheExhibit(carve.unit(sheet, `.lands-${lands} {`)))
+];
+
 const theSlide = (from: Side): Line[] => [
-  ...theCentering, lines.blank,
+  lines.blank,
   ...lines.marked(lines.fromTheExhibit([
     ...carve.unit(sheet, '.slides {'),
     ...carve.unit(sheet, `.from-${from} {`)
   ]))
+];
+
+const theRules = ({lands, from}: Settings): Line[] => [
+  ...theCentering,
+  ...maybe(lands).map(theLanding).orElse([]),
+  ...maybe(from).map(theSlide).orElse([])
 ];
 
 export const BannerAtTheWindowsEdge: FC = () => {
@@ -80,6 +96,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
     'demos-banner-from': schema.literalUnion(...sides),
     'demos-banner-lands': schema.literalUnion(...landings)
   });
+  const landingName = maybe(lands).map(landing => landingNames[landing]);
   const bannerId = useId();
   const hydrated = useHydrated();
 
@@ -99,7 +116,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               ? removeSearchParams(['demos-banner-lands'])
               : updateSearchParams({'demos-banner-lands': chosen}))}/>)}
         </span>
-        <output className="lands-name caption">{maybe(lands).map(landing => landingNames[landing]).orElse('')}</output>
+        <output className="lands-name caption">{landingName.orElse('')}</output>
       </fieldset>
       <fieldset className="comes-from borderless">
         <legend className="comes-from-label caption uppercase">It comes from the</legend>
@@ -122,7 +139,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               <p className="paragraph">Card one</p>
               <p id={bannerId} popover="manual"
                 className={classNames('saved wrapping-row plan-mint hairline-outline rounded-corners lifted caption',
-                  has(from) && `slides from-${from}`)}>
+                  has(lands) && `lands-${lands}`, has(from) && `slides from-${from}`)}>
                 <span>Saved.</span>
                 <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="hide" aria-label="dismiss Saved."
                   className={littleButtonLook}>×</DemoButton>
@@ -136,16 +153,20 @@ export const BannerAtTheWindowsEdge: FC = () => {
         </section>
       </section>
       <section className="side-by-side">
-        <Snippet label="HTML" lines={markup(from)}/>
-        <Snippet label="CSS" lines={maybe(from).map(theSlide).orElse(theCentering)}/>
+        <Snippet label="HTML" lines={markup({lands, from})}/>
+        <Snippet label="CSS" lines={theRules({lands, from})}/>
       </section>
-      <Verdict aria-label="what the banner did">The banner opens in the middle of the window{has(from) &&
+      <Verdict aria-label="what the banner did">The banner
+        opens {landingName.orElse('in the middle')} of the window{has(from) &&
         <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.</Verdict>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
         until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
         has to wait for its reader.</p>
       <p className="paragraph">As with the menu, this site’s reset takes away the browser’s centering, so the banner
         gets margin: auto back.</p>
+      {has(lands) && <ResultLine label="Where it lands:">we write over the margin in the browser’s own rule. A side with
+        the site’s 16px gap, var(--base-x-2), holds the banner near that edge, and a side with auto gives way. The
+        banner needs no anchor, because it belongs to the window and not to its button.</ResultLine>}
       {has(from) && <>
         <ResultLine label="Where it comes from:">a closed banner is not drawn at all, so it has no place to slide from.
           translate gives it one outside the window: 100vh is the window’s height and 100vw is its width.

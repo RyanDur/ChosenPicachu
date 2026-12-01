@@ -43,6 +43,15 @@
     margin: auto;
   }
 
+  .lands-top-left { margin: var(--base-x-2) auto auto var(--base-x-2); }
+  .lands-top { margin: var(--base-x-2) auto auto auto; }
+  .lands-top-right { margin: var(--base-x-2) var(--base-x-2) auto auto; }
+  .lands-left { margin: auto auto auto var(--base-x-2); }
+  .lands-right { margin: auto var(--base-x-2) auto auto; }
+  .lands-bottom-left { margin: auto auto var(--base-x-2) var(--base-x-2); }
+  .lands-bottom { margin: auto auto var(--base-x-2) auto; }
+  .lands-bottom-right { margin: auto var(--base-x-2) var(--base-x-2) auto; }
+
   .saved:popover-open {
     display: flex;
   }

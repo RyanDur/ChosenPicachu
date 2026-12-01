@@ -63,6 +63,60 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.pressedPlaces()).toEqual(['in the middle']);
   });
 
+  test('should mark one margin line once the reader chooses a place other than the middle', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.landsAt('at the bottom right corner');
+
+    expect(await bannerAtTheWindowsEdge.markedRules())
+      .toEqual(['.lands-bottom-right { margin: auto var(--base-x-2) var(--base-x-2) auto; }']);
+  });
+
+  test('should hold an edge’s place by the gap on that edge alone', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=top')}/>);
+
+    expect(await bannerAtTheWindowsEdge.markedRules())
+      .toEqual(['.lands-top { margin: var(--base-x-2) auto auto auto; }']);
+  });
+
+  test('should write the chosen place’s class on the banner in the HTML, so the CSS’s line matches it', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right')}/>);
+
+    expect(await bannerAtTheWindowsEdge.htmlLines())
+      .toContain('<p id="saved" class="saved lands-bottom-right" popover="manual">');
+  });
+
+  test('should say the banner opens at the place the reader chose', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right')}/>);
+
+    expect(await bannerAtTheWindowsEdge.whatTheBannerDid())
+      .toHaveTextContent('The banner opens at the bottom right corner of the window, and stays until we press ×.');
+  });
+
+  test('should say where the banner lands and where it comes from together', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=top-left&demos-banner-from=left')}/>);
+
+    expect(await bannerAtTheWindowsEdge.whatTheBannerDid()).toHaveTextContent(
+      'The banner opens at the top left corner of the window, sliding in from the left, and stays until we press ×.');
+  });
+
+  test('should tell where the banner lands once a place other than the middle is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right')}/>);
+
+    expect(await bannerAtTheWindowsEdge.resultLine('Where it lands:')).toHaveTextContent('Where it lands: we write ' +
+      'over the margin in the browser’s own rule. A side with the site’s 16px gap, var(--base-x-2), holds the ' +
+      'banner near that edge, and a side with auto gives way. The banner needs no anchor, because it belongs to the ' +
+      'window and not to its button.');
+  });
+
+  test('should not tell where the banner lands while it lands in the middle', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.whatTheBannerDid();
+
+    expect(await bannerAtTheWindowsEdge.missingResultLine('Where it lands:')).not.toBeInTheDocument();
+  });
+
   test('should start with no side chosen for where the banner comes from', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
