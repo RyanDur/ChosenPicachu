@@ -16,17 +16,11 @@ test('a link saved to the old Development address lands on its Practice tab, and
   await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
 });
 
-test('a link saved to an old demos tab lands on that tab\'s own address, its dials kept', async ({page}) => {
-  await page.goto('demos/?tab=tables&world=vanilla');
-
-  await expect(page.getByRole('heading', {level: 1, name: 'Demos Tables'})).toBeVisible();
-  await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
-});
-
-test('a link saved to an old demos tab with an old dial name reaches the tab with the dial already renamed', async ({page}) => {
+test('a link saved to an old demos tab lands on that tab\'s own address, its dials kept under their new names from the start', async ({page}) => {
   const trail = addressTrail(page);
   await page.goto('demos/?tab=tables&world=vanilla');
 
+  await expect(page.getByRole('heading', {level: 1, name: 'Demos Tables'})).toBeVisible();
   await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
   expect(trail.searchesAt('/demos/tables/')).toEqual(['?demos-world=vanilla']);
 });
@@ -45,17 +39,11 @@ test('a link saved to an old tables tutorial address lands on that tutorial, and
   await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
 });
 
-test('a link saved to the Drag sort part\'s address lands on Move a column, its build kept', async ({page}) => {
-  await page.goto('demos/tables/sort/?world=vanilla');
-
-  await expect(tablesDemo(page).tutorials.title('Move a column')).toBeVisible();
-  await expect(page).toHaveURL(/\/demos\/tables\/column\/\?demos-world=vanilla$/);
-});
-
-test('a link saved to the Drag sort part\'s address with an old dial name reaches Move a column with the dial already renamed', async ({page}) => {
+test('a link saved to the Drag sort part\'s address lands on Move a column, its build kept under its new name from the start', async ({page}) => {
   const trail = addressTrail(page);
   await page.goto('demos/tables/sort/?world=vanilla');
 
+  await expect(tablesDemo(page).tutorials.title('Move a column')).toBeVisible();
   await expect(page).toHaveURL(/\/demos\/tables\/column\/\?demos-world=vanilla$/);
   expect(trail.searchesAt('/demos/tables/column/')).toEqual(['?demos-world=vanilla']);
 });
