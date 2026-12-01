@@ -61,7 +61,9 @@ const settingsFrom = (address: Address): Settings => ({
   chosenParentPosition: address['demos-parent-position']
 });
 
-const addressFrom = (settings: Partial<Settings>): Partial<Address> => ({
+type EveryNameOf<T> = {[K in keyof T]: T[K] | undefined};
+
+const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
   'demos-pace': settings.pace,
   'demos-origin': settings.origin,
   'demos-motion': settings.motion,
