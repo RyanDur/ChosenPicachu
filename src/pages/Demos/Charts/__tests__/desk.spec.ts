@@ -27,8 +27,8 @@ describe('the desk', () => {
     expect(desk.periodChosen('candles', Period.hour, desk.dealt('price:day,candles:week'))).toBe('price:day,candles');
   });
 
-  test('a period chosen for a chart the desk does not hold seats that chart', () => {
-    expect(desk.periodChosen('candles', Period.day, desk.dealt('price'))).toBe('price,candles:day');
+  test('a period chosen for a chart the desk does not hold seats that chart first, as a new chart goes', () => {
+    expect(desk.periodChosen('candles', Period.day, desk.dealt('price'))).toBe('candles:day,price');
   });
 
   test('a new chart goes to the front of the list', () => {
