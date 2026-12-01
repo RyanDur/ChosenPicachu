@@ -80,7 +80,7 @@ const focusAfterClosing = (banners: readonly Banner[], closing: Banner) =>
       .mBind(at => maybe(list.children[at]).mBind(listItem => maybe(listItem.querySelector('button'))))
       .or(() => maybe(list.parentElement)
         .mBind(card => maybe(card.querySelector<HTMLButtonElement>('[popovertarget]')))))
-      .map(next => next.focus());
+      .map(next => next.focus({preventScroll: true}));
   };
 
 const bannerLook = 'wrapping-row plan-mint hairline-outline rounded-corners lifted caption';
