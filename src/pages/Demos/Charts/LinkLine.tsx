@@ -1,11 +1,11 @@
 import {FC} from 'react';
 import {Link, useHref, useLocation} from 'react-router';
-import {useHydrated} from '@components';
+import {addressQuery, useSearchParamsOnceHydrated} from '@navigation/search-params';
 import {useDeskLink} from './useDeskLink';
 
 export const LinkLine: FC = () => {
-  const {pathname, search} = useLocation();
-  const shown = {pathname, search: useHydrated() ? search : ''};
+  const {pathname} = useLocation();
+  const shown = {pathname, search: addressQuery.from(useSearchParamsOnceHydrated())};
   const link = useDeskLink().orElse(useHref(shown));
   return <>
     <dt className="desk-term bold">The link to this desk:</dt> <dd className="desk-says">

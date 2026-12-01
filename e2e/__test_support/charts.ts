@@ -33,6 +33,7 @@ const feedStillConnecting = async (page: Page, prices: number[]): Promise<{opens
 };
 
 export const chartsPage = (page: Page) => {
+  const linkToThisDesk = page.getByRole('definition').getByRole('link');
   const priceCard = page.getByRole('region', {name: 'Price line'});
   const periodMenu = page.getByLabel('price period by');
   const seat = (region: string): Locator => page.getByRole('listitem').filter({has: page.getByRole('region', {name: region, exact: true})});
@@ -93,7 +94,23 @@ export const chartsPage = (page: Page) => {
     report: page.getByRole('status', {name: 'desk report'}),
     deskCount: page.getByRole('term').filter({hasText: / on the desk:$/}),
     described: (words: RegExp): Locator => page.getByRole('definition').filter({hasText: words}),
-    linkToThisDesk: page.getByRole('definition').getByRole('link'),
+    linkToThisDesk,
+    listenToTheDeskLink: (): Promise<void> => linkToThisDesk.evaluate(link => {
+      const holder = link.parentElement ?? link;
+      const said: string[] = [];
+      const listen = (): void => {
+        const shown = holder.querySelector('a');
+        said.push(shown?.textContent ?? '', shown?.getAttribute('href') ?? '');
+      };
+      listen();
+      new MutationObserver(listen)
+        .observe(holder, {childList: true, characterData: true, subtree: true, attributes: true});
+      Reflect.set(globalThis, 'deskLinkSaid', said);
+    }),
+    whatTheDeskLinkSaid: (): Promise<unknown[]> => page.evaluate(() => {
+      const said: unknown = Reflect.get(globalThis, 'deskLinkSaid');
+      return Array.isArray(said) ? said : [];
+    }),
     copyLink: page.getByRole('button', {name: 'copy the link to this desk', exact: true}),
     copyOutcome: (words: string): Locator => page.getByRole('status').filter({hasText: words}),
     periodShown: (chart: string, period: string): Locator => page.getByRole('button', {name: new RegExp(`^${chart} period ${period}\\b`)}),
