@@ -1,7 +1,8 @@
 import {FC} from 'react';
-import {Location, Navigate, Path, useLocation, useSearchParams} from 'react-router';
+import {Location, Navigate, Path, useLocation} from 'react-router';
 import {empty, Maybe, maybe} from '@ryandur/sand';
 import {useHydrated} from '@components';
+import {useSearchParamsOnceHydrated} from '@navigation/search-params';
 import {retiredChoices} from './retired-choices';
 import {ToLiveChoices} from './ToLiveChoices';
 import {tableTutorials} from './tutorial-pages';
@@ -60,7 +61,7 @@ const pageForNamedStory = (params: URLSearchParams, {pathname, hash}: Location):
   maybe(storiesNamed(params)[0]).mBind(first => empty(hash) ? pageTelling(first) : maybe(pathname));
 
 export const ToMovedAddress: FC = () => {
-  const [params] = useSearchParams();
+  const [params] = useSearchParamsOnceHydrated();
   const location = useLocation();
   const hydrated = useHydrated();
   const keepingTheFragment = carrying(params, fragmentOnItsPage(location.hash));

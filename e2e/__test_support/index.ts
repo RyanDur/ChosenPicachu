@@ -1,4 +1,5 @@
 export {boxOf} from './box';
+export {addressTrail} from './address-trail';
 export {wholeOnTop} from './whole-on-top';
 export {popoverExhibit} from './popover-exhibit';
 export {chartsPage} from './charts';
