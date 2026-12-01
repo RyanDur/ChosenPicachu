@@ -10,7 +10,7 @@ type AddingPlaces = {
 export const useAddingPlaces = (): AddingPlaces => {
   const leavingTheOpenUser = useCarriedAddress().without(['id', 'mode']);
   return {
-    adding: leavingTheOpenUser.at(Paths.users),
-    copying: id => leavingTheOpenUser.at(`${Paths.users}?${createSearchParams({id})}`)
+    adding: leavingTheOpenUser.toward(Paths.users),
+    copying: id => leavingTheOpenUser.toward(`${Paths.users}?${createSearchParams({id})}`)
   };
 };

@@ -20,7 +20,7 @@ const addressed = (demo: Maybe<Demo>): AddressedDemo => ({
   shownOr: (show, notShown) => demo.either(show, notShown)
 });
 
-const useAddressedDemo = (): AddressedDemo => addressed(demoPages.at(useLocation().pathname));
+const useAddressedDemo = (): AddressedDemo => addressed(demoPages.shownAt(useLocation().pathname));
 
 const DemoHeader: FC = () => useAddressedDemo().whenShown(({topic, pageName, listed}) =>
   <Header pageName={pageName} heading={demoPages.headingOf(topic)} listed={listed}/>);
