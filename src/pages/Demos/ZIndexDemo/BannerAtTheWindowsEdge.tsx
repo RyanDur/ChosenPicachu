@@ -48,25 +48,24 @@ const nextToOpen = (open: readonly News[]): Maybe<News> => {
 
 type Banner = {arrival: number; news: News; open: boolean};
 
+const newestFirst: ReadonlySet<Direction> = new Set(['up', 'left']);
+
 const openNews = (banners: readonly Banner[]): readonly News[] =>
   banners.filter(banner => banner.open).map(banner => banner.news);
 
 const nextArrival = (banners: readonly Banner[]): number => Math.max(-1, ...banners.map(banner => banner.arrival)) + 1;
 
-const withTheNext = (banners: readonly Banner[]): readonly Banner[] => nextToOpen(openNews(banners))
-  .map(opening => [
-    ...banners.filter(banner => banner.news !== opening),
-    {arrival: nextArrival(banners), news: opening, open: true}
-  ])
-  .orElse(banners);
+const atTheNewestEnd = (direction: Direction, banners: readonly Banner[], opening: Banner): readonly Banner[] =>
+  newestFirst.has(direction) ? [opening, ...banners] : [...banners, opening];
+
+const withTheNext = (direction: Direction) => (banners: readonly Banner[]): readonly Banner[] =>
+  nextToOpen(openNews(banners))
+    .map(opening => atTheNewestEnd(direction, banners.filter(banner => banner.news !== opening),
+      {arrival: nextArrival(banners), news: opening, open: true}))
+    .orElse(banners);
 
 const closing = (closed: Banner) => (banners: readonly Banner[]): readonly Banner[] =>
   banners.map(banner => banner.arrival === closed.arrival ? {...banner, open: false} : banner);
-
-const newestFirst: ReadonlySet<Direction> = new Set(['up', 'left']);
-
-const asTheEyeReads = (banners: readonly Banner[], direction: Direction): readonly Banner[] =>
-  newestFirst.has(direction) ? [...banners].reverse() : banners;
 
 const openNeighbor = (item: Element, toward: 'nextElementSibling' | 'previousElementSibling'): Maybe<Element> =>
   maybe(item[toward]).mBind(neighbor =>
@@ -266,12 +265,12 @@ export const BannerAtTheWindowsEdge: FC = () => {
             <TextOnThePage/>
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
-                onClick={() => maybe(goes).map(() => setBanners(withTheNext))}
+                onClick={() => maybe(goes).map(direction => setBanners(withTheNext(direction)))}
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
                 className={classNames(listClasses({lands, from}, direction), 'unfilled')}>
-                {asTheEyeReads(banners, direction).map(banner => <li key={banner.arrival} inert={not(banner.open)}
+                {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
                   className={classNames(itemClasses(from), not(banner.open) && 'closed')}>
                   <p className={bannerLook}>
                     <span>{banner.news}</span>
