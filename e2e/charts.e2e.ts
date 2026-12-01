@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, chartsPage, documentScrollY, hydration, siteFrame} from './__test_support';
+import {boxOf, chartsPage, documentScrollY, hydration, siteFrame, twoFramesLater} from './__test_support';
 
 test('the price period menu stays hidden until the reader asks for it', async ({page}) => {
   const charts = chartsPage(page);
@@ -36,6 +36,7 @@ test('a link saved with an old name keeps the reader’s place on the page while
   await expect(page).toHaveURL(/\/demos\/charts\/\?demos-charts=price$/);
   await expect(charts.doorway('Price line')).toBeFocused();
   await siteFrame(page).hydrated();
+  await twoFramesLater(page);
   expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
 });
 
