@@ -101,7 +101,7 @@ export const tablesTab = () => ({
   choices: (): HTMLElement[] => choicesIn(designTable()),
   lastTitleIn: async (part: string): Promise<string | null> =>
     maybe(within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders)).getAllByRole('heading').pop())
-      .map(heading => heading.textContent).orNull(),
+      .mBind(heading => maybe(heading.textContent)).orNull(),
   lastRunIn: async (part: string): Promise<string | null> => {
     const region = within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders));
     const runs = [...region.getAllByRole('paragraph'), ...region.queryAllByRole('listitem')].sort(inDocumentOrder);
