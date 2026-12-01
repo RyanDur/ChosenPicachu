@@ -19,6 +19,10 @@ export const bannerWindowsEdge = (page: Page) => {
     goes: (named: string): Promise<void> => directions.getByRole('button', {name: named, exact: true}).click(),
     dismissesThe: (words: string): Promise<void> =>
       exhibit.getByRole('button', {name: `dismiss ${words}`, exact: true}).click(),
+    settles: async (): Promise<void> => {
+      await exhibit.evaluate(element =>
+        Promise.allSettled(element.getAnimations({subtree: true}).map(motion => motion.finished)));
+    },
     whatItDid: exhibit.getByRole('status', {name: 'what the banner did', exact: true}),
     saves: async (): Promise<void> => {
       await exhibit.scrollIntoViewIfNeeded();

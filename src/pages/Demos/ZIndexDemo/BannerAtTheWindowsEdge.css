@@ -79,6 +79,20 @@
     display: none;
   }
 
+  .sliding-item {
+    transition:
+      translate 0.6s,
+      display 0.6s allow-discrete;
+
+    &.leaving {
+      translate: var(--away);
+    }
+
+    @starting-style {
+      translate: var(--away);
+    }
+  }
+
   .slides {
     transition-property:
       translate, display, overlay;

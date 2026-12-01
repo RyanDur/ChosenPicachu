@@ -204,3 +204,20 @@ test('choosing a direction again after emptying it starts over from one banner',
 
   await expect(exhibit.news).toHaveText([/^Saved\./]);
 });
+
+test('with a side chosen as well, a closed banner slides toward that side before it goes, and the other stays', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-from=right&demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+  await exhibit.saves();
+  await exhibit.settles();
+  const before = await exhibit.newsSaying('Saved.').boundingBox();
+
+  await exhibit.dismissesThe('Saved.');
+
+  await expect.poll(async () => (await exhibit.newsSaying('Saved.').boundingBox())?.x ?? 0)
+    .toBeGreaterThan((before?.x ?? 0) + 8);
+  await expect(exhibit.news).toHaveText([/^Copied\./]);
+});
