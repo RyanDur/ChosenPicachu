@@ -8,7 +8,7 @@ export const ChartsIntroduction: FC = () =>
       trade of bitcoin for US dollars on Coinbase, an exchange where it is bought and sold, as the trades happen.</p>
     <p className="paragraph">This tab assumes what three earlier tabs teach.
       The <TabLink to={DemoTopics.accordions}>accordions tab</TabLink> defines a class.
-      The <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink> explains a popover, a component, its state and an event.
+      The <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink> explains a popover, a component and its state.
       The <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink> moves an item by its grip and by the arrow keys.
       The rest is new here.</p>
     <p className="paragraph">Drawing is the easy part. The hard parts are in the data. Trades arrive faster than anyone
