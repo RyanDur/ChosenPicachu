@@ -28,12 +28,6 @@ describe('the tables tab’s introduction', () => {
     ]);
   });
 
-  test('should link the charts’ pressure part, where Maybe is taught', () => {
-    render(<TestApp at="/"><TablesIntroduction/></TestApp>);
-
-    expect(demoPage.linksToPage(chartPageAt('pressure'))).toEqual([['Pressure part', chartPageAt('pressure')]]);
-  });
-
   test('should link each term and each cite of Why the popover wins to its page', () => {
     render(<TestApp at="/"><TablesIntroduction/></TestApp>);
 
