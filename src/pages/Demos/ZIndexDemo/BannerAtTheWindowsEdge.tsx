@@ -67,18 +67,22 @@ const withTheNext = (direction: Direction) => (banners: readonly Banner[]): read
 const closing = (closed: Banner) => (banners: readonly Banner[]): readonly Banner[] =>
   banners.map(banner => banner.arrival === closed.arrival ? {...banner, open: false} : banner);
 
-const openNeighbor = (item: Element, toward: 'nextElementSibling' | 'previousElementSibling'): Maybe<Element> =>
-  maybe(item[toward]).mBind(neighbor =>
-    neighbor.classList.contains('closed') ? openNeighbor(neighbor, toward) : maybe(neighbor));
+const isOpen = (banner: Banner): boolean => banner.open;
 
-const focusAfterClosing = ({currentTarget}: MouseEvent<HTMLButtonElement>): void => {
-  maybe(currentTarget.closest('li')).mBind(item => openNeighbor(item, 'nextElementSibling')
-    .or(() => openNeighbor(item, 'previousElementSibling'))
-    .mBind(neighbor => maybe(neighbor.querySelector('button')))
-    .or(() => maybe(item.parentElement).mBind(list => maybe(list.parentElement))
-      .mBind(card => maybe(card.querySelector<HTMLButtonElement>('[popovertarget]')))))
-    .map(next => next.focus());
+const nextOpen = (banners: readonly Banner[], closing: Banner): Maybe<number> => {
+  const at = banners.indexOf(closing);
+  return maybe(banners.slice(at + 1).find(isOpen)).or(() => maybe(banners.slice(0, at).reverse().find(isOpen)))
+    .map(banner => banners.indexOf(banner));
 };
+
+const focusAfterClosing = (banners: readonly Banner[], closing: Banner) =>
+  ({currentTarget}: MouseEvent<HTMLButtonElement>): void => {
+    maybe(currentTarget.closest('ul')).mBind(list => nextOpen(banners, closing)
+      .mBind(at => maybe(list.children[at]).mBind(listItem => maybe(listItem.querySelector('button'))))
+      .or(() => maybe(list.parentElement)
+        .mBind(card => maybe(card.querySelector<HTMLButtonElement>('[popovertarget]')))))
+      .map(next => next.focus());
+  };
 
 const bannerLook = 'wrapping-row plan-mint hairline-outline rounded-corners lifted caption';
 
@@ -276,7 +280,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                     <span>{banner.news}</span>
                     <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={littleButtonLook}
                       onClick={event => {
-                        focusAfterClosing(event);
+                        focusAfterClosing(banners, banner)(event);
                         setBanners(closing(banner));
                       }}>×</DemoButton>
                   </p>
