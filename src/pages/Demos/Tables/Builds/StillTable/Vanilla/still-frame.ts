@@ -11,7 +11,7 @@ const sheets: readonly Sheet[] = [...siteSheets, {name: 'still-table.css', css: 
 export const stillFrame = {
   sheets,
   document: (environment: Exchange): string =>
-    frameScaffold.framed({
+    frameScaffold.document({
       title: stillTableFrame.title,
       sheets,
       html: stillHtml,
