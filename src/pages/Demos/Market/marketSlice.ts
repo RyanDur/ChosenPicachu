@@ -15,7 +15,7 @@ export type HistoryStatus = 'waiting' | 'arrived' | 'refused' | 'unasked';
 
 export type Delivery = {
   readonly tradeCount: number;
-  readonly newest?: Trade;
+  readonly newest: Trade;
 };
 
 export type TradesState = LiveTradesState & {
@@ -24,7 +24,7 @@ export type TradesState = LiveTradesState & {
   readonly streamed: readonly Trade[];
   readonly agedOut: Tally;
   readonly rowsLastShown: readonly Measures[];
-  readonly lastDelivery: Delivery;
+  readonly lastDelivery?: Delivery;
 };
 
 export type CandlesState = Readonly<Record<Period, PeriodHistory>>;
@@ -39,8 +39,7 @@ const noTrades: TradesState = {
   ...liveTrades.opening,
   historyStatus: 'waiting',
   ...heldTrades.none,
-  rowsLastShown: heldTrades.rows(heldTrades.none),
-  lastDelivery: {tradeCount: 0}
+  rowsLastShown: heldTrades.rows(heldTrades.none)
 };
 
 const settled = (trades: TradesState, history: readonly Trade[], streamed: readonly Trade[]): TradesState => {

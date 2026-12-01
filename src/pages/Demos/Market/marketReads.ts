@@ -1,3 +1,4 @@
+import {Maybe, maybe} from '@ryandur/sand';
 import {TableColumn} from '@components/DragSortableTable/model';
 import {Trade} from './coinbase';
 import {LiveTradesState} from './live-trades';
@@ -18,7 +19,7 @@ type MarketReads = {
   liveTrades: (state: MarketState) => readonly Trade[];
   feedStatus: (state: MarketState) => LiveTradesState['status'];
   historyStatus: (state: MarketState) => HistoryStatus;
-  lastDelivery: (state: MarketState) => Delivery;
+  lastDelivery: (state: MarketState) => Maybe<Delivery>;
   periodHistoryOf: (period: Period) => (state: MarketState) => PeriodHistory;
 };
 
@@ -29,6 +30,6 @@ export const marketReads: MarketReads = {
   liveTrades: ({trades}) => trades.trades,
   feedStatus: ({trades}) => trades.status,
   historyStatus: ({trades}) => trades.historyStatus,
-  lastDelivery: ({trades}) => trades.lastDelivery,
+  lastDelivery: ({trades}) => maybe(trades.lastDelivery),
   periodHistoryOf: period => ({candles}) => candles[period]
 };
