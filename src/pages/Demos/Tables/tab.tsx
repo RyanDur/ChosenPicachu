@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {not} from '@ryandur/sand';
 import {PageWithParts} from '../PageWithParts';
 import {TablesIntroduction} from './Introduction';
 import {Tutorials} from './Tutorials';
@@ -6,7 +7,7 @@ import {TutorialPage} from './TutorialPage';
 import {useShownTutorial} from './useShownTutorial';
 import {ToMovedAddress} from './ToMovedAddress';
 import {ToItsOwnAddress} from './ToItsOwnAddress';
-import {ToLiveChoices} from '../ToLiveChoices';
+import {useLiveChoices} from '../useLiveChoices';
 import {retiredChoices} from './retired-choices';
 import {PartPage} from './PartPage';
 import {useShownPart} from './useShownPart';
@@ -21,9 +22,9 @@ const TabContents: FC = () => <>
 
 export const Room: FC = () => {
   const part = useShownPart();
-  return useShownTutorial().either(
+  const tutorial = useShownTutorial();
+  useLiveChoices(retiredChoices, tutorial.isNothing && not(part.isNothing));
+  return tutorial.either(
     () => <><ToItsOwnAddress/><TutorialPage/></>,
-    () => part.either(
-      shown => <><ToLiveChoices retired={retiredChoices}/><PartPage part={shown}/></>,
-      () => <TabContents/>));
+    () => part.either(shown => <PartPage part={shown}/>, () => <TabContents/>));
 };

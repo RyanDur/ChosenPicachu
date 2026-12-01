@@ -2,7 +2,7 @@ import {FC, useEffect} from 'react';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {useControls} from '../Controls';
 import {PageWithParts} from '../PageWithParts';
-import {ToLiveChoices} from '../ToLiveChoices';
+import {useLiveChoices} from '../useLiveChoices';
 import {retiredChoices} from './retired-choices';
 import {ZIndexIntroduction} from './Introduction';
 import {ThePile} from './ThePile';
@@ -21,15 +21,13 @@ const usePlacingTheBanners = (): void => {
 
 export const Room: FC = () => {
   usePlacingTheBanners();
+  useLiveChoices(retiredChoices);
 
-  return <>
-    <ToLiveChoices retired={retiredChoices}/>
-    {useShownPart().either(
-      part => <PartPage part={part}/>,
-      () => <PageWithParts>
-        <ZIndexIntroduction/>
-        <ThePile/>
-        <WhatTheTabGives/>
-      </PageWithParts>)}
-  </>;
+  return useShownPart().either(
+    part => <PartPage part={part}/>,
+    () => <PageWithParts>
+      <ZIndexIntroduction/>
+      <ThePile/>
+      <WhatTheTabGives/>
+    </PageWithParts>);
 };
