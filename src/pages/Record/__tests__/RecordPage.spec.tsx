@@ -18,6 +18,19 @@ describe('the concert', () => {
   });
 });
 
+describe('the Record’s footer', () => {
+  test('sends the reader on to the Practice and the Demos with their choices', async () => {
+    render(<TestApp at={`${Paths.record}?demos-world=vanilla`}/>);
+    await recordPage.arrived();
+
+    expect(recordPage.footerLinks()).toEqual([
+      `${Paths.practice}?demos-world=vanilla`,
+      `${Paths.demos}?demos-world=vanilla`,
+      `${Paths.demos}accordions/?demos-world=vanilla`
+    ]);
+  });
+});
+
 describe('the 1989 moment', () => {
   beforeEach(async () => {
     render(<TestApp at={Paths.record}/>);

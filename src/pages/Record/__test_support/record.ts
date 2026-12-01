@@ -32,6 +32,10 @@ export const recordPage = {
     words.filter(word => not(isInaccessible(within(story(name)).getByText(word)))),
   storyEpigraph: (name: string): HTMLElement => within(epigraphOf(name)).getByRole('blockquote'),
   storyEpigraphSource: (name: string): HTMLElement => within(epigraphOf(name)).getByRole('link'),
+  footerLinks: (): (string | null)[] =>
+    [screen.getByText(/^The Record ends here/), screen.getByText(/^run from simple to expert/)]
+      .flatMap(paragraph => within(paragraph).getAllByRole('link'))
+      .map(link => link.getAttribute('href')),
   concertLink: (name: string): HTMLElement =>
     within(screen.getByRole('region', {name: 'The concert'})).getByRole('link', {name}),
   storyParagraphs: (name: string): HTMLElement[] => within(story(name)).getAllByRole('paragraph')
