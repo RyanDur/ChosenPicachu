@@ -250,3 +250,39 @@ test('closing the last banner open by keyboard moves the focus to Save', async (
 
   await expect(exhibit.save).toBeFocused();
 });
+
+test('closing the last banner in the list by keyboard moves the focus back to the one before it', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+  await exhibit.saves();
+
+  await exhibit.dismissesByKeyboardThe('Copied.');
+
+  await expect(exhibit.dismissOf('Saved.')).toBeFocused();
+});
+
+test('closing a banner by keyboard moves the focus past a closed banner to the next open one', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  for (const _ of [1, 2, 3]) await exhibit.saves();
+  await exhibit.dismissesThe('Copied.');
+
+  await exhibit.dismissesByKeyboardThe('Saved.');
+
+  await expect(exhibit.dismissOf('Sent.')).toBeFocused();
+});
+
+test('with “to the left” chosen, Tab from Save meets the newest banner first, the one the eye meets first', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=left`);
+  await siteFrame(page).hydrated();
+  for (const _ of [1, 2, 3]) await exhibit.saves();
+
+  await exhibit.tabsOnFromSave();
+
+  await expect(exhibit.dismissOf('Sent.')).toBeFocused();
+  await expect.poll(exhibit.eachRightOfTheOneBefore).toBe(true);
+});

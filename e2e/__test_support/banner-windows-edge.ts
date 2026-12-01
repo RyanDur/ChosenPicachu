@@ -18,6 +18,8 @@ export const bannerWindowsEdge = (page: Page) => {
     news,
     eachBelowTheOneBefore: (): Promise<boolean> => news.evaluateAll(shown => shown.every((item, index) =>
       index === 0 || item.getBoundingClientRect().top >= shown[index - 1].getBoundingClientRect().bottom)),
+    eachRightOfTheOneBefore: (): Promise<boolean> => news.evaluateAll(shown => shown.every((item, index) =>
+      index === 0 || item.getBoundingClientRect().left >= shown[index - 1].getBoundingClientRect().right)),
     goes: (named: string): Promise<void> => directions.getByRole('button', {name: named, exact: true}).click(),
     dismissesThe: (words: string): Promise<void> => dismissOf(words).click(),
     save,
