@@ -46,19 +46,22 @@ const nextToOpen = (open: readonly News[]): Maybe<News> => {
   return maybe(closed.find(item => news.indexOf(item) > last)).or(() => maybe(closed[0]));
 };
 
-type Banner = {news: News; open: boolean};
-
-const allClosed: readonly Banner[] = news.map(item => ({news: item, open: false}));
+type Banner = {arrival: number; news: News; open: boolean};
 
 const openNews = (banners: readonly Banner[]): readonly News[] =>
   banners.filter(banner => banner.open).map(banner => banner.news);
 
+const nextArrival = (banners: readonly Banner[]): number => Math.max(-1, ...banners.map(banner => banner.arrival)) + 1;
+
 const withTheNext = (banners: readonly Banner[]): readonly Banner[] => nextToOpen(openNews(banners))
-  .map(opening => [...banners.filter(banner => banner.news !== opening), {news: opening, open: true}])
+  .map(opening => [
+    ...banners.filter(banner => banner.news !== opening),
+    {arrival: nextArrival(banners), news: opening, open: true}
+  ])
   .orElse(banners);
 
-const closing = (closed: News) => (banners: readonly Banner[]): readonly Banner[] =>
-  banners.map(banner => banner.news === closed ? {...banner, open: false} : banner);
+const closing = (closed: Banner) => (banners: readonly Banner[]): readonly Banner[] =>
+  banners.map(banner => banner.arrival === closed.arrival ? {...banner, open: false} : banner);
 
 const newestFirst: ReadonlySet<Direction> = new Set(['up', 'left']);
 
@@ -229,8 +232,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
     'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, updateSearchParams,
     removeSearchParams
   } = useSearchParamsObject(theSettings);
-  const [banners, setBanners] = useState(allClosed);
-  if (not(has(goes)) && has(openNews(banners))) setBanners(allClosed);
+  const [banners, setBanners] = useState<readonly Banner[]>([]);
+  if (not(has(goes)) && has(banners)) setBanners([]);
   const landingName = maybe(lands).map(landing => landingNames[landing]);
   const bannerId = useId();
   const hydrated = useHydrated();
@@ -268,14 +271,14 @@ export const BannerAtTheWindowsEdge: FC = () => {
               <p className="paragraph">Card one</p>
               {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
                 className={classNames(listClasses({lands, from}, direction), 'unfilled')}>
-                {asTheEyeReads(banners, direction).map(({news: item, open}) => <li key={item} inert={not(open)}
-                  className={classNames(itemClasses(from), not(open) && 'closed')}>
+                {asTheEyeReads(banners, direction).map(banner => <li key={banner.arrival} inert={not(banner.open)}
+                  className={classNames(itemClasses(from), not(banner.open) && 'closed')}>
                   <p className={bannerLook}>
-                    <span>{item}</span>
-                    <DemoButton type="button" aria-label={`dismiss ${item}`} className={littleButtonLook}
+                    <span>{banner.news}</span>
+                    <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={littleButtonLook}
                       onClick={event => {
                         focusAfterClosing(event);
-                        setBanners(closing(item));
+                        setBanners(closing(banner));
                       }}>×</DemoButton>
                   </p>
                 </li>)}
