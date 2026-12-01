@@ -1,0 +1,37 @@
+import {expect} from '@playwright/test';
+import {test} from './__test_support/journey';
+import {market, pillSwitch, siteFrame} from './__test_support';
+
+test('a reader of the live table in React finds the market’s numbers in its cells', async ({page}) => {
+  await market(page).answers();
+  await page.goto('demos/tables/the-live-table-and-the-store/?world=react');
+  await siteFrame(page).hydrated();
+
+  const thisHour = page.getByRole('region', {name: 'the live table'})
+    .getByRole('table', {name: 'Totals by lookback'}).getByRole('row', {name: /this hour/});
+
+  await expect(thisHour.getByRole('cell')).toHaveText(market(page).thisHour);
+});
+
+test('a reader of the live table in Vanilla finds the market’s numbers in its cells', async ({page}) => {
+  await market(page).answers();
+  await page.goto('demos/tables/the-live-table-and-the-store/?world=vanilla');
+  await siteFrame(page).hydrated();
+  await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();
+
+  const frame = page.getByTitle('the live table, in vanilla').contentFrame();
+  const thisHour = frame.getByRole('region', {name: 'the live table'})
+    .getByRole('table', {name: 'Totals by lookback'}).getByRole('row', {name: /this hour/});
+
+  await expect(thisHour.getByRole('cell')).toHaveText(market(page).thisHour);
+});
+
+test('a reader of the live table in Vanilla whose market refuses sees the line saying so', async ({page}) => {
+  await market(page).refuses();
+  await page.goto('demos/tables/the-live-table-and-the-store/?world=vanilla');
+  await siteFrame(page).hydrated();
+
+  const frame = page.getByTitle('the live table, in vanilla').contentFrame();
+
+  await expect(frame.getByText('The market didn’t answer. Reload to try again.')).toBeVisible();
+});
