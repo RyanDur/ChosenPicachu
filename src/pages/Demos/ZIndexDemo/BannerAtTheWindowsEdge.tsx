@@ -166,6 +166,7 @@ const theListsRules = (travel: Travel): Line[] => [
     ...carve.unit(sheet, '.saved:popover-open {'),
     ...carve.unit(sheet, sideways.has(travel) ? '.goes-right, .goes-left {' : '.goes-down, .goes-up {'),
     ...carve.unit(sheet, ':where(.goes-down'),
+    ...carve.unit(sheet, '.banner-item {'),
     ...carve.unit(sheet, '.banner-item.closed {')
   ]))
 ];
