@@ -121,7 +121,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right')}/>);
 
     expect(await bannerAtTheWindowsEdge.resultLine('Where it lands:')).toHaveTextContent('Where it lands: we write ' +
-      'over the margin in the browser’s own rule. A side with the site’s 16px gap, var(--base-x-2), holds the ' +
+      'over the banner’s own margin: auto. A side with the site’s 16px gap, var(--base-x-2), holds the ' +
       'banner near that edge, and a side with auto gives way. The banner needs no anchor, because it belongs to the ' +
       'window and not to its button. On a phone, the site lifts the bottom places above its own bars.');
   });
