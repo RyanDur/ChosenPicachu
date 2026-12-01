@@ -1,4 +1,5 @@
 import {http, HttpResponse, JsonBodyType} from 'msw';
+import {onTestFinished} from 'vitest';
 import {environment} from '@transport';
 import {User} from '../profile';
 import {server} from '@__test_support/server';
@@ -87,10 +88,13 @@ export const userRemovalHeld = (id: string, rosterAfter: readonly User[]): {
     rosterHeard = resolve;
   });
   const noted = ({request}: {request: Request}): void => {
-    if (request.method !== 'GET' || request.url !== usersDomain) return;
+    if (request.method !== 'GET' || request.url !== new URL(usersDomain, request.url).href) return;
     server.events.removeListener('response:mocked', noted);
     rosterHeard();
   };
+  onTestFinished(() => {
+    server.events.removeListener('response:mocked', noted);
+  });
   server.use(http.delete(`${usersDomain}/${id}`, async () => {
     await answered;
     server.use(rosterAnswers(rosterAfter));
