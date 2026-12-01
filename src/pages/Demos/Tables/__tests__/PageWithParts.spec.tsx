@@ -30,7 +30,7 @@ describe('the tables parts panel', () => {
   test('should say beside a part how long the parts take together', async () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
-    expect(await tablesTab().size()).toHaveTextContent(howLong);
+    expect(await tablesTab.size()).toHaveTextContent(howLong);
   });
 
   test('should hold the nine parts beside a tutorial, as the tab does', async () => {
@@ -70,7 +70,7 @@ describe('the tables parts panel', () => {
   test('should carry the build a reader chooses on a tutorial’s page to every part', async () => {
     render(<TestApp at={demosAt(sortMenu)}/>);
 
-    await tablesTab().pick('Vanilla');
+    await tablesTab.pick('Vanilla');
 
     expect(partsIndex.addressesIn(await partsIndex.find())).toEqual(everyPart('?world=vanilla'));
   });
@@ -108,23 +108,23 @@ describe('the tables parts panel', () => {
   test('should name a part’s page by its one title', async () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
-    const page = await tablesTab().page('Slice the design into stories');
+    const page = await tablesTab.page('Slice the design into stories');
 
-    expect(tablesTab().titlesIn(page)).toEqual(['Slice the design into stories']);
+    expect(tablesTab.titlesIn(page)).toEqual(['Slice the design into stories']);
   });
 
   test('should name a tutorial’s page by its one title', async () => {
     render(<TestApp at={demosAt(sortMenu)}/>);
 
-    const page = await tablesTab().page('Order the rows by a measure');
+    const page = await tablesTab.page('Order the rows by a measure');
 
-    expect(tablesTab().titlesIn(page)).toEqual(['Order the rows by a measure']);
+    expect(tablesTab.titlesIn(page)).toEqual(['Order the rows by a measure']);
   });
 
   test('should come before a part’s title and its live table', async () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
-    const [title] = tablesTab().titles('Slice the design into stories', 2);
+    const [title] = tablesTab.titles('Slice the design into stories', 2);
     const index = await partsIndex.find();
     const liveTable = await aggregations.arrived();
 
@@ -135,7 +135,7 @@ describe('the tables parts panel', () => {
     render(<TestApp at={demosAt(sortMenu)}/>);
 
     const index = await partsIndex.find();
-    const [title] = tablesTab().titles('Order the rows by a measure', 2);
+    const [title] = tablesTab.titles('Order the rows by a measure', 2);
     const liveTable = await aggregations.arrived();
 
     expect(outOfReadingOrder([index, title, liveTable])).toEqual([]);

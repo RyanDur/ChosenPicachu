@@ -27,55 +27,55 @@ describe('the table tutorials, each on its own page', () => {
   test('following a tutorial from the tables tab opens that tutorial’s page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab().followPart('Order the rows by a measure');
+    await tablesTab.followPart('Order the rows by a measure');
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(demosAt('tables/menu'));
-    expect(await tablesTab().recipe('Order the rows by a measure')).toBeVisible();
+    expect(await tablesTab.recipe('Order the rows by a measure')).toBeVisible();
   });
 
   test('the tables tab shows none of the tutorials it lists', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab().partLink('Move a column');
+    await tablesTab.partLink('Move a column');
 
-    expect(tablesTab().recipeShown('Move a column')).not.toBeInTheDocument();
-    expect(tablesTab().recipeShown('Move a row')).not.toBeInTheDocument();
-    expect(tablesTab().recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
-    expect(tablesTab().recipeShown('Widen a column')).not.toBeInTheDocument();
+    expect(tablesTab.recipeShown('Move a column')).not.toBeInTheDocument();
+    expect(tablesTab.recipeShown('Move a row')).not.toBeInTheDocument();
+    expect(tablesTab.recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
+    expect(tablesTab.recipeShown('Widen a column')).not.toBeInTheDocument();
   });
 
   test('should give the tutorial Order the rows by a measure its minutes on the tables tab, as 7 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab().minutesOf('Order the rows by a measure')).toHaveTextContent(/^7 min$/);
+    expect(await tablesTab.minutesOf('Order the rows by a measure')).toHaveTextContent(/^7 min$/);
   });
 
   test('should give the tutorial Move a column its minutes on the tables tab, as 14 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab().minutesOf('Move a column')).toHaveTextContent(/^14 min$/);
+    expect(await tablesTab.minutesOf('Move a column')).toHaveTextContent(/^14 min$/);
   });
 
   test('should give the tutorial Move a row its minutes on the tables tab, as 3 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab().minutesOf('Move a row')).toHaveTextContent(/^3 min$/);
+    expect(await tablesTab.minutesOf('Move a row')).toHaveTextContent(/^3 min$/);
   });
 
   test('a tutorial’s page shows the live table, then only that tutorial', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
-    expect(await tablesTab().recipe('Widen a column')).toBeVisible();
+    expect(await tablesTab.recipe('Widen a column')).toBeVisible();
     expect(aggregations.card()).toBeVisible();
-    expect(tablesTab().recipeShown('Move a column')).not.toBeInTheDocument();
-    expect(tablesTab().recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
-    expect(tablesTab().titleShown('Slice the design into stories')).not.toBeInTheDocument();
+    expect(tablesTab.recipeShown('Move a column')).not.toBeInTheDocument();
+    expect(tablesTab.recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
+    expect(tablesTab.titleShown('Slice the design into stories')).not.toBeInTheDocument();
   });
 
   test('a tutorial’s page says its place in the book', async () => {
     render(<TestApp at={demosAt('tables/menu')}/>);
 
-    expect(await tablesTab().place()).toHaveTextContent('Tables · part 8 of 9');
+    expect(await tablesTab.place()).toHaveTextContent('Tables · part 8 of 9');
   });
 
   test('the first tutorial’s page leads back to the part Watch the market live and on to the next tutorial, with the build carried', async () => {
@@ -108,7 +108,7 @@ describe('the table tutorials, each on its own page', () => {
     const from = demosAt('tables/menu', '?world=vanilla');
     render(<TestApp at={from}/>);
 
-    await tablesTab().follow('Watch the market live');
+    await tablesTab.follow('Watch the market live');
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables/the-live-table-and-the-store', '?world=vanilla'));
   });
@@ -116,7 +116,7 @@ describe('the table tutorials, each on its own page', () => {
   test('the build chosen on the tables tab carries into the tutorial it opens', async () => {
     render(<TestApp at={demosAt('tables', '?world=vanilla')}/>);
 
-    await tablesTab().followPart('Widen a column');
+    await tablesTab.followPart('Widen a column');
 
     expect(await appAddress.movedOnFrom(demosAt('tables', '?world=vanilla'))).toBe(demosAt('tables/resize', '?world=vanilla'));
   });
@@ -124,7 +124,7 @@ describe('the table tutorials, each on its own page', () => {
   test('a tutorial’s page has its own build dial', async () => {
     render(<TestApp at={demosAt('tables/menu')}/>);
 
-    await tablesTab().pick('Vanilla');
+    await tablesTab.pick('Vanilla');
 
     expect(await appAddress.movedOnFrom(demosAt('tables/menu'))).toBe(demosAt('tables/menu', '?world=vanilla'));
   });
@@ -151,7 +151,7 @@ describe('the table tutorials, each on its own page', () => {
     const from = demosAt('tables/row', '?world=vanilla');
     render(<TestApp at={from}/>);
 
-    await tablesTab().follow('part 6');
+    await tablesTab.follow('part 6');
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables/column', '?world=vanilla'));
   });
@@ -181,7 +181,7 @@ describe('a link saved to an old tables tutorial address', () => {
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu'));
-    expect(await tablesTab().recipe('Order the rows by a measure')).toBeVisible();
+    expect(await tablesTab.recipe('Order the rows by a measure')).toBeVisible();
   });
 
   test('should open the tutorial in the build the address carries', async () => {
@@ -274,7 +274,7 @@ describe('a link saved to an old tables tutorial address', () => {
     const old = demosAt('tables', '?tut=scroll');
     render(<TestApp at={old}/>);
 
-    expect(await tablesTab().storyListed('Move a column')).toBeInTheDocument();
+    expect(await tablesTab.storyListed('Move a column')).toBeInTheDocument();
     expect(appAddress.shown()).toBe(old);
   });
 
@@ -282,7 +282,7 @@ describe('a link saved to an old tables tutorial address', () => {
     const old = demosAt('tables', '?tut=constructor');
     render(<TestApp at={old}/>);
 
-    expect(await tablesTab().storyListed('Move a column')).toBeInTheDocument();
+    expect(await tablesTab.storyListed('Move a column')).toBeInTheDocument();
     expect(appAddress.shown()).toBe(old);
   });
 });

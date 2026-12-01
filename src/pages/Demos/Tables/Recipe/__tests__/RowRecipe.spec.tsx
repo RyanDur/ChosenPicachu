@@ -12,14 +12,14 @@ describe('the recipe of the tutorial Move a row', () => {
   test('should link the drag sort tab where it explains the row grip', async () => {
     render(<TestApp at="/"><RowRecipe/></TestApp>);
 
-    expect(demoPage.linksToTabsIn(await tablesTab().recipe(part))).toEqual([
+    expect(demoPage.linksToTabsIn(await tablesTab.recipe(part))).toEqual([
       ['drag sort tab', demosAt('drag-and-drop')]
     ]);
   });
 
   test('should open the recipe with its story closed, and no story about columns', async () => {
     render(<TestApp at="/"><RowRecipe/></TestApp>);
-    const recipe = await tablesTab().recipe(part);
+    const recipe = await tablesTab.recipe(part);
 
     expect(recipeFolds.story(recipe, rowStory)).not.toHaveAttribute('open');
     expect(recipeFolds.queryStory(recipe, 'The trader can move a column')).not.toBeInTheDocument();
@@ -27,7 +27,7 @@ describe('the recipe of the tutorial Move a row', () => {
 
   test('the pointer track teaches the carry turned vertical, by the grip', async () => {
     render(<TestApp at="/"><RowRecipe/></TestApp>);
-    const recipe = await tablesTab().recipe(part);
+    const recipe = await tablesTab.recipe(part);
 
     await recipeFolds.press(recipe, rowStory);
 
@@ -36,7 +36,7 @@ describe('the recipe of the tutorial Move a row', () => {
 
   test('the keyboard track teaches the up and down arrows', async () => {
     render(<TestApp at="/?track=keyboard"><RowRecipe/></TestApp>);
-    const recipe = await tablesTab().recipe(part);
+    const recipe = await tablesTab.recipe(part);
 
     await recipeFolds.press(recipe, rowStory);
 
@@ -46,7 +46,7 @@ describe('the recipe of the tutorial Move a row', () => {
 
   test('the row build in plain HTML shows the build the table runs', async () => {
     render(<TestApp at="/?world=vanilla&pace=lazy"><RowRecipe/></TestApp>);
-    const recipe = await tablesTab().recipe(part);
+    const recipe = await tablesTab.recipe(part);
     await recipeFolds.press(recipe, rowStory);
 
     const vertical = await recipeFolds.revealed(recipeFolds.stepHeaded(recipe, 'Turn the carry vertical'));

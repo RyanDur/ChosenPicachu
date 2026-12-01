@@ -14,7 +14,7 @@ describe('the recipe of the tutorial Order the rows by a measure', () => {
   test('should cite the z-index part on the popover where the popover comes back, and again where a component does', async () => {
     render(<TestApp at="/"><MenuRecipe/></TestApp>);
 
-    expect(demoPage.linksToPageIn(await tablesTab().recipe('Order the rows by a measure'), demosAt('z-index/why-the-popover-wins'))).toEqual([
+    expect(demoPage.linksToPageIn(await tablesTab.recipe('Order the rows by a measure'), demosAt('z-index/why-the-popover-wins'))).toEqual([
       ['Why the popover wins', demosAt('z-index/why-the-popover-wins')],
       ['Why the popover wins', demosAt('z-index/why-the-popover-wins')]
     ]);
@@ -23,6 +23,6 @@ describe('the recipe of the tutorial Order the rows by a measure', () => {
   test('should link position-area to MDN', async () => {
     render(<TestApp at="/"><MenuRecipe/></TestApp>);
 
-    expect((await tablesTab().linksIn('Order the rows by a measure', 'position-area'))[0]).toHaveAttribute('href', expect.stringContaining('developer.mozilla.org/en-US/docs/Web/CSS/position-area'));
+    expect((await tablesTab.linksIn('Order the rows by a measure', 'position-area'))[0]).toHaveAttribute('href', expect.stringContaining('developer.mozilla.org/en-US/docs/Web/CSS/position-area'));
   });
 });

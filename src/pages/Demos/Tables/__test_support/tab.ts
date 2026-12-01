@@ -41,7 +41,7 @@ const partLink = async (name: string): Promise<HTMLElement> =>
 const headersOf = (holder: HTMLElement): Headers =>
   ({columns: within(holder).getAllByRole('columnheader'), rows: within(holder).getAllByRole('rowheader')});
 
-export const tablesTab = () => ({
+export const tablesTab = {
   titleShown: (name: string): HTMLElement | null => screen.queryByRole('heading', {name}),
   recipe,
   features: (): HTMLElement => screen.getByRole('region', {name: 'let’s build this feature'}),
@@ -120,4 +120,4 @@ export const tablesTab = () => ({
   },
   linkIn: async (part: string, name: string): Promise<HTMLElement> =>
     within(await recipe(part)).getByRole('link', {name, hidden: true})
-});
+};
