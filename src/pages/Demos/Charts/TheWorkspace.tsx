@@ -45,7 +45,10 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">We build it from parts the earlier tabs have already built, so this part does not go
             through them again. The + button opens a menu, and we built one in
             the <TabLink to={DemoTopics.zIndex}>Z-index tab</TabLink>. Each chart moves by its grip, as the items in
-            the <TabLink to={DemoTopics.dragAndDrop}>Drag sort tab</TabLink> do. The arrow keys move it too, as that
+            the <TabLink to={DemoTopics.dragAndDrop}>Drag sort tab</TabLink> do. A chart swaps by its own rule, though:
+            once the pointer has moved a third of the held chart’s height from a mark, and the mark moves to the
+            pointer after each swap. Charts differ in height, so a quarter of the way into a neighbor would swap a
+            tall chart straight back under a still pointer. The arrow keys move it too, as that
             tab’s story “The user can arrange the list from the keyboard” teaches, and a screen reader hears where it
             went, as it does on those lists.</p>
           <p className="paragraph">Delete or Backspace removes the chart in focus, unless it is the only one on the
