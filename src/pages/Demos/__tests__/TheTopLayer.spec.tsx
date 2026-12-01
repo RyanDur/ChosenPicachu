@@ -3,7 +3,8 @@ import {paragraphOpening} from '@__test_support/paragraph';
 import {Paths} from '@navigation';
 import {demoPage, demosAt, demoTabs} from '@pages/Demos/__test_support';
 import {outOfReadingOrder} from '@__test_support/reading-order';
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
+import {appAddress} from '@__test_support/address';
 import {seed} from '@components/fibs';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {siteBanners, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -54,6 +55,20 @@ describe('the top layer', () => {
     await demoTabs.open('Z-index');
 
     expect(await zIndexTab.findStep('1 · Block')).toBeChecked();
+  });
+
+  test('the tab’s pile saved with the old name for its step opens at that step, and reads with the new name', async () => {
+    render(<TestApp at={demosAt('z-index', '?pile=overlap')}/>);
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-pile=overlap$/));
+    expect(await zIndexTab.pileVerdict()).toHaveTextContent(/^Third is on top\. It comes last in the code\.$/);
+  });
+
+  test('the tab’s pile saved with the old name for its lines opens with the lines in that order, and reads with the new name', async () => {
+    render(<TestApp at={demosAt('z-index', '?demos-pile=overlap&lines=third,first,second')}/>);
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-pile=overlap&demos-lines=third,first,second$/));
+    expect(await zIndexTab.pileVerdict()).toHaveTextContent(/^Second is on top\. It comes last in the code\.$/);
   });
 
   test('the button on part one’s pile spreads the cards and offers to collapse them', async () => {
