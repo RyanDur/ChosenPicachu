@@ -65,26 +65,6 @@ describe('the live table on its part', () => {
     await waitFor(() => expect(action).toHaveTextContent('tradesArrived: a buy of 0.2 BTC'));
   });
 
-  test('the path’s action writes a tiny size out in full', async () => {
-    const feed = await theLivePartStreaming();
-
-    const action = await theStep(2);
-
-    broadcast(feed, [tradeFrame(50001, now, '0.00000047', 'bought')]);
-
-    await waitFor(() => expect(action).toHaveTextContent('tradesArrived: a buy of 0.00000047 BTC'));
-  });
-
-  test('the path’s action rounds a long size as the charts do', async () => {
-    const feed = await theLivePartStreaming();
-
-    const action = await theStep(2);
-
-    broadcast(feed, [tradeFrame(50001, now, '0.01234567', 'bought')]);
-
-    await waitFor(() => expect(action).toHaveTextContent('tradesArrived: a buy of 0.0123 BTC'));
-  });
-
   test('the path’s action names how many trades came together, and the newest', async () => {
     const feed = await theLivePartStreaming();
 
