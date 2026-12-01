@@ -91,7 +91,7 @@ const seated = (from: number, to: number, seats: readonly Seat[]): string => {
 const periodChosen = (kind: ChartKind, period: Period, seats: readonly Seat[]): string =>
   written(seats.some(seat => seat.kind === kind)
     ? seats.map(seat => seat.kind === kind ? {...seat, period} : seat)
-    : [...seats, {kind, period}]);
+    : [{kind, period}, ...seats]);
 
 const absent = (seats: readonly Seat[]): readonly ChartKind[] =>
   chartKinds.all.filter(kind => not(seats.some(seat => seat.kind === kind)));
