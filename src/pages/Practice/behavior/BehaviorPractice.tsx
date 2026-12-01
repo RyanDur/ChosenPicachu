@@ -140,8 +140,9 @@ export const BehaviorPractice: FC = () =>
       trades. It runs three steps: fetch the response, check it against a decoder, turn it into trades. If a step
       fails, the steps after it do not run:</p>
     <RecentTradesCarve/>
-    <p className="paragraph">The exchange takes the result that <code className="monospaced">recentTrades.load</code> returns. A success goes to the reducer as <code className="monospaced">historyArrived</code>. A failure goes to
-      the edge, the code that decides what the page says:</p>
+    <p className="paragraph">The exchange takes the result that <code className="monospaced">recentTrades.load</code> returns. A success goes to the reducer as <code className="monospaced">historyArrived</code>. A failure goes two
+      ways: to the reducer as <code className="monospaced">historyRefused</code>, which carries no cause, and with its
+      cause to the edge, the code that decides what the page says:</p>
     <HistoryCarve/>
     <p className="paragraph">In the React build, the edge turns the failure into a sentence and shows it in a banner.
       The reducer never sees why a step failed.</p>
