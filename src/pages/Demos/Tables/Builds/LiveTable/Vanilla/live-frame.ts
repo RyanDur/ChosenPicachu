@@ -1,0 +1,20 @@
+import {Exchange} from '../../../../Market';
+import stillCss from '../../still-table.css?frame';
+import liveHtml from './live-table.html?raw';
+import liveJs from './live.main.ts?frame';
+import {Sheet, siteSheets} from '../../../../Stage';
+import {frameScaffold} from '../../../Frame';
+import {liveTableFrame} from './live-table-frame';
+
+const sheets: readonly Sheet[] = [...siteSheets, {name: 'still-table.css', css: stillCss}];
+
+export const liveFrame = {
+  sheets,
+  document: (environment: Exchange): string =>
+    frameScaffold.document({
+      title: liveTableFrame.title,
+      sheets,
+      html: liveHtml,
+      script: {environment, module: liveJs}
+    })
+};
