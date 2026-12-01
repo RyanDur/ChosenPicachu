@@ -86,7 +86,7 @@ export const pages: readonly SitePage[] = [
     budgeted: true
   },
   {
-    name: 'the market live in vanilla',
+    name: 'the live table in vanilla',
     path: 'demos/tables/the-live-table-and-the-store/?world=vanilla',
     ready: 'main',
     loaded: page => page.getByTitle('the live table, in vanilla'),
@@ -100,7 +100,7 @@ export const pages: readonly SitePage[] = [
     budgeted: true
   },
   {
-    name: 'the live table in vanilla',
+    name: 'the living table in vanilla',
     path: 'demos/tables/resize/?world=vanilla',
     ready: 'main',
     loaded: page => page.getByTitle('the living table, in vanilla'),

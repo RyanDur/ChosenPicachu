@@ -37,7 +37,7 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
   test('a tab switch keeps the tabs where they were on screen', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
     await siteFrame(page).hydrated();
-    await page.getByText('Script · under each piece, what it means and when it runs').scrollIntoViewIfNeeded();
+    await page.getByRole('region', {name: 'the live table', exact: true}).scrollIntoViewIfNeeded();
     await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
     const tabs = page.getByRole('navigation', {name: 'demos'});
     const where = await topOf(tabs);
