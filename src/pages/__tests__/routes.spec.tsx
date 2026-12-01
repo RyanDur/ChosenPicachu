@@ -33,6 +33,21 @@ describe('page error boundaries', () => {
     expect(site.frontDoor()).toHaveAttribute('href', Paths.home);
   });
 
+  test('the way home from a crashed page keeps the reader’s choices', async () => {
+    const Boom = () => {
+      throw new Error('boom');
+    };
+    render(
+      <TestApp at="/?demos-world=vanilla">
+        <Route path="/" element={<Boom/>}/>
+      </TestApp>,
+      {onCaughtError: () => undefined}
+    );
+    await site.roomSays('This room is closed.');
+
+    await waitFor(() => expect(site.frontDoor()).toHaveAttribute('href', `${Paths.home}?demos-world=vanilla`));
+  });
+
   test('a page that crashes inside the gallery says the room is closed under the gallery\'s own header', async () => {
     const Boom = () => {
       throw new Error('boom');
@@ -194,6 +209,13 @@ describe('page error boundaries', () => {
 
     await waitFor(() => expect(appAddress.path()).toHaveTextContent('/nowhere/'));
     expect(site.announced('There is no room at this address.')).not.toBe(atElsewhere);
+  });
+
+  test('the way home from an address the site does not know keeps the reader’s choices', async () => {
+    render(<TestApp at="/nowhere/?demos-world=vanilla"/>);
+    await site.roomSays('There is no room at this address.');
+
+    await waitFor(() => expect(site.frontDoor()).toHaveAttribute('href', `${Paths.home}?demos-world=vanilla`));
   });
 
   test('an address the site does not know says so, inside the site', async () => {
