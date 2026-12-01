@@ -56,7 +56,7 @@ const edgeMarkup: Record<World, ReactNode> = {
     ...carve.between(headerSource, 'return <th {...th}', '{children}')
   ]}/>,
   vanilla: <Snippet label="HTML" lines={[
-    ...carve.between(frameTable, '<th scope="col" class="trades cell header-cell', 'aria-label="sort trades"></button>'), lines.blank,
+    ...carve.between(frameTable, '<th scope="col" class="trades header-cell cell', 'aria-label="sort trades"></button>'), lines.blank,
     ...carve.between(frameTable, '</menu>', '</th>')
   ]}/>
 };

@@ -33,7 +33,7 @@ const placement = ({seat, drift, settlingFrom, shove}: Placement): CSSProperties
 
 const rowHeaderCell = ['row-header', 'cell'] as const;
 
-const headerCell = ['cell', 'header-cell'] as const;
+const headerCell = ['header-cell', 'cell'] as const;
 
 const headerNeeds = (movable: boolean, width: Maybe<number>): readonly (string | false)[] => [
   'muted-rule-after',

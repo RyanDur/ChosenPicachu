@@ -163,7 +163,7 @@ const markupPieces: Record<World, ReactNode> = {
         carve.between(frameTable, '<thead>', '</thead>'),
         'data-resize-handle', '</th>', '<!-- … its resize handle -->'),
       'data-sort-toggle', '</th>', '<!-- … its sort menu and resize handle -->'),
-      '<th scope="col" class="buys cell header-cell', '</tr>', '<!-- … one for each measure -->')}/></PieceCode>
+      '<th scope="col" class="buys header-cell cell', '</tr>', '<!-- … one for each measure -->')}/></PieceCode>
       <PieceNote when="Never changes.">The head: one header cell for each column. <code
         className="monospaced">scope="col"</code> makes it its column’s header, as the step above says. The
         class <code className="monospaced">lookback</code> or <code
