@@ -1,3 +1,8 @@
+.trade-path-drawing {
+  container: trade-path / inline-size;
+  margin: 0;
+}
+
 .trade-path {
   margin: 0;
   display: grid;
@@ -18,7 +23,7 @@
   }
 }
 
-@container exhibit (width >= 64rem) {
+@container trade-path (width >= 59.2rem) {
   .trade-path {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }

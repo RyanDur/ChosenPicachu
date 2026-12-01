@@ -1,5 +1,4 @@
 .exhibit {
-    container: exhibit / inline-size;
     display: grid;
     justify-self: stretch;
 
