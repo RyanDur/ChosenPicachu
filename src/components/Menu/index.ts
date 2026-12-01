@@ -1,4 +1,4 @@
 export {Entry} from './Entry';
 export {Item} from './Item';
-export {ItemLink} from './ItemLink';
+export {itemLinkLook} from './itemLinkLook';
 export {Menu} from './Menu';
