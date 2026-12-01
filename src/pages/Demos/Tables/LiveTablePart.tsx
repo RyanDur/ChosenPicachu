@@ -180,8 +180,8 @@ const TheCode: FC = () => {
     <WorldDial/>
     {scriptPieces[world]}
     {stylePieces}
-    <p className="paragraph">HTML: as part 4 left it, but for the table’s name. The cells hold a dash until the first
-      numbers are written, and the HTML says nothing about which way a number moved.</p>
+    {world === 'vanilla' && <p className="paragraph">HTML: as part 4 left it, but for the table’s name. The cells hold a
+      dash until the first numbers are written, and the HTML says nothing about which way a number moved.</p>}
     <WorkingCode paths={workingCode[world]}/>
   </>;
 };
