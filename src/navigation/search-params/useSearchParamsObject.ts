@@ -53,9 +53,9 @@ export function useSearchParamsObject<T extends Params>(
   decoders: ParamDecoders<T>,
   defaults: Partial<T> = {}
 ): SearchParamsObject<T, Record<never, never>> {
-  const [searchParams] = useSearchParamsWithNewNames();
+  const searchParams = useSearchParamsWithNewNames();
   const navigate = useNavigate();
-  const [shown] = useSearchParamsOnceHydrated();
+  const shown = useSearchParamsOnceHydrated();
   const given: Partial<T> = {...defaults, ...decodeParams(decoders, Object.fromEntries(shown.entries()))};
 
   const searchFromShown = (params = {}): string =>

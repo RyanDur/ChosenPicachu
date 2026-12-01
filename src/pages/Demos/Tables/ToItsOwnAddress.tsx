@@ -7,7 +7,7 @@ import {tableTutorials} from './tutorial-pages';
 
 export const ToItsOwnAddress: FC = () => {
   const {pathname, hash} = useLocation();
-  const [shown] = useSearchParamsOnceHydrated();
+  const shown = useSearchParamsOnceHydrated();
   const hydrated = useHydrated();
   const settled = <ToLiveChoices/>;
   const search = addressQuery.from(shown);

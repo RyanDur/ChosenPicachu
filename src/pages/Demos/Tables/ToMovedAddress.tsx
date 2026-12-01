@@ -61,7 +61,7 @@ const pageForNamedStory = (params: URLSearchParams, {pathname, hash}: Location):
   maybe(storiesNamed(params)[0]).mBind(first => empty(hash) ? pageTelling(first) : maybe(pathname));
 
 export const ToMovedAddress: FC = () => {
-  const [params] = useSearchParamsOnceHydrated();
+  const params = useSearchParamsOnceHydrated();
   const location = useLocation();
   const hydrated = useHydrated();
   const keepingTheFragment = carrying(params, fragmentOnItsPage(location.hash));

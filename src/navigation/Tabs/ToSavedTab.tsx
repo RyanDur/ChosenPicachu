@@ -5,7 +5,7 @@ import {maybe} from '@ryandur/sand';
 import {addressQuery, useSearchParamsOnceHydrated} from '@navigation/search-params';
 
 export const ToSavedTab: FC<{addressOf: (tab?: string) => string}> = ({addressOf}) => {
-  const [params] = useSearchParamsOnceHydrated();
+  const params = useSearchParamsOnceHydrated();
   const {hash} = useLocation();
   const first = useHref(addressOf());
   const hydrated = useHydrated();
