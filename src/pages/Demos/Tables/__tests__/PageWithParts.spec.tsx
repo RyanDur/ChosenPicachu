@@ -109,7 +109,7 @@ describe('the tables parts panel', () => {
   test('should name a part’s page by its one title', async () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
-    const page = await tablesTab.page('Slice the design into stories');
+    const page = await tablesTab.region('Slice the design into stories');
 
     expect(tablesTab.titlesIn(page)).toEqual(['Slice the design into stories']);
   });
@@ -117,7 +117,7 @@ describe('the tables parts panel', () => {
   test('should name a tutorial’s page by its one title', async () => {
     render(<TestApp at={demosAt(sortMenu)}/>);
 
-    const page = await tablesTab.page('Order the rows by a measure');
+    const page = await tablesTab.region('Order the rows by a measure');
 
     expect(tablesTab.titlesIn(page)).toEqual(['Order the rows by a measure']);
   });

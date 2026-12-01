@@ -514,7 +514,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the part Read the market in a table links each file of the React build’s working code to that file on GitHub', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
 
-    expect(listings.workingCode(await tablesTab.exhibit(standingStill))).toEqual([
+    expect(listings.workingCode(await tablesTab.region(standingStill))).toEqual([
       ['StillTable/StillTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/StillTable.tsx'],
       ['StillTable/headerCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/headerCellLook.ts'],
       ['StillTable/rowHeaderLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/rowHeaderLook.ts'],
@@ -532,7 +532,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the part Read the market in a table links each file of the vanilla build’s working code to that file on GitHub', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
 
-    expect(listings.workingCode(await tablesTab.exhibit(standingStill))).toEqual([
+    expect(listings.workingCode(await tablesTab.region(standingStill))).toEqual([
       ['Vanilla/still-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still-table.html'],
       ['Vanilla/still.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still.main.ts'],
       ['Vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/fill.ts'],
@@ -548,7 +548,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the part Read the market in a table shows the React build’s listings when React is chosen', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
 
-    expect(listings.headings(await tablesTab.exhibit(standingStill))).toEqual([
+    expect(listings.headings(await tablesTab.region(standingStill))).toEqual([
       'React · under each piece, what it means and when it runs',
       'CSS · under each piece, what it means and when it changes',
       'Script · under each piece, what it means and when it runs'
@@ -558,7 +558,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the part Read the market in a table shows the vanilla build’s listings when vanilla is chosen', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
 
-    expect(listings.headings(await tablesTab.exhibit(standingStill))).toEqual([
+    expect(listings.headings(await tablesTab.region(standingStill))).toEqual([
       'HTML · under each piece, what it means and when it changes',
       'CSS · under each piece, what it means and when it changes',
       'Script · under each piece, what it means and when it runs'
@@ -568,21 +568,21 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the part Read the market in a table leads its React reader to the z-index part that teaches a component', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
 
-    expect(demoPage.linksToPageIn(await tablesTab.exhibit(standingStill), demosAt('z-index/why-the-popover-wins')))
+    expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('z-index/why-the-popover-wins')))
       .toEqual([['Why the popover wins', demosAt('z-index/why-the-popover-wins')]]);
   });
 
   test('the part Read the market in a table leads its React reader to the accordions part that teaches a class', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
 
-    expect(demoPage.linksToPageIn(await tablesTab.exhibit(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+    expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
       .toHaveLength(1);
   });
 
   test('the part Read the market in a table leads its vanilla reader to the accordions part that teaches a class', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
 
-    expect(demoPage.linksToPageIn(await tablesTab.exhibit(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+    expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
       .toHaveLength(1);
   });
 

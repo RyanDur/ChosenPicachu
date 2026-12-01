@@ -21,8 +21,8 @@ const whatTheTraderTold = (): HTMLElement => screen.getByRole('region', traderTo
 
 const recipe = (part: string): Promise<HTMLElement> =>
   screen.findByRole('region', {name: `build it yourself: ${part}`}, untilTheTablesTabRenders);
-const sketch = async (exhibit: string): Promise<HTMLElement> =>
-  within(await screen.findByRole('region', {name: exhibit}, untilTheTablesTabRenders)).getByRole('table');
+const region = (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders);
+const sketch = async (exhibit: string): Promise<HTMLElement> => within(await region(exhibit)).getByRole('table');
 const designTable = (): HTMLElement => screen.getByRole('table', {name: 'what we choose for each need'});
 const choicesIn = (table: HTMLElement): HTMLElement[] =>
   within(table).getAllByRole('row').slice(1).map(row => within(row).getAllByRole('cell')[0]);
@@ -73,13 +73,12 @@ export const tablesTab = {
     return within(entry).getByRole('time');
   },
   titles: (name: string, level?: number): HTMLElement[] => screen.queryAllByRole('heading', {name, level}),
-  page: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
   titlesIn: (page: HTMLElement): (string | null)[] =>
     within(page).getAllByRole('heading', {level: 2}).map(heading => heading.textContent),
-  exhibit: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
-  stillTable: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'the still table'}, untilTheTablesTabRenders),
+  region,
+  stillTable: (): Promise<HTMLElement> => region('the still table'),
   stillTableFramedBy: async (exhibit: string): Promise<HTMLElement> =>
-    within(await screen.findByRole('region', {name: exhibit}, untilTheTablesTabRenders)).getByRole('region', {name: 'the still table'}),
+    within(await region(exhibit)).getByRole('region', {name: 'the still table'}),
   tableShown: (name: string): HTMLElement | null => screen.queryByRole('table', {name}),
   wordsQuoted: (): HTMLElement[] => within(whatTheTraderTold()).getAllByRole('term'),
   traderSaid: (): HTMLElement => within(whatTheTraderTold()).getByRole('blockquote'),
