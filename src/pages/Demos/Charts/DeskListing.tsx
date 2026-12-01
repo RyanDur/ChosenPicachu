@@ -37,7 +37,7 @@ export const DeskListing: FC = () =>
         ...carve.unit(deskSource, 'const entryOf'), lines.blank,
         ...carve.unit(deskSource, 'const written')
       ]}/></PieceCode>
-      <PieceNote when="Runs on every change to the desk.">Writes the address. Each seat becomes its chart’s name, with
+      <PieceNote when={runsOnEveryChange}>Writes the address. Each seat becomes its chart’s name, with
         the period after a colon when the period is not the hour. The seats are joined with commas, in
         order.</PieceNote>
     </Piece>
