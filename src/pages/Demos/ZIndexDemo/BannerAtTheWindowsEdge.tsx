@@ -287,8 +287,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
       {has(from) &&
         <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set
           the durations to 0s, and the banner opens in place.</ResultLine>}
-      <ResultLine label="For a screen reader:">showing a popover announces nothing, so the site’s banner adds its news
-        to an alert that stays on the page.</ResultLine>
+      <ResultLine label="For a screen reader:">showing a popover announces nothing, so the site’s banner panel is also
+        an alert, and a screen reader reads out the news it holds.</ResultLine>
       {maybe(goes).either(
         () => <ResultLine label="Tab order:">the little page, Save, then the × of each open banner, then Open. The
           banners sit after their button in the code.</ResultLine>,
