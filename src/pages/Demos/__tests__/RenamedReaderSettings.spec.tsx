@@ -138,11 +138,11 @@ describe('a link saved with the old name of a reader setting', () => {
   });
 });
 
-describe('a link saved with a setting the Z-index tab no longer offers', () => {
+describe('a link saved with a setting the demos no longer offer', () => {
   test('drops the side and the alignment, so no tab link carries them, and keeps the settings that live', async () => {
-    render(<TestApp at={demosAt('z-index', '?demos-side=bottom&demos-align=right&side=top&align=left&demos-stack=up')}/>);
+    render(<TestApp at={demosAt('tables', '?demos-side=bottom&demos-align=right&side=top&align=left&demos-parts=hidden')}/>);
 
-    await readsAs(/^\?demos-stack=up$/);
+    await readsAs(/^\?demos-parts=hidden$/);
     expect((await demoTabs.addresses()).filter(address => /side|align/.test(address ?? ''))).toEqual([]);
   });
 });
