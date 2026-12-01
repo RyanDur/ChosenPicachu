@@ -1,15 +1,16 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {demoPage} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage} from '@pages/Demos/__test_support';
 import {TablesIntroduction} from '../Introduction';
 
 describe('the tables tab’s introduction', () => {
-  test('should say what it assumes from earlier tabs, linking each tab it names', () => {
+  test('should say what it assumes from earlier tabs, linking each place it names', () => {
     render(<TestApp at="/"><TablesIntroduction/></TestApp>);
 
     expect(demoPage.assumedLinks()).toEqual([
       ['charts tab', `${Paths.demos}charts/`],
+      ['Pressure', chartPageAt('pressure')],
       ['drag sort tab', `${Paths.demos}drag-and-drop/`],
       ['z-index tab', `${Paths.demos}z-index/`],
       ['accordions tab', `${Paths.demos}accordions/`]
@@ -25,6 +26,12 @@ describe('the tables tab’s introduction', () => {
       ['z-index tab', `${Paths.demos}z-index/`],
       ['accordions tab', `${Paths.demos}accordions/`]
     ]);
+  });
+
+  test('should link the charts’ pressure part, where Maybe is taught', () => {
+    render(<TestApp at="/"><TablesIntroduction/></TestApp>);
+
+    expect(demoPage.linksToPage(chartPageAt('pressure'))).toEqual([['Pressure', chartPageAt('pressure')]]);
   });
 
   test('should link each term and each cite of Why the popover wins to its page', () => {

@@ -1,4 +1,6 @@
 import {TabLink} from '@pages/Demos/TabLink';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {maybeTaughtAt} from '@pages/Demos/Charts';
 import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {FC} from 'react';
 import {DemoTopics} from '@pages/Demos';
@@ -7,8 +9,8 @@ export const TablesIntroduction: FC = () =>
   <header className="tab-introduction">
     <p className="paragraph">A table of live trades is the hardest thing on this site: its rows change while you read
       them, and this one also lets you drag a column or a row to a new place, resize a column, and sort by one.</p>
-    <p className="paragraph">This tab assumes the <TabLink to={DemoTopics.charts}>charts tab</TabLink>’s live feed,
-      trades and Maybe,
+    <p className="paragraph">This tab assumes the <TabLink to={DemoTopics.charts}>charts tab</TabLink>’s live feed
+      and trades, and Maybe from its <DemoLink to={maybeTaughtAt}>Pressure</DemoLink> part,
       the <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink>’s drag,
       the <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink>’s popover, top layer and React with its
       component, state and event, and a class and a dial from the <TabLink to={DemoTopics.accordions}>accordions
