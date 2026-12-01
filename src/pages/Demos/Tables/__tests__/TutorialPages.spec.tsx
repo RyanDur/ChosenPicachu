@@ -202,7 +202,7 @@ describe('a link saved to an old tables tutorial address', () => {
     const old = demosAt('tables/sort', '?charts=candles,price');
     render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column', '?charts=candles,price'));
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column', '?demos-charts=candles,price'));
   });
 
   test('a link saved to the retired sort address carries everything else the address holds', async () => {

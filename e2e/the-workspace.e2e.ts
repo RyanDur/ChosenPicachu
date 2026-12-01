@@ -3,7 +3,7 @@ import {test} from './__test_support/journey';
 import {chartsPage, siteFrame} from './__test_support';
 
 test('a reader types a desk into the address bar and the workspace opens on it', async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?charts=pressure,pie');
+  await page.goto('demos/charts/the-workspace/?demos-charts=pressure,pie');
   await siteFrame(page).hydrated();
 
   await expect(chartsPage(page).deskCount).toHaveText('2 charts on the desk:');
@@ -11,24 +11,24 @@ test('a reader types a desk into the address bar and the workspace opens on it',
 });
 
 test('a reader tries the messy desk, reads what was left out, and goes back to their own desk', async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?charts=candles,price');
+  await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
   await siteFrame(page).hydrated();
 
   await chartsPage(page).messyDesk.click();
 
-  await expect(page).toHaveURL(/the-workspace\/\?charts=pie,bogus,pie,candles:day$/);
+  await expect(page).toHaveURL(/the-workspace\/\?demos-charts=pie,bogus,pie,candles:day$/);
   await expect(chartsPage(page).described(/^Pie, Candles\.$/)).toBeVisible();
   await expect(chartsPage(page).described(/^“bogus” isn’t a chart\. /)).toBeVisible();
   await expect(chartsPage(page).periodShown('candle', 'day')).toBeVisible();
 
   await page.goBack();
 
-  await expect(page).toHaveURL(/the-workspace\/\?charts=candles,price$/);
+  await expect(page).toHaveURL(/the-workspace\/\?demos-charts=candles,price$/);
   await expect(chartsPage(page).described(/^Candles, Price line\.$/)).toBeVisible();
 });
 
 test('a reader adds a chart, presses Back, and finds the desk as it was', async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?charts=candles,price');
+  await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
   await siteFrame(page).hydrated();
   await chartsPage(page).adder.click();
   await chartsPage(page).chartToAdd('Pie').click();
@@ -36,15 +36,15 @@ test('a reader adds a chart, presses Back, and finds the desk as it was', async 
 
   await page.goBack();
 
-  await expect(page).toHaveURL(/the-workspace\/\?charts=candles,price$/);
+  await expect(page).toHaveURL(/the-workspace\/\?demos-charts=candles,price$/);
   await expect(chartsPage(page).described(/^Candles, Price line\.$/)).toBeVisible();
 });
 
 test.describe('a mouse dragging a chart on the desk', {tag: '@desktop'}, () => {
   test('leaves no earlier address, so Back returns to the address before the drag', async ({page}) => {
-    await page.goto('demos/charts/the-workspace/?charts=candles');
+    await page.goto('demos/charts/the-workspace/?demos-charts=candles');
     await siteFrame(page).hydrated();
-    await page.goto('demos/charts/the-workspace/?charts=price,pie');
+    await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
     await siteFrame(page).hydrated();
     const carried = await chartsPage(page).carryByTheGrip('Price line');
     await carried.pointerWhenTheyTrade(1);
@@ -53,12 +53,12 @@ test.describe('a mouse dragging a chart on the desk', {tag: '@desktop'}, () => {
 
     await page.goBack();
 
-    await expect(page).toHaveURL(/the-workspace\/\?charts=candles$/);
+    await expect(page).toHaveURL(/the-workspace\/\?demos-charts=candles$/);
   });
 });
 
 test('a reader reads the link to their desk, and it is the address they are on', async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?charts=pie,candles');
+  await page.goto('demos/charts/the-workspace/?demos-charts=pie,candles');
   await siteFrame(page).hydrated();
 
   await expect(chartsPage(page).linkToThisDesk).toHaveText(page.url());
@@ -72,7 +72,7 @@ test('a reader copies the link to their desk, and whoever opens it finds the sam
   await page.addInitScript(() => Object.defineProperty(navigator.clipboard, 'writeText', {
     value: (text: string) => Reflect.apply(Reflect.get(globalThis, 'copiedTo'), globalThis, [text])
   }));
-  await page.goto('demos/charts/the-workspace/?charts=pie,candles');
+  await page.goto('demos/charts/the-workspace/?demos-charts=pie,candles');
   await siteFrame(page).hydrated();
 
   await chartsPage(page).copyLink.click();
@@ -88,7 +88,7 @@ test('a reader whose browser refuses the copy is told so', async ({page}) => {
   await page.addInitScript(() => Object.defineProperty(navigator.clipboard, 'writeText', {
     value: () => Promise.reject(new DOMException('the reader said no', 'NotAllowedError'))
   }));
-  await page.goto('demos/charts/the-workspace/?charts=pie,candles');
+  await page.goto('demos/charts/the-workspace/?demos-charts=pie,candles');
   await siteFrame(page).hydrated();
 
   await chartsPage(page).copyLink.click();

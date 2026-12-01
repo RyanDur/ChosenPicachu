@@ -819,7 +819,7 @@ describe('a link saved to a story when it was on the tables tab', () => {
     const old = demosAt('tables', '?tut=menu&charts=candles,price');
     render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu', '?charts=candles,price'));
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu', '?demos-charts=candles,price'));
   });
 
   test('should land at the features on the tables tab when it points to their station, without the story', async () => {

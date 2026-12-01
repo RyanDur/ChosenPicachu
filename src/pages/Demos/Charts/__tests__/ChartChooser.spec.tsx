@@ -81,7 +81,7 @@ describe('choosing the chart part 1 draws', () => {
   });
 
   test('should keep the chosen chart when the reader starts again', async () => {
-    const candlesAtFive = chartPageAt('draw-the-chart', '?builds=candles&buckets=5');
+    const candlesAtFive = chartPageAt('draw-the-chart', '?builds=candles&demos-buckets=5');
     render(<TestApp at={candlesAtFive}/>);
 
     await drawTheCandles.startAgain();
