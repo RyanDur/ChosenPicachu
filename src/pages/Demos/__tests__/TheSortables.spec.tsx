@@ -211,7 +211,7 @@ describe('the sortable list demo', () => {
     expect(recipeFolds.story(recipe, 'The user can arrange the list by hand')).toHaveAttribute('open');
     const steps = recipeFolds.steps(recipeFolds.story(recipe, 'The user can arrange the list by hand'));
     expect(explanation.linkNamed(steps[steps.length - 1], /Tables demo/))
-      .toHaveAttribute('href', '/demos/tables/');
+      .toHaveAttribute('href', '/demos/tables/column/');
   });
 
   const byHandStoryDialedLazyKeep = async (): Promise<HTMLElement> => {
@@ -377,8 +377,7 @@ describe('the links to other tabs', () => {
       ['z-index tab', `${Paths.demos}z-index/`],
       ['accordions tab', `${Paths.demos}accordions/`],
       ['dials', `${Paths.demos}accordions/`],
-      ['custom property', `${Paths.demos}accordions/`],
-      ['Tables demo', `${Paths.demos}tables/`]
+      ['custom property', `${Paths.demos}accordions/`]
     ]);
   });
 
