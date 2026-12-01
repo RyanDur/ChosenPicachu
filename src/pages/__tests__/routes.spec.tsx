@@ -10,6 +10,8 @@ import {chartPageAt, demosAt, demoTabs} from '@pages/Demos/__test_support';
 import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
 import {appAddress} from '@__test_support/address';
 import {homePage} from '@pages/Home/__test_support/home';
+import {setupAICAllArtResponse} from '@pages/Gallery/__test_support';
+import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {ErrorBoundary as DemosLayoutBoundary, Room as DemosLayout} from '@pages/Demos/route';
 import {ErrorBoundary as PracticeBoundary} from '@pages/Practice/route';
 
@@ -348,6 +350,18 @@ describe('the rail goes straight to the first tab', () => {
 
     await site.arrivedAt('Practice');
     expect(appAddress.search()).not.toHaveTextContent('practice-place');
+  });
+
+  test('should open the Demos on the part the reader left for the Gallery, with their choices', async () => {
+    setupAICAllArtResponse(aicArtResponse);
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
+    await site.followRail('Gallery');
+    await site.arrivedAt('Gallery');
+
+    await site.followRail('Demos');
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('tables/the-still-table')));
+    expect(appAddress.search()).toHaveTextContent(/[?&]demos-world=vanilla(&|$)/);
   });
 
   test('should link Gallery to the Art Institute\'s first page of eight works', async () => {
