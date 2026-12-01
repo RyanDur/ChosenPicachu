@@ -3,5 +3,7 @@ import {useRenamedAddress} from '@navigation/search-params';
 
 const renamed: ReadonlyMap<string, string> = new Map([['tab', 'gallery-tab']]);
 
-export const ToRenamedChoices: FC<PropsWithChildren> = ({children}) =>
-  useRenamedAddress(renamed) ? null : children;
+export const ToRenamedChoices: FC<PropsWithChildren> = ({children}) => {
+  const stillRenaming = useRenamedAddress(renamed);
+  return stillRenaming ? null : children;
+};
