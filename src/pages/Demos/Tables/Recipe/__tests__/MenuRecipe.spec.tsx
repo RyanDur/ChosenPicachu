@@ -20,11 +20,11 @@ describe('the recipe of the tutorial Order the rows by a measure', () => {
     ]);
   });
 
-  test('should link the charts’ pressure part, where Maybe is taught, in the html world', async () => {
+  test('should link the charts’ price line part, where Maybe is taught, in the html world', async () => {
     render(<TestApp at="/?world=vanilla"><MenuRecipe/></TestApp>);
 
-    expect(demoPage.linksToPageIn(await tablesTab.recipe('Order the rows by a measure'), chartPageAt('pressure')))
-      .toEqual([['Pressure part', chartPageAt('pressure')]]);
+    expect(demoPage.linksToPageIn(await tablesTab.recipe('Order the rows by a measure'), chartPageAt('price')))
+      .toEqual([['Price line part', chartPageAt('price')]]);
   });
 
   test('should link position-area to MDN', async () => {

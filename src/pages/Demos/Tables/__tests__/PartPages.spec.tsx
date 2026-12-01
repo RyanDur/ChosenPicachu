@@ -140,13 +140,13 @@ describe('the tables tab’s parts, each on its own page', () => {
     ]);
   });
 
-  test('the need’s page links the charts’ pressure part, where Maybe is taught, among what it builds on', async () => {
+  test('the need’s page links the price line part, where Maybe is taught, among what it builds on', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     await tablesTab.place();
 
-    expect(demoPage.linksToPageIn(tablesTab.buildsOn(), chartPageAt('pressure')))
-      .toEqual([['Pressure part', chartPageAt('pressure')]]);
+    expect(demoPage.linksToPageIn(tablesTab.buildsOn(), chartPageAt('price')))
+      .toEqual([['Price line part', chartPageAt('price')]]);
   });
 
   test('the need’s page links the z-index part that reads needs out of what someone said', async () => {
