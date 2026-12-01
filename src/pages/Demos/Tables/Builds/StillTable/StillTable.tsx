@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {Measures} from '../../../Market';
-import {HeaderCell} from './HeaderCell';
-import {RowHeaderCell} from './RowHeaderCell';
-import {NumberCell} from './NumberCell';
+import {headerCellLook} from './headerCellLook';
+import {rowHeaderLook} from './rowHeaderLook';
+import {numberCellLook} from './numberCellLook';
 import './still-table.css';
 
 type Props = {
@@ -17,25 +17,25 @@ export const StillTable: FC<Props> = ({caption, rows, busy}) =>
       <caption className="off-screen">{caption}</caption>
       <thead>
         <tr className="row">
-          <HeaderCell className="lookback">lookback</HeaderCell>
-          <HeaderCell className="trades">trades</HeaderCell>
-          <HeaderCell className="buys">buys</HeaderCell>
-          <HeaderCell className="sells">sells</HeaderCell>
-          <HeaderCell className="volume">volume</HeaderCell>
-          <HeaderCell className="vwap">vwap</HeaderCell>
-          <HeaderCell className="change">change</HeaderCell>
+          <th scope="col" className={`lookback ${headerCellLook}`}>lookback</th>
+          <th scope="col" className={`trades ${headerCellLook}`}>trades</th>
+          <th scope="col" className={`buys ${headerCellLook}`}>buys</th>
+          <th scope="col" className={`sells ${headerCellLook}`}>sells</th>
+          <th scope="col" className={`volume ${headerCellLook}`}>volume</th>
+          <th scope="col" className={`vwap ${headerCellLook}`}>vwap</th>
+          <th scope="col" className={`change ${headerCellLook}`}>change</th>
         </tr>
       </thead>
       <tbody className="body">
         {rows.map(row =>
           <tr key={row.lookback.key} className="row hover-approached">
-            <RowHeaderCell>{row.lookback.display}</RowHeaderCell>
-            <NumberCell>{row.trades.display}</NumberCell>
-            <NumberCell>{row.buys.display}</NumberCell>
-            <NumberCell>{row.sells.display}</NumberCell>
-            <NumberCell>{row.volume.display}</NumberCell>
-            <NumberCell>{row.vwap.display}</NumberCell>
-            <NumberCell>{row.change.display}</NumberCell>
+            <th scope="row" className={rowHeaderLook}>{row.lookback.display}</th>
+            <td className={numberCellLook}>{row.trades.display}</td>
+            <td className={numberCellLook}>{row.buys.display}</td>
+            <td className={numberCellLook}>{row.sells.display}</td>
+            <td className={numberCellLook}>{row.volume.display}</td>
+            <td className={numberCellLook}>{row.vwap.display}</td>
+            <td className={numberCellLook}>{row.change.display}</td>
           </tr>)}
       </tbody>
     </table>
