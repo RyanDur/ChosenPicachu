@@ -240,7 +240,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               <p className="paragraph">Card one</p>
               {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
                 className={classNames(listClasses({lands, from}, direction), 'unfilled')}>
-                {inArrivalOrder(open).map(item => <li key={item}
+                {inArrivalOrder(open).map(item => <li key={item} inert={not(open.includes(item))}
                   className={classNames(itemClasses(from), not(open.includes(item)) && 'closed')}>
                   <p className={bannerLook}>
                     <span>{item}</span>
