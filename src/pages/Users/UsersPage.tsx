@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Link} from 'react-router';
-import {useAddingPlace} from './useAddingPlace';
+import {useAddingPlaces} from './useAddingPlaces';
 import {UsersTable} from './UsersTable';
 import {UsersProvider} from './UsersProvider';
 import {UserInformation} from './UserInformation';
@@ -9,7 +9,7 @@ import './UsersPage.css';
 
 const FormAndRoster: FC = () => {
   const open = useOpened();
-  const addingPlace = useAddingPlace();
+  const addingPlace = useAddingPlaces().adding;
   return <>
     <UserInformation className="user-form users card rounded-corners lifted padded"/>
 

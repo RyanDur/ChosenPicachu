@@ -276,6 +276,19 @@ describe('the users page', () => {
       expect(userForm.field('First Name')).toHaveDisplayValue(aiko.person.firstName);
     });
 
+    it('Clone keeps everything else the address holds, and names no mode', async () => {
+      const kai = aUser();
+      const aiko = aUser();
+      setupUsersResponse([kai, aiko]);
+      render(<TestApp at={`${Paths.users}?world=vanilla&${createSearchParams({id: kai.id, mode: 'edit'})}`}/>);
+      await usersTable.roster();
+
+      await usersTable.clone(profile.fullName(aiko));
+
+      await waitFor(() => expect(appAddress.shown())
+        .toBe(`${Paths.users}?world=vanilla&${createSearchParams({id: aiko.id})}`));
+    });
+
     it('Edit carries everything else the address holds', async () => {
       const kai = aUser();
       setupUsersResponse([kai]);
