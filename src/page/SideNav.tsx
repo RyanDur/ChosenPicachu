@@ -18,10 +18,6 @@ const PathLink: FC<RailLinkProps> = ({id, to, end, children}) => useContext(Page
   ? <Link id={id} className={railPath()} to={to}>{children}</Link>
   : <NavLink id={id} className={railPath} to={to} end={end}>{children}</NavLink>;
 
-const RailLink: FC<RailLinkProps> = ({to, ...link}) => <PathLink to={useCarriedAddress()(to)} {...link}/>;
-
-const UsersLink: FC = () => <PathLink id="navigate-users" to={useAddingPlaces().adding}>Users</PathLink>;
-
 type SectionLinkProps = PropsWithChildren<{readonly id: string; readonly page: string; readonly to: string}>;
 
 const SectionLink: FC<SectionLinkProps> = ({id, page, to, children}) => {
@@ -39,21 +35,24 @@ const closedOnAPageChosen = (event: MouseEvent<HTMLElement>) => {
   if (not(opensElsewhere(event)) && target instanceof Element && target.closest('a')) currentTarget.hidePopover();
 };
 
-export const SideNav: FC = () =>
-  <nav id={siteNav.id} popover="auto" className="side-nav phone-popover field backdrop-separated veiled" aria-label="site"
-    onClick={closedOnAPageChosen}>
-    <RailLink id="navigate-home" to={Paths.home} end>Home</RailLink>
-    <RailLink id="navigate-record" to={Paths.record}>Record</RailLink>
+export const SideNav: FC = () => {
+  const carried = useCarriedAddress();
+  const {adding} = useAddingPlaces();
+  return <nav id={siteNav.id} popover="auto" className="side-nav phone-popover field backdrop-separated veiled"
+    aria-label="site" onClick={closedOnAPageChosen}>
+    <PathLink id="navigate-home" to={carried(Paths.home)} end>Home</PathLink>
+    <PathLink id="navigate-record" to={carried(Paths.record)}>Record</PathLink>
     <SectionLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}>Practice</SectionLink>
     <SectionLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}>Demos</SectionLink>
-    <UsersLink/>
-    <RailLink id="navigate-form"
-      to={`${Paths.artGallery}${addressQuery.from({
+    <PathLink id="navigate-users" to={adding}>Users</PathLink>
+    <PathLink id="navigate-form"
+      to={carried(`${Paths.artGallery}${addressQuery.from({
         page: opening.page,
         size: opening.size,
         'gallery-tab': opening.museum
-      })}`}>Gallery</RailLink>
-    <RailLink id="navigate-games" to={Paths.games}>Games</RailLink>
+      })}`)}>Gallery</PathLink>
+    <PathLink id="navigate-games" to={carried(Paths.games)}>Games</PathLink>
     <a id="navigate-repo" className="path rail-path bold attentive field reachable" href={Paths.repo}
       rel="noopener noreferrer" target="_blank">Repo</a>
   </nav>;
+};
