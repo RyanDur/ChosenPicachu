@@ -468,14 +468,13 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await demoTabs.title('Demos Tables')).toBeInTheDocument();
   });
 
-  test('following the part Read the market in a table from the tables tab opens its page with its story open', async () => {
+  test('following the part Read the market in a table from the tables tab opens its page on the table standing still', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.followPart(theStillTable);
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(theStillTablesPage);
-    await tablesTab.place();
-    expect(recipeFolds.story(demoPage.part(theStillTable), theStillStory)).toHaveAttribute('open');
+    expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
   });
 
   test('the part Read the market in a table names its section by its title', async () => {
@@ -484,12 +483,6 @@ describe('the tables tab’s parts, each on its own page', () => {
     await tablesTab.place();
 
     expect(demoPage.part(theStillTable)).toBeVisible();
-  });
-
-  test('the part Read the market in a table names its steps for what they build', async () => {
-    render(<TestApp at={theStillTablesPage}/>);
-
-    expect(await tablesTab.recipe('Read the market in a table')).toBeVisible();
   });
 
   test('the part Read the market in a table shows the table, then only that part', async () => {
@@ -503,43 +496,15 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titleShown(theFlowStory)).not.toBeInTheDocument();
   });
 
-  test('the part Read the market in a table glosses class with the accordions part that teaches it, in React', async () => {
-    render(<TestApp at={theStillTablesPage}/>);
-
-    await tablesTab.place();
-
-    expect(demoPage.linksToPageIn(await tablesTab.recipe('Read the market in a table'), demosAt('accordions/a-box-remembers-the-fold')))
-      .toEqual([['A box remembers the fold, and a rule reads it', demosAt('accordions/a-box-remembers-the-fold')]]);
-  });
-
-  test('the part Read the market in a table glosses class with the accordions part that teaches it, in vanilla', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
-
-    await tablesTab.place();
-
-    expect(demoPage.linksToPageIn(await tablesTab.recipe('Read the market in a table'), demosAt('accordions/a-box-remembers-the-fold')))
-      .toEqual([['A box remembers the fold, and a rule reads it', demosAt('accordions/a-box-remembers-the-fold')]]);
-  });
-
-  test('the part Read the market in a table cites the z-index part that defines a component', async () => {
-    render(<TestApp at={theStillTablesPage}/>);
-
-    await tablesTab.place();
-
-    expect(demoPage.linksToPageIn(await tablesTab.recipe('Read the market in a table'), demosAt('z-index/why-the-popover-wins')))
-      .toEqual([['Why the popover wins', demosAt('z-index/why-the-popover-wins')]]);
-  });
-
   test('the part Read the market in a table links each file of the React build’s working code to that file on GitHub', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
 
-    const recipe = await tablesTab.recipe('Read the market in a table');
-
-    expect(listings.workingCode(recipe)).toEqual([
-      ['EagerTable/EagerTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/EagerTable/EagerTable.tsx'],
-      ['DragSortableTable/Column.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/DragSortableTable/Column.tsx'],
-      ['Tables/Aggregations.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Aggregations.css'],
-      ['DragSortableTable/Table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/DragSortableTable/Table.css'],
+    expect(listings.workingCode(await tablesTab.exhibit(standingStill))).toEqual([
+      ['StillTable/StillTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/StillTable.tsx'],
+      ['StillTable/HeaderCell.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/HeaderCell.tsx'],
+      ['StillTable/RowHeaderCell.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/RowHeaderCell.tsx'],
+      ['StillTable/NumberCell.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/NumberCell.tsx'],
+      ['StillTable/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/still-table.css'],
       ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
     ]);
   });
@@ -547,12 +512,9 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the part Read the market in a table links each file of the vanilla build’s working code to that file on GitHub', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
 
-    const recipe = await tablesTab.recipe('Read the market in a table');
-
-    expect(listings.workingCode(recipe)).toEqual([
-      ['Frame/table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/table.html'],
-      ['Tables/Aggregations.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Aggregations.css'],
-      ['DragSortableTable/Table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/DragSortableTable/Table.css'],
+    expect(listings.workingCode(await tablesTab.exhibit(standingStill))).toEqual([
+      ['StillTable/still-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/still-table.html'],
+      ['StillTable/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/still-table.css'],
       ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
     ]);
   });
@@ -560,9 +522,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the part Read the market in a table shows the React build’s listings when React is chosen', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=react')}/>);
 
-    const recipe = await tablesTab.recipe('Read the market in a table');
-
-    expect(listings.headings(recipe)).toEqual([
+    expect(listings.headings(await tablesTab.exhibit(standingStill))).toEqual([
       'React · under each piece, what it means and when it runs',
       'CSS · under each piece, what it means and when it changes'
     ]);
@@ -571,9 +531,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the part Read the market in a table shows the vanilla build’s listings when vanilla is chosen', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?world=vanilla')}/>);
 
-    const recipe = await tablesTab.recipe('Read the market in a table');
-
-    expect(listings.headings(recipe)).toEqual([
+    expect(listings.headings(await tablesTab.exhibit(standingStill))).toEqual([
       'HTML · under each piece, what it means and when it changes',
       'CSS · under each piece, what it means and when it changes'
     ]);
@@ -626,14 +584,6 @@ describe('the tables tab’s parts, each on its own page', () => {
     await tablesTab.place();
     expect(recipeFolds.story(demoPage.part(theLiveTable), theFlowStory)).toHaveAttribute('open');
     expect(recipeFolds.story(demoPage.part(theLiveTable), theStoreStory)).toHaveAttribute('open');
-  });
-
-  test('the part Read the market in a table draws its story open at its own address', async () => {
-    render(<TestApp at={theStillTablesPage}/>);
-
-    await tablesTab.place();
-
-    expect(recipeFolds.story(demoPage.part(theStillTable), theStillStory)).toHaveAttribute('open');
   });
 
   test('the part Watch the market live draws both its stories open at its own address', async () => {
@@ -735,13 +685,12 @@ describe('the tables tab’s parts, each on its own page', () => {
 });
 
 describe('a link saved to a story when it was on the tables tab', () => {
-  test('should open the part Read the market in a table with its story open', async () => {
+  test('should open the part Read the market in a table', async () => {
     const old = demosAt('tables', '?living=still');
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(theStillTablesPage);
-    await tablesTab.place();
-    expect(recipeFolds.story(demoPage.part(theStillTable), theStillStory)).toHaveAttribute('open');
+    expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
   });
 
   test('should open the part Watch the market live with the flow story open, in the build the address carries', async () => {

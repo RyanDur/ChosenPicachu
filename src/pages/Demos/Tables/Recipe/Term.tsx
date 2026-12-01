@@ -6,7 +6,7 @@ export type Word =
   | 'strike' | 'settle' | 'seats' | 'share' | 'travel' | 'reconcile'
   | 'sort' | 'standing'
   | 'store' | 'slice' | 'action' | 'reducer' | 'read' | 'middleware'
-  | 'provider' | 'hook' | 'effect' | 'hydrate' | 'ledger';
+  | 'provider' | 'hook' | 'effect' | 'hydrate';
 
 const definitions: Record<Word, ReactNode> = {
   aloft: 'whatever the pointer is carrying; the store holds it as the drag, absent until a lift',
@@ -29,8 +29,7 @@ const definitions: Record<Word, ReactNode> = {
   provider: 'a React component that makes one value, here the store’s state and its dispatch, available to every component inside it',
   hook: 'a function, named use and something, that a React component calls to get state or behavior from React',
   effect: 'code React runs after it has updated the page',
-  hydrate: 'fill the table with the recent past, fetched once, and join it to the live trades',
-  ledger: 'the table’s record of each column’s share of the width. It starts at the first touch of a resize handle, by focus or by press, and what one column gains its neighbor gives up'
+  hydrate: 'fill the table with the recent past, fetched once, and join it to the live trades'
 };
 
 export const Term: FC<PropsWithChildren<{word: Word}>> = ({word, children}) =>

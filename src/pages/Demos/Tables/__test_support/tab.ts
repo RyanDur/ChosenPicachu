@@ -76,6 +76,7 @@ export const tablesTab = {
   page: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
   titlesIn: (page: HTMLElement): (string | null)[] =>
     within(page).getAllByRole('heading', {level: 2}).map(heading => heading.textContent),
+  exhibit: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
   stillTable: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'the still table'}, untilTheTablesTabRenders),
   stillTableFramedBy: async (exhibit: string): Promise<HTMLElement> =>
     within(await screen.findByRole('region', {name: exhibit}, untilTheTablesTabRenders)).getByRole('region', {name: 'the still table'}),
