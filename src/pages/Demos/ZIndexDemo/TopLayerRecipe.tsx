@@ -79,7 +79,7 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
         <Snippet label="TS" lines={[
           ...carve.unit(providerSource, 'export const BannerProvider'), lines.blank,
           ...carve.unit(bannersSource, 'const raisedOverThePage'), lines.blank,
-          ...carve.between(bannersSource, 'return has(banners)', "className={classNames('banners unfilled'")
+          ...carve.between(bannersSource, 'return has(banners)', "className={classNames('banners unfilled top center'")
         ]}/>
       </Codes>
     </Step>
@@ -97,14 +97,13 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
           auto, so the auto margin takes the spare room and the panel holds to the top
           edge. <code className="monospaced">center</code> sets the margins to its left and right to auto, so the two
           share the spare room and the panel sits in the center.</Says>
-        <Says>The sample is the component’s line: the two class names arrive as side and align, and on this page the
-          browser’s element reads top center. The class unfilled clears the
-          background the browser gives a popover. overflow: visible undoes the popover’s own overflow: auto, so a
-          banner can slide in from past the panel’s edge.</Says>
+        <Says>The sample is the component’s line: it writes the two class names, top and center, itself. The class
+          unfilled clears the background the browser gives a popover. overflow: visible undoes the popover’s own
+          overflow: auto, so a banner can slide in from past the panel’s edge.</Says>
       </Words>
       <Codes>
         <Snippet label="HTML"
-          lines={carve.between(bannersSource, '<section id="banners"', "className={classNames('banners unfilled'")}/>
+          lines={carve.between(bannersSource, '<section id="banners"', "className={classNames('banners unfilled top center'")}/>
         <Snippet label="CSS" lines={[
           lines.plain('/* part of the browser’s own rule for a popover */'),
           lines.plain('[popover] {'),
