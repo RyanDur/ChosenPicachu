@@ -119,30 +119,21 @@ const theSettings = {
   'demos-banner-lands': schema.literalUnion(...landings)
 };
 
-const ComesFrom: FC = () => {
-  const {'demos-banner-from': from, updateSearchParams, removeSearchParams} = useSearchParamsObject(theSettings);
-  const hydrated = useHydrated();
-  return <fieldset className="choices borderless">
-    <legend className="choices-label caption uppercase">It comes from the</legend>
-    {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side} disabled={not(hydrated)}
-      className={choiceLook} onClick={() => from === side
-        ? removeSearchParams(['demos-banner-from'])
-        : updateSearchParams({'demos-banner-from': side})}>
-      {side}
-    </DemoButton>)}
-  </fieldset>;
-};
+type Choice = readonly [value: string, name: string];
 
-const NewBannerGoes: FC = () => {
-  const {'demos-banner-goes': goes, updateSearchParams, removeSearchParams} = useSearchParamsObject(theSettings);
+type ChoiceGroupProps = {legend: string; parameter: string; choices: readonly Choice[]};
+
+const ChoiceGroup: FC<ChoiceGroupProps> = ({legend, parameter, choices}) => {
+  const {[parameter]: chosen, updateSearchParams, removeSearchParams} =
+    useSearchParamsObject({[parameter]: schema.string});
   const hydrated = useHydrated();
   return <fieldset className="choices borderless">
-    <legend className="choices-label caption uppercase">A new banner goes</legend>
-    {directions.map(direction => <DemoButton type="button" key={direction} aria-pressed={goes === direction}
-      disabled={not(hydrated)} className={choiceLook} onClick={() => goes === direction
-        ? removeSearchParams(['demos-banner-goes'])
-        : updateSearchParams({'demos-banner-goes': direction})}>
-      {directionNames[direction]}
+    <legend className="choices-label caption uppercase">{legend}</legend>
+    {choices.map(([value, name]) => <DemoButton type="button" key={value} aria-pressed={chosen === value}
+      disabled={not(hydrated)} className={choiceLook} onClick={() => chosen === value
+        ? removeSearchParams([parameter])
+        : updateSearchParams({[parameter]: value})}>
+      {name}
     </DemoButton>)}
   </fieldset>;
 };
@@ -260,8 +251,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
             () => maybe(lands).map(() => removeSearchParams(['demos-banner-lands'])))}/>)}
         <output className="lands-name caption">{landingName.orElse('')}</output>
       </fieldset>
-      <ComesFrom/>
-      <NewBannerGoes/>
+      <ChoiceGroup legend="It comes from the" parameter="demos-banner-from" choices={sides.map(side => [side, side])}/>
+      <ChoiceGroup legend="A new banner goes" parameter="demos-banner-goes"
+        choices={directions.map(direction => [direction, directionNames[direction]])}/>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window · press Save and ×</p>
         <section className="little-view">
