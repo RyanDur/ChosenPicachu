@@ -29,9 +29,8 @@
   }
 }
 
-/* width, not inline-size: a name turned on its side reads inline-size as its height */
 .sketched-measure {
-  width: 14%;
+  inline-size: 14%;
 }
 
 .sketched-lookback {
