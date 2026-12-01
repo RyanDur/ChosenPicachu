@@ -19,8 +19,13 @@ export const DeskListing: FC = () =>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'const seatingOf'), lines.blank,
         ...carve.unit(deskSource, 'const seatedBy'), lines.blank,
+        ...carve.unit(deskSource, 'const byTheHour'), lines.blank,
+        ...carve.unit(deskSource, 'const periodNamed'), lines.blank,
         ...carve.unit(deskSource, 'const reading'), lines.blank,
-        ...carve.unit(deskSource, 'const dealt')
+        ...carve.unit(deskSource, 'const toldOnce'), lines.blank,
+        ...carve.unit(deskSource, 'const sameOmission'), lines.blank,
+        ...carve.unit(deskSource, 'const dealt'), lines.blank,
+        ...carve.unit(deskSource, 'const leftOut')
       ]}/></PieceCode>
       <PieceNote when={runsOnEveryDraw}>Reads the address. The address is text anyone can type, so we check it before we
         use it. <code className="monospaced">seatingOf</code> hands back a Maybe, which the second step of the <DemoLink
