@@ -14,7 +14,7 @@ const carriedWith = (shown: URLSearchParams, own: URLSearchParams): URLSearchPar
 };
 
 export const useCarriedAddress = (): ((to: string, heading?: string) => string) => {
-  const [shown] = useSearchParamsOnceHydrated();
+  const shown = useSearchParamsOnceHydrated();
   return (to, heading) => {
     const [path, own = ''] = to.split('?');
     const search = addressQuery.from(carriedWith(shown, new URLSearchParams(own)));

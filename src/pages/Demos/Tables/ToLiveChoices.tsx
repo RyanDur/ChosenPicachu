@@ -3,7 +3,7 @@ import {useSearchParamsOnceHydrated, useSearchReplaced} from '@navigation/search
 import {retiredChoices} from './retired-choices';
 
 export const ToLiveChoices: FC = () => {
-  const [shown] = useSearchParamsOnceHydrated();
+  const shown = useSearchParamsOnceHydrated();
   useSearchReplaced([...shown.keys()].some(retiredChoices.named), retiredChoices.searchWithout(shown));
   return null;
 };
