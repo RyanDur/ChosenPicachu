@@ -1,9 +1,9 @@
 import {FC} from 'react';
-import {Link} from 'react-router';
 import {YearMoment} from './YearMoment';
 import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
+import {CarriedLink} from '@navigation/search-params';
 
 const detailsElement = 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details';
 const dialogElement = 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog';
@@ -33,7 +33,7 @@ export const ElementsArrive: FC = () =>
       <p className="paragraph muted-ink hyphenated">Opening one still took a click handler
         until <a className="signpost" href={invokerCommands}>invoker commands</a> let a button name the dialog or popover it
         opens, in every engine since December
-        2025. <Link className="signpost" to={`#${moments.headings.someoneNeedsComponents.id}`}>The 2013 moment</Link> tells how
+        2025. <CarriedLink className="signpost" to={`#${moments.headings.someoneNeedsComponents.id}`}>The 2013 moment</CarriedLink> tells how
         components began in script. The Record reads this as the same need answered in the markup,
         as <a className="signpost" href={scopeAtRule}>@scope</a> answered it in the style sheet.</p>
     </FullerStory>

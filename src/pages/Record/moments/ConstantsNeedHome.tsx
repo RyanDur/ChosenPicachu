@@ -1,10 +1,10 @@
 import {FC} from 'react';
-import {Link} from 'react-router';
 import {YearMoment} from './YearMoment';
 import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
 import {presentation} from '../sources';
+import {CarriedLink} from '@navigation/search-params';
 
 const {sassVariables, usingCssCustomProperties, wathan, tailwindTheme} = presentation;
 
@@ -22,8 +22,8 @@ export const ConstantsNeedHome: FC = () =>
         as <a className="signpost" href={usingCssCustomProperties.address}>“entities defined by CSS authors that represent
           specific values to be reused throughout a document”</a>, and they have been in every engine since April 2017.
         A value named once on the root is read by every rule that asks for it, and a change to the value changes the
-        page with no build. <Link className="signpost" to={`#${moments.headings.someoneNeedsComponents.id}`}>The 2013
-          moment</Link> records custom properties taking over the theme variables that script had held.</p>
+        page with no build. <CarriedLink className="signpost" to={`#${moments.headings.someoneNeedsComponents.id}`}>The 2013
+          moment</CarriedLink> records custom properties taking over the theme variables that script had held.</p>
       <p className="paragraph muted-ink hyphenated">The same year Adam Wathan’s
         essay <a className="signpost" href={wathan.address}>CSS Utility Classes and “Separation of Concerns”</a> asked
         where a design’s values should be chosen, and answered with a fixed set of single-purpose classes drawn from one
