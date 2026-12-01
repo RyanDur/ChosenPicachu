@@ -24,7 +24,7 @@ export const Aggregations: FC = () => {
 
   return <section aria-label="live aggregations" className="aggregations padded contained">
     {world === 'vanilla'
-      ? <TableFrame title={liveFrame.title} assembled={liveFrame.assembled}><LiveTable/></TableFrame>
+      ? <TableFrame><LiveTable/></TableFrame>
       : <LiveTable/>}
     <Explainer>
       The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per

@@ -1,10 +1,10 @@
-import {FC, PropsWithChildren, useEffect, useReducer} from 'react';
-import {has, is, Maybe, maybe, not, Result} from '@ryandur/sand';
+import {FC, PropsWithChildren, useContext, useEffect, useReducer} from 'react';
+import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classNames} from '@components';
 import {useEnvironment} from '@environment';
 import {bannerChange, useBannerDispatch} from '@banners';
-import {Exchange} from '@pages/Demos/Market';
 import {tableFrame} from './table-frame';
+import {TableFrameSource} from './table-frame-source';
 import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import './TableFrame.css';
 
@@ -18,12 +18,8 @@ const measured = (body: HTMLElement, dispatch: (change: TableFrameChange) => voi
   }
 };
 
-type Props = PropsWithChildren<{
-  title: string;
-  assembled: (environment: Exchange) => Result.Async<string, unknown>;
-}>;
-
-export const TableFrame: FC<Props> = ({title, assembled, children}) => {
+export const TableFrame: FC<PropsWithChildren> = ({children}) => {
+  const {title, assembled} = useContext(TableFrameSource);
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
   const [{frameMarkup, frame, height}, dispatch] = useReducer(tableFrame.reduce, tableFrame.initial);

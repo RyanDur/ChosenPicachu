@@ -15,7 +15,7 @@ import {useShownTutorial} from './useShownTutorial';
 import {WorldDial} from './WorldDial';
 import {usePartsBeside} from './usePartsBeside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
-import {StillExhibit} from './StillExhibit';
+import {StillTableAbove} from './StillTableAbove';
 
 const recipes: Record<Tutorial, FC> = {
   column: ColumnRecipe,
@@ -41,9 +41,9 @@ const WidenedTable: FC = () =>
   </Exhibit>;
 
 const tables: Record<Tutorial, FC> = {
-  column: StillExhibit,
-  row: StillExhibit,
-  menu: StillExhibit,
+  column: StillTableAbove,
+  row: StillTableAbove,
+  menu: StillTableAbove,
   resize: WidenedTable
 };
 
