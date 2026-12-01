@@ -2,6 +2,32 @@
   display: grid;
   row-gap: var(--base-x-2);
 
+  .lands {
+    display: grid;
+    justify-items: center;
+    gap: var(--base);
+
+    .lands-label {
+      margin-inline: auto;
+    }
+
+    .lands-grid {
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      gap: var(--base-x-0_5);
+
+      .lands-cell {
+        inline-size: var(--base-x-3);
+        block-size: var(--base-x-3);
+        padding: 0;
+      }
+    }
+
+    .lands-name {
+      min-block-size: 1lh;
+    }
+  }
+
   .comes-from {
     display: flex;
     flex-wrap: wrap;

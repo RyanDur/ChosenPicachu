@@ -7,6 +7,62 @@ import {bannerAtTheWindowsEdge} from '@pages/Demos/ZIndexDemo/__test_support';
 const letsBuild = 'z-index/lets-build-this-feature';
 
 describe('the banner at the window’s edge, in let’s build this feature', () => {
+  test('should offer nine places for the banner to land, named as a screen reader hears them', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.places()).toEqual([
+      'at the top left corner', 'at the top edge', 'at the top right corner', 'at the left edge', 'in the middle',
+      'at the right edge', 'at the bottom left corner', 'at the bottom edge', 'at the bottom right corner'
+    ]);
+  });
+
+  test('should start with the banner landing in the middle, and name no place under the grid', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.pressedPlaces()).toEqual(['in the middle']);
+    expect(await bannerAtTheWindowsEdge.landingName()).toBe('');
+  });
+
+  test('should choose the place the reader picks, and name it under the grid', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.landsAt('at the bottom right corner');
+
+    expect(await bannerAtTheWindowsEdge.pressedPlaces()).toEqual(['at the bottom right corner']);
+    expect(await bannerAtTheWindowsEdge.landingName()).toBe('at the bottom right corner');
+  });
+
+  test('should keep the chosen place in the address', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.landsAt('at the bottom right corner');
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner-lands=bottom-right$/));
+  });
+
+  test('should open on the place a copied link names', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=top-left')}/>);
+
+    expect(await bannerAtTheWindowsEdge.pressedPlaces()).toEqual(['at the top left corner']);
+  });
+
+  test('should send the banner back to the middle when the reader presses the chosen place again', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right')}/>);
+
+    await bannerAtTheWindowsEdge.landsAt('at the bottom right corner');
+
+    expect(await bannerAtTheWindowsEdge.pressedPlaces()).toEqual(['in the middle']);
+    await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
+  });
+
+  test('should keep the middle when the reader presses it while it is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.landsAt('in the middle');
+
+    expect(await bannerAtTheWindowsEdge.pressedPlaces()).toEqual(['in the middle']);
+  });
+
   test('should start with no side chosen for where the banner comes from', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 

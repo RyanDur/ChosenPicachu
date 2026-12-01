@@ -18,6 +18,31 @@ const sides = ['top', 'right', 'bottom', 'left'] as const;
 
 type Side = typeof sides[number];
 
+const landings = [
+  'top-left', 'top', 'top-right', 'left', 'right', 'bottom-left', 'bottom', 'bottom-right'
+] as const;
+
+type Landing = typeof landings[number];
+
+const landingNames: Record<Landing, string> = {
+  'top-left': 'at the top left corner',
+  top: 'at the top edge',
+  'top-right': 'at the top right corner',
+  left: 'at the left edge',
+  right: 'at the right edge',
+  'bottom-left': 'at the bottom left corner',
+  bottom: 'at the bottom edge',
+  'bottom-right': 'at the bottom right corner'
+};
+
+type Place = {name: string; landing?: Landing};
+
+const places: readonly Place[] = [
+  ...landings.slice(0, 4).map(landing => ({name: landingNames[landing], landing})),
+  {name: 'in the middle'},
+  ...landings.slice(4).map(landing => ({name: landingNames[landing], landing}))
+];
+
 const sideLook = 'button card hairline-outline rounded-corners paragraph attentive reachable';
 
 const theBanner = (from?: Side): Line[] =>
@@ -49,8 +74,11 @@ const theSlide = (from: Side): Line[] => [
 ];
 
 export const BannerAtTheWindowsEdge: FC = () => {
-  const {'demos-banner-from': from, updateSearchParams, removeSearchParams} = useSearchParamsObject({
-    'demos-banner-from': schema.literalUnion(...sides)
+  const {
+    'demos-banner-from': from, 'demos-banner-lands': lands, updateSearchParams, removeSearchParams
+  } = useSearchParamsObject({
+    'demos-banner-from': schema.literalUnion(...sides),
+    'demos-banner-lands': schema.literalUnion(...landings)
   });
   const bannerId = useId();
   const hydrated = useHydrated();
@@ -61,6 +89,18 @@ export const BannerAtTheWindowsEdge: FC = () => {
         it. We write it after the button that raises it.</p>
       <p className="paragraph">The setting below starts empty. The code under the window holds it only once we fill it
         in. Press the filled choice again to empty it.</p>
+      <fieldset className="lands borderless">
+        <legend className="lands-label caption uppercase">It lands</legend>
+        <span className="lands-grid">
+          {places.map(({name, landing}) => <DemoButton type="button" key={name} aria-label={name}
+            aria-pressed={lands === landing} disabled={not(hydrated)}
+            className="lands-cell card hairline-outline pressed-filled ink reachable"
+            onClick={() => maybe(landing).map(chosen => lands === chosen
+              ? removeSearchParams(['demos-banner-lands'])
+              : updateSearchParams({'demos-banner-lands': chosen}))}/>)}
+        </span>
+        <output className="lands-name caption">{maybe(lands).map(landing => landingNames[landing]).orElse('')}</output>
+      </fieldset>
       <fieldset className="comes-from borderless">
         <legend className="comes-from-label caption uppercase">It comes from the</legend>
         {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side} disabled={not(hydrated)}
