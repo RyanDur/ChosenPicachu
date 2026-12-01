@@ -93,6 +93,13 @@ export const pages: readonly SitePage[] = [
     budgeted: true
   },
   {
+    name: 'the live table in vanilla',
+    path: 'demos/tables/resize/?world=vanilla',
+    ready: 'main',
+    loaded: page => page.getByTitle('the living table, in vanilla'),
+    budgeted: true
+  },
+  {
     name: 'draw the chart',
     path: 'demos/charts/draw-the-chart/',
     ready: 'main',
