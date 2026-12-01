@@ -7,7 +7,7 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {TablePart, tableParts} from './part-pages';
 import {tablesBook} from './tables-book';
-import {partsBeside} from './parts-beside';
+import {tablesBookNeighbors} from './parts-beside';
 import {StillTablePart} from './StillTablePart';
 import {LiveTablePart} from './LiveTablePart';
 import {DesignAsk, StartWithTheNeed, StorySlices} from './Recipe';
@@ -34,7 +34,7 @@ const opensTheTab = (part: TablePart): boolean => part === tableParts.inOrder[0]
 export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
   const {name, ordinal} = tableParts.told(part);
   const Part = parts[part];
-  const {previous, next} = partsBeside(part);
+  const {previous, next} = tablesBookNeighbors.of(part);
   const place = `${demoTab.names[DemoTopics.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
   return <ThePart value={{heading: name, headingId: `${part}-heading`, place, previous, next}}><PartSection>
     {opensTheTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader

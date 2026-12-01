@@ -12,7 +12,9 @@ const onwardFromTheLastPart: Onward = bookEnds.onward(DemoTopics.tables);
 
 const besidePart = (place: PartPlace): Beside => ({kind: 'part', title: place.title, address: places.address(place)});
 
-export const partsBeside = (part: BookPart): PartsBeside => ({
-  previous: tablesBook.previousOf(part).map((place): Behind => besidePart(place)).orElse(behindTheFirstPart),
-  next: tablesBook.nextOf(part).map((place): Onward => besidePart(place)).orElse(onwardFromTheLastPart)
-});
+export const tablesBookNeighbors = {
+  of: (part: BookPart): PartsBeside => ({
+    previous: tablesBook.previousOf(part).map((place): Behind => besidePart(place)).orElse(behindTheFirstPart),
+    next: tablesBook.nextOf(part).map((place): Onward => besidePart(place)).orElse(onwardFromTheLastPart)
+  })
+};
