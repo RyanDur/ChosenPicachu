@@ -111,6 +111,22 @@ const refsWithAReason = [
   'src/pages/Demos/Controls/DialGroup.tsx', 'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx'
 ];
 
+const specsAndTheirSupport = ['**/__tests__/**', '**/__test_support/**'];
+
+const refsRestricted = {
+  name: 'react',
+  importNames: ['useRef', 'createRef', 'forwardRef'],
+  message: 'a ref holds a dialog shown as a modal, reads an element\'s details nothing else gives, shows a popover the site raises with no invoker, or shows a dialog that is not modal by show() where a tutorial\'s sample calls it; list the file in refsWithAReason. An element an event hands over, and what a walk from it reaches among the component\'s own parts, need no ref'
+};
+
+const carriedLink = 'src/navigation/search-params/CarriedLink.tsx';
+
+const linksRestricted = {
+  name: 'react-router',
+  importNames: ['Link', 'NavLink'],
+  message: 'a link keeps the reader\'s address: use CarriedLink from @navigation/search-params'
+};
+
 const oldWayExhibits = [
   'src/pages/Demos/Accordions/ExclusiveAccordion.tsx', 'src/pages/Demos/Accordions/InclusiveAccordion.tsx'
 ];
@@ -244,12 +260,16 @@ module.exports = [
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', ...refsWithAReason],
-    rules: {'no-restricted-imports': ['error', {paths: [{
-      name: 'react',
-      importNames: ['useRef', 'createRef', 'forwardRef'],
-      message: 'a ref holds a dialog shown as a modal, reads an element\'s details nothing else gives, shows a popover the site raises with no invoker, or shows a dialog that is not modal by show() where a tutorial\'s sample calls it; list the file in refsWithAReason. An element an event hands over, and what a walk from it reaches among the component\'s own parts, need no ref'
-    }]}]}
+    ignores: [...specsAndTheirSupport, ...refsWithAReason, carriedLink],
+    rules: {'no-restricted-imports': ['error', {paths: [refsRestricted, linksRestricted]}]}
+  },
+  {
+    files: refsWithAReason,
+    rules: {'no-restricted-imports': ['error', {paths: [linksRestricted]}]}
+  },
+  {
+    files: [carriedLink],
+    rules: {'no-restricted-imports': ['error', {paths: [refsRestricted]}]}
   },
   {
     files: ['**/*.{js,mjs,ts,tsx}'],

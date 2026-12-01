@@ -1,9 +1,8 @@
 import {FC, PropsWithChildren, useContext, useState} from 'react';
-import {Link} from 'react-router';
 import {maybe, Maybe} from '@ryandur/sand';
 import {classNames, PropsWithClassName} from '@components';
 import {Loading} from '@components/Loading';
-import {useCarriedAddress} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/search-params';
 import {GalleryLinks} from '@pages/Gallery/Links';
 import noImage from '../../../assets/icons/missing-art.svg?url';
 import './Image.css';
@@ -24,7 +23,7 @@ const Framed: FC<PropsWithChildren<{link: Maybe<string>; linkName: string}>> = (
   linkName,
   children
 }) => link.either(
-  to => <Link to={to} aria-label={linkName} className="scrim looking-glassed liftable">{children}</Link>,
+  to => <CarriedLink to={to} aria-label={linkName} className="scrim looking-glassed liftable">{children}</CarriedLink>,
   () => <>{children}</>
 );
 
@@ -38,8 +37,7 @@ export const Image: FC<ImageProps> = (
   }) => {
   const [arrival, arrived] = useState<Arrival>('arriving');
   const {gallery} = useContext(GalleryLinks);
-  const carried = useCarriedAddress();
-  const link = maybe(linkEnabled ? carried(`${gallery}${piece.id}`) : undefined);
+  const link = maybe(linkEnabled ? `${gallery}${piece.id}` : undefined);
 
   return arrival === 'missing' ?
     <StandIn alt={`${piece.title} would not load`}

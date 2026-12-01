@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {Link} from 'react-router';
 import {repository} from '@navigation';
 import {MomentLink} from '@pages/Record';
 import {tableTutorials} from '@pages/Demos/Tables';
@@ -27,6 +26,7 @@ import {OneDirectionLoop} from './OneDirectionLoop';
 import {TwoTracks} from './TwoTracks';
 import {structureParts} from '../structure';
 import {practiceAddress} from '@pages/Practice';
+import {CarriedLink} from '@navigation/search-params';
 
 const eventSourcing = 'https://martinfowler.com/eaaDev/EventSourcing.html';
 const customEvent = 'https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent';
@@ -161,7 +161,7 @@ export const BehaviorPractice: FC = () =>
       path that state changes come in. Change the framework, or remove it, and only the shell changes.
       The <MomentLink to="frameworks">2010 moment</MomentLink> names four frameworks in six years; the core should
       outlast them.</p>
-    <p className="paragraph">The <Link className="signpost" to={tableTutorials.addressOf('resize')}>tables demo</Link> shows
+    <p className="paragraph">The <CarriedLink className="signpost" to={tableTutorials.addressOf('resize')}>tables demo</CarriedLink> shows
       the split. Its React build and its plain-script build take the same table store, so the same reducer answers
       both:</p>
     <BuildsCarve/>
@@ -171,12 +171,13 @@ export const BehaviorPractice: FC = () =>
     <TableEventsCarve/>
     <h3 className="paragraph bold">The platform first</h3>
     <p className="paragraph">The platform comes first here too. The Structure tab’s
-      part <Link className="signpost" to={`${practiceAddress.of('Structure')}#${structureParts.elements}`}>From the content to the
-        element</Link> lists what the elements do on their own. A details opens and shuts, a modal dialog holds focus, a
-      popover closes on Escape, and a form refuses an empty required field, so I don’t script any of it. The browser
-      also provides the back button, scroll restoration and focus order. Rebuilding them in script means getting them
-      right a second time, and the <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink> lists what that
-      cost when pages rebuilt the back button and scroll restoration by hand.</p>
+      part <CarriedLink className="signpost"
+      to={`${practiceAddress.of('Structure')}#${structureParts.elements}`}>From the content to the
+        element</CarriedLink> lists what the elements do on their own. A details opens and shuts, a modal dialog holds
+      focus, a popover closes on Escape, and a form refuses an empty required field, so I don’t script any of it. The
+      browser also provides the back button, scroll restoration and focus order. Rebuilding them in script means
+      getting them right a second time, and the <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink> lists
+      what that cost when pages rebuilt the back button and scroll restoration by hand.</p>
     <p className="paragraph">Where the platform is new, I write a small fallback and run it only where a browser lacks
       the feature. The site has one, in the feedback dialog: its <code className="monospaced">closedby</code> attribute
       closes it on a click outside, and where a browser lacks that, a click handler closes it too. Its

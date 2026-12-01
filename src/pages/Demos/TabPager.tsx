@@ -1,13 +1,12 @@
 import {FC} from 'react';
-import {Link, useLocation} from 'react-router';
+import {useLocation} from 'react-router';
 import {demoTab} from './demo-tab';
-import {useCarriedAddress} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/search-params';
 import {useShownTopic} from './useShownTopic';
 import './TabPager.css';
 
 export const TabPager: FC = () => {
   const topic = useShownTopic();
-  const carried = useCarriedAddress();
   const ariaCurrent = demoTab.currentAt(useLocation().pathname, topic);
   const previous = demoTab.previous(topic);
   const next = demoTab.next(topic);
@@ -15,15 +14,15 @@ export const TabPager: FC = () => {
 
   return <>
     {previous.map(previousTopic =>
-      <Link key="previous" to={carried(demoTab.address(previousTopic))} className="tab-pager previous icon-button borderless field attentive reachable">
+      <CarriedLink key="previous" to={demoTab.address(previousTopic)} className="tab-pager previous icon-button borderless field attentive reachable">
         <span className="off-screen">Previous tab: {demoTab.names[previousTopic]}</span>
-      </Link>).orNull()}
-    <Link key={currentSlot} to={carried(demoTab.address(topic))} aria-current={ariaCurrent} className="tab-pager current path field attentive bold reachable">
+      </CarriedLink>).orNull()}
+    <CarriedLink key={currentSlot} to={demoTab.address(topic)} aria-current={ariaCurrent} className="tab-pager current path field attentive bold reachable">
       {demoTab.names[topic]}
-    </Link>
+    </CarriedLink>
     {next.map(nextTopic =>
-      <Link key="next" to={carried(demoTab.address(nextTopic))} className="tab-pager next icon-button borderless field attentive reachable">
+      <CarriedLink key="next" to={demoTab.address(nextTopic)} className="tab-pager next icon-button borderless field attentive reachable">
         <span className="off-screen">Next tab: {demoTab.names[nextTopic]}</span>
-      </Link>).orNull()}
+      </CarriedLink>).orNull()}
   </>;
 };

@@ -1,8 +1,7 @@
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {FC, ReactNode} from 'react';
-import {Link} from 'react-router';
 import {maybe} from '@ryandur/sand';
-import {Place, useCarriedAddress} from '@navigation/search-params';
+import {CarriedLink, Place, placeAddress} from '@navigation/search-params';
 import {stations, storiesHeading} from '@pages/Demos/headings';
 
 type Slice = [slice: string, ordinal: number];
@@ -25,13 +24,10 @@ type SlicesProps = {
   slices: ReactNode;
 } & (OnTheTab | HeadedByThePart);
 
-const SliceLink: FC<{ordinal: number; place?: Place}> = ({ordinal, place}) => {
-  const carried = useCarriedAddress();
-  return maybe(place).either(
-    ({to, heading}) =>
-      <Link className="slice-ordinal signpost caption upright" to={carried(to, heading)}>part {ordinal}</Link>,
-    () => <a className="slice-ordinal signpost caption upright" href={`#${stations.idOf(ordinal)}`}>station {ordinal}</a>);
-};
+const SliceLink: FC<{ordinal: number; place?: Place}> = ({ordinal, place}) => maybe(place).either(
+  partPlace => <CarriedLink className="slice-ordinal signpost caption upright"
+    to={placeAddress(partPlace)}>part {ordinal}</CarriedLink>,
+  () => <a className="slice-ordinal signpost caption upright" href={`#${stations.idOf(ordinal)}`}>station {ordinal}</a>);
 
 export const Slices: FC<SlicesProps> = ({can, soThat, slices, sliced, headedByThePart = false}) => {
   const placed: [string, number, Place?][] = sliced;

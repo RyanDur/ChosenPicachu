@@ -1,8 +1,7 @@
 import {FC} from 'react';
-import {Link} from 'react-router';
 import {DemoTopics} from './demo-topics';
 import {demoTab} from './demo-tab';
-import {useCarriedAddress} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/search-params';
 import {useThePart} from './useThePart';
 import './PartFoot.css';
 
@@ -12,14 +11,13 @@ export type Onward = Beside | {kind: 'last-part-said'};
 
 const PreviousSide: FC = () => {
   const behind = useThePart().previous;
-  const carried = useCarriedAddress();
   switch (behind.kind) {
     case 'part':
-      return <Link className="reachable signpost" rel="prev" to={behind.address}>{`Previous: ${behind.title}`}</Link>;
+      return <CarriedLink className="reachable signpost" rel="prev" to={behind.address}>{`Previous: ${behind.title}`}</CarriedLink>;
     case 'tab':
-      return <Link className="reachable signpost" rel="prev" to={carried(demoTab.address(behind.topic))}>
+      return <CarriedLink className="reachable signpost" rel="prev" to={demoTab.address(behind.topic)}>
         {`Previous tab: ${demoTab.names[behind.topic]}`}
-      </Link>;
+      </CarriedLink>;
     case 'first-part':
       return null;
   }
@@ -27,14 +25,13 @@ const PreviousSide: FC = () => {
 
 const NextSide: FC = () => {
   const onward = useThePart().next;
-  const carried = useCarriedAddress();
   switch (onward.kind) {
     case 'part':
-      return <Link className="onward reachable signpost" rel="next" to={onward.address}>{`Next: ${onward.title}`}</Link>;
+      return <CarriedLink className="onward reachable signpost" rel="next" to={onward.address}>{`Next: ${onward.title}`}</CarriedLink>;
     case 'tab':
-      return <Link className="onward reachable signpost" rel="next" to={carried(demoTab.address(onward.topic))}>
+      return <CarriedLink className="onward reachable signpost" rel="next" to={demoTab.address(onward.topic)}>
         {`Next tab: ${demoTab.names[onward.topic]}`}
-      </Link>;
+      </CarriedLink>;
     case 'last-part-said':
       return <p className="onward">This is the last part.</p>;
   }

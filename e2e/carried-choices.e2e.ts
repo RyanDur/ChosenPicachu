@@ -22,7 +22,7 @@ test('the rail’s users link on a page opened with a build chosen carries that 
   const site = siteFrame(page);
   await site.hydrated();
 
-  await expect(site.nav.getByRole('link', {name: 'Users', exact: true})).toHaveAttribute('href', /\/users\/\?demos-world=vanilla$/);
+  await expect(site.nav.getByRole('link', {name: 'Users', exact: true})).toHaveAttribute('href', /\/users\/\?demos-world=vanilla&demos-place=tables$/);
 });
 
 test('a gallery link saved with the old name for its museum opens as it was saved, with the new name', async ({page}) => {
@@ -48,7 +48,7 @@ test('the rail on a page opened from a link saved with an old name carries the n
 
   await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
   await expect(site.nav.getByRole('link', {name: 'Users', exact: true, includeHidden: true}))
-    .toHaveAttribute('href', /\/users\/\?demos-world=vanilla$/);
+    .toHaveAttribute('href', /\/users\/\?demos-world=vanilla&demos-place=tables$/);
   const said = [...await site.whatTheRailLinkSaid('Users'), ...await site.whatTheRailLinkSaid('Gallery')];
   expect(said.filter(href => String(href).includes('demos-world=vanilla'))).toHaveLength(2);
   expect(said.filter(href => /[?&]world=/.test(String(href)))).toEqual([]);

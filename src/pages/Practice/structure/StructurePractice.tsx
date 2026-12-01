@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {Link} from 'react-router';
 import {repository} from '@navigation';
 import {MomentLink, recordAddress} from '@pages/Record';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
@@ -128,9 +127,9 @@ export const StructurePractice: FC = () =>
       className="monospaced">row-moved</code> and <code className="monospaced">sorted</code>, custom
       events on the table itself, the way a platform element reports <code className="monospaced">change</code> or <code
       className="monospaced">toggle</code>. The page dispatches what happened to its store, and the state
-      decides what is true. That is the <Link className="signpost" to={practiceAddress.of('Behavior')}>Behavior
-        tab</Link>’s split, and the structure makes it possible: the element says what happened and does not decide
-      what to do about it.</p>
+      decides what is true. That is the <CarriedLink className="signpost" to={practiceAddress.of('Behavior')}>Behavior
+        tab</CarriedLink>’s split, and the structure makes it possible: the element says what happened and does not
+      decide what to do about it.</p>
     <p className="paragraph">In React, components write the same markup, each one a new element.</p>
     <ColumnBesideCarve/>
     <p className="paragraph">DraggableColumn writes the th and carries a column. RowGrip writes the grip button and

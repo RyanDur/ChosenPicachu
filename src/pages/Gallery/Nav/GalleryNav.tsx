@@ -1,8 +1,9 @@
-import {Link, useLocation} from 'react-router';
+import {useLocation} from 'react-router';
 import {FC} from 'react';
 import {useGallery} from '@pages/Gallery/Context';
 import {pages} from '@pages/Gallery/pages';
 import './GalleryNav.css';
+import {CarriedLink} from '@navigation/search-params';
 
 type Props = {
   id?: string;
@@ -23,25 +24,25 @@ export const GalleryNav: FC<Props> = ({id}) => {
 
   return <nav className="pagination backdrop field-before field-after" aria-label="pagination" id={id}>
     {hasPrevPage && <>
-      <Link to={`${path}${searchFromShown({'gallery-page': firstPage})}`}
+      <CarriedLink to={`${path}${searchFromShown({'gallery-page': firstPage})}`}
         className="page first field attentive bold">
         <span className="off-screen-on-a-phone">first page</span>
-      </Link> <Link to={`${path}${searchFromShown({'gallery-page': prevPage})}`}
+      </CarriedLink> <CarriedLink to={`${path}${searchFromShown({'gallery-page': prevPage})}`}
         className="page prev field attentive bold">
         <span className="off-screen-on-a-phone">previous page</span>
-      </Link> </>}
+      </CarriedLink> </>}
     {pages.last(pagination).map(totalPages =>
       <output className="info field" key="count">
         Page {currentPage.toLocaleString()} of {totalPages.toLocaleString()}
       </output>).orNull()}
     {hasNextPage && <>
-      {' '}<Link to={`${path}${searchFromShown({'gallery-page': nextPage})}`}
+      {' '}<CarriedLink to={`${path}${searchFromShown({'gallery-page': nextPage})}`}
         className="page next field attentive bold">
         <span className="off-screen-on-a-phone">next page</span>
-      </Link> <Link to={`${path}${searchFromShown({'gallery-page': lastPage})}`}
+      </CarriedLink> <CarriedLink to={`${path}${searchFromShown({'gallery-page': lastPage})}`}
         className="page last field attentive bold">
         <span className="off-screen-on-a-phone">last page</span>
-      </Link>
+      </CarriedLink>
     </>}
   </nav>;
 };

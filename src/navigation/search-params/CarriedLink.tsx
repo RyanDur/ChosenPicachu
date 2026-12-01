@@ -1,7 +1,10 @@
-import {FC, PropsWithChildren} from 'react';
-import {Link} from 'react-router';
-import {PropsWithClassName} from '@components';
-import {useCarriedAddress} from './useCarriedAddress';
+import {FC} from 'react';
+import {Link, LinkProps} from 'react-router';
+import {CarriedAddress, useCarriedAddress} from './useCarriedAddress';
 
-export const CarriedLink: FC<PropsWithClassName<PropsWithChildren<{to: string}>>> = ({to, className, children}) =>
-  <Link className={className} to={useCarriedAddress()(to)}>{children}</Link>;
+type Props = Omit<LinkProps, 'to'> & {to: string | CarriedAddress};
+
+export const CarriedLink: FC<Props> = ({to, ...attributes}) => {
+  const carried = useCarriedAddress();
+  return <Link {...attributes} to={typeof to === 'string' ? carried(to) : to.address}/>;
+};

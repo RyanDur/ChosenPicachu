@@ -23,7 +23,7 @@ export const UsersProvider: FC<PropsWithChildren> = ({children}) => {
     error => dispatchBanner(bannerChange.raised(trouble.with('the users server')(error)))
   )));
   const state = useSyncExternalStore(store.subscribe, () => store.state, () => usersSlice.initial);
-  const backToAdding = useEffectEvent(() => void navigate(adding));
+  const backToAdding = useEffectEvent(() => void navigate(adding.address));
 
   useEffect(() => store.onSaved(() => backToAdding()), [store]);
 

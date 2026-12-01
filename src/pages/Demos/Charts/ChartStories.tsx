@@ -5,7 +5,6 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {tableParts} from '@pages/Demos/Tables';
 import {FC, ReactNode} from 'react';
-import {Link} from 'react-router';
 import {DemoTopics} from '@pages/Demos';
 import {ChartKind} from '../ReaderSettings';
 import {chartsBook} from './charts-book';
@@ -45,6 +44,7 @@ import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
 import axesSource from './Axes/Axes.tsx?sample';
 import axesCss from './Axes/Axes.css?sample';
 import '../Recipe/Recipe.css';
+import {CarriedLink} from '@navigation/search-params';
 
 const remembersTheFold = 'a-box-remembers-the-fold';
 const remembersTheFoldTitle = accordionParts.told(remembersTheFold).name;
@@ -456,9 +456,9 @@ const PressureStory: FC = () =>
           <Says>Each bar is drawn by <code className="monospaced">Bar</code>, the component the candles use: a function
             that writes a piece of the page, as taught in the z-index
             part <PartLink part="why-the-popover-wins"/>. <code className="monospaced">Bar</code> draws a bar and the
-            wall behind it, and <Link className="signpost" to={chartsBook.address('candles')}>the candles chart’s
-              steps</Link> show it in full. Each shape starts as a square one unit on a side, takes its four custom
-            properties from <code className="monospaced">shapes.placed</code>, and moves by
+            wall behind it, and <CarriedLink className="signpost" to={chartsBook.address('candles')}>the candles chart’s
+              steps</CarriedLink> show it in full. Each shape starts as a square one unit on a side, takes its four
+            custom properties from <code className="monospaced">shapes.placed</code>, and moves by
             the <Mdn path="Web/CSS/transform">transform</Mdn> in <code className="monospaced">shape.css</code>. I move
             things only by transform and opacity, which spare the browser a new layout on every frame. When a minute’s
             sums change, its bars grow to their new size over 300 milliseconds.</Says>
