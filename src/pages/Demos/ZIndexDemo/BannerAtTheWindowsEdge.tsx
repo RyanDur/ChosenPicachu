@@ -311,8 +311,10 @@ export const BannerAtTheWindowsEdge: FC = () => {
       {has(from) && <ResultLine label="Where it comes from:">a closed banner is not drawn at all, so it has no place to slide from.
         translate gives it one outside the window: 100vh is the window’s height and 100vw is its width.
         @starting-style says where an arriving banner starts, since it has no earlier style to start
-        from. Leaving, it would drop out of the top layer at once, so transition-property holds display and overlay,
-        with allow-discrete, until the slide out ends, where the browser supports overlay.</ResultLine>}
+        from. {maybe(goes).either(() => 'The panel stays in the top layer and never slides. Each item slides in and '
+          + 'out on its own.', () => 'Leaving, it would drop out of the top layer at once, so transition-property holds '
+          + 'display and overlay, with allow-discrete, until the slide out ends, where the browser supports overlay.')}
+      </ResultLine>}
       {has(goes) && <ResultLine label="More than one:">the popover becomes a panel, and each banner is an item in its
         list. Script shows the panel and opens an item. When we press ×, script gives that item the class closed.
         The style sheet hides it with display: none, and allow-discrete makes that wait until any slide has
