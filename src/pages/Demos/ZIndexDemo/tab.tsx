@@ -2,8 +2,6 @@ import {FC, useEffect} from 'react';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {useControls} from '../Controls';
 import {PageWithParts} from '../PageWithParts';
-import {useLiveChoices} from '../useLiveChoices';
-import {retiredChoices} from './retired-choices';
 import {ZIndexIntroduction} from './Introduction';
 import {ThePile} from './ThePile';
 import {WhatTheTabGives} from './WhatTheTabGives';
@@ -21,7 +19,6 @@ const usePlacingTheBanners = (): void => {
 
 export const Room: FC = () => {
   usePlacingTheBanners();
-  useLiveChoices(retiredChoices);
 
   return useShownPart().either(
     part => <PartPage part={part}/>,

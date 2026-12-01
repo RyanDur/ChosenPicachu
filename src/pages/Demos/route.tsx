@@ -16,6 +16,8 @@ import {tableParts, tableTutorials} from './Tables';
 import {accordionParts} from './Accordions/part-pages';
 import {zIndexParts} from './ZIndexDemo/part-pages';
 import {chartsBook} from './Charts';
+import {useLiveChoices} from './useLiveChoices';
+import {retiredChoices} from './retired-choices';
 
 type Demo = {topic: DemoTopics; pageName: string; listed: Listing};
 
@@ -69,10 +71,13 @@ export const ErrorBoundary: FC = () => <renamedNames.OldToNew.Provider value={re
   <RenamingAsWritten/><DemoHeader/><main className={mainLook}><PageError/></main>
 </renamedNames.OldToNew.Provider>;
 
-export const Room: FC = () => useAddressedDemo().shownOr(
-  ({topic}) => <renamedNames.OldToNew.Provider value={renamedChoices}>
-    <RenamingAsWritten/><DemoHeader/><main className={mainLook}><Trading>
-      <ShownTopic value={topic}><DemosPage><Outlet/></DemosPage></ShownTopic>
-    </Trading></main>
-  </renamedNames.OldToNew.Provider>,
-  () => <NoSuchRoom/>);
+export const Room: FC = () => {
+  useLiveChoices(retiredChoices);
+  return useAddressedDemo().shownOr(
+    ({topic}) => <renamedNames.OldToNew.Provider value={renamedChoices}>
+      <RenamingAsWritten/><DemoHeader/><main className={mainLook}><Trading>
+        <ShownTopic value={topic}><DemosPage><Outlet/></DemosPage></ShownTopic>
+      </Trading></main>
+    </renamedNames.OldToNew.Provider>,
+    () => <NoSuchRoom/>);
+};
