@@ -18,18 +18,18 @@ const sides = ['top', 'right', 'bottom', 'left'] as const;
 
 type Side = typeof sides[number];
 
-const directions = ['down', 'up', 'left', 'right'] as const;
+const headings = ['down', 'up', 'left', 'right'] as const;
 
-type Direction = typeof directions[number];
+type Heading = typeof headings[number];
 
-const addedBesides: Record<Direction, string> = {
+const addedBesides: Record<Heading, string> = {
   down: 'below',
   up: 'above',
   left: 'to the left of',
   right: 'to the right of'
 };
 
-const directionNames: Record<Direction, string> = {
+const headingNames: Record<Heading, string> = {
   down: 'below',
   up: 'above',
   left: 'to the left',
@@ -48,19 +48,19 @@ const nextToOpen = (open: readonly News[]): Maybe<News> => {
 
 type Banner = {arrival: number; news: News; open: boolean};
 
-const newestFirst: ReadonlySet<Direction> = new Set(['up', 'left']);
+const newestFirst: ReadonlySet<Heading> = new Set(['up', 'left']);
 
 const openNews = (banners: readonly Banner[]): readonly News[] =>
   banners.filter(banner => banner.open).map(banner => banner.news);
 
 const nextArrival = (banners: readonly Banner[]): number => Math.max(-1, ...banners.map(banner => banner.arrival)) + 1;
 
-const atTheNewestEnd = (direction: Direction, banners: readonly Banner[], opening: Banner): readonly Banner[] =>
-  newestFirst.has(direction) ? [opening, ...banners] : [...banners, opening];
+const atTheNewestEnd = (heading: Heading, banners: readonly Banner[], opening: Banner): readonly Banner[] =>
+  newestFirst.has(heading) ? [opening, ...banners] : [...banners, opening];
 
-const withTheNext = (direction: Direction) => (banners: readonly Banner[]): readonly Banner[] =>
+const withTheNext = (heading: Heading) => (banners: readonly Banner[]): readonly Banner[] =>
   nextToOpen(openNews(banners))
-    .map(opening => atTheNewestEnd(direction, banners.filter(banner => banner.news !== opening),
+    .map(opening => atTheNewestEnd(heading, banners.filter(banner => banner.news !== opening),
       {arrival: nextArrival(banners), news: opening, open: true}))
     .orElse(banners);
 
@@ -115,7 +115,7 @@ const choiceLook = 'button card hairline-outline rounded-corners paragraph atten
 
 const theSettings = {
   'demos-banner-from': schema.literalUnion(...sides),
-  'demos-banner-goes': schema.literalUnion(...directions),
+  'demos-banner-goes': schema.literalUnion(...headings),
   'demos-banner-lands': schema.literalUnion(...landings)
 };
 
@@ -138,15 +138,15 @@ const ChoiceGroup: FC<ChoiceGroupProps> = ({legend, parameter, choices}) => {
   </fieldset>;
 };
 
-type Settings = {lands?: Landing; from?: Side; goes?: Direction};
+type Settings = {lands?: Landing; from?: Side; goes?: Heading};
 
 const placedClasses = (lands?: Landing): string => classNames('saved', has(lands) && `lands-${lands}`);
 
 const bannerClasses = ({lands, from}: Settings): string =>
   classNames(placedClasses(lands), has(from) && `slides from-${from}`);
 
-const listClasses = ({lands, from}: Settings, direction: Direction): string =>
-  classNames(placedClasses(lands), has(from) && `from-${from}`, `goes-${direction}`);
+const listClasses = ({lands, from}: Settings, heading: Heading): string =>
+  classNames(placedClasses(lands), has(from) && `from-${from}`, `goes-${heading}`);
 
 const itemClasses = (from?: Side): string => classNames('banner-item', has(from) && 'sliding-item');
 
@@ -155,16 +155,16 @@ const theBanner = (settings: Settings): Line[] => {
   return has(settings.lands) || has(settings.from) ? lines.marked([opening]) : [opening];
 };
 
-const asWritten = (direction: Direction, first: Line[], later: Line[]): Line[] =>
-  newestFirst.has(direction) ? [...later, ...first] : [...first, ...later];
+const asWritten = (heading: Heading, first: Line[], later: Line[]): Line[] =>
+  newestFirst.has(heading) ? [...later, ...first] : [...first, ...later];
 
-const theList = (settings: Settings, direction: Direction): Line[] => [
+const theList = (settings: Settings, heading: Heading): Line[] => [
   lines.plain('<button popovertarget="banners" popovertargetaction="show">'),
   lines.plain('  Save'),
   lines.plain('</button>'),
   ...lines.marked([
-    lines.plain(`<ul id="banners" class="${listClasses(settings, direction)}" popover="manual">`),
-    ...asWritten(direction, [
+    lines.plain(`<ul id="banners" class="${listClasses(settings, heading)}" popover="manual">`),
+    ...asWritten(heading, [
       lines.plain(`  <li class="${itemClasses(settings.from)}">`),
       lines.plain('    <p>Saved. <button aria-label="dismiss Saved.">×</button></p>'),
       lines.plain('  </li>')
@@ -186,7 +186,7 @@ const theSingleBanner = (settings: Settings): Line[] => [
 ];
 
 const markup = (settings: Settings): Line[] =>
-  maybe(settings.goes).either(direction => theList(settings, direction), () => theSingleBanner(settings));
+  maybe(settings.goes).either(heading => theList(settings, heading), () => theSingleBanner(settings));
 
 const theBannersMargin: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.saved {'));
 
@@ -204,11 +204,11 @@ const theSlide = (sliding: string) => (from: Side): Line[] => [
   ]))
 ];
 
-const theListsRules = (direction: Direction): Line[] => [
+const theListsRules = (heading: Heading): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
     ...carve.unit(sheet, '.saved:popover-open {'),
-    ...carve.unit(sheet, `.goes-${direction} {`),
+    ...carve.unit(sheet, `.goes-${heading} {`),
     ...carve.unit(sheet, ':where(.goes-down'),
     ...carve.unit(sheet, '.banner-item.closed {')
   ]))
@@ -253,7 +253,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
       </fieldset>
       <ChoiceGroup legend="It comes from the" parameter="demos-banner-from" choices={sides.map(side => [side, side])}/>
       <ChoiceGroup legend="A new banner goes" parameter="demos-banner-goes"
-        choices={directions.map(direction => [direction, directionNames[direction]])}/>
+        choices={headings.map(heading => [heading, headingNames[heading]])}/>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window · press Save and ×</p>
         <section className="little-view">
@@ -261,11 +261,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
             <TextOnThePage/>
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
-                onClick={() => maybe(goes).map(direction => setBanners(withTheNext(direction)))}
+                onClick={() => maybe(goes).map(heading => setBanners(withTheNext(heading)))}
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
-              {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
-                className={classNames(listClasses({lands, from}, direction), 'unfilled')}>
+              {maybe(goes).either(heading => <ul id={bannerId} popover="manual"
+                className={classNames(listClasses({lands, from}, heading), 'unfilled')}>
                 {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
                   className={classNames(itemClasses(from), not(banner.open) && 'closed')}>
                   <p className={bannerLook}>
@@ -297,7 +297,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
       <Verdict aria-label="what the banner did">The banner
         opens {landingName.orElse('in the middle')} of the window{has(from) &&
         <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.{maybe(goes)
-        .map(direction => ` Each Save adds a banner ${addedBesides[direction]} the ones already up.`).orElse('')}</Verdict>
+        .map(heading => ` Each Save adds a banner ${addedBesides[heading]} the ones already up.`).orElse('')}</Verdict>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
         until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
         has to wait for its reader.</p>
