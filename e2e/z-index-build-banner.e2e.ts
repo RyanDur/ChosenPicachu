@@ -216,6 +216,18 @@ test('with four banners up and “below” chosen, closing the first and pressin
   await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
 });
 
+test('closing a banner by keyboard moves the focus to the next banner’s ×', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+  await exhibit.saves();
+
+  await exhibit.dismissesByKeyboardThe('Saved.');
+
+  await expect(exhibit.dismissOf('Copied.')).toBeFocused();
+});
+
 test('with “above” chosen, Tab from Save meets the newest banner first, the one the eye meets first', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await page.goto(`${address}?demos-banner-goes=up`);
@@ -226,4 +238,15 @@ test('with “above” chosen, Tab from Save meets the newest banner first, the 
 
   await expect(exhibit.dismissOf('Sent.')).toBeFocused();
   await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
+});
+
+test('closing the last banner open by keyboard moves the focus to Save', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+
+  await exhibit.dismissesByKeyboardThe('Saved.');
+
+  await expect(exhibit.save).toBeFocused();
 });

@@ -21,7 +21,12 @@ export const bannerWindowsEdge = (page: Page) => {
     goes: (named: string): Promise<void> => directions.getByRole('button', {name: named, exact: true}).click(),
     dismissesThe: (words: string): Promise<void> =>
       exhibit.getByRole('button', {name: `dismiss ${words}`, exact: true}).click(),
+    save,
     dismissOf: (words: string): Locator => exhibit.getByRole('button', {name: `dismiss ${words}`, exact: true}),
+    dismissesByKeyboardThe: async (words: string): Promise<void> => {
+      await exhibit.getByRole('button', {name: `dismiss ${words}`, exact: true}).focus();
+      await page.keyboard.press('Enter');
+    },
     tabsOnFromSave: async (): Promise<void> => {
       await save.focus();
       await page.keyboard.press('Tab');
