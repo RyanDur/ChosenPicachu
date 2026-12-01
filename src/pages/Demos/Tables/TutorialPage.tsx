@@ -47,11 +47,11 @@ const tables: Record<Tutorial, FC> = {
   resize: WidenedTable
 };
 
-const BuildsOnTheTable: FC<{table: string}> = ({table}) => {
+const StartsWhereTheStoreWasBuilt: FC = () => {
   const startingAt = tableParts.told(tableTutorials.startingPart);
   const to = tableParts.addressOf(tableTutorials.startingPart);
   return <p className="paragraph">
-    This tutorial builds on the {table} above. It starts where part {startingAt.ordinal} of the tables tab,
+    This tutorial starts where part {startingAt.ordinal} of the tables tab,
     “<DemoLink to={to}>{startingAt.name}</DemoLink>”, ends,
     with the page’s store, the table’s own store and the actions each one takes through its dispatch. If
     those are new to you, read that part first.
@@ -61,8 +61,8 @@ const BuildsOnTheTable: FC<{table: string}> = ({table}) => {
 const openings: Record<Tutorial, FC> = {
   column: ColumnOpening,
   row: RowOpening,
-  menu: () => <BuildsOnTheTable table="table"/>,
-  resize: () => <BuildsOnTheTable table="live table"/>
+  menu: StartsWhereTheStoreWasBuilt,
+  resize: StartsWhereTheStoreWasBuilt
 };
 
 export const TutorialPage: FC = () => {
