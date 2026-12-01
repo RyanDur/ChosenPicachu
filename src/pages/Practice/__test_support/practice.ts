@@ -36,6 +36,9 @@ const linkElementsUnder = (part: string): HTMLElement[] => {
 
 export const practiceAt = (concern: string): string => `${Paths.practice}${concern}/`;
 
+export const leftFrom = (concern: string, recordAddress: string): string =>
+  recordAddress.replace(`${Paths.record}#`, `${Paths.record}?practice-place=${concern}#`);
+
 export const practicePage = {
   arrivedOn: (concern: string): Promise<HTMLElement> => screen.findByRole('heading', {name: `Practice ${concern}`, level: 1}),
   tabAddresses: (): (string | null)[] => within(tabs()).getAllByRole('link').map(tab => tab.getAttribute('href')),

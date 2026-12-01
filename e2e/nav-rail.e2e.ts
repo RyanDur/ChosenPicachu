@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {siteFrame} from './__test_support';
+import {recordPage, siteFrame} from './__test_support';
 
 test('the site nav shows', {tag: '@iPad13Upright'}, async ({page}) => {
   await page.goto('');
@@ -48,5 +48,20 @@ test.describe('the rail says which page the reader is on', {tag: '@desktop'}, ()
 
     await expect(nav.getByRole('link', {name: 'Home'})).toHaveAttribute('aria-current', 'page');
     await expect(demos).not.toHaveAttribute('aria-current');
+  });
+});
+
+test.describe('the rail brings the reader back to where they were in each section', {tag: '@desktop'}, () => {
+  test('opens Practice on the tab the reader left, after they follow a moment line in the Record', async ({page}) => {
+    const site = siteFrame(page);
+    await page.goto('practice/behavior/');
+    await site.hydrated();
+    await site.railLink('Record').click();
+    await recordPage(page).storyLineTo('Presentation', '1998 The browsers need to agree').click();
+    await expect(page).toHaveURL(/\/record\/\?practice-place=behavior#the-browsers-need-to-agree$/);
+
+    await site.railLink('Practice').click();
+
+    await expect(page).toHaveURL(/\/practice\/behavior\/$/);
   });
 });

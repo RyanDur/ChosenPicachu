@@ -62,7 +62,7 @@ test('a reader following the Structure tab\'s link to the concert lands on its p
 
   await practicePage(page).practice.getByRole('link', {name: 'concert', exact: true}).click();
 
-  await expect(page).toHaveURL(/\/record\/#custom-elements$/);
+  await expect(page).toHaveURL(/\/record\/\?practice-place=structure#custom-elements$/);
   await expect(recordPage(page).customElementsParagraph).toBeFocused();
   await pressTab(page);
   await expect(recordPage(page).customElementsParagraph.getByRole('link').first()).toBeFocused();
@@ -73,7 +73,7 @@ test('a reader following the Presentation tab\'s link to the concert lands on it
 
   await practicePage(page).practice.getByRole('link', {name: 'concert', exact: true}).click();
 
-  await expect(page).toHaveURL(/\/record\/#style-in-script$/);
+  await expect(page).toHaveURL(/\/record\/\?practice-place=presentation#style-in-script$/);
   await expect(recordPage(page).styleInScriptParagraph).toBeFocused();
   await pressTab(page);
   await expect(recordPage(page).styleInScriptParagraph.getByRole('link').first()).toBeFocused();
@@ -111,6 +111,6 @@ test('a reader who follows a moment link on Practice lands on that moment in the
 
   await practicePage(page).link('2016 moment').click();
 
-  await expect(page).toHaveURL(/\/record\/#the-document-needs-to-come-first$/);
+  await expect(page).toHaveURL(/\/record\/\?practice-place=structure#the-document-needs-to-come-first$/);
   await expect(recordPage(page).moment('The document needs to come first')).toBeFocused();
 });

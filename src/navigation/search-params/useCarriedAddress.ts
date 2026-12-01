@@ -19,9 +19,10 @@ export const useCarriedAddress = (): ((to: string, heading?: string) => string) 
   const shown = useSearchParamsOnceHydrated();
   const {pathname} = useLocation();
   return (to, heading) => {
-    const [path, own = ''] = to.split('?');
+    const [address, written] = to.split('#');
+    const [path, own = ''] = address.split('?');
     const kept = placesKept.carriedOn(shown, pathname, path);
     const search = addressQuery.from(carriedWith(kept, new URLSearchParams(own)));
-    return `${path}${search}${maybe(heading).map(id => `#${id}`).orElse('')}`;
+    return `${path}${search}${maybe(heading).or(() => maybe(written)).map(id => `#${id}`).orElse('')}`;
   };
 };

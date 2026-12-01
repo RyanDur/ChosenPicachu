@@ -7,6 +7,7 @@ export const siteFrame = (page: Page) => {
   return {
     nav,
     title,
+    railLink,
     listenToTheRailLink: (name: string): Promise<void> => railLink(name).evaluate((link, key) => {
       const said: string[] = [];
       const listen = (): void => void said.push(link.getAttribute('href') ?? '');

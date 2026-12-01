@@ -8,6 +8,7 @@ import {LandmarkMap} from './LandmarkMap';
 import {AttachmentCarve, ColumnBesideCarve, HeaderCellCarve} from './TableCarves';
 import {practiceAddress} from '@pages/Practice';
 import {structureParts} from './structureParts';
+import {CarriedLink} from '@navigation/search-params';
 
 const understanding = (criterion: string): string => `https://www.w3.org/WAI/WCAG22/Understanding/${criterion}.html`;
 const survey = 'https://webaim.org/projects/screenreadersurvey10/';
@@ -165,8 +166,8 @@ export const StructurePractice: FC = () =>
       same way, one element per meaning: a details opens, a dialog holds focus, an output announces.</p>
     <p className="paragraph">This is also why the site’s new elements are React components and not custom elements. The
       standard’s custom elements give a new tag a name, and leave its role and its keys to the author; a component
-      that renders a button has both from the element. The Record’s <Link className="signpost"
-      to={recordAddress.customElements}>concert</Link> tells
+      that renders a button has both from the element. The Record’s <CarriedLink className="signpost"
+      to={recordAddress.customElements}>concert</CarriedLink> tells
       how the
       platform took back what script had built. The rule underneath is the first rule of ARIA, from the W3C’s Using
       ARIA: <a className="signpost" href="https://www.w3.org/TR/using-aria/">“If you can use a native HTML element or
