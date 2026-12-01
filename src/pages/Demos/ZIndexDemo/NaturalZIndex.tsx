@@ -2,16 +2,16 @@ import {FC, useState} from 'react';
 import {not} from '@ryandur/sand';
 import {PillGlider} from '@components/PillGlider';
 import {classNames, useHydrated} from '@components';
-import {useControls} from '../Controls';
 import {inOrder, RaisedCard} from '../ReaderSettings';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
+import {useRaisedCard} from './useRaisedCard';
 import './ZIndexDemo.css';
 
 const words: Record<RaisedCard, string> = {none: 'None', first: 'First', second: 'Second', third: 'Third'};
 const cardsToRaise = inOrder.raisedCards.map(value => ({words: words[value], value}));
 
 export const NaturalZIndex: FC = () => {
-  const {raised, change} = useControls();
+  const {raised, raise} = useRaisedCard();
   const [isCollapsed, updateCollapsed] = useState(true);
   const hydrated = useHydrated();
   const togglePile = () => updateCollapsed(not(isCollapsed));
@@ -21,7 +21,7 @@ export const NaturalZIndex: FC = () => {
     <figure className="natural-z-index field">
       <button type="button" className="button primary" aria-expanded={not(isCollapsed)} aria-controls="z-index-pile"
         disabled={not(hydrated)} onClick={togglePile}>{isCollapsed ? 'Expand' : 'Collapse'}</button>
-      <PillGlider label="card raised" name="card-raised" choices={cardsToRaise} chosen={raised} onChosen={next => change({raised: next})}/>
+      <PillGlider label="card raised" name="card-raised" choices={cardsToRaise} chosen={raised} onChosen={raise}/>
       <ol id="z-index-pile" className="demo-container">
         <li className={pileCardClasses('first')}>First</li>
         <li className={pileCardClasses('second')}>Second</li>

@@ -22,7 +22,6 @@ export type Address = Placement & {
   motion: Motion;
   world: World;
   track: Track;
-  raised: RaisedCard;
   wears: Worn;
   type: FoldType;
   style: FoldMotion;
@@ -44,7 +43,6 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   align: schema.literalUnion('left', 'center', 'right'),
   enter: schema.literalUnion('above', 'below', 'left', 'right'),
   stack: schema.literalUnion('down', 'up', 'left', 'right'),
-  raised: schema.literalUnion(...inOrder.raisedCards),
   wears: schema.literalUnion(...inOrder.worn),
   parts: schema.literalUnion('shown', 'hidden'),
   builds: schema.literalUnion(...inOrder.chartKinds),

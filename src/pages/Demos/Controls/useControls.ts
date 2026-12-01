@@ -1,8 +1,8 @@
 import {useSearchParamsObject} from '@navigation/search-params';
 import {Placement, unplaced} from '@banners';
 import {
-  Address, ChartKind, FoldMotion, FoldType, Motion, Origin, Pace, ParentPosition, PartsShown, Position, RaisedCard,
-  readerSettings, Track, World, Worn
+  Address, ChartKind, FoldMotion, FoldType, Motion, Origin, Pace, ParentPosition, PartsShown, Position, readerSettings,
+  Track, World, Worn
 } from '../ReaderSettings';
 
 export type {Motion, Origin};
@@ -14,7 +14,6 @@ export type Settings = Placement & {
   track: Track;
   foldType: FoldType;
   foldMotion: FoldMotion;
-  raised: RaisedCard;
   wears: Worn;
   parts: PartsShown;
   builds: ChartKind;
@@ -32,7 +31,6 @@ const defaults: Address = {
   track: 'pointer',
   type: 'exclusive',
   style: 'reveal',
-  raised: 'none',
   wears: 'nothing',
   parts: 'shown',
   builds: 'price',
