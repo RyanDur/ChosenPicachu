@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {documentScrollY, hydration, siteFrame, tablesDemo} from './__test_support';
+import {documentScrollY, hydration, siteFrame, tablesDemo, twoFramesLater} from './__test_support';
 
 test('a link saved to the old Development address lands on its Practice tab, and Back returns to where it was followed from', async ({page}) => {
   await page.goto('');
@@ -82,6 +82,7 @@ test('a reader who scrolls a tables part opened from a link with a retired choic
 
   await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
   await siteFrame(page).hydrated();
+  await twoFramesLater(page);
   expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
 });
 
