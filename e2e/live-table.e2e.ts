@@ -4,6 +4,7 @@ import {market, pillSwitch, siteFrame} from './__test_support';
 
 test('a reader of the live table in React finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
+  await market(page).keepsItsFeedQuiet();
   await page.goto('demos/tables/the-live-table-and-the-store/?world=react');
   await siteFrame(page).hydrated();
 
@@ -15,6 +16,7 @@ test('a reader of the live table in React finds the market’s numbers in its ce
 
 test('a reader of the live table in Vanilla finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
+  await market(page).keepsItsFeedQuiet();
   await page.goto('demos/tables/the-live-table-and-the-store/?world=vanilla');
   await siteFrame(page).hydrated();
   await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();
