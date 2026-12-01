@@ -668,10 +668,10 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.exhibitShown(theLiveExhibit)).not.toBeInTheDocument();
   });
 
-  test('the tables tab gives the part Watch the market live its minutes, as 12 min', async () => {
+  test('the tables tab gives the part Watch the market live its minutes, as 4 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab.minutesOf(theLiveTable)).toHaveTextContent(/^12 min$/);
+    expect(await tablesTab.minutesOf(theLiveTable)).toHaveTextContent(/^4 min$/);
   });
 
   test('should title the part Watch the market live with its tab', async () => {
