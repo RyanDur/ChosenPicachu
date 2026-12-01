@@ -668,6 +668,55 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.exhibitShown(theLiveExhibit)).not.toBeInTheDocument();
   });
 
+  test('the part Watch the market live links each file of the React build’s working code to that file on GitHub', async () => {
+    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?world=react')}/>);
+
+    expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
+      ['LiveTable/LiveTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/LiveTable.tsx'],
+      ['StillTable/headerCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/headerCellLook.ts'],
+      ['StillTable/rowHeaderLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/rowHeaderLook.ts'],
+      ['StillTable/numberCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberCellLook.ts'],
+      ['Tables/DirectionWord.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/DirectionWord.tsx'],
+      ['LiveTable/useLiveSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/useLiveSnapshot.ts'],
+      ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
+      ['Market/marketActions.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketActions.ts'],
+      ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
+      ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
+      ['Market/marketSlice.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketSlice.ts'],
+      ['Market/marketStore.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketStore.ts'],
+      ['Market/held-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/held-trades.ts'],
+      ['Market/marketReads.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketReads.ts'],
+      ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
+      ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
+      ['Builds/market-refusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-refusal.ts'],
+      ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
+      ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
+    ]);
+  });
+
+  test('the part Watch the market live links each file of the vanilla build’s working code to that file on GitHub', async () => {
+    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?world=vanilla')}/>);
+
+    expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
+      ['Vanilla/live-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/live-table.html'],
+      ['Vanilla/live.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/live.main.ts'],
+      ['Vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/fill.ts'],
+      ['Frame/table/number-cell.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/table/number-cell.ts'],
+      ['Market/marketActions.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketActions.ts'],
+      ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
+      ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
+      ['Market/marketSlice.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketSlice.ts'],
+      ['Market/marketStore.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketStore.ts'],
+      ['Market/held-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/held-trades.ts'],
+      ['Market/marketReads.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketReads.ts'],
+      ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
+      ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
+      ['Builds/market-refusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-refusal.ts'],
+      ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
+      ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
+    ]);
+  });
+
   test('the tables tab gives the part Watch the market live its minutes, as 4 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
