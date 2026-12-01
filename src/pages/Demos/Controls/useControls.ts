@@ -6,7 +6,7 @@ import {
 } from '../ReaderSettings';
 
 export type {Motion, Origin};
-export type Settings = Placement & {
+export type Settings = Pick<Placement, 'enter' | 'stack'> & {
   pace: Pace;
   origin: Origin;
   motion: Motion;
@@ -31,8 +31,6 @@ const defaults: Address = {
   'demos-track': 'pointer',
   'demos-fold-type': 'exclusive',
   'demos-fold-motion': 'reveal',
-  'demos-side': unplaced.side,
-  'demos-align': unplaced.align,
   'demos-enter': unplaced.enter,
   'demos-stack': unplaced.stack,
   'demos-wears': 'nothing',
@@ -50,8 +48,6 @@ const settingsFrom = (address: Address): Settings => ({
   track: address['demos-track'],
   foldType: address['demos-fold-type'],
   foldMotion: address['demos-fold-motion'],
-  side: address['demos-side'],
-  align: address['demos-align'],
   enter: address['demos-enter'],
   stack: address['demos-stack'],
   wears: address['demos-wears'],
@@ -71,8 +67,6 @@ const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
   'demos-track': settings.track,
   'demos-fold-type': settings.foldType,
   'demos-fold-motion': settings.foldMotion,
-  'demos-side': settings.side,
-  'demos-align': settings.align,
   'demos-enter': settings.enter,
   'demos-stack': settings.stack,
   'demos-wears': settings.wears,

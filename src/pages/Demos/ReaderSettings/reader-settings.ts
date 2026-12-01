@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import type {Align, Entrance, Side, Stack} from '@banners';
+import type {Entrance, Stack} from '@banners';
 import {inOrder} from './in-order';
 
 export type Pace = 'eager' | 'lazy';
@@ -24,8 +24,6 @@ export type Address = {
   'demos-track': Track;
   'demos-fold-type': FoldType;
   'demos-fold-motion': FoldMotion;
-  'demos-side': Side;
-  'demos-align': Align;
   'demos-enter': Entrance;
   'demos-stack': Stack;
   'demos-wears': Worn;
@@ -43,8 +41,6 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-track': schema.literalUnion('pointer', 'keyboard'),
   'demos-fold-type': schema.literalUnion('inclusive', 'exclusive'),
   'demos-fold-motion': schema.literalUnion('reveal', 'drawer', 'static'),
-  'demos-side': schema.literalUnion('top', 'middle', 'bottom'),
-  'demos-align': schema.literalUnion('left', 'center', 'right'),
   'demos-enter': schema.literalUnion('above', 'below', 'left', 'right'),
   'demos-stack': schema.literalUnion('down', 'up', 'left', 'right'),
   'demos-wears': schema.literalUnion(...inOrder.worn),

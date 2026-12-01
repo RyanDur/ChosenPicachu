@@ -75,20 +75,6 @@ test.describe('a finger that lands just off a pill\'s middle', {tag: ['@iPhone',
     expect(await pillsAFingerCannotChoose(page, 'Place the list')).toEqual([]);
   });
 
-  test('every side pill on the banner recipe’s dial is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/z-index/lets-build-this-feature/');
-    await zIndexTab(page).opensTheStory('The user sees the news over the page');
-
-    expect(await pillsAFingerCannotChoose(page, 'side')).toEqual([]);
-  });
-
-  test('every align pill on the banner recipe’s dial is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/z-index/lets-build-this-feature/');
-    await zIndexTab(page).opensTheStory('The user sees the news over the page');
-
-    expect(await pillsAFingerCannotChoose(page, 'align')).toEqual([]);
-  });
-
   test('every entrance pill on the banner recipe’s dial is chosen by a finger that lands just off its middle', async ({page}) => {
     await page.goto('demos/z-index/lets-build-this-feature/');
     await zIndexTab(page).opensTheStory('The user can have multiple banners');

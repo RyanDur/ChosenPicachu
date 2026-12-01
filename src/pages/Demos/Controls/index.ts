@@ -9,8 +9,6 @@ export {PaceDial} from './PaceDial';
 export {TrackDial} from './TrackDial';
 export {OriginDial} from './OriginDial';
 export {MotionDial} from './MotionDial';
-export {SideDial} from './SideDial';
-export {AlignDial} from './AlignDial';
 export {EntranceDial} from './EntranceDial';
 export {StackDial} from './StackDial';
 export {ChartDial} from './ChartDial';

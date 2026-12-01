@@ -74,24 +74,6 @@ describe('a link saved with the old name of a reader setting', () => {
     await readsAs(/^\?demos-fold-motion=static$/);
   });
 
-  test('opens with the side it saved, and the side dial writes the new name', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?side=bottom')}/>);
-
-    await readsAs(/^\?demos-side=bottom$/);
-    expect(await dials.choice('side', 'Bottom')).toBeChecked();
-    await dials.choose('side', 'Middle');
-    await readsAs(/^\?demos-side=middle$/);
-  });
-
-  test('opens with the alignment it saved, and the align dial writes the new name', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?align=right')}/>);
-
-    await readsAs(/^\?demos-align=right$/);
-    expect(await dials.choice('align', 'Right')).toBeChecked();
-    await dials.choose('align', 'Left');
-    await readsAs(/^\?demos-align=left$/);
-  });
-
   test('opens with the entrance it saved, and the entrance dial writes the new name', async () => {
     render(<TestApp at={demosAt(buildThisFeature, '?enter=right')}/>);
 

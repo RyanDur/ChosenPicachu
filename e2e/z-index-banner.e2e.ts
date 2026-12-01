@@ -1,7 +1,7 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/history-writes';
 import {
-  boxOf, feedbackOn, hydration, pillSwitch, siteFrame, wholeOnTop, zIndexTab
+  feedbackOn, hydration, pillSwitch, siteFrame, wholeOnTop, zIndexTab
 } from './__test_support';
 
 const buildPage = 'demos/z-index/lets-build-this-feature/';
@@ -56,20 +56,6 @@ test('the recipe’s entrance step says where the banner starts, and that a new 
   await expect(says).not.toContainText('Here the banner starts', {useInnerText: true});
 });
 
-test('a link that holds the panel to the window’s bottom edge raises the site’s banner there', async ({page}) => {
-  await page.goto(`${buildPage}?demos-side=bottom`);
-  const banners = zIndexTab(page);
-
-  await banners.raisesABanner();
-  await expect(banners.newestBanner()).toBeVisible();
-
-  const {height} = page.viewportSize() ?? {height: 0};
-  await expect.poll(async () => {
-    const {y, height: tall} = await boxOf(banners.newestBanner());
-    return y + tall > height / 2;
-  }).toBe(true);
-});
-
 test('a reader who dismisses the site’s only banner is left with no site banner', async ({page}) => {
   await page.goto(buildPage);
   const banners = zIndexTab(page);
@@ -82,7 +68,7 @@ test('a reader who dismisses the site’s only banner is left with no site banne
 });
 
 test('the site’s banners, first shown while the site menu is open, go whole over the menu, and the menu stays open', {tag: '@iPhone'}, async ({page}) => {
-  await page.goto(`${buildPage}?demos-side=bottom`);
+  await page.goto(buildPage);
   await siteFrame(page).hydrated();
   const banners = zIndexTab(page);
   await siteFrame(page).menu.tap();
