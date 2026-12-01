@@ -6,8 +6,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
-import {Trading, useMarketDispatch, useMarketRead} from '@pages/Demos/Market/Trading';
-import {marketReads} from '@pages/Demos/Market';
+import {Trading, useMarketDispatch} from '@pages/Demos/Market/Trading';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {ticked} from '../../__test_support/ticked';
 import {LiveTable} from '../LiveTable';
@@ -100,12 +99,12 @@ describe('the live table', () => {
 
   test('as the Vanilla frame’s stand-in, keeps part 4’s dashes though the page’s store has the recent past', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
-    const SaysTheRecentPast: FC = () => <p>{useMarketRead(marketReads.historyStatus)}</p>;
-    render(<TestApp at="/"><Trading><SaysTheRecentPast/><LiveTable/></Trading></TestApp>);
-    await screen.findByText('arrived');
+    render(<TestApp at="/"><Trading><LiveTableInItsWorld/><LiveTable/></Trading></TestApp>);
+    const [fed, standIn] = screen.getAllByRole('table', {name: 'Totals by lookback'});
+    await waitFor(() => expect(fed).toHaveAttribute('aria-busy', 'false'));
 
-    expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
-    expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'true');
+    expect(within(standIn).getAllByRole('cell').map(cell => cell.textContent)).toEqual(Array(30).fill('—'));
+    expect(standIn).toHaveAttribute('aria-busy', 'true');
   });
 
   test('while it waits, Vanilla stands the same table React renders', async () => {
