@@ -6,6 +6,7 @@ import {addressQuery, useCarriedAddress} from '@navigation/search-params';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {practiceAddress} from '@pages/Practice';
 import {opening} from '@pages/Gallery';
+import {useAddingPlaces} from '@pages/Users';
 import {siteNav} from './siteNav';
 import {PageUnknown} from './PageUnknown';
 
@@ -13,12 +14,13 @@ const railPath = () => 'path rail-path bold attentive field void-dot-before reac
 
 type RailLinkProps = PropsWithChildren<{readonly id: string; readonly to: string; readonly end?: boolean}>;
 
-const RailLink: FC<RailLinkProps> = ({id, to, end, children}) => {
-  const carried = useCarriedAddress()(to);
-  return useContext(PageUnknown)
-    ? <Link id={id} className={railPath()} to={carried}>{children}</Link>
-    : <NavLink id={id} className={railPath} to={carried} end={end}>{children}</NavLink>;
-};
+const PathLink: FC<RailLinkProps> = ({id, to, end, children}) => useContext(PageUnknown)
+  ? <Link id={id} className={railPath()} to={to}>{children}</Link>
+  : <NavLink id={id} className={railPath} to={to} end={end}>{children}</NavLink>;
+
+const RailLink: FC<RailLinkProps> = ({to, ...link}) => <PathLink to={useCarriedAddress()(to)} {...link}/>;
+
+const UsersLink: FC = () => <PathLink id="navigate-users" to={useAddingPlaces().adding}>Users</PathLink>;
 
 type SectionLinkProps = PropsWithChildren<{readonly id: string; readonly page: string; readonly to: string}>;
 
@@ -44,7 +46,7 @@ export const SideNav: FC = () =>
     <RailLink id="navigate-record" to={Paths.record}>Record</RailLink>
     <SectionLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}>Practice</SectionLink>
     <SectionLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}>Demos</SectionLink>
-    <RailLink id="navigate-users" to={Paths.users}>Users</RailLink>
+    <UsersLink/>
     <RailLink id="navigate-form"
       to={`${Paths.artGallery}${addressQuery.from({
         page: opening.page,
