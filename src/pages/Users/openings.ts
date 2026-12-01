@@ -15,7 +15,6 @@ type Openings = {
   modeInAddress: schema.Decoder<Mode>;
   of: (chosen: Maybe<User>, mode?: Mode) => Opened;
   at: (id: string, mode: Mode) => string;
-  copying: (id: string) => string;
 };
 
 export const openings: Openings = {
@@ -29,6 +28,5 @@ export const openings: Openings = {
       }
     })
     .orElse({mode: 'adding'}),
-  at: (id, mode) => `${Paths.users}?${createSearchParams({id, mode})}`,
-  copying: id => `${Paths.users}?${createSearchParams({id, mode: ''})}`
+  at: (id, mode) => `${Paths.users}?${createSearchParams({id, mode})}`
 };
