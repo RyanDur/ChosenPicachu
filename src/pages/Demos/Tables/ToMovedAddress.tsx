@@ -1,9 +1,10 @@
 import {FC} from 'react';
 import {Location, Navigate, Path, useLocation, useSearchParams} from 'react-router';
-import {empty, Maybe, maybe} from '@ryandur/sand';
+import {empty, Maybe, maybe, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {addressQuery, ToAddressWithout} from '@navigation/search-params';
+import {addressQuery} from '@navigation/search-params';
 import {retiredChoices} from './retired-choices';
+import {ToLiveChoices} from './ToLiveChoices';
 import {tableTutorials} from './tutorial-pages';
 import {TablePart, tableParts} from './part-pages';
 import {livingStories} from './living-stories';
@@ -18,7 +19,7 @@ const tellers = new Map<string, TablePart>([
 
 const carrying = (params: URLSearchParams, hash: string) => (pathname: string): Path => ({
   pathname,
-  search: addressQuery.from(new URLSearchParams([...params].filter(([name]) => !retiredChoices.names.includes(name)))),
+  search: addressQuery.from(new URLSearchParams([...params].filter(([name]) => not(retiredChoices.has(name))))),
   hash
 });
 
@@ -66,5 +67,5 @@ export const ToMovedAddress: FC = () => {
     .or(() => pageForNamedStory(params, location).map(keepingTheFragment))
     .either(
       moved => hydrated && <Navigate replace to={moved}/>,
-      () => <ToAddressWithout names={retiredChoices.names}/>);
+      () => <ToLiveChoices/>);
 };

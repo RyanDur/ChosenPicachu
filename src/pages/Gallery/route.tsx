@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {ToRenamedChoices} from '@navigation/search-params';
 import {Paths} from '@navigation';
 import {mainLook} from '@page';
 import {GalleryProviders} from '@pages/Gallery/Providers';
@@ -9,12 +8,12 @@ import {ArtGalleryPage} from './ArtGalleryPage';
 import {GalleryError} from './GalleryError';
 import {GalleryHeader} from './GalleryHeader';
 import {MuseumDoors} from './MuseumDoors';
-import {renamedChoices} from './renamed-choices';
+import {ToRenamedChoices} from './ToRenamedChoices';
 
 export const ErrorBoundary = GalleryError;
 
 export const Room: FC = () =>
-  <ToRenamedChoices renamed={renamedChoices}>
+  <ToRenamedChoices>
     <GalleryProviders gallery={Paths.artGallery}>
       <MuseumDoors>
         <GalleryHeader/>

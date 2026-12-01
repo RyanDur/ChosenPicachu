@@ -2,19 +2,18 @@ import {FC, PropsWithChildren} from 'react';
 import {Navigate, useLocation, useSearchParams} from 'react-router';
 import {maybe} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {addressQuery} from './address-query';
+import {addressQuery} from '@navigation/search-params';
 
-type Renamed = ReadonlyMap<string, string>;
+const renamed: ReadonlyMap<string, string> = new Map([['tab', 'gallery-tab']]);
 
-const newNameOf = (renamed: Renamed, name: string): string => maybe(renamed.get(name)).orElse(name);
+const newNameOf = (name: string): string => maybe(renamed.get(name)).orElse(name);
 
-export const ToRenamedChoices: FC<PropsWithChildren<{renamed: Renamed}>> = ({renamed, children}) => {
+export const ToRenamedChoices: FC<PropsWithChildren> = ({children}) => {
   const [params] = useSearchParams();
   const {pathname, hash} = useLocation();
   const hydrated = useHydrated();
   const named = [...params];
-  const search = addressQuery.from(
-    new URLSearchParams(named.map(([name, value]) => [newNameOf(renamed, name), value])));
+  const search = addressQuery.from(new URLSearchParams(named.map(([name, value]) => [newNameOf(name), value])));
   return hydrated && named.some(([name]) => renamed.has(name))
     ? <Navigate replace to={{pathname, search, hash}}/>
     : children;
