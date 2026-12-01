@@ -27,7 +27,7 @@ const placed = (
 
 export const Axes: FC<Props> = ({
   extent, kind, headroomMilliseconds = 0,
-  scaleText = value => money.dollars.format(value), children
+  scaleText = money.dollars, children
 }) => {
   const period = useDesk().periodOf(kind);
   const ticksOf = periodDisplay.ticks[period];

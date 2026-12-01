@@ -78,7 +78,7 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
         </svg>
       </Axes>
       <p className="headline monospaced">{view.map(({first, last}) => <>
-        <data className="title bold ink" value={last}>{money.cents.format(last)}</data>
+        <data className="title bold ink" value={last}>{money.cents(last)}</data>
         <data className="side-ink" value={last - first}>{money.deltaLabel(first, last)}</data>
       </>).orNull()}</p>
       {periodHistory.stillComing(fetchedPast) && <Loading className="chart-loading"/>}
