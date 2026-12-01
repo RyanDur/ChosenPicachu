@@ -1,0 +1,49 @@
+import {FC} from 'react';
+import {DirectionWord} from '../../DirectionWord';
+import {headerCellLook, numberCellLook, rowHeaderLook} from '../StillTable';
+import {useLiveSnapshot} from './useLiveSnapshot';
+import '../still-table.css';
+
+export const LiveTable: FC = () => {
+  const {rows, busy} = useLiveSnapshot();
+  return <section aria-label="the live table" className="still-table focus-ringed" tabIndex={0}>
+    <table className="fancy-table" aria-busy={busy}>
+      <caption className="off-screen">Totals by lookback</caption>
+      <thead>
+        <tr className="row">
+          <th scope="col" className={`lookback ${headerCellLook}`}>lookback</th>
+          <th scope="col" className={`trades ${headerCellLook}`}>trades</th>
+          <th scope="col" className={`buys ${headerCellLook}`}>buys</th>
+          <th scope="col" className={`sells ${headerCellLook}`}>sells</th>
+          <th scope="col" className={`volume ${headerCellLook}`}>volume</th>
+          <th scope="col" className={`vwap ${headerCellLook}`}>vwap</th>
+          <th scope="col" className={`change ${headerCellLook}`}>change</th>
+        </tr>
+      </thead>
+      <tbody className="body">
+        {rows.map(row =>
+          <tr key={row.lookback.key} className="row hover-approached">
+            <th scope="row" className={rowHeaderLook}>{row.lookback.display}</th>
+            <td className={numberCellLook} data-ticked={row.trades.ticked}>
+              {row.trades.display}<DirectionWord>{row.trades.ticked}</DirectionWord>
+            </td>
+            <td className={numberCellLook} data-ticked={row.buys.ticked}>
+              {row.buys.display}<DirectionWord>{row.buys.ticked}</DirectionWord>
+            </td>
+            <td className={numberCellLook} data-ticked={row.sells.ticked}>
+              {row.sells.display}<DirectionWord>{row.sells.ticked}</DirectionWord>
+            </td>
+            <td className={numberCellLook} data-ticked={row.volume.ticked}>
+              {row.volume.display}<DirectionWord>{row.volume.ticked}</DirectionWord>
+            </td>
+            <td className={numberCellLook} data-ticked={row.vwap.ticked}>
+              {row.vwap.display}<DirectionWord>{row.vwap.ticked}</DirectionWord>
+            </td>
+            <td className={numberCellLook} data-ticked={row.change.ticked}>
+              {row.change.display}<DirectionWord>{row.change.ticked}</DirectionWord>
+            </td>
+          </tr>)}
+      </tbody>
+    </table>
+  </section>;
+};
