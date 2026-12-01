@@ -945,6 +945,15 @@ describe('the links to other tabs', () => {
     ]);
   });
 
+  test('should link the price line part, where Maybe is taught, on the pressure chart’s page', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    const page = await demoTabs.arrivedOn('Charts');
+
+    expect(demoPage.linksToPageIn(page, chartPageAt('price'))).toContainEqual(['Price line part', chartPageAt('price')]);
+  });
+
   test('should gloss class with the accordions part that teaches it, on the price chart’s page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
