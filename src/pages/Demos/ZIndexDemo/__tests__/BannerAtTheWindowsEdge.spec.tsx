@@ -123,7 +123,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.resultLine('Where it lands:')).toHaveTextContent('Where it lands: we write ' +
       'over the margin in the browser’s own rule. A side with the site’s 16px gap, var(--base-x-2), holds the ' +
       'banner near that edge, and a side with auto gives way. The banner needs no anchor, because it belongs to the ' +
-      'window and not to its button.');
+      'window and not to its button. On a phone, the site lifts the bottom places above its own bars.');
   });
 
   test('should not tell where the banner lands while it lands in the middle', async () => {
