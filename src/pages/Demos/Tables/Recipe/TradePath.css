@@ -1,0 +1,29 @@
+.trade-path {
+  margin: var(--base-x-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--base-x-3);
+
+  .trade-path-step {
+    position: relative;
+    flex: 1 1 18ch;
+    padding: var(--base-x-1_5);
+    display: grid;
+    gap: var(--base-x-0_5);
+    align-content: start;
+  }
+
+  .trade-path-step + .trade-path-step::before {
+    content: "→";
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--base-x-2_5));
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  .trade-path-says {
+    margin: 0;
+    text-wrap: pretty;
+  }
+}

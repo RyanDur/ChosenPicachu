@@ -9,5 +9,5 @@ export {StartWithTheNeed} from './StartWithTheNeed';
 export {DesignAsk} from './DesignAsk';
 export {TablesStories} from './TablesStories';
 export {Term} from './Term';
-export {DataPath} from './DataPath';
+export {TradePath} from './TradePath';
 export {StoreRecipe} from './StoreRecipe';
