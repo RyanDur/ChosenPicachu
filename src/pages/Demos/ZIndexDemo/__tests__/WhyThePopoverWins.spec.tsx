@@ -15,12 +15,12 @@ describe('why the popover wins, on its own page', () => {
   });
 
   test('should link why 9999 still loses, which it builds on, to its page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(popoverWins, '?raised=second')}/>);
+    render(<TestApp at={demosAt(popoverWins, '?demos-raised=second')}/>);
 
     const part = await explanation.part(title);
     const opener = explanation.opener(part);
 
-    expect(explanation.linkNamed(opener, 'Why 9999 still loses')).toHaveAttribute('href', demosAt('z-index/why-9999-still-loses', '?raised=second'));
+    expect(explanation.linkNamed(opener, 'Why 9999 still loses')).toHaveAttribute('href', demosAt('z-index/why-9999-still-loses', '?demos-raised=second'));
   });
 
   test('should show the menu in the top layer, the exhibit it explains', async () => {
@@ -48,19 +48,19 @@ describe('why the popover wins, on its own page', () => {
   });
 
   test('should link rule, at its first use, to part one’s page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(popoverWins, '?raised=second')}/>);
+    render(<TestApp at={demosAt(popoverWins, '?demos-raised=second')}/>);
 
     const part = await explanation.part(title);
 
-    expect(explanation.linkNamed(part, 'rule')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?raised=second'));
+    expect(explanation.linkNamed(part, 'rule')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second'));
   });
 
   test('should lead back to part five’s page and on to part seven’s page, by number and title, with the raised card carried', async () => {
-    render(<TestApp at={demosAt(popoverWins, '?raised=second')}/>);
+    render(<TestApp at={demosAt(popoverWins, '?demos-raised=second')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 5. Why a fixed banner still loses', demosAt('z-index/why-a-fixed-banner-still-loses', '?raised=second')],
-      ['Next: 7. A modal with the dialog element', demosAt('z-index/a-modal-with-the-dialog-element', '?raised=second')]
+      ['Previous: 5. Why a fixed banner still loses', demosAt('z-index/why-a-fixed-banner-still-loses', '?demos-raised=second')],
+      ['Next: 7. A modal with the dialog element', demosAt('z-index/a-modal-with-the-dialog-element', '?demos-raised=second')]
     ]);
   });
 
@@ -79,19 +79,19 @@ describe('why the popover wins, on its own page', () => {
 
 describe('why the popover wins, on the tab', () => {
   test('should link its title to its page, with the raised card carried', async () => {
-    render(<TestApp at={demosAt('z-index', '?raised=second')}/>);
+    render(<TestApp at={demosAt('z-index', '?demos-raised=second')}/>);
 
     const listing = partsIndex.entryOf(await partsIndex.find(), title);
 
-    expect(explanation.linkNamed(listing, title)).toHaveAttribute('href', demosAt(popoverWins, '?raised=second'));
+    expect(explanation.linkNamed(listing, title)).toHaveAttribute('href', demosAt(popoverWins, '?demos-raised=second'));
   });
 
   test('should link the tab’s introduction to its page, with the raised card carried', async () => {
-    render(<TestApp at={demosAt('z-index', '?raised=second')}/>);
+    render(<TestApp at={demosAt('z-index', '?demos-raised=second')}/>);
     await demoTabs.arrivedOn('Z-index');
 
     const introduction = demoPage.says(/^Later tabs build on part 6, /);
 
-    expect(explanation.linkNamed(introduction, title)).toHaveAttribute('href', demosAt(popoverWins, '?raised=second'));
+    expect(explanation.linkNamed(introduction, title)).toHaveAttribute('href', demosAt(popoverWins, '?demos-raised=second'));
   });
 });

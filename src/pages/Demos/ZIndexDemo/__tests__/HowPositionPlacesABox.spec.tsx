@@ -16,20 +16,20 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should lead back to part one’s page and on to part three’s page, by number and title, with the raised card carried', async () => {
-    render(<TestApp at={demosAt(howPosition, '?raised=second')}/>);
+    render(<TestApp at={demosAt(howPosition, '?demos-raised=second')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 1. Why Third is on top', demosAt('z-index/why-third-is-on-top', '?raised=second')],
-      ['Next: 3. Why 9999 still loses', demosAt('z-index/why-9999-still-loses', '?raised=second')]
+      ['Previous: 1. Why Third is on top', demosAt('z-index/why-third-is-on-top', '?demos-raised=second')],
+      ['Next: 3. Why 9999 still loses', demosAt('z-index/why-9999-still-loses', '?demos-raised=second')]
     ]);
   });
 
   test('should link why Third is on top, which it builds on, to its page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(howPosition, '?raised=second')}/>);
+    render(<TestApp at={demosAt(howPosition, '?demos-raised=second')}/>);
 
     const part = await explanation.part(title);
 
-    expect(explanation.linkNamed(explanation.opener(part), 'Why Third is on top')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?raised=second'));
+    expect(explanation.linkNamed(explanation.opener(part), 'Why Third is on top')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second'));
   });
 
   test('should link stacking context, at its first use, to the tab’s page, which defines it', async () => {
@@ -41,20 +41,20 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should link positioned, with Second absolute, to the page for why Third is on top with the raised card and Second’s position carried', async () => {
-    render(<TestApp at={demosAt(howPosition, '?raised=second')}/>);
+    render(<TestApp at={demosAt(howPosition, '?demos-raised=second')}/>);
     const part = await explanation.part(title);
 
     await positionExhibit.choose('absolute');
 
     expect(explanation.linkNamed(part, 'positioned'))
-      .toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?raised=second&second-position=absolute'));
+      .toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second&second-position=absolute'));
   });
 
   test('should link flow, where a static Second is placed in it, to the page for why Third is on top with the raised card carried', async () => {
-    render(<TestApp at={demosAt(howPosition, '?raised=second')}/>);
+    render(<TestApp at={demosAt(howPosition, '?demos-raised=second')}/>);
     const part = await explanation.part(title);
 
-    expect(explanation.linkNamed(part, 'flow')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?raised=second'));
+    expect(explanation.linkNamed(part, 'flow')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second'));
   });
 
   test('should offer the parent’s position while Second is absolute', async () => {

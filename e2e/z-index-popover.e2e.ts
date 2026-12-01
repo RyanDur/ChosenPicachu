@@ -141,7 +141,7 @@ test.describe('placing the list', {tag: ['@iPhone', '@desktop']}, () => {
   });
 
   test('a reader picks left alone after another place, opens the list, and finds it centered again', async ({page}) => {
-    await page.goto(`${address}?list-at=bottom-corner`);
+    await page.goto(`${address}?demos-list-at=bottom-corner`);
     await siteFrame(page).hydrated();
     const menu = popoverExhibit(page);
 
@@ -168,7 +168,7 @@ test('with the list open and left alone, a keyboard reader picks top corner and 
 });
 
 test('a copied address with the list in the bottom middle opens the list there', async ({page}) => {
-  await page.goto(`${address}?list-at=bottom-middle`);
+  await page.goto(`${address}?demos-list-at=bottom-middle`);
   await siteFrame(page).hydrated();
   const menu = popoverExhibit(page);
 

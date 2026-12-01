@@ -92,7 +92,7 @@ const markup: Record<Way, Line[]> = {
 const showScript: Line[] = [lines.plain('// when we press Delete card'), ...lines.marked([lines.plain('dialog.show();')])];
 
 export const TheQuestionThatHoldsThePage: FC = () => {
-  const {step: way, choose} = useExhibitStep('opens-with', ways, 'modal');
+  const {step: way, choose} = useExhibitStep('demos-opens-with', ways, 'modal');
   const {verdict, whatTheWayDid, whereWeMeetIt, tabOrder, closing} = told[way];
   const dialog = useRef<HTMLDialogElement>(null);
   const dialogId = useId();

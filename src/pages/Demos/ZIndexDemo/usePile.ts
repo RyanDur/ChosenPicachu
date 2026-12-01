@@ -23,11 +23,13 @@ type Pile = {
 };
 
 export const usePile = (): Pile => {
-  const {pile, raised: chosen, lines: written, updateSearchParams, removeSearchParams} = useSearchParamsObject(
+  const {
+    'demos-pile': pile, 'demos-raised': chosen, 'demos-lines': written, updateSearchParams, removeSearchParams
+  } = useSearchParamsObject(
     {
-      pile: schema.literalUnion('block', 'inline', 'overlap', 'z-index'),
+      'demos-pile': schema.literalUnion('block', 'inline', 'overlap', 'z-index'),
       ...raisedCardChoice.decoders,
-      lines: schema.string
+      'demos-lines': schema.string
     },
     raisedCardChoice.defaults);
   const step = pile ?? (chosen === 'none' ? 'block' : 'z-index');
@@ -41,17 +43,17 @@ export const usePile = (): Pile => {
     cardLines,
     moved: hydrated ? maybe(movedLine.decode(state)).map(({moved}) => moved) : nothing(),
     chooseStep: next => {
-      if (next === 'block') removeSearchParams(['pile', 'raised']);
-      else if (next === 'z-index') updateSearchParams({pile: next});
-      else updateSearchParams({pile: next}, {without: ['raised']});
+      if (next === 'block') removeSearchParams(['demos-pile', 'demos-raised']);
+      else if (next === 'z-index') updateSearchParams({'demos-pile': next});
+      else updateSearchParams({'demos-pile': next}, {without: ['demos-raised']});
     },
-    raise: card => updateSearchParams({pile: 'z-index', raised: card}),
+    raise: card => updateSearchParams({'demos-pile': 'z-index', 'demos-raised': card}),
     moveLine: (card, way) => {
       const reordered = pileLines.moved(cardLines, card, way);
       const moved = {state: {moved: card}};
       if (pileLines.written(reordered) === pileLines.written(pileLines.inCode)) {
-        updateSearchParams({}, {...moved, without: ['lines']});
-      } else updateSearchParams({lines: pileLines.written(reordered)}, moved);
+        updateSearchParams({}, {...moved, without: ['demos-lines']});
+      } else updateSearchParams({'demos-lines': pileLines.written(reordered)}, moved);
     }
   };
 };

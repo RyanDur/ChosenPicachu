@@ -8,6 +8,7 @@ type RaisedChoice = {
 };
 
 export const useRaisedCard = (): RaisedChoice => {
-  const {raised, updateSearchParams} = useSearchParamsObject(raisedCardChoice.decoders, raisedCardChoice.defaults);
-  return {raised, raise: card => updateSearchParams({raised: card})};
+  const {'demos-raised': raised, updateSearchParams} =
+    useSearchParamsObject(raisedCardChoice.decoders, raisedCardChoice.defaults);
+  return {raised, raise: card => updateSearchParams({'demos-raised': card})};
 };

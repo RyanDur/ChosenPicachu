@@ -66,7 +66,7 @@ const told: Record<Step, Told> = {
 };
 
 export const AContextInsideAContext: FC = () => {
-  const {step, numberedSteps, choose: chooseStep} = useExhibitStep('nesting', steps, 'the-page');
+  const {step, numberedSteps, choose: chooseStep} = useExhibitStep('demos-nesting', steps, 'the-page');
   const drawingName = useId();
   const isolating = step !== 'the-page';
   const {story, verdict, markup, rules} = told[step];

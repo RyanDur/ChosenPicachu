@@ -26,7 +26,7 @@ test('with nothing set, Save opens the banner in the middle of the window', asyn
 test('with a side set, Save opens the banner in the middle of the window', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
   const exhibit = bannerWindowsEdge(page);
-  await page.goto(`${address}?banner-from=left`);
+  await page.goto(`${address}?demos-banner-from=left`);
   await siteFrame(page).hydrated();
 
   await exhibit.saves();
@@ -69,7 +69,7 @@ test('with the side set and motion allowed, the exhibit says the banner slides i
   await page.emulateMedia({reducedMotion: 'no-preference'});
   const exhibit = bannerWindowsEdge(page);
 
-  await page.goto(`${address}?banner-from=left`);
+  await page.goto(`${address}?demos-banner-from=left`);
   await siteFrame(page).hydrated();
 
   await expect(exhibit.whatItDid).toHaveText(
@@ -80,7 +80,7 @@ test('with the side set for a reader who asks for less motion, the exhibit says 
   await page.emulateMedia({reducedMotion: 'reduce'});
   const exhibit = bannerWindowsEdge(page);
 
-  await page.goto(`${address}?banner-from=left`);
+  await page.goto(`${address}?demos-banner-from=left`);
   await siteFrame(page).hydrated();
 
   await expect(exhibit.whatItDid).toHaveText(

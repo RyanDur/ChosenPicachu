@@ -40,7 +40,7 @@ test('the same list written outside, with the same 9999, opens over card B, and 
 test('a copied address opens the exhibit on the step it names', async ({page}) => {
   const exhibit = nestingExhibit(page);
 
-  await page.goto(`${address}?nesting=the-list-outside`);
+  await page.goto(`${address}?demos-nesting=the-list-outside`);
 
   await expect(exhibit.step('4 · The list outside')).toBeChecked();
   await expect(exhibit.verdict).toHaveText('The list opens over card B.');

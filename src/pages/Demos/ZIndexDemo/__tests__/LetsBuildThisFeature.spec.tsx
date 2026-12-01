@@ -22,19 +22,19 @@ describe('let’s build this feature, on its own page', () => {
   });
 
   test('should link why Third is on top, the first part it assumes, to its page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?raised=second')}/>);
+    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second')}/>);
 
     const opener = explanation.opener(await explanation.part(title));
 
-    expect(explanation.linkNamed(opener, 'Why Third is on top')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?raised=second'));
+    expect(explanation.linkNamed(opener, 'Why Third is on top')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second'));
   });
 
   test('should link why the popover wins, the last part it assumes, to its page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?raised=second')}/>);
+    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second')}/>);
 
     const opener = explanation.opener(await explanation.part(title));
 
-    expect(explanation.linkNamed(opener, 'Why the popover wins')).toHaveAttribute('href', demosAt('z-index/why-the-popover-wins', '?raised=second'));
+    expect(explanation.linkNamed(opener, 'Why the popover wins')).toHaveAttribute('href', demosAt('z-index/why-the-popover-wins', '?demos-raised=second'));
   });
 
   test('should show the banner it builds', async () => {
@@ -44,11 +44,11 @@ describe('let’s build this feature, on its own page', () => {
   });
 
   test('should lead back to a modal with the dialog element and on to the drag sort tab, with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?raised=second')}/>);
+    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 7. A modal with the dialog element', demosAt('z-index/a-modal-with-the-dialog-element', '?raised=second')],
-      ['Next tab: Drag sort', demosAt('drag-and-drop', '?raised=second')]
+      ['Previous: 7. A modal with the dialog element', demosAt('z-index/a-modal-with-the-dialog-element', '?demos-raised=second')],
+      ['Next tab: Drag sort', demosAt('drag-and-drop', '?demos-raised=second')]
     ]);
   });
 
@@ -67,28 +67,28 @@ describe('let’s build this feature, on its own page', () => {
 
 describe('let’s build this feature, on the tab', () => {
   test('should link its title to its page, with the raised card carried', async () => {
-    render(<TestApp at={demosAt('z-index', '?raised=second')}/>);
+    render(<TestApp at={demosAt('z-index', '?demos-raised=second')}/>);
 
     const listing = partsIndex.entryOf(await partsIndex.find(), title);
 
-    expect(explanation.linkNamed(listing, title)).toHaveAttribute('href', demosAt(buildThisFeature, '?raised=second'));
+    expect(explanation.linkNamed(listing, title)).toHaveAttribute('href', demosAt(buildThisFeature, '?demos-raised=second'));
   });
 });
 
 describe('the gap step, on a term part one defines', () => {
   test('should link selector, with the stack growing downward, to part one’s page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?raised=second&stack=down')}/>);
+    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second&stack=down')}/>);
 
     const step = await recipeSteps.findWords('Open a gap in the stack first');
 
-    expect(explanation.linkNamed(step, 'selector')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?raised=second&stack=down'));
+    expect(explanation.linkNamed(step, 'selector')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second&stack=down'));
   });
 
   test('should link selector, with the stack growing leftward, to part one’s page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?raised=second&stack=left')}/>);
+    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second&stack=left')}/>);
 
     const step = await recipeSteps.findWords('Open a gap in the stack first');
 
-    expect(explanation.linkNamed(step, 'selector')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?raised=second&stack=left'));
+    expect(explanation.linkNamed(step, 'selector')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second&stack=left'));
   });
 });

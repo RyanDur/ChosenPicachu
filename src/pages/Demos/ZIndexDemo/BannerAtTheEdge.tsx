@@ -105,7 +105,7 @@ const TheHelpButton: FC = () =>
   </DemoButton>;
 
 export const BannerAtTheEdge: FC = () => {
-  const {step, numberedSteps, choose: chooseStep} = useExhibitStep('banner', steps, 'written-in-a-card');
+  const {step, numberedSteps, choose: chooseStep} = useExhibitStep('demos-banner', steps, 'written-in-a-card');
   const {story, whereWeMeetIt, verdict, comparedWith, tabOrder, markup, rules} = told[step];
 
   return <Exhibit name="A fixed banner, in a card and on the page">

@@ -1,4 +1,5 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
+import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {menuInTheTopLayer} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -18,7 +19,7 @@ describe('the menu in the top layer, in why the popover wins', () => {
   });
 
   test('should mark only the list’s margin once the reader takes card one’s z-index away', async () => {
-    render(<TestApp at={demosAt(popoverWins, '?card-one-z=9999')}/>);
+    render(<TestApp at={demosAt(popoverWins, '?demos-card-one-z=9999')}/>);
 
     await menuInTheTopLayer.togglesCardOne();
 
@@ -26,8 +27,15 @@ describe('the menu in the top layer, in why the popover wins', () => {
   });
 
   test('should open with card one given z-index 9999 when a copied address says so', async () => {
+    render(<TestApp at={demosAt(popoverWins, '?demos-card-one-z=9999')}/>);
+
+    expect(await menuInTheTopLayer.raiseCardOne()).toBeChecked();
+  });
+
+  test('an exhibit saved with the old name for card one’s z-index opens with it given, and reads with the new name', async () => {
     render(<TestApp at={demosAt(popoverWins, '?card-one-z=9999')}/>);
 
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-card-one-z=9999$/));
     expect(await menuInTheTopLayer.raiseCardOne()).toBeChecked();
   });
 
@@ -59,8 +67,15 @@ describe('placing the list, in why the popover wins', () => {
   });
 
   test('should open with the list in the bottom corner when a copied address says so', async () => {
+    render(<TestApp at={demosAt(popoverWins, '?demos-list-at=bottom-corner')}/>);
+
+    expect(await menuInTheTopLayer.placePill('bottom corner')).toBeChecked();
+  });
+
+  test('an exhibit saved with the old name for where its list sits opens with it there, and reads with the new name', async () => {
     render(<TestApp at={demosAt(popoverWins, '?list-at=bottom-corner')}/>);
 
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-list-at=bottom-corner$/));
     expect(await menuInTheTopLayer.placePill('bottom corner')).toBeChecked();
   });
 
@@ -102,7 +117,7 @@ describe('placing the list, in why the popover wins', () => {
   });
 
   test('should give a list left alone only its own class in the HTML', async () => {
-    render(<TestApp at={demosAt(popoverWins, '?list-at=bottom-corner')}/>);
+    render(<TestApp at={demosAt(popoverWins, '?demos-list-at=bottom-corner')}/>);
 
     await menuInTheTopLayer.placesTheList('left alone');
 
@@ -110,7 +125,7 @@ describe('placing the list, in why the popover wins', () => {
   });
 
   test('should say the list is in the top corner and card one rises, with both in a copied address', async () => {
-    render(<TestApp at={demosAt(popoverWins, '?card-one-z=9999&list-at=top-corner')}/>);
+    render(<TestApp at={demosAt(popoverWins, '?demos-card-one-z=9999&demos-list-at=top-corner')}/>);
 
     expect(await menuInTheTopLayer.whatTheListDid()).toHaveTextContent('The list opens in the window’s top right ' +
       'corner, over the page. Card one now rises over card two’s edge, and the list stays above both.');

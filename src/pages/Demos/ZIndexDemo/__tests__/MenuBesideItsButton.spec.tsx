@@ -1,4 +1,5 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
+import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {menuBesideItsButton} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -26,8 +27,15 @@ describe('the menu beside its button, in let’s build this feature', () => {
   });
 
   test('should open at the anchor step when a copied address says so', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-menu=anchor')}/>);
+
+    expect(await menuBesideItsButton.step('2 · Anchor it')).toBeChecked();
+  });
+
+  test('an exhibit saved with the old name for its step opens at that step, and reads with the new name', async () => {
     render(<TestApp at={demosAt(letsBuild, '?menu=anchor')}/>);
 
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-menu=anchor$/));
     expect(await menuBesideItsButton.step('2 · Anchor it')).toBeChecked();
   });
 
@@ -84,7 +92,7 @@ describe('the menu beside its button, in let’s build this feature', () => {
   });
 
   test('should open at the second placement when a copied address says so', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?menu=second-placement')}/>);
+    render(<TestApp at={demosAt(letsBuild, '?demos-menu=second-placement')}/>);
 
     expect(await menuBesideItsButton.step('3 · A second placement')).toBeChecked();
   });

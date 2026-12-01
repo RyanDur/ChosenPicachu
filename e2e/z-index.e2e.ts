@@ -27,7 +27,7 @@ test('stepping the tab’s pile to inline sets its cards along one line, with th
 
 test('stepping the tab’s pile on from inline to the overlap draws the cards over one another, with Third on top', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=inline');
+  await page.goto('demos/z-index/?demos-pile=inline');
 
   await pile.stepsTo('3 · Overlap');
 
@@ -36,19 +36,35 @@ test('stepping the tab’s pile on from inline to the overlap draws the cards ov
   await expect(pile.css).toContainText('position: absolute;');
 });
 
+test('the tab’s pile saved with the old name for its step opens at that step, and reads with the new name', async ({page}) => {
+  const pile = pileSteps(page);
+  await page.goto('demos/z-index/?pile=overlap');
+
+  await expect(page).toHaveURL(/\/demos\/z-index\/\?demos-pile=overlap$/);
+  await expect(pile.verdict).toHaveText('Third is on top. It comes last in the code.');
+});
+
+test('the tab’s pile saved with the old name for its lines opens with the lines in that order, and reads with the new name', async ({page}) => {
+  const pile = pileSteps(page);
+  await page.goto('demos/z-index/?demos-pile=overlap&lines=third,first,second');
+
+  await expect(page).toHaveURL(/\/demos\/z-index\/\?demos-pile=overlap&demos-lines=third,first,second$/);
+  await expect(pile.verdict).toHaveText('Second is on top. It comes last in the code.');
+});
+
 test('stepping the tab’s pile back from a z-index to inline takes the card raised out of the address', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=z-index&raised=first');
+  await page.goto('demos/z-index/?demos-pile=z-index&demos-raised=first');
 
   await pile.stepsTo('2 · Inline');
 
-  await expect(page).toHaveURL(/[?&]pile=inline$/);
-  await expect(page).not.toHaveURL(/raised=/);
+  await expect(page).toHaveURL(/[?&]demos-pile=inline$/);
+  await expect(page).not.toHaveURL(/demos-raised=/);
 });
 
 test('moving Third’s line in the tab’s pile above Second’s puts Second on top, as the line now last in the code, and says where Third’s line landed', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=overlap');
+  await page.goto('demos/z-index/?demos-pile=overlap');
 
   await pile.movesTheLineOf('Third', 'up');
 
@@ -79,7 +95,7 @@ test('every step of the tab’s pile offers a way to move each card’s line, an
 test('the first line of the tab’s pile offers no way up, and the last no way down', async ({page}) => {
   const pile = pileSteps(page);
 
-  await page.goto('demos/z-index/?pile=overlap');
+  await page.goto('demos/z-index/?demos-pile=overlap');
 
   await expect(pile.arrow('First', 'down')).toBeVisible();
   await expect(pile.arrow('First', 'up')).toHaveCount(0);
@@ -89,7 +105,7 @@ test('the first line of the tab’s pile offers no way up, and the last no way d
 
 test('moving the raised card’s line down in the tab’s pile leaves it on top', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=z-index&raised=first');
+  await page.goto('demos/z-index/?demos-pile=z-index&demos-raised=first');
 
   await pile.movesTheLineOf('First', 'down');
 
@@ -108,7 +124,7 @@ test('moving a line in the tab’s pile at the block step changes which card is 
 
 test('pressing a line’s arrow in the tab’s pile by keyboard moves the line one place, and the focus stays on that arrow', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=overlap');
+  await page.goto('demos/z-index/?demos-pile=overlap');
   await siteFrame(page).hydrated();
   await pile.arrow('First', 'down').focus();
 
@@ -120,7 +136,7 @@ test('pressing a line’s arrow in the tab’s pile by keyboard moves the line o
 
 test('moving a line to the top of the tab’s pile by keyboard keeps the focus on that line, on its way back down', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=overlap');
+  await page.goto('demos/z-index/?demos-pile=overlap');
   await siteFrame(page).hydrated();
   await pile.arrow('Second', 'up').focus();
 
@@ -130,7 +146,7 @@ test('moving a line to the top of the tab’s pile by keyboard keeps the focus o
 });
 
 test('given the tab’s pile before its script runs, a line’s arrow is disabled; once the script runs, it moves the line', async ({page}) => {
-  const address = 'demos/z-index/?pile=overlap';
+  const address = 'demos/z-index/?demos-pile=overlap';
   await hydration(page).holdBack(address);
   await page.goto(address);
   const pile = pileSteps(page);
@@ -144,7 +160,7 @@ test('given the tab’s pile before its script runs, a line’s arrow is disable
 
 test('going back after moving a line in the tab’s pile puts the line back, and no longer says where it landed', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=overlap');
+  await page.goto('demos/z-index/?demos-pile=overlap');
   await pile.movesTheLineOf('Third', 'up');
   await expect(pile.verdict).toHaveText('Third’s line is now second of three. Second is on top. It comes last in the code.');
 
@@ -155,7 +171,7 @@ test('going back after moving a line in the tab’s pile puts the line back, and
 
 test('giving a card a z-index after moving a line in the tab’s pile no longer says where the line landed', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=z-index');
+  await page.goto('demos/z-index/?demos-pile=z-index');
   await pile.movesTheLineOf('Third', 'up');
 
   await pile.givesAZIndexTo('First');
@@ -165,9 +181,9 @@ test('giving a card a z-index after moving a line in the tab’s pile no longer 
 
 test('reloading the tab’s pile after moving a line still says where the line landed, in the order the address keeps', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=overlap');
+  await page.goto('demos/z-index/?demos-pile=overlap');
   await pile.movesTheLineOf('Third', 'up');
-  await expect(page).toHaveURL(/[?&]lines=/);
+  await expect(page).toHaveURL(/[?&]demos-lines=/);
 
   await page.reload();
 
@@ -176,9 +192,9 @@ test('reloading the tab’s pile after moving a line still says where the line l
 });
 
 test('a link copied after moving a line in the tab’s pile opens with the lines in the same order', async ({page}) => {
-  await page.goto('demos/z-index/?pile=overlap');
+  await page.goto('demos/z-index/?demos-pile=overlap');
   await pileSteps(page).movesTheLineOf('First', 'down');
-  await expect(page).toHaveURL(/[?&]lines=/);
+  await expect(page).toHaveURL(/[?&]demos-lines=/);
   const elsewhere = await page.context().newPage();
 
   await elsewhere.goto(page.url());
@@ -216,7 +232,7 @@ test('Third given a z-index stays on top of the tab’s pile, and the sentence s
 
 test('First given a z-index after its line moves to the bottom of the code, and the sentence says its z-index and its place in the code agree', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=z-index');
+  await page.goto('demos/z-index/?demos-pile=z-index');
   await pile.movesTheLineOf('First', 'down');
   await pile.movesTheLineOf('First', 'down');
 
@@ -229,7 +245,7 @@ test('First given a z-index after its line moves to the bottom of the code, and 
 test('a copied address opens the tab’s pile on the step it names', async ({page}) => {
   const pile = pileSteps(page);
 
-  await page.goto('demos/z-index/?pile=z-index');
+  await page.goto('demos/z-index/?demos-pile=z-index');
 
   await expect(pile.step('4 · Z-index')).toBeChecked();
   await expect(pile.verdict).toHaveText('Third is on top. It comes last in the code.');
@@ -237,7 +253,7 @@ test('a copied address opens the tab’s pile on the step it names', async ({pag
 
 test('Back steps the tab’s pile back to the step before', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?pile=overlap');
+  await page.goto('demos/z-index/?demos-pile=overlap');
   await pile.stepsTo('4 · Z-index');
   await expect(pile.step('4 · Z-index')).toBeChecked();
 
@@ -251,7 +267,7 @@ test('Second given a z-index by the keyboard comes to the top of the tab’s pil
 
 test('taking First’s z-index away puts Third back on top of the tab’s pile', async ({page}) => {
   const pile = pileSteps(page);
-  await page.goto('demos/z-index/?raised=first');
+  await page.goto('demos/z-index/?demos-raised=first');
   await expect.poll(pile.cardsFromTheTop).toEqual(['First', 'Third', 'Second']);
 
   await pile.givesAZIndexTo('None');
@@ -267,7 +283,7 @@ test('First raised while part one’s pile is spread covers no other card, so th
 
   await pile.raise('First');
 
-  await expect(page).toHaveURL(/\?raised=first$/);
+  await expect(page).toHaveURL(/\?demos-raised=first$/);
   await expect.poll(pile.cardsFromTheTopAtEachCard).toEqual([['First'], ['Second'], ['Third']]);
 });
 

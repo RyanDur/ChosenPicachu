@@ -64,7 +64,7 @@ test.describe('a finger that lands just off a pill\'s middle', {tag: ['@iPhone',
   });
 
   test('every give a z-index to pill on the z-index tab’s pile is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/z-index/?raised=first');
+    await page.goto('demos/z-index/?demos-raised=first');
 
     expect(await pillsAFingerCannotChoose(page, 'Give a z-index to')).toEqual([]);
   });

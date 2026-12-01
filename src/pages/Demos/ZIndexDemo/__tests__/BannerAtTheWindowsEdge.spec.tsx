@@ -1,4 +1,5 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
+import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {bannerAtTheWindowsEdge} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -104,8 +105,15 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   });
 
   test('should open with the side a copied address names', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=right')}/>);
+
+    expect(await bannerAtTheWindowsEdge.pressedSides()).toEqual(['right']);
+  });
+
+  test('an exhibit saved with the old name for the banner’s side opens with that side pressed, and reads with the new name', async () => {
     render(<TestApp at={demosAt(letsBuild, '?banner-from=right')}/>);
 
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner-from=right$/));
     expect(await bannerAtTheWindowsEdge.pressedSides()).toEqual(['right']);
   });
 
@@ -116,7 +124,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   });
 
   test('should say where the banner comes from once a side is set', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?banner-from=top')}/>);
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top')}/>);
 
     expect(await bannerAtTheWindowsEdge.resultLine('Where it comes from:')).toHaveTextContent('Where it comes from: a ' +
       'closed banner is not drawn at all, so it has no place to slide from. translate gives it one outside the window: ' +
@@ -125,7 +133,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   });
 
   test('should tell a reader who asks for less motion that the banner opens in place, once a side is set', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?banner-from=top')}/>);
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top')}/>);
 
     expect(await bannerAtTheWindowsEdge.resultLine('For a reader who asks for less motion:')).toHaveTextContent(
       'For a reader who asks for less motion: inside @media (prefers-reduced-motion: reduce) we set the durations to ' +
