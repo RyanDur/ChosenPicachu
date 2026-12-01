@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {addressQuery} from './address-query';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
 
@@ -8,7 +8,7 @@ export type Place = {
 };
 
 const carriedWith = (shown: URLSearchParams, own: URLSearchParams): URLSearchParams => {
-  const carried = new URLSearchParams([...shown].filter(([name]) => !own.has(name)));
+  const carried = new URLSearchParams([...shown].filter(([name]) => not(own.has(name))));
   own.forEach((value, name) => carried.append(name, value));
   return carried;
 };
