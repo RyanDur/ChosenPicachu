@@ -673,11 +673,14 @@ describe('the tables tab’s parts, each on its own page', () => {
     render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?world=react')}/>);
 
     expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
+      ['Tables/LiveTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/LiveTableInItsWorld.tsx'],
       ['LiveTable/LiveTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/LiveTable.tsx'],
       ['StillTable/headerCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/headerCellLook.ts'],
       ['StillTable/rowHeaderLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/rowHeaderLook.ts'],
       ['StillTable/numberCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberCellLook.ts'],
       ['Tables/DirectionWord.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/DirectionWord.tsx'],
+      ['StillTable/useTableSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/useTableSnapshot.ts'],
+      ['StillTable/table-snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/table-snapshot.ts'],
       ['LiveTable/useLiveSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/useLiveSnapshot.ts'],
       ['Trading/useMarketRead.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/Trading/useMarketRead.ts'],
       ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],

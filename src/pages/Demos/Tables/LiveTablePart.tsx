@@ -18,6 +18,9 @@ import marketReadSource from '../Market/Trading/useMarketRead.ts?sample';
 import marketRefusalSource from './Builds/market-refusal.ts?sample';
 import marketTroubleSource from './Builds/market-trouble.ts?sample';
 import stillSnapshotSource from './Builds/StillTable/snapshot.ts?sample';
+import tableSnapshotSource from './Builds/StillTable/table-snapshot.ts?sample';
+import useTableSnapshotSource from './Builds/StillTable/useTableSnapshot.ts?sample';
+import inItsWorldSource from './LiveTableInItsWorld.tsx?sample';
 import liveTableSource from './Builds/LiveTable/LiveTable.tsx?sample';
 import liveSnapshotSource from './Builds/LiveTable/useLiveSnapshot.ts?sample';
 import liveHtml from './Builds/LiveTable/Vanilla/live-table.html?sample';
@@ -166,8 +169,9 @@ const marketCode = [marketActionsSource, exchangeSource, liveTradesSource, recen
   marketStoreSource, heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [liveTableSource, headerCellLookSource, rowHeaderLookSource, numberCellLookSource, directionWordSource,
-    liveSnapshotSource, marketReadSource, stillSnapshotSource, ...marketCode, stillCss, surfaceCss]
+  react: [inItsWorldSource, liveTableSource, headerCellLookSource, rowHeaderLookSource, numberCellLookSource,
+    directionWordSource, useTableSnapshotSource, tableSnapshotSource, liveSnapshotSource, marketReadSource,
+    stillSnapshotSource, ...marketCode, stillCss, surfaceCss]
     .map(({path}) => path),
   vanilla: [liveHtml, liveScriptSource, fillSource, numberCellSource, ...marketCode, marketRefusalSource,
     marketTroubleSource, stillCss, surfaceCss]
