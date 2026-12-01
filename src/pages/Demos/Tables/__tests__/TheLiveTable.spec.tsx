@@ -58,37 +58,42 @@ describe('the live table on its part', () => {
   test('the path’s action names a lone trade’s side and size', async () => {
     const feed = await theLivePartStreaming();
 
+    const action = await theStep(2);
+
     broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
 
-    await waitFor(async () =>
-      expect(await theStep(2)).toHaveTextContent('tradesArrived: a buy of 0.2 BTC'));
+    await waitFor(() => expect(action).toHaveTextContent('tradesArrived: a buy of 0.2 BTC'));
   });
 
   test('the path’s action writes a tiny size out in full', async () => {
     const feed = await theLivePartStreaming();
 
+    const action = await theStep(2);
+
     broadcast(feed, [tradeFrame(50001, now, '0.00000047', 'bought')]);
 
-    await waitFor(async () =>
-      expect(await theStep(2)).toHaveTextContent('tradesArrived: a buy of 0.00000047 BTC'));
+    await waitFor(() => expect(action).toHaveTextContent('tradesArrived: a buy of 0.00000047 BTC'));
   });
 
   test('the path’s action rounds a long size as the charts do', async () => {
     const feed = await theLivePartStreaming();
 
+    const action = await theStep(2);
+
     broadcast(feed, [tradeFrame(50001, now, '0.01234567', 'bought')]);
 
-    await waitFor(async () => expect(await theStep(2)).toHaveTextContent('tradesArrived: a buy of 0.0123 BTC'));
+    await waitFor(() => expect(action).toHaveTextContent('tradesArrived: a buy of 0.0123 BTC'));
   });
 
   test('the path’s action names how many trades came together, and the newest', async () => {
     const feed = await theLivePartStreaming();
 
+    const action = await theStep(2);
+
     broadcast(feed, [tradeFrame(50001, now - 2, '0.1', 'sold'), tradeFrame(50002, now - 1, '0.3', 'sold'),
       tradeFrame(50003, now, '0.2', 'bought')]);
 
-    await waitFor(async () => expect(await theStep(2))
-      .toHaveTextContent('tradesArrived: 3 trades, the newest a buy of 0.2 BTC'));
+    await waitFor(() => expect(action).toHaveTextContent('tradesArrived: 3 trades, the newest a buy of 0.2 BTC'));
   });
 
   test('links to the charts part that opens the socket', async () => {
