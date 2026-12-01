@@ -149,7 +149,7 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
       ...carve.between(surfaceCss, "  [data-ticked='up'] {", 'inset 0 calc(-1 * (var(--hairline-x-2)'),
       lines.plain('}')
     ]}/></PieceCode>
-    <PieceNote when="Never changes.">A number the newest trades raised is tinted mint, with a line above it. One they
+    <PieceNote when="Never changes.">A number the newest trades raised is tinted green, with a line above it. One they
       lowered is tinted orange, with a line below it, so the direction does not rest on color alone.</PieceNote>
   </Piece>
 </AnnotatedListing>;
@@ -181,7 +181,7 @@ export const LiveTablePart: FC = () =>
     {opening}
     <DataPath/>
     <p className="caption uppercase muted-ink">The table · a number the newest trade raised is green, and one it
-      lowered is red</p>
+      lowered is orange</p>
     <LiveTableInItsWorld/>
     <p className="paragraph">The lookbacks nearest the top change most. A new trade always lands in “this minute”, and
       an old one leaves it, while the session only grows.</p>
