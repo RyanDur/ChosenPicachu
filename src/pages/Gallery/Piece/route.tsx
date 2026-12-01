@@ -30,8 +30,9 @@ import {renamedChoices} from '../renamed-choices';
 export const ErrorBoundary = GalleryError;
 
 export const Room: FC = () =>
-  <GalleryProviders gallery={Paths.artGallery}>
-    <ToRenamedChoices renamed={renamedChoices}/>
-    <PieceHeader/>
-    <main className={mainLook}><ArtGalleryPiecePage/></main>
-  </GalleryProviders>;
+  <ToRenamedChoices renamed={renamedChoices}>
+    <GalleryProviders gallery={Paths.artGallery}>
+      <PieceHeader/>
+      <main className={mainLook}><ArtGalleryPiecePage/></main>
+    </GalleryProviders>
+  </ToRenamedChoices>;

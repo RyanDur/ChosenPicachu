@@ -14,12 +14,13 @@ import {renamedChoices} from './renamed-choices';
 export const ErrorBoundary = GalleryError;
 
 export const Room: FC = () =>
-  <GalleryProviders gallery={Paths.artGallery}>
-    <MuseumDoors>
-      <ToRenamedChoices renamed={renamedChoices}/>
-      <GalleryHeader/>
-      <GalleryAside/>
-      <main className={mainLook}><ArtGalleryPage/></main>
-      <footer id="app-footer" className="app-footer stick-to-bottom field backdrop-above"><GalleryNav id="gallery-nav"/></footer>
-    </MuseumDoors>
-  </GalleryProviders>;
+  <ToRenamedChoices renamed={renamedChoices}>
+    <GalleryProviders gallery={Paths.artGallery}>
+      <MuseumDoors>
+        <GalleryHeader/>
+        <GalleryAside/>
+        <main className={mainLook}><ArtGalleryPage/></main>
+        <footer id="app-footer" className="app-footer stick-to-bottom field backdrop-above"><GalleryNav id="gallery-nav"/></footer>
+      </MuseumDoors>
+    </GalleryProviders>
+  </ToRenamedChoices>;
