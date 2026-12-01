@@ -6,9 +6,9 @@ const tutorial = 'tut';
 const openedStories = 'sort';
 const names: readonly string[] = [tutorial, openedStories, livingStories.param];
 
-const has = (name: string): boolean => names.includes(name);
+const named = (name: string): boolean => names.includes(name);
 
 const searchWithout = (params: URLSearchParams): string =>
-  addressQuery.from(new URLSearchParams([...params].filter(([name]) => not(has(name)))));
+  addressQuery.from(new URLSearchParams([...params].filter(([name]) => not(named(name)))));
 
-export const retiredChoices = {tutorial, openedStories, has, searchWithout};
+export const retiredChoices = {tutorial, openedStories, named, searchWithout};
