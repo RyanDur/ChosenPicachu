@@ -262,10 +262,11 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual(['<p id="saved" class="saved slides from-top" popover="manual">']);
   });
 
-  test('should write the banners as a list in the HTML once a direction is chosen, and mark the list', async () => {
+  test('should write the banners as a list in the HTML once a direction is chosen, and mark Save and the list', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
 
     expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([
+      '<button popovertarget="banners" popovertargetaction="show">', 'Save', '</button>',
       '<ul id="banners" class="saved goes-down" popover="manual">', '<li class="banner-item">',
       '<p>Saved. <button aria-label="dismiss Saved.">×</button></p>', '</li>', '<li class="banner-item">…</li>', '</ul>'
     ]);
@@ -275,6 +276,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=up')}/>);
 
     expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([
+      '<button popovertarget="banners" popovertargetaction="show">', 'Save', '</button>',
       '<ul id="banners" class="saved goes-up" popover="manual">', '<li class="banner-item">…</li>',
       '<li class="banner-item">', '<p>Saved. <button aria-label="dismiss Saved.">×</button></p>', '</li>', '</ul>'
     ]);
