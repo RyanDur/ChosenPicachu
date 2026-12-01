@@ -1,29 +1,29 @@
+.exhibit:has(> .trade-path) {
+  container-type: inline-size;
+}
+
 .trade-path {
-  margin: var(--base-x-2) 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--base-x-3);
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--base);
 
   .trade-path-step {
-    position: relative;
-    flex: 1 1 18ch;
-    padding: var(--base-x-1_5);
+    min-inline-size: 0;
+    padding: var(--base) var(--base-x-1_5);
     display: grid;
-    gap: var(--base-x-0_5);
+    gap: var(--base-x-0_25);
     align-content: start;
-  }
-
-  .trade-path-step + .trade-path-step::before {
-    content: "→";
-    position: absolute;
-    inset-inline-start: calc(-1 * var(--base-x-2_5));
-    top: 50%;
-    translate: 0 -50%;
   }
 
   .trade-path-says {
     margin: 0;
     text-wrap: pretty;
+  }
+}
+
+@container (width >= 64rem) {
+  .trade-path {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

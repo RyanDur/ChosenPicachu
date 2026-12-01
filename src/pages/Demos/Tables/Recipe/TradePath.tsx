@@ -19,8 +19,8 @@ const stepsWith = (action?: string): readonly Step[] => [
 export const TradePath: FC<TradePathProps> = ({action}) =>
   <ol aria-label="The path of a trade" className="trade-path">
     {stepsWith(action).map(({name, says}) =>
-      <li className="trade-path-step field rounded-corners" key={name}>
-        <strong>{name}</strong>
-        {has(says) && <p className="trade-path-says caption muted-ink">{says}</p>}
+      <li className="trade-path-step card hairline-edged rounded-corners" key={name}>
+        <strong className="caption uppercase muted-ink">{name}</strong>
+        {has(says) && <p className="trade-path-says caption">{says}</p>}
       </li>)}
   </ol>;
