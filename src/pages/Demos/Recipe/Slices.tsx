@@ -1,7 +1,7 @@
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {FC, ReactNode} from 'react';
 import {maybe} from '@ryandur/sand';
-import {CarriedLink, Place, placeAddress} from '@navigation/search-params';
+import {CarriedLink, Place, places} from '@navigation/search-params';
 import {stations, storiesHeading} from '@pages/Demos/headings';
 
 type Slice = [slice: string, ordinal: number];
@@ -26,7 +26,7 @@ type SlicesProps = {
 
 const SliceLink: FC<{ordinal: number; place?: Place}> = ({ordinal, place}) => maybe(place).either(
   partPlace => <CarriedLink className="slice-ordinal signpost caption upright"
-    to={placeAddress(partPlace)}>part {ordinal}</CarriedLink>,
+    to={places.address(partPlace)}>part {ordinal}</CarriedLink>,
   () => <a className="slice-ordinal signpost caption upright" href={`#${stations.idOf(ordinal)}`}>station {ordinal}</a>);
 
 export const Slices: FC<SlicesProps> = ({can, soThat, slices, sliced, headedByThePart = false}) => {

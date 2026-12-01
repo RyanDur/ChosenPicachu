@@ -5,7 +5,7 @@ export {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 export {addressQuery} from './address-query';
 export {useCarriedAddress} from './useCarriedAddress';
 export {CarriedLink} from './CarriedLink';
-export {placeAddress} from './place-address';
+export {places} from './places';
 export {placesKept} from './places-kept';
 export {useRenamedAddress} from './useRenamedAddress';
 export {renamedNames} from './renamed-names';

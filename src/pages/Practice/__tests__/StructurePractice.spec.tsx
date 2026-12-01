@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {Paths, repository} from '@navigation';
 import {demosAt} from '@pages/Demos/__test_support';
 import {recordAddress} from '@pages/Record';
-import {practiceAt, practicePage, leftFrom} from '@pages/Practice/__test_support/practice';
+import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
 
 const leftOnStructure = '?practice-place=structure';
 
@@ -32,7 +32,7 @@ describe('the Structure practice tab', () => {
       ['search', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/search'],
       ['progress', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress'],
       ['output', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output'],
-      ['October 2014 moment', leftFrom('structure', recordAddress.ofMoment('html5SaysIt'))]
+      ['October 2014 moment', practicePage.leftFrom('structure', recordAddress.ofMoment('html5SaysIt'))]
     ]));
   });
 
@@ -140,7 +140,7 @@ describe('the Structure practice tab', () => {
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.linksUnder('Components, one behavior each')).toEqual(expect.arrayContaining([
-      ['concert', leftFrom('structure', `${Paths.record}#custom-elements`)],
+      ['concert', practicePage.leftFrom('structure', `${Paths.record}#custom-elements`)],
       ['“If you can use a native HTML element or attribute with the semantics and behavior you require already built in, instead of re-purposing an element and adding an ARIA role, state or property to make it accessible, then do so.”', 'https://www.w3.org/TR/using-aria/']
     ]));
   });
@@ -176,7 +176,7 @@ describe('the Structure practice tab', () => {
     expect(practicePage.linksUnder('The skeleton, and a name where a landmark repeats')).toEqual(expect.arrayContaining([
       ['Authoring Practices', 'https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/'],
       ['“If a specific landmark role is used more than once on a page, provide each instance of that landmark with a unique label.”', 'https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/'],
-      ['2004 moment', leftFrom('structure', recordAddress.ofMoment('browsersTakePen'))]
+      ['2004 moment', practicePage.leftFrom('structure', recordAddress.ofMoment('browsersTakePen'))]
     ]));
   });
 

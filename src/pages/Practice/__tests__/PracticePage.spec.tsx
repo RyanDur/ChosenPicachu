@@ -3,7 +3,7 @@ import {appAddress} from '@__test_support/address';
 import {site} from '@pages/__test_support';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {practiceAt, practicePage, leftFrom} from '@pages/Practice/__test_support/practice';
+import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
 
 const appContinuum = 'https://www.appcontinuum.io/';
 
@@ -117,7 +117,7 @@ describe('the practice page', () => {
     await practicePage.arrivedOn('Structure');
 
     expect(practicePage.sectionLinks('Where the page is made'))
-      .toEqual([['the Behavior story', leftFrom('structure', `${Paths.record}#behavior`)]]);
+      .toEqual([['the Behavior story', practicePage.leftFrom('structure', `${Paths.record}#behavior`)]]);
   });
 
   test('should read Presentation’s practice when the reader picks its tab from Structure', async () => {
