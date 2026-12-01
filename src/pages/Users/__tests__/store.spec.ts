@@ -19,7 +19,7 @@ describe('the users store', () => {
   const [first, second, third] = someUsers;
   const openedStore = async (roster: readonly User[] = someUsers) => {
     setupUsersResponse([...roster]);
-    const store = usersStore(syncing(usersApi, () => undefined, () => undefined));
+    const store = usersStore(syncing(usersApi, () => undefined));
     store.dispatch(usersActions.opened());
     await vi.waitFor(() => expect(store.state.users).toHaveLength(roster.length));
     return store;
@@ -85,7 +85,7 @@ describe('the users store', () => {
     const {id: _early, ...early} = second;
     const {id: _late, ...late} = third;
     const adds = userAddsHeard();
-    const store = usersStore(syncing(usersApi, () => undefined, () => undefined));
+    const store = usersStore(syncing(usersApi, () => undefined));
     store.dispatch(usersActions.userAdded(early));
     store.dispatch(usersActions.usersArrived(someUsers));
 
@@ -108,7 +108,7 @@ describe('the users store', () => {
 
   it('opening fills the roster with everyone the backend has', async () => {
     setupUsersResponse(someUsers);
-    const store = usersStore(syncing(usersApi, () => undefined, () => undefined));
+    const store = usersStore(syncing(usersApi, () => undefined));
 
     store.dispatch(usersActions.opened());
 
@@ -190,7 +190,7 @@ describe('the users store', () => {
   it('an update sends the backend the friends the roster already holds', async () => {
     const befriended = {...first, friends: [second.id]};
     setupUsersResponse([befriended, ...someUsers.slice(1)]);
-    const store = usersStore(syncing(usersApi, () => undefined, () => undefined));
+    const store = usersStore(syncing(usersApi, () => undefined));
     store.dispatch(usersActions.opened());
     await vi.waitFor(() =>
       expect(usersSelectors.withId(first.id)(store.state).map(({friends}) => friends).orNull()).toEqual([second.id]));
