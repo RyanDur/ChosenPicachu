@@ -5,11 +5,7 @@ import {UsersListener} from './usersStore';
 import {usersActions} from './usersActions';
 import {usersSelectors} from './usersSelectors';
 
-export const syncing = (
-  usersApi: UsersAPI,
-  saved: (place: string) => void,
-  refused: (error: HTTPError) => void
-): UsersListener =>
+export const syncing = (usersApi: UsersAPI, saved: () => void, refused: (error: HTTPError) => void): UsersListener =>
   (previous, current, dispatch, action) => {
     switch (action.type) {
       case 'opened':
@@ -30,13 +26,13 @@ export const syncing = (
       case 'userUpdated':
         usersSelectors.withId(action.edit.id)(current()).map(known => usersApi.update({...known, ...action.edit})
           .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
-          .onSuccess(() => saved(action.place))
+          .onSuccess(saved)
           .onFailure(refused));
         return;
       case 'userRemoved':
         usersApi.delete(action.user)
           .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
-          .onSuccess(() => saved(action.place))
+          .onSuccess(saved)
           .onFailure(refused);
         return;
       case 'friendAdded':

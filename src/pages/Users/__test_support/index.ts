@@ -9,6 +9,7 @@ export {
   setupUserUpdatedResponse,
   userAddsHeard,
   userAddsHeld,
+  userRemovalHeld,
   userAddRefused,
   userRemovalRefused,
   userUpdatePending,

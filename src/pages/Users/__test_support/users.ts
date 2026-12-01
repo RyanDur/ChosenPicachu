@@ -74,6 +74,29 @@ export const userAddsHeld = (rosterAfter: readonly User[] = []): {heard: () => n
   return {heard: () => heard, answer: () => answer()};
 };
 
+export const userRemovalHeld = (id: string, rosterAfter: readonly User[]): {
+  answer: () => void;
+  rosterServed: Promise<void>;
+} => {
+  let answer: () => void = () => undefined;
+  let served: () => void = () => undefined;
+  const answered = new Promise<void>(resolve => {
+    answer = resolve;
+  });
+  const rosterServed = new Promise<void>(resolve => {
+    served = resolve;
+  });
+  server.use(http.delete(`${usersDomain}/${id}`, async () => {
+    await answered;
+    server.use(http.get(usersDomain, () => {
+      served();
+      return HttpResponse.json(rosterAfter);
+    }));
+    return noContent();
+  }));
+  return {answer: () => answer(), rosterServed};
+};
+
 export const setupUserUpdatedResponse = (id: string, rosterAfter: readonly User[]): () => unknown => {
   let sent: unknown;
   server.use(http.put(`${usersDomain}/${id}`, async ({request}) => {

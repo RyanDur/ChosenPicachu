@@ -15,7 +15,6 @@ import {Opened, openings} from '../openings';
 import {useUsersDispatch} from '../useUsersDispatch';
 import {usersActions} from '../usersActions';
 import {useOpened} from '../useOpened';
-import {useAddingPlaces} from '@pages/Users';
 import {useUsersSelector} from '../useUsersSelector';
 import {usersSelectors} from '../usersSelectors';
 import './UserInformation.css';
@@ -54,7 +53,6 @@ export const UserInformation: FC<PropsWithClassName> = ({className}) =>
 const Draft: FC<PropsWithClassName> = ({className}) => {
   const open = useOpened();
   const usersDispatch = useUsersDispatch();
-  const addingPlace = useAddingPlaces().adding;
   const hydrated = useHydrated();
   const confirmedAdds = useUsersSelector(usersSelectors.confirmedAdds);
   const addWaits = useUsersSelector(usersSelectors.addWaits);
@@ -75,7 +73,7 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
       event.preventDefault();
 
       if (open.mode === 'editing') {
-        usersDispatch(usersActions.userUpdated({...open.user, ...user}, addingPlace));
+        usersDispatch(usersActions.userUpdated({...open.user, ...user}));
         return;
       }
 

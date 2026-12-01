@@ -17,6 +17,7 @@ import {
   userAddRefused,
   userAddsHeard,
   userAddsHeld,
+  userRemovalHeld,
   userRemovalRefused,
   userUpdateRefused,
   usersUnreachable,
@@ -632,6 +633,23 @@ describe('the users page', () => {
     await usersTable.remove(profile.fullName(person));
 
     await waitFor(() => expect(appAddress.shown()).toBe(`${Paths.users}?world=vanilla`));
+  });
+
+  test('a removal answered after the reader has left the users page leaves them where they went', async () => {
+    const person = aUser();
+    setupUsersResponse([person]);
+    const removal = userRemovalHeld(person.id, []);
+    render(<TestApp at={`${Paths.users}?world=vanilla&${createSearchParams({id: person.id, mode: 'view'})}`}/>);
+    await userForm.showing(person);
+    await usersTable.remove(profile.fullName(person));
+    await site.followRail('Practice');
+    await site.arrivedAt('Practice');
+
+    removal.answer();
+    await removal.rosterServed;
+
+    await expect(waitFor(() => expect(appAddress.shown()).toContain(Paths.users), {timeout: 300}))
+      .rejects.toThrow(`to contain '${Paths.users}'`);
   });
 
   test('a cloned user stands once more in the roster', async () => {

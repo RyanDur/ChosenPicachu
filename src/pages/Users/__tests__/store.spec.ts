@@ -1,4 +1,3 @@
-import {Paths} from '@navigation';
 import {usersApi} from '../usersApi';
 import {
   setupUserAddedResponse,
@@ -183,7 +182,7 @@ describe('the users store', () => {
     const store = await openedStore();
     setupUserRemovedResponse(second.id, someUsers.filter(user => user.id !== second.id));
 
-    store.dispatch(usersActions.userRemoved(second, Paths.users));
+    store.dispatch(usersActions.userRemoved(second));
 
     await vi.waitFor(() => expect(usersSelectors.withId(second.id)(store.state).isNothing).toBe(true));
   });
@@ -197,7 +196,7 @@ describe('the users store', () => {
       expect(usersSelectors.withId(first.id)(store.state).map(({friends}) => friends).orNull()).toEqual([second.id]));
     const sent = setupUserUpdatedResponse(first.id, [befriended, ...someUsers.slice(1)]);
 
-    store.dispatch(usersActions.userUpdated({...first, person: {...first.person, firstName: 'Renamed'}}, Paths.users));
+    store.dispatch(usersActions.userUpdated({...first, person: {...first.person, firstName: 'Renamed'}}));
 
     await vi.waitFor(() => expect(sent()).toMatchObject({person: {firstName: 'Renamed'}, friends: [second.id]}));
   });
