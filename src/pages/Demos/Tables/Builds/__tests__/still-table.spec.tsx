@@ -3,7 +3,7 @@ import {Lookback} from '@pages/Demos/Market';
 import {measuresFor} from '../../Aggregations/__test_support';
 import {StillSnapshot, StillTable} from '../StillTable';
 import {stillTable} from '../__test_support/still-table';
-import stillHtml from '../StillTable/still-table.html?raw';
+import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
 import {tableShape} from '../../Frame/__test_support';
 
 const keys: readonly Lookback[] = ['minute', 'five-minutes', 'fifteen-minutes', 'hour', 'session'];

@@ -6,12 +6,12 @@ import stillTableSource from './Builds/StillTable/StillTable.tsx?sample';
 import headerCellLookSource from './Builds/StillTable/headerCellLook.ts?sample';
 import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
 import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';
-import stillHtml from './Builds/StillTable/still-table.html?sample';
+import stillHtml from './Builds/StillTable/Vanilla/still-table.html?sample';
 import stillCss from './Builds/StillTable/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
 import snapshotSource from './Builds/StillTable/snapshot.ts?sample';
-import fillSource from './Builds/StillTable/fill.ts?sample';
-import stillScriptSource from './Builds/StillTable/still.main.ts?sample';
+import fillSource from './Builds/StillTable/Vanilla/fill.ts?sample';
+import stillScriptSource from './Builds/StillTable/Vanilla/still.main.ts?sample';
 import snapshotHookSource from './useMarketSnapshot.ts?sample';
 import recentTradesSource from '../Market/recent-trades.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
@@ -20,6 +20,7 @@ import {StillExhibit} from './StillExhibit';
 import {StillTableInItsWorld} from './StillTableInItsWorld';
 import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
+import {tableTutorials} from './tutorial-pages';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 
@@ -126,7 +127,7 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={carve.between(stillCss, '.lookback { width', '.change { width')}/>
     </PieceCode>
-    <PieceNote when="Changes in part 9, when the trader widens a column.">The width each column opens at, as a share of
+    <PieceNote when={`Changes in part ${tableTutorials.ordinalOf('resize')}, when the trader widens a column.`}>The width each column opens at, as a share of
       the table. The widths are in the style sheet because a width is layout, and the HTML holds only the
       data.</PieceNote>
   </Piece>

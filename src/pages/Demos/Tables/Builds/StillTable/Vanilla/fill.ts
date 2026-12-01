@@ -1,8 +1,8 @@
 import {has, Maybe, maybe, nothing, some} from '@ryandur/sand';
-import {cells, Exchange, Measures} from '../../../Market';
-import {marketSnapshot} from './snapshot';
+import {cells, Exchange, Measures} from '../../../../Market';
+import {marketSnapshot} from '../snapshot';
 
-const refusal = 'The market didn’t answer. Reload to try again.';
+import {marketRefusal} from '../market-refusal';
 
 const numberNames = cells.measures.map(({name}) => name).filter(name => name !== 'lookback');
 
@@ -24,7 +24,7 @@ const fill = (table: HTMLTableElement, status: Element, {tradeHistory, tradeProd
         answered();
       })
       .onFailure(() => {
-        status.textContent = refusal;
+        status.textContent = marketRefusal;
         answered();
       }),
     answered);
