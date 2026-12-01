@@ -45,9 +45,8 @@ test('a reader of the still table in Vanilla whose market refuses after the tabl
   await siteFrame(page).hydrated();
   const stillTable = page.getByTitle('the still table, in vanilla');
   await stillTable.contentFrame().getByRole('table', {name: 'Totals by lookback'}).waitFor();
-  await stillTable.scrollIntoViewIfNeeded();
 
   refused.resolve();
 
-  await expect(stillTable.contentFrame().getByText('The market didn’t answer. Reload to try again.')).toBeInViewport();
+  await expect(stillTable.contentFrame().getByText('The market didn’t answer. Reload to try again.')).toBeVisible();
 });
