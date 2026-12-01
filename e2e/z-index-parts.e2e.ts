@@ -30,32 +30,32 @@ test('a card raised on the z-index tab is still raised on the page for why Third
   await page.goto('demos/z-index/');
   await pileSteps(page).stepsTo('4 · Z-index');
   await pileSteps(page).givesAZIndexTo('Second');
-  await expect(page).toHaveURL(/[?&]raised=second$/);
+  await expect(page).toHaveURL(/[?&]demos-raised=second$/);
 
   await zIndexTab(page).partLink(whyThirdIsOnTop).click();
 
-  await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/\?pile=z-index&raised=second$/);
+  await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/\?demos-pile=z-index&demos-raised=second$/);
   await expect.poll(() => stackingPile(page).cardsFromTheTop()).toEqual(['Second', 'Third', 'First']);
 });
 
 test('a reader who steps the tab’s pile back to the overlap finds no card raised on the page for why Third is on top', async ({page}) => {
-  await page.goto('demos/z-index/?pile=z-index&raised=first');
+  await page.goto('demos/z-index/?demos-pile=z-index&demos-raised=first');
   await pileSteps(page).stepsTo('3 · Overlap');
-  await expect(page).not.toHaveURL(/raised=/);
+  await expect(page).not.toHaveURL(/demos-raised=/);
 
   await zIndexTab(page).partLink(whyThirdIsOnTop).click();
 
-  await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/\?pile=overlap$/);
+  await expect(page).toHaveURL(/demos\/z-index\/why-third-is-on-top\/\?demos-pile=overlap$/);
   await expect.poll(() => stackingPile(page).cardsFromTheTop()).toEqual(['Third', 'Second', 'First']);
 });
 
 test('a reader follows why Third is on top’s foot on to the next part’s page, with the raised card kept in the address', async ({page}) => {
-  await page.goto('demos/z-index/why-third-is-on-top/?raised=second');
+  await page.goto('demos/z-index/why-third-is-on-top/?demos-raised=second');
   await siteFrame(page).hydrated();
 
   await zIndexTab(page).followsTheFoot('Next: 2. How position places a box');
 
-  await expect(page).toHaveURL(/demos\/z-index\/how-position-places-a-box\/\?raised=second$/);
+  await expect(page).toHaveURL(/demos\/z-index\/how-position-places-a-box\/\?demos-raised=second$/);
   await expect(zIndexTab(page).partTitle(howPositionPlacesABox)).toBeVisible();
   await expect(page.getByText('Z-index · part 2 of 8', {exact: true})).toBeVisible();
 });
@@ -71,12 +71,12 @@ test('a reader follows how position places a box from the z-index tab to its pag
 });
 
 test('a reader follows how position places a box’s foot on to the next part’s page, with the raised card kept in the address', async ({page}) => {
-  await page.goto('demos/z-index/how-position-places-a-box/?raised=second');
+  await page.goto('demos/z-index/how-position-places-a-box/?demos-raised=second');
   await siteFrame(page).hydrated();
 
   await zIndexTab(page).followsTheFoot('Next: 3. Why 9999 still loses');
 
-  await expect(page).toHaveURL(/demos\/z-index\/why-9999-still-loses\/\?raised=second$/);
+  await expect(page).toHaveURL(/demos\/z-index\/why-9999-still-loses\/\?demos-raised=second$/);
   await expect(zIndexTab(page).partTitle(whyNineNineNineStillLoses)).toBeVisible();
 });
 
@@ -104,12 +104,12 @@ test('a reader follows what else forms a stacking context from the z-index tab t
 });
 
 test('a reader follows why 9999 still loses’s foot on to the next part’s page, with the raised card kept in the address', async ({page}) => {
-  await page.goto('demos/z-index/why-9999-still-loses/?raised=second');
+  await page.goto('demos/z-index/why-9999-still-loses/?demos-raised=second');
   await siteFrame(page).hydrated();
 
   await zIndexTab(page).followsTheFoot('Next: 4. What else forms a stacking context');
 
-  await expect(page).toHaveURL(/demos\/z-index\/what-else-forms-a-stacking-context\/\?raised=second$/);
+  await expect(page).toHaveURL(/demos\/z-index\/what-else-forms-a-stacking-context\/\?demos-raised=second$/);
   await expect(zIndexTab(page).partTitle(whatElseForms)).toBeVisible();
 });
 

@@ -26,7 +26,7 @@ describe('why Third is on top, on its own page', () => {
   });
 
   test('should raise the card the address names in its pile', async () => {
-    render(<TestApp at={demosAt(thirdOnTop, '?raised=second')}/>);
+    render(<TestApp at={demosAt(thirdOnTop, '?demos-raised=second')}/>);
 
     const raised = await stackingPile.findCardRaised();
 
@@ -34,11 +34,11 @@ describe('why Third is on top, on its own page', () => {
   });
 
   test('should lead back to the accordions tab and on to the part after it, by number and title, with the raised card carried', async () => {
-    render(<TestApp at={demosAt(thirdOnTop, '?raised=second')}/>);
+    render(<TestApp at={demosAt(thirdOnTop, '?demos-raised=second')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Accordions', demosAt('accordions', '?raised=second')],
-      ['Next: 2. How position places a box', demosAt('z-index/how-position-places-a-box', '?raised=second')]
+      ['Previous tab: Accordions', demosAt('accordions', '?demos-raised=second')],
+      ['Next: 2. How position places a box', demosAt('z-index/how-position-places-a-box', '?demos-raised=second')]
     ]);
   });
 
@@ -72,12 +72,12 @@ describe('why Third is on top, on its own page', () => {
   });
 
   test('should link rules at its first use to the exhibit’s source on the accordions tab, with the raised card carried', async () => {
-    render(<TestApp at={demosAt(thirdOnTop, '?raised=second')}/>);
+    render(<TestApp at={demosAt(thirdOnTop, '?demos-raised=second')}/>);
 
     await demoTabs.arrivedOn('Z-index');
 
     expect(demoPage.signpost('rules'))
-      .toHaveAttribute('href', `${demosAt('accordions', '?raised=second')}#exhibit-source-heading`);
+      .toHaveAttribute('href', `${demosAt('accordions', '?demos-raised=second')}#exhibit-source-heading`);
   });
 
   test('should title the page with its tab', async () => {
@@ -125,19 +125,19 @@ describe('a z-index part’s page', () => {
   });
 
   test('leads from the panel to every part, with the reader’s choices carried', async () => {
-    render(<TestApp at={demosAt('z-index/why-9999-still-loses', '?raised=second')}/>);
+    render(<TestApp at={demosAt('z-index/why-9999-still-loses', '?demos-raised=second')}/>);
 
     const index = await partsIndex.find();
 
     expect(partsIndex.addressesIn(index)).toEqual([
-      demosAt('z-index/why-third-is-on-top', '?raised=second'),
-      demosAt('z-index/how-position-places-a-box', '?raised=second'),
-      demosAt('z-index/why-9999-still-loses', '?raised=second'),
-      demosAt('z-index/what-else-forms-a-stacking-context', '?raised=second'),
-      demosAt('z-index/why-a-fixed-banner-still-loses', '?raised=second'),
-      demosAt('z-index/why-the-popover-wins', '?raised=second'),
-      demosAt('z-index/a-modal-with-the-dialog-element', '?raised=second'),
-      demosAt('z-index/lets-build-this-feature', '?raised=second')
+      demosAt('z-index/why-third-is-on-top', '?demos-raised=second'),
+      demosAt('z-index/how-position-places-a-box', '?demos-raised=second'),
+      demosAt('z-index/why-9999-still-loses', '?demos-raised=second'),
+      demosAt('z-index/what-else-forms-a-stacking-context', '?demos-raised=second'),
+      demosAt('z-index/why-a-fixed-banner-still-loses', '?demos-raised=second'),
+      demosAt('z-index/why-the-popover-wins', '?demos-raised=second'),
+      demosAt('z-index/a-modal-with-the-dialog-element', '?demos-raised=second'),
+      demosAt('z-index/lets-build-this-feature', '?demos-raised=second')
     ]);
   });
 

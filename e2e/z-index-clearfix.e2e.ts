@@ -38,7 +38,7 @@ test('stepping the open tray from in the flow to float collapses the parent to a
 
 test('stepping from float to the clearfix gives the parent its floats back', async ({page}) => {
   const tray = clearfixTray(page);
-  await page.goto(`${address}?second-position=absolute&clearfix=float`);
+  await page.goto(`${address}?second-position=absolute&demos-clearfix=float`);
 
   await tray.stepsTo('3 · The clearfix');
 
@@ -47,7 +47,7 @@ test('stepping from float to the clearfix gives the parent its floats back', asy
 
 test('stepping from the clearfix to what we have now leaves the parent holding its floats', async ({page}) => {
   const tray = clearfixTray(page);
-  await page.goto(`${address}?second-position=absolute&clearfix=the-clearfix`);
+  await page.goto(`${address}?second-position=absolute&demos-clearfix=the-clearfix`);
 
   await tray.stepsTo('4 · What we have now');
 

@@ -1,4 +1,5 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
+import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {stackingPile} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -29,14 +30,21 @@ describe('part one’s stacking pile', () => {
     await stackingPile.raise(raised, 'Second');
 
     expect(stackingPile.card(raised, 'Second')).toBeChecked();
-    expect(demoPage.urlSearch()).toHaveTextContent('raised=second');
+    expect(demoPage.urlSearch()).toHaveTextContent('demos-raised=second');
   });
 
   test('should open with the card the address names raised', async () => {
-    render(<TestApp at={demosAt(partOne, '?raised=third')}/>);
+    render(<TestApp at={demosAt(partOne, '?demos-raised=third')}/>);
 
     const raised = await stackingPile.findCardRaised();
 
     expect(stackingPile.card(raised, 'Third')).toBeChecked();
+  });
+
+  test('a pile saved with the old name for its raised card opens with it raised, and reads with the new name', async () => {
+    render(<TestApp at={demosAt(partOne, '?raised=third')}/>);
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-raised=third$/));
+    expect(stackingPile.card(await stackingPile.findCardRaised(), 'Third')).toBeChecked();
   });
 });

@@ -49,8 +49,8 @@ const theSlide = (from: Side): Line[] => [
 ];
 
 export const BannerAtTheWindowsEdge: FC = () => {
-  const {'banner-from': from, updateSearchParams, removeSearchParams} = useSearchParamsObject({
-    'banner-from': schema.literalUnion(...sides)
+  const {'demos-banner-from': from, updateSearchParams, removeSearchParams} = useSearchParamsObject({
+    'demos-banner-from': schema.literalUnion(...sides)
   });
   const bannerId = useId();
   const hydrated = useHydrated();
@@ -65,7 +65,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
         <legend className="comes-from-label caption uppercase">It comes from the</legend>
         {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side} disabled={not(hydrated)}
           className={classNames(sideLook, 'pressed-filled ink')}
-          onClick={() => from === side ? removeSearchParams(['banner-from']) : updateSearchParams({'banner-from': side})}>
+          onClick={() => from === side
+            ? removeSearchParams(['demos-banner-from'])
+            : updateSearchParams({'demos-banner-from': side})}>
           {side}
         </DemoButton>)}
       </fieldset>

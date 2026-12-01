@@ -38,7 +38,7 @@ export const pages: readonly SitePage[] = [
   {name: 'let’s build this feature', path: 'demos/z-index/lets-build-this-feature/', ready: 'main', budgeted: true},
   {
     name: 'let’s build this feature, with the banner coming from the left',
-    path: 'demos/z-index/lets-build-this-feature/?banner-from=left',
+    path: 'demos/z-index/lets-build-this-feature/?demos-banner-from=left',
     ready: 'main',
     loaded: page => page.getByRole('button', {name: 'left', exact: true, pressed: true})
   },

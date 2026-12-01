@@ -95,11 +95,11 @@ const comparedWith = {
 };
 
 export const MenuInTheTopLayer: FC = () => {
-  const {'card-one-z': cardOneZ, updateSearchParams, removeSearchParams} = useSearchParamsObject({
-    'card-one-z': schema.literalUnion('9999')
+  const {'demos-card-one-z': cardOneZ, updateSearchParams, removeSearchParams} = useSearchParamsObject({
+    'demos-card-one-z': schema.literalUnion('9999')
   });
   const raised = is(cardOneZ);
-  const {step: place, choose} = useExhibitStep('list-at', places, 'left-alone');
+  const {step: place, choose} = useExhibitStep('demos-list-at', places, 'left-alone');
   const {verdict, howItGotThere, whereWeMeetIt, rules} = placed[place];
   const listLook = classNames('sort-list plan-mint hairline-outline rounded-corners lifted', place !== 'left-alone' && place);
   const hydrated = useHydrated();
@@ -151,8 +151,8 @@ export const MenuInTheTopLayer: FC = () => {
       <label className="raise-card-one reachable">
         <input type="checkbox" checked={raised} disabled={not(hydrated)}
           onChange={({currentTarget}) => currentTarget.checked
-            ? updateSearchParams({'card-one-z': '9999'})
-            : removeSearchParams(['card-one-z'])}/>
+            ? updateSearchParams({'demos-card-one-z': '9999'})
+            : removeSearchParams(['demos-card-one-z'])}/>
         <span>Curious whether a z-index changes any of this? Give card one <code
           className="monospaced">z-index: 9999</code>.</span>
       </label>

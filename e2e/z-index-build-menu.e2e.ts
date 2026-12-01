@@ -29,7 +29,7 @@ test('the menu anchored to its button opens below the button and follows it when
 
 test('a copied address at the anchor step opens the menu below its button', async ({page}) => {
   const menu = menuBeside(page);
-  await page.goto(`${address}?menu=anchor`);
+  await page.goto(`${address}?demos-menu=anchor`);
 
   await menu.open();
 
@@ -38,7 +38,7 @@ test('a copied address at the anchor step opens the menu below its button', asyn
 
 test('with a second placement and its button near the bottom of the window, the menu opens above the button', async ({page}) => {
   const menu = menuBeside(page);
-  await page.goto(`${address}?menu=second-placement`);
+  await page.goto(`${address}?demos-menu=second-placement`);
 
   await menu.openNearTheBottomOfTheWindow();
 

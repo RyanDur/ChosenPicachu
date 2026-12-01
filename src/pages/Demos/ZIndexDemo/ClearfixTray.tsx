@@ -65,8 +65,8 @@ const markup: Line[] = [
 const firstStep: Step = 'in-the-flow';
 
 export const ClearfixTray: FC = () => {
-  const {clearfix: chosen, updateSearchParams, removeSearchParams} = useSearchParamsObject({
-    clearfix: schema.literalUnion('in-the-flow', 'float', 'the-clearfix', 'what-we-have-now')
+  const {'demos-clearfix': chosen, updateSearchParams, removeSearchParams} = useSearchParamsObject({
+    'demos-clearfix': schema.literalUnion('in-the-flow', 'float', 'the-clearfix', 'what-we-have-now')
   });
   const shown = maybe(chosen);
   const isOpen = shown.map(() => true).orElse(false);
@@ -80,15 +80,15 @@ export const ClearfixTray: FC = () => {
     <details className="clearfix-tray" open={isOpen}
       onToggle={({currentTarget}) => {
         if (currentTarget.open === isOpen) return;
-        if (currentTarget.open) updateSearchParams({clearfix: firstStep});
-        else removeSearchParams(['clearfix']);
+        if (currentTarget.open) updateSearchParams({'demos-clearfix': firstStep});
+        else removeSearchParams(['demos-clearfix']);
       }}>
       <summary className="tray-opener button primary reachable">{isOpen ? 'Close' : 'Show me the clearfix'}</summary>
       <section className="tray-content">
         <p className="caption uppercase" aria-hidden="true">The parent that lost its height</p>
         <section className="lost-height-steps">
           <PillGlider label="The parent that lost its height" name="clearfix" choices={steps} chosen={step}
-            onChosen={next => updateSearchParams({clearfix: next})} wraps/>
+            onChosen={next => updateSearchParams({'demos-clearfix': next})} wraps/>
         </section>
         <p className="paragraph">{story}</p>
         <section className="side-by-side">

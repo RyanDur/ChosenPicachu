@@ -76,7 +76,7 @@ const textsAbove = ['first', 'second', 'third'];
 const textsBelow = ['fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'];
 
 export const MenuBesideItsButton: FC = () => {
-  const {step, numberedSteps, choose} = useExhibitStep('menu', steps, 'popover');
+  const {step, numberedSteps, choose} = useExhibitStep('demos-menu', steps, 'popover');
   const {windowCaption, anchored, flips, rules, verdict, whyItLandsThere} = told[step];
   const sortById = useId();
   const listId = useId();

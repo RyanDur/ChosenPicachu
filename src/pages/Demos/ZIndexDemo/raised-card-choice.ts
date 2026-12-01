@@ -1,6 +1,6 @@
 import {RaisedCard} from '../ReaderSettings';
 import {raisedCardParam} from './raised-card-param';
 
-const defaults: {raised: RaisedCard} = {raised: 'none'};
+const defaults: {'demos-raised': RaisedCard} = {'demos-raised': 'none'};
 
-export const raisedCardChoice = {decoders: {raised: raisedCardParam}, defaults};
+export const raisedCardChoice = {decoders: {'demos-raised': raisedCardParam}, defaults};
