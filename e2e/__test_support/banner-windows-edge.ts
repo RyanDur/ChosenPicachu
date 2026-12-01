@@ -6,6 +6,7 @@ export const bannerWindowsEdge = (page: Page) => {
   const save = exhibit.getByRole('button', {name: 'Save', exact: true});
   const banner = exhibit.getByRole('paragraph').filter({hasText: /^Saved\./});
   const sides = exhibit.getByRole('group', {name: 'It comes from the', exact: true}).getByRole('button');
+  const places = exhibit.getByRole('group', {name: 'It lands', exact: true});
   const dismiss = exhibit.getByRole('button', {name: 'dismiss Saved.', exact: true});
   return {
     sides,
@@ -20,6 +21,8 @@ export const bannerWindowsEdge = (page: Page) => {
     pressesTheLittlePage: (): Promise<void> =>
       exhibit.getByRole('region', {name: 'The banner’s little page', exact: true}).click({position: {x: 4, y: 4}}),
     dismisses: (): Promise<void> => dismiss.click(),
+    landsAt: (named: string): Promise<void> => places.getByRole('button', {name: named, exact: true}).click(),
+    gapsToTheBottomRight: () => inTheWindow.gapsToTheBottomRight(banner),
     centeredInTheWindow: (): Promise<boolean> => inTheWindow.centered(banner)
   };
 };
