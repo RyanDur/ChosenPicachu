@@ -72,6 +72,11 @@
     align-items: center;
     gap: var(--base);
     overflow: visible;
+    pointer-events: none;
+  }
+
+  .banner-item {
+    pointer-events: auto;
   }
 
   .banner-item.closed {

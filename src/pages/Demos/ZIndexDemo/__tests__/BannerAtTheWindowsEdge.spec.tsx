@@ -299,8 +299,8 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     expect(await bannerAtTheWindowsEdge.markedRules()).toEqual([
       '.saved:popover-open {', 'display: flex;', '}', '.goes-down, .goes-up { flex-direction: column; }', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
-      'align-items: center;', 'gap: var(--base);', 'overflow: visible;', '}', '.banner-item.closed {', 'display: none;',
-      '}'
+      'align-items: center;', 'gap: var(--base);', 'overflow: visible;', 'pointer-events: none;', '}', '.banner-item {', 'pointer-events: auto;', '}',
+      '.banner-item.closed {', 'display: none;', '}'
     ]);
   });
 

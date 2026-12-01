@@ -39,6 +39,18 @@ export const bannerWindowsEdge = (page: Page) => {
     },
     pressesTheLittlePage: (): Promise<void> =>
       exhibit.getByRole('region', {name: 'The banner’s little page', exact: true}).click({position: {x: 4, y: 4}}),
+    aPressBetweenTheFirstTwoBannersLandsOnTheWindowsBar: async (): Promise<boolean> => {
+      const bar = exhibit.getByRole('paragraph').filter({hasText: /^The window ·/});
+      const gap = await news.evaluateAll(([first, second]) => ({
+        x: (first.getBoundingClientRect().left + first.getBoundingClientRect().right) / 2,
+        y: (first.getBoundingClientRect().bottom + second.getBoundingClientRect().top) / 2
+      }));
+      return bar.evaluate((shown, {x, y}) => {
+        const {top, bottom} = shown.getBoundingClientRect();
+        window.scrollBy({top: (top + bottom) / 2 - y, behavior: 'instant'});
+        return document.elementFromPoint(x, y) === shown;
+      }, gap);
+    },
     dismisses: (): Promise<void> => dismissOf('Saved.').click(),
     landsAt: (named: string): Promise<void> => places.getByRole('button', {name: named, exact: true}).click(),
     atTheBottomRight: (): Promise<boolean> => inTheWindow.atTheBottomRight(banner),

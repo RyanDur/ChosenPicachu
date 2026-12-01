@@ -325,3 +325,13 @@ test('with one banner up, choosing “below” and pressing Save adds a second b
   await expect(exhibit.news).toHaveText([/^Saved\./, /^Copied\./]);
   await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
 });
+
+test('with two banners up, a press in the gap between them lands on the window’s bar beneath', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+  await exhibit.saves();
+
+  await expect.poll(exhibit.aPressBetweenTheFirstTwoBannersLandsOnTheWindowsBar).toBe(true);
+});
