@@ -6,7 +6,7 @@ import {maybe} from '@ryandur/sand';
 import {User} from '../profile';
 import {useCarriedAddress} from '@navigation/search-params';
 import {openings} from '../openings';
-import {useAddingPlaces} from '../useAddingPlaces';
+import {useAddingPlaces} from '@pages/Users';
 
 type UserMenuAttributes = {
   user: User;
