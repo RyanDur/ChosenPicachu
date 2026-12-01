@@ -11,7 +11,7 @@ export {paintsAtOnce} from './paintsAtOnce';
 export {phoneQuery} from './phoneQuery';
 export {popovers} from './popovers';
 export {PushedLast} from './PushedLast';
-export {SectionRenaming} from './SectionRenaming';
+export {PageRenaming} from './PageRenaming';
 export {typedValues} from './typedValues';
 export {usePageFocus} from './usePageFocus';
 export {usePagePaints} from './usePagePaints';

@@ -4,7 +4,7 @@ import {FC, PropsWithChildren} from 'react';
 import './index.css';
 import './BasePage.css';
 import {environment} from '@transport';
-import {centeredMainLook, Frame, Header, PageError, SectionRenaming, usePushedLast} from '@page';
+import {centeredMainLook, Frame, Header, PageError, PageRenaming, usePushedLast} from '@page';
 import {classNames} from '@components';
 import names from '@navigation/names.json';
 import {SiteProviders} from './SiteProviders';
@@ -45,4 +45,4 @@ export const ErrorBoundary: FC = () =>
     <Banners/>
   </BannerProvider>;
 
-export const Root: FC = () => <SectionRenaming><Frame><Outlet/></Frame></SectionRenaming>;
+export const Root: FC = () => <PageRenaming><Frame><Outlet/></Frame></PageRenaming>;
