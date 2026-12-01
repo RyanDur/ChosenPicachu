@@ -80,7 +80,8 @@ const PriceStory: FC = () =>
           <Says>The charts draw only the newest 1,500 trades.</Says>
           <Says>The trades reach the store in batches: one each time the browser paints, one every 1,500 trades while
             the tab is hidden, and one with whatever is left when the feed closes. The same store holds the last hour
-            for <DemoLink to={liveTableAt}>the Tables tab’s live table</DemoLink>.</Says>
+            for <DemoLink to={liveTableAt}>the Tables tab’s live table</DemoLink>. The store also keeps the last
+            delivery, which the Tables tab’s live table names.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
