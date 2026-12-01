@@ -9,8 +9,8 @@ type Held = {
   readonly agedOut: Tally;
 };
 
-export const holdings = {
-  nothing: {history: [], streamed: [], agedOut: tradeTotals.noTally} satisfies Held,
+export const heldTrades = {
+  none: {history: [], streamed: [], agedOut: tradeTotals.noTally} satisfies Held,
   rows: ({history, streamed, agedOut}: Held): readonly Measures[] =>
     tradeTotals.perLookback(recentTrades.hydrated(history, streamed), agedOut).map(cells.from)
 };

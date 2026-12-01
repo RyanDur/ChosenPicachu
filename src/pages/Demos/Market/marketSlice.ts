@@ -9,7 +9,7 @@ import {Measures, cells} from './cells';
 import {Tally, tradeTotals} from './trade-totals';
 import {recentTrades} from './recent-trades';
 import {MarketAction} from './marketActions';
-import {holdings} from './holdings';
+import {heldTrades} from './held-trades';
 
 export type HistoryStatus = 'waiting' | 'arrived' | 'refused' | 'unasked';
 
@@ -32,8 +32,8 @@ export type MarketState = {
 const noTrades: TradesState = {
   ...liveTrades.opening,
   historyStatus: 'waiting',
-  ...holdings.nothing,
-  rowsLastShown: holdings.rows(holdings.nothing)
+  ...heldTrades.none,
+  rowsLastShown: heldTrades.rows(heldTrades.none)
 };
 
 const settled = (trades: TradesState, history: readonly Trade[], streamed: readonly Trade[]): TradesState => {
@@ -46,7 +46,7 @@ const settled = (trades: TradesState, history: readonly Trade[], streamed: reado
     history: history.filter(fresh),
     streamed: streamed.filter(fresh),
     agedOut,
-    rowsLastShown: holdings.rows(trades)
+    rowsLastShown: heldTrades.rows(trades)
   };
 };
 
@@ -60,7 +60,7 @@ const tradesReducer = (trades: TradesState, action: MarketAction): TradesState =
       [...trades.streamed, ...action.trades]);
     case 'historyArrived': {
       const hydrated = settled(trades, action.trades, trades.streamed);
-      return {...hydrated, historyStatus: 'arrived', rowsLastShown: holdings.rows(hydrated)};
+      return {...hydrated, historyStatus: 'arrived', rowsLastShown: heldTrades.rows(hydrated)};
     }
     case 'historyRefused': return {...trades, historyStatus: 'refused'};
     case 'historyUnasked': return {...trades, historyStatus: 'unasked'};
