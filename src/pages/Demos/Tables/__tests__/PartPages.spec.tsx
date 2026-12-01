@@ -507,9 +507,9 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(listings.workingCode(await tablesTab.exhibit(standingStill))).toEqual([
       ['StillTable/StillTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/StillTable.tsx'],
-      ['StillTable/HeaderCell.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/HeaderCell.tsx'],
-      ['StillTable/RowHeaderCell.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/RowHeaderCell.tsx'],
-      ['StillTable/NumberCell.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/NumberCell.tsx'],
+      ['StillTable/headerCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/headerCellLook.ts'],
+      ['StillTable/rowHeaderLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/rowHeaderLook.ts'],
+      ['StillTable/numberCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberCellLook.ts'],
       ['Tables/useMarketSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useMarketSnapshot.ts'],
       ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
       ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],

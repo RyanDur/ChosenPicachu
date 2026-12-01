@@ -3,9 +3,9 @@ import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, 
 import {useControls} from '../Controls';
 import type {World} from '../ReaderSettings';
 import stillTableSource from './Builds/StillTable/StillTable.tsx?sample';
-import headerCellSource from './Builds/StillTable/HeaderCell.tsx?sample';
-import rowHeaderCellSource from './Builds/StillTable/RowHeaderCell.tsx?sample';
-import numberCellSource from './Builds/StillTable/NumberCell.tsx?sample';
+import headerCellLookSource from './Builds/StillTable/headerCellLook.ts?sample';
+import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
+import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';
 import stillHtml from './Builds/StillTable/still-table.html?sample';
 import stillCss from './Builds/StillTable/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
@@ -52,33 +52,29 @@ const markupPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading="React · under each piece, what it means and when it runs">
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.elided(carve.elided(carve.withoutImports(stillTableSource),
-        '<HeaderCell className="buys">', '</tr>', eachMeasureInJsx),
+        'className={`buys ', '</tr>', eachMeasureInJsx),
       '{row.buys.display}', '</tr>)}', eachMeasureInJsx)}/></PieceCode>
-      <PieceNote when="Runs each time the page is drawn.">The table, written with components. A component is a
-        function that writes a piece of the page, as the z-index tab explains. <code
-        className="monospaced">HeaderCell</code> writes a header cell, <code
-        className="monospaced">RowHeaderCell</code> the cell that names a row, and <code
-        className="monospaced">NumberCell</code> a cell that holds a number. The rows come in as a prop, filled from
-        the exchange by the script below. <code className="monospaced">aria-busy</code> tells a screen reader the
-        numbers are still on their way. The section around the table takes <code
-        className="monospaced">tabindex="0"</code>, so a keyboard can reach it and scroll a table wider than the
-        page.</PieceNote>
+      <PieceNote when="Runs each time the page is drawn.">The table, written with the browser’s own elements: a th for
+        each header, a th to start each row, and a td for each number. <code className="monospaced">scope="col"</code> says
+        a header names every cell under it, and <code className="monospaced">scope="row"</code> every cell beside it,
+        so a screen reader says each number with its lookback and its measure. The rows come from the market, filled
+        once by the script below, and <code className="monospaced">aria-busy</code> tells a screen reader the numbers
+        are still on their way. The section around the table takes <code className="monospaced">tabindex="0"</code>,
+        so a keyboard can reach it and scroll a table wider than the page.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.withoutImports(headerCellSource)}/></PieceCode>
-      <PieceNote when="Runs for each column, each time the page is drawn.">What <code
-        className="monospaced">HeaderCell</code> writes: one th. <code className="monospaced">scope="col"</code> says
-        the header names every cell under it, so a screen reader can say “trades” with each number in that column. Its
-        classes are the column’s own word, then <code className="monospaced">header-cell</code> and <code
-        className="monospaced">cell</code>, then the rule after the cell and the bar below it.</PieceNote>
+      <PieceCode><InkedLines label="TS" lines={carve.withoutImports(headerCellLookSource)}/></PieceCode>
+      <PieceNote when="Never changes.">The classes every header cell wears after its column’s own word: <code
+        className="monospaced">header-cell</code> and <code className="monospaced">cell</code>, then the rule after
+        the cell and the bar below it.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
-        ...carve.withoutImports(rowHeaderCellSource), lines.blank, ...carve.withoutImports(numberCellSource)
+        ...carve.withoutImports(rowHeaderLookSource), lines.blank, ...carve.withoutImports(numberCellLookSource)
       ]}/></PieceCode>
-      <PieceNote when="Runs for each row, each time the page is drawn.">One th to start each row and one td for each
-        number. <code className="monospaced">scope="row"</code> says the row header names every cell beside it, so the
-        lookback is said with each number in the row.</PieceNote>
+      <PieceNote when="Never changes.">The classes for the cell that names a row and for each number: <code
+        className="monospaced">row-header</code> first on the one that names the row, then <code
+        className="monospaced">cell</code>, the rule after it and the rule below it.</PieceNote>
     </Piece>
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading="HTML · under each piece, what it means and when it changes">
@@ -189,7 +185,7 @@ const scriptPieces: Record<World, ReactNode> = {
 const fetchCode = [snapshotSource, recentTradesSource, tradeTotalsSource, cellsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [stillTableSource, headerCellSource, rowHeaderCellSource, numberCellSource, snapshotHookSource,
+  react: [stillTableSource, headerCellLookSource, rowHeaderLookSource, numberCellLookSource, snapshotHookSource,
     ...fetchCode, stillCss, surfaceCss].map(({path}) => path),
   vanilla: [stillHtml, stillScriptSource, fillSource, ...fetchCode, stillCss, surfaceCss].map(({path}) => path)
 };
