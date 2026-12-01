@@ -6,10 +6,10 @@ import motionCss from '@components/DragSortableTable/motion.css?frame';
 import menuCss from '@components/Menu/Menu.css?frame';
 import {Exchange} from '@pages/Demos/Market';
 import aggregationsCss from '../Aggregations.css?frame';
-import scaffold from './frame.html?raw';
 import frameJs from './frame.main.ts?frame';
 import tableHtml from './table.html?raw';
 import {Sheet, siteSheets} from '../../Stage';
+import {framed} from './framed';
 
 const sheets: Sheet[] = [
   ...siteSheets,
@@ -22,14 +22,11 @@ const sheets: Sheet[] = [
   {name: 'Aggregations.css', css: aggregationsCss}
 ];
 
-const assembled = (environment: Exchange): string => {
-  const cascade = sheets.map(({css}) => css).join('\n');
-  return scaffold
-    .replace('/* the cascade */', () => cascade)
-    .replace('<!-- the table as it starts -->', () => tableHtml)
-    .replace('/* the environment */', () => `window.__environment = ${JSON.stringify(environment)};`)
-    .replace('/* the shell */', () => frameJs);
-};
+const assembled = (environment: Exchange): string => framed({
+  sheets,
+  html: tableHtml,
+  scripts: `<script>window.__environment = ${JSON.stringify(environment)};</script>\n<script type="module">${frameJs}</script>`
+});
 
 type FrameAssembly = {
   sheets: Sheet[];
