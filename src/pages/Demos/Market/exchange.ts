@@ -85,7 +85,10 @@ const batchedPerFrame = (paints: Paints, dispatch: Dispatch): FrameBatch => {
 const historyOf = (base: string, product: string, dispatch: Dispatch, onTrouble: Trouble): Closer => {
   const fetching = recentTrades.load(base, product)
     .onSuccess(trades => dispatch(marketActions.historyArrived(trades)))
-    .onFailure(cause => onTrouble({type: 'historyRefused', cause}));
+    .onFailure(cause => {
+      dispatch(marketActions.historyRefused());
+      onTrouble({type: 'historyRefused', cause});
+    });
   return () => fetching.cancel();
 };
 

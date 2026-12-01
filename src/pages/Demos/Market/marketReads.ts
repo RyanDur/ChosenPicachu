@@ -5,7 +5,7 @@ import {Period} from './Period';
 import {PeriodHistory} from './period-history';
 import {Measured, Measures, cells} from './cells';
 import {arrangedView} from './arrangedView';
-import {MarketState, TradesState} from './marketSlice';
+import {HistoryStatus, MarketState, TradesState} from './marketSlice';
 import {heldRows} from './held-rows';
 
 const markedRows = (trades: TradesState): Measures[] =>
@@ -16,6 +16,7 @@ type MarketReads = {
   rows: (state: MarketState) => readonly Measures[];
   liveTrades: (state: MarketState) => readonly Trade[];
   feedStatus: (state: MarketState) => LiveTradesState['status'];
+  historyStatus: (state: MarketState) => HistoryStatus;
   periodHistoryOf: (period: Period) => (state: MarketState) => PeriodHistory;
 };
 
@@ -24,5 +25,6 @@ export const marketReads: MarketReads = {
   rows: ({arrangement, trades}) => arrangedView.rowsOf(arrangement, markedRows(trades)),
   liveTrades: ({trades}) => trades.trades,
   feedStatus: ({trades}) => trades.status,
+  historyStatus: ({trades}) => trades.historyStatus,
   periodHistoryOf: period => ({candles}) => candles[period]
 };
