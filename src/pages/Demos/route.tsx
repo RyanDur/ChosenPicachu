@@ -3,7 +3,8 @@ import {Outlet, useLocation} from 'react-router';
 import {Maybe} from '@ryandur/sand';
 import {Header, Listing, mainLook, PageError} from '@page';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
-import {RenamedChoices} from '@navigation/renamed-choices';
+import {RenamingAsWritten} from '@navigation/renamed-choices';
+import {renamedNames} from '@navigation/search-params';
 import names from '@navigation/names.json';
 import {DemoTopics} from './demo-topics';
 import {demoTab} from './demo-tab';
@@ -64,12 +65,14 @@ const useAddressedDemo = (): AddressedDemo => addressed(demoAt(useLocation().pat
 const DemoHeader: FC = () => useAddressedDemo().whenShown(({topic, pageName, listed}) =>
   <Header pageName={pageName} heading={headingOf(topic)} listed={listed}/>);
 
-export const ErrorBoundary: FC = () => <RenamedChoices renamed={renamedChoices}>
-  <DemoHeader/><main className={mainLook}><PageError/></main>
-</RenamedChoices>;
+export const ErrorBoundary: FC = () => <renamedNames.OldToNew.Provider value={renamedChoices}>
+  <RenamingAsWritten/><DemoHeader/><main className={mainLook}><PageError/></main>
+</renamedNames.OldToNew.Provider>;
 
 export const Room: FC = () => useAddressedDemo().shownOr(
-  ({topic}) => <RenamedChoices renamed={renamedChoices}><DemoHeader/><main className={mainLook}><Trading>
-    <ShownTopic value={topic}><DemosPage><Outlet/></DemosPage></ShownTopic>
-  </Trading></main></RenamedChoices>,
+  ({topic}) => <renamedNames.OldToNew.Provider value={renamedChoices}>
+    <RenamingAsWritten/><DemoHeader/><main className={mainLook}><Trading>
+      <ShownTopic value={topic}><DemosPage><Outlet/></DemosPage></ShownTopic>
+    </Trading></main>
+  </renamedNames.OldToNew.Provider>,
   () => <NoSuchRoom/>);
