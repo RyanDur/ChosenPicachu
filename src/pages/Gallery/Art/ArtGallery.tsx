@@ -11,14 +11,14 @@ import './Gallery.css';
 import {StandIn} from '@pages/Gallery/StandIn';
 
 export const ArtGallery: FC = () => {
-  const {wall, dispatch, page, size, search, 'gallery-tab': tab} = useGallery();
+  const {wall, dispatch, page, size, search, 'gallery-tab': museum} = useGallery();
   const dispatchBanner = useBannerDispatch();
 
   useEffect(() => museumReply.ask(
-    maybe(tab).map(source => () => artResource.getAll({page, size, search, source})),
+    maybe(museum).map(source => () => artResource.getAll({page, size, search, source})),
     dispatch,
     error => dispatchBanner(bannerChange.raised(trouble.with('the museum')(error)))
-  ), [page, search, tab, size, dispatch, dispatchBanner]);
+  ), [page, search, museum, size, dispatch, dispatchBanner]);
 
   return <>
     <ul id="art-gallery">
