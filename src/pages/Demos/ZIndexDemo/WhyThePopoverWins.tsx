@@ -54,7 +54,7 @@ export const WhyThePopoverWins: FC = () => <>
         page that something happened, such as a click, a key or a popover opening, and script can ask to hear it. When
         the reader ticks or clears the checkbox, or picks a place for the list, the browser sends a change event. The
         address holds both choices, so a copied link opens with card one raised or the list placed. Script writes
-        card-one-z and list-at into the address, and the exhibit reads its words from there.</p>
+        demos-card-one-z and demos-list-at into the address, and the exhibit reads its words from there.</p>
     </li>
     <li className="run">
       <p className="paragraph">With the old way, any card around the menu that forms a stacking context traps it, as
