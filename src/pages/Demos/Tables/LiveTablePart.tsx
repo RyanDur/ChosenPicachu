@@ -25,6 +25,7 @@ import liveScriptSource from './Builds/LiveTable/Vanilla/live.main.ts?sample';
 import stillCss from './Builds/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
 import {DataPath, Term} from './Recipe';
+import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableInItsWorld} from './LiveTableInItsWorld';
 import {WorldDial} from './WorldDial';
@@ -38,7 +39,7 @@ const opening = <>
       part {chartsBook.ordinalOf(opensTheSocket)}</DemoLink> opens the socket and checks each message, so this part
     does not build it again.</p>
   <p className="paragraph">What is new here is where a trade goes once it has passed its checks. State is the values a
-    page holds and draws from. This page keeps its state in a <Term word="store">store</Term>: one plain object that
+    page holds and draws from, as taught in the z-index part <PartLink part="why-the-popover-wins"/>. This page keeps its state in a <Term word="store">store</Term>: one plain object that
     holds the state and answers when asked. Nothing writes to the store directly. The socket tells it what happened
     with an <Term word="action">action</Term>, a small record such as “a trade arrived”, and the store works out its
     next state from that.</p>
@@ -81,8 +82,9 @@ const storePieces = <>
       ...carve.unit(marketSliceSource, 'export const marketSlice ='), lines.blank,
       ...carve.unit(marketStoreSource, 'export const marketStore =')
     ]}/></PieceCode>
-    <PieceNote when="Runs once, when the page’s script starts.">The store joins the trades with the page’s other
-      slices, and takes the exchange as middleware, so every action passes through it first.</PieceNote>
+    <PieceNote when="Runs once, when the page’s script starts.">The store joins the trades with the rest of the
+      page’s state, each part kept by its own reducer, and takes the exchange as middleware, so every action passes
+      through it first.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
@@ -137,8 +139,8 @@ const scriptPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const fill =')}/></PieceCode>
       <PieceNote when="Runs once, when the frame loads. What it subscribes runs each time the state changes.">The frame
-        builds a store of its own over a socket of its own. Each time the state changes, it writes the rows and, if
-        the market refused the recent past, shows the line under the table.</PieceNote>
+        builds a store of its own over a socket of its own. Each time the state changes, it writes the rows and says
+        under the table when the feed stopped or the market refused the recent past.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
