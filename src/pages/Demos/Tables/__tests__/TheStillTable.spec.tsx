@@ -19,7 +19,7 @@ describe('the still table on its part', () => {
     expect(stillTable.numberAt('this hour', 'trades')).toBe('—');
   });
 
-  test('fills its numbers from the market’s recent trades, once', async () => {
+  test('fills its numbers from the market’s recent trades', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     render(<TestApp at={theStillTablesPage}/>);
 
