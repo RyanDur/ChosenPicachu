@@ -7,6 +7,6 @@ export const ToLiveChoices: FC = () => {
   const [params] = useSearchParams();
   const {pathname, hash} = useLocation();
   const hydrated = useHydrated();
-  return hydrated && [...params.keys()].some(retiredChoices.has) &&
+  return hydrated && [...params.keys()].some(retiredChoices.named) &&
     <Navigate replace to={{pathname, search: retiredChoices.searchWithout(params), hash}}/>;
 };
