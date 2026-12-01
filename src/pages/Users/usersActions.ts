@@ -11,8 +11,8 @@ export type UsersAction =
   | {readonly type: 'userAddSent'}
   | {readonly type: 'userAddConfirmed'}
   | {readonly type: 'userAddRefused'}
-  | {readonly type: 'userUpdated'; readonly edit: UserEdit}
-  | {readonly type: 'userRemoved'; readonly user: User}
+  | {readonly type: 'userUpdated'; readonly edit: UserEdit; readonly place: string}
+  | {readonly type: 'userRemoved'; readonly user: User; readonly place: string}
   | {readonly type: 'friendAdded'; readonly userId: string; readonly friendId: string}
   | {readonly type: 'friendRemoved'; readonly userId: string; readonly friendId: string};
 
@@ -25,8 +25,8 @@ type UsersActions = {
   userAddSent: () => UsersAction;
   userAddConfirmed: () => UsersAction;
   userAddRefused: () => UsersAction;
-  userUpdated: (user: User) => UsersAction;
-  userRemoved: (user: User) => UsersAction;
+  userUpdated: (user: User, place: string) => UsersAction;
+  userRemoved: (user: User, place: string) => UsersAction;
   friendAdded: (userId: string, friendId: string) => UsersAction;
   friendRemoved: (userId: string, friendId: string) => UsersAction;
 };
@@ -40,8 +40,8 @@ export const usersActions: UsersActions = {
   userAddSent: () => ({type: 'userAddSent'}),
   userAddConfirmed: () => ({type: 'userAddConfirmed'}),
   userAddRefused: () => ({type: 'userAddRefused'}),
-  userUpdated: ({friends: _friends, ...edit}) => ({type: 'userUpdated', edit}),
-  userRemoved: user => ({type: 'userRemoved', user}),
+  userUpdated: ({friends: _friends, ...edit}, place) => ({type: 'userUpdated', edit, place}),
+  userRemoved: (user, place) => ({type: 'userRemoved', user, place}),
   friendAdded: (userId, friendId) => ({type: 'friendAdded', userId, friendId}),
   friendRemoved: (userId, friendId) => ({type: 'friendRemoved', userId, friendId})
 };

@@ -1,6 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useState, useSyncExternalStore} from 'react';
 import {useNavigate} from 'react-router';
-import {Paths} from '@navigation';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {HTTPError, trouble} from '@transport';
 import {useEnvironment} from '@environment';
@@ -19,7 +18,7 @@ export const UsersProvider: FC<PropsWithChildren> = ({children}) => {
   const {workers} = useEnvironment();
   const [store] = useState(() => usersStore(syncing(
     usersApi,
-    () => navigate(Paths.users),
+    place => navigate(place),
     error => dispatchBanner(bannerChange.raised(trouble.with('the users server')(error)))
   )));
   const state = useSyncExternalStore(store.subscribe, () => store.state, () => usersSlice.initial);
