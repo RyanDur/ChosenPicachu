@@ -298,7 +298,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=up')}/>);
 
     expect(await bannerAtTheWindowsEdge.markedRules()).toEqual([
-      '.saved:popover-open {', 'display: flex;', '}', '.goes-up { flex-direction: column; }', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
+      '.saved:popover-open {', 'display: flex;', '}', '.goes-down, .goes-up { flex-direction: column; }', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
       'align-items: center;', 'gap: var(--base);', 'overflow: visible;', '}', '.banner-item.closed {', 'display: none;',
       '}'
     ]);
