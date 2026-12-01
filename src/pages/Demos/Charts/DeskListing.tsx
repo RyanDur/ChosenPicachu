@@ -18,15 +18,19 @@ export const DeskListing: FC = () =>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'const seatingOf'), lines.blank,
+        ...carve.unit(deskSource, 'const seatedBy'), lines.blank,
         ...carve.unit(deskSource, 'const reading'), lines.blank,
         ...carve.unit(deskSource, 'const dealt')
       ]}/></PieceCode>
       <PieceNote when={drawn}>Reads the address. The address is text anyone can type, so we check it before we use
         it. <code className="monospaced">seatingOf</code> hands back a Maybe, which the <DemoLink
         to={maybeTaughtAt}>Pressure part</DemoLink> explains: an entry that names no chart becomes nothing,
-        and <code className="monospaced">reading</code> leaves it out. A chart named twice is kept once. If nothing is
-        left, the desk gets the price line. Each entry it leaves out is noted too, and the page lists them under “What
-        the page left out”.</PieceNote>
+        and <code className="monospaced">reading</code> leaves it out. An entry is a chart’s name, with its period
+        after a colon when it isn’t the hour. A period given to a chart that has none, or a period the page doesn’t
+        know, leaves the chart on the hour, and that is noted too. <code className="monospaced">either</code> takes two
+        functions: the first gets the seating when there is one, the second runs when there is none. A chart named
+        twice is kept once. If nothing is left, the desk gets the price line. Each entry it leaves out is noted too,
+        and the page lists them under “What the page left out”.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
