@@ -113,8 +113,8 @@ const pageOf: Record<Build, string> = {
   'the details build': platformPage
 };
 
-const showing = (build: Build, style: 'reveal' | 'drawer' | 'static' = 'reveal'): string =>
-  `${pageOf[build]}?demos-fold-type=${exclusiveBuilds.includes(build) ? 'exclusive' : 'inclusive'}&demos-fold-motion=${style}`;
+const showing = (build: Build, foldMotion: 'reveal' | 'drawer' | 'static' = 'reveal'): string =>
+  `${pageOf[build]}?demos-fold-type=${exclusiveBuilds.includes(build) ? 'exclusive' : 'inclusive'}&demos-fold-motion=${foldMotion}`;
 
 const detailsBuilds: Build[] = ['the inclusive details build', 'the details build'];
 
