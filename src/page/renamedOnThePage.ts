@@ -1,4 +1,5 @@
-import {maybe} from '@ryandur/sand';
+import {matchPath} from 'react-router';
+import {is, maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {renamedChoices as demosRenamed} from '@pages/Demos';
 import {renamedChoices as galleryRenamed} from '@pages/Gallery';
@@ -10,7 +11,7 @@ const pages: readonly (readonly [string, ReadonlyMap<string, string>])[] = [
   [Paths.artGallery, galleryRenamed]
 ];
 
-const pageHolding = (pathname: string) => pages.find(([page]) => pathname.startsWith(page));
+const pageHolding = (pathname: string) => pages.find(([page]) => is(matchPath({path: page, end: false}, pathname)));
 
 export const renamedOnThePage = {
   under: (pathname: string): ReadonlyMap<string, string> =>
