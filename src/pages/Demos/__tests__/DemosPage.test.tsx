@@ -190,14 +190,14 @@ describe('The Demos page', () => {
   });
 
   test('an old tables address with its dials lands on the Tables tab with its dials kept', async () => {
-    const from = `${Paths.demos}?tab=tables&demos-world=vanilla`;
+    const from = `${Paths.demos}?tab=tables&world=vanilla`;
     render(<TestApp at={from}/>);
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables', '?demos-world=vanilla'));
   });
 
   test('an old drag sort address with its pace lands on the Drag sort tab with its pace kept', async () => {
-    const from = `${Paths.demos}?tab=dragAndDrop&demos-pace=lazy`;
+    const from = `${Paths.demos}?tab=dragAndDrop&pace=lazy`;
     render(<TestApp at={from}/>);
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-pace=lazy'));
