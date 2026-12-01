@@ -53,8 +53,8 @@ const StartsWhereTheStoreWasBuilt: FC = () => {
   return <p className="paragraph">
     This tutorial starts where part {startingAt.ordinal} of the tables tab,
     “<DemoLink to={to}>{startingAt.name}</DemoLink>”, ends,
-    with the page’s store, the table’s own store and the actions each one takes through its dispatch. If
-    those are new to you, read that part first.
+    with the page’s store and the actions it takes through its dispatch. If those are new to you, read that part
+    first.
   </p>;
 };
 

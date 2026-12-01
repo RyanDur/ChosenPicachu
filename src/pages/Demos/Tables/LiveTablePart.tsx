@@ -1,0 +1,184 @@
+import {FC, ReactNode} from 'react';
+import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, carve, lines} from '../Recipe';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {chartsBook} from '@pages/Demos/Charts';
+import {useControls} from '../Controls';
+import type {World} from '../ReaderSettings';
+import marketActionsSource from '../Market/marketActions.ts?sample';
+import exchangeSource from '../Market/exchange.ts?sample';
+import marketSliceSource from '../Market/marketSlice.ts?sample';
+import marketStoreSource from '../Market/marketStore.ts?sample';
+import heldRowsSource from '../Market/held-rows.ts?sample';
+import marketReadsSource from '../Market/marketReads.ts?sample';
+import tradeTotalsSource from '../Market/trade-totals.ts?sample';
+import cellsSource from '../Market/cells.ts?sample';
+import liveTableSource from './Builds/LiveTable/LiveTable.tsx?sample';
+import liveSnapshotSource from './Builds/LiveTable/useLiveSnapshot.ts?sample';
+import liveHtml from './Builds/LiveTable/Vanilla/live-table.html?sample';
+import fillSource from './Builds/LiveTable/Vanilla/fill.ts?sample';
+import numberCellSource from './Builds/NumberCell/number-cell.ts?sample';
+import liveScriptSource from './Builds/LiveTable/Vanilla/live.main.ts?sample';
+import stillCss from './Builds/still-table.css?sample';
+import surfaceCss from '../../../styles/surface.css?sample';
+import {DataPath, Term} from './Recipe';
+import {LiveExhibit} from './LiveExhibit';
+import {LiveTableInItsWorld} from './LiveTableInItsWorld';
+import {WorldDial} from './WorldDial';
+
+const opensTheSocket = 'price';
+
+const opening = <>
+  <p className="paragraph">Part 4 filled the table once, from one call to the exchange for its last thousand trades.
+    The store’s first load is that same call. What this part adds is the feed: the trades that keep arriving after it,
+    from the same feed the charts draw. <DemoLink to={chartsBook.address(opensTheSocket)}>Charts
+      part {chartsBook.ordinalOf(opensTheSocket)}</DemoLink> opens the socket and checks each message, so this part
+    does not build it again.</p>
+  <p className="paragraph">What is new here is where a trade goes once it has passed its checks. State is the values a
+    page holds and draws from. This page keeps its state in a <Term word="store">store</Term>: one plain object that
+    holds the state and answers when asked. Nothing writes to the store directly. The socket tells it what happened
+    with an <Term word="action">action</Term>, a small record such as “a trade arrived”, and the store works out its
+    next state from that.</p>
+  <p className="paragraph">The table never hears from the socket. It asks the store for its rows, and the store works
+    the rows out from the trades it holds. For each lookback it counts the trades, splits the buys from the sells, adds
+    up the volume, and finds the vwap and the first and last price. A lookback is measured back from the newest trade,
+    so “this minute” is every trade less than a minute older than the newest one.</p>
+  <p className="paragraph">Each time the state changes, we write the rows into the table, and only into the cells whose
+    text changed.</p>
+</>;
+
+const scriptHeading = 'Script · under each piece, what it means and when it runs';
+
+const storePieces = <>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.between(marketActionsSource, "| {readonly type: 'tradesArrived'", 'readonly trades: readonly Trade[]}'),
+      lines.blank,
+      ...carve.between(marketActionsSource, '  tradesArrived: trades =>', 'trades})')
+    ]}/></PieceCode>
+    <PieceNote when="Runs once for each paint that brings trades.">An action says
+      what happened: these trades arrived. The socket can bring several trades between two paints, so they travel
+      together, in one action.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(exchangeSource, 'const deliver =')}/></PieceCode>
+    <PieceNote when="Runs before each paint that follows a trade.">The exchange is <Term
+      word="middleware">middleware</Term>. It holds each trade that passes its checks and, before the next paint, hands
+      them all to the store as one action.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(marketSliceSource, 'const tradesReducer =')}/></PieceCode>
+    <PieceNote when="Runs on every action.">The <Term word="reducer">reducer</Term> takes the trades as they were
+      and an action, and returns the trades as they now are. New trades join the stream, and the recent past arrives
+      or is refused. <code className="monospaced">settled</code> keeps the last hour, and counts the session’s older
+      trades as one tally.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(marketSliceSource, 'export const marketSlice ='), lines.blank,
+      ...carve.unit(marketStoreSource, 'export const marketStore =')
+    ]}/></PieceCode>
+    <PieceNote when="Runs once, when the page’s script starts.">The store joins the trades with the page’s other
+      slices, and takes the exchange as middleware, so every action passes through it first.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(heldRowsSource, 'export const heldRows ='), lines.blank,
+      ...carve.unit(marketReadsSource, 'const markedRows =')
+    ]}/></PieceCode>
+    <PieceNote when="Runs each time the state changes.">The rows are worked out when they are asked for. The store
+      keeps only the rows last shown, so each number can say which way the newest trades moved it.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const lookbacks =')}/></PieceCode>
+    <PieceNote when="Never changes.">The lookbacks, each with how far back it reaches.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const perLookback =')}/></PieceCode>
+    <PieceNote when="Runs each time trades arrive.">Each lookback takes the trades inside it, measured back from the
+      newest. The session also counts the trades that aged out of the hour.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(tradeTotalsSource, 'const tallied ='), lines.blank,
+      ...carve.unit(tradeTotalsSource, 'const totalsOf =')
+    ]}/></PieceCode>
+    <PieceNote when="Runs for each lookback, each time trades arrive.">A tally counts the trades, splits the buys from
+      the sells, adds up the volume, and keeps the first and last price. The vwap and the change are worked out from
+      it.</PieceNote>
+  </Piece>
+</>;
+
+const scriptPieces: Record<World, ReactNode> = {
+  react: <AnnotatedListing heading={scriptHeading}>
+    {storePieces}
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(liveSnapshotSource, 'export const useLiveSnapshot ='), lines.blank,
+        ...carve.between(liveTableSource, '<td className={numberCellLook} data-ticked={row.trades.ticked}>',
+          '</td>')
+      ]}/></PieceCode>
+      <PieceNote when="Runs each time the state changes.">The table reads its rows from the store. Until the recent
+        past arrives, it shows part 4’s dashes. Each number carries <code className="monospaced">data-ticked</code>,
+        up or down, and a screen reader hears the same word.</PieceNote>
+    </Piece>
+  </AnnotatedListing>,
+  vanilla: <AnnotatedListing heading={scriptHeading}>
+    {storePieces}
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(numberCellSource, 'const write =')}/></PieceCode>
+      <PieceNote when="Runs for each cell, each time the state changes.">A cell is written only when its number or
+        its mark changed. The mark is <code className="monospaced">data-ticked</code>, and the word a screen reader
+        says.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const fill =')}/></PieceCode>
+      <PieceNote when="Runs once, when the frame loads. What it subscribes runs each time the state changes.">The frame
+        builds a store of its own over a socket of its own. Each time the state changes, it writes the rows and, if
+        the market refused the recent past, shows the line under the table.</PieceNote>
+    </Piece>
+  </AnnotatedListing>
+};
+
+const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it means and when it changes">
+  <Piece>
+    <PieceCode><InkedLines label="CSS" lines={[
+      ...carve.between(surfaceCss, "  [data-ticked='up'] {", 'inset 0 calc(-1 * (var(--hairline-x-2)'),
+      lines.plain('}')
+    ]}/></PieceCode>
+    <PieceNote when="Never changes.">A number the newest trades raised is tinted mint, with a line above it. One they
+      lowered is tinted orange, with a line below it, so the direction does not rest on color alone.</PieceNote>
+  </Piece>
+</AnnotatedListing>;
+
+const marketCode = [marketActionsSource, exchangeSource, marketSliceSource, marketStoreSource, heldRowsSource,
+  marketReadsSource, tradeTotalsSource, cellsSource];
+
+const workingCode: Record<World, readonly string[]> = {
+  react: [liveTableSource, liveSnapshotSource, ...marketCode, stillCss, surfaceCss].map(({path}) => path),
+  vanilla: [liveHtml, liveScriptSource, fillSource, numberCellSource, ...marketCode, stillCss, surfaceCss]
+    .map(({path}) => path)
+};
+
+const TheCode: FC = () => {
+  const {world} = useControls();
+  return <>
+    <WorldDial/>
+    {scriptPieces[world]}
+    {stylePieces}
+    <p className="paragraph">HTML: as part 4 left it, but for the table’s name. The cells hold a dash until the first
+      numbers are written, and the HTML says nothing about which way a number moved.</p>
+    <WorkingCode paths={workingCode[world]}/>
+  </>;
+};
+
+export const LiveTablePart: FC = () =>
+  <LiveExhibit>
+    {opening}
+    <DataPath/>
+    <p className="caption uppercase muted-ink">The table · a number the newest trade raised is green, and one it
+      lowered is red</p>
+    <LiveTableInItsWorld/>
+    <p className="paragraph">The lookbacks nearest the top change most. A new trade always lands in “this minute”, and
+      an old one leaves it, while the session only grows.</p>
+    <TheCode/>
+  </LiveExhibit>;

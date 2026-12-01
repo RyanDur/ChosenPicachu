@@ -82,7 +82,14 @@ export const pages: readonly SitePage[] = [
     name: 'Watch the market live',
     path: 'demos/tables/the-live-table-and-the-store/',
     ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'the still table'}).getByRole('columnheader', {name: 'trades'}),
+    loaded: page => page.getByRole('region', {name: 'the live table'}).getByRole('columnheader', {name: 'trades'}),
+    budgeted: true
+  },
+  {
+    name: 'the market live in vanilla',
+    path: 'demos/tables/the-live-table-and-the-store/?world=vanilla',
+    ready: 'main',
+    loaded: page => page.getByTitle('the live table, in vanilla'),
     budgeted: true
   },
   {

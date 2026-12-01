@@ -1,10 +1,10 @@
-import {render, waitFor} from '@testing-library/react';
+import {render} from '@testing-library/react';
 import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
-import {explanation, listings, recipeFolds} from '@pages/Demos/Recipe/__test_support';
+import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
 import {titleAbove} from '@__test_support/title-above';
 
 const theNeed = 'Start with the need';
@@ -22,7 +22,6 @@ const theStillTablesPage = demosAt('tables/the-still-table');
 const theStory = 'The trader can watch the live market over lookbacks they arrange';
 const theLiveTable = 'Watch the market live';
 const theFlowStory = 'The trader can watch the market live, one lookback beside another';
-const theStoreStory = 'The page is a store, and so is the table';
 const theLiveTablesPage = demosAt('tables/the-live-table-and-the-store');
 const standingStill = 'The table, standing still';
 
@@ -37,12 +36,6 @@ describe('the table’s exhibit', () => {
 
   test('the part Read the market in a table frames the table standing still', async () => {
     render(<TestApp at={theStillTablesPage}/>);
-
-    expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
-  });
-
-  test('the part Watch the market live shows the table standing still, until it builds its own', async () => {
-    render(<TestApp at={theLiveTablesPage}/>);
 
     expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
   });
@@ -635,68 +628,12 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await demoTabs.title('Demos Tables')).toBeInTheDocument();
   });
 
-  test('following the part Watch the market live from the tables tab opens its page with both its stories open', async () => {
-    render(<TestApp at={demosAt('tables')}/>);
-
-    await tablesTab.followPart(theLiveTable);
-
-    expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(theLiveTablesPage);
-    await tablesTab.place();
-    expect(recipeFolds.story(demoPage.part(theLiveTable), theFlowStory)).toHaveAttribute('open');
-    expect(recipeFolds.story(demoPage.part(theLiveTable), theStoreStory)).toHaveAttribute('open');
-  });
-
-  test('the part Watch the market live draws both its stories open at its own address', async () => {
-    render(<TestApp at={theLiveTablesPage}/>);
-
-    await tablesTab.place();
-
-    const live = demoPage.part(theLiveTable);
-    expect(recipeFolds.story(live, theFlowStory)).toHaveAttribute('open');
-    expect(recipeFolds.story(live, theStoreStory)).toHaveAttribute('open');
-  });
-
   test('the part Watch the market live names its section by its title', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
 
     await tablesTab.place();
 
     expect(demoPage.part(theLiveTable)).toBeVisible();
-  });
-
-  test('the part Watch the market live names its steps for what they build', async () => {
-    render(<TestApp at={theLiveTablesPage}/>);
-
-    expect(await tablesTab.recipe('Watch the market live')).toBeVisible();
-  });
-
-  test('the part Watch the market live shows the table, then only that part', async () => {
-    render(<TestApp at={theLiveTablesPage}/>);
-
-    await tablesTab.place();
-
-    expect(await tablesTab.stillTable()).toBeVisible();
-    const live = demoPage.part(theLiveTable);
-    expect(recipeFolds.story(live, theFlowStory)).toBeInTheDocument();
-    expect(recipeFolds.story(live, theStoreStory)).toBeInTheDocument();
-    expect(tablesTab.titleShown(theStillStory)).not.toBeInTheDocument();
-    expect(tablesTab.tableShown('the features')).not.toBeInTheDocument();
-  });
-
-  test('the part Watch the market live links each term it glosses, and each tab it names, to that tab', async () => {
-    render(<TestApp at={theLiveTablesPage}/>);
-
-    await tablesTab.place();
-
-    expect(demoPage.linksToTabsIn(await tablesTab.recipe('Watch the market live'))).toEqual([
-      ['charts tab', demosAt('charts')]
-    ]);
-  });
-
-  test('the part Watch the market live tells its stories in the html world', async () => {
-    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?world=vanilla')}/>);
-
-    expect(await demoPage.findTitle(theFlowStory)).toBeInTheDocument();
   });
 
   test('the part Watch the market live says its place among the parts', async () => {
@@ -753,33 +690,25 @@ describe('a link saved to a story when it was on the tables tab', () => {
     expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
   });
 
-  test('should open the part Watch the market live with the flow story open, in the build the address carries', async () => {
+  test('should open the part Watch the market live when it names the flow story, in the build the address carries', async () => {
     const old = demosAt('tables', '?world=vanilla&living=flow');
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-live-table-and-the-store', '?world=vanilla'));
-    await tablesTab.place();
-    expect(recipeFolds.story(demoPage.part(theLiveTable), theFlowStory)).toHaveAttribute('open');
   });
 
-  test('should open the part Watch the market live with the store story open', async () => {
+  test('should open the part Watch the market live when it names the store story', async () => {
     const old = demosAt('tables', '?living=store');
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(theLiveTablesPage);
-    await tablesTab.place();
-    expect(recipeFolds.story(demoPage.part(theLiveTable), theStoreStory)).toHaveAttribute('open');
   });
 
-  test('should open the part Watch the market live with both its stories open when it names them both', async () => {
+  test('should open the part Watch the market live when it names both its stories', async () => {
     const old = demosAt('tables', '?living=flow%2Cstore');
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(theLiveTablesPage);
-    await tablesTab.place();
-    const live = demoPage.part(theLiveTable);
-    expect(recipeFolds.story(live, theFlowStory)).toHaveAttribute('open');
-    expect(recipeFolds.story(live, theStoreStory)).toHaveAttribute('open');
   });
 
   test('should open the page of the story it names first when it names stories on two pages', async () => {
@@ -789,15 +718,12 @@ describe('a link saved to a story when it was on the tables tab', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(theLiveTablesPage);
   });
 
-  test('should land on the story a saved link points at, on the story’s page', async () => {
+  test('should open the page a saved link to a story points at, without a place that page lacks', async () => {
     const old = demosAt('tables', '?living=flow');
     render(<TestApp at={`${old}#living-flow-story`}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(theLiveTablesPage);
-    await tablesTab.place();
-    const flow = recipeFolds.story(demoPage.part(theLiveTable), theFlowStory);
-    await waitFor(() => expect(recipeFolds.itemOf(flow)).toHaveFocus());
-    expect(appAddress.fragment()).toBe('#living-flow-story');
+    expect(appAddress.fragment()).toBe('');
   });
 
   test('should open the page of the story its place points to, whatever story it names, without a place that page lacks', async () => {

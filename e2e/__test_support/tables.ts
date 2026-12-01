@@ -11,8 +11,10 @@ export const tablesDemo = (page: Page) => ({
   },
   partLink: (name: string): Locator =>
     page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name, exact: true}),
-  howIBuiltItInTheFirstStory: async (): Promise<Locator> => {
+  howIBuiltItInTheFirstStoryOpened: async (): Promise<Locator> => {
     await siteFrame(page).hydrated();
-    return storyAt(page, 0).getByRole('group', {name: 'how I built it'});
+    const story = storyAt(page, 0);
+    await story.getByRole('heading').first().tap();
+    return story.getByRole('group', {name: 'how I built it'});
   }
 });

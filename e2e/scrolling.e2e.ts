@@ -37,7 +37,7 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
   test('a tab switch keeps the tabs where they were on screen', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
     await siteFrame(page).hydrated();
-    await page.getByRole('group').filter({has: page.getByText(/^so that /)}).nth(1).scrollIntoViewIfNeeded();
+    await page.getByText('Script · under each piece, what it means and when it runs').scrollIntoViewIfNeeded();
     await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
     const tabs = page.getByRole('navigation', {name: 'demos'});
     const where = await topOf(tabs);
@@ -58,7 +58,7 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
   test('the wheel moves the page, and an open Feedback dialog holds it still', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
     await siteFrame(page).hydrated();
-    const held = page.getByRole('heading', {name: 'The trader can watch the market live, one lookback beside another'});
+    const held = page.getByRole('heading', {level: 2, name: 'Watch the market live', exact: true});
     await held.scrollIntoViewIfNeeded();
     const shut = await topOf(held);
     const {x, y, width, height} = await boxOf(held);

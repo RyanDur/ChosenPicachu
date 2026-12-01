@@ -5,13 +5,12 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
-import {StillTableAbove} from './StillTableAbove';
 import {TablePart, tableParts} from './part-pages';
-import {WorldDial} from './WorldDial';
 import {tablesBook} from './tables-book';
 import {usePartsBeside} from './usePartsBeside';
 import {StillTablePart} from './StillTablePart';
-import {DesignAsk, FlowTableRecipe, StartWithTheNeed, StorySlices} from './Recipe';
+import {LiveTablePart} from './LiveTablePart';
+import {DesignAsk, StartWithTheNeed, StorySlices} from './Recipe';
 import '../Tutorials.css';
 
 const parts: Record<TablePart, FC> = {
@@ -19,7 +18,7 @@ const parts: Record<TablePart, FC> = {
   'the-sketch': DesignAsk,
   'the-slices': StorySlices,
   'the-still-table': StillTablePart,
-  'the-live-table-and-the-store': FlowTableRecipe
+  'the-live-table-and-the-store': LiveTablePart
 };
 
 const introductions: Record<TablePart, string> = {
@@ -31,8 +30,6 @@ const introductions: Record<TablePart, string> = {
 };
 
 const opensTheTab = (part: TablePart): boolean => part === tableParts.inOrder[0];
-
-const showsTheStillTableAbove = (part: TablePart): boolean => part === 'the-live-table-and-the-store';
 
 export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
   const {name, ordinal} = tableParts.told(part);
@@ -46,7 +43,6 @@ export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
     <PartItself>
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
       <section className="part-demo tutorials">
-        {showsTheStillTableAbove(part) && <><StillTableAbove/><WorldDial/></>}
         <Part/>
       </section>
       <PartFoot/>

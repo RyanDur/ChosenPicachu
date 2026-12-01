@@ -1,18 +1,18 @@
-import {Page, expect} from '@playwright/test';
+import {Locator, Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {pressTab, siteFrame, terms} from './__test_support';
 
-const aTapShows = async (page: Page, story: string, term: string): Promise<void> => {
-  const {word, definition} = await terms(page).defined(story, term);
-
+const aTapShows = async ({word, definition}: {word: Locator; definition: Locator}): Promise<void> => {
   await word.tap();
 
   await expect(definition).toBeVisible();
 };
 
-const aTapShowsTheDefinition = async (page: Page, tab: string, story: string, term: string): Promise<void> => {
-  await page.goto(`demos/${tab}/`);
-  await aTapShows(page, story, term);
+const theLiveExhibit = 'The table, kept current by a store';
+
+const aTapOnTheLivePartShowsTheDefinition = async (page: Page, term: string): Promise<void> => {
+  await page.goto('demos/tables/the-live-table-and-the-store/');
+  await aTapShows(await terms(page).definedOnThePart(theLiveExhibit, term));
 };
 
 const aTapInAStoryOpenedByATapShowsTheDefinition =
@@ -20,17 +20,17 @@ const aTapInAStoryOpenedByATapShowsTheDefinition =
     await page.goto(`demos/${tab}/`);
     await siteFrame(page).hydrated();
     await page.getByRole('heading', {name: story, exact: true}).tap();
-    await aTapShows(page, story, term);
+    await aTapShows(await terms(page).defined(story, term));
   };
 
 test.describe('tapping a term', {tag: '@iPhone'}, () => {
-  test('a tap on store shows its definition', ({page}) => aTapShowsTheDefinition(page, 'tables/the-live-table-and-the-store', 'The page is a store, and so is the table', 'store'));
+  test('a tap on store shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'store'));
 
-  test('a tap on middleware shows its definition', ({page}) => aTapShowsTheDefinition(page, 'tables/the-live-table-and-the-store', 'The page is a store, and so is the table', 'middleware'));
+  test('a tap on middleware shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'middleware'));
 
   test('a tap on survey, in a story opened by a tap, shows its definition', ({page}) => aTapInAStoryOpenedByATapShowsTheDefinition(page, 'tables/column', 'The trader can move a column', 'survey'));
 
-  test('a tap on reducer shows its definition', ({page}) => aTapShowsTheDefinition(page, 'tables/the-live-table-and-the-store', 'The page is a store, and so is the table', 'reducer'));
+  test('a tap on reducer shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'reducer'));
 
   test('a tap on crossing, in a story opened by a tap, shows its definition', ({page}) => aTapInAStoryOpenedByATapShowsTheDefinition(page, 'drag-and-drop', 'The user can arrange the list by hand', 'crossing'));
 });
@@ -38,7 +38,7 @@ test.describe('tapping a term', {tag: '@iPhone'}, () => {
 test.describe('with a definition open', {tag: '@iPhone'}, () => {
   const opened = async (page: Page) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const term = await terms(page).defined('The page is a store, and so is the table', 'middleware');
+    const term = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
     await term.word.tap();
     await expect(term.definition).toBeVisible();
     return term;
@@ -67,7 +67,7 @@ test.describe('with a definition open', {tag: '@iPhone'}, () => {
   test('Escape closes it', async ({page}) => {
     await page.clock.install();
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {word, definition} = await terms(page).defined('The page is a store, and so is the table', 'middleware');
+    const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
     const happened = await terms(page).whatHappened(word, definition);
     await word.tap();
     await expect(definition).toBeVisible();
@@ -82,7 +82,7 @@ test.describe('with a definition open', {tag: '@iPhone'}, () => {
 test.describe('opening a definition', {tag: '@desktop'}, () => {
   test('a mouse resting on a term opens its definition, and leaving it closes it', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {word, definition} = await terms(page).defined('The page is a store, and so is the table', 'middleware');
+    const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
 
     await word.hover();
     await expect(definition).toBeVisible();
@@ -94,7 +94,7 @@ test.describe('opening a definition', {tag: '@desktop'}, () => {
   test('a click on a term the mouse has just reached, then Escape, leaves its definition closed', async ({page}) => {
     await page.clock.install();
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {word, definition} = await terms(page).defined('The page is a store, and so is the table', 'middleware');
+    const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
     await word.hover();
     await word.click();
     await expect(definition).toBeVisible();
@@ -107,7 +107,7 @@ test.describe('opening a definition', {tag: '@desktop'}, () => {
 
   test('the keyboard reaching a term opens its definition', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {word, definition} = await terms(page).defined('The page is a store, and so is the table', 'middleware');
+    const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
 
     await word.focus();
     await pressTab(page, {backwards: true});
@@ -121,7 +121,7 @@ test.describe('opening a definition', {tag: '@desktop'}, () => {
 
   test('Enter on a focused term leaves its definition open', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {word, definition} = await terms(page).defined('The page is a store, and so is the table', 'middleware');
+    const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
     await word.focus();
     await expect(definition).toBeVisible();
 
@@ -132,7 +132,7 @@ test.describe('opening a definition', {tag: '@desktop'}, () => {
 
   test('Tab away from a term closes its definition', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {word, definition} = await terms(page).defined('The page is a store, and so is the table', 'middleware');
+    const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
     await word.focus();
     await expect(definition).toBeVisible();
 
