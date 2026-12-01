@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {MenuRecipe} from '../MenuRecipe';
 
@@ -18,6 +18,13 @@ describe('the recipe of the tutorial Order the rows by a measure', () => {
       ['Why the popover wins', demosAt('z-index/why-the-popover-wins')],
       ['Why the popover wins', demosAt('z-index/why-the-popover-wins')]
     ]);
+  });
+
+  test('should link the charts’ pressure part, where Maybe is taught, in the html world', async () => {
+    render(<TestApp at="/?world=vanilla"><MenuRecipe/></TestApp>);
+
+    expect(demoPage.linksToPageIn(await tablesTab.recipe('Order the rows by a measure'), chartPageAt('pressure')))
+      .toEqual([['Pressure', chartPageAt('pressure')]]);
   });
 
   test('should link position-area to MDN', async () => {
