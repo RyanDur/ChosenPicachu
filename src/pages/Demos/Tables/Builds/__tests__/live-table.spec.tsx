@@ -97,13 +97,14 @@ describe('the live table', () => {
     expect(stillTable.rowNames()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session']);
   });
 
-  test('in React, says the feed stopped when it hangs up, as the Vanilla frame does', async () => {
+  test('in React, tells a hang-up once, in the banner, and not under the table', async () => {
     tradeHistoryAnswers([]);
     const feed = await theLiveTableStreaming();
 
     hangUp(feed);
 
-    expect(await screen.findByText('The feed stopped. Reload to try again.')).toBeVisible();
+    expect(await screen.findByRole('alert')).toHaveTextContent('the live feed hung up mid-stream');
+    expect(screen.queryByText('The feed stopped. Reload to try again.')).not.toBeInTheDocument();
   });
 
   test('as the Vanilla frame’s stand-in, keeps part 4’s dashes though the page’s store has the recent past', async () => {

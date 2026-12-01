@@ -1,6 +1,6 @@
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {cells, exchange, Exchange, marketActions, marketReads, marketStore, Measures} from '../../../../Market';
-import {marketTrouble} from '../..';
+import {marketTrouble} from '../../market-trouble';
 import {numberCell} from '../../../Frame/table';
 
 const numberNames = cells.measures.map(({name}) => name).filter(name => name !== 'lookback');
