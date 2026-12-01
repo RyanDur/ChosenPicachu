@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {chartPageAt, demoPage, demosAt, dials, partsFold} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt, demoTabs, dials, partsFold} from '@pages/Demos/__test_support';
 
 const readsAs = async (search: RegExp): Promise<void> => {
   await waitFor(() => expect(demoPage.urlSearch()).toHaveTextContent(search));
@@ -135,5 +135,14 @@ describe('a link saved with the old name of a reader setting', () => {
     expect(await dials.choice('And its parent is', 'not positioned')).toBeChecked();
     await dials.choose('And its parent is', 'position: relative');
     await readsAs(/^\?demos-second-position=absolute&demos-parent-position=positioned$/);
+  });
+});
+
+describe('a link saved with a setting the Z-index tab no longer offers', () => {
+  test('drops the side and the alignment, so no tab link carries them, and keeps the settings that live', async () => {
+    render(<TestApp at={demosAt('z-index', '?demos-side=bottom&demos-align=right&side=top&align=left&demos-stack=up')}/>);
+
+    await readsAs(/^\?demos-stack=up$/);
+    expect((await demoTabs.addresses()).filter(address => /side|align/.test(address ?? ''))).toEqual([]);
   });
 });

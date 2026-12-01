@@ -4,7 +4,7 @@ import {empty, Maybe, maybe} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {useSearchParamsOnceHydrated} from '@navigation/search-params';
 import {retiredChoices} from './retired-choices';
-import {ToLiveChoices} from './ToLiveChoices';
+import {ToLiveChoices} from '../ToLiveChoices';
 import {tableTutorials} from './tutorial-pages';
 import {TablePart, tableParts} from './part-pages';
 import {livingStories} from './living-stories';
@@ -72,5 +72,5 @@ export const ToMovedAddress: FC = () => {
     .or(() => pageForNamedStory(params, location).map(keepingTheFragment))
     .either(
       moved => hydrated && <Navigate replace to={moved}/>,
-      () => <ToLiveChoices/>);
+      () => <ToLiveChoices retired={retiredChoices}/>);
 };

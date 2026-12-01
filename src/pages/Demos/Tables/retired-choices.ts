@@ -1,14 +1,7 @@
-import {not} from '@ryandur/sand';
-import {addressQuery} from '@navigation/search-params';
+import {retiring} from '../retiring';
 import {livingStories} from './living-stories';
 
 const tutorial = 'tut';
 const openedStories = 'sort';
-const names: readonly string[] = [tutorial, openedStories, livingStories.param];
 
-const named = (name: string): boolean => names.includes(name);
-
-const searchWithout = (params: URLSearchParams): string =>
-  addressQuery.from(new URLSearchParams([...params].filter(([name]) => not(named(name)))));
-
-export const retiredChoices = {tutorial, openedStories, named, searchWithout};
+export const retiredChoices = {tutorial, openedStories, ...retiring([tutorial, openedStories, livingStories.param])};
