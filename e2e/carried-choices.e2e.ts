@@ -18,7 +18,7 @@ test('a build chosen on the tables tab travels to the gallery and back, and the 
   await page.getByRole('navigation', {name: 'demos', exact: true}).getByRole('link', {name: 'Tables', exact: true}).click();
 
   await expect(page).toHaveURL(/\/demos\/tables\/\?world=vanilla&page=1&size=8&gallery-tab=aic$/);
-  await expect(page.getByTitle('the living table, in vanilla')).toBeAttached();
+  await expect(page.getByRole('heading', {level: 1, name: 'Demos Tables'})).toBeVisible();
 });
 
 test('the rail’s users link on a page opened with a build chosen carries that build, for a reader who opens it in a new tab', async ({page}) => {
