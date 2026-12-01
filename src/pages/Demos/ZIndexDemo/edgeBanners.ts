@@ -13,16 +13,12 @@ export type EdgeBanner = {readonly arrival: number; readonly news: News; readonl
 
 const isOpen = (banner: EdgeBanner): boolean => banner.open;
 
-const newestOpen = (banners: readonly EdgeBanner[]): Maybe<EdgeBanner> => {
+const nextToOpen = (banners: readonly EdgeBanner[]): Maybe<News> => {
   const open = banners.filter(isOpen);
   const newest = Math.max(...open.map(banner => banner.arrival));
-  return maybe(open.find(banner => banner.arrival === newest));
-};
-
-const nextToOpen = (banners: readonly EdgeBanner[]): Maybe<News> => {
-  const last = newestOpen(banners).map(banner => news.indexOf(banner.news)).orElse(-1);
-  const open = banners.filter(isOpen).map(banner => banner.news);
-  const closed = news.filter(item => not(open.includes(item)));
+  const last = maybe(open.find(banner => banner.arrival === newest))
+    .map(banner => news.indexOf(banner.news)).orElse(-1);
+  const closed = news.filter(item => not(open.some(banner => banner.news === item)));
   return maybe(closed.find(item => news.indexOf(item) > last)).or(() => maybe(closed[0]));
 };
 
