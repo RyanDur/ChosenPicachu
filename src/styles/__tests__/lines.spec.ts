@@ -19,6 +19,7 @@ const ownLines: Record<string, string[]> = {
   '/src/pages/Demos/PageWithParts.css': ['900px', '16em', '14em', '44em', '22em'],
   '/src/pages/Demos/PartsIndex.css': ['900px'],
   '/src/pages/Demos/Recipe/NumberedListing.css': ['760px'],
+  '/src/pages/Demos/Tables/Recipe/TradePath.css': ['640px'],
   '/src/styles/placement.css': ['440px']
 };
 
