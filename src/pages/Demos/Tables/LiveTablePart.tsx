@@ -30,7 +30,7 @@ import directionWordSource from './DirectionWord.tsx?sample';
 import liveScriptSource from './Builds/LiveTable/Vanilla/live.main.ts?sample';
 import stillCss from './Builds/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
-import {DataPath, Term} from './Recipe';
+import {DataPath, StoreRecipe, Term} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableInItsWorld} from './LiveTableInItsWorld';
@@ -186,7 +186,7 @@ const TheCode: FC = () => {
   </>;
 };
 
-export const LiveTablePart: FC = () =>
+export const LiveTablePart: FC = () => <>
   <LiveExhibit>
     {opening}
     <DataPath/>
@@ -196,4 +196,6 @@ export const LiveTablePart: FC = () =>
     <p className="paragraph">The lookbacks nearest the top change most. A new trade always lands in “this minute”, and
       an old one leaves it, while the session only grows.</p>
     <TheCode/>
-  </LiveExhibit>;
+  </LiveExhibit>
+  <StoreRecipe/>
+</>;
