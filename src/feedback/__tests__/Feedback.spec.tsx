@@ -245,6 +245,15 @@ describe('Feedback about the page', () => {
     expect(await feedback.pageThread()).toHaveAttribute('href', 'https://github.test/discussions/9');
   });
 
+  test('should find a demos tab’s own thread when the address still holds the museum the reader chose', async () => {
+    githubHoldingAThread('Feedback: Demos Tables (/demos/tables/)');
+    render(<TestApp at={demosAt('tables', '?gallery-tab=harvard')}/>);
+
+    await feedback.open();
+
+    expect(await feedback.pageThread()).toHaveAttribute('href', 'https://github.test/discussions/9');
+  });
+
   test('should find the thread a museum already has, kept under the museum’s address from before it was renamed', async () => {
     setupAICAllArtResponse(aicArtResponse);
     githubHoldingAThread('Feedback: Gallery (/gallery/?tab=aic)');

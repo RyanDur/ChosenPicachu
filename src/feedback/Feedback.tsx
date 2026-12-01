@@ -62,8 +62,10 @@ export const Feedback: FC = () => {
     return null;
   }
 
+  const onTheGallery = pathname.startsWith(Paths.artGallery);
   // the discussions on GitHub are titled with each museum's address from before its name became gallery-tab
-  const pageThread = maybe(params.get('gallery-tab')).map(museum => `${pathname}?tab=${museum}`).orElse(pathname);
+  const pageThread = maybe(onTheGallery ? params.get('gallery-tab') : undefined)
+    .map(museum => `${pathname}?tab=${museum}`).orElse(pathname);
 
   const opening = (event: MouseEvent<HTMLButtonElement>) => {
     event.currentTarget.focus();
