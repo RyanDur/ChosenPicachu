@@ -7,6 +7,14 @@ const centered = (shown: Locator): Promise<boolean> => shown.evaluate(element =>
   return offCenter(left, right, clientWidth) <= 1 && offCenter(top, bottom, clientHeight) <= 1;
 });
 
-type InTheWindow = {centered: typeof centered};
+type Gaps = {right: number; bottom: number};
 
-export const inTheWindow: InTheWindow = {centered};
+const gapsToTheBottomRight = (shown: Locator): Promise<Gaps> => shown.evaluate(element => {
+  const {right, bottom} = element.getBoundingClientRect();
+  const {clientWidth, clientHeight} = document.documentElement;
+  return {right: Math.round(clientWidth - right), bottom: Math.round(clientHeight - bottom)};
+});
+
+type InTheWindow = {centered: typeof centered; gapsToTheBottomRight: typeof gapsToTheBottomRight};
+
+export const inTheWindow: InTheWindow = {centered, gapsToTheBottomRight};
