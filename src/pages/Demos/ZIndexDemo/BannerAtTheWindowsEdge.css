@@ -65,6 +65,20 @@
     display: flex;
   }
 
+  .goes-down { flex-direction: column; }
+  .goes-up { flex-direction: column-reverse; }
+  .goes-right { flex-direction: row; }
+  .goes-left { flex-direction: row-reverse; }
+
+  :where(.goes-down, .goes-up, .goes-right, .goes-left) {
+    align-items: center;
+    gap: var(--base);
+  }
+
+  .banner-item.leaving {
+    display: none;
+  }
+
   .slides {
     transition-property:
       translate, display, overlay;

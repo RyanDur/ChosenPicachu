@@ -8,11 +8,17 @@ export const bannerWindowsEdge = (page: Page) => {
   const sides = exhibit.getByRole('group', {name: 'It comes from the', exact: true}).getByRole('button');
   const places = exhibit.getByRole('group', {name: 'It lands', exact: true});
   const dismiss = exhibit.getByRole('button', {name: 'dismiss Saved.', exact: true});
+  const directions = exhibit.getByRole('group', {name: 'A new banner goes', exact: true});
   return {
     sides,
     side: (named: string): Locator => sides.getByText(named, {exact: true}),
     banner,
     closedBanner: exhibit.getByRole('paragraph', {includeHidden: true}).filter({hasText: /^Saved\./}),
+    news: exhibit.getByRole('paragraph').filter({hasText: /^(Saved|Copied|Sent|Synced)\./}),
+    newsSaying: (words: string): Locator => exhibit.getByRole('paragraph').filter({hasText: words}),
+    goes: (named: string): Promise<void> => directions.getByRole('button', {name: named, exact: true}).click(),
+    dismissesThe: (words: string): Promise<void> =>
+      exhibit.getByRole('button', {name: `dismiss ${words}`, exact: true}).click(),
     whatItDid: exhibit.getByRole('status', {name: 'what the banner did', exact: true}),
     saves: async (): Promise<void> => {
       await exhibit.scrollIntoViewIfNeeded();

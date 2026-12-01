@@ -140,3 +140,67 @@ test('before the page’s script runs, the sides the banner comes from are disab
 
   await expect(left).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('with “below” chosen and one banner up, Save adds a second banner below the first', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+
+  await exhibit.saves();
+
+  await expect(exhibit.news).toHaveText([/^Saved\./, /^Copied\./]);
+  const first = await exhibit.newsSaying('Saved.').boundingBox();
+  const second = await exhibit.newsSaying('Copied.').boundingBox();
+  expect(second?.y).toBeGreaterThanOrEqual((first?.y ?? 0) + (first?.height ?? 0));
+});
+
+test('with a direction chosen, Save adds Saved., Copied., Sent. and Synced. in turn, and no more than four show', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=right`);
+  await siteFrame(page).hydrated();
+
+  for (const _ of [1, 2, 3, 4, 5]) await exhibit.saves();
+
+  await expect(exhibit.news).toHaveText([/^Saved\./, /^Copied\./, /^Sent\./, /^Synced\./]);
+});
+
+test('with two banners up, pressing × on the first closes only that banner, and the other stays', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+  await exhibit.saves();
+
+  await exhibit.dismissesThe('Saved.');
+
+  await expect(exhibit.news).toHaveText([/^Copied\./]);
+});
+
+test('emptying where a new banner goes closes the banners, and the next Save shows the single banner', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+  await exhibit.saves();
+
+  await exhibit.goes('below');
+  await expect(exhibit.news).toHaveCount(0);
+  await exhibit.saves();
+
+  await expect(exhibit.news).toHaveText([/^Saved\./]);
+});
+
+test('choosing a direction again after emptying it starts over from one banner', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+  await exhibit.saves();
+  await exhibit.goes('below');
+
+  await exhibit.goes('below');
+  await exhibit.saves();
+
+  await expect(exhibit.news).toHaveText([/^Saved\./]);
+});
