@@ -8,6 +8,7 @@ import {Search} from '@pages/Gallery/Search';
 import names from '@navigation/names.json';
 import {ArtGalleryPiecePage} from '../ArtGalleryPiecePage';
 import {GalleryError} from '../GalleryError';
+import {ToRenamedChoices} from '../ToRenamedChoices';
 import {Art} from '@pages/Gallery/museums';
 
 const listingOf = ({title, artistInfo}: Art): Listing => ({
@@ -24,7 +25,6 @@ const PieceHeader = () => {
     <Search className="header-settings"/>
   </Header>;
 };
-import {ToRenamedChoices} from '../ToRenamedChoices';
 
 export const ErrorBoundary = GalleryError;
 
