@@ -229,12 +229,10 @@ describe('The gallery.', () => {
   });
 
   test('an address saved with the old names for the page and the size hangs the wall for that page and size', async () => {
-    const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: 30, page: 2});
+    setupAICAllArtResponse(aicArtResponse, {limit: 30, page: 2});
     render(<TestApp at={`${Paths.artGallery}?tab=aic&page=2&size=30`}/>);
 
-    wallArrives();
-
-    expect(await galleryWall.framesAppear()).not.toHaveLength(0);
+    expect(await galleryWall.framesAppear()).toHaveLength(aicArtResponse.data.length);
   });
 
   test('an address saved with the old name for the search opens on that search', async () => {
