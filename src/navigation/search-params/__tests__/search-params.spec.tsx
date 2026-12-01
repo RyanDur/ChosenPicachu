@@ -6,6 +6,7 @@ import {appAddress} from '@__test_support/address';
 import * as schema from 'schemawax';
 import {numberParam, RenamedChoices, useSearchParamsObject} from '@navigation/search-params';
 import {decodedParams} from '@navigation/search-params/__test_support/decodedParams';
+import {useHydrated} from '@components';
 
 const Probe: FC = () => {
   const {page, tab} = useSearchParamsObject({page: numberParam, tab: schema.string}, {page: 1, tab: 'aic'});
@@ -51,21 +52,24 @@ describe('search params change in one step', () => {
 
 const renamed: ReadonlyMap<string, string> = new Map([['tab', 'gallery-tab']]);
 
-const MuseumsDrawn: FC<{drew: (museum: string) => void}> = ({drew}) => {
+const MuseumsDrawnOnceHydrated: FC<{drew: (museum: string) => void}> = ({drew}) => {
   const {'gallery-tab': museum} = useSearchParamsObject({'gallery-tab': schema.string}, {'gallery-tab': 'aic'});
-  useEffect(() => drew(museum));
+  const hydrated = useHydrated();
+  useEffect(() => {
+    if (hydrated) drew(museum);
+  });
   return null;
 };
 
 describe('an address saved with an old name', () => {
   it('is read with the new name from the first draw after hydration, so the default is never drawn over it', async () => {
-    const drawn: string[] = [];
+    const drawn = new Set<string>();
     render(<TestApp at="/?tab=harvard"><RenamedChoices renamed={renamed}>
-      <MuseumsDrawn drew={museum => void drawn.push(museum)}/>
+      <MuseumsDrawnOnceHydrated drew={museum => void drawn.add(museum)}/>
     </RenamedChoices></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard$/));
-    expect(drawn.indexOf('harvard')).toBe(1);
+    expect(drawn).toEqual(new Set(['harvard']));
   });
 });
 
