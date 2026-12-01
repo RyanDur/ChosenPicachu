@@ -114,20 +114,18 @@ const theBanner = (settings: Settings): Line[] => {
 const asWritten = (travel: Travel, first: Line[], later: Line[]): Line[] =>
   edgeBanners.newestFirst(travel) ? [...later, ...first] : [...first, ...later];
 
-const theList = (settings: Settings, travel: Travel): Line[] => [
+const theList = (settings: Settings, travel: Travel): Line[] => lines.marked([
   lines.plain('<button popovertarget="banners" popovertargetaction="show">'),
   lines.plain('  Save'),
   lines.plain('</button>'),
-  ...lines.marked([
-    lines.plain(`<ul id="banners" class="${listClasses(settings, travel)}" popover="manual">`),
-    ...asWritten(travel, [
-      lines.plain(`  <li class="${itemClasses(settings.from)}">`),
-      lines.plain('    <p>Saved. <button aria-label="dismiss Saved.">×</button></p>'),
-      lines.plain('  </li>')
-    ], [lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`)]),
-    lines.plain('</ul>')
-  ])
-];
+  lines.plain(`<ul id="banners" class="${listClasses(settings, travel)}" popover="manual">`),
+  ...asWritten(travel, [
+    lines.plain(`  <li class="${itemClasses(settings.from)}">`),
+    lines.plain('    <p>Saved. <button aria-label="dismiss Saved.">×</button></p>'),
+    lines.plain('  </li>')
+  ], [lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`)]),
+  lines.plain('</ul>')
+]);
 
 const theSingleBanner = (settings: Settings): Line[] => [
   lines.plain('<button popovertarget="saved" popovertargetaction="show">'),
