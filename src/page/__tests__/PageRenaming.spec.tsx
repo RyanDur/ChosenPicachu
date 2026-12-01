@@ -22,6 +22,12 @@ describe('a link saved with an old name', () => {
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard$/));
   });
 
+  it('is renamed in the Gallery when its address has no slash after the page', async () => {
+    render(<TestApp at="/gallery?tab=harvard"><ShownSearch/></TestApp>);
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard$/));
+  });
+
   it('keeps its names on a page that renamed none of them', async () => {
     render(<TestApp at="/users/?world=vanilla"><ShownSearch/></TestApp>);
 
