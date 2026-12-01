@@ -1,9 +1,8 @@
 import {render, screen, waitFor, within} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryRefuses} from '@__test_support/server';
-import {demosAt} from '@pages/Demos/__test_support';
+import {demosAt, feedIsSubscribed} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
-import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {stillTable} from '../Builds/__test_support/still-table';
 import {ticked} from '../__test_support/ticked';
