@@ -35,7 +35,7 @@ test('with a side set, Save opens the banner in the middle of the window', async
   await expect.poll(exhibit.centeredInTheWindow).toBe(true);
 });
 
-test('with the bottom right place chosen, Save lands the banner 16px in from the window’s bottom right corner', async ({page}) => {
+test('with the bottom right place chosen, Save lands the banner at the window’s bottom right corner', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await page.goto(address);
   await siteFrame(page).hydrated();
@@ -44,7 +44,7 @@ test('with the bottom right place chosen, Save lands the banner 16px in from the
   await exhibit.saves();
 
   await expect(exhibit.banner).toBeVisible();
-  await expect.poll(exhibit.gapsToTheBottomRight).toEqual({right: 16, bottom: 16});
+  await expect.poll(exhibit.atTheBottomRight).toBe(true);
 });
 
 test('with a place chosen, picking the middle opens the banner in the middle of the window again', async ({page}) => {
