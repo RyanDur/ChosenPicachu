@@ -2,6 +2,7 @@ import {Entry, Item, ItemLink, Menu} from '@components/Menu';
 import {FC, MouseEvent} from 'react';
 import {maybe} from '@ryandur/sand';
 import {User} from '../profile';
+import {useCarriedAddress} from '@navigation/search-params';
 import {openings} from '../openings';
 
 type UserMenuAttributes = {
@@ -12,6 +13,7 @@ type UserMenuAttributes = {
 
 export const UserMenu: FC<UserMenuAttributes> = ({user, name, onRemoved}) => {
   const id = `menu-${user.id}`;
+  const carried = useCarriedAddress();
   const dismissed = ({currentTarget: followed}: MouseEvent<HTMLAnchorElement>): void => {
     maybe(followed.closest<HTMLElement>(':popover-open')).map(menu => menu.hidePopover());
   };
@@ -22,11 +24,11 @@ export const UserMenu: FC<UserMenuAttributes> = ({user, name, onRemoved}) => {
       aria-label={`Actions for ${name}`}/>
     <Menu id={id} tabIndex={-1} popover="auto" className="card rounded-corners lifted" aria-label={`Actions for ${name}, chosen`}>
       <Entry>
-        <ItemLink to={openings.at(user.id, 'view')}
+        <ItemLink to={carried(openings.at(user.id, 'view'))}
           onClick={dismissed} className="sub-title">View</ItemLink>
       </Entry>
       <Entry>
-        <ItemLink to={openings.at(user.id, 'edit')}
+        <ItemLink to={carried(openings.at(user.id, 'edit'))}
           onClick={dismissed} className="sub-title">Edit</ItemLink>
       </Entry>
       <Entry>
@@ -35,7 +37,7 @@ export const UserMenu: FC<UserMenuAttributes> = ({user, name, onRemoved}) => {
           onClick={onRemoved}>Remove</Item>
       </Entry>
       <Entry>
-        <ItemLink to={openings.copying(user.id)}
+        <ItemLink to={carried(openings.copying(user.id))}
           onClick={dismissed} className="sub-title">Clone</ItemLink>
       </Entry>
     </Menu>

@@ -27,10 +27,10 @@ describe('the image', () => {
     expect(appAddress.path()).toHaveTextContent(`${Paths.artGallery}${piece.id}`);
   });
 
-  test('a piece links to itself without a museum when the address names none it knows', () => {
+  test('a piece carries the address, a museum it does not know included', () => {
     render(<TestApp at={`${Paths.artGallery}?page=3&gallery-tab=louvre`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece}/></GalleryProviders></TestApp>);
 
-    expect(image.link()).toHaveAttribute('href', `${Paths.artGallery}${piece.id}`);
+    expect(image.link()).toHaveAttribute('href', `${Paths.artGallery}${piece.id}?page=3&gallery-tab=louvre`);
   });
 
   test('shows a stand-in when the piece has no picture', () => {

@@ -63,6 +63,14 @@ describe('viewing a piece', () => {
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(new RegExp(`^\\?gallery-tab=${Source.AIC}&search=cats$`)));
   });
 
+  test('a piece opened with a museum the gallery does not know is shown from the Art Institute', async () => {
+    setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
+
+    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=louvre`}/>);
+
+    expect(await piecePage.artistAppears(pieceResponse.data.artist_display)).toBeInTheDocument();
+  });
+
   test('says the artist is unknown when the museum names none', async () => {
     anyRequestRespondsWith(JSON.stringify({...harvardPieceResponse, people: []}));
 

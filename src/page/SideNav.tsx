@@ -2,7 +2,7 @@ import {FC, MouseEvent, PropsWithChildren, useContext} from 'react';
 import {is, not} from '@ryandur/sand';
 import {Link, NavLink, useMatch} from 'react-router';
 import {Paths} from '@navigation';
-import {addressQuery} from '@navigation/search-params';
+import {addressQuery, useCarriedAddress} from '@navigation/search-params';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {practiceAddress} from '@pages/Practice';
 import {opening} from '@pages/Gallery';
@@ -13,16 +13,19 @@ const railPath = () => 'path rail-path bold attentive field void-dot-before reac
 
 type RailLinkProps = PropsWithChildren<{readonly id: string; readonly to: string; readonly end?: boolean}>;
 
-const RailLink: FC<RailLinkProps> = ({id, to, end, children}) => useContext(PageUnknown)
-  ? <Link id={id} className={railPath()} to={to}>{children}</Link>
-  : <NavLink id={id} className={railPath} to={to} end={end}>{children}</NavLink>;
+const RailLink: FC<RailLinkProps> = ({id, to, end, children}) => {
+  const carried = useCarriedAddress()(to);
+  return useContext(PageUnknown)
+    ? <Link id={id} className={railPath()} to={carried}>{children}</Link>
+    : <NavLink id={id} className={railPath} to={carried} end={end}>{children}</NavLink>;
+};
 
 type SectionLinkProps = PropsWithChildren<{readonly id: string; readonly page: string; readonly to: string}>;
 
 const SectionLink: FC<SectionLinkProps> = ({id, page, to, children}) => {
   const pageUnknown = useContext(PageUnknown);
   const onThePage = is(useMatch({path: page, end: false})) && not(pageUnknown);
-  return <Link id={id} className={railPath()} to={to}
+  return <Link id={id} className={railPath()} to={useCarriedAddress()(to)}
     aria-current={onThePage ? 'page' : undefined}>{children}</Link>;
 };
 

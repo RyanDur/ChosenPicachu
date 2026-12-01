@@ -16,6 +16,7 @@ type Openings = {
   of: (chosen: Maybe<User>, mode?: Mode) => Opened;
   at: (id: string, mode: Mode) => string;
   copying: (id: string) => string;
+  adding: string;
 };
 
 export const openings: Openings = {
@@ -30,5 +31,6 @@ export const openings: Openings = {
     })
     .orElse({mode: 'adding'}),
   at: (id, mode) => `${Paths.users}?${createSearchParams({id, mode})}`,
-  copying: id => `${Paths.users}?${createSearchParams({id})}`
+  copying: id => `${Paths.users}?${createSearchParams({id, mode: ''})}`,
+  adding: `${Paths.users}?${createSearchParams({id: '', mode: ''})}`
 };
