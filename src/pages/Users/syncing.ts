@@ -1,12 +1,12 @@
 import {UsersAPI} from './usersApi';
 import {HTTPError} from '@transport';
 import {profile} from './profile';
-import {UsersListener} from './usersStore';
+import {UsersListening} from './usersStore';
 import {usersActions} from './usersActions';
 import {usersSelectors} from './usersSelectors';
 
-export const syncing = (usersApi: UsersAPI, saved: () => void, refused: (error: HTTPError) => void): UsersListener =>
-  (previous, current, dispatch, action) => {
+export const syncing = (usersApi: UsersAPI, refused: (error: HTTPError) => void): UsersListening =>
+  saved => (previous, current, dispatch, action) => {
     switch (action.type) {
       case 'opened':
         usersApi.getAll()
