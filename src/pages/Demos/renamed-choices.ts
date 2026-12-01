@@ -8,8 +8,6 @@ export const renamedChoices: ReadonlyMap<string, string> = new Map([
   ['track', 'demos-track'],
   ['type', 'demos-fold-type'],
   ['style', 'demos-fold-motion'],
-  ['side', 'demos-side'],
-  ['align', 'demos-align'],
   ['enter', 'demos-enter'],
   ['stack', 'demos-stack'],
   ['wears', 'demos-wears'],

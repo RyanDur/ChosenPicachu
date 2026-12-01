@@ -1,9 +1,8 @@
 import {FC} from 'react';
-import {Align, Side} from '@banners';
+import {Align, Side, unplaced} from '@banners';
 import {
   carve,
   Codes,
-  DialStep,
   lines,
   Mdn,
   Sample,
@@ -17,7 +16,6 @@ import {
   Want,
   Words
 } from '../Recipe';
-import {AlignDial, SideDial, useControls} from '../Controls';
 import {PartLink} from './PartLink';
 import {PartTermLink} from './PartTermLink';
 import {topLayerStoryTitleId} from './top-layer-story-title-id';
@@ -48,7 +46,7 @@ const alignSheet: Record<Align, Sample> = {
 };
 
 export const TopLayerRecipe: FC = () => {
-  const {side, align} = useControls();
+  const {side, align} = unplaced;
 
   return <Story titleId={topLayerStoryTitleId}
     can="The user sees the news over the page"
@@ -108,11 +106,8 @@ export const TopLayerRecipe: FC = () => {
           ]}/>
         </Codes>
       </Step>
-      <DialStep>
-        <StepHeading title="Place the panel with two class names">
-          <SideDial name="station-side"/>
-          <AlignDial name="station-align"/>
-        </StepHeading>
+      <Step>
+        <StepHeading title="Place the panel with two class names"/>
         <Words>
           <Want>Nine places, and no arithmetic: auto margins center the panel.</Want>
           <Says>The browser’s own rule for a popover gives it a fixed position, inset: 0 and a size that fits its
@@ -125,8 +120,8 @@ export const TopLayerRecipe: FC = () => {
             margins on their axis to auto, so the two share the spare room and the panel sits in the center.</Says>
           <Says>On this page margin-block is the margins above and below the panel, and margin-inline is the ones to
             its left and right. Here, {sideFact[side]} And {alignFact[align]}</Says>
-          <Says>The sample is the component’s line: the two class names the dials choose arrive as side and align, and
-            the browser’s element reads, for this page’s choice, {side} {align}. The class unfilled clears the
+          <Says>The sample is the component’s line: the two class names arrive as side and align, and on this page the
+            browser’s element reads {side} {align}. The class unfilled clears the
             background the browser gives a popover. overflow: visible undoes the popover’s own overflow: auto, so a
             banner can slide in from past the panel’s edge.</Says>
         </Words>
@@ -149,7 +144,7 @@ export const TopLayerRecipe: FC = () => {
             ...carve.unit(alignSheet[align], `.${align} {`)
           ]}/>
         </Codes>
-      </DialStep>
+      </Step>
       <Step>
         <StepHeading title="Style each banner"/>
         <Words>

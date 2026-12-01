@@ -1,5 +1,5 @@
 import {FC, useEffect} from 'react';
-import {bannerChange, useBannerDispatch} from '@banners';
+import {bannerChange, unplaced, useBannerDispatch} from '@banners';
 import {useControls} from '../Controls';
 import {PageWithParts} from '../PageWithParts';
 import {ZIndexIntroduction} from './Introduction';
@@ -9,11 +9,11 @@ import {PartPage} from './PartPage';
 import {useShownPart} from './useShownPart';
 
 const usePlacingTheBanners = (): void => {
-  const {side, align, enter, stack} = useControls();
+  const {enter, stack} = useControls();
   const dispatchBanner = useBannerDispatch();
 
-  useEffect(() => dispatchBanner(bannerChange.placed({side, align, enter, stack})),
-    [dispatchBanner, side, align, enter, stack]);
+  useEffect(() => dispatchBanner(bannerChange.placed({...unplaced, enter, stack})),
+    [dispatchBanner, enter, stack]);
   useEffect(() => () => dispatchBanner(bannerChange.unplaced()), [dispatchBanner]);
 };
 
