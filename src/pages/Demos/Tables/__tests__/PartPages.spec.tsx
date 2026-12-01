@@ -761,7 +761,7 @@ describe('a link saved to a story when it was on the tables tab', () => {
   });
 
   test('should open the part Watch the market live when it names the flow story, in the build the address carries', async () => {
-    const old = demosAt('tables', '?demos-world=vanilla&living=flow');
+    const old = demosAt('tables', '?world=vanilla&living=flow');
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'));
@@ -830,7 +830,7 @@ describe('a link saved to a story when it was on the tables tab', () => {
   });
 
   test('should land at the features on the tables tab when it points to their station, without the story', async () => {
-    const old = demosAt('tables', '?demos-world=vanilla&living=still');
+    const old = demosAt('tables', '?world=vanilla&living=still');
     render(<TestApp at={`${old}#station-6`}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables', '?demos-world=vanilla'));
@@ -838,7 +838,7 @@ describe('a link saved to a story when it was on the tables tab', () => {
   });
 
   test('should open the part page of a build station it points to, with the dials', async () => {
-    const old = demosAt('tables', '?demos-world=vanilla');
+    const old = demosAt('tables', '?world=vanilla');
     render(<TestApp at={`${old}#station-2`}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-sketch', '?demos-world=vanilla'));
@@ -863,21 +863,21 @@ describe('a link saved to a story when it was on the tables tab', () => {
 
 describe('a part page reached by a link saved with a story or a tutorial in its address', () => {
   test('should stay on its own page when the address names a story, and leave the story behind', async () => {
-    const saved = demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla&living=still');
+    const saved = demosAt('tables/the-need-and-its-clues', '?world=vanilla&living=still');
     render(<TestApp at={saved}/>);
 
     expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla'));
   });
 
   test('should stay on its own page when the address names a tutorial, and leave the tutorial behind', async () => {
-    const saved = demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla&tut=menu');
+    const saved = demosAt('tables/the-need-and-its-clues', '?world=vanilla&tut=menu');
     render(<TestApp at={saved}/>);
 
     expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla'));
   });
 
   test('a link from a page reached by an address naming a story leads on to the tab and the next part', async () => {
-    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla&living=still')}/>);
+    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&living=still')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
       ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
@@ -886,7 +886,7 @@ describe('a part page reached by a link saved with a story or a tutorial in its 
   });
 
   test('should lead on with everything the address holds, the gallery’s choices too', async () => {
-    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla&gallery-tab=harvard&page=2')}/>);
+    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&gallery-tab=harvard&page=2')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
       ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla&gallery-tab=harvard&page=2')],
@@ -895,7 +895,7 @@ describe('a part page reached by a link saved with a story or a tutorial in its 
   });
 
   test('a link from a page reached by an address naming a tutorial leads on to the tab and the next part', async () => {
-    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla&tut=menu')}/>);
+    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&tut=menu')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
       ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],

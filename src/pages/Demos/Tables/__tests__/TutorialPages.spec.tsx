@@ -185,14 +185,14 @@ describe('a link saved to an old tables tutorial address', () => {
   });
 
   test('should open the tutorial in the build the address carries', async () => {
-    const old = demosAt('tables', '?tut=resize&demos-world=vanilla');
+    const old = demosAt('tables', '?tut=resize&world=vanilla');
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/resize', '?demos-world=vanilla'));
   });
 
   test('should carry everything else the address holds, leaving the tutorial it named', async () => {
-    const old = demosAt('tables', '?tut=resize&demos-world=vanilla&note=a%26b&col=a&col=b');
+    const old = demosAt('tables', '?tut=resize&world=vanilla&note=a%26b&col=a&col=b');
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/resize', '?demos-world=vanilla&note=a%26b&col=a&col=b'));
@@ -206,7 +206,7 @@ describe('a link saved to an old tables tutorial address', () => {
   });
 
   test('a link saved to the retired sort address carries everything else the address holds', async () => {
-    const old = demosAt('tables/sort', '?demos-world=vanilla&gallery-tab=harvard&page=2');
+    const old = demosAt('tables/sort', '?world=vanilla&gallery-tab=harvard&page=2');
     render(<TestApp at={old}/>);
 
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column', '?demos-world=vanilla&gallery-tab=harvard&page=2'));
@@ -278,7 +278,7 @@ describe('a link saved to an old tables tutorial address', () => {
   });
 
   test('should stay on the tables tab and its list when it names no tutorial, and leave the name behind', async () => {
-    const old = demosAt('tables', '?tut=scroll&demos-world=vanilla');
+    const old = demosAt('tables', '?tut=scroll&world=vanilla');
     render(<TestApp at={old}/>);
 
     expect(await tablesTab.storyListed('Move a column')).toBeInTheDocument();
@@ -286,7 +286,7 @@ describe('a link saved to an old tables tutorial address', () => {
   });
 
   test('a tutorial page reached by an address that still names a tutorial stays, and leaves the name behind', async () => {
-    const saved = demosAt('tables/resize', '?demos-world=vanilla&tut=menu');
+    const saved = demosAt('tables/resize', '?world=vanilla&tut=menu');
     render(<TestApp at={saved}/>);
 
     expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/resize', '?demos-world=vanilla'));
