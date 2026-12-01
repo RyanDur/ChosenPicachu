@@ -67,7 +67,7 @@ test('a reader who dismisses the site’s only banner is left with no site banne
   await expect(banners.banners).toHaveCount(0);
 });
 
-test('the site’s banners, first shown while the site menu is open, go whole over the menu, and the menu stays open', {tag: '@iPhone'}, async ({page}) => {
+test('on a sideways phone, the site’s banners, first shown while the site menu is open, go whole over the menu, and the menu stays open', {tag: '@iPhone'}, async ({page}) => {
   await page.setViewportSize({width: 844, height: 390});
   await page.goto(buildPage);
   await siteFrame(page).hydrated();
