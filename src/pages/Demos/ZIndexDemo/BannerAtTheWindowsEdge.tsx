@@ -193,8 +193,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
-                className={classNames(bannerClasses({lands}), `goes-${direction}`)}>
-                {news.map(item => <li key={item} className={classNames('banner-item', not(open.includes(item)) && 'leaving')}>
+                className={classNames(bannerClasses({lands}), has(from) && `from-${from}`, `goes-${direction}`)}>
+                {news.map(item => <li key={item}
+                  className={classNames('banner-item', has(from) && 'sliding-item', not(open.includes(item)) && 'leaving')}>
                   <p className={bannerLook}>
                     <span>{item}</span>
                     <DemoButton type="button" aria-label={`dismiss ${item}`} className={littleButtonLook}
