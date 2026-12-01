@@ -219,8 +219,8 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
 
     expect(await bannerAtTheWindowsEdge.resultLine('More than one:')).toHaveTextContent('More than one: the popover ' +
-      'becomes a panel, and each banner is an item in its list. Script shows the panel and opens an item. When we ' +
-      'press ×, script gives that item the class closed. The style sheet hides it with display: none, and ' +
+      'becomes a panel, and each banner is an item in its list. Save’s popovertarget shows the panel, and script ' +
+      'opens an item. When we press ×, script gives that item the class closed. The style sheet hides it with display: none, and ' +
       'allow-discrete makes that wait until any slide has ended.');
   });
 
