@@ -1,11 +1,12 @@
 import {TestApp} from '@__test_support/TestApp';
-import {FC, useEffect, useState} from 'react';
-import {not} from '@ryandur/sand';
+import {FC, useEffect} from 'react';
 import {render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {appAddress} from '@__test_support/address';
 import * as schema from 'schemawax';
-import {numberParam, useSearchParamsObject} from '@navigation/search-params';
+import {numberParam, renamedNames, useSearchParamsObject} from '@navigation/search-params';
+import {RenamingAsWritten} from '@navigation/renaming';
+import {StartedAgainOnceHydrated} from '@navigation/search-params/__test_support/StartedAgainOnceHydrated';
 import {decodedParams} from '@navigation/search-params/__test_support/decodedParams';
 import {useHydrated} from '@components';
 
@@ -60,32 +61,23 @@ const MuseumsDrawnOnceHydrated: FC<{drew: (museum: string) => void}> = ({drew}) 
   return null;
 };
 
-const StartedAgainOnceHydrated: FC = () => {
-  const {removeSearchParams} = useSearchParamsObject({'demos-buckets': numberParam});
-  const hydrated = useHydrated();
-  const [startedAgain, startAgain] = useState(false);
-  useEffect(() => {
-    if (hydrated && not(startedAgain)) {
-      startAgain(true);
-      removeSearchParams(['demos-buckets']);
-    }
-  }, [hydrated, startedAgain, removeSearchParams]);
-  return null;
-};
-
 describe('an address saved with an old name', () => {
   it('is read with the new name from the first draw after hydration, so the default is never drawn over it', async () => {
     const drawn = new Set<string>();
-    render(<TestApp at="/gallery/?tab=harvard">
+    render(<TestApp at="/?tab=harvard"><renamedNames.OldToNew.Provider value={new Map([['tab', 'gallery-tab']])}>
+      <RenamingAsWritten/>
       <MuseumsDrawnOnceHydrated drew={museum => void drawn.add(museum)}/>
-    </TestApp>);
+    </renamedNames.OldToNew.Provider></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard$/));
     expect(drawn).toEqual(new Set(['harvard']));
   });
 
   it('drops a choice by its new name, even before the address is renamed', async () => {
-    render(<TestApp at="/demos/?buckets=5"><StartedAgainOnceHydrated/></TestApp>);
+    render(<TestApp at="/?buckets=5"><renamedNames.OldToNew.Provider value={new Map([['buckets', 'demos-buckets']])}>
+      <RenamingAsWritten/>
+      <StartedAgainOnceHydrated/>
+    </renamedNames.OldToNew.Provider></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
   });
