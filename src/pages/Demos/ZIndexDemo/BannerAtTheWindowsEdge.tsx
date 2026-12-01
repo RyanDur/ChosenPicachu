@@ -95,17 +95,36 @@ const PressedChoices = <T extends string>({name, choices, chosen, onChosen}: Pre
   </fieldset>;
 };
 
-type Settings = {lands?: Landing; from?: Side};
+type Settings = {lands?: Landing; from?: Side; goes?: Direction};
 
 const bannerClasses = ({lands, from}: Settings): string => classNames('saved',
   has(lands) && `lands-${lands}`, has(from) && `slides from-${from}`);
+
+const listClasses = ({lands, from}: Settings, direction: Direction): string => classNames('saved',
+  has(lands) && `lands-${lands}`, has(from) && `from-${from}`, `goes-${direction}`);
+
+const itemClasses = (from?: Side): string => classNames('banner-item', has(from) && 'sliding-item');
 
 const theBanner = (settings: Settings): Line[] => {
   const opening = lines.plain(`<p id="saved" class="${bannerClasses(settings)}" popover="manual">`);
   return has(settings.lands) || has(settings.from) ? lines.marked([opening]) : [opening];
 };
 
-const markup = (settings: Settings): Line[] => [
+const theList = (settings: Settings, direction: Direction): Line[] => [
+  lines.plain('<button popovertarget="banners" popovertargetaction="show">'),
+  lines.plain('  Save'),
+  lines.plain('</button>'),
+  ...lines.marked([
+    lines.plain(`<ul id="banners" class="${listClasses(settings, direction)}" popover="manual">`),
+    lines.plain(`  <li class="${itemClasses(settings.from)}">`),
+    lines.plain('    <p>Saved. <button aria-label="dismiss Saved.">×</button></p>'),
+    lines.plain('  </li>'),
+    lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`),
+    lines.plain('</ul>')
+  ])
+];
+
+const theSingleBanner = (settings: Settings): Line[] => [
   lines.plain('<button popovertarget="saved" popovertargetaction="show">'),
   lines.plain('  Save'),
   lines.plain('</button>'),
@@ -116,6 +135,9 @@ const markup = (settings: Settings): Line[] => [
   lines.plain('  </button>'),
   lines.plain('</p>')
 ];
+
+const markup = (settings: Settings): Line[] =>
+  maybe(settings.goes).either(direction => theList(settings, direction), () => theSingleBanner(settings));
 
 const theBannersMargin: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.saved {'));
 
@@ -133,10 +155,28 @@ const theSlide = (from: Side): Line[] => [
   ]))
 ];
 
-const theRules = ({lands, from}: Settings): Line[] => [
+const theListsRules = (direction: Direction): Line[] => [
+  lines.blank,
+  ...lines.marked(lines.fromTheExhibit([
+    ...carve.unit(sheet, `.goes-${direction} {`),
+    ...carve.unit(sheet, ':where(.goes-down'),
+    ...carve.unit(sheet, '.banner-item.leaving {')
+  ]))
+];
+
+const theItemsSlide = (from: Side): Line[] => [
+  lines.blank,
+  ...lines.marked(lines.fromTheExhibit([
+    ...carve.unit(sheet, '.sliding-item {'),
+    ...carve.unit(sheet, `.from-${from} {`)
+  ]))
+];
+
+const theRules = ({lands, from, goes}: Settings): Line[] => [
   ...theCentering,
   ...maybe(lands).map(theLanding).orElse([]),
-  ...maybe(from).map(theSlide).orElse([])
+  ...maybe(goes).map(theListsRules).orElse([]),
+  ...maybe(from).map(has(goes) ? theItemsSlide : theSlide).orElse([])
 ];
 
 export const BannerAtTheWindowsEdge: FC = () => {
@@ -193,9 +233,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
-                className={classNames(bannerClasses({lands}), has(from) && `from-${from}`, `goes-${direction}`)}>
+                className={listClasses({lands, from}, direction)}>
                 {news.map(item => <li key={item}
-                  className={classNames('banner-item', has(from) && 'sliding-item', not(open.includes(item)) && 'leaving')}>
+                  className={classNames(itemClasses(from), not(open.includes(item)) && 'leaving')}>
                   <p className={bannerLook}>
                     <span>{item}</span>
                     <DemoButton type="button" aria-label={`dismiss ${item}`} className={littleButtonLook}
@@ -216,8 +256,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
         </section>
       </section>
       <section className="side-by-side">
-        <Snippet label="HTML" lines={markup({lands, from})}/>
-        <Snippet label="CSS" lines={theRules({lands, from})}/>
+        <Snippet label="HTML" lines={markup({lands, from, goes})}/>
+        <Snippet label="CSS" lines={theRules({lands, from, goes})}/>
       </section>
       <Verdict aria-label="what the banner did">The banner
         opens {landingName.orElse('in the middle')} of the window{has(from) &&

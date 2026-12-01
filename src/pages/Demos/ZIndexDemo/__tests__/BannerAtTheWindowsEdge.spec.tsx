@@ -240,6 +240,49 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual(['<p id="saved" class="saved slides from-top" popover="manual">']);
   });
 
+  test('should write the banners as a list in the HTML once a direction is chosen, and mark the list', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+
+    expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([
+      '<ul id="banners" class="saved goes-down" popover="manual">', '<li class="banner-item">',
+      '<p>Saved. <button aria-label="dismiss Saved.">×</button></p>', '</li>', '<li class="banner-item">…</li>', '</ul>'
+    ]);
+  });
+
+  test('should point Save at the list in the HTML once a direction is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+
+    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<button popovertarget="banners" popovertargetaction="show">');
+  });
+
+  test('should write the chosen side’s classes on the list and its items in the HTML, so the CSS’s rules match them', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=left')}/>);
+
+    expect(await bannerAtTheWindowsEdge.htmlLines()).toEqual(expect.arrayContaining([
+      '<ul id="banners" class="saved from-top goes-left" popover="manual">', '<li class="banner-item sliding-item">'
+    ]));
+  });
+
+  test('should mark the list’s rules in the CSS once a direction is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=up')}/>);
+
+    expect(await bannerAtTheWindowsEdge.markedRules()).toEqual([
+      '.goes-up { flex-direction: column-reverse; }', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
+      'align-items: center;', 'gap: var(--base);', '}', '.banner-item.leaving {', 'display: none;', '}'
+    ]);
+  });
+
+  test('should mark each item’s slide in the CSS once a side and a direction are chosen, in place of the banner’s', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=up')}/>);
+
+    const marked = await bannerAtTheWindowsEdge.markedRules();
+
+    expect(marked).toEqual(expect.arrayContaining([
+      '.sliding-item {', 'display 0.6s allow-discrete;', '&.leaving {', '.from-top { --away: 0 -100vh; }'
+    ]));
+    expect(marked).not.toContain('.slides {');
+  });
+
   test('should mark nothing in the HTML while nothing is set', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
