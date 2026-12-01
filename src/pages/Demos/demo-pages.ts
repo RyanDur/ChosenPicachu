@@ -1,5 +1,5 @@
 import {Maybe} from '@ryandur/sand';
-import {Listing} from '@page';
+import type {Listing} from '@page';
 import names from '@navigation/names.json';
 import {DemoTopics} from './demo-topics';
 import {demoTab} from './demo-tab';

@@ -1,6 +1,7 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import names from '@navigation/names.json';
-import {demoTab, DemoTopics} from '@pages/Demos';
+import {DemoTopics} from '@pages/Demos/demo-topics';
+import {demoTab} from '@pages/Demos/demo-tab';
 import {designHeading, needHeading, storiesHeading} from '@pages/Demos/headings';
 import type {Place} from '@navigation/search-params';
 
