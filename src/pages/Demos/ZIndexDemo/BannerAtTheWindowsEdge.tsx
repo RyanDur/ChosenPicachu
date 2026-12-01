@@ -164,10 +164,10 @@ export const BannerAtTheWindowsEdge: FC = () => {
         has to wait for its reader.</p>
       <p className="paragraph">As with the menu, this site’s reset takes away the browser’s centering, so the banner
         gets margin: auto back.</p>
-      {has(lands) && <ResultLine label="Where it lands:">we write over the margin in the browser’s own rule. A side with
-        the site’s 16px gap, var(--base-x-2), holds the banner near that edge, and a side with auto gives way. The
-        banner needs no anchor, because it belongs to the window and not to its button. On a phone, the site lifts the
-        bottom places above its own bars.</ResultLine>}
+      {has(lands) && <ResultLine label="Where it lands:">we write over the banner’s own margin: auto. A side with the
+        site’s 16px gap, var(--base-x-2), holds the banner near that edge, and a side with auto gives way. The banner
+        needs no anchor, because it belongs to the window and not to its button. On a phone, the site lifts the bottom
+        places above its own bars.</ResultLine>}
       {has(from) && <>
         <ResultLine label="Where it comes from:">a closed banner is not drawn at all, so it has no place to slide from.
           translate gives it one outside the window: 100vh is the window’s height and 100vw is its width.
