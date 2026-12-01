@@ -28,9 +28,9 @@ export const DeskListing: FC = () =>
         and <code className="monospaced">reading</code> leaves it out. An entry is a chart’s name, with its period
         after a colon when it isn’t the hour. A period given to a chart that has none, or a period the page doesn’t
         know, leaves the chart on the hour, and that is noted too. <code className="monospaced">either</code> takes two
-        functions: the first gets the seating when there is one, the second runs when there is none. A chart named
-        twice is kept once. If nothing is left, the desk gets the price line. Each entry it leaves out is noted too,
-        and the page lists them under “What the page left out”.</PieceNote>
+        functions: the first gets the value when the Maybe holds one, the second runs when it holds none. A chart
+        named twice is kept once. If nothing is left, the desk gets the price line. Each entry it leaves out is noted
+        too, and the page lists them under “What the page left out”.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
