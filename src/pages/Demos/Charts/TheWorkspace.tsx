@@ -9,7 +9,7 @@ import {DemoTopics} from '@pages/Demos';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
 import {chartsBook} from './charts-book';
-import {placeInTheBook} from './place-in-the-book';
+import {chartsBookPlace} from './place-in-the-book';
 import {ChartDesk} from './ChartDesk';
 import {DeskVerdict} from './DeskVerdict';
 import {LeftOutEntry} from './LeftOutEntry';
@@ -24,7 +24,7 @@ import '../Tutorials.css';
 import './TheWorkspace.css';
 
 export const TheWorkspace: FC = () => {
-  const {place, previous, next} = placeInTheBook(chartsBook.theWorkspace);
+  const {place, previous, next} = chartsBookPlace.of(chartsBook.theWorkspace);
   const deskLink = useDeskLink();
   const part = {
     heading: chartsBook.names[chartsBook.theWorkspace],

@@ -13,7 +13,7 @@ import {tableParts} from './part-pages';
 import {tablesBook} from './tables-book';
 import {useShownTutorial} from './useShownTutorial';
 import {WorldDial} from './WorldDial';
-import {partsBeside} from './parts-beside';
+import {tablesBookNeighbors} from './parts-beside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {StillTableAbove} from './StillTableAbove';
 
@@ -71,7 +71,7 @@ export const TutorialPage: FC = () =>
     const Opening = openings[tutorial];
     const Table = tables[tutorial];
     const place = `${demoTab.names[DemoTopics.tables]} · part ${tableTutorials.ordinalOf(tutorial)} of ${tablesBook.inTheBook}`;
-    const part = {heading: tableTutorials.nameOf(tutorial), headingId: `${tutorial}-heading`, place, ...partsBeside(tutorial)};
+    const part = {heading: tableTutorials.nameOf(tutorial), headingId: `${tutorial}-heading`, place, ...tablesBookNeighbors.of(tutorial)};
     return <ThePart value={part}><PartSection>
       <PartItself>
         <PartOpening><p className="paragraph">{introductions[tutorial]}</p></PartOpening>

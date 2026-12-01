@@ -15,7 +15,7 @@ import {Pressure} from './Pressure';
 import {Pie} from './Pie';
 import {chartKinds} from './chart-kinds';
 import {ChartKind} from '../ReaderSettings';
-import {placeInTheBook} from './place-in-the-book';
+import {chartsBookPlace} from './place-in-the-book';
 import {StoryDepth} from '../Recipe';
 import {ChartStories} from './ChartStories';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
@@ -68,7 +68,7 @@ const features: Record<ChartKind, Feature> = {
 };
 
 export const ChartPage: FC<{readonly kind: ChartKind}> = ({kind}) => {
-  const {place, previous, next} = placeInTheBook(kind);
+  const {place, previous, next} = chartsBookPlace.of(kind);
   const {exhibitName, foot, reference, quote, chart: Chart} = features[kind];
   const name = chartKinds.names[kind];
   const part = {heading: `${name} tutorial`, headingId: `${kind}-heading`, place, previous, next};

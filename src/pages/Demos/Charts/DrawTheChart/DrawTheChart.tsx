@@ -10,7 +10,7 @@ import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} 
 import {Exhibit, ExhibitFoot, Verdict} from '../../Exhibit';
 import {chartsBook} from '../charts-book';
 import {chartKinds} from '../chart-kinds';
-import {placeInTheBook} from '../place-in-the-book';
+import {chartsBookPlace} from '../place-in-the-book';
 import {Drawing, handDrawn, PrintedPoint} from './hand-drawn';
 import {sideOf} from '../sides';
 import {useBuckets} from './useBuckets';
@@ -271,7 +271,7 @@ const BuildingAChart: FC<PropsWithChildren> = ({children}) => {
 };
 
 export const DrawTheChart: FC = () => {
-  const {place, previous, next} = placeInTheBook(chartsBook.drawTheChart);
+  const {place, previous, next} = chartsBookPlace.of(chartsBook.drawTheChart);
   const {builds} = useControls();
   const part = {
     heading: chartsBook.names[chartsBook.drawTheChart],
