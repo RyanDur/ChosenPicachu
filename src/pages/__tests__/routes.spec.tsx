@@ -404,6 +404,14 @@ describe('the rail goes straight to the first tab', () => {
     expect(site.railLink('Demos')).toHaveAttribute('href', demosAt('accordions', '?gallery-tab=aic'));
   });
 
+  test('should open Practice on its first tab when the place a link holds names no tab', async () => {
+    render(<TestApp at={`${Paths.record}?practice-place=nonsense`}/>);
+
+    await site.nav();
+
+    expect(site.railLink('Practice')).toHaveAttribute('href', practiceAt('structure'));
+  });
+
   test('should link Gallery to the Art Institute\'s first page of eight works', async () => {
     render(<TestApp at={Paths.home}/>);
 
