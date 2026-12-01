@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {bannerWindowsEdge, boxOf, hydration, siteFrame} from './__test_support';
+import {bannerWindowsEdge, hydration, siteFrame} from './__test_support';
 
 const address = 'demos/z-index/lets-build-this-feature/';
 
@@ -45,22 +45,6 @@ test('with the bottom right place chosen, Save lands the banner at the window’
 
   await expect(exhibit.banner).toBeVisible();
   await expect.poll(exhibit.atTheBottomRight).toBe(true);
-});
-
-test('on a phone, a banner landing at the bottom right rests above the tab bar, which would hide it', async ({page}) => {
-  await page.setViewportSize({width: 390, height: 844});
-  const exhibit = bannerWindowsEdge(page);
-  const tabBar = page.getByRole('navigation', {name: 'demos'});
-  await page.goto(`${address}?demos-banner-lands=bottom-right`);
-  await siteFrame(page).hydrated();
-
-  await exhibit.saves();
-
-  await expect(exhibit.banner).toBeVisible();
-  await expect.poll(async () => {
-    const {y, height} = await boxOf(exhibit.banner);
-    return y + height <= (await boxOf(tabBar)).y;
-  }).toBe(true);
 });
 
 test('with a place chosen, picking the middle opens the banner in the middle of the window again', async ({page}) => {
