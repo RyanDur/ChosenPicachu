@@ -1,7 +1,7 @@
 import {useSearchParamsOnceHydrated, useSearchReplaced} from '@navigation/search-params';
 import {Retiring} from './retiring';
 
-export const useLiveChoices = (retired: Retiring, staying = true): void => {
+export const useLiveChoices = (retired: Retiring, dropping = true): void => {
   const shown = useSearchParamsOnceHydrated();
-  useSearchReplaced(staying && [...shown.keys()].some(retired.named), retired.searchWithout(shown));
+  useSearchReplaced(dropping && [...shown.keys()].some(retired.named), retired.searchWithout(shown));
 };
