@@ -10,6 +10,7 @@ import {
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {limits} from '@pages/Gallery/limits';
+import {opening} from '@pages/Gallery/opening';
 import {galleryPage} from '../__test_support/gallery';
 import {site} from '@pages/__test_support';
 import {piecePage} from '@pages/Gallery/ArtPiece/__test_support';
@@ -37,8 +38,13 @@ const secondPiece = aicArtResponse.data[1];
 
 const aicArtPieceResponse = anAICPieceResponse(firstPiece);
 
-const loadingSignsWhileOpening = async (page: number, address: string): Promise<number[]> => {
-  const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page});
+type LoadingSigns = {whileAsked: number; onceHung: number; onceTheOtherMuseumAnswers: number};
+
+const pageIn = (address: string): number =>
+  Number(new URL(address, window.location.origin).searchParams.get('gallery-page') ?? opening.page);
+
+const loadingSignsWhileOpening = async (address: string): Promise<LoadingSigns> => {
+  const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: pageIn(address)});
   const vamAnswers = heldVAMPictures();
   render(<TestApp at={address}/>);
   await galleryPage.museumsAppear();
@@ -50,7 +56,7 @@ const loadingSignsWhileOpening = async (page: number, address: string): Promise<
 
   vamAnswers();
   await galleryPage.museumAppears('The Victoria and Albert Museum');
-  return [whileAsked, onceHung, galleryWall.loadingSigns().length];
+  return {whileAsked, onceHung, onceTheOtherMuseumAnswers: galleryWall.loadingSigns().length};
 };
 
 describe('The gallery.', () => {
@@ -416,11 +422,13 @@ describe('The gallery.', () => {
   });
 
   test('opened on a museum while another museum is still asked, the wall is the one thing loading, and stays the only one', async () => {
-    expect(await loadingSignsWhileOpening(1, `${Paths.artGallery}?gallery-tab=aic`)).toEqual([1, 0, 0]);
+    expect(await loadingSignsWhileOpening(`${Paths.artGallery}?gallery-tab=aic`))
+      .toEqual({whileAsked: 1, onceHung: 0, onceTheOtherMuseumAnswers: 0});
   });
 
   test('opened on a link to a museum’s page 2 while another museum is still asked, the wall is the one thing loading, and stays the only one', async () => {
-    expect(await loadingSignsWhileOpening(2, `${Paths.artGallery}?gallery-tab=aic&gallery-page=2`)).toEqual([1, 0, 0]);
+    expect(await loadingSignsWhileOpening(`${Paths.artGallery}?gallery-tab=aic&gallery-page=2`))
+      .toEqual({whileAsked: 1, onceHung: 0, onceTheOtherMuseumAnswers: 0});
   });
 
   test('switching museums while another is still asked keeps one thing loading until the new wall is hung', async () => {
