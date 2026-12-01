@@ -18,17 +18,19 @@ import {
 
 const demos = '/ChosenPicachu/demos/';
 
+const onTheName = 0.2;
+
 test('sort reel', async ({browser}) => {
-  const {page, finish} = await recording(browser, `${demos}tables/`);
+  const {page, finish} = await recording(browser, `${demos}tables/resize/`);
   const card = await livingCard(page);
   const frame = await tableFrame(card);
   await shot(page, frame, `${mediaRoot}/sort/poster.png`);
 
   const trades = card.getByRole('columnheader', {name: /^trades/});
   const sells = card.getByRole('columnheader', {name: /^sells/});
-  const from = await grabbed(page, trades);
+  const from = await grabbed(page, trades, onTheName);
   const past = await boxFor(sells);
-  await slowDrag(page, from, past.x + past.width * 0.8);
+  await slowDrag(page, from, past.x + past.width * 0.8, {anchor: onTheName});
   await page.waitForTimeout(700);
   await page.mouse.up();
   await page.waitForTimeout(1400);
@@ -38,15 +40,15 @@ test('sort reel', async ({browser}) => {
 });
 
 test('sort stills: the lift, the strike, the slide', async ({browser}) => {
-  const page = await staged(browser, `${demos}tables/`);
+  const page = await staged(browser, `${demos}tables/resize/`);
   const card = await livingCard(page);
   const frame = await tableFrame(card);
 
   const trades = card.getByRole('columnheader', {name: /^trades/});
   const buys = card.getByRole('columnheader', {name: /^buys/});
   const neighbor = await boxFor(buys);
-  const from = await grabbed(page, trades, 0.9);
-  await slowDrag(page, from, from.x + from.width * 0.9 + 24, {steps: 6, anchor: 0.9});
+  const from = await grabbed(page, trades, onTheName);
+  await slowDrag(page, from, from.x + from.width * onTheName + 24, {steps: 6, anchor: onTheName});
 
   const ghost = page.locator('table.column-ghost');
   await expect(ghost).toBeVisible();
@@ -57,13 +59,13 @@ test('sort stills: the lift, the strike, the slide', async ({browser}) => {
   await shot(page, frame, `${mediaRoot}/sort/stills/the-lift.png`);
   await clearCallouts(page);
 
-  await slowDrag(page, from, neighbor.x + neighbor.width * 0.2, {steps: 6, anchor: 0.9});
+  await slowDrag(page, from, neighbor.x + neighbor.width * 0.2, {steps: 6, anchor: onTheName});
   await expect(hiddenOrigin).toHaveCount(1);
   await calloutOn(buys, 'the inner half earns the swap');
   await shot(page, frame, `${mediaRoot}/sort/stills/the-strike.png`);
   await clearCallouts(page);
 
-  await slowDrag(page, from, neighbor.x + neighbor.width * 0.65, {steps: 2, anchor: 0.9});
+  await slowDrag(page, from, neighbor.x + neighbor.width * 0.65, {steps: 2, anchor: onTheName});
   await page.evaluate(() => document.getAnimations().forEach(animation => animation.pause()));
   const displaced = card.locator('thead th[class*="displaced"]');
   await expect(displaced).toHaveCount(1);
@@ -77,7 +79,7 @@ test('sort stills: the lift, the strike, the slide', async ({browser}) => {
 });
 
 test('menu reel', async ({browser}) => {
-  const {page, finish} = await recording(browser, `${demos}tables/`);
+  const {page, finish} = await recording(browser, `${demos}tables/resize/`);
   const card = await livingCard(page);
   const frame = await tableFrame(card);
   await shot(page, frame, `${mediaRoot}/menu/poster.png`);
@@ -96,7 +98,7 @@ test('menu reel', async ({browser}) => {
 });
 
 test('resize reel', async ({browser}) => {
-  const {page, finish} = await recording(browser, `${demos}tables/`);
+  const {page, finish} = await recording(browser, `${demos}tables/resize/`);
   const card = await livingCard(page);
   const frame = await tableFrame(card);
   await shot(page, frame, `${mediaRoot}/resize/poster.png`);
@@ -114,7 +116,7 @@ test('resize reel', async ({browser}) => {
 });
 
 test('keyboard reel', async ({browser}) => {
-  const {page, finish} = await recording(browser, `${demos}tables/`, true);
+  const {page, finish} = await recording(browser, `${demos}tables/resize/`, true);
   const card = await livingCard(page);
   const frame = await tableFrame(card);
   await chipInto(page, frame);
