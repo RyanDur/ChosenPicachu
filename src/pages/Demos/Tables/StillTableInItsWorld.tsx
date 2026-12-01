@@ -6,9 +6,9 @@ import {TableFrame, TableFrameSource} from './Frame';
 import {useMarketSnapshot} from './useMarketSnapshot';
 
 const Refusal: FC = () =>
-  <p className="paragraph" role="status">
+  <output className="paragraph">
     {useStillSnapshot().refused && marketRefusal}
-  </p>;
+  </output>;
 
 const ReactStillTable: FC = () =>
   <StillSnapshot value={useMarketSnapshot()}>
