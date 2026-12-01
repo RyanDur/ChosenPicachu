@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useAddingPlaces} from '../useAddingPlaces';
+import {useAddingPlaces} from '@pages/Users';
 import {maybe} from '@ryandur/sand';
 import {age} from '../age';
 import {FriendsList} from '../FriendsList';

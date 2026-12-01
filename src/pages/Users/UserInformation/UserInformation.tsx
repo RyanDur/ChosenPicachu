@@ -15,7 +15,7 @@ import {Opened, openings} from '../openings';
 import {useUsersDispatch} from '../useUsersDispatch';
 import {usersActions} from '../usersActions';
 import {useOpened} from '../useOpened';
-import {useAddingPlaces} from '../useAddingPlaces';
+import {useAddingPlaces} from '@pages/Users';
 import {useUsersSelector} from '../useUsersSelector';
 import {usersSelectors} from '../usersSelectors';
 import './UserInformation.css';
