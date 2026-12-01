@@ -46,7 +46,7 @@ export const DeskListing: FC = () =>
         named twice is kept once. If nothing is left, the desk gets the price line. Each entry it leaves out is noted
         too, and the page lists them under “What the page left out”. <code
         className="monospaced">sameOmission</code> says whether two omissions tell the reader the same thing: the same
-        reason, about the same entry or the same kind of chart. <code className="monospaced">toldOnce</code> adds an
+        reason, about the same entry, the same kind of chart, or the same chart with the same period. <code className="monospaced">toldOnce</code> adds an
         omission only when the list doesn’t already hold it, so a link that names candles three times hears about the
         repeat once.</PieceNote>
     </Piece>
