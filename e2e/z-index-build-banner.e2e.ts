@@ -1,8 +1,14 @@
-import {expect} from '@playwright/test';
+import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {bannerWindowsEdge, hydration, siteFrame} from './__test_support';
 
 const address = 'demos/z-index/lets-build-this-feature/';
+
+const savesBeforeTheScriptRuns = async (page: Page): Promise<void> => {
+  await hydration(page).holdBack(`${address}?demos-banner-goes=down`);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await bannerWindowsEdge(page).saves();
+};
 
 test('the banner starts closed', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
@@ -289,9 +295,7 @@ test('with “to the left” chosen, Tab from Save meets the newest banner first
 
 test('with “below” in the address, a banner opened before the page’s script runs is still shown once it runs', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
-  await hydration(page).holdBack(`${address}?demos-banner-goes=down`);
-  await page.goto(`${address}?demos-banner-goes=down`);
-  await exhibit.saves();
+  await savesBeforeTheScriptRuns(page);
 
   await hydration(page).release();
   await siteFrame(page).hydrated();
@@ -301,9 +305,7 @@ test('with “below” in the address, a banner opened before the page’s scrip
 
 test('with “below” in the address and a banner opened before the page’s script ran, the next Save adds a second below it', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
-  await hydration(page).holdBack(`${address}?demos-banner-goes=down`);
-  await page.goto(`${address}?demos-banner-goes=down`);
-  await exhibit.saves();
+  await savesBeforeTheScriptRuns(page);
   await hydration(page).release();
   await siteFrame(page).hydrated();
 
