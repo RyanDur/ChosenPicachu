@@ -5,7 +5,7 @@ import * as schema from 'schemawax';
 import {useSearchParamsObject} from '@navigation/search-params';
 import {RaisedCard} from '../ReaderSettings';
 import {Card, CardLines, pileLines, Way} from './pile-lines';
-import {raisedCard} from './raised-card';
+import {raisedCardParam} from './raised-card-param';
 
 export type Step = 'block' | 'inline' | 'overlap' | 'z-index';
 
@@ -26,7 +26,7 @@ export const usePile = (): Pile => {
   const {pile, raised: chosen, lines: written, updateSearchParams, removeSearchParams} = useSearchParamsObject(
     {
       pile: schema.literalUnion('block', 'inline', 'overlap', 'z-index'),
-      raised: raisedCard,
+      raised: raisedCardParam,
       lines: schema.string
     },
     {raised: 'none'});
