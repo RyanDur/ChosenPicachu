@@ -134,6 +134,42 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.missingResultLine('Where it lands:')).not.toBeInTheDocument();
   });
 
+  test('should offer four directions for a new banner to go', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.directions()).toEqual(['below', 'above', 'to the left', 'to the right']);
+  });
+
+  test('should start with no direction chosen for a new banner', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.pressedDirections()).toEqual([]);
+  });
+
+  test('should choose the direction the reader presses, and keep it in the address', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.aNewBannerGoes('below');
+
+    expect(await bannerAtTheWindowsEdge.pressedDirections()).toEqual(['below']);
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner-goes=down$/));
+  });
+
+  test('should open a copied link on the direction it holds', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=left')}/>);
+
+    expect(await bannerAtTheWindowsEdge.pressedDirections()).toEqual(['to the left']);
+  });
+
+  test('should empty the direction when the reader presses the chosen one again', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=up')}/>);
+
+    await bannerAtTheWindowsEdge.aNewBannerGoes('above');
+
+    expect(await bannerAtTheWindowsEdge.pressedDirections()).toEqual([]);
+    await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
+  });
+
   test('should start with no side chosen for where the banner comes from', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 

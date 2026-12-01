@@ -7,7 +7,9 @@ type Side = 'top' | 'right' | 'bottom' | 'left';
 type Place = 'at the top left corner' | 'at the top edge' | 'at the top right corner' | 'at the left edge' | 'in the middle'
   | 'at the right edge' | 'at the bottom left corner' | 'at the bottom edge' | 'at the bottom right corner';
 
-type ResultLabel = 'Where it lands:' | 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'Compared with:';
+type Direction = 'below' | 'above' | 'to the left' | 'to the right';
+
+type ResultLabel = 'More than one:' | 'Where it lands:' | 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'Compared with:';
 
 const exhibitRegion = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'The banner, at the window’s edge'});
@@ -17,6 +19,12 @@ const comesFrom = async (): Promise<HTMLElement> =>
 
 const itLands = async (): Promise<HTMLElement> =>
   within(await exhibitRegion()).getByRole('group', {name: 'It lands'});
+
+const aNewBannerGoes = async (): Promise<HTMLElement> =>
+  within(await exhibitRegion()).getByRole('group', {name: 'A new banner goes'});
+
+const direction = async (named: Direction): Promise<HTMLElement> =>
+  within(await aNewBannerGoes()).getByRole('button', {name: named});
 
 const place = async (named: Place): Promise<HTMLElement> => within(await itLands()).getByRole('button', {name: named});
 
@@ -37,6 +45,11 @@ export const bannerAtTheWindowsEdge = {
   comesFromThe: async (named: Side): Promise<void> => userEvent.click(await side(named)),
   pressedSides: async (): Promise<string[]> => within(await comesFrom()).queryAllByRole('button', {pressed: true})
     .map(({textContent}) => textContent ?? ''),
+  directions: async (): Promise<string[]> => within(await aNewBannerGoes()).getAllByRole('button')
+    .map(({textContent}) => textContent ?? ''),
+  pressedDirections: async (): Promise<string[]> => within(await aNewBannerGoes())
+    .queryAllByRole('button', {pressed: true}).map(({textContent}) => textContent ?? ''),
+  aNewBannerGoes: async (named: Direction): Promise<void> => userEvent.click(await direction(named)),
   cssLines: async (): Promise<string[]> => exhibitReads.cssLines(await exhibitRegion()),
   htmlLines: async (): Promise<string[]> => exhibitReads.htmlLines(await exhibitRegion()),
   markedHtml: async (): Promise<string[]> => {

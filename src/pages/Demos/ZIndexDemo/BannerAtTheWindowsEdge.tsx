@@ -18,6 +18,17 @@ const sides = ['top', 'right', 'bottom', 'left'] as const;
 
 type Side = typeof sides[number];
 
+const directions = ['down', 'up', 'left', 'right'] as const;
+
+type Direction = typeof directions[number];
+
+const directionNames: Record<Direction, string> = {
+  down: 'below',
+  up: 'above',
+  left: 'to the left',
+  right: 'to the right'
+};
+
 const landings = [
   'top-left', 'top', 'top-right', 'left', 'right', 'bottom-left', 'bottom', 'bottom-right'
 ] as const;
@@ -44,6 +55,27 @@ const places: readonly Place[] = [
 ];
 
 const sideLook = 'button card hairline-outline rounded-corners paragraph attentive reachable';
+
+type Choice<T extends string> = {value: T; words: string};
+
+type PressedChoicesProps<T extends string> = {
+  name: string;
+  choices: readonly Choice<T>[];
+  chosen?: T;
+  onChosen: (value?: T) => void;
+};
+
+const PressedChoices = <T extends string>({name, choices, chosen, onChosen}: PressedChoicesProps<T>) => {
+  const hydrated = useHydrated();
+  return <fieldset className="choices borderless">
+    <legend className="choices-label caption uppercase">{name}</legend>
+    {choices.map(({value, words}) => <DemoButton type="button" key={value} aria-pressed={chosen === value}
+      disabled={not(hydrated)} className={classNames(sideLook, 'pressed-filled ink')}
+      onClick={() => onChosen(chosen === value ? undefined : value)}>
+      {words}
+    </DemoButton>)}
+  </fieldset>;
+};
 
 type Settings = {lands?: Landing; from?: Side};
 
@@ -91,9 +123,11 @@ const theRules = ({lands, from}: Settings): Line[] => [
 
 export const BannerAtTheWindowsEdge: FC = () => {
   const {
-    'demos-banner-from': from, 'demos-banner-lands': lands, updateSearchParams, removeSearchParams
+    'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, updateSearchParams,
+    removeSearchParams
   } = useSearchParamsObject({
     'demos-banner-from': schema.literalUnion(...sides),
+    'demos-banner-goes': schema.literalUnion(...directions),
     'demos-banner-lands': schema.literalUnion(...landings)
   });
   const landingName = maybe(lands).map(landing => landingNames[landing]);
@@ -118,16 +152,16 @@ export const BannerAtTheWindowsEdge: FC = () => {
             () => maybe(lands).map(() => removeSearchParams(['demos-banner-lands'])))}/>)}
         <output className="lands-name caption">{landingName.orElse('')}</output>
       </fieldset>
-      <fieldset className="comes-from borderless">
-        <legend className="comes-from-label caption uppercase">It comes from the</legend>
-        {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side} disabled={not(hydrated)}
-          className={classNames(sideLook, 'pressed-filled ink')}
-          onClick={() => from === side
-            ? removeSearchParams(['demos-banner-from'])
-            : updateSearchParams({'demos-banner-from': side})}>
-          {side}
-        </DemoButton>)}
-      </fieldset>
+      <PressedChoices name="It comes from the" chosen={from}
+        choices={sides.map(side => ({value: side, words: side}))}
+        onChosen={side => maybe(side).either(
+          chosen => updateSearchParams({'demos-banner-from': chosen}),
+          () => removeSearchParams(['demos-banner-from']))}/>
+      <PressedChoices name="A new banner goes" chosen={goes}
+        choices={directions.map(direction => ({value: direction, words: directionNames[direction]}))}
+        onChosen={direction => maybe(direction).either(
+          chosen => updateSearchParams({'demos-banner-goes': chosen}),
+          () => removeSearchParams(['demos-banner-goes']))}/>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window · press Save and ×</p>
         <section className="little-view">

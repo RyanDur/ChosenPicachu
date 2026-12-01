@@ -29,13 +29,13 @@
     }
   }
 
-  .comes-from {
+  .choices {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--base);
 
-    .comes-from-label {
+    .choices-label {
       margin-inline: auto;
     }
   }
