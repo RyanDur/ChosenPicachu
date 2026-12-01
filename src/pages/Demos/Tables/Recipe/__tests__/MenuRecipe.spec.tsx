@@ -24,7 +24,7 @@ describe('the recipe of the tutorial Order the rows by a measure', () => {
     render(<TestApp at="/?world=vanilla"><MenuRecipe/></TestApp>);
 
     expect(demoPage.linksToPageIn(await tablesTab.recipe('Order the rows by a measure'), chartPageAt('pressure')))
-      .toEqual([['Pressure', chartPageAt('pressure')]]);
+      .toEqual([['Pressure part', chartPageAt('pressure')]]);
   });
 
   test('should link position-area to MDN', async () => {

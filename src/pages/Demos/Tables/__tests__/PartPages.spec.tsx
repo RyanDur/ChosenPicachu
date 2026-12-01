@@ -146,7 +146,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     await tablesTab.place();
 
     expect(demoPage.linksToPageIn(tablesTab.buildsOn(), chartPageAt('pressure')))
-      .toEqual([['Pressure', chartPageAt('pressure')]]);
+      .toEqual([['Pressure part', chartPageAt('pressure')]]);
   });
 
   test('the need’s page links the z-index part that reads needs out of what someone said', async () => {

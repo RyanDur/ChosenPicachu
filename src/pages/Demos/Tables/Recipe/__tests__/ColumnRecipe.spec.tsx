@@ -21,7 +21,7 @@ describe('the recipe of the tutorial Move a column', () => {
     render(<TestApp at="/"><ColumnRecipe/></TestApp>);
 
     expect(demoPage.linksToPageIn(await tablesTab.recipe(part), chartPageAt('pressure')))
-      .toEqual([['Pressure', chartPageAt('pressure')]]);
+      .toEqual([['Pressure part', chartPageAt('pressure')]]);
   });
 
   test('should open the recipe with its story closed', async () => {

@@ -10,7 +10,7 @@ describe('the tables tab’s introduction', () => {
 
     expect(demoPage.assumedLinks()).toEqual([
       ['charts tab', `${Paths.demos}charts/`],
-      ['Pressure', chartPageAt('pressure')],
+      ['Pressure part', chartPageAt('pressure')],
       ['drag sort tab', `${Paths.demos}drag-and-drop/`],
       ['z-index tab', `${Paths.demos}z-index/`],
       ['accordions tab', `${Paths.demos}accordions/`]
@@ -31,7 +31,7 @@ describe('the tables tab’s introduction', () => {
   test('should link the charts’ pressure part, where Maybe is taught', () => {
     render(<TestApp at="/"><TablesIntroduction/></TestApp>);
 
-    expect(demoPage.linksToPage(chartPageAt('pressure'))).toEqual([['Pressure', chartPageAt('pressure')]]);
+    expect(demoPage.linksToPage(chartPageAt('pressure'))).toEqual([['Pressure part', chartPageAt('pressure')]]);
   });
 
   test('should link each term and each cite of Why the popover wins to its page', () => {
