@@ -16,6 +16,8 @@ const tellers = new Map<string, TablePart>([
   [livingStories.ids.store, 'the-live-table-and-the-store']
 ]);
 
+const storiesNotOnTheirPage = new Set([livingStories.ids.still]);
+
 const carrying = (params: URLSearchParams, hash: string) => (pathname: string): Path => ({
   pathname,
   search: retiredChoices.searchWithout(params),
@@ -36,6 +38,9 @@ const fragmentOf = (story: string): string => `#${livingStories.titleIdOf(story)
 
 const pageForFragment = (hash: string): Maybe<string> =>
   maybe([...tellers.keys()].find(story => fragmentOf(story) === hash)).mBind(pageTelling);
+
+const fragmentOnItsPage = (hash: string): string =>
+  [...storiesNotOnTheirPage].some(story => fragmentOf(story) === hash) ? '' : hash;
 
 type StationPlace = Omit<Path, 'search'>;
 
@@ -58,7 +63,7 @@ export const ToMovedAddress: FC = () => {
   const [params] = useSearchParams();
   const location = useLocation();
   const hydrated = useHydrated();
-  const keepingTheFragment = carrying(params, location.hash);
+  const keepingTheFragment = carrying(params, fragmentOnItsPage(location.hash));
   const leavingAStation = carrying(params, stationed.has(location.hash) ? '' : location.hash);
   return pageForFragment(location.hash).map(keepingTheFragment)
     .or(() => pageForNamedTutorial(params, location.hash).map(leavingAStation))
