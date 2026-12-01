@@ -173,19 +173,19 @@ describe('the sortable list demo', () => {
     expect(recipeFolds.story(recipe, 'The user can arrange the list from the keyboard')).toBeInTheDocument();
   });
 
-  test('should hold what a design cannot tell you as a section of its own, its questions under its title', async () => {
+  test('should hold what a design cannot tell us as a section of its own, its questions under its title', async () => {
     await nativeRecipe();
 
-    const [firstQuestion] = explanation.runsIn(await explanation.part('what a design cannot tell you'));
+    const [firstQuestion] = explanation.runsIn(await explanation.part('what a design cannot tell us'));
 
-    expect(titleAbove(firstQuestion)).toBe('what a design cannot tell you');
+    expect(titleAbove(firstQuestion)).toBe('what a design cannot tell us');
   });
 
   test('should head the stations from design to layers, linking the user story and dataTransfer', async () => {
     const recipe = await nativeRecipe();
 
     expect(demoPage.title('Sketch a design from the need')).toBeVisible();
-    expect(await explanation.part('what a design cannot tell you')).toBeVisible();
+    expect(await explanation.part('what a design cannot tell us')).toBeVisible();
     expect(demoPage.title('The user can keep the list in the order they mean')).toBeVisible();
     expect(demoPage.signpost('user story'))
       .toHaveAttribute('href', expect.stringContaining('initialcapacity.io/insights/user-story'));
