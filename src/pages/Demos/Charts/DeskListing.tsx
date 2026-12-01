@@ -11,9 +11,18 @@ const runsOnEveryChange = 'Run when the reader adds, removes or moves a chart, o
 export const DeskListing: FC = () =>
   <AnnotatedListing heading="Script · what it means, and when it runs">
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(deskSource, 'export type Seat')}/></PieceCode>
-      <PieceNote when="Never runs. Types are checked before the script runs, and are gone when it does.">The type. A
-        seat is one chart on the desk: which chart it is, and how much time it covers.</PieceNote>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(deskSource, 'export type Seat ='), lines.blank,
+        ...carve.unit(deskSource, 'type Omission ='), lines.blank,
+        ...carve.unit(deskSource, 'export type LeftOut ='), lines.blank,
+        ...carve.unit(deskSource, 'type Seating ='), lines.blank,
+        ...carve.unit(deskSource, 'type Reading =')
+      ]}/></PieceCode>
+      <PieceNote when="Never runs. Types are checked before the script runs, and are gone when it does.">The types. A
+        seat is one chart on the desk: which chart it is, and how much time it covers. An omission is something in
+        the link the page left out, and why: a name it doesn’t know, a chart named again, a period it doesn’t know,
+        or a period for a chart that has none. LeftOut adds one more reason: no chart was seated at all. A seating is
+        a seat and the omission its entry earned, if any. A reading is every seat with every omission.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -35,7 +44,11 @@ export const DeskListing: FC = () =>
         know, leaves the chart on the hour, and that is noted too. <code className="monospaced">either</code> takes two
         functions: the first gets the value when the Maybe holds one, the second runs when it holds none. A chart
         named twice is kept once. If nothing is left, the desk gets the price line. Each entry it leaves out is noted
-        too, and the page lists them under “What the page left out”.</PieceNote>
+        too, and the page lists them under “What the page left out”. <code
+        className="monospaced">sameOmission</code> says whether two omissions tell the reader the same thing: the same
+        reason, about the same entry or the same kind of chart. <code className="monospaced">toldOnce</code> adds an
+        omission only when the list doesn’t already hold it, so a link that names candles three times hears about the
+        repeat once.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
