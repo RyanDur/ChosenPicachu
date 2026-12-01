@@ -220,7 +220,8 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     expect(await bannerAtTheWindowsEdge.resultLine('More than one:')).toHaveTextContent('More than one: the popover ' +
       'becomes a panel, and each banner is an item in its list. Save’s popovertarget shows the panel, and script ' +
-      'opens an item. When we press ×, script gives that item the class closed. The style sheet hides it with display: none, and ' +
+      'opens an item. When we press ×, script gives that item the class closed and makes it inert, so Tab skips its × while ' +
+      'it slides away. The style sheet hides it with display: none, and ' +
       'allow-discrete makes that wait until any slide has ended.');
   });
 
@@ -268,7 +269,8 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([
       '<button popovertarget="banners" popovertargetaction="show">', 'Save', '</button>',
       '<ul id="banners" class="saved goes-down" popover="manual">', '<li class="banner-item">',
-      '<p>Saved. <button aria-label="dismiss Saved.">×</button></p>', '</li>', '<li class="banner-item">…</li>', '</ul>'
+      '<p>Saved. <button aria-label="dismiss Saved.">×</button></p>', '</li>', '<li class="banner-item">…</li>',
+      '<li class="banner-item closed" inert>…</li>', '</ul>'
     ]);
   });
 
@@ -278,6 +280,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([
       '<button popovertarget="banners" popovertargetaction="show">', 'Save', '</button>',
       '<ul id="banners" class="saved goes-up" popover="manual">', '<li class="banner-item">…</li>',
+      '<li class="banner-item closed" inert>…</li>',
       '<li class="banner-item">', '<p>Saved. <button aria-label="dismiss Saved.">×</button></p>', '</li>', '</ul>'
     ]);
   });

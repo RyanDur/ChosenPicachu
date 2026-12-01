@@ -123,7 +123,10 @@ const theList = (settings: Settings, travel: Travel): Line[] => lines.marked([
     lines.plain(`  <li class="${itemClasses(settings.from)}">`),
     lines.plain('    <p>Saved. <button aria-label="dismiss Saved.">×</button></p>'),
     lines.plain('  </li>')
-  ], [lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`)]),
+  ], [
+    lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`),
+    lines.plain(`  <li class="${classNames(itemClasses(settings.from), 'closed')}" inert>…</li>`)
+  ]),
   lines.plain('</ul>')
 ]);
 
@@ -281,7 +284,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
       </ResultLine>}
       {has(goes) && <ResultLine label="More than one:">the popover becomes a panel, and each banner is an item in its
         list. Save’s popovertarget shows the panel, and script opens an item. When we press ×, script gives that
-        item the class closed.
+        item the class closed and makes it inert, so Tab skips its × while it slides away.
         The style sheet hides it with display: none, and allow-discrete makes that wait until any slide has
         ended.</ResultLine>}
       {has(from) &&
