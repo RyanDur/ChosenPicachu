@@ -1,6 +1,6 @@
-import {expect} from '@playwright/test';
+import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {galleryPage, hydration, siteFrame} from './__test_support';
+import {galleryPage, hydration, partFoot, pillSwitch, siteFrame} from './__test_support';
 
 test('a build chosen on the tables tab travels to the gallery and back, and the demos open on the tables tab the reader left', async ({page}) => {
   await page.goto('demos/tables/?demos-world=vanilla');
@@ -52,4 +52,39 @@ test('the rail on a page opened from a link saved with an old name carries the n
   const said = [...await site.whatTheRailLinkSaid('Users'), ...await site.whatTheRailLinkSaid('Gallery')];
   expect(said.filter(href => String(href).includes('demos-world=vanilla'))).toHaveLength(2);
   expect(said.filter(href => /[?&]world=/.test(String(href)))).toEqual([]);
+});
+
+const toTheTablesFromTheRail = async (page: Page): Promise<void> => {
+  await siteFrame(page).railLink('Demos').click();
+  await page.getByRole('navigation', {name: 'demos', exact: true}).getByRole('link', {name: 'Tables', exact: true}).click();
+};
+
+test('a reader who chose the vanilla build and opens a door on the home page finds the demos holding that build', async ({page}) => {
+  await page.goto('?demos-world=vanilla');
+  await siteFrame(page).hydrated();
+
+  await page.getByRole('main').getByRole('link', {name: 'Read the Record', exact: true}).click();
+  await toTheTablesFromTheRail(page);
+
+  await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
+});
+
+test('a reader who chose the vanilla build on a tables part and follows Next finds the next part on that build', async ({page}) => {
+  await page.goto('demos/tables/menu/?demos-world=vanilla');
+  await siteFrame(page).hydrated();
+
+  await partFoot(page).links().filter({hasText: /^Next: /}).click();
+
+  await expect(page).toHaveURL(/\/demos\/tables\/resize\/\?demos-world=vanilla$/);
+  await expect.poll(() => pillSwitch(page, 'world').chosen()).toBe('Vanilla');
+});
+
+test('a reader who chose the vanilla build and follows a link within the Record finds the demos holding that build', async ({page}) => {
+  await page.goto('record/?demos-world=vanilla');
+  await siteFrame(page).hydrated();
+
+  await page.getByRole('region', {name: 'The concert'}).getByRole('link', {name: 'the 1996 moment', exact: true}).click();
+  await toTheTablesFromTheRail(page);
+
+  await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
 });
