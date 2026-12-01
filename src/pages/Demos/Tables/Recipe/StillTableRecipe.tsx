@@ -140,8 +140,8 @@ const markupPieces: Record<World, ReactNode> = {
         className="monospaced">Column</code> writes: one th, for the headers that don’t move, lookback and
         change. <code className="monospaced">scope="col"</code> makes it its column’s header, as the step above
         says. The
-        classes come from <code className="monospaced">looks</code>: <code className="monospaced">cell</code> and <code
-        className="monospaced">header-cell</code>, then the rule after the cell, the bar below it and the focus
+        classes come from <code className="monospaced">looks</code>: <code className="monospaced">header-cell</code> and <code
+        className="monospaced">cell</code>, then the rule after the cell, the bar below it and the focus
         ring. <code className="monospaced">aria-sort</code> and <code className="monospaced">--share</code> are for
         part {partNumbers.menu} and part {partNumbers.resize}: the first says whether the rows are ranked by this
         column, and the second is a width the
