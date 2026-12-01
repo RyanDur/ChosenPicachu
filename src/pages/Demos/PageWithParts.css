@@ -27,7 +27,7 @@
 :root:has(.parts-head > .pill-glider) {
   --parts-dial-rows: 1;
   --parts-dial-reach: calc(var(--base-x-5) * var(--parts-dial-rows));
-  --parts-head-reach: calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--base-x-2));
+  --parts-head-reach: calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--base-x-2) + var(--hairline-x-2));
 
   @media (pointer: coarse) {
     --parts-dial-reach: calc(var(--finger-reach) * var(--parts-dial-rows));
@@ -39,7 +39,7 @@
 
   @media (width < 22em) {
     --parts-head-reach:
-      calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--parts-button-reach) + var(--base-x-4));
+      calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--parts-button-reach) + var(--base-x-4) + var(--hairline-x-2));
   }
 }
 
