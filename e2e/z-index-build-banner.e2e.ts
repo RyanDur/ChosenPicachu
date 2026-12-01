@@ -215,3 +215,15 @@ test('with four banners up and “below” chosen, closing the first and pressin
   await expect(exhibit.news).toHaveText([/^Copied\./, /^Sent\./, /^Synced\./, /^Saved\./]);
   await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
 });
+
+test('with “above” chosen, Tab from Save meets the newest banner first, the one the eye meets first', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=up`);
+  await siteFrame(page).hydrated();
+  for (const _ of [1, 2, 3]) await exhibit.saves();
+
+  await exhibit.tabsOnFromSave();
+
+  await expect(exhibit.dismissOf('Sent.')).toBeFocused();
+  await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
+});

@@ -60,6 +60,11 @@ const withTheNext = (banners: readonly Banner[]): readonly Banner[] => nextToOpe
 const closing = (closed: News) => (banners: readonly Banner[]): readonly Banner[] =>
   banners.map(banner => banner.news === closed ? {...banner, open: false} : banner);
 
+const newestFirst: ReadonlySet<Direction> = new Set(['up', 'left']);
+
+const asTheEyeReads = (banners: readonly Banner[], direction: Direction): readonly Banner[] =>
+  newestFirst.has(direction) ? [...banners].reverse() : banners;
+
 const bannerLook = 'wrapping-row plan-mint hairline-outline rounded-corners lifted caption';
 
 const landings = [
@@ -140,16 +145,20 @@ const theBanner = (settings: Settings): Line[] => {
   return has(settings.lands) || has(settings.from) ? lines.marked([opening]) : [opening];
 };
 
+const asWritten = (direction: Direction, first: Line[], later: Line[]): Line[] =>
+  newestFirst.has(direction) ? [...later, ...first] : [...first, ...later];
+
 const theList = (settings: Settings, direction: Direction): Line[] => [
   lines.plain('<button popovertarget="banners" popovertargetaction="show">'),
   lines.plain('  Save'),
   lines.plain('</button>'),
   ...lines.marked([
     lines.plain(`<ul id="banners" class="${listClasses(settings, direction)}" popover="manual">`),
-    lines.plain(`  <li class="${itemClasses(settings.from)}">`),
-    lines.plain('    <p>Saved. <button aria-label="dismiss Saved.">×</button></p>'),
-    lines.plain('  </li>'),
-    lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`),
+    ...asWritten(direction, [
+      lines.plain(`  <li class="${itemClasses(settings.from)}">`),
+      lines.plain('    <p>Saved. <button aria-label="dismiss Saved.">×</button></p>'),
+      lines.plain('  </li>')
+    ], [lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`)]),
     lines.plain('</ul>')
   ])
 ];
@@ -245,7 +254,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               <p className="paragraph">Card one</p>
               {maybe(goes).either(direction => <ul id={bannerId} popover="manual"
                 className={classNames(listClasses({lands, from}, direction), 'unfilled')}>
-                {banners.map(({news: item, open}) => <li key={item} inert={not(open)}
+                {asTheEyeReads(banners, direction).map(({news: item, open}) => <li key={item} inert={not(open)}
                   className={classNames(itemClasses(from), not(open) && 'closed')}>
                   <p className={bannerLook}>
                     <span>{item}</span>
