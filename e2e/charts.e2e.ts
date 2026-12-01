@@ -24,15 +24,14 @@ test('the feed says it is connecting, then that it is live', async ({page}) => {
   await expect(status).toHaveText('live');
 });
 
-test('a link saved with an old name keeps the page it drew while the address takes the new name', async ({page}) => {
+test('a link saved with an old name keeps the reader’s place on the page while the address takes the new name', async ({page}) => {
   const {charts, release} = await chartsTabWithItsScriptHeldBack(page, 'demos/charts/?charts=price');
-  await charts.markTheDrawnHeading();
+  await charts.doorway('Price line').focus();
 
   await release();
 
   await expect(page).toHaveURL(/\/demos\/charts\/\?demos-charts=price$/);
-  await siteFrame(page).hydrated();
-  expect(await charts.keptTheDrawnHeading()).toBe(true);
+  await expect(charts.doorway('Price line')).toBeFocused();
 });
 
 test('removing a chart leaves focus on the next chart\'s link', async ({page}) => {
