@@ -1,4 +1,4 @@
-import {render, waitFor} from '@testing-library/react';
+import {render, waitFor, within} from '@testing-library/react';
 import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
@@ -6,6 +6,7 @@ import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/_
 import {aggregations, tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
 import {explanation, listings, recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {titleAbove} from '@__test_support/title-above';
+import {outOfReadingOrder} from '@__test_support/reading-order';
 
 const theNeed = 'Start with the need';
 const theNeedsPage = demosAt('tables/the-need-and-its-clues');
@@ -683,12 +684,24 @@ describe('the tables tab’s parts, each on its own page', () => {
     ]);
   });
 
-  test('the part Watch the market live tells the table’s own store as a story, open, after the live table', async () => {
+  test('the part Watch the market live tells the table’s own store as a story, open', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
 
     await tablesTab.place();
 
     expect(recipeFolds.story(demoPage.part(theLiveTable), theStoreStory)).toHaveAttribute('open');
+  });
+
+  test('the part Watch the market live shows the live table before the table’s own store story', async () => {
+    render(<TestApp at={theLiveTablesPage}/>);
+
+    await tablesTab.place();
+
+    const live = demoPage.part(theLiveTable);
+    expect(outOfReadingOrder([
+      within(live).getByRole('region', {name: 'the live table'}),
+      recipeFolds.story(live, theStoreStory)
+    ])).toEqual([]);
   });
 
   test('the part Watch the market live tells the table’s own store in the vanilla world too', async () => {
