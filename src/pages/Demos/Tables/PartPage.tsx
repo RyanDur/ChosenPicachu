@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, ReactNode} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
@@ -21,10 +21,11 @@ const parts: Record<TablePart, FC> = {
   'the-live-table-and-the-store': LiveTablePart
 };
 
-const introductions: Record<TablePart, string> = {
+const introductions: Record<TablePart, ReactNode> = {
   'the-need-and-its-clues': 'Before a design and before a story, someone tells us what gets in their way.',
   'the-sketch': 'Each need points to a piece of the design.',
-  'the-slices': 'A story says what a person will be able to do, and why they want it.',
+  'the-slices': <>A <a className="signpost" href="https://initialcapacity.io/insights/user-story" target="_blank"
+    rel="noreferrer">story</a> says what a person will be able to do, and why they want it.</>,
   'the-still-table': 'The first story, built all the way through.',
   'the-live-table-and-the-store': 'The second story, built all the way through.'
 };

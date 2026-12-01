@@ -1,12 +1,69 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage} from '@pages/Demos/__test_support';
-import {StorySlices} from '../StorySlices';
+import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
 
-describe('the story slices', () => {
-  test('the recipe links out to the user story', async () => {
-    render(<TestApp at="/"><StorySlices/></TestApp>);
+const onTheVanillaBuild = '?demos-world=vanilla';
+const theSlicesPage = demosAt('tables/the-slices', onTheVanillaBuild);
 
-    expect(demoPage.signpost('user story')).toHaveAttribute('href', expect.stringContaining('initialcapacity.io/insights/user-story'));
+describe('the stories the table is sliced into', () => {
+  test('the slices’ page tells six stories in order, each with why the trader wants it and what they said', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(tableStories.cards()).toEqual([
+      ['Story 1', 'The trader can read the market in a table',
+        'so that the measures they compare, for each period they look back over, are in one place.',
+        'The trader said: “always comparing the same few things”', 'Part 4 builds this story'],
+      ['Story 2', 'The trader can watch the market live, one lookback beside another',
+        'so that the numbers stay current without a single refresh.',
+        'The trader said: “the numbers are old”', 'Part 5 builds this story'],
+      ['Story 3', 'The trader can move a column',
+        'so that the measures they compare sit beside each other.',
+        'The trader said: “never next to each other”', 'Part 6 builds this story'],
+      ['Story 4', 'The trader can move a row',
+        'so that the periods they watch closest sit on top.',
+        'The trader said: “on top without hunting for it”', 'Part 7 builds this story'],
+      ['Story 5', 'The trader can order the rows by any measure, largest or smallest first, and go back to their own order',
+        'so that what matters most right now rises to the top.',
+        'The trader said: “changes through the day”', 'Part 8 builds this story'],
+      ['Story 6', 'The trader can widen a column',
+        'so that they can read every price to the cent.',
+        'The trader said: “can’t read them to the cent”', 'Part 9 builds this story']
+    ]);
+  });
+
+  test('each story links to the part that builds it, with the build carried', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(tableStories.links()).toEqual([
+      ['Part 4 builds this story', demosAt('tables/the-still-table', onTheVanillaBuild)],
+      ['Part 5 builds this story', demosAt('tables/the-live-table-and-the-store', onTheVanillaBuild)],
+      ['Part 6 builds this story', demosAt('tables/column', onTheVanillaBuild)],
+      ['Part 7 builds this story', demosAt('tables/row', onTheVanillaBuild)],
+      ['Part 8 builds this story', demosAt('tables/menu', onTheVanillaBuild)],
+      ['Part 9 builds this story', demosAt('tables/resize', onTheVanillaBuild)]
+    ]);
+  });
+
+  test('the story for the whole feature comes before the six', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(tableStories.wholeStory()).toHaveTextContent('The trader can watch the live market over periods they '
+      + 'arrange, so that what they compare sits side by side, and what matters most sits on top.');
+    expect(tableStories.wholeStoryComesFirst()).toBe(true);
+  });
+
+  test('the slices’ page links its first story to where a user story is taught', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(demoPage.signpost('story')).toHaveAttribute('href', expect.stringContaining('initialcapacity.io/insights/user-story'));
   });
 });

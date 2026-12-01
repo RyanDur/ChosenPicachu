@@ -3,7 +3,7 @@ import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
-import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
+import {aggregations, tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
 import {explanation, listings, recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {titleAbove} from '@__test_support/title-above';
 
@@ -18,8 +18,8 @@ const theSlices = 'Slice the design into stories';
 const theSlicesPage = demosAt('tables/the-slices');
 const theStillTable = 'Read the market in a table';
 const theStillStory = 'The trader can read the market in a table';
+const theStory = 'The story';
 const theStillTablesPage = demosAt('tables/the-still-table');
-const theStory = 'The trader can watch the live market over lookbacks they arrange';
 const theLiveTable = 'Watch the market live';
 const theLiveExhibit = 'The table, kept current by a store';
 const theStoreStory = 'The table keeps a store of its own';
@@ -370,36 +370,18 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(theSlicesPage);
     expect(await tablesTab.place()).toBeVisible();
-    expect(demoPage.title(theStory)).toBeVisible();
+    expect(tableStories.wholeStory()).toBeVisible();
   });
 
-  test('the slices’ page shows no table, only the story and its slices', async () => {
+  test('the slices’ page shows no table, only the stories', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
     await tablesTab.place();
 
     expect(aggregations.shown()).not.toBeInTheDocument();
-    expect(demoPage.title(theStory)).toBeVisible();
+    expect(tableStories.wholeStory()).toBeVisible();
     expect(tablesTab.titleShown(unanswered)).not.toBeInTheDocument();
     expect(tablesTab.tableShown('the features')).not.toBeInTheDocument();
-  });
-
-  test('the slices’ page cites the z-index part that teaches a user story', async () => {
-    render(<TestApp at={theSlicesPage}/>);
-
-    await tablesTab.place();
-
-    expect(demoPage.linksToPageIn(demoPage.part(theSlices), demosAt('z-index/lets-build-this-feature')))
-      .toContainEqual(['Let’s build this feature', demosAt('z-index/lets-build-this-feature')]);
-  });
-
-  test('the slices’ page leads to the finished table, in the part Widen a column', async () => {
-    render(<TestApp at={theSlicesPage}/>);
-
-    await tablesTab.place();
-
-    expect(demoPage.linksToPageIn(demoPage.part(theSlices), demosAt('tables/resize')))
-      .toContainEqual(['Widen a column', demosAt('tables/resize')]);
   });
 
   test('the slices’ page says its place among the parts', async () => {
@@ -422,30 +404,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(tablesTab.titles('The trader can watch the live market over lookbacks they arrange', 3)).toHaveLength(1);
-  });
-
-  test('the slices on their page point at the pages of the parts that build them, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-slices', '?demos-world=vanilla')}/>);
-
-    await tablesTab.place();
-
-    expect(demoPage.sliceLinks()).toEqual([
-      demosAt('tables/the-still-table', '?demos-world=vanilla'),
-      demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'),
-      demosAt('tables/column', '?demos-world=vanilla'),
-      demosAt('tables/row', '?demos-world=vanilla'),
-      demosAt('tables/menu', '?demos-world=vanilla'),
-      demosAt('tables/resize', '?demos-world=vanilla')
-    ]);
-  });
-
-  test('the slices on their page name the part that builds each one', async () => {
-    render(<TestApp at={demosAt('tables/the-slices')}/>);
-
-    await tablesTab.place();
-
-    expect(demoPage.sliceLinkNames()).toEqual(['part 4', 'part 5', 'part 6', 'part 7', 'part 8', 'part 9']);
+    expect(tablesTab.titles(theStory, 3)).toHaveLength(1);
   });
 
   test('the slices’ page leads back to the sketch’s page and on to the part Read the market in a table, by number and title, with the build carried', async () => {

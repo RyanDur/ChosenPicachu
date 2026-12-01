@@ -1,41 +1,19 @@
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {FC, ReactNode} from 'react';
-import {maybe} from '@ryandur/sand';
-import {CarriedLink} from '@navigation/carried-link';
-import {Place, places} from '@navigation/search-params';
 import {stations, storiesHeading} from '@pages/Demos/headings';
 
 type Slice = [slice: string, ordinal: number];
-
-type PlacedSlice = [slice: string, ordinal: number, place: Place];
-
-type OnTheTab = {
-  headedByThePart?: false;
-  sliced: Slice[];
-};
-
-type HeadedByThePart = {
-  headedByThePart: true;
-  sliced: PlacedSlice[];
-};
 
 type SlicesProps = {
   can: string;
   soThat: string;
   slices: ReactNode;
-} & (OnTheTab | HeadedByThePart);
+  sliced: Slice[];
+};
 
-const SliceLink: FC<{ordinal: number; place?: Place}> = ({ordinal, place}) => maybe(place).either(
-  partPlace => <CarriedLink className="slice-ordinal signpost caption upright"
-    to={places.address(partPlace)}>part {ordinal}</CarriedLink>,
-  () => <a className="slice-ordinal signpost caption upright" href={`#${stations.idOf(ordinal)}`}>station {ordinal}</a>);
-
-export const Slices: FC<SlicesProps> = ({can, soThat, slices, sliced, headedByThePart = false}) => {
-  const placed: [string, number, Place?][] = sliced;
-  const Can: 'h3' | 'h4' = headedByThePart ? 'h3' : 'h4';
-  return <section className="phase card rounded-corners lifted"
-    aria-labelledby={headedByThePart ? undefined : storiesHeading.id}>
-    {headedByThePart ? null : <h3 id={storiesHeading.id} className="phase-title title">{storiesHeading.title}</h3>}
+export const Slices: FC<SlicesProps> = ({can, soThat, slices, sliced}) =>
+  <section className="phase card rounded-corners lifted" aria-labelledby={storiesHeading.id}>
+    <h3 id={storiesHeading.id} className="phase-title title">{storiesHeading.title}</h3>
     <p className="paragraph pretty-wrapped muted-ink">
       Once the need is heard and the design has answered shape, I split the work into stories. Each is
       a <a className="signpost"
@@ -45,16 +23,15 @@ export const Slices: FC<SlicesProps> = ({can, soThat, slices, sliced, headedByTh
       part <PartLink part="lets-build-this-feature"/>. The whole of it reads as one:
     </p>
     <hgroup className="story arriving card rounded-corners lifted">
-      <Can className="can paragraph bold">{can}</Can>
+      <h4 className="can paragraph bold">{can}</h4>
       <p className="so-that paragraph italic muted-ink">{soThat}</p>
     </hgroup>
     <p className="paragraph pretty-wrapped muted-ink">{slices}</p>
     <ul className="sliced" aria-label="the slices">
-      {placed.map(([slice, ordinal, place]) =>
+      {sliced.map(([slice, ordinal]) =>
         <li className="italic muted-ink" key={slice}>
           <span>{slice}</span>
-          <SliceLink ordinal={ordinal} place={place}/>
+          <a className="slice-ordinal signpost caption upright" href={`#${stations.idOf(ordinal)}`}>station {ordinal}</a>
         </li>)}
     </ul>
   </section>;
-};

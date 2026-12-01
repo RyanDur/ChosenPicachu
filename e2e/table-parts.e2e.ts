@@ -30,11 +30,11 @@ test('a reader at the end of the tables tab finds the foot saying it is the last
   await expect(partFoot(page).links()).toHaveText(['Previous: 8. Order the rows by a measure']);
 });
 
-test('a reader follows a slice from the slices’ page to the part Read the market in a table, with the build kept', async ({page}) => {
+test('a reader follows a story from the slices’ page to the part Read the market in a table, with the build kept', async ({page}) => {
   await page.goto('demos/tables/the-slices/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
-  await page.getByRole('list', {name: 'the slices'}).getByRole('link', {name: 'part 4'}).click();
+  await page.getByRole('list', {name: 'the stories'}).getByRole('link', {name: 'Part 4 builds this story'}).click();
 
   await expect(page).toHaveURL(/demos\/tables\/the-still-table\/\?demos-world=vanilla$/);
   await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();

@@ -1,0 +1,15 @@
+.whole-story,
+.story-card {
+  display: grid;
+  gap: var(--base-x-0_5);
+}
+
+.story-cards {
+  justify-self: stretch;
+  display: grid;
+  gap: var(--base);
+}
+
+.story-card {
+  padding: var(--base-x-1_5) var(--base-x-2);
+}
