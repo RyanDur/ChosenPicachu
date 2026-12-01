@@ -30,6 +30,8 @@ const fill = (table: HTMLTableElement, status: Element, {tradeHistory, tradeProd
     answered);
 };
 
-export const fillFromTheMarket = (document: Document, exchange: Exchange): void => {
+const into = (document: Document, exchange: Exchange): void => {
   tableIn(document).map(table => maybe(document.querySelector('[role="status"]')).map(status => fill(table, status, exchange)));
 };
+
+export const marketFill = {into};

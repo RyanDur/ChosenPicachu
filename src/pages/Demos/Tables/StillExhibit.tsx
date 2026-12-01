@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, ReactNode} from 'react';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {useControls} from '../Controls';
-import {marketSnapshot, stillDocument, StillTable} from './Builds/StillTable';
+import {marketSnapshot, StillTable, stillTableFrame} from './Builds/StillTable';
 import {TableFrame} from './Frame';
 import {useMarketSnapshot} from './useMarketSnapshot';
 
@@ -19,7 +19,7 @@ const ReactStillTable: FC = () => {
 const StandingStillTable: FC = () => {
   const {world} = useControls();
   return world === 'vanilla'
-    ? <TableFrame title="the still table, in vanilla" assembled={stillDocument}>
+    ? <TableFrame title={stillTableFrame.title} assembled={stillTableFrame.assembled}>
       <StillTable caption={caption} rows={marketSnapshot.waitingRows} busy/>
     </TableFrame>
     : <ReactStillTable/>;

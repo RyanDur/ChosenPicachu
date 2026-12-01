@@ -9,7 +9,7 @@ import aggregationsCss from '../Aggregations.css?frame';
 import frameJs from './frame.main.ts?frame';
 import tableHtml from './table.html?raw';
 import {Sheet, siteSheets} from '../../Stage';
-import {framed} from './framed';
+import {frameScaffold} from './framed';
 
 const sheets: Sheet[] = [
   ...siteSheets,
@@ -22,7 +22,7 @@ const sheets: Sheet[] = [
   {name: 'Aggregations.css', css: aggregationsCss}
 ];
 
-const assembled = (environment: Exchange): string => framed({
+const assembled = (environment: Exchange): string => frameScaffold.framed({
   sheets,
   html: tableHtml,
   script: {environment, module: frameJs}

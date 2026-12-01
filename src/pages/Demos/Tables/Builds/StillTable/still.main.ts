@@ -1,4 +1,4 @@
 import {unconfigured} from '@transport';
-import {fillFromTheMarket} from './fill';
+import {marketFill} from './fill';
 
-fillFromTheMarket(document, {...unconfigured, ...window.__environment});
+marketFill.into(document, {...unconfigured, ...window.__environment});

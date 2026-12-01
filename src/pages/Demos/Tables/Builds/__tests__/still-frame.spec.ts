@@ -3,14 +3,14 @@ import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import stillHtml from '../StillTable/still-table.html?raw';
-import {fillFromTheMarket} from '../StillTable/fill';
+import {marketFill} from '../StillTable/fill';
 import {stillTable} from '../__test_support/still-table';
 
 const refusal = 'The market didn’t answer. Reload to try again.';
 
 const stand = (exchange = environment): void => {
   document.body.innerHTML = stillHtml;
-  fillFromTheMarket(document, exchange);
+  marketFill.into(document, exchange);
 };
 
 describe('the still frame', () => {
