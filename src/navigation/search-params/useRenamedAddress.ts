@@ -1,15 +1,11 @@
-import {maybe, not} from '@ryandur/sand';
 import {addressQuery} from './address-query';
+import {renamedNames} from './renamed-names';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
 import {useSearchReplaced} from './useSearchReplaced';
 
 export const useRenamedAddress = (renamed: ReadonlyMap<string, string>): boolean => {
   const [shown] = useSearchParamsOnceHydrated();
-  const newNameOf = (name: string): string => maybe(renamed.get(name)).orElse(name);
-  const named = [...shown];
-  const renaming = named.some(([name]) => renamed.has(name));
-  const stillChosen = named.filter(([name]) => not(renamed.has(name) && shown.has(newNameOf(name))));
-  const search = addressQuery.from(new URLSearchParams(stillChosen.map(([name, value]) => [newNameOf(name), value])));
-  useSearchReplaced(renaming, search);
+  const renaming = renamedNames.holdsAnOldName(shown, renamed);
+  useSearchReplaced(renaming, addressQuery.from(renamedNames.withNewNames(shown, renamed)));
   return renaming;
 };

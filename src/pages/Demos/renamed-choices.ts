@@ -1,7 +1,4 @@
-import {FC} from 'react';
-import {useRenamedAddress} from '@navigation/search-params';
-
-const renamed: ReadonlyMap<string, string> = new Map([
+export const renamedChoices: ReadonlyMap<string, string> = new Map([
   ['buckets', 'demos-buckets'],
   ['charts', 'demos-charts'],
   ['pace', 'demos-pace'],
@@ -32,8 +29,3 @@ const renamed: ReadonlyMap<string, string> = new Map([
   ['list-at', 'demos-list-at'],
   ['opens-with', 'demos-opens-with']
 ]);
-
-export const ToRenamedChoices: FC = () => {
-  useRenamedAddress(renamed);
-  return null;
-};
