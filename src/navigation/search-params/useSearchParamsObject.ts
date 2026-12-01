@@ -1,7 +1,8 @@
-import {NavigateOptions, useNavigate, useSearchParams} from 'react-router';
+import {NavigateOptions, useNavigate} from 'react-router';
 import {has, maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
+import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 import {addressQuery} from './address-query';
 import {keepingThePlace} from './keeping-the-place';
 
@@ -52,7 +53,7 @@ export function useSearchParamsObject<T extends Params>(
   decoders: ParamDecoders<T>,
   defaults: Partial<T> = {}
 ): SearchParamsObject<T, Record<never, never>> {
-  const [searchParams] = useSearchParams();
+  const [searchParams] = useSearchParamsWithNewNames();
   const navigate = useNavigate();
   const [shown] = useSearchParamsOnceHydrated();
   const given: Partial<T> = {...defaults, ...decodeParams(decoders, Object.fromEntries(shown.entries()))};

@@ -1,5 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
-import {FC, useEffect} from 'react';
+import {FC, useEffect, useState} from 'react';
+import {not} from '@ryandur/sand';
 import {render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {appAddress} from '@__test_support/address';
@@ -61,6 +62,19 @@ const MuseumsDrawnOnceHydrated: FC<{drew: (museum: string) => void}> = ({drew}) 
   return null;
 };
 
+const StartedAgainOnceHydrated: FC = () => {
+  const {removeSearchParams} = useSearchParamsObject({'demos-buckets': numberParam});
+  const hydrated = useHydrated();
+  const [startedAgain, startAgain] = useState(false);
+  useEffect(() => {
+    if (hydrated && not(startedAgain)) {
+      startAgain(true);
+      removeSearchParams(['demos-buckets']);
+    }
+  }, [hydrated, startedAgain, removeSearchParams]);
+  return null;
+};
+
 describe('an address saved with an old name', () => {
   it('is read with the new name from the first draw after hydration, so the default is never drawn over it', async () => {
     const drawn = new Set<string>();
@@ -70,6 +84,14 @@ describe('an address saved with an old name', () => {
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard$/));
     expect(drawn).toEqual(new Set(['harvard']));
+  });
+
+  it('drops a choice by its new name, even before the address is renamed', async () => {
+    render(<TestApp at="/?buckets=5"><RenamedChoices renamed={new Map([['buckets', 'demos-buckets']])}>
+      <StartedAgainOnceHydrated/>
+    </RenamedChoices></TestApp>);
+
+    await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
   });
 });
 
