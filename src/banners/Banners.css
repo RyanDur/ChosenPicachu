@@ -11,8 +11,8 @@
     flex-direction: column;
   }
 
-  &:where(.stack-left, .stack-right):where(.top) .troubles { align-items: flex-start; }
-  &:where(.stack-down, .stack-up):where(.center) .troubles { align-items: center; }
+  &:where(.stack-left, .stack-right) .troubles { align-items: flex-start; }
+  &:where(.stack-down, .stack-up) .troubles { align-items: center; }
 
   &.stack-up .troubles { flex-direction: column-reverse; }
   &.stack-right .troubles { flex-direction: row; }
