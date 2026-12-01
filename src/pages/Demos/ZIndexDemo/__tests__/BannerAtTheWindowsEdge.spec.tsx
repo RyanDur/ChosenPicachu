@@ -220,7 +220,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     expect(await bannerAtTheWindowsEdge.resultLine('More than one:')).toHaveTextContent('More than one: the popover ' +
       'becomes a panel, and each banner is an item in its list. Script shows the panel and opens an item. When we ' +
-      'press ×, script gives that item the class leaving. The style sheet hides it with display: none, and ' +
+      'press ×, script gives that item the class closed. The style sheet hides it with display: none, and ' +
       'allow-discrete makes that wait until any slide has ended.');
   });
 
@@ -297,7 +297,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     expect(await bannerAtTheWindowsEdge.markedRules()).toEqual([
       '.goes-up { flex-direction: column-reverse; }', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
-      'align-items: center;', 'gap: var(--base);', '}', '.banner-item.leaving {', 'display: none;', '}'
+      'align-items: center;', 'gap: var(--base);', '}', '.banner-item.closed {', 'display: none;', '}'
     ]);
   });
 
@@ -307,7 +307,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     const marked = await bannerAtTheWindowsEdge.markedRules();
 
     expect(marked).toEqual(expect.arrayContaining([
-      '.sliding-item {', 'display 0.6s allow-discrete;', '&.leaving {', '.from-top { --away: 0 -100vh; }'
+      '.sliding-item {', 'display 0.6s allow-discrete;', '&.closed {', '.from-top { --away: 0 -100vh; }'
     ]));
     expect(marked).not.toContain('.slides {');
   });
