@@ -11,7 +11,7 @@ describe('the tables parts list', () => {
   test('should list the three parts that find what the trader asked for, each a link to its page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab().partsIn('What the trader asked for')).toEqual([
+    expect(await tablesTab.partsIn('What the trader asked for')).toEqual([
       ['Start with the need', demosAt('tables/the-need-and-its-clues')],
       ['Sketch a design from the need', demosAt('tables/the-sketch')],
       ['Slice the design into stories', demosAt('tables/the-slices')]
@@ -21,7 +21,7 @@ describe('the tables parts list', () => {
   test('should list the six parts that build it, one story to a part, each a link to its page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab().partsIn('Build it, one story to a part')).toEqual([
+    expect(await tablesTab.partsIn('Build it, one story to a part')).toEqual([
       ['Read the market in a table', demosAt('tables/the-still-table')],
       ['Watch the market live', demosAt('tables/the-live-table-and-the-store')],
       ['Move a column', demosAt('tables/column')],
@@ -36,8 +36,8 @@ describe('the tables parts list', () => {
 
     const index = await partsIndex.list();
 
-    expect(outOfReadingOrder([await tablesTab().size(), index, await tablesTab().opening(),
-      await tablesTab().worldDial(), aggregations.card(), await demoPage.findTitle('let’s build this feature')]))
+    expect(outOfReadingOrder([await tablesTab.size(), index, await tablesTab.opening(),
+      await tablesTab.worldDial(), aggregations.card(), await demoPage.findTitle('let’s build this feature')]))
       .toEqual([]);
   });
 

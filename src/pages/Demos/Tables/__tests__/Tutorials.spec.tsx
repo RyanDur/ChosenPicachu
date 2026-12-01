@@ -9,7 +9,7 @@ describe('the table tutorials', () => {
     render(<TestApp at="/"><Tutorials/></TestApp>);
     await demoPage.findTitle('let’s build this feature');
 
-    const features = tablesTab().table('the features');
+    const features = tablesTab.table('the features');
     expect(features.columns).toHaveLength(4);
     expect(features.rows).toHaveLength(4);
   });
@@ -18,7 +18,7 @@ describe('the table tutorials', () => {
     render(<TestApp at="/"><Tutorials/></TestApp>);
     await demoPage.findTitle('let’s build this feature');
 
-    expect(tablesTab().columnHeader('by keyboard')).toBeVisible();
+    expect(tablesTab.columnHeader('by keyboard')).toBeVisible();
     expect(demoPage.row('Widen a column')).toBeVisible();
   });
 
@@ -26,7 +26,7 @@ describe('the table tutorials', () => {
     render(<TestApp at="/"><Tutorials/></TestApp>);
     await demoPage.findTitle('let’s build this feature');
 
-    expect(tablesTab().featureLinks()).toEqual([
+    expect(tablesTab.featureLinks()).toEqual([
       ['Move a column', demosAt('tables/column')],
       ['Move a row', demosAt('tables/row')],
       ['Order the rows by a measure', demosAt('tables/menu')],
@@ -38,6 +38,6 @@ describe('the table tutorials', () => {
     render(<TestApp at="/#features-asked-for"><Tutorials/></TestApp>);
     await demoPage.findTitle('let’s build this feature');
 
-    await waitFor(() => expect(tablesTab().features()).toHaveFocus());
+    await waitFor(() => expect(tablesTab.features()).toHaveFocus());
   });
 });
