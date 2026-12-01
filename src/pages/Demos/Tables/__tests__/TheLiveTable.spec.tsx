@@ -19,18 +19,11 @@ describe('the live table on its part', () => {
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
   });
 
-  test('says the market didn’t answer when it refuses the recent past', async () => {
+  test('tells a refused recent past once, in the banner, and not under the table', async () => {
     tradeHistoryRefuses();
     render(<TestApp at={theLivePart}/>);
 
-    expect(await screen.findByText(refusal)).toBeVisible();
-  });
-
-  test('says nothing of the market when it answers', async () => {
-    tradeHistoryAnswers(recentTradesNewestFirst);
-    render(<TestApp at={theLivePart}/>);
-    await waitFor(async () => expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false'));
-
+    expect(await screen.findByRole('alert')).toHaveTextContent(/the trade history/);
     expect(screen.queryByText(refusal)).not.toBeInTheDocument();
   });
 

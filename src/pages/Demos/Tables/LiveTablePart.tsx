@@ -163,14 +163,14 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
 </AnnotatedListing>;
 
 const marketCode = [marketActionsSource, exchangeSource, liveTradesSource, recentTradesSource, marketSliceSource,
-  marketStoreSource, heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource, marketRefusalSource,
-  marketTroubleSource];
+  marketStoreSource, heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [liveTableSource, headerCellLookSource, rowHeaderLookSource, numberCellLookSource, directionWordSource,
     liveSnapshotSource, marketReadSource, stillSnapshotSource, ...marketCode, stillCss, surfaceCss]
     .map(({path}) => path),
-  vanilla: [liveHtml, liveScriptSource, fillSource, numberCellSource, ...marketCode, stillCss, surfaceCss]
+  vanilla: [liveHtml, liveScriptSource, fillSource, numberCellSource, ...marketCode, marketRefusalSource,
+    marketTroubleSource, stillCss, surfaceCss]
     .map(({path}) => path)
 };
 
