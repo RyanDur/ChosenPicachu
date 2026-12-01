@@ -1,6 +1,6 @@
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
-import {cells, exchange, Exchange, marketActions, marketReads, MarketState, marketStore, Measures} from '../../../../Market';
-import {marketRefusal} from '../..';
+import {cells, exchange, Exchange, marketActions, marketReads, marketStore, Measures} from '../../../../Market';
+import {marketTrouble} from '../..';
 import {numberCell} from '../../../Frame/table';
 
 const numberNames = cells.measures.map(({name}) => name).filter(name => name !== 'lookback');
@@ -12,17 +12,10 @@ const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>
   maybe(document.querySelector('table')).mBind(table => table instanceof HTMLTableElement ? some(table) : nothing());
 
-const feedStopped = 'The feed stopped. Reload to try again.';
-
-const troubleIn = (state: MarketState): string => {
-  if (marketReads.feedStatus(state) === 'failed') return feedStopped;
-  return marketReads.historyStatus(state) === 'refused' ? marketRefusal : '';
-};
-
 const fill = (table: HTMLTableElement, status: Element, environment: Exchange): void => {
   const market = marketStore(exchange(environment, window, () => undefined));
   market.subscribe(() => {
-    const trouble = troubleIn(market.state);
+    const trouble = marketTrouble.said(market.state);
     if (status.textContent !== trouble) status.textContent = trouble;
     if (marketReads.historyStatus(market.state) === 'waiting') return;
     write(table, marketReads.lookbackRows(market.state));

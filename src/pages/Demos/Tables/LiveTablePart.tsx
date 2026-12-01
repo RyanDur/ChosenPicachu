@@ -16,6 +16,7 @@ import recentTradesSource from '../Market/recent-trades.ts?sample';
 import liveTradesSource from '../Market/live-trades.ts?sample';
 import marketReadSource from '../Market/Trading/useMarketRead.ts?sample';
 import marketRefusalSource from './Builds/market-refusal.ts?sample';
+import marketTroubleSource from './Builds/market-trouble.ts?sample';
 import stillSnapshotSource from './Builds/StillTable/snapshot.ts?sample';
 import liveTableSource from './Builds/LiveTable/LiveTable.tsx?sample';
 import liveSnapshotSource from './Builds/LiveTable/useLiveSnapshot.ts?sample';
@@ -162,7 +163,8 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
 </AnnotatedListing>;
 
 const marketCode = [marketActionsSource, exchangeSource, liveTradesSource, recentTradesSource, marketSliceSource,
-  marketStoreSource, heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource, marketRefusalSource];
+  marketStoreSource, heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource, marketRefusalSource,
+  marketTroubleSource];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [liveTableSource, headerCellLookSource, rowHeaderLookSource, numberCellLookSource, directionWordSource,

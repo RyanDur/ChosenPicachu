@@ -1,22 +1,19 @@
 import {FC} from 'react';
 import {useControls} from '../Controls';
-import {marketRefusal} from './Builds';
+import {marketTrouble} from './Builds';
 import {LiveTable, useLiveSnapshot} from './Builds/LiveTable';
 import {TableSnapshot} from './Builds/StillTable';
-import {marketReads} from '@pages/Demos/Market';
 import {useMarketRead} from '@pages/Demos/Market/Trading';
 import {liveTableFrame} from './Builds/LiveTable/Vanilla';
 import {TableFrame, TableFrameSource} from './Frame';
 
-const Refusal: FC = () =>
-  <output className="paragraph">
-    {useMarketRead(marketReads.historyStatus) === 'refused' && marketRefusal}
-  </output>;
+const Trouble: FC = () =>
+  <output className="paragraph">{useMarketRead(marketTrouble.said)}</output>;
 
 const ReactLiveTable: FC = () =>
   <TableSnapshot value={useLiveSnapshot()}>
     <LiveTable/>
-    <Refusal/>
+    <Trouble/>
   </TableSnapshot>;
 
 export const LiveTableInItsWorld: FC = () => useControls().world === 'vanilla'
