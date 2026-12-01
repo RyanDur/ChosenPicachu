@@ -202,6 +202,35 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     ]));
   });
 
+  test('should say where each Save adds a banner once a direction is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=left')}/>);
+
+    expect(await bannerAtTheWindowsEdge.whatTheBannerDid()).toHaveTextContent('The banner opens in the middle of the ' +
+      'window, and stays until we press ×. Each Save adds a banner to the left of the ones already up.');
+  });
+
+  test('should leave out more than one while no direction is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.missingResultLine('More than one:')).not.toBeInTheDocument();
+  });
+
+  test('should say how more than one banner works once a direction is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+
+    expect(await bannerAtTheWindowsEdge.resultLine('More than one:')).toHaveTextContent('More than one: the popover ' +
+      'becomes a panel, and each banner is an item in its list. Script shows the panel and opens an item. When we ' +
+      'press ×, script gives that item the class leaving. The style sheet hides it with display: none, and ' +
+      'allow-discrete makes that wait until any slide has ended.');
+  });
+
+  test('should give the tab order through each open banner once a direction is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
+
+    expect(await bannerAtTheWindowsEdge.resultLine('Tab order:')).toHaveTextContent('Tab order: the little page, ' +
+      'Save, then the × of each open banner, then Open. The banners sit after their button in the code.');
+  });
+
   test('should say the banner slides in from the side the reader chose', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
