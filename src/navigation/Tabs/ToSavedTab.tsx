@@ -1,11 +1,11 @@
 import {FC} from 'react';
-import {Navigate, useHref, useLocation, useSearchParams} from 'react-router';
+import {Navigate, useHref, useLocation} from 'react-router';
 import {useHydrated} from '@components';
 import {maybe} from '@ryandur/sand';
-import {addressQuery} from '@navigation/search-params';
+import {addressQuery, useSearchParamsOnceHydrated} from '@navigation/search-params';
 
 export const ToSavedTab: FC<{addressOf: (tab?: string) => string}> = ({addressOf}) => {
-  const [params] = useSearchParams();
+  const [params] = useSearchParamsOnceHydrated();
   const {hash} = useLocation();
   const first = useHref(addressOf());
   const hydrated = useHydrated();

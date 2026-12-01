@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {documentScrollY, hydration, siteFrame, tablesDemo, twoFramesLater} from './__test_support';
+import {addressTrail, documentScrollY, hydration, siteFrame, tablesDemo, twoFramesLater} from './__test_support';
 
 test('a link saved to the old Development address lands on its Practice tab, and Back returns to where it was followed from', async ({page}) => {
   await page.goto('');
@@ -23,6 +23,14 @@ test('a link saved to an old demos tab lands on that tab\'s own address, its dia
   await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
 });
 
+test('a link saved to an old demos tab with an old dial name reaches the tab with the dial already renamed', async ({page}) => {
+  const trail = addressTrail(page);
+  await page.goto('demos/?tab=tables&world=vanilla');
+
+  await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
+  expect(trail.searchesAt('/demos/tables/')).toEqual(['?demos-world=vanilla']);
+});
+
 test('a link saved to an old tables tutorial address lands on that tutorial, and Back returns to where it was followed from', async ({page}) => {
   await page.goto('');
   await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
@@ -42,6 +50,14 @@ test('a link saved to the Drag sort part\'s address lands on Move a column, its 
 
   await expect(tablesDemo(page).tutorials.title('Move a column')).toBeVisible();
   await expect(page).toHaveURL(/\/demos\/tables\/column\/\?demos-world=vanilla$/);
+});
+
+test('a link saved to the Drag sort part\'s address with an old dial name reaches Move a column with the dial already renamed', async ({page}) => {
+  const trail = addressTrail(page);
+  await page.goto('demos/tables/sort/?world=vanilla');
+
+  await expect(page).toHaveURL(/\/demos\/tables\/column\/\?demos-world=vanilla$/);
+  expect(trail.searchesAt('/demos/tables/column/')).toEqual(['?demos-world=vanilla']);
 });
 
 test('a link saved to the Drag sort part\'s row story lands on Move a row, at the story', async ({page}) => {
