@@ -23,6 +23,23 @@ describe('the market store', () => {
     expect(marketReads.rows(store.state)[0]?.trades?.display).toBe('1');
   });
 
+  it('the trades of the recent past are waited for until they arrive', () => {
+    const store = marketStore();
+    expect(marketReads.historyStatus(store.state)).toBe('waiting');
+
+    store.dispatch(marketActions.historyArrived([trade(1, 100)]));
+
+    expect(marketReads.historyStatus(store.state)).toBe('arrived');
+  });
+
+  it('the trades of the recent past can be refused', () => {
+    const store = marketStore();
+
+    store.dispatch(marketActions.historyRefused());
+
+    expect(marketReads.historyStatus(store.state)).toBe('refused');
+  });
+
   it('history arriving folds into the measures too', () => {
     const store = marketStore();
 

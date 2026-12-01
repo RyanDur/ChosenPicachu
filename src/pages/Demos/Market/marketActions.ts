@@ -11,6 +11,7 @@ export type MarketAction =
   | {readonly type: 'feedFailed'}
   | {readonly type: 'tradesArrived'; readonly trades: readonly Trade[]}
   | {readonly type: 'historyArrived'; readonly trades: readonly Trade[]}
+  | {readonly type: 'historyRefused'}
   | {readonly type: 'candlesAsked'; readonly period: Period}
   | {readonly type: 'candlesArrived'; readonly period: Period; readonly candles: readonly Candle[]}
   | {readonly type: 'candlesRefused'; readonly period: Period};
@@ -22,6 +23,7 @@ type MarketActions = {
   feedFailed: () => MarketAction;
   tradesArrived: (trades: readonly Trade[]) => MarketAction;
   historyArrived: (trades: readonly Trade[]) => MarketAction;
+  historyRefused: () => MarketAction;
   candlesAsked: (period: Period) => MarketAction;
   candlesArrived: (period: Period, candles: readonly Candle[]) => MarketAction;
   candlesRefused: (period: Period) => MarketAction;
@@ -34,6 +36,7 @@ export const marketActions: MarketActions = {
   feedFailed: () => ({type: 'feedFailed'}),
   tradesArrived: trades => ({type: 'tradesArrived', trades}),
   historyArrived: trades => ({type: 'historyArrived', trades}),
+  historyRefused: () => ({type: 'historyRefused'}),
   candlesAsked: period => ({type: 'candlesAsked', period}),
   candlesArrived: (period, candles) => ({type: 'candlesArrived', period, candles}),
   candlesRefused: period => ({type: 'candlesRefused', period})
