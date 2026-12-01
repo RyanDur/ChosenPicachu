@@ -1,10 +1,9 @@
 import {FC} from 'react';
-import {DemoTopics} from '@pages/Demos';
 import {TablePart, tableParts} from '../part-pages';
 import {Tutorial, tableTutorials} from '../tutorial-pages';
 import {Place} from '@navigation/search-params';
 import {Exercise, Slices} from '../../Recipe';
-import {TabLink} from '@pages/Demos/TabLink';
+import {DemoLink} from '@pages/Demos/DemoLink';
 
 const atPart = (part: TablePart): [number, Place] => [tableParts.told(part).ordinal, {to: tableParts.addressOf(part)}];
 
@@ -26,8 +25,9 @@ export const StorySlices: FC = () => <>
     slices="Too big to build in one motion, so I slice it: the smallest table that honors the shape first, then the flow of data, then each arrangement the trader asked for."
     sliced={placed}/>
   <Exercise>
-    If you want the exercise, stop here and build the story yourself first. The table at the top of
-    the <TabLink to={DemoTopics.tables}>tables tab</TabLink> is my interpretation of it, and each slice above links
+    If you want the exercise, stop here and build the story yourself first. The finished table
+    in <DemoLink to={tableTutorials.addressOf('resize')}><cite>{tableTutorials.nameOf('resize')}</cite></DemoLink> is
+    my interpretation of it, and each slice above links
     to the build of its feature. Read those to see how I built it, or to compare it with yours. They link to MDN,
     Mozilla’s web reference, if you want more.
   </Exercise>

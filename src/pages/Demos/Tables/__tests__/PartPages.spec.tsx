@@ -399,6 +399,15 @@ describe('the tables tab’s parts, each on its own page', () => {
       .toContainEqual(['Let’s build this feature', demosAt('z-index/lets-build-this-feature')]);
   });
 
+  test('the slices’ page leads to the finished table, in the part Widen a column', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(demoPage.linksToPageIn(demoPage.part(theSlices), demosAt('tables/resize')))
+      .toContainEqual(['Widen a column', demosAt('tables/resize')]);
+  });
+
   test('the slices’ page says its place among the parts', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
