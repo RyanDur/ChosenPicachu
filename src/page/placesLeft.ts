@@ -9,7 +9,7 @@ const inPractice = (place: string): Maybe<string> =>
     .mBind(practiceAddress.concernFromSegment)
     .map(practiceAddress.of);
 
-const inTheDemos = (place: string): Maybe<string> => demoPages.at(place).map(() => place);
+const inTheDemos = (place: string): Maybe<string> => demoPages.shownAt(place).map(() => place);
 
 const readers = new Map<string, (place: string) => Maybe<string>>([
   [Paths.practice, inPractice],

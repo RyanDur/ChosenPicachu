@@ -12,7 +12,7 @@ export type Demo = {topic: DemoTopics; pageName: string; listed: Listing};
 
 const headingOf = (topic: DemoTopics): string => `Demos ${demoTab.names[topic]}`;
 
-const at = (pathname: string): Maybe<Demo> => tableTutorials.at(pathname)
+const shownAt = (pathname: string): Maybe<Demo> => tableTutorials.at(pathname)
   .map((tutorial): Demo => ({
     topic: DemoTopics.tables,
     pageName: `${headingOf(DemoTopics.tables)} · ${tableTutorials.nameOf(tutorial)}`,
@@ -41,4 +41,4 @@ const at = (pathname: string): Maybe<Demo> => tableTutorials.at(pathname)
   .or(() => demoTab.addressedAt(pathname)
     .map((topic): Demo => ({topic, pageName: headingOf(topic), listed: names.demos[topic]})));
 
-export const demoPages = {at, headingOf};
+export const demoPages = {shownAt, headingOf};
