@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {practiceAt, practicePage, leftFrom} from '@pages/Practice/__test_support/practice';
+import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 
 const whereARuleLives = 'Where a rule lives. The shared words live in src/styles, by concern. A component’s structure lives beside the component.';
@@ -82,7 +82,7 @@ describe('the Presentation practice tab', () => {
       ['“more style guide than rigid framework”', 'https://smacss.com/'],
       ['CSS Modules', 'https://github.com/css-modules/css-modules'],
       ['styled-components', 'https://styled-components.com/blog/celebrating-a-decade-of-styled-components'],
-      ['2013 moment', leftFrom('presentation', `${Paths.record}#someone-needs-components`)],
+      ['2013 moment', practicePage.leftFrom('presentation', `${Paths.record}#someone-needs-components`)],
       ['CSS Utility Classes and “Separation of Concerns”', 'https://adamwathan.me/css-utility-classes-and-separation-of-concerns/']
     ]));
   });
@@ -216,7 +216,7 @@ describe('the Presentation practice tab', () => {
 
     expect(practicePage.linksUnder('Where a rule lives')).toEqual(expect.arrayContaining([
       ['custom properties', 'https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties'],
-      ['2013 moment', leftFrom('presentation', `${Paths.record}#someone-needs-components`)]
+      ['2013 moment', practicePage.leftFrom('presentation', `${Paths.record}#someone-needs-components`)]
     ]));
   });
 
@@ -248,7 +248,7 @@ describe('the Presentation practice tab', () => {
     expect(practicePage.linksUnder('Where the platform catches up')).toEqual([
       ['appearance: base-select', 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select'],
       ['“fall back to a classic select experience”', 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select'],
-      ['1996 moment', leftFrom('presentation', `${Paths.record}#the-pages-need-to-look-the-same`)]
+      ['1996 moment', practicePage.leftFrom('presentation', `${Paths.record}#the-pages-need-to-look-the-same`)]
     ]);
   });
 
