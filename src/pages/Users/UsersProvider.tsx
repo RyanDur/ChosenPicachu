@@ -18,7 +18,7 @@ export const UsersProvider: FC<PropsWithChildren> = ({children}) => {
   const {workers} = useEnvironment();
   const [store] = useState(() => usersStore(syncing(
     usersApi,
-    place => navigate(place),
+    place => void navigate(place),
     error => dispatchBanner(bannerChange.raised(trouble.with('the users server')(error)))
   )));
   const state = useSyncExternalStore(store.subscribe, () => store.state, () => usersSlice.initial);
