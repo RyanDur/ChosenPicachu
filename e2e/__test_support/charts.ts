@@ -74,11 +74,6 @@ export const chartsPage = (page: Page) => {
   return {
     scriptedMarket: (prices: number[]): Promise<void> => scriptedMarket(page, prices),
     feedStillConnecting: (prices: number[]): Promise<{opens: () => void}> => feedStillConnecting(page, prices),
-    markTheDrawnHeading: (): Promise<void> => page.getByRole('heading', {level: 1}).evaluate(drawn => {
-      Object.defineProperty(drawn, 'drawnBeforeTheScript', {value: true});
-    }),
-    keptTheDrawnHeading: (): Promise<boolean> =>
-      page.getByRole('heading', {level: 1}).evaluate(shown => Object.hasOwn(shown, 'drawnBeforeTheScript')),
     seat,
     doorway: (chart: string): Locator => page.getByRole('link', {name: `${chart} tutorial`, exact: true}),
     partLink: (name: string): Locator =>
