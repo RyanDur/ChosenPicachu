@@ -95,6 +95,21 @@ describe('the live frame', () => {
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
   });
 
+  test('says the market didn’t answer once, however many trades arrive after', async () => {
+    tradeHistoryRefuses();
+    const feed = await standStreaming();
+    const status = await screen.findByRole('status');
+    await waitFor(() => expect(status).toHaveTextContent(refusal));
+    const said = status.firstChild;
+
+    broadcast(feed, [tradeFrame(50001, now - 1000, '0.10', 'bought')]);
+    await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('1'));
+    broadcast(feed, [tradeFrame(50002, now, '0.10', 'bought')]);
+    await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('2'));
+
+    expect(status.firstChild).toBe(said);
+  });
+
   test('says nothing of the market when it answers', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     await standStreaming();

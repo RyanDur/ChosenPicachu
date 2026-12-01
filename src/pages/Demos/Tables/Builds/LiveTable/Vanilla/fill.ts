@@ -22,7 +22,8 @@ const troubleIn = (state: MarketState): string => {
 const fill = (table: HTMLTableElement, status: Element, environment: Exchange): void => {
   const market = marketStore(exchange(environment, window, () => undefined));
   market.subscribe(() => {
-    status.textContent = troubleIn(market.state);
+    const trouble = troubleIn(market.state);
+    if (status.textContent !== trouble) status.textContent = trouble;
     if (marketReads.historyStatus(market.state) === 'waiting') return;
     write(table, marketReads.lookbackRows(market.state));
     table.setAttribute('aria-busy', 'false');
