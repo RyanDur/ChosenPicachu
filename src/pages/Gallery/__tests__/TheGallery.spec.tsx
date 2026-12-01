@@ -192,6 +192,14 @@ describe('The gallery.', () => {
     expect(await galleryPage.currentMuseum('Harvard Art Museums')).toBeVisible();
   });
 
+  test('an address naming the museum under both names opens the one under the new name', async () => {
+    setupAICAllArtResponse(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?tab=vam&gallery-tab=aic`}/>);
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=aic$/));
+    expect(await galleryPage.currentMuseum('The Art Institute of Chicago')).toBeVisible();
+  });
+
   test('a museum chosen from the museum tabs opens on its first page', async () => {
     setupHarvardAllArtResponse(harvardArtResponse);
     heldVAMPictures();
