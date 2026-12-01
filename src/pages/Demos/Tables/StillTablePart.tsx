@@ -171,18 +171,21 @@ const scriptPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(snapshotHookSource, 'export const useMarketSnapshot')}/>
       </PieceCode>
-      <PieceNote when="Runs once, when the answer arrives.">The rows start as the lookbacks with a dash for each
+      <PieceNote when="Asks once, when the page loads, and sets the rows when the answer arrives.">The rows start as
+        the lookbacks with a dash for each
         number. When the totals arrive, the rows are set, and React draws the table again.</PieceNote>
     </Piece>
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={scriptHeading}>
     {fetchPieces}
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
-        ...carve.unit(fillSource, 'const write ='), lines.blank, ...carve.unit(fillSource, 'const fill =')
-      ]}/></PieceCode>
-      <PieceNote when="Runs once, when the answer arrives.">Each row’s cells take their numbers as text. On a failed
-        call, the line under the table shows.</PieceNote>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const write =')}/></PieceCode>
+      <PieceNote when="Runs once, when the answer arrives.">Each row’s cells take their numbers as text.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const fill =')}/></PieceCode>
+      <PieceNote when="Runs once, when the frame loads.">It sends the request and, on a failed call, shows the line
+        under the table.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
