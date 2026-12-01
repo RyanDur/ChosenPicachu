@@ -3,7 +3,7 @@ import {useNavigate} from 'react-router';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {HTTPError, trouble} from '@transport';
 import {useEnvironment} from '@environment';
-import {maybe, not} from '@ryandur/sand';
+import {maybe} from '@ryandur/sand';
 import {usersApi} from './usersApi';
 import {syncing} from './syncing';
 import {usersActions} from './usersActions';
@@ -13,24 +13,32 @@ import {usersContexts} from './usersContexts';
 import {usersServing} from './usersServing';
 import {useAddingPlaces} from './useAddingPlaces';
 
+type Replaceable = {set: (act: () => void) => void; run: () => void};
+
+const nothingToDo = (): void => undefined;
+
+const replaceable = (): Replaceable => {
+  let act = nothingToDo;
+  return {set: next => { act = next; }, run: () => act()};
+};
+
 export const UsersProvider: FC<PropsWithChildren> = ({children}) => {
   const navigate = useNavigate();
   const dispatchBanner = useBannerDispatch();
   const {workers} = useEnvironment();
   const {adding} = useAddingPlaces();
-  const [saveLanded, setSaveLanded] = useState(false);
+  const [afterSave] = useState(replaceable);
   const [store] = useState(() => usersStore(syncing(
     usersApi,
-    () => setSaveLanded(true),
+    () => afterSave.run(),
     error => dispatchBanner(bannerChange.raised(trouble.with('the users server')(error)))
   )));
   const state = useSyncExternalStore(store.subscribe, () => store.state, () => usersSlice.initial);
 
   useEffect(() => {
-    if (not(saveLanded)) return;
-    setSaveLanded(false);
-    void navigate(adding);
-  }, [saveLanded, adding, navigate]);
+    afterSave.set(() => void navigate(adding));
+    return () => afterSave.set(nothingToDo);
+  }, [afterSave, adding, navigate]);
 
   useEffect(() => {
     const unreachableBanner = bannerChange.raised(trouble.with('the users server')(HTTPError.NETWORK_ERROR));
