@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {has} from '@ryandur/sand';
 import './TradePath.css';
 
 type Step = {name: string; says?: string};
@@ -20,6 +21,6 @@ export const TradePath: FC<TradePathProps> = ({action}) =>
     {stepsWith(action).map(({name, says}) =>
       <li className="trade-path-step field rounded-corners" key={name}>
         <strong>{name}</strong>
-        {says && <p className="trade-path-says caption muted-ink">{says}</p>}
+        {has(says) && <p className="trade-path-says caption muted-ink">{says}</p>}
       </li>)}
   </ol>;
