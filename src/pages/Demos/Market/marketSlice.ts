@@ -65,7 +65,9 @@ const tradesReducer = (trades: TradesState, action: MarketAction): TradesState =
       {
         ...trades,
         trades: [...trades.trades, ...action.trades].slice(-liveTrades.cap),
-        lastDelivery: {tradeCount: action.trades.length, newest: action.trades[action.trades.length - 1]}
+        lastDelivery: maybe(action.trades[action.trades.length - 1])
+          .map(newest => ({tradeCount: action.trades.length, newest}))
+          .orElse(trades.lastDelivery)
       },
       trades.history,
       [...trades.streamed, ...action.trades]);
