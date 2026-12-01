@@ -1,5 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, carve, lines} from '../Recipe';
+import {ClassGloss} from '@pages/Demos/Accordions';
+import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import {useControls} from '../Controls';
 import type {World} from '../ReaderSettings';
 import stillTableSource from './Builds/StillTable/StillTable.tsx?sample';
@@ -56,8 +58,9 @@ const markupPieces: Record<World, ReactNode> = {
       <PieceCode><InkedLines label="TS" lines={carve.elided(carve.elided(carve.withoutImports(stillTableSource),
         'className={`buys ', '</tr>', eachMeasureInJsx),
       '{row.buys.display}', '</tr>)}', eachMeasureInJsx)}/></PieceCode>
-      <PieceNote when="Runs each time the page is drawn.">The table, written with the browser’s own elements: a th for
-        each header, a th to start each row, and a td for each number. <code className="monospaced">scope="col"</code> says
+      <PieceNote when="Runs each time the page is drawn."><code className="monospaced">StillTable</code> is a
+        component, a function that writes a piece of the page, as taught in the z-index part <ZIndexPartLink
+        part="why-the-popover-wins"/>. It writes the table with the browser’s own elements: a th for each header, a th to start each row, and a td for each number. <code className="monospaced">scope="col"</code> says
         a header names every cell under it, and <code className="monospaced">scope="row"</code> every cell beside it,
         so a screen reader says each number with its lookback and its measure. The rows come from the market, filled
         once by the script below, and <code className="monospaced">aria-busy</code> tells a screen reader the numbers
@@ -66,7 +69,7 @@ const markupPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.withoutImports(headerCellLookSource)}/></PieceCode>
-      <PieceNote when="Never changes.">The classes every header cell wears after its column’s own word: <code
+      <PieceNote when="Never changes."><ClassGloss/> The classes every header cell wears after its column’s own word: <code
         className="monospaced">header-cell</code> and <code className="monospaced">cell</code>, then the rule after
         the cell and the bar below it.</PieceNote>
     </Piece>
@@ -83,7 +86,7 @@ const markupPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(stillHtml, '<section aria-label', '<caption')}/>
       </PieceCode>
-      <PieceNote when="Never changes.">The table, inside a section the style sheet sizes it by. A screen reader says
+      <PieceNote when="Never changes.">The table, inside a section the style sheet sizes it by. <ClassGloss/> A screen reader says
         the caption when its reader enters the table, and the class <code className="monospaced">off-screen</code> keeps
         it out of sight. <code className="monospaced">tabindex="0"</code> lets a keyboard reach the section, to scroll a
         table wider than the page. <code className="monospaced">aria-busy</code> tells a screen reader the numbers
