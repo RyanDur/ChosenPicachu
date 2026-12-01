@@ -60,8 +60,7 @@ const atTheNewestEnd = (heading: Heading, banners: readonly Banner[], opening: B
 
 const withTheNext = (heading: Heading) => (banners: readonly Banner[]): readonly Banner[] =>
   nextToOpen(openNews(banners))
-    .map(opening => atTheNewestEnd(heading, banners.filter(banner => banner.news !== opening),
-      {arrival: nextArrival(banners), news: opening, open: true}))
+    .map(opening => atTheNewestEnd(heading, banners, {arrival: nextArrival(banners), news: opening, open: true}))
     .orElse(banners);
 
 const closing = (closed: Banner) => (banners: readonly Banner[]): readonly Banner[] =>
