@@ -8,7 +8,7 @@ import marketActionsSource from '../Market/marketActions.ts?sample';
 import exchangeSource from '../Market/exchange.ts?sample';
 import marketSliceSource from '../Market/marketSlice.ts?sample';
 import marketStoreSource from '../Market/marketStore.ts?sample';
-import holdingsSource from '../Market/holdings.ts?sample';
+import heldTradesSource from '../Market/held-trades.ts?sample';
 import marketReadsSource from '../Market/marketReads.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
 import cellsSource from '../Market/cells.ts?sample';
@@ -88,7 +88,7 @@ const storePieces = <>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...carve.unit(holdingsSource, 'export const holdings ='), lines.blank,
+      ...carve.unit(heldTradesSource, 'export const heldTrades ='), lines.blank,
       ...carve.unit(marketReadsSource, 'const markedRows =')
     ]}/></PieceCode>
     <PieceNote when="Runs each time the state changes.">The rows are worked out when they are asked for. The store
@@ -156,7 +156,7 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
   </Piece>
 </AnnotatedListing>;
 
-const marketCode = [marketActionsSource, exchangeSource, marketSliceSource, marketStoreSource, holdingsSource,
+const marketCode = [marketActionsSource, exchangeSource, marketSliceSource, marketStoreSource, heldTradesSource,
   marketReadsSource, tradeTotalsSource, cellsSource];
 
 const workingCode: Record<World, readonly string[]> = {
