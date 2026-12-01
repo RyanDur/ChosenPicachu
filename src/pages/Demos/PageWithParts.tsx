@@ -17,8 +17,7 @@ export const PageWithParts: FC<PropsWithChildren> = ({children}) => {
   const offersAChart = useContext(OffersAChart);
   const showOrHide = (): void => change({parts: shown ? 'hidden' : 'shown'});
   return <>
-    <header className={classNames('parts-head', not(shown) && 'field', not(shown) && offersAChart && 'ink-underline',
-      not(shown) && 'parts-away')}>
+    <header className={classNames('parts-head', not(shown) && 'parts-away field', not(shown) && offersAChart && 'ink-underline')}>
       <PartsCount/>
       {offersAChart && not(shown) && <ChartDial/>}
       {/* Safari's plain Tab skips a button with no tabindex written, as the Tables part on focus teaches. */}

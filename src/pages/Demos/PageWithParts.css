@@ -38,8 +38,8 @@
   }
 
   @media (width < 22em) {
-    --parts-head-reach:
-      calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--parts-button-reach) + var(--base-x-4) + var(--hairline-x-2));
+    --parts-head-reach: calc(var(--parts-count-reach) + var(--parts-dial-reach) + var(--parts-button-reach)
+      + var(--base-x-4) + var(--hairline-x-2));
   }
 }
 
