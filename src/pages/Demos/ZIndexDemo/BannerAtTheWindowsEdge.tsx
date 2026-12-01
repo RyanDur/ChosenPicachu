@@ -79,36 +79,51 @@ const places: readonly Place[] = [
   ...landings.slice(4).map(landing => ({name: landingNames[landing], landing}))
 ];
 
-const sideLook = 'button card hairline-outline rounded-corners paragraph attentive reachable';
+const choiceLook = 'button card hairline-outline rounded-corners paragraph attentive reachable pressed-filled ink';
 
-type Choice<T extends string> = {value: T; words: string};
-
-type PressedChoicesProps<T extends string> = {
-  name: string;
-  choices: readonly Choice<T>[];
-  chosen?: T;
-  onChosen: (value?: T) => void;
+const theSettings = {
+  'demos-banner-from': schema.literalUnion(...sides),
+  'demos-banner-goes': schema.literalUnion(...directions),
+  'demos-banner-lands': schema.literalUnion(...landings)
 };
 
-const PressedChoices = <T extends string>({name, choices, chosen, onChosen}: PressedChoicesProps<T>) => {
+const ComesFrom: FC = () => {
+  const {'demos-banner-from': from, updateSearchParams, removeSearchParams} = useSearchParamsObject(theSettings);
   const hydrated = useHydrated();
   return <fieldset className="choices borderless">
-    <legend className="choices-label caption uppercase">{name}</legend>
-    {choices.map(({value, words}) => <DemoButton type="button" key={value} aria-pressed={chosen === value}
-      disabled={not(hydrated)} className={classNames(sideLook, 'pressed-filled ink')}
-      onClick={() => onChosen(chosen === value ? undefined : value)}>
-      {words}
+    <legend className="choices-label caption uppercase">It comes from the</legend>
+    {sides.map(side => <DemoButton type="button" key={side} aria-pressed={from === side} disabled={not(hydrated)}
+      className={choiceLook} onClick={() => from === side
+        ? removeSearchParams(['demos-banner-from'])
+        : updateSearchParams({'demos-banner-from': side})}>
+      {side}
+    </DemoButton>)}
+  </fieldset>;
+};
+
+const NewBannerGoes: FC = () => {
+  const {'demos-banner-goes': goes, updateSearchParams, removeSearchParams} = useSearchParamsObject(theSettings);
+  const hydrated = useHydrated();
+  return <fieldset className="choices borderless">
+    <legend className="choices-label caption uppercase">A new banner goes</legend>
+    {directions.map(direction => <DemoButton type="button" key={direction} aria-pressed={goes === direction}
+      disabled={not(hydrated)} className={choiceLook} onClick={() => goes === direction
+        ? removeSearchParams(['demos-banner-goes'])
+        : updateSearchParams({'demos-banner-goes': direction})}>
+      {directionNames[direction]}
     </DemoButton>)}
   </fieldset>;
 };
 
 type Settings = {lands?: Landing; from?: Side; goes?: Direction};
 
-const bannerClasses = ({lands, from}: Settings): string => classNames('saved',
-  has(lands) && `lands-${lands}`, has(from) && `slides from-${from}`);
+const placedClasses = (lands?: Landing): string => classNames('saved', has(lands) && `lands-${lands}`);
 
-const listClasses = ({lands, from}: Settings, direction: Direction): string => classNames('saved',
-  has(lands) && `lands-${lands}`, has(from) && `from-${from}`, `goes-${direction}`);
+const bannerClasses = ({lands, from}: Settings): string =>
+  classNames(placedClasses(lands), has(from) && `slides from-${from}`);
+
+const listClasses = ({lands, from}: Settings, direction: Direction): string =>
+  classNames(placedClasses(lands), has(from) && `from-${from}`, `goes-${direction}`);
 
 const itemClasses = (from?: Side): string => classNames('banner-item', has(from) && 'sliding-item');
 
@@ -154,10 +169,10 @@ const theLanding = (lands: Landing): Line[] => [
   lines.blank, ...lines.marked(lines.fromTheExhibit(carve.unit(sheet, `.lands-${lands} {`)))
 ];
 
-const theSlide = (from: Side): Line[] => [
+const theSlide = (sliding: string) => (from: Side): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
-    ...carve.unit(sheet, '.slides {'),
+    ...carve.unit(sheet, `${sliding} {`),
     ...carve.unit(sheet, `.from-${from} {`)
   ]))
 ];
@@ -171,30 +186,18 @@ const theListsRules = (direction: Direction): Line[] => [
   ]))
 ];
 
-const theItemsSlide = (from: Side): Line[] => [
-  lines.blank,
-  ...lines.marked(lines.fromTheExhibit([
-    ...carve.unit(sheet, '.sliding-item {'),
-    ...carve.unit(sheet, `.from-${from} {`)
-  ]))
-];
-
 const theRules = ({lands, from, goes}: Settings): Line[] => [
   ...theCentering,
   ...maybe(lands).map(theLanding).orElse([]),
   ...maybe(goes).map(theListsRules).orElse([]),
-  ...maybe(from).map(has(goes) ? theItemsSlide : theSlide).orElse([])
+  ...maybe(from).map(theSlide(has(goes) ? '.sliding-item' : '.slides')).orElse([])
 ];
 
 export const BannerAtTheWindowsEdge: FC = () => {
   const {
     'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, updateSearchParams,
     removeSearchParams
-  } = useSearchParamsObject({
-    'demos-banner-from': schema.literalUnion(...sides),
-    'demos-banner-goes': schema.literalUnion(...directions),
-    'demos-banner-lands': schema.literalUnion(...landings)
-  });
+  } = useSearchParamsObject(theSettings);
   const [open, setOpen] = useState<readonly News[]>([]);
   if (not(has(goes)) && has(open)) setOpen([]);
   const landingName = maybe(lands).map(landing => landingNames[landing]);
@@ -220,16 +223,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
             () => maybe(lands).map(() => removeSearchParams(['demos-banner-lands'])))}/>)}
         <output className="lands-name caption">{landingName.orElse('')}</output>
       </fieldset>
-      <PressedChoices name="It comes from the" chosen={from}
-        choices={sides.map(side => ({value: side, words: side}))}
-        onChosen={side => maybe(side).either(
-          chosen => updateSearchParams({'demos-banner-from': chosen}),
-          () => removeSearchParams(['demos-banner-from']))}/>
-      <PressedChoices name="A new banner goes" chosen={goes}
-        choices={directions.map(direction => ({value: direction, words: directionNames[direction]}))}
-        onChosen={direction => maybe(direction).either(
-          chosen => updateSearchParams({'demos-banner-goes': chosen}),
-          () => removeSearchParams(['demos-banner-goes']))}/>
+      <ComesFrom/>
+      <NewBannerGoes/>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window · press Save and ×</p>
         <section className="little-view">
