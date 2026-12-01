@@ -21,7 +21,7 @@ const theStillStory = 'The trader can read the market in a table';
 const theStillTablesPage = demosAt('tables/the-still-table');
 const theStory = 'The trader can watch the live market over lookbacks they arrange';
 const theLiveTable = 'Watch the market live';
-const theFlowStory = 'The trader can watch the market live, one lookback beside another';
+const theLiveExhibit = 'The table, kept current by a store';
 const theLiveTablesPage = demosAt('tables/the-live-table-and-the-store');
 const standingStill = 'The table, standing still';
 
@@ -501,7 +501,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await tablesTab.stillTable()).toBeVisible();
     expect(demoPage.part(theStillTable)).toBeVisible();
     expect(tablesTab.titleShown(theStory)).not.toBeInTheDocument();
-    expect(tablesTab.titleShown(theFlowStory)).not.toBeInTheDocument();
+    expect(tablesTab.exhibitShown(theLiveExhibit)).not.toBeInTheDocument();
   });
 
   test('the part Read the market in a table links each file of the React build’s working code to that file on GitHub', async () => {
@@ -665,7 +665,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.partLink(theLiveTable);
 
-    expect(tablesTab.titleShown(theFlowStory)).not.toBeInTheDocument();
+    expect(tablesTab.exhibitShown(theLiveExhibit)).not.toBeInTheDocument();
   });
 
   test('the tables tab gives the part Watch the market live its minutes, as 12 min', async () => {

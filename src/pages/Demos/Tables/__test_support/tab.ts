@@ -43,6 +43,7 @@ const headersOf = (holder: HTMLElement): Headers =>
 
 export const tablesTab = {
   titleShown: (name: string): HTMLElement | null => screen.queryByRole('heading', {name}),
+  exhibitShown: (name: string): HTMLElement | null => screen.queryByRole('region', {name}),
   recipe,
   features: (): HTMLElement => screen.getByRole('region', {name: 'let’s build this feature'}),
   featureLinks: (): (string | null)[][] =>
