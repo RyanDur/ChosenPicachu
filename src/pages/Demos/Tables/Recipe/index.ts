@@ -10,3 +10,4 @@ export {DesignAsk} from './DesignAsk';
 export {StorySlices} from './StorySlices';
 export {Term} from './Term';
 export {DataPath} from './DataPath';
+export {StoreRecipe} from './StoreRecipe';

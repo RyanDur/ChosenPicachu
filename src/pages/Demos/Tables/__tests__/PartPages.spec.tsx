@@ -1,10 +1,10 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
-import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
+import {explanation, listings, recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {titleAbove} from '@__test_support/title-above';
 
 const theNeed = 'Start with the need';
@@ -22,6 +22,7 @@ const theStillTablesPage = demosAt('tables/the-still-table');
 const theStory = 'The trader can watch the live market over lookbacks they arrange';
 const theLiveTable = 'Watch the market live';
 const theLiveExhibit = 'The table, kept current by a store';
+const theStoreStory = 'The table keeps a store of its own';
 const theLiveTablesPage = demosAt('tables/the-live-table-and-the-store');
 const standingStill = 'The table, standing still';
 
@@ -722,6 +723,20 @@ describe('the tables tab’s parts, each on its own page', () => {
     ]);
   });
 
+  test('the part Watch the market live tells the table’s own store as a story, open, after the live table', async () => {
+    render(<TestApp at={theLiveTablesPage}/>);
+
+    await tablesTab.place();
+
+    expect(recipeFolds.story(demoPage.part(theLiveTable), theStoreStory)).toHaveAttribute('open');
+  });
+
+  test('the part Watch the market live tells the table’s own store in the vanilla world too', async () => {
+    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?world=vanilla')}/>);
+
+    expect(await demoPage.findTitle(theStoreStory)).toBeInTheDocument();
+  });
+
   test('the tables tab gives the part Watch the market live its minutes, as 4 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
@@ -778,6 +793,17 @@ describe('a link saved to a story when it was on the tables tab', () => {
 
     expect(await appAddress.movedOnFrom(old)).toBe(theLiveTablesPage);
     expect(appAddress.fragment()).toBe('');
+  });
+
+  test('should land on the store story a saved link points at, on its page', async () => {
+    const old = demosAt('tables', '?living=store');
+    render(<TestApp at={`${old}#living-store-story`}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(theLiveTablesPage);
+    await tablesTab.place();
+    const store = recipeFolds.story(demoPage.part(theLiveTable), theStoreStory);
+    await waitFor(() => expect(recipeFolds.itemOf(store)).toHaveFocus());
+    expect(appAddress.fragment()).toBe('#living-store-story');
   });
 
   test('should open the page of the story its place points to, whatever story it names, without a place that page lacks', async () => {
