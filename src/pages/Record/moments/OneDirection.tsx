@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {MonthMoment} from './MonthMoment';
 import {momentInBriefLook} from './momentInBriefLook';
 import {moments} from '../calendar';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 
 const fluxOverview = 'https://facebookarchive.github.io/flux/docs/in-depth-overview';
 const elmArchitecture = 'https://guide.elm-lang.org/architecture/';

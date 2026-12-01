@@ -1,7 +1,8 @@
 import {FC, PropsWithChildren} from 'react';
 import {not} from '@ryandur/sand';
 import {classNames, PropsWithClassName} from '@components';
-import {CarriedLink, places} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
+import {places} from '@navigation/search-params';
 
 type Props = PropsWithClassName<PropsWithChildren<{to: string; heading?: string; 'aria-current'?: 'page'}>>;
 

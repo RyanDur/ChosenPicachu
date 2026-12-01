@@ -3,7 +3,7 @@ import {useLocation} from 'react-router';
 import {DemoTopics} from './demo-topics';
 import {demoTab} from './demo-tab';
 import {TabPager} from './TabPager';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 import {useShownTopic} from './useShownTopic';
 import '@navigation/Tabs/Tabs.css';
 import './DemoTabs.css';

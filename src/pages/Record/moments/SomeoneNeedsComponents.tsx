@@ -3,7 +3,7 @@ import {YearMoment} from './YearMoment';
 import {momentInBriefLook} from './momentInBriefLook';
 import {FullerStory} from './FullerStory';
 import {moments} from '../calendar';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 
 const whyReact = 'https://legacy.reactjs.org/blog/2013/06/05/why-react.html';
 const chedeauTalk = 'https://blog.vjeux.com/2014/javascript/react-css-in-js-nationjs.html';

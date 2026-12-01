@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {Paths} from '@navigation';
 import {DemoTopics, demoTab} from '@pages/Demos';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 
 export const RecordFooter: FC<PropsWithChildren> = ({children}) =>
   <footer className="record-footer">

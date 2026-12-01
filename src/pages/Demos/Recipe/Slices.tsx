@@ -1,7 +1,8 @@
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {FC, ReactNode} from 'react';
 import {maybe} from '@ryandur/sand';
-import {CarriedLink, Place, places} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
+import {Place, places} from '@navigation/search-params';
 import {stations, storiesHeading} from '@pages/Demos/headings';
 
 type Slice = [slice: string, ordinal: number];

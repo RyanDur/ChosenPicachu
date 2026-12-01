@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {classNames} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {practiceAddress} from '@pages/Practice';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 
 export const PresentationStory: FC = () =>
   <>

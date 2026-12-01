@@ -3,7 +3,7 @@ import {classNames} from '@components';
 import {FC, MouseEvent} from 'react';
 import {maybe} from '@ryandur/sand';
 import {User} from '../profile';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 import {openings} from '../openings';
 import {useAddingPlaces} from '@pages/Users';
 

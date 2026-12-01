@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Link, LinkProps} from 'react-router';
-import {CarriedAddress, useCarriedAddress} from './useCarriedAddress';
+import {CarriedAddress, useCarriedAddress} from '@navigation/search-params';
 
 type Props = Omit<LinkProps, 'to'> & {to: string | CarriedAddress};
 

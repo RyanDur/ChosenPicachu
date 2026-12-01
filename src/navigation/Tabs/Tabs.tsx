@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {classNames, PropsWithClassName} from '@components';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 import './Tabs.css';
 
 type Tab = {

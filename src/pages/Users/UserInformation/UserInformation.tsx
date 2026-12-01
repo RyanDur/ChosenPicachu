@@ -7,7 +7,7 @@ import {AddressFields} from './AddressFields';
 import {drafts} from './drafts';
 import {draftContexts} from './draftContexts';
 import {avatars} from './avatars';
-import {CarriedLink} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 import {isValid, parse} from 'date-fns';
 import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {Opened, openings} from '../openings';

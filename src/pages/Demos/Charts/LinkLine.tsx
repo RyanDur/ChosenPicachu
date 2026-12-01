@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {useHref, useLocation} from 'react-router';
-import {addressQuery, CarriedLink, useSearchParamsOnceHydrated} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
+import {addressQuery, useSearchParamsOnceHydrated} from '@navigation/search-params';
 import {useDeskLink} from './useDeskLink';
 
 export const LinkLine: FC = () => {
