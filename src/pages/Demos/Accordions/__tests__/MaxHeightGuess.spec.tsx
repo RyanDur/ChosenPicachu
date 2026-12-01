@@ -7,7 +7,7 @@ import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
 
 const guess = 'accordions/the-max-height-guess';
 const title = 'The max-height guess';
-const build = '?demos-type=inclusive&demos-style=drawer';
+const build = '?demos-fold-type=inclusive&demos-fold-motion=drawer';
 
 describe('the max-height guess, on its own page', () => {
   test('should say its place in the accordions book', async () => {

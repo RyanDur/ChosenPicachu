@@ -7,7 +7,7 @@ import {outOfReadingOrder} from '@__test_support/reading-order';
 import {titleAbove} from '@__test_support/title-above';
 
 const maxHeightGuess = 'accordions/the-max-height-guess';
-const chosen = '?demos-type=inclusive&demos-style=drawer';
+const chosen = '?demos-fold-type=inclusive&demos-fold-motion=drawer';
 const everyPart = (choices: string) => [
   `${demosAt('accordions', choices)}#html-alone-heading`,
   demosAt('accordions/a-box-remembers-the-fold', choices),
@@ -62,7 +62,7 @@ describe('the accordions parts panel', () => {
 
     await accordionsTab.choose('fold type', 'Inclusive');
 
-    expect(partsIndex.addressesIn(await partsIndex.find())).toEqual(everyPart('?demos-type=inclusive'));
+    expect(partsIndex.addressesIn(await partsIndex.find())).toEqual(everyPart('?demos-fold-type=inclusive'));
   });
 
   test('should list the parts once on a part’s page, beside the part', async () => {

@@ -12,9 +12,9 @@ describe('the gloss of class', () => {
   });
 
   test('should send rules to the exhibit’s source on the accordions tab, where they are defined, with the query carried', () => {
-    render(<TestApp at="/?demos-type=inclusive"><p><ClassGloss/></p></TestApp>);
+    render(<TestApp at="/?demos-fold-type=inclusive"><p><ClassGloss/></p></TestApp>);
 
     expect(demoPage.signpost('rules'))
-      .toHaveAttribute('href', `${demosAt('accordions', '?demos-type=inclusive')}#exhibit-source-heading`);
+      .toHaveAttribute('href', `${demosAt('accordions', '?demos-fold-type=inclusive')}#exhibit-source-heading`);
   });
 });

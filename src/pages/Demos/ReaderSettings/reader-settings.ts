@@ -22,8 +22,8 @@ export type Address = {
   'demos-motion': Motion;
   'demos-world': World;
   'demos-track': Track;
-  'demos-type': FoldType;
-  'demos-style': FoldMotion;
+  'demos-fold-type': FoldType;
+  'demos-fold-motion': FoldMotion;
   'demos-side': Side;
   'demos-align': Align;
   'demos-enter': Entrance;
@@ -41,8 +41,8 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-motion': schema.literalUnion('animated', 'static'),
   'demos-world': schema.literalUnion('react', 'vanilla'),
   'demos-track': schema.literalUnion('pointer', 'keyboard'),
-  'demos-type': schema.literalUnion('inclusive', 'exclusive'),
-  'demos-style': schema.literalUnion('reveal', 'drawer', 'static'),
+  'demos-fold-type': schema.literalUnion('inclusive', 'exclusive'),
+  'demos-fold-motion': schema.literalUnion('reveal', 'drawer', 'static'),
   'demos-side': schema.literalUnion('top', 'middle', 'bottom'),
   'demos-align': schema.literalUnion('left', 'center', 'right'),
   'demos-enter': schema.literalUnion('above', 'below', 'left', 'right'),

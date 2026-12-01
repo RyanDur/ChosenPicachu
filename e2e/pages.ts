@@ -18,7 +18,7 @@ export const pages: readonly SitePage[] = [
   {name: 'practice presentation', path: 'practice/presentation/', ready: 'main', budgeted: true},
   {name: 'practice behavior', path: 'practice/behavior/', ready: 'main', budgeted: true},
   {name: 'demos', path: 'demos/accordions/', ready: 'main', budgeted: true},
-  {name: 'demos, inclusive folds', path: 'demos/accordions/?demos-type=inclusive', ready: 'main'},
+  {name: 'demos, inclusive folds', path: 'demos/accordions/?demos-fold-type=inclusive', ready: 'main'},
   {name: 'a box remembers the fold', path: 'demos/accordions/a-box-remembers-the-fold/', ready: 'main', budgeted: true},
   {name: 'the max-height guess', path: 'demos/accordions/the-max-height-guess/', ready: 'main', budgeted: true},
   {name: 'the measured height', path: 'demos/accordions/the-measured-height/', ready: 'main', budgeted: true},

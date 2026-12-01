@@ -4,7 +4,7 @@ import {accordions, chartsPage, siteFrame} from './__test_support';
 
 test('the accordion labels survive a visit to the streaming charts', async ({page}) => {
   await chartsPage(page).scriptedMarket([50000, 50001]);
-  await page.goto('demos/accordions/a-box-remembers-the-fold/?demos-type=exclusive');
+  await page.goto('demos/accordions/a-box-remembers-the-fold/?demos-fold-type=exclusive');
   await siteFrame(page).hydrated();
   const demos = page.getByRole('navigation', {name: 'demos'});
   await expect(accordions.rememberedFolds(page).first()).toBeAttached();
