@@ -19,4 +19,4 @@ export type {Candle} from './candles';
 export {candles} from './candles';
 export {recentTrades} from './recent-trades';
 export {tradeTotals} from './trade-totals';
-export type {MarketState} from './marketSlice';
+export type {Delivery, MarketState} from './marketSlice';

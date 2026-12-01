@@ -3,11 +3,25 @@ import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryRefuses} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
+import {feedIsSubscribed} from '@pages/Demos/__test_support';
+import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {stillTable} from '../Builds/__test_support/still-table';
 import {ticked} from '../__test_support/ticked';
 
 const theLivePart = demosAt('tables/the-live-table-and-the-store', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
+const now = 1700000000000;
+
+const theStep = async (ordinal: number): Promise<HTMLElement> =>
+  within(await screen.findByRole('list', {name: 'The path of a trade'})).getAllByRole('listitem')[ordinal - 1];
+
+const theLivePartStreaming = async () => {
+  tradeHistoryAnswers([]);
+  const feed = await listeningFeed();
+  render(<TestApp at={theLivePart} feed={feed}/>);
+  await feedIsSubscribed(feed);
+  return feed;
+};
 
 describe('the live table on its part', () => {
   test('fills its numbers from the market’s recent trades', async () => {
@@ -34,6 +48,31 @@ describe('the live table on its part', () => {
 
     expect(within(path).getAllByRole('listitem').map(step => within(step).getByRole('strong').textContent))
       .toEqual(['1 · the socket', '2 · an action', '3 · the store', '4 · a read', '5 · the table']);
+  });
+
+  test('before the first trade, the path’s action waits for one', async () => {
+    await theLivePartStreaming();
+
+    expect(await theStep(2)).toHaveTextContent('waiting for the first trade');
+  });
+
+  test('the path’s action names a lone trade’s side and size', async () => {
+    const feed = await theLivePartStreaming();
+
+    broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
+
+    await waitFor(async () =>
+      expect(await theStep(2)).toHaveTextContent('tradesArrived: a buy of 0.2 BTC'));
+  });
+
+  test('the path’s action names how many trades came together, and the newest', async () => {
+    const feed = await theLivePartStreaming();
+
+    broadcast(feed, [tradeFrame(50001, now - 2, '0.1', 'sold'), tradeFrame(50002, now - 1, '0.3', 'sold'),
+      tradeFrame(50003, now, '0.2', 'bought')]);
+
+    await waitFor(async () => expect(await theStep(2))
+      .toHaveTextContent('tradesArrived: 3 trades, the newest a buy of 0.2 BTC'));
   });
 
   test('links to the charts part that opens the socket', async () => {

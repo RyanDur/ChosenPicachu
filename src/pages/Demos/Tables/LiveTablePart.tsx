@@ -43,10 +43,12 @@ import directionWordSource from './DirectionWord.tsx?sample';
 import liveScriptSource from './Builds/LiveTable/Vanilla/live.main.ts?sample';
 import stillCss from './Builds/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
-import {StoreRecipe, Term, TradePath} from './Recipe';
+import {actionSaid, StoreRecipe, Term, TradePath} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableInItsWorld} from './LiveTableInItsWorld';
+import {marketReads} from '@pages/Demos/Market';
+import {useMarketRead} from '@pages/Demos/Market/Trading';
 import {WorldDial} from './WorldDial';
 
 const opensTheSocket = 'price';
@@ -186,6 +188,10 @@ const workingCode: Record<World, readonly string[]> = {
     .map(({path}) => path)
 };
 
+const ReactTradePath: FC = () => <TradePath action={actionSaid.of(useMarketRead(marketReads.lastDelivery))}/>;
+
+const TradePathInItsWorld: FC = () => useControls().world === 'react' ? <ReactTradePath/> : <TradePath/>;
+
 const TheCode: FC = () => {
   const {world} = useControls();
   return <>
@@ -201,7 +207,7 @@ const TheCode: FC = () => {
 export const LiveTablePart: FC = () => <>
   <LiveExhibit>
     {opening}
-    <TradePath/>
+    <TradePathInItsWorld/>
     <p className="caption uppercase muted-ink">The table · a number the newest trade raised is green, and one it
       lowered is orange</p>
     <LiveTableInItsWorld/>
