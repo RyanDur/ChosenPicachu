@@ -4,7 +4,7 @@ import {empty, Maybe, maybe} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {useSearchParamsOnceHydrated} from '@navigation/search-params';
 import {retiredChoices} from './retired-choices';
-import {ToLiveChoices} from '../ToLiveChoices';
+import {useLiveChoices} from '../useLiveChoices';
 import {tableTutorials} from './tutorial-pages';
 import {TablePart, tableParts} from './part-pages';
 import {livingStories} from './living-stories';
@@ -66,11 +66,10 @@ export const ToMovedAddress: FC = () => {
   const hydrated = useHydrated();
   const keepingTheFragment = carrying(params, fragmentOnItsPage(location.hash));
   const leavingAStation = carrying(params, stationed.has(location.hash) ? '' : location.hash);
-  return pageForFragment(location.hash).map(keepingTheFragment)
+  const moved = pageForFragment(location.hash).map(keepingTheFragment)
     .or(() => pageForNamedTutorial(params, location.hash).map(leavingAStation))
     .or(() => placeForStation(params, location.hash))
-    .or(() => pageForNamedStory(params, location).map(keepingTheFragment))
-    .either(
-      moved => hydrated && <Navigate replace to={moved}/>,
-      () => <ToLiveChoices retired={retiredChoices}/>);
+    .or(() => pageForNamedStory(params, location).map(keepingTheFragment));
+  useLiveChoices(retiredChoices, moved.isNothing);
+  return moved.either(to => hydrated && <Navigate replace to={to}/>, () => null);
 };
