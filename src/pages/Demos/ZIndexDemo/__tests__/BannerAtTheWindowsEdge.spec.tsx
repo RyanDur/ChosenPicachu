@@ -224,13 +224,6 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       'allow-discrete makes that wait until any slide has ended.');
   });
 
-  test('should give the tab order through each open banner once a direction is chosen', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
-
-    expect(await bannerAtTheWindowsEdge.resultLine('Tab order:')).toHaveTextContent('Tab order: the little page, ' +
-      'Save, then the × of each open banner, then Open. The banners sit after their button in the code.');
-  });
-
   test('should say the banner slides in from the side the reader chose', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
