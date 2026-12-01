@@ -72,14 +72,15 @@ const nextOpen = (banners: readonly Banner[], closed: Banner): Maybe<number> => 
     .map(banner => banners.indexOf(banner));
 };
 
-const focusAfterClosing = (banners: readonly Banner[], closed: Banner) =>
-  ({currentTarget}: MouseEvent<HTMLButtonElement>): void => {
-    maybe(currentTarget.closest('ul')).mBind(list => nextOpen(banners, closed)
-      .mBind(at => maybe(list.children[at]).mBind(listItem => maybe(listItem.querySelector('button'))))
-      .or(() => maybe(list.parentElement)
-        .mBind(card => maybe(card.querySelector<HTMLButtonElement>('[popovertarget]')))))
-      .map(next => next.focus({preventScroll: true}));
-  };
+const focusAfterClosing = (
+  {currentTarget}: MouseEvent<HTMLButtonElement>, banners: readonly Banner[], closed: Banner
+): void => {
+  maybe(currentTarget.closest('ul')).mBind(list => nextOpen(banners, closed)
+    .mBind(at => maybe(list.children[at]).mBind(listItem => maybe(listItem.querySelector('button'))))
+    .or(() => maybe(list.parentElement)
+      .mBind(card => maybe(card.querySelector<HTMLButtonElement>('[popovertarget]')))))
+    .map(next => next.focus({preventScroll: true}));
+};
 
 const bannerLook = 'wrapping-row plan-mint hairline-outline rounded-corners lifted caption';
 
@@ -269,7 +270,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                     <span>{banner.news}</span>
                     <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={littleButtonLook}
                       onClick={event => {
-                        focusAfterClosing(banners, banner)(event);
+                        focusAfterClosing(event, banners, banner);
                         setBanners(closing(banner));
                       }}>×</DemoButton>
                   </p>
