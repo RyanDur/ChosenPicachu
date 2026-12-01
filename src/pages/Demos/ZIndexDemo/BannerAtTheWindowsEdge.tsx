@@ -1,4 +1,4 @@
-import {FC, MouseEvent, useId, useState} from 'react';
+import {FC, MouseEvent, PropsWithChildren, useId, useState} from 'react';
 import * as schema from 'schemawax';
 import {has, Maybe, maybe, not} from '@ryandur/sand';
 import {classNames, useHydrated} from '@components';
@@ -119,23 +119,17 @@ const theSettings = {
   'demos-banner-lands': schema.literalUnion(...landings)
 };
 
-type Choice = readonly [value: string, name: string];
+type ChoiceProps = {name: string; value: string};
 
-type ChoiceGroupProps = {legend: string; parameter: string; choices: readonly Choice[]};
-
-const ChoiceGroup: FC<ChoiceGroupProps> = ({legend, parameter, choices}) => {
-  const {[parameter]: chosen, updateSearchParams, removeSearchParams} =
-    useSearchParamsObject({[parameter]: schema.string});
+const Choice: FC<PropsWithChildren<ChoiceProps>> = ({name, value, children}) => {
+  const {[name]: chosen, updateSearchParams, removeSearchParams} = useSearchParamsObject({[name]: schema.string});
   const hydrated = useHydrated();
-  return <fieldset className="choices borderless">
-    <legend className="choices-label caption uppercase">{legend}</legend>
-    {choices.map(([value, name]) => <DemoButton type="button" key={value} aria-pressed={chosen === value}
-      disabled={not(hydrated)} className={choiceLook} onClick={() => chosen === value
-        ? removeSearchParams([parameter])
-        : updateSearchParams({[parameter]: value})}>
-      {name}
-    </DemoButton>)}
-  </fieldset>;
+  return <DemoButton type="button" aria-pressed={chosen === value}
+    disabled={not(hydrated)} className={choiceLook} onClick={() => chosen === value
+      ? removeSearchParams([name])
+      : updateSearchParams({[name]: value})}>
+    {children}
+  </DemoButton>;
 };
 
 type Settings = {lands?: Landing; from?: Side; goes?: Heading};
@@ -251,9 +245,15 @@ export const BannerAtTheWindowsEdge: FC = () => {
             () => maybe(lands).map(() => removeSearchParams(['demos-banner-lands'])))}/>)}
         <output className="lands-name caption">{landingName.orElse('')}</output>
       </fieldset>
-      <ChoiceGroup legend="It comes from the" parameter="demos-banner-from" choices={sides.map(side => [side, side])}/>
-      <ChoiceGroup legend="A new banner goes" parameter="demos-banner-goes"
-        choices={headings.map(heading => [heading, headingNames[heading]])}/>
+      <fieldset className="choices borderless">
+        <legend className="choices-label caption uppercase">It comes from the</legend>
+        {sides.map(side => <Choice key={side} name="demos-banner-from" value={side}>{side}</Choice>)}
+      </fieldset>
+      <fieldset className="choices borderless">
+        <legend className="choices-label caption uppercase">A new banner goes</legend>
+        {headings.map(heading =>
+          <Choice key={heading} name="demos-banner-goes" value={heading}>{headingNames[heading]}</Choice>)}
+      </fieldset>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window · press Save and ×</p>
         <section className="little-view">
