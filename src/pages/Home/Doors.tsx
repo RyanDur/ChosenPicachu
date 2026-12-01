@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import {Link} from 'react-router';
 import {Paths} from '@navigation';
+import {CarriedLink} from '@navigation/search-params';
 
 type Door = {heading: string; leadsTo: string; invitation: string; to: Paths};
 
@@ -29,6 +29,6 @@ export const Doors: FC = () =>
     {doors.map(({heading, leadsTo, invitation, to}) => <li key={heading} className="door">
       <h2 className="sub-title bold">{heading}</h2>
       <p className="paragraph muted-ink">{leadsTo}</p>
-      <Link className="way-on signpost bold reachable" to={to}>{invitation}</Link>
+      <CarriedLink className="way-on signpost bold reachable" to={to}>{invitation}</CarriedLink>
     </li>)}
   </ul>;
