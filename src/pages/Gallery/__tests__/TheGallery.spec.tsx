@@ -184,6 +184,17 @@ describe('The gallery.', () => {
     expect(appAddress.path()).not.toHaveTextContent('O9138');
   });
 
+  test('a piece page that crashes on a link saved with the old name for the museum offers that museum in its settings', async () => {
+    setupHarvardAllArtResponse(harvardArtResponse);
+    const Boom = () => {
+      throw new Error('boom');
+    };
+    render(<TestApp at={`${Paths.artGallery}O9138?tab=vam&search=lilies`}><Boom/></TestApp>, {onCaughtError: () => undefined});
+    await waitFor(() => expect(galleryPage.museumsOffered()).toContain('Harvard Art Museums'));
+
+    expect(galleryPage.museumChosen()).toBe('The Victoria and Albert Museum');
+  });
+
   test('an address saved with the old name for the museum opens that museum, and reads with the new name', async () => {
     setupHarvardAllArtResponse(harvardArtResponse);
     render(<TestApp at={`${Paths.artGallery}?tab=harvard&page=1`}/>);
