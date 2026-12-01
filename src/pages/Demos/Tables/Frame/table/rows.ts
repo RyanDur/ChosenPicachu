@@ -1,6 +1,7 @@
 import {maybe, not} from '@ryandur/sand';
 import {grip} from '@components/DragSortableTable/model';
-import {cells, Measure, Tick} from '@pages/Demos/Market';
+import {cells, Measure} from '@pages/Demos/Market';
+import {numberCell} from '../../Builds/NumberCell';
 import {MountedTable} from './table-state';
 import {orders} from './orders';
 import {keepingFocus} from './focus';
@@ -12,28 +13,6 @@ const named = (lane: HTMLTableRowElement): string =>
 const lanes = (body: HTMLTableSectionElement): ReadonlyMap<string, HTMLTableRowElement> =>
   new Map([...body.rows].map(lane => [named(lane), lane]));
 
-const directionWord = (cell: HTMLTableCellElement, direction: Tick): HTMLSpanElement => {
-  const word = cell.ownerDocument.createElement('span');
-  word.className = 'off-screen';
-  word.textContent = direction;
-  return word;
-};
-
-const writeCell = (cell: HTMLTableCellElement, {display, ticked}: Measure): void => {
-  if (cell.firstChild?.textContent === display && cell.dataset.ticked === ticked) {
-    return;
-  }
-  maybe(ticked).either(
-    direction => {
-      cell.replaceChildren(display, ' ', directionWord(cell, direction));
-      cell.dataset.ticked = direction;
-    },
-    () => {
-      cell.replaceChildren(display);
-      cell.removeAttribute('data-ticked');
-    });
-};
-
 const writeCells = ({table, lanes, rows}: Pick<MountedTable, 'table' | 'lanes' | 'rows'>): void => {
   const order = frameColumns.shown(table);
   rows().forEach(row =>
@@ -41,7 +20,7 @@ const writeCells = ({table, lanes, rows}: Pick<MountedTable, 'table' | 'lanes' |
       frameColumns.sortable(table).forEach(measure => {
         const cell = lane.cells[order.indexOf(measure)];
         const shown: Measure = cells.isMeasure(measure) ? row[measure] : {display: ''};
-        writeCell(cell, shown);
+        numberCell.write(cell, shown);
       })));
 };
 

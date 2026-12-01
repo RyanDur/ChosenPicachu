@@ -704,6 +704,35 @@
           }
         },
         {
+          "matchingUrlPattern": "/ChosenPicachu/demos/tables/the\\-live\\-table\\-and\\-the\\-store/\\?world=vanilla$",
+          "assertions": {
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "resource-summary:document:size": [
+              "error",
+              {
+                "maxNumericValue": 17920
+              }
+            ],
+            "resource-summary:stylesheet:size": [
+              "error",
+              {
+                "maxNumericValue": 24064
+              }
+            ],
+            "resource-summary:script:size": [
+              "error",
+              {
+                "maxNumericValue": 269312
+              }
+            ]
+          }
+        },
+        {
           "matchingUrlPattern": "/ChosenPicachu/demos/tables/the\\-still\\-table/\\?world=vanilla$",
           "assertions": {
             "categories:accessibility": [

@@ -16,7 +16,7 @@ const tellers = new Map<string, TablePart>([
   [livingStories.ids.store, 'the-live-table-and-the-store']
 ]);
 
-const storiesNotOnTheirPage = new Set([livingStories.ids.still]);
+const storiesNotOnTheirPage = new Set([livingStories.ids.still, livingStories.ids.flow, livingStories.ids.store]);
 
 const carrying = (params: URLSearchParams, hash: string) => (pathname: string): Path => ({
   pathname,

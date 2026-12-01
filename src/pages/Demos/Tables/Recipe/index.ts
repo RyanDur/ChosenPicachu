@@ -8,4 +8,5 @@ export {FeaturesAskedFor} from './FeaturesAskedFor';
 export {StartWithTheNeed} from './StartWithTheNeed';
 export {DesignAsk} from './DesignAsk';
 export {StorySlices} from './StorySlices';
-export {FlowTableRecipe} from './FlowTableRecipe';
+export {Term} from './Term';
+export {DataPath} from './DataPath';
