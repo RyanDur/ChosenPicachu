@@ -66,7 +66,7 @@ const DemoHeader: FC = () => useAddressedDemo().whenShown(({topic, pageName, lis
 export const ErrorBoundary: FC = () => <><DemoHeader/><main className={mainLook}><PageError/></main></>;
 
 export const Room: FC = () => useAddressedDemo().shownOr(
-  ({topic}) => <ToRenamedChoices><DemoHeader/><main className={mainLook}><Trading>
+  ({topic}) => <><ToRenamedChoices/><DemoHeader/><main className={mainLook}><Trading>
     <ShownTopic value={topic}><DemosPage><Outlet/></DemosPage></ShownTopic>
-  </Trading></main></ToRenamedChoices>,
+  </Trading></main></>,
   () => <NoSuchRoom/>);

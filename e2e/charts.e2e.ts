@@ -24,6 +24,15 @@ test('the feed says it is connecting, then that it is live', async ({page}) => {
   await expect(status).toHaveText('live');
 });
 
+test('a link saved with an old name keeps the page it drew while the address takes the new name', async ({page}) => {
+  await page.goto('demos/charts/?charts=price', {waitUntil: 'commit'});
+  const drawn = await page.getByRole('heading', {level: 1, name: 'Demos Charts'}).elementHandle();
+
+  await expect(page).toHaveURL(/\/demos\/charts\/\?demos-charts=price$/);
+  await siteFrame(page).hydrated();
+  expect(await drawn.evaluate(heading => heading.isConnected)).toBe(true);
+});
+
 test('removing a chart leaves focus on the next chart\'s link', async ({page}) => {
   const charts = chartsPage(page);
   await page.goto('demos/charts/?demos-charts=price,candles');
