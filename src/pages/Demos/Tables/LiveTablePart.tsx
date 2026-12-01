@@ -60,13 +60,13 @@ const storePieces = <>
       lines.blank,
       ...carve.between(marketActionsSource, '  tradesArrived: trades =>', 'trades})')
     ]}/></PieceCode>
-    <PieceNote when="Runs once for each paint that brings trades.">An action says
+    <PieceNote when="Runs once for each delivery: before a paint, when 1,500 trades are held between paints, or when the feed closes with trades still held.">An action says
       what happened: these trades arrived. The socket can bring several trades between two paints, so they travel
       together, in one action.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(exchangeSource, 'const deliver =')}/></PieceCode>
-    <PieceNote when="Runs before each paint that follows a trade.">The exchange is <Term
+    <PieceNote when="Runs before each paint that follows a trade, when 1,500 trades are held between paints, as in a hidden tab, and when the feed closes with trades still held.">The exchange is <Term
       word="middleware">middleware</Term>. It holds each trade that passes its checks and, before the next paint, hands
       them all to the store as one action.</PieceNote>
   </Piece>
@@ -100,7 +100,7 @@ const storePieces = <>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const perLookback =')}/></PieceCode>
-    <PieceNote when="Runs each time trades arrive.">Each lookback takes the trades inside it, measured back from the
+    <PieceNote when="Runs each time the rows are read: each time the table is drawn, and once more to find which cells changed.">Each lookback takes the trades inside it, measured back from the
       newest. The session also counts the trades that aged out of the hour.</PieceNote>
   </Piece>
   <Piece>
@@ -108,7 +108,7 @@ const storePieces = <>
       ...carve.unit(tradeTotalsSource, 'const tallied ='), lines.blank,
       ...carve.unit(tradeTotalsSource, 'const totalsOf =')
     ]}/></PieceCode>
-    <PieceNote when="Runs for each lookback, each time trades arrive.">A tally counts the trades, splits the buys from
+    <PieceNote when="Runs each time the rows are read: each time the table is drawn, and once more to find which cells changed.">A tally counts the trades, splits the buys from
       the sells, adds up the volume, and keeps the first and last price. The vwap and the change are worked out from
       it.</PieceNote>
   </Piece>
