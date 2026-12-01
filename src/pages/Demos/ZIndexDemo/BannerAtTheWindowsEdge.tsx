@@ -68,15 +68,15 @@ const closing = (closed: Banner) => (banners: readonly Banner[]): readonly Banne
 
 const isOpen = (banner: Banner): boolean => banner.open;
 
-const nextOpen = (banners: readonly Banner[], closing: Banner): Maybe<number> => {
-  const at = banners.indexOf(closing);
+const nextOpen = (banners: readonly Banner[], closed: Banner): Maybe<number> => {
+  const at = banners.indexOf(closed);
   return maybe(banners.slice(at + 1).find(isOpen)).or(() => maybe(banners.slice(0, at).reverse().find(isOpen)))
     .map(banner => banners.indexOf(banner));
 };
 
-const focusAfterClosing = (banners: readonly Banner[], closing: Banner) =>
+const focusAfterClosing = (banners: readonly Banner[], closed: Banner) =>
   ({currentTarget}: MouseEvent<HTMLButtonElement>): void => {
-    maybe(currentTarget.closest('ul')).mBind(list => nextOpen(banners, closing)
+    maybe(currentTarget.closest('ul')).mBind(list => nextOpen(banners, closed)
       .mBind(at => maybe(list.children[at]).mBind(listItem => maybe(listItem.querySelector('button'))))
       .or(() => maybe(list.parentElement)
         .mBind(card => maybe(card.querySelector<HTMLButtonElement>('[popovertarget]')))))
