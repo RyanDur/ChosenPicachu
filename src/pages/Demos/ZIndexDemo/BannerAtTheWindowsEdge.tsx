@@ -108,16 +108,14 @@ export const BannerAtTheWindowsEdge: FC = () => {
         neither setting adds a line to the code under it. Press a chosen place or side again to undo it.</p>
       <fieldset className="lands borderless">
         <legend className="lands-label caption uppercase">It lands</legend>
-        <span className="lands-grid">
-          {places.map(({name, landing}) => <DemoButton type="button" key={name} aria-label={name}
-            aria-pressed={lands === landing} disabled={not(hydrated)}
-            className="lands-cell card hairline-outline pressed-filled ink attentive reachable"
-            onClick={() => maybe(landing).either(
-              chosen => chosen === lands
-                ? removeSearchParams(['demos-banner-lands'])
-                : updateSearchParams({'demos-banner-lands': chosen}),
-              () => maybe(lands).map(() => removeSearchParams(['demos-banner-lands'])))}/>)}
-        </span>
+        {places.map(({name, landing}) => <DemoButton type="button" key={name} aria-label={name}
+          aria-pressed={lands === landing} disabled={not(hydrated)}
+          className="lands-cell card hairline-outline pressed-filled ink attentive reachable"
+          onClick={() => maybe(landing).either(
+            chosen => chosen === lands
+              ? removeSearchParams(['demos-banner-lands'])
+              : updateSearchParams({'demos-banner-lands': chosen}),
+            () => maybe(lands).map(() => removeSearchParams(['demos-banner-lands'])))}/>)}
         <output className="lands-name caption">{landingName.orElse('')}</output>
       </fieldset>
       <fieldset className="comes-from borderless">
