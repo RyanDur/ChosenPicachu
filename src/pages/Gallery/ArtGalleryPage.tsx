@@ -47,7 +47,7 @@ export const ArtGalleryPage: FC = () => {
 
   return <>
     {notEmpty(open) && <Tabs label="museums" className="museum-tabs" current={museum}
-      tabs={open.map(door => ({...door, to: `${pathname}${searchFromShown({'gallery-tab': door.param, page: door.param === museum ? undefined : opening.page})}`}))}/>}
+      tabs={open.map(door => ({...door, to: `${pathname}${searchFromShown({'gallery-tab': door.param, 'gallery-page': door.param === museum ? undefined : opening.page})}`}))}/>}
     {{
       wall: <ArtGallery/>,
       noMuseumOpen: <StandIn src={missingWall} alt="no museum is open"/>,

@@ -16,7 +16,7 @@ describe('The page controls', () => {
       await pageControl.typePage('3');
       await pageControl.go();
 
-      await waitFor(() => expect(appAddress.search()).toHaveTextContent('page=3'));
+      await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-page=3'));
       expect(pageControl.pageField()).toHaveValue(3);
     });
 
@@ -32,8 +32,8 @@ describe('The page controls', () => {
       await pageControl.typeSize('45');
       await pageControl.go();
 
-      await waitFor(() => expect(appAddress.search()).toHaveTextContent('size=45'));
-      expect(appAddress.search()).toHaveTextContent('page=3');
+      await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=45'));
+      expect(appAddress.search()).toHaveTextContent('gallery-page=3');
     });
 
     it('the page field will not go before the first', async () => {
@@ -48,15 +48,15 @@ describe('The page controls', () => {
 
     test('a page typed and then rubbed out leaves the page where the URL has it', async () => {
       setupAICEveryPage(aicArtResponse);
-      render(<TestApp at={`${Paths.artGallery}?page=4`}/>);
+      render(<TestApp at={`${Paths.artGallery}?gallery-page=4`}/>);
       await galleryWall.framesAppear();
 
       await pageControl.typePage('7');
       await pageControl.rubOutPage();
       await pageControl.go();
 
-      await waitFor(() => expect(appAddress.search()).toHaveTextContent('page=4'));
-      expect(appAddress.search()).not.toHaveTextContent('page=7');
+      await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-page=4'));
+      expect(appAddress.search()).not.toHaveTextContent('gallery-page=7');
     });
   });
 
@@ -69,7 +69,7 @@ describe('The page controls', () => {
       await pageControl.typeSize('45');
       await pageControl.go();
 
-      await waitFor(() => expect(appAddress.search()).toHaveTextContent('size=45'));
+      await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=45'));
     });
   });
 });

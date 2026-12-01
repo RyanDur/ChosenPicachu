@@ -886,11 +886,11 @@ describe('a part page reached by a link saved with a story or a tutorial in its 
   });
 
   test('should lead on with everything the address holds, the gallery’s choices too', async () => {
-    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&gallery-tab=harvard&page=2')}/>);
+    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&gallery-tab=harvard&gallery-page=2')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla&gallery-tab=harvard&page=2')],
-      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla&gallery-tab=harvard&page=2')]
+      ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla&gallery-tab=harvard&gallery-page=2')],
+      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla&gallery-tab=harvard&gallery-page=2')]
     ]);
   });
 

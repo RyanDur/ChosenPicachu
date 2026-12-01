@@ -17,7 +17,7 @@ describe('search', () => {
   });
 
   it('the search field holds the word searched for, 100% and all', async () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&search=100%25`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&gallery-search=100%25`}/>);
 
     await waitFor(() => expect(searchPage.bar.query()).toHaveValue('100%'));
   });
@@ -28,12 +28,12 @@ describe('search', () => {
     await searchPage.bar.type('A');
     await searchPage.bar.submit();
 
-    await waitFor(() => expect(appAddress.search()).toHaveTextContent('search=A'));
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=A'));
     expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.artGallery}$`));
   });
 
   it('a searched phrase holding an ampersand reads whole in the search field', async () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&search=rock%20%26%20roll`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&gallery-search=rock%20%26%20roll`}/>);
 
     await waitFor(() => expect(searchPage.bar.query()).toHaveValue('rock & roll'));
   });
@@ -44,25 +44,25 @@ describe('search', () => {
     await searchPage.bar.type('rock & roll');
     await searchPage.bar.submit();
 
-    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]search=rock\+%26\+roll(&|$)/));
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-search=rock\+%26\+roll(&|$)/));
   });
 
   it('sending the search already shown keeps the reader on their page', async () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&search=cats&page=5`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&gallery-search=cats&gallery-page=5`}/>);
     await waitFor(() => expect(searchPage.bar.query()).toHaveValue('cats'));
 
     await searchPage.bar.submit();
 
-    expect(appAddress.search()).toHaveTextContent(/[?&]page=5(&|$)/);
+    expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=5(&|$)/);
   });
 
   it('a word added to the searched word searches for both', async () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&search=cat`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Source.AIC}&gallery-search=cat`}/>);
 
     await searchPage.bar.type('s');
     await searchPage.bar.submit();
 
-    await waitFor(() => expect(appAddress.search()).toHaveTextContent('search=cats'));
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=cats'));
   });
 
   it('the keyboard walks from the query to reset, then submit', async () => {
@@ -86,7 +86,7 @@ describe('search', () => {
   });
 
   it('should be able to reset the query', async () => {
-    render(<TestApp at={`${Paths.artGallery}?search=cat&gallery-tab=aic`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-search=cat&gallery-tab=aic`}/>);
 
     await searchPage.bar.reset();
 
@@ -95,12 +95,12 @@ describe('search', () => {
   });
 
   it('a reset over words never sent keeps the reader on their page', async () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&page=40`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=40`}/>);
     await searchPage.bar.type('lil');
 
     await searchPage.bar.reset();
 
-    expect(appAddress.search()).toHaveTextContent('page=40');
+    expect(appAddress.search()).toHaveTextContent('gallery-page=40');
   });
 
   it('a reset empties the box, and the browser holds the empty box invalid', async () => {

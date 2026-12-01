@@ -13,14 +13,14 @@ describe('the image', () => {
   const image = imageOf(piece);
 
   test('shows a loading sign while the picture is on its way', () => {
-    render(<TestApp at={`${Paths.artGallery}?page=3&gallery-tab=aic`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece}/></GalleryProviders></TestApp>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-tab=aic`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece}/></GalleryProviders></TestApp>);
 
     expect(image.loading()).toBeInTheDocument();
     expect(image.standInIfAny()).not.toBeInTheDocument();
   });
 
   test('clicking a picture opens that piece', async () => {
-    render(<TestApp at={`${Paths.artGallery}?page=3&gallery-tab=aic`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece}/></GalleryProviders></TestApp>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-tab=aic`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece}/></GalleryProviders></TestApp>);
 
     await image.open();
 
@@ -28,13 +28,13 @@ describe('the image', () => {
   });
 
   test('a piece carries the address, a museum it does not know included', () => {
-    render(<TestApp at={`${Paths.artGallery}?page=3&gallery-tab=louvre`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece}/></GalleryProviders></TestApp>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-tab=louvre`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece}/></GalleryProviders></TestApp>);
 
-    expect(image.link()).toHaveAttribute('href', `${Paths.artGallery}${piece.id}?page=3&gallery-tab=louvre`);
+    expect(image.link()).toHaveAttribute('href', `${Paths.artGallery}${piece.id}?gallery-page=3&gallery-tab=louvre`);
   });
 
   test('shows a stand-in when the piece has no picture', () => {
-    render(<TestApp at={`${Paths.artGallery}?page=3&gallery-tab=${Source.AIC}`}><GalleryProviders gallery={Paths.artGallery}><Image piece={{...piece, picture: undefined}}/></GalleryProviders></TestApp>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-tab=${Source.AIC}`}><GalleryProviders gallery={Paths.artGallery}><Image piece={{...piece, picture: undefined}}/></GalleryProviders></TestApp>);
 
     expect(image.nothingToShow()).toBeInTheDocument();
     expect(image.loadingIfAny()).not.toBeInTheDocument();
@@ -42,7 +42,7 @@ describe('the image', () => {
   });
 
   test('a picture with its link off offers no way to open the piece', () => {
-    render(<TestApp at={`${Paths.artGallery}?page=3&gallery-tab=${Source.AIC}`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece} linkEnabled={false}/></GalleryProviders></TestApp>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-tab=${Source.AIC}`}><GalleryProviders gallery={Paths.artGallery}><Image piece={piece} linkEnabled={false}/></GalleryProviders></TestApp>);
 
     expect(image.linkIfAny()).not.toBeInTheDocument();
   });

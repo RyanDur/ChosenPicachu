@@ -26,7 +26,7 @@ describe('Gallery Navigation', () => {
 
     await galleryNav.go('next page');
 
-    expect(appAddress.shown()).toContain('page=2');
+    expect(appAddress.shown()).toContain('gallery-page=2');
   });
 
   test('there is no way back from the first page', async () => {
@@ -45,7 +45,7 @@ describe('Gallery Navigation', () => {
 
     await galleryNav.go('last page');
 
-    expect(appAddress.shown()).toContain(`page=${lastPage}`);
+    expect(appAddress.shown()).toContain(`gallery-page=${lastPage}`);
     expect(galleryNav.wayIfAny('last page')).not.toBeInTheDocument();
     expect(galleryNav.wayIfAny('next page')).not.toBeInTheDocument();
     expect(galleryNav.way('first page')).toBeInTheDocument();
@@ -54,38 +54,38 @@ describe('Gallery Navigation', () => {
 
   test('the previous page is a page back', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?page=${lastPage}`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=${lastPage}`}/>);
     await galleryWall.framesAppear();
 
     await galleryNav.go('previous page');
 
-    expect(appAddress.shown()).toContain(`page=${lastPage - 1}`);
+    expect(appAddress.shown()).toContain(`gallery-page=${lastPage - 1}`);
   });
 
   test('the first page is one jump back from anywhere', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?page=${lastPage}`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=${lastPage}`}/>);
     await galleryWall.framesAppear();
 
     await galleryNav.go('first page');
 
-    expect(appAddress.shown()).toContain('page=1');
+    expect(appAddress.shown()).toContain('gallery-page=1');
   });
 
   test('a page change keeps the search that was made', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?search=q`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-search=q`}/>);
     await galleryWall.framesAppear();
 
     await galleryNav.go('next page');
 
-    expect(appAddress.shown()).toContain('search=q');
-    expect(appAddress.shown()).toContain('page=2');
+    expect(appAddress.shown()).toContain('gallery-search=q');
+    expect(appAddress.shown()).toContain('gallery-page=2');
   });
 
   test('the pagination says which page it is, of how many', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?page=2&size=${limit}`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=2&gallery-size=${limit}`}/>);
     await galleryWall.framesAppear();
 
     expect(galleryNav.pagination()).toHaveTextContent(`Page 2 of ${lastPage}`);
@@ -93,7 +93,7 @@ describe('Gallery Navigation', () => {
 
   test('the pagination writes a long count the way the reader writes numbers', async () => {
     setupAICEveryPage({...aicArtResponse, pagination: {...aicArtResponse.pagination, total_pages: 12412}});
-    render(<TestApp at={`${Paths.artGallery}?page=1234`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=1234`}/>);
     await galleryWall.framesAppear();
 
     expect(galleryNav.pagination()).toHaveTextContent(`Page ${(1234).toLocaleString()} of ${(12412).toLocaleString()}`);
@@ -101,7 +101,7 @@ describe('Gallery Navigation', () => {
 
   test('the ways and the count read as separate words, even with the styles off', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?page=2&size=${limit}`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=2&gallery-size=${limit}`}/>);
     await galleryWall.framesAppear();
 
     expect(galleryNav.pagination()).toHaveTextContent(
@@ -130,7 +130,7 @@ describe('Gallery Navigation', () => {
 
   test('a museum that refuses leaves no count from the museum before it', async () => {
     setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?page=1&size=${limit}`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=1&gallery-size=${limit}`}/>);
     await galleryWall.framesAppear();
     anyRequestFailsToConnect();
 

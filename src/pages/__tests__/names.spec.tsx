@@ -210,7 +210,7 @@ describe('each page is named where a search shows it', () => {
   });
 
   test('should give the gallery its own title and description', async () => {
-    render(<TestApp at={`${Paths.artGallery}?page=1&size=8&gallery-tab=aic`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=1&gallery-size=8&gallery-tab=aic`}/>);
 
     await waitFor(() => expect(document.title).toBe(names.gallery.title));
     expect(described()).toBe(names.gallery.description);

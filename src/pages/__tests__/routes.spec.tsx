@@ -334,16 +334,16 @@ describe('the rail goes straight to the first tab', () => {
 
     await site.nav();
 
-    expect(site.railLink('Gallery')).toHaveAttribute('href', `${Paths.artGallery}?page=1&size=8&gallery-tab=aic`);
+    expect(site.railLink('Gallery')).toHaveAttribute('href', `${Paths.artGallery}?gallery-page=1&gallery-size=8&gallery-tab=aic`);
   });
 
   test('should keep the reader’s gallery search on the rail’s gallery link, since a search is one of their choices', async () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=harvard&page=5&search=lilies`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=harvard&gallery-page=5&gallery-search=lilies`}/>);
 
     await site.nav();
 
     expect(site.railLink('Gallery'))
-      .toHaveAttribute('href', `${Paths.artGallery}?search=lilies&page=1&size=8&gallery-tab=aic`);
+      .toHaveAttribute('href', `${Paths.artGallery}?gallery-search=lilies&gallery-page=1&gallery-size=8&gallery-tab=aic`);
   });
 
   test('should leave the open user out of the rail’s users link, which opens an empty form to add one', async () => {
@@ -355,13 +355,13 @@ describe('the rail goes straight to the first tab', () => {
   });
 
   test('should carry everything the address holds on every page link, the gallery link setting its own choices', async () => {
-    render(<TestApp at={demosAt('tables', '?demos-world=vanilla&gallery-tab=harvard&page=2')}/>);
+    render(<TestApp at={demosAt('tables', '?demos-world=vanilla&gallery-tab=harvard&gallery-page=2')}/>);
 
     await site.nav();
 
-    expect(site.railLink('Users')).toHaveAttribute('href', `${Paths.users}?demos-world=vanilla&gallery-tab=harvard&page=2`);
+    expect(site.railLink('Users')).toHaveAttribute('href', `${Paths.users}?demos-world=vanilla&gallery-tab=harvard&gallery-page=2`);
     expect(site.railLink('Gallery'))
-      .toHaveAttribute('href', `${Paths.artGallery}?demos-world=vanilla&page=1&size=8&gallery-tab=aic`);
+      .toHaveAttribute('href', `${Paths.artGallery}?demos-world=vanilla&gallery-page=1&gallery-size=8&gallery-tab=aic`);
   });
 });
 
@@ -391,7 +391,7 @@ describe('the rail says which page the reader is on', () => {
   });
 
   test('should announce Gallery as the current page on a page of a museum, and no other', async () => {
-    render(<TestApp at={`${Paths.artGallery}?page=3&size=8&gallery-tab=aic`}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-page=3&gallery-size=8&gallery-tab=aic`}/>);
 
     expect(await site.currentPages()).toEqual(['Gallery']);
   });

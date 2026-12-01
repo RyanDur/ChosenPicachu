@@ -38,7 +38,7 @@ const refusedGoesBackTo = (shown: number) => (field: HTMLInputElement): boolean 
 // and react-dom leaves a focused number field's default as it was, so the row that sent it puts Page there itself
 const pageFieldShows = (page: number) => (sentFrom: HTMLElement): void => {
   maybe(sentFrom.closest('fieldset'))
-    .mBind(fieldset => maybe(fieldset.elements.namedItem('page')))
+    .mBind(fieldset => maybe(fieldset.elements.namedItem('gallery-page')))
     .map(pageField => {
       if (pageField instanceof HTMLInputElement) numberField.shows(pageField, page);
     });
@@ -52,7 +52,7 @@ const MuseumRow: FC = () => {
   const choice = useId();
   const chosen = ({currentTarget}: ChangeEvent<HTMLSelectElement>) =>
     maybe(sourceParam.decode(currentTarget.value)).map(picked => {
-      address.update({'gallery-tab': picked, page: opening.page});
+      address.update({'gallery-tab': picked, 'gallery-page': opening.page});
       pageFieldShows(opening.page)(currentTarget);
     });
   return <>
@@ -66,7 +66,7 @@ const MuseumRow: FC = () => {
 };
 
 const SearchRow: FC = () => {
-  const {'gallery-tab': museum, search} = useGallery();
+  const {'gallery-tab': museum, 'gallery-search': search} = useGallery();
   const leftForThePage = whenLeftForThePage(usePageFocus());
   const address = useGalleryAddress();
   const searched = maybe(search).orElse('');
@@ -76,8 +76,8 @@ const SearchRow: FC = () => {
   const options = useId();
 
   const sent = (input: HTMLInputElement) => {
-    if (input.value === '') address.remove(['search', 'page']);
-    else address.update({search: input.value, page: opening.page});
+    if (input.value === '') address.remove(['gallery-search', 'gallery-page']);
+    else address.update({'gallery-search': input.value, 'gallery-page': opening.page});
     pageFieldShows(opening.page)(input);
   };
 
@@ -113,13 +113,13 @@ const sendingNumber = (current: number, send: (value: number, input: HTMLInputEl
   };
 
 const SizeRow: FC = () => {
-  const {page, size, pagination} = useGallery();
+  const {'gallery-page': page, 'gallery-size': size, pagination} = useGallery();
   const leftForThePage = whenLeftForThePage(usePageFocus());
   const address = useGalleryAddress();
   const fieldId = useId();
   const sending = sendingNumber(size, (perPage, input) => {
     const pageSent = pages.withinTheEnd(page, perPage, pagination);
-    address.update({size: perPage, page: pageSent}, scrolledToTheTop);
+    address.update({'gallery-size': perPage, 'gallery-page': pageSent}, scrolledToTheTop);
     pageFieldShows(pageSent)(input);
   });
 
@@ -133,16 +133,16 @@ const SizeRow: FC = () => {
 };
 
 const PageRow: FC = () => {
-  const {page, pagination} = useGallery();
+  const {'gallery-page': page, pagination} = useGallery();
   const leftForThePage = whenLeftForThePage(usePageFocus());
   const address = useGalleryAddress();
   const fieldId = useId();
   const shown = pages.shown(page, pagination);
-  const goTo = (to: number) => address.update({page: to}, scrolledToTheTop);
+  const goTo = (to: number) => address.update({'gallery-page': to}, scrolledToTheTop);
 
   return <>
     <label className="settings-label field bold" htmlFor={fieldId}>Page</label>
-    <input type="number" id={fieldId} name="page" min={1}
+    <input type="number" id={fieldId} name="gallery-page" min={1}
       max={pages.last(pagination).orElse(undefined)}
       required enterKeyHint="go" className="settings-field bare card borderless" defaultValue={shown}
       onKeyDown={whenEntered(sendingNumber(page, goTo)(refusedSaysWhy))}

@@ -30,7 +30,7 @@ describe('viewing a piece', () => {
 
   test('the header’s search, sent as the address holds it, goes to the gallery’s results for it', async () => {
     setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
-    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Source.AIC}&search=cats`}/>);
+    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Source.AIC}&gallery-search=cats`}/>);
     await waitFor(() => expect(piecePage.title()).toHaveTextContent(pieceResponse.data.title));
 
     await searchPage.bar.submit();
@@ -40,12 +40,12 @@ describe('viewing a piece', () => {
 
   test('a reset of the header’s search over words never sent keeps the page the reader came from', async () => {
     setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
-    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Source.AIC}&page=40`}/>);
+    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Source.AIC}&gallery-page=40`}/>);
     await searchPage.bar.type('lil');
 
     await searchPage.bar.reset();
 
-    expect(appAddress.search()).toHaveTextContent('page=40');
+    expect(appAddress.search()).toHaveTextContent('gallery-page=40');
   });
 
   test('a piece opened with no museum in its address is shown from the Art Institute', async () => {
@@ -60,7 +60,7 @@ describe('viewing a piece', () => {
     setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
     render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?tab=${Source.AIC}&search=cats`}/>);
 
-    await waitFor(() => expect(appAddress.search()).toHaveTextContent(new RegExp(`^\\?gallery-tab=${Source.AIC}&search=cats$`)));
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(new RegExp(`^\\?gallery-tab=${Source.AIC}&gallery-search=cats$`)));
     expect(await piecePage.artistAppears(pieceResponse.data.artist_display)).toBeInTheDocument();
   });
 
