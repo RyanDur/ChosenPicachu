@@ -115,7 +115,7 @@ const ActionsAreData: FC = () =>
           ...carve.unit(slicesSource, 'export type Slice'), lines.blank,
           ...carve.unit(arrangementSource, 'const answering = '), lines.blank,
           ...carve.unit(reducerSource, 'export const tableReducer'),
-          lines.aside('// three slices by key; the arrangement handles the drag and the menu; four table reducers match the type in turn')
+          lines.aside('// a slice is a reducer and the state it starts with; the arrangement handles the drag and the menu; four table reducers match the type in turn')
         ]}/>
       </Codes>
     </Reveal>
