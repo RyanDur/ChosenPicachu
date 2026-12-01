@@ -1,6 +1,5 @@
 import {FC, PropsWithChildren, useContext} from 'react';
-import {renamedNames} from './renamed-names';
-import {useRenamedAddress} from './useRenamedAddress';
+import {renamedNames, useRenamedAddress} from '@navigation/search-params';
 
 const RenamingAsWritten: FC = () => {
   useRenamedAddress(useContext(renamedNames.OldToNew));

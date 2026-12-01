@@ -5,7 +5,8 @@ import {render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {appAddress} from '@__test_support/address';
 import * as schema from 'schemawax';
-import {numberParam, RenamedChoices, useSearchParamsObject} from '@navigation/search-params';
+import {numberParam, useSearchParamsObject} from '@navigation/search-params';
+import {RenamedChoices} from '@navigation/renamed-choices';
 import {decodedParams} from '@navigation/search-params/__test_support/decodedParams';
 import {useHydrated} from '@components';
 

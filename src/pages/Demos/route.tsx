@@ -3,7 +3,7 @@ import {Outlet, useLocation} from 'react-router';
 import {Maybe} from '@ryandur/sand';
 import {Header, Listing, mainLook, PageError} from '@page';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
-import {RenamedChoices} from '@navigation/search-params';
+import {RenamedChoices} from '@navigation/renamed-choices';
 import names from '@navigation/names.json';
 import {DemoTopics} from './demo-topics';
 import {demoTab} from './demo-tab';
