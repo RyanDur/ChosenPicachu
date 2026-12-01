@@ -1,4 +1,5 @@
 import {FC, useId} from 'react';
+import {designWords} from '@pages/Demos/Recipe';
 import {Exhibit} from '../../Exhibit';
 import {cellHeadingLook} from './cellHeadingLook';
 import './DesignAsk.css';
@@ -96,9 +97,7 @@ export const DesignAsk: FC = () => {
   const settledId = useId();
   const unansweredId = useId();
   return <>
-    <p className="paragraph pretty-wrapped">The need has a visual answer, so the next thing we make is a design:
-      enough shape to argue with, before any code. What the sketch cannot answer goes back to the people asking, as
-      questions, not guesses.</p>
+    <p className="paragraph pretty-wrapped">{designWords.opening}</p>
     <p className="paragraph pretty-wrapped">We choose each piece of the design from a need, by asking what the trader
       is trying to do at that moment.</p>
     <table className="tutorial-table contained">
@@ -126,13 +125,11 @@ export const DesignAsk: FC = () => {
       </ul>
     </section>
     <section aria-labelledby={unansweredId}>
-      <h3 id={unansweredId} className={headingLook}>what a design cannot tell us</h3>
+      <h3 id={unansweredId} className={headingLook}>{designWords.unanswered}</h3>
       <ul className="design-list bulleted">
         {unanswered.map(question => <li className="paragraph" key={question}>{question}</li>)}
       </ul>
     </section>
-    <p className="paragraph pretty-wrapped">These are questions for the people asking for the feature. We ask them, and
-      keep building on our best interpretation in the meantime: markup organized well is cheap to change when the
-      answers arrive.</p>
+    <p className="paragraph pretty-wrapped">{designWords.questions}</p>
   </>;
 };
