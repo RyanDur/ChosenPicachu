@@ -17,3 +17,5 @@ export {periodHistory} from './period-history';
 export {money} from './money';
 export type {Candle} from './candles';
 export {candles} from './candles';
+export {recentTrades} from './recent-trades';
+export {tradeTotals} from './trade-totals';

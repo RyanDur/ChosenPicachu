@@ -510,6 +510,11 @@ describe('the tables tab’s parts, each on its own page', () => {
       ['StillTable/HeaderCell.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/HeaderCell.tsx'],
       ['StillTable/RowHeaderCell.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/RowHeaderCell.tsx'],
       ['StillTable/NumberCell.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/NumberCell.tsx'],
+      ['Tables/useMarketSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useMarketSnapshot.ts'],
+      ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
+      ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
+      ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
+      ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
       ['StillTable/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/still-table.css'],
       ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
     ]);
@@ -520,6 +525,12 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(listings.workingCode(await tablesTab.exhibit(standingStill))).toEqual([
       ['StillTable/still-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/still-table.html'],
+      ['StillTable/still.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/still.main.ts'],
+      ['StillTable/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/fill.ts'],
+      ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
+      ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
+      ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
+      ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
       ['StillTable/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/still-table.css'],
       ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
     ]);
@@ -530,7 +541,8 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(listings.headings(await tablesTab.exhibit(standingStill))).toEqual([
       'React · under each piece, what it means and when it runs',
-      'CSS · under each piece, what it means and when it changes'
+      'CSS · under each piece, what it means and when it changes',
+      'Script · under each piece, what it means and when it runs'
     ]);
   });
 
@@ -539,8 +551,20 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(listings.headings(await tablesTab.exhibit(standingStill))).toEqual([
       'HTML · under each piece, what it means and when it changes',
-      'CSS · under each piece, what it means and when it changes'
+      'CSS · under each piece, what it means and when it changes',
+      'Script · under each piece, what it means and when it runs'
     ]);
+  });
+
+  test('the part Read the market in a table leads to Apple’s and Microsoft’s guides for reading a table aloud', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    await tablesTab.place();
+
+    expect(demoPage.signpost('Apple’s guide to tables in VoiceOver'))
+      .toHaveAttribute('href', 'https://support.apple.com/guide/voiceover/webpage-tables-vo27958/mac');
+    expect(demoPage.signpost('Microsoft’s Narrator guide'))
+      .toHaveAttribute('href', expect.stringContaining('support.microsoft.com/en-us/windows/complete-guide-to-narrator'));
   });
 
   test('the part Read the market in a table says its place among the parts', async () => {

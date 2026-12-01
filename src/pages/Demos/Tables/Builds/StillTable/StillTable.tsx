@@ -8,11 +8,12 @@ import './still-table.css';
 type Props = {
   caption: string;
   rows: readonly Measures[];
+  busy: boolean;
 };
 
-export const StillTable: FC<Props> = ({caption, rows}) =>
+export const StillTable: FC<Props> = ({caption, rows, busy}) =>
   <section aria-label="the still table" className="still-table focus-ringed" tabIndex={0}>
-    <table className="fancy-table">
+    <table className="fancy-table" aria-busy={busy}>
       <caption className="off-screen">{caption}</caption>
       <thead>
         <tr className="row">

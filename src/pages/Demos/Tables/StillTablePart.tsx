@@ -9,6 +9,13 @@ import numberCellSource from './Builds/StillTable/NumberCell.tsx?sample';
 import stillHtml from './Builds/StillTable/still-table.html?sample';
 import stillCss from './Builds/StillTable/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
+import snapshotSource from './Builds/StillTable/snapshot.ts?sample';
+import fillSource from './Builds/StillTable/fill.ts?sample';
+import stillScriptSource from './Builds/StillTable/still.main.ts?sample';
+import snapshotHookSource from './useMarketSnapshot.ts?sample';
+import recentTradesSource from '../Market/recent-trades.ts?sample';
+import tradeTotalsSource from '../Market/trade-totals.ts?sample';
+import cellsSource from '../Market/cells.ts?sample';
 import {StillExhibit} from './StillExhibit';
 import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
@@ -28,6 +35,17 @@ const opening = <>
     belongs to, as its reader moves from cell to cell. We write no script for it.</p>
   <p className="paragraph">One choice is ours: how the columns get their widths. Left alone, the browser sizes each
     column from what is in it, so a longer number widens its column and moves the ones beside it.</p>
+  <p className="paragraph">Try it with the screen reader your computer already has. On a Mac, Command-F5 starts
+    VoiceOver and stops it again. On Windows, Control-Windows-Enter starts Narrator. Move through the table’s cells,
+    and each number is read with its lookback and its measure. <a
+    className="signpost"
+    href="https://support.apple.com/guide/voiceover/webpage-tables-vo27958/mac"
+    target="_blank"
+    rel="noreferrer">Apple’s guide to tables in VoiceOver</a> and <a
+    className="signpost"
+    href="https://support.microsoft.com/en-us/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1"
+    target="_blank"
+    rel="noreferrer">Microsoft’s Narrator guide</a> give the keys.</p>
 </>;
 
 const markupPieces: Record<World, ReactNode> = {
@@ -40,8 +58,9 @@ const markupPieces: Record<World, ReactNode> = {
         function that writes a piece of the page, as the z-index tab explains. <code
         className="monospaced">HeaderCell</code> writes a header cell, <code
         className="monospaced">RowHeaderCell</code> the cell that names a row, and <code
-        className="monospaced">NumberCell</code> a cell that holds a number. The rows come in as a prop, and on this
-        page they are made up. The section around the table takes <code
+        className="monospaced">NumberCell</code> a cell that holds a number. The rows come in as a prop, filled from
+        the exchange by the script below. <code className="monospaced">aria-busy</code> tells a screen reader the
+        numbers are still on their way. The section around the table takes <code
         className="monospaced">tabindex="0"</code>, so a keyboard can reach it and scroll a table wider than the
         page.</PieceNote>
     </Piece>
@@ -69,7 +88,8 @@ const markupPieces: Record<World, ReactNode> = {
       <PieceNote when="Never changes.">The table, inside a section the style sheet sizes it by. A screen reader says
         the caption when its reader enters the table, and the class <code className="monospaced">off-screen</code> keeps
         it out of sight. <code className="monospaced">tabindex="0"</code> lets a keyboard reach the section, to scroll a
-        table wider than the page.</PieceNote>
+        table wider than the page. <code className="monospaced">aria-busy</code> tells a screen reader the numbers
+        are still on their way.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.elided(carve.between(stillHtml, '<thead>', '</thead>'),
@@ -82,11 +102,11 @@ const markupPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={[
-        ...carve.between(stillHtml, '<tbody class="body">', '>12<'),
+        ...carve.between(stillHtml, '<tbody class="body">', '>—<'),
         lines.aside(`  ${eachMeasureInHtml}`), lines.plain('</tr>'),
         lines.aside('<!-- … one row for each lookback -->'), lines.plain('</tbody>')
       ]}/></PieceCode>
-      <PieceNote when={`The page is written with made-up numbers. Part ${livePart} fills the cells in from the trades.`}>The
+      <PieceNote when={`Filled once, when the page loads. Part ${livePart} keeps it current.`}>The
         body: one row for each lookback. Each row starts with a header cell of its own. <code
         className="monospaced">scope="row"</code> says it names every cell beside it, so the lookback is said with each
         number in the row. <code className="monospaced">hover-approached</code> tints the row under the
@@ -129,10 +149,49 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
   </Piece>
 </AnnotatedListing>;
 
+const fetchPieces = <>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(recentTradesSource, 'const load =')}/></PieceCode>
+    <PieceNote when="Runs once, when the page loads.">One request to the exchange for its last thousand trades. The
+      answer is checked against the shape we expect, and each row becomes a trade.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const perLookback =')}/></PieceCode>
+    <PieceNote when="Runs once, when the answer arrives.">Each lookback counts the trades inside it, measured back from
+      the newest one, and adds up the buys, sells, volume, vwap and change.</PieceNote>
+  </Piece>
+</>;
+
+const scriptHeading = 'Script · under each piece, what it means and when it runs';
+
+const scriptPieces: Record<World, ReactNode> = {
+  react: <AnnotatedListing heading={scriptHeading}>
+    {fetchPieces}
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(snapshotHookSource, 'export const useMarketSnapshot')}/>
+      </PieceCode>
+      <PieceNote when="Runs once, when the answer arrives.">The rows start as the lookbacks with a dash for each
+        number. When the totals arrive, the rows are set, and React draws the table again.</PieceNote>
+    </Piece>
+  </AnnotatedListing>,
+  vanilla: <AnnotatedListing heading={scriptHeading}>
+    {fetchPieces}
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(fillSource, 'const write ='), lines.blank, ...carve.unit(fillSource, 'const fill =')
+      ]}/></PieceCode>
+      <PieceNote when="Runs once, when the answer arrives.">Each row’s cells take their numbers as text. On a failed
+        call, the line under the table shows.</PieceNote>
+    </Piece>
+  </AnnotatedListing>
+};
+
+const fetchCode = [snapshotSource, recentTradesSource, tradeTotalsSource, cellsSource];
+
 const workingCode: Record<World, readonly string[]> = {
-  react: [stillTableSource, headerCellSource, rowHeaderCellSource, numberCellSource, stillCss, surfaceCss]
-    .map(({path}) => path),
-  vanilla: [stillHtml, stillCss, surfaceCss].map(({path}) => path)
+  react: [stillTableSource, headerCellSource, rowHeaderCellSource, numberCellSource, snapshotHookSource,
+    ...fetchCode, stillCss, surfaceCss].map(({path}) => path),
+  vanilla: [stillHtml, stillScriptSource, fillSource, ...fetchCode, stillCss, surfaceCss].map(({path}) => path)
 };
 
 const TheCode: FC = () => {
@@ -141,8 +200,7 @@ const TheCode: FC = () => {
     <WorldDial/>
     {markupPieces[world]}
     {stylePieces}
-    <p className="paragraph"><strong className="bold">Script:</strong> none yet. Part {livePart} brings the numbers in
-      from the trades.</p>
+    {scriptPieces[world]}
     <WorkingCode paths={workingCode[world]}/>
   </>;
 };

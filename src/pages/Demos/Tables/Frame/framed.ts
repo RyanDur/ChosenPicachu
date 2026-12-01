@@ -1,13 +1,23 @@
+import {maybe} from '@ryandur/sand';
+import {Exchange} from '@pages/Demos/Market';
 import scaffold from './frame.html?raw';
 import {Sheet} from '../../Stage';
+
+type FrameScript = {
+  environment: Exchange;
+  module: string;
+};
 
 export type FrameStep = {
   sheets: readonly Sheet[];
   html: string;
-  scripts?: string;
+  script?: FrameScript;
 };
 
-export const framed = ({sheets, html, scripts = ''}: FrameStep): string => scaffold
+const tagsFor = ({environment, module}: FrameScript): string =>
+  `<script>window.__environment = ${JSON.stringify(environment)};</script>\n<script type="module">${module}</script>`;
+
+export const framed = ({sheets, html, script}: FrameStep): string => scaffold
   .replace('/* the cascade */', () => sheets.map(({css}) => css).join('\n'))
   .replace('<!-- the table as it starts -->', () => html)
-  .replace('<!-- the scripts -->', () => scripts);
+  .replace('<!-- the scripts -->', () => maybe(script).map(tagsFor).orElse(''));
