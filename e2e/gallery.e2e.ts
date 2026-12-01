@@ -667,20 +667,20 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.pageSize).toHaveValue('30');
   });
 
-  test('keeps the page it drew while a link saved with the old museum name is renamed', async ({page}) => {
+  test('keeps the focus and the letters of a reader who types in the search while a link saved with the old museum name is renamed', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();
     const saved = 'gallery/?tab=harvard';
     await hydration(page).holdBack(saved);
     await page.goto(saved);
-    const site = siteFrame(page);
-    await site.markTheTitle();
+    await gallery.searchField.fill('roses');
 
     await hydration(page).release();
 
     await expect(page).toHaveURL(/\/gallery\/\?gallery-tab=harvard$/);
-    await site.hydrated();
-    expect(await site.titleKeptItsMark()).toBe(true);
+    await siteFrame(page).hydrated();
+    await expect(gallery.searchField).toHaveValue('roses');
+    await expect(gallery.searchField).toBeFocused();
   });
 
   test('keeps the focus and the letters of a reader who types in the search before the page\'s script runs', async ({page}) => {
