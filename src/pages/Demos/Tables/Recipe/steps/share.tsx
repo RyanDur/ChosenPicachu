@@ -34,7 +34,7 @@ export const CssShare: FC = () => {
     </Words>
     <Reveal>
       <Says>The markup stays plain HTML, a real table with real headers. The resize handle is a button that announces
-        itself by name, and its <Term word="share">share</Term> once the ledger exists. It writes a tabindex it would
+        itself by name, and its <Term word="share">share</Term> once the <Term word="ledger">ledger</Term> exists. It writes a tabindex it would
         not need anywhere but Safari, whose plain Tab skips a bare button.</Says>
       {world === 'vanilla' && <Says>In the vanilla build the handle’s button is marked for what it
         does, <code className="monospaced">data-resize-handle</code>, and <code className="monospaced">dragSortable</code> attaches
