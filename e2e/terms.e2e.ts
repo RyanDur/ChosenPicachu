@@ -24,8 +24,6 @@ const aTapInAStoryOpenedByATapShowsTheDefinition =
   };
 
 test.describe('tapping a term', {tag: '@iPhone'}, () => {
-  test('a tap on ledger shows its definition', ({page}) => aTapShowsTheDefinition(page, 'tables/the-still-table', 'The trader can read the market in a table', 'ledger'));
-
   test('a tap on store shows its definition', ({page}) => aTapShowsTheDefinition(page, 'tables/the-live-table-and-the-store', 'The page is a store, and so is the table', 'store'));
 
   test('a tap on middleware shows its definition', ({page}) => aTapShowsTheDefinition(page, 'tables/the-live-table-and-the-store', 'The page is a store, and so is the table', 'middleware'));

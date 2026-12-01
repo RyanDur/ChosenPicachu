@@ -30,7 +30,7 @@ test('a reader at the end of the tables tab finds the foot saying it is the last
   await expect(partFoot(page).links()).toHaveText(['Previous: 8. Order the rows by a measure']);
 });
 
-test('a reader follows a slice from the slices’ page to the part Read the market in a table, with the build kept and its story open', async ({page}) => {
+test('a reader follows a slice from the slices’ page to the part Read the market in a table, with the build kept', async ({page}) => {
   await page.goto('demos/tables/the-slices/?world=vanilla');
   await siteFrame(page).hydrated();
 
@@ -38,7 +38,6 @@ test('a reader follows a slice from the slices’ page to the part Read the mark
 
   await expect(page).toHaveURL(/demos\/tables\/the-still-table\/\?world=vanilla$/);
   await expect(pillSwitch(page, 'world').pill('Vanilla')).toBeChecked();
-  await expect(page.getByRole('group', {name: 'The trader can read the market in a table'})).toHaveAttribute('open');
 });
 
 test('a reader who follows a link out of the part Watch the market live and comes Back is on that part', async ({page}) => {

@@ -9,4 +9,3 @@ export {StartWithTheNeed} from './StartWithTheNeed';
 export {DesignAsk} from './DesignAsk';
 export {StorySlices} from './StorySlices';
 export {FlowTableRecipe} from './FlowTableRecipe';
-export {StillTableRecipe} from './StillTableRecipe';

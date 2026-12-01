@@ -1,0 +1,150 @@
+import {FC, ReactNode} from 'react';
+import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, carve, lines} from '../Recipe';
+import {useControls} from '../Controls';
+import type {World} from '../ReaderSettings';
+import stillTableSource from './Builds/StillTable/StillTable.tsx?sample';
+import headerCellSource from './Builds/StillTable/HeaderCell.tsx?sample';
+import rowHeaderCellSource from './Builds/StillTable/RowHeaderCell.tsx?sample';
+import numberCellSource from './Builds/StillTable/NumberCell.tsx?sample';
+import stillHtml from './Builds/StillTable/still-table.html?sample';
+import stillCss from './Builds/StillTable/still-table.css?sample';
+import surfaceCss from '../../../styles/surface.css?sample';
+import {StillExhibit} from './StillExhibit';
+import {WorldDial} from './WorldDial';
+import {tableParts} from './part-pages';
+
+const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
+
+const eachMeasureInJsx = '{/* … one for each measure */}';
+const eachMeasureInHtml = '<!-- … one for each measure -->';
+
+const opening = <>
+  <p className="paragraph">The sketch crossed two lists: the periods down the side and the measures across the top. The
+    table calls a period a lookback, a stretch of time measured back from the newest trade. The measures are how many
+    trades arrived, how many were buys and how many were sells, how much bitcoin changed hands, the average price paid
+    weighted by volume, which traders call vwap, and how far the price moved.</p>
+  <p className="paragraph">We write it with the browser’s own table elements. Each header cell says which way it points:
+    down its column, or along its row. From that alone a screen reader can say which lookback and which measure a number
+    belongs to, as its reader moves from cell to cell. We write no script for it.</p>
+  <p className="paragraph">One choice is ours: how the columns get their widths. Left alone, the browser sizes each
+    column from what is in it, so a longer number widens its column and moves the ones beside it.</p>
+</>;
+
+const markupPieces: Record<World, ReactNode> = {
+  react: <AnnotatedListing heading="React · under each piece, what it means and when it runs">
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.elided(carve.elided(carve.withoutImports(stillTableSource),
+        '<HeaderCell className="buys">', '</tr>', eachMeasureInJsx),
+      '{row.buys.display}', '</tr>)}', eachMeasureInJsx)}/></PieceCode>
+      <PieceNote when="Runs each time the page is drawn.">The table, written with components. A component is a
+        function that writes a piece of the page, as the z-index tab explains. <code
+        className="monospaced">HeaderCell</code> writes a header cell, <code
+        className="monospaced">RowHeaderCell</code> the cell that names a row, and <code
+        className="monospaced">NumberCell</code> a cell that holds a number. The rows come in as a prop, and on this
+        page they are made up. The section around the table takes <code
+        className="monospaced">tabindex="0"</code>, so a keyboard can reach it and scroll a table wider than the
+        page.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.withoutImports(headerCellSource)}/></PieceCode>
+      <PieceNote when="Runs for each column, each time the page is drawn.">What <code
+        className="monospaced">HeaderCell</code> writes: one th. <code className="monospaced">scope="col"</code> says
+        the header names every cell under it, so a screen reader can say “trades” with each number in that column. Its
+        classes are the column’s own word, then <code className="monospaced">header-cell</code> and <code
+        className="monospaced">cell</code>, then the rule after the cell and the bar below it.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.withoutImports(rowHeaderCellSource), lines.blank, ...carve.withoutImports(numberCellSource)
+      ]}/></PieceCode>
+      <PieceNote when="Runs for each row, each time the page is drawn.">One th to start each row and one td for each
+        number. <code className="monospaced">scope="row"</code> says the row header names every cell beside it, so the
+        lookback is said with each number in the row.</PieceNote>
+    </Piece>
+  </AnnotatedListing>,
+  vanilla: <AnnotatedListing heading="HTML · under each piece, what it means and when it changes">
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={carve.between(stillHtml, '<section aria-label', '<caption')}/>
+      </PieceCode>
+      <PieceNote when="Never changes.">The table, inside a section the style sheet sizes it by. A screen reader says
+        the caption when its reader enters the table, and the class <code className="monospaced">off-screen</code> keeps
+        it out of sight. <code className="monospaced">tabindex="0"</code> lets a keyboard reach the section, to scroll a
+        table wider than the page.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={carve.elided(carve.between(stillHtml, '<thead>', '</thead>'),
+        'class="buys ', '</tr>', eachMeasureInHtml)}/></PieceCode>
+      <PieceNote when="Never changes.">The head: one header cell for each column. <code
+        className="monospaced">scope="col"</code> says the header names every cell under it, so a screen reader can say
+        “trades” with each number in that column. The class <code className="monospaced">lookback</code> or <code
+        className="monospaced">trades</code> names the column for the style sheet that sets its width. The two muted
+        classes draw the rule after the cell and the bar below it.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="HTML" lines={[
+        ...carve.between(stillHtml, '<tbody class="body">', '>12<'),
+        lines.aside(`  ${eachMeasureInHtml}`), lines.plain('</tr>'),
+        lines.aside('<!-- … one row for each lookback -->'), lines.plain('</tbody>')
+      ]}/></PieceCode>
+      <PieceNote when={`The page is written with made-up numbers. Part ${livePart} fills the cells in from the trades.`}>The
+        body: one row for each lookback. Each row starts with a header cell of its own. <code
+        className="monospaced">scope="row"</code> says it names every cell beside it, so the lookback is said with each
+        number in the row. <code className="monospaced">hover-approached</code> tints the row under the
+        pointer.</PieceNote>
+    </Piece>
+  </AnnotatedListing>
+};
+
+const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it means and when it changes">
+  <Piece>
+    <PieceCode><InkedLines label="CSS" lines={[
+      ...carve.between(stillCss, '.still-table {', 'min-width: 75.3rem;'),
+      lines.plain('  }'), lines.aside('  /* … the cells and the widths, below */'), lines.plain('}')
+    ]}/></PieceCode>
+    <PieceNote when="Never changes."><code className="monospaced">table-layout: fixed</code> tells the browser to take
+      each column’s width from the header row and keep it. The columns then hold still while the numbers in them
+      change. The table is never narrower than <code className="monospaced">min-width</code>. In a narrower space the
+      section scrolls sideways.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="CSS" lines={carve.between(stillCss, '.lookback { width', '.change { width')}/>
+    </PieceCode>
+    <PieceNote when="Changes in part 9, when the trader widens a column.">The width each column opens at, as a share of
+      the table. The widths are in the style sheet because a width is layout, and the HTML holds only the
+      data.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="CSS" lines={carve.between(stillCss, '.body .cell {', '}')}/></PieceCode>
+    <PieceNote when="Never changes.">What a cell does with a number longer than its column: it keeps to one line and
+      cuts the number short, with three dots where it was cut.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="CSS" lines={[
+      ...carve.between(stillCss, '  .cell {', 'text-align: left;'), lines.plain('}'), lines.blank,
+      ...carve.between(stillCss, '@media (width <= 600px)', '    }'), lines.plain('}')
+    ]}/></PieceCode>
+    <PieceNote when="Never changes.">Where the words sit in each cell: the room around them, the height of the header
+      row, and the lookbacks against the start of their column. On a narrow screen the cells keep less
+      room.</PieceNote>
+  </Piece>
+</AnnotatedListing>;
+
+const workingCode: Record<World, readonly string[]> = {
+  react: [stillTableSource, headerCellSource, rowHeaderCellSource, numberCellSource, stillCss, surfaceCss]
+    .map(({path}) => path),
+  vanilla: [stillHtml, stillCss, surfaceCss].map(({path}) => path)
+};
+
+const TheCode: FC = () => {
+  const {world} = useControls();
+  return <>
+    <WorldDial/>
+    {markupPieces[world]}
+    {stylePieces}
+    <p className="paragraph"><strong className="bold">Script:</strong> none yet. Part {livePart} brings the numbers in
+      from the trades.</p>
+    <WorkingCode paths={workingCode[world]}/>
+  </>;
+};
+
+export const StillTablePart: FC = () => <StillExhibit opening={opening}><TheCode/></StillExhibit>;
