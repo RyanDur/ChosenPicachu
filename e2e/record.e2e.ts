@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {practicePage, pressTab, recordPage, tabsTo} from './__test_support';
+import {practicePage, pressTab, recordPage, siteFrame, tabsTo} from './__test_support';
 
 test('opening one fuller story closes the one that was open', async ({page}) => {
   const record = recordPage(page);
@@ -59,6 +59,7 @@ test('a keyboard reader who follows a line in Structure\'s story to a moment ins
 
 test('a reader following the Structure tab\'s link to the concert lands on its paragraph about custom elements, and one Tab carries on to that paragraph\'s first link', async ({page}) => {
   await page.goto('practice/structure/');
+  await siteFrame(page).hydrated();
 
   await practicePage(page).practice.getByRole('link', {name: 'concert', exact: true}).click();
 
@@ -70,6 +71,7 @@ test('a reader following the Structure tab\'s link to the concert lands on its p
 
 test('a reader following the Presentation tab\'s link to the concert lands on its paragraph quoting Chedeau\'s list, and one Tab carries on to that paragraph\'s first link', async ({page}) => {
   await page.goto('practice/presentation/');
+  await siteFrame(page).hydrated();
 
   await practicePage(page).practice.getByRole('link', {name: 'concert', exact: true}).click();
 
@@ -108,6 +110,7 @@ test('a line in a story\'s list lands on that moment in the timeline below, with
 
 test('a reader who follows a moment link on Practice lands on that moment in the record, with focus there', async ({page}) => {
   await page.goto('practice/');
+  await siteFrame(page).hydrated();
 
   await practicePage(page).link('2016 moment').click();
 
