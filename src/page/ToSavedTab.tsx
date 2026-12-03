@@ -8,11 +8,12 @@ import {usePlaceLeftIn} from './usePlaceLeftIn';
 export const ToSavedTab: FC<{addressOf: (tab?: string) => string}> = ({addressOf}) => {
   const params = useSearchParamsOnceHydrated();
   const {pathname: root, hash} = useLocation();
-  const placeLeft = usePlaceLeftIn(root.endsWith('/') ? root : `${root}/`);
+  const section = root.endsWith('/') ? root : `${root}/`;
+  const placeLeft = usePlaceLeftIn(section);
   const first = useHref(addressOf());
   const hydrated = useHydrated();
-  const dials = new URLSearchParams(params);
-  [...placesKept.names, 'tab'].forEach(name => dials.delete(name));
+  const dials = placesKept.arrivedIn(section, params);
+  dials.delete('tab');
   const pathname = placeLeft.orElse(addressOf(maybe(params.get('tab')).orElse('')));
   const savedTab = {pathname, search: addressQuery.from(dials), hash};
   return <>
