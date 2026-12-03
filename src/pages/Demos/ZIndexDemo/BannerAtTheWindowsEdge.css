@@ -71,6 +71,10 @@
     max-block-size: calc(100% - var(--foot-reach) - 2 * var(--base-x-2));
   }
 
+  :is(.lands-right, .lands-top-right, .lands-bottom-right):is(.goes-down, .goes-up) {
+    flex-wrap: wrap-reverse;
+  }
+
   .goes-right, .goes-left { flex-direction: row; flex-wrap: wrap; }
 
   :where(.goes-down, .goes-up, .goes-right, .goes-left) {
