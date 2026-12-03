@@ -469,6 +469,40 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       'since it has no earlier style to start from.');
   });
 
+  test('should say a banner’s room opens first, then it slides in, once “before the slide” is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
+
+    expect(await bannerAtTheWindowsEdge.whatTheBannerDid()).toHaveTextContent(/ Its room opens first, then the banner slides in\.$/);
+  });
+
+  test('should say a banner’s room opens while it slides in, once “with the slide” is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=with')}/>);
+
+    expect(await bannerAtTheWindowsEdge.whatTheBannerDid()).toHaveTextContent(/ Its room opens while the banner slides in\.$/);
+  });
+
+  test('should say how a banner’s room waits once “before the slide” is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
+
+    expect(await bannerAtTheWindowsEdge.resultLine('Its room:')).toHaveTextContent('Its room: each item is a grid with ' +
+      'one track, and the track is the room the banner takes: 1fr is open and 0fr is closed. The track and the translate ' +
+      'are two properties in one transition, so each can have its own delay. Here an arriving banner waits 0.3s for its ' +
+      'room to open. For a banner that leaves, the delays swap: the room waits 0.6s for the slide.');
+  });
+
+  test('should say neither waits once “with the slide” is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=with')}/>);
+
+    expect(await bannerAtTheWindowsEdge.resultLine('Its room:')).toHaveTextContent(
+      / Here neither waits, so the banners already up move while the new one is still on its way\.$/);
+  });
+
+  test('should tell a reader who asks for less motion that the banner opens in place, once a room is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down&demos-banner-room=with')}/>);
+
+    expect(await bannerAtTheWindowsEdge.resultLine('For a reader who asks for less motion:')).toBeInTheDocument();
+  });
+
   test('should tell a reader who asks for less motion that the banner opens in place, once a side is set', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top')}/>);
 

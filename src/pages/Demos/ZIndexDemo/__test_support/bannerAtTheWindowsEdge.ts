@@ -11,7 +11,7 @@ type Direction = 'below' | 'above' | 'to the left' | 'to the right';
 
 type Timing = 'before the slide' | 'with the slide';
 
-type ResultLabel = 'More than one:' | 'Where it lands:' | 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'Compared with:';
+type ResultLabel = 'More than one:' | 'Its room:' | 'Where it lands:' | 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'Compared with:';
 
 const exhibitRegion = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'The banner, at the window’s edge'});
