@@ -1,14 +1,14 @@
 import {FC} from 'react';
 import {Navigate, useHref, useLocation} from 'react-router';
 import {useHydrated} from '@components';
-import {maybe, Maybe} from '@ryandur/sand';
+import {maybe} from '@ryandur/sand';
 import {addressQuery, placesKept, useSearchParamsOnceHydrated} from '@navigation/search-params';
+import {usePlaceLeftIn} from './usePlaceLeftIn';
 
-type SavedTab = {addressOf: (tab?: string) => string; placeLeft: Maybe<string>};
-
-export const ToSavedTab: FC<SavedTab> = ({addressOf, placeLeft}) => {
+export const ToSavedTab: FC<{addressOf: (tab?: string) => string}> = ({addressOf}) => {
   const params = useSearchParamsOnceHydrated();
-  const {hash} = useLocation();
+  const {pathname: root, hash} = useLocation();
+  const placeLeft = usePlaceLeftIn(root.endsWith('/') ? root : `${root}/`);
   const first = useHref(addressOf());
   const hydrated = useHydrated();
   const dials = new URLSearchParams(params);

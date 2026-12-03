@@ -487,6 +487,12 @@ describe('the rail opens each section where the reader left it', () => {
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
   });
 
+  test('should open the Demos on the part a link left, at their address typed without its slash', async () => {
+    render(<TestApp at={`${Paths.demos.replace(/\/$/, '')}?demos-place=tables%2Fmenu`}/>);
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('tables/menu')));
+  });
+
   test('should open the Demos from the home page’s door on their first tab when the place names no demo', async () => {
     render(<TestApp at={`${Paths.home}?demos-place=tables%2Fno-such-part`}/>);
 
