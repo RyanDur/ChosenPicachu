@@ -92,6 +92,11 @@
     display: none;
   }
 
+  :where(.goes-down, .goes-up, .goes-right, .goes-left):not(:has(> .banner-item:not(.closed))) {
+    display: none;
+    transition: display 0.9s allow-discrete;
+  }
+
   .sliding-item {
     transition:
       translate 0.6s,

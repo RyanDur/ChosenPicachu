@@ -204,7 +204,8 @@ const theListsRules = (lands?: Landing) => (travel: Travel): Line[] => [
     ...wrapsInward(travel, lands) ? carve.unit(sheet, ':is(.lands-right') : [],
     ...carve.unit(sheet, ':where(.goes-down'),
     ...carve.unit(sheet, '.banner-item {'),
-    ...carve.unit(sheet, '.banner-item.closed {')
+    ...carve.unit(sheet, '.banner-item.closed {'),
+    ...carve.unit(sheet, ':not(:has(> .banner-item')
   ]))
 ];
 
@@ -340,7 +341,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
         list. Save’s popovertarget shows the panel, and script opens an item. When we press ×, script gives that
         item the class closed and makes it inert, so Tab skips its × while it slides away.
         The style sheet hides it with display: none, and allow-discrete makes that wait until any slide has
-        ended.</ResultLine>}
+        ended. Once no item is open, :has() hides the empty panel as well, so a screen reader meets no empty
+        list.</ResultLine>}
       {maybe(goes).mBind(() => maybe(room)).map(timing => <ResultLine key={timing} label="Its room:">each item is a
         grid with one track, and the track is the room the banner takes: 1fr is open and 0fr is closed. The track and
         the translate are two properties in one transition, so each can have its own delay. {roomWaits[timing]}
