@@ -9,6 +9,8 @@ type Place = 'at the top left corner' | 'at the top edge' | 'at the top right co
 
 type Direction = 'below' | 'above' | 'to the left' | 'to the right';
 
+type Timing = 'before the slide' | 'with the slide';
+
 type ResultLabel = 'More than one:' | 'Where it lands:' | 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'Compared with:';
 
 const exhibitRegion = (): Promise<HTMLElement> =>
@@ -22,6 +24,12 @@ const itLands = async (): Promise<HTMLElement> =>
 
 const aNewBannerGoes = async (): Promise<HTMLElement> =>
   within(await exhibitRegion()).getByRole('group', {name: 'A new banner goes'});
+
+const itsRoomOpens = async (): Promise<HTMLElement> =>
+  within(await exhibitRegion()).getByRole('group', {name: 'Its room opens'});
+
+const timing = async (named: Timing): Promise<HTMLElement> =>
+  within(await itsRoomOpens()).getByRole('button', {name: named});
 
 const direction = async (named: Direction): Promise<HTMLElement> =>
   within(await aNewBannerGoes()).getByRole('button', {name: named});
@@ -50,6 +58,11 @@ export const bannerAtTheWindowsEdge = {
   pressedDirections: async (): Promise<string[]> => within(await aNewBannerGoes())
     .queryAllByRole('button', {pressed: true}).map(({textContent}) => textContent ?? ''),
   aNewBannerGoes: async (named: Direction): Promise<void> => userEvent.click(await direction(named)),
+  timings: async (): Promise<string[]> => within(await itsRoomOpens()).getAllByRole('button')
+    .map(({textContent}) => textContent ?? ''),
+  pressedTimings: async (): Promise<string[]> => within(await itsRoomOpens())
+    .queryAllByRole('button', {pressed: true}).map(({textContent}) => textContent ?? ''),
+  itsRoomOpens: async (named: Timing): Promise<void> => userEvent.click(await timing(named)),
   cssLines: async (): Promise<string[]> => exhibitReads.cssLines(await exhibitRegion()),
   htmlLines: async (): Promise<string[]> => exhibitReads.htmlLines(await exhibitRegion()),
   markedHtml: async (): Promise<string[]> => {

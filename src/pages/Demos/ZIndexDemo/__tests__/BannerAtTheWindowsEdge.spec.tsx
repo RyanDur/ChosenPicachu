@@ -170,6 +170,61 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
   });
 
+  test('should offer two times for a banner’s room to open', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.timings()).toEqual(['before the slide', 'with the slide']);
+  });
+
+  test('should start with no time chosen for a banner’s room to open', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await bannerAtTheWindowsEdge.pressedTimings()).toEqual([]);
+  });
+
+  test('should keep the chosen time in the address, and fill the top side and below while they are empty', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.itsRoomOpens('before the slide');
+
+    expect(await bannerAtTheWindowsEdge.pressedTimings()).toEqual(['before the slide']);
+    await waitFor(() => expect(Object.fromEntries(new URLSearchParams(appAddress.search().textContent ?? ''))).toEqual(
+      {'demos-banner-room': 'before', 'demos-banner-from': 'top', 'demos-banner-goes': 'down'}));
+  });
+
+  test('should keep the side and direction already chosen when the reader chooses a time', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=left&demos-banner-goes=right')}/>);
+
+    await bannerAtTheWindowsEdge.itsRoomOpens('with the slide');
+
+    await waitFor(() => expect(Object.fromEntries(new URLSearchParams(appAddress.search().textContent ?? ''))).toEqual(
+      {'demos-banner-from': 'left', 'demos-banner-goes': 'right', 'demos-banner-room': 'with'}));
+  });
+
+  test('should open a copied link on the time it holds', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=with')}/>);
+
+    expect(await bannerAtTheWindowsEdge.pressedTimings()).toEqual(['with the slide']);
+  });
+
+  test('should empty the time when the reader presses the chosen one again', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
+
+    await bannerAtTheWindowsEdge.itsRoomOpens('before the slide');
+
+    expect(await bannerAtTheWindowsEdge.pressedTimings()).toEqual([]);
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner-from=top&demos-banner-goes=down$/));
+  });
+
+  test('should empty the time when the reader empties where a new banner goes', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
+
+    await bannerAtTheWindowsEdge.aNewBannerGoes('below');
+
+    expect(await bannerAtTheWindowsEdge.pressedTimings()).toEqual([]);
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner-from=top$/));
+  });
+
   test('should start with no side chosen for where the banner comes from', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
