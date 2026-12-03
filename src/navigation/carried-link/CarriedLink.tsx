@@ -6,5 +6,5 @@ type Props = Omit<LinkProps, 'to'> & {to: string | CarriedAddress};
 
 export const CarriedLink: FC<Props> = ({to, ...attributes}) => {
   const carried = useCarriedAddress();
-  return <Link {...attributes} to={typeof to === 'string' ? carried(to) : to.address}/>;
+  return <Link {...attributes} to={(typeof to === 'string' ? carried.toward(to) : to).address}/>;
 };

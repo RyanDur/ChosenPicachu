@@ -18,9 +18,9 @@ const carriedWith = (shown: URLSearchParams, own: URLSearchParams): URLSearchPar
 
 export type CarriedAddress = {readonly address: string};
 
-type Carried = ((to: string) => string) & {
-  without: (names: string[]) => {toward: (to: string) => CarriedAddress};
-};
+type Toward = {toward: (to: string) => CarriedAddress};
+
+type Carried = Toward & {without: (names: string[]) => Toward};
 
 export const useCarriedAddress = (): Carried => {
   const shown = useSearchParamsOnceHydrated();
@@ -35,9 +35,8 @@ export const useCarriedAddress = (): Carried => {
     const search = addressQuery.from(carriedWith(kept, new URLSearchParams(own)));
     return `${path}${search}${maybe(written).map(id => `#${id}`).orElse('')}`;
   };
-  return Object.assign((to: string) => carriedTo(to), {
-    without: (names: string[]) => ({
-      toward: (to: string): CarriedAddress => ({address: carriedTo(to, names)})
-    })
-  });
+  return {
+    toward: to => ({address: carriedTo(to)}),
+    without: names => ({toward: to => ({address: carriedTo(to, names)})})
+  };
 };
