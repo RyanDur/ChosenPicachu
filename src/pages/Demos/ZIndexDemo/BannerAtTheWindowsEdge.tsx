@@ -75,17 +75,18 @@ const places: readonly Place[] = [
 
 const choiceLook = 'button card hairline-outline rounded-corners paragraph attentive reachable pressed-filled ink';
 
-const theSettings = {
-  'demos-banner-from': schema.literalUnion(...sides),
-  'demos-banner-goes': schema.literalUnion(...edgeBanners.travels),
-  'demos-banner-lands': schema.literalUnion(...landings)
-};
-
 const timings = ['before', 'with'] as const;
 
 type Timing = typeof timings[number];
 
 const timingNames: Record<Timing, string> = {before: 'before the slide', with: 'with the slide'};
+
+const theSettings = {
+  'demos-banner-from': schema.literalUnion(...sides),
+  'demos-banner-goes': schema.literalUnion(...edgeBanners.travels),
+  'demos-banner-lands': schema.literalUnion(...landings),
+  'demos-banner-room': schema.literalUnion(...timings)
+};
 
 const filledWith: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   'demos-banner-room': {'demos-banner-from': 'top', 'demos-banner-goes': 'down'}
@@ -112,15 +113,15 @@ const Choice: FC<PropsWithChildren<ChoiceProps>> = ({name, value, children}) => 
   </DemoButton>;
 };
 
-type Settings = {lands?: Landing; from?: Side; goes?: Travel};
+type Settings = {lands?: Landing; from?: Side; goes?: Travel; room?: Timing};
 
 const placedClasses = (lands?: Landing): string => classNames('saved', has(lands) && `lands-${lands}`);
 
 const bannerClasses = ({lands, from}: Settings): string =>
   classNames(placedClasses(lands), has(from) && `slides from-${from}`);
 
-const listClasses = ({lands, from}: Settings, travel: Travel): string =>
-  classNames(placedClasses(lands), has(from) && `from-${from}`, `goes-${travel}`);
+const listClasses = ({lands, from, room}: Settings, travel: Travel): string =>
+  classNames(placedClasses(lands), has(from) && `from-${from}`, `goes-${travel}`, has(room) && `room-${room}`);
 
 const itemClasses = (from?: Side): string => classNames('banner-item', has(from) && 'sliding-item');
 
@@ -196,16 +197,27 @@ const theListsRules = (lands?: Landing) => (travel: Travel): Line[] => [
   ]))
 ];
 
-const theRules = ({lands, from, goes}: Settings): Line[] => [
+const theRoom = (from?: Side) => (room: Timing): Line[] => [
+  lines.blank,
+  ...lines.marked(lines.fromTheExhibit([
+    ...carve.unit(sheet, ':where(.room-before, .room-with) .banner-item {'),
+    ...carve.unit(sheet, has(from) ? `.room-${room} .sliding-item {` : '.room-before .banner-item, .room-with'),
+    ...carve.unit(sheet, '@media (prefers-reduced-motion')
+  ]))
+];
+
+const theRules = ({lands, from, goes, room}: Settings): Line[] => [
   ...theCentering,
   ...maybe(lands).map(theLanding).orElse([]),
   ...maybe(goes).map(theListsRules(lands)).orElse([]),
-  ...maybe(from).map(theSlide(has(goes) ? '.sliding-item' : '.slides')).orElse([])
+  ...maybe(from).map(theSlide(has(goes) ? '.sliding-item' : '.slides')).orElse([]),
+  ...maybe(goes).mBind(() => maybe(room)).map(theRoom(from)).orElse([])
 ];
 
 export const BannerAtTheWindowsEdge: FC = () => {
   const {
-    'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, updateSearchParams,
+    'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, 'demos-banner-room': room,
+    updateSearchParams,
     removeSearchParams
   } = useSearchParamsObject(theSettings);
   const [banners, dispatch] = useReducer(edgeBanners.reduce, edgeBanners.initial);
@@ -262,7 +274,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 className={littleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               {listed.either(travel => <ul id={bannerId} popover="manual"
-                className={classNames(listClasses({lands, from}, travel), 'unfilled')}>
+                className={classNames(listClasses({lands, from, room}, travel), 'unfilled')}>
                 {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
                   className={classNames(itemClasses(from), not(banner.open) && 'closed')}>
                   <p className={bannerLook}>
@@ -288,8 +300,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
         </section>
       </section>
       <section className="side-by-side">
-        <Snippet label="HTML" lines={markup({lands, from, goes})}/>
-        <Snippet label="CSS" lines={theRules({lands, from, goes})}/>
+        <Snippet label="HTML" lines={markup({lands, from, goes, room})}/>
+        <Snippet label="CSS" lines={theRules({lands, from, goes, room})}/>
       </section>
       <Verdict aria-label="what the banner did">The banner
         opens {landingName.orElse('in the middle')} of the window{has(from) &&
