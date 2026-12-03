@@ -310,6 +310,14 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     ]);
   });
 
+  test('should mark the inward wrap in the CSS once a column lands on the right', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right&demos-banner-goes=down')}/>);
+
+    expect(await bannerAtTheWindowsEdge.markedRules()).toEqual(expect.arrayContaining([
+      ':is(.lands-right, .lands-top-right, .lands-bottom-right):is(.goes-down, .goes-up) {', 'flex-wrap: wrap-reverse;'
+    ]));
+  });
+
   test('should mark the row rule, which wraps, in the CSS once a sideways direction is chosen', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=left')}/>);
 

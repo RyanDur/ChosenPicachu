@@ -161,11 +161,17 @@ const theSlide = (sliding: string) => (from: Side): Line[] => [
   ]))
 ];
 
-const theListsRules = (travel: Travel): Line[] => [
+const rightLandings: ReadonlySet<Landing> = new Set(['right', 'top-right', 'bottom-right']);
+
+const wrapsInward = (travel: Travel, lands?: Landing): boolean =>
+  not(sideways.has(travel)) && maybe(lands).either(landing => rightLandings.has(landing), () => false);
+
+const theListsRules = (lands?: Landing) => (travel: Travel): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
     ...carve.unit(sheet, '.saved:popover-open {'),
     ...carve.unit(sheet, `.goes-${travel}`),
+    ...wrapsInward(travel, lands) ? carve.unit(sheet, ':is(.lands-right') : [],
     ...carve.unit(sheet, ':where(.goes-down'),
     ...carve.unit(sheet, '.banner-item {'),
     ...carve.unit(sheet, '.banner-item.closed {')
@@ -175,7 +181,7 @@ const theListsRules = (travel: Travel): Line[] => [
 const theRules = ({lands, from, goes}: Settings): Line[] => [
   ...theCentering,
   ...maybe(lands).map(theLanding).orElse([]),
-  ...maybe(goes).map(theListsRules).orElse([]),
+  ...maybe(goes).map(theListsRules(lands)).orElse([]),
   ...maybe(from).map(theSlide(has(goes) ? '.sliding-item' : '.slides')).orElse([])
 ];
 
