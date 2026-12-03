@@ -21,4 +21,4 @@ const carriedOn = (shown: URLSearchParams, from: string, to: string): URLSearchP
 const leftIn = (section: string, shown: URLSearchParams): Maybe<string> =>
   maybe(named.get(section)).mBind(name => maybe(shown.get(name))).map(place => `${section}${place}/`);
 
-export const placesKept = {carriedOn, leftIn};
+export const placesKept = {carriedOn, leftIn, names: [...named.values()]};
