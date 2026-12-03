@@ -309,6 +309,13 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     ]);
   });
 
+  test('should mark the row rule, which wraps, in the CSS once a sideways direction is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=left')}/>);
+
+    expect(await bannerAtTheWindowsEdge.markedRules()).toContain(
+      '.goes-right, .goes-left { flex-direction: row; flex-wrap: wrap; }');
+  });
+
   test('should mark each item’s slide in the CSS once a side and a direction are chosen, in place of the banner’s', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=up')}/>);
 
