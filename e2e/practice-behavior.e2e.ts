@@ -1,9 +1,10 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {pillSwitch, practicePage} from './__test_support';
+import {pillSwitch, practicePage, siteFrame} from './__test_support';
 
 test('a reader who follows the tables demo link on the Behavior tab lands where both builds can be pressed', async ({page}) => {
   await page.goto('practice/behavior/');
+  await siteFrame(page).hydrated();
 
   await practicePage(page).link('tables demo').click();
 

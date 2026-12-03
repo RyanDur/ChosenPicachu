@@ -4,6 +4,7 @@ import {practicePage, recordPage, siteFrame} from './__test_support';
 
 test('a reader who follows the Behavior story from Practice lands on that story on the record', async ({page}) => {
   await page.goto('practice/structure/');
+  await siteFrame(page).hydrated();
 
   await practicePage(page).tradeLink('the Behavior story').click();
 
