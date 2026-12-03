@@ -15,5 +15,6 @@ export {PageRenaming} from './PageRenaming';
 export {typedValues} from './typedValues';
 export {usePageFocus} from './usePageFocus';
 export {usePagePaints} from './usePagePaints';
+export {usePlaceLeftIn} from './usePlaceLeftIn';
 export {usePushedLast} from './usePushedLast';
 export {WaitingRoom} from './WaitingRoom';
