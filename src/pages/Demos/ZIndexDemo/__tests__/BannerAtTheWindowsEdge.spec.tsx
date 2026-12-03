@@ -303,7 +303,8 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=up')}/>);
 
     expect(await bannerAtTheWindowsEdge.markedRules()).toEqual([
-      '.saved:popover-open {', 'display: flex;', '}', '.goes-down, .goes-up { flex-direction: column; }', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
+      '.saved:popover-open {', 'display: flex;', '}', '.goes-down, .goes-up {', 'flex-direction: column;', 'flex-wrap: wrap;',
+      'max-block-size: calc(100% - var(--foot-reach) - 2 * var(--base-x-2));', '}', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
       'align-items: center;', 'gap: var(--base);', 'overflow: visible;', 'pointer-events: none;', '}', '.banner-item {', 'pointer-events: auto;', '}',
       '.banner-item.closed {', 'display: none;', '}'
     ]);
