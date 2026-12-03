@@ -18,7 +18,13 @@ const carriedOn = (shown: URLSearchParams, from: string, to: string): URLSearchP
   return carried;
 };
 
+const arrivedIn = (section: string, shown: URLSearchParams): URLSearchParams => {
+  const arrived = new URLSearchParams(shown);
+  maybe(named.get(section)).map(name => arrived.delete(name));
+  return arrived;
+};
+
 const leftIn = (section: string, shown: URLSearchParams): Maybe<string> =>
   maybe(named.get(section)).mBind(name => maybe(shown.get(name))).map(place => `${section}${place}/`);
 
-export const placesKept = {carriedOn, leftIn, names: [...named.values()]};
+export const placesKept = {carriedOn, arrivedIn, leftIn, names: [...named.values()]};

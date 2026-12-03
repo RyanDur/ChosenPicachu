@@ -10,6 +10,8 @@ import {chartPageAt, demosAt, demoTabs} from '@pages/Demos/__test_support';
 import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
 import {appAddress} from '@__test_support/address';
 import {homePage} from '@pages/Home/__test_support/home';
+import {recordPage} from '@pages/Record/__test_support/record';
+import userEvent from '@testing-library/user-event';
 import {setupAICAllArtResponse} from '@pages/Gallery/__test_support';
 import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {ErrorBoundary as DemosLayoutBoundary, Room as DemosLayout} from '@pages/Demos/route';
@@ -483,6 +485,18 @@ describe('the rail opens each section where the reader left it', () => {
     await site.arrivedAt('Home');
 
     await homePage.followPageLink('Read the Practice');
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
+  });
+
+  test('should open Practice on the tab the reader left, after the Record’s footer opens the Demos', async () => {
+    render(<TestApp at={practiceAt('behavior')}/>);
+    await site.followRail('Record');
+    await site.arrivedAt('Record');
+    await userEvent.click(recordPage.signpost('The Demos'));
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('accordions')));
+
+    await site.followRail('Practice');
 
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
   });
