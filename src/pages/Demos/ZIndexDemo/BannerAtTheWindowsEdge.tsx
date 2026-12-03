@@ -81,15 +81,33 @@ const theSettings = {
   'demos-banner-lands': schema.literalUnion(...landings)
 };
 
+const timings = ['before', 'with'] as const;
+
+type Timing = typeof timings[number];
+
+const timingNames: Record<Timing, string> = {before: 'before the slide', with: 'with the slide'};
+
+const filledWith: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  'demos-banner-room': {'demos-banner-from': 'top', 'demos-banner-goes': 'down'}
+};
+
+const emptiedWith: Readonly<Record<string, readonly string[]>> = {'demos-banner-goes': ['demos-banner-room']};
+
+const asStrings = (names: readonly string[]): Record<string, schema.Decoder<string>> =>
+  Object.fromEntries(names.map(name => [name, schema.string]));
+
 type ChoiceProps = {name: string; value: string};
 
 const Choice: FC<PropsWithChildren<ChoiceProps>> = ({name, value, children}) => {
-  const {[name]: chosen, updateSearchParams, removeSearchParams} = useSearchParamsObject({[name]: schema.string});
+  const fills = maybe(filledWith[name]).orElse({});
+  const {updateSearchParams, removeSearchParams, ...chosen} =
+    useSearchParamsObject(asStrings([name, ...Object.keys(fills)]));
+  const emptyFills = Object.fromEntries(Object.entries(fills).filter(([setting]) => not(has(chosen[setting]))));
   const hydrated = useHydrated();
-  return <DemoButton type="button" aria-pressed={chosen === value}
-    disabled={not(hydrated)} className={choiceLook} onClick={() => chosen === value
-      ? removeSearchParams([name])
-      : updateSearchParams({[name]: value})}>
+  return <DemoButton type="button" aria-pressed={chosen[name] === value}
+    disabled={not(hydrated)} className={choiceLook} onClick={() => chosen[name] === value
+      ? removeSearchParams([name, ...maybe(emptiedWith[name]).orElse([])])
+      : updateSearchParams({...emptyFills, [name]: value})}>
     {children}
   </DemoButton>;
 };
@@ -224,6 +242,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
         <legend className="choices-label caption uppercase">A new banner goes</legend>
         {edgeBanners.travels.map(travel =>
           <Choice key={travel} name="demos-banner-goes" value={travel}>{travelNames[travel]}</Choice>)}
+      </fieldset>
+      <fieldset className="choices borderless">
+        <legend className="choices-label caption uppercase">Its room opens</legend>
+        {timings.map(timing =>
+          <Choice key={timing} name="demos-banner-room" value={timing}>{timingNames[timing]}</Choice>)}
       </fieldset>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window · press Save and ×</p>
