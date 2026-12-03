@@ -213,7 +213,7 @@ const theRoom = (from?: Side) => (room: Timing): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
     ...carve.unit(sheet, ':where(.room-before, .room-with) .banner-item {'),
-    ...carve.unit(sheet, has(from) ? `.room-${room} .sliding-item {` : '.room-before .banner-item, .room-with'),
+    ...has(from) ? carve.unit(sheet, `.room-${room} .sliding-item {`) : [],
     ...carve.unit(sheet, '@media (prefers-reduced-motion')
   ]))
 ];

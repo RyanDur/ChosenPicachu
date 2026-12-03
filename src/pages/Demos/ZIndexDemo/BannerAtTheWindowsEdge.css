@@ -114,6 +114,10 @@
   :where(.room-before, .room-with) .banner-item {
     display: grid;
     grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 0.3s,
+      grid-template-columns 0.3s,
+      display 0.3s allow-discrete;
 
     > * {
       min-block-size: 0;
@@ -145,13 +149,6 @@
       grid-template-rows: 1fr;
       grid-template-columns: 0fr;
     }
-  }
-
-  .room-before .banner-item, .room-with .banner-item {
-    transition:
-      grid-template-rows 0.3s,
-      grid-template-columns 0.3s,
-      display 0.3s allow-discrete;
   }
 
   .room-with .sliding-item {
