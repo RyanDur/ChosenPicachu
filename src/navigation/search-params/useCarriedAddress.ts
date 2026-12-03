@@ -1,4 +1,5 @@
 import {useLocation} from 'react-router';
+import {useHydrated} from '@components';
 import {empty, maybe, not} from '@ryandur/sand';
 import {addressQuery} from './address-query';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
@@ -24,10 +25,12 @@ type Carried = ((to: string, heading?: string) => string) & {
 export const useCarriedAddress = (): Carried => {
   const shown = useSearchParamsOnceHydrated();
   const {pathname} = useLocation();
+  const hydrated = useHydrated();
   const carriedTo = (to: string, heading?: string, leaving: string[] = []): string => {
     const [address, written] = to.split('#');
     const [path, own = ''] = address.split('?');
-    const kept = placesKept.carriedOn(shown, pathname, empty(path) ? pathname : path);
+    const toward = empty(path) ? pathname : path;
+    const kept = hydrated ? placesKept.carriedOn(shown, pathname, toward) : new URLSearchParams();
     leaving.forEach(name => kept.delete(name));
     const search = addressQuery.from(carriedWith(kept, new URLSearchParams(own)));
     return `${path}${search}${maybe(heading).or(() => maybe(written)).map(id => `#${id}`).orElse('')}`;
