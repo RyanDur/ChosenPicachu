@@ -277,7 +277,8 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       'becomes a panel, and each banner is an item in its list. Save’s popovertarget shows the panel, and script ' +
       'opens an item. When we press ×, script gives that item the class closed and makes it inert, so Tab skips its × while ' +
       'it slides away. The style sheet hides it with display: none, and ' +
-      'allow-discrete makes that wait until any slide has ended.');
+      'allow-discrete makes that wait until any slide has ended. Once no item is open, :has() hides the empty panel as ' +
+      'well, so a screen reader meets no empty list.');
   });
 
   test('should say the banner slides in from the side the reader chose', async () => {
@@ -361,7 +362,9 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       '.saved:popover-open {', 'display: flex;', '}', '.goes-down, .goes-up {', 'flex-direction: column;', 'flex-wrap: wrap;',
       'max-block-size: calc(100% - var(--foot-reach) - 2 * var(--base-x-2));', '}', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
       'align-items: center;', 'gap: var(--base);', 'overflow: visible;', 'pointer-events: none;', '}', '.banner-item {', 'pointer-events: auto;', '}',
-      '.banner-item.closed {', 'display: none;', '}'
+      '.banner-item.closed {', 'display: none;', '}',
+      ':where(.goes-down, .goes-up, .goes-right, .goes-left):not(:has(> .banner-item:not(.closed))) {', 'display: none;',
+      'transition: display 0.9s allow-discrete;', '}'
     ]);
   });
 
