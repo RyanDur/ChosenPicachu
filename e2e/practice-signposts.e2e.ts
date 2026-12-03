@@ -15,7 +15,7 @@ test('a reader with a build chosen who follows the tables demo from the Behavior
   await page.goto('practice/behavior/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
-  await page.getByRole('main').getByRole('link', {name: 'tables demo', exact: true}).click();
+  await practicePage(page).link('tables demo').click();
 
-  await expect(page).toHaveURL(/\/demos\/tables\/[a-z-]+\/\?demos-world=vanilla&practice-place=behavior$/);
+  await expect(page).toHaveURL(/\/demos\/tables\/resize\/\?demos-world=vanilla&practice-place=behavior$/);
 });
