@@ -12,7 +12,7 @@ const inside = (section: string, pathname: string): boolean => is(matchPath({pat
 const carriedOn = (shown: URLSearchParams, from: string, to: string): URLSearchParams => {
   const carried = new URLSearchParams(shown);
   named.forEach((name, section) => {
-    if (inside(section, to)) carried.delete(name);
+    if (inside(section, to) && to !== section) carried.delete(name);
     else if (inside(section, from) && from !== section) carried.set(name, from.slice(section.length).replace(/\/$/, ''));
   });
   return carried;

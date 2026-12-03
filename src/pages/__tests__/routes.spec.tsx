@@ -466,6 +466,34 @@ describe('the rail opens each section where the reader left it', () => {
 
     expect(site.railLink('Demos')).toHaveAttribute('href', demosAt('accordions'));
   });
+
+  test('should open the Demos from the home page’s door on the part the reader left', async () => {
+    render(<TestApp at={demosAt('tables/menu')}/>);
+    await site.followRail('Home');
+    await site.arrivedAt('Home');
+
+    await homePage.followPageLink('Open the Demos');
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('tables/menu')));
+  });
+
+  test('should open Practice from the home page’s door on the tab the reader left', async () => {
+    render(<TestApp at={practiceAt('behavior')}/>);
+    await site.followRail('Home');
+    await site.arrivedAt('Home');
+
+    await homePage.followPageLink('Read the Practice');
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
+  });
+
+  test('should open the Demos from the home page’s door on their first tab when the place names no demo', async () => {
+    render(<TestApp at={`${Paths.home}?demos-place=tables%2Fno-such-part`}/>);
+
+    await homePage.followPageLink('Open the Demos');
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('accordions')));
+  });
 });
 
 describe('the rail says which page the reader is on', () => {
