@@ -9,6 +9,10 @@ describe('an address’s query', () => {
     expect(addressQuery.from({charts: 'candles:day'})).toBe('?charts=candles:day');
   });
 
+  test('should leave a slash plain, so the place a reader left in a section reads as written', () => {
+    expect(addressQuery.from({'demos-place': 'tables/menu'})).toBe('?demos-place=tables/menu');
+  });
+
   test('should encode an ampersand, which would start another param', () => {
     expect(addressQuery.from({search: 'cats&dogs'})).toBe('?search=cats%26dogs');
   });

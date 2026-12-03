@@ -6,8 +6,8 @@ const pairsOf = (params: QueryParams): [string, string][] => params instanceof U
   ? [...params]
   : Object.entries(params).flatMap(([name, value]) => has(value) ? [[name, String(value)]] : []);
 
-// RFC 3986 lets a query hold , and : as they are; URLSearchParams escapes them anyway
-const readable = (written: string): string => written.replace(/%2C/g, ',').replace(/%3A/g, ':');
+// RFC 3986 lets a query hold , : and / as they are; URLSearchParams escapes them anyway
+const readable = (written: string): string => written.replace(/%2C/g, ',').replace(/%3A/g, ':').replace(/%2F/g, '/');
 
 export const addressQuery = {
   from: (params: QueryParams): string => {
