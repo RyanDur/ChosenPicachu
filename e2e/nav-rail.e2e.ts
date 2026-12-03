@@ -65,3 +65,13 @@ test.describe('the rail brings the reader back to where they were in each sectio
     await expect(page).toHaveURL(/\/practice\/behavior\/$/);
   });
 });
+
+test.describe('a reader with script turned off', () => {
+  test.use({javaScriptEnabled: false});
+
+  test('finds the rail’s links on a demo part as the page was drawn, holding no place left', async ({page}) => {
+    await page.goto('demos/tables/menu/');
+
+    await expect(siteFrame(page).railLink('Home')).toHaveAttribute('href', /\/ChosenPicachu\/$/);
+  });
+});
