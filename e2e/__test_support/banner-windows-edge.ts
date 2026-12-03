@@ -41,13 +41,18 @@ export const bannerWindowsEdge = (page: Page) => {
       exhibit.getByRole('region', {name: 'The banner’s little page', exact: true}).click({position: {x: 4, y: 4}}),
     aPressBetweenTheFirstTwoBannersLandsOnTheWindowsBar: async (): Promise<boolean> => {
       const bar = exhibit.getByRole('paragraph').filter({hasText: /^The window ·/});
-      const gap = await news.evaluateAll(([first, second]) => ({
-        x: (first.getBoundingClientRect().left + first.getBoundingClientRect().right) / 2,
-        y: (first.getBoundingClientRect().bottom + second.getBoundingClientRect().top) / 2
-      }));
-      return bar.evaluate((shown, {x, y}) => {
-        const {top, bottom} = shown.getBoundingClientRect();
+      const gap = await news.evaluateAll(([first, second]) => {
+        const [above, below] = [first.getBoundingClientRect(), second.getBoundingClientRect()];
+        return {
+          left: Math.max(above.left, below.left),
+          right: Math.min(above.right, below.right),
+          y: (above.bottom + below.top) / 2
+        };
+      });
+      return bar.evaluate((shown, {left, right, y}) => {
+        const {top, bottom, left: barLeft, right: barRight} = shown.getBoundingClientRect();
         window.scrollBy({top: (top + bottom) / 2 - y, behavior: 'instant'});
+        const x = (Math.max(left, barLeft) + Math.min(right, barRight)) / 2;
         return document.elementFromPoint(x, y) === shown;
       }, gap);
     },
