@@ -81,6 +81,17 @@ type Timing = typeof timings[number];
 
 const timingNames: Record<Timing, string> = {before: 'before the slide', with: 'with the slide'};
 
+const roomOpens: Record<Timing, string> = {
+  before: 'Its room opens first, then the banner slides in.',
+  with: 'Its room opens while the banner slides in.'
+};
+
+const roomWaits: Record<Timing, string> = {
+  before: 'Here an arriving banner waits 0.3s for its room to open. For a banner that leaves, the delays swap: the ' +
+    'room waits 0.6s for the slide.',
+  with: 'Here neither waits, so the banners already up move while the new one is still on its way.'
+};
+
 const theSettings = {
   'demos-banner-from': schema.literalUnion(...sides),
   'demos-banner-goes': schema.literalUnion(...edgeBanners.travels),
@@ -306,7 +317,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
       <Verdict aria-label="what the banner did">The banner
         opens {landingName.orElse('in the middle')} of the window{has(from) &&
         <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.{maybe(goes)
-        .map(travel => ` Each Save adds a banner ${placedBeside(travel)} the ones already up, until all four are.`).orElse('')}</Verdict>
+        .map(travel => ` Each Save adds a banner ${placedBeside(travel)} the ones already up, until all four are.`).orElse('')}
+      {maybe(from).mBind(() => maybe(goes)).mBind(() => maybe(room)).map(timing =>
+        <span key={timing} className="when-motion-allowed"> {roomOpens[timing]}</span>).orElse(null)}</Verdict>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
         until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
         has to wait for its reader.</p>
@@ -328,7 +341,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
         item the class closed and makes it inert, so Tab skips its × while it slides away.
         The style sheet hides it with display: none, and allow-discrete makes that wait until any slide has
         ended.</ResultLine>}
-      {has(from) &&
+      {maybe(goes).mBind(() => maybe(room)).map(timing => <ResultLine key={timing} label="Its room:">each item is a
+        grid with one track, and the track is the room the banner takes: 1fr is open and 0fr is closed. The track and
+        the translate are two properties in one transition, so each can have its own delay. {roomWaits[timing]}
+      </ResultLine>).orElse(null)}
+      {(has(from) || has(room)) &&
         <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set
           the durations to 0s, and the banner opens in place.</ResultLine>}
       <ResultLine label="For a screen reader:">showing a popover announces nothing, so the site’s banner panel is also
