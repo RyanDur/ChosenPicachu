@@ -1,6 +1,6 @@
-import {expect, Page} from '@playwright/test';
+import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {galleryPage, hydration, partFoot, pillSwitch, siteFrame} from './__test_support';
+import {demosPage, galleryPage, hydration, partFoot, pillSwitch, recordPage, siteFrame} from './__test_support';
 
 test('a build chosen on the tables tab travels to the gallery and back, and the demos open on the tables tab the reader left', async ({page}) => {
   await page.goto('demos/tables/?demos-world=vanilla');
@@ -54,17 +54,12 @@ test('the rail on a page opened from a link saved with an old name carries the n
   expect(said.filter(href => /[?&]world=/.test(String(href)))).toEqual([]);
 });
 
-const toTheTablesFromTheRail = async (page: Page): Promise<void> => {
-  await siteFrame(page).railLink('Demos').click();
-  await page.getByRole('navigation', {name: 'demos', exact: true}).getByRole('link', {name: 'Tables', exact: true}).click();
-};
-
 test('a reader who chose the vanilla build and opens a door on the home page finds the demos holding that build', async ({page}) => {
   await page.goto('?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
   await page.getByRole('main').getByRole('link', {name: 'Read the Record', exact: true}).click();
-  await toTheTablesFromTheRail(page);
+  await demosPage(page).opensTheTablesFromTheRail();
 
   await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
 });
@@ -83,8 +78,8 @@ test('a reader who chose the vanilla build and follows a link within the Record 
   await page.goto('record/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
-  await page.getByRole('region', {name: 'The concert'}).getByRole('link', {name: 'the 1996 moment', exact: true}).click();
-  await toTheTablesFromTheRail(page);
+  await recordPage(page).concertLinkTo('the 1996 moment').click();
+  await demosPage(page).opensTheTablesFromTheRail();
 
   await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
 });
