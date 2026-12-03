@@ -391,6 +391,29 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(marked).not.toContain('.slides {');
   });
 
+  test('should write the chosen time’s class on the list in the HTML, so the room’s rules match it', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
+
+    expect(await bannerAtTheWindowsEdge.markedHtml()).toContain(
+      '<ul id="banners" class="saved from-top goes-down room-before" popover="manual">');
+  });
+
+  test('should mark the room’s track and the waits for its room in the CSS once “before the slide” is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
+
+    expect(await bannerAtTheWindowsEdge.markedRules()).toEqual(expect.arrayContaining([
+      ':where(.room-before, .room-with) .banner-item {', '.room-before .sliding-item {'
+    ]));
+  });
+
+  test('should mark the room’s track and one shared time in the CSS once “with the slide” is chosen', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=with')}/>);
+
+    expect(await bannerAtTheWindowsEdge.markedRules()).toEqual(expect.arrayContaining([
+      ':where(.room-before, .room-with) .banner-item {', '.room-with .sliding-item {'
+    ]));
+  });
+
   test('should mark nothing in the HTML while nothing is set', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
