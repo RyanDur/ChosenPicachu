@@ -66,7 +66,7 @@
   }
 
   .goes-down, .goes-up { flex-direction: column; }
-  .goes-right, .goes-left { flex-direction: row; }
+  .goes-right, .goes-left { flex-direction: row; flex-wrap: wrap; }
 
   :where(.goes-down, .goes-up, .goes-right, .goes-left) {
     align-items: center;
