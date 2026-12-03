@@ -124,6 +124,24 @@ describe('the workspace part', () => {
         + 'order. So does a bookmark of it.');
       expect(theWorkspacePart.linkIn(link, `https://reader.example${here}`)).toHaveAttribute('href', here);
     });
+
+    test('should leave the Practice tab the reader came from out of the link to this desk', async () => {
+      const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
+      render(<TestApp at={`${here}&practice-place=behavior`} environment={{origin: 'https://reader.example'}}/>);
+
+      const link = await theWorkspacePart.description('The link to this desk:');
+
+      expect(theWorkspacePart.linkIn(link, `https://reader.example${here}`)).toHaveAttribute('href', here);
+    });
+
+    test('should show the link to this desk as it opens, without the Demos place the address held', async () => {
+      const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
+      render(<TestApp at={`${here}&demos-place=tables/menu`} environment={{origin: 'https://reader.example'}}/>);
+
+      const link = await theWorkspacePart.description('The link to this desk:');
+
+      expect(theWorkspacePart.linkIn(link, `https://reader.example${here}`)).toHaveAttribute('href', here);
+    });
   });
 
   test('should offer a messy desk to try, keeping the reader\'s other dials', async () => {
