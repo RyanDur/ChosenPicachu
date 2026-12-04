@@ -2,7 +2,8 @@ import {render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryRefuses} from '@__test_support/server';
-import {demosAt, feedIsSubscribed} from '@pages/Demos/__test_support';
+import {appAddress} from '@__test_support/address';
+import {chartPageAt, demosAt, feedIsSubscribed} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {stillTable} from '../Builds/__test_support/still-table';
@@ -123,5 +124,6 @@ describe('the live table on its part', () => {
     await userEvent.click(await screen.findByRole('link', {name: 'Charts part 2'}));
 
     expect(await screen.findByRole('heading', {name: 'Open a socket', level: 2})).toBeInTheDocument();
+    expect(appAddress.shown()).toBe(chartPageAt('open-a-socket', '?demos-world=react'));
   });
 });
