@@ -43,12 +43,10 @@ import directionWordSource from './DirectionWord.tsx?sample';
 import liveScriptSource from './Builds/LiveTable/Vanilla/live.main.ts?sample';
 import stillCss from './Builds/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
-import {actionSaid, StoreRecipe, Term, TradePath} from './Recipe';
+import {StoreRecipe, Term, TradePath} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableInItsWorld} from './LiveTableInItsWorld';
-import {marketReads} from '@pages/Demos/Market';
-import {useMarketRead} from '@pages/Demos/Market/Trading';
 import {WorldDial} from './WorldDial';
 
 const opensTheSocket = 'price';
@@ -190,9 +188,7 @@ const workingCode: Record<World, readonly string[]> = {
     .map(({path}) => path)
 };
 
-const ReactTradePath: FC = () => <TradePath action={actionSaid.of(useMarketRead(marketReads.lastDelivery))}/>;
-
-const TradePathInItsWorld: FC = () => useControls().world === 'react' ? <ReactTradePath/> : <TradePath/>;
+const TradePathInItsWorld: FC = () => useControls().world === 'react' ? <TradePath/> : null;
 
 const TheCode: FC = () => {
   const {world} = useControls();
@@ -209,9 +205,9 @@ const TheCode: FC = () => {
 export const LiveTablePart: FC = () => <>
   <LiveExhibit>
     {opening}
-    <TradePathInItsWorld/>
     <p className="caption uppercase muted-ink">The table · a number the newest trade raised is green, and one it
       lowered is orange</p>
+    <TradePathInItsWorld/>
     <LiveTableInItsWorld/>
     <p className="paragraph">The lookbacks nearest the top change most. A new trade always lands in “this minute”, and
       an old one leaves it, while the session only grows.</p>

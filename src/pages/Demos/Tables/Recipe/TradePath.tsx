@@ -1,28 +1,26 @@
 import {FC} from 'react';
-import {has} from '@ryandur/sand';
+import {marketReads} from '@pages/Demos/Market';
+import {useMarketRead} from '@pages/Demos/Market/Trading';
+import {tradePathSaid} from '../Builds';
 import './TradePath.css';
 
-type Step = {name: string; says?: string};
+type Step = {name: string; says: string};
 
-type TradePathProps = {
-  action?: string;
-};
-
-const stepsWith = (action?: string): readonly Step[] => [
-  {name: '1 · the socket', says: 'a message passes its checks'},
-  {name: '2 · an action', says: action},
-  {name: '3 · the store'},
-  {name: '4 · a read', says: '5 rows worked out from them'},
-  {name: '5 · the table'}
-];
-
-export const TradePath: FC<TradePathProps> = ({action}) =>
-  <figure className="trade-path-drawing">
+export const TradePath: FC = () => {
+  const steps: readonly Step[] = [
+    {name: '1 · the socket', says: 'a message passes its checks'},
+    {name: '2 · an action', says: tradePathSaid.action(useMarketRead(marketReads.lastDelivery))},
+    {name: '3 · the store', says: tradePathSaid.store(useMarketRead(marketReads.tradesInTheHour))},
+    {name: '4 · a read', says: '5 rows worked out from them'},
+    {name: '5 · the table', says: tradePathSaid.table(useMarketRead(marketReads.cellsWritten))}
+  ];
+  return <figure className="trade-path-drawing">
     <ol aria-label="The path of a trade" className="trade-path">
-      {stepsWith(action).map(({name, says}) =>
+      {steps.map(({name, says}) =>
         <li className="trade-path-step card hairline-edged rounded-corners" key={name}>
           <strong className="caption uppercase muted-ink">{name}</strong>
-          {has(says) && <p className="trade-path-says caption">{says}</p>}
+          <p className="trade-path-says caption">{says}</p>
         </li>)}
     </ol>
   </figure>;
+};
