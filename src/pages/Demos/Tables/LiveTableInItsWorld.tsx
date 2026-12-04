@@ -4,7 +4,9 @@ import {LiveTable, useLiveSnapshot} from './Builds/LiveTable';
 import {TableSnapshot} from './Builds/StillTable';
 import {liveTableFrame} from './Builds/LiveTable/Vanilla';
 import {TableFrame, TableFrameSource} from './Frame';
-import {LiveTableCaption, TradePathBeforeTheFirstTrade} from './Recipe';
+import {TradePath, TradePathBeforeTheFirstTrade} from './Recipe';
+
+const theTableIsMarked = 'The table · a number the newest trade raised is green, and one it lowered is orange';
 
 const ReactLiveTable: FC = () =>
   <TableSnapshot value={useLiveSnapshot()}>
@@ -13,6 +15,14 @@ const ReactLiveTable: FC = () =>
 
 export const LiveTableInItsWorld: FC = () => useControls().world === 'vanilla'
   ? <TableFrameSource value={liveTableFrame}>
-    <TableFrame><TradePathBeforeTheFirstTrade/><LiveTableCaption/><LiveTable/></TableFrame>
+    <TableFrame>
+      <TradePathBeforeTheFirstTrade/>
+      <p className="caption uppercase muted-ink">{theTableIsMarked}</p>
+      <LiveTable/>
+    </TableFrame>
   </TableFrameSource>
-  : <ReactLiveTable/>;
+  : <>
+    <TradePath/>
+    <p className="caption uppercase muted-ink">{theTableIsMarked}</p>
+    <ReactLiveTable/>
+  </>;
