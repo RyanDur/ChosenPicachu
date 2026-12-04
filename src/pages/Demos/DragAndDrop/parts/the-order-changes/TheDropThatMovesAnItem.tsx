@@ -1,4 +1,4 @@
-import {DragEvent, FC} from 'react';
+import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
@@ -7,7 +7,6 @@ import {DemoTopics} from '@pages/Demos';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
-import {orderAfterDrop} from './order-after-drop';
 
 const theDrop = ['ignored', 'moves'] as const;
 
@@ -61,18 +60,7 @@ const scripts: Record<TheDrop, Line[]> = {
   ]
 };
 
-const accepting = (event: DragEvent): void => {
-  event.preventDefault();
-  event.dataTransfer.dropEffect = 'move';
-};
-
 const useTheDrop = () => useExhibitStep('demos-the-drop', choices, 'moves');
-
-const TheWindow: FC = () => {
-  const moves = useTheDrop().step === 'moves';
-  return <ThreeItemsWindow overItem={accepting} orderAfterDrop={({data, onto, order, sent}) =>
-    moves ? orderAfterDrop({order, sent, lifted: data.getData('text/plain'), onto}) : order}/>;
-};
 
 export const TheDropThatMovesAnItem: FC = () => {
   const {step: drop, choose} = useTheDrop();
@@ -88,7 +76,7 @@ export const TheDropThatMovesAnItem: FC = () => {
         the array redraws the list in the new order.</p>
       <p className="caption uppercase" aria-hidden="true">The drop</p>
       <PillGlider label="The drop" name="the-drop" choices={choices} chosen={drop} onChosen={choose}/>
-      <TheWindow key={drop}/>
+      <ThreeItemsWindow key={drop} accepts moves={drop === 'moves'}/>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[drop]}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>
