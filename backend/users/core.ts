@@ -30,11 +30,11 @@ export const without = (roster: Roster, id: string): Roster =>
     .map(known => ({...known, friends: known.friends.filter(friend => friend !== id)}))
     .filter(known => known.id !== id);
 
-const randomNumberFromRange = (min: number, max = 6) => draws.numberBetween({min, max: min + max - 1});
+const countFrom = (least: number, howMany = 6) => draws.numberBetween({min: least, max: least + howMany - 1});
 const generator = new AvatarGenerator();
 
 const createDetails = (num = 10) =>
-  Array.from({length: randomNumberFromRange(2, num)}, () => draws.sentence()).join(' ');
+  Array.from({length: countFrom(2, num)}, () => draws.sentence()).join(' ');
 
 const named = (firstName: string, lastName: string): Person => ({
   firstName,
@@ -73,5 +73,5 @@ export const createUser = (
   });
 };
 
-export const createRandomUsers = (num = randomNumberFromRange(3, 15)): User[] =>
+export const createRandomUsers = (num = countFrom(3, 15)): User[] =>
   [...Array(num)].map(() => createUser(draws.pick([true, false])));

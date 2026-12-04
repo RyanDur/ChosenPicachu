@@ -24,19 +24,19 @@ const hashOf = (phrase: string): number =>
   Array.from({length: phrase.length}, (_, at) => phrase.charCodeAt(at))
     .reduce((hash, code) => Math.imul(hash ^ code, 0x01000193), 0x811c9dc5) >>> 0;
 
-const stepped = (position: number): number => (position + 0x6d2b79f5) >>> 0;
+const stepped = (state: number): number => (state + 0x6d2b79f5) >>> 0;
 
-const mixed = (position: number): number => {
-  const first = Math.imul(position ^ (position >>> 15), 1 | position);
+const mixed = (state: number): number => {
+  const first = Math.imul(state ^ (state >>> 15), 1 | state);
   const second = (first + Math.imul(first ^ (first >>> 7), 61 | first)) ^ first;
   return ((second ^ (second >>> 14)) >>> 0) / 4294967296;
 };
 
 const rollFrom = (start: number): Roll => {
-  const position = store<number, Rolled>({slice: {initial: start, reduce: stepped}});
+  const rolling = store<number, Rolled>({slice: {initial: start, reduce: stepped}});
   return () => {
-    position.dispatch(rolled());
-    return mixed(position.state);
+    rolling.dispatch(rolled());
+    return mixed(rolling.state);
   };
 };
 
@@ -87,12 +87,12 @@ const news: readonly string[] = [...phrases, ...catchPhrases, ...quotes];
 
 type Draws = {
   readonly pick: <Card>(pool: readonly Card[]) => Card;
-  readonly numberBetween: (range: {min: number; max: number}) => number;
+  readonly numberBetween: (bounds: {min: number; max: number}) => number;
   readonly paragraph: () => string;
   readonly decked: <Card>(pool: readonly Card[]) => () => Card;
   readonly wordDeck: () => () => string;
   readonly sentence: () => string;
-  readonly dateBetween: (span: {from: Date; to: Date}) => Date;
+  readonly dateBetween: (between: {from: Date; to: Date}) => Date;
 };
 
 const drawsWith = (roll: Roll): Draws => {
