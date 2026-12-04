@@ -28,10 +28,10 @@ const carrying = (params: URLSearchParams, hash: string) => (pathname: string): 
 const openedStories = (params: URLSearchParams): string[] =>
   maybe(params.get(retiredChoices.openedStories)).orElse('').split(',');
 
-const pageForNamedTutorial = (params: URLSearchParams, hash: string): Maybe<string> =>
+const pageForNamedTutorial = (params: URLSearchParams, hash: string): Maybe<Path> =>
   maybe(params.get(retiredChoices.tutorial))
     .mBind(name => tableTutorials.called(name, hash, openedStories(params)))
-    .map(tableTutorials.addressOf);
+    .map(tutorial => carrying(params, tableTutorials.fragmentOn(tutorial, hash))(tableTutorials.addressOf(tutorial)));
 
 const pageTelling = (story: string): Maybe<string> => maybe(tellers.get(story)).map(tableParts.addressOf);
 
@@ -65,9 +65,8 @@ export const ToMovedAddress: FC = () => {
   const location = useLocation();
   const hydrated = useHydrated();
   const keepingTheFragment = carrying(params, fragmentOnItsPage(location.hash));
-  const leavingAStation = carrying(params, stationed.has(location.hash) ? '' : location.hash);
   const moved = pageForFragment(location.hash).map(keepingTheFragment)
-    .or(() => pageForNamedTutorial(params, location.hash).map(leavingAStation))
+    .or(() => pageForNamedTutorial(params, location.hash))
     .or(() => placeForStation(params, location.hash))
     .or(() => pageForNamedStory(params, location).map(keepingTheFragment));
   useLiveChoices(retiredChoices, moved.isNothing);
