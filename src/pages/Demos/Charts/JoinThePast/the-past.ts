@@ -1,5 +1,5 @@
 import {Maybe, maybe, not} from '@ryandur/sand';
-import {Candle, candles, coinbase, Period} from '@pages/Demos/Market';
+import {Candle, candles, coinbase, Period, periods} from '@pages/Demos/Market';
 import {Past} from '../../ReaderSettings';
 import {madeUpFeed} from '../OpenASocket';
 
@@ -15,14 +15,15 @@ export type Joined = {
   meetAt: Maybe<number>;
 };
 
-const aMinute = 60_000;
+const thePeriod = Period.hour;
+const aBucket = periods.bucketMilliseconds[thePeriod];
 const shown = 7;
 const messagesAtTheStart = 9;
 
 type Prices = Pick<Candle, 'open' | 'high' | 'low' | 'close'>;
 
-const fetchedAt = (minutesBefore: number, prices: Prices): Candle =>
-  ({openedAt: madeUpFeed.opening - minutesBefore * aMinute, ...prices, volume: 1});
+const fetchedAt = (bucketsBefore: number, prices: Prices): Candle =>
+  ({openedAt: madeUpFeed.opening - bucketsBefore * aBucket, ...prices, volume: 1});
 
 const fetchedCandles: readonly Candle[] = [
   fetchedAt(4, {open: 98, high: 101, low: 97, close: 100}),
@@ -36,13 +37,13 @@ const fetchedCandles: readonly Candle[] = [
 const liveCandles = (): readonly Candle[] => candles.bucketTrades(
   Array.from({length: messagesAtTheStart}, (_, at) => madeUpFeed.messageAt(at))
     .flatMap(({text}) => coinbase.decodeTrade(text).map(trade => [trade]).orElse([])),
-  aMinute);
+  aBucket);
 
 const seeds: Record<Past, readonly Candle[]> = {'fetched': fetchedCandles, 'not-fetched': []};
 
 const joined = (seed: readonly Candle[]): Joined => {
   const live = liveCandles();
-  const merged = candles.mergeLive(seed, live, Period.hour);
+  const merged = candles.mergeLive(seed, live, thePeriod);
   const kept = merged.slice(-shown);
   const dropped = seed.filter(candle => not(merged.includes(candle)));
   const minuteOf = (candle: Candle): Minute => ({candle, kind: seed.includes(candle) ? 'fetched' : 'live'});
