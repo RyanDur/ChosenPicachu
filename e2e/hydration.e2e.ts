@@ -4,7 +4,8 @@ import {pages} from './pages';
 import {accordions, siteFrame, twoFramesLater} from './__test_support';
 
 const addressesBesideThePages = [
-  'gallery/?gallery-page=1&gallery-size=8&gallery-tab=aic', 'gallery/O9138?gallery-tab=vam', 'games/colorGame', 'demos/tables/sort/', 'demos/tables/sort/#sort-row-story'
+  'gallery/?gallery-page=1&gallery-size=8&gallery-tab=aic', 'gallery/O9138?gallery-tab=vam', 'games/colorGame', 'demos/tables/sort/', 'demos/tables/sort/#sort-row-story',
+  'demos/tables/column/?demos-world=vanilla'
 ];
 
 for (const path of [...pages.map(({path}) => path), ...addressesBesideThePages]) {
