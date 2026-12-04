@@ -104,6 +104,15 @@ const returnsANewValue = ':not([callee.object.name="http"][callee.property.name=
 const mutation = [
   {selector: 'VariableDeclaration[kind!="const"]', message: `${noMutation}; name each value with const.`},
   {selector: 'AssignmentExpression:not([left.type="MemberExpression"]), UpdateExpression', message: `${noMutation}.`},
+  {
+    selector: ':matches(ForOfStatement, ForInStatement)[left.type!="VariableDeclaration"]',
+    message: `${noMutation}; declare the loop's value with const.`
+  },
+  {
+    selector: 'CallExpression[callee.property.name=/^(call|apply)$/][callee.object.object.property.name="prototype"]' +
+      `[callee.object.property.name=/^(${mutators})$/]`,
+    message: `${noMutation}.`
+  },
   {selector: 'UnaryExpression[operator="delete"]', message: `${noMutation}; leave the name out of a new object.`},
   {
     selector: 'AssignmentExpression[left.type="MemberExpression"]' +
@@ -112,8 +121,9 @@ const mutation = [
     message: `${noMutation}. Only a field named in platformFields, or a dataset entry written by name, passes.`
   },
   {
-    selector: `CallExpression[callee.property.name=/^(${mutators})$/]:not([callee.object.property.name="classList"])` +
-      orderedCopy + returnsANewValue,
+    selector: 'CallExpression' +
+      `:matches([callee.property.name=/^(${mutators})$/], [callee.property.value=/^(${mutators})$/])` +
+      ':not([callee.object.property.name="classList"])' + orderedCopy + returnsANewValue,
     message: `${noMutation}: map, filter, concat, toSorted() or toReversed() for an ordered copy, or a Map or ` +
       'URLSearchParams built from entries.'
   },
@@ -123,8 +133,10 @@ const mutation = [
     message: `${noMutation}; spread into a new object.`
   },
   {
-    selector: 'CallExpression[callee.object.name="Object"][callee.property.name=/^define(Property|Properties)$/], ' +
-      'CallExpression[callee.object.name="Reflect"][callee.property.name=/^(set|deleteProperty|defineProperty)$/]',
+    selector: 'CallExpression[callee.object.name="Object"]' +
+      '[callee.property.name=/^(defineProperty|defineProperties|setPrototypeOf)$/], ' +
+      'CallExpression[callee.object.name="Reflect"]' +
+      '[callee.property.name=/^(set|deleteProperty|defineProperty|setPrototypeOf)$/]',
     message: `${noMutation}; spread into a new object.`
   }
 ];
