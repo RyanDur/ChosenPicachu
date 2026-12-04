@@ -17,6 +17,7 @@ import {tradeHistoryRefuses} from '@__test_support/server';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {appAddress} from '@__test_support/address';
 import {outOfReadingOrder} from '@__test_support/reading-order';
+import {paragraphReading} from '@__test_support/paragraph';
 
 describe('a list of charts', () => {
   test('the trader starts with one chart', async () => {
@@ -407,6 +408,24 @@ describe('a list of charts', () => {
 
       expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('join-the-past'));
+    });
+
+    test('should send the reader to part 4 for grouping the live trades into candles', async () => {
+      const story = await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
+
+      await chartsDesk.followInStory(story, 'Part 4');
+
+      expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets'));
+    });
+
+    test('should say in one sentence that part 4 groups the trades into candles, each close a point', async () => {
+      await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
+
+      expect(paragraphReading('Part 4 groups the live trades into one candle for each bucket with bucketTrades, and '
+        + 'each candle’s close is one point on the line.')).toBeInTheDocument();
     });
 
     test('should send the reader to part 2 for the socket and its checks', async () => {

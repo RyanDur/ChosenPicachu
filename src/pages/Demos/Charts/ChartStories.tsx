@@ -52,6 +52,7 @@ const remembersTheFoldAt = accordionParts.addressOf(remembersTheFold);
 const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
 const socketPart = chartsBook.openASocket;
 const pastPart = chartsBook.joinThePast;
+const bucketsPart = chartsBook.groupTradesIntoBuckets;
 
 const PriceStory: FC = () =>
   <Story titleId="graph-price-story"
@@ -107,12 +108,11 @@ const PriceStory: FC = () =>
       <Step>
         <StepHeading title="Group the live trades into candles"/>
         <Words>
-          <Want>Raw trades arrive too fast to draw. The line needs one point for each bucket of time.</Want>
-          <Says><code className="monospaced">bucketTrades</code> goes through the live trades in order and makes one
-            candle for each bucket. <code className="monospaced">bucketOpening</code> finds a trade’s bucket by
-            rounding its time down to the start of the bucket. The first trade in a bucket opens the candle. Each
-            later one raises its high or lowers its low if it has to, becomes its close, and adds to its volume.</Says>
-          <Says>One candle for each bucket is one point for each bucket, which is all a line needs.</Says>
+          <Want>The line needs one point for each bucket of time.</Want>
+          <Says><DemoLink
+            to={chartsBook.address(bucketsPart)}>Part {chartsBook.ordinalOf(bucketsPart)}</DemoLink> groups the live
+            trades into one candle for each bucket with <code className="monospaced">bucketTrades</code>, and each
+            candle’s close is one point on the line.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
