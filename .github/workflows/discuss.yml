@@ -148,13 +148,12 @@ jobs:
     steps:
       - name: Rerun the head's review job, so the review reads the agreement
         run: |
-          # GitHub answers a read with a server error at times, so a read that fails that way is tried again;
-          # any other failure, such as a missing run or a refused token, ends the step at once
+          # GitHub answers a read with a server error or a rate limit at times
           ask() {
             for try in $(seq 20); do
               if out=$("$@" 2> "$RUNNER_TEMP/ask.err"); then printf '%s\n' "$out"; return 0; fi
               cat "$RUNNER_TEMP/ask.err" >&2
-              if ! grep -qE 'HTTP 5[0-9]{2}|status code: 5[0-9]{2}|error connecting|connection reset|i/o timeout|unexpected EOF' "$RUNNER_TEMP/ask.err"; then
+              if ! grep -qE 'HTTP 5[0-9]{2}|status code: 5[0-9]{2}|error connecting|connection reset|connection refused|i/o timeout|TLS handshake timeout|context deadline exceeded|unexpected EOF|rate limit|HTTP 429' "$RUNNER_TEMP/ask.err"; then
                 echo "\`$*\` failed: $(head -n 1 "$RUNNER_TEMP/ask.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
                 return 1
               fi
@@ -202,7 +201,7 @@ jobs:
               rerunFrom=$(ask gh run view "$run" --json attempt -q .attempt) || exit 1
               if gh run rerun --job "$id" 2> "$RUNNER_TEMP/rerun.err"; then exit 0; fi
               cat "$RUNNER_TEMP/rerun.err" >&2
-              if ! grep -qE 'HTTP 5[0-9]{2}|status code: 5[0-9]{2}|error connecting|connection reset|i/o timeout|unexpected EOF' "$RUNNER_TEMP/rerun.err"; then
+              if ! grep -qE 'HTTP 5[0-9]{2}|status code: 5[0-9]{2}|error connecting|connection reset|connection refused|i/o timeout|TLS handshake timeout|context deadline exceeded|unexpected EOF|rate limit|HTTP 429' "$RUNNER_TEMP/rerun.err"; then
                 echo "\`gh run rerun --job $id\` failed: $(head -n 1 "$RUNNER_TEMP/rerun.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
                 exit 1
               fi
