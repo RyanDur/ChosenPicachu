@@ -6,8 +6,7 @@ const {loadEnv} = require('vite');
 const {rolldown} = require('rolldown');
 const {usersServer} = require('./src/pages/Users/usersServer.ts');
 const {practiceDrawings} = require('./src/pages/Practice/drawings/practiceDrawings.ts');
-const {browserslistToTargets, transform} = require('lightningcss');
-const browserslist = require('browserslist');
+const {forTheSiteBrowsers} = require('./scripts/frame-css.cjs');
 const react = require('@vitejs/plugin-react').default;
 const svgr = require('vite-plugin-svgr');
 const {has, maybe, not} = require('@ryandur/sand');
@@ -133,9 +132,7 @@ const frameCss = () => ({
     if (id.startsWith('\0framecss')) {
       const path = id.slice('\0framecss'.length, -'.js'.length);
       this.addWatchFile(path);
-      const {code} =
-        transform({filename: path, code: readFileSync(path), targets: browserslistToTargets(browserslist())});
-      return `export default ${JSON.stringify(code.toString())};`;
+      return `export default ${JSON.stringify(forTheSiteBrowsers(path, readFileSync(path, 'utf8')))};`;
     }
   }
 });
