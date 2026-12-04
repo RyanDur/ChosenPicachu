@@ -93,8 +93,7 @@ const platformFields = 'textContent|value|defaultValue|checked|open|hidden|tabIn
 const dateSetters = ['FullYear', 'Month', 'Date', 'Hours', 'Minutes', 'Seconds', 'Milliseconds']
   .flatMap(part => [`set${part}`, `setUTC${part}`]).concat('setTime').join('|');
 const mutators = `push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|delete|add|clear|append|${dateSetters}`;
-const freshArray = 'map|filter|flatMap|slice|concat|split|keys|values|entries|from|' +
-  'toSorted|toReversed|toSpliced|with|flat';
+const freshArray = 'map|filter|flatMap|flat|slice|concat|split|keys|values|entries|from';
 const orderedCopy = ':not([callee.property.name=/^(sort|reverse)$/]:matches([callee.object.type="ArrayExpression"], ' +
   `[callee.object.type="CallExpression"][callee.object.callee.property.name=/^(${freshArray})$/]))`;
 // http's delete is HTTP's DELETE.
@@ -124,8 +123,8 @@ const mutation = [
     selector: 'CallExpression' +
       `:matches([callee.property.name=/^(${mutators})$/], [callee.property.value=/^(${mutators})$/])` +
       ':not([callee.object.property.name="classList"])' + orderedCopy + returnsANewValue,
-    message: `${noMutation}: map, filter, concat, toSorted() or toReversed() for an ordered copy, or a Map or ` +
-      'URLSearchParams built from entries.'
+    message: `${noMutation}: map, filter, concat, [...list].sort() for a sorted copy, or a Map or URLSearchParams ` +
+      'built from entries.'
   },
   {
     selector: 'CallExpression[callee.object.name="Object"][callee.property.name="assign"]' +
