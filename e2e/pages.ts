@@ -128,7 +128,7 @@ export const pages: readonly SitePage[] = [
     name: 'group trades into buckets',
     path: 'demos/charts/group-trades-into-buckets/',
     ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'Group trades into buckets, and let the script set the numbers'})
+    loaded: page => page.getByRole('region', {name: 'The chart, drawn by the feed'})
   },
   {name: 'price chart tutorial', path: 'demos/charts/price/', ready: 'main', loaded: page => demosPage(page).recipeStory},
   {name: 'candles chart tutorial', path: 'demos/charts/candles/', ready: 'main', loaded: page => demosPage(page).recipeStory},

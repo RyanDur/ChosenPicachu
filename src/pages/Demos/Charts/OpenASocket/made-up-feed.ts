@@ -1,5 +1,5 @@
 import {attempt, Maybe, maybe, nothing} from '@ryandur/sand';
-import {coinbase} from '@pages/Demos/Market';
+import {coinbase, Trade} from '@pages/Demos/Market';
 
 type WrongOnPurpose = 'notJson' | 'notAMatch' | 'noPrice' | 'priceNotANumber';
 
@@ -73,4 +73,8 @@ const stopOf = ({text, wrong}: MadeUpMessage): string[] => passesEveryCheck(text
 const traceOf = (message: MadeUpMessage): string =>
   [...passedWords.slice(0, checksPassed(message.text)), ...stopOf(message)].join(' → ');
 
-export const madeUpFeed = {opening: theOpening, messageAt, kept, saidOf, traceOf};
+const tradesAmong = (arrived: number): readonly Trade[] =>
+  Array.from({length: arrived}, (_, at) => messageAt(at))
+    .flatMap(({text}) => coinbase.decodeTrade(text).map(trade => [trade]).orElse([]));
+
+export const madeUpFeed = {opening: theOpening, messageAt, tradesAmong, kept, saidOf, traceOf};

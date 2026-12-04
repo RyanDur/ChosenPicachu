@@ -17,3 +17,16 @@ test('a reader follows the join part on to the fourth, which groups trades into 
     level: 2, name: 'Group trades into buckets, and let the script set the numbers', exact: true
   })).toBeVisible();
 });
+
+test('a reader waits with the connection open, and the trades that arrive start a new bucket', async ({page}) => {
+  await page.clock.install({time: theOpening});
+  await page.clock.pauseAt(theOpening);
+  await page.goto('demos/charts/group-trades-into-buckets/');
+  await siteFrame(page).hydrated();
+  const theChart = page.getByRole('region', {name: 'The chart, drawn by the feed'});
+  await expect(theChart).toContainText('8 trades so far, in 3 live buckets.');
+
+  await page.clock.runFor(3000);
+
+  await expect(theChart).toContainText('9 trades so far, in 4 live buckets.');
+});

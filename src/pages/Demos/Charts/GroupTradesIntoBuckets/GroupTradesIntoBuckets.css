@@ -1,0 +1,4 @@
+.drawn-by-the-feed {
+  display: grid;
+  row-gap: var(--base-x-2);
+}
