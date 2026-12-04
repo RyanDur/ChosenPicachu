@@ -14,10 +14,7 @@ const theDrop = ['ignored', 'moves'] as const;
 
 type TheDrop = typeof theDrop[number];
 
-const rules: Record<TheDrop, ThreeItemsRules> = {
-  ignored: {accepts: true, moves: false, makesRoom: false, readsOnDragOver: false},
-  moves: {accepts: true, moves: true, makesRoom: false, readsOnDragOver: false}
-};
+const rules: Record<TheDrop, ThreeItemsRules> = {ignored: 'takes the drop', moves: 'moves on the drop'};
 
 const told: Record<TheDrop, Told> = {
   ignored: {

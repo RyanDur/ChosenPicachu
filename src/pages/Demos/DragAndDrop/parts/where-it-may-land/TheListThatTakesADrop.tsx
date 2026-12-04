@@ -14,10 +14,7 @@ const theItems = ['refuse', 'accept'] as const;
 
 type TheItems = typeof theItems[number];
 
-const rules: Record<TheItems, ThreeItemsRules> = {
-  refuse: {accepts: false, moves: false, makesRoom: false, readsOnDragOver: false},
-  accept: {accepts: true, moves: false, makesRoom: false, readsOnDragOver: false}
-};
+const rules: Record<TheItems, ThreeItemsRules> = {refuse: 'refuses the drop', accept: 'takes the drop'};
 
 const told: Record<TheItems, Told> = {
   refuse: {

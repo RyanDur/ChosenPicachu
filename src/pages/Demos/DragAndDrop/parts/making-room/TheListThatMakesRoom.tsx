@@ -14,8 +14,8 @@ const makingRoom = ['drop', 'hover'] as const;
 type MakingRoom = typeof makingRoom[number];
 
 const rules: Record<MakingRoom, ThreeItemsRules> = {
-  drop: {accepts: true, moves: true, makesRoom: false, readsOnDragOver: true},
-  hover: {accepts: true, moves: false, makesRoom: true, readsOnDragOver: true}
+  drop: 'moves on the drop, reading during the drag',
+  hover: 'makes room as we hover'
 };
 
 const told: Record<MakingRoom, Told> = {
