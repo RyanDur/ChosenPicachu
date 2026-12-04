@@ -1,7 +1,6 @@
 import {FC} from 'react';
 import {PartItself} from '@pages/Demos/PartItself';
 import {PartOpening} from '@pages/Demos/PartOpening';
-import {PartFoot} from '@pages/Demos/PartFoot';
 import {TheItemThatLifts} from './TheItemThatLifts';
 
 export const ListItemThatDrags: FC = () =>
@@ -11,5 +10,4 @@ export const ListItemThatDrags: FC = () =>
         it before we write any script.</p>
     </PartOpening>
     <TheItemThatLifts/>
-    <PartFoot/>
   </PartItself>;
