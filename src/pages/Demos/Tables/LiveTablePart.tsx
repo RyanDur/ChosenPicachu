@@ -38,6 +38,7 @@ import liveTableCss from './Builds/LiveTable/Vanilla/live-table.css?sample';
 import tradePathSaidSource from './Builds/trade-path-said.ts?sample';
 import tradePathCss from './Recipe/TradePath.css?sample';
 import tradePathSource from './Recipe/TradePath.tsx?sample';
+import tradePathDrawingSource from './Recipe/TradePathDrawing.tsx?sample';
 import fillSource from './Builds/LiveTable/Vanilla/fill.ts?sample';
 import numberCellSource from './Frame/table/number-cell.ts?sample';
 import headerCellLookSource from './Builds/StillTable/headerCellLook.ts?sample';
@@ -199,8 +200,8 @@ const marketCode = [marketActionsSource, exchangeSource, liveTradesSource, recen
   marketStoreSource, heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [inItsWorldSource, liveTableSource, tradePathSource, tradePathSaidSource, headerCellLookSource,
-    rowHeaderLookSource, numberCellLookSource, directionWordSource, useTableSnapshotSource, tableSnapshotSource,
+  react: [inItsWorldSource, liveTableSource, tradePathSource, tradePathDrawingSource, tradePathSaidSource,
+    headerCellLookSource, rowHeaderLookSource, numberCellLookSource, directionWordSource, useTableSnapshotSource, tableSnapshotSource,
     liveSnapshotSource, marketReadSource, stillSnapshotSource, ...marketCode, stillCss, tradePathCss, surfaceCss]
     .map(({path}) => path),
   vanilla: [liveHtml, liveScriptSource, fillSource, numberCellSource, ...marketCode, marketRefusalSource,

@@ -23,6 +23,12 @@ const theLivePartStreaming = async () => {
 };
 
 describe('the live table on its part', () => {
+  test('shows the path of a trade in the vanilla world before its frame stands', async () => {
+    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
+
+    expect(await screen.findByRole('list', {name: 'The path of a trade'})).toBeInTheDocument();
+  });
+
   test('fills its numbers from the market’s recent trades', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     render(<TestApp at={theLivePart}/>);

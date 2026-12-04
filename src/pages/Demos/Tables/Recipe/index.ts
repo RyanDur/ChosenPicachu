@@ -10,4 +10,5 @@ export {DesignAsk} from './DesignAsk';
 export {TablesStories} from './TablesStories';
 export {Term} from './Term';
 export {TradePath} from './TradePath';
+export {TradePathBeforeTheFirstTrade} from './TradePathBeforeTheFirstTrade';
 export {StoreRecipe} from './StoreRecipe';
