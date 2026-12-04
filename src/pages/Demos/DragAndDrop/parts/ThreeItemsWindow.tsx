@@ -1,12 +1,20 @@
 import {DragEvent, FC} from 'react';
 import {classNames} from '@components';
 import {not} from '@ryandur/sand';
-import {eventsSent} from './events-sent';
+import {EventsSent, eventsSent} from './events-sent';
 import {threeItems} from './three-items';
 import {useThreeItems} from './ThreeItemsContext';
-import {useThreeItemsHandling} from './ThreeItemsRules';
+import {MovesBy, useThreeItemsHandling} from './ThreeItemsRules';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
+
+type AtTheDrop = {readonly event: DragEvent<HTMLElement>; readonly sent: EventsSent};
+
+const carried: Record<MovesBy, (atTheDrop: AtTheDrop) => string | undefined> = {
+  nothing: () => undefined,
+  'the payload': ({event}) => event.dataTransfer.getData('text/plain'),
+  'the held item': ({sent}) => eventsSent.itemHeld(sent).either(held => held, () => undefined)
+};
 
 const dragoverAt = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
   const {left, width} = currentTarget.getBoundingClientRect();
@@ -15,7 +23,7 @@ const dragoverAt = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: n
 
 export const ThreeItemsWindow: FC = () => {
   const {items: {order, sent}, dispatch} = useThreeItems();
-  const {accepts, moves, makesRoom, readsOnDragOver} = useThreeItemsHandling();
+  const {accepts, movesBy, makesRoom, readsOnDragOver} = useThreeItemsHandling();
 
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">
@@ -45,7 +53,7 @@ export const ThreeItemsWindow: FC = () => {
             }}
             onDrop={event => {
               event.preventDefault();
-              dispatch(threeItems.dropped(letter, moves ? event.dataTransfer.getData('text/plain') : undefined));
+              dispatch(threeItems.dropped(letter, carried[movesBy]({event, sent})));
             }}
             onDragEnd={() => dispatch(threeItems.ended)}>{letter}</li>)}
       </ol>

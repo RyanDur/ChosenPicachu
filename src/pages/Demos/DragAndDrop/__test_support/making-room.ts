@@ -17,13 +17,13 @@ const theItems = async (): Promise<HTMLElement[]> => within(
 const itemNamed = async (name: string): Promise<HTMLElement> =>
   (await theItems()).filter(({textContent}) => textContent === name)[0];
 
-const carrying = (name: string) => ({dataTransfer: {setData: () => undefined, getData: () => name}});
+const reading = (payload: string) => ({dataTransfer: {setData: () => undefined, getData: () => payload}});
 
-const dropOnto = async (lifted: string, onto: string): Promise<void> => {
-  fireEvent.dragStart(await itemNamed(lifted), carrying(lifted));
-  fireEvent.dragOver(await itemNamed(onto), carrying(lifted));
-  fireEvent.drop(await itemNamed(onto), carrying(lifted));
-  fireEvent.dragEnd(await itemNamed(lifted), carrying(lifted));
+const dropOnto = async (lifted: string, onto: string, payloadReads = lifted): Promise<void> => {
+  fireEvent.dragStart(await itemNamed(lifted), reading(payloadReads));
+  fireEvent.dragOver(await itemNamed(onto), reading(payloadReads));
+  fireEvent.drop(await itemNamed(onto), reading(payloadReads));
+  fireEvent.dragEnd(await itemNamed(lifted), reading(payloadReads));
 };
 
 const order = async (): Promise<string[]> => (await theItems()).map(({textContent}) => textContent ?? '');
