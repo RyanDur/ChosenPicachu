@@ -1,6 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
+import {repository} from '@navigation';
 import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {makingRoom} from '@pages/Demos/DragAndDrop/__test_support';
 
@@ -34,5 +35,119 @@ describe('the drag sort tab’s fourth part, making room, on its own page', () =
     await pageFoot.follow('Next tab: Charts');
 
     expect(appAddress.shown()).toBe(demosAt('charts'));
+  });
+});
+
+describe('the list that makes room', () => {
+  test('should stand in the fourth part', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+
+    expect(await makingRoom.exhibitIn()).toBeInTheDocument();
+  });
+
+  test('should open with the list making room as we hover', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+
+    expect(await makingRoom.chosen()).toHaveAccessibleName('as we hover');
+  });
+
+  test('should keep making room on the drop in the address, so a copied link opens the same way', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+
+    await makingRoom.theList('on the drop');
+
+    expect(appAddress.search()).toHaveTextContent('?demos-makes-room=drop');
+  });
+
+  test('should open making room on the drop from a link that chose it', async () => {
+    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
+
+    expect(await makingRoom.chosen()).toHaveAccessibleName('on the drop');
+  });
+
+  test('should say the two trade places a quarter of the way in, when the list makes room as we hover', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+
+    expect(await makingRoom.verdict()).toHaveTextContent(/^Drag an item across a neighbor: the two trade places once the pointer is a quarter of the way in, and the order is settled before we let go\.$/);
+  });
+
+  test('should say the list takes the new order on the drop, when it makes room on the drop', async () => {
+    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
+
+    expect(await makingRoom.verdict()).toHaveTextContent(/^Drag an item across its neighbors: the list holds its shape, and takes the new order on the drop\.$/);
+  });
+
+  test('should tell how the list makes room in other words once it makes room on the drop', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+    const asWeHover = (await makingRoom.how()).textContent;
+
+    await makingRoom.theList('on the drop');
+
+    expect((await makingRoom.how()).textContent).not.toBe(asWeHover);
+  });
+
+  test('should say what dragover could read once there is a drag, before one', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+
+    expect(await makingRoom.resultLine('The payload during the drag:'))
+      .toHaveTextContent(/^The payload during the drag: drag an item, and this line says what dragover could read\.$/);
+  });
+
+  test('should say what dragover could read when the list makes room on the drop', async () => {
+    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
+
+    await makingRoom.verdict();
+
+    expect(await makingRoom.resultLine('The payload during the drag:')).toBeInTheDocument();
+  });
+
+  test('should say what the keyboard does when the list makes room as we hover', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+
+    await makingRoom.verdict();
+
+    expect(await makingRoom.resultLine('From the keyboard:')).toBeInTheDocument();
+  });
+
+  test('should say what the keyboard does when the list makes room on the drop', async () => {
+    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
+
+    await makingRoom.verdict();
+
+    expect(await makingRoom.resultLine('From the keyboard:')).toBeInTheDocument();
+  });
+
+  test('should say no events have been sent before a drag', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+
+    expect(await makingRoom.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
+  });
+
+  test('should mark something in its script when the list makes room as we hover', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+
+    expect(await makingRoom.marksInTheScript()).not.toEqual([]);
+  });
+
+  test('should mark something in its script when the list makes room on the drop', async () => {
+    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
+
+    expect(await makingRoom.marksInTheScript()).not.toEqual([]);
+  });
+
+  test('should link its working code to the crossing and to the reducer that trades the items, on GitHub', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+
+    expect(await makingRoom.workingCode()).toEqual([
+      ['DragAndDrop/crossing.ts', repository.file('src/pages/Demos/DragAndDrop/crossing.ts')],
+      ['DragAndDrop/drag-sort.ts', repository.file('src/pages/Demos/DragAndDrop/drag-sort.ts')]
+    ]);
+  });
+
+  test('should sum itself up at its foot', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+
+    expect(await makingRoom.foot()).toHaveTextContent(
+      /^The list that makes room\. One list that takes its new order on the drop, or as the pointer crosses each neighbor\.$/);
   });
 });

@@ -425,6 +425,16 @@
   background-size: 100% calc(100% / 3);
 }
 
+.quarter-marked {
+  --quarter-line: var(--international-orange-engineering);
+  --line-starts: calc(25% - var(--hairline));
+  --line-returns: calc(75% - var(--hairline));
+
+  background-image: linear-gradient(to right,
+    transparent var(--line-starts), var(--quarter-line) var(--line-starts) 25%,
+    transparent 25% var(--line-returns), var(--quarter-line) var(--line-returns) 75%, transparent 75%);
+}
+
 .field-before::before { background: var(--field); }
 
 .field-after::after { background: var(--field); }

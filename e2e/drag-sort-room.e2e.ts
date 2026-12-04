@@ -1,0 +1,59 @@
+import {expect} from '@playwright/test';
+import {test} from './__test_support/journey';
+import {landingList} from './__test_support';
+
+const makingRoom = 'demos/drag-and-drop/making-room/';
+
+test('a list that makes room as we hover trades an item with its neighbor before the drop', async ({page}) => {
+  await page.goto(makingRoom);
+  const list = landingList(page, 'The list that makes room');
+
+  await list.holdAcross('A', 'B');
+
+  await expect(list.items).toHaveText(['B', 'A', 'C']);
+});
+
+test('a list that makes room as we hover trades the two back when the item is carried back', async ({page}) => {
+  await page.goto(makingRoom);
+  const list = landingList(page, 'The list that makes room');
+  const held = await list.holdAcross('A', 'B');
+  await expect(list.items).toHaveText(['B', 'A', 'C']);
+
+  await held.carryOnTo('B');
+
+  await expect(list.items).toHaveText(['A', 'B', 'C']);
+});
+
+test('a list that makes room on the drop holds its shape while the item crosses its neighbors', async ({page}) => {
+  await page.goto(`${makingRoom}?demos-makes-room=drop`);
+  const list = landingList(page, 'The list that makes room');
+
+  await list.holdOver('A', 'C');
+
+  await expect(list.items).toHaveText(['A', 'B', 'C']);
+});
+
+test('a list that makes room on the drop takes the new order once, at the release', async ({page}) => {
+  await page.goto(`${makingRoom}?demos-makes-room=drop`);
+  const list = landingList(page, 'The list that makes room');
+
+  await (await list.holdOver('A', 'C')).letGo();
+
+  await expect(list.eventsSent).toHaveText(/drop on C → dragend$/);
+  await expect(list.items).toHaveText(['B', 'C', 'A']);
+});
+
+const whatDragoverRead = {
+  chromium: 'dragover read it and got nothing back. The lifted item, A, came from our own script.',
+  firefox: 'dragover read “A” from it.',
+  webkit: 'dragover read it and got nothing back. The lifted item, A, came from our own script.'
+};
+
+test('the payload line says what dragover could read in this browser', async ({page, browserName}) => {
+  await page.goto(`${makingRoom}?demos-makes-room=drop`);
+  const list = landingList(page, 'The list that makes room');
+
+  await (await list.holdOver('A', 'C')).letGo();
+
+  await expect(list.payload).toHaveText(`The payload during the drag: ${whatDragoverRead[browserName]}`);
+});

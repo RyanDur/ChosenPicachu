@@ -1,0 +1,151 @@
+import {FC} from 'react';
+import {Choice, PillGlider} from '@components/PillGlider';
+import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
+import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
+import {ThreeItemsWindow} from '../ThreeItemsWindow';
+import {ThreeItemsContext, useThreeItems} from '../ThreeItemsContext';
+import {threeItems} from '../three-items';
+import {Told} from '../told';
+import {payloadDuringTheDrag} from './payload-during-the-drag';
+
+const makingRoom = ['drop', 'hover'] as const;
+
+type MakingRoom = typeof makingRoom[number];
+
+const told: Record<MakingRoom, Told> = {
+  drop: {
+    words: 'on the drop',
+    verdict: 'Drag an item across its neighbors: the list holds its shape, and takes the new order on the drop.',
+    how: 'The list reads nothing during the drag. The drop names the item it landed on, and the order changes once.'
+  },
+  hover: {
+    words: 'as we hover',
+    verdict: 'Drag an item across a neighbor: the two trade places once the pointer is a quarter of the way in, and ' +
+      'the order is settled before we let go.',
+    how: 'The red lines mark a quarter in from each edge of an item’s box. A trade at the first touch would flip the ' +
+      'order back and forth at the boundary, so a crossing counts only once the pointer is past the first line it ' +
+      'meets. Carrying the item back is only more crossings.'
+  }
+};
+
+const choices: Choice<MakingRoom>[] = makingRoom.map(value => ({words: told[value].words, value}));
+
+const theOrder: Line[] = [
+  lines.plain('const list = document.querySelector(\'ol\');'),
+  lines.plain('let order = [\'A\', \'B\', \'C\'];')
+];
+
+const theLifted: Line[] = [lines.plain('let lifted;')];
+
+const theMove: Line[] = [
+  lines.blank,
+  lines.plain('const move = (lifted, onto) => {'),
+  lines.plain('  if (!order.includes(lifted)) return;'),
+  lines.plain('  const rest = order.filter(name => name !== lifted);'),
+  lines.plain('  order = [...rest.slice(0, order.indexOf(onto)), lifted, ...rest.slice(order.indexOf(onto))];'),
+  lines.plain('  draw();'),
+  lines.plain('};'),
+  lines.blank,
+  lines.plain('const draw = () => list.replaceChildren(...order.map(name => {'),
+  lines.plain('  const item = document.createElement(\'li\');'),
+  lines.plain('  item.draggable = true;'),
+  lines.plain('  item.textContent = name;')
+];
+
+const theLift: Line[] = [
+  lines.plain('  item.ondragstart = (event) => {'),
+  lines.plain('    event.dataTransfer.setData(\'text/plain\', item.textContent);'),
+  lines.plain('    lifted = item.textContent;'),
+  lines.plain('  };')
+];
+
+const theHover: Line[] = [
+  lines.plain('  item.ondragover = (event) => {'),
+  lines.plain('    event.preventDefault();')
+];
+
+const theTrade: Line[] = [
+  lines.plain('    if (item.textContent === lifted) return;'),
+  lines.plain('    const box = item.getBoundingClientRect();'),
+  lines.plain('    const quarter = box.width / 4;'),
+  lines.plain('    const homeward = order.indexOf(item.textContent) < order.indexOf(lifted);'),
+  lines.plain('    const past = homeward ? event.clientX < box.right - quarter : event.clientX > box.left + quarter;'),
+  lines.plain('    if (past) move(lifted, item.textContent);')
+];
+
+const theHoverEnds: Line[] = [lines.plain('  };')];
+
+const theBareDrop: Line[] = [
+  lines.plain('  item.ondrop = (event) => {'),
+  lines.plain('    event.preventDefault();'),
+  lines.plain('  };')
+];
+
+const theMovingDrop: Line[] = [
+  lines.plain('  item.ondrop = (event) => {'),
+  lines.plain('    event.preventDefault();'),
+  lines.plain('    move(lifted, item.textContent);'),
+  lines.plain('  };')
+];
+
+const theDrawing: Line[] = [
+  lines.plain('  return item;'),
+  lines.plain('}));'),
+  lines.blank,
+  lines.plain('draw();')
+];
+
+const scripts: Record<MakingRoom, Line[]> = {
+  drop: [
+    ...theOrder, ...theLifted, ...theMove, ...theLift, ...theHover, ...theHoverEnds, ...lines.marked(theMovingDrop),
+    ...theDrawing
+  ],
+  hover: [
+    ...theOrder, ...lines.marked(theLifted), ...theMove, ...lines.marked(theLift), ...theHover,
+    ...lines.marked(theTrade), ...theHoverEnds, ...theBareDrop, ...theDrawing
+  ]
+};
+
+const useMakingRoom = () => useExhibitStep('demos-makes-room', choices, 'hover');
+
+const ThePayloadDuringTheDrag: FC = () => {
+  const {items} = useThreeItems();
+  return <ResultLine label="The payload during the drag:">{payloadDuringTheDrag.told(items)}</ResultLine>;
+};
+
+export const TheListThatMakesRoom: FC = () => {
+  const {step: room, choose} = useMakingRoom();
+  const {verdict, how} = told[room];
+
+  return <Exhibit name="The list that makes room">
+    <figure className="drag-exhibit code-beside-window field">
+      <p className="paragraph">So far the list waits for the drop. A list can also make room while the item is still
+        in the air, so we see the new order before we let go.</p>
+      <p className="paragraph">Two features of the API make that possible. Each <code
+        className="monospaced">dragover</code> event names the element the pointer is over, and the browser reports
+        that element’s box: where it sits and how big it is. With those we can tell when the pointer has gone far
+        enough into a neighbor for the two to trade places.</p>
+      <p className="paragraph">One thing changes during the drag. The specification seals the payload until the drop.
+        Chromium and Safari keep that seal, so their <code className="monospaced">dragover</code> cannot read the name
+        we wrote at <code className="monospaced">dragstart</code>; Firefox lets our own handlers read it. A list that
+        works in one browser isn’t a list, so we keep the lifted item’s name in our own script as well.</p>
+      <p className="caption uppercase" aria-hidden="true">The list makes room</p>
+      <PillGlider label="The list makes room" name="makes-room" choices={choices} chosen={room} onChosen={choose}/>
+      <ThreeItemsContext key={room}>
+        <ThreeItemsWindow accepts moves={room === 'drop'} makesRoom={room === 'hover'} readsOnDragOver/>
+        <Snippet label="HTML" lines={threeItems.markup}/>
+        <Snippet label="TS" lines={scripts[room]}/>
+        <WorkingCode
+          paths={['src/pages/Demos/DragAndDrop/crossing.ts', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>
+        <Verdict aria-label="what the list does as we drag">{verdict}</Verdict>
+        <output aria-label="how the list makes room" className="paragraph">{how}</output>
+        <ThePayloadDuringTheDrag/>
+        <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
+      </ThreeItemsContext>
+    </figure>
+    <ExhibitFoot>
+      <strong className="bold">The list that makes room.</strong> One list that takes its new order on the drop, or as
+      the pointer crosses each neighbor.
+    </ExhibitFoot>
+  </Exhibit>;
+};
