@@ -201,8 +201,9 @@ const marketCode = [marketActionsSource, exchangeSource, liveTradesSource, recen
 
 const workingCode: Record<World, readonly string[]> = {
   react: [inItsWorldSource, liveTableSource, tradePathSource, tradePathDrawingSource, tradePathSaidSource,
-    headerCellLookSource, rowHeaderLookSource, numberCellLookSource, directionWordSource, useTableSnapshotSource, tableSnapshotSource,
-    liveSnapshotSource, marketReadSource, stillSnapshotSource, ...marketCode, stillCss, tradePathCss, surfaceCss]
+    headerCellLookSource, rowHeaderLookSource, numberCellLookSource, directionWordSource, useTableSnapshotSource,
+    tableSnapshotSource, liveSnapshotSource, marketReadSource, stillSnapshotSource, ...marketCode, stillCss,
+    tradePathCss, surfaceCss]
     .map(({path}) => path),
   vanilla: [liveHtml, liveScriptSource, fillSource, numberCellSource, ...marketCode, marketRefusalSource,
     marketTroubleSource, tradePathSaidSource, stillCss, tradePathCss, liveTableCss, surfaceCss]
