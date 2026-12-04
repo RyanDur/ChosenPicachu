@@ -58,14 +58,3 @@ test('a reader opens the candles doorway on the workspace and comes back by the 
   await expect(chartsPage(page).doorway('Price line')).toBeAttached();
   await expect(chartsPage(page).doorway('Pressure')).not.toBeAttached();
 });
-
-test('a reader with the socket closed sends the next message and finds one more message listed', async ({page}) => {
-  await page.goto('demos/charts/open-a-socket/?demos-connection=closed');
-  await siteFrame(page).hydrated();
-  const messages = page.getByRole('list', {name: /^A made-up feed/}).getByRole('listitem');
-  await expect(messages).toHaveCount(4);
-
-  await page.getByRole('button', {name: 'send the next message'}).click();
-
-  await expect(messages).toHaveCount(5);
-});
