@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, tableWorlds} from './__test_support';
+import {boxOf, pillSwitch, tableWorlds} from './__test_support';
 
 const columns = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
 
@@ -36,5 +36,18 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
       'lookback, buys, trades, sells, volume, vwap, change');
     await expect(tableWorlds.toldLine(page, 'The move report, which a screen reader announces:')).toHaveText(
       'trades moved to column 3 of 7');
+  });
+
+  test('tells the frame’s own first order once it stands, after a move in the React world', async ({page}) => {
+    const reactTable = await tableWorlds.opened(page, tableWorlds.columnPartInReact);
+    const hold = await reactTable.holdColumn('trades');
+    await hold.carryTo(reactTable.columnHeader('buys'));
+    await hold.drop();
+
+    await pillSwitch(page, 'world').choose('Vanilla');
+
+    await expect(tableWorlds.card(page).vanillaTable).toBeVisible();
+    await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
+      'lookback, trades, buys, sells, volume, vwap, change');
   });
 });
