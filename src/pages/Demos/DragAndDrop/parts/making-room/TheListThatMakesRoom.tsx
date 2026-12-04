@@ -61,6 +61,8 @@ const theLift: Line[] = [
   lines.plain('  };')
 ];
 
+const theLetGo: Line[] = [lines.plain('  item.ondragend = () => { lifted = undefined; };')];
+
 const theHover: Line[] = [
   lines.plain('  item.ondragover = (event) => {'),
   lines.plain('    event.preventDefault();')
@@ -99,11 +101,11 @@ const theDrawing: Line[] = [
 
 const scripts: Record<MakingRoom, Line[]> = {
   drop: [
-    ...theOrder, ...theLifted, ...theMove, ...theLift, ...theHover, ...theHoverEnds, ...lines.marked(theMovingDrop),
-    ...theDrawing
+    ...theOrder, ...theLifted, ...theMove, ...theLift, ...theLetGo, ...theHover, ...theHoverEnds,
+    ...lines.marked(theMovingDrop), ...theDrawing
   ],
   hover: [
-    ...theOrder, ...lines.marked(theLifted), ...theMove, ...lines.marked(theLift), ...theHover,
+    ...theOrder, ...lines.marked(theLifted), ...theMove, ...lines.marked([...theLift, ...theLetGo]), ...theHover,
     ...lines.marked(theTrade), ...theHoverEnds, ...theBareDrop, ...theDrawing
   ]
 };
