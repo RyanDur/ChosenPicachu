@@ -21,7 +21,7 @@ const told: Record<EachItem, Told> = {
     verdict: 'Press an item and pull: a picture of it follows the pointer. Let go, and it stays where it was.',
     how: 'When the drag starts, the browser takes a picture of the item, the drag image, and carries it under the ' +
       'pointer. The item itself stays in the list. Nothing on the page accepts a drop yet, so on release the browser ' +
-      'calls the drag off and returns the picture to where it came from.'
+      'calls the drag off, and the item is still where it was.'
   }
 };
 
@@ -71,8 +71,8 @@ export const TheItemThatLifts: FC = () => {
       {lifts && <>
         <ResultLine label="What it costs:">every press on an item now starts a lift, so the text in it can no longer
           be selected. We come back to that with a grip.</ResultLine>
-        <ResultLine label="What stays the browser’s:">the drag image, the cursor and the flight back. No property
-          restyles them.</ResultLine>
+        <ResultLine label="What stays the browser’s:">the drag image and the cursor. No property restyles
+          them.</ResultLine>
       </>}
     </figure>
     <ExhibitFoot>
