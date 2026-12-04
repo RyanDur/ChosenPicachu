@@ -1,10 +1,10 @@
 import {FC, useState} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '../Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
+import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {eventsSent} from './events-sent';
-import '../LittleWindow.css';
-import './DragExhibit.css';
+import '@pages/Demos/LittleWindow.css';
+import '../DragExhibit.css';
 
 const theItems = ['refuse', 'accept'] as const;
 

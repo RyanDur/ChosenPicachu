@@ -47,7 +47,8 @@ export const roomsOpenedBy = (open: Opener): RouteObject[] => [
       ...Object.entries(demoTabs).map(([topic, file]) => ({path: `${Paths.demos}${topic}/`, ...open(file)})),
       {path: `${Paths.demos}accordions/:part/`, ...open(demoTabs.accordions)},
       {path: `${Paths.demos}z-index/:part/`, ...open(demoTabs['z-index'])},
-      {path: `${Paths.demos}drag-and-drop/:part/`, ...open(demoTabs['drag-and-drop'])},
+      ...Object.keys(names['drag-and-drop'])
+        .map(page => ({path: `${Paths.demos}drag-and-drop/${page}/`, ...open('pages/Demos/DragAndDrop/parts/route.tsx')})),
       {path: `${Paths.demos}tables/:page/`, ...open(demoTabs.tables)},
       {path: Paths.chartTutorial, ...open(demoTabs.charts)}
     ]

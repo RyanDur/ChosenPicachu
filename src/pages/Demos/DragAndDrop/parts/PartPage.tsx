@@ -4,7 +4,7 @@ import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
-import {DragSortPage, dragSortBook} from './drag-sort-book';
+import {DragSortPage, dragSortBook} from '../drag-sort-book';
 import {WhereItMayLandIntroduction} from './WhereItMayLand';
 import {TheListThatTakesADrop} from './TheListThatTakesADrop';
 
