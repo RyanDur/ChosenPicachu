@@ -21,6 +21,15 @@ const stages: readonly Stage[] = [
   {name: 'vanilla', at: '/ChosenPicachu/demos/tables/resize/?demos-world=vanilla', holder: page => tablesCard(page).vanillaFrame}
 ];
 
+const columnPart: Stage = {
+  name: 'vanilla',
+  at: '/ChosenPicachu/demos/tables/column/?demos-world=vanilla',
+  holder: page => tablesCard(page).vanillaFrame
+};
+
+const toldLine = (page: Page, label: string): Locator =>
+  page.getByRole('region', {name: 'A column the trader can move'}).getByRole('paragraph').filter({hasText: label});
+
 const stagesWith = (dials: string): readonly Stage[] =>
   stages.map(stage => ({...stage, name: `${stage.name}, ${dials}`, at: `${stage.at}&${dials}`}));
 
@@ -36,5 +45,7 @@ export const tableWorlds = {
   stages,
   stagesWith,
   card: tablesCard,
-  opened
+  opened,
+  columnPart,
+  toldLine
 };
