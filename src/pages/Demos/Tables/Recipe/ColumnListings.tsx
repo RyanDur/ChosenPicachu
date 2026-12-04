@@ -89,6 +89,14 @@ const sharedPieces = <>
   </Piece>
 </>;
 
+const reportPiece =
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'moved to column ${report.landedAt',
+      'moved to column ${report.landedAt')}/></PieceCode>
+    <PieceNote when="Runs when a move ends in a new place.">The move report. When a column lands somewhere new, this
+      sentence goes into the output element after the table, and a screen reader announces it.</PieceNote>
+  </Piece>;
+
 const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={scriptHeading}>
     {sharedPieces}
@@ -124,12 +132,7 @@ const scriptPieces: Record<World, ReactNode> = {
         className="monospaced">placed</code>, which lines them up by the column each one names. Each cell is given its
         column’s name as its key, so React moves the cell that is already on the page and makes no new one.</PieceNote>
     </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'moved to column ${report.landedAt',
-        'moved to column ${report.landedAt')}/></PieceCode>
-      <PieceNote when="Runs when a move ends in a new place.">The move report. When a column lands somewhere new, this
-        sentence goes into the output element after the table, and a screen reader announces it.</PieceNote>
-    </Piece>
+    {reportPiece}
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={scriptHeading}>
     {sharedPieces}
@@ -176,12 +179,7 @@ const scriptPieces: Record<World, ReactNode> = {
         className="monospaced">insertBefore</code> moves a cell that is already on the page, so nothing is made or
         thrown away. A cell that is already in its place is left alone.</PieceNote>
     </Piece>
-    <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'moved to column ${report.landedAt',
-        'moved to column ${report.landedAt')}/></PieceCode>
-      <PieceNote when="Runs when a move ends in a new place.">The move report. When a column lands somewhere new, this
-        sentence goes into the output element after the table, and a screen reader announces it.</PieceNote>
-    </Piece>
+    {reportPiece}
   </AnnotatedListing>
 };
 
