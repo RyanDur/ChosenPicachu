@@ -58,6 +58,41 @@ describe('the market store', () => {
     expect(marketReads.tradesInTheHour(marketStore().state)).toBe(0);
   });
 
+  it('writes no cells while the recent past is waited for', () => {
+    const store = marketStore();
+
+    store.dispatch(marketActions.tradesArrived([trade(1, 100)]));
+
+    expect(marketReads.cellsWritten(store.state)).toBe(0);
+  });
+
+  it('writes every cell when the recent past arrives, over the dashes', () => {
+    const store = marketStore();
+
+    store.dispatch(marketActions.historyArrived([trade(1, 100)]));
+
+    expect(marketReads.cellsWritten(store.state)).toBe(30);
+  });
+
+  it('writes the cells whose number a delivery changed', () => {
+    const store = marketStore();
+    store.dispatch(marketActions.historyArrived([trade(1, 100)]));
+
+    store.dispatch(marketActions.tradesArrived([trade(2, 100)]));
+
+    expect(marketReads.cellsWritten(store.state)).toBe(15);
+  });
+
+  it('writes the cells whose mark comes off, though their number stayed', () => {
+    const store = marketStore();
+    store.dispatch(marketActions.historyArrived([trade(1, 100)]));
+    store.dispatch(marketActions.tradesArrived([trade(2, 100)]));
+
+    store.dispatch(marketActions.tradesArrived([]));
+
+    expect(marketReads.cellsWritten(store.state)).toBe(15);
+  });
+
   it('the trades of the recent past are waited for until they arrive', () => {
     const store = marketStore();
     expect(marketReads.historyStatus(store.state)).toBe('waiting');

@@ -108,8 +108,9 @@ const storePieces = <>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...carve.unit(heldTradesSource, 'export const heldTrades ='), lines.blank,
-      ...carve.unit(marketReadsSource, 'const markedRows =')
+      ...carve.unit(heldTradesSource, 'const rows ='), lines.blank,
+      ...carve.unit(heldTradesSource, 'const marked ='), lines.blank,
+      ...carve.unit(heldTradesSource, 'export const heldTrades =')
     ]}/></PieceCode>
     <PieceNote when="Runs each time the state changes.">The rows are worked out when they are asked for. The store
       keeps only the rows last shown, so each number can say which way the newest trades moved it.</PieceNote>
