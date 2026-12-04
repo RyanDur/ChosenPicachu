@@ -1,5 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
+import {AnnotatedListing, carve, InkedLines, Line, lines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -200,12 +200,18 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
   </Piece>
 </AnnotatedListing>;
 
+const underTheRow = (header: readonly Line[]): Line[] => header.map(line => ({...line, text: `    ${line.text}`}));
+
 const markupPieces = <AnnotatedListing heading="HTML · under each piece, what it means and when it changes">
   <Piece>
     <PieceCode><InkedLines label="HTML" lines={[
-      ...carve.between(frameHtml, '<table class="sortable', '<table class="sortable'), lines.blank,
-      ...carve.between(frameHtml, '<th scope="col" class="trades', 'data-column="trades"'),
-      lines.aside(`    <!-- … the sort button and its menu, from part ${sortMenuPart}, and the resize handle, from part ${resizePart} -->`), lines.plain('</th>'),
+      ...carve.between(frameHtml, '<table class="sortable', '<table class="sortable'),
+      lines.aside('  <!-- … the caption, and the head down to this row -->'),
+      ...underTheRow([
+        ...carve.between(frameHtml, '<th scope="col" class="trades', 'data-column="trades"'),
+        lines.aside(`    <!-- … the sort button and its menu, from part ${sortMenuPart}, and the resize handle, from part ${resizePart} -->`),
+        lines.plain('</th>')
+      ]),
       lines.aside('  <!-- … the rest of the table -->'), lines.plain('</table>'), lines.blank,
       ...carve.between(frameHtml, '<output class="off-screen"', '<output class="off-screen"')
     ]}/></PieceCode>
