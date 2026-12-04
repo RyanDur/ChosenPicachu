@@ -7,6 +7,7 @@ import {chartsBook} from '../charts-book';
 
 const priceLinePart = chartsBook.ordinalOf('price');
 const heldForThePage = `// … held for the page, which part ${priceLinePart} explains`;
+const handedToTheStore = `// … hands the trades still held to the store, which part ${priceLinePart} explains`;
 
 export const SocketListing: FC = () => <AnnotatedListing heading="Script · what it means, and when it runs">
   <Piece>
@@ -82,7 +83,7 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.elided(carve.between(exchangeSource, '.onClose(() => {', 'onTrouble(trouble);'), 'arriving.handOver()',
-        'dispatch(marketActions.feedFailed())', heldForThePage), lines.plain('});')
+        'dispatch(marketActions.feedFailed())', handedToTheStore), lines.plain('});')
     ]}/></PieceCode>
     <PieceNote when="Runs if the exchange hangs up or refuses.">Fail. <code className="monospaced">onClose</code> runs
       when a connection that opened comes to an end. <code className="monospaced">onFailure</code> runs when it never
