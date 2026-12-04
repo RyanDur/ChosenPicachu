@@ -6,7 +6,7 @@ import motionCss from '@components/DragSortableTable/motion.css?frame';
 import menuCss from '@components/Menu/Menu.css?frame';
 import {Exchange} from '@pages/Demos/Market';
 import aggregationsCss from '../Aggregations.css?frame';
-import frameJs from './frame.main.ts?frame';
+import frameJs from './Vanilla/frame.main.ts?frame';
 import tableHtml from './table.html?raw';
 import {Sheet, siteSheets} from '../../Stage';
 import {frameScaffold} from './framed';

@@ -11,8 +11,8 @@ import surfaceCss from '../../../../styles/surface.css?sample';
 import frameTable from '../Frame/table.html?sample';
 import headerSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import looksSource from '@components/DragSortableTable/model/looks.ts?sample';
-import frameResize from '../Frame/table/resize.ts?sample';
-import frameHandle from '../Frame/table/handle.ts?sample';
+import frameResize from '../Frame/Vanilla/table/resize.ts?sample';
+import frameHandle from '../Frame/Vanilla/table/handle.ts?sample';
 import widthsSource from '../Aggregations.css?sample';
 import {TheImplementation} from './steps';
 import {WhatACustomPropertyIs} from './WhatACustomPropertyIs';
@@ -173,7 +173,7 @@ const WidenStory: FC = () => {
   return <Story titleId={tableTutorials.storyIdOf('resize')}
     can={tableStories.resize.can} soThat={tableStories.resize.soThat}>
     <Tell>The ledger is the table’s record of each column’s share of the width.</Tell>
-    <TheImplementation react="Builds" vanilla="Frame/table/resize.ts"/>
+    <TheImplementation react="Builds" vanilla="Frame/Vanilla/table/resize.ts"/>
     <Tell>I could resize with absolute pixel widths, but one drag would break the
       table’s guarantee to fill its container. So widths are shares of a hundred, measured from the rendered headers
       at the first touch, and every resize is a trade

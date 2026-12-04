@@ -2,7 +2,7 @@ import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {cells, exchange, Exchange, marketActions, marketReads, MarketState, marketStore, Measures} from '../../../../Market';
 import {marketTrouble} from '../../market-trouble';
 import {tradePathSaid} from '../../trade-path-said';
-import {numberCell} from '../../../Frame/table';
+import {numberCell} from '../../../Frame/Vanilla/table';
 
 const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
   [...table.tBodies[0].rows].forEach((row, at) =>
