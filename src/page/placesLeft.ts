@@ -17,6 +17,6 @@ const readers = new Map<string, (place: string) => Maybe<string>>([
 ]);
 
 export const placesLeft = {
-  inSection: (section: string, place: string): Maybe<string> =>
-    maybe(readers.get(section)).mBind(read => read(place))
+  onTabbedPage: (tabbedPage: string, place: string): Maybe<string> =>
+    maybe(readers.get(tabbedPage)).mBind(read => read(place))
 };
