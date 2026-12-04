@@ -7,6 +7,7 @@ import {DemoTopics} from '@pages/Demos';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
+import {orderAfterDrop} from './order-after-drop';
 
 const theDrop = ['ignored', 'moves'] as const;
 
@@ -65,19 +66,12 @@ const accepting = (event: DragEvent): void => {
   event.dataTransfer.dropEffect = 'move';
 };
 
-const moved = (order: readonly string[], lifted: string, onto: string): readonly string[] => {
-  const without = order.filter(letter => letter !== lifted);
-  return [...without.slice(0, order.indexOf(onto)), lifted, ...without.slice(order.indexOf(onto))];
-};
-
 const useTheDrop = () => useExhibitStep('demos-the-drop', choices, 'moves');
 
 const TheWindow: FC = () => {
   const moves = useTheDrop().step === 'moves';
-  return <ThreeItemsWindow overItem={accepting} orderAfterDrop={({data, onto, order}) => {
-    const lifted = data.getData('text/plain');
-    return moves && order.includes(lifted) ? moved(order, lifted, onto) : order;
-  }}/>;
+  return <ThreeItemsWindow overItem={accepting} orderAfterDrop={({data, onto, order, sent}) =>
+    moves ? orderAfterDrop({order, sent, lifted: data.getData('text/plain'), onto}) : order}/>;
 };
 
 export const TheDropThatMovesAnItem: FC = () => {
