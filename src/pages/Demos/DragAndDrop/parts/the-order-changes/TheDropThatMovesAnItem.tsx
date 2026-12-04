@@ -1,19 +1,16 @@
-import {FC, useState} from 'react';
-import {not} from '@ryandur/sand';
+import {DragEvent, FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
-import {eventsSent} from '../events-sent';
-import '@pages/Demos/LittleWindow.css';
-import '../../DragExhibit.css';
+import {ThreeItemsWindow} from '../ThreeItemsWindow';
+import {threeItems} from '../three-items';
+import {Told} from '../told';
 
 const theDrop = ['ignored', 'moves'] as const;
 
 type TheDrop = typeof theDrop[number];
-
-type Told = {words: string; verdict: string; how: string};
 
 const told: Record<TheDrop, Told> = {
   ignored: {
@@ -31,15 +28,7 @@ const told: Record<TheDrop, Told> = {
 
 const choices: Choice<TheDrop>[] = theDrop.map(value => ({words: told[value].words, value}));
 
-const letters = ['A', 'B', 'C'];
-
-const markup: Line[] = [
-  lines.plain('<ol>'),
-  ...letters.map(letter => lines.plain(`  <li draggable="true">${letter}</li>`)),
-  lines.plain('</ol>')
-];
-
-const accepting: Line[] = [
+const acceptingLines: Line[] = [
   lines.plain('item.ondragover = (event) => {'),
   lines.plain('  event.preventDefault();'),
   lines.plain('};')
@@ -47,7 +36,7 @@ const accepting: Line[] = [
 
 const scripts: Record<TheDrop, Line[]> = {
   ignored: [
-    ...accepting,
+    ...acceptingLines,
     lines.plain('item.ondrop = (event) => {'),
     lines.plain('  event.preventDefault();'),
     lines.plain('};')
@@ -59,7 +48,7 @@ const scripts: Record<TheDrop, Line[]> = {
       lines.plain('  data.setData(\'text/plain\', item.id);'),
       lines.plain('};')
     ]),
-    ...accepting,
+    ...acceptingLines,
     ...lines.marked([lines.plain('item.ondrop = (event) => {')]),
     lines.plain('  event.preventDefault();'),
     ...lines.marked([
@@ -71,6 +60,11 @@ const scripts: Record<TheDrop, Line[]> = {
   ]
 };
 
+const accepting = (event: DragEvent): void => {
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'move';
+};
+
 const moved = (order: readonly string[], lifted: string, onto: string): readonly string[] => {
   const without = order.filter(letter => letter !== lifted);
   return [...without.slice(0, order.indexOf(onto)), lifted, ...without.slice(order.indexOf(onto))];
@@ -80,41 +74,10 @@ const useTheDrop = () => useExhibitStep('demos-the-drop', choices, 'moves');
 
 const TheWindow: FC = () => {
   const moves = useTheDrop().step === 'moves';
-  const [order, setOrder] = useState<readonly string[]>(letters);
-  const [sent, send] = useState(eventsSent.none);
-
-  return <figure className="little-window card hairline-outline rounded-corners">
-    <figcaption className="little-bar caption uppercase field hairline-rule-below">
-      The window · drag one item onto another</figcaption>
-    <section className="little-view">
-      <ol className="three-items" onDragLeave={event => {
-        const {currentTarget, relatedTarget} = event;
-        if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) send(eventsSent.left);
-      }}>
-        {order.map(letter =>
-          <li className="little-box plan-blue hairline-outline rounded-corners" key={letter} draggable
-            onDragStart={event => {
-              event.dataTransfer.effectAllowed = 'move';
-              event.dataTransfer.setData('text/plain', letter);
-              send(eventsSent.startedOn(letter));
-            }}
-            onDragOver={event => {
-              event.preventDefault();
-              event.dataTransfer.dropEffect = 'move';
-              send(current => eventsSent.overOn(current, letter));
-            }}
-            onDrop={event => {
-              event.preventDefault();
-              const lifted = event.dataTransfer.getData('text/plain');
-              if (moves && order.includes(lifted)) setOrder(moved(order, lifted, letter));
-              send(current => eventsSent.droppedOn(current, letter));
-            }}
-            onDragEnd={() => send(eventsSent.ended)}>{letter}</li>)}
-      </ol>
-      <p className="events-sent paragraph"><span className="caption uppercase">Events the browser sent</span> <span
-        className="monospaced">{eventsSent.toldOf(sent)}</span></p>
-    </section>
-  </figure>;
+  return <ThreeItemsWindow overItem={accepting} orderAfterDrop={({data, onto, order}) => {
+    const lifted = data.getData('text/plain');
+    return moves && order.includes(lifted) ? moved(order, lifted, onto) : order;
+  }}/>;
 };
 
 export const TheDropThatMovesAnItem: FC = () => {
@@ -132,7 +95,7 @@ export const TheDropThatMovesAnItem: FC = () => {
       <p className="caption uppercase" aria-hidden="true">The drop</p>
       <PillGlider label="The drop" name="the-drop" choices={choices} chosen={drop} onChosen={choose}/>
       <TheWindow key={drop}/>
-      <Snippet label="HTML" lines={markup}/>
+      <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[drop]}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>
       <Verdict aria-label="what the drop does">{verdict}</Verdict>
