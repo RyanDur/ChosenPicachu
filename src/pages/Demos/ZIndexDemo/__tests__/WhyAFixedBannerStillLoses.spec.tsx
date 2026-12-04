@@ -10,6 +10,15 @@ const fixedBanner = 'z-index/why-a-fixed-banner-still-loses';
 const title = 'Why a fixed banner still loses';
 
 describe('why a fixed banner still loses, on its own page', () => {
+  test('should mark the CSS once a bigger number arrives, where nothing was marked before', async () => {
+    render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
+    expect(await bannerAtTheEdge.marksInTheCss()).toEqual([]);
+
+    await bannerAtTheEdge.stepTo('3 · A bigger number arrives');
+
+    expect(await bannerAtTheEdge.marksInTheCss()).not.toEqual([]);
+  });
+
   test('should say its place in the z-index book', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
