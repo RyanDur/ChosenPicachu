@@ -29,8 +29,8 @@ export const DrawnByTheFeed: FC = () => {
       one raises its high or lowers its low if it has to, becomes its close, and adds to its volume.</p>
     <p className="paragraph">Those are the numbers we wrote by hand in <DemoLink
       to={chartsBook.address(chartsBook.drawTheChart)}>part {chartsBook.ordinalOf(chartsBook.drawTheChart)}</DemoLink>.
-      Now the script works them out on every trade and sets them on the shapes. The rules that place the shapes haven’t changed, so each shape slides to its
-      new place by itself.</p>
+      Now the script works them out on every trade and sets them on the shapes. The rules that place the shapes
+      haven’t changed, so each shape slides to its new place by itself.</p>
     <ConnectionChoice/>
     <FeedDrawnCharts>
       {chartKinds.match(builds, {
