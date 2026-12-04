@@ -8,6 +8,7 @@ import {Measured, Measures, cells} from './cells';
 import {arrangedView} from './arrangedView';
 import {Delivery, HistoryStatus, MarketState, TradesState} from './marketSlice';
 import {heldTrades} from './held-trades';
+import {recentTrades} from './recent-trades';
 
 const markedRows = (trades: TradesState): Measures[] =>
   heldTrades.rows(trades).map((now, at) => cells.markedAgainst(trades.rowsLastShown[at], now));
@@ -19,6 +20,7 @@ type MarketReads = {
   liveTrades: (state: MarketState) => readonly Trade[];
   feedStatus: (state: MarketState) => LiveTradesState['status'];
   historyStatus: (state: MarketState) => HistoryStatus;
+  tradesInTheHour: (state: MarketState) => number;
   lastDelivery: (state: MarketState) => Maybe<Delivery>;
   periodHistoryOf: (period: Period) => (state: MarketState) => PeriodHistory;
 };
@@ -30,6 +32,7 @@ export const marketReads: MarketReads = {
   liveTrades: ({trades}) => trades.trades,
   feedStatus: ({trades}) => trades.status,
   historyStatus: ({trades}) => trades.historyStatus,
+  tradesInTheHour: ({trades: {history, streamed}}) => recentTrades.hydrated(history, streamed).length,
   lastDelivery: ({trades}) => maybe(trades.lastDelivery),
   periodHistoryOf: period => ({candles}) => candles[period]
 };
