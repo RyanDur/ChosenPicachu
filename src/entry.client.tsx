@@ -14,6 +14,7 @@ const opened = ({route}: RouteMatch): Result.Async<void, RoomNotLoaded> => {
   const {lazy} = route;
   return typeof lazy === 'function'
     ? asyncTryCatch(lazy, (thrown): RoomNotLoaded => ({address: window.location.pathname, thrown})).map(room => {
+      // eslint-disable-next-line no-restricted-syntax -- React Router hands over the route module to finish in place
       Object.assign(route, {...room, lazy: undefined});
     })
     : loaded();
