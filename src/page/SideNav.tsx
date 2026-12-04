@@ -21,7 +21,7 @@ type PathLinkProps = PropsWithChildren<{
 
 const PathLink: FC<PathLinkProps> = ({id, to, children}) => useContext(PageUnknown)
   ? <CarriedLink id={id} className={railPath()} to={to}>{children}</CarriedLink>
-  : <CarriedNavLink id={id} className={railPath()} to={to}>{children}</CarriedNavLink>;
+  : <CarriedNavLink id={id} className={railPath} to={to}>{children}</CarriedNavLink>;
 
 type SectionLinkProps = PropsWithChildren<{readonly id: string; readonly page: string; readonly to: string}>;
 
