@@ -1,4 +1,4 @@
-import {ThreeItemsRule} from './three-items-rule';
+import {ThreeItemsBehavior} from './three-items-behavior';
 
 export type MovesBy = 'nothing' | 'the payload' | 'the held item';
 
@@ -9,7 +9,7 @@ type WhatTheListDoes = {
   readonly readsOnDragOver: boolean;
 };
 
-export const whatTheListDoes: Record<ThreeItemsRule, WhatTheListDoes> = {
+export const whatTheListDoes: Record<ThreeItemsBehavior, WhatTheListDoes> = {
   'refuses the drop': {accepts: false, movesBy: 'nothing', makesRoom: false, readsOnDragOver: false},
   'takes the drop': {accepts: true, movesBy: 'nothing', makesRoom: false, readsOnDragOver: false},
   'moves on the drop': {accepts: true, movesBy: 'the payload', makesRoom: false, readsOnDragOver: false},

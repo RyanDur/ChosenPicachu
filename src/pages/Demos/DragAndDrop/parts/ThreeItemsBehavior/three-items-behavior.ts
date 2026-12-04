@@ -1,10 +1,10 @@
 import {createContext} from 'react';
 
-export type ThreeItemsRule =
+export type ThreeItemsBehavior =
   | 'refuses the drop'
   | 'takes the drop'
   | 'moves on the drop'
   | 'moves on the drop, reading during the drag'
   | 'makes room as we hover';
 
-export const ThreeItemsRule = createContext<ThreeItemsRule | undefined>(undefined);
+export const ThreeItemsBehavior = createContext<ThreeItemsBehavior | undefined>(undefined);
