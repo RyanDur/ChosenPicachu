@@ -112,13 +112,21 @@
     }
   }
 
-  :where(.room-before, .room-with):where(.goes-down, .goes-up) { row-gap: 0; }
+  :where(.room-before, .room-with) {
+    --half-gap: calc(var(--base) / 2);
+  }
 
-  :where(.room-before, .room-with):where(.goes-right, .goes-left) { column-gap: 0; }
+  :where(.room-before, .room-with):where(.goes-down, .goes-up) {
+    row-gap: 0;
+    inset-block: calc(-1 * var(--half-gap));
+  }
+
+  :where(.room-before, .room-with):where(.goes-right, .goes-left) {
+    column-gap: 0;
+    inset-inline: calc(-1 * var(--half-gap));
+  }
 
   :where(.room-before, .room-with) .banner-item {
-    --half-gap: calc(var(--base) / 2);
-
     display: grid;
     grid-template-rows: var(--half-gap) 1fr var(--half-gap);
     transition:
