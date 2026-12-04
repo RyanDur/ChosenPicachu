@@ -1,4 +1,7 @@
 import {useContext} from 'react';
-import {Kept} from './kept';
+import {maybe} from '@ryandur/sand';
+import {ThreeItemsKept} from './three-items-kept';
 
-export const useThreeItems = () => useContext(Kept);
+export const useThreeItems = (): ThreeItemsKept => maybe(useContext(ThreeItemsKept)).either(kept => kept, () => {
+  throw new Error('useThreeItems is read outside ThreeItemsContext');
+});
