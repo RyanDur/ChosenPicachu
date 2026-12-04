@@ -1,0 +1,18 @@
+.drag-exhibit {
+  display: grid;
+  row-gap: var(--base-x-2);
+
+  .three-items {
+    display: flex;
+    gap: var(--base);
+    margin: 0;
+    padding: var(--base-x-2);
+  }
+
+  .events-sent {
+    display: grid;
+    row-gap: calc(var(--base) / 2);
+    margin: 0;
+    padding: 0 var(--base-x-2) var(--base-x-2);
+  }
+}

@@ -23,6 +23,7 @@ export {courseStations} from './stations';
 export {fingerTap, fingertipMiss, foldsAFingerLeavesShut} from './finger';
 export {dialRow, pillSwitch, pillsAFingerCannotChoose} from './pills';
 export {sortableList} from './lists';
+export {landingList} from './landing-list';
 export {heightOnceSettled} from './motion';
 export {accordions, type Build, type Part} from './accordions';
 export {pileSteps, stackingPile, type Card, type Step} from './stacking';

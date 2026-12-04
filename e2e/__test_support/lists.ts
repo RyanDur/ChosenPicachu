@@ -1,6 +1,7 @@
 import {not} from '@ryandur/sand';
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
+import {pointerCarry} from './pointer-carry';
 import {fingertipMiss} from './finger';
 import {assertionPatience} from './patience';
 
@@ -65,10 +66,7 @@ export const sortableList = (page: Page) => {
     carry: async (item: string, onto: string): Promise<Carried> => {
       const from = await middleOf(await pressable(gripFor(item)));
       const to = await pastTheMiddleOf(seatOf(onto), from);
-      await page.mouse.move(from.x, from.y);
-      await page.mouse.down();
-      await page.mouse.move(from.x + 10, from.y, {steps: 3});
-      await page.mouse.move(to.x, to.y, {steps: 12});
+      await pointerCarry(page, from, to);
       // a drop only lands where the page has heard a dragover. CI's WebKit log showed why one move is not enough: a
       // move onto an element the eager list has just put under the pointer fires dragenter and no dragover, and only a
       // further move over the same element fires one. So the page listens first, and the pointer nudges within the
