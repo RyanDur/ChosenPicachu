@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {AnnotatedListing, carve, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import candlesSource from '../../Market/candles.ts?sample';
 import sparklineSource from '../sparkline.ts?sample';
-import priceSource from '../PriceChart/PriceChart.tsx?sample';
+import handDrawnSource from '../DrawTheChart/hand-drawn.ts?sample';
 import shapesSource from '../shapes.ts?sample';
 import pieSource from '../Pie/pie-shapes.ts?sample';
 import {chartKinds} from '../chart-kinds';
@@ -18,7 +18,7 @@ const LinePlaces: FC = () => <>
       With one price, or no time shown, the point sits in the middle.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(priceSource, 'const trendPoints = ')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(handDrawnSource, 'const pointsText = ')}/></PieceCode>
     <PieceNote when="Runs each time a trade arrives.">Joins the points into the text the polyline reads. In part 1 we
       typed that text ourselves.</PieceNote>
   </Piece>
@@ -80,7 +80,7 @@ export const BucketsListing: FC = () => {
     shapesSource.path,
     'src/pages/Demos/Charts/Bar.tsx',
     sparklineSource.path,
-    priceSource.path,
+    handDrawnSource.path,
     pieSource.path
   ]}/>
   </>;
