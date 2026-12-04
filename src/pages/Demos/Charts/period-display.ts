@@ -1,4 +1,4 @@
-import {addDays, addMinutes, differenceInCalendarDays, getHours, getMinutes, startOfDay, startOfMinute} from 'date-fns';
+import {differenceInCalendarDays, eachDayOfInterval, eachMinuteOfInterval, getHours, getMinutes, Interval} from 'date-fns';
 import {millisecondsInHour, millisecondsInMinute} from 'date-fns/constants';
 import {empty} from '@ryandur/sand';
 import {Period, periods} from '../Market';
@@ -18,28 +18,20 @@ const bucketLabel: Record<Period, string> = {
 
 type Ticks = (times: readonly number[]) => readonly number[];
 
-const onTheClock = (
-  begun: (at: number) => Date,
-  next: (tick: Date) => Date,
-  keeps: (tick: Date) => boolean
-): Ticks => times => {
+const onTheClock = (each: (interval: Interval) => Date[], keeps: (tick: Date) => boolean): Ticks => times => {
   if (empty(times)) return [];
   const first = times[0];
-  const last = times[times.length - 1];
-  const start = begun(first).getTime() < first ? next(begun(first)) : begun(first);
-  const from = (tick: Date, kept: readonly number[]): readonly number[] =>
-    tick.getTime() > last ? kept : from(next(tick), keeps(tick) ? [...kept, tick.getTime()] : kept);
-  return from(start, []);
+  return each({start: first, end: times[times.length - 1]})
+    .filter(tick => tick.getTime() >= first && keeps(tick))
+    .map(tick => tick.getTime());
 };
 
-const minuteByMinute = (keeps: (minute: Date) => boolean): Ticks =>
-  onTheClock(startOfMinute, minute => addMinutes(minute, 1), keeps);
+const minuteByMinute = (keeps: (minute: Date) => boolean): Ticks => onTheClock(eachMinuteOfInterval, keeps);
 
 const ticks: Record<Period, Ticks> = {
   [Period.hour]: minuteByMinute(minute => getMinutes(minute) % 10 === 0),
   [Period.day]: minuteByMinute(minute => getMinutes(minute) === 0 && getHours(minute) % 4 === 0),
-  [Period.week]: onTheClock(startOfDay, day => startOfDay(addDays(day, 1)),
-    day => differenceInCalendarDays(day, new Date(1970, 0, 1)) % 2 === 0)
+  [Period.week]: onTheClock(eachDayOfInterval, day => differenceInCalendarDays(day, new Date(1970, 0, 1)) % 2 === 0)
 };
 
 const timePattern: Record<Period, string> = {
