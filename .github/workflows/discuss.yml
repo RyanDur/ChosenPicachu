@@ -159,7 +159,11 @@ jobs:
           if [ -z "$run" ]; then exit 0; fi
           for try in 1 2 3 4 5 6; do
             until state=$(ask gh run view "$run" --json status -q .status) || exit 1; [ "$state" = completed ]; do
-              gh run watch "$run" --interval 30 > /dev/null || sleep 30
+              if [ "$SECONDS" -gt 14400 ]; then
+                echo "The checks run $run had not ended after four hours, so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
+                exit 1
+              fi
+              timeout 600 gh run watch "$run" --interval 30 > /dev/null || sleep 30
             done
             jobs=$(ask gh run view "$run" --json jobs \
               -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"') || exit 1
