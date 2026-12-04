@@ -4,12 +4,10 @@ import {marketSnapshot} from '../snapshot';
 
 import {marketRefusal} from '../..';
 
-const numberNames = cells.measures.map(({name}) => name).filter(name => name !== 'lookback');
-
 const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
   [...table.tBodies[0].rows].forEach((row, at) =>
     [...row.cells].slice(1).forEach((cell, column) => {
-      cell.textContent = rows[at][numberNames[column]].display;
+      cell.textContent = rows[at][cells.numberNames[column]].display;
     }));
 
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>

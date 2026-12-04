@@ -3,12 +3,6 @@ import {Labeled, Seated} from '@components/DragSortableTable/model';
 import {money} from './money';
 import {Lookback, LookbackTotals, Traded, tradeTotals} from './trade-totals';
 
-const priceChange = (traded?: Traded): Measure =>
-  has(traded) ? {display: money.deltaLabel(traded.opened, traded.closed), value: traded.closed - traded.opened} : {display: '—'};
-
-const averaged = (traded?: Traded): Measure =>
-  has(traded) ? {display: money.dollarsAndCents(traded.vwap), value: traded.vwap} : {display: '—'};
-
 export type Measure = {
   display: string;
   value?: number;
@@ -24,6 +18,14 @@ const measureNames = ['lookback', ...numberNames] as const;
 export type MeasureName = typeof measureNames[number];
 
 type NumberName = typeof numberNames[number];
+
+const dash: Measure = {display: '—'};
+
+const priceChange = (traded?: Traded): Measure =>
+  has(traded) ? {display: money.deltaLabel(traded.opened, traded.closed), value: traded.closed - traded.opened} : dash;
+
+const averaged = (traded?: Traded): Measure =>
+  has(traded) ? {display: money.dollarsAndCents(traded.vwap), value: traded.vwap} : dash;
 
 const isMeasure = (name: string): name is MeasureName => measureNames.some(known => known === name);
 
@@ -70,8 +72,6 @@ const markedAgainst = (was: Measures, now: Measures): Measures => ({
   vwap: marked(was.vwap, now.vwap),
   change: marked(was.change, now.change)
 });
-
-const dash: Measure = {display: '—'};
 
 const waiting: readonly Measures[] = tradeTotals.lookbacks.map(({lookback, name}) => ({
   lookback: {display: name, key: lookback},
