@@ -11,7 +11,10 @@ const htmlSamples = (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhi
 
 const scriptSamples = (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'TS');
 
-const marksIn = (samples: HTMLElement[]): HTMLElement[] => samples.flatMap(sample => within(sample).queryAllByRole('mark'));
+const marksIn = (samples: HTMLElement[]): HTMLElement[] => {
+  if (samples.length === 0) throw new Error('no sample to read marks in');
+  return samples.flatMap(sample => within(sample).queryAllByRole('mark'));
+};
 
 const markedWords = (marks: HTMLElement[]): string[] => marks.map(({textContent}) => (textContent ?? '').trim());
 
