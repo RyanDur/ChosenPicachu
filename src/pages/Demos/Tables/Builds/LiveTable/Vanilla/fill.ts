@@ -1,4 +1,4 @@
-import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe} from '@ryandur/sand';
 import {cells, exchange, Exchange, marketActions, marketReads, MarketState, marketStore, Measures} from '../../../../Market';
 import {marketTrouble} from '../../market-trouble';
 import {tradePathSaid} from '../../trade-path-said';
@@ -24,7 +24,7 @@ const tell = (path: Element, state: MarketState): void => {
 };
 
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>
-  maybe(document.querySelector('table')).mBind(table => table instanceof HTMLTableElement ? some(table) : nothing());
+  maybe(document.querySelector('table'));
 
 const fill = (table: HTMLTableElement, status: Element, path: Maybe<Element>, environment: Exchange): void => {
   const market = marketStore(exchange(environment, window, () => undefined));

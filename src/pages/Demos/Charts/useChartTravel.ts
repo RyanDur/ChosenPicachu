@@ -1,5 +1,5 @@
 import {DragEvent, KeyboardEvent, useReducer} from 'react';
-import {Maybe, maybe, nothing, some, not} from '@ryandur/sand';
+import {Maybe, maybe, not} from '@ryandur/sand';
 import {classNames} from '@components';
 import {crossing} from '../DragAndDrop';
 import {chartTravel} from './chart-travel';
@@ -31,11 +31,7 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
     dispatch(chartTravelChange.lifted(at, event.pageY));
   };
 
-  const boundsOf = (node: Element): Maybe<DOMRect> =>
-    node instanceof HTMLElement ? some(node.getBoundingClientRect()) : nothing();
-
-  const resting = (node: Element) =>
-    node instanceof HTMLElement && not(node.getAnimations().length);
+  const resting = (node: Element) => not(node.getAnimations().length);
 
   const swap = (held: number, to: number, pointer: number) => {
     dispatch(chartTravelChange.swapped(held, to, pointer));
@@ -47,7 +43,7 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
     event.dataTransfer.dropEffect = 'move';
     const places = maybe(event.currentTarget.parentElement).map(parent => parent.children);
     const placeAt = (at: number): Maybe<Element> => places.mBind(all => maybe(all.item(at)));
-    aloft.map(held => placeAt(held).mBind(boundsOf).map(bounds => {
+    aloft.map(held => placeAt(held).map(node => node.getBoundingClientRect()).map(bounds => {
       const pointer = event.pageY;
       const to = crossing.strayedTo(pointer, pointerYAtLastSeat, bounds.height / 3, held);
       if (to === held || to < 0 || to >= seats) {

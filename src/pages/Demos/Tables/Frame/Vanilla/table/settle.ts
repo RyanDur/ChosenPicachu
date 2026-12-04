@@ -36,8 +36,8 @@ const undressed = (cells: readonly HTMLTableCellElement[]): void =>
   });
 
 const unmarked = ({table}: MountedTable): void =>
-  undressed([...table.querySelectorAll(marks.map(mark => `.${mark}`).join(', '))]
-    .filter(cell => cell instanceof HTMLTableCellElement));
+  undressed([...table.rows].flatMap(row => [...row.cells])
+    .filter(cell => marks.some(mark => cell.classList.contains(mark))));
 
 const untilSettled = (cells: readonly HTMLTableCellElement[]): void =>
   cells[0]?.addEventListener('animationend', () => undressed(cells), {once: true});

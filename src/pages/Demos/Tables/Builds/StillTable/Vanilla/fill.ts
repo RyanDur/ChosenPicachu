@@ -1,4 +1,4 @@
-import {has, Maybe, maybe, nothing, some} from '@ryandur/sand';
+import {has, Maybe, maybe} from '@ryandur/sand';
 import {cells, Exchange, Measures} from '../../../../Market';
 import {marketSnapshot} from '../snapshot';
 
@@ -11,7 +11,7 @@ const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
     }));
 
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>
-  maybe(document.querySelector('table')).mBind(table => table instanceof HTMLTableElement ? some(table) : nothing());
+  maybe(document.querySelector('table'));
 
 const fill = (table: HTMLTableElement, status: Element, {tradeHistory, tradeProduct}: Exchange): void => {
   const answered = (): void => table.setAttribute('aria-busy', 'false');

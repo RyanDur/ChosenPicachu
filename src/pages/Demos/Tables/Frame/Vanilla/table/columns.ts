@@ -6,7 +6,7 @@ import {keepingFocus} from './focus';
 import {dressWidths} from './resize';
 
 const headers = (table: HTMLTableElement): HTMLTableCellElement[] =>
-  [...table.querySelectorAll('thead th')].filter(th => th instanceof HTMLTableCellElement);
+  maybe(table.tHead).map(head => [...head.rows].flatMap(row => [...row.cells])).orElse([]);
 
 const shown = (table: HTMLTableElement): string[] => headers(table).map(mountedTable.columnOfHeader);
 
