@@ -1,31 +1,34 @@
-import {not} from '@ryandur/sand';
+import {store} from '@components/store';
+
 type Roll = () => number;
 
-const hashOf = (phrase: string): number => {
-  let hash = 0x811c9dc5;
-  for (let at = 0; at < phrase.length; at += 1) {
-    hash = Math.imul(hash ^ phrase.charCodeAt(at), 0x01000193);
-  }
-  return hash >>> 0;
+const hashOf = (phrase: string): number =>
+  Array.from({length: phrase.length}, (_, at) => phrase.charCodeAt(at))
+    .reduce((hash, code) => Math.imul(hash ^ code, 0x01000193), 0x811c9dc5) >>> 0;
+
+const stepped = (state: number): number => (state + 0x6d2b79f5) >>> 0;
+
+const mixed = (state: number): number => {
+  const first = Math.imul(state ^ (state >>> 15), 1 | state);
+  const second = (first + Math.imul(first ^ (first >>> 7), 61 | first)) ^ first;
+  return ((second ^ (second >>> 14)) >>> 0) / 4294967296;
 };
 
 const rollFrom = (start: number): Roll => {
-  let next = start;
+  const state = store<number, 'rolled'>({slice: {initial: start, reduce: stepped}});
   return () => {
-    next = (next + 0x6d2b79f5) >>> 0;
-    let mixed = Math.imul(next ^ (next >>> 15), 1 | next);
-    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
-    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+    state.dispatch('rolled');
+    return mixed(state.state);
   };
 };
 
-let sharedRoll: Roll = rollFrom(Math.floor(Math.random() * 0xffffffff));
+const sharedRoll = store<Roll, Roll>({
+  slice: {initial: rollFrom(Math.floor(Math.random() * 0xffffffff)), reduce: (_, seeded) => seeded}
+});
 
-export const seed = (phrase: string): void => {
-  sharedRoll = rollFrom(hashOf(phrase));
-};
+export const seed = (phrase: string): void => sharedRoll.dispatch(rollFrom(hashOf(phrase)));
 
-const roll: Roll = () => sharedRoll();
+const roll: Roll = () => sharedRoll.state();
 
 export const randBetweenDate = ({from, to}: {from: Date; to: Date}): Date =>
   new Date(from.getTime() + roll() * (to.getTime() - from.getTime()));
@@ -93,23 +96,18 @@ const drawsWith = (rolled: Roll) => {
   const rand = <T>(pool: readonly T[]): T => pool[Math.floor(rolled() * pool.length)];
   const randNumber = ({min, max}: {min: number; max: number}): number => min + Math.floor(rolled() * (max - min + 1));
   // a random comparator leaves the order to each engine's sort, so a seed would deal Node one deck and Firefox another
-  const shuffled = <T>(pool: readonly T[]): T[] => {
-    const cards = [...pool];
-    for (let at = cards.length - 1; at > 0; at -= 1) {
-      const other = Math.floor(rolled() * (at + 1));
-      [cards[at], cards[other]] = [cards[other], cards[at]];
-    }
-    return cards;
-  };
+  const swapped = <T>(cards: readonly T[], at: number, other: number): readonly T[] =>
+    cards.map((card, place) => place === at ? cards[other] : place === other ? cards[at] : card);
+  const shuffled = <T>(pool: readonly T[]): readonly T[] =>
+    Array.from({length: Math.max(pool.length - 1, 0)}, (_, step) => pool.length - 1 - step)
+      .reduce((cards, at) => swapped(cards, at, Math.floor(rolled() * (at + 1))), pool);
   const decked = <T>(pool: readonly T[]): () => T => {
-    let standing: T[] = [];
+    const deck = store<readonly T[], 'dealt'>({
+      slice: {initial: [], reduce: dealt => dealt.length > 1 ? dealt.slice(1) : shuffled(pool)}
+    });
     return () => {
-      if (not(standing.length)) {
-        standing = shuffled(pool);
-      }
-      const [top, ...rest] = standing;
-      standing = rest;
-      return top;
+      deck.dispatch('dealt');
+      return deck.state[0];
     };
   };
   const randWord = (): string => rand(words);

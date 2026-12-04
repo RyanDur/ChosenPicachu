@@ -14,7 +14,8 @@
     "backend/users/respond.ts",
     "src/pages/Users/profile.ts",
     "src/pages/Users/usersServer.ts",
-    "src/components/fibs"
+    "src/components/fibs",
+    "src/components/store"
   ],
   "exclude": []
 }
