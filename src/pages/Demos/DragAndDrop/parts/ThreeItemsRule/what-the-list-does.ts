@@ -9,7 +9,7 @@ type WhatTheListDoes = {
   readonly readsOnDragOver: boolean;
 };
 
-const whatEachRuleDoes: Record<ThreeItemsRule, WhatTheListDoes> = {
+export const whatTheListDoes: Record<ThreeItemsRule, WhatTheListDoes> = {
   'refuses the drop': {accepts: false, movesBy: 'nothing', makesRoom: false, readsOnDragOver: false},
   'takes the drop': {accepts: true, movesBy: 'nothing', makesRoom: false, readsOnDragOver: false},
   'moves on the drop': {accepts: true, movesBy: 'the payload', makesRoom: false, readsOnDragOver: false},
@@ -17,5 +17,3 @@ const whatEachRuleDoes: Record<ThreeItemsRule, WhatTheListDoes> = {
     {accepts: true, movesBy: 'the held item', makesRoom: false, readsOnDragOver: true},
   'makes room as we hover': {accepts: true, movesBy: 'nothing', makesRoom: true, readsOnDragOver: true}
 };
-
-export const whatTheListDoes = (rule: ThreeItemsRule): WhatTheListDoes => whatEachRuleDoes[rule];
