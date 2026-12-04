@@ -6,8 +6,25 @@ import {tablesTab} from '@pages/Demos/Tables/__test_support';
 
 const movingAColumn = 'Move a column';
 const onGitHub = 'https://github.com/RyanDur/ChosenPicachu/blob/main/src';
+const htmlListing = 'HTML · under each piece, what it means and when it changes';
 
 describe('the code of the part Move a column', () => {
+  test('shows the reader who chose the vanilla build its HTML', async () => {
+    render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
+
+    await tablesTab.place();
+
+    expect(listings.headings(demoPage.part(movingAColumn))).toContain(htmlListing);
+  });
+
+  test('shows the reader of the React build no HTML listing', async () => {
+    render(<TestApp at={demosAt('tables/column')}/>);
+
+    await tablesTab.place();
+
+    expect(listings.headings(demoPage.part(movingAColumn))).not.toContain(htmlListing);
+  });
+
   test('links the React build’s working code to its files on GitHub', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
