@@ -12,11 +12,11 @@ const title = 'Why a fixed banner still loses';
 describe('why a fixed banner still loses, on its own page', () => {
   test('should mark the CSS once a bigger number arrives, where nothing was marked before', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
-    expect(await bannerAtTheEdge.marksInTheCss()).toEqual([]);
+    expect(await bannerAtTheEdge.marksInTheCss()).toHaveLength(0);
 
     await bannerAtTheEdge.stepTo('3 · A bigger number arrives');
 
-    expect(await bannerAtTheEdge.marksInTheCss()).not.toEqual([]);
+    expect(await bannerAtTheEdge.marksInTheCss()).not.toHaveLength(0);
   });
 
   test('should say its place in the z-index book', async () => {

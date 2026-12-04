@@ -12,11 +12,11 @@ describe('the clearfix tray, in where Second goes', () => {
   test('should mark the sample once the reader steps to float, where nothing was marked before', async () => {
     render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute')}/>);
     await explanation.part(title);
-    expect(clearfixTray.marks()).toEqual([]);
+    expect(clearfixTray.marks()).toHaveLength(0);
 
     await clearfixTray.stepsTo('2 · Float');
 
-    expect(clearfixTray.marks()).not.toEqual([]);
+    expect(clearfixTray.marks()).not.toHaveLength(0);
   });
 
   test('a tray saved with the old name for its step opens at that step, and reads with the new name', async () => {
