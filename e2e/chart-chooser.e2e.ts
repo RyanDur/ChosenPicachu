@@ -27,8 +27,8 @@ test('a reader who chose candles goes on to the next part and back by its foot, 
   await page.goto('demos/charts/draw-the-chart/?demos-builds=candles');
   await siteFrame(page).hydrated();
 
-  await partFoot(page).link('Next: 2. Price line').click();
-  await expect(page).toHaveURL(/demos\/charts\/price\//);
+  await partFoot(page).link('Next: 2. Open a socket').click();
+  await expect(page).toHaveURL(/demos\/charts\/open-a-socket\//);
   await siteFrame(page).hydrated();
   await partFoot(page).link('Previous: 1. Draw the chart').click();
 
