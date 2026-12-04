@@ -55,8 +55,9 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
       ...carve.unit(coinbaseSource, 'const toTrade')
     ]}/></PieceCode>
     <PieceNote when="Runs on every message that is a match.">Check 3: are its numbers real? Number and Date.parse hand
-      back NaN, JavaScript’s value for not a number, when the text is not a number or a time. toTrade hands back
-      nothing when any of the three is NaN, and a Maybe holding the trade when all are real.</PieceNote>
+      back NaN, JavaScript’s value for not a number, when the text is not a number or a time. Number reads blank
+      text as 0 and too large a number as Infinity, so numberIn turns both into NaN first. toTrade hands back nothing
+      when any of the three is NaN, and a Maybe holding the trade when all are real.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
