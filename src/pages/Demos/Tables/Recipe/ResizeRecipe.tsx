@@ -171,7 +171,7 @@ const WidenStory: FC = () => {
   const {world} = useControls();
   return <Story titleId={tableTutorials.storyIdOf('resize')}
     can="The trader can widen a column"
-    soThat="what they read most gets the room, and the table keeps its shape">
+    soThat="they can read every price to the cent">
     <Tell>The ledger is the table’s record of each column’s share of the width.</Tell>
     <TheImplementation react="Builds" vanilla="Frame/table/resize.ts"/>
     <Tell>I could resize with absolute pixel widths, but one drag would break the
