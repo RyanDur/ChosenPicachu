@@ -1,4 +1,4 @@
-import {not} from '@ryandur/sand';
+import {is, not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -10,7 +10,7 @@ const ownText = (cell: Element): string =>
   ?? [...cell.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent ?? '').join('').trim();
 const lookbackOf = (lane: HTMLElement): string => ownText(within(lane).getByRole('rowheader'));
 const lanes = (): HTMLElement[] => within(table()).getAllByRole('row')
-  .filter(row => within(row).queryAllByRole('rowheader').length > 0);
+  .filter(row => is(within(row).queryAllByRole('rowheader').length));
 const rowOf = (lookback: string): HTMLElement => {
   const row = lanes().find(lane => lookbackOf(lane) === lookback);
   if (row) return row;
