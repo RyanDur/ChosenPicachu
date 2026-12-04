@@ -97,7 +97,9 @@ const freshArray = 'map|filter|flatMap|slice|concat|split|keys|values|entries|fr
 const orderedCopy = ':not([callee.property.name=/^(sort|reverse)$/]:matches([callee.object.type="ArrayExpression"], ' +
   `[callee.object.type="CallExpression"][callee.object.callee.property.name=/^(${freshArray})$/]))`;
 // http's delete is HTTP's DELETE.
-const returnsANewValue = ':not([callee.object.name=/^(http|usersApi|tally)$/])';
+const returnsANewValue = ':not([callee.object.name="http"][callee.property.name="delete"])' +
+  ':not([callee.object.name="usersApi"][callee.property.name=/^(add|delete)$/])' +
+  ':not([callee.object.name="tally"][callee.property.name="add"])';
 const mutation = [
   {selector: 'VariableDeclaration[kind!="const"]', message: `${noMutation}; name each value with const.`},
   {selector: 'AssignmentExpression:not([left.type="MemberExpression"]), UpdateExpression', message: `${noMutation}.`},
