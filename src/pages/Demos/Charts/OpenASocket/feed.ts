@@ -14,7 +14,7 @@ export type Feed = Counts & {
 export type FeedAction =
   | {type: 'messageArrived'}
   | {type: 'messageSent'}
-  | {type: 'connectionChosen'};
+  | {type: 'connectionChanged'};
 
 const shownAtOnce = 6;
 
@@ -34,7 +34,7 @@ const initial: Feed = [...Array(4).keys()].reduce(arrival, {arrived: 0, kept: 0,
 
 const messageArrived = (): FeedAction => ({type: 'messageArrived'});
 const messageSent = (): FeedAction => ({type: 'messageSent'});
-const connectionChosen = (): FeedAction => ({type: 'connectionChosen'});
+const connectionChanged = (): FeedAction => ({type: 'connectionChanged'});
 
 const reduce = (feed: Feed, action: FeedAction): Feed => {
   switch (action.type) {
@@ -42,7 +42,7 @@ const reduce = (feed: Feed, action: FeedAction): Feed => {
       return arrival(feed);
     case 'messageSent':
       return telling(arrival(feed));
-    case 'connectionChosen':
+    case 'connectionChanged':
       return telling(feed);
   }
 };
@@ -52,5 +52,5 @@ const said = ({arrived, kept}: Counts, connection: Connection): string =>
   (connection === 'closed' ? ' The connection is closed, so nothing more arrives by itself.' : '');
 
 export const feed = {
-  initial, reduce, messageArrived, messageSent, connectionChosen, said, arrivesEveryMilliseconds: 1500
+  initial, reduce, messageArrived, messageSent, connectionChanged, said, arrivesEveryMilliseconds: 1500
 };
