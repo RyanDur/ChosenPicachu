@@ -1,5 +1,15 @@
 import {FC, ReactNode} from 'react';
-import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, carve, lines, listingHeadings} from '../Recipe';
+import {
+  AnnotatedListing,
+  InkedLines,
+  Piece,
+  PieceCode,
+  PieceNote,
+  WorkingCode,
+  carve,
+  lines,
+  listingHeadings
+} from '../Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '@pages/Demos/Charts';
 import {useControls} from '../Controls';
@@ -152,7 +162,7 @@ const scriptPieces: Record<World, ReactNode> = {
   </AnnotatedListing>
 };
 
-const stylePieces = <AnnotatedListing heading={listingHeadings.style}>
+const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(surfaceCss, "  [data-ticked='up'] {", 'inset 0 calc(-1 * (var(--hairline-x-2)'),
