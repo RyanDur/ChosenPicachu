@@ -14,7 +14,4 @@ const onTopWhereTheListMeetsCardB = (drawing: Locator): Promise<OnTop> => drawin
   return listed.contains(hit) ? 'the list' : card.contains(hit) ? 'card B' : 'neither';
 });
 
-const markedRulesIn = (css: Locator): Promise<string[]> =>
-  css.evaluate(sample => [...sample.querySelectorAll('mark')].map(marked => marked.textContent?.trim() ?? ''));
-
-export const drawingReads = {onTopWhereTheListMeetsCardB, markedRulesIn};
+export const drawingReads = {onTopWhereTheListMeetsCardB};
