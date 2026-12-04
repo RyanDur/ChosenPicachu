@@ -16,7 +16,6 @@ import candleShapesSource from './Candles/candle-shapes.ts?sample';
 import candleSeriesSource from '@pages/Demos/Market/candles.ts?sample';
 import sparklineSource from './sparkline.ts?sample';
 import periodSource from '@pages/Demos/Market/periods.ts?sample';
-import candlesHook from './usePeriodCandles.ts?sample';
 import priceSource from './PriceChart/PriceChart.tsx?sample';
 import periodMenuSource from './PeriodMenu.tsx?sample';
 import candlesSource from './Candles/Candles.tsx?sample';
@@ -101,8 +100,6 @@ const PriceStory: FC = () =>
         <Codes>
           <Snippet label="TS" lines={[
             ...carve.unit(historySource, 'const periodCandles'), lines.blank,
-            ...carve.unit(marketSliceSource, 'const candlesReducer'), lines.blank,
-            ...carve.unit(candlesHook, 'export const usePeriodCandles'), lines.blank,
             ...carve.unit(candleSeriesSource, 'const mergeLive')
           ]}/>
         </Codes>
