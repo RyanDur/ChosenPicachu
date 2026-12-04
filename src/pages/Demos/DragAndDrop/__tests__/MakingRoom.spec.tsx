@@ -86,6 +86,26 @@ describe('the list that makes room', () => {
     expect((await makingRoom.how()).textContent).not.toBe(asWeHover);
   });
 
+  test('should change its verdict in place when the reader switches, so the new words are announced', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+    const asWeHover = await makingRoom.verdict();
+
+    await makingRoom.theList('on the drop');
+
+    expect(await makingRoom.verdict()).toBe(asWeHover);
+    expect(asWeHover).toHaveTextContent(/^Drag an item across its neighbors: the list holds its shape/);
+  });
+
+  test('should start the list fresh, its order and its events, when the reader switches', async () => {
+    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
+    await makingRoom.dropOnto('A', 'C');
+
+    await makingRoom.theList('as we hover');
+
+    expect([await makingRoom.order(), (await makingRoom.eventsSent()).textContent])
+      .toEqual([['A', 'B', 'C'], 'Events the browser sent none yet']);
+  });
+
   test('should invite a drag on the payload line before one has happened', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
 

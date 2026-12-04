@@ -145,8 +145,8 @@ export const TheListThatMakesRoom: FC = () => {
           3</DemoLink> gives. So we keep the lifted item’s name in our own script as well.</p>
       <p className="caption uppercase" aria-hidden="true">The list makes room</p>
       <PillGlider label="The list makes room" name="makes-room" choices={choices} chosen={room} onChosen={choose}/>
-      <ThreeItemsContext key={room}>
-        <ThreeItemsRules.Provider value={rules[room]}><ThreeItemsWindow/></ThreeItemsRules.Provider>
+      <ThreeItemsRules.Provider value={rules[room]}><ThreeItemsContext>
+        <ThreeItemsWindow/>
         <Snippet label="HTML" lines={threeItems.markupOpenedBy('<ol class="row">')}/>
         <Snippet label="CSS" lines={theRow}/>
         <Snippet label="TS" lines={scripts[room]}/>
@@ -156,7 +156,7 @@ export const TheListThatMakesRoom: FC = () => {
         <output aria-label="how the list makes room" className="paragraph">{how}</output>
         <ThePayloadDuringTheDrag/>
         <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
-      </ThreeItemsContext>
+      </ThreeItemsContext></ThreeItemsRules.Provider>
     </figure>
     <ExhibitFoot>
       <strong className="bold">The list that makes room.</strong> One list that takes its new order on the drop, or as

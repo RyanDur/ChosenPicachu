@@ -4,7 +4,7 @@ import {not} from '@ryandur/sand';
 import {eventsSent} from './events-sent';
 import {threeItems} from './three-items';
 import {useThreeItems} from './ThreeItemsContext';
-import {useThreeItemsRules} from './ThreeItemsRules';
+import {useThreeItemsHandling} from './ThreeItemsRules';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
 
@@ -15,7 +15,7 @@ const dragoverAt = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: n
 
 export const ThreeItemsWindow: FC = () => {
   const {items: {order, sent}, dispatch} = useThreeItems();
-  const {accepts, moves, makesRoom, readsOnDragOver} = useThreeItemsRules();
+  const {accepts, moves, makesRoom, readsOnDragOver} = useThreeItemsHandling();
 
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">
