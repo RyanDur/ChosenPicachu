@@ -271,15 +271,8 @@ const BuildingAChart: FC<PropsWithChildren> = ({children}) => {
 };
 
 export const DrawTheChart: FC = () => {
-  const {place, previous, next} = chartsBookPlace.of(chartsBook.drawTheChart);
   const {builds} = useControls();
-  const part = {
-    heading: chartsBook.names[chartsBook.drawTheChart],
-    headingId: `${chartsBook.drawTheChart}-heading`,
-    place,
-    previous,
-    next
-  };
+  const part = chartsBookPlace.partOf(chartsBook.drawTheChart);
   return <ThePart value={part}><OffersAChart.Provider value={true}><PartSection>
     <header className="tab-introduction">
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for
