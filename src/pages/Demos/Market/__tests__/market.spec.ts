@@ -222,7 +222,7 @@ describe('the market store', () => {
 
     store.dispatch(marketActions.tradesArrived([trade(1501, 100)]));
 
-    expect(rowNamed(store, 'this minute')?.trades?.display).toBe('1501');
+    expect(rowNamed(store, 'this minute')?.trades?.display).toBe('1,501');
     expect(rowNamed(store, 'this minute')?.trades?.ticked).toBe('up');
   });
 

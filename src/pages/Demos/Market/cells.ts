@@ -1,5 +1,6 @@
 import {has, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {Labeled, Seated} from '@components/DragSortableTable/model';
+import {counts} from './counts';
 import {money} from './money';
 import {Lookback, LookbackTotals, Traded, tradeTotals} from './trade-totals';
 
@@ -46,9 +47,9 @@ const seated = (rows: readonly Measures[]): readonly Seated[] =>
 
 const from = (aggregate: LookbackTotals): Measures => ({
   lookback: {display: aggregate.name, key: aggregate.lookback},
-  trades: {display: String(aggregate.trades), value: aggregate.trades},
-  buys: {display: String(aggregate.buys), value: aggregate.buys},
-  sells: {display: String(aggregate.sells), value: aggregate.sells},
+  trades: {display: counts.grouped(aggregate.trades), value: aggregate.trades},
+  buys: {display: counts.grouped(aggregate.buys), value: aggregate.buys},
+  sells: {display: counts.grouped(aggregate.sells), value: aggregate.sells},
   volume: {display: aggregate.volume.toFixed(2), value: aggregate.volume},
   vwap: averaged(aggregate.traded),
   change: priceChange(aggregate.traded)
