@@ -157,8 +157,8 @@ const scriptPieces: Record<World, ReactNode> = {
       ]}/></PieceCode>
       <PieceNote when="Runs each time a column changes places.">When a neighbor gives way. <code
         className="monospaced">columnBeside</code> works out the place beside the neighbor. <code
-        className="monospaced">columnShoving</code> tells the page with a <code
-        className="monospaced">column-moved</code> event on the table, then shoves the columns it passed, so they
+        className="monospaced">columnShoving</code> sends a <code
+        className="monospaced">column-moved</code> event from the table, then shoves the columns it passed, so they
         slide.</PieceNote>
     </Piece>
     <Piece>
