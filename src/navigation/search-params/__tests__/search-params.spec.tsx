@@ -115,6 +115,27 @@ describe('search params keep every pair they are not asked to change', () => {
     expect(appAddress.search()).toHaveTextContent(/^\?a=1&a=2&tab=harvard$/);
   });
 
+  it('sets a param the address already has in its own place', async () => {
+    render(<TestApp at="/?tab=aic&page=3"><HarvardChosen/></TestApp>);
+
+    await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
+    expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard&page=3$/);
+  });
+
+  it('sets a param the address repeats once, in the place of its first value', async () => {
+    render(<TestApp at="/?tab=aic&page=3&tab=met"><HarvardChosen/></TestApp>);
+
+    await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
+    expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard&page=3$/);
+  });
+
+  it('adds a param the address lacks after the rest', async () => {
+    render(<TestApp at="/?page=3"><HarvardChosen/></TestApp>);
+
+    await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
+    expect(appAddress.search()).toHaveTextContent(/^\?page=3&tab=harvard$/);
+  });
+
   it('keeps a param with an empty value when another param is set', async () => {
     render(<TestApp at="/?search=&tab=aic"><HarvardChosen/></TestApp>);
 
