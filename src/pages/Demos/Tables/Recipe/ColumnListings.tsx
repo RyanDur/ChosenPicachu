@@ -8,6 +8,8 @@ import {tableTutorials} from '../tutorial-pages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
 import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
+import travelSource from '@components/DragSortableTable/model/travel.ts?sample';
+import arrowsSource from '@components/DragSortableTable/model/arrows.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import rowSource from '@components/DragSortableTable/Row.tsx?sample';
@@ -106,7 +108,9 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(draggableColumnSource, 'const lift = (grab'),
         ...carve.unit(draggableColumnSource, 'const moved = (held'),
         ...carve.unit(draggableColumnSource, 'const beside = (neighbor'), lines.blank,
-        ...carve.between(draggableColumnSource, 'tabIndex={movable', 'walkedTo(to, widths)) : undefined}')
+        ...carve.between(draggableColumnSource, 'tabIndex={movable', 'walkedTo(to, widths)) : undefined}'), lines.blank,
+        ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
+        ...carve.unit(arrowsSource, 'const column: Arrows')
       ]}/></PieceCode>
       <PieceNote when="Runs on pointerdown, on each move while held, and on an arrow key.">The header that can move, <code
         className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above and records the drag. While
@@ -144,8 +148,11 @@ const scriptPieces: Record<World, ReactNode> = {
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
     <Piece>
-      <PieceCode><InkedLines label="TS"
-        lines={carve.between(eagerSource, 'frameColumns.headers(table).forEach(th => {', '});')}/></PieceCode>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.between(eagerSource, 'frameColumns.headers(table).forEach(th => {', '});'), lines.blank,
+        ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
+        ...carve.unit(arrowsSource, 'const column: Arrows')
+      ]}/></PieceCode>
       <PieceNote when="Runs once, when the frame loads. Its listeners run on pointerdown, on each move while held, and on an arrow key.">Every
         header in the table’s head, each given its listeners when the frame loads: pointerdown and keydown, and the four
         the carry adds, which act only while a pointer drags it. The anchored first and last lose only their class and
@@ -241,7 +248,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
   </Piece>
 </AnnotatedListing>;
 
-const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource];
+const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource, travelSource, arrowsSource];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, draggableColumnSource, aggregationsSource, rowSource, headersSource,
