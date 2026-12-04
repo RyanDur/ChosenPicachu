@@ -16,5 +16,7 @@ export const menuBesideItsButton = {
   windowBar: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByText(/^The window/),
   whatTheListDid: async (): Promise<HTMLElement> => exhibitReads.whatTheListDid(await exhibitRegion()),
   howItGotThere: (opening: RegExp): HTMLElement => paragraphOpening(opening),
-  marks: async (): Promise<HTMLElement[]> => exhibitReads.marksIn(exhibitReads.cssSamples(await exhibitRegion()))
+  marks: async (): Promise<HTMLElement[]> => exhibitReads.marksIn(exhibitReads.cssSamples(await exhibitRegion())),
+  markedWords: async (): Promise<string[]> =>
+    exhibitReads.markedWords(exhibitReads.marksIn(exhibitReads.cssSamples(await exhibitRegion())))
 };

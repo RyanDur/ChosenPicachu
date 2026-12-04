@@ -29,6 +29,16 @@ describe('the part on what else forms a stacking context', () => {
     expect(cardAWears.wear(await cardAWears.find(), 'transform: rotate(-1deg)')).toBeChecked();
   });
 
+  test('should mark another part of the CSS once card A puts on opacity: 0.9', async () => {
+    render(<TestApp at={demosAt(whatElseForms)}/>);
+    const exhibit = await cardAWears.find();
+    const wearingNothing = cardAWears.markedWords(exhibit);
+
+    await cardAWears.putOn(exhibit, 'opacity: 0.9');
+
+    expect(cardAWears.markedWords(exhibit)).not.toEqual(wearingNothing);
+  });
+
   test('should send position: relative to its page at MDN', async () => {
     render(<TestApp at={demosAt(whatElseForms)}/>);
 

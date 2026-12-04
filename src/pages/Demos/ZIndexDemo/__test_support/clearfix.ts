@@ -8,8 +8,11 @@ const exhibit = (): HTMLElement => screen.getByRole('region', {name: 'Where Seco
 
 const steps = (): HTMLElement => within(exhibit()).getByRole('group', {name: 'The parent that lost its height'});
 
+const marks = (): HTMLElement[] => exhibitReads.marksIn(exhibitReads.cssSamples(exhibit()).slice(-1));
+
 export const clearfixTray = {
   stepsTo: async (step: Step): Promise<void> => userEvent.click(within(steps()).getByRole('radio', {name: step})),
   step: (step: Step): HTMLElement => within(steps()).getByRole('radio', {name: step}),
-  marks: (): HTMLElement[] => exhibitReads.marksIn(exhibitReads.cssSamples(exhibit()).slice(-1))
+  marks: (): HTMLElement[] => marks(),
+  markedWords: (): string[] => exhibitReads.markedWords(marks())
 };
