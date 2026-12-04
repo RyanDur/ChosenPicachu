@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {exhibitReads} from './exhibit-reads';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
@@ -69,5 +70,7 @@ export const bannerAtTheWindowsEdge = {
   resultLine: async (label: ResultLabel): Promise<HTMLElement> =>
     within(await exhibitRegion()).findByRole('status', {name: label}),
   missingResultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
-    within(await exhibitRegion()).queryByRole('status', {name: label})
+    within(await exhibitRegion()).queryByRole('status', {name: label}),
+  marksInTheCss: async (): Promise<number> =>
+    exhibitReads.markedLines(exhibitReads.cssSamples(await exhibitRegion())[0]).length
 };
