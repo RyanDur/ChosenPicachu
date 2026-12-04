@@ -91,6 +91,10 @@ const noMutation = 'No mutation in src (AGENTS.md): build a new value, or keep s
 const platformFields = 'textContent|value|defaultValue|checked|open|hidden|tabIndex|className|current|' +
   'effectAllowed|dropEffect';
 const mutators = 'push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|delete|add|clear|append';
+// Sorting or reversing an array literal, [...list].sort(), orders a copy and changes nothing outside it.
+const orderedCopy = ':not([callee.property.name=/^(sort|reverse)$/][callee.object.type="ArrayExpression"])';
+// http's delete is HTTP's DELETE, and usersApi's add and delete are requests to the server, not changes to a value.
+const serverRequests = ':not([callee.object.name=/^(http|usersApi)$/])';
 const mutation = [
   {selector: 'VariableDeclaration[kind="let"]', message: `${noMutation}; name each value with const.`},
   {selector: 'AssignmentExpression[left.type="Identifier"], UpdateExpression', message: `${noMutation}.`},
@@ -101,7 +105,8 @@ const mutation = [
     message: `${noMutation}. Writing a DOM element’s, an event’s or a ref’s own field is allowed.`
   },
   {
-    selector: `CallExpression[callee.property.name=/^(${mutators})$/]:not([callee.object.property.name="classList"])`,
+    selector: `CallExpression[callee.property.name=/^(${mutators})$/]:not([callee.object.property.name="classList"])` +
+      orderedCopy + serverRequests,
     message: `${noMutation}: map, filter, concat, a sorted copy, or a Map or URLSearchParams built from entries.`
   },
   {
@@ -116,14 +121,14 @@ const mutationFree = {
 };
 // The store is the one module that holds state between events, so it alone keeps a let.
 const holdsState = ['src/components/store/store.ts'];
+// React Router's own seam: the client entry finishes the route module the router hands it before the page hydrates.
+const finishesTheRoute = ['src/entry.client.tsx'];
 // Files that mutated when the rule landed (2026-12-03). Each later PR rewrites its files and takes them off this list;
 // nothing is added to it.
 const owedFiles = [
-  'src/components/DragSortableTable/model/sorting.ts',
   'src/components/DragSortableTable/model/survey.ts',
   'src/components/fibs/index.ts',
   'src/components/store/slices.ts',
-  'src/entry.client.tsx',
   'src/navigation/arrival/arrival.ts',
   'src/navigation/search-params/places-kept.ts',
   'src/navigation/search-params/useCarriedAddress.ts',
@@ -142,8 +147,6 @@ const owedFiles = [
   'src/pages/Demos/Tables/tutorial-pages.ts',
   'src/pages/Demos/ZIndexDemo/edgeBanners.ts',
   'src/pages/Gallery/Search/useSuggestions.ts',
-  'src/pages/Users/syncing.ts',
-  'src/pages/Users/usersApi.ts',
   'src/pages/Users/usersStore.ts'
 ];
 
@@ -253,7 +256,7 @@ module.exports = [
   },
   {
     files: ['src/**/*.tsx'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', ...shapedByTheFramework, ...owedFiles],
+    ignores: ['**/__tests__/**', '**/__test_support/**', ...shapedByTheFramework, ...finishesTheRoute, ...owedFiles],
     rules: mutationFree.markup
   },
   {
