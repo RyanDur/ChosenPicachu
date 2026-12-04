@@ -112,14 +112,43 @@ describe('the live trades', () => {
     expect(await appAddress.movedOnFrom(thePastPage)).toBe(whileClosed);
   });
 
-  test('announces what the drawing shows when a trade in a new minute arrives', async () => {
+  test('shows what the drawing holds when a trade in a new minute arrives', async () => {
+    render(<TestApp at={thePastPage}/>);
+    await joinThePast.minutes();
+
+    await joinThePast.wait(aSecondAndAHalf * 2);
+
+    expect(await joinThePast.result())
+      .toHaveTextContent(/^3 fetched candles, then 4 live ones\. They meet at 09:00\.$/);
+  });
+
+  test('says nothing new when a trade in a new minute arrives by itself', async () => {
     render(<TestApp at={thePastPage}/>);
     await joinThePast.minutes();
 
     await joinThePast.wait(aSecondAndAHalf * 2);
 
     expect(await joinThePast.announced())
-      .toHaveTextContent(/^3 fetched candles, then 4 live ones\. They meet at 09:00\.$/);
+      .toHaveTextContent(/^4 fetched candles, then 3 live ones\. They meet at 09:00\.$/);
+  });
+
+  test('says what the drawing holds at the moment the reader chooses another past', async () => {
+    render(<TestApp at={thePastPage}/>);
+    await joinThePast.minutes();
+    await joinThePast.wait(aSecondAndAHalf * 2);
+
+    await joinThePast.choose('not fetched yet');
+
+    expect(await joinThePast.announced()).toHaveTextContent(/^4 live candles\. Nothing before them has been fetched\.$/);
+  });
+
+  test('leaves the drawing unsaid when the reader brings a message, which the feed says', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.bringTheNextMessage(2);
+
+    expect(await joinThePast.announced())
+      .toHaveTextContent(/^4 fetched candles, then 3 live ones\. They meet at 09:00\.$/);
   });
 
   test('counts one fetched candle in the singular, once only one is left in the drawing', async () => {
@@ -128,7 +157,7 @@ describe('the live trades', () => {
 
     await joinThePast.wait(aSecondAndAHalf * 7);
 
-    expect(await joinThePast.announced())
+    expect(await joinThePast.result())
       .toHaveTextContent(/^1 fetched candle, then 6 live ones\. They meet at 09:00\.$/);
   });
 
@@ -138,7 +167,7 @@ describe('the live trades', () => {
 
     await joinThePast.wait(aSecondAndAHalf * 10);
 
-    expect(await joinThePast.announced())
+    expect(await joinThePast.result())
       .toHaveTextContent(/^The fetched candles have all left the drawing\. All 7 candles are live\.$/);
   });
 
@@ -158,7 +187,7 @@ describe('the live trades', () => {
 
     await joinThePast.wait(aSecondAndAHalf * 13);
 
-    expect(await joinThePast.announced()).toHaveTextContent(/^7 live candles\. Nothing before them has been fetched\.$/);
+    expect(await joinThePast.result()).toHaveTextContent(/^7 live candles\. Nothing before them has been fetched\.$/);
   });
 });
 

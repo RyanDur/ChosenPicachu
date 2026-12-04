@@ -1,11 +1,10 @@
-import {FC} from 'react';
+import {FC, useState} from 'react';
 import {useControls} from '../../Controls';
 import {ResultLine} from '../../Exhibit';
 import {useFeed} from '../OpenASocket';
 import {thePast} from './the-past';
 
-const FetchedCount: FC = () => {
-  const [{arrived}] = useFeed();
+const fetchedSays = (arrived: number): string => {
   const {fetchedCount, liveCount, meetAt} = thePast.joined(thePast.seeds.fetched, arrived);
   const fetchedCandles = fetchedCount === 1 ? '1 fetched candle' : `${fetchedCount} fetched candles`;
   return fetchedCount === 0
@@ -14,18 +13,29 @@ const FetchedCount: FC = () => {
       .map(openedAt => ` They meet at ${thePast.clockTime(openedAt)}.`).orElse('')}`;
 };
 
-const NotFetchedCount: FC = () => {
+const notFetchedSays = (arrived: number): string =>
+  `${thePast.joined(thePast.seeds['not-fetched'], arrived).liveCount} live candles. Nothing before them has been `
+  + 'fetched.';
+
+const useDrawingSays = (): string => {
+  const pastFetched = useControls().past === 'fetched';
   const [{arrived}] = useFeed();
-  return `${thePast.joined(thePast.seeds['not-fetched'], arrived).liveCount} live candles. Nothing before them has `
-    + 'been fetched.';
+  return pastFetched ? fetchedSays(arrived) : notFetchedSays(arrived);
+};
+
+const WhatTheDrawingShows: FC = () => <p className="paragraph bold">{useDrawingSays()}</p>;
+
+const WhatThePastChoiceShowed: FC = () => {
+  const [said] = useState(useDrawingSays());
+  return <output aria-label="what the drawing shows" className="off-screen">{said}</output>;
 };
 
 export const PastResult: FC = () => {
-  const pastFetched = useControls().past === 'fetched';
+  const {past} = useControls();
+  const pastFetched = past === 'fetched';
   return <>
-    <output aria-label="what the drawing shows" className="paragraph bold">
-      {pastFetched ? <FetchedCount/> : <NotFetchedCount/>}
-    </output>
+    <WhatTheDrawingShows/>
+    <WhatThePastChoiceShowed key={past}/>
     {pastFetched
       ? <p className="paragraph">A fetched candle that opened at or after the first live one is dropped, so no minute
         is counted twice. The dashed boxes are those. The drawing then keeps the newest {thePast.shown}, so the oldest
