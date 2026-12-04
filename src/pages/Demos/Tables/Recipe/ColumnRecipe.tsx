@@ -190,11 +190,11 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
       ...carve.between(sortableCss, '.sortable {', '}'), lines.blank,
       ...carve.between(sortableCss, '.grabbable {', 'cursor: grabbing;'), lines.plain('}')
     ]}/></PieceCode>
-    <PieceNote when="Never changes.">How a header that can be carried looks and behaves, before any script runs. <code
-      className="monospaced">user-select: none</code> stops the drag from selecting text. <code
-      className="monospaced">touch-action: none</code> tells the browser not to scroll or zoom when a finger drags on
-      the header, which is why the drag works by touch. The cursor is an open hand over the header and a closed one
-      while it is pressed.</PieceNote>
+    <PieceNote when="Never changes.">How a header that can be carried looks and behaves. The table’s <code
+      className="monospaced">user-select: none</code> stops the drag from selecting text, before any script runs. The
+      script gives each header that can move the class <code className="monospaced">grabbable</code>, which
+      brings <code className="monospaced">touch-action: none</code>, so a finger’s drag doesn’t scroll or zoom, and
+      the cursors: an open hand over the header and a closed one while it is pressed.</PieceNote>
   </Piece>
 </AnnotatedListing>;
 
