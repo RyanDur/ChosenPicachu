@@ -45,14 +45,14 @@ const stories: Story[] = [
     ...builtInTutorial('row')
   },
   {
-    can: 'The trader can sort the lookbacks by any measure, or take the order back',
-    soThat: 'so that the table ranks itself, and the trader still outranks it.',
+    can: 'The trader can order the rows by any measure, largest or smallest first, and go back to their own order',
+    soThat: 'so that what matters most right now rises to the top.',
     said: 'changes through the day',
     ...builtInTutorial('menu')
   },
   {
     can: 'The trader can widen a column',
-    soThat: 'so that what they read most gets the room, and the table keeps its shape.',
+    soThat: 'so that they can read every price to the cent.',
     said: 'can’t read them to the cent',
     ...builtInTutorial('resize')
   }

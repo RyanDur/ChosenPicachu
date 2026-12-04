@@ -67,8 +67,8 @@ const RankStory: FC = () => {
   const {headerSource, tableSource, rowSource, buildSource} = eagerBuild;
   const menuSource = sources.menu;
   return <Story titleId={tableTutorials.storyIdOf('menu')}
-    can="The trader can sort the lookbacks by any measure, or take the order back"
-    soThat="the table ranks itself, and the trader still outranks it">
+    can="The trader can order the rows by any measure, largest or smallest first, and go back to their own order"
+    soThat="what matters most right now rises to the top">
     <TheImplementation react="Builds" vanilla="Frame/table/menus.ts"/>
     <Tell>I could build the popup from divs, but then I would have to build focus, dismissal and
       stacking myself. So the chooser uses the platform’s popover, the one the menu is built on in the z-index

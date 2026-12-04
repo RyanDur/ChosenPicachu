@@ -8,7 +8,7 @@ describe('the recipe of the tutorial Order the rows by a measure', () => {
   test('the menu story stands in the html world', async () => {
     render(<TestApp at="/?demos-world=vanilla"><MenuRecipe/></TestApp>);
 
-    expect(await demoPage.findTitle('The trader can sort the lookbacks by any measure, or take the order back')).toBeInTheDocument();
+    expect(await demoPage.findTitle('The trader can order the rows by any measure, largest or smallest first, and go back to their own order')).toBeInTheDocument();
   });
 
   test('should cite the z-index part on the popover where the popover comes back, and again where a component does', async () => {
