@@ -209,10 +209,11 @@ const theListsRules = (lands?: Landing) => (travel: Travel): Line[] => [
   ]))
 ];
 
-const theRoom = (from?: Side) => (room: Timing): Line[] => [
+const theRoom = (travel: Travel, from?: Side) => (room: Timing): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
     ...carve.unit(sheet, ':where(.room-before, .room-with) .banner-item {'),
+    ...sideways.has(travel) ? carve.unit(sheet, ':where(.room-before, .room-with):is(.goes-right') : [],
     ...has(from) ? carve.unit(sheet, `.room-${room} .sliding-item {`) : [],
     ...carve.unit(sheet, '@media (prefers-reduced-motion')
   ]))
@@ -223,7 +224,7 @@ const theRules = ({lands, from, goes, room}: Settings): Line[] => [
   ...maybe(lands).map(theLanding).orElse([]),
   ...maybe(goes).map(theListsRules(lands)).orElse([]),
   ...maybe(from).map(theSlide(has(goes) ? '.sliding-item' : '.slides')).orElse([]),
-  ...maybe(goes).mBind(() => maybe(room)).map(theRoom(from)).orElse([])
+  ...maybe(goes).mBind(travel => maybe(room).map(theRoom(travel, from))).orElse([])
 ];
 
 export const BannerAtTheWindowsEdge: FC = () => {
