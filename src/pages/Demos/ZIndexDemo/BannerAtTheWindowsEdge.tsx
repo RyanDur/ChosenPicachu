@@ -243,9 +243,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
     <figure className="banner-at-the-windows-edge field">
       <p className="paragraph">A banner is a short message that opens over the page and waits for its reader to close
         it. We write it after the button that raises it.</p>
-      <p className="paragraph">Three settings follow. Until we choose, the banner opens in the middle of the window,
-        and no setting adds a line to the code under it. Press a chosen edge, corner, side or direction again to undo
-        it.</p>
+      <p className="paragraph">Four settings follow. Until we choose, the banner opens in the middle of the window,
+        and no setting adds a line to the code under it. Press a chosen edge, corner, side, direction or time again to
+        undo it.</p>
       <fieldset className="lands borderless">
         <legend className="lands-label caption uppercase">It lands</legend>
         {places.map(({name, landing}) => <DemoButton type="button" key={name} aria-label={name}
@@ -358,8 +358,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
       <ResultLine label="Compared with:">nothing. The top layer is above every stacking context on the page.</ResultLine>
     </figure>
     <ExhibitFoot>
-      <strong className="bold">The banner, at the window’s edge.</strong> Three settings, each empty to start with:
-      where the banner lands, where it comes from, and where a new banner goes.
+      <strong className="bold">The banner, at the window’s edge.</strong> Four settings, each empty to start with:
+      where the banner lands, where it comes from, where a new banner goes, and when its room opens.
     </ExhibitFoot>
   </Exhibit>;
 };
