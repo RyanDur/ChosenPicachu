@@ -7,11 +7,11 @@ type Counts = {
   kept: number;
 };
 
-type Told = {connection: Connection; counts?: Counts};
+type Announced = {connection: Connection; counts?: Counts};
 
 export type Feed = Counts & {
   newestFirst: readonly MadeUpMessage[];
-  told: Maybe<Told>;
+  announced: Maybe<Announced>;
 };
 
 export type FeedAction =
@@ -31,12 +31,13 @@ const arrival = (feed: Feed): Feed => {
   };
 };
 
-const telling = (feed: Feed, connection: Connection): Feed =>
-  ({...feed, told: maybe({connection, counts: {arrived: feed.arrived, kept: feed.kept}})});
+const announcing = (feed: Feed, connection: Connection): Feed =>
+  ({...feed, announced: maybe({connection, counts: {arrived: feed.arrived, kept: feed.kept}})});
 
-const heardSilently = (feed: Feed, connection: Connection): Feed => ({...feed, told: maybe({connection})});
+const heardSilently = (feed: Feed, connection: Connection): Feed => ({...feed, announced: maybe({connection})});
 
-const initial: Feed = [...Array(4).keys()].reduce(arrival, {arrived: 0, kept: 0, newestFirst: [], told: nothing()});
+const initial: Feed = [...Array(4).keys()]
+  .reduce(arrival, {arrived: 0, kept: 0, newestFirst: [], announced: nothing()});
 
 const messageArrived = (): FeedAction => ({type: 'messageArrived'});
 const messageBrought = (connection: Connection): FeedAction => ({type: 'messageBrought', connection});
@@ -47,10 +48,10 @@ const reduce = (feed: Feed, action: FeedAction): Feed => {
     case 'messageArrived':
       return arrival(feed);
     case 'messageBrought':
-      return telling(arrival(feed), action.connection);
+      return announcing(arrival(feed), action.connection);
     case 'connectionChanged':
-      return feed.told.either(
-        lastTold => lastTold.connection === action.connection ? feed : telling(feed, action.connection),
+      return feed.announced.either(
+        lastAnnounced => lastAnnounced.connection === action.connection ? feed : announcing(feed, action.connection),
         () => heardSilently(feed, action.connection)
       );
   }
