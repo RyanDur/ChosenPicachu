@@ -1,9 +1,7 @@
-import {FC, PropsWithChildren} from 'react';
-import {Exhibit, ExhibitFoot} from '../Exhibit';
+import {FC} from 'react';
 import {WhatTheUserAskedFor} from './WhatTheUserAskedFor';
-import {BeforeWeBuild} from './BeforeWeBuild';
 
-export const DragSortIntroduction: FC<PropsWithChildren> = ({children}) => <>
+export const DragSortIntroduction: FC = () =>
   <header className="tab-introduction">
     <p className="paragraph">This tab is about what the browser does when we drag. Press a picture on a page with a
       mouse and pull. On most pages the browser draws a faded picture of it, carries that under the pointer, and calls
@@ -15,13 +13,4 @@ export const DragSortIntroduction: FC<PropsWithChildren> = ({children}) => <>
       shows what it does by itself, and then uses it. By the end the list sorts by pointer and by keyboard, and we have
       one more place to look when a design asks for something like it.</p>
     <WhatTheUserAskedFor/>
-    <BeforeWeBuild/>
-  </header>
-  <Exhibit name="Three items to put in order">
-    {children}
-    <ExhibitFoot>
-      <strong className="bold">Three items.</strong> Drag one by its grip, or focus the grip and use the left and
-      right arrows.
-    </ExhibitFoot>
-  </Exhibit>
-</>;
+  </header>;
