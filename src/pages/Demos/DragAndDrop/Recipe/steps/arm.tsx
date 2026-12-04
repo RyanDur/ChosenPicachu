@@ -23,7 +23,7 @@ export const ArmTheDrag: FC<{itemSource: Sample}> = ({itemSource}) =>
         card’s look, not its drag.</Says>
     </Words>
     <Codes>
-      <Snippet label="HTML" lines={[
+      <Snippet label="TS" lines={[
         ...carve.between(itemSource, 'const liftedByItsGrip', 'const liftedByItsGrip'), lines.blank,
         ...carve.elided(carve.between(itemSource, '<li', 'draggable={liftedByItsGrip}>'),
           'onDragOver={event => held.map(() => {', 'onDragEnd=', '// … the drop, which step 3 builds')
