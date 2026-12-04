@@ -7,6 +7,7 @@ import {useControls} from '../../Controls';
 import {littleButtonLook} from '../littleButtonLook';
 import {feed} from './feed';
 import {useFeed} from './useFeed';
+import './ConnectionChoice.css';
 
 export const ConnectionChoice: FC = () => {
   const {connection, change} = useControls();
