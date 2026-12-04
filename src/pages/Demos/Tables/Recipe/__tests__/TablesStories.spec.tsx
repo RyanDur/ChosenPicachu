@@ -25,11 +25,11 @@ describe('the stories the table is sliced into', () => {
       ['Story 4', 'The trader can move a row',
         'so that the lookbacks they watch closest sit on top.',
         'The trader said: “on top without hunting for it”', 'Part 7 builds this story'],
-      ['Story 5', 'The trader can order the rows by any measure, largest or smallest first, and go back to their own order',
-        'so that what matters most right now rises to the top.',
+      ['Story 5', 'The trader can sort the lookbacks by any measure, or take the order back',
+        'so that the table ranks itself, and the trader still outranks it.',
         'The trader said: “changes through the day”', 'Part 8 builds this story'],
       ['Story 6', 'The trader can widen a column',
-        'so that they can read every price to the cent.',
+        'so that what they read most gets the room, and the table keeps its shape.',
         'The trader said: “can’t read them to the cent”', 'Part 9 builds this story']
     ]);
   });
@@ -44,7 +44,7 @@ describe('the stories the table is sliced into', () => {
       'The trader can watch the market live, one lookback beside another',
       'The trader can move a column',
       'The trader can move a row',
-      'The trader can order the rows by any measure, largest or smallest first, and go back to their own order',
+      'The trader can sort the lookbacks by any measure, or take the order back',
       'The trader can widen a column'
     ]);
   });
