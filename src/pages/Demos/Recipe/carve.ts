@@ -112,19 +112,11 @@ const withoutImports = (sample: Sample): Line[] => {
   return dedented(belowImports, sample, firstLine);
 };
 
-const lineHolding = (carved: Line[], anchor: string): number => {
-  const at = carved.findIndex(({text}) => text.includes(anchor));
-  if (at < 0) {
-    throw new Error(`no carved line holds "${anchor}"`);
-  }
-  return at;
-};
-
 const asideIn = ({text}: Line, note: string): Line =>
   lines.aside(text.slice(0, text.length - text.trimStart().length) + note);
 
 const elided = (carved: Line[], from: string, until: string, note: string): Line[] => {
-  const first = lineHolding(carved, from);
+  const first = lines.indexOfLineHolding(carved, from);
   const last = carved.findIndex(({text}, at) => at > first && text.includes(until));
   if (last < 0) {
     throw new Error(`no elided run closes before "${until}"`);
@@ -133,12 +125,12 @@ const elided = (carved: Line[], from: string, until: string, note: string): Line
 };
 
 const elidedFrom = (carved: Line[], from: string, note: string): Line[] => {
-  const first = lineHolding(carved, from);
+  const first = lines.indexOfLineHolding(carved, from);
   return [...carved.slice(0, first), asideIn(carved[first], note)];
 };
 
 const notedAfter = (carved: Line[], after: string, note: string): Line[] => {
-  const kept = lineHolding(carved, after);
+  const kept = lines.indexOfLineHolding(carved, after);
   return [...carved.slice(0, kept + 1), asideIn(carved[kept], note), ...carved.slice(kept + 1)];
 };
 
