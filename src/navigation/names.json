@@ -33,7 +33,8 @@
     "how-a-sliding-fold-moves": {"title": "How a sliding fold moves · Accordions · Chosen Picachu", "description": "A fold slides by transition, which turns around when the reader presses again, and stops sliding when the reader asks for less motion."}
   },
   "drag-and-drop": {
-    "where-it-may-land": {"title": "Where it may land · Drag sort · Chosen Picachu", "description": "A lifted item needs somewhere to land. This part shows why the browser refuses a drop on most elements until we say otherwise."}
+    "where-it-may-land": {"title": "Where it may land · Drag sort · Chosen Picachu", "description": "A lifted item needs somewhere to land. This part shows why the browser refuses a drop on most elements until we say otherwise."},
+    "the-order-changes": {"title": "The order changes · Drag sort · Chosen Picachu", "description": "A drop that lands still has to mean something. This part carries the lifted item’s name through the drag and moves the item where it lands."}
   },
   "z-index": {
     "a-modal-with-the-dialog-element": {"title": "A modal with the dialog element · Z-index · Chosen Picachu", "description": "A button with commandfor naming the dialog’s id and command set to show-modal opens it in the top layer, over a page that can’t be pressed."},

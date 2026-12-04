@@ -31,9 +31,19 @@ const whereItMayLand: DragSortPart = {
   address: `${tabAddress}where-it-may-land/`
 };
 
-const all: readonly DragSortPart[] = [listItemThatDrags, whereItMayLand];
+const theOrderChanges: DragSortPart = {
+  name: 'The order changes',
+  says: names['drag-and-drop']['the-order-changes'].description,
+  minutes: 2,
+  address: `${tabAddress}the-order-changes/`
+};
 
-const pages: Record<DragSortPage, DragSortPart> = {'where-it-may-land': whereItMayLand};
+const all: readonly DragSortPart[] = [listItemThatDrags, whereItMayLand, theOrderChanges];
+
+const pages: Record<DragSortPage, DragSortPart> = {
+  'where-it-may-land': whereItMayLand,
+  'the-order-changes': theOrderChanges
+};
 
 const isPage = (name: string): name is DragSortPage => Object.keys(pages).includes(name);
 
@@ -56,5 +66,5 @@ const shownAt = (pathname: string): Maybe<DragSortPage> =>
   maybe(Object.keys(pages).filter(isPage).find(page => pages[page].address === pathname));
 
 export const dragSortBook = {
-  listItemThatDrags, whereItMayLand, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
+  listItemThatDrags, whereItMayLand, theOrderChanges, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
 };
