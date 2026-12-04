@@ -106,7 +106,8 @@ describe('the list that makes room', () => {
 
     await makingRoom.verdict();
 
-    expect(await makingRoom.resultLine('From the keyboard:')).toBeInTheDocument();
+    expect(await makingRoom.resultLine('From the keyboard:'))
+      .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
   });
 
   test('should say what the keyboard does when the list makes room on the drop', async () => {
@@ -114,7 +115,8 @@ describe('the list that makes room', () => {
 
     await makingRoom.verdict();
 
-    expect(await makingRoom.resultLine('From the keyboard:')).toBeInTheDocument();
+    expect(await makingRoom.resultLine('From the keyboard:'))
+      .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
   });
 
   test('should say no events have been sent before a drag', async () => {

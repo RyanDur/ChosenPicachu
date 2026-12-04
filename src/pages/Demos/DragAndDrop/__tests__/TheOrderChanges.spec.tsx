@@ -123,7 +123,8 @@ describe('the drop that moves an item', () => {
 
     await theOrderChanges.verdict();
 
-    expect(await theOrderChanges.resultLine('From the keyboard:')).toBeInTheDocument();
+    expect(await theOrderChanges.resultLine('From the keyboard:'))
+      .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
   });
 
   test('should say what the keyboard does when the drop is ignored', async () => {
@@ -131,7 +132,8 @@ describe('the drop that moves an item', () => {
 
     await theOrderChanges.verdict();
 
-    expect(await theOrderChanges.resultLine('From the keyboard:')).toBeInTheDocument();
+    expect(await theOrderChanges.resultLine('From the keyboard:'))
+      .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
   });
 
   test('should say no events have been sent before a drag', async () => {
