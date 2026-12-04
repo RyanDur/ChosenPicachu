@@ -14,6 +14,11 @@ const {tests} = require('./scripts/lint/tests.mjs');
 
 const lookInAJourney = 'a journey tests what a reader does and meets, and a computed style is a look, which is the designer’s measurement (AGENTS.md); e2e/looks reads looks';
 const readByLocators = 'a journey reads the page through locators and web-first assertions, as Playwright’s best practices ask; what only the browser draws is the lead’s hand check (AGENTS.md)';
+const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
+  .map(property => ({property, message: lookInAJourney}));
+const readsWithAReason = [
+  'e2e/__test_support/hydration.ts', 'e2e/__test_support/scrolling.ts', 'e2e/__test_support/whole-on-top.ts'
+];
 const owedReadsByScript = [
   'e2e/__test_support/accordions.ts',
   'e2e/__test_support/banner-edge.ts',
@@ -25,7 +30,6 @@ const owedReadsByScript = [
   'e2e/__test_support/feedback.ts',
   'e2e/__test_support/finger.ts',
   'e2e/__test_support/gallery.ts',
-  'e2e/__test_support/hydration.ts',
   'e2e/__test_support/in-the-window.ts',
   'e2e/__test_support/keyboard.ts',
   'e2e/__test_support/lists.ts',
@@ -34,12 +38,10 @@ const owedReadsByScript = [
   'e2e/__test_support/popover-exhibit.ts',
   'e2e/__test_support/position.ts',
   'e2e/__test_support/practice.ts',
-  'e2e/__test_support/scrolling.ts',
   'e2e/__test_support/site.ts',
   'e2e/__test_support/stacking.ts',
   'e2e/__test_support/terms.ts',
   'e2e/__test_support/tutorial-tables.ts',
-  'e2e/__test_support/whole-on-top.ts',
   'e2e/__test_support/z-index.ts',
   'e2e/accordions-measured.e2e.ts',
   'e2e/arrival.e2e.ts',
@@ -259,18 +261,16 @@ module.exports = [
       ...journeys,
       'playwright/no-skipped-test': ['error', {allowConditional: true}],
       'no-restricted-globals': ['error', {name: 'getComputedStyle', message: lookInAJourney}],
-      'no-restricted-properties': ['error', ...['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
-        .map(property => ({property, message: lookInAJourney}))]
+      'no-restricted-properties': ['error', ...looksRefused]
     }
   },
   {
     files: ['e2e/**/*.ts'],
-    ignores: ['e2e/looks/**', 'e2e/media/**', ...owedReadsByScript],
+    ignores: ['e2e/looks/**', 'e2e/media/**', ...readsWithAReason, ...owedReadsByScript],
     rules: {
-      'no-restricted-properties': ['error', ...['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
-        .map(property => ({property, message: lookInAJourney})),
-      ...['evaluate', 'evaluateAll', 'evaluateHandle', 'waitForFunction', '$eval', '$$eval']
-        .map(property => ({property, message: readByLocators}))]
+      'no-restricted-properties': ['error', ...looksRefused,
+        ...['evaluate', 'evaluateAll', 'evaluateHandle', 'waitForFunction', '$eval', '$$eval']
+          .map(property => ({property, message: readByLocators}))]
     }
   },
   {
