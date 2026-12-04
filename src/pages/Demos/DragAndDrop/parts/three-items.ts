@@ -13,7 +13,8 @@ export type Happened =
   | {readonly type: 'over'; readonly on: string; readonly learned: Learned}
   | {readonly type: 'left'}
   | {readonly type: 'dropped'; readonly on: string; readonly carried?: string}
-  | {readonly type: 'ended'};
+  | {readonly type: 'ended'}
+  | {readonly type: 'switched'};
 
 const letters: readonly string[] = ['A', 'B', 'C'];
 
@@ -34,6 +35,8 @@ const left: Happened = {type: 'left'};
 const dropped = (on: string, carried?: string): Happened => ({type: 'dropped', on, carried});
 
 const ended: Happened = {type: 'ended'};
+
+const switched: Happened = {type: 'switched'};
 
 const untouched: ThreeItems = {order: letters, sent: eventsSent.none};
 
@@ -82,7 +85,11 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
       };
     case 'ended':
       return {...items, sent: eventsSent.ended(sent)};
+    case 'switched':
+      return untouched;
   }
 };
 
-export const threeItems = {letters, markup, markupOpenedBy, untouched, next, started, over, left, dropped, ended};
+export const threeItems = {
+  letters, markup, markupOpenedBy, untouched, next, started, over, left, dropped, ended, switched
+};
