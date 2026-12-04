@@ -23,7 +23,7 @@ const aMatch = (at: number): Record<string, string | number> => ({
 });
 
 const written: Record<WrongOnPurpose, (at: number) => string> = {
-  notJson: () => '<html>502 Bad Gateway</html>',
+  notJson: () => '<html lang="en">502 Bad Gateway</html>',
   notAMatch: () => JSON.stringify({type: 'subscriptions', channels: []}),
   noPrice: at => JSON.stringify({...aMatch(at), price: undefined}),
   priceNotANumber: at => JSON.stringify({...aMatch(at), price: 'n/a'})
