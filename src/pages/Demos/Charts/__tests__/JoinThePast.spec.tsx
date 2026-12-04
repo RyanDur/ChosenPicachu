@@ -60,6 +60,37 @@ describe('the past, then the live trades', () => {
   });
 });
 
+describe('what the part tells the reader', () => {
+  test('opens with the trader arriving after the session began', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect(await joinThePast.says('The trader arrives mid-session. The left of the chart happened before they came.'))
+      .toBeInTheDocument();
+  });
+
+  test('with the past fetched, explains which fetched candles the join drops and how many the drawing keeps', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect(await joinThePast.says('A fetched candle that opened at or after the first live one is dropped, so no '
+      + 'minute is counted twice. The crossed-out boxes are those. The drawing then keeps the newest 7, so the oldest '
+      + 'candles leave from the left as new ones arrive.')).toBeInTheDocument();
+  });
+
+  test('with the past not fetched yet, says the left of the chart is empty until the past arrives', async () => {
+    render(<TestApp at={notFetchedYet}/>);
+
+    expect(await joinThePast.says('Until the past arrives, the left of the chart is empty.')).toBeInTheDocument();
+  });
+
+  test('says what in the drawing is made up, and why two fetched candles overlap the live ones', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect(await joinThePast.inThisDrawing()).toHaveTextContent('In this drawing: the fetched candles and the live '
+      + 'trades are made up. Two of the fetched candles cover minutes the live trades also cover, so the join has '
+      + 'something to drop.');
+  });
+});
+
 describe('the join the past part', () => {
   test('is the third of the eight chart parts', async () => {
     render(<TestApp at={thePastPage}/>);
