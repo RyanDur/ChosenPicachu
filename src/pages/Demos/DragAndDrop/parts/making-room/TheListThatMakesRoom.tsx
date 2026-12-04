@@ -16,7 +16,7 @@ const told: Record<MakingRoom, Told> = {
   drop: {
     words: 'on the drop',
     verdict: 'Drag an item across its neighbors: the list holds its shape, and takes the new order on the drop.',
-    how: 'The list reads nothing during the drag. The drop names the item it landed on, and the order changes once.'
+    how: 'The order waits for the drop. The drop names the item it landed on, and the order changes once.'
   },
   hover: {
     words: 'as we hover',
