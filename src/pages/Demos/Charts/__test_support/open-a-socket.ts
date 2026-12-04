@@ -34,5 +34,7 @@ export const openASocket = {
   connection: async (connection: 'open' | 'closed'): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('radio', {name: connection}),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
+  follow: async (link: string): Promise<void> =>
+    userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
   workingCode: theExhibit
 };
