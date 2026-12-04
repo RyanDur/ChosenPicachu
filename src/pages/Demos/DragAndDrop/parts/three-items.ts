@@ -70,6 +70,7 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
       return {...items, sent: eventsSent.left(sent)};
     case 'dropped':
       return {
+        ...items,
         order: orderAfter(items, happened.on, happened.carried),
         sent: eventsSent.droppedOn(sent, happened.on)
       };

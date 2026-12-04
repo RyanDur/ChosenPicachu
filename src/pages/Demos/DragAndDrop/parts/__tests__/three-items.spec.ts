@@ -102,6 +102,13 @@ describe('the three items', () => {
     expect(read).toBe('');
   });
 
+  it('still remember what dragover read once the item is dropped and the drag ends', () => {
+    const {read} = after(
+      threeItems.started('A'), threeItems.over('C', {read: ''}), threeItems.dropped('C', 'A'), threeItems.ended);
+
+    expect(read).toBe('');
+  });
+
   it('forget what an earlier drag read once a new drag starts', () => {
     const {read} = after(
       threeItems.started('A'), threeItems.over('B', {read: 'A'}), threeItems.ended, threeItems.started('B'));
