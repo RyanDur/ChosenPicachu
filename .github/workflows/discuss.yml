@@ -152,38 +152,39 @@ jobs:
           transient() {
             grep -qiE 'HTTP 5[0-9]{2}|status code: 5[0-9]{2}|error connecting|connection reset|connection refused|i/o timeout|TLS handshake timeout|context deadline exceeded|unexpected EOF|: EOF$|no such host|server misbehaving|temporary failure' "$1"
           }
-          ask() {
+          retrying() {
             for try in $(seq 20); do
-              if out=$("$@" 2> "$RUNNER_TEMP/ask.err"); then printf '%s\n' "$out"; return 0; fi
-              cat "$RUNNER_TEMP/ask.err" >&2
-              if ! transient "$RUNNER_TEMP/ask.err"; then
-                echo "\`$*\` failed: $(head -n 1 "$RUNNER_TEMP/ask.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
+              if answer=$("$@" 2> "$RUNNER_TEMP/retrying.err"); then printf '%s\n' "$answer"; return 0; fi
+              cat "$RUNNER_TEMP/retrying.err" >&2
+              if ! transient "$RUNNER_TEMP/retrying.err"; then
+                echo "\`$*\` failed: $(head -n 1 "$RUNNER_TEMP/retrying.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
                 return 1
               fi
               if [ "$try" -lt 20 ]; then sleep 30; fi
             done
-            echo "\`$*\` failed 20 times, the last with $(head -n 1 "$RUNNER_TEMP/ask.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
+            echo "\`$*\` failed 20 times, the last with $(head -n 1 "$RUNNER_TEMP/retrying.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
             return 1
           }
           reviewJob() {
-            ask gh run view "$run" --json jobs -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"'
+            retrying gh run view "$run" --json jobs -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"'
           }
-          head=$(ask gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
-          run=$(ask gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
+          head=$(retrying gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
+          run=$(retrying gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
           if [ -z "$run" ]; then
             echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           asked=''
           for try in $(seq 20); do
-            until state=$(ask gh run view "$run" --json status -q .status) || exit 1; [ "$state" = completed ]; do
+            until state=$(retrying gh run view "$run" --json status -q .status) || exit 1; [ "$state" = completed ]; do
               if [ "$SECONDS" -gt 14400 ]; then
                 echo "The checks run $run had not ended after four hours, so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
                 exit 1
               fi
               timeout 600 gh run watch "$run" --interval 30 > /dev/null || sleep 30
             done
-            read -r id status conclusion <<< "$(reviewJob)" || true
+            job=$(reviewJob) || exit 1
+            read -r id status conclusion <<< "$job" || true
             if [ -z "$id" ]; then
               echo "Run $run has no job named review, so there is nothing to rerun" >> "$GITHUB_STEP_SUMMARY"
               exit 1
@@ -193,8 +194,8 @@ jobs:
               exit 0
             fi
             if [ "$status" = completed ]; then
-              case "$conclusion" in failure|cancelled) ;; *) exit 0;; esac
-              current=$(ask gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
+              case "$conclusion" in success|skipped|neutral) exit 0;; esac
+              current=$(retrying gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
               if [ "$current" != "$head" ]; then
                 echo "The head moved from $head to $current, so the new head's own run reviews it" >> "$GITHUB_STEP_SUMMARY"
                 exit 0
@@ -203,12 +204,13 @@ jobs:
               if gh run rerun --job "$id" 2> "$RUNNER_TEMP/rerun.err"; then exit 0; fi
               cat "$RUNNER_TEMP/rerun.err" >&2
               if ! transient "$RUNNER_TEMP/rerun.err"; then
-                read -r newer _ <<< "$(reviewJob)" || true
+                job=$(reviewJob) || exit 1
+                read -r newer _ <<< "$job" || true
                 if [ -n "$newer" ] && [ "$newer" != "$asked" ]; then
                   echo "GitHub refused the rerun because a newer review job, $newer, had already started" >> "$GITHUB_STEP_SUMMARY"
                   exit 0
                 fi
-                state=$(ask gh run view "$run" --json status -q .status) || exit 1
+                state=$(retrying gh run view "$run" --json status -q .status) || exit 1
                 if [ "$state" != completed ]; then
                   asked=''
                   continue
