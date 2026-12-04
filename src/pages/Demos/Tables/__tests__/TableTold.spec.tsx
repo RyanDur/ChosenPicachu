@@ -7,6 +7,11 @@ const arrangementLine = 'The arrangement the store holds:';
 const measuredLine = 'Measured at the grab:';
 const reportLine = 'The move report, which a screen reader announces:';
 
+const theVanillaColumnPart = async (): Promise<void> => {
+  render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
+  await aggregations.framedBy('A column the trader can move');
+};
+
 const theColumnPart = async (): Promise<void> => {
   render(<TestApp at={demosAt('tables/column')}/>);
   await aggregations.framedBy('A column the trader can move');
@@ -20,10 +25,25 @@ describe('what the table tells under it on the part Move a column', () => {
   });
 
   test('in the vanilla world, holds the columns in their first order before the frame tells', async () => {
-    render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
-    await aggregations.framedBy('A column the trader can move');
+    await theVanillaColumnPart();
 
     expect(aggregations.told(arrangementLine)).toBe('lookback, trades, buys, sells, volume, vwap, change');
+  });
+
+  test('in the vanilla world, tells what was measured at a grab on the table that stands in for the frame', async () => {
+    await theVanillaColumnPart();
+
+    await aggregations.handOn('trades').press();
+
+    expect(aggregations.told(measuredLine)).toMatch(/^the table starts /);
+  });
+
+  test('in the vanilla world, tells the report of a move on the table that stands in for the frame', async () => {
+    await theVanillaColumnPart();
+
+    await aggregations.moveColumnByKey('trades', '{ArrowRight}');
+
+    expect(aggregations.told(reportLine)).toBe('trades moved to column 3 of 7');
   });
 
   test('before any press, has measured nothing', async () => {

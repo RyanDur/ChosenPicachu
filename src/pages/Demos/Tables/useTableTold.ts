@@ -8,7 +8,9 @@ import {TableTold, tableTold} from './table-told';
 export const useTableTold = (): TableTold => {
   const {world} = useControls();
   const arrangement = useMarketRead(marketReads.columns).map(({name}) => name);
-  const framed = frameHeard.toldIn(useFramedTableTold().heard).orElse({arrangement});
+  const {heard} = useFramedTableTold();
   const state = useTableRead(view => view.state);
-  return world === 'vanilla' ? framed : tableTold.of(arrangement, state);
+  return world === 'vanilla' && frameHeard.hasStood(heard)
+    ? frameHeard.toldIn(heard).orElse({arrangement})
+    : tableTold.of(arrangement, state);
 };
