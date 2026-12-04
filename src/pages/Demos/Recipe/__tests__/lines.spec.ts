@@ -16,6 +16,6 @@ describe('a line marked at an anchor', () => {
   });
 
   test('refuses an anchor no line holds', () => {
-    expect(() => lines.markedAt(carved, 'position: fixed;')).toThrow('no line at "position: fixed;"');
+    expect(() => lines.markedAt(carved, 'position: fixed;')).toThrow('no carved line holds "position: fixed;"');
   });
 });

@@ -7,7 +7,7 @@ const fromTheExhibit = ({from, ...line}: Line): Line =>
 const indexOfLineHolding = (carved: readonly Line[], anchor: string): number => {
   const at = carved.findIndex(({text}) => text.includes(anchor));
   if (at < 0) {
-    throw new Error(`no line at "${anchor}"`);
+    throw new Error(`no carved line holds "${anchor}"`);
   }
   return at;
 };
@@ -27,6 +27,7 @@ type Lines = {
   blank: Line;
   aside: (text: string) => Line;
   marked: (shown: readonly Line[]) => Line[];
+  indexOfLineHolding: (carved: readonly Line[], anchor: string) => number;
   markedAt: (carved: readonly Line[], anchor: string) => Line[];
   numbered: (carved: readonly Line[], anchor: string, noteNumbers: readonly number[]) => Line[];
   fromTheExhibit: (carved: readonly Line[]) => Line[];
@@ -37,6 +38,7 @@ export const lines: Lines = {
   blank: {text: ' '},
   aside: text => ({text, dim: true}),
   marked: shown => shown.map(line => ({...line, marked: true})),
+  indexOfLineHolding,
   markedAt,
   numbered,
   fromTheExhibit: carved => carved.map(fromTheExhibit)
