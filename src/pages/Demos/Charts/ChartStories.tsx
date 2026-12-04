@@ -101,9 +101,8 @@ const PriceStory: FC = () =>
           <Says><DemoLink to={chartsBook.address(pastPart)}>Part {chartsBook.ordinalOf(pastPart)}</DemoLink> shows the
             fetched candles joined to the live ones.</Says>
           <Says>mergeLive joins the two. It takes the fetched candles up to where the live ones begin, then the live
-            ones, and keeps only those from the chart’s <DemoLink
-            to={chartsBook.address(pastPart)}>period</DemoLink>: the last hour, day or week before the newest
-            candle. After a gap, such as a laptop asleep, the older candles drop off.</Says>
+            ones, and keeps only those from the chart’s period: the last hour, day or week before the newest candle.
+            After a gap, such as a laptop asleep, the older candles drop off.</Says>
           <Says>The live candles may not have begun yet. <code className="monospaced">maybe</code> wraps the first
             live candle in a <DemoLink to={maybeTaughtAt}>Maybe</DemoLink>, a value that holds one thing or nothing. <code className="monospaced">map</code> takes
             the candle’s opening time when it holds one, and <code className="monospaced">orElse</code> gives the answer when
