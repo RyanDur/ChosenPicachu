@@ -168,7 +168,8 @@ jobs:
           reviewJob() {
             retrying gh run view "$run" --json jobs -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"'
           }
-          head=$(retrying gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
+          opened=$(retrying gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q '.head.sha + " " + .head.ref') || exit 1
+          read -r head branch <<< "$opened"
           run=$(retrying gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
           if [ -z "$run" ]; then
             echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
@@ -197,7 +198,7 @@ jobs:
             job=$(reviewJob) || exit 1
             read -r id status conclusion <<< "$job" || true
             if [ -z "$id" ]; then
-              echo "Run $run has no job named review, so there is nothing to rerun" >> "$GITHUB_STEP_SUMMARY"
+              echo "Run $run has no job named review, so Discuss could not rerun the review, and the pull request needs a new checks run" >> "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
             if [ -n "$asked" ] && [ "$id" != "$asked" ]; then
@@ -206,9 +207,9 @@ jobs:
             fi
             if [ "$status" = completed ]; then
               case "$conclusion" in success|skipped|neutral) exit 0;; esac
-              latest=$(retrying gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
+              latest=$(retrying gh run list --workflow checks.yml --event pull_request --branch "$branch" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
               if [ "$latest" != "$run" ]; then
-                echo "A newer checks run, $latest, reviews $head" >> "$GITHUB_STEP_SUMMARY"
+                echo "A newer checks run, $latest, has started on $branch, so it reviews the pull request" >> "$GITHUB_STEP_SUMMARY"
                 exit 0
               fi
               asked=$id
