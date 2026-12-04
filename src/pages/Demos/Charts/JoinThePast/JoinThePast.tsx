@@ -22,8 +22,8 @@ const socketPart = chartsBook.openASocket;
 const ThePastJoined: FC = () =>
   <section className="join-the-past">
     <p className="paragraph">The exchange also answers plain requests over <Mdn
-      path="Web/API/Fetch_API">HTTP</Mdn>. We ask it once for recent candles, each the size of one bucket of time, and
-      check them as we check the live messages.</p>
+      path="Web/API/Fetch_API">HTTP</Mdn>. We ask it once for each period the chart shows, for recent candles, each the
+      size of one bucket of time, and check them as we check the live messages.</p>
     <p className="paragraph">Then we join the two. The fetched candles run up to where the live ones begin, the live
       ones follow, and we keep only the chart’s period.</p>
     <p className="paragraph">A request has more ways to fail than a message has. It may never reach the exchange, the
