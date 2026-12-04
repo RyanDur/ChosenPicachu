@@ -86,8 +86,9 @@ export const PastListing: FC = () => <AnnotatedListing heading="Script · what i
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={stoppingThePeriod}/></PieceCode>
-    <PieceNote when="Runs when the reader leaves or changes the period.">Stop. Gives up on the request if the reader
-      leaves, or chooses another period, before the answer arrives.</PieceNote>
+    <PieceNote when="Runs when the reader leaves, or asks for the same period again before the answer arrives.">Stop.
+      Gives up on the request if the reader leaves, or asks for the same period again before its answer
+      arrives.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'const cut = ')}/></PieceCode>

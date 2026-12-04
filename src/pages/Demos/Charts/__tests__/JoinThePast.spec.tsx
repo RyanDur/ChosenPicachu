@@ -281,7 +281,7 @@ describe('the listing of the fetch and the join', () => {
       ['Check 4', 'Runs on every body that was JSON.'],
       ['Name the numbers', 'Runs for every fetched row.'],
       ['Use it, or fail', 'Runs once, when the chain ends.'],
-      ['Stop', 'Runs when the reader leaves or changes the period.'],
+      ['Stop', 'Runs when the reader leaves, or asks for the same period again before the answer arrives.'],
       ['The cut', 'Runs each time the chart is drawn.'],
       ['The join', 'Runs each time the chart is drawn.']
     ]);
