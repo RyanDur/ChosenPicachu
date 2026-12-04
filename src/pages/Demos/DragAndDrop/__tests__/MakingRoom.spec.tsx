@@ -86,7 +86,7 @@ describe('the list that makes room', () => {
     expect((await makingRoom.how()).textContent).not.toBe(asWeHover);
   });
 
-  test('should say what dragover could read once there is a drag, before one', async () => {
+  test('should invite a drag on the payload line before one has happened', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
 
     expect(await makingRoom.resultLine('The payload during the drag:'))
