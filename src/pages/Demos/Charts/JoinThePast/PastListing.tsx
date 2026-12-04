@@ -12,14 +12,14 @@ const stoppingThePeriod = carve.between(exchangeSource, fetchingThePeriod, 'retu
 export const PastListing: FC = () => <AnnotatedListing heading="Script · what it means, and when it runs">
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(historySource, 'const periodQuery')}/></PieceCode>
-    <PieceNote when="Runs when the page’s script starts, and again when the reader chooses another period.">Ask.
+    <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">Ask.
       Builds the question. <code className="monospaced">granularity</code> is the size of one candle in seconds. <code
       className="monospaced">start</code> and <code className="monospaced">end</code> are the stretch of time the chart
       covers, ending now.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(historySource, 'const periodCandles')}/></PieceCode>
-    <PieceNote when="Runs each time the reader chooses a period.">The chain. A <code
+    <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">The chain. A <code
       className="monospaced">Result.Async</code> is a value that arrives later and holds one of two things: what we
       asked for, or the reason we did not get it. <code className="monospaced">mBind</code> runs the next check only on
       a success, and <code className="monospaced">map</code> changes the value a success holds. A failure passes both
@@ -27,7 +27,7 @@ export const PastListing: FC = () => <AnnotatedListing heading="Script · what i
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(httpSource, 'const request = ')}/></PieceCode>
-    <PieceNote when="Runs each time the reader chooses a period.">Check 1: did the request reach the exchange? <code
+    <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">Check 1: did the request reach the exchange? <code
       className="monospaced">requesting</code> sends it. The last argument is the reason to carry if it never
       arrives.</PieceNote>
   </Piece>
