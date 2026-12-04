@@ -8,7 +8,7 @@ const thePastPage = chartPageAt('join-the-past');
 const notFetchedYet = chartPageAt('join-the-past', '?demos-past=not-fetched');
 const whileClosed = chartPageAt('join-the-past', '?demos-connection=closed');
 const aSecondAndAHalf = 1500;
-const theNewMinute = ['08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
+const boxesOnceTheNewMinuteArrives = ['08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
   '09:00 106 live', '09:01 107 live', '09:02 102 live', '09:03 97 live'];
 
 beforeEach(() => {
@@ -80,7 +80,7 @@ describe('the live trades', () => {
 
     await joinThePast.wait(aSecondAndAHalf * 2);
 
-    expect((await joinThePast.minutes()).slice(0, 7)).toEqual(theNewMinute);
+    expect((await joinThePast.minutes()).slice(0, 7)).toEqual(boxesOnceTheNewMinuteArrives);
   });
 
   test('while the connection is closed, no box is added as time passes', async () => {
@@ -100,7 +100,7 @@ describe('the live trades', () => {
 
     await joinThePast.bringTheNextMessage(2);
 
-    expect((await joinThePast.minutes()).slice(0, 7)).toEqual(theNewMinute);
+    expect((await joinThePast.minutes()).slice(0, 7)).toEqual(boxesOnceTheNewMinuteArrives);
   });
 
   test('keeps the reader’s choice of the connection in the address', async () => {

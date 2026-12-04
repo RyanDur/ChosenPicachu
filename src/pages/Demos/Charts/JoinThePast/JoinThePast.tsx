@@ -11,7 +11,7 @@ import {candleDefinedAt} from '../candle-defined';
 import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
 import {useControls} from '../../Controls';
-import {ConnectionChoice, FeedAnnounced, FeedProvider, FeedStart} from '../OpenASocket';
+import {ConnectionChoice, FeedAnnounced, FeedProvider, MessagesAtTheStart} from '../OpenASocket';
 import {PastChoice} from './PastChoice';
 import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
@@ -48,7 +48,7 @@ const PastFoot: FC = () => useControls().past === 'fetched'
     newest {thePast.shown}.</ExhibitFoot>;
 
 export const JoinThePast: FC = () =>
-  <FeedStart.Provider value={9}>
+  <MessagesAtTheStart.Provider value={9}>
     <ThePart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
       <PartItself>
         <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
@@ -61,4 +61,4 @@ export const JoinThePast: FC = () =>
         </FeedProvider></section>
         <PartFoot/>
       </PartItself>
-    </PartSection></ThePart></FeedStart.Provider>;
+    </PartSection></ThePart></MessagesAtTheStart.Provider>;
