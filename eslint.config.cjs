@@ -96,8 +96,7 @@ const mutators = `push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set
 const freshArray = 'map|filter|flatMap|slice|concat|split|keys|values|entries|from';
 const orderedCopy = ':not([callee.property.name=/^(sort|reverse)$/]:matches([callee.object.type="ArrayExpression"], ' +
   `[callee.object.type="CallExpression"][callee.object.callee.property.name=/^(${freshArray})$/]))`;
-// http's delete is HTTP's DELETE, usersApi's add and delete are requests to the server, and tally's add returns a new
-// tally: each returns a new value and changes nothing.
+// http's delete is HTTP's DELETE.
 const returnsANewValue = ':not([callee.object.name=/^(http|usersApi|tally)$/])';
 const mutation = [
   {selector: 'VariableDeclaration[kind!="const"]', message: `${noMutation}; name each value with const.`},
