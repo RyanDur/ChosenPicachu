@@ -3,6 +3,7 @@ export {addressTrail} from './address-trail';
 export {wholeOnTop} from './whole-on-top';
 export {popoverExhibit} from './popover-exhibit';
 export {chartsPage} from './charts';
+export {joinThePast} from './join-the-past';
 export {practicePage} from './practice';
 export {recordPage} from './record';
 export {galleryPage} from './gallery';
