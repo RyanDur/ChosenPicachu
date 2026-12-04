@@ -57,7 +57,6 @@ export const pileSteps = (page: Page) => {
         await page.keyboard.press('ArrowRight');
       }
     },
-    css: exhibit.getByRole('figure').filter({hasText: /^CSS/}),
     html: exhibit.getByRole('figure').filter({hasText: /^HTML/}),
     verdict: exhibit.getByRole('status')
   };
