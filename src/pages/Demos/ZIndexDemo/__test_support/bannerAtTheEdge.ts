@@ -18,5 +18,6 @@ export const bannerAtTheEdge = {
   line: async (label: string): Promise<HTMLElement> => within(await find()).getByRole('status', {name: label}),
   whereWeMeetIt: async (): Promise<HTMLElement> => within(await find()).getByRole('definition'),
   marksInTheCss: async (): Promise<HTMLElement[]> => exhibitReads.marksIn(exhibitReads.cssSamples(await find())),
-  marksInTheHtml: async (): Promise<HTMLElement[]> => exhibitReads.marksIn(exhibitReads.htmlSamples(await find()))
+  markedWordsInTheHtml: async (): Promise<string[]> =>
+    exhibitReads.markedWords(exhibitReads.marksIn(exhibitReads.htmlSamples(await find())))
 };

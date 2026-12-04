@@ -19,13 +19,15 @@ describe('why a fixed banner still loses, on its own page', () => {
     expect(await bannerAtTheEdge.marksInTheCss()).not.toHaveLength(0);
   });
 
-  test('should mark the HTML once the banner moves to the page', async () => {
-    render(<TestApp at={demosAt(fixedBanner)}/>);
-    await bannerAtTheEdge.find();
+  test('should mark another part of the HTML once a bigger number arrives', async () => {
+    render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
+    const before = await bannerAtTheEdge.markedWordsInTheHtml();
 
-    await bannerAtTheEdge.stepTo('2 · Moved to the page');
+    await bannerAtTheEdge.stepTo('3 · A bigger number arrives');
 
-    expect(await bannerAtTheEdge.marksInTheHtml()).not.toHaveLength(0);
+    const after = await bannerAtTheEdge.markedWordsInTheHtml();
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(before);
   });
 
   test('should say its place in the z-index book', async () => {
