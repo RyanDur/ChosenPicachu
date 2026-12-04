@@ -43,6 +43,10 @@ describe('the desk', () => {
     expect(desk.seated(0, 2, desk.dealt('price:day,candles,pie'))).toBe('candles,pie,price:day');
   });
 
+  test('a chart reseated toward the front moves ahead of the rest', () => {
+    expect(desk.seated(2, 0, desk.dealt('price:day,candles,pie'))).toBe('pie,price:day,candles');
+  });
+
   test('the menu offers only what is absent', () => {
     expect(desk.absent(desk.dealt('price,pie'))).toEqual(['candles', 'pressure']);
   });
