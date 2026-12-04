@@ -1,3 +1,4 @@
+import {not} from '@ryandur/sand';
 import {screen, waitFor, within} from '@testing-library/react';
 import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
@@ -136,7 +137,7 @@ describe('the live frame', () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     document.body.innerHTML = liveHtml;
     const thePath = screen.getByRole('list', {name: 'The path of a trade'});
-    const withoutThePath = [...document.body.children].filter(part => !part.contains(thePath))
+    const withoutThePath = [...document.body.children].filter(part => not(part.contains(thePath)))
       .map(({outerHTML}) => outerHTML);
     await standStreaming(environment, withoutThePath.join(''));
 
