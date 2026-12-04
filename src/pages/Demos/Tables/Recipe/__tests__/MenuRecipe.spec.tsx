@@ -1,5 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {MenuRecipe} from '../MenuRecipe';
@@ -20,11 +21,13 @@ describe('the recipe of the tutorial Order the rows by a measure', () => {
     ]);
   });
 
-  test('should link the charts’ price line part, where Maybe is taught, in the html world', async () => {
-    render(<TestApp at="/?demos-world=vanilla"><MenuRecipe/></TestApp>);
+  test('takes the vanilla reader from Maybe to the charts’ open a socket part, where it is taught', async () => {
+    const thePage = demosAt('tables/menu', '?demos-world=vanilla');
+    render(<TestApp at={thePage}/>);
 
-    expect(demoPage.linksToPageIn(await tablesTab.recipe('Order the rows by a measure'), chartPageAt('price')))
-      .toEqual([['Price line part', chartPageAt('price')]]);
+    await tablesTab.follow('Open a socket part');
+
+    expect(await appAddress.movedOnFrom(thePage)).toBe(`${chartPageAt('open-a-socket')}?demos-world=vanilla`);
   });
 
   test('should link position-area to MDN', async () => {

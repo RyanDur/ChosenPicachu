@@ -1,8 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {maybeTaughtAt} from '@pages/Demos/Charts';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 
@@ -19,20 +18,20 @@ describe('the code of the part Move a column', () => {
     expect(listings.headings(demoPage.part(movingAColumn))).toContain(htmlListing);
   });
 
-  test('takes the React reader from Maybe to the part that teaches it', async () => {
+  test('takes the React reader from Maybe to the charts’ open a socket part, where it is taught', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
     await tablesTab.follow('Maybe');
 
-    expect(await appAddress.movedOnFrom(demosAt('tables/column'))).toBe(maybeTaughtAt);
+    expect(await appAddress.movedOnFrom(demosAt('tables/column'))).toBe(chartPageAt('open-a-socket'));
   });
 
-  test('takes the vanilla reader from Maybe to the part that teaches it', async () => {
+  test('takes the vanilla reader from Maybe to the charts’ open a socket part, where it is taught', async () => {
     render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
 
     await tablesTab.follow('Maybe');
 
-    expect(await appAddress.movedOnFrom(demosAt('tables/column', '?demos-world=vanilla'))).toBe(`${maybeTaughtAt}?demos-world=vanilla`);
+    expect(await appAddress.movedOnFrom(demosAt('tables/column', '?demos-world=vanilla'))).toBe(`${chartPageAt('open-a-socket')}?demos-world=vanilla`);
   });
 
   test('takes the vanilla reader from has to the z-index part that teaches it', async () => {

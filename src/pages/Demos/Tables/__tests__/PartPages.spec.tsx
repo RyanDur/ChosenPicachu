@@ -144,13 +144,12 @@ describe('the tables tab’s parts, each on its own page', () => {
     ]);
   });
 
-  test('the need’s page links the price line part, where Maybe is taught, among what it builds on', async () => {
+  test('the need’s page takes the reader to the charts’ open a socket part, where Maybe is taught', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
-    await tablesTab.place();
+    await tablesTab.follow('Open a socket part');
 
-    expect(demoPage.linksToPageIn(tablesTab.buildsOn(), chartPageAt('price')))
-      .toEqual([['Price line part', chartPageAt('price')]]);
+    expect(await appAddress.movedOnFrom(theNeedsPage)).toBe(chartPageAt('open-a-socket'));
   });
 
   test('the need’s page links the z-index part that reads needs out of what someone said', async () => {

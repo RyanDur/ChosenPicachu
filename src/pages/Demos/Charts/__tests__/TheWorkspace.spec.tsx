@@ -26,11 +26,13 @@ describe('the workspace part', () => {
     ]);
   });
 
-  test('should link the price line part, where Maybe is taught', async () => {
+  test('should send the reader to the open a socket part, where Maybe is taught', async () => {
     render(<TestApp at={chartPageAt('the-workspace')}/>);
 
-    expect(demoPage.linksToPageIn(await theWorkspacePart.find(), chartPageAt('price')))
-      .toContainEqual(['Price line part', chartPageAt('price')]);
+    await theWorkspacePart.follow('Open a socket part');
+
+    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+    expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
   });
 
   test('should link the z-index tab, where the reader built a menu', async () => {

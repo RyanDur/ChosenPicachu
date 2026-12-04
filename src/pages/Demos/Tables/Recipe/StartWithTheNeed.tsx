@@ -49,7 +49,7 @@ export const StartWithTheNeed: FC = () => {
       <h3 id={buildsOnId} className={headingLook}>What this tab builds on</h3>
       <p className="paragraph">Most of what this table needs is already built, so this tab points to it and does not go
         through it again. The live feed and the trades are from the <TabLink to={DemoTopics.charts}>charts
-          tab</TabLink>, and Maybe from the second step of its <DemoLink to={maybeTaughtAt}>Price line part</DemoLink>.
+          tab</TabLink>, and Maybe from its <DemoLink to={maybeTaughtAt}>Open a socket part</DemoLink>.
         The drag is from the <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink>. The popover,
         the top layer, and React with its component, state and event are from
         the <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink>. So is reading what someone said for what it
