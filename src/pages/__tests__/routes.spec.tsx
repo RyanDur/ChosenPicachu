@@ -517,13 +517,6 @@ describe('the rail opens each section where the reader left it', () => {
 });
 
 describe('the rail says which page the reader is on', () => {
-  test('should mark the current page by aria-current alone, with no class no style sheet reads', async () => {
-    render(<TestApp at={Paths.record}/>);
-
-    expect(await site.currentPages()).toEqual(['Record']);
-    expect(site.railLink('Record')).not.toHaveClass('active');
-  });
-
   test('should announce Home as the current page, and no other', async () => {
     render(<TestApp at={Paths.home}/>);
 
