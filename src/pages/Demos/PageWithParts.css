@@ -109,7 +109,7 @@
 }
 
 .parts-panel > .pill-glider {
-  margin-block: calc(var(--text-caption) * var(--caption-leading) + var(--base)) var(--base-x-3);
+  margin-block: var(--room-for-a-drawn-legend) var(--base-x-3);
 }
 
 .parts-head.parts-away {
