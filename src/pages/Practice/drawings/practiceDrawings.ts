@@ -1,6 +1,6 @@
 import {has} from '@ryandur/sand';
 
-// the build reads this module before it reads the site
+// the build requires this module before Vite's aliases exist, so it imports nothing of the site's own
 
 export type Size = {readonly width: number; readonly height: number};
 
@@ -10,7 +10,7 @@ type Drawing<Frame extends string> = {
   readonly frames: (siteStyle: string) => Record<Frame, string>;
 };
 
-// a media attribute cannot read a custom property
+// a media attribute cannot read a custom property, so these repeat --phone-held-upright and --nav-in-a-row
 const phoneHeldUpright = '(width <= 600px)';
 const railAboveTheHeader = '(width <= 1100px)';
 

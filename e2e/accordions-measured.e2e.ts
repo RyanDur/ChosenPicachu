@@ -14,8 +14,7 @@ const settlesWithinRounding = async (measure: () => Promise<number>): Promise<vo
   expect(async () => expect(await measure()).toBeLessThanOrEqual(layoutRounding)).toPass({timeout: assertionPatience});
 
 const tallestOf = async (parts: Part[]): Promise<Part> => {
-  const heights = await Promise.all(parts.map(part =>
-    part.words.evaluate(text => text.getBoundingClientRect().height)));
+  const heights = await Promise.all(parts.map(async part => (await part.words.boundingBox())?.height ?? 0));
   return parts[heights.indexOf(Math.max(...heights))];
 };
 

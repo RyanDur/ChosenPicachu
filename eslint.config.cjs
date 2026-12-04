@@ -44,7 +44,6 @@ const owedReadsByScript = [
   'e2e/__test_support/terms.ts',
   'e2e/__test_support/tutorial-tables.ts',
   'e2e/__test_support/z-index.ts',
-  'e2e/accordions-measured.e2e.ts',
   'e2e/arrival.e2e.ts',
   'e2e/feedback.e2e.ts',
   'e2e/gallery.e2e.ts',
