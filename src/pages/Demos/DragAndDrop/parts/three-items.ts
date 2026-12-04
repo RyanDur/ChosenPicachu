@@ -36,7 +36,7 @@ const moved = (order: readonly string[], lifted: string, onto: string): readonly
 };
 
 const orderAfter = (moves: boolean, {order, sent}: ThreeItems, carried: string, onto: string): readonly string[] =>
-  moves && eventsSent.anItemIsHeld(sent) ? moved(order, carried, onto) : order;
+  moves && eventsSent.anItemIsHeld(sent) && order.includes(carried) ? moved(order, carried, onto) : order;
 
 const next = (moves: boolean) => (items: ThreeItems, happened: Happened): ThreeItems => {
   const {sent} = items;
