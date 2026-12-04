@@ -39,8 +39,9 @@ const liveCandles = (): readonly Candle[] => candles.bucketTrades(
     .flatMap(({text}) => coinbase.decodeTrade(text).map(trade => [trade]).orElse([])),
   aMinute);
 
-const joined = (past: Past): Joined => {
-  const seed = past === 'fetched' ? fetchedCandles : [];
+const seeds: Record<Past, readonly Candle[]> = {'fetched': fetchedCandles, 'not-fetched': []};
+
+const joined = (seed: readonly Candle[]): Joined => {
   const live = liveCandles();
   const merged = candles.mergeLive(seed, live, Period.hour);
   const kept = merged.slice(-shown);
@@ -57,4 +58,4 @@ const joined = (past: Past): Joined => {
 const minuteOfDay = (openedAt: number): string =>
   new Date(openedAt).toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC'});
 
-export const thePast = {joined, minuteOfDay};
+export const thePast = {seeds, joined, minuteOfDay};

@@ -4,13 +4,13 @@ import {ResultLine} from '../../Exhibit';
 import {thePast} from './the-past';
 
 const FetchedCount: FC = () => {
-  const {fetched, live, meetAt} = thePast.joined('fetched');
+  const {fetched, live, meetAt} = thePast.joined(thePast.seeds.fetched);
   return `${fetched} fetched candles, then ${live} live ones.${meetAt
     .map(openedAt => ` They meet at ${thePast.minuteOfDay(openedAt)}.`).orElse('')}`;
 };
 
 const NotFetchedCount: FC = () =>
-  `Only the live candles so far: ${thePast.joined('not-fetched').live}. The chart starts at the minute the reader arrived.`;
+  `Only the live candles so far: ${thePast.joined(thePast.seeds['not-fetched']).live}. The chart starts at the minute the reader arrived.`;
 
 const FetchedHow: FC = () =>
   <p className="paragraph">A fetched candle that opened at or after the first live one is dropped, so no minute is

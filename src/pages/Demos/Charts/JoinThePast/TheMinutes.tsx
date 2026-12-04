@@ -10,7 +10,7 @@ const MinuteWritten: FC<{minute: Minute}> = ({minute: {candle, kind}}) => <>
 </>;
 
 export const TheMinutes: FC = () => {
-  const {minutes} = thePast.joined(useControls().past);
+  const {minutes} = thePast.joined(thePast.seeds[useControls().past]);
   const barId = useId();
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption id={barId} className="little-bar caption uppercase field hairline-rule-below">One box for each minute ·
