@@ -8,7 +8,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--base);
-    margin-block-start: calc(var(--text-caption) * var(--caption-leading) + var(--base));
+    margin-block-start: var(--room-for-a-drawn-legend);
   }
 
   .feed-view {
