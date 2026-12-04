@@ -1,5 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, carve, lines} from '../Recipe';
+import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, carve, lines, listingHeadings} from '../Recipe';
 import {ClassGloss} from '@pages/Demos/Accordions';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import {useControls} from '../Controls';
@@ -82,7 +82,7 @@ const markupPieces: Record<World, ReactNode> = {
         className="monospaced">cell</code>, the rule after it and the rule below it.</PieceNote>
     </Piece>
   </AnnotatedListing>,
-  vanilla: <AnnotatedListing heading="HTML · under each piece, what it means and when it changes">
+  vanilla: <AnnotatedListing heading={listingHeadings.markup}>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(stillHtml, '<section aria-label', '<caption')}/>
       </PieceCode>
@@ -116,7 +116,7 @@ const markupPieces: Record<World, ReactNode> = {
   </AnnotatedListing>
 };
 
-const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it means and when it changes">
+const stylePieces = <AnnotatedListing heading={listingHeadings.style}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(stillCss, '.still-table {', 'min-width: 75.3rem;'),
@@ -163,10 +163,8 @@ const fetchPieces = <>
   </Piece>
 </>;
 
-const scriptHeading = 'Script · under each piece, what it means and when it runs';
-
 const scriptPieces: Record<World, ReactNode> = {
-  react: <AnnotatedListing heading={scriptHeading}>
+  react: <AnnotatedListing heading={listingHeadings.script}>
     {fetchPieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(snapshotHookSource, 'export const useMarketSnapshot')}/>
@@ -176,7 +174,7 @@ const scriptPieces: Record<World, ReactNode> = {
         number. When the totals arrive, the rows are set, and React draws the table again.</PieceNote>
     </Piece>
   </AnnotatedListing>,
-  vanilla: <AnnotatedListing heading={scriptHeading}>
+  vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {fetchPieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const write =')}/></PieceCode>

@@ -5,8 +5,6 @@ import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {site} from '@pages/__test_support';
 
-const columnScript = 'Script · under each piece, what it means and when it runs';
-
 describe('the table tutorials, each on its own page', () => {
   test('should show the tutorial Move a column the table standing still, until that tutorial builds its own', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
@@ -35,12 +33,20 @@ describe('the table tutorials, each on its own page', () => {
     expect(await tablesTab.recipe('Order the rows by a measure')).toBeVisible();
   });
 
+  test('the tutorial Move a column’s page shows its script listing', async () => {
+    render(<TestApp at={demosAt('tables/column')}/>);
+
+    await tablesTab.place();
+
+    expect(tablesTab.columnScriptShown()).toBeVisible();
+  });
+
   test('the tables tab shows none of the tutorials it lists', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.partLink('Move a column');
 
-    expect(tablesTab.listingShown(columnScript)).not.toBeInTheDocument();
+    expect(tablesTab.columnScriptShown()).not.toBeInTheDocument();
     expect(tablesTab.recipeShown('Move a row')).not.toBeInTheDocument();
     expect(tablesTab.recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
     expect(tablesTab.recipeShown('Widen a column')).not.toBeInTheDocument();
@@ -69,7 +75,7 @@ describe('the table tutorials, each on its own page', () => {
 
     expect(await tablesTab.recipe('Widen a column')).toBeVisible();
     expect(aggregations.card()).toBeVisible();
-    expect(tablesTab.listingShown(columnScript)).not.toBeInTheDocument();
+    expect(tablesTab.columnScriptShown()).not.toBeInTheDocument();
     expect(tablesTab.recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
     expect(tablesTab.titleShown('Slice the design into stories')).not.toBeInTheDocument();
   });
