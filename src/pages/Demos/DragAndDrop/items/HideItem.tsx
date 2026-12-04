@@ -19,12 +19,12 @@ export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
       event.dataTransfer.effectAllowed = 'move';
       dispatch(dragSortChange.lifted(item));
     }}
-    onDragOver={event => {
+    onDragOver={event => held.map(() => {
       event.preventDefault();
       event.dataTransfer.dropEffect = 'move';
       onDragOver?.(event);
-    }}
-    onDrop={event => event.preventDefault()}
+    })}
+    onDrop={event => held.map(() => event.preventDefault())}
     onDragEnd={() => dispatch(dragSortChange.released())}
     draggable={gripped.map(pressed => pressed === item).orElse(false)}>
     <Grip item={item}/>

@@ -15,8 +15,8 @@ export const EagerKeepStaticList: FC<Props> = ({list}) => {
 
   return <dragSorting.Provider value={[sort, dispatch]}>
     <ol aria-label="sortable list"
-      onDragOver={event => event.preventDefault()}
-      onDrop={event => event.preventDefault()}
+      onDragOver={event => sort.held.map(() => event.preventDefault())}
+      onDrop={event => sort.held.map(() => event.preventDefault())}
       className="sortable-list reorderable padded contained">{
         sort.order.map((item, index) =>
           <KeepItem key={item} item={item}

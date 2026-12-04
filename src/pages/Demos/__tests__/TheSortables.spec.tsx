@@ -245,6 +245,22 @@ describe('the sortable list demo', () => {
   });
 });
 
+describe('a drop on the sortable list', () => {
+  test('should land nowhere when the drag started outside the list, as a letter from part 1 does', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+    await sortableList.arrived();
+
+    expect(sortableList.acceptsADragFromOutside()).toBe(false);
+  });
+
+  test('should still be accepted on the list and every item while one of its own items is held', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+    await sortableList.arrived();
+
+    expect(sortableList.acceptsItsOwnItem('B')).toBe(true);
+  });
+});
+
 describe('arriving at a station', () => {
   test('should take the keyboard to the station the address names', async () => {
     const feed = await listeningFeed();

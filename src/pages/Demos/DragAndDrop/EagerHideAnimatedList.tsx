@@ -17,8 +17,8 @@ export const EagerHideAnimatedList: FC<Props> = ({list}) => {
 
   return <dragSorting.Provider value={[sort, dispatch]}>
     <ol aria-label="sortable list"
-      onDragOver={event => event.preventDefault()}
-      onDrop={event => event.preventDefault()}
+      onDragOver={event => sort.held.map(() => event.preventDefault())}
+      onDrop={event => sort.held.map(() => event.preventDefault())}
       className="sortable-list reorderable eager-paced padded contained">{
         sort.order.map((item, index) => {
           const slideStart = slideStarts.underway(sort.slideStarts, item);
