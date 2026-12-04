@@ -6,12 +6,18 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
+import {ThreeItemsRules} from '../ThreeItemsRules';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
 
 const theDrop = ['ignored', 'moves'] as const;
 
 type TheDrop = typeof theDrop[number];
+
+const rules: Record<TheDrop, ThreeItemsRules> = {
+  ignored: {accepts: true, moves: false, makesRoom: false, readsOnDragOver: false},
+  moves: {accepts: true, moves: true, makesRoom: false, readsOnDragOver: false}
+};
 
 const told: Record<TheDrop, Told> = {
   ignored: {
@@ -99,7 +105,9 @@ export const TheDropThatMovesAnItem: FC = () => {
         the array redraws the list in the new order.</p>
       <p className="caption uppercase" aria-hidden="true">The drop</p>
       <PillGlider label="The drop" name="the-drop" choices={choices} chosen={drop} onChosen={choose}/>
-      <ThreeItemsContext key={drop}><ThreeItemsWindow accepts moves={drop === 'moves'}/></ThreeItemsContext>
+      <ThreeItemsContext key={drop}>
+        <ThreeItemsRules.Provider value={rules[drop]}><ThreeItemsWindow/></ThreeItemsRules.Provider>
+      </ThreeItemsContext>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[drop]}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>
