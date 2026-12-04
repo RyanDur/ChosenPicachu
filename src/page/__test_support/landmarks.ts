@@ -1,15 +1,13 @@
 import {screen} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {asOnADesk, namedSite} from '@pages/__test_support/site';
+import {inDocumentOrder} from '@__test_support/reading-order';
 
 export type Landmark = readonly [role: string, name: string];
 
 const roles = ['banner', 'navigation', 'region', 'complementary', 'search', 'form', 'main', 'contentinfo'] as const;
 
 const ofTheFrame = (element: HTMLElement): boolean => !element.parentElement?.closest('main');
-
-const inDocumentOrder = (first: HTMLElement, second: HTMLElement): number =>
-  first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 
 export const landmarks = {
   arrived: (): Promise<HTMLElement> => screen.findByRole('main'),

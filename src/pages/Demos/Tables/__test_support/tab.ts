@@ -3,14 +3,12 @@ import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {maybe, not} from '@ryandur/sand';
 import {untilTheTablesTabRenders} from './patience';
+import {inDocumentOrder} from '@__test_support/reading-order';
 
 type Headers = {
   readonly columns: HTMLElement[];
   readonly rows: HTMLElement[];
 };
-
-const inDocumentOrder = (one: HTMLElement, other: HTMLElement): number =>
-  one.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 
 const tabsOpening = /^This tab is about how a feature gets built/;
 

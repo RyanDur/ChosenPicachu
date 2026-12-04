@@ -1,4 +1,6 @@
 import {screen, within} from '@testing-library/react';
+import {computeAccessibleName} from 'dom-accessibility-api';
+import {inDocumentOrder} from '@__test_support/reading-order';
 
 const theStories = (): HTMLElement => screen.getByRole('list', {name: 'the stories'});
 
@@ -14,6 +16,6 @@ export const tableStories = {
   links: (): string[][] => within(theStories()).getAllByRole('link')
     .map(link => [link.textContent ?? '', link.getAttribute('href') ?? '']),
   wholeStory: (): HTMLElement => screen.getByRole('region', {name: 'The story'}),
-  wholeStoryComesFirst: (): boolean => Boolean(
-    tableStories.wholeStory().compareDocumentPosition(theStories()) & Node.DOCUMENT_POSITION_FOLLOWING)
+  wholeStoryAndCardsInOrder: (): string[] =>
+    [theStories(), tableStories.wholeStory()].sort(inDocumentOrder).map(element => computeAccessibleName(element))
 };

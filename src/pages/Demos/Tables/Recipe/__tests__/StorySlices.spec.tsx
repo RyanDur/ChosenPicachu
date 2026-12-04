@@ -81,7 +81,7 @@ describe('the stories the table is sliced into', () => {
 
     expect(tableStories.wholeStory()).toHaveTextContent('The trader can watch the live market over periods they '
       + 'arrange, so that what they compare sits side by side, and what matters most sits on top.');
-    expect(tableStories.wholeStoryComesFirst()).toBe(true);
+    expect(tableStories.wholeStoryAndCardsInOrder()).toEqual(['The story', 'the stories']);
   });
 
   test('the slices’ page links the word story to the z-index part that teaches it, with the build carried', async () => {
