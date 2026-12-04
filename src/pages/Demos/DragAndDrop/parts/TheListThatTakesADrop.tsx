@@ -96,7 +96,8 @@ export const TheListThatTakesADrop: FC = () => {
         with events. An event is the browser telling the page that something happened, and <code
         className="monospaced">dragover</code> is the one it sends, again and again, to whatever the pointer is
         over.</p>
-      <p className="paragraph">By default every element refuses a drop. To accept one, the <code
+      <p className="paragraph">By default a list item, like most elements, refuses a drop. A field that takes text,
+        such as a textarea, takes a text drop on its own. To accept one, the <code
         className="monospaced">dragover</code> handler calls <code className="monospaced">preventDefault</code>, the
         method that tells the browser not to do what it would by default.</p>
       <p className="caption uppercase" aria-hidden="true">The items</p>

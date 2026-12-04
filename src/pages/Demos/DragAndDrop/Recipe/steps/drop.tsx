@@ -27,7 +27,7 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
         the list’s own items is held. <code className="monospaced">held</code> is the item of this list the reader is
         holding, or nothing, and <code className="monospaced">accepts</code> says yes only when there is one. A link, a
         file or an item from another list leaves <code className="monospaced">held</code> empty, so the browser
-        refuses it as it refuses every drop by default.</Says>
+        refuses it, as it refuses a drop on a list item by default.</Says>
       <Says>The item’s dragover handler also sets <Mdn path="Web/API/DataTransfer/dropEffect">dropEffect</Mdn>, a
         property of dataTransfer. It is optional and only picks the cursor, and its value has to be one of the effects
         effectAllowed permits, which dragstart sets to say what effects a drag allows, here move.</Says>
