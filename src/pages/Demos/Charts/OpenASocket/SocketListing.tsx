@@ -1,12 +1,11 @@
 import {FC} from 'react';
-import {not} from '@ryandur/sand';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {AnnotatedListing, carve, InkedLines, Line, lines, Piece, PieceCode, PieceNote} from '../../Recipe';
+import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote} from '../../Recipe';
 import exchangeSource from '../../Market/exchange.ts?sample';
 import coinbaseSource from '../../Market/coinbase.ts?sample';
 import {maybeTaughtAt} from '../maybe-taught';
 
-const withoutTheBatching = (carved: readonly Line[]): Line[] => carved.filter(({text}) => not(text.includes('arriving.')));
+const heldForThePage = '// … held for the page, which part 3 shows';
 
 export const SocketListing: FC = () => <AnnotatedListing heading="Script · what it means, and when it runs">
   <Piece>
@@ -24,11 +23,15 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
       the text format the exchange writes its messages in.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, '.onMessage(event', '.onMessage(event')}/>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.elidedFrom(carve.between(exchangeSource, '.onMessage(event', '.map(arriving.hold))'),
+        '.map(arriving.hold))', heldForThePage), lines.plain(')')
+    ]}/>
     </PieceCode>
     <PieceNote when="Runs on every message.">Receive. decodeTrade hands back a Maybe, a value that may be
-      there or not, which the <DemoLink to={maybeTaughtAt}>Price line part</DemoLink> teaches in full. map runs its
-      function only when there is a trade, so a message that failed a check is never passed to the page.</PieceNote>
+      there or not, which the <DemoLink to={maybeTaughtAt}>Price line part</DemoLink> teaches in full. What it hands
+      back is held for the page, which part 3 shows, so a message that failed a check never reaches the
+      page.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS"
@@ -61,7 +64,8 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...withoutTheBatching(carve.between(exchangeSource, '.onClose(() => {', 'onTrouble(trouble);')), lines.plain('});')
+      ...carve.elided(carve.between(exchangeSource, '.onClose(() => {', 'onTrouble(trouble);'), 'arriving.handOver()',
+        'dispatch(marketActions.feedFailed())', heldForThePage), lines.plain('});')
     ]}/></PieceCode>
     <PieceNote when="Runs if the exchange hangs up or refuses.">Fail. onClose runs when a connection that opened comes
       to an end. onFailure runs when it never opens, with the reason made in the Open step. Either way the page records
@@ -69,7 +73,8 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS"
-      lines={withoutTheBatching(carve.between(exchangeSource, 'return () => {', '};'))}/></PieceCode>
+      lines={carve.elided(carve.between(exchangeSource, 'return () => {', '};'), 'arriving.discard()', 'stream.close()',
+        heldForThePage)}/></PieceCode>
     <PieceNote when="Runs when the reader leaves the charts.">Stop. A way to close the connection. A close we ask for is
       quiet: neither onClose nor onFailure runs.</PieceNote>
   </Piece>
