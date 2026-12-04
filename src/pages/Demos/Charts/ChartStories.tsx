@@ -10,6 +10,7 @@ import {ChartKind} from '../ReaderSettings';
 import {chartsBook} from './charts-book';
 import {chartKinds} from './chart-kinds';
 import {maybeTaughtAt} from './maybe-taught';
+import {candleDefinedAt} from './candle-defined';
 import {Codes, Mdn, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import candleShapesSource from './Candles/candle-shapes.ts?sample';
 import candleSeriesSource from '@pages/Demos/Market/candles.ts?sample';
@@ -61,8 +62,8 @@ const PriceStory: FC = () =>
       SVG, the browser’s own format for shapes, and its points are arithmetic over the trades the page already
       holds.</Tell>
     <Tell>Trades arrive faster than anyone can read, so they are grouped into equal buckets of time. Each bucket becomes
-      one candle, its open, high, low and close, as <DemoLink
-      to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink> defines it.</Tell>
+      one candle, its open, high, low and close, as <DemoLink to={candleDefinedAt}>part {chartsBook
+      .ordinalOf(chartsBook.drawTheChart)}</DemoLink> defines it.</Tell>
     <Tell>The past is fetched as candles and fills the left of the line. The live feed fills the right. The two are
       joined in time order.</Tell>
     <Tell>The page stores the trades and the fetched candles. React is the library this site’s script is written in, as
@@ -233,8 +234,8 @@ const PriceStory: FC = () =>
 
 const CandlesStory: FC = () =>
   <Story titleId="graph-candles-story" can={chartKinds.candlesNeed.can} soThat={chartKinds.candlesNeed.soThat}>
-    <Tell>A line shows where the price went. A candle shows what each bucket of time did: where the price opened and
-      closed, how high and how low it reached, and how much was traded.</Tell>
+    <Tell>A line shows where the price went. A <DemoLink to={candleDefinedAt}>candle</DemoLink> shows what each bucket
+      of time did, its open, high, low and close, and how much was traded.</Tell>
     <Tell>This chart needs no new data and keeps none of its own. It reads the same trades from the market as the
       price line does, and it groups and joins them with the same two functions.</Tell>
     <Tell>So two charts set to the same period are drawn from the same candles and cannot disagree.</Tell>

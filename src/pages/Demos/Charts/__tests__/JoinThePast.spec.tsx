@@ -98,6 +98,15 @@ describe('what the part tells the reader', () => {
 });
 
 describe('the join the past part', () => {
+  test('sends the reader to part 1, where a candle is defined', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.follow('candle');
+
+    expect(await demoPage.findSays(/^A candle is one mark that carries four numbers for a bucket of time/)).toBeVisible();
+    expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
+  });
+
   test('is the third of the eight chart parts', async () => {
     render(<TestApp at={thePastPage}/>);
 

@@ -389,14 +389,14 @@ describe('a list of charts', () => {
       return recipeFolds.story(document.body, 'The trader can watch the price move, live');
     };
 
-    test('should send the reader to part 3, where a candle is defined', async () => {
+    test('should send the reader to part 1, where a candle is defined', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      await chartsDesk.followInStory(story, 'part 3');
+      await chartsDesk.followInStory(story, 'part 1');
 
-      expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('join-the-past'));
+      expect(await demoPage.findSays(/^A candle is one mark that carries four numbers for a bucket of time/)).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
     });
 
     test('should send the reader to part 3 for fetching the past and joining it to the live trades', async () => {
@@ -473,6 +473,16 @@ describe('a list of charts', () => {
       await chartsDesk.findTitle('Candles tutorial', 2);
       return recipeFolds.story(document.body, 'The trader can read the same trades as candles');
     };
+
+    test('should send the reader to part 1, where a candle is defined', async () => {
+      const story = await candlesStory();
+      await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
+
+      await chartsDesk.followInStory(story, 'candle');
+
+      expect(await demoPage.findSays(/^A candle is one mark that carries four numbers for a bucket of time/)).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
+    });
 
     test('should head each step with what happens', async () => {
       expect(recipeFolds.stepTitles(await candlesStory())).toEqual([
