@@ -9,8 +9,8 @@ type Feature = Record<keyof typeof heading, string>;
 
 const features: Feature[] = [
   {feature: 'Move a column', askedFor: '“never next to each other”', mouse: 'drag the header', keyboard: 'nudge with arrows'},
-  {feature: 'Move a row', askedFor: '“changes through the day”', mouse: 'drag the grip', keyboard: 'nudge with arrows'},
-  {feature: 'Order the rows by a measure', askedFor: '“on top without hunting for it”', mouse: 'a menu on the header', keyboard: 'the same menu, focused'},
+  {feature: 'Move a row', askedFor: '“on top without hunting for it”', mouse: 'drag the grip', keyboard: 'nudge with arrows'},
+  {feature: 'Order the rows by a measure', askedFor: '“changes through the day”', mouse: 'a menu on the header', keyboard: 'the same menu, focused'},
   {feature: 'Widen a column', askedFor: '“can’t read them to the cent”', mouse: 'drag the edge', keyboard: 'arrows on the handle'}
 ];
 
