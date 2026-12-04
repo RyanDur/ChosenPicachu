@@ -1,12 +1,14 @@
 import {FC, useId} from 'react';
 import {classNames} from '@components';
 import {useControls} from '../../Controls';
+import {useFeed} from '../OpenASocket';
 import {thePast} from './the-past';
 import {minuteLook} from './minuteLook';
 import {minuteWords} from './minuteWords';
 
 export const TheMinutes: FC = () => {
-  const {minutes} = thePast.joined(thePast.seeds[useControls().past]);
+  const [{arrived}] = useFeed();
+  const {minutes} = thePast.joined(thePast.seeds[useControls().past], arrived);
   const barId = useId();
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption id={barId} className="little-bar caption uppercase field hairline-rule-below">One box for each minute ·

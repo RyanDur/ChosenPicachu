@@ -3,6 +3,7 @@ import {test} from './__test_support/journey';
 import {joinThePast, partFoot, pillSwitch, siteFrame} from './__test_support';
 
 test('a reader follows the socket part on to the third, where the fetched candles meet the live ones at one minute', async ({page}) => {
+  await page.clock.install();
   await page.goto('demos/charts/open-a-socket/');
   await siteFrame(page).hydrated();
 
@@ -18,6 +19,7 @@ test('a reader follows the socket part on to the third, where the fetched candle
 });
 
 test('a reader chooses “not fetched yet” and finds only the live minutes, kept in the address', async ({page}) => {
+  await page.clock.install();
   await page.goto('demos/charts/join-the-past/');
   await siteFrame(page).hydrated();
 
@@ -26,4 +28,19 @@ test('a reader chooses “not fetched yet” and finds only the live minutes, ke
   await expect(page).toHaveURL(/demos\/charts\/join-the-past\/\?demos-past=not-fetched$/);
   await expect(joinThePast(page).minutes()).toHaveText(['09:00 106 live', '09:01 107 live', '09:02 102 live']);
   await expect(joinThePast(page).exhibit).toContainText('Only the live candles so far: 3. The chart starts at the minute the reader arrived.');
+});
+
+test('with the connection open, a trade in a new minute adds a live box on the right, and the oldest box leaves from the left', async ({page}) => {
+  await page.clock.install();
+  await page.goto('demos/charts/join-the-past/');
+  await siteFrame(page).hydrated();
+  await expect(pillSwitch(page, 'The connection').pill('open')).toBeChecked();
+
+  await page.clock.runFor(3000);
+
+  await expect(joinThePast(page).minutes()).toHaveText([
+    '08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
+    '09:00 106 live', '09:01 107 live', '09:02 102 live', '09:03 97 live',
+    '09:00 103 fetched, dropped', '09:01 102 fetched, dropped'
+  ]);
 });
