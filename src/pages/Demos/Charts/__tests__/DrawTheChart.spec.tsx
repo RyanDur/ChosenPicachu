@@ -182,12 +182,19 @@ describe('the draw the chart part', () => {
       'and the browser stretches the drawing to the width it has\\.$'));
   });
 
-  test('should lead back to the drag sort tab and on to opening a socket', async () => {
+  test('should lead back to the drag sort tab', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Drag sort', demosAt('drag-and-drop')],
-      ['Next: 2. Open a socket', chartPageAt('open-a-socket')]
-    ]);
+    await pageFoot.follow('Previous tab: Drag sort');
+
+    expect(await appAddress.movedOnFrom(drawTheChartsPage)).toBe(demosAt('drag-and-drop'));
+  });
+
+  test('should lead on to opening a socket', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    await pageFoot.follow('Next: 2. Open a socket');
+
+    expect(await appAddress.movedOnFrom(drawTheChartsPage)).toBe(chartPageAt('open-a-socket'));
   });
 });
