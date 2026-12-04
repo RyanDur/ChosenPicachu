@@ -152,6 +152,15 @@ describe('what a screen reader hears', () => {
       'The connection is closed, so nothing more arrives by itself\\.$'));
   });
 
+  test('the count, when the reader goes back to the open connection', async () => {
+    render(<TestApp cameFrom={theSocketPage} at={whileClosed}/>);
+    await openASocket.result();
+
+    await appAddress.back();
+
+    expect(await openASocket.announced()).toHaveTextContent(/^4 messages so far: 4 kept as trades, 0 dropped\.$/);
+  });
+
   test('the count, when the reader opens the connection', async () => {
     render(<TestApp at={whileClosed}/>);
 

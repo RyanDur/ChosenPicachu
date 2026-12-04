@@ -22,10 +22,7 @@ export const ConnectionChoice: FC = () => {
           {words: 'closed', value: 'closed'}
         ]}
         chosen={connection}
-        onChosen={next => {
-          change({connection: next});
-          dispatch(feed.connectionChosen());
-        }}/>
+        onChosen={next => change({connection: next})}/>
     </LegendDrawn.Provider>
     <DemoButton type="button" onClick={() => dispatch(feed.messageSent())} disabled={waiting}
       className={littleButtonLook}>send the next
