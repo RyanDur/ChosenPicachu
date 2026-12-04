@@ -20,7 +20,7 @@ export const openASocket = {
     .map(message => message.textContent ?? ''),
   newest: async (): Promise<string> => (await messagesIn())[0]?.textContent ?? '',
   trace: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^the newest message: /),
-  countsReadInOrder: async (): Promise<string[]> =>
+  countsInTheExhibit: async (): Promise<string[]> =>
     (await theExhibit()).textContent?.match(/\d+ messages so far/g) ?? [],
   result: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByText(/ messages so far: /, {ignore: 'output, script, style'}),

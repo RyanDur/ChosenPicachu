@@ -143,12 +143,12 @@ describe('what a screen reader hears', () => {
     expect(await openASocket.announced()).toHaveTextContent(/^5 messages so far: 4 kept as trades, 1 dropped\.$/);
   });
 
-  test('one count, when the reader reads the exhibit after sending a message', async () => {
+  test('an announcement outside the exhibit, which holds one count after a message is sent', async () => {
     render(<TestApp at={theSocketPage}/>);
 
     await openASocket.bringTheNextMessage();
 
-    expect(await openASocket.countsReadInOrder()).toEqual(['5 messages so far']);
+    expect(await openASocket.countsInTheExhibit()).toEqual(['5 messages so far']);
   });
 
   test('the count the reader sent, while later messages arrive by themselves', async () => {
