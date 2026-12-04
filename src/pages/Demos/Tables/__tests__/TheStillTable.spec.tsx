@@ -4,6 +4,7 @@ import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses, tradeH
 import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {stillTable} from '../Builds/__test_support/still-table';
+import {storyBuilt} from '../__test_support';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -41,5 +42,57 @@ describe('the still table on its part', () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await screen.findByText(refusal)).toBeVisible();
+  });
+});
+
+describe('the story part 4 builds', () => {
+  test('opens on the story, with the trader’s words', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await storyBuilt.story()).toEqual([
+      'The story this part builds',
+      'The trader can read the market in a table',
+      'so that the measures they compare for each lookback, the period they look back over, are in one place.',
+      'The trader said: “always comparing the same few things”'
+    ]);
+  });
+
+  test('says how we will know it is done in three examples, each a given, a when and a then', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await storyBuilt.examples()).toEqual([
+      ['Given the trader opens the page', 'When the table shows',
+        'Then each measure has a column and each period has a row, with a name on both.'],
+      ['Given a number in the table becomes longer', 'When the table shows it', 'Then no column changes its width.'],
+      ['Given the trader uses a screen reader', 'When they move to a number',
+        'Then they hear its period and its measure with it.']
+    ]);
+  });
+
+  test('ends on what we put in front of the trader and what we ask them', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await storyBuilt.whatWePutInFrontOfTheTrader()).toEqual([
+      'What we put in front of the trader',
+      'A table with their periods and their measures, holding numbers that do not move yet. We go through the three '
+        + 'examples with them. We also ask two things the sketch left open: whether these are the measures they compare, '
+        + 'and whether these are the periods they look back over. What they say confirms this story or changes it '
+        + 'before we build the next.'
+    ]);
+  });
+
+  test('puts the story and its examples before the table, and the trader after it', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await storyBuilt.inOrderAround('The table, standing still')).toEqual([
+      'The story this part builds',
+      'How we will know it is done',
+      'The table, standing still',
+      'What we put in front of the trader'
+    ]);
   });
 });
