@@ -89,18 +89,16 @@ const theTrade: Line[] = [
 
 const theHoverEnds: Line[] = [lines.plain('  };')];
 
-const theBareDrop: Line[] = [
+const theDropOpens: Line[] = [
   lines.plain('  item.ondrop = (event) => {'),
-  lines.plain('    event.preventDefault();'),
-  lines.plain('  };')
+  lines.plain('    event.preventDefault();')
 ];
 
-const theMovingDrop: Line[] = [
-  lines.plain('  item.ondrop = (event) => {'),
-  lines.plain('    event.preventDefault();'),
-  lines.plain('    move(lifted, item.textContent);'),
-  lines.plain('  };')
-];
+const theDropMoves: Line[] = [lines.plain('    move(lifted, item.textContent);')];
+
+const theDropLetsGo: Line[] = [lines.plain('    lifted = undefined;')];
+
+const theDropEnds: Line[] = [lines.plain('  };')];
 
 const theDrawing: Line[] = [
   lines.plain('  return item;'),
@@ -112,11 +110,12 @@ const theDrawing: Line[] = [
 const scripts: Record<MakingRoom, Line[]> = {
   drop: [
     ...theOrder, ...theLifted, ...theMove, ...theLift, ...theLetGo, ...theHover, ...theHoverEnds,
-    ...lines.marked(theMovingDrop), ...theDrawing
+    ...lines.marked([...theDropOpens, ...theDropMoves, ...theDropLetsGo, ...theDropEnds]), ...theDrawing
   ],
   hover: [
     ...theOrder, ...lines.marked(theLifted), ...theMove, ...lines.marked([...theLift, ...theLetGo]), ...theHover,
-    ...lines.marked(theTrade), ...theHoverEnds, ...theBareDrop, ...theDrawing
+    ...lines.marked(theTrade), ...theHoverEnds, ...theDropOpens, ...lines.marked(theDropLetsGo), ...theDropEnds,
+    ...theDrawing
   ]
 };
 
