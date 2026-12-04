@@ -19,6 +19,7 @@ const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
 const readsWithAReason = [
   'e2e/__test_support/hydration.ts', 'e2e/__test_support/scrolling.ts', 'e2e/__test_support/whole-on-top.ts'
 ];
+const owedHrefReads = ['e2e/carried-choices.e2e.ts'];
 const owedReadsByScript = [
   'e2e/__test_support/accordions.ts',
   'e2e/__test_support/banner-edge.ts',
@@ -369,6 +370,15 @@ module.exports = [
         ...['evaluate', 'evaluateAll', 'evaluateHandle', 'waitForFunction', '$eval', '$$eval']
           .map(property => ({property, message: readByLocators}))]
     }
+  },
+  {
+    files: ['e2e/**/*.ts'],
+    ignores: ['e2e/looks/**', 'e2e/media/**', ...owedHrefReads],
+    rules: {'no-restricted-syntax': ['error', {
+      selector: "CallExpression[callee.property.name='toHaveAttribute'][arguments.0.value='href']"
+        + ':not([arguments.1.value=/^https:\\/\\/(?!ryandur\\.github\\.io)/])',
+      message: 'a link within the site is followed and checked by where the reader lands; only a link off the site is checked by its address'
+    }]}
   },
   {
     files: ['e2e/**/*.ts'],

@@ -69,9 +69,11 @@ test.describe('the rail brings the reader back to where they were in each sectio
 test.describe('a reader with script turned off', () => {
   test.use({javaScriptEnabled: false});
 
-  test('finds the rail’s links on a demo part as the page was drawn, holding no place left', async ({page}) => {
+  test('follows the rail’s home link on a demo part to the home page, holding no place left', async ({page}) => {
     await page.goto('demos/tables/menu/');
 
-    await expect(siteFrame(page).railLink('Home')).toHaveAttribute('href', /\/ChosenPicachu\/$/);
+    await siteFrame(page).railLink('Home').click();
+
+    await expect(page).toHaveURL(/\/ChosenPicachu\/$/);
   });
 });

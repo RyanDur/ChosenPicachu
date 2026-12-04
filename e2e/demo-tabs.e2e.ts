@@ -17,11 +17,13 @@ test('the accordion labels survive a visit to the streaming charts', async ({pag
   await expect.poll(() => accordions.rememberedFoldLabels(page)).toEqual(before);
 });
 
-test('a tab on a page reached with a dial carries the dial along once the script runs', async ({page}) => {
+test('a reader who follows a tab from a page reached with a dial lands on the tab holding that dial', async ({page}) => {
   await page.goto('demos/tables/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
-  await expect(page.getByRole('navigation', {name: 'demos'}).getByRole('link', {name: 'Accordions'})).toHaveAttribute('href', /[?&]demos-world=vanilla(&|$)/);
+  await page.getByRole('navigation', {name: 'demos'}).getByRole('link', {name: 'Accordions'}).click();
+
+  await expect(page).toHaveURL(/\/demos\/accordions\/.*[?&]demos-world=vanilla(&|$)/);
 });
 
 test('a reader on a part’s page follows the charts tab to its page', async ({page}) => {
