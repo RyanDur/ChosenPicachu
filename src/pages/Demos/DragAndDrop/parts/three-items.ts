@@ -18,6 +18,16 @@ const markup: Line[] = [
   lines.plain('</ol>')
 ];
 
+const started = (on: string): Happened => ({type: 'started', on});
+
+const over = (on: string): Happened => ({type: 'over', on});
+
+const left: Happened = {type: 'left'};
+
+const dropped = (on: string, carried: string): Happened => ({type: 'dropped', on, carried});
+
+const ended: Happened = {type: 'ended'};
+
 const untouched: ThreeItems = {order: letters, sent: eventsSent.none};
 
 const moved = (order: readonly string[], lifted: string, onto: string): readonly string[] => {
@@ -47,4 +57,4 @@ const next = (moves: boolean) => (items: ThreeItems, happened: Happened): ThreeI
   }
 };
 
-export const threeItems = {letters, markup, untouched, next};
+export const threeItems = {letters, markup, untouched, next, started, over, left, dropped, ended};
