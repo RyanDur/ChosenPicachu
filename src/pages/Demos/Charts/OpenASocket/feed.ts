@@ -6,17 +6,15 @@ type Counts = {
   kept: number;
 };
 
-type Told = Counts & {connection: Connection};
-
 export type Feed = Counts & {
   newestFirst: readonly MadeUpMessage[];
-  told?: Told;
+  told?: Counts;
 };
 
 export type FeedAction =
   | {type: 'messageArrived'}
-  | {type: 'messageSent'; connection: Connection}
-  | {type: 'connectionChosen'; connection: Connection};
+  | {type: 'messageSent'}
+  | {type: 'connectionChosen'};
 
 const shownAtOnce = 6;
 
@@ -30,27 +28,26 @@ const arrival = (feed: Feed): Feed => {
   };
 };
 
-const telling = (feed: Feed, connection: Connection): Feed =>
-  ({...feed, told: {arrived: feed.arrived, kept: feed.kept, connection}});
+const telling = (feed: Feed): Feed => ({...feed, told: {arrived: feed.arrived, kept: feed.kept}});
 
 const initial: Feed = [...Array(4).keys()].reduce(arrival, {arrived: 0, kept: 0, newestFirst: []});
 
 const messageArrived = (): FeedAction => ({type: 'messageArrived'});
-const messageSent = (connection: Connection): FeedAction => ({type: 'messageSent', connection});
-const connectionChosen = (connection: Connection): FeedAction => ({type: 'connectionChosen', connection});
+const messageSent = (): FeedAction => ({type: 'messageSent'});
+const connectionChosen = (): FeedAction => ({type: 'connectionChosen'});
 
 const reduce = (feed: Feed, action: FeedAction): Feed => {
   switch (action.type) {
     case 'messageArrived':
       return arrival(feed);
     case 'messageSent':
-      return telling(arrival(feed), action.connection);
+      return telling(arrival(feed));
     case 'connectionChosen':
-      return telling(feed, action.connection);
+      return telling(feed);
   }
 };
 
-const said = ({arrived, kept, connection}: Told): string =>
+const said = ({arrived, kept}: Counts, connection: Connection): string =>
   `${arrived} messages so far: ${kept} kept as trades, ${arrived - kept} dropped.` +
   (connection === 'closed' ? ' The connection is closed, so nothing more arrives by itself.' : '');
 
