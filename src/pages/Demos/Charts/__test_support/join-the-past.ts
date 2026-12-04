@@ -16,6 +16,8 @@ export const joinThePast = {
   says: async (sentence: string): Promise<HTMLElement> => within(await thePart()).getByText(sentence),
   inThisDrawing: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('status', {name: 'In this drawing:'}),
+  follow: async (link: string): Promise<void> =>
+    userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
   choose: async (past: 'not fetched yet' | 'fetched'): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: past}))
 };
