@@ -1,11 +1,13 @@
 import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {Line, lines, Snippet, WorkingCode} from '../Recipe';
+import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
-import {EachItem, eachItem} from './each-item';
-import {useEachItem} from './useEachItem';
 import '../LittleWindow.css';
 import './TheItemThatLifts.css';
+
+const kindsOfItem = ['plain', 'draggable'] as const;
+
+type EachItem = typeof kindsOfItem[number];
 
 type Told = {words: string; verdict: string; how: string};
 
@@ -25,7 +27,7 @@ const told: Record<EachItem, Told> = {
   }
 };
 
-const choices: Choice<EachItem>[] = eachItem.all.map(value => ({words: told[value].words, value}));
+const choices: Choice<EachItem>[] = kindsOfItem.map(value => ({words: told[value].words, value}));
 
 const letters = ['A', 'B', 'C'];
 
@@ -39,7 +41,7 @@ const markup = (kindOfItem: EachItem): Line[] => [lines.plain('<ol>'), ...itemLi
 const script: Line[] = [lines.plain('// none')];
 
 export const TheItemThatLifts: FC = () => {
-  const {kindOfItem, choose} = useEachItem();
+  const {step: kindOfItem, choose} = useExhibitStep('demos-each-item', choices, 'draggable');
   const lifts = kindOfItem === 'draggable';
   const {verdict, how} = told[kindOfItem];
 
