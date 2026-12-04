@@ -137,8 +137,8 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceCode><InkedLines label="TS"
         lines={carve.between(eagerSource, 'frameColumns.headers(table).forEach(th => {', '});')}/></PieceCode>
       <PieceNote when="Runs once, when the frame loads. Its listeners run on pointerdown, on each move while held, and on an arrow key.">The
-        headers that can move, each given three listeners when the frame loads. On pointerdown it runs the lift above.
-      <code className="monospaced">carry.follow</code> passes each move of the held pointer to <code
+        headers that can move, each given three listeners when the frame loads. On pointerdown it runs the lift
+        above. <code className="monospaced">carry.follow</code> passes each move of the held pointer to <code
         className="monospaced">moved</code> below, and ends the drag when the pointer is let go. An arrow key walks the
         column one place, through <code className="monospaced">arrows.column</code>.</PieceNote>
     </Piece>
