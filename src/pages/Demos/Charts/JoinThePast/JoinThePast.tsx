@@ -15,6 +15,7 @@ import {ConnectionChoice, FeedProvider} from '../OpenASocket';
 import {PastChoice} from './PastChoice';
 import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
+import {thePast} from './the-past';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
 import './JoinThePast.css';
@@ -42,9 +43,9 @@ const ThePastJoined: FC = () =>
 
 const PastFoot: FC = () => useControls().past === 'fetched'
   ? <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Fetched candles on the left, live ones after
-    them, and the fetched candles the join dropped at the end, dashed.</ExhibitFoot>
-  : <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Only the live candles, from the minute the
-    trader arrived.</ExhibitFoot>;
+    them, and the fetched candles the join dropped at the end, dashed, while their minutes are drawn.</ExhibitFoot>
+  : <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Only live candles, up to the
+    newest {thePast.shown}.</ExhibitFoot>;
 
 export const JoinThePast: FC = () =>
   <ThePart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
