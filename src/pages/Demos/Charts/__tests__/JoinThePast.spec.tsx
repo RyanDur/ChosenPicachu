@@ -121,6 +121,16 @@ describe('the live trades', () => {
     expect(await joinThePast.announced())
       .toHaveTextContent(/^3 fetched candles, then 4 live ones\. They meet at 09:00\.$/);
   });
+
+  test('counts one fetched candle in the singular, once only one is left in the drawing', async () => {
+    render(<TestApp at={thePastPage}/>);
+    await joinThePast.minutes();
+
+    await joinThePast.wait(aSecondAndAHalf * 7);
+
+    expect(await joinThePast.announced())
+      .toHaveTextContent(/^1 fetched candle, then 6 live ones\. They meet at 09:00\.$/);
+  });
 });
 
 describe('what the part tells the reader', () => {
