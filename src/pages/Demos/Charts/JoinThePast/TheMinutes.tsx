@@ -16,7 +16,7 @@ export const TheMinutes: FC = () => {
         const words = <>
           <time dateTime={new Date(candle.openedAt).toISOString()}>{thePast.clockTime(candle.openedAt)}</time>
           {' '}<strong className="large-body bold">{candle.close}</strong>
-          {' '}<span>{minuteWords[kind]}</span>
+          {' '}{minuteWords[kind]}
         </>;
         return <li key={`${kind} ${candle.openedAt}`}
           className={classNames('past-minute caption rounded-corners', minuteLook[kind])}>
