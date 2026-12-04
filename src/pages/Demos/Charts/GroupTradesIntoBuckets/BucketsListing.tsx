@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, Piece, PieceCode, PieceNote} from '../../Recipe';
+import {AnnotatedListing, carve, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import candlesSource from '../../Market/candles.ts?sample';
 import sparklineSource from '../sparkline.ts?sample';
 import priceSource from '../PriceChart/PriceChart.tsx?sample';
@@ -38,7 +38,7 @@ const PieSwings: FC = () => <Piece>
 
 export const BucketsListing: FC = () => {
   const {builds} = useControls();
-  return <AnnotatedListing heading="Script · what it means, and when it runs">
+  return <><AnnotatedListing heading="Script · what it means, and when it runs">
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'export type Candle')}/></PieceCode>
       <PieceNote when="Never runs. Types are checked before the script runs, and are gone when it does.">The type. A
@@ -74,5 +74,14 @@ export const BucketsListing: FC = () => {
       pressure: () => <BarPlaces/>,
       pie: () => <PieSwings/>
     }).orNull()}
-  </AnnotatedListing>;
+  </AnnotatedListing>
+  <WorkingCode paths={[
+    candlesSource.path,
+    shapesSource.path,
+    'src/pages/Demos/Charts/Bar.tsx',
+    sparklineSource.path,
+    priceSource.path,
+    pieSource.path
+  ]}/>
+  </>;
 };
