@@ -214,6 +214,14 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column', '?demos-world=vanilla&gallery-tab=harvard&gallery-page=2'));
   });
 
+  test('should keep a fragment that names a place on the tutorial’s page', async () => {
+    const old = demosAt('tables', '?tut=menu#menu-heading');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu'));
+    expect(appAddress.fragment()).toBe('#menu-heading');
+  });
+
   test('should leave behind a station of the old tab, which names no place on the tutorial’s page', async () => {
     const old = demosAt('tables', '?tut=resize#station-3');
     render(<TestApp at={old}/>);

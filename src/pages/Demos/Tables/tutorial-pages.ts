@@ -1,4 +1,4 @@
-import {Maybe, maybe, nothing} from '@ryandur/sand';
+import {Maybe, maybe} from '@ryandur/sand';
 import names from '@navigation/names.json';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
@@ -17,7 +17,7 @@ type TableTutorials = {
   ordinalOf: (tutorial: Tutorial) => number;
   placeOf: (tutorial: Tutorial) => PartPlace;
   storyIdOf: (tutorial: ToldInAStory) => string;
-  fragmentOn: (tutorial: Tutorial, hash: string) => string;
+  fragmentKept: (hash: string) => string;
   at: (pathname: string) => Maybe<Tutorial>;
   movedTo: (pathname: string, hash: string) => Maybe<Tutorial>;
   called: (name: string, hash: string, opened: readonly string[]) => Maybe<Tutorial>;
@@ -60,8 +60,7 @@ const tells = (heir: Tutorial, hash: string): boolean =>
 const telling = (heirs: readonly Tutorial[], hash: string): Maybe<Tutorial> =>
   maybe(heirs.find(heir => tells(heir, hash)));
 
-const fragmentOn = (tutorial: Tutorial, hash: string): string =>
-  fragmentOf(tutorial).mBind(fragment => fragment === hash ? maybe(fragment) : nothing()).orElse('');
+const fragmentKept = (hash: string): string => retiredStories.has(hash) ? '' : hash;
 
 const firstOpened = (heirs: readonly Tutorial[], opened: readonly string[]): Maybe<Tutorial> =>
   maybe(opened.flatMap(name => heirs.filter(heir => heir === name))[0]);
@@ -95,7 +94,7 @@ export const tableTutorials: TableTutorials = {
     to: addressOf(tutorial)
   }),
   storyIdOf: tutorial => stories[tutorial],
-  fragmentOn,
+  fragmentKept,
   // the server never sees a fragment, so the page a path shows is chosen without one,
   // and only the move after hydration reads it
   at: pathname => movedTo(pathname, ''),
