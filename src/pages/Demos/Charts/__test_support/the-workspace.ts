@@ -32,7 +32,15 @@ const tryLink = async (): Promise<HTMLElement> =>
 const copyButton = async (): Promise<HTMLElement> =>
   within(await thePart()).findByRole('button', {name: 'copy the link to this desk'});
 
+const followTheDeskLink = async (): Promise<string> => {
+  const link = within(await describedBy(await termFor('The link to this desk:'))).getByRole('link');
+  const shown = link.textContent ?? '';
+  await userEvent.click(link);
+  return shown;
+};
+
 export const theWorkspacePart = {
+  followTheDeskLink,
   find: thePart,
   opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^The trader reads several charts /),
   termFor,

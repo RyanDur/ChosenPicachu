@@ -1,5 +1,9 @@
 import {useLocation} from 'react-router';
-import {CarriedAddress, placesKept, useCarriedAddress} from '@navigation/search-params';
+import {placesKept} from '@navigation/search-params';
 
-export const useDeskAddress = (): CarriedAddress =>
-  useCarriedAddress().without(placesKept.names).toward(useLocation().pathname);
+type DeskAddress = {
+  to: string;
+  leaving: readonly string[];
+};
+
+export const useDeskAddress = (): DeskAddress => ({to: useLocation().pathname, leaving: placesKept.names});
