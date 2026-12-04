@@ -49,11 +49,20 @@ const whatDragoverRead = {
   webkit: 'dragover read it and got nothing back. The lifted item, A, came from our own script.'
 };
 
-test('the payload line says what dragover could read in this browser', async ({page, browserName}) => {
+test('the payload line says what dragover could read in this browser, when the list makes room on the drop', async ({page, browserName}) => {
   await page.goto(`${makingRoom}?demos-makes-room=drop`);
   const list = landingList(page, 'The list that makes room');
 
   await (await list.holdOver('A', 'C')).letGo();
+
+  await expect(list.payload).toHaveText(`The payload during the drag: ${whatDragoverRead[browserName]}`);
+});
+
+test('the payload line says what dragover could read in this browser, when the list makes room as we hover', async ({page, browserName}) => {
+  await page.goto(makingRoom);
+  const list = landingList(page, 'The list that makes room');
+
+  await (await list.holdAcross('A', 'B')).letGo();
 
   await expect(list.payload).toHaveText(`The payload during the drag: ${whatDragoverRead[browserName]}`);
 });
