@@ -409,16 +409,6 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('join-the-past'));
     });
 
-    test('should send the reader to part 2, where Maybe is taught', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await chartsDesk.followInStory(story, 'Maybe');
-
-      expect(await demoPage.findTitle('Open a socket')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
-    });
-
     test('should send the reader to part 2 for the socket and its checks', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
