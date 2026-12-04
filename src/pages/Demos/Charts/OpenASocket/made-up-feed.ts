@@ -44,6 +44,8 @@ const checksPassed = (text: string): number => attempt((): unknown => JSON.parse
 
 const passedWords = ['parsed as JSON', 'has a match’s fields', 'its numbers are real'];
 
+const passesEveryCheck = (text: string): boolean => checksPassed(text) === passedWords.length;
+
 const stoppedWords: Record<WrongOnPurpose, string> = {
   notJson: 'did not parse as JSON',
   notAMatch: 'is not a match',
@@ -60,11 +62,15 @@ const reasons: Record<WrongOnPurpose, string> = {
 
 const kept = ({text}: MadeUpMessage): boolean => coinbase.decodeTrade(text).map(() => true).orElse(false);
 
-const saidOf = ({wrong}: MadeUpMessage): string => maybe(wrong).map(dropped => reasons[dropped]).orElse('a trade');
+const saidOf = ({text, wrong}: MadeUpMessage): string => passesEveryCheck(text)
+  ? 'a trade'
+  : maybe(wrong).map(dropped => reasons[dropped]).orElse('dropped');
 
-const traceOf = ({text, wrong}: MadeUpMessage): string => [
-  ...passedWords.slice(0, checksPassed(text)),
-  ...maybe(wrong).map(dropped => [stoppedWords[dropped], 'nothing']).orElse(['a trade'])
-].join(' → ');
+const stopOf = ({text, wrong}: MadeUpMessage): string[] => passesEveryCheck(text)
+  ? ['a trade']
+  : [...maybe(wrong).map(dropped => [stoppedWords[dropped]]).orElse([]), 'nothing'];
+
+const traceOf = (message: MadeUpMessage): string =>
+  [...passedWords.slice(0, checksPassed(message.text)), ...stopOf(message)].join(' → ');
 
 export const madeUpFeed = {messageAt, kept, saidOf, traceOf};

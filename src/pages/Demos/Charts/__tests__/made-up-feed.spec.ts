@@ -30,4 +30,23 @@ describe('the made-up feed’s trace, against decodeTrade', () => {
     expect(droppedByDecodeTrade(19)).toBe(true);
     expect(traceAt(19)).toBe('parsed as JSON → has a match’s fields → its price is not a number → nothing');
   });
+
+  test('a message every check passes is traced to a trade, whatever fault it was written with', () => {
+    const aGoodMatch = madeUpFeed.messageAt(0);
+
+    expect(madeUpFeed.traceOf({...aGoodMatch, wrong: 'notJson'}))
+      .toBe('parsed as JSON → has a match’s fields → its numbers are real → a trade');
+  });
+
+  test('a message a check stops is traced to nothing, though it was written with no fault', () => {
+    const notJson = madeUpFeed.messageAt(4);
+
+    expect(madeUpFeed.traceOf({at: notJson.at, text: notJson.text})).toBe('nothing');
+  });
+
+  test('a message every check passes is listed as a trade, whatever fault it was written with', () => {
+    const aGoodMatch = madeUpFeed.messageAt(0);
+
+    expect(madeUpFeed.saidOf({...aGoodMatch, wrong: 'notJson'})).toBe('a trade');
+  });
 });
