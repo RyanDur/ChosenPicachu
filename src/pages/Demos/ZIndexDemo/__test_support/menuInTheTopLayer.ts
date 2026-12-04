@@ -25,16 +25,5 @@ export const menuInTheTopLayer = {
     within(await exhibitRegion()).getByRole('status', {name: 'Where we meet it:'}),
   paragraphOpening: async (opening: string): Promise<HTMLElement | undefined> =>
     within(await exhibitRegion()).getAllByRole('paragraph')
-      .find(({textContent}) => (textContent ?? '').startsWith(opening)),
-  listLine: async (): Promise<string | undefined> => {
-    const [html] = within(await exhibitRegion()).getAllByRole('figure')
-      .filter(sample => (sample.textContent ?? '').startsWith('HTML'));
-    return (within(html).getByRole('code').textContent ?? '').split('\n').map(line => line.trim())
-      .find(line => line.startsWith('<ul'));
-  },
-  cssLines: async (): Promise<string[]> => exhibitReads.cssLines(await exhibitRegion()),
-  markedRules: async (): Promise<string[]> => {
-    const [css] = exhibitReads.cssSamples(await exhibitRegion());
-    return exhibitReads.markedLines(css);
-  }
+      .find(({textContent}) => (textContent ?? '').startsWith(opening))
 };
