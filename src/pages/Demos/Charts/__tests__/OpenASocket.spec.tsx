@@ -27,7 +27,7 @@ describe('the messages, as they arrive', () => {
   test('a good message is listed with “a trade”', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.sendTheNextMessage(2);
+    await openASocket.bringTheNextMessage(2);
 
     expect(await openASocket.newest()).toMatch(/a trade$/);
   });
@@ -35,7 +35,7 @@ describe('the messages, as they arrive', () => {
   test('a message wrong on purpose is listed as dropped, with the check it failed', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.sendTheNextMessage();
+    await openASocket.bringTheNextMessage();
 
     expect(await openASocket.dropped()).toEqual([expect.stringMatching(/dropped: it is not JSON$/)]);
   });
@@ -43,7 +43,7 @@ describe('the messages, as they arrive', () => {
   test('the result counts what was kept and what was dropped', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.sendTheNextMessage(2);
+    await openASocket.bringTheNextMessage(2);
 
     expect(await openASocket.result()).toHaveTextContent(/^6 messages so far: 5 kept as trades, 1 dropped\.$/);
   });
@@ -51,7 +51,7 @@ describe('the messages, as they arrive', () => {
   test('the list shows only the newest six messages', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.sendTheNextMessage(3);
+    await openASocket.bringTheNextMessage(3);
 
     expect(await openASocket.messages()).toHaveLength(6);
   });
@@ -84,10 +84,10 @@ describe('the connection', () => {
       'The connection is closed, so nothing more arrives by itself\\.$'));
   });
 
-  test('when closed, sending the next message lists one more message', async () => {
+  test('when closed, bringing the next message lists one more message', async () => {
     render(<TestApp at={whileClosed}/>);
 
-    await openASocket.sendTheNextMessage();
+    await openASocket.bringTheNextMessage();
 
     expect(await openASocket.messages()).toHaveLength(5);
   });
@@ -138,7 +138,7 @@ describe('what a screen reader hears', () => {
   test('the count, when the reader sends a message', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.sendTheNextMessage();
+    await openASocket.bringTheNextMessage();
 
     expect(await openASocket.announced()).toHaveTextContent(/^5 messages so far: 4 kept as trades, 1 dropped\.$/);
   });
@@ -181,7 +181,7 @@ describe('the line under the list', () => {
   test('stops a message that is not JSON at the first check', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.sendTheNextMessage();
+    await openASocket.bringTheNextMessage();
 
     expect(await openASocket.trace()).toHaveTextContent(/^the newest message: did not parse as JSON → nothing$/);
   });
@@ -189,7 +189,7 @@ describe('the line under the list', () => {
   test('stops a message that is not a match at the second check', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.sendTheNextMessage(6);
+    await openASocket.bringTheNextMessage(6);
 
     expect(await openASocket.trace()).toHaveTextContent(/^the newest message: parsed as JSON → is not a match → nothing$/);
   });
@@ -197,7 +197,7 @@ describe('the line under the list', () => {
   test('stops a message with no price at the second check', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.sendTheNextMessage(11);
+    await openASocket.bringTheNextMessage(11);
 
     expect(await openASocket.trace()).toHaveTextContent(/^the newest message: parsed as JSON → has no price → nothing$/);
   });
@@ -205,7 +205,7 @@ describe('the line under the list', () => {
   test('stops a message whose price is not a number at the third check', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.sendTheNextMessage(16);
+    await openASocket.bringTheNextMessage(16);
 
     expect(await openASocket.trace()).toHaveTextContent(
       /^the newest message: parsed as JSON → has a match’s fields → its price is not a number → nothing$/);
