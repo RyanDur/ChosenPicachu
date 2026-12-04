@@ -11,7 +11,7 @@ type Props = {
 };
 
 export const ThreeItemsWindow: FC<Props> = ({accepts, moves = false}) => {
-  const [{order, sent}, dispatch] = useReducer(threeItems.next({moves}), threeItems.untouched);
+  const [{order, sent}, dispatch] = useReducer(threeItems.next, threeItems.untouched);
 
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">
@@ -37,7 +37,7 @@ export const ThreeItemsWindow: FC<Props> = ({accepts, moves = false}) => {
             }}
             onDrop={event => {
               event.preventDefault();
-              dispatch(threeItems.dropped(letter, event.dataTransfer.getData('text/plain')));
+              dispatch(threeItems.dropped(letter, moves ? event.dataTransfer.getData('text/plain') : undefined));
             }}
             onDragEnd={() => dispatch(threeItems.ended)}>{letter}</li>)}
       </ol>
