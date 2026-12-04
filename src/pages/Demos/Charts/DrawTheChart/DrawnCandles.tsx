@@ -99,7 +99,7 @@ const bucketNumbers = ({open, high, low, close, bought, sold}: MadeUpBucket): st
 
 export const DrawnCandles: FC = () => {
   const {buckets, allDrawn} = useBuckets();
-  return <section className="drawn-by-hand">
+  return <section className="exhibit-telling">
     <p className="paragraph">A candle is one mark that carries four numbers for a bucket of time: the price the bucket
       opened at, the price it closed at, and the highest and the lowest it reached. The body runs from open to close,
       green when the bucket closed at or above its open and orange when it closed below. The wick runs from high to

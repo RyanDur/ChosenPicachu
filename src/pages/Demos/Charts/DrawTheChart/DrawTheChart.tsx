@@ -207,7 +207,7 @@ const CssListing: FC = () => {
 
 const DrawnByHand: FC = () => {
   const {drawing} = useBuckets();
-  return <section className="drawn-by-hand">
+  return <section className="exhibit-telling">
     <p className="paragraph">An svg element is a drawing with its own coordinates. Its <code
       className="monospaced">viewBox</code> says how big the drawing is, here 240 across and 60 down, and the browser
       stretches it to fit the space we give it. Inside it, a polyline is a line drawn through a list of points.</p>

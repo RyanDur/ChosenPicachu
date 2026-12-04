@@ -12,6 +12,11 @@
     justify-self: stretch;
   }
 
+  .exhibit-telling {
+    display: grid;
+    row-gap: var(--base-x-2);
+  }
+
   .spine {
     margin: 0;
     padding: 0;
