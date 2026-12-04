@@ -178,6 +178,15 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       {'demos-banner-from': 'left', 'demos-banner-goes': 'right', 'demos-banner-room': 'with'}));
   });
 
+  test('should fill the top side when the reader chooses a time on a link whose side names no side', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=bogus&demos-banner-goes=down')}/>);
+
+    await bannerAtTheWindowsEdge.itsRoomOpens('before the slide');
+
+    await waitFor(() => expect(Object.fromEntries(new URLSearchParams(appAddress.search().textContent ?? ''))).toEqual(
+      {'demos-banner-from': 'top', 'demos-banner-goes': 'down', 'demos-banner-room': 'before'}));
+  });
+
   test('should open a copied link on the time it holds', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=with')}/>);
 

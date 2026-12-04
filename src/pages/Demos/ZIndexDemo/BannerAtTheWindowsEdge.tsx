@@ -100,22 +100,22 @@ const theSettings = {
   'demos-banner-room': schema.literalUnion(...timings)
 };
 
-const filledWith: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  'demos-banner-room': {'demos-banner-from': 'top', 'demos-banner-goes': 'down'}
+type SettingName = keyof typeof theSettings;
+
+const filledWith: Readonly<Partial<Record<SettingName, readonly (readonly [SettingName, string])[]>>> = {
+  'demos-banner-room': [['demos-banner-from', 'top'], ['demos-banner-goes', 'down']]
 };
 
-const emptiedWith: Readonly<Record<string, readonly string[]>> = {'demos-banner-goes': ['demos-banner-room']};
+const emptiedWith: Readonly<Partial<Record<SettingName, readonly SettingName[]>>> = {
+  'demos-banner-goes': ['demos-banner-room']
+};
 
-const asStrings = (names: readonly string[]): Record<string, schema.Decoder<string>> =>
-  Object.fromEntries(names.map(name => [name, schema.string]));
-
-type ChoiceProps = {name: string; value: string};
+type ChoiceProps = {name: SettingName; value: string};
 
 const Choice: FC<PropsWithChildren<ChoiceProps>> = ({name, value, children}) => {
-  const fills = maybe(filledWith[name]).orElse({});
-  const {updateSearchParams, removeSearchParams, ...chosen} =
-    useSearchParamsObject(asStrings([name, ...Object.keys(fills)]));
-  const emptyFills = Object.fromEntries(Object.entries(fills).filter(([setting]) => not(has(chosen[setting]))));
+  const {updateSearchParams, removeSearchParams, ...chosen} = useSearchParamsObject(theSettings);
+  const emptyFills = Object.fromEntries(maybe(filledWith[name]).orElse([])
+    .filter(([setting]) => not(has(chosen[setting]))));
   const hydrated = useHydrated();
   return <DemoButton type="button" aria-pressed={chosen[name] === value}
     disabled={not(hydrated)} className={choiceLook} onClick={() => chosen[name] === value
