@@ -12,7 +12,7 @@ export const joinThePast = {
     .getByRole('list', {name: 'One box for each minute · light is fetched, dark is live, dashed is fetched and dropped by the join'})).getAllByRole('listitem')
     .map(minute => (minute.textContent ?? '').replace(/\s+/g, ' ').trim()),
   announced: async (): Promise<HTMLElement> =>
-    within(await theExhibit()).getByRole('status', {name: 'what the join kept'}),
+    within(await theExhibit()).getByRole('status', {name: 'what the drawing shows'}),
   says: async (sentence: string): Promise<HTMLElement> => within(await thePart()).getByText(sentence),
   inThisDrawing: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('status', {name: 'In this drawing:'}),

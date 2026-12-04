@@ -20,7 +20,7 @@ const NotFetchedCount: FC = () => {
 export const PastResult: FC = () => {
   const pastFetched = useControls().past === 'fetched';
   return <>
-    <output aria-label="what the join kept" className="paragraph bold">
+    <output aria-label="what the drawing shows" className="paragraph bold">
       {pastFetched ? <FetchedCount/> : <NotFetchedCount/>}
     </output>
     {pastFetched
