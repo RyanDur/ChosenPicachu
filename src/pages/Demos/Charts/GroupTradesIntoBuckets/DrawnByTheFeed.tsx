@@ -39,6 +39,7 @@ export const DrawnByTheFeed: FC = () => {
     </FeedDrawnCharts>
     <TradesSoFar/>
     <p className="caption ink"><strong className="bold">In this drawing:</strong> the trades are made up, and one
-      arrives every second or two while the connection is open. The built page draws from Coinbase.</p>
+      arrives every second or two while the connection is open. The built page draws from Coinbase. The fetched minutes
+      carry a volume but no sides, so pressure and the pie count only the live trades.</p>
   </section>;
 };
