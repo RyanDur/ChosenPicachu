@@ -4,10 +4,15 @@ import type {Delivery, Trade} from '@pages/Demos/Market';
 
 const tradeSaid = ({takerSide, size}: Trade): string => `a ${takerSide} of ${money.bitcoin(size)}`;
 
-const of = (lastDelivery: Maybe<Delivery>): string => lastDelivery
+const action = (lastDelivery: Maybe<Delivery>): string => lastDelivery
   .map(({tradeCount, newest}) => tradeCount === 1
     ? `tradesArrived: ${tradeSaid(newest)}`
     : `tradesArrived: ${tradeCount} trades, the newest ${tradeSaid(newest)}`)
   .orElse('waiting for the first trade');
 
-export const actionSaid = {of};
+const store = (tradesInTheHour: number): string =>
+  `${tradesInTheHour} ${tradesInTheHour === 1 ? 'trade' : 'trades'} in the last hour`;
+
+const table = (cellsWritten: number): string => `${cellsWritten} of 30 cells written`;
+
+export const tradePathSaid = {action, store, table};

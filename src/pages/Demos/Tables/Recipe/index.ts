@@ -11,4 +11,3 @@ export {TablesStories} from './TablesStories';
 export {Term} from './Term';
 export {TradePath} from './TradePath';
 export {StoreRecipe} from './StoreRecipe';
-export {actionSaid} from './action-said';

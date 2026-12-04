@@ -76,6 +76,34 @@ describe('the live table on its part', () => {
     await waitFor(() => expect(action).toHaveTextContent('tradesArrived: 3 trades, the newest a buy of 0.2 BTC'));
   });
 
+  test('the path’s store counts the trades it holds for the last hour', async () => {
+    const feed = await theLivePartStreaming();
+
+    const store = await theStep(3);
+
+    broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
+
+    await waitFor(() => expect(store).toHaveTextContent('2 trades in the last hour'));
+  });
+
+  test('the path’s store counts a lone trade as one', async () => {
+    const feed = await theLivePartStreaming();
+
+    const store = await theStep(3);
+
+    broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
+
+    await waitFor(() => expect(store).toHaveTextContent('1 trade in the last hour'));
+  });
+
+  test('the path’s table counts every cell written once the recent past arrives', async () => {
+    await theLivePartStreaming();
+
+    const table = await theStep(5);
+
+    await waitFor(() => expect(table).toHaveTextContent('30 of 30 cells written'));
+  });
+
   test('links to the charts part that opens the socket', async () => {
     render(<TestApp at={theLivePart}/>);
 
