@@ -6,7 +6,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
 
 const priceLinePart = chartsBook.ordinalOf('price');
-const heldForThePage = `// … held for the page, which part ${priceLinePart} shows`;
+const heldForThePage = `// … held for the page, which part ${priceLinePart} explains`;
 
 export const SocketListing: FC = () => <AnnotatedListing heading="Script · what it means, and when it runs">
   <Piece>
@@ -31,7 +31,7 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
     </PieceCode>
     <PieceNote when="Runs on every message.">Receive. decodeTrade hands back a Maybe: the trade, or nothing
       when a check failed. Only a trade is held for the page, which <DemoLink
-      to={chartsBook.address('price')}>part {priceLinePart}</DemoLink> shows.</PieceNote>
+      to={chartsBook.address('price')}>part {priceLinePart}</DemoLink> explains.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS"

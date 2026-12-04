@@ -235,7 +235,7 @@ describe('the open a socket part', () => {
     expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
   });
 
-  test('sends the reader on to part 3, where a trade is held for the page', async () => {
+  test('sends the reader on to part 3, which explains how a trade is held for the page', async () => {
     render(<TestApp at={theSocketPage}/>);
 
     await openASocket.follow('part 3');
