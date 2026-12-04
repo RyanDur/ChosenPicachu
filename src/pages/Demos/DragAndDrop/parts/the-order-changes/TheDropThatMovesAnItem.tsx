@@ -36,6 +36,7 @@ const theOrder: Line[] = [
 
 const theMove: Line[] = lines.marked([
   lines.plain('const move = (lifted, onto) => {'),
+  lines.plain('  if (!order.includes(lifted)) return;'),
   lines.plain('  const rest = order.filter(name => name !== lifted);'),
   lines.plain('  order = [...rest.slice(0, order.indexOf(onto)), lifted, ...rest.slice(order.indexOf(onto))];'),
   lines.plain('  draw();'),
