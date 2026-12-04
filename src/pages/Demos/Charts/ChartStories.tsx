@@ -97,7 +97,7 @@ const PriceStory: FC = () =>
             ones, and keeps only those from the chart’s period: the last hour, day or week before the newest candle.
             After a gap, such as a laptop asleep, the older candles drop off.</Says>
           <Says>The live candles may not have begun yet. <code className="monospaced">maybe</code> wraps the first
-            live candle in a Maybe, a value that holds one thing or nothing. <code className="monospaced">map</code> takes
+            live candle in a <DemoLink to={maybeTaughtAt}>Maybe</DemoLink>, a value that holds one thing or nothing. <code className="monospaced">map</code> takes
             the candle’s opening time when it holds one, and <code className="monospaced">orElse</code> gives the answer when
             it holds nothing: with no live candles yet, every fetched candle is kept.</Says>
         </Words>
@@ -395,7 +395,7 @@ const PressureStory: FC = () =>
             its minute, the same way the candles find theirs. For each
             trade, <code className="monospaced">buckets</code> looks at the last minute it has kept and finds it only
             when it started at that same time. <code className="monospaced">maybe</code> wraps that find, which can come back
-            empty, in a Maybe, as the <DemoLink to={maybeTaughtAt}>Price line part</DemoLink> explains. <code className="monospaced">map</code> adds
+            empty, in a Maybe, as the <DemoLink to={maybeTaughtAt}>Open a socket part</DemoLink> explains. <code className="monospaced">map</code> adds
             the trade to the minute when it holds one, and <code className="monospaced">orElse</code> handles nothing: <code className="monospaced">openedBy</code> starts a new minute with the trade.</Says>
         </Words>
         <Codes>

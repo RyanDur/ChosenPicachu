@@ -244,15 +244,6 @@ describe('the open a socket part', () => {
     expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart'));
   });
 
-  test('sends the reader to the price line part for Maybe', async () => {
-    render(<TestApp at={theSocketPage}/>);
-
-    await openASocket.follow('Price line part');
-
-    expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
-    expect(appAddress.shown()).toBe(chartPageAt('price'));
-  });
-
   test('links the working code on the site to its files on GitHub', async () => {
     render(<TestApp at={theSocketPage}/>);
 

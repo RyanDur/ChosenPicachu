@@ -389,6 +389,16 @@ describe('a list of charts', () => {
       return recipeFolds.story(document.body, 'The trader can watch the price move, live');
     };
 
+    test('should send the reader to part 2, where Maybe is taught', async () => {
+      const story = await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
+
+      await chartsDesk.followInStory(story, 'Maybe');
+
+      expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
+    });
+
     test('should send the reader to part 2 for the socket and its checks', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
@@ -458,6 +468,16 @@ describe('a list of charts', () => {
         'Scale both sides by the larger one',
         'Draw the bars, and label them in bitcoin'
       ]);
+    });
+
+    test('should send the reader to the open a socket part, where Maybe is taught', async () => {
+      const story = await pressureStory();
+      await recipeFolds.press(document.body, 'The trader can see who is driving the move');
+
+      await chartsDesk.followInStory(story, 'Open a socket part');
+
+      expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
     });
   });
 
@@ -954,15 +974,6 @@ describe('the links to other tabs', () => {
       ['accordions tab', `${Paths.demos}accordions/`],
       ['accordions tab', `${Paths.demos}accordions/`]
     ]);
-  });
-
-  test('should link the price line part, where Maybe is taught, on the pressure chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const page = await demoTabs.arrivedOn('Charts');
-
-    expect(demoPage.linksToPageIn(page, chartPageAt('price'))).toContainEqual(['Price line part', chartPageAt('price')]);
   });
 
   test('should gloss class with the accordions part that teaches it, on the price chart’s page', async () => {
