@@ -27,9 +27,9 @@ const onTheClock = (
   const first = times[0];
   const last = times[times.length - 1];
   const start = begun(first).getTime() < first ? next(begun(first)) : begun(first);
-  const kept: number[] = [];
-  for (let tick = start; tick.getTime() <= last; tick = next(tick)) if (keeps(tick)) kept.push(tick.getTime());
-  return kept;
+  const from = (tick: Date, kept: readonly number[]): readonly number[] =>
+    tick.getTime() > last ? kept : from(next(tick), keeps(tick) ? [...kept, tick.getTime()] : kept);
+  return from(start, []);
 };
 
 const minuteByMinute = (keeps: (minute: Date) => boolean): Ticks =>
