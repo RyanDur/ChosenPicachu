@@ -259,7 +259,7 @@ describe('the working code', () => {
       ['Charts/shapes.ts', repository.file('src/pages/Demos/Charts/shapes.ts')],
       ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')],
       ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')],
-      ['PriceChart/PriceChart.tsx', repository.file('src/pages/Demos/Charts/PriceChart/PriceChart.tsx')],
+      ['DrawTheChart/hand-drawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts')],
       ['Pie/pie-shapes.ts', repository.file('src/pages/Demos/Charts/Pie/pie-shapes.ts')]
     ]);
   });
