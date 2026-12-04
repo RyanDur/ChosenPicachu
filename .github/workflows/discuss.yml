@@ -202,6 +202,11 @@ jobs:
               if gh run rerun --job "$id" 2> "$RUNNER_TEMP/rerun.err"; then exit 0; fi
               cat "$RUNNER_TEMP/rerun.err" >&2
               if ! grep -qE 'HTTP 5[0-9]{2}|status code: 5[0-9]{2}|error connecting|connection reset|connection refused|i/o timeout|TLS handshake timeout|context deadline exceeded|unexpected EOF|rate limit|HTTP 429' "$RUNNER_TEMP/rerun.err"; then
+                attempt=$(ask gh run view "$run" --json attempt -q .attempt) || exit 1
+                if [ "$attempt" -gt "$rerunFrom" ]; then
+                  echo "GitHub refused the rerun because attempt $attempt had already started, so that attempt reviews it" >> "$GITHUB_STEP_SUMMARY"
+                  exit 0
+                fi
                 echo "\`gh run rerun --job $id\` failed: $(head -n 1 "$RUNNER_TEMP/rerun.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
                 exit 1
               fi
