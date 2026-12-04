@@ -13,6 +13,9 @@ export const joinThePast = {
   result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^(\d+ fetched candles|Only the live)/),
   announced: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('status', {name: 'what the join kept'}),
+  says: async (sentence: string): Promise<HTMLElement> => within(await thePart()).getByText(sentence),
+  inThisDrawing: async (): Promise<HTMLElement> =>
+    within(await theExhibit()).getByRole('status', {name: 'In this drawing:'}),
   choose: async (past: 'not fetched yet' | 'fetched'): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: past})),
   follow: async (link: string): Promise<void> =>
