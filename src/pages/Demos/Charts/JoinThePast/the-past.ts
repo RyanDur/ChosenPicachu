@@ -34,7 +34,7 @@ const fetchedCandles: readonly Candle[] = [
   fetchedCandle(-1, {open: 103, high: 105, low: 101, close: 102})
 ];
 
-const liveCandles = (): readonly Candle[] => candles.bucketTrades(
+const liveCandles: readonly Candle[] = candles.bucketTrades(
   Array.from({length: messagesAtTheStart}, (_, at) => madeUpFeed.messageAt(at))
     .flatMap(({text}) => coinbase.decodeTrade(text).map(trade => [trade]).orElse([])),
   bucketMilliseconds);
@@ -42,9 +42,8 @@ const liveCandles = (): readonly Candle[] => candles.bucketTrades(
 const seeds: Record<Past, readonly Candle[]> = {'fetched': fetchedCandles, 'not-fetched': []};
 
 const joined = (seed: readonly Candle[]): Joined => {
-  const live = liveCandles();
-  const meetAt = maybe(live[0]).map(({openedAt}) => openedAt);
-  const kept = candles.mergeLive(seed, live, thePeriod).slice(-shown);
+  const meetAt = maybe(liveCandles[0]).map(({openedAt}) => openedAt);
+  const kept = candles.mergeLive(seed, liveCandles, thePeriod).slice(-shown);
   const dropped = meetAt
     .map(firstLiveOpenedAt => seed.filter(({openedAt}) => openedAt >= firstLiveOpenedAt))
     .orElse([]);
@@ -52,7 +51,7 @@ const joined = (seed: readonly Candle[]): Joined => {
   return {
     minutes: [...kept.map(minuteOf), ...dropped.map((candle): Minute => ({candle, kind: 'dropped'}))],
     fetchedCount: kept.filter(candle => seed.includes(candle)).length,
-    liveCount: kept.filter(candle => live.includes(candle)).length,
+    liveCount: kept.filter(candle => liveCandles.includes(candle)).length,
     meetAt
   };
 };
