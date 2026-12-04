@@ -71,6 +71,6 @@ export const bannerAtTheWindowsEdge = {
     within(await exhibitRegion()).findByRole('status', {name: label}),
   missingResultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
     within(await exhibitRegion()).queryByRole('status', {name: label}),
-  marksInTheCss: async (): Promise<number> =>
-    exhibitReads.markedLines(exhibitReads.cssSamples(await exhibitRegion())[0]).length
+  marksInTheCss: async (): Promise<HTMLElement[]> =>
+    exhibitReads.marksIn(exhibitReads.cssSamples(await exhibitRegion()).slice(0, 1))
 };

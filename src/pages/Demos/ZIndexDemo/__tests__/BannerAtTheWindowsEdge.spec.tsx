@@ -190,7 +190,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should mark nothing in the CSS while nothing is set', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
-    expect(await bannerAtTheWindowsEdge.marksInTheCss()).toBe(0);
+    expect(await bannerAtTheWindowsEdge.marksInTheCss()).toHaveLength(0);
   });
 
   test('should mark the CSS once the reader chooses a place', async () => {
@@ -198,7 +198,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     await bannerAtTheWindowsEdge.landsAt('at the bottom right corner');
 
-    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).toBeGreaterThan(0));
+    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).not.toHaveLength(0));
   });
 
   test('should mark the CSS once the reader chooses a side', async () => {
@@ -206,7 +206,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     await bannerAtTheWindowsEdge.comesFromThe('left');
 
-    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).toBeGreaterThan(0));
+    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).not.toHaveLength(0));
   });
 
   test('should mark the CSS once the reader chooses a direction', async () => {
@@ -214,7 +214,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     await bannerAtTheWindowsEdge.aNewBannerGoes('below');
 
-    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).toBeGreaterThan(0));
+    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).not.toHaveLength(0));
   });
 
   test('should mark the CSS once the reader chooses a time', async () => {
@@ -222,7 +222,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     await bannerAtTheWindowsEdge.itsRoomOpens('before the slide');
 
-    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).toBeGreaterThan(0));
+    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).not.toHaveLength(0));
   });
 
   test('should open a copied link on the time it holds', async () => {
