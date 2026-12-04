@@ -67,16 +67,10 @@ const PriceStory: FC = () =>
       made from live trades, the joined series and the points are worked out again. None of them is stored.</Tell>
     <Steps>
       <Step>
-        <StepHeading title="Open a socket, and keep only what decodes"/>
+        <StepHeading title="Hold the trades, and hand them to the store in batches"/>
         <Words>
-          <Want>A live chart starts with a connection to the exchange, and nothing it sends is trusted until it has been
-            checked.</Want>
-          <Says>The browser opens a <Mdn path="Web/API/WebSocket">WebSocket</Mdn>, a connection the server can keep
-            sending on, and asks the exchange for one product’s matches. A match is one trade.</Says>
-          <Says>Each message is checked three ways before it counts. It has to parse as JSON. It has to have the fields
-            a match has, each of the right kind. And its price, its size and its time have to turn into real numbers.
-            What passes is a Trade. What fails never reaches the page’s state, the values the page holds and draws from,
-            as taught in the z-index part <PartLink part="why-the-popover-wins"/>.</Says>
+          <Want><DemoLink to={chartsBook.address('open-a-socket')}>Part 2</DemoLink> opens the socket and keeps only
+            the messages that decode.</Want>
           <Says>The charts draw only the newest 1,500 trades.</Says>
           <Says>The trades reach the store in batches: one each time the browser paints, one every 1,500 trades while
             the tab is hidden, and one with whatever is left when the feed closes. The same store holds the last hour
@@ -86,8 +80,6 @@ const PriceStory: FC = () =>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
-            ...carve.unit(coinbaseSource, 'const subscribeTo'), lines.blank,
-            ...carve.unit(coinbaseSource, 'const decodeTrade'), lines.blank,
             ...carve.unit(liveTradesSource, 'export const liveTrades'), lines.blank,
             ...carve.between(marketSliceSource, "case 'tradesArrived'", '[...trades.streamed, ...action.trades]);')
           ]}/>
