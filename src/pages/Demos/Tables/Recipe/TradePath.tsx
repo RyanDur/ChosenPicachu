@@ -14,7 +14,7 @@ export const TradePath: FC = () => {
     {name: '4 · a read', says: tradePathSaid.read},
     {name: '5 · the table', says: tradePathSaid.table(useMarketRead(marketReads.cellsWritten))}
   ];
-  return <figure className="trade-path-drawing">
+  return <section className="trade-path-drawing">
     <ol aria-label="The path of a trade" className="trade-path">
       {steps.map(({name, says}) =>
         <li className="trade-path-step card hairline-edged rounded-corners" key={name}>
@@ -22,5 +22,5 @@ export const TradePath: FC = () => {
           <p className="trade-path-says caption">{says}</p>
         </li>)}
     </ol>
-  </figure>;
+  </section>;
 };
