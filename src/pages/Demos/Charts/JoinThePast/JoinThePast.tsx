@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
+import {TheChartPart} from '../the-chart-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
@@ -48,16 +49,17 @@ const PastFoot: FC = () => useControls().past === 'fetched'
     newest {thePast.shown}.</ExhibitFoot>;
 
 export const JoinThePast: FC = () =>
-  <ThePart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
-    <PartItself>
-      <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
-      <section className="part-demo tutorials"><FeedProvider part={chartsBook.joinThePast}>
-        <Exhibit name={exhibitName}>
-          <ThePastJoined/>
-          <PastFoot/>
-        </Exhibit>
-        <FeedAnnounced/>
-      </FeedProvider></section>
-      <PartFoot/>
-    </PartItself>
-  </PartSection></ThePart>;
+  <TheChartPart value={chartsBook.joinThePast}>
+    <ThePart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
+      <PartItself>
+        <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
+        <section className="part-demo tutorials"><FeedProvider>
+          <Exhibit name={exhibitName}>
+            <ThePastJoined/>
+            <PastFoot/>
+          </Exhibit>
+          <FeedAnnounced/>
+        </FeedProvider></section>
+        <PartFoot/>
+      </PartItself>
+    </PartSection></ThePart></TheChartPart>;

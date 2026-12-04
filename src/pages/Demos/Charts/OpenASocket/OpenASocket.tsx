@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
+import {TheChartPart} from '../the-chart-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
@@ -44,17 +45,18 @@ const TheFeed: FC = () =>
   </section>;
 
 export const OpenASocket: FC = () =>
-  <ThePart value={chartsBookPlace.partOf(chartsBook.openASocket)}><PartSection>
-    <PartItself>
-      <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.openASocket].says}</p></PartOpening>
-      <section className="part-demo tutorials"><FeedProvider part={chartsBook.openASocket}>
-        <Exhibit name={exhibitName}>
-          <TheFeed/>
-          <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> A connection that stays open, and the
-            three checks every message has to pass.</ExhibitFoot>
-        </Exhibit>
-        <FeedAnnounced/>
-      </FeedProvider></section>
-      <PartFoot/>
-    </PartItself>
-  </PartSection></ThePart>;
+  <TheChartPart value={chartsBook.openASocket}>
+    <ThePart value={chartsBookPlace.partOf(chartsBook.openASocket)}><PartSection>
+      <PartItself>
+        <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.openASocket].says}</p></PartOpening>
+        <section className="part-demo tutorials"><FeedProvider>
+          <Exhibit name={exhibitName}>
+            <TheFeed/>
+            <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> A connection that stays open, and the
+              three checks every message has to pass.</ExhibitFoot>
+          </Exhibit>
+          <FeedAnnounced/>
+        </FeedProvider></section>
+        <PartFoot/>
+      </PartItself>
+    </PartSection></ThePart></TheChartPart>;

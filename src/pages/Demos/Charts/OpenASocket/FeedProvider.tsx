@@ -2,18 +2,26 @@ import {FC, PropsWithChildren, useEffect, useReducer} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {useControls} from '../../Controls';
-import {chartsBook} from '../charts-book';
+import {ChartPart, chartsBook} from '../charts-book';
+import {useTheChartPart} from '../useTheChartPart';
 import {feed} from './feed';
 import {feeding} from './feeding';
 
-type FeedPart = typeof chartsBook.openASocket | typeof chartsBook.joinThePast;
+const messagesAtTheStart: Record<ChartPart, number> = {
+  [chartsBook.drawTheChart]: 0,
+  [chartsBook.openASocket]: 4,
+  [chartsBook.joinThePast]: 9,
+  price: 0,
+  candles: 0,
+  pressure: 0,
+  pie: 0,
+  [chartsBook.theWorkspace]: 0
+};
 
-const messagesAtTheStart: Record<FeedPart, number> = {[chartsBook.openASocket]: 4, [chartsBook.joinThePast]: 9};
-
-export const FeedProvider: FC<PropsWithChildren<{part: FeedPart}>> = ({part, children}) => {
+export const FeedProvider: FC<PropsWithChildren> = ({children}) => {
   const {connection} = useControls();
   const hydrated = useHydrated();
-  const arriving = useReducer(feed.reduce, messagesAtTheStart[part], feed.startingWith);
+  const arriving = useReducer(feed.reduce, messagesAtTheStart[useTheChartPart()], feed.startingWith);
   const [, dispatch] = arriving;
   useEffect(() => {
     if (not(hydrated)) return undefined;
