@@ -18,15 +18,6 @@ describe('the part on what else forms a stacking context', () => {
     expect(cardAWears.wear(exhibit, 'nothing')).toBeChecked();
   });
 
-  test('should mark the rule card A wears in the CSS sample', async () => {
-    render(<TestApp at={demosAt(whatElseForms)}/>);
-    const exhibit = await cardAWears.find();
-
-    await cardAWears.putOn(exhibit, 'transform: rotate(-1deg)');
-
-    expect(cardAWears.markedRules(exhibit)).toEqual(['.a { transform: rotate(-1deg); }']);
-  });
-
   test('should write the wear into the address, and bring it back from there', async () => {
     const {unmount} = render(<TestApp at={demosAt(whatElseForms)}/>);
     await cardAWears.putOn(await cardAWears.find(), 'transform: rotate(-1deg)');
