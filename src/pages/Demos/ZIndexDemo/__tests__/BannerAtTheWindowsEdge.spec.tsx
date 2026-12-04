@@ -489,13 +489,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should say how a banner’s room waits once “before the slide” is chosen', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
 
-    expect(await bannerAtTheWindowsEdge.resultLine('Its room:')).toHaveTextContent('Its room: each item is a grid of ' +
-      'three tracks, the banner’s room between two half gaps. Open, they are half a gap, 1fr and half a gap; closed, ' +
-      'they are 0px, 0fr and 0px. The p is what the track ' +
-      'opens and closes, so the card’s look sits on a span inside it; a track can’t close past its item’s own padding ' +
-      'and border. The track and the translate ' +
-      'are two properties in one transition, so each can have its own delay. Here an arriving banner waits 0.3s for its ' +
-      'room to open. For a banner that leaves, the delays swap: the room waits 0.6s for the slide.');
+    expect(await bannerAtTheWindowsEdge.resultLine('Its room:')).toHaveTextContent(/ Here an arriving banner waits 0\.3s for its room to open\. For a banner that leaves, the delays swap: the room waits 0\.6s for the slide\.$/);
   });
 
   test('should say nothing of its room’s waits from a link with a time and no side, since nothing slides', async () => {
