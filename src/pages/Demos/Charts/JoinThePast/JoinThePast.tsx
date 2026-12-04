@@ -10,6 +10,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {candleDefinedAt} from '../candle-defined';
 import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
+import {useControls} from '../../Controls';
 import {PastChoice} from './PastChoice';
 import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
@@ -37,6 +38,12 @@ const ThePastJoined: FC = () =>
     <PastResult/>
   </section>;
 
+const PastFoot: FC = () => useControls().past === 'fetched'
+  ? <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Fetched candles on the left, live ones after
+    them, and the fetched candles the join dropped at the end, dashed.</ExhibitFoot>
+  : <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Only the live candles, from the minute the
+    trader arrived.</ExhibitFoot>;
+
 export const JoinThePast: FC = () =>
   <ThePart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
     <PartItself>
@@ -44,8 +51,7 @@ export const JoinThePast: FC = () =>
       <section className="part-demo tutorials">
         <Exhibit name={exhibitName}>
           <ThePastJoined/>
-          <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Fetched candles on the left, live ones after
-            them, and the fetched candles the join dropped at the end, dashed.</ExhibitFoot>
+          <PastFoot/>
         </Exhibit>
       </section>
       <PartFoot/>
