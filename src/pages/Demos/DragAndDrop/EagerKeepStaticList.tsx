@@ -25,8 +25,8 @@ export const EagerKeepStaticList: FC<Props> = ({list}) => {
         sort.order.map((item, index) =>
           <KeepItem key={item} item={item}
             className="item"
-            onDragOver={crossing.over(sort.held, sort.order)(item, index, homeward =>
-              dispatch(dragSortChange.crossed(index, homeward)))}/>)
+            onDragOver={crossing.over(sort.held, sort.order)(item, index, before =>
+              dispatch(dragSortChange.crossed(index, before)))}/>)
       }</ol>
     <MoveReport/>
   </dragSorting.Provider>;

@@ -45,12 +45,12 @@ const stayed = (sort: DragSort, item: string): DragSort =>
 
 const sliding = (sort: DragSort, item: string): boolean => not(slideStarts.underway(sort.slideStarts, item).isNothing);
 
-const crossed = (sort: DragSort, at: number, homeward: boolean): DragSort => {
+const crossed = (sort: DragSort, at: number, before: boolean): DragSort => {
   const neighbor = sort.order[at];
   return sort.held
     .map(({item}) => neighbor === item || sliding(sort, item) || sliding(sort, neighbor)
       ? sort
-      : moved(sort, item, array.moveToIndex(at, item, sort.order), slideStarts.afterCrossing(neighbor, homeward)))
+      : moved(sort, item, array.moveToIndex(at, item, sort.order), slideStarts.afterCrossing(neighbor, before)))
     .orElse(sort);
 };
 
@@ -82,7 +82,7 @@ const reduce = (sort: DragSort, change: DragSortChange): DragSort => {
   switch (change.type) {
     case 'lifted': return {...sort, held: some({item: change.item, landing: nothing()})};
     case 'released': return settled(sort);
-    case 'crossed': return crossed(sort, change.at, change.homeward);
+    case 'crossed': return crossed(sort, change.at, change.before);
     case 'hovered': return {...sort, held: sort.held.map(held => ({...held, landing: some(change.at)}))};
     case 'left': return {...sort, held: sort.held.map(held => ({...held, landing: nothing()}))};
     case 'stepped': return stepped(sort, change.item, change.step);
