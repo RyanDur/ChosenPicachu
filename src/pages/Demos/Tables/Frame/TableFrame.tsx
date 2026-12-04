@@ -6,6 +6,8 @@ import {bannerChange, useBannerDispatch} from '@banners';
 import {tableFrame} from './table-frame';
 import {TableFrameSource} from './table-frame-source';
 import {TableFrameChange, tableFrameChange} from './table-frame-change';
+import {FramedTableTold} from './framed-table-told';
+import {tableTold} from '../table-told';
 import './TableFrame.css';
 
 const bodyOf = (frame: HTMLIFrameElement): Maybe<HTMLElement> =>
@@ -40,6 +42,18 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     watcher.observe(frameBody);
     return () => watcher.disconnect();
   })).orElse(() => undefined), [frame, body]);
+
+  const {heard} = useContext(FramedTableTold);
+  useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
+    const hearing = ({source, origin, data}: MessageEvent): void => {
+      if (source === framed && origin === window.origin) {
+        tableTold.heard(data).map(heard);
+      }
+    };
+    window.addEventListener('message', hearing);
+    framed.postMessage(tableTold.asking, window.origin);
+    return () => window.removeEventListener('message', hearing);
+  }).orElse(() => undefined), [frame, heard]);
 
   const stood = is(frame);
 

@@ -16,6 +16,7 @@ import {
   frameRows,
   settle
 } from './table';
+import {tableTold} from '../table-told';
 
 const columnShoving = (context: MountedTable, name: string, to: number, widths: PixelSizes): void => {
   const current = context.order();
@@ -97,6 +98,22 @@ const lift = (context: MountedTable, carry: Carry, grab: Grab): void => {
   context.store.dispatch(tableActions.lifted(carry, grab));
 };
 
+const tellThePage = ({order, store, table}: MountedTable): void => {
+  maybe(table.ownerDocument.defaultView).map(framed =>
+    framed.parent.postMessage(tableTold.telling(tableTold.of(order(), store.state)), framed.origin));
+};
+
+const surveyOf = ({drag}: TableState) => maybe(drag).map(held => held.survey).orNull();
+
+const answeringAsks = (context: MountedTable): void => {
+  maybe(context.table.ownerDocument.defaultView).map(framed =>
+    framed.addEventListener('message', ({source, origin, data}) => {
+      if (source === framed.parent && origin === framed.origin && tableTold.isAsk(data)) {
+        tellThePage(context);
+      }
+    }));
+};
+
 const dress = (context: MountedTable, previous: TableState, next: TableState): void => {
   if (previous.widths !== next.widths || previous.sizing !== next.sizing) {
     dressWidths(context);
@@ -106,6 +123,9 @@ const dress = (context: MountedTable, previous: TableState, next: TableState): v
   }
   if (previous.report !== next.report) {
     context.report(maybe(next.report));
+  }
+  if (previous.report !== next.report || surveyOf(previous) !== surveyOf(next)) {
+    tellThePage(context);
   }
 };
 
@@ -127,6 +147,9 @@ const reconciled = (context: MountedTable, before: readonly TableColumn<Labeled>
   frameRows.reseat(context);
   carry.dress(context, context.store.state);
   sortMenus.announceChanged(context, before);
+  if (before.map(({name}) => name).join() !== context.order().join()) {
+    tellThePage(context);
+  }
 };
 
 const wired = (context: TableContext): void => {
@@ -134,6 +157,7 @@ const wired = (context: TableContext): void => {
   hand.subscribe((previous, current) => dress(context, previous, current()));
   frameColumns.markMovableHeaders(table);
   wireParts(context);
+  answeringAsks(context);
   frameColumns.headers(table).forEach(th => {
     const held = mountedTable.columnOfHeader(th);
     th.addEventListener('pointerdown', lifting.column(held, order, standing, grab => context.lifted({axis: 'column', held}, grab)));
