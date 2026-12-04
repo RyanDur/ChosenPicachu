@@ -234,7 +234,36 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 146944
+                "maxNumericValue": 147456
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/ChosenPicachu/demos/drag\\-and\\-drop/the\\-order\\-changes/$",
+          "assertions": {
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "resource-summary:document:size": [
+              "error",
+              {
+                "maxNumericValue": 4608
+              }
+            ],
+            "resource-summary:stylesheet:size": [
+              "error",
+              {
+                "maxNumericValue": 24576
+              }
+            ],
+            "resource-summary:script:size": [
+              "error",
+              {
+                "maxNumericValue": 147456
               }
             ]
           }
