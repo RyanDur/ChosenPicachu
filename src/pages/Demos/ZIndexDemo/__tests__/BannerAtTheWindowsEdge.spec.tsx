@@ -187,6 +187,15 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       {'demos-banner-from': 'top', 'demos-banner-goes': 'down', 'demos-banner-room': 'before'}));
   });
 
+  test('should mark the CSS once the reader chooses a time, where nothing was marked before', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+    expect(await bannerAtTheWindowsEdge.marksInTheCss()).toBe(0);
+
+    await bannerAtTheWindowsEdge.itsRoomOpens('before the slide');
+
+    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).toBeGreaterThan(0));
+  });
+
   test('should open a copied link on the time it holds', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=with')}/>);
 
