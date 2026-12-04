@@ -48,13 +48,20 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
     expect(await demoPage.findSays('One part, about 1 minute.')).toBeInTheDocument();
   });
 
-  test('should lead back to the z-index tab and on to the charts tab', async () => {
+  test('should lead back to the z-index tab', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Z-index', demosAt('z-index')],
-      ['Next tab: Charts', demosAt('charts')]
-    ]);
+    await pageFoot.follow('Previous tab: Z-index');
+
+    expect(appAddress.shown()).toBe(demosAt('z-index'));
+  });
+
+  test('should lead on to the charts tab', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    await pageFoot.follow('Next tab: Charts');
+
+    expect(appAddress.shown()).toBe(demosAt('charts'));
   });
 });
 
