@@ -7,6 +7,7 @@ import {FallbackPage} from '@page';
 import {Site} from './Site';
 import {is, not} from '@ryandur/sand';
 import {lazily, siteOpenedBy} from './routes';
+import {store} from '@components/store';
 import {tableTutorials} from '@pages/Demos/Tables';
 
 const basename = import.meta.env.BASE_URL;
@@ -27,17 +28,18 @@ const pages = [
   ...tabsOf(Paths.practice, names.practice)
 ];
 
-// a boundary written out of line waits for script to reveal it, and these pages are read without script too
+const collecting = <Value,>() =>
+  store<readonly Value[], Value>({slice: {initial: [], reduce: (kept, value) => [...kept, value]}});
+
 const written = async (app: ReactNode): Promise<string> => {
-  const failures: unknown[] = [];
+  const failures = collecting<unknown>();
   const stream = await renderToReadableStream(app, {
+    // React writes a boundary past this size out of line, where only script can reveal it
     progressiveChunkSize: Number.POSITIVE_INFINITY,
-    onError: error => {
-      failures.push(error);
-    }
+    onError: error => failures.dispatch(error)
   });
   await stream.allReady;
-  if (is(failures.length)) throw failures[0];
+  if (is(failures.state.length)) throw failures.state[0];
   return new Response(stream).text();
 };
 
@@ -51,9 +53,9 @@ const drawn = async (routes: RouteObject[], path: string): Promise<string> => {
 };
 
 const page = async (path: string): Promise<{html: string; rooms: string[]}> => {
-  const rooms: string[] = [];
-  const html = await drawn([siteOpenedBy(lazily(file => rooms.push(file)))], path);
-  return {html, rooms};
+  const rooms = collecting<string>();
+  const html = await drawn([siteOpenedBy(lazily(file => rooms.dispatch(file)))], path);
+  return {html, rooms: [...rooms.state]};
 };
 
 const fallback = (): Promise<string> => drawn([{id: 'root', path: '*', Component: FallbackPage}], '/');

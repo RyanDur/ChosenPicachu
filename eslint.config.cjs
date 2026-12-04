@@ -187,8 +187,6 @@ const mutationFree = {
 };
 const owedFiles = [
   'src/components/DragSortableTable/model/survey.ts',
-  'src/entry.server.tsx',
-  'src/navigation/arrival/arrival.ts',
   'src/pages/Demos/Charts/desk.ts',
   'src/pages/Demos/Charts/period-display.ts',
   'src/pages/Demos/Market/exchange.ts',
