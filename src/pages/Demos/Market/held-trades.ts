@@ -10,7 +10,10 @@ type Held = {
   readonly agedOut: Tally;
 };
 
-type Shown = Held & {readonly markedRowsLastShown: readonly Measures[]};
+type Shown = Held & {
+  readonly markedRowsLastShown: readonly Measures[];
+  readonly historySettledSinceLastDelivery: boolean;
+};
 
 const rows = ({history, streamed, agedOut}: Held): readonly Measures[] =>
   tradeTotals.perLookback(recentTrades.hydrated(history, streamed), agedOut).map(cells.from);
@@ -18,12 +21,10 @@ const rows = ({history, streamed, agedOut}: Held): readonly Measures[] =>
 const marked = (shown: Shown): readonly Measures[] => rows(shown).map((now, at) =>
   maybe(shown.markedRowsLastShown[at]).map(was => cells.markedAgainst(was, now)).orElse(now));
 
-type ShownLive = Shown & {readonly historySettledSinceLastDelivery: boolean};
-
-const liveTableShowed = (shown: ShownLive): readonly Measures[] =>
+const liveTableShowed = (shown: Shown): readonly Measures[] =>
   shown.historySettledSinceLastDelivery ? cells.waiting : shown.markedRowsLastShown;
 
-const liveTableShows = (shown: ShownLive): readonly Measures[] =>
+const liveTableShows = (shown: Shown): readonly Measures[] =>
   marked({...shown, markedRowsLastShown: liveTableShowed(shown)});
 
 export const heldTrades = {
