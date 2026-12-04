@@ -7,6 +7,9 @@ import {connectionChoice} from './connection-choice';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The chart, drawn by the feed'});
 
+const theScript = (exhibit: HTMLElement): HTMLElement =>
+  within(exhibit).getByRole('figure', {name: 'Script · what it means, and when it runs'});
+
 const thePart = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'Group trades into buckets, and let the script set the numbers'});
 
@@ -31,8 +34,14 @@ export const groupTradesIntoBuckets = {
   bringTheNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
-  follow: async (link: string): Promise<void> =>
-    userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
+  follow: async (link: string): Promise<void> => {
+    const exhibit = await theExhibit();
+    const inTheScript = within(theScript(exhibit)).queryAllByRole('link', {name: link});
+    const told = within(exhibit).getAllByRole('link', {name: link}).filter(found => !inTheScript.includes(found));
+    return userEvent.click(told[0]);
+  },
+  followInTheScript: async (link: string): Promise<void> =>
+    userEvent.click(within(theScript(await theExhibit())).getByRole('link', {name: link})),
   drawingNamed: async (name: string): Promise<HTMLElement> => within(await theExhibit()).getByRole('figure', {name}),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
   drawingSays: async (words: string | RegExp): Promise<HTMLElement> =>

@@ -250,6 +250,32 @@ describe('the listing of the grouping', () => {
   });
 });
 
+describe('the listing sends the reader back to part 1', () => {
+  test('from the line’s join, where the points were typed by hand', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    await groupTradesIntoBuckets.followInTheScript('part 1');
+
+    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+  });
+
+  test('from the bars’ places, where their numbers were typed by hand', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+
+    await groupTradesIntoBuckets.followInTheScript('part 1');
+
+    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+  });
+
+  test('from the pie’s swings, where their angles were typed by hand', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
+
+    await groupTradesIntoBuckets.followInTheScript('part 1');
+
+    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+  });
+});
+
 describe('the working code', () => {
   test('links the working code on the site to its files on GitHub', async () => {
     render(<TestApp at={theBucketsPage}/>);
