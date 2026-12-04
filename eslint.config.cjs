@@ -13,6 +13,43 @@ const {elements} = require('./scripts/lint/elements.mjs');
 const {tests} = require('./scripts/lint/tests.mjs');
 
 const lookInAJourney = 'a journey tests what a reader does and meets, and a computed style is a look, which is the designer’s measurement (AGENTS.md); e2e/looks reads looks';
+const readByLocators = 'a journey reads the page through locators and web-first assertions, as Playwright’s best practices ask; what only the browser draws is the lead’s hand check (AGENTS.md)';
+// The journeys' helpers that still read the page by script. A file leaves this list when a commit touches it, and the list only shrinks.
+const owedReadsByScript = [
+  'e2e/__test_support/accordions.ts',
+  'e2e/__test_support/banner-edge.ts',
+  'e2e/__test_support/banner-windows-edge.ts',
+  'e2e/__test_support/charts.ts',
+  'e2e/__test_support/dialog-exhibit.ts',
+  'e2e/__test_support/drag-sort.ts',
+  'e2e/__test_support/drawing-reads.ts',
+  'e2e/__test_support/feedback.ts',
+  'e2e/__test_support/finger.ts',
+  'e2e/__test_support/gallery.ts',
+  'e2e/__test_support/hydration.ts',
+  'e2e/__test_support/in-the-window.ts',
+  'e2e/__test_support/keyboard.ts',
+  'e2e/__test_support/lists.ts',
+  'e2e/__test_support/menu-beside.ts',
+  'e2e/__test_support/motion.ts',
+  'e2e/__test_support/popover-exhibit.ts',
+  'e2e/__test_support/position.ts',
+  'e2e/__test_support/practice.ts',
+  'e2e/__test_support/scrolling.ts',
+  'e2e/__test_support/site.ts',
+  'e2e/__test_support/stacking.ts',
+  'e2e/__test_support/terms.ts',
+  'e2e/__test_support/tutorial-tables.ts',
+  'e2e/__test_support/whole-on-top.ts',
+  'e2e/__test_support/z-index.ts',
+  'e2e/accordions-measured.e2e.ts',
+  'e2e/arrival.e2e.ts',
+  'e2e/feedback.e2e.ts',
+  'e2e/gallery.e2e.ts',
+  'e2e/users.e2e.ts',
+  'e2e/z-index-dialog.e2e.ts',
+  'e2e/z-index-popover.e2e.ts'
+];
 
 const shape = {
   '@stylistic/indent': ['error', 2, {SwitchCase: 1}],
@@ -322,6 +359,15 @@ module.exports = [
       'no-restricted-globals': ['error', {name: 'getComputedStyle', message: lookInAJourney}],
       'no-restricted-properties': ['error', ...['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
         .map(property => ({property, message: lookInAJourney}))]
+    }
+  },
+  {
+    files: ['e2e/**/*.ts'],
+    ignores: ['e2e/looks/**', 'e2e/media/**', ...owedReadsByScript],
+    rules: {
+      'no-restricted-properties': ['error', ...['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
+        .map(property => ({property, message: lookInAJourney})),
+      ...['evaluate', 'evaluateAll', 'evaluateHandle'].map(property => ({property, message: readByLocators}))]
     }
   },
   {
