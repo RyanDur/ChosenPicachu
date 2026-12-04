@@ -27,13 +27,13 @@ const LinePlaces: FC = () => <>
 const BarPlaces: FC = () => <Piece>
   <PieceCode><InkedLines label="TS" lines={carve.unit(shapesSource, 'const placed = ')}/></PieceCode>
   <PieceNote when="Runs for every bar, each time a trade arrives.">Turns a bar’s place and size into the four
-    properties the CSS reads. In part 1 we typed those four numbers into the CSS for each bar.</PieceNote>
+    properties the CSS reads. In part 1 we typed those four numbers into each bar’s style attribute.</PieceNote>
 </Piece>;
 
 const PieSwings: FC = () => <Piece>
   <PieceCode><InkedLines label="TS" lines={carve.unit(pieSource, 'const sweepGates =')}/></PieceCode>
   <PieceNote when="Runs each time a trade arrives.">How far each half disc swings, worked out from the wedge’s share
-    of the turn. In part 1 we typed those angles into the CSS.</PieceNote>
+    of the turn. In part 1 we typed those angles into each half disc’s style attribute.</PieceNote>
 </Piece>;
 
 export const BucketsListing: FC = () => {
