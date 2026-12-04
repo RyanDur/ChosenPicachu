@@ -5,9 +5,9 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {tableParts} from '../part-pages';
 
 export const ColumnOpening: FC = () => <>
-  <p className="paragraph">A column the trader moves has to stay where it was put, whatever the numbers do next.
-    If the order of the columns lived only in the table’s cells, the next set of numbers could write a column back
-    where it was.</p>
+  <p className="paragraph">Two things now change the same table: the trader’s drag, and the trades that keep
+    arriving. If the order of the columns lived only in the table’s cells, the next set of numbers could write a column
+    back where it was.</p>
   <p className="paragraph">So the order goes where the trades went
     in <DemoLink to={tableParts.addressOf('the-live-table-and-the-store')}>part {tableParts.told('the-live-table-and-the-store').ordinal}</DemoLink>: into the store. The store
     holds the arrangement, which is the list of the columns in the trader’s order, apart from the trades. A drag never
