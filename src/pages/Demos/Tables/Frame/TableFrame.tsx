@@ -2,6 +2,7 @@ import {FC, PropsWithChildren, useContext, useEffect, useReducer} from 'react';
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classNames} from '@components';
 import {useEnvironment} from '@environment';
+import {usePageMessages} from '@page';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {tableFrame} from './table-frame';
 import {TableFrameSource} from './table-frame-source';
@@ -44,16 +45,17 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   })).orElse(() => undefined), [frame, body]);
 
   const {heard} = useContext(FramedTableTold);
+  const page = usePageMessages();
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
-      if (source === framed && origin === window.origin) {
+      if (source === framed && origin === page.origin) {
         tableTold.heard(data).map(heard);
       }
     };
-    window.addEventListener('message', hearing);
-    framed.postMessage(tableTold.asking, window.origin);
-    return () => window.removeEventListener('message', hearing);
-  }).orElse(() => undefined), [frame, heard]);
+    page.addEventListener('message', hearing);
+    framed.postMessage(tableTold.asking, page.origin);
+    return () => page.removeEventListener('message', hearing);
+  }).orElse(() => undefined), [frame, heard, page]);
 
   const stood = is(frame);
 

@@ -219,7 +219,8 @@ const journeys = Object.fromEntries([
   'valid-describe-callback', 'valid-expect', 'valid-expect-in-promise'
 ].map(rule => [`playwright/${rule}`, 'error']));
 
-const vanilla = ['src/pages/Demos/Tables/Frame/**', 'src/pages/Demos/Accordions/Plain/**',
+const vanilla = ['src/pages/Demos/Tables/Frame/boot.ts', 'src/pages/Demos/Tables/Frame/frame.main.ts',
+  'src/pages/Demos/Tables/Frame/Eager.ts', 'src/pages/Demos/Tables/Frame/table/**', 'src/pages/Demos/Accordions/Plain/**',
   'src/pages/Demos/Tables/Builds/StillTable/Vanilla/**', 'src/pages/Demos/Tables/Builds/LiveTable/Vanilla/**'];
 
 const refsWithAReason = [
