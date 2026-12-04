@@ -84,11 +84,11 @@ describe('the stories the table is sliced into', () => {
     expect(tableStories.wholeStoryComesFirst()).toBe(true);
   });
 
-  test('the slices’ page links its first story to where a user story is taught', async () => {
+  test('the slices’ page links the word story to the z-index part that teaches it, with the build carried', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
     await tablesTab.place();
 
-    expect(demoPage.signpost('story')).toHaveAttribute('href', expect.stringContaining('initialcapacity.io/insights/user-story'));
+    expect(demoPage.signpost('story')).toHaveAttribute('href', demosAt('z-index/lets-build-this-feature', onTheVanillaBuild));
   });
 });
