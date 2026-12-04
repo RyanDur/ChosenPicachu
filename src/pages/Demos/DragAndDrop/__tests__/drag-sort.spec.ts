@@ -76,9 +76,9 @@ describe('a drag that leaves', () => {
   it('a drag that leaves the list before release is not a move', () => {
     const lifted = dragSort.reduce(resting, dragSortChange.lifted('A'));
     const hovered = dragSort.reduce(lifted, dragSortChange.hovered(2));
-    const left = dragSort.reduce(hovered, dragSortChange.left());
+    const leftTheList = dragSort.reduce(hovered, dragSortChange.leftTheList());
 
-    expect(dragSort.reduce(left, dragSortChange.released()).report.orNull()).toBeNull();
+    expect(dragSort.reduce(leftTheList, dragSortChange.released()).report.orNull()).toBeNull();
   });
 });
 

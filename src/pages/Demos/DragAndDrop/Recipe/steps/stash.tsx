@@ -20,7 +20,7 @@ export const StashLanding: FC<{listSource: Sample}> = ({listSource}) =>
     <Codes>
       <Snippet label="TS" lines={[
         ...carve.between(listSource, 'onDragOver={() => dispatch(dragSortChange.hovered(index))}', 'onDragOver={() => dispatch(dragSortChange.hovered(index))}'), lines.blank,
-        ...carve.between(listSource, 'onDragLeave={() => dispatch(dragSortChange.left())}', 'onDragLeave={() => dispatch(dragSortChange.left())}'), lines.blank,
+        ...carve.between(listSource, 'onDragLeave={() => dispatch(dragSortChange.leftTheList())}', 'onDragLeave={() => dispatch(dragSortChange.leftTheList())}'), lines.blank,
         ...carve.unit(sources.dragSort, 'const settled')
       ]}/>
     </Codes>

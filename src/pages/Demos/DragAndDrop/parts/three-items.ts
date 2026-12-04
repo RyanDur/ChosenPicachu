@@ -16,7 +16,7 @@ type PointerAndRead = {readonly pointerOverNeighbor?: PointerOverNeighbor; reado
 export type Happened =
   | {readonly type: 'started'; readonly on: string}
   | {readonly type: 'over'; readonly on: string; readonly learned: PointerAndRead}
-  | {readonly type: 'left'}
+  | {readonly type: 'leftTheList'}
   | {readonly type: 'dropped'; readonly on: string; readonly carried: Maybe<string>}
   | {readonly type: 'ended'};
 
@@ -34,7 +34,7 @@ const started = (on: string): Happened => ({type: 'started', on});
 
 const over = (on: string, learned: PointerAndRead = {}): Happened => ({type: 'over', on, learned});
 
-const left: Happened = {type: 'left'};
+const leftTheList: Happened = {type: 'leftTheList'};
 
 const dropped = (on: string, carried: Maybe<string>): Happened => ({type: 'dropped', on, carried});
 
@@ -75,8 +75,8 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
         readDuringTheDrag: happened.learned.readDuringTheDrag,
         sent: eventsSent.overOn(sent, happened.on)
       };
-    case 'left':
-      return {...items, sent: eventsSent.left(sent)};
+    case 'leftTheList':
+      return {...items, sent: eventsSent.leftTheList(sent)};
     case 'dropped':
       return {
         ...items,
@@ -88,4 +88,6 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
   }
 };
 
-export const threeItems = {letters, markup, markupOpenedBy, untouched, next, started, over, left, dropped, ended};
+export const threeItems = {
+  letters, markup, markupOpenedBy, untouched, next, started, over, leftTheList, dropped, ended
+};

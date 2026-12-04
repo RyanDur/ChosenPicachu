@@ -85,7 +85,7 @@ const reduce = (sort: DragSort, change: DragSortChange): DragSort => {
     case 'released': return settled(sort);
     case 'crossed': return crossed(sort, change.at, change.neighborComesFirst);
     case 'hovered': return {...sort, held: sort.held.map(held => ({...held, landing: some(change.at)}))};
-    case 'left': return {...sort, held: sort.held.map(held => ({...held, landing: nothing()}))};
+    case 'leftTheList': return {...sort, held: sort.held.map(held => ({...held, landing: nothing()}))};
     case 'stepped': return stepped(sort, change.item, change.step);
     case 'slid': return {...sort, slideStarts: slideStarts.ended(sort.slideStarts, change.item)};
     case 'gripped': return {...sort, gripped: some(change.item)};

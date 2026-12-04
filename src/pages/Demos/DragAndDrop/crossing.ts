@@ -11,14 +11,14 @@ const pastAQuarter = (neighborComesFirst: boolean, {pointerX, left, width}: Poin
     ? pointerX < left + width - width / 4
     : pointerX > left + width / 4;
 
-const strayed = (pageY: number, anchor: number, strayDistance: number, upward: boolean): boolean =>
+const strayed = (pageY: number, startY: number, strayDistance: number, upward: boolean): boolean =>
   upward
-    ? pageY < anchor - strayDistance
-    : pageY > anchor + strayDistance;
+    ? pageY < startY - strayDistance
+    : pageY > startY + strayDistance;
 
-const strayedTo = (pageY: number, anchor: number, strayDistance: number, at: number): number =>
-  strayed(pageY, anchor, strayDistance, false) ? at + 1
-    : strayed(pageY, anchor, strayDistance, true) ? at - 1
+const strayedTo = (pageY: number, startY: number, strayDistance: number, at: number): number =>
+  strayed(pageY, startY, strayDistance, false) ? at + 1
+    : strayed(pageY, startY, strayDistance, true) ? at - 1
       : at;
 
 const over = (held: Maybe<Held>, order: readonly string[]) =>
@@ -38,7 +38,7 @@ const over = (held: Maybe<Held>, order: readonly string[]) =>
 
 type Crossing = {
   pastAQuarter: (neighborComesFirst: boolean, pointer: PointerInBox) => boolean;
-  strayedTo: (pageY: number, anchor: number, strayDistance: number, at: number) => number;
+  strayedTo: (pageY: number, startY: number, strayDistance: number, at: number) => number;
   over: (held: Maybe<Held>, order: readonly string[]) =>
   (item: string, index: number, struck: Struck) => (event: DragEvent<HTMLElement>) => void;
 };

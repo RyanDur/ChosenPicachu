@@ -30,7 +30,7 @@ const droppedOn = (sent: EventsSent, item: string): EventsSent => ({...going(sen
 
 const ended = (sent: EventsSent): EventsSent => ({...sent, ended: true});
 
-const left = (sent: EventsSent): EventsSent => sent.started === 'outside' ? ended(sent) : sent;
+const leftTheList = (sent: EventsSent): EventsSent => sent.started === 'outside' ? ended(sent) : sent;
 
 const eventsOf = ({over, droppedOn: dropped}: EventsSent): string[] => [
   ...maybe(over).map(({on, times}) => [`dragover on ${on} ×${times}`]).orElse([]),
@@ -51,4 +51,4 @@ const itemHeld = ({started, ended: isEnded}: EventsSent): Maybe<string> =>
 
 const anItemIsHeld = (sent: EventsSent): boolean => itemHeld(sent).map(() => true).orElse(false);
 
-export const eventsSent = {none, startedOn, overOn, droppedOn, ended, left, itemHeld, anItemIsHeld, toldOf};
+export const eventsSent = {none, startedOn, overOn, droppedOn, ended, leftTheList, itemHeld, anItemIsHeld, toldOf};
