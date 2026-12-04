@@ -9,5 +9,6 @@ const steps = (): HTMLElement => within(exhibit()).getByRole('group', {name: 'Th
 
 export const clearfixTray = {
   stepsTo: async (step: Step): Promise<void> => userEvent.click(within(steps()).getByRole('radio', {name: step})),
-  step: (step: Step): HTMLElement => within(steps()).getByRole('radio', {name: step})
+  step: (step: Step): HTMLElement => within(steps()).getByRole('radio', {name: step}),
+  marks: (): HTMLElement[] => within(exhibit()).queryAllByRole('mark')
 };

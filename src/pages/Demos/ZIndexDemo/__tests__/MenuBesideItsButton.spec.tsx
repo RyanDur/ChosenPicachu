@@ -7,6 +7,15 @@ import {menuBesideItsButton} from '@pages/Demos/ZIndexDemo/__test_support';
 const letsBuild = 'z-index/lets-build-this-feature';
 
 describe('the menu beside its button, in let’s build this feature', () => {
+  test('should mark the sample once the reader anchors the list, where nothing was marked before', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+    expect(await menuBesideItsButton.marks()).toEqual([]);
+
+    await menuBesideItsButton.stepsTo('2 · Anchor it');
+
+    expect(await menuBesideItsButton.marks()).not.toEqual([]);
+  });
+
   test('should say the list follows its button once the reader anchors the list', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
