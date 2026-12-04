@@ -46,7 +46,7 @@ const orderAfter = ({order, sent}: ThreeItems, onto: string, carried?: string): 
   maybe(carried).map(name => eventsSent.anItemIsHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)
     .orElse(order);
 
-const pastAQuarter = (homeward: boolean, {pointer, left, width}: Hover): boolean => homeward
+const pastAQuarter = (before: boolean, {pointer, left, width}: Hover): boolean => before
   ? pointer < left + width - width / 4
   : pointer > left + width / 4;
 
@@ -56,7 +56,7 @@ const drawnWhereItIs = (order: readonly string[], neighbor: string, {drawnAt}: H
 const orderUnder = ({order, sent}: ThreeItems, neighbor: string, hover?: Hover): readonly string[] =>
   maybe(hover).mBind(where => eventsSent.itemHeld(sent)
     .map(held => drawnWhereItIs(order, neighbor, where)
-      && pastAQuarter(order.indexOf(neighbor) < order.indexOf(held), where)
+    && pastAQuarter(order.indexOf(neighbor) < order.indexOf(held), where)
       ? moved(order, held, neighbor)
       : order))
     .orElse(order);
