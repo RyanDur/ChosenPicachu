@@ -1,5 +1,6 @@
 import {FC, useId} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
+import {Exercise} from '../../Recipe';
 import {TablePart, tableParts} from '../part-pages';
 import {tableTutorials, Tutorial} from '../tutorial-pages';
 import './TablesStories.css';
@@ -90,8 +91,8 @@ export const TablesStories: FC = () => {
     <p className="paragraph">Each story ends the same way. We put the table in front of the trader, and what they say
       confirms the story or changes the next one. Each time we also check it against one more thing they
       said: <em className="italic">“when I change something, I don’t want to wait for it.”</em></p>
-    <p className="paragraph">If you want the exercise, stop here and build the story yourself first. The table that
-      parts 4 to 9 build is my interpretation of it, and each story above names the part that builds it. Read those to
-      see how I built it, or to compare it with yours. They link to MDN, Mozilla’s web reference, if you want more.</p>
+    <Exercise>If you want the exercise, stop here and build the story yourself first. The table that parts 4 to 9
+      build is my interpretation of it, and each story above names the part that builds it. Read those to see how I
+      built it, or to compare it with yours. They link to MDN, Mozilla’s web reference, if you want more.</Exercise>
   </>;
 };
