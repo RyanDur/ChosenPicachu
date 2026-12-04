@@ -29,9 +29,16 @@ const lists = {
   }
 };
 
-const {name, place, previous, next} = dragSortBook.listItemThatDrags;
+const {listItemThatDrags} = dragSortBook;
+const {name, previous, next} = listItemThatDrags;
 
-const part = {heading: name, headingId: 'a-list-item-that-drags-heading', place, previous, next};
+const part = {
+  heading: name,
+  headingId: 'a-list-item-that-drags-heading',
+  place: dragSortBook.placeOf(listItemThatDrags),
+  previous,
+  next
+};
 
 export const Room: FC = () => {
   const {pace, origin, motion} = useControls();
