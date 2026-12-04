@@ -10,8 +10,8 @@ export type UsersListening = (saved: () => void) => UsersListener;
 
 export const usersStore = (...listening: UsersListening[]): UsersStore => {
   const held = store({slice: usersSlice});
-  let savedListeners: readonly (() => void)[] = [];
-  const saved = (): void => savedListeners.forEach(listener => listener());
+  const saves = store<number, 'saved'>({slice: {initial: 0, reduce: count => count + 1}});
+  const saved = (): void => saves.dispatch('saved');
   listening.forEach(listen => held.subscribe(listen(saved)));
   return Object.freeze({
     get state() {
@@ -19,11 +19,6 @@ export const usersStore = (...listening: UsersListening[]): UsersStore => {
     },
     dispatch: held.dispatch,
     subscribe: held.subscribe,
-    onSaved: (listener: () => void) => {
-      savedListeners = [...savedListeners, listener];
-      return () => {
-        savedListeners = savedListeners.filter(heard => heard !== listener);
-      };
-    }
+    onSaved: (listener: () => void) => saves.subscribe(() => listener())
   });
 };

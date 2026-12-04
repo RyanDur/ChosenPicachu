@@ -1,5 +1,6 @@
 import {Dispatch, useEffect, useReducer} from 'react';
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {store} from '@components/store';
 import {art, SearchOptions} from '@pages/Gallery/museums';
 import {Source} from '@pages/Gallery/source';
 
@@ -36,14 +37,14 @@ const nextDraft = (draft: Draft, change: DraftChange): Draft => {
   }
 };
 
-const afterAPause = (ask: () => {cancel: () => void}): () => void => {
-  let asked: Maybe<{cancel: () => void}> = nothing();
-  const pause = setTimeout(() => {
-    asked = some(ask());
-  }, suggestionPause);
+type Asked = {cancel: () => void};
+
+const afterAPause = (ask: () => Asked): () => void => {
+  const asked = store<Maybe<Asked>, Asked>({slice: {initial: nothing(), reduce: (_, request) => some(request)}});
+  const pause = setTimeout(() => asked.dispatch(ask()), suggestionPause);
   return () => {
     clearTimeout(pause);
-    asked.map(({cancel}) => cancel());
+    asked.state.map(({cancel}) => cancel());
   };
 };
 

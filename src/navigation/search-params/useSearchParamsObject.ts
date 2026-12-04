@@ -10,9 +10,12 @@ const filterEmpty = (params: {[key: string]: string | number}): {[key: string]: 
   Object.entries(params).reduce((kept, [key, value]) => has(value) ? {...kept, [key]: value} : kept, {});
 
 const keptAndSet = (kept: [string, string][], params: {[key: string]: string | number}): URLSearchParams => {
-  const search = new URLSearchParams(kept);
-  Object.entries(filterEmpty(params)).forEach(([key, value]) => search.set(key, String(value)));
-  return search;
+  const set = new Map(Object.entries(filterEmpty(params)).map(([key, value]) => [key, String(value)]));
+  const firstOf = (name: string, at: number): boolean => kept.findIndex(([key]) => key === name) === at;
+  const replaced = kept.filter(([key], at) => not(set.has(key)) || firstOf(key, at))
+    .map(([key, value]): [string, string] => [key, maybe(set.get(key)).orElse(value)]);
+  const added = [...set.entries()].filter(([name]) => not(kept.some(([key]) => key === name)));
+  return new URLSearchParams([...replaced, ...added]);
 };
 
 type ParamDecoders<T> = {[K in keyof T]: schema.Decoder<T[K]>};
@@ -21,15 +24,13 @@ type UpdateOptions = NavigateOptions & {
   without?: string[];
 };
 
-const decodeParams = <T>(decoders: ParamDecoders<T>, raw: Record<string, unknown>): Partial<T> => {
-  const decoded: Partial<T> = {};
-  for (const key in decoders) {
-    maybe(decoders[key].decode(raw[key])).map(value => {
-      decoded[key] = value;
-    });
-  }
-  return decoded;
-};
+function* namesIn<T>(decoders: ParamDecoders<T>): Generator<keyof T & string> {
+  for (const key in decoders) yield key;
+}
+
+const decodeParams = <T>(decoders: ParamDecoders<T>, raw: Record<string, unknown>): Partial<T> =>
+  [...namesIn(decoders)].reduce<Partial<T>>((decoded, key) =>
+    maybe(decoders[key].decode(raw[key])).map((value): Partial<T> => ({...decoded, [key]: value})).orElse(decoded), {});
 
 type Given<T, D> = Partial<T> & Required<Pick<T, keyof D & keyof T>>;
 

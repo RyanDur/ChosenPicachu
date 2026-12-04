@@ -189,18 +189,14 @@ const mutationFree = {
 const owedFiles = [
   'src/components/DragSortableTable/model/survey.ts',
   'src/components/fibs/index.ts',
-  'src/components/store/slices.ts',
   'src/entry.server.tsx',
   'src/navigation/arrival/arrival.ts',
-  'src/navigation/search-params/useSearchParamsObject.ts',
   'src/pages/Demos/Charts/desk.ts',
   'src/pages/Demos/Charts/period-display.ts',
   'src/pages/Demos/Market/exchange.ts',
   'src/pages/Demos/Recipe/carve.ts',
   'src/pages/Demos/Recipe/highlight.ts',
-  'src/pages/Demos/Recipe/type-script-scan.ts',
-  'src/pages/Gallery/Search/useSuggestions.ts',
-  'src/pages/Users/usersStore.ts'
+  'src/pages/Demos/Recipe/type-script-scan.ts'
 ];
 
 const specs = Object.fromEntries([
