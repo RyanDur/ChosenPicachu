@@ -104,10 +104,12 @@ const drawsWith = (roll: Roll): Draws => {
   const shuffled = <Card>(pool: readonly Card[]): readonly Card[] =>
     Array.from({length: Math.max(pool.length - 1, 0)}, (_, step) => pool.length - 1 - step)
       .reduce((cards, at) => swapped(cards, at, Math.floor(roll() * (at + 1))), pool);
+  const awayFrom = <Card>(dealt: Card | undefined, cards: readonly Card[]): readonly Card[] =>
+    cards.length > 1 && cards[0] === dealt ? swapped(cards, 0, 1) : cards;
   const decked = <Card>(pool: readonly Card[]): () => Card => {
     const deck = store<readonly Card[], DeckChange<Card>>({slice: {initial: [], reduce: dealing}});
     return () => {
-      deck.dispatch(deck.state.length > 1 ? cardDealt() : deckShuffled(shuffled(pool)));
+      deck.dispatch(deck.state.length > 1 ? cardDealt() : deckShuffled(awayFrom(deck.state[0], shuffled(pool))));
       return deck.state[0];
     };
   };
