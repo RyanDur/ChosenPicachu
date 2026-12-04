@@ -145,6 +145,15 @@ describe('the workspace part', () => {
       await waitFor(() => expect(`https://reader.example${appAddress.shown()}`).toBe(shown));
     });
 
+    test('should take a reader on a site with no known origin to the address the link to this desk shows', async () => {
+      const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
+      render(<TestApp at={`${here}&practice-place=behavior`} environment={{origin: undefined}}/>);
+
+      const shown = await theWorkspacePart.followTheDeskLink();
+
+      await waitFor(() => expect(appAddress.shown()).toBe(shown));
+    });
+
     test('should show the link to this desk as it opens, without the Demos place the address held', async () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
       render(<TestApp at={`${here}&demos-place=tables/menu`} environment={{origin: 'https://reader.example'}}/>);

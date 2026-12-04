@@ -25,7 +25,7 @@ import './TheWorkspace.css';
 
 export const TheWorkspace: FC = () => {
   const {place, previous, next} = chartsBookPlace.of(chartsBook.theWorkspace);
-  const deskLink = useDeskLink();
+  const deskLink = useDeskLink().whole;
   const part = {
     heading: chartsBook.names[chartsBook.theWorkspace],
     headingId: `${chartsBook.theWorkspace}-heading`,

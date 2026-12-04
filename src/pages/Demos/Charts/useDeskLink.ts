@@ -5,9 +5,15 @@ import {useHydrated} from '@components';
 import {useCarriedAddress} from '@navigation/search-params';
 import {useDeskAddress} from './useDeskAddress';
 
-export const useDeskLink = (): Maybe<string> => {
+type DeskLink = {
+  whole: Maybe<string>;
+  shown: string;
+};
+
+export const useDeskLink = (): DeskLink => {
   const {origin} = useEnvironment();
   const {to, leaving} = useDeskAddress();
   const here = useHref(useCarriedAddress().without(leaving).toward(to).address);
-  return useHydrated() ? maybe(origin).map(site => `${site}${here}`) : nothing();
+  const whole = useHydrated() ? maybe(origin).map(site => `${site}${here}`) : nothing();
+  return {whole, shown: whole.orElse(here)};
 };
