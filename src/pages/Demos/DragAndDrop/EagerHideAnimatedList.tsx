@@ -30,8 +30,8 @@ export const EagerHideAnimatedList: FC<Props> = ({list}) => {
             className={classNames('item', slideStart.map(({again}) => again ? 'sliding-in-again' : 'sliding-in').orElse(''))}
             style={slideStart.map(({places}) => ({'--starts-places-right': places})).orElse({})}
             onAnimationEnd={() => dispatch(dragSortChange.slid(item))}
-            onDragOver={crossing.over(sort.held, sort.order)(item, index, before =>
-              dispatch(dragSortChange.crossed(index, before)))}/>;
+            onDragOver={crossing.over(sort.held, sort.order)(item, index, neighborComesFirst =>
+              dispatch(dragSortChange.crossed(index, neighborComesFirst)))}/>;
         })
       }</ol>
     <MoveReport/>

@@ -25,8 +25,8 @@ export const EagerHideStaticList: FC<Props> = ({list}) => {
         sort.order.map((item, index) =>
           <HideItem key={item} item={item}
             className="item"
-            onDragOver={crossing.over(sort.held, sort.order)(item, index, before =>
-              dispatch(dragSortChange.crossed(index, before)))}/>)
+            onDragOver={crossing.over(sort.held, sort.order)(item, index, neighborComesFirst =>
+              dispatch(dragSortChange.crossed(index, neighborComesFirst)))}/>)
       }</ol>
     <MoveReport/>
   </dragSorting.Provider>;

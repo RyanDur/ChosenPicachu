@@ -1,6 +1,6 @@
 type Lifted = {readonly type: 'lifted'; readonly item: string};
 type Released = {readonly type: 'released'};
-type Crossed = {readonly type: 'crossed'; readonly at: number; readonly before: boolean};
+type Crossed = {readonly type: 'crossed'; readonly at: number; readonly neighborComesFirst: boolean};
 type Hovered = {readonly type: 'hovered'; readonly at: number};
 type Left = {readonly type: 'left'};
 type Stepped = {readonly type: 'stepped'; readonly item: string; readonly step: 1 | -1};
@@ -13,7 +13,7 @@ export type DragSortChange = Lifted | Released | Crossed | Hovered | Left | Step
 export const dragSortChange = {
   lifted: (item: string): Lifted => ({type: 'lifted', item}),
   released: (): Released => ({type: 'released'}),
-  crossed: (at: number, before: boolean): Crossed => ({type: 'crossed', at, before}),
+  crossed: (at: number, neighborComesFirst: boolean): Crossed => ({type: 'crossed', at, neighborComesFirst}),
   hovered: (at: number): Hovered => ({type: 'hovered', at}),
   left: (): Left => ({type: 'left'}),
   stepped: (item: string, step: 1 | -1): Stepped => ({type: 'stepped', item, step}),
