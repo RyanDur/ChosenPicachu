@@ -43,11 +43,11 @@ const linksOffTheRail = (): HTMLElement[] => {
 export const assumedLinksIn = (holder: HTMLElement): (string | null)[][] =>
   within(within(holder).getByText(/^This tab assumes/)).getAllByRole('link').map(link => [link.textContent, link.getAttribute('href')]);
 
-const slices = (): HTMLElement => screen.getByRole('list', {name: 'the slices'});
+const smallerStories = (): HTMLElement => screen.getByRole('list', {name: 'the smaller stories'});
 
 const stationOf = (link: HTMLElement): string => addressOf(link).hash.replace(/^#/, '');
 
-const sliceStations = (): string[] => within(slices()).getAllByRole('link').map(stationOf);
+const smallerStoryStations = (): string[] => within(smallerStories()).getAllByRole('link').map(stationOf);
 
 const missing = (stations: string[]): string[] => stations.filter(station => not(document.getElementById(station)));
 
@@ -78,6 +78,6 @@ export const demoPage = {
   linksToPage: (address: string): string[][] => toPage(linksOffTheRail(), address),
   linksToTabs: (): string[][] => toTabs(linksOffTheRail()),
   urlSearch: (): HTMLElement => screen.getByRole('status', {name: 'url search'}),
-  sliceLinks: (): (string | null)[] => within(slices()).getAllByRole('link').map(link => link.getAttribute('href')),
-  sliceLinksLandingNowhere: (): string[] => missing(sliceStations())
+  smallerStoryLinks: (): (string | null)[] => within(smallerStories()).getAllByRole('link').map(link => link.getAttribute('href')),
+  smallerStoryLinksLandingNowhere: (): string[] => missing(smallerStoryStations())
 };

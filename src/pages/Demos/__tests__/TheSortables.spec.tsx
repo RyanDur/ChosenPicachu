@@ -198,9 +198,9 @@ describe('the sortable list demo', () => {
     await nativeRecipe();
 
     expect(demoPage.title('Slice the design into stories')).toBeVisible();
-    expect(demoPage.sliceLinks())
+    expect(demoPage.smallerStoryLinks())
       .toEqual(['#station-3', '#station-3']);
-    expect(demoPage.sliceLinksLandingNowhere()).toEqual([]);
+    expect(demoPage.smallerStoryLinksLandingNowhere()).toEqual([]);
   });
 
   test('opening the by-hand story points at the tables demo', async () => {

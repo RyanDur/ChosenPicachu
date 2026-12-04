@@ -2,7 +2,7 @@ import {FC, useId} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {TablePart, tableParts} from '../part-pages';
 import {Tutorial, tableTutorials} from '../tutorial-pages';
-import './StorySlices.css';
+import './TablesStories.css';
 
 type Story = {
   can: string;
@@ -59,7 +59,7 @@ const stories: Story[] = [
 
 const labelLook = 'caption uppercase muted-ink';
 
-export const StorySlices: FC = () => {
+export const TablesStories: FC = () => {
   const storyId = useId();
   return <>
     <p className="sub-title">A story is short on purpose. It holds one thing the trader will be able to do and the

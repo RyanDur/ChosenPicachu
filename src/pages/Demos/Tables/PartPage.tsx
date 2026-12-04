@@ -11,13 +11,13 @@ import {tablesBook} from './tables-book';
 import {tablesBookNeighbors} from './parts-beside';
 import {StillTablePart} from './StillTablePart';
 import {LiveTablePart} from './LiveTablePart';
-import {DesignAsk, StartWithTheNeed, StorySlices} from './Recipe';
+import {DesignAsk, StartWithTheNeed, TablesStories} from './Recipe';
 import '../Tutorials.css';
 
 const parts: Record<TablePart, FC> = {
   'the-need-and-its-clues': StartWithTheNeed,
   'the-sketch': DesignAsk,
-  'the-slices': StorySlices,
+  'the-slices': TablesStories,
   'the-still-table': StillTablePart,
   'the-live-table-and-the-store': LiveTablePart
 };
