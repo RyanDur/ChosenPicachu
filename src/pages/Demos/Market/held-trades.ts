@@ -21,16 +21,16 @@ const rows = ({history, streamed, agedOut}: Held): readonly Measures[] =>
 const marked = (shown: Shown): readonly Measures[] => rows(shown).map((now, at) =>
   maybe(shown.markedRowsLastShown[at]).map(was => cells.markedAgainst(was, now)).orElse(now));
 
-const liveTableShowed = (shown: Shown): readonly Measures[] =>
+const rowsComparedAgainst = (shown: Shown): readonly Measures[] =>
   shown.historySettledSinceLastDelivery ? cells.waiting : shown.markedRowsLastShown;
 
-const liveTableShows = (shown: Shown): readonly Measures[] =>
-  marked({...shown, markedRowsLastShown: liveTableShowed(shown)});
+const rowsMarked = (shown: Shown): readonly Measures[] =>
+  marked({...shown, markedRowsLastShown: rowsComparedAgainst(shown)});
 
 export const heldTrades = {
   none: {history: [], streamed: [], agedOut: tradeTotals.noTally} satisfies Held,
   rows,
   marked,
-  liveTableShowed,
-  liveTableShows
+  rowsComparedAgainst,
+  rowsMarked
 };
