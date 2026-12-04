@@ -10,7 +10,7 @@ import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
 import {FeedProvider} from './FeedProvider';
 import {ConnectionChoice} from './ConnectionChoice';
-import {FeedWindow} from './FeedWindow';
+import {FeedLog} from './FeedLog';
 import {FeedResult} from './FeedResult';
 import {SocketListing} from './SocketListing';
 import exchangeSource from '../../Market/exchange.ts?sample';
@@ -31,7 +31,7 @@ const TheFeed: FC = () =>
       style called railway oriented programming. The code runs along one track while every check passes. A message
       that fails a check moves to a second track, which passes by every later step.</p>
     <ConnectionChoice/>
-    <FeedWindow/>
+    <FeedLog/>
     <SocketListing/>
     <WorkingCode paths={[coinbaseSource.path, exchangeSource.path, liveTradesSource.path]}/>
     <FeedResult/>
