@@ -29,6 +29,11 @@ describe('search params are decoded, never trusted', () => {
     expect(decodedParams.read()).toEqual({page: 1, tab: 'aic'});
   });
 
+  it('keeps a param whose empty value its decoder accepts', () => {
+    probeAt('?tab=');
+    expect(decodedParams.read()).toEqual({page: 1, tab: ''});
+  });
+
   it('a param that fails its decoder falls back alone — the rest survive', () => {
     probeAt('?page=banana&tab=harvard');
     expect(decodedParams.read()).toEqual({page: 1, tab: 'harvard'});
