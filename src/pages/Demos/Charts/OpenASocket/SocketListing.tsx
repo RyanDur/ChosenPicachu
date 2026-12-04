@@ -54,7 +54,9 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
       Maybe holding the trade when all are real.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, '.onClose(() => {', '});')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.between(exchangeSource, '.onClose(() => {', 'onTrouble(trouble);'), lines.plain('});')
+    ]}/></PieceCode>
     <PieceNote when="Runs if the exchange hangs up or refuses.">Fail. onClose runs when a connection that opened comes
       to an end. onFailure runs when it never opens, with the reason made in the Open step. Either way the page records
       that the feed has failed, and reports what went wrong.</PieceNote>
