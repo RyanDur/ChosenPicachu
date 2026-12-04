@@ -19,6 +19,15 @@ describe('why a fixed banner still loses, on its own page', () => {
     expect(await bannerAtTheEdge.marksInTheCss()).not.toHaveLength(0);
   });
 
+  test('should mark the HTML once the banner moves to the page', async () => {
+    render(<TestApp at={demosAt(fixedBanner)}/>);
+    await bannerAtTheEdge.find();
+
+    await bannerAtTheEdge.stepTo('2 · Moved to the page');
+
+    expect(await bannerAtTheEdge.marksInTheHtml()).not.toHaveLength(0);
+  });
+
   test('should say its place in the z-index book', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
