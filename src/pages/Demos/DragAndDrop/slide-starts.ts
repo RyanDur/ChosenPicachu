@@ -14,10 +14,10 @@ const afterKeyboardStep = (order: readonly string[], walker: string, step: 1 | -
   return {[walker]: -step, [neighbor]: step};
 };
 
-const afterSettle = (orderBefore: readonly string[], after: readonly string[]): Places =>
-  Object.fromEntries(after
+const afterSettle = (orderBefore: readonly string[], orderAfter: readonly string[]): Places =>
+  Object.fromEntries(orderAfter
     .filter((item, at) => orderBefore.indexOf(item) !== at)
-    .map(item => [item, orderBefore.indexOf(item) - after.indexOf(item)]));
+    .map(item => [item, orderBefore.indexOf(item) - orderAfter.indexOf(item)]));
 
 const begun = (starts: SlideStarts, places: Places): SlideStarts => ({
   ...starts,
@@ -35,7 +35,7 @@ type SlideStartsModule = {
   underway: (starts: SlideStarts, item: string) => Maybe<Slide>;
   afterCrossing: (item: string, neighborComesFirst: boolean) => Places;
   afterKeyboardStep: (order: readonly string[], walker: string, step: 1 | -1) => Places;
-  afterSettle: (orderBefore: readonly string[], after: readonly string[]) => Places;
+  afterSettle: (orderBefore: readonly string[], orderAfter: readonly string[]) => Places;
   begun: (starts: SlideStarts, places: Places) => SlideStarts;
   ended: (starts: SlideStarts, item: string) => SlideStarts;
 };
