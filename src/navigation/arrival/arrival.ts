@@ -72,7 +72,9 @@ const landWhereAsked = (page: Page, hash: string): (() => void) =>
 
 type Followed = {readonly key: string; readonly stopLanding: () => void};
 
-const notFollowedYet: Followed = {key: '', stopLanding: nothingToStop};
+const followedTo = (key: string, stopLanding: () => void): Followed => ({key, stopLanding});
+
+const notFollowedYet: Followed = followedTo('', nothingToStop);
 
 type Drawings = Store<void, Location>;
 
@@ -85,10 +87,8 @@ const following = (page: Page, drawings: Drawings) => (router: DataRouter): (() 
     if (navigation.state !== 'idle' || location.key !== current.key || location.key === followed.state.key) return;
     const opening = empty(followed.state.key);
     followed.state.stopLanding();
-    followed.dispatch({
-      key: location.key,
-      stopLanding: opening || historyAction !== NavigationType.Pop ? landWhereAsked(page, location.hash) : nothingToStop
-    });
+    followed.dispatch(followedTo(location.key,
+      opening || historyAction !== NavigationType.Pop ? landWhereAsked(page, location.hash) : nothingToStop));
   };
   const routerMoved = ({initialized, location, navigation}: RouterState): void => {
     if (navigation.state !== 'idle') followed.state.stopLanding();

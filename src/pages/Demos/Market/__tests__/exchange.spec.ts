@@ -154,7 +154,7 @@ describe('the exchange as middleware', () => {
       tradeProduct: 'BTC-USD'
     }, window, () => undefined));
 
-    store.dispatch({type: 'feedOpened'});
+    store.dispatch(marketActions.feedOpened());
 
     expect(marketReads.feedStatus(store.state)).toBe('streaming');
   });
