@@ -20,8 +20,8 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, '.onOpen(socket', '})')}/></PieceCode>
     <PieceNote when="Runs once, when the connection opens.">Subscribe. Once the connection is open, we send one message
-      asking for one product’s matches, and tell the page the feed is open. subscribeTo writes that request as JSON,
-      the text format the exchange writes its messages in.</PieceNote>
+      asking for one product’s matches, and tell the page the feed is open. subscribeTo writes that request as
+      JSON.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
