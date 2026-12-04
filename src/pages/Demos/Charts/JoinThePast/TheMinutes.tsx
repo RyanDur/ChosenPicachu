@@ -6,7 +6,8 @@ import {minuteLook} from './minuteLook';
 import {minuteWords} from './minuteWords';
 
 const MinuteWritten: FC<{minute: Minute}> = ({minute: {candle, kind}}) => <>
-  <span>{thePast.clockTime(candle.openedAt)}</span> <strong className="large-body bold">{candle.close}</strong>
+  <time dateTime={new Date(candle.openedAt).toISOString()}>{thePast.clockTime(candle.openedAt)}</time>
+  {' '}<strong className="large-body bold">{candle.close}</strong>
   {' '}<span>{minuteWords[kind]}</span>
 </>;
 
