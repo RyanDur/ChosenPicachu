@@ -2,12 +2,12 @@ import {DragEvent} from 'react';
 import {Maybe} from '@ryandur/sand';
 import {Held} from './drag-sort';
 
-type Struck = (before: boolean) => void;
+type Struck = (neighborComesFirst: boolean) => void;
 
-const passedAQuarter = (event: DragEvent<HTMLElement>, before: boolean): boolean => {
+const passedAQuarter = (event: DragEvent<HTMLElement>, neighborComesFirst: boolean): boolean => {
   const space = event.currentTarget.getBoundingClientRect();
   const quarter = space.width / 4;
-  return before
+  return neighborComesFirst
     ? event.clientX < space.right - quarter
     : event.clientX > space.left + quarter;
 };
@@ -29,9 +29,9 @@ const over = (held: Maybe<Held>, order: readonly string[]) =>
         if (lifted.item === item) {
           return;
         }
-        const before = index < order.indexOf(lifted.item);
-        if (passedAQuarter(event, before)) {
-          struck(before);
+        const neighborComesFirst = index < order.indexOf(lifted.item);
+        if (passedAQuarter(event, neighborComesFirst)) {
+          struck(neighborComesFirst);
         }
       });
     };

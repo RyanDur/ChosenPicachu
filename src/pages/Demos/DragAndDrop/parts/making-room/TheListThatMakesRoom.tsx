@@ -80,8 +80,10 @@ const theTrade: Line[] = [
   lines.plain('    if (item.textContent === lifted) return;'),
   lines.plain('    const box = item.getBoundingClientRect();'),
   lines.plain('    const quarter = box.width / 4;'),
-  lines.plain('    const before = order.indexOf(item.textContent) < order.indexOf(lifted);'),
-  lines.plain('    const past = before ? event.clientX < box.right - quarter : event.clientX > box.left + quarter;'),
+  lines.plain('    const neighborComesFirst = order.indexOf(item.textContent) < order.indexOf(lifted);'),
+  lines.plain('    const past = neighborComesFirst'),
+  lines.plain('      ? event.clientX < box.right - quarter'),
+  lines.plain('      : event.clientX > box.left + quarter;'),
   lines.plain('    if (past) move(lifted, item.textContent);')
 ];
 

@@ -46,7 +46,7 @@ const orderAfter = ({order, sent}: ThreeItems, onto: string, carried?: string): 
   maybe(carried).map(name => eventsSent.anItemIsHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)
     .orElse(order);
 
-const pastAQuarter = (before: boolean, {pointerX, left, width}: Dragover): boolean => before
+const pastAQuarter = (neighborComesFirst: boolean, {pointerX, left, width}: Dragover): boolean => neighborComesFirst
   ? pointerX < left + width - width / 4
   : pointerX > left + width / 4;
 

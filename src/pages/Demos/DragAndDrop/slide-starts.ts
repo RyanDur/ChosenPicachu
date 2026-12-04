@@ -6,18 +6,18 @@ export type Slide = {readonly places: number; readonly again: boolean; readonly 
 
 export type SlideStarts = Readonly<Record<string, Slide>>;
 
-const afterCrossing = (item: string, before: boolean): Places =>
-  ({[item]: before ? -1 : 1});
+const afterCrossing = (item: string, neighborComesFirst: boolean): Places =>
+  ({[item]: neighborComesFirst ? -1 : 1});
 
 const afterKeyboardStep = (order: readonly string[], walker: string, step: 1 | -1): Places => {
   const neighbor = order[order.indexOf(walker) + step];
   return {[walker]: -step, [neighbor]: step};
 };
 
-const afterSettle = (before: readonly string[], after: readonly string[]): Places =>
+const afterSettle = (orderBefore: readonly string[], after: readonly string[]): Places =>
   Object.fromEntries(after
-    .filter((item, at) => before.indexOf(item) !== at)
-    .map(item => [item, before.indexOf(item) - after.indexOf(item)]));
+    .filter((item, at) => orderBefore.indexOf(item) !== at)
+    .map(item => [item, orderBefore.indexOf(item) - after.indexOf(item)]));
 
 const begun = (starts: SlideStarts, places: Places): SlideStarts => ({
   ...starts,
@@ -33,9 +33,9 @@ const ended = (starts: SlideStarts, item: string): SlideStarts =>
 
 type SlideStartsModule = {
   underway: (starts: SlideStarts, item: string) => Maybe<Slide>;
-  afterCrossing: (item: string, before: boolean) => Places;
+  afterCrossing: (item: string, neighborComesFirst: boolean) => Places;
   afterKeyboardStep: (order: readonly string[], walker: string, step: 1 | -1) => Places;
-  afterSettle: (before: readonly string[], after: readonly string[]) => Places;
+  afterSettle: (orderBefore: readonly string[], after: readonly string[]) => Places;
   begun: (starts: SlideStarts, places: Places) => SlideStarts;
   ended: (starts: SlideStarts, item: string) => SlideStarts;
 };
