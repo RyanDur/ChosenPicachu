@@ -80,8 +80,8 @@ export const StorySlices: FC = () => {
             <p className={labelLook}>Story {index + 1}</p>
             <h4 className="large-body bold">{can}</h4>
           </hgroup>
-          <span className="paragraph">{soThat}</span>
-          <span className="paragraph"><span className="muted-ink">The trader said:</span> <em className="italic">“{said}”</em></span>
+          <p className="paragraph">{soThat}</p>
+          <p className="paragraph"><span className="muted-ink">The trader said:</span> <em className="italic">“{said}”</em></p>
           <DemoLink className="paragraph" to={builtAt}>Part {ordinal} builds this story</DemoLink>
         </li>)}
     </ol>

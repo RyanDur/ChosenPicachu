@@ -49,6 +49,16 @@ describe('the stories the table is sliced into', () => {
     ]);
   });
 
+  test('a story card gives why the trader wants it and what they said as paragraphs of their own', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(tableStories.paragraphsOf(1)).toEqual(['Story 1',
+      'so that the measures they compare, for each period they look back over, are in one place.',
+      'The trader said: “always comparing the same few things”']);
+  });
+
   test('each story links to the part that builds it, with the build carried', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
