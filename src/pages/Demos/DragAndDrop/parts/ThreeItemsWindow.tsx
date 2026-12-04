@@ -14,9 +14,9 @@ type Props = {
   readonly readsOnDragOver?: boolean;
 };
 
-const hoverIn = ({clientX, currentTarget}: DragEvent<HTMLElement>) => {
+const hoverIn = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
   const {left, width} = currentTarget.getBoundingClientRect();
-  return {pointer: clientX, left, width};
+  return {pointer: clientX, left, width, drawnAt};
 };
 
 export const ThreeItemsWindow: FC<Props> = ({accepts, moves = false, makesRoom = false, readsOnDragOver = false}) => {
@@ -30,7 +30,7 @@ export const ThreeItemsWindow: FC<Props> = ({accepts, moves = false, makesRoom =
         const {currentTarget, relatedTarget} = event;
         if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) dispatch(threeItems.left);
       }}>
-        {order.map(letter =>
+        {order.map((letter, drawnAt) =>
           <li className={classNames('little-box plan-blue hairline-outline rounded-corners', makesRoom && 'quarter-marked')}
             key={letter} draggable
             onDragStart={event => {
@@ -44,7 +44,7 @@ export const ThreeItemsWindow: FC<Props> = ({accepts, moves = false, makesRoom =
                 event.dataTransfer.dropEffect = 'move';
               }
               dispatch(threeItems.over(letter, {
-                hover: makesRoom ? hoverIn(event) : undefined,
+                hover: makesRoom ? hoverIn(event, drawnAt) : undefined,
                 read: readsOnDragOver ? event.dataTransfer.getData('text/plain') : undefined
               }));
             }}

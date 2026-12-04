@@ -4,7 +4,7 @@ import {EventsSent, eventsSent} from './events-sent';
 
 export type ThreeItems = {readonly order: readonly string[]; readonly sent: EventsSent; readonly read?: string};
 
-type Hover = {readonly pointer: number; readonly left: number; readonly width: number};
+type Hover = {readonly pointer: number; readonly left: number; readonly width: number; readonly drawnAt: number};
 
 type Learned = {readonly hover?: Hover; readonly read?: string};
 
@@ -50,9 +50,13 @@ const pastAQuarter = (homeward: boolean, {pointer, left, width}: Hover): boolean
   ? pointer < left + width - width / 4
   : pointer > left + width / 4;
 
+const drawnWhereItIs = (order: readonly string[], neighbor: string, {drawnAt}: Hover): boolean =>
+  order.indexOf(neighbor) === drawnAt;
+
 const orderUnder = ({order, sent}: ThreeItems, neighbor: string, hover?: Hover): readonly string[] =>
   maybe(hover).mBind(where => eventsSent.itemHeld(sent)
-    .map(held => pastAQuarter(order.indexOf(neighbor) < order.indexOf(held), where)
+    .map(held => drawnWhereItIs(order, neighbor, where)
+      && pastAQuarter(order.indexOf(neighbor) < order.indexOf(held), where)
       ? moved(order, held, neighbor)
       : order))
     .orElse(order);
