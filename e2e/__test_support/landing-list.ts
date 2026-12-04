@@ -7,8 +7,10 @@ type HeldOver = {
   readonly letGo: () => Promise<void>;
 };
 
-export const landingList = (page: Page) => {
-  const exhibit = page.getByRole('region', {name: 'The list that takes a drop'});
+type ExhibitName = 'The list that takes a drop' | 'The drop that moves an item';
+
+export const landingList = (page: Page, name: ExhibitName) => {
+  const exhibit = page.getByRole('region', {name});
   const theWindow = exhibit.getByRole('figure', {name: /^The window/});
   const items = theWindow.getByRole('listitem');
   const itemNamed = (name: string): Locator => items.filter({hasText: new RegExp(`^${name}$`)});

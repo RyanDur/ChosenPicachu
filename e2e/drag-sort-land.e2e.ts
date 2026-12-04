@@ -6,7 +6,7 @@ const whereItMayLand = 'demos/drag-and-drop/where-it-may-land/';
 
 test('a list that refuses the drop still hears the dragover, and the drag ends with no drop', async ({page}) => {
   await page.goto(`${whereItMayLand}?demos-the-items=refuse`);
-  const list = landingList(page);
+  const list = landingList(page, 'The list that takes a drop');
 
   await (await list.holdOver('A', 'B')).letGo();
 
@@ -15,7 +15,7 @@ test('a list that refuses the drop still hears the dragover, and the drag ends w
 
 test('a list that accepts the drop hears the drop', async ({page}) => {
   await page.goto(whereItMayLand);
-  const list = landingList(page);
+  const list = landingList(page, 'The list that takes a drop');
 
   await (await list.holdOver('A', 'B')).letGo();
 
@@ -24,7 +24,7 @@ test('a list that accepts the drop hears the drop', async ({page}) => {
 
 test('a list that accepts the drop keeps its order after it', async ({page}) => {
   await page.goto(whereItMayLand);
-  const list = landingList(page);
+  const list = landingList(page, 'The list that takes a drop');
 
   await (await list.holdOver('A', 'B')).letGo();
 
