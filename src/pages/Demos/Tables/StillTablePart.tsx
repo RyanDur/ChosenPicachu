@@ -29,7 +29,7 @@ import recentTradesSource from '../Market/recent-trades.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
 import cellsSource from '../Market/cells.ts?sample';
 import {StillExhibit} from './StillExhibit';
-import {Example, HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
+import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {StillTableInItsWorld} from './StillTableInItsWorld';
 import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
@@ -218,23 +218,9 @@ const TheCode: FC = () => {
   </>;
 };
 
-const examples: readonly Example[] = [
-  {
-    context: 'the trader opens the page',
-    action: 'the table shows',
-    outcome: 'each measure has a column and each period has a row, with a name on both.'
-  },
-  {context: 'a number in the table becomes longer', action: 'the table shows it', outcome: 'no column changes its width.'},
-  {
-    context: 'the trader uses a screen reader',
-    action: 'they move to a number',
-    outcome: 'they hear its period and its measure with it.'
-  }
-];
-
 export const StillTablePart: FC = () => <>
-  <StoryThisPartBuilds story="the-still-table"/>
-  <HowWeWillKnow examples={examples}/>
+  <StoryThisPartBuilds/>
+  <HowWeWillKnow/>
   <StillExhibit>{opening}<StillTableInItsWorld/><TheCode/></StillExhibit>
   <WhatWePutInFrontOfTheTrader>A table with their periods and their measures, holding numbers that do not move yet.
     We go through the three examples with them. We also ask two things the sketch left open: whether these are the

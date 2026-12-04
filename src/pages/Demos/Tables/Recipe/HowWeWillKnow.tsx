@@ -1,15 +1,10 @@
 import {FC, useId} from 'react';
+import {useStoryThisPartBuilds} from './useStoryThisPartBuilds';
 import './TablesStories.css';
 
-export type Example = {
-  context: string;
-  action: string;
-  outcome: string;
-};
-
-export const HowWeWillKnow: FC<{readonly examples: readonly Example[]}> = ({examples}) => {
+export const HowWeWillKnow: FC = () => {
   const headingId = useId();
-  return <section className="exhibit-telling" aria-labelledby={headingId}>
+  return useStoryThisPartBuilds().examplesDrawn(examples => <section className="exhibit-telling" aria-labelledby={headingId}>
     <h3 id={headingId} className="caption uppercase muted-ink">How we will know it is done</h3>
     <p className="paragraph">Before we build, we ask the trader how we will know this story is done, and write down a
       few examples we can check.</p>
@@ -20,5 +15,5 @@ export const HowWeWillKnow: FC<{readonly examples: readonly Example[]}> = ({exam
         <p className="paragraph"><strong className="bold">Then</strong> {outcome}</p>
       </li>)}
     </ol>
-  </section>;
+  </section>);
 };

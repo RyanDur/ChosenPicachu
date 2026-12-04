@@ -1,14 +1,34 @@
+export type Example = {
+  context: string;
+  action: string;
+  outcome: string;
+};
+
 export type TableStory = {
   can: string;
   soThat: string;
   said: string;
+  examples?: readonly Example[];
 };
 
 export const tableStories = {
   'the-still-table': {
     can: 'The trader can read the market in a table',
     soThat: 'the measures they compare for each lookback, the period they look back over, are in one place',
-    said: 'always comparing the same few things'
+    said: 'always comparing the same few things',
+    examples: [
+      {
+        context: 'the trader opens the page',
+        action: 'the table shows',
+        outcome: 'each measure has a column and each period has a row, with a name on both.'
+      },
+      {context: 'a number in the table becomes longer', action: 'the table shows it', outcome: 'no column changes its width.'},
+      {
+        context: 'the trader uses a screen reader',
+        action: 'they move to a number',
+        outcome: 'they hear its period and its measure with it.'
+      }
+    ]
   },
   'the-live-table-and-the-store': {
     can: 'The trader can watch the market live, one lookback beside another',
