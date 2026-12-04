@@ -14,7 +14,7 @@ type Press = {readonly copy: Copy; readonly number: number};
 
 export const CopyDeskLink: FC = () => {
   const {clipboard} = useEnvironment();
-  const deskLink = useDeskLink();
+  const deskLink = useDeskLink().whole;
   const [press, setPress] = useState<Press>({copy: 'unasked', number: 0});
   const copies = (link: string): void => {
     const number = press.number + 1;
