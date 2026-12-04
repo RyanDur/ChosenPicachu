@@ -389,6 +389,26 @@ describe('a list of charts', () => {
       return recipeFolds.story(document.body, 'The trader can watch the price move, live');
     };
 
+    test('should send the reader to part 3, where a candle is defined', async () => {
+      const story = await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
+
+      await chartsDesk.followInStory(story, 'part 3');
+
+      expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('join-the-past'));
+    });
+
+    test('should send the reader to part 3, where the chart’s period is defined', async () => {
+      const story = await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
+
+      await chartsDesk.followInStory(story, 'period');
+
+      expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('join-the-past'));
+    });
+
     test('should send the reader to part 2, where Maybe is taught', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');

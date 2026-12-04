@@ -51,6 +51,7 @@ const remembersTheFoldTitle = accordionParts.told(remembersTheFold).name;
 const remembersTheFoldAt = accordionParts.addressOf(remembersTheFold);
 const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
 const socketPart = chartsBook.openASocket;
+const pastPart = chartsBook.joinThePast;
 
 const PriceStory: FC = () =>
   <Story titleId="graph-price-story"
@@ -60,7 +61,8 @@ const PriceStory: FC = () =>
       SVG, the browser’s own format for shapes, and its points are arithmetic over the trades the page already
       holds.</Tell>
     <Tell>Trades arrive faster than anyone can read, so they are grouped into equal buckets of time. Each bucket becomes
-      one candle: a record of where the price opened, how high and how low it reached, and where it closed.</Tell>
+      one candle, its open, high, low and close, as <DemoLink
+      to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink> defines it.</Tell>
     <Tell>The past is fetched as candles and fills the left of the line. The live feed fills the right. The two are
       joined in time order.</Tell>
     <Tell>The page stores the trades and the fetched candles. React is the library this site’s script is written in, as
@@ -95,8 +97,9 @@ const PriceStory: FC = () =>
             for recent candles, each the size the chosen period uses, and checks them as it checks the live
             messages.</Says>
           <Says>mergeLive joins the two. It takes the fetched candles up to where the live ones begin, then the live
-            ones, and keeps only those from the chart’s period: the last hour, day or week before the newest candle.
-            After a gap, such as a laptop asleep, the older candles drop off.</Says>
+            ones, and keeps only those from the chart’s <DemoLink
+            to={chartsBook.address(pastPart)}>period</DemoLink>: the last hour, day or week before the newest
+            candle. After a gap, such as a laptop asleep, the older candles drop off.</Says>
           <Says>The live candles may not have begun yet. <code className="monospaced">maybe</code> wraps the first
             live candle in a <DemoLink to={maybeTaughtAt}>Maybe</DemoLink>, a value that holds one thing or nothing. <code className="monospaced">map</code> takes
             the candle’s opening time when it holds one, and <code className="monospaced">orElse</code> gives the answer when
