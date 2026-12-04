@@ -44,21 +44,39 @@ type FrameBatch = {
 
 type Held = {readonly trades: readonly Trade[]; readonly frame: Maybe<number>};
 
-const holding = (trades: readonly Trade[], frame: Maybe<number>): Held => ({trades, frame});
+type Holding =
+  | {readonly type: 'tradeHeld'; readonly trade: Trade}
+  | {readonly type: 'paintAsked'; readonly frame: number}
+  | {readonly type: 'cleared'};
 
-const nothingHeld = holding([], nothing());
+const tradeHeld = (trade: Trade): Holding => ({type: 'tradeHeld', trade});
+const paintAsked = (frame: number): Holding => ({type: 'paintAsked', frame});
+const cleared = (): Holding => ({type: 'cleared'});
+
+const nothingHeld: Held = {trades: [], frame: nothing()};
+
+const holding = (state: Held, action: Holding): Held => {
+  switch (action.type) {
+    case 'tradeHeld':
+      return {...state, trades: [...state.trades, action.trade]};
+    case 'paintAsked':
+      return {...state, frame: some(action.frame)};
+    case 'cleared':
+      return nothingHeld;
+  }
+};
 
 // A socket can deliver several trades between two paints, and a hidden tab doesn't paint at all.
 const batchedPerFrame = (paints: Paints, dispatch: Dispatch): FrameBatch => {
-  const batch = store<Held, Held>({slice: {initial: nothingHeld, reduce: (_, next) => next}});
+  const batch = store<Held, Holding>({slice: {initial: nothingHeld, reduce: holding}});
   const deliver = (): void => {
     const {trades} = batch.state;
-    batch.dispatch(nothingHeld);
+    batch.dispatch(cleared());
     dispatch(marketActions.tradesArrived(trades));
   };
   const askForAPaint = (): void => {
     const frame = paints.requestAnimationFrame(deliver);
-    if (has(batch.state.trades)) batch.dispatch(holding(batch.state.trades, some(frame)));
+    if (has(batch.state.trades)) batch.dispatch(paintAsked(frame));
   };
   const handOver = (): void => {
     batch.state.frame.map(frame => {
@@ -68,7 +86,7 @@ const batchedPerFrame = (paints: Paints, dispatch: Dispatch): FrameBatch => {
   };
   return {
     hold: trade => {
-      batch.dispatch(holding([...batch.state.trades, trade], batch.state.frame));
+      batch.dispatch(tradeHeld(trade));
       if (batch.state.trades.length < liveTrades.cap) {
         batch.state.frame.either(() => undefined, askForAPaint);
       } else {
@@ -78,7 +96,7 @@ const batchedPerFrame = (paints: Paints, dispatch: Dispatch): FrameBatch => {
     handOver,
     discard: () => {
       batch.state.frame.map(frame => paints.cancelAnimationFrame(frame));
-      batch.dispatch(nothingHeld);
+      batch.dispatch(cleared());
     }
   };
 };
@@ -157,27 +175,44 @@ const opened = (
 
 type Open = {readonly closers: readonly Closer[]; readonly asked: ReadonlyMap<Period, Closer>};
 
-const opening = (closers: readonly Closer[], asked: ReadonlyMap<Period, Closer>): Open => ({closers, asked});
+type Opening =
+  | {readonly type: 'feedsOpened'; readonly closers: readonly Closer[]}
+  | {readonly type: 'candlesAskedFor'; readonly period: Period; readonly close: Closer}
+  | {readonly type: 'released'};
 
-const nothingOpen = opening([], new Map());
+const feedsOpened = (closers: readonly Closer[]): Opening => ({type: 'feedsOpened', closers});
+const candlesAskedFor = (period: Period, close: Closer): Opening => ({type: 'candlesAskedFor', period, close});
+const released = (): Opening => ({type: 'released'});
+
+const nothingOpen: Open = {closers: [], asked: new Map()};
+
+const opening = (state: Open, action: Opening): Open => {
+  switch (action.type) {
+    case 'feedsOpened':
+      return {...state, closers: action.closers};
+    case 'candlesAskedFor':
+      return {...state, asked: new Map([...state.asked, [action.period, action.close]])};
+    case 'released':
+      return nothingOpen;
+  }
+};
 
 export const exchange = (environment: Exchange, paints: Paints, onTrouble: Trouble): MarketMiddleware => api => {
   const market = configured(environment);
-  const open = store<Open, Open>({slice: {initial: nothingOpen, reduce: (_, next) => next}});
+  const open = store<Open, Opening>({slice: {initial: nothingOpen, reduce: opening}});
   return next => action => {
     next(action);
     switch (action.type) {
       case 'feedRequested':
-        open.dispatch(opening(opened(market, paints, api.dispatch, onTrouble), open.state.asked));
+        open.dispatch(feedsOpened(opened(market, paints, api.dispatch, onTrouble)));
         break;
       case 'feedReleased':
         [...open.state.closers, ...open.state.asked.values()].forEach(close => close());
-        open.dispatch(nothingOpen);
+        open.dispatch(released());
         break;
       case 'candlesAsked':
         maybe(open.state.asked.get(action.period)).map(close => close());
-        const close = candlesFor(market, action.period, api.dispatch, onTrouble);
-        open.dispatch(opening(open.state.closers, new Map([...open.state.asked, [action.period, close]])));
+        open.dispatch(candlesAskedFor(action.period, candlesFor(market, action.period, api.dispatch, onTrouble)));
         break;
       default:
         break;
