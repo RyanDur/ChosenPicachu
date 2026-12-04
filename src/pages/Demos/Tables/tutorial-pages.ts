@@ -1,10 +1,12 @@
-import {Maybe, maybe} from '@ryandur/sand';
+import {Maybe, maybe, nothing} from '@ryandur/sand';
 import names from '@navigation/names.json';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
 import {PartPlace, TablePart, tableParts} from './part-pages';
 
 export type Tutorial = keyof typeof names.tables;
+
+type ToldInAStory = Exclude<Tutorial, 'column'>;
 
 type TableTutorials = {
   all: () => readonly Tutorial[];
@@ -14,7 +16,8 @@ type TableTutorials = {
   addressOf: (tutorial: Tutorial) => string;
   ordinalOf: (tutorial: Tutorial) => number;
   placeOf: (tutorial: Tutorial) => PartPlace;
-  storyIdOf: (tutorial: Tutorial) => string;
+  storyIdOf: (tutorial: ToldInAStory) => string;
+  fragmentOn: (tutorial: Tutorial, hash: string) => string;
   at: (pathname: string) => Maybe<Tutorial>;
   movedTo: (pathname: string, hash: string) => Maybe<Tutorial>;
   called: (name: string, hash: string, opened: readonly string[]) => Maybe<Tutorial>;
@@ -37,8 +40,7 @@ const named: Record<Tutorial, string> = {
 
 const minutes: Record<Tutorial, number> = {column: 6, row: 3, menu: 7, resize: 7};
 
-const stories: Record<Tutorial, string> = {
-  column: 'sort-column-story',
+const stories: Record<ToldInAStory, string> = {
   row: 'sort-row-story',
   menu: 'menu-rank-story',
   resize: 'resize-widen-story'
@@ -46,8 +48,14 @@ const stories: Record<Tutorial, string> = {
 
 const retired = new Map<string, readonly Tutorial[]>([['sort', ['column', 'row']]]);
 
+const fragmentOf = (tutorial: Tutorial): Maybe<string> =>
+  tutorial === 'column' ? nothing() : maybe(`#${stories[tutorial]}`);
+
 const telling = (heirs: readonly Tutorial[], hash: string): Maybe<Tutorial> =>
-  maybe(heirs.find(heir => `#${stories[heir]}` === hash));
+  maybe(heirs.find(heir => fragmentOf(heir).map(fragment => fragment === hash).orElse(false)));
+
+const fragmentOn = (tutorial: Tutorial, hash: string): string =>
+  fragmentOf(tutorial).mBind(fragment => fragment === hash ? maybe(fragment) : nothing()).orElse('');
 
 const firstOpened = (heirs: readonly Tutorial[], opened: readonly string[]): Maybe<Tutorial> =>
   maybe(opened.flatMap(name => heirs.filter(heir => heir === name))[0]);
@@ -81,6 +89,7 @@ export const tableTutorials: TableTutorials = {
     to: addressOf(tutorial)
   }),
   storyIdOf: tutorial => stories[tutorial],
+  fragmentOn,
   // the server never sees a fragment, so the page a path shows is chosen without one,
   // and only the move after hydration reads it
   at: pathname => movedTo(pathname, ''),

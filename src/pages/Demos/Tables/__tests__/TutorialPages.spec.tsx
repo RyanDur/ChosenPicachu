@@ -277,6 +277,22 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(appAddress.fragment()).toBe('#sort-row-story');
   });
 
+  test('a link saved to the old tutorial address at the column story lands on Move a column, at its top', async () => {
+    const old = demosAt('tables', '?tut=sort#sort-column-story');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+    expect(appAddress.fragment()).toBe('');
+  });
+
+  test('a link saved to the retired sort address at the column story lands on Move a column, at its top', async () => {
+    const old = `${demosAt('tables/sort')}#sort-column-story`;
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+    expect(appAddress.fragment()).toBe('');
+  });
+
   test('should stay on the tables tab and its list when it names no tutorial, and leave the name behind', async () => {
     const old = demosAt('tables', '?tut=scroll&world=vanilla');
     render(<TestApp at={old}/>);

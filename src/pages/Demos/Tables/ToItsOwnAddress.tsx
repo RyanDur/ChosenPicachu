@@ -11,10 +11,14 @@ export const ToItsOwnAddress: FC = () => {
   const {pathname, hash} = useLocation();
   const shown = useSearchParamsOnceHydrated();
   const hydrated = useHydrated();
-  const moved = tableTutorials.movedTo(pathname, hash).map(tableTutorials.addressOf)
-    .mBind(own => maybe(pathname === own ? undefined : own));
+  const moved = tableTutorials.movedTo(pathname, hash)
+    .mBind(tutorial => maybe(pathname === tableTutorials.addressOf(tutorial) ? undefined : tutorial));
   useLiveChoices(retiredChoices, moved.isNothing);
   return moved.either(
-    own => hydrated && <Navigate replace to={{pathname: own, search: addressQuery.from(shown), hash}}/>,
+    tutorial => hydrated && <Navigate replace to={{
+      pathname: tableTutorials.addressOf(tutorial),
+      search: addressQuery.from(shown),
+      hash: tableTutorials.fragmentOn(tutorial, hash)
+    }}/>,
     () => null);
 };
