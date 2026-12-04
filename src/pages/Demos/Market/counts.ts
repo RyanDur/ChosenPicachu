@@ -1,5 +1,5 @@
 const countFormat = new Intl.NumberFormat('en-US');
 
-const written = (count: number): string => countFormat.format(count);
+const grouped = (count: number): string => countFormat.format(count);
 
-export const counts = {written};
+export const counts = {grouped};

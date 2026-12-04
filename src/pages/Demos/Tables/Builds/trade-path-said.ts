@@ -17,11 +17,11 @@ const socket = 'a message passes its checks';
 const action = (lastDelivery: Maybe<Delivery>): string => lastDelivery
   .map(({tradeCount, newest}) => tradeCount === 1
     ? `tradesArrived: ${tradeSaid(newest)}`
-    : `tradesArrived: ${counts.written(tradeCount)} trades, the newest ${tradeSaid(newest)}`)
+    : `tradesArrived: ${counts.grouped(tradeCount)} trades, the newest ${tradeSaid(newest)}`)
   .orElse('waiting for the first trade');
 
 const store = (tradesInTheHour: number): string =>
-  `${counts.written(tradesInTheHour)} ${tradesInTheHour === 1 ? 'trade' : 'trades'} in the last hour`;
+  `${counts.grouped(tradesInTheHour)} ${tradesInTheHour === 1 ? 'trade' : 'trades'} in the last hour`;
 
 const read = `${tradeTotals.lookbacks.length} rows worked out from them`;
 
