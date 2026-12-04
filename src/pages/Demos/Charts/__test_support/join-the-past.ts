@@ -1,6 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
+import {listings} from '@pages/Demos/Recipe/__test_support';
 import {connectionChoice} from './connection-choice';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The past, then the live trades'});
@@ -30,5 +31,5 @@ export const joinThePast = {
   bringTheNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
-  workingCode: theExhibit
+  workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit())
 };
