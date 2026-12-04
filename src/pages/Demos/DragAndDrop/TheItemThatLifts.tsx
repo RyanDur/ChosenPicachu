@@ -18,7 +18,7 @@ const told: Record<EachItem, Told> = {
   },
   draggable: {
     words: 'draggable',
-    verdict: 'Press an item and pull: a picture of it follows the pointer. Let go, and it flies back.',
+    verdict: 'Press an item and pull: a picture of it follows the pointer. Let go, and it stays where it was.',
     how: 'When the drag starts, the browser takes a picture of the item, the drag image, and carries it under the ' +
       'pointer. The item itself stays in the list. Nothing on the page accepts a drop yet, so on release the browser ' +
       'calls the drag off and returns the picture to where it came from.'
