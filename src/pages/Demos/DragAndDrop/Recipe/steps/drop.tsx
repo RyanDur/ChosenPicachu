@@ -1,6 +1,4 @@
 import {FC} from 'react';
-import {DemoLink} from '@pages/Demos/DemoLink';
-import {maybeTaughtAt} from '@pages/Demos/Charts';
 import {carve, Codes, lines, Mdn, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
 
 export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({listSource, itemSource}) =>
@@ -14,10 +12,10 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
       <Says>One call accepts the <Mdn path="Web/API/HTMLElement/drop_event">drop</Mdn>: the dragover handler
         calls <Mdn path="Web/API/Event/preventDefault">preventDefault</Mdn>, the method that tells the browser not to do
         what it would by default. It calls it only while one of the list’s own items is held, so a drag from elsewhere
-        on the page is still refused: <code className="monospaced">held</code> is
-        a <DemoLink to={maybeTaughtAt}>Maybe</DemoLink>, a value that may be there or not, and
-        its <code className="monospaced">map</code> runs the function only when an item is there. The default is to
-        refuse the drop, so preventing it accepts the drop, and nothing else stops the cancel.</Says>
+        on the page is still refused: <code className="monospaced">held</code> is the item of this list the reader is
+        holding, or nothing, and <code className="monospaced">map</code> calls <code
+        className="monospaced">preventDefault</code> only when there is one. The default is to refuse the drop, so
+        preventing it accepts the drop, and nothing else stops the cancel.</Says>
       <Says>The item’s dragover handler also sets <Mdn path="Web/API/DataTransfer/dropEffect">dropEffect</Mdn>, a
         property of dataTransfer. It is optional and only picks the cursor, and its value has to be one of the effects
         effectAllowed permits, which dragstart sets to say what effects a drag allows, here move.</Says>
