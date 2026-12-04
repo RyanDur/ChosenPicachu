@@ -1,8 +1,12 @@
-import {screen, within} from '@testing-library/react';
+import {dragExhibit} from './drag-exhibit';
 
-const thePart = (): Promise<HTMLElement> =>
-  screen.findByRole('region', {name: 'Making room: as we hover, or on the drop'});
+type Result = 'The payload during the drag:' | 'From the keyboard:';
 
-export const makingRoom = {
-  place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Drag sort · part \d+ of \d+$/)
-};
+const {choose, ...exhibit} = dragExhibit<'on the drop' | 'as we hover', Result>({
+  part: 'Making room: as we hover, or on the drop',
+  exhibit: 'The list that makes room',
+  verdict: 'what the list does as we drag',
+  how: 'how the list makes room'
+});
+
+export const makingRoom = {...exhibit, theList: choose};

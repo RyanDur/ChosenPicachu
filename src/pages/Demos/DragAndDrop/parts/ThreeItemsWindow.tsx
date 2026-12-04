@@ -1,4 +1,5 @@
-import {FC} from 'react';
+import {DragEvent, FC} from 'react';
+import {classNames} from '@components';
 import {not} from '@ryandur/sand';
 import {eventsSent} from './events-sent';
 import {threeItems} from './three-items';
@@ -9,9 +10,16 @@ import '../DragExhibit.css';
 type Props = {
   readonly accepts: boolean;
   readonly moves?: boolean;
+  readonly makesRoom?: boolean;
+  readonly readsOnDragOver?: boolean;
 };
 
-export const ThreeItemsWindow: FC<Props> = ({accepts, moves = false}) => {
+const hoverIn = ({clientX, currentTarget}: DragEvent<HTMLElement>) => {
+  const {left, width} = currentTarget.getBoundingClientRect();
+  return {pointer: clientX, left, width};
+};
+
+export const ThreeItemsWindow: FC<Props> = ({accepts, moves = false, makesRoom = false, readsOnDragOver = false}) => {
   const {items: {order, sent}, dispatch} = useThreeItems();
 
   return <figure className="little-window card hairline-outline rounded-corners">
@@ -23,7 +31,8 @@ export const ThreeItemsWindow: FC<Props> = ({accepts, moves = false}) => {
         if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) dispatch(threeItems.left);
       }}>
         {order.map(letter =>
-          <li className="little-box plan-blue hairline-outline rounded-corners" key={letter} draggable
+          <li className={classNames('little-box plan-blue hairline-outline rounded-corners', makesRoom && 'quarter-marked')}
+            key={letter} draggable
             onDragStart={event => {
               event.dataTransfer.effectAllowed = 'move';
               event.dataTransfer.setData('text/plain', letter);
@@ -34,7 +43,10 @@ export const ThreeItemsWindow: FC<Props> = ({accepts, moves = false}) => {
                 event.preventDefault();
                 event.dataTransfer.dropEffect = 'move';
               }
-              dispatch(threeItems.over(letter));
+              dispatch(threeItems.over(letter, {
+                hover: makesRoom ? hoverIn(event) : undefined,
+                read: readsOnDragOver ? event.dataTransfer.getData('text/plain') : undefined
+              }));
             }}
             onDrop={event => {
               event.preventDefault();
