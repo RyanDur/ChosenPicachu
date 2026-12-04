@@ -12,6 +12,7 @@
 }
 
 .story-card {
+  justify-self: stretch;
   padding: var(--base-x-1_5) var(--base-x-2);
 }
 
