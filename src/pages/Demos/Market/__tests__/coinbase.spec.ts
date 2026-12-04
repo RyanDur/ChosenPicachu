@@ -24,4 +24,8 @@ describe('a match whose numbers are blank', () => {
   test('should be refused when its size is only spaces, though Number reads them as 0', () => {
     expect(coinbase.decodeTrade(matchWith({size: '  '})).isNothing).toBe(true);
   });
+
+  test('should be refused when its price is too large, though Number reads it as Infinity', () => {
+    expect(coinbase.decodeTrade(matchWith({price: '1e400'})).isNothing).toBe(true);
+  });
 });
