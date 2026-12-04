@@ -7,13 +7,13 @@ const theStories = (): HTMLElement => screen.getByRole('list', {name: 'the stori
 
 const linesOf = (card: HTMLElement): string[] => [
   ...within(card).getAllByRole('paragraph'),
-  within(card).getByRole('heading', {level: 4}),
+  within(card).getByRole('heading', {level: 3}),
   within(card).getByRole('link')
 ].sort(inDocumentOrder).map(line => line.textContent ?? '');
 
 export const tableStories = {
   cards: (): string[][] => within(theStories()).getAllByRole('listitem').map(linesOf),
-  headings: (): string[] => within(theStories()).getAllByRole('heading', {level: 4}).map(heading => heading.textContent ?? ''),
+  headings: (): string[] => within(theStories()).getAllByRole('heading', {level: 3}).map(heading => heading.textContent ?? ''),
   paragraphsOf: (story: number): string[] => within(within(theStories()).getAllByRole('listitem')[story - 1])
     .getAllByRole('paragraph').map(paragraph => paragraph.textContent ?? ''),
   paragraphs: (): string[] => screen.getAllByRole('paragraph').map(paragraph => paragraph.textContent ?? ''),
