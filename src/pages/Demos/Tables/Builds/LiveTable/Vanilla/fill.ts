@@ -17,6 +17,7 @@ const says = (path: Element, step: number, words: string): void => {
 const tell = (path: Element, state: MarketState): void => {
   says(path, 2, tradePathSaid.action(marketReads.lastDelivery(state)));
   says(path, 3, tradePathSaid.store(marketReads.tradesInTheHour(state)));
+  says(path, 4, tradePathSaid.read);
   says(path, 5, tradePathSaid.table(marketReads.cellsWritten(state)));
 };
 

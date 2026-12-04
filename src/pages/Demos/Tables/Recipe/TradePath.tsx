@@ -11,7 +11,7 @@ export const TradePath: FC = () => {
     {name: '1 · the socket', says: 'a message passes its checks'},
     {name: '2 · an action', says: tradePathSaid.action(useMarketRead(marketReads.lastDelivery))},
     {name: '3 · the store', says: tradePathSaid.store(useMarketRead(marketReads.tradesInTheHour))},
-    {name: '4 · a read', says: '5 rows worked out from them'},
+    {name: '4 · a read', says: tradePathSaid.read},
     {name: '5 · the table', says: tradePathSaid.table(useMarketRead(marketReads.cellsWritten))}
   ];
   return <figure className="trade-path-drawing">
