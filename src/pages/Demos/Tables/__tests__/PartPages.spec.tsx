@@ -1,9 +1,10 @@
-import {render, waitFor, within} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {not} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
+import {stillTable} from '@pages/Demos/Tables/Builds/__test_support/still-table';
 import {explanation, listings, recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {titleAbove} from '@__test_support/title-above';
 import {outOfReadingOrder} from '@__test_support/reading-order';
@@ -708,7 +709,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     const live = demoPage.part(theLiveTable);
     expect(outOfReadingOrder([
-      within(live).getByRole('region', {name: 'the live table'}),
+      stillTable.regionIn(live),
       recipeFolds.story(live, theStoreStory)
     ])).toEqual([]);
   });

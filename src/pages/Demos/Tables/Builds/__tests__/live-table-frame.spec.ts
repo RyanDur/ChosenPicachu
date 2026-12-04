@@ -8,6 +8,7 @@ import {broadcast, Feed, hangUp, listeningFeed, tradeFrame} from '@pages/Demos/_
 import liveHtml from '../LiveTable/Vanilla/live-table.html?raw';
 import {liveFill} from '../LiveTable/Vanilla';
 import {stillTable} from '../__test_support/still-table';
+import {tradePath} from '../__test_support/trade-path';
 import {ticked} from '../../__test_support/ticked';
 
 const now = 1700000000000;
@@ -136,7 +137,7 @@ describe('the live frame', () => {
   test('fills its numbers even with no path of a trade above it', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     document.body.innerHTML = liveHtml;
-    const thePath = screen.getByRole('list', {name: 'The path of a trade'});
+    const thePath = await tradePath.found();
     const withoutThePath = [...document.body.children].filter(part => not(part.contains(thePath)))
       .map(({outerHTML}) => outerHTML);
     await standStreaming(environment, withoutThePath.join(''));
@@ -154,36 +155,32 @@ describe('the live frame', () => {
   });
 
   describe('the path of a trade', () => {
-    const thePath = (): HTMLElement => screen.getByRole('list', {name: 'The path of a trade'});
-    const theStep = (name: string): HTMLElement => within(thePath()).getAllByRole('listitem')
-      .filter(step => within(step).getByRole('strong').textContent === name)[0];
-
     test('names the five steps of a trade’s path, in order', async () => {
       tradeHistoryAnswers([]);
       await standStreaming();
 
-      expect(within(thePath()).getAllByRole('listitem').map(step => within(step).getByRole('strong').textContent))
+      expect(await tradePath.stepNames())
         .toEqual(['1 · the socket', '2 · an action', '3 · the store', '4 · a read', '5 · the table']);
     });
 
     test('tells each step its own line, wherever the page writes it', async () => {
       tradeHistoryAnswers([]);
       document.body.innerHTML = liveHtml;
-      const [, action, store] = within(thePath()).getAllByRole('listitem');
+      const [, action, store] = await tradePath.allSteps();
       action.before(store);
       const feed = await standStreaming(environment, document.body.innerHTML);
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-      await waitFor(() => expect(theStep('3 · the store')).toHaveTextContent('2 trades in the last hour'));
-      expect(theStep('2 · an action')).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC');
+      await waitFor(async () => expect(await tradePath.step('3 · the store')).toHaveTextContent('2 trades in the last hour'));
+      expect(await tradePath.step('2 · an action')).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC');
     });
 
     test('before the first trade, the action waits for one', async () => {
       tradeHistoryAnswers([]);
       await standStreaming();
 
-      expect(theStep('2 · an action')).toHaveTextContent('waiting for the first trade');
+      expect(await tradePath.step('2 · an action')).toHaveTextContent('waiting for the first trade');
     });
 
     test('the action names how many trades came together, and the newest', async () => {
@@ -192,7 +189,7 @@ describe('the live frame', () => {
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-      await waitFor(() => expect(theStep('2 · an action')).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC'));
+      await waitFor(async () => expect(await tradePath.step('2 · an action')).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC'));
     });
 
     test('the store counts the trades the frame’s own store holds for the last hour', async () => {
@@ -201,14 +198,14 @@ describe('the live frame', () => {
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-      await waitFor(() => expect(theStep('3 · the store')).toHaveTextContent('2 trades in the last hour'));
+      await waitFor(async () => expect(await tradePath.step('3 · the store')).toHaveTextContent('2 trades in the last hour'));
     });
 
     test('the table counts only the cells that leave their dash once an empty recent past arrives', async () => {
       tradeHistoryAnswers([]);
       await standStreaming();
 
-      await waitFor(() => expect(theStep('5 · the table')).toHaveTextContent('20 of 30 cells written'));
+      await waitFor(async () => expect(await tradePath.step('5 · the table')).toHaveTextContent('20 of 30 cells written'));
     });
   });
 });

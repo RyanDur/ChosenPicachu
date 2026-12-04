@@ -13,6 +13,7 @@ export const stillTable = {
   columnNames,
   rowNames: (): string[] => within(table()).getAllByRole('rowheader').map(textOf),
   found: (): Promise<HTMLElement> => screen.findByRole('table', {name: tableName}),
+  regionIn: (holder: HTMLElement): HTMLElement => within(holder).getByRole('region', {name: 'the live table'}),
   cellAt,
   numberAt: (lookback: string, measure: string): string => maybe(cellAt(lookback, measure)).map(textOf).orElse(''),
   numbersOf: (lookback: string): string[] => cellsOf(lookback).slice(1).map(textOf),

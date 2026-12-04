@@ -1,19 +1,16 @@
-import {render, screen, waitFor, within} from '@testing-library/react';
+import {render, screen, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryRefuses} from '@__test_support/server';
 import {demosAt, feedIsSubscribed} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {stillTable} from '../Builds/__test_support/still-table';
+import {tradePath} from '../Builds/__test_support/trade-path';
 import {ticked} from '../__test_support/ticked';
 
 const theLivePart = demosAt('tables/the-live-table-and-the-store', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
 const now = 1700000000000;
-
-const theStep = async (name: string): Promise<HTMLElement> =>
-  within(await screen.findByRole('list', {name: 'The path of a trade'})).getAllByRole('listitem')
-    .filter(step => within(step).getByRole('strong').textContent === name)[0];
 
 const theLivePartStreaming = async () => {
   tradeHistoryAnswers([]);
@@ -27,7 +24,7 @@ describe('the live table on its part', () => {
   test('shows the path of a trade in the vanilla world before its frame stands', async () => {
     render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
-    expect(await screen.findByRole('list', {name: 'The path of a trade'})).toBeInTheDocument();
+    expect(await tradePath.found()).toBeInTheDocument();
   });
 
   test('fills its numbers from the market’s recent trades', async () => {
@@ -50,22 +47,20 @@ describe('the live table on its part', () => {
   test('names the five steps of a trade’s path, in order', async () => {
     render(<TestApp at={theLivePart}/>);
 
-    const path = await screen.findByRole('list', {name: 'The path of a trade'});
-
-    expect(within(path).getAllByRole('listitem').map(step => within(step).getByRole('strong').textContent))
+    expect(await tradePath.stepNames())
       .toEqual(['1 · the socket', '2 · an action', '3 · the store', '4 · a read', '5 · the table']);
   });
 
   test('before the first trade, the path’s action waits for one', async () => {
     await theLivePartStreaming();
 
-    expect(await theStep('2 · an action')).toHaveTextContent('waiting for the first trade');
+    expect(await tradePath.step('2 · an action')).toHaveTextContent('waiting for the first trade');
   });
 
   test('the path’s action names a lone trade’s side and size', async () => {
     const feed = await theLivePartStreaming();
 
-    const action = await theStep('2 · an action');
+    const action = await tradePath.step('2 · an action');
 
     broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
 
@@ -75,7 +70,7 @@ describe('the live table on its part', () => {
   test('the path’s action names how many trades came together, and the newest', async () => {
     const feed = await theLivePartStreaming();
 
-    const action = await theStep('2 · an action');
+    const action = await tradePath.step('2 · an action');
 
     broadcast(feed, [tradeFrame(50001, now - 2, '0.1', 'sold'), tradeFrame(50002, now - 1, '0.3', 'sold'),
       tradeFrame(50003, now, '0.2', 'bought')]);
@@ -86,7 +81,7 @@ describe('the live table on its part', () => {
   test('the path’s action names the newest trade by its time, when a batch comes out of order', async () => {
     const feed = await theLivePartStreaming();
 
-    const action = await theStep('2 · an action');
+    const action = await tradePath.step('2 · an action');
 
     broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought'), tradeFrame(50002, now - 1, '0.3', 'sold')]);
 
@@ -96,7 +91,7 @@ describe('the live table on its part', () => {
   test('the path’s store counts the trades it holds for the last hour', async () => {
     const feed = await theLivePartStreaming();
 
-    const store = await theStep('3 · the store');
+    const store = await tradePath.step('3 · the store');
 
     broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
@@ -106,7 +101,7 @@ describe('the live table on its part', () => {
   test('the path’s store counts a lone trade as one', async () => {
     const feed = await theLivePartStreaming();
 
-    const store = await theStep('3 · the store');
+    const store = await tradePath.step('3 · the store');
 
     broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
 
@@ -116,7 +111,7 @@ describe('the live table on its part', () => {
   test('the path’s table counts only the cells that leave their dash once an empty recent past arrives', async () => {
     await theLivePartStreaming();
 
-    const table = await theStep('5 · the table');
+    const table = await tradePath.step('5 · the table');
 
     await waitFor(() => expect(table).toHaveTextContent('20 of 30 cells written'));
   });
