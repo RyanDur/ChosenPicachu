@@ -45,7 +45,7 @@ const scripts: Record<TheDrop, Line[]> = {
     ...lines.marked([
       lines.plain('item.ondragstart = (event) => {'),
       lines.plain('  const data = event.dataTransfer;'),
-      lines.plain('  data.setData(\'text/plain\', item.id);'),
+      lines.plain('  data.setData(\'text/plain\', item.textContent);'),
       lines.plain('};')
     ]),
     ...acceptingLines,
@@ -54,7 +54,7 @@ const scripts: Record<TheDrop, Line[]> = {
     ...lines.marked([
       lines.plain('  const data = event.dataTransfer;'),
       lines.plain('  const lifted = data.getData(\'text/plain\');'),
-      lines.plain('  move(lifted, item.id);'),
+      lines.plain('  move(lifted, item.textContent);'),
       lines.plain('};')
     ])
   ]
