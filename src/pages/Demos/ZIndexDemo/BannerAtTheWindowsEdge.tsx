@@ -215,6 +215,7 @@ const theListsRules = (lands?: Landing) => (travel: Travel): Line[] => [
 const theRoom = (travel: Travel, from?: Side) => (room: Timing): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
+    ...carve.unit(sheet, ':where(.room-before, .room-with) {'),
     ...carve.unit(sheet, sideways.has(travel)
       ? ':where(.room-before, .room-with):where(.goes-right'
       : ':where(.room-before, .room-with):where(.goes-down'),
