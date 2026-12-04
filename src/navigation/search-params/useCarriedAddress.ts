@@ -22,13 +22,13 @@ export const useCarriedAddress = (): Carried => {
   const {pathname} = useLocation();
   const hydrated = useHydrated();
   const carriedTo = (to: string, leaving: string[] = []): string => {
-    const [address, written] = to.split('#');
-    const [path, own = ''] = address.split('?');
+    const [pathAndQuery, fragment] = to.split('#');
+    const [path, ownQuery = ''] = pathAndQuery.split('?');
     const toward = empty(path) ? pathname : path;
     const kept = hydrated ? placesKept.carriedOn(shown, pathname, toward) : new URLSearchParams();
     leaving.forEach(name => kept.delete(name));
-    const search = addressQuery.from(carriedWith(kept, new URLSearchParams(own)));
-    return `${path}${search}${maybe(written).map(id => `#${id}`).orElse('')}`;
+    const search = addressQuery.from(carriedWith(kept, new URLSearchParams(ownQuery)));
+    return `${path}${search}${maybe(fragment).map(id => `#${id}`).orElse('')}`;
   };
   return {
     toward: to => ({address: carriedTo(to)}),
