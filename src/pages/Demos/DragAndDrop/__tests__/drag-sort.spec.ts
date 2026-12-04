@@ -29,6 +29,16 @@ describe('a landed drag', () => {
 describe('a drop', () => {
   const resting = dragSort.initial({items: ['A', 'B', 'C'], animated: true});
 
+  it('is accepted while one of the list’s own items is held', () => {
+    const lifted = dragSort.reduce(resting, dragSortChange.lifted('A'));
+
+    expect(dragSort.accepts(lifted.held)).toBe(true);
+  });
+
+  it('is refused while none of the list’s own items is held, as when the drag came from elsewhere', () => {
+    expect(dragSort.accepts(resting.held)).toBe(false);
+  });
+
   it('a drop that moves items still sliding is ignored', () => {
     const lifted = dragSort.reduce(resting, dragSortChange.lifted('A'));
     const hovered = dragSort.reduce(lifted, dragSortChange.hovered(2));

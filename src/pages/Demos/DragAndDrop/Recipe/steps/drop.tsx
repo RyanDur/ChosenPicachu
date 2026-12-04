@@ -14,8 +14,8 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
         calls <Mdn path="Web/API/Event/preventDefault">preventDefault</Mdn>, the method that tells the browser not to do
         what it would by default. It calls it only while one of the list’s own items is held, so a drag from elsewhere
         on the page is still refused: <code className="monospaced">held</code> is the item of this list the reader is
-        holding, or nothing, and <code className="monospaced">map</code> calls <code
-        className="monospaced">preventDefault</code> only when there is one. The default is to refuse the drop, so
+        holding, or nothing. <code className="monospaced">accepts</code> says yes only when there is one, and only
+        then does the handler call <code className="monospaced">preventDefault</code>. The default is to refuse the drop, so
         preventing it accepts the drop, and nothing else stops the cancel.</Says>
       <Says>The item’s dragover handler also sets <Mdn path="Web/API/DataTransfer/dropEffect">dropEffect</Mdn>, a
         property of dataTransfer. It is optional and only picks the cursor, and its value has to be one of the effects
@@ -26,8 +26,8 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
-        ...carve.between(listSource, '<ol aria-label="sortable list"', 'onDrop={dragSort.acceptHeld(sort.held)}'), lines.blank,
-        ...carve.unit(sources.dragSort, 'const acceptHeld'), lines.blank,
+        ...carve.between(listSource, '<ol aria-label="sortable list"', '}}'), lines.blank,
+        ...carve.unit(sources.dragSort, 'const accepts'), lines.blank,
         ...carve.between(itemSource, 'onDragOver={event => held.map(() => {', '})}')
       ]}/>
     </Codes>
