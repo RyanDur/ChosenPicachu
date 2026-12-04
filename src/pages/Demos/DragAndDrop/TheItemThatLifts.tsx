@@ -72,8 +72,8 @@ export const TheItemThatLifts: FC = () => {
       <Verdict aria-label="what pressing and pulling does">{verdict}</Verdict>
       <p className="paragraph">{how}</p>
       {lifts && <>
-        <ResultLine label="What it costs:">every press on an item now starts a lift, so the text in it can no longer
-          be selected. We come back to that with a grip.</ResultLine>
+        <ResultLine label="What it costs:">every press and pull on an item now starts a lift, so the text in it can
+          no longer be selected by dragging across it. We come back to that with a grip.</ResultLine>
         <ResultLine label="What stays the browser’s:">the drag image and the cursor. No property restyles
           them.</ResultLine>
       </>}

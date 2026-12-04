@@ -127,8 +127,8 @@ describe('the item that lifts', () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(await listItemThatDrags.resultLine('What it costs:')).toHaveTextContent(new RegExp(
-      '^What it costs: every press on an item now starts a lift, so the text in it can no longer be selected\\. ' +
-      'We come back to that with a grip\\.$'));
+      '^What it costs: every press and pull on an item now starts a lift, so the text in it can no longer be ' +
+      'selected by dragging across it\\. We come back to that with a grip\\.$'));
   });
 
   test('should say what stays the browser’s', async () => {
