@@ -5,7 +5,7 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
-import {WorkingCode} from '../../Recipe';
+import {Mdn, WorkingCode} from '../../Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
@@ -26,9 +26,11 @@ const exhibitName = 'The messages, as they arrive';
 
 const TheFeed: FC = () =>
   <section className="open-a-socket">
-    <p className="paragraph">A page usually asks and the server answers, once. We open a <DemoLink
-      to={chartsBook.address(chartsBook.drawTheChart)}><code className="monospaced">WebSocket</code></DemoLink> to the
-      exchange and ask for one product’s matches. A match is one trade.</p>
+    <p className="paragraph">A page usually asks and the server answers, once. We open a <Mdn
+      path="Web/API/WebSocket"><code className="monospaced">WebSocket</code></Mdn> to the exchange, a connection the
+      server can keep sending on, which <DemoLink
+      to={chartsBook.address(chartsBook.drawTheChart)}>part 1</DemoLink> first uses, and ask for one product’s
+      matches. A match is one trade.</p>
     <p className="paragraph">Each message arrives as JSON, the text format the exchange writes its messages in, and is
       checked three ways before it counts as a trade. We write the checks in a style called railway oriented
       programming. The code runs along one track while every check passes. A message that fails a check moves to a
