@@ -4,6 +4,7 @@ import {LiveTable, useLiveSnapshot} from './Builds/LiveTable';
 import {TableSnapshot} from './Builds/StillTable';
 import {liveTableFrame} from './Builds/LiveTable/Vanilla';
 import {TableFrame, TableFrameSource} from './Frame';
+import {TradePathBeforeTheFirstTrade} from './Recipe';
 
 const ReactLiveTable: FC = () =>
   <TableSnapshot value={useLiveSnapshot()}>
@@ -11,5 +12,7 @@ const ReactLiveTable: FC = () =>
   </TableSnapshot>;
 
 export const LiveTableInItsWorld: FC = () => useControls().world === 'vanilla'
-  ? <TableFrameSource value={liveTableFrame}><TableFrame><LiveTable/></TableFrame></TableFrameSource>
+  ? <TableFrameSource value={liveTableFrame}>
+    <TableFrame><TradePathBeforeTheFirstTrade/><LiveTable/></TableFrame>
+  </TableFrameSource>
   : <ReactLiveTable/>;
