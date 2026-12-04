@@ -8,3 +8,4 @@ export {pageFoot} from './foot';
 export {partsIndex} from './parts-index';
 export {partsFold} from './parts-fold';
 export {dials} from './dials';
+export {exhibitSamples} from './exhibit-samples';

@@ -2,6 +2,7 @@ import {computeAccessibleName} from 'dom-accessibility-api';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {listings} from '@pages/Demos/Recipe/__test_support';
+import {exhibitSamples} from '@pages/Demos/__test_support';
 
 type KindOfItemIs = 'a plain item' | 'draggable';
 
@@ -10,9 +11,6 @@ type ResultLabel = 'What it costs:' | 'What stays the browser’s:';
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A list item that drags'});
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The item that lifts'});
-
-const theHtml = async (): Promise<HTMLElement> => within(await theExhibit()).getAllByRole('figure')
-  .filter(sample => (sample.textContent ?? '').startsWith('HTML'))[0];
 
 export const listItemThatDrags = {
   place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Drag sort · part \d+ of \d+$/),
@@ -32,7 +30,8 @@ export const listItemThatDrags = {
     within(await theExhibit()).getByText(/^(When the drag starts|A list item is not draggable)/),
   resultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
     within(await theExhibit()).queryByRole('status', {name: label}),
-  marksInTheHtml: async (): Promise<HTMLElement[]> => within(await theHtml()).queryAllByRole('mark'),
+  marksInTheHtml: async (): Promise<HTMLElement[]> =>
+    exhibitSamples.marksIn(exhibitSamples.htmlSamples(await theExhibit())),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
   foot: async (): Promise<HTMLElement> => within(await theExhibit()).getAllByRole('paragraph')
     .filter(({textContent}) => (textContent ?? '').startsWith('The item that lifts.'))[0]
