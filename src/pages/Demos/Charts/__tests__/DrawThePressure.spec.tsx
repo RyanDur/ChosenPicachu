@@ -79,4 +79,10 @@ describe('drawing the pressure', () => {
       ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')]
     ]);
   });
+
+  test('should show the HTML that draws the pressure, found by its heading', async () => {
+    render(<TestApp at={thePressurePage}/>);
+
+    expect(await drawThePressure.htmlListing()).toBeInTheDocument();
+  });
 });

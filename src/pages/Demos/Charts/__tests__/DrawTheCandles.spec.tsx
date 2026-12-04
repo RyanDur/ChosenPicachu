@@ -69,4 +69,10 @@ describe('drawing the candles', () => {
       ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')]
     ]);
   });
+
+  test('should show the HTML that draws the candles, found by its heading', async () => {
+    render(<TestApp at={theCandlesPage}/>);
+
+    expect(await drawTheCandles.htmlListing()).toBeInTheDocument();
+  });
 });
