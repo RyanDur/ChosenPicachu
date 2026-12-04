@@ -93,7 +93,7 @@ const scriptPieces = <AnnotatedListing heading="Script · under each piece, what
       arrow key walks it one place.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(aggregationsSource, 'onColumnMoved={({column, to})',
+    <PieceCode><InkedLines label="HTML" lines={carve.between(aggregationsSource, 'onColumnMoved={({column, to})',
       'onColumnMoved={({column, to})')}/></PieceCode>
     <PieceNote when="Runs each time a column changes places.">The page’s answer. When the table says a column moved,
       the page dispatches the action above to its own store, the one that holds the trades.</PieceNote>
