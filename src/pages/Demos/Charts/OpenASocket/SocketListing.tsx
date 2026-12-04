@@ -1,8 +1,10 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
+import {DemoLink} from '@pages/Demos/DemoLink';
 import {AnnotatedListing, carve, InkedLines, Line, lines, Piece, PieceCode, PieceNote} from '../../Recipe';
 import exchangeSource from '../../Market/exchange.ts?sample';
 import coinbaseSource from '../../Market/coinbase.ts?sample';
+import {maybeTaughtAt} from '../maybe-taught';
 
 const withoutTheBatching = (carved: readonly Line[]): Line[] => carved.filter(({text}) => not(text.includes('arriving.')));
 
@@ -24,9 +26,9 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, '.onMessage(event', '.onMessage(event')}/>
     </PieceCode>
-    <PieceNote when="Runs on every message.">Receive. decodeTrade hands back a Maybe: a box that holds a trade, or
-      holds nothing. map runs its function only when the box holds a trade, so a message that failed a check is never
-      passed to the page.</PieceNote>
+    <PieceNote when="Runs on every message.">Receive. decodeTrade hands back a Maybe, a value that may be
+      there or not, which the <DemoLink to={maybeTaughtAt}>Price line part</DemoLink> teaches in full. map runs its
+      function only when there is a trade, so a message that failed a check is never passed to the page.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS"
