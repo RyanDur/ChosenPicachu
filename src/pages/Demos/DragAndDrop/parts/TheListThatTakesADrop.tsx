@@ -2,6 +2,8 @@ import {FC, useState} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
+import {TabLink} from '@pages/Demos/TabLink';
+import {DemoTopics} from '@pages/Demos';
 import {eventsSent} from './events-sent';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
@@ -93,7 +95,7 @@ export const TheListThatTakesADrop: FC = () => {
   return <Exhibit name="The list that takes a drop">
     <figure className="drag-exhibit code-beside-window field">
       <p className="paragraph">During a drag the browser keeps telling the page where the pointer is. It does that
-        with events. An event is the browser telling the page that something happened, and <code
+        with <TabLink to={DemoTopics.zIndex}>events</TabLink>, messages it sends when something happens, and <code
         className="monospaced">dragover</code> is the one it sends, again and again, to whatever the pointer is
         over.</p>
       <p className="paragraph">By default a list item, like most elements, refuses a drop. A field that takes text,
