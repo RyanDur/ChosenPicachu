@@ -1,7 +1,10 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote} from '../../Recipe';
+import {not} from '@ryandur/sand';
+import {AnnotatedListing, carve, InkedLines, Line, lines, Piece, PieceCode, PieceNote} from '../../Recipe';
 import exchangeSource from '../../Market/exchange.ts?sample';
 import coinbaseSource from '../../Market/coinbase.ts?sample';
+
+const withoutTheBatching = (carved: readonly Line[]): Line[] => carved.filter(({text}) => not(text.includes('arriving.')));
 
 export const SocketListing: FC = () => <AnnotatedListing heading="Script · what it means, and when it runs">
   <Piece>
@@ -55,15 +58,16 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...carve.between(exchangeSource, '.onClose(() => {', 'onTrouble(trouble);'), lines.plain('});')
+      ...withoutTheBatching(carve.between(exchangeSource, '.onClose(() => {', 'onTrouble(trouble);')), lines.plain('});')
     ]}/></PieceCode>
     <PieceNote when="Runs if the exchange hangs up or refuses.">Fail. onClose runs when a connection that opened comes
       to an end. onFailure runs when it never opens, with the reason made in the Open step. Either way the page records
       that the feed has failed, and reports what went wrong.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, 'return () => {', '};')}/></PieceCode>
-    <PieceNote when="Runs when the reader leaves the charts.">Stop. A way to close the connection, and drop the trades
-      held for the next paint. A close we ask for is quiet: neither onClose nor onFailure runs.</PieceNote>
+    <PieceCode><InkedLines label="TS"
+      lines={withoutTheBatching(carve.between(exchangeSource, 'return () => {', '};'))}/></PieceCode>
+    <PieceNote when="Runs when the reader leaves the charts.">Stop. A way to close the connection. A close we ask for is
+      quiet: neither onClose nor onFailure runs.</PieceNote>
   </Piece>
 </AnnotatedListing>;
