@@ -1,3 +1,4 @@
+import {nothing, some} from '@ryandur/sand';
 import {Happened, threeItems} from '../three-items';
 
 const after = (...happenings: Happened[]) => happenings.reduce(threeItems.next, threeItems.untouched);
@@ -9,45 +10,45 @@ const pointerAt = (pointerX: number, drawnAt = 1) => ({...box, pointerX, drawnAt
 describe('the three items', () => {
   it('move an item lifted from the list to where it lands', () => {
     const {order} = after(
-      threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', 'A'));
+      threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', some('A')));
 
     expect(order).toEqual(['B', 'C', 'A']);
   });
 
   it('move an item lifted from lower in the list up to where it lands', () => {
     const {order} = after(
-      threeItems.started('C'), threeItems.over('A'), threeItems.dropped('A', 'C'));
+      threeItems.started('C'), threeItems.over('A'), threeItems.dropped('A', some('C')));
 
     expect(order).toEqual(['C', 'A', 'B']);
   });
 
   it('keep their order when a drop reads nothing from the payload', () => {
-    const {order} = after(threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C'));
+    const {order} = after(threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', nothing()));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('keep their order for text that names an item but was dragged from outside the list', () => {
-    const {order} = after(threeItems.over('A'), threeItems.dropped('A', 'B'));
+    const {order} = after(threeItems.over('A'), threeItems.dropped('A', some('B')));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('keep their order for text from outside dropped straight after an item’s drag ended', () => {
     const {order} = after(
-      threeItems.started('A'), threeItems.ended, threeItems.dropped('C', 'B'));
+      threeItems.started('A'), threeItems.ended, threeItems.dropped('C', some('B')));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('keep their order when a drop, while an item is held, carries nothing', () => {
-    const {order} = after(threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', ''));
+    const {order} = after(threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', some('')));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('keep their order when a drop, while an item is held, carries text the list does not hold', () => {
-    const {order} = after(threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', 'hello'));
+    const {order} = after(threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', some('hello')));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
@@ -119,7 +120,7 @@ describe('the three items', () => {
     const {readDuringTheDrag} = after(
       threeItems.started('A'),
       threeItems.over('C', {readDuringTheDrag: ''}),
-      threeItems.dropped('C', 'A'),
+      threeItems.dropped('C', some('A')),
       threeItems.ended);
 
     expect(readDuringTheDrag).toBe('');
