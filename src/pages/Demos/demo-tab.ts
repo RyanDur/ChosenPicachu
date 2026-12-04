@@ -35,7 +35,7 @@ const next = (topic: DemoTopics): Maybe<DemoTopics> => maybe(course[course.index
 
 const formerTabs: ReadonlyMap<string, DemoTopics> = new Map([['dragAndDrop', DemoTopics.dragAndDrop]]);
 
-const topicAt = (segment?: string): Maybe<DemoTopics> =>
+const topicAt = (segment: string): Maybe<DemoTopics> =>
   maybe(course.find(topic => topic === segment));
 
 const topicOf = (tab = ''): DemoTopics =>
@@ -49,7 +49,7 @@ type DemoTab = {
   currentAt: (pathname: string, topic: DemoTopics) => 'page' | 'true';
   names: Record<DemoTopics, string>;
   points: Record<DemoTopics, string>;
-  topicAt: (segment?: string) => Maybe<DemoTopics>;
+  topicAt: (segment: string) => Maybe<DemoTopics>;
   topicOf: (tab?: string) => DemoTopics;
 };
 

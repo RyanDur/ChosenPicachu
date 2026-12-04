@@ -2,10 +2,11 @@ import {FC, PropsWithChildren} from 'react';
 import {Paths} from '@navigation';
 import {CarriedLink} from '@navigation/carried-link';
 import {useBannerWhileShown} from '@banners';
+import {closedListings} from './closed-listings';
 
 const closed = 'This room is closed.';
 
-export const PageError: FC<PropsWithChildren> = ({children = 'Something in this room broke. The rest of the site is open.'}) => {
+export const PageError: FC<PropsWithChildren> = ({children = closedListings.room.description}) => {
   useBannerWhileShown(closed);
 
   return <section className="prose" aria-labelledby="closed-room">
