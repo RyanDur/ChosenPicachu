@@ -389,14 +389,14 @@ describe('a list of charts', () => {
       return recipeFolds.story(document.body, 'The trader can watch the price move, live');
     };
 
-    test('should send the reader to part 2, where Maybe is taught', async () => {
+    test('should send the reader to part 3 for fetching the past and joining it to the live trades', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      await chartsDesk.followInStory(story, 'Maybe');
+      await chartsDesk.followInStory(story, 'Part 3');
 
-      expect(await demoPage.findTitle('Open a socket')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
+      expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('join-the-past'));
     });
 
     test('should send the reader to part 2 for the socket and its checks', async () => {
