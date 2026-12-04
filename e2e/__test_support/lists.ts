@@ -62,20 +62,9 @@ export const sortableList = (page: Page) => {
       await grip.dragTo(items.nth(1),
         {force: true, sourcePosition: {x: box.width / 2 + fingertipMiss, y: box.height / 2}});
     },
-    // what the engine fired while an item was carried, for a failing journey's report: CI's WebKit is the only engine
-    // the carry hangs in
-    dragEventsSeen: (): Promise<string> => page.evaluate(() => document.documentElement.dataset.dragLog ?? 'no drag event was heard'),
     carry: async (item: string, onto: string): Promise<Carried> => {
       const from = await middleOf(await pressable(gripFor(item)));
       const to = await pastTheMiddleOf(seatOf(onto), from);
-      await page.evaluate(() => {
-        const root = document.documentElement;
-        const logged = (event: Event): void => {
-          const target = event.target instanceof Element ? `${event.target.tagName.toLowerCase()} ${(event.target.textContent ?? '').trim().slice(0, 16)}` : 'document';
-          root.dataset.dragLog = `${root.dataset.dragLog ?? ''}${Math.round(event.timeStamp)} ${event.type} ${target}\n`;
-        };
-        ['dragstart', 'dragenter', 'dragover', 'dragleave', 'drop', 'dragend'].forEach(type => document.addEventListener(type, logged, true));
-      });
       await page.mouse.move(from.x, from.y);
       await page.mouse.down();
       await page.mouse.move(from.x + 10, from.y, {steps: 3});
