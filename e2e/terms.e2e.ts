@@ -28,7 +28,7 @@ test.describe('tapping a term', {tag: '@iPhone'}, () => {
 
   test('a tap on middleware shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'middleware'));
 
-  test('a tap on survey, in a story opened by a tap, shows its definition', ({page}) => aTapInAStoryOpenedByATapShowsTheDefinition(page, 'tables/column', 'The trader can move a column', 'survey'));
+  test('a tap on survey, in a story opened by a tap, shows its definition', ({page}) => aTapInAStoryOpenedByATapShowsTheDefinition(page, 'tables/row', 'The trader can move a row', 'survey'));
 
   test('a tap on reducer shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'reducer'));
 
