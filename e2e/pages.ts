@@ -154,7 +154,7 @@ export const pages: readonly SitePage[] = [
   },
   {name: 'where it may land', path: 'demos/drag-and-drop/where-it-may-land/', ready: 'main', budgeted: true},
   {name: 'the order changes', path: 'demos/drag-and-drop/the-order-changes/', ready: 'main', budgeted: true},
-  {name: 'making room', path: 'demos/drag-and-drop/making-room/', ready: 'main'},
+  {name: 'making room', path: 'demos/drag-and-drop/making-room/', ready: 'main', budgeted: true},
   {name: 'users', path: 'users/', ready: 'table', budgeted: true},
   {
     name: 'gallery',
