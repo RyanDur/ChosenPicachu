@@ -5,6 +5,7 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
+import {OffersAChart} from '@pages/Demos/OffersAChart';
 import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
 import {FeedProvider, MessagesAtTheStart} from '../OpenASocket';
@@ -16,17 +17,18 @@ const exhibitName = 'The chart, drawn by the feed';
 
 export const GroupTradesIntoBuckets: FC = () =>
   <MessagesAtTheStart.Provider value={9}>
-    <ThePart value={chartsBookPlace.partOf(chartsBook.groupTradesIntoBuckets)}><PartSection>
-      <PartItself>
-        <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.groupTradesIntoBuckets].says}</p></PartOpening>
-        <section className="part-demo tutorials"><FeedProvider>
-          <Exhibit name={exhibitName}>
-            <DrawnByTheFeed/>
-            <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> The chart chosen in the index, drawn
-              from trades as they arrive.</ExhibitFoot>
-          </Exhibit>
-        </FeedProvider></section>
-        <PartFoot/>
-      </PartItself>
-    </PartSection></ThePart>
+    <ThePart value={chartsBookPlace.partOf(chartsBook.groupTradesIntoBuckets)}>
+      <OffersAChart.Provider value={true}><PartSection>
+        <PartItself>
+          <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.groupTradesIntoBuckets].says}</p></PartOpening>
+          <section className="part-demo tutorials"><FeedProvider>
+            <Exhibit name={exhibitName}>
+              <DrawnByTheFeed/>
+              <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> The chart chosen in the index, drawn
+                from trades as they arrive.</ExhibitFoot>
+            </Exhibit>
+          </FeedProvider></section>
+          <PartFoot/>
+        </PartItself>
+      </PartSection></OffersAChart.Provider></ThePart>
   </MessagesAtTheStart.Provider>;

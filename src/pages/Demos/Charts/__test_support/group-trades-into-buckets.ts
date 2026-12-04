@@ -21,5 +21,8 @@ export const groupTradesIntoBuckets = {
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: pill})),
   bringTheNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
-  wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds)
+  wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
+  drawingNamed: async (name: string): Promise<HTMLElement> => within(await theExhibit()).getByRole('figure', {name}),
+  drawingSays: async (words: string | RegExp): Promise<HTMLElement> =>
+    within(within(await theExhibit()).getByRole('figure', {name: /^The drawing · /})).getByText(words)
 };

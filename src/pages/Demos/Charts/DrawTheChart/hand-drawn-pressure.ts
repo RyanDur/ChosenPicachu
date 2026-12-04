@@ -14,13 +14,13 @@ export type PressureDrawing = {
 const asPressure = ({bought, sold}: MadeUpBucket, at: number): PressureBucket =>
   ({openedAt: at * oneBucket, bought, sold});
 
-const ofBuckets = (count: number): PressureDrawing => {
-  const pressures = madeUpBuckets.slice(0, count).map(asPressure);
-  return {
-    pressures,
-    bars: pressureShapes.drawn(pressures, width, height, oneBucket),
-    peak: pressureShapes.heaviestSide(pressures)
-  };
-};
+const ofPressures = (pressures: readonly PressureBucket[], bucketMilliseconds: number): PressureDrawing => ({
+  pressures,
+  bars: pressureShapes.drawn(pressures, width, height, bucketMilliseconds),
+  peak: pressureShapes.heaviestSide(pressures)
+});
 
-export const handDrawnPressure = {width, height, ofBuckets};
+const ofBuckets = (count: number): PressureDrawing =>
+  ofPressures(madeUpBuckets.slice(0, count).map(asPressure), oneBucket);
+
+export const handDrawnPressure = {width, height, ofPressures, ofBuckets};
