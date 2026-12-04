@@ -4,7 +4,8 @@ import type {Page} from '@playwright/test';
 const released = 'hydration-released';
 const untilReleased = `await new Promise(resolve => addEventListener('${released}', resolve, {once: true}));\n`;
 
-// goto waits for the load event, and every chunk is preloaded before it
+// goto waits for the load event, and every chunk is preloaded before it, so only the entry script can hold
+// hydration back
 export const hydration = (page: Page) => ({
   holdBack: async (address: string): Promise<void> => {
     const html = await (await page.request.get(address)).text();

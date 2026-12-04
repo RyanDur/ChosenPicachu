@@ -3,7 +3,7 @@ const framesBeforeLandingAnyway = 120;
 const millisecondsLookingForTheTarget = 3000;
 
 // a fold's ::details-content opens a few frames after its open attribute and grows the page under a target that
-// is already laid out, and Chromium lists no animation for it
+// is already laid out, and Chromium lists no animation for it, so the landing waits for the page to stop growing
 export type Measured = {readonly top: number; readonly pageHeight: number; readonly visible: boolean};
 export type Watch = {readonly last?: Measured; readonly held: number; readonly waited: number; readonly since: number};
 
