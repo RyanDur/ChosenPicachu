@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, ReactNode} from 'react';
+import {FC, ReactNode} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classNames} from '@components';
 import {DemoTopics} from '@pages/Demos';
@@ -11,6 +11,8 @@ import {ClearfixTray} from './ClearfixTray';
 import {ParentPosition, Position} from '../ReaderSettings';
 import {MeasuredFrom, secondPosition} from './second-position';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {fillerBoxLook} from './fillerBoxLook';
+import {measuringDotLook} from './measuringDotLook';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './WhereSecondGoes.css';
@@ -105,9 +107,6 @@ const parentPositionChoices: Choice<ParentPosition>[] = [
   {words: 'not positioned', value: 'not-positioned'}
 ];
 
-const FillerBox: FC<PropsWithChildren> = ({children}) =>
-  <p className="little-box muted-dashed-outline rounded-corners caption">{children}</p>;
-
 const sixBoxes = Array.from({length: 6}, (_, at) => at);
 const fourBoxes = Array.from({length: 4}, (_, at) => at);
 
@@ -138,8 +137,6 @@ const rulesShown = (position: Position, measuredFrom: MeasuredFrom): Line[] => l
   ...measuredFrom === 'view' ? [lines.blank, ...carve.unit(whereSecondGoesCss, '.little-view.transformed {')] : []
 ]);
 
-const MeasuringDot: FC = () => <span className="measured-from alarm-dot" aria-hidden="true"/>;
-
 export const WhereSecondGoes: FC = () => {
   const {chosenPosition, chosenParentPosition, change} = useControls();
   const measuredFrom = secondPosition.measuredFrom(chosenPosition, chosenParentPosition);
@@ -165,14 +162,14 @@ export const WhereSecondGoes: FC = () => {
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
         <section className="little-view transformed">
-          {measuredFrom === 'view' && <MeasuringDot/>}
+          {measuredFrom === 'view' && <span className={measuringDotLook} aria-hidden="true"/>}
           {measuredFrom === 'scroll-edge' && <span className="sticking-edge alarm-backed" aria-hidden="true"/>}
           <section className="little-page focus-ringed" aria-label="The little page" tabIndex={0}>
-            {measuredFrom === 'little-page' && <MeasuringDot/>}
+            {measuredFrom === 'little-page' && <span className={measuringDotLook} aria-hidden="true"/>}
             <p className="page-top little-box muted-dashed-outline rounded-corners caption">the top of the page</p>
             <section className={classNames('parent little-parent plan-sand muted-dashed-outline rounded-corners',
               measuredFrom === 'parent' && 'positioned alarm-ringed')}>
-              {measuredFrom === 'parent' && <MeasuringDot/>}
+              {measuredFrom === 'parent' && <span className={measuringDotLook} aria-hidden="true"/>}
               <p className="little-box plan-blue hairline-outline rounded-corners">First</p>
               <p className={classNames('second little-box plan-mint hairline-outline rounded-corners',
                 chosenPosition)}>
@@ -181,9 +178,9 @@ export const WhereSecondGoes: FC = () => {
                   <span className="old-place alarm-dashed-outline rounded-corners" aria-hidden="true"/>}
               </p>
               <p className="little-box plan-blue hairline-outline rounded-corners">Third</p>
-              {sixBoxes.map(box => <FillerBox key={box}>more inside the parent</FillerBox>)}
+              {sixBoxes.map(box => <p key={box} className={fillerBoxLook}>more inside the parent</p>)}
             </section>
-            {fourBoxes.map(box => <FillerBox key={box}>more of the page</FillerBox>)}
+            {fourBoxes.map(box => <p key={box} className={fillerBoxLook}>more of the page</p>)}
           </section>
           {measuredFrom === 'little-page' && <span className="page-ring alarm-ringed" aria-hidden="true"/>}
         </section>
