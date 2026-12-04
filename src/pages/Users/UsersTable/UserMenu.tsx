@@ -5,7 +5,7 @@ import {maybe} from '@ryandur/sand';
 import {User} from '../profile';
 import {CarriedLink} from '@navigation/carried-link';
 import {openings} from '../openings';
-import {useAddingPlaces} from '@pages/Users';
+import {addingLeaves} from '@pages/Users';
 
 type UserMenuAttributes = {
   user: User;
@@ -15,7 +15,6 @@ type UserMenuAttributes = {
 
 export const UserMenu: FC<UserMenuAttributes> = ({user, name, onRemoved}) => {
   const id = `menu-${user.id}`;
-  const adding = useAddingPlaces();
   const dismissed = ({currentTarget: followed}: MouseEvent<HTMLAnchorElement>): void => {
     maybe(followed.closest<HTMLElement>(':popover-open')).map(menu => menu.hidePopover());
   };
@@ -39,7 +38,7 @@ export const UserMenu: FC<UserMenuAttributes> = ({user, name, onRemoved}) => {
           onClick={onRemoved}>Remove</Item>
       </Entry>
       <Entry>
-        <CarriedLink to={adding.copying(user.id)}
+        <CarriedLink to={openings.copying(user.id)} leaving={addingLeaves}
           onClick={dismissed} className={classNames(itemLinkLook, 'sub-title')}>Clone</CarriedLink>
       </Entry>
     </Menu>

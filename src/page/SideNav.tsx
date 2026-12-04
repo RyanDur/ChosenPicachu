@@ -3,11 +3,11 @@ import {is, not} from '@ryandur/sand';
 import {useMatch} from 'react-router';
 import {Paths} from '@navigation';
 import {CarriedLink, CarriedNavLink} from '@navigation/carried-link';
-import {addressQuery, CarriedAddress} from '@navigation/search-params';
+import {addressQuery} from '@navigation/search-params';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {practiceAddress} from '@pages/Practice';
 import {opening} from '@pages/Gallery';
-import {useAddingPlaces} from '@pages/Users';
+import {addingLeaves} from '@pages/Users';
 import {siteNav} from './siteNav';
 import {PageUnknown} from './PageUnknown';
 import {usePlaceLeftIn} from './usePlaceLeftIn';
@@ -16,12 +16,14 @@ const railPath = () => 'path rail-path bold attentive field void-dot-before reac
 
 type PathLinkProps = PropsWithChildren<{
   readonly id: string;
-  readonly to: string | CarriedAddress;
+  readonly to: string;
 }>;
 
+const leftOnTheWay = (to: string): readonly string[] => to === Paths.users ? addingLeaves : [];
+
 const PathLink: FC<PathLinkProps> = ({id, to, children}) => useContext(PageUnknown)
-  ? <CarriedLink id={id} className={railPath()} to={to}>{children}</CarriedLink>
-  : <CarriedNavLink id={id} className={railPath} to={to}>{children}</CarriedNavLink>;
+  ? <CarriedLink id={id} className={railPath()} to={to} leaving={leftOnTheWay(to)}>{children}</CarriedLink>
+  : <CarriedNavLink id={id} className={railPath} to={to} leaving={leftOnTheWay(to)}>{children}</CarriedNavLink>;
 
 type SectionLinkProps = PropsWithChildren<{readonly id: string; readonly page: string; readonly to: string}>;
 
@@ -41,15 +43,14 @@ const closedOnAPageChosen = (event: MouseEvent<HTMLElement>) => {
   if (not(opensElsewhere(event)) && target instanceof Element && target.closest('a')) currentTarget.hidePopover();
 };
 
-export const SideNav: FC = () => {
-  const {adding} = useAddingPlaces();
-  return <nav id={siteNav.id} popover="auto" className="side-nav phone-popover field backdrop-separated veiled"
+export const SideNav: FC = () =>
+  <nav id={siteNav.id} popover="auto" className="side-nav phone-popover field backdrop-separated veiled"
     aria-label="site" onClick={closedOnAPageChosen}>
     <PathLink id="navigate-home" to={Paths.home}>Home</PathLink>
     <PathLink id="navigate-record" to={Paths.record}>Record</PathLink>
     <SectionLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}>Practice</SectionLink>
     <SectionLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}>Demos</SectionLink>
-    <PathLink id="navigate-users" to={adding}>Users</PathLink>
+    <PathLink id="navigate-users" to={Paths.users}>Users</PathLink>
     <PathLink id="navigate-form"
       to={`${Paths.artGallery}${addressQuery.from({
         'gallery-page': opening.page,
@@ -60,4 +61,3 @@ export const SideNav: FC = () => {
     <a id="navigate-repo" className="path rail-path bold attentive field reachable" href={Paths.repo}
       rel="noopener noreferrer" target="_blank">Repo</a>
   </nav>;
-};
