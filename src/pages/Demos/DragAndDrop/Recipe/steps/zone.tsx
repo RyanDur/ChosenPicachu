@@ -13,7 +13,8 @@ export const InnerHalf: FC = () =>
       <Says>Nothing has to be measured ahead of time. The browser fires dragover on whatever the pointer is over, so the
         event’s own target is the neighbor, and the neighbor’s bounding box, the rectangle the browser reports for an
         element’s place and size, is the space to cross. A <Term word="crossing">crossing</Term> counts only once the
-        pointer is past the neighbor’s outer quarter.</Says>
+        pointer is past the neighbor’s outer quarter. So the box’s left edge and width, the pointer’s x, and whether
+        the neighbor comes first are handed to the check; the next step reads them from the event.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
