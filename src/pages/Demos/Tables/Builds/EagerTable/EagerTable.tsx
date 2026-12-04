@@ -1,17 +1,17 @@
-import {FC} from 'react';
+import {FC, PropsWithChildren} from 'react';
 import {Body, BodyEvents, Cell, Column, DraggableColumn, DragSortable, HeaderEvents, Headers, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
 import {Measured, Measures, cells} from '../../../Market';
 import {DirectionWord} from '../../DirectionWord';
 import {TableColumn, tableReports, tableReads} from '@components/DragSortableTable/model';
 
-type Props = HeaderEvents & BodyEvents & {
+type Props = PropsWithChildren<HeaderEvents & BodyEvents & {
   caption: string;
   columns: readonly TableColumn<Measured>[];
   rows: readonly Measures[];
-};
+}>;
 
 export const EagerTable: FC<Props> = ({
-  caption, columns, rows, onColumnMoved, onSorted, onRowMoved
+  caption, columns, rows, onColumnMoved, onSorted, onRowMoved, children
 }) => {
   const sortable = useDragSortable(columns, cells.seated(rows));
   return <DragSortable value={sortable}>
@@ -81,6 +81,7 @@ export const EagerTable: FC<Props> = ({
         })}
       </Body>
     </table>
+    {children}
     <output className="off-screen" htmlFor="live-aggregations" aria-label="move report">{tableReports.spoken(tableReads.report(sortable))}</output>
   </DragSortable>;
 };

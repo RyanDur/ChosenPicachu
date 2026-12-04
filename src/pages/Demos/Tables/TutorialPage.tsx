@@ -16,6 +16,7 @@ import {WorldDial} from './WorldDial';
 import {tablesBookNeighbors} from './parts-beside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {StillTableAbove} from './StillTableAbove';
+import {TableTold} from './TableTold';
 
 const recipes: Record<Tutorial, FC> = {
   column: ColumnListings,
@@ -37,7 +38,7 @@ const movedName = 'A column the trader can move';
 
 const MovedTable: FC = () =>
   <Exhibit name={movedName}>
-    <Aggregations/>
+    <Aggregations><TableTold/></Aggregations>
     <ExhibitFoot><strong className="bold">{`${movedName}.`}</strong> Drag a header between the first and the last, or
       focus one and press an arrow key.</ExhibitFoot>
   </Exhibit>;
