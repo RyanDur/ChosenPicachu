@@ -1,11 +1,11 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import names from '@navigation/names.json';
+import {dragSortPartListings} from './drag-sort-part-listings';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
 import {Behind, Beside, Onward} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
 
-export type DragSortPage = keyof typeof names['drag-and-drop'];
+export type DragSortPage = keyof typeof dragSortPartListings;
 
 type DragSortPart = {
   readonly name: string;
@@ -26,14 +26,14 @@ const listItemThatDrags: DragSortPart = {
 
 const whereItMayLand: DragSortPart = {
   name: 'Where it may land',
-  says: names['drag-and-drop']['where-it-may-land'].description,
+  says: dragSortPartListings['where-it-may-land'].description,
   minutes: 2,
   address: `${tabAddress}where-it-may-land/`
 };
 
 const theOrderChanges: DragSortPart = {
   name: 'The order changes',
-  says: names['drag-and-drop']['the-order-changes'].description,
+  says: dragSortPartListings['the-order-changes'].description,
   minutes: 2,
   address: `${tabAddress}the-order-changes/`
 };

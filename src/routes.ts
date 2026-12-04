@@ -1,7 +1,8 @@
 import {FC} from 'react';
 import {NonIndexRouteObject, RouteObject} from 'react-router';
 import {Paths} from '@navigation';
-import names from '@navigation/names.json';
+import {demoTabListings} from '@pages/Demos';
+import {dragSortPartListings} from '@pages/Demos/DragAndDrop';
 import {GalleryPaths} from '@pages/Gallery';
 import {ErrorBoundary, Root} from './root';
 import {ClosedRoom, WaitingRoom} from '@page';
@@ -22,7 +23,7 @@ export const lazily = (opened: (file: string) => void = () => undefined): Opener
   }
 });
 
-const demoTabs: Record<keyof typeof names.demos, string> = {
+const demoTabs: Record<keyof typeof demoTabListings, string> = {
   accordions: 'pages/Demos/Accordions/tab.tsx',
   'z-index': 'pages/Demos/ZIndexDemo/tab.tsx',
   'drag-and-drop': 'pages/Demos/DragAndDrop/tab.tsx',
@@ -47,7 +48,7 @@ export const roomsOpenedBy = (open: Opener): RouteObject[] => [
       ...Object.entries(demoTabs).map(([topic, file]) => ({path: `${Paths.demos}${topic}/`, ...open(file)})),
       {path: `${Paths.demos}accordions/:part/`, ...open(demoTabs.accordions)},
       {path: `${Paths.demos}z-index/:part/`, ...open(demoTabs['z-index'])},
-      ...Object.keys(names['drag-and-drop'])
+      ...Object.keys(dragSortPartListings)
         .map(page => ({path: `${Paths.demos}drag-and-drop/${page}/`, ...open(`pages/Demos/DragAndDrop/parts/${page}/route.tsx`)})),
       {path: `${Paths.demos}tables/:page/`, ...open(demoTabs.tables)},
       {path: Paths.chartTutorial, ...open(demoTabs.charts)}

@@ -1,10 +1,10 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import names from '@navigation/names.json';
+import {tableTutorialListings} from './table-tutorial-listings';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
 import {PartPlace, TablePart, tableParts} from './part-pages';
 
-export type Tutorial = keyof typeof names.tables;
+export type Tutorial = keyof typeof tableTutorialListings;
 
 type ToldInAStory = Exclude<Tutorial, 'column'>;
 
@@ -86,7 +86,7 @@ export const tableTutorials: TableTutorials = {
   all: () => inOrder,
   nameOf: tutorial => named[tutorial],
   minutesOf: tutorial => minutes[tutorial],
-  saysOf: tutorial => names.tables[tutorial].description,
+  saysOf: tutorial => tableTutorialListings[tutorial].description,
   addressOf,
   ordinalOf,
   placeOf: tutorial => ({

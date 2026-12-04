@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import names from '@navigation/names.json';
+import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/part-pages';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 import {demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
@@ -59,6 +59,6 @@ describe('the z-index parts list', () => {
 
     const entry = partsIndex.entryOf(await partsIndex.find(), 'Why the popover wins');
 
-    expect(explanation.saying(entry, names['z-index']['why-the-popover-wins'].description)).toBeInTheDocument();
+    expect(explanation.saying(entry, zIndexPartListings['why-the-popover-wins'].description)).toBeInTheDocument();
   });
 });

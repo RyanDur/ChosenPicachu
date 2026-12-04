@@ -1,12 +1,11 @@
 import {render, within} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import names from '@navigation/names.json';
+import {accordionPartListings, accordionParts} from '@pages/Demos/Accordions/part-pages';
 import {appAddress} from '@__test_support/address';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
-import {accordionParts} from '@pages/Demos/Accordions/part-pages';
 
 const htmlAlone = 'An accordion in HTML alone';
 const source = 'The exhibit’s source';
@@ -159,7 +158,7 @@ describe('the parts index', () => {
 
     const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'A box remembers the fold, and a rule reads it');
 
-    expect(explanation.saying(entry, names.accordions['a-box-remembers-the-fold'].description)).toBeInTheDocument();
+    expect(explanation.saying(entry, accordionPartListings['a-box-remembers-the-fold'].description)).toBeInTheDocument();
   });
 
   test('following the max-height guess opens its page, with the fold choices carried', async () => {
@@ -176,7 +175,7 @@ describe('the parts index', () => {
 
     const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'The max-height guess');
 
-    expect(explanation.saying(entry, names.accordions['the-max-height-guess'].description)).toBeInTheDocument();
+    expect(explanation.saying(entry, accordionPartListings['the-max-height-guess'].description)).toBeInTheDocument();
   });
 
   test('following the measured height opens its page, with the fold choices carried', async () => {
@@ -193,7 +192,7 @@ describe('the parts index', () => {
 
     const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'The measured height');
 
-    expect(explanation.saying(entry, names.accordions['the-measured-height'].description)).toBeInTheDocument();
+    expect(explanation.saying(entry, accordionPartListings['the-measured-height'].description)).toBeInTheDocument();
   });
 
   test('following what the platform gives now opens its page, with the fold choices carried', async () => {
@@ -210,7 +209,7 @@ describe('the parts index', () => {
 
     const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'What the platform gives now');
 
-    expect(explanation.saying(entry, names.accordions['what-the-platform-gives-now'].description)).toBeInTheDocument();
+    expect(explanation.saying(entry, accordionPartListings['what-the-platform-gives-now'].description)).toBeInTheDocument();
   });
 
   test('following how a sliding fold moves opens its page, with the fold choices carried', async () => {
@@ -227,7 +226,7 @@ describe('the parts index', () => {
 
     const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'How a sliding fold moves');
 
-    expect(explanation.saying(entry, names.accordions['how-a-sliding-fold-moves'].description)).toBeInTheDocument();
+    expect(explanation.saying(entry, accordionPartListings['how-a-sliding-fold-moves'].description)).toBeInTheDocument();
   });
 });
 

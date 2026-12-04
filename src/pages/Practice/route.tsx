@@ -4,14 +4,14 @@ import {Maybe} from '@ryandur/sand';
 import {Header, Listing, mainLook, PageError} from '@page';
 import {Concern} from '@pages/Record/concerns';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
-import names from '@navigation/names.json';
+import {practiceTabListings} from './practice-tab-listings';
 import {PracticePage} from './PracticePage';
 import {practiceAddress} from './practiceAddress';
 
 const listings: Record<Concern, Listing> = {
-  'Structure': names.practice.structure,
-  'Presentation': names.practice.presentation,
-  'Behavior': names.practice.behavior
+  'Structure': practiceTabListings.structure,
+  'Presentation': practiceTabListings.presentation,
+  'Behavior': practiceTabListings.behavior
 };
 
 type AddressedConcern = {

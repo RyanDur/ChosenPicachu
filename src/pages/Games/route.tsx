@@ -1,9 +1,9 @@
 import {FC} from 'react';
 import {centeredMainLook, Header, mainLook, PageError} from '@page';
-import names from '@navigation/names.json';
+import {gamesListing} from './games-listing';
 import {GamesPage} from './GamesPage';
 
-const header = <Header pageName="Play Games" listed={names.games}/>;
+const header = <Header pageName="Play Games" listed={gamesListing}/>;
 
 export const ErrorBoundary: FC = () => <>{header}<main className={centeredMainLook}><PageError/></main></>;
 
