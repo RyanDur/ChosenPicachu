@@ -7,6 +7,8 @@ const samplesLabeled = (exhibit: HTMLElement, label: SampleLabel): HTMLElement[]
 
 const cssSamples = (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'CSS');
 
+const htmlSamples = (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'HTML');
+
 const markedLines = (sample: HTMLElement): string[] =>
   within(sample).queryAllByRole('mark').map(({textContent}) => (textContent ?? '').trim());
 
@@ -22,9 +24,10 @@ const whatTheListDid = (exhibit: HTMLElement): HTMLElement =>
 
 type ExhibitReads = {
   cssSamples: typeof cssSamples;
+  htmlSamples: typeof htmlSamples;
   markedLines: typeof markedLines;
   cssLines: typeof cssLines;
   whatTheListDid: typeof whatTheListDid;
 };
 
-export const exhibitReads: ExhibitReads = {cssSamples, markedLines, cssLines, whatTheListDid};
+export const exhibitReads: ExhibitReads = {cssSamples, htmlSamples, markedLines, cssLines, whatTheListDid};
