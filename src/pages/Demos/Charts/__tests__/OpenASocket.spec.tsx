@@ -116,6 +116,42 @@ describe('the connection', () => {
   });
 });
 
+describe('what a screen reader hears', () => {
+  test('nothing while the feed ticks by itself', async () => {
+    render(<TestApp at={theSocketPage}/>);
+    await openASocket.result();
+
+    openASocket.wait(aSecondAndAHalf);
+
+    expect(await openASocket.announced()).toBeEmptyDOMElement();
+  });
+
+  test('the count, when the reader sends a message', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.sendTheNextMessage();
+
+    expect(await openASocket.announced()).toHaveTextContent(/^5 messages so far: 4 kept as trades, 1 dropped\.$/);
+  });
+
+  test('the count and that nothing more arrives, when the reader closes the connection', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.choose('closed');
+
+    expect(await openASocket.announced()).toHaveTextContent(new RegExp('^4 messages so far: 4 kept as trades, 0 dropped\\. ' +
+      'The connection is closed, so nothing more arrives by itself\\.$'));
+  });
+
+  test('the count, when the reader opens the connection', async () => {
+    render(<TestApp at={whileClosed}/>);
+
+    await openASocket.choose('open');
+
+    expect(await openASocket.announced()).toHaveTextContent(/^4 messages so far: 4 kept as trades, 0 dropped\.$/);
+  });
+});
+
 describe('the line under the list', () => {
   test('follows a good message through all three checks to a trade', async () => {
     render(<TestApp at={theSocketPage}/>);
