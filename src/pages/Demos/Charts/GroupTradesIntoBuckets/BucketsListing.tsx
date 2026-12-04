@@ -7,6 +7,10 @@ import shapesSource from '../shapes.ts?sample';
 import pieSource from '../Pie/pie-shapes.ts?sample';
 import {chartKinds} from '../chart-kinds';
 import {useControls} from '../../Controls';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {chartsBook} from '../charts-book';
+
+const drawingPart = chartsBook.drawTheChart;
 
 const scaling = carve.between(sparklineSource, '  const scaleY = ', '((at - from) / timeShown) * width;');
 
@@ -19,21 +23,26 @@ const LinePlaces: FC = () => <>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(handDrawnSource, 'const pointsText = ')}/></PieceCode>
-    <PieceNote when="Runs each time a trade arrives.">Joins the points into the text the polyline reads. In part 1 we
-      typed that text ourselves.</PieceNote>
+    <PieceNote when="Runs each time a trade arrives.">Joins the points into the text the polyline reads. In <DemoLink
+      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> we typed
+      that text ourselves.</PieceNote>
   </Piece>
 </>;
 
 const BarPlaces: FC = () => <Piece>
   <PieceCode><InkedLines label="TS" lines={carve.unit(shapesSource, 'const placed = ')}/></PieceCode>
   <PieceNote when="Runs for every bar, each time a trade arrives.">Turns a bar’s place and size into the four
-    properties the CSS reads. In part 1 we typed those four numbers into each bar’s style attribute.</PieceNote>
+    properties the CSS reads. In <DemoLink
+    to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> we typed those four
+    numbers into each bar’s style attribute.</PieceNote>
 </Piece>;
 
 const PieSwings: FC = () => <Piece>
   <PieceCode><InkedLines label="TS" lines={carve.unit(pieSource, 'const sweepGates =')}/></PieceCode>
   <PieceNote when="Runs each time a trade arrives.">How far each half disc swings, worked out from the wedge’s share
-    of the turn. In part 1 we typed those angles into each half disc’s style attribute.</PieceNote>
+    of the turn. In <DemoLink
+    to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> we typed those angles into
+    each half disc’s style attribute.</PieceNote>
 </Piece>;
 
 export const BucketsListing: FC = () => {
