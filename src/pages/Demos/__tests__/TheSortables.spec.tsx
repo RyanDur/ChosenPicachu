@@ -246,7 +246,7 @@ describe('the sortable list demo', () => {
 });
 
 describe('a drop on the sortable list', () => {
-  test('should land nowhere when the drag started outside the list, as a letter from part 1 does', async () => {
+  test('should land nowhere when the drag started outside the list', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
     await sortableList.arrived();
 
