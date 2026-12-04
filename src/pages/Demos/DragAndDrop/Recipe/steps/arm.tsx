@@ -1,6 +1,10 @@
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {FC} from 'react';
-import {Codes, Mdn, Says, Snippet, Step, StepHeading, Want, Words, carve, lines, Sample} from '../../../Recipe';
+import {Codes, Mdn, Says, Snippet, Step, StepHeading, Want, Words, carve, Line, lines, Sample} from '../../../Recipe';
+
+const withTheFadeElided = (carved: Line[]): Line[] => carved.some(({text}) => text.includes('fadedWhileHeld'))
+  ? carve.elided(carved, 'className={classNames(', 'onDragStart=', '// … faded while held, which a later step builds')
+  : carved;
 
 export const ArmTheDrag: FC<{itemSource: Sample}> = ({itemSource}) =>
   <Step>
@@ -25,8 +29,8 @@ export const ArmTheDrag: FC<{itemSource: Sample}> = ({itemSource}) =>
     <Codes>
       <Snippet label="TS" lines={[
         ...carve.between(itemSource, 'const grippedHere', 'const grippedHere'), lines.blank,
-        ...carve.elided(carve.between(itemSource, '<li', 'draggable={grippedHere}>'),
-          'onDragOver={event => held.map(() => {', 'onDragEnd=', '// … the drop, which step 3 builds')
+        ...withTheFadeElided(carve.elided(carve.between(itemSource, '<li', 'draggable={grippedHere}>'),
+          'onDragOver={event => held.map(() => {', 'onDragEnd=', '// … the drop, which step 3 builds'))
       ]}/>
     </Codes>
   </Step>;
