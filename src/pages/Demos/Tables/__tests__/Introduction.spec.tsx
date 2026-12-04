@@ -10,13 +10,8 @@ describe('the tables tab’s introduction', () => {
   test('should say what it assumes from earlier tabs, linking each place it names', () => {
     render(<TestApp at="/"><TablesIntroduction/></TestApp>);
 
-    expect(demoPage.assumedLinks()).toEqual([
-      ['charts tab', `${Paths.demos}charts/`],
-      ['Open a socket part', chartPageAt('open-a-socket')],
-      ['drag sort tab', `${Paths.demos}drag-and-drop/`],
-      ['z-index tab', `${Paths.demos}z-index/`],
-      ['accordions tab', `${Paths.demos}accordions/`]
-    ]);
+    expect(demoPage.assumedPlaces()).toEqual(
+      ['charts tab', 'Open a socket part', 'drag sort tab', 'z-index tab', 'accordions tab']);
   });
 
   test('takes the reader to the charts’ open a socket part, where Maybe is taught', async () => {
