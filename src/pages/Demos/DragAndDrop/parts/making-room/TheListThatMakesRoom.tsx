@@ -138,7 +138,7 @@ export const TheListThatMakesRoom: FC = () => {
         className="monospaced">clientX</code>. And <code className="monospaced">getBoundingClientRect()</code> gives
         that element’s box: where it sits and how big it is. With those we can tell when the pointer has gone far
         enough into a neighbor for the two to trade places.</p>
-      <p className="paragraph">One thing changes during the drag. In Chromium and Safari, <code
+      <p className="paragraph">One thing we can’t read during the drag. In Chromium and Safari, <code
         className="monospaced">dragover</code> can’t read the name we wrote at <code
         className="monospaced">dragstart</code>, for the reason <DemoLink
         to={`${dragSortBook.theOrderChanges.address}?demos-the-drop=moves`} heading="when-we-can-read-it">part
