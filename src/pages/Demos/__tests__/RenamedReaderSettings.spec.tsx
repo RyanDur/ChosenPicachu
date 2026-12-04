@@ -48,7 +48,7 @@ describe('a link saved with the old name of a reader setting', () => {
   });
 
   test('opens on the track it saved, and the track dial writes the new name', async () => {
-    render(<TestApp at={demosAt('tables/column', '?track=keyboard')}/>);
+    render(<TestApp at={demosAt('tables/row', '?track=keyboard')}/>);
 
     await readsAs(/^\?demos-track=keyboard$/);
     expect(await dials.choice('input track', 'By keyboard')).toBeChecked();

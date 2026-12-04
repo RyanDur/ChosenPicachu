@@ -1,76 +1,177 @@
 import {FC} from 'react';
-import {TrackDial, useControls} from '../../Controls';
-import {Steps, Stories, Story} from '../../Recipe';
-import {
-  AccessTrack,
-  AgainstTheStream,
-  AnimatedMotion,
-  ArrowsSpeak,
-  CssShare,
-  DeadZone,
-  DragSurface,
-  EagerPace,
-  FocusLands,
-  HideOrigin,
-  LiftOnce,
-  ListenersOnce,
-  NamesInTheCode,
-  OrderInState,
-  OwnedPixels,
-  TheImplementation,
-  TheWholeBuild,
-  TwoRoads,
-  WalkSlides
-} from './steps';
-import {eagerBuild} from './eagerBuild';
+import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, carve, lines} from '../../Recipe';
+import {useControls} from '../../Controls';
+import {tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
-import {buildRegion} from './build-region';
-import cssSource from '@components/DragSortableTable/motion.css?sample';
-import '../../Recipe/Recipe.css';
+import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
+import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
+import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
+import reportSource from '@components/DragSortableTable/model/report.ts?sample';
+import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
+import rowSource from '@components/DragSortableTable/Row.tsx?sample';
+import placingSource from '@components/DragSortableTable/placing.ts?sample';
+import sortableCss from '@components/DragSortableTable/sortable.css?sample';
+import marketReadsSource from '../../Market/marketReads.ts?sample';
+import aggregationsSource from '../Aggregations/Aggregations.tsx?sample';
+import frameColumnsSource from '../Frame/table/columns.ts?sample';
+import frameHtml from '../Frame/table.html?sample';
 
-const {react, vanilla, tableSource, buildSource, headerSource} = eagerBuild;
+const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 
-const byPointer = <>
-  <NamesInTheCode/>
-  <TwoRoads/>
-  <TheImplementation react={react} vanilla={vanilla}/>
-  <TheWholeBuild tableSource={tableSource} buildSource={buildSource}/>
-  <AgainstTheStream/>
-  <OwnedPixels/>
-  <Steps>
-    <CssShare/>
-    <OrderInState tableSource={tableSource} buildSource={buildSource}/>
-    <ListenersOnce buildSource={buildSource}/>
-    <LiftOnce headerSource={headerSource} buildSource={buildSource}/>
-    <DragSurface headerSource={headerSource}/>
-    <DeadZone/>
-    <EagerPace headerSource={headerSource} buildSource={buildSource}/>
-    <HideOrigin headerSource={headerSource} cssSource={cssSource} buildSource={buildSource}/>
-    <AnimatedMotion headerSource={headerSource} cssSource={cssSource} buildSource={buildSource}/>
-  </Steps>
-</>;
+const scriptPieces = <AnnotatedListing heading="Script · under each piece, what it means and when it runs">
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(arrangementSource, 'export type Arrangement = {'), lines.blank,
+      ...carve.between(arrangementSource, '| {readonly type: \'columnMoved\'', '| {readonly type: \'columnMoved\''),
+      lines.blank,
+      ...carve.unit(arrangementSource, 'const columnMoved = ')
+    ]}/></PieceCode>
+    <PieceNote when="The types never run. columnMoved runs each time a column changes places.">The arrangement, and
+      the action that changes it. The arrangement is the names of the columns and of the rows, each in the trader’s
+      order. It holds no numbers. The action says which column moved and the place it moved to.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(arrangementSource, 'const movedTo = '), lines.blank,
+      ...carve.between(arrangementSource, 'case \'columnMoved\':', 'case \'columnMoved\':')
+    ]}/></PieceCode>
+    <PieceNote when="Runs each time a column changes places.">The reducer’s answer to that action. It hands back a new
+      arrangement with the column at its new place, and leaves the rows and the trades as they were. This is the same
+      store as part {livePart}, and arrangement is its third piece.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.between(marketReadsSource, 'columns: ({arrangement})',
+      'columns: ({arrangement})')}/></PieceCode>
+    <PieceNote when="Runs each time the state changes.">The read. The table asks the store for its columns and gets
+      them in the trader’s order. A new set of numbers asks the same question and gets the same order, so it cannot put
+      a column back.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(liftSource, 'const claim = '), lines.blank,
+      ...carve.unit(liftSource, 'const column = (')
+    ]}/></PieceCode>
+    <PieceNote when="Runs once for each drag, on pointerdown.">The lift. It runs when the pointer goes down on a header.
+      The first and the last column are anchored, so for those it leaves at once. <code
+      className="monospaced">setPointerCapture</code> tells the browser to keep sending this header the pointer’s
+      moves, wherever the pointer goes. Then it takes the survey, the one measurement of the table, and notes where the
+      pointer was.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(surveySource, 'const bounded = (')}/></PieceCode>
+    <PieceNote when="Runs once for each drag, inside the lift.">The survey. <code
+      className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which makes
+      the browser finish its layout first. We ask for the table and for each header, once. The answer is kept with the
+      drag.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(surveySource, 'const deadZone = ('), lines.blank,
+      ...carve.between(surveySource, 'const held = deadZone(', ': nothing();')
+    ]}/></PieceCode>
+    <PieceNote when="Runs on every move of the pointer during a drag.">When a neighbor gives way. <code
+      className="monospaced">struck</code> is the column the pointer is over, and <code
+      className="monospaced">home</code> is where the carried column sits. The pointer has to go a quarter of the way
+      into the struck column before the two change places, or half the difference in their widths when that is more,
+      which is the case when a narrow column passes a much wider one. Without that margin, a narrow column that passed
+      a wide one at first touch would leave the wide one under the resting pointer, ready to change places straight
+      back.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(draggableColumnSource, 'const lift = (grab'),
+      ...carve.unit(draggableColumnSource, 'const moved = (held'),
+      ...carve.unit(draggableColumnSource, 'const beside = (neighbor'), lines.blank,
+      ...carve.between(draggableColumnSource, 'tabIndex={movable', 'walkedTo(to, widths)) : undefined}')
+    ]}/></PieceCode>
+    <PieceNote when="Runs on pointerdown, on each move while held, and on an arrow key.">The header that can move, <code
+      className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above and records the drag. While
+      the header is held, each move of the pointer records how far it has drifted, then asks the survey which column is
+      under it. When a neighbor gives way, <code className="monospaced">beside</code> records the move and tells the
+      page through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small store of its
+      own, and that is where these dispatches go. The header takes the keyboard’s focus only when it can move, and an
+      arrow key walks it one place.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.between(aggregationsSource, 'onColumnMoved={({column, to})',
+      'onColumnMoved={({column, to})')}/></PieceCode>
+    <PieceNote when="Runs each time a column changes places.">The page’s answer. When the table says a column moved,
+      the page dispatches the action above to its own store, the one that holds the trades.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.between(rowSource, 'const order = useTableRead', 'const order = useTableRead'), lines.blank,
+      ...carve.between(rowSource, 'return <tr', 'return <tr'), lines.blank,
+      ...carve.unit(placingSource, 'export const placed = ')
+    ]}/></PieceCode>
+    <PieceNote when="Runs for each row, each time the order changes.">Puts the cells in order. Each <code
+      className="monospaced">Row</code> reads the order of the columns and hands its cells to <code
+      className="monospaced">placed</code>, which lines them up by the column each one names. Each cell is given its
+      column’s name as its key, so React moves the cell that is already on the page and makes no new one.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(frameColumnsSource, 'const reconcileColumns = ')}/>
+    </PieceCode>
+    <PieceNote when="Runs when the store’s order differs from the order on the page.">Moves the cells. For each row of
+      the table, header row included, it puts each cell at the place its column now has in the store’s order. <code
+      className="monospaced">insertBefore</code> moves a cell that is already on the page, so nothing is made or
+      thrown away. A cell that is already in its place is left alone.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'moved to column ${report.landedAt',
+      'moved to column ${report.landedAt')}/></PieceCode>
+    <PieceNote when="Runs when a move ends in a new place.">The move report. When a column lands somewhere new, this
+      sentence goes into the output element after the table, and a screen reader announces it.</PieceNote>
+  </Piece>
+</AnnotatedListing>;
 
-const byKeys = <>
-  <NamesInTheCode/>
-  <AccessTrack/>
-  <TheImplementation react={react} vanilla={vanilla}/>
-  <Steps>
-    <FocusLands headerSource={headerSource}/>
-    <ArrowsSpeak headerSource={headerSource} buildSource={buildSource}/>
-    <WalkSlides headerSource={headerSource} buildSource={buildSource}/>
-  </Steps>
-</>;
+const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it means and when it changes">
+  <Piece>
+    <PieceCode><InkedLines label="CSS" lines={[
+      ...carve.between(sortableCss, '.sortable {', '}'), lines.blank,
+      ...carve.between(sortableCss, '.grabbable {', 'cursor: grabbing;'), lines.plain('}')
+    ]}/></PieceCode>
+    <PieceNote when="Never changes.">How a header that can be carried looks and behaves, before any script runs. <code
+      className="monospaced">user-select: none</code> stops the drag from selecting text. <code
+      className="monospaced">touch-action: none</code> tells the browser not to scroll or zoom when a finger drags on
+      the header, which is why the drag works by touch. The cursor is an open hand over the header and a closed one
+      while it is pressed.</PieceNote>
+  </Piece>
+</AnnotatedListing>;
+
+const sortMenuPart = tableTutorials.ordinalOf('menu');
+
+const markupPieces = <AnnotatedListing heading="HTML · under each piece, what it means and when it changes">
+  <Piece>
+    <PieceCode><InkedLines label="HTML" lines={[
+      ...carve.between(frameHtml, '<table class="sortable', '<table class="sortable'), lines.blank,
+      ...carve.between(frameHtml, '<th scope="col" class="trades', 'data-column="trades"'),
+      lines.aside(`    <!-- … the sort button and its menu, from part ${sortMenuPart} -->`), lines.plain('</th>'),
+      lines.blank,
+      ...carve.between(frameHtml, '<output class="off-screen"', '<output class="off-screen"')
+    ]}/></PieceCode>
+    <PieceNote when="Never changes.">What this story adds to the HTML of part {tableParts.told('the-still-table')
+      .ordinal}. The table gets <code className="monospaced">sortable</code>, and <code
+      className="monospaced">data-drag-sortable</code>, which tells the script this table’s columns move. <code
+      className="monospaced">hide</code> says the carried column leaves nothing behind in its place, and <code
+      className="monospaced">animated</code> says its neighbors slide. Each header gets <code
+      className="monospaced">data-column</code>, the name the script knows the column by, and <code
+      className="monospaced">focus-ringed</code>, so it shows when it has the keyboard’s focus. The script gives each
+      header that can move the class <code className="monospaced">grabbable</code> and a tabindex. The output element
+      after the table holds the move report, and its <code className="monospaced">for</code> says which table it
+      reports on.</PieceNote>
+  </Piece>
+</AnnotatedListing>;
+
+const workingCode = [arrangementSource, marketReadsSource, liftSource, surveySource, draggableColumnSource,
+  placingSource, frameColumnsSource, reportSource, sortableCss, frameHtml].map(({path}) => path);
 
 export const ColumnRecipe: FC = () => {
-  const {track} = useControls();
-  return <section aria-label={buildRegion.named(tableTutorials.nameOf('column'))} className="build-steps">
-    <TrackDial/>
-    <Stories>
-      <Story titleId={tableTutorials.storyIdOf('column')}
-        can="The trader can move a column"
-        soThat="the measures they compare sit beside each other">
-        {track === 'pointer' ? byPointer : byKeys}
-      </Story>
-    </Stories>
-  </section>;
+  const {world} = useControls();
+  return <>
+    {scriptPieces}
+    {stylePieces}
+    {world === 'vanilla' && markupPieces}
+    <WorkingCode paths={workingCode}/>
+  </>;
 };
