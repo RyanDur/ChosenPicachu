@@ -31,9 +31,10 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
       <Says>The item’s dragover handler also sets <Mdn path="Web/API/DataTransfer/dropEffect">dropEffect</Mdn>, a
         property of dataTransfer. It is optional and only picks the cursor, and its value has to be one of the effects
         effectAllowed permits, which dragstart sets to say what effects a drag allows, here move.</Says>
-      <Says>The list’s drop handler calls <code className="monospaced">preventDefault</code> only
-        when <code className="monospaced">accepts</code> says yes, so the browser doesn’t open a link or a file let go
-        over the list.</Says>
+      <Says>The list’s drop handler calls <code className="monospaced">preventDefault</code> only for a drop the
+        list took, one of its own items, so the browser doesn’t also act on the item’s text. A link or a file the list
+        refuses never reaches the handler. The browser deals with it as it would anywhere on the page, and for a link or
+        a file that usually means opening it in the tab.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
