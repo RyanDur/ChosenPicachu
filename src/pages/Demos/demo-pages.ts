@@ -25,7 +25,8 @@ const tabIn = (pathname: string): Maybe<string> =>
 
 const matchTopic = matchOn(Object.values(DemoTopics));
 
-const shownAt = (pathname: string): Maybe<Demo> => tabIn(pathname).mBind(demoTab.topicAt).mBind(topic => matchTopic(topic, {
+const shownAt = (pathname: string): Maybe<Demo> => tabIn(pathname).mBind(demoTab.topicAt)
+  .mBind(topic => matchTopic(topic, {
   [DemoTopics.accordions]: () => accordionParts.shownAt(pathname).map(part =>
     demoWithin(DemoTopics.accordions, accordionParts.told(part).name, accordionPartListings[part])),
   [DemoTopics.zIndex]: () => zIndexParts.shownAt(pathname).map(part =>
