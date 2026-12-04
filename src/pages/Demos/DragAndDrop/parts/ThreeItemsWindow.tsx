@@ -4,7 +4,7 @@ import {Maybe, not, nothing, some} from '@ryandur/sand';
 import {EventsSent, eventsSent} from './events-sent';
 import {threeItems} from './three-items';
 import {useThreeItems} from './ThreeItemsContext';
-import {MovesBy, useThreeItemsRule, whatTheListDoes} from './ThreeItemsRule';
+import {MovesBy, useThreeItemsBehavior, whatTheListDoes} from './ThreeItemsBehavior';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
 
@@ -23,7 +23,7 @@ const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, d
 
 export const ThreeItemsWindow: FC = () => {
   const {items: {order, sent}, dispatch} = useThreeItems();
-  const rule = useThreeItemsRule();
+  const behavior = useThreeItemsBehavior();
 
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">
@@ -35,7 +35,7 @@ export const ThreeItemsWindow: FC = () => {
       }}>
         {order.map((letter, drawnAt) =>
           <li className={classNames('little-box plan-blue hairline-outline rounded-corners',
-            whatTheListDoes[rule].makesRoom && 'quarter-marked')}
+            whatTheListDoes[behavior].makesRoom && 'quarter-marked')}
           key={letter} draggable
           onDragStart={event => {
             event.dataTransfer.effectAllowed = 'move';
@@ -43,22 +43,22 @@ export const ThreeItemsWindow: FC = () => {
             dispatch(threeItems.started(letter));
           }}
           onDragOver={event => {
-            if (whatTheListDoes[rule].accepts) {
+            if (whatTheListDoes[behavior].accepts) {
               event.preventDefault();
               event.dataTransfer.dropEffect = 'move';
             }
             dispatch(threeItems.over(letter, {
-              pointerOverNeighbor: whatTheListDoes[rule].makesRoom
+              pointerOverNeighbor: whatTheListDoes[behavior].makesRoom
                 ? pointerOverNeighbor(event, drawnAt)
                 : undefined,
-              readDuringTheDrag: whatTheListDoes[rule].readsOnDragOver
+              readDuringTheDrag: whatTheListDoes[behavior].readsOnDragOver
                 ? event.dataTransfer.getData('text/plain')
                 : undefined
             }));
           }}
           onDrop={event => {
             event.preventDefault();
-            dispatch(threeItems.dropped(letter, carried[whatTheListDoes[rule].movesBy]({event, sent})));
+            dispatch(threeItems.dropped(letter, carried[whatTheListDoes[behavior].movesBy]({event, sent})));
           }}
           onDragEnd={() => dispatch(threeItems.ended)}>{letter}</li>)}
       </ol>

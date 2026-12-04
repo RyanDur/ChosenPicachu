@@ -1,15 +1,15 @@
 import {Happened, ThreeItems, threeItems} from '../three-items';
-import {ThreeItemsRule} from '../ThreeItemsRule';
+import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 
-export type ItemsUnder = {readonly under: ThreeItemsRule; readonly items: ThreeItems};
+export type ItemsUnder = {readonly under: ThreeItemsBehavior; readonly items: ThreeItems};
 
-type Switched = {readonly type: 'switched'; readonly to: ThreeItemsRule};
+type Switched = {readonly type: 'switched'; readonly to: ThreeItemsBehavior};
 
 export type ItemsChange = Happened | Switched;
 
-const fresh = (under: ThreeItemsRule): ItemsUnder => ({under, items: threeItems.untouched});
+const fresh = (under: ThreeItemsBehavior): ItemsUnder => ({under, items: threeItems.untouched});
 
-const switched = (to: ThreeItemsRule): Switched => ({type: 'switched', to});
+const switched = (to: ThreeItemsBehavior): Switched => ({type: 'switched', to});
 
 const next = (kept: ItemsUnder, change: ItemsChange): ItemsUnder =>
   change.type === 'switched' ? fresh(change.to) : {...kept, items: threeItems.next(kept.items, change)};

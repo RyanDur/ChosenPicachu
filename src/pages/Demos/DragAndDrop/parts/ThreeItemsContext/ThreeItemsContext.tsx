@@ -1,13 +1,13 @@
 import {FC, PropsWithChildren, useMemo, useReducer} from 'react';
-import {useThreeItemsRule} from '../ThreeItemsRule';
+import {useThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {itemsUnder} from './items-under';
 import {ThreeItemsKept} from './three-items-kept';
 
 export const ThreeItemsContext: FC<PropsWithChildren> = ({children}) => {
-  const rule = useThreeItemsRule();
-  const [{under, items}, dispatch] = useReducer(itemsUnder.next, rule, itemsUnder.fresh);
-  if (under !== rule) {
-    dispatch(itemsUnder.switched(rule));
+  const behavior = useThreeItemsBehavior();
+  const [{under, items}, dispatch] = useReducer(itemsUnder.next, behavior, itemsUnder.fresh);
+  if (under !== behavior) {
+    dispatch(itemsUnder.switched(behavior));
   }
   return <ThreeItemsKept.Provider value={useMemo(() => ({items, dispatch}), [items])}>
     {children}

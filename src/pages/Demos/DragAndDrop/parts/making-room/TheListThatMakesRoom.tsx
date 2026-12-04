@@ -4,7 +4,7 @@ import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Re
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext, useThreeItems} from '../ThreeItemsContext';
-import {ThreeItemsRule} from '../ThreeItemsRule';
+import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../../drag-sort-book';
 import {threeItems} from '../three-items';
@@ -15,7 +15,7 @@ const makingRoom = ['drop', 'hover'] as const;
 
 type MakingRoom = typeof makingRoom[number];
 
-const rules: Record<MakingRoom, ThreeItemsRule> = {
+const behaviors: Record<MakingRoom, ThreeItemsBehavior> = {
   drop: 'moves on the drop, reading during the drag',
   hover: 'makes room as we hover'
 };
@@ -145,7 +145,7 @@ export const TheListThatMakesRoom: FC = () => {
           3</DemoLink> gives. So we keep the lifted item’s name in our own script as well.</p>
       <p className="caption uppercase" aria-hidden="true">The list makes room</p>
       <PillGlider label="The list makes room" name="makes-room" choices={choices} chosen={room} onChosen={choose}/>
-      <ThreeItemsRule.Provider value={rules[room]}><ThreeItemsContext>
+      <ThreeItemsBehavior.Provider value={behaviors[room]}><ThreeItemsContext>
         <ThreeItemsWindow/>
         <Snippet label="HTML" lines={threeItems.markupOpenedBy('<ol class="row">')}/>
         <Snippet label="CSS" lines={theRow}/>
@@ -156,7 +156,7 @@ export const TheListThatMakesRoom: FC = () => {
         <output aria-label="how the list makes room" className="paragraph">{how}</output>
         <ThePayloadDuringTheDrag/>
         <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
-      </ThreeItemsContext></ThreeItemsRule.Provider>
+      </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
     <ExhibitFoot>
       <strong className="bold">The list that makes room.</strong> One list that takes its new order on the drop, or as
