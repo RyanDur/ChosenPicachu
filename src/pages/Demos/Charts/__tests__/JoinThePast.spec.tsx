@@ -290,7 +290,7 @@ describe('the listing of the fetch and the join', () => {
   test('links the working code on the site to its files on GitHub', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    expect(listings.workingCode(await joinThePast.workingCode())).toEqual([
+    expect(await joinThePast.workingCode()).toEqual([
       ['Market/candles.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/candles.ts'],
       ['Market/coinbase-history.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbase-history.ts'],
