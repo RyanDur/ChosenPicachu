@@ -343,10 +343,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
         The style sheet hides it with display: none, and allow-discrete makes that wait until any slide has
         ended. Once no item is open, :has() hides the empty panel as well, so a screen reader meets no empty
         list.</ResultLine>}
-      {maybe(goes).mBind(() => maybe(room)).map(timing => <ResultLine key={timing} label="Its room:">each item is a
-        grid with one track, and the track is the room the banner takes: 1fr is open and 0fr is closed. The track and
-        the translate are two properties in one transition, so each can have its own delay. {roomWaits[timing]}
-      </ResultLine>).orElse(null)}
+      {maybe(from).mBind(() => maybe(goes)).mBind(() => maybe(room)).map(timing =>
+        <ResultLine key={timing} label="Its room:">each item is a
+          grid with one track, and the track is the room the banner takes: 1fr is open and 0fr is closed. The track and
+          the translate are two properties in one transition, so each can have its own delay. {roomWaits[timing]}
+        </ResultLine>).orElse(null)}
       {(has(from) || has(room)) &&
         <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set
           the durations to 0s, and the banner opens in place.</ResultLine>}
