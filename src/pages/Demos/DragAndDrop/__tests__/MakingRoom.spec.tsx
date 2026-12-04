@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
 import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {makingRoom} from '@pages/Demos/DragAndDrop/__test_support';
+import {makingRoom, theOrderChanges} from '@pages/Demos/DragAndDrop/__test_support';
 
 const makingRoomAt = 'drag-and-drop/making-room';
 
@@ -152,8 +152,16 @@ describe('the list that makes room', () => {
 
     await makingRoom.follow('part 3');
 
-    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-order-changes'));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-order-changes', '?demos-the-drop=moves'));
     expect(appAddress.fragment()).toBe('#when-we-can-read-it');
+  });
+
+  test('should land a reader who chose the ignored drop on part 3’s line on when the payload can be read', async () => {
+    render(<TestApp at={demosAt(makingRoomAt, '?demos-the-drop=ignored')}/>);
+
+    await makingRoom.follow('part 3');
+
+    expect(await theOrderChanges.resultLine('When we can read it:')).toBeInTheDocument();
   });
 
   test('should sum itself up at its foot', async () => {

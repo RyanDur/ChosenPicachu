@@ -140,9 +140,9 @@ export const TheListThatMakesRoom: FC = () => {
         enough into a neighbor for the two to trade places.</p>
       <p className="paragraph">One thing changes during the drag. In Chromium and Safari, <code
         className="monospaced">dragover</code> can’t read the name we wrote at <code
-        className="monospaced">dragstart</code>, for the reason <DemoLink to={dragSortBook.theOrderChanges.address}
-        heading="when-we-can-read-it">part 3</DemoLink> gives. So we keep the lifted item’s name in our own script as
-        well.</p>
+        className="monospaced">dragstart</code>, for the reason <DemoLink
+        to={`${dragSortBook.theOrderChanges.address}?demos-the-drop=moves`} heading="when-we-can-read-it">part
+          3</DemoLink> gives. So we keep the lifted item’s name in our own script as well.</p>
       <p className="caption uppercase" aria-hidden="true">The list makes room</p>
       <PillGlider label="The list makes room" name="makes-room" choices={choices} chosen={room} onChosen={choose}/>
       <ThreeItemsContext key={room}>
