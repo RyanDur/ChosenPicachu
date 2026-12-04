@@ -14,7 +14,8 @@ const {tests} = require('./scripts/lint/tests.mjs');
 
 const lookInAJourney = 'a journey tests what a reader does and meets, and a computed style is a look, which is the designer’s measurement (AGENTS.md); e2e/looks reads looks';
 const readByLocators = 'a journey reads the page through locators and web-first assertions, as Playwright’s best practices ask; what only the browser draws is the lead’s hand check (AGENTS.md)';
-// The journeys' helpers that still read the page by script. A file leaves this list when a commit touches it, and the list only shrinks.
+// The journeys and helpers that still read the page by script.
+// A file leaves this list when a commit touches it, and the list only shrinks.
 const owedReadsByScript = [
   'e2e/__test_support/accordions.ts',
   'e2e/__test_support/banner-edge.ts',
