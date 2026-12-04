@@ -817,19 +817,19 @@ describe('a chart page’s foot', () => {
     await chartsDesk.findTitle('Candles tutorial', 2);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 2. Price line', chartPageAt('price', '?demos-wears=opacity')],
-      ['Next: 4. Pressure', chartPageAt('pressure', '?demos-wears=opacity')]
+      ['Previous: 3. Price line', chartPageAt('price', '?demos-wears=opacity')],
+      ['Next: 5. Pressure', chartPageAt('pressure', '?demos-wears=opacity')]
     ]);
   });
 
-  test('should lead back to drawing the chart and on to the next chart from the price line', async () => {
+  test('should lead back to opening a socket and on to the next chart from the price line', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await chartsDesk.findTitle('Price line tutorial', 2);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 1. Draw the chart', chartPageAt('draw-the-chart')],
-      ['Next: 3. Candles', chartPageAt('candles')]
+      ['Previous: 2. Open a socket', chartPageAt('open-a-socket')],
+      ['Next: 4. Candles', chartPageAt('candles')]
     ]);
   });
 
@@ -839,8 +839,8 @@ describe('a chart page’s foot', () => {
     await chartsDesk.findTitle('Pie tutorial', 2);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 4. Pressure', chartPageAt('pressure')],
-      ['Next: 6. The workspace', chartPageAt('the-workspace')]
+      ['Previous: 5. Pressure', chartPageAt('pressure')],
+      ['Next: 7. The workspace', chartPageAt('the-workspace')]
     ]);
   });
 
@@ -850,7 +850,7 @@ describe('a chart page’s foot', () => {
     await chartsDesk.findTitle('The workspace', 2);
 
     expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 5. Pie', chartPageAt('pie')],
+      ['Previous: 6. Pie', chartPageAt('pie')],
       ['Next tab: Tables', demosAt('tables')]
     ]);
   });

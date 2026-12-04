@@ -148,10 +148,10 @@ describe('the drawing’s listings', () => {
 });
 
 describe('the draw the chart part', () => {
-  test('should be the first of the six chart parts', async () => {
+  test('should be the first of the seven chart parts', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
-    expect(await drawTheChart.place()).toHaveTextContent('Charts · part 1 of 6');
+    expect(await drawTheChart.place()).toHaveTextContent('Charts · part 1 of 7');
   });
 
   test('should open on what the part says in the parts list', async () => {
@@ -182,12 +182,12 @@ describe('the draw the chart part', () => {
       'and the browser stretches the drawing to the width it has\\.$'));
   });
 
-  test('should lead back to the drag sort tab and on to the price line', async () => {
+  test('should lead back to the drag sort tab and on to opening a socket', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
       ['Previous tab: Drag sort', demosAt('drag-and-drop')],
-      ['Next: 2. Price line', chartPageAt('price')]
+      ['Next: 2. Open a socket', chartPageAt('open-a-socket')]
     ]);
   });
 });

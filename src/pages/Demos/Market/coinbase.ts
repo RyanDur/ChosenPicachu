@@ -49,9 +49,10 @@ const decodeTrade = (raw: unknown): Maybe<Trade> =>
 
 type Coinbase = {
   TradeDecoder: schema.Decoder<TradeRow>;
+  MatchDecoder: schema.Decoder<TradeRow & {type: 'match'}>;
   toTrade: (row: TradeRow) => Maybe<Trade>;
   subscribeTo: (product: string) => string;
   decodeTrade: (raw: unknown) => Maybe<Trade>;
 };
 
-export const coinbase: Coinbase = {TradeDecoder, toTrade, subscribeTo, decodeTrade};
+export const coinbase: Coinbase = {TradeDecoder, MatchDecoder, toTrade, subscribeTo, decodeTrade};

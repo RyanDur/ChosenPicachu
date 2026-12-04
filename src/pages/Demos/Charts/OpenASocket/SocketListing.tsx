@@ -1,0 +1,67 @@
+import {FC} from 'react';
+import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote} from '../../Recipe';
+import exchangeSource from '../../Market/exchange.ts?sample';
+import coinbaseSource from '../../Market/coinbase.ts?sample';
+
+export const SocketListing: FC = () => <AnnotatedListing heading="Script · what it means, and when it runs">
+  <Piece>
+    <PieceCode><InkedLines label="TS"
+      lines={carve.between(exchangeSource, 'const stream = streaming(address', 'const stream = streaming(address')}/>
+    </PieceCode>
+    <PieceNote when="Runs once, when the page asks for the feed.">Open. streaming opens the WebSocket, and hands back a
+      value we can chain the next four steps onto. The second argument makes the reason to report if the connection
+      never opens.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, '.onOpen(socket', '})')}/></PieceCode>
+    <PieceNote when="Runs once, when the connection opens.">Subscribe. Once the connection is open, we send one message
+      asking for one product’s matches, and tell the page the feed is open. subscribeTo writes that request as JSON
+      text.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, '.onMessage(event', '.onMessage(event')}/>
+    </PieceCode>
+    <PieceNote when="Runs on every message.">Receive. decodeTrade hands back a Maybe: a box that holds a trade, or
+      holds nothing. map runs its function only when the box holds a trade, so a message that failed a check is never
+      passed to the page.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS"
+      lines={carve.between(coinbaseSource, 'const decodeTrade', 'attempt((): unknown => JSON.parse(String(raw)))')}/>
+    </PieceCode>
+    <PieceNote when="Runs on every message.">Check 1: is it JSON? JSON.parse throws when the text is not JSON. attempt
+      runs the parse, and hands back nothing if it throws. Every later step is then passed by.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.between(coinbaseSource, '.mBind(json => maybe(MatchDecoder', '.mBind(json => maybe(MatchDecoder'),
+      lines.blank,
+      ...carve.unit(coinbaseSource, 'const tradeFields'), lines.blank,
+      ...carve.unit(coinbaseSource, 'const MatchDecoder')
+    ]}/></PieceCode>
+    <PieceNote when="Runs on every message that parsed.">Check 2: is it a match? MatchDecoder lists each field a match
+      has and its kind. We write it with schemawax, a small library for checking data that comes from outside the page.
+      decode hands back the match, or null. maybe turns null into a Maybe holding nothing, and mBind runs its function
+      only when the step before handed on a value.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.between(coinbaseSource, '.mBind(toTrade);', '.mBind(toTrade);'), lines.blank,
+      ...carve.unit(coinbaseSource, 'const toTrade')
+    ]}/></PieceCode>
+    <PieceNote when="Runs on every message that is a match.">Check 3: are its numbers real? Number and Date.parse hand
+      back NaN when the text is not a number or a time. toTrade hands back nothing when any of the three is NaN, and a
+      Maybe holding the trade when all are real.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, '.onClose(() => {', '});')}/></PieceCode>
+    <PieceNote when="Runs if the exchange hangs up or refuses.">Fail. onClose runs when a connection that opened comes
+      to an end. onFailure runs when it never opens, with the reason made in the Open step. Either way the page records
+      that the feed has failed, and reports what went wrong.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, 'return () => {', '};')}/></PieceCode>
+    <PieceNote when="Runs when the reader leaves the charts.">Stop. A way to close the connection, and drop the trades
+      held for the next paint. A close we ask for is quiet: neither onClose nor onFailure runs.</PieceNote>
+  </Piece>
+</AnnotatedListing>;

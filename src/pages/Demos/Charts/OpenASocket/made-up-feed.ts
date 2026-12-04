@@ -1,0 +1,70 @@
+import {attempt, Maybe, maybe, nothing} from '@ryandur/sand';
+import {coinbase} from '@pages/Demos/Market';
+
+type WrongOnPurpose = 'notJson' | 'notAMatch' | 'noPrice' | 'priceNotANumber';
+
+export type MadeUpMessage = {
+  at: number;
+  text: string;
+  wrong?: WrongOnPurpose;
+};
+
+const inTurn: readonly WrongOnPurpose[] = ['notJson', 'notAMatch', 'noPrice', 'priceNotANumber'];
+
+const theOpening = Date.UTC(2026, 11, 3, 9);
+
+const aMatch = (at: number): Record<string, string | number> => ({
+  type: 'match',
+  trade_id: at + 1,
+  price: `${100 + Math.round(5 * Math.sin(at / 2.5)) + at % 3}.00`,
+  size: `${1 + at % 3}`,
+  side: at * 7 % 3 === 0 ? 'buy' : 'sell',
+  time: new Date(theOpening + at * 20_000).toISOString()
+});
+
+const written: Record<WrongOnPurpose, (at: number) => string> = {
+  notJson: () => '<html>502 Bad Gateway</html>',
+  notAMatch: () => JSON.stringify({type: 'subscriptions', channels: []}),
+  noPrice: at => JSON.stringify({...aMatch(at), price: undefined}),
+  priceNotANumber: at => JSON.stringify({...aMatch(at), price: 'n/a'})
+};
+
+const wrongAt = (at: number): Maybe<WrongOnPurpose> =>
+  at % 5 === 4 ? maybe(inTurn[Math.floor(at / 5) % inTurn.length]) : nothing();
+
+const messageAt = (at: number): MadeUpMessage => wrongAt(at)
+  .map((wrong): MadeUpMessage => ({at, text: written[wrong](at), wrong}))
+  .orElse({at, text: JSON.stringify(aMatch(at))});
+
+const checksPassed = (text: string): number => attempt((): unknown => JSON.parse(text))
+  .map(json => maybe(coinbase.MatchDecoder.decode(json))
+    .map(row => coinbase.toTrade(row).map(() => 3).orElse(2))
+    .orElse(1))
+  .orElse(0);
+
+const passedWords = ['parsed as JSON', 'has a match’s fields', 'its numbers are real'];
+
+const stoppedWords: Record<WrongOnPurpose, string> = {
+  notJson: 'did not parse as JSON',
+  notAMatch: 'is not a match',
+  noPrice: 'has no price',
+  priceNotANumber: 'its price is not a number'
+};
+
+const reasons: Record<WrongOnPurpose, string> = {
+  notJson: 'dropped: it is not JSON',
+  notAMatch: 'dropped: it is not a match',
+  noPrice: 'dropped: it has no price',
+  priceNotANumber: 'dropped: its price is not a number'
+};
+
+const kept = ({text}: MadeUpMessage): boolean => coinbase.decodeTrade(text).map(() => true).orElse(false);
+
+const saidOf = ({wrong}: MadeUpMessage): string => maybe(wrong).map(dropped => reasons[dropped]).orElse('a trade');
+
+const traceOf = ({text, wrong}: MadeUpMessage): string => [
+  ...passedWords.slice(0, checksPassed(text)),
+  ...maybe(wrong).map(dropped => [stoppedWords[dropped], 'nothing']).orElse(['a trade'])
+].join(' → ');
+
+export const madeUpFeed = {messageAt, kept, saidOf, traceOf};

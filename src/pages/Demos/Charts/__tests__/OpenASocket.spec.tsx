@@ -1,0 +1,193 @@
+import {render} from '@testing-library/react';
+import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
+import {chartPageAt, demoPage, pageFoot} from '@pages/Demos/__test_support';
+import {listings} from '@pages/Demos/Recipe/__test_support';
+import {openASocket} from '@pages/Demos/Charts/__test_support';
+
+const theSocketPage = chartPageAt('open-a-socket');
+const whileClosed = chartPageAt('open-a-socket', '?demos-connection=closed');
+const aSecondAndAHalf = 1500;
+
+describe('the messages, as they arrive', () => {
+  test('arrive four to begin with, every one kept as a trade', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.result()).toHaveTextContent(/^4 messages so far: 4 kept as trades, 0 dropped\.$/);
+  });
+
+  test('a good message is listed with “a trade”', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.sendTheNextMessage(2);
+
+    expect(await openASocket.newest()).toMatch(/a trade$/);
+  });
+
+  test('a message wrong on purpose is listed as dropped, with the check it failed', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.sendTheNextMessage();
+
+    expect(await openASocket.dropped()).toEqual([expect.stringMatching(/dropped: it is not JSON$/)]);
+  });
+
+  test('the result counts what was kept and what was dropped', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.sendTheNextMessage(2);
+
+    expect(await openASocket.result()).toHaveTextContent(/^6 messages so far: 5 kept as trades, 1 dropped\.$/);
+  });
+
+  test('the list shows only the newest six messages', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.sendTheNextMessage(3);
+
+    expect(await openASocket.messages()).toHaveLength(6);
+  });
+});
+
+describe('the connection', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({shouldAdvanceTime: true});
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  test('while open, lists a new message at the top every second and a half', async () => {
+    render(<TestApp at={theSocketPage}/>);
+    await openASocket.result();
+
+    openASocket.wait(aSecondAndAHalf);
+
+    expect(await openASocket.messages()).toHaveLength(5);
+    expect(await openASocket.newest()).toMatch(/dropped: it is not JSON$/);
+  });
+
+  test('when closed, lists nothing more as time passes', async () => {
+    render(<TestApp at={whileClosed}/>);
+    await openASocket.result();
+
+    openASocket.wait(aSecondAndAHalf * 3);
+
+    expect(await openASocket.messages()).toHaveLength(4);
+  });
+
+  test('when closed, the result says nothing more arrives by itself', async () => {
+    render(<TestApp at={whileClosed}/>);
+
+    expect(await openASocket.result()).toHaveTextContent(new RegExp('^4 messages so far: 4 kept as trades, 0 dropped\\. ' +
+      'The connection is closed, so nothing more arrives by itself\\.$'));
+  });
+
+  test('when closed, sending the next message lists one message', async () => {
+    render(<TestApp at={whileClosed}/>);
+
+    await openASocket.sendTheNextMessage();
+
+    expect(await openASocket.messages()).toHaveLength(5);
+  });
+
+  test('closing it stops the feed', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.choose('closed');
+    openASocket.wait(aSecondAndAHalf * 3);
+
+    expect(await openASocket.messages()).toHaveLength(4);
+  });
+
+  test('closing it is kept in the address', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.choose('closed');
+
+    expect(appAddress.shown()).toBe(whileClosed);
+  });
+
+  test('a closed connection in the address is shown chosen', async () => {
+    render(<TestApp at={whileClosed}/>);
+
+    expect(await openASocket.connection('closed')).toBeChecked();
+  });
+});
+
+describe('the line under the list', () => {
+  test('follows a good message through all three checks to a trade', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.trace()).toHaveTextContent(
+      /^the newest message: parsed as JSON → has a match’s fields → its numbers are real → a trade$/);
+  });
+
+  test('stops a message that is not JSON at the first check', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.sendTheNextMessage();
+
+    expect(await openASocket.trace()).toHaveTextContent(/^the newest message: did not parse as JSON → nothing$/);
+  });
+
+  test('stops a message that is not a match at the second check', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.sendTheNextMessage(6);
+
+    expect(await openASocket.trace()).toHaveTextContent(/^the newest message: parsed as JSON → is not a match → nothing$/);
+  });
+
+  test('stops a message with no price at the second check', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.sendTheNextMessage(11);
+
+    expect(await openASocket.trace()).toHaveTextContent(/^the newest message: parsed as JSON → has no price → nothing$/);
+  });
+
+  test('stops a message whose price is not a number at the third check', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.sendTheNextMessage(16);
+
+    expect(await openASocket.trace()).toHaveTextContent(
+      /^the newest message: parsed as JSON → has a match’s fields → its price is not a number → nothing$/);
+  });
+});
+
+describe('the open a socket part', () => {
+  test('is the second of the seven chart parts', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.place()).toHaveTextContent('Charts · part 2 of 7');
+  });
+
+  test('leads back to drawing the chart', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await pageFoot.follow('Previous: 1. Draw the chart');
+
+    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+  });
+
+  test('leads on to the price line', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await pageFoot.follow('Next: 3. Price line');
+
+    expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
+  });
+
+  test('links the working code on the site to its files on GitHub', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(listings.workingCode(await openASocket.workingCode())).toEqual([
+      ['Market/coinbase.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbase.ts'],
+      ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
+      ['Market/live-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts']
+    ]);
+  });
+});

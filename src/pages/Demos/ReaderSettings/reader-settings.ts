@@ -12,6 +12,7 @@ export type FoldMotion = 'reveal' | 'drawer' | 'static';
 export type RaisedCard = typeof inOrder.raisedCards[number];
 export type Worn = typeof inOrder.worn[number];
 export type PartsShown = 'shown' | 'hidden';
+export type Connection = 'open' | 'closed';
 export type Position = typeof inOrder.positions[number];
 export type ParentPosition = typeof inOrder.parentPositions[number];
 export type ChartKind = typeof inOrder.chartKinds[number];
@@ -31,6 +32,7 @@ export type Address = {
   'demos-builds': ChartKind;
   'demos-second-position': Position;
   'demos-parent-position': ParentPosition;
+  'demos-connection': Connection;
 };
 
 const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
@@ -47,7 +49,8 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-parts': schema.literalUnion('shown', 'hidden'),
   'demos-builds': schema.literalUnion(...inOrder.chartKinds),
   'demos-second-position': schema.literalUnion(...inOrder.positions),
-  'demos-parent-position': schema.literalUnion(...inOrder.parentPositions)
+  'demos-parent-position': schema.literalUnion(...inOrder.parentPositions),
+  'demos-connection': schema.literalUnion('open', 'closed')
 };
 
 const deskParam = 'demos-charts';
