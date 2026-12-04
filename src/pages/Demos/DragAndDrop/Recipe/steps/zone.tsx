@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Codes, Says, Snippet, Step, StepHeading, Want, Words, carve, lines} from '../../../Recipe';
+import {Codes, Says, Snippet, Step, StepHeading, Want, Words, carve} from '../../../Recipe';
 import {Term} from '../Term';
 import {sources} from './sources';
 import {CrossingFigure} from '../CrossingFigure';
@@ -17,8 +17,6 @@ export const InnerHalf: FC = () =>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
-        ...carve.unit(sources.crossing, 'const {left, width} = event.currentTarget'),
-        ...carve.unit(sources.crossing, 'if (pastAQuarter('), lines.blank,
         ...carve.unit(sources.crossing, 'const pastAQuarter')
       ]}/>
       <CrossingFigure/>
