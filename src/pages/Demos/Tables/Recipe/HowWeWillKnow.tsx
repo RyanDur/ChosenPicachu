@@ -2,9 +2,9 @@ import {FC, useId} from 'react';
 import './TablesStories.css';
 
 export type Example = {
-  given: string;
-  when: string;
-  then: string;
+  context: string;
+  action: string;
+  outcome: string;
 };
 
 export const HowWeWillKnow: FC<{readonly examples: readonly Example[]}> = ({examples}) => {
@@ -14,10 +14,10 @@ export const HowWeWillKnow: FC<{readonly examples: readonly Example[]}> = ({exam
     <p className="paragraph">Before we build, we ask the trader how we will know this story is done, and write down a
       few examples we can check.</p>
     <ol className="exhibit-telling">
-      {examples.map(({given, when, then}) => <li key={given} className="story-example">
-        <p className="paragraph"><strong className="bold">Given</strong> {given}</p>
-        <p className="paragraph"><strong className="bold">When</strong> {when}</p>
-        <p className="paragraph"><strong className="bold">Then</strong> {then}</p>
+      {examples.map(({context, action, outcome}) => <li key={context} className="story-example">
+        <p className="paragraph"><strong className="bold">Given</strong> {context}</p>
+        <p className="paragraph"><strong className="bold">When</strong> {action}</p>
+        <p className="paragraph"><strong className="bold">Then</strong> {outcome}</p>
       </li>)}
     </ol>
   </section>;
