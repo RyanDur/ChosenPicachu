@@ -95,8 +95,11 @@ const PriceStory: FC = () =>
         <Words>
           <Want>A trader who opens the chart mid-session should see the session so far, not a line that starts the
             moment they arrived.</Want>
-          <Says><DemoLink to={chartsBook.address(pastPart)}>Part {chartsBook.ordinalOf(pastPart)}</DemoLink> shows how
-            we ask the exchange for the recent candles and join them to the live ones.</Says>
+          <Says>The exchange also answers plain requests over <Mdn path="Web/API/Fetch_API">HTTP</Mdn>. The page asks it
+            for recent candles, each the size the chosen period uses, and checks them as it checks the live
+            messages.</Says>
+          <Says><DemoLink to={chartsBook.address(pastPart)}>Part {chartsBook.ordinalOf(pastPart)}</DemoLink> shows the
+            fetched candles joined to the live ones.</Says>
           <Says>mergeLive joins the two. It takes the fetched candles up to where the live ones begin, then the live
             ones, and keeps only those from the chart’s <DemoLink
             to={chartsBook.address(pastPart)}>period</DemoLink>: the last hour, day or week before the newest
