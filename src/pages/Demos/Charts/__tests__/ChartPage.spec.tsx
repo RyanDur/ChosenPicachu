@@ -1,4 +1,5 @@
-import {render} from '@testing-library/react';
+import {render, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {TestApp} from '@__test_support/TestApp';
 import {chartPageAt, demoPage, demoTabs, feedIsSubscribed, partsIndex} from '@pages/Demos/__test_support';
 import {listeningFeed} from '@pages/Demos/__test_support/feed';
@@ -6,6 +7,8 @@ import {outOfReadingOrder} from '@__test_support/reading-order';
 import {titleAbove} from '@__test_support/title-above';
 import {chartsDesk} from '@pages/Demos/Charts/__test_support';
 import {site} from '@pages/__test_support';
+import {recipeSteps} from '@pages/Demos/Recipe/__test_support';
+import {appAddress} from '@__test_support/address';
 
 describe('a chart’s page', () => {
   test('should sit under the Demos tabs, with Charts current but not the page', async () => {
@@ -92,5 +95,19 @@ describe('a chart’s page', () => {
     render(<TestApp at={chartPageAt('bars')}/>);
 
     expect(await site.roomSays('There is no room at this address.')).toBeVisible();
+  });
+});
+
+describe('the price line’s step that fetches the past', () => {
+  test('sends the reader to part 3, which shows the fetch and the join', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+
+    await userEvent.click(within(await recipeSteps.findWords('Fetch the recent past, and join it to the live trades'))
+      .getByRole('link', {name: 'Part 3'}));
+
+    expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
+    expect(appAddress.shown()).toBe(chartPageAt('join-the-past'));
   });
 });
