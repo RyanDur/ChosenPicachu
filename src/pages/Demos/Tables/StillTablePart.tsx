@@ -220,15 +220,15 @@ const TheCode: FC = () => {
 
 const examples: readonly Example[] = [
   {
-    given: 'the trader opens the page',
-    when: 'the table shows',
-    then: 'each measure has a column and each period has a row, with a name on both.'
+    context: 'the trader opens the page',
+    action: 'the table shows',
+    outcome: 'each measure has a column and each period has a row, with a name on both.'
   },
-  {given: 'a number in the table becomes longer', when: 'the table shows it', then: 'no column changes its width.'},
+  {context: 'a number in the table becomes longer', action: 'the table shows it', outcome: 'no column changes its width.'},
   {
-    given: 'the trader uses a screen reader',
-    when: 'they move to a number',
-    then: 'they hear its period and its measure with it.'
+    context: 'the trader uses a screen reader',
+    action: 'they move to a number',
+    outcome: 'they hear its period and its measure with it.'
   }
 ];
 
