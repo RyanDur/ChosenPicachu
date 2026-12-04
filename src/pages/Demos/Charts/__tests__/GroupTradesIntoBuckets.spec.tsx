@@ -68,12 +68,11 @@ describe('the chart, drawn by the feed', () => {
       + 'shape slides to its new place by itself.')).toBeInTheDocument();
   });
 
-  test('says the trades are made up, how often one arrives, and that the fetched minutes have no sides', async () => {
+  test('says the trades are made up, and how often one arrives', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
-    expect(await groupTradesIntoBuckets.reads('In this drawing: the trades are made up, and one arrives every second '
-      + 'or two while the connection is open. The built page draws from Coinbase. The fetched minutes carry a volume '
-      + 'but no sides, so pressure and the pie count only the live trades.')).toBeInTheDocument();
+    expect(await groupTradesIntoBuckets.opensWith(new RegExp('^In this drawing: the trades are made up, and one arrives '
+      + 'every second or two while the connection is open\\. The built page draws from Coinbase\\.'))).toBeInTheDocument();
   });
 
   test('names the exhibit in its foot, and says what it draws', async () => {

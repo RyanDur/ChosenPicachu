@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
-import {paragraphReading} from '@__test_support/paragraph';
+import {paragraphOpening, paragraphReading} from '@__test_support/paragraph';
 import {connectionChoice} from './connection-choice';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The chart, drawn by the feed'});
@@ -15,6 +15,10 @@ export const groupTradesIntoBuckets = {
   reads: async (paragraph: string): Promise<HTMLElement> => {
     await thePart();
     return paragraphReading(paragraph);
+  },
+  opensWith: async (opening: RegExp): Promise<HTMLElement> => {
+    await thePart();
+    return paragraphOpening(opening);
   },
   result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^\d+ trades? so far, in /),
   liveRegionsCounting: async (): Promise<HTMLElement[]> => within(await theExhibit()).queryAllByRole('status')
