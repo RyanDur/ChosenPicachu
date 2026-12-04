@@ -307,12 +307,10 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.resultLine('Its room:')).toHaveTextContent(/ Here an arriving banner waits 0\.3s for its room to open\. For a banner that leaves, the delays swap: the room waits 0\.6s for the slide\.$/);
   });
 
-  test('should say nothing of its room’s waits from a link with a time and no side, since nothing slides', async () => {
+  test('should say how its room opens, but nothing of its waits, from a link with a time and no side, since nothing slides', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down&demos-banner-room=before')}/>);
 
-    await bannerAtTheWindowsEdge.resultLine('More than one:');
-
-    expect(await bannerAtTheWindowsEdge.missingResultLine('Its room:')).not.toBeInTheDocument();
+    expect(await bannerAtTheWindowsEdge.resultLine('Its room:')).not.toHaveTextContent(/waits/);
   });
 
   test('should say neither waits once “with the slide” is chosen', async () => {
