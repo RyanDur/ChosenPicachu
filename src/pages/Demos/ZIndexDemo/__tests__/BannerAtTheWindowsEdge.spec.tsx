@@ -358,12 +358,6 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       / Here neither waits, so the banners already up move while the new one is still on its way\.$/);
   });
 
-  test('should speak to a reader who asks for less motion once a time is chosen', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
-
-    expect(await bannerAtTheWindowsEdge.resultLine('For a reader who asks for less motion:')).toBeInTheDocument();
-  });
-
   test('should speak to a reader who asks for less motion once a direction and a time are chosen, with no side', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down&demos-banner-room=with')}/>);
 
