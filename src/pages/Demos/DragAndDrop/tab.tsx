@@ -9,6 +9,12 @@ import {LazyKeepAnimatedList} from './LazyKeepAnimatedList';
 import {LazyKeepStaticList} from './LazyKeepStaticList';
 import {ListTutorials} from './Tutorials';
 import {DragSortIntroduction} from './Introduction';
+import {ThreeItemsToPutInOrder} from './ThreeItemsToPutInOrder';
+import {ListItemThatDrags} from './ListItemThatDrags';
+import {BeforeWeBuild} from './BeforeWeBuild';
+import {dragSortBook} from './drag-sort-book';
+import {ThePart} from '../the-part';
+import {PartSection} from '../PartSection';
 import {useControls} from '../Controls';
 import {ListControls} from './ListControls';
 
@@ -23,15 +29,22 @@ const lists = {
   }
 };
 
+const {name, place, previous, next} = dragSortBook.listItemThatDrags;
+
+const part = {heading: name, headingId: 'a-list-item-that-drags-heading', place, previous, next};
+
 export const Room: FC = () => {
   const {pace, origin, motion} = useControls();
   const List = lists[pace][origin][motion];
 
-  return <>
-    <DragSortIntroduction>
+  return <ThePart value={part}><PartSection>
+    <DragSortIntroduction/>
+    <ListItemThatDrags/>
+    <BeforeWeBuild/>
+    <ThreeItemsToPutInOrder>
       <List list={new Set(['A', 'B', 'C'])}/>
-    </DragSortIntroduction>
+    </ThreeItemsToPutInOrder>
     <ListControls/>
     <ListTutorials/>
-  </>;
+  </PartSection></ThePart>;
 };
