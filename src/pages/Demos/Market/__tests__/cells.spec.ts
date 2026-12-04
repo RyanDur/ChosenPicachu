@@ -54,3 +54,14 @@ describe('a row of totals marked against the row last shown', () => {
     expect(now.change.ticked).toBeUndefined();
   });
 });
+
+describe('a row of totals written for its cells', () => {
+  test('should group the thousands of its counts, as the table writes them', () => {
+    const row = cells.from({
+      lookback: 'session', name: 'session', milliseconds: Number.POSITIVE_INFINITY,
+      trades: 4118, buys: 2090, sells: 2028, volume: 1
+    });
+
+    expect([row.trades.display, row.buys.display, row.sells.display]).toEqual(['4,118', '2,090', '2,028']);
+  });
+});
