@@ -148,15 +148,27 @@ jobs:
     steps:
       - name: Rerun the head's review job, so the review reads the agreement
         run: |
-          # GitHub answers a read with a server error at times, so each read is tried again
+          # GitHub answers a read with a server error at times, so a read that fails that way is tried again;
+          # any other failure, such as a missing run or a refused token, ends the step at once
           ask() {
-            for _ in $(seq 20); do "$@" && return 0; sleep 30; done
-            echo "GitHub refused \`$*\` 20 times, so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
+            for try in $(seq 20); do
+              if out=$("$@" 2> "$RUNNER_TEMP/ask.err"); then printf '%s\n' "$out"; return 0; fi
+              cat "$RUNNER_TEMP/ask.err" >&2
+              if ! grep -qE 'HTTP 5[0-9]{2}|status code: 5[0-9]{2}|error connecting|connection reset|i/o timeout|unexpected EOF' "$RUNNER_TEMP/ask.err"; then
+                echo "\`$*\` failed: $(head -n 1 "$RUNNER_TEMP/ask.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
+                return 1
+              fi
+              if [ "$try" -lt 20 ]; then sleep 30; fi
+            done
+            echo "GitHub answered \`$*\` with a server error 20 times, so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
             return 1
           }
           head=$(ask gh pr view "$PULL" --json headRefOid -q .headRefOid) || exit 1
           run=$(ask gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
-          if [ -z "$run" ]; then exit 0; fi
+          if [ -z "$run" ]; then
+            echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           for try in 1 2 3 4 5 6; do
             until state=$(ask gh run view "$run" --json status -q .status) || exit 1; [ "$state" = completed ]; do
               if [ "$SECONDS" -gt 14400 ]; then
@@ -168,6 +180,10 @@ jobs:
             jobs=$(ask gh run view "$run" --json jobs \
               -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"') || exit 1
             read -r id status conclusion <<< "$jobs" || true
+            if [ -z "$id" ]; then
+              echo "Run $run has no job named review, so there is nothing to rerun" >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
             if [ "$status" = completed ]; then
               case "$conclusion" in failure|cancelled) ;; *) exit 0;; esac
               current=$(ask gh pr view "$PULL" --json headRefOid -q .headRefOid) || exit 1
