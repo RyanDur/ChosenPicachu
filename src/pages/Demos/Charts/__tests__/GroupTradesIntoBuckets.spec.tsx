@@ -63,7 +63,7 @@ describe('the chart, drawn by the feed', () => {
   test('says the script now works out the numbers part 1 wrote by hand', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
-    expect(await groupTradesIntoBuckets.says('Those are the numbers we wrote by hand in part 1. Now the script works '
+    expect(await groupTradesIntoBuckets.reads('Those are the numbers we wrote by hand in part 1. Now the script works '
       + 'them out on every trade and sets them on the shapes. The rules that place the shapes haven’t changed, so each '
       + 'shape slides to its new place by itself.')).toBeInTheDocument();
   });
@@ -168,6 +168,24 @@ describe('the group trades into buckets part', () => {
     await groupTradesIntoBuckets.bringTheNextMessage(2);
 
     expect(await groupTradesIntoBuckets.drawingSays('83% bought, 15 bitcoin')).toBeInTheDocument();
+  });
+});
+
+describe('the parts it builds on', () => {
+  test('links part 1, where the numbers were written by hand', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    await groupTradesIntoBuckets.follow('part 1');
+
+    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+  });
+
+  test('links part 3, where the minutes were fetched', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    await groupTradesIntoBuckets.follow('part 3');
+
+    expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
   });
 });
 

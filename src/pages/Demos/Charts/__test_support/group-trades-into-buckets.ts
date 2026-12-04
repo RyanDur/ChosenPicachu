@@ -30,6 +30,8 @@ export const groupTradesIntoBuckets = {
   bringTheNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
+  follow: async (link: string): Promise<void> =>
+    userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
   drawingNamed: async (name: string): Promise<HTMLElement> => within(await theExhibit()).getByRole('figure', {name}),
   drawingSays: async (words: string | RegExp): Promise<HTMLElement> =>
     within(within(await theExhibit()).getByRole('figure', {name: /^The drawing · /})).getByText(words)
