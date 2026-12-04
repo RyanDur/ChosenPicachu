@@ -36,7 +36,7 @@ const told: Record<MakingRoom, Told> = {
   }
 };
 
-const choices: Choice<MakingRoom>[] = makingRoom.map(value => ({words: told[value].words, value}));
+const choices: Choice<MakingRoom>[] = makingRoom.map(room => ({words: told[room].words, value: room}));
 
 const theRow: Line[] = [lines.plain('.row { display: flex; gap: 8px; }')];
 
