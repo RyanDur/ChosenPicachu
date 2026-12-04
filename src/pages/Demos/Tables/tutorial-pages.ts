@@ -48,8 +48,9 @@ const stories: Record<ToldInAStory, string> = {
 
 const retired = new Map<string, readonly Tutorial[]>([['sort', ['column', 'row']]]);
 
-const fragmentOf = (tutorial: Tutorial): Maybe<string> =>
-  tutorial === 'column' ? nothing() : maybe(`#${stories[tutorial]}`);
+const storiesTold: Partial<Record<Tutorial, string>> = stories;
+
+const fragmentOf = (tutorial: Tutorial): Maybe<string> => maybe(storiesTold[tutorial]).map(id => `#${id}`);
 
 const retiredStories = new Map<string, Tutorial>([['#sort-column-story', 'column']]);
 
