@@ -91,4 +91,39 @@ describe('the stories the table is sliced into', () => {
 
     expect(demoPage.signpost('story')).toHaveAttribute('href', demosAt('z-index/lets-build-this-feature', onTheVanillaBuild));
   });
+
+  test('the slices’ page opens on what a story says', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(tableStories.paragraphs()).toContain('A story says what a person will be able to do, and why they want it.');
+  });
+
+  test('after the cards, the slices’ page says stories 4 and 5 answer the same need', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(tableStories.paragraphs()).toContainEqual(
+      expect.stringMatching(/^Stories 4 and 5 answer the same need: what matters most on top\. /));
+  });
+
+  test('after the cards, the slices’ page says how each story ends, checked against the trader’s wish not to wait', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(tableStories.paragraphs()).toContainEqual(expect.stringMatching(new RegExp('^Each story ends the same way\\. '
+      + 'We put the table in front of the trader, and what they say confirms the story or changes the next one\\. '
+      + '.*“when I change something, I don’t want to wait for it\\.”$')));
+  });
+
+  test('the slices’ page offers the exercise last, after the cards', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(tableStories.paragraphs().pop()).toMatch(/^If you want the exercise, stop here and build the story yourself first\. /);
+  });
 });
