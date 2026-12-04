@@ -169,11 +169,13 @@ describe('the live frame', () => {
       const [, action, store] = await tradePath.allSteps();
       action.before(store);
       const feed = await standStreaming(environment, document.body.innerHTML);
+      const storeStep = await tradePath.step('3 · the store');
+      const actionStep = await tradePath.step('2 · an action');
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-      await waitFor(async () => expect(await tradePath.step('3 · the store')).toHaveTextContent('2 trades in the last hour'));
-      expect(await tradePath.step('2 · an action')).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC');
+      await waitFor(() => expect(storeStep).toHaveTextContent('2 trades in the last hour'));
+      expect(actionStep).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC');
     });
 
     test('before the first trade, the action waits for one', async () => {
@@ -186,26 +188,29 @@ describe('the live frame', () => {
     test('the action names how many trades came together, and the newest', async () => {
       tradeHistoryAnswers([]);
       const feed = await standStreaming();
+      const action = await tradePath.step('2 · an action');
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-      await waitFor(async () => expect(await tradePath.step('2 · an action')).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC'));
+      await waitFor(() => expect(action).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC'));
     });
 
     test('the store counts the trades the frame’s own store holds for the last hour', async () => {
       tradeHistoryAnswers([]);
       const feed = await standStreaming();
+      const store = await tradePath.step('3 · the store');
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-      await waitFor(async () => expect(await tradePath.step('3 · the store')).toHaveTextContent('2 trades in the last hour'));
+      await waitFor(() => expect(store).toHaveTextContent('2 trades in the last hour'));
     });
 
     test('the table counts only the cells that leave their dash once an empty recent past arrives', async () => {
       tradeHistoryAnswers([]);
       await standStreaming();
+      const table = await tradePath.step('5 · the table');
 
-      await waitFor(async () => expect(await tradePath.step('5 · the table')).toHaveTextContent('20 of 30 cells written'));
+      await waitFor(() => expect(table).toHaveTextContent('20 of 30 cells written'));
     });
   });
 });
