@@ -262,6 +262,24 @@ describe('the line under the list', () => {
   });
 });
 
+describe('the listing of the socket’s script', () => {
+  test('runs its steps in order, each with a line saying when it runs', async () => {
+    render(<TestApp at={theSocketPage}/>);
+    await openASocket.place();
+
+    expect(listings.steps(listings.headed(demoPage.part('Open a socket'), 'Script · what it means, and when it runs'))).toEqual([
+      ['Open', 'Runs once, when the page asks for the feed.'],
+      ['Subscribe', 'Runs once, when the connection opens.'],
+      ['Receive', 'Runs on every message.'],
+      ['Check 1', 'Runs on every message.'],
+      ['Check 2', 'Runs on every message that parsed.'],
+      ['Check 3', 'Runs on every message that is a match.'],
+      ['Fail', 'Runs if the exchange hangs up or refuses.'],
+      ['Stop', 'Runs when the reader leaves the demos.']
+    ]);
+  });
+});
+
 describe('the open a socket part', () => {
   test('is the second of the seven chart parts', async () => {
     render(<TestApp at={theSocketPage}/>);
