@@ -74,6 +74,7 @@ export const drawThePressure = {
   aboveTheLine: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^above the line: /),
   belowTheLine: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^below the line: /),
   result: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^The tallest side is \d+ bitcoin, and/),
+  htmlListing: async (): Promise<HTMLElement> => listings.headed(await thePressure(), htmlListing),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePressure())
 };
 
@@ -88,6 +89,7 @@ export const drawThePie = {
   bought: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^\d+% bought, /),
   sold: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^\d+% sold, /),
   result: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^Bought is \d+ of the \d+ bitcoin traded/),
+  htmlListing: async (): Promise<HTMLElement> => listings.headed(await thePie(), htmlListing),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePie())
 };
 
@@ -104,5 +106,6 @@ export const drawTheCandles = {
   highest: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^highest: /),
   lowest: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^lowest: /),
   result: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^\d+ buckets, \d+ candles\./),
+  htmlListing: async (): Promise<HTMLElement> => listings.headed(await theCandles(), htmlListing),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theCandles())
 };

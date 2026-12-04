@@ -62,4 +62,10 @@ describe('drawing the pie', () => {
       ['Pie/PieWedges.tsx', repository.file('src/pages/Demos/Charts/Pie/PieWedges.tsx')]
     ]);
   });
+
+  test('should show the HTML that draws the pie, found by its heading', async () => {
+    render(<TestApp at={thePiePage}/>);
+
+    expect(await drawThePie.htmlListing()).toBeInTheDocument();
+  });
 });
