@@ -36,7 +36,9 @@ describe('the part on what else forms a stacking context', () => {
 
     await cardAWears.putOn(exhibit, 'opacity: 0.9');
 
-    expect(cardAWears.markedWords(exhibit)).not.toEqual(wearingNothing);
+    const after = cardAWears.markedWords(exhibit);
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(wearingNothing);
   });
 
   test('should send position: relative to its page at MDN', async () => {

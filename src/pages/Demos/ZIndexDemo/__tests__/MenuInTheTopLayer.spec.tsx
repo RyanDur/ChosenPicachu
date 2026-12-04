@@ -44,7 +44,9 @@ describe('the marks in the menu in the top layer, in why the popover wins', () =
 
     await menuInTheTopLayer.togglesCardOne();
 
-    expect(await menuInTheTopLayer.markedWords()).not.toEqual(before);
+    const after = await menuInTheTopLayer.markedWords();
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(before);
   });
 
   test('should mark another part of the CSS once the reader takes card one’s 9999 away', async () => {
@@ -53,7 +55,9 @@ describe('the marks in the menu in the top layer, in why the popover wins', () =
 
     await menuInTheTopLayer.togglesCardOne();
 
-    expect(await menuInTheTopLayer.markedWords()).not.toEqual(raised);
+    const after = await menuInTheTopLayer.markedWords();
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(raised);
   });
 
   test('should mark another part of the CSS once the reader places the list in the top corner', async () => {
@@ -62,7 +66,9 @@ describe('the marks in the menu in the top layer, in why the popover wins', () =
 
     await menuInTheTopLayer.placesTheList('top corner');
 
-    expect(await menuInTheTopLayer.markedWords()).not.toEqual(leftAlone);
+    const after = await menuInTheTopLayer.markedWords();
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(leftAlone);
   });
 
   test('should mark another part of the CSS once the reader places the list in the bottom middle', async () => {
@@ -71,7 +77,9 @@ describe('the marks in the menu in the top layer, in why the popover wins', () =
 
     await menuInTheTopLayer.placesTheList('bottom middle');
 
-    expect(await menuInTheTopLayer.markedWords()).not.toEqual(leftAlone);
+    const after = await menuInTheTopLayer.markedWords();
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(leftAlone);
   });
 
   test('should mark another part of the CSS once the reader places the list in the bottom corner', async () => {
@@ -80,7 +88,9 @@ describe('the marks in the menu in the top layer, in why the popover wins', () =
 
     await menuInTheTopLayer.placesTheList('bottom corner');
 
-    expect(await menuInTheTopLayer.markedWords()).not.toEqual(leftAlone);
+    const after = await menuInTheTopLayer.markedWords();
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(leftAlone);
   });
 });
 

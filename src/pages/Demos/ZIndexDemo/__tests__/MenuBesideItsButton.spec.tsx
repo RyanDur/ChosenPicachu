@@ -23,7 +23,9 @@ describe('the menu beside its button, in let’s build this feature', () => {
 
     await menuBesideItsButton.stepsTo('3 · A second placement');
 
-    expect(await menuBesideItsButton.markedWords()).not.toEqual(anchored);
+    const after = await menuBesideItsButton.markedWords();
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(anchored);
   });
 
   test('should say the list follows its button once the reader anchors the list', async () => {
