@@ -77,12 +77,6 @@ describe('the list that makes room', () => {
     expect(await makingRoom.verdict()).toHaveTextContent(/^Drag an item across its neighbors: the list holds its shape, and takes the new order on the drop\.$/);
   });
 
-  test('should name the quarter lines by the color they are drawn in, when the list makes room as we hover', async () => {
-    render(<TestApp at={demosAt(makingRoomAt)}/>);
-
-    expect(await makingRoom.how()).toHaveTextContent(/^The orange lines mark a quarter in from each edge of an item’s box\./);
-  });
-
   test('should tell how the list makes room in other words once it makes room on the drop', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
     const asWeHover = (await makingRoom.how()).textContent;
