@@ -17,11 +17,13 @@ export type Happened =
 
 const letters: readonly string[] = ['A', 'B', 'C'];
 
-const markup: Line[] = [
-  lines.plain('<ol>'),
+const markupOpenedBy = (opening: string): Line[] => [
+  lines.plain(opening),
   ...letters.map(letter => lines.plain(`  <li draggable="true">${letter}</li>`)),
   lines.plain('</ol>')
 ];
+
+const markup: Line[] = markupOpenedBy('<ol>');
 
 const started = (on: string): Happened => ({type: 'started', on});
 
@@ -79,4 +81,4 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
   }
 };
 
-export const threeItems = {letters, markup, untouched, next, started, over, left, dropped, ended};
+export const threeItems = {letters, markup, markupOpenedBy, untouched, next, started, over, left, dropped, ended};
