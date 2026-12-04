@@ -1,21 +1,25 @@
+const fromJson = node => node.source?.type === 'Literal' && String(node.source.value).endsWith('.json');
+
 /** @type {import('eslint').Rule.RuleModule} */
-const noJsonDefaultImport = {
+const noJsonImport = {
   meta: {
     type: 'problem',
     messages: {
-      json: 'a JSON file is read by its default; the data lives in a .ts module beside the page that owns it, ' +
+      json: 'a JSON file is read only by its default; the data lives in a .ts module beside the page that owns it, ' +
         'exported by name'
     }
   },
   create(context) {
+    const refused = node => {
+      if (fromJson(node)) context.report({node, messageId: 'json'});
+    };
     return {
-      ImportDeclaration(declaration) {
-        const isJson = String(declaration.source.value).endsWith('.json');
-        const byDefault = declaration.specifiers.some(specifier => specifier.type === 'ImportDefaultSpecifier');
-        if (isJson && byDefault) context.report({node: declaration, messageId: 'json'});
-      }
+      ImportDeclaration: refused,
+      ExportNamedDeclaration: refused,
+      ExportAllDeclaration: refused,
+      ImportExpression: refused
     };
   }
 };
 
-export const modules = {rules: {'no-json-default-import': noJsonDefaultImport}};
+export const modules = {rules: {'no-json-import': noJsonImport}};

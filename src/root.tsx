@@ -39,7 +39,7 @@ export const ErrorBoundary: FC = () =>
   <BannerProvider>
     <Header pageName="Closed site" listed={closedListings.site}/>
     <main className={centeredMainLook}>
-      <PageError>Part of the frame around every page broke, so no page can open right now.</PageError>
+      <PageError>{closedListings.site.description}</PageError>
     </main>
     <Banners/>
   </BannerProvider>;

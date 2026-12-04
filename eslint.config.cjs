@@ -388,9 +388,10 @@ module.exports = [
     }]}
   },
   {
-    files: ['src/**/*.{ts,tsx}', 'e2e/**/*.e2e.ts'],
+    files: ['src/**/*.{ts,tsx}', 'e2e/**/*.ts'],
+    ignores: ['e2e/__test_support/devices.ts', 'e2e/__test_support/patience.ts'],
     plugins: {modules},
-    rules: {'modules/no-json-default-import': 'error'}
+    rules: {'modules/no-json-import': 'error'}
   },
   {
     files: ['src/**/*.{ts,tsx}'],
