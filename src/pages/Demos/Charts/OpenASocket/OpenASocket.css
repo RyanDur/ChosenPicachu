@@ -26,10 +26,5 @@
     gap: var(--base-x-2);
     align-items: center;
     padding-block: var(--base);
-
-    .feed-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
   }
 }
