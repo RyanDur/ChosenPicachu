@@ -123,7 +123,7 @@ const storePieces = <>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const perLookback =')}/></PieceCode>
-    <PieceNote when="Runs each time the rows are read: each time the table is drawn, and once more to find which cells changed.">Each lookback takes the trades inside it, measured back from the
+    <PieceNote when="Runs each time the rows are read: each time the table is drawn, once more to mark which numbers moved, and again each time the path counts which cells changed.">Each lookback takes the trades inside it, measured back from the
       newest. The session also counts the trades that aged out of the hour.</PieceNote>
   </Piece>
   <Piece>
@@ -131,7 +131,7 @@ const storePieces = <>
       ...carve.unit(tradeTotalsSource, 'const tallied ='), lines.blank,
       ...carve.unit(tradeTotalsSource, 'const totalsOf =')
     ]}/></PieceCode>
-    <PieceNote when="Runs each time the rows are read: each time the table is drawn, and once more to find which cells changed.">A tally counts the trades, splits the buys from
+    <PieceNote when="Runs each time the rows are read: each time the table is drawn, once more to mark which numbers moved, and again each time the path counts which cells changed.">A tally counts the trades, splits the buys from
       the sells, adds up the volume, and keeps the first and last price. The vwap and the change are worked out from
       it.</PieceNote>
   </Piece>
