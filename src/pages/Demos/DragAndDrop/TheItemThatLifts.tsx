@@ -49,7 +49,8 @@ export const TheItemThatLifts: FC = () => {
     <figure className="the-item-that-lifts code-beside-window field">
       <p className="paragraph">An ordered list holds the items, because their position is their meaning. To let one
         be dragged we need no script. <code className="monospaced">draggable</code> is an attribute, a setting written
-        on the element, and it tells the browser that the element may be lifted.
+        on the element, and it tells the browser that the element may be lifted. A keyboard can’t lift it. The
+        browser’s drag answers only a pointer, so the list we build below adds its own keys.
       </p>
       <p className="caption uppercase" aria-hidden="true">Each item is</p>
       <PillGlider label="Each item is" name="each-item" choices={choices} chosen={kindOfItem} onChosen={choose}/>
