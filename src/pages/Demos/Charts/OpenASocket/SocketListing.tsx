@@ -30,8 +30,13 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
     ]}/>
     </PieceCode>
     <PieceNote when="Runs on every message.">Receive. decodeTrade hands back a Maybe: the trade, or nothing
-      when a check failed. Only a trade is held for the page, which <DemoLink
-      to={chartsBook.address('price')}>part {priceLinePart}</DemoLink> explains.</PieceNote>
+      when a check failed. <code className="monospaced">map</code> runs its function only when the Maybe holds a
+      value, so only a trade reaches <code className="monospaced">arriving.hold</code>. Use <code
+      className="monospaced">mBind</code> for a step that returns a Maybe of its own, and <code
+      className="monospaced">map</code> for one that returns a plain value. <code
+      className="monospaced">orElse</code> gives back what the Maybe holds, or the value you pass it when it holds
+      nothing. Receive doesn’t need it, since a message that held nothing is simply not kept. Only a trade is held for
+      the page, which <DemoLink to={chartsBook.address('price')}>part {priceLinePart}</DemoLink> explains.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS"
