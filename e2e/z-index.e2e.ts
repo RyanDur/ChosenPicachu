@@ -112,7 +112,7 @@ test('pressing a line’s arrow in the tab’s pile by keyboard moves the line o
 
   await page.keyboard.press('Enter');
 
-  await expect(pile.html).toContainText(/Second.*First.*Third/s);
+  await expect(pile.verdict).toHaveText('First’s line is now second of three. Second is at the top and Third is at the bottom.');
   await expect(pile.arrow('First', 'down')).toBeFocused();
 });
 
@@ -197,7 +197,7 @@ const givenAZIndexLandsOnTop = async (page: Page, giving: () => Promise<void>, f
   await expect(pile.verdict).toHaveText(`${fromTheTop[0]} is on top. Its z-index outranks the order in the code.`);
 };
 
-test('First given a z-index by a pointer comes to the top of the tab’s pile, with the rule that did it', ({page}) =>
+test('First given a z-index by a pointer comes to the top of the tab’s pile, and the page says why', ({page}) =>
   givenAZIndexLandsOnTop(page, () => pileSteps(page).givesAZIndexTo('First'), ['First', 'Third', 'Second']));
 
 test('Third given a z-index stays on top of the tab’s pile, and the sentence says its z-index and its place in the code agree', async ({page}) => {
@@ -243,7 +243,7 @@ test('Back steps the tab’s pile back to the step before', async ({page}) => {
   await expect(pile.step('3 · Overlap')).toBeChecked();
 });
 
-test('Second given a z-index by the keyboard comes to the top of the tab’s pile, with the rule that did it', ({page}) =>
+test('Second given a z-index by the keyboard comes to the top of the tab’s pile, and the page says why', ({page}) =>
   givenAZIndexLandsOnTop(page, () => pileSteps(page).givesAZIndexByKeyboardTo('Second'), ['Second', 'Third', 'First']));
 
 test('taking First’s z-index away puts Third back on top of the tab’s pile', async ({page}) => {
