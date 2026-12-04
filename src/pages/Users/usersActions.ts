@@ -13,7 +13,7 @@ export type UsersAction =
   | {readonly type: 'userAddRefused'}
   | {readonly type: 'userUpdated'; readonly edit: UserEdit}
   | {readonly type: 'userRemoved'; readonly user: User}
-  | {readonly type: 'editSaved'}
+  | {readonly type: 'changeSaved'}
   | {readonly type: 'friendAdded'; readonly userId: string; readonly friendId: string}
   | {readonly type: 'friendRemoved'; readonly userId: string; readonly friendId: string};
 
@@ -28,7 +28,7 @@ type UsersActions = {
   userAddRefused: () => UsersAction;
   userUpdated: (user: User) => UsersAction;
   userRemoved: (user: User) => UsersAction;
-  editSaved: () => UsersAction;
+  changeSaved: () => UsersAction;
   friendAdded: (userId: string, friendId: string) => UsersAction;
   friendRemoved: (userId: string, friendId: string) => UsersAction;
 };
@@ -44,7 +44,7 @@ export const usersActions: UsersActions = {
   userAddRefused: () => ({type: 'userAddRefused'}),
   userUpdated: ({friends: _friends, ...edit}) => ({type: 'userUpdated', edit}),
   userRemoved: user => ({type: 'userRemoved', user}),
-  editSaved: () => ({type: 'editSaved'}),
+  changeSaved: () => ({type: 'changeSaved'}),
   friendAdded: (userId, friendId) => ({type: 'friendAdded', userId, friendId}),
   friendRemoved: (userId, friendId) => ({type: 'friendRemoved', userId, friendId})
 };

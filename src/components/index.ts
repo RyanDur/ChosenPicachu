@@ -2,5 +2,5 @@ export {array} from './arrays';
 export {classNames} from './classNames';
 export type {PropsWithClassName} from './PropsWithClassName';
 export {hydration} from './hydration';
-export {keysOf} from './keysOf';
+export {keyed} from './keyed';
 export {useHydrated} from './useHydrated';

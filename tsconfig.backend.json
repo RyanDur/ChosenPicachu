@@ -15,7 +15,8 @@
     "src/pages/Users/profile.ts",
     "src/pages/Users/usersServer.ts",
     "src/components/fibs",
-    "src/components/store"
+    "src/components/store",
+    "src/components/keyed.ts"
   ],
   "exclude": []
 }
