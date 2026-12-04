@@ -22,11 +22,11 @@ export const openASocket = {
     within(await theExhibit()).getByText(/ messages so far: /, {ignore: 'output, script, style'}),
   announced: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('status', {name: 'what the feed kept'}),
-  sendTheNextMessage: async (times = 1): Promise<void> => {
-    const send = within(await theExhibit()).getByRole('button', {name: 'send the next message'});
+  bringTheNextMessage: async (times = 1): Promise<void> => {
+    const bring = within(await theExhibit()).getByRole('button', {name: 'bring the next message'});
     await [...Array(times).keys()].reduce(async (sent: Promise<void>) => {
       await sent;
-      await userEvent.click(send);
+      await userEvent.click(bring);
     }, Promise.resolve());
   },
   choose: async (connection: 'open' | 'closed'): Promise<void> =>
