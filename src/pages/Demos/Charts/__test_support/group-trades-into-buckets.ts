@@ -1,9 +1,25 @@
 import {screen, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {heldClock} from '@__test_support/heldClock';
+import {paragraphReading} from '@__test_support/paragraph';
+import {connectionChoice} from './connection-choice';
+
+const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The chart, drawn by the feed'});
 
 const thePart = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'Group trades into buckets, and let the script set the numbers'});
 
 export const groupTradesIntoBuckets = {
   place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Charts · part /),
-  says: async (sentence: string): Promise<HTMLElement> => within(await thePart()).getByText(sentence)
+  says: async (sentence: string): Promise<HTMLElement> => within(await thePart()).getByText(sentence),
+  reads: async (paragraph: string): Promise<HTMLElement> => {
+    await thePart();
+    return paragraphReading(paragraph);
+  },
+  result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^\d+ trades? so far, in /),
+  choose: async (pill: 'open' | 'closed'): Promise<void> =>
+    userEvent.click(within(await theExhibit()).getByRole('radio', {name: pill})),
+  bringTheNextMessage: async (times = 1): Promise<void> =>
+    connectionChoice.bringTheNextMessage(await theExhibit(), times),
+  wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds)
 };

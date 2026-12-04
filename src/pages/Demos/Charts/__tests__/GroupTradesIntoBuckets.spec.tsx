@@ -1,9 +1,103 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, pageFoot} from '@pages/Demos/__test_support';
 import {groupTradesIntoBuckets} from '@pages/Demos/Charts/__test_support';
 
 const theBucketsPage = chartPageAt('group-trades-into-buckets');
+const whileClosed = chartPageAt('group-trades-into-buckets', '?demos-connection=closed');
+const aSecondAndAHalf = 1500;
+const atTheStart = '8 trades so far, in 3 live buckets. Each trade changes the newest bucket, and the shapes follow.';
+const onceAMinuteBegins = '9 trades so far, in 4 live buckets. Each trade changes the newest bucket, and the shapes '
+  + 'follow.';
+
+beforeEach(() => {
+  vi.useFakeTimers({toFake: ['setInterval', 'clearInterval']});
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe('the chart, drawn by the feed', () => {
+  test('counts the trades so far and the live buckets they fill', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    expect(await groupTradesIntoBuckets.result()).toHaveTextContent(atTheStart);
+  });
+
+  test('with the connection open, counts each trade as it arrives', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+    await groupTradesIntoBuckets.result();
+
+    await groupTradesIntoBuckets.wait(aSecondAndAHalf * 2);
+
+    expect(await groupTradesIntoBuckets.result()).toHaveTextContent(onceAMinuteBegins);
+  });
+
+  test('while the connection is closed, holds still as time passes', async () => {
+    render(<TestApp at={whileClosed}/>);
+    await groupTradesIntoBuckets.result();
+
+    await groupTradesIntoBuckets.wait(aSecondAndAHalf * 2);
+
+    expect(await groupTradesIntoBuckets.result()).toHaveTextContent(atTheStart);
+  });
+
+  test('brings one message for each press while the connection is closed', async () => {
+    render(<TestApp at={whileClosed}/>);
+
+    await groupTradesIntoBuckets.bringTheNextMessage(2);
+
+    expect(await groupTradesIntoBuckets.result()).toHaveTextContent(onceAMinuteBegins);
+  });
+
+  test('keeps the reader’s choice of the connection in the address', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    await groupTradesIntoBuckets.choose('closed');
+
+    expect(await appAddress.movedOnFrom(theBucketsPage)).toBe(whileClosed);
+  });
+
+  test('says how the trades become one candle for each bucket', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    expect(await groupTradesIntoBuckets.reads('bucketTrades goes through the live trades in order and makes one '
+      + 'candle for each bucket. bucketOpening finds a trade’s bucket by rounding its time down to the start of the '
+      + 'bucket. The first trade in a bucket opens the candle. Each later one raises its high or lowers its low if it '
+      + 'has to, becomes its close, and adds to its volume.')).toBeInTheDocument();
+  });
+
+  test('says the script now works out the numbers part 1 wrote by hand', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    expect(await groupTradesIntoBuckets.says('Those are the numbers we wrote by hand in part 1. Now the script works '
+      + 'them out on every trade and writes them onto the shapes. The CSS has not changed, so each shape slides to its '
+      + 'new place by itself.')).toBeInTheDocument();
+  });
+
+  test('says the CSS is part 1’s, with the hand-written numbers taken out', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    expect(await groupTradesIntoBuckets.says('The CSS: the rules from part 1, with the blocks of hand-written numbers '
+      + 'taken out. Nothing else in it changed.')).toBeInTheDocument();
+  });
+
+  test('says the trades are made up, and how often one arrives', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    expect(await groupTradesIntoBuckets.reads('In this drawing: the trades are made up, and one arrives every second '
+      + 'or two while the connection is open. The built page draws from Coinbase.')).toBeInTheDocument();
+  });
+
+  test('names the exhibit in its foot, and says what it draws', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    expect(await groupTradesIntoBuckets.reads('The chart, drawn by the feed. The chart chosen in the index, drawn from '
+      + 'trades as they arrive.')).toBeInTheDocument();
+  });
+});
 
 describe('the group trades into buckets part', () => {
   test('opens with why a chart needs buckets', async () => {
