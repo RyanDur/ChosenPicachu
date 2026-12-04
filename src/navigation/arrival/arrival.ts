@@ -1,5 +1,5 @@
 import {DataRouter, Location, NavigationType, RouterState} from 'react-router';
-import {empty, Maybe, maybe, nothing, notEmpty, some} from '@ryandur/sand';
+import {empty, Maybe, maybe, notEmpty} from '@ryandur/sand';
 import {store, Store} from '@components/store';
 import {landing, Measured, Watch} from './landing';
 
@@ -74,11 +74,11 @@ type Followed = {readonly key: string; readonly stopLanding: () => void};
 
 const notFollowedYet: Followed = {key: '', stopLanding: nothingToStop};
 
-type Drawn = Store<Maybe<Location>, Location>;
+type Drawings = Store<void, Location>;
 
 // the browser resolves a fragment before the page has drawn it and restores Back and Forward by itself, and the
 // router moves on before React draws the page it leads to
-const following = (page: Page, drawn: Drawn) => (router: DataRouter): (() => void) => {
+const following = (page: Page, drawings: Drawings) => (router: DataRouter): (() => void) => {
   const followed = store<Followed, Followed>({slice: {initial: notFollowedYet, reduce: (_, next) => next}});
   const arrivedAt = (location: Location): void => {
     const {location: current, historyAction, navigation} = router.state;
@@ -95,7 +95,7 @@ const following = (page: Page, drawn: Drawn) => (router: DataRouter): (() => voi
     else if (initialized && empty(followed.state.key)) arrivedAt(location);
   };
   routerMoved(router.state);
-  const stopHearing = drawn.subscribe((_previous, _current, _dispatch, location) => arrivedAt(location));
+  const stopHearing = drawings.subscribe((_previous, _current, _dispatch, location) => arrivedAt(location));
   const unsubscribe = router.subscribe(routerMoved);
   return () => {
     unsubscribe();
@@ -105,11 +105,9 @@ const following = (page: Page, drawn: Drawn) => (router: DataRouter): (() => voi
 };
 
 export const arrival = (page: Page): Arrival => {
-  const lastDrawn: Drawn = store<Maybe<Location>, Location>({
-    slice: {initial: nothing(), reduce: (_, location) => some(location)}
-  });
+  const drawings: Drawings = store<void, Location>({slice: {initial: undefined, reduce: () => undefined}});
   return {
-    follow: following(page, lastDrawn),
-    drawn: location => lastDrawn.dispatch(location)
+    follow: following(page, drawings),
+    drawn: location => drawings.dispatch(location)
   };
 };
