@@ -75,7 +75,7 @@ export const pages: readonly SitePage[] = [
     name: 'Read the market in a table',
     path: 'demos/tables/the-still-table/',
     ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'the still table'}).getByRole('columnheader', {name: 'trades'}),
+    loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: /^trades/}),
     budgeted: true
   },
   {
