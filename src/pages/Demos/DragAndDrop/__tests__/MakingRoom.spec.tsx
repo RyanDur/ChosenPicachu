@@ -132,7 +132,7 @@ describe('the list that makes room', () => {
       .toHaveTextContent(/^The payload during the drag: drag an item, and this line says what dragover could read\.$/);
   });
 
-  test('should say what dragover could read when the list makes room on the drop', async () => {
+  test('should invite a drag on the payload line when the list makes room on the drop', async () => {
     render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
 
     await makingRoom.verdict();
