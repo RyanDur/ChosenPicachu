@@ -34,8 +34,6 @@ const arrival = (feed: Feed): Feed => {
 const telling = (feed: Feed, connection: Connection): Feed =>
   ({...feed, told: maybe({connection, counts: {arrived: feed.arrived, kept: feed.kept}})});
 
-const untold = (feed: Feed): Feed => ({...feed, told: feed.told.map(({connection}) => ({connection}))});
-
 const heardSilently = (feed: Feed, connection: Connection): Feed => ({...feed, told: maybe({connection})});
 
 const initial: Feed = [...Array(4).keys()].reduce(arrival, {arrived: 0, kept: 0, newestFirst: [], told: nothing()});
@@ -47,7 +45,7 @@ const connectionChanged = (connection: Connection): FeedAction => ({type: 'conne
 const reduce = (feed: Feed, action: FeedAction): Feed => {
   switch (action.type) {
     case 'messageArrived':
-      return arrival(untold(feed));
+      return arrival(feed);
     case 'messageBrought':
       return telling(arrival(feed), action.connection);
     case 'connectionChanged':
