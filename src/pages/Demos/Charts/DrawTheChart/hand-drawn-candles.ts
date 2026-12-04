@@ -8,7 +8,6 @@ const volumeHeight = 24;
 const oneBucket = 1;
 
 export type CandlesDrawing = {
-  buckets: readonly MadeUpBucket[];
   candles: readonly Candle[];
   bodies: readonly CandleShape[];
   volumes: readonly VolumeShape[];
@@ -19,9 +18,7 @@ export type CandlesDrawing = {
 const asCandle = ({open, high, low, close, bought, sold}: MadeUpBucket, at: number): Candle =>
   ({openedAt: at * oneBucket, open, high, low, close, volume: bought + sold});
 
-export type DrawnCandles = Omit<CandlesDrawing, 'buckets'>;
-
-const ofCandles = (candles: readonly Candle[], bucketMilliseconds: number): DrawnCandles => ({
+const of = (candles: readonly Candle[], bucketMilliseconds: number): CandlesDrawing => ({
   candles,
   bodies: candleShapes.drawn(candles, width, height, bucketMilliseconds),
   volumes: candleShapes.volumes(candles, width, volumeHeight, bucketMilliseconds),
@@ -29,9 +26,6 @@ const ofCandles = (candles: readonly Candle[], bucketMilliseconds: number): Draw
   lowest: Math.min(...candles.map(candle => candle.low))
 });
 
-const ofBuckets = (count: number): CandlesDrawing => {
-  const buckets = madeUpBuckets.slice(0, count);
-  return {buckets, ...ofCandles(buckets.map(asCandle), oneBucket)};
-};
+const ofBuckets = (count: number): CandlesDrawing => of(madeUpBuckets.slice(0, count).map(asCandle), oneBucket);
 
-export const handDrawnCandles = {width, height, volumeHeight, ofCandles, ofBuckets};
+export const handDrawnCandles = {width, height, volumeHeight, of, ofBuckets};
