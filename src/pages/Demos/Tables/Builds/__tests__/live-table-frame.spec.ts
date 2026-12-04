@@ -56,7 +56,8 @@ describe('the live frame', () => {
   test('its numbers change as trades arrive', async () => {
     tradeHistoryAnswers([]);
     const feed = await standStreaming();
-    await waitFor(async () => expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false'));
+    const table = await stillTable.found();
+    await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
 
     broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
 
@@ -93,7 +94,8 @@ describe('the live frame', () => {
   test('after the market refuses the recent past, counts only the trades that stream in', async () => {
     tradeHistoryRefuses();
     const feed = await standStreaming();
-    await waitFor(async () => expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false'));
+    const table = await stillTable.found();
+    await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
 
     broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
 
@@ -118,7 +120,8 @@ describe('the live frame', () => {
   test('says nothing of the market when it answers', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     await standStreaming();
-    await waitFor(async () => expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false'));
+    const table = await stillTable.found();
+    await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
 
     expect(screen.getByRole('status')).toHaveTextContent('');
   });
@@ -149,7 +152,8 @@ describe('the live frame', () => {
   test('holds no grip, no menu and no handle', async () => {
     tradeHistoryAnswers([]);
     await standStreaming();
-    await waitFor(async () => expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false'));
+    const table = await stillTable.found();
+    await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
 
     expect(stillTable.controls()).toEqual([]);
   });
