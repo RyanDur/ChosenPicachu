@@ -1,12 +1,15 @@
 import {Exchange} from '../../../../Market';
 import stillCss from '../../still-table.css?frame';
+import tradePathCss from '../../../Recipe/TradePath.css?frame';
 import liveHtml from './live-table.html?raw';
 import liveJs from './live.main.ts?frame';
 import {Sheet, siteSheets} from '../../../../Stage';
 import {frameScaffold} from '../../../Frame';
 import {liveTableFrame} from './live-table-frame';
 
-const sheets: readonly Sheet[] = [...siteSheets, {name: 'still-table.css', css: stillCss}];
+const sheets: readonly Sheet[] = [
+  ...siteSheets, {name: 'still-table.css', css: stillCss}, {name: 'TradePath.css', css: tradePathCss}
+];
 
 export const liveTableAssembly = {
   document: (environment: Exchange): string =>
