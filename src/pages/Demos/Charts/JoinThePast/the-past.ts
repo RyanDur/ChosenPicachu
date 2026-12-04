@@ -18,12 +18,11 @@ export type Joined = {
 const aMinute = 60_000;
 const shown = 7;
 const messagesAtTheStart = 9;
-const theOpening = Date.UTC(2026, 11, 3, 9);
 
 type Prices = Pick<Candle, 'open' | 'high' | 'low' | 'close'>;
 
 const fetchedAt = (minutesBefore: number, prices: Prices): Candle =>
-  ({openedAt: theOpening - minutesBefore * aMinute, ...prices, volume: 1});
+  ({openedAt: madeUpFeed.opening - minutesBefore * aMinute, ...prices, volume: 1});
 
 const fetchedCandles: readonly Candle[] = [
   fetchedAt(4, {open: 98, high: 101, low: 97, close: 100}),

@@ -73,4 +73,4 @@ const stopOf = ({text, wrong}: MadeUpMessage): string[] => passesEveryCheck(text
 const traceOf = (message: MadeUpMessage): string =>
   [...passedWords.slice(0, checksPassed(message.text)), ...stopOf(message)].join(' → ');
 
-export const madeUpFeed = {messageAt, kept, saidOf, traceOf};
+export const madeUpFeed = {opening: theOpening, messageAt, kept, saidOf, traceOf};
