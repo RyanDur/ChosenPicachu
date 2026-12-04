@@ -1,0 +1,26 @@
+.chart-window {
+  .little-view {
+    display: grid;
+    gap: var(--base-x-0_5);
+    padding: var(--base-x-1_25) var(--base-x-2);
+  }
+
+  .hand-drawn-line {
+    display: block;
+    inline-size: 100%;
+    block-size: var(--base-x-18);
+    overflow: visible;
+
+    .trend {
+      stroke-width: var(--hairline-x-2);
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .newest-close {
+      stroke-width: var(--base);
+      transition: translate 300ms ease-out;
+    }
+  }
+}

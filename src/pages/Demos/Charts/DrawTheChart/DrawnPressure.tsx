@@ -1,7 +1,8 @@
 import {FC} from 'react';
+import {PressureWindow} from './PressureWindow';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Verdict} from '../../Exhibit';
-import {PressureBars, pressureShapes, ShapedPressure} from '../Pressure';
+import {pressureShapes} from '../Pressure';
 import {barDepth} from '../bar-depth';
 import {handDrawnPressure} from './hand-drawn-pressure';
 import {useBuckets} from './useBuckets';
@@ -88,28 +89,9 @@ const HtmlListing: FC = () => {
   </AnnotatedListing>;
 };
 
-const TheDrawing: FC = () => {
-  const {pressures, bars, peak} = useBuckets().pressure;
-  return <figure className="little-window card hairline-outline rounded-corners">
-    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
-      · {handDrawnPressure.width} across, {handDrawnPressure.height} down</figcaption>
-    <section className="little-view">
-      <p className="caption monospaced">above the line: bought. The tallest side is {peak} bitcoin.</p>
-      <ShapedPressure.Provider value={{
-        pressures,
-        bars,
-        drawingWidth: handDrawnPressure.width,
-        drawingHeight: handDrawnPressure.height
-      }}>
-        <PressureBars/>
-      </ShapedPressure.Provider>
-      <p className="caption monospaced">below the line: sold.</p>
-    </section>
-  </figure>;
-};
-
 export const DrawnPressure: FC = () => {
-  const {peak} = useBuckets().pressure;
+  const {pressure} = useBuckets();
+  const {peak} = pressure;
   return <section className="drawn-by-hand">
     <p className="paragraph">Every trade has a side: someone bought, or someone sold. Pressure adds up each side for
       each bucket. What was bought rises above a line across the middle, and what was sold falls below it.</p>
@@ -119,7 +101,7 @@ export const DrawnPressure: FC = () => {
       the numbers. Both sides share one scale: the tallest side of any bucket gets half the height, and every other bar
       is its share of that.</p>
     <BucketButtons><BoughtAndSold/></BucketButtons>
-    <TheDrawing/>
+    <PressureWindow {...pressure}/>
     <HtmlListing/>
     <ShapeCssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>
