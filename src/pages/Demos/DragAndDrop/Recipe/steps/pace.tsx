@@ -19,7 +19,7 @@ export const CommitCrossing: FC<{listSource: Sample}> = ({listSource}) =>
     <Codes>
       <Snippet label="TS" lines={[
         ...carve.unit(sources.crossing, 'const over'), lines.blank,
-        ...carve.between(listSource, 'onDragOver={crossing.over(sort.held, sort.order)(item, index, homeward =>', 'dispatch(dragSortChange.crossed(index, homeward)))}'), lines.blank,
+        ...carve.between(listSource, 'onDragOver={crossing.over(sort.held, sort.order)(item, index, before =>', 'dispatch(dragSortChange.crossed(index, before)))}'), lines.blank,
         ...carve.unit(sources.dragSort, 'const crossed')
       ]}/>
     </Codes>
