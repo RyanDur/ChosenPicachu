@@ -93,7 +93,6 @@ const platformFields = 'textContent|value|defaultValue|checked|open|hidden|tabIn
 const dateSetters = ['FullYear', 'Month', 'Date', 'Hours', 'Minutes', 'Seconds', 'Milliseconds']
   .flatMap(part => [`set${part}`, `setUTC${part}`]).concat('setTime').join('|');
 const mutators = `push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|delete|add|clear|append|${dateSetters}`;
-// Sorting or reversing an array literal, [...list].sort(), orders a copy and changes nothing outside it.
 const freshArray = 'map|filter|flatMap|slice|concat|split|keys|values|entries|from';
 const orderedCopy = ':not([callee.property.name=/^(sort|reverse)$/]:matches([callee.object.type="ArrayExpression"], ' +
   `[callee.object.type="CallExpression"][callee.object.callee.property.name=/^(${freshArray})$/]))`;
@@ -129,12 +128,9 @@ const mutationFree = {
   presence: {'no-restricted-syntax': [...promiseFree.presence['no-restricted-syntax'], ...mutation]},
   markup: {'no-restricted-syntax': [...promiseFree.markup['no-restricted-syntax'], ...mutation]}
 };
-// The store is the one module that holds state between events, so it alone keeps a let.
 const holdsState = ['src/components/store/store.ts'];
 // React Router's own seam: the client entry finishes the route module the router hands it before the page hydrates.
 const finishesTheRoute = ['src/entry.client.tsx'];
-// Files that mutated when the rule landed (2026-12-03). Each later PR rewrites its files and takes them off this list;
-// nothing is added to it.
 const owedFiles = [
   'src/components/DragSortableTable/model/survey.ts',
   'src/components/fibs/index.ts',
