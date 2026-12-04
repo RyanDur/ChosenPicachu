@@ -23,7 +23,7 @@ export type TradesState = LiveTradesState & {
   readonly history: readonly Trade[];
   readonly streamed: readonly Trade[];
   readonly agedOut: Tally;
-  readonly rowsLastShown: readonly Measures[];
+  readonly markedRowsLastShown: readonly Measures[];
   readonly lastDelivery?: Delivery;
 };
 
@@ -39,7 +39,7 @@ const noTrades: TradesState = {
   ...liveTrades.opening,
   historyStatus: 'waiting',
   ...heldTrades.none,
-  rowsLastShown: heldTrades.rows(heldTrades.none)
+  markedRowsLastShown: []
 };
 
 const settled = (trades: TradesState, history: readonly Trade[], streamed: readonly Trade[]): TradesState => {
@@ -52,7 +52,7 @@ const settled = (trades: TradesState, history: readonly Trade[], streamed: reado
     history: history.filter(fresh),
     streamed: streamed.filter(fresh),
     agedOut,
-    rowsLastShown: heldTrades.rows(trades)
+    markedRowsLastShown: heldTrades.marked(trades)
   };
 };
 
@@ -72,7 +72,7 @@ const tradesReducer = (trades: TradesState, action: MarketAction): TradesState =
       [...trades.streamed, ...action.trades]);
     case 'historyArrived': {
       const hydrated = settled(trades, action.trades, trades.streamed);
-      return {...hydrated, historyStatus: 'arrived', rowsLastShown: heldTrades.rows(hydrated)};
+      return {...hydrated, historyStatus: 'arrived', markedRowsLastShown: []};
     }
     case 'historyRefused': return {...trades, historyStatus: 'refused'};
     case 'historyUnasked': return {...trades, historyStatus: 'unasked'};
