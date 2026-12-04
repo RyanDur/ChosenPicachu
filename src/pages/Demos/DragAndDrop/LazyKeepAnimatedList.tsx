@@ -16,8 +16,12 @@ export const LazyKeepAnimatedList: FC<Props> = ({list}) => {
 
   return <dragSorting.Provider value={[sort, dispatch]}>
     <ol aria-label="sortable list"
-      onDragOver={dragSort.acceptHeld(sort.held)}
-      onDrop={dragSort.acceptHeld(sort.held)}
+      onDragOver={event => {
+        if (dragSort.accepts(sort.held)) event.preventDefault();
+      }}
+      onDrop={event => {
+        if (dragSort.accepts(sort.held)) event.preventDefault();
+      }}
       onDragLeave={() => dispatch(dragSortChange.left())}
       className="sortable-list reorderable lazy-paced padded contained">{
         sort.order.map((item, index) => {

@@ -1,4 +1,3 @@
-import type {DragEvent} from 'react';
 import {Maybe, not, nothing, some} from '@ryandur/sand';
 import {array} from '@components';
 import {DragSortChange} from './drag-sort-change';
@@ -93,8 +92,6 @@ const reduce = (sort: DragSort, change: DragSortChange): DragSort => {
   }
 };
 
-const acceptHeld = (held: Maybe<Held>) => (event: DragEvent): void => {
-  held.map(() => event.preventDefault());
-};
+const accepts = (held: Maybe<Held>): boolean => not(held.isNothing);
 
-export const dragSort = {initial, reduce, acceptHeld};
+export const dragSort = {initial, reduce, accepts};
