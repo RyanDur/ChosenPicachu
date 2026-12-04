@@ -9,7 +9,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
     await tableWorlds.opened(page, tableWorlds.columnPart);
 
     await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
-      'The arrangement the store holds: lookback, trades, buys, sells, volume, vwap, change');
+      'lookback, trades, buys, sells, volume, vwap, change');
   });
 
   test('tells what the frame’s table measured at the grab, in whole pixels', async ({page}) => {
@@ -22,7 +22,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
     await table.holdColumn('trades');
 
     await expect(tableWorlds.toldLine(page, 'Measured at the grab:')).toHaveText(
-      `Measured at the grab: the table starts ${Math.round(shown.x - frame.x)}px from the left, and its columns are ${widths.join(', ')}px wide. Nothing has been measured since.`);
+      `the table starts ${Math.round(shown.x - frame.x)}px from the left, and its columns are ${widths.join(', ')}px wide. Nothing has been measured since.`);
   });
 
   test('tells the arrangement the store holds and the move report once a header is carried past its neighbor', async ({page}) => {
@@ -33,8 +33,8 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
     await hold.drop();
 
     await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
-      'The arrangement the store holds: lookback, buys, trades, sells, volume, vwap, change');
+      'lookback, buys, trades, sells, volume, vwap, change');
     await expect(tableWorlds.toldLine(page, 'The move report, which a screen reader announces:')).toHaveText(
-      'The move report, which a screen reader announces: trades moved to column 3 of 7');
+      'trades moved to column 3 of 7');
   });
 });

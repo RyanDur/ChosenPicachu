@@ -1,0 +1,11 @@
+.told-pairs {
+  .told-term,
+  .told-value {
+    display: inline;
+  }
+
+  .told-value::after {
+    content: '';
+    display: block;
+  }
+}
