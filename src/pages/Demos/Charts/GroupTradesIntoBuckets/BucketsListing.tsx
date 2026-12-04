@@ -12,7 +12,7 @@ import {chartsBook} from '../charts-book';
 
 const drawingPart = chartsBook.drawTheChart;
 
-const scaling = carve.between(sparklineSource, '  const scaleY = ', '((at - from) / timeShown) * width;');
+const scaling = carve.between(sparklineSource, '  const timeShown = ', '((at - from) / timeShown) * width;');
 
 const LinePlaces: FC = () => <>
   <Piece>
