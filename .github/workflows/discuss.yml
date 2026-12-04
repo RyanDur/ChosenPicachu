@@ -138,6 +138,7 @@ jobs:
       group: discuss-rerun-${{ github.event.pull_request.number || inputs.pull }}
       cancel-in-progress: false
     runs-on: ubuntu-26.04
+    timeout-minutes: 120
     permissions:
       actions: write
       pull-requests: read
@@ -152,10 +153,12 @@ jobs:
           run=$(gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty')
           if [ -z "$run" ]; then exit 0; fi
           for try in 1 2 3 4 5 6; do
-            # a server error from the watch spends no try: watch again until the run itself has ended
-            until [ "$(gh run view "$run" --json status -q .status 2> /dev/null)" = completed ]; do
+            # GitHub answers the watch with a server error at times
+            for _ in $(seq 60); do
+              [ "$(gh run view "$run" --json status -q .status)" = completed ] && break
               gh run watch "$run" --interval 30 > /dev/null || sleep 30
             done
+            [ "$(gh run view "$run" --json status -q .status)" = completed ] || exit 1
             read -r id status conclusion < <(gh run view "$run" --json jobs \
               -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"') || true
             if [ "$status" = completed ]; then
