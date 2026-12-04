@@ -17,8 +17,8 @@ export const FadeOrigin: FC<{itemSource: Sample}> = ({itemSource}) =>
     <Codes>
       <Snippet label="TS" lines={[
         ...carve.between(itemSource, 'const {held, gripped} = useDragSort();', 'const {held, gripped} = useDragSort();'), lines.blank,
-        ...carve.between(itemSource, 'const hidden', 'const hidden'), lines.blank,
-        ...carve.between(itemSource, "className={classNames('draggable'", "hidden && 'hide', className)}")
+        ...carve.between(itemSource, 'const fadedWhileHeld', 'const fadedWhileHeld'), lines.blank,
+        ...carve.between(itemSource, "className={classNames('draggable'", "fadedWhileHeld && 'hide', className)}")
       ]}/>
       <Snippet label="CSS" lines={[
         ...carve.unit(sources.hideItemCss, '.draggable.hide {'),
