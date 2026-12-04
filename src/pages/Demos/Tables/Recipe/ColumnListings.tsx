@@ -150,11 +150,12 @@ const scriptPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.elided(carve.unit(eagerSource, 'const moved = (context'),
         "} else if (has(drag) && drag.axis === 'row')", '}', `// … the rows, from part ${rowPart}`)}/></PieceCode>
-      <PieceNote when="Runs on every move of the pointer while a header is held."><PartTermLink
-        part="lets-build-this-feature"><code className="monospaced">has</code></PartTermLink> is
-        sand’s check that a value is there. Each move of the held pointer. It records how far the pointer has
-        drifted, then asks <code className="monospaced">survey.columnUnder</code> which column is under it. When a neighbor gives way, <code className="monospaced">columnBeside</code> below moves the
-        column.</PieceNote>
+      <PieceNote when="Runs on every move of the pointer while a header is held.">Each move of the held
+        pointer. It records how far the pointer has drifted, then asks <code
+        className="monospaced">survey.columnUnder</code> which column is under it. When a neighbor gives way, <code
+        className="monospaced">columnBeside</code> below moves the column. <PartTermLink
+        part="lets-build-this-feature"><code className="monospaced">has</code></PartTermLink> is sand’s check that a
+        value is there.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
