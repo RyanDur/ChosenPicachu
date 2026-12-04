@@ -163,7 +163,7 @@ jobs:
             echo "GitHub answered \`$*\` with a server error 20 times, so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
             return 1
           }
-          head=$(ask gh pr view "$PULL" --json headRefOid -q .headRefOid) || exit 1
+          head=$(ask gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
           run=$(ask gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
           if [ -z "$run" ]; then
             echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
@@ -186,7 +186,7 @@ jobs:
             fi
             if [ "$status" = completed ]; then
               case "$conclusion" in failure|cancelled) ;; *) exit 0;; esac
-              current=$(ask gh pr view "$PULL" --json headRefOid -q .headRefOid) || exit 1
+              current=$(ask gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
               if [ "$current" != "$head" ]; then
                 echo "The head moved from $head to $current, so the new head's own run reviews it" >> "$GITHUB_STEP_SUMMARY"
                 exit 0
