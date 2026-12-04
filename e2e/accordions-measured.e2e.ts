@@ -1,5 +1,5 @@
 import {expect, type Page} from '@playwright/test';
-import {accordions, type Build, heightOnceSettled, type Part, siteFrame} from './__test_support';
+import {accordions, boxOf, type Build, heightOnceSettled, type Part, siteFrame} from './__test_support';
 import {everyBuildJourneys, layoutRounding, test} from './__test_support/fold-journeys';
 import {assertionPatience} from './__test_support/patience';
 
@@ -14,7 +14,7 @@ const settlesWithinRounding = async (measure: () => Promise<number>): Promise<vo
   expect(async () => expect(await measure()).toBeLessThanOrEqual(layoutRounding)).toPass({timeout: assertionPatience});
 
 const tallestOf = async (parts: Part[]): Promise<Part> => {
-  const heights = await Promise.all(parts.map(async part => (await part.words.boundingBox())?.height ?? 0));
+  const heights = await Promise.all(parts.map(async part => (await boxOf(part.words)).height));
   return parts[heights.indexOf(Math.max(...heights))];
 };
 
