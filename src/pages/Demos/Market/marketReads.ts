@@ -12,9 +12,8 @@ import {recentTrades} from './recent-trades';
 
 const changed = (was: Measure, now: Measure): boolean => was.display !== now.display || was.ticked !== now.ticked;
 
-const writtenIn = (was: Measures | undefined, now: Measures): number => maybe(was)
-  .map(before => cells.numberNames.filter(name => changed(before[name], now[name])).length)
-  .orElse(cells.numberNames.length);
+const writtenIn = (was: Measures, now: Measures): number =>
+  cells.numberNames.filter(name => changed(was[name], now[name])).length;
 
 type MarketReads = {
   columns: (state: MarketState) => readonly TableColumn<Measured>[];
@@ -38,7 +37,9 @@ export const marketReads: MarketReads = {
   historyStatus: ({trades}) => trades.historyStatus,
   cellsWritten: ({trades}) => trades.historyStatus === 'waiting' ? 0 : heldTrades
     .markedAgainstWhatTheLiveTableShowed(trades)
-    .reduce((written, now, at) => written + writtenIn(heldTrades.rowsComparedAgainst(trades)[at], now), 0),
+    .reduce((written, now, at) => written + maybe(heldTrades.rowsComparedAgainst(trades)[at])
+      .map(was => writtenIn(was, now))
+      .orElse(cells.numberNames.length), 0),
   tradesInTheHour: ({trades: {history, streamed}}) => recentTrades.hydrated(history, streamed).length,
   lastDelivery: ({trades}) => maybe(trades.lastDelivery),
   periodHistoryOf: period => ({candles}) => candles[period]
