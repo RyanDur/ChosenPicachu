@@ -374,10 +374,10 @@ describe('the links to other tabs', () => {
 
     expect(demoPage.linksToTabsIn(tab)).toEqual([
       ['A list item that drags', `${Paths.demos}drag-and-drop/`],
-      ['Previous tab: Z-index', `${Paths.demos}z-index/`],
-      ['Next tab: Charts', `${Paths.demos}charts/`],
       ['accordions tab', `${Paths.demos}accordions/`],
       ['z-index tab', `${Paths.demos}z-index/`],
+      ['Previous tab: Z-index', `${Paths.demos}z-index/`],
+      ['Next tab: Charts', `${Paths.demos}charts/`],
       ['accordions tab', `${Paths.demos}accordions/`],
       ['dials', `${Paths.demos}accordions/`],
       ['custom property', `${Paths.demos}accordions/`]
