@@ -49,6 +49,16 @@ const sizeOf = <Seat extends string | number>(sizes: Readonly<Partial<Record<Sea
 
 type MeasuredSeat<Identity> = {holds: Identity; at: number; size: number; start: number; end: number};
 
+const laidFrom = <Identity>(
+  start: number,
+  holds: readonly Identity[],
+  sized: (seat: Identity) => number
+): readonly MeasuredSeat<Identity>[] => holds.reduce<readonly MeasuredSeat<Identity>[]>((seats, seat, at) => {
+  const seatStart = maybe(seats[seats.length - 1]).map(({end}) => end).orElse(start);
+  const size = sized(seat);
+  return [...seats, {holds: seat, at, size, start: seatStart, end: seatStart + size}];
+}, []);
+
 const struckPast = <Identity>(
   measuredSeats: readonly MeasuredSeat<Identity>[],
   home: number,
@@ -67,13 +77,9 @@ const struckPast = <Identity>(
 const columnUnder = (order: readonly string[], bounds: Bounds) =>
   (x: number, y: number, aloft: string): Maybe<string> => {
     if (y >= bounds.top && y <= bounds.top + bounds.height) {
-      let edge = bounds.left;
       const total = order.reduce((sum, name) => sum + sizeOf(bounds.columnWidths, name), 0) || 1;
-      const measuredSeats = order.map((column, at) => {
-        const size = sizeOf(bounds.columnWidths, column) / total * bounds.width;
-        edge += size;
-        return {holds: column, at, size, start: edge - size, end: edge};
-      });
+      const widthOf = (column: string): number => sizeOf(bounds.columnWidths, column) / total * bounds.width;
+      const measuredSeats = laidFrom(bounds.left, order, widthOf);
       return struckPast(measuredSeats, order.indexOf(aloft), x);
     }
     return nothing();
@@ -96,13 +102,8 @@ const rowUnder = (seats: readonly string[], bounds: Survey) =>
   (x: number, y: number, aloft: string): Maybe<string> => {
     if (x >= bounds.left && x <= bounds.left + bounds.width) {
       const {top, height, rowHeights} = bounds;
-      let edge = top + height -
-                seats.reduce((total, row) => total + sizeOf(rowHeights, row), 0);
-      const measuredSeats = seats.map((row, at) => {
-        const size = sizeOf(rowHeights, row);
-        edge += size;
-        return {holds: row, at, size, start: edge - size, end: edge};
-      });
+      const firstEdge = top + height - seats.reduce((total, row) => total + sizeOf(rowHeights, row), 0);
+      const measuredSeats = laidFrom(firstEdge, seats, row => sizeOf(rowHeights, row));
       return struckPast(measuredSeats, seats.indexOf(aloft), y);
     }
     return nothing();
