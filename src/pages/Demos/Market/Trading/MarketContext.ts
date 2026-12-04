@@ -1,10 +1,11 @@
 import {Dispatch, createContext} from 'react';
 import {MarketAction} from '../marketActions';
-import {MarketState, marketSlice} from '../marketSlice';
+import {MarketState} from '../marketSlice';
+import {beforeTheFirstTrade} from './beforeTheFirstTrade';
 
 export type Market = {
   state: MarketState;
   dispatch: Dispatch<MarketAction>;
 };
 
-export const MarketContext = createContext<Market>({state: marketSlice.initial, dispatch: () => undefined});
+export const MarketContext = createContext<Market>(beforeTheFirstTrade);
