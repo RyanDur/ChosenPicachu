@@ -17,6 +17,6 @@ describe('the join of the past to the live trades', () => {
   test('counts only the fetched candles the drawing keeps', () => {
     const tenMinutesBefore = Array.from({length: 10}, (_, minute) => fetchedBefore(10 - minute));
 
-    expect(thePast.joined(tenMinutesBefore).fetched).toBe(4);
+    expect(thePast.joined(tenMinutesBefore).fetchedCount).toBe(4);
   });
 });
