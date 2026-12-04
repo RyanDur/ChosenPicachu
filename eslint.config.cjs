@@ -86,6 +86,66 @@ const promiseFree = {
   markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], aBarePromise]}
 };
 const shapedByTheFramework = ['src/routes.ts', 'src/entry.server.tsx'];
+const noMutation = 'No mutation in src (AGENTS.md): build a new value, or keep state between events in a store from ' +
+  '@components/store';
+const platformFields = 'textContent|value|defaultValue|checked|open|hidden|tabIndex|className|current|' +
+  'effectAllowed|dropEffect';
+const mutators = 'push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|delete|add|clear|append';
+const mutation = [
+  {selector: 'VariableDeclaration[kind="let"]', message: `${noMutation}; name each value with const.`},
+  {selector: 'AssignmentExpression[left.type="Identifier"], UpdateExpression', message: `${noMutation}.`},
+  {selector: 'UnaryExpression[operator="delete"]', message: `${noMutation}; leave the name out of a new object.`},
+  {
+    selector: `AssignmentExpression[left.type="MemberExpression"]:not([left.property.name=/^(${platformFields})$/])` +
+      ':not([left.object.property.name="dataset"])',
+    message: `${noMutation}. Writing a DOM element’s, an event’s or a ref’s own field is allowed.`
+  },
+  {
+    selector: `CallExpression[callee.property.name=/^(${mutators})$/]:not([callee.object.property.name="classList"])`,
+    message: `${noMutation}: map, filter, concat, a sorted copy, or a Map or URLSearchParams built from entries.`
+  },
+  {
+    selector: 'CallExpression[callee.object.name="Object"][callee.property.name="assign"]' +
+      ':not([arguments.0.type="ObjectExpression"])',
+    message: `${noMutation}; spread into a new object.`
+  }
+];
+const mutationFree = {
+  presence: {'no-restricted-syntax': [...promiseFree.presence['no-restricted-syntax'], ...mutation]},
+  markup: {'no-restricted-syntax': [...promiseFree.markup['no-restricted-syntax'], ...mutation]}
+};
+// The store is the one module that holds state between events, so it alone keeps a let.
+const holdsState = ['src/components/store/store.ts'];
+// Files that mutated when the rule landed (2026-12-03). Each later PR rewrites its files and takes them off this list;
+// nothing is added to it.
+const owedFiles = [
+  'src/components/DragSortableTable/model/sorting.ts',
+  'src/components/DragSortableTable/model/survey.ts',
+  'src/components/fibs/index.ts',
+  'src/components/store/slices.ts',
+  'src/entry.client.tsx',
+  'src/navigation/arrival/arrival.ts',
+  'src/navigation/search-params/places-kept.ts',
+  'src/navigation/search-params/useCarriedAddress.ts',
+  'src/navigation/search-params/useSearchParamsObject.ts',
+  'src/page/ToSavedTab.tsx',
+  'src/pages/Demos/Charts/Pressure/pressure-shapes.ts',
+  'src/pages/Demos/Charts/desk.ts',
+  'src/pages/Demos/Charts/period-display.ts',
+  'src/pages/Demos/Market/coinbase-history.ts',
+  'src/pages/Demos/Market/exchange.ts',
+  'src/pages/Demos/Market/recent-trades.ts',
+  'src/pages/Demos/Recipe/carve.ts',
+  'src/pages/Demos/Recipe/fileNames.ts',
+  'src/pages/Demos/Recipe/highlight.ts',
+  'src/pages/Demos/Recipe/type-script-scan.ts',
+  'src/pages/Demos/Tables/tutorial-pages.ts',
+  'src/pages/Demos/ZIndexDemo/edgeBanners.ts',
+  'src/pages/Gallery/Search/useSuggestions.ts',
+  'src/pages/Users/syncing.ts',
+  'src/pages/Users/usersApi.ts',
+  'src/pages/Users/usersStore.ts'
+];
 
 const specs = Object.fromEntries([
   'await-async-events', 'await-async-queries', 'await-async-utils', 'no-await-sync-events', 'no-await-sync-queries',
@@ -184,6 +244,17 @@ module.exports = [
     files: ['src/**/*.tsx'],
     ignores: ['**/__tests__/**', '**/__test_support/**', ...shapedByTheFramework],
     rules: promiseFree.markup
+  },
+  {
+    files: ['src/**/*.ts'],
+    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts', ...shapedByTheFramework, ...holdsState,
+      ...owedFiles],
+    rules: mutationFree.presence
+  },
+  {
+    files: ['src/**/*.tsx'],
+    ignores: ['**/__tests__/**', '**/__test_support/**', ...shapedByTheFramework, ...owedFiles],
+    rules: mutationFree.markup
   },
   {
     files: ['src/**/*.tsx'],
