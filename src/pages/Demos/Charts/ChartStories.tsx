@@ -51,7 +51,6 @@ const remembersTheFoldTitle = accordionParts.told(remembersTheFold).name;
 const remembersTheFoldAt = accordionParts.addressOf(remembersTheFold);
 const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
 const socketPart = chartsBook.openASocket;
-const pastPart = chartsBook.joinThePast;
 
 const PriceStory: FC = () =>
   <Story titleId="graph-price-story"
@@ -92,8 +91,16 @@ const PriceStory: FC = () =>
         <StepHeading title="Fetch the recent past, and join it to the live trades"/>
         <Words>
           <Want>The trader arrives mid-session. The left of the chart happened before they came.</Want>
-          <Says><DemoLink to={chartsBook.address(pastPart)}>Part {chartsBook.ordinalOf(pastPart)}</DemoLink> shows how
-            we ask the exchange for the recent candles and join them to the live ones.</Says>
+          <Says>The exchange also answers plain requests over <Mdn path="Web/API/Fetch_API">HTTP</Mdn>. The page asks it
+            for recent candles, each the size the chosen period uses, and checks them as it checks the live
+            messages.</Says>
+          <Says>mergeLive joins the two. It takes the fetched candles up to where the live ones begin, then the live
+            ones, and keeps only those from the chart’s period: the last hour, day or week before the newest candle.
+            After a gap, such as a laptop asleep, the older candles drop off.</Says>
+          <Says>The live candles may not have begun yet. <code className="monospaced">maybe</code> wraps the first
+            live candle in a <DemoLink to={maybeTaughtAt}>Maybe</DemoLink>, a value that holds one thing or nothing. <code className="monospaced">map</code> takes
+            the candle’s opening time when it holds one, and <code className="monospaced">orElse</code> gives the answer when
+            it holds nothing: with no live candles yet, every fetched candle is kept.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
