@@ -9,15 +9,15 @@ export type Slices<State, Action> = {
   readonly [Key in keyof State]-?: Slice<State[Key], Action>;
 };
 
-const keysOf = <State extends object, Action>(keyedSlices: Slices<State, Action>): readonly (keyof State)[] => {
-  const keys: (keyof State)[] = [];
-  for (const key in keyedSlices) {
-    keys.push(key);
-  }
-  return keys;
-};
+function* namesIn<State extends object, Action>(keyedSlices: Slices<State, Action>): Generator<keyof State & string> {
+  for (const key in keyedSlices) yield key;
+}
 
-// a fold over the keys has no State to start from; the seed is the one value the compiler is told about
+const keysOf = <State extends object, Action>(keyedSlices: Slices<State, Action>): readonly (keyof State)[] =>
+  [...namesIn(keyedSlices)];
+
+// TypeScript can't prove that an object built one key at a time holds every key of a mapped type
+// oxlint-disable-next-line typescript/consistent-type-assertions
 const seed = <State>(): State => ({} as State);
 
 const combined = <State extends object, Action>(keyedSlices: Slices<State, Action>): Slice<State, Action> => ({
