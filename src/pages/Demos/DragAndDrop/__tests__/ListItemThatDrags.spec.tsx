@@ -92,11 +92,11 @@ describe('the item that lifts', () => {
     expect(await listItemThatDrags.chosen()).toHaveAccessibleName('a plain item');
   });
 
-  test('should say a picture follows the pointer and flies back, when each item is draggable', async () => {
+  test('should say a picture follows the pointer and the item stays where it was, when each item is draggable', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(await listItemThatDrags.verdict()).toHaveTextContent(
-      /^Press an item and pull: a picture of it follows the pointer\. Let go, and it flies back\.$/);
+      /^Press an item and pull: a picture of it follows the pointer\. Let go, and it stays where it was\.$/);
   });
 
   test('should say nothing lifts and the pointer selects the letters, when each is a plain item', async () => {
