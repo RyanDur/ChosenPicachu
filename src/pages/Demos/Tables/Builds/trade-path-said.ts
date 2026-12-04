@@ -2,6 +2,14 @@ import {Maybe} from '@ryandur/sand';
 import {cells, money, tradeTotals} from '@pages/Demos/Market';
 import type {Delivery, Trade} from '@pages/Demos/Market';
 
+const steps = {
+  socket: '1 · the socket',
+  action: '2 · an action',
+  store: '3 · the store',
+  read: '4 · a read',
+  table: '5 · the table'
+} as const;
+
 const tradeSaid = ({takerSide, size}: Trade): string => `a ${takerSide} of ${money.bitcoin(size)}`;
 
 const action = (lastDelivery: Maybe<Delivery>): string => lastDelivery
@@ -18,4 +26,4 @@ const read = `${tradeTotals.lookbacks.length} rows worked out from them`;
 const table = (cellsWritten: number): string =>
   `${cellsWritten} of ${tradeTotals.lookbacks.length * cells.numberNames.length} cells written`;
 
-export const tradePathSaid = {action, store, read, table};
+export const tradePathSaid = {steps, action, store, read, table};

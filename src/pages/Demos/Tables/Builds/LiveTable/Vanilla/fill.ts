@@ -8,17 +8,19 @@ const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
   [...table.tBodies[0].rows].forEach((row, at) =>
     [...row.cells].slice(1).forEach((cell, column) => numberCell.write(cell, rows[at][cells.numberNames[column]])));
 
-const says = (path: Element, step: number, words: string): void => {
-  maybe(path.children[step - 1]?.querySelector('.trade-path-says')).map(line => {
-    if (line.textContent !== words) line.textContent = words;
-  });
+const says = (path: Element, name: string, words: string): void => {
+  maybe([...path.children].find(step => step.querySelector('strong')?.textContent === name))
+    .mBind(step => maybe(step.querySelector('.trade-path-says')))
+    .map(line => {
+      if (line.textContent !== words) line.textContent = words;
+    });
 };
 
 const tell = (path: Element, state: MarketState): void => {
-  says(path, 2, tradePathSaid.action(marketReads.lastDelivery(state)));
-  says(path, 3, tradePathSaid.store(marketReads.tradesInTheHour(state)));
-  says(path, 4, tradePathSaid.read);
-  says(path, 5, tradePathSaid.table(marketReads.cellsWritten(state)));
+  says(path, tradePathSaid.steps.action, tradePathSaid.action(marketReads.lastDelivery(state)));
+  says(path, tradePathSaid.steps.store, tradePathSaid.store(marketReads.tradesInTheHour(state)));
+  says(path, tradePathSaid.steps.read, tradePathSaid.read);
+  says(path, tradePathSaid.steps.table, tradePathSaid.table(marketReads.cellsWritten(state)));
 };
 
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>
