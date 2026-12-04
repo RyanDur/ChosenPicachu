@@ -41,6 +41,9 @@ const ThePastJoined: FC = () =>
       messages.</p>
     <p className="paragraph">Then we join the two. The fetched candles run up to where the live ones begin, the live
       ones follow, and we keep only the chart’s period.</p>
+    <p className="paragraph">A request has more ways to fail than a message has. It may never reach the exchange, the
+      exchange may refuse it, or the answer may be something we cannot read. We write it in the railway style from
+      part {chartsBook.ordinalOf(socketPart)}, and here the second track carries the reason.</p>
     <ConnectionChoice/>
     <PastChoice/>
     <TheMinutes/>

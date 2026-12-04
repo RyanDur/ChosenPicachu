@@ -190,6 +190,14 @@ describe('the live trades', () => {
 });
 
 describe('what the part tells the reader', () => {
+  test('says the ways a request can fail, and that the second track carries the reason', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect(await joinThePast.says('A request has more ways to fail than a message has. It may never reach the '
+      + 'exchange, the exchange may refuse it, or the answer may be something we cannot read. We write it in the '
+      + 'railway style from part 2, and here the second track carries the reason.')).toBeInTheDocument();
+  });
+
   test('says the count when the reader brings a message, as part 2 does', async () => {
     render(<TestApp at={thePastPage}/>);
 
