@@ -7,7 +7,10 @@ import {bookEnds} from '@pages/Demos/book-ends';
 
 export type DragSortPage = keyof typeof dragSortPartListings;
 
+export type DragSortGroup = 'What the browser already does' | 'What we build on it';
+
 export type DragSortPart = {
+  readonly group: DragSortGroup;
   readonly name: string;
   readonly says: string;
   readonly minutes: number;
@@ -17,6 +20,7 @@ export type DragSortPart = {
 const tabAddress = demoTab.address(DemoTopics.dragAndDrop);
 
 const listItemThatDrags: DragSortPart = {
+  group: 'What the browser already does',
   name: 'A list item that drags',
   says: 'One attribute lets the browser lift an item. This part shows what the browser does with it before we write ' +
     'any script.',
@@ -25,6 +29,7 @@ const listItemThatDrags: DragSortPart = {
 };
 
 const whereItMayLand: DragSortPart = {
+  group: 'What the browser already does',
   name: 'Where it may land',
   says: dragSortPartListings['where-it-may-land'].description,
   minutes: 2,
@@ -32,6 +37,7 @@ const whereItMayLand: DragSortPart = {
 };
 
 const theOrderChanges: DragSortPart = {
+  group: 'What the browser already does',
   name: 'The order changes',
   says: dragSortPartListings['the-order-changes'].description,
   minutes: 2,
@@ -39,6 +45,7 @@ const theOrderChanges: DragSortPart = {
 };
 
 const makingRoom: DragSortPart = {
+  group: 'What we build on it',
   name: 'Making room: as we hover, or on the drop',
   says: dragSortPartListings['making-room'].description,
   minutes: 2,
