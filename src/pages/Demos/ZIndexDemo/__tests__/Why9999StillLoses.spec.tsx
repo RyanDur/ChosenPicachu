@@ -11,11 +11,11 @@ const title = 'Why 9999 still loses';
 describe('why 9999 still loses, on its own page', () => {
   test('should leave the sample marked where nothing was marked, once a step changes it', async () => {
     render(<TestApp at={demosAt(stillLoses)}/>);
-    expect(await contextInside.marks()).toEqual([]);
+    expect(await contextInside.marks()).toHaveLength(0);
 
     await contextInside.stepsTo('2 · A context inside');
 
-    expect(await contextInside.marks()).not.toEqual([]);
+    expect(await contextInside.marks()).not.toHaveLength(0);
   });
 
   test('should say its place in the z-index book', async () => {
