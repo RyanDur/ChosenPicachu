@@ -50,7 +50,7 @@ const reduce = (feed: Feed, action: FeedAction): Feed => {
       return telling(arrival(feed), action.connection);
     case 'connectionChanged':
       return feed.told.either(
-        () => telling(feed, action.connection),
+        lastTold => lastTold.connection === action.connection ? feed : telling(feed, action.connection),
         () => heardSilently(feed, action.connection)
       );
   }
