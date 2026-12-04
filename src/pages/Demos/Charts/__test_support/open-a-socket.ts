@@ -1,5 +1,6 @@
-import {act, screen, within} from '@testing-library/react';
+import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {heldClock} from '@__test_support/heldClock';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The messages, as they arrive'});
 
@@ -32,8 +33,6 @@ export const openASocket = {
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: connection})),
   connection: async (connection: 'open' | 'closed'): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('radio', {name: connection}),
-  wait: (milliseconds: number): void => act(() => {
-    vi.advanceTimersByTime(milliseconds);
-  }),
+  wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   workingCode: theExhibit
 };
