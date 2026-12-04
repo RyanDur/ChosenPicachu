@@ -16,7 +16,7 @@ const carried: Record<MovesBy, (atTheDrop: AtTheDrop) => string | undefined> = {
   'the held item': ({sent}) => eventsSent.itemHeld(sent).either(held => held, () => undefined)
 };
 
-const dragoverAt = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
+const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
   const {left, width} = currentTarget.getBoundingClientRect();
   return {pointerX: clientX, left, width, drawnAt};
 };
@@ -47,8 +47,8 @@ export const ThreeItemsWindow: FC = () => {
                 event.dataTransfer.dropEffect = 'move';
               }
               dispatch(threeItems.over(letter, {
-                dragover: makesRoom ? dragoverAt(event, drawnAt) : undefined,
-                read: readsOnDragOver ? event.dataTransfer.getData('text/plain') : undefined
+                pointerOverNeighbor: makesRoom ? pointerOverNeighbor(event, drawnAt) : undefined,
+                readDuringTheDrag: readsOnDragOver ? event.dataTransfer.getData('text/plain') : undefined
               }));
             }}
             onDrop={event => {
