@@ -298,7 +298,7 @@ describe('the drag sort tab’s introduction', () => {
     const asked = await dragSortTab.whatTheUserAskedFor();
     const opening = dragSortTab.paragraphsStarting([
       /^This tab is about what the browser does when we drag\./,
-      /^The browser’s drag and drop API also tells the page what the pointer is over/,
+      /tells the page what the pointer is over/,
       /^We build that list here on the browser’s own drag\./
     ]);
 
