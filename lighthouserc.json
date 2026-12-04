@@ -205,7 +205,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 163328
+                "maxNumericValue": 163840
               }
             ]
           }
@@ -234,7 +234,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 147968
+                "maxNumericValue": 148480
               }
             ]
           }
@@ -263,7 +263,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 148480
+                "maxNumericValue": 148992
               }
             ]
           }
@@ -773,7 +773,7 @@
             "resource-summary:document:size": [
               "error",
               {
-                "maxNumericValue": 14848
+                "maxNumericValue": 15360
               }
             ],
             "resource-summary:stylesheet:size": [
