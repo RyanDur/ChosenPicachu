@@ -31,7 +31,7 @@ const openedStories = (params: URLSearchParams): string[] =>
 const pageForNamedTutorial = (params: URLSearchParams, hash: string): Maybe<Path> =>
   maybe(params.get(retiredChoices.tutorial))
     .mBind(name => tableTutorials.called(name, hash, openedStories(params)))
-    .map(tutorial => carrying(params, tableTutorials.fragmentOn(tutorial, hash))(tableTutorials.addressOf(tutorial)));
+    .map(tutorial => carrying(params, stationed.has(hash) ? '' : tableTutorials.fragmentKept(hash))(tableTutorials.addressOf(tutorial)));
 
 const pageTelling = (story: string): Maybe<string> => maybe(tellers.get(story)).map(tableParts.addressOf);
 

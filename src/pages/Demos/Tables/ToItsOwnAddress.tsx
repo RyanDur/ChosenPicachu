@@ -18,7 +18,7 @@ export const ToItsOwnAddress: FC = () => {
     tutorial => hydrated && <Navigate replace to={{
       pathname: tableTutorials.addressOf(tutorial),
       search: addressQuery.from(shown),
-      hash: tableTutorials.fragmentOn(tutorial, hash)
+      hash: tableTutorials.fragmentKept(hash)
     }}/>,
     () => null);
 };
