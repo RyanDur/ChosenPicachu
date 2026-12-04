@@ -15,6 +15,10 @@ export const listings = {
     within(within(listing).getByRole('list')).getAllByRole('listitem')
       .map(piece => within(piece).getAllByRole('paragraph').map(({textContent}) => textContent))
       .map(([note, when]) => [note.split(/[.:]/)[0], when]),
+  codeOf: (listing: HTMLElement, step: string): string[] =>
+    within(within(within(listing).getByRole('list')).getAllByRole('listitem')
+      .filter(piece => within(piece).getAllByRole('paragraph')[0].textContent.startsWith(step))[0]).getAllByRole('code')[0]
+      .textContent.split('\n').map(line => line.trim()),
   linksInNote: (listing: HTMLElement, number: string): (string | null)[][] => {
     const note = within(within(listing).getByRole('list')).getAllByRole('listitem')
       .filter(item => numbersIn(item)[0] === number)[0];

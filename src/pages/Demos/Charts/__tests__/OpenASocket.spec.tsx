@@ -246,6 +246,14 @@ describe('the listing of the socket’s script', () => {
       ['Stop', 'Runs when the reader leaves the demos.']
     ]);
   });
+
+  test('shows, in the Stop step, the line that throws away what is still held', async () => {
+    render(<TestApp at={theSocketPage}/>);
+    await openASocket.place();
+
+    expect(listings.codeOf(listings.headed(demoPage.part('Open a socket'), 'Script · what it means, and when it runs'), 'Stop'))
+      .toContain('arriving.discard();');
+  });
 });
 
 describe('the open a socket part', () => {
