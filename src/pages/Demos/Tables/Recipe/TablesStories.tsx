@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {TablePart, tableParts} from '../part-pages';
-import {Tutorial, tableTutorials} from '../tutorial-pages';
+import {tableTutorials, Tutorial} from '../tutorial-pages';
 import './TablesStories.css';
 
 type Story = {
@@ -57,7 +57,7 @@ const stories: Story[] = [
   }
 ];
 
-const labelLook = 'caption uppercase muted-ink';
+const kickerLook = 'caption uppercase muted-ink';
 
 export const TablesStories: FC = () => {
   const storyId = useId();
@@ -66,7 +66,7 @@ export const TablesStories: FC = () => {
       reason they want it, and it reminds us to keep talking with them while we build. We write one story for the whole
       feature first.</p>
     <section className="whole-story" aria-labelledby={storyId}>
-      <h3 id={storyId} className={labelLook}>The story</h3>
+      <h3 id={storyId} className={kickerLook}>The story</h3>
       <p className="sub-title">The trader can watch the live market over periods they arrange, so that what they
         compare sits side by side, and what matters most sits on top.</p>
     </section>
@@ -77,7 +77,7 @@ export const TablesStories: FC = () => {
       {stories.map(({can, soThat, said, ordinal, builtAt}, index) =>
         <li key={can} className="story-card card rounded-corners lifted">
           <hgroup className="story-title">
-            <p className={labelLook}>Story {index + 1}</p>
+            <p className={kickerLook}>Story {index + 1}</p>
             <h4 className="large-body bold">{can}</h4>
           </hgroup>
           <p className="paragraph">{soThat}</p>
