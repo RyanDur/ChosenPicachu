@@ -1,13 +1,13 @@
 import {FC} from 'react';
 import {classNames} from '@components';
-import {Drawing, handDrawn} from './hand-drawn';
+import {handDrawn} from './hand-drawn';
+import {useChartDrawings} from './useChartDrawings';
 import '../../LittleWindow.css';
 import './ChartWindow.css';
 
-type Props = Pick<Drawing, 'first' | 'newest' | 'points' | 'highest' | 'lowest' | 'side'>;
-
-export const LineWindow: FC<Props> = ({first, newest, points, highest, lowest, side}) =>
-  <figure className="little-window chart-window card hairline-outline rounded-corners">
+export const LineWindow: FC = () => {
+  const {first, newest, points, highest, lowest, side} = useChartDrawings().line;
+  return <figure className="little-window chart-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing · 240 across, 60
       down</figcaption>
     <section className="little-view">
@@ -23,3 +23,4 @@ export const LineWindow: FC<Props> = ({first, newest, points, highest, lowest, s
         the newest.</p>
     </section>
   </figure>;
+};

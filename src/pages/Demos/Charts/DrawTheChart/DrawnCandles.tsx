@@ -112,7 +112,7 @@ export const DrawnCandles: FC = () => {
       new size when a bucket is added. A second rect, set a little down and to the right, gives the bar its depth.</p>
     <BucketButtons><p className="caption monospaced">open, high, low, close, volume: {buckets
       .map(bucketNumbers).join(' | ')}</p></BucketButtons>
-    <CandlesWindow {...candles}/>
+    <CandlesWindow/>
     <HtmlListing/>
     <ShapeCssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>

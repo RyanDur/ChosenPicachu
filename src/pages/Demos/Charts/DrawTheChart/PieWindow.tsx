@@ -1,13 +1,12 @@
 import {FC} from 'react';
 import {pieMeasures, PieWedges, ShapedPie} from '../Pie';
-import {PieDrawing} from './hand-drawn-pie';
+import {useChartDrawings} from './useChartDrawings';
 import '../../LittleWindow.css';
 import './ChartWindow.css';
 
-type Props = Pick<PieDrawing, 'cut' | 'totals' | 'percents'>;
-
-export const PieWindow: FC<Props> = ({cut, totals, percents: [boughtPercent, soldPercent]}) =>
-  <figure className="little-window chart-window card hairline-outline rounded-corners">
+export const PieWindow: FC = () => {
+  const {cut, totals, percents: [boughtPercent, soldPercent]} = useChartDrawings().pie;
+  return <figure className="little-window chart-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
       · {pieMeasures.size} across</figcaption>
     <section className="little-view">
@@ -16,3 +15,4 @@ export const PieWindow: FC<Props> = ({cut, totals, percents: [boughtPercent, sol
       <p className="caption monospaced">{`${soldPercent}% sold, ${totals.sold} bitcoin`}</p>
     </section>
   </figure>;
+};

@@ -185,7 +185,7 @@ export const DrawnPie: FC = () => {
       only. Past half a turn, the second swings in after it. One more rotation turns the whole wedge to where it
       starts.</p>
     <BucketButtons><BoughtAndSold/></BucketButtons>
-    <PieWindow {...pie}/>
+    <PieWindow/>
     <HtmlListing/>
     <CssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>
