@@ -15,7 +15,7 @@ export const TheMinutes: FC = () => {
       {minutes.map(({candle, kind}) => {
         const words = <>
           <time dateTime={new Date(candle.openedAt).toISOString()}>{thePast.clockTime(candle.openedAt)}</time>
-          {' '}<strong className="large-body bold">{candle.close}</strong>
+          {' '}<data className="large-body bold" value={candle.close}>{candle.close}</data>
           {' '}{minuteWords[kind]}
         </>;
         return <li key={`${kind} ${candle.openedAt}`}
