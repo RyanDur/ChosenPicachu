@@ -7,11 +7,11 @@ import './TheItemThatLifts.css';
 
 const kindsOfItem = ['plain', 'draggable'] as const;
 
-type EachItem = typeof kindsOfItem[number];
+type KindOfItem = typeof kindsOfItem[number];
 
 type Told = {words: string; verdict: string; how: string};
 
-const told: Record<EachItem, Told> = {
+const told: Record<KindOfItem, Told> = {
   plain: {
     words: 'a plain item',
     verdict: 'Press an item and pull: nothing lifts. The pointer selects the letters instead.',
@@ -27,16 +27,16 @@ const told: Record<EachItem, Told> = {
   }
 };
 
-const choices: Choice<EachItem>[] = kindsOfItem.map(value => ({words: told[value].words, value}));
+const choices: Choice<KindOfItem>[] = kindsOfItem.map(value => ({words: told[value].words, value}));
 
 const letters = ['A', 'B', 'C'];
 
-const itemLines: Record<EachItem, Line[]> = {
+const itemLines: Record<KindOfItem, Line[]> = {
   plain: letters.map(letter => lines.plain(`  <li>${letter}</li>`)),
   draggable: lines.marked(letters.map(letter => lines.plain(`  <li draggable="true">${letter}</li>`)))
 };
 
-const markup = (kindOfItem: EachItem): Line[] => [lines.plain('<ol>'), ...itemLines[kindOfItem], lines.plain('</ol>')];
+const markup = (kindOfItem: KindOfItem): Line[] => [lines.plain('<ol>'), ...itemLines[kindOfItem], lines.plain('</ol>')];
 
 const script: Line[] = [lines.plain('// none')];
 
