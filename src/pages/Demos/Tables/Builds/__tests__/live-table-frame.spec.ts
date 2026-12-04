@@ -131,9 +131,11 @@ describe('the live frame', () => {
 
   test('fills its numbers even with no path of a trade above it', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
-    const withoutThePath = new DOMParser().parseFromString(liveHtml, 'text/html');
-    withoutThePath.querySelector('.trade-path')?.remove();
-    await standStreaming(environment, withoutThePath.body.innerHTML);
+    document.body.innerHTML = liveHtml;
+    const thePath = screen.getByRole('list', {name: 'The path of a trade'});
+    const withoutThePath = [...document.body.children].filter(part => !part.contains(thePath))
+      .map(({outerHTML}) => outerHTML);
+    await standStreaming(environment, withoutThePath.join(''));
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
       .toEqual(['4', '3', '1', '0.41', '$50,001.93', '+$3.00']));
