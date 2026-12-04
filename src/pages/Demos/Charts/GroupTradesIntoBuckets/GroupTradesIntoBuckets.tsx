@@ -8,7 +8,7 @@ import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
 import {OffersAChart} from '@pages/Demos/OffersAChart';
 import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
-import {FeedProvider, MessagesAtTheStart} from '../OpenASocket';
+import {FeedAnnounced, FeedProvider, MessagesAtTheStart} from '../OpenASocket';
 import {DrawnByTheFeed} from './DrawnByTheFeed';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
@@ -27,6 +27,7 @@ export const GroupTradesIntoBuckets: FC = () =>
               <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> The chart chosen in the index, drawn
                 from trades as they arrive.</ExhibitFoot>
             </Exhibit>
+            <FeedAnnounced/>
           </FeedProvider></section>
           <PartFoot/>
         </PartItself>

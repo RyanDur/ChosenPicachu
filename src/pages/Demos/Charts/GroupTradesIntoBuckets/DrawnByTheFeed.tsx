@@ -1,5 +1,4 @@
 import {FC, PropsWithChildren} from 'react';
-import {Verdict} from '@pages/Demos/Exhibit';
 import {ConnectionChoice, useFeed} from '../OpenASocket';
 import {CandlesWindow, ChartDrawings, LineWindow, PieWindow, PressureWindow} from '../DrawTheChart';
 import {chartKinds} from '../chart-kinds';
@@ -15,8 +14,8 @@ const FeedDrawnCharts: FC<PropsWithChildren> = ({children}) => {
 const TradesSoFar: FC = () => {
   const [{arrived}] = useFeed();
   const {trades, liveBuckets} = theBuckets.countedAfter(arrived);
-  return <Verdict>{`${trades} trades so far, in ${liveBuckets} live buckets. Each trade changes the newest bucket, `
-    + 'and the shapes follow.'}</Verdict>;
+  return <p className="paragraph bold">{`${trades} trades so far, in ${liveBuckets} live buckets. Each trade changes the `
+    + 'newest bucket, and the shapes follow.'}</p>;
 };
 
 export const DrawnByTheFeed: FC = () => {

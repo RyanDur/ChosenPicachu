@@ -17,6 +17,10 @@ export const groupTradesIntoBuckets = {
     return paragraphReading(paragraph);
   },
   result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^\d+ trades? so far, in /),
+  liveRegionsCounting: async (): Promise<HTMLElement[]> => within(await theExhibit()).queryAllByRole('status')
+    .filter(region => /trades? so far/.test(region.textContent ?? '')),
+  whatTheFeedKept: async (): Promise<HTMLElement> =>
+    within(await thePart()).getByRole('status', {name: 'what the feed kept'}),
   choose: async (pill: 'open' | 'closed'): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: pill})),
   bringTheNextMessage: async (times = 1): Promise<void> =>
