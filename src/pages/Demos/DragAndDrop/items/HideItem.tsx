@@ -12,14 +12,14 @@ import './HideItem.css';
 export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) => {
   const {held, gripped} = useDragSort();
   const dispatch = useDragSortDispatch();
-  const liftedByItsGrip = gripped.map(pressed => pressed === item).orElse(false);
+  const grippedHere = gripped.map(pressed => pressed === item).orElse(false);
   const fadedWhileHeld = held.map(lifted => lifted.item === item).orElse(false);
 
   return <li {...li}
     className={classNames('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised',
       fadedWhileHeld && 'hide', className)}
     onDragStart={event => {
-      if (liftedByItsGrip) {
+      if (grippedHere) {
         event.dataTransfer.effectAllowed = 'move';
         dispatch(dragSortChange.lifted(item));
       }
@@ -31,7 +31,7 @@ export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
     })}
     onDrop={dragSort.acceptHeld(held)}
     onDragEnd={() => dispatch(dragSortChange.released())}
-    draggable={liftedByItsGrip}>
+    draggable={grippedHere}>
     <Grip item={item}/>
     <span className="value display-figure">{item}</span>
   </li>;
