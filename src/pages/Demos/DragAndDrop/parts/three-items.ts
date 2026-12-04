@@ -1,6 +1,7 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {Line, lines} from '@pages/Demos/Recipe';
 import {EventsSent, eventsSent} from './events-sent';
+import {crossing, PointerInBox} from '../crossing';
 
 export type ThreeItems = {
   readonly order: readonly string[];
@@ -8,12 +9,7 @@ export type ThreeItems = {
   readonly readDuringTheDrag?: string;
 };
 
-type PointerOverNeighbor = {
-  readonly pointerX: number;
-  readonly left: number;
-  readonly width: number;
-  readonly drawnAt: number;
-};
+type PointerOverNeighbor = PointerInBox & {readonly drawnAt: number};
 
 type PointerAndRead = {readonly pointerOverNeighbor?: PointerOverNeighbor; readonly readDuringTheDrag?: string};
 
@@ -58,11 +54,6 @@ const orderAfter = ({order, sent}: ThreeItems, onto: string, carried: Maybe<stri
   carried.map(name => eventsSent.anItemIsHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)
     .orElse(order);
 
-const pastAQuarter = (neighborComesFirst: boolean, {pointerX, left, width}: PointerOverNeighbor): boolean =>
-  neighborComesFirst
-    ? pointerX < left + width - width / 4
-    : pointerX > left + width / 4;
-
 const drawnWhereItIs = (order: readonly string[], neighbor: string, {drawnAt}: PointerOverNeighbor): boolean =>
   order.indexOf(neighbor) === drawnAt;
 
@@ -71,7 +62,7 @@ const orderUnder = (
 ): readonly string[] =>
   maybe(pointerOverNeighbor).mBind(where => eventsSent.itemHeld(sent)
     .map(held => drawnWhereItIs(order, neighbor, where)
-    && pastAQuarter(order.indexOf(neighbor) < order.indexOf(held), where)
+    && crossing.pastAQuarter(order.indexOf(neighbor) < order.indexOf(held), where)
       ? moved(order, held, neighbor)
       : order))
     .orElse(order);
