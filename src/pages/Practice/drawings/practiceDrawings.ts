@@ -1,6 +1,6 @@
 import {has} from '@ryandur/sand';
 
-// the build reads this module before it reads the site, so it imports nothing of the site's own
+// the build reads this module before it reads the site
 
 export type Size = {readonly width: number; readonly height: number};
 
@@ -10,8 +10,7 @@ type Drawing<Frame extends string> = {
   readonly frames: (siteStyle: string) => Record<Frame, string>;
 };
 
-// a media attribute cannot read a custom property, so the widths spacing.css names --phone-held-upright and
-// --nav-in-a-row are named here for the pictures
+// a media attribute cannot read a custom property
 const phoneHeldUpright = '(width <= 600px)';
 const railAboveTheHeader = '(width <= 1100px)';
 
@@ -38,8 +37,7 @@ const caption = (words: string, {x, y}: Point): string =>
 const rect = ({look, x, y, width, height}: Box): string =>
   `<rect class="${look}" x="${x}" y="${y}" width="${width}" height="${height}"/>`;
 
-// an image cannot read the page's style sheets, so each frame carries the site's own, and measures its column by its
-// own width
+// an image cannot read the page's style sheets
 const framed = (drawing: string, size: Size, siteStyle: string, drawn: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" class="${drawing} ink-filled" viewBox="0 0 ${size.width} ${size.height}" width="${size.width}" height="${size.height}">` +
   `<style><![CDATA[${siteStyle}:root{--drawing-column:100vw;--drawn-width:${size.width}px;}]]></style>` +

@@ -32,7 +32,7 @@
       transition: none;
     }
 
-    /* start, not the default stretch: without it WebKit snaps a closing reveal shut instead of sliding it */
+    /* WebKit snaps a stretched closing reveal shut instead of sliding it */
     .reveal &::details-content {
       align-items: start;
     }

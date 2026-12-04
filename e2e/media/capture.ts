@@ -9,7 +9,7 @@ import {boxOf} from '../__test_support';
 
 const run = promisify(execFile);
 
-// playwright ships its own ffmpeg; the reels are cropped to the table with it
+// playwright ships its own ffmpeg
 const ffmpegIn = async (cache: string): Promise<Maybe<string>> => {
   const entries = await readdir(cache, {withFileTypes: true}).catch(() => []);
   const buildNumber = (name: string) => Number(name.slice('ffmpeg-'.length));
@@ -35,8 +35,7 @@ export const mediaRoot = 'src/pages/Demos/Tables/media';
 
 export const reelFrame = {width: 1000, height: 760};
 
-// the reels need a visible pointer: playwright's video does not record the cursor,
-// so a synthetic one rides the real events the test dispatches
+// playwright's video does not record the cursor
 const syntheticCursor = () => {
   const cursor = document.createElement('div');
   cursor.className = 'capture-cursor';

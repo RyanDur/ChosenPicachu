@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 
 const room = (): HTMLElement => screen.getByRole('main');
 
-// jsdom hides a closed popover and names it nothing; the site's sheet shows the nav on a desk, which the journeys pin.
+// jsdom hides a closed popover and names it nothing
 export const asOnADesk = {hidden: true};
 export const namedSite = {...asOnADesk, name: (_: string, element: Element) => computeAccessibleName(element, asOnADesk) === 'site'};
 const siteNav = (): Promise<HTMLElement> => screen.findByRole('navigation', namedSite);

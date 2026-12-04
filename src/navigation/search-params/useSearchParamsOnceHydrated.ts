@@ -3,7 +3,7 @@ import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 
 const noSearch = new URLSearchParams();
 
-// a page drawn at build time holds no search, so the dials apply once the script has taken the page over
+// a page drawn at build time holds no search
 export const useSearchParamsOnceHydrated = (): URLSearchParams => {
   const searchParams = useSearchParamsWithNewNames();
   return useHydrated() ? searchParams : noSearch;

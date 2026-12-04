@@ -1,14 +1,10 @@
 import {not} from '@ryandur/sand';
 import {expect, Page, test as base} from '@playwright/test';
 
-// WebKit on Linux reports a fetch it cancels when the page navigates away as a page error that ends this way. The
-// page threw nothing: a journey that goes from one page to the next while a request is in flight meets it, as
-// table-worlds' screen reader journey did on 13b30270 and 5cb1d6c0. A request the browser truly refused would leave its
-// page without its data, and the journey's own expectations catch that.
+// WebKit on Linux reports a fetch it cancels when the page navigates away as a page error that ends this way
+// (13b30270, 5cb1d6c0)
 const canceledByLeaving = /due to access control checks\.$/;
-// WebKit raises this on the accordions page at load. The page has two of our observers, DialGroup and PlainFold's
-// iframe body. A DialGroup watching only its group still raised it in 1 of 900 runs (43960442355), against 2 of 900
-// before (43957899668). Which observer raises it is unproven.
+// WebKit raises this on the accordions page at load (43957899668, 43960442355)
 const loopLeftUndelivered = 'ResizeObserver loop completed with undelivered notifications.';
 
 const isWebKitNoise = (message: string): boolean =>

@@ -4,7 +4,7 @@ import {everyBuildJourneys, layoutRounding, test} from './__test_support/fold-jo
 import {assertionPatience} from './__test_support/patience';
 
 // WebKit stopped starting page.goto after about 90 navigations of these journeys mixed with the tab's others in one
-// worker; a worker of their own keeps them apart
+// worker
 test.use({workerOfItsOwn: 'the measured folds'});
 
 everyBuildJourneys(accordions.measuredBuilds);

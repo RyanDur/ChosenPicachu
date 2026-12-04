@@ -5,12 +5,10 @@ const {assertionPatience} = require('./e2e/__test_support/patience.json');
 const devices = require('./e2e/__test_support/devices.json');
 const stage = `http://localhost:${maybe(process.env.STAGE_PORT).orElse(4517)}/ChosenPicachu/`;
 const smoke = '**/smoke.e2e.ts';
-// it reads served HTML through the request fixture and opens no browser, so one engine's run covers it
 const browserless = '**/names.e2e.ts';
-// WebKit stalls the next page load after a worker has run every a11y page, so those pages get workers of their own
+// WebKit stalls the next page load after a worker has run every a11y page
 const a11y = '**/a11y.e2e.ts';
 const readers = Object.entries(devices);
-// a lookahead, so @phone doesn't also catch @phoneSideways
 /** @param {string} reader */
 const taggedFor = reader => new RegExp(`@${reader}(?![\\w-])`);
 const taggedForAnyReader = taggedFor(`(${readers.map(([reader]) => reader).join('|')})`);
