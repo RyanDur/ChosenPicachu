@@ -15,6 +15,7 @@ import {BeforeWeBuild} from './BeforeWeBuild';
 import {dragSortBook} from './drag-sort-book';
 import {ThePart} from '../the-part';
 import {PartSection} from '../PartSection';
+import {ExhibitRank} from '../Exhibit';
 import {useControls} from '../Controls';
 import {ListControls} from './ListControls';
 
@@ -47,11 +48,13 @@ export const Room: FC = () => {
   return <ThePart value={part}><PartSection>
     <DragSortIntroduction/>
     <ListItemThatDrags/>
-    <BeforeWeBuild/>
-    <ListControls/>
-    <ThreeItemsToPutInOrder>
-      <List list={new Set(['A', 'B', 'C'])}/>
-    </ThreeItemsToPutInOrder>
-    <ListTutorials/>
+    <ExhibitRank.Provider value={2}>
+      <BeforeWeBuild/>
+      <ListControls/>
+      <ThreeItemsToPutInOrder>
+        <List list={new Set(['A', 'B', 'C'])}/>
+      </ThreeItemsToPutInOrder>
+      <ListTutorials/>
+    </ExhibitRank.Provider>
   </PartSection></ThePart>;
 };
