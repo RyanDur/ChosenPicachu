@@ -48,6 +48,10 @@ const told: Record<ChartPart, Told> = {
 
 const previous = (part: ChartPart): Maybe<ChartPart> => maybe(all[all.indexOf(part) - 1]);
 
+const messagesAtTheStart: Partial<Record<ChartPart, number>> = {[openASocket]: 4, [joinThePast]: 9};
+
+const feedStartOf = (part: ChartPart): Maybe<number> => maybe(messagesAtTheStart[part]);
+
 const next = (part: ChartPart): Maybe<ChartPart> => maybe(all[all.indexOf(part) + 1]);
 
 const ordinalOf = (part: ChartPart): number => all.indexOf(part) + 1;
@@ -61,5 +65,5 @@ const shownAt = (pathname: string): Maybe<ChartPart> => maybe(all.find(part => p
 
 export const chartsBook = {
   drawTheChart, openASocket, joinThePast, theWorkspace, all, names, told, address, shownAt, previous, next, ordinalOf,
-  numbered
+  numbered, feedStartOf
 };
