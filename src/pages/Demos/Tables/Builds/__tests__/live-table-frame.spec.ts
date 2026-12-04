@@ -136,4 +136,49 @@ describe('the live frame', () => {
 
     expect(stillTable.controls()).toEqual([]);
   });
+
+  describe('the path of a trade', () => {
+    const thePath = (): HTMLElement => screen.getByRole('list', {name: 'The path of a trade'});
+    const theStep = (ordinal: number): HTMLElement => within(thePath()).getAllByRole('listitem')[ordinal - 1];
+
+    test('names the five steps of a trade’s path, in order', async () => {
+      tradeHistoryAnswers([]);
+      await standStreaming();
+
+      expect(within(thePath()).getAllByRole('listitem').map(step => within(step).getByRole('strong').textContent))
+        .toEqual(['1 · the socket', '2 · an action', '3 · the store', '4 · a read', '5 · the table']);
+    });
+
+    test('before the first trade, the action waits for one', async () => {
+      tradeHistoryAnswers([]);
+      await standStreaming();
+
+      expect(theStep(2)).toHaveTextContent('waiting for the first trade');
+    });
+
+    test('the action names how many trades came together, and the newest', async () => {
+      tradeHistoryAnswers([]);
+      const feed = await standStreaming();
+
+      broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
+
+      await waitFor(() => expect(theStep(2)).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC'));
+    });
+
+    test('the store counts the trades the frame’s own store holds for the last hour', async () => {
+      tradeHistoryAnswers([]);
+      const feed = await standStreaming();
+
+      broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
+
+      await waitFor(() => expect(theStep(3)).toHaveTextContent('2 trades in the last hour'));
+    });
+
+    test('the table counts only the cells that leave their dash once an empty recent past arrives', async () => {
+      tradeHistoryAnswers([]);
+      await standStreaming();
+
+      await waitFor(() => expect(theStep(5)).toHaveTextContent('20 of 30 cells written'));
+    });
+  });
 });
