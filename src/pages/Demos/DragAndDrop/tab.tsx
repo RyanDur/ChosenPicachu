@@ -19,6 +19,8 @@ import {PartFoot} from '../PartFoot';
 import {ExhibitRank} from '../Exhibit';
 import {useControls} from '../Controls';
 import {ListControls} from './ListControls';
+import {PartPage} from './PartPage';
+import {useShownPart} from './useShownPart';
 
 const lists = {
   eager: {
@@ -32,17 +34,15 @@ const lists = {
 };
 
 const {listItemThatDrags} = dragSortBook;
-const {name, previous, next} = listItemThatDrags;
-
 const part = {
-  heading: name,
+  heading: listItemThatDrags.name,
   headingId: 'a-list-item-that-drags-heading',
   place: dragSortBook.placeOf(listItemThatDrags),
-  previous,
-  next
+  previous: dragSortBook.previousOf(listItemThatDrags),
+  next: dragSortBook.nextOf(listItemThatDrags)
 };
 
-export const Room: FC = () => {
+const TabContents: FC = () => {
   const {pace, origin, motion} = useControls();
   const List = lists[pace][origin][motion];
 
@@ -60,3 +60,5 @@ export const Room: FC = () => {
     <PartFoot/>
   </PartSection></ThePart>;
 };
+
+export const Room: FC = () => useShownPart().either(page => <PartPage page={page}/>, () => <TabContents/>);

@@ -1,0 +1,58 @@
+import {Maybe, maybe} from '@ryandur/sand';
+import names from '@navigation/names.json';
+import {DemoTopics} from '@pages/Demos/demo-topics';
+import {demoTab} from '@pages/Demos/demo-tab';
+import {Behind, Beside, Onward} from '@pages/Demos/PartFoot';
+import {bookEnds} from '@pages/Demos/book-ends';
+
+export type DragSortPage = keyof typeof names['drag-and-drop'];
+
+type DragSortPart = {
+  readonly name: string;
+  readonly says: string;
+  readonly minutes: number;
+  readonly address: string;
+};
+
+const tabAddress = demoTab.address(DemoTopics.dragAndDrop);
+
+const listItemThatDrags: DragSortPart = {
+  name: 'A list item that drags',
+  says: 'One attribute lets the browser lift an item. This part shows what the browser does with it before we write ' +
+    'any script.',
+  minutes: 1,
+  address: tabAddress
+};
+
+const whereItMayLand: DragSortPart = {
+  name: 'Where it may land',
+  says: names['drag-and-drop']['where-it-may-land'].description,
+  minutes: 2,
+  address: `${tabAddress}where-it-may-land/`
+};
+
+const all: readonly DragSortPart[] = [listItemThatDrags, whereItMayLand];
+
+const pages: Record<DragSortPage, DragSortPart> = {'where-it-may-land': whereItMayLand};
+
+const isPage = (name: string): name is DragSortPage => Object.keys(pages).includes(name);
+
+const ordinalOf = (part: DragSortPart): number => all.indexOf(part) + 1;
+
+const besidePart = (part: DragSortPart, step: number): Maybe<Beside> =>
+  maybe(all[all.indexOf(part) + step])
+    .map((beside): Beside => ({kind: 'part', title: `${ordinalOf(beside)}. ${beside.name}`, address: beside.address}));
+
+const previousOf = (part: DragSortPart): Behind =>
+  besidePart(part, -1).map((beside): Behind => beside).orElse(bookEnds.behind(DemoTopics.dragAndDrop));
+
+const nextOf = (part: DragSortPart): Onward =>
+  besidePart(part, 1).map((beside): Onward => beside).orElse(bookEnds.onward(DemoTopics.dragAndDrop));
+
+const placeOf = (part: DragSortPart): string =>
+  `${demoTab.names[DemoTopics.dragAndDrop]} · part ${ordinalOf(part)} of ${all.length}`;
+
+const shownAt = (pathname: string): Maybe<DragSortPage> =>
+  maybe(Object.keys(pages).filter(isPage).find(page => pages[page].address === pathname));
+
+export const dragSortBook = {listItemThatDrags, whereItMayLand, all, pages, previousOf, nextOf, placeOf, shownAt};

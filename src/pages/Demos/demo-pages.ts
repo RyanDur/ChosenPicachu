@@ -7,6 +7,7 @@ import {tableParts, tableTutorials} from './Tables';
 import {accordionParts} from './Accordions/part-pages';
 import {zIndexParts} from './ZIndexDemo/part-pages';
 import {chartsBook} from './Charts';
+import {dragSortBook} from './DragAndDrop/drag-sort-book';
 
 export type Demo = {topic: DemoTopics; pageName: string; listed: Listing};
 
@@ -32,6 +33,11 @@ const shownAt = (pathname: string): Maybe<Demo> => tableTutorials.at(pathname)
     topic: DemoTopics.zIndex,
     pageName: `${headingOf(DemoTopics.zIndex)} · ${zIndexParts.told(part).name}`,
     listed: names['z-index'][part]
+  })))
+  .or(() => dragSortBook.shownAt(pathname).map((page): Demo => ({
+    topic: DemoTopics.dragAndDrop,
+    pageName: `${headingOf(DemoTopics.dragAndDrop)} · ${dragSortBook.pages[page].name}`,
+    listed: names['drag-and-drop'][page]
   })))
   .or(() => chartsBook.shownAt(pathname).map((part): Demo => ({
     topic: DemoTopics.charts,
