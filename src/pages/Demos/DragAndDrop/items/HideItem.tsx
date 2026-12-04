@@ -19,7 +19,7 @@ export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
     className={classNames('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised',
       fadedWhileHeld && 'hide', className)}
     onDragStart={event => {
-      if (grippedHere) {
+      if (event.target === event.currentTarget) {
         event.dataTransfer.effectAllowed = 'move';
         dispatch(dragSortChange.lifted(item));
       }
