@@ -29,5 +29,6 @@ export const joinThePast = {
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: pill})),
   bringTheNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
-  wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds)
+  wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
+  workingCode: theExhibit
 };

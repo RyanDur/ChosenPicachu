@@ -278,6 +278,19 @@ describe('the listing of the fetch and the join', () => {
       ['The join', 'Runs each time the chart is drawn.']
     ]);
   });
+
+  test('links the working code on the site to its files on GitHub', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect(listings.workingCode(await joinThePast.workingCode())).toEqual([
+      ['Market/candles.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/candles.ts'],
+      ['Market/coinbase-history.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbase-history.ts'],
+      ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
+      ['transport/http.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/http.ts'],
+      ['transport/decoded.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/decoded.ts']
+    ]);
+  });
 });
 
 describe('the join the past part', () => {
