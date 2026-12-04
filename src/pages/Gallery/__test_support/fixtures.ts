@@ -19,8 +19,6 @@ import {
 import {limits} from '@pages/Gallery/limits';
 import {environment} from '@transport';
 
-const randomNumberFromRange = (min: number, max = 6) => faker.number.int({min, max: min + max - 1});
-
 export const pagination = {
   total: 997,
   limit: limits.record,
@@ -36,7 +34,7 @@ export const aicArtResponse: AICAllArtResponse = {
     title: faker.lorem.sentence(),
     image_id: nanoid(),
     artist_display: faker.lorem.sentence(),
-    term_titles: faker.lorem.words(randomNumberFromRange(1)).split(' ')
+    term_titles: faker.lorem.words(faker.number.int({min: 1, max: 6})).split(' ')
   }))
 };
 
@@ -140,7 +138,7 @@ export const fromVAMArt: AllArt = {
   }))
 };
 const vamPieceRecord = {
-  systemNumber: `O${randomNumberFromRange(1, 1000)}`,
+  systemNumber: `O${faker.number.int({min: 1, max: 1000})}`,
   objectType: faker.lorem.word(),
   titles: [{title: faker.lorem.words()}],
   artistMakerPerson: [{name: {text: faker.person.fullName()}}],
