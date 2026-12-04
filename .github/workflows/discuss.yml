@@ -208,6 +208,11 @@ jobs:
                   echo "GitHub refused the rerun because a newer review job, $newer, had already started" >> "$GITHUB_STEP_SUMMARY"
                   exit 0
                 fi
+                state=$(ask gh run view "$run" --json status -q .status) || exit 1
+                if [ "$state" != completed ]; then
+                  asked=''
+                  continue
+                fi
                 echo "\`gh run rerun --job $id\` failed: $(head -n 1 "$RUNNER_TEMP/rerun.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
                 exit 1
               fi
