@@ -17,6 +17,8 @@ import frameColumnsSource from '../Frame/table/columns.ts?sample';
 import frameHtml from '../Frame/table.html?sample';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
+const sortMenuPart = tableTutorials.ordinalOf('menu');
+const resizePart = tableTutorials.ordinalOf('resize');
 
 const scriptPieces = <AnnotatedListing heading="Script · under each piece, what it means and when it runs">
   <Piece>
@@ -28,7 +30,8 @@ const scriptPieces = <AnnotatedListing heading="Script · under each piece, what
     ]}/></PieceCode>
     <PieceNote when="The types never run. columnMoved runs each time a column changes places.">The arrangement, and
       the action that changes it. The arrangement is the names of the columns and of the rows, each in the trader’s
-      order. It holds no numbers. The action says which column moved and the place it moved to.</PieceNote>
+      order. It holds no numbers. Its sort comes in part {sortMenuPart}. The action says which column moved and the
+      place it moved to.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
@@ -139,14 +142,12 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
   </Piece>
 </AnnotatedListing>;
 
-const sortMenuPart = tableTutorials.ordinalOf('menu');
-
 const markupPieces = <AnnotatedListing heading="HTML · under each piece, what it means and when it changes">
   <Piece>
     <PieceCode><InkedLines label="HTML" lines={[
       ...carve.between(frameHtml, '<table class="sortable', '<table class="sortable'), lines.blank,
       ...carve.between(frameHtml, '<th scope="col" class="trades', 'data-column="trades"'),
-      lines.aside(`    <!-- … the sort button and its menu, from part ${sortMenuPart} -->`), lines.plain('</th>'),
+      lines.aside(`    <!-- … the sort button and its menu, from part ${sortMenuPart}, and the resize handle, from part ${resizePart} -->`), lines.plain('</th>'),
       lines.blank,
       ...carve.between(frameHtml, '<output class="off-screen"', '<output class="off-screen"')
     ]}/></PieceCode>
@@ -157,7 +158,8 @@ const markupPieces = <AnnotatedListing heading="HTML · under each piece, what i
       className="monospaced">animated</code> says its neighbors slide. Each header gets <code
       className="monospaced">data-column</code>, the name the script knows the column by, and <code
       className="monospaced">focus-ringed</code>, so it shows when it has the keyboard’s focus. The script gives each
-      header that can move the class <code className="monospaced">grabbable</code> and a tabindex. The output element
+      header that can move the class <code className="monospaced">grabbable</code> and a tabindex. The table’s <code
+      className="monospaced">apportioned</code> comes in part {resizePart}. The output element
       after the table holds the move report, and its <code className="monospaced">for</code> says which table it
       reports on.</PieceNote>
   </Piece>
