@@ -4,23 +4,18 @@ import {not} from '@ryandur/sand';
 import {eventsSent} from './events-sent';
 import {threeItems} from './three-items';
 import {useThreeItems} from './ThreeItemsContext';
+import {useThreeItemsRules} from './ThreeItemsRules';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
-
-type Props = {
-  readonly accepts: boolean;
-  readonly moves?: boolean;
-  readonly makesRoom?: boolean;
-  readonly readsOnDragOver?: boolean;
-};
 
 const hoverIn = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
   const {left, width} = currentTarget.getBoundingClientRect();
   return {pointer: clientX, left, width, drawnAt};
 };
 
-export const ThreeItemsWindow: FC<Props> = ({accepts, moves = false, makesRoom = false, readsOnDragOver = false}) => {
+export const ThreeItemsWindow: FC = () => {
   const {items: {order, sent}, dispatch} = useThreeItems();
+  const {accepts, moves, makesRoom, readsOnDragOver} = useThreeItemsRules();
 
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">

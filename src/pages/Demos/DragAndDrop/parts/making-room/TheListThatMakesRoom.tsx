@@ -4,6 +4,7 @@ import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Re
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext, useThreeItems} from '../ThreeItemsContext';
+import {ThreeItemsRules} from '../ThreeItemsRules';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
 import {payloadDuringTheDrag} from './payload-during-the-drag';
@@ -11,6 +12,11 @@ import {payloadDuringTheDrag} from './payload-during-the-drag';
 const makingRoom = ['drop', 'hover'] as const;
 
 type MakingRoom = typeof makingRoom[number];
+
+const rules: Record<MakingRoom, ThreeItemsRules> = {
+  drop: {accepts: true, moves: true, makesRoom: false, readsOnDragOver: true},
+  hover: {accepts: true, moves: false, makesRoom: true, readsOnDragOver: true}
+};
 
 const told: Record<MakingRoom, Told> = {
   drop: {
@@ -136,7 +142,7 @@ export const TheListThatMakesRoom: FC = () => {
       <p className="caption uppercase" aria-hidden="true">The list makes room</p>
       <PillGlider label="The list makes room" name="makes-room" choices={choices} chosen={room} onChosen={choose}/>
       <ThreeItemsContext key={room}>
-        <ThreeItemsWindow accepts moves={room === 'drop'} makesRoom={room === 'hover'} readsOnDragOver/>
+        <ThreeItemsRules.Provider value={rules[room]}><ThreeItemsWindow/></ThreeItemsRules.Provider>
         <Snippet label="HTML" lines={threeItems.markupOpenedBy('<ol class="row">')}/>
         <Snippet label="CSS" lines={theRow}/>
         <Snippet label="TS" lines={scripts[room]}/>
