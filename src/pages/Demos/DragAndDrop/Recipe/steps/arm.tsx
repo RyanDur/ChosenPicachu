@@ -33,7 +33,7 @@ export const ArmTheDrag: FC<{itemSource: Sample}> = ({itemSource}) =>
       <Snippet label="TS" lines={[
         ...carve.between(itemSource, 'const grippedHere', 'const grippedHere'), lines.blank,
         ...withTheFadeElided(carve.elided(carve.between(itemSource, '<li', 'draggable={grippedHere}>'),
-          'onDragOver={event => held.map(() => {', 'onDragEnd=', '// … the drop, which step 3 builds'))
+          'onDragOver={event => {', 'onDragEnd=', '// … the drop, which step 3 builds'))
       ]}/>
     </Codes>
   </Step>;

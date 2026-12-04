@@ -28,7 +28,7 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
       <Snippet label="TS" lines={[
         ...carve.between(listSource, '<ol aria-label="sortable list"', '}}'), lines.blank,
         ...carve.unit(sources.dragSort, 'const accepts'), lines.blank,
-        ...carve.between(itemSource, 'onDragOver={event => held.map(() => {', '})}')
+        ...carve.between(itemSource, 'onDragOver={event => {', '    }}')
       ]}/>
     </Codes>
   </Step>;
