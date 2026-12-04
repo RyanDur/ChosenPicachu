@@ -30,17 +30,17 @@ export const without = (roster: Roster, id: string): Roster =>
     .map(known => ({...known, friends: known.friends.filter(friend => friend !== id)}))
     .filter(known => known.id !== id);
 
-const randomNumberFromRange = (min: number, max = 6) => draws.randNumber({min, max: min + max - 1});
+const randomNumberFromRange = (min: number, max = 6) => draws.numberBetween({min, max: min + max - 1});
 const generator = new AvatarGenerator();
 
 const createDetails = (num = 10) =>
-  Array.from({length: randomNumberFromRange(2, num)}, () => draws.randSentence()).join(' ');
+  Array.from({length: randomNumberFromRange(2, num)}, () => draws.sentence()).join(' ');
 
 const named = (firstName: string, lastName: string): Person => ({
   firstName,
   lastName,
   email: fakePeople.emailOf(firstName, lastName),
-  dateOfBirth: startOfDay(draws.randBetweenDate({
+  dateOfBirth: startOfDay(draws.dateBetween({
     from: new Date(1946, 0, 1),
     to: new Date(2006, 0, 1)
   }))
@@ -50,9 +50,9 @@ export const createPerson = (): Person => named(fakePeople.firstName(), fakePeop
 
 export const createAddress = (): Address => ({
   city: fakePeople.city(),
-  state: fakePeople.stateAbbr(),
+  state: fakePeople.stateCode(),
   streetAddress: fakePeople.streetName(),
-  streetAddressTwo: `Apt. ${draws.randNumber({min: 1, max: 999})}`,
+  streetAddressTwo: `Apt. ${draws.numberBetween({min: 1, max: 999})}`,
   zip: fakePeople.zipCode()
 });
 
@@ -74,4 +74,4 @@ export const createUser = (
 };
 
 export const createRandomUsers = (num = randomNumberFromRange(3, 15)): User[] =>
-  [...Array(num)].map(() => createUser(draws.rand([true, false])));
+  [...Array(num)].map(() => createUser(draws.pick([true, false])));

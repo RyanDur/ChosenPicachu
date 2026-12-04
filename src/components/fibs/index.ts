@@ -86,18 +86,18 @@ const quotes = ['Simplicity is the whole of the craft.',
 const news: readonly string[] = [...phrases, ...catchPhrases, ...quotes];
 
 type Draws = {
-  readonly rand: <Card>(pool: readonly Card[]) => Card;
-  readonly randNumber: (range: {min: number; max: number}) => number;
-  readonly randParagraph: () => string;
+  readonly pick: <Card>(pool: readonly Card[]) => Card;
+  readonly numberBetween: (range: {min: number; max: number}) => number;
+  readonly paragraph: () => string;
   readonly decked: <Card>(pool: readonly Card[]) => () => Card;
   readonly wordDeck: () => () => string;
-  readonly randSentence: () => string;
-  readonly randBetweenDate: (span: {from: Date; to: Date}) => Date;
+  readonly sentence: () => string;
+  readonly dateBetween: (span: {from: Date; to: Date}) => Date;
 };
 
 const drawsWith = (roll: Roll): Draws => {
-  const rand = <Card>(pool: readonly Card[]): Card => pool[Math.floor(roll() * pool.length)];
-  const randNumber = ({min, max}: {min: number; max: number}): number => min + Math.floor(roll() * (max - min + 1));
+  const pick = <Card>(pool: readonly Card[]): Card => pool[Math.floor(roll() * pool.length)];
+  const numberBetween = ({min, max}: {min: number; max: number}): number => min + Math.floor(roll() * (max - min + 1));
   // a random comparator leaves the order to each engine's sort, so a seed would deal Node one deck and Firefox another
   const swapped = <Card>(cards: readonly Card[], at: number, other: number): readonly Card[] =>
     cards.map((card, place) => place === at ? cards[other] : place === other ? cards[at] : card);
@@ -113,16 +113,16 @@ const drawsWith = (roll: Roll): Draws => {
       return deck.state[0];
     };
   };
-  const randWord = (): string => rand(words);
-  const randSentence = (): string => {
-    const [head, ...rest] = Array.from({length: randNumber({min: 6, max: 12})}, randWord);
+  const word = (): string => pick(words);
+  const sentence = (): string => {
+    const [head, ...rest] = Array.from({length: numberBetween({min: 6, max: 12})}, word);
     return `${head[0].toUpperCase()}${head.slice(1)} ${rest.join(' ')}.`;
   };
-  const randParagraph = (): string => Array.from({length: randNumber({min: 3, max: 6})}, randSentence).join(' ');
+  const paragraph = (): string => Array.from({length: numberBetween({min: 3, max: 6})}, sentence).join(' ');
   return {
-    rand, randNumber, randParagraph, decked, randSentence,
+    pick, numberBetween, paragraph, decked, sentence,
     wordDeck: () => decked(words),
-    randBetweenDate: ({from, to}) => new Date(from.getTime() + roll() * (to.getTime() - from.getTime()))
+    dateBetween: ({from, to}) => new Date(from.getTime() + roll() * (to.getTime() - from.getTime()))
   };
 };
 
