@@ -22,8 +22,8 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
-        ...carve.between(listSource, '<ol aria-label="sortable list"', 'onDrop={event => event.preventDefault()}'), lines.blank,
-        ...carve.between(itemSource, 'onDragOver={event => {', '}}')
+        ...carve.between(listSource, '<ol aria-label="sortable list"', 'onDrop={event => sort.held.map(() => event.preventDefault())}'), lines.blank,
+        ...carve.between(itemSource, 'onDragOver={event => held.map(() => {', '})}')
       ]}/>
     </Codes>
   </Step>;
