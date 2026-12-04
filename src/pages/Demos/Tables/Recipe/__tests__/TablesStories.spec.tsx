@@ -100,6 +100,24 @@ describe('the stories the table is sliced into', () => {
     expect(tableStories.paragraphs()).toContain('A story says what a person will be able to do, and why they want it.');
   });
 
+  test('before the cards, the slices’ page names the parts that build the six stories', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(tableStories.paragraphs()).toContainEqual(
+      expect.stringMatching(/ Parts 4 to 9 of this tab build them, one story to a part\.$/));
+  });
+
+  test('the exercise names the parts that build the six stories as one interpretation', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(tableStories.paragraphs()).toContainEqual(
+      expect.stringMatching(/ The table that parts 4 to 9 build is my interpretation of it, /));
+  });
+
   test('after the cards, the slices’ page says stories 4 and 5 answer the same need', async () => {
     render(<TestApp at={theSlicesPage}/>);
 

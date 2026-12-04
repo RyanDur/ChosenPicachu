@@ -60,6 +60,9 @@ const stories: Story[] = [
 
 const kickerLook = 'caption uppercase muted-ink';
 
+const ordinals = stories.map(({ordinal}) => ordinal);
+const partsBuildingThem = `${Math.min(...ordinals)} to ${Math.max(...ordinals)}`;
+
 export const TablesStories: FC = () => {
   const storyId = useId();
   return <>
@@ -73,7 +76,7 @@ export const TablesStories: FC = () => {
     </section>
     <p className="paragraph">That is too much to build and show the trader in one go, so we slice it into six smaller
       stories. Each story is one thing the trader can do when it is finished, built all the way through: its HTML, its
-      CSS and its script. Parts 4 to 9 of this tab build them, one story to a part.</p>
+      CSS and its script. Parts {partsBuildingThem} of this tab build them, one story to a part.</p>
     <ol className="story-cards" aria-label="the stories">
       {stories.map(({can, soThat, said, ordinal, builtAt}, index) =>
         <li key={can} className="story-card card rounded-corners lifted">
@@ -91,8 +94,9 @@ export const TablesStories: FC = () => {
     <p className="paragraph">Each story ends the same way. We put the table in front of the trader, and what they say
       confirms the story or changes the next one. Each time we also check it against one more thing they
       said: <em className="italic">“when I change something, I don’t want to wait for it.”</em></p>
-    <Exercise>If you want the exercise, stop here and build the story yourself first. The table that parts 4 to 9
-      build is my interpretation of it, and each story above names the part that builds it. Read those to see how I
-      built it, or to compare it with yours. They link to MDN, Mozilla’s web reference, if you want more.</Exercise>
+    <Exercise>If you want the exercise, stop here and build the story yourself first. The table that
+      parts {partsBuildingThem} build is my interpretation of it, and each story above names the part that builds it.
+      Read those to see how I built it, or to compare it with yours. They link to MDN, Mozilla’s web reference, if you
+      want more.</Exercise>
   </>;
 };
