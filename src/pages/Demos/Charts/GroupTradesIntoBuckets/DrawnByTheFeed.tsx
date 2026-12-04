@@ -6,6 +6,14 @@ import {chartKinds} from '../chart-kinds';
 import {chartsBook} from '../charts-book';
 import {useControls} from '../../Controls';
 import {theBuckets} from './the-buckets';
+import {BucketsListing} from './BucketsListing';
+import {WorkingCode} from '../../Recipe';
+import candlesSource from '../../Market/candles.ts?sample';
+import shapesSource from '../shapes.ts?sample';
+import barSource from '../Bar.tsx?sample';
+import sparklineSource from '../sparkline.ts?sample';
+import priceSource from '../PriceChart/PriceChart.tsx?sample';
+import pieSource from '../Pie/pie-shapes.ts?sample';
 
 const pastPart = chartsBook.joinThePast;
 
@@ -41,6 +49,15 @@ export const DrawnByTheFeed: FC = () => {
         pie: () => <PieFigure/>
       }).orNull()}
     </FeedDrawnCharts>
+    <BucketsListing/>
+    <WorkingCode paths={[
+      candlesSource.path,
+      shapesSource.path,
+      barSource.path,
+      sparklineSource.path,
+      priceSource.path,
+      pieSource.path
+    ]}/>
     <TradesSoFar/>
     <p className="caption ink"><strong className="bold">In this drawing:</strong> the trades are made up, and one
       arrives every second or two while the connection is open. The built page draws from Coinbase. The minutes fetched

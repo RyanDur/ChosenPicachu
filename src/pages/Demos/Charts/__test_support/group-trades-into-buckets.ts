@@ -2,6 +2,7 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
 import {paragraphOpening, paragraphReading} from '@__test_support/paragraph';
+import {listings} from '@pages/Demos/Recipe/__test_support';
 import {connectionChoice} from './connection-choice';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The chart, drawn by the feed'});
@@ -33,6 +34,7 @@ export const groupTradesIntoBuckets = {
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
   drawingNamed: async (name: string): Promise<HTMLElement> => within(await theExhibit()).getByRole('figure', {name}),
+  workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
   drawingSays: async (words: string | RegExp): Promise<HTMLElement> =>
     within(within(await theExhibit()).getByRole('figure', {name: /^The drawing · /})).getByText(words)
 };
