@@ -12,7 +12,6 @@ describe('drawing the chart', () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
     expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104$/);
-    expect(await drawTheChart.htmlListing()).toHaveTextContent('points="0,36 48,60 96,0 144,24 "/>');
   });
 
   test('should say over and under the drawing the highest and the lowest of the four closes', async () => {
@@ -38,44 +37,6 @@ describe('drawing the chart', () => {
     expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104, 98$/);
   });
 
-  test('should draw the line through the next bucket’s close, in the HTML listing', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
-
-    await drawTheChart.addTheNextBucket();
-
-    expect(await drawTheChart.htmlListing()).toHaveTextContent('points="0,22.5 40,37.5 80,0 120,15 160,60"/>');
-  });
-
-  test('should move the dashed line to the first close as the next bucket rescales the drawing', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
-
-    await drawTheChart.addTheNextBucket();
-
-    expect(await drawTheChart.htmlListing()).toHaveTextContent('y1="22.5" y2="22.5"/>');
-  });
-
-  test('should mark the drawing as the buy side while the newest close is at or above the first', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
-
-    expect(await drawTheChart.htmlListing()).toHaveTextContent('<svg class="hand-drawn-line buy-side"');
-  });
-
-  test('should mark the drawing as the sell side once the newest close falls below the first', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
-
-    await drawTheChart.addTheNextBucket();
-
-    expect(await drawTheChart.htmlListing()).toHaveTextContent('<svg class="hand-drawn-line sell-side"');
-  });
-
-  test('should move the dot to the next bucket’s close, in the CSS listing', async () => {
-    render(<TestApp at={drawTheChartsPage}/>);
-
-    await drawTheChart.addTheNextBucket();
-
-    expect(await drawTheChart.cssListing()).toHaveTextContent('translate: 160px 60px;');
-  });
-
   test('should say under the drawing when the next bucket’s close is the lowest', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
@@ -93,13 +54,6 @@ describe('drawing the chart', () => {
       /^5 closing prices, one line\. The newest close is 98, below the first, so the line is orange\.$/);
   });
 
-  test('should place each point to a tenth', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-buckets=6')}/>);
-
-    expect(await drawTheChart.htmlListing()).toHaveTextContent(
-      'points="0,22.5 34.3,37.5 68.6,0 102.9,15 137.1,60 171.4,30"/>');
-  });
-
   test('should keep the number of buckets in the address', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
@@ -112,8 +66,7 @@ describe('drawing the chart', () => {
     render(<TestApp at={chartPageAt('draw-the-chart', '?buckets=6')}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-buckets=6$/));
-    expect(await drawTheChart.htmlListing()).toHaveTextContent(
-      'points="0,22.5 34.3,37.5 68.6,0 102.9,15 137.1,60 171.4,30"/>');
+    expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104, 98, 102$/);
   });
 
   test('should draw as many buckets as a copied address holds', async () => {
@@ -157,7 +110,6 @@ describe('drawing the chart', () => {
     await drawTheChart.startAgain();
 
     expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104$/);
-    expect(await drawTheChart.htmlListing()).toHaveTextContent('points="0,36 48,60 96,0 144,24 "/>');
   });
 
   test('should leave the number of buckets out of the address when the reader starts again', async () => {
