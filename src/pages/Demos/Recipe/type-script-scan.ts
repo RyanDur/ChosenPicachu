@@ -105,7 +105,9 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
 
   const codeEndsBefore = (lineComments: ReadonlyMap<number, number>, at: number): number => {
     const trimmed = text.slice(0, at).trimEnd().length;
-    return maybe(lineComments.get(trimmed)).either(start => codeEndsBefore(lineComments, start), () => trimmed);
+    const walkedBack = Array.from({length: at - trimmed + 1}, (_, back) => at - back);
+    return maybe(walkedBack.find(place => lineComments.has(place))).mBind(place => maybe(lineComments.get(place)))
+      .either(start => codeEndsBefore(lineComments, start), () => trimmed);
   };
   const codeBefore = (lineComments: ReadonlyMap<number, number>, at: number): string => {
     const from = codeEndsBefore(lineComments, at);
@@ -132,7 +134,10 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
   const leaveBraces = (scanning: Scanning, at: number): Scanning => {
     const outOfTheBraces = popped(scanning);
     const around = innermost(outOfTheBraces);
-    return movedTo(around.within === 'template' ? withInnermost(outOfTheBraces, {...around, from: at}) : outOfTheBraces, at + 1);
+    const resumed = around.within === 'template'
+      ? withInnermost(outOfTheBraces, {...around, from: at})
+      : outOfTheBraces;
+    return movedTo(resumed, at + 1);
   };
   const opensAnElement = (at: number, before: string): boolean => /[A-Za-z/>]/.test(text[at + 1] ?? '')
     && (text[at + 1] === '/' || plainlyAnElement.test(text.slice(at))
@@ -155,7 +160,9 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     if ((here === '"' || here === '\'') && at !== scanning.elementEndedAt && valueCanStart.test(before)) {
       return recorded(scanning, at, endOfQuoted(text, at, here), 'string');
     }
-    if (here === '<' && opensAnElement(at, before)) return openTag(pushed(scanning, {within: 'text', openElements: 0}), at);
+    if (here === '<' && opensAnElement(at, before)) {
+      return openTag(pushed(scanning, {within: 'text', openElements: 0}), at);
+    }
     if (here === '}' && frame.braces === 0 && frame.closesOnBrace) return leaveBraces(scanning, at);
     const braces = frame.braces + (here === '{' ? 1 : 0) - (here === '}' ? 1 : 0);
     return movedTo(codeAt(withInnermost(scanning, {...frame, braces}), at), at + 1);
@@ -203,7 +210,9 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     return inText(scanning);
   };
 
-  const scanned = text.split('').reduce<Scanning>((scanning, _glyph, at) => at === scanning.at ? step(scanning) : scanning, {
+  const stepAt = (scanning: Scanning, _glyph: string, at: number): Scanning =>
+    at === scanning.at ? step(scanning) : scanning;
+  const scanned = text.split('').reduce<Scanning>(stepAt, {
     at: 0, stack: [first], runs: [], code: [], stretch: {start: 0, end: 0}, lineComments: new Map(), elementEndedAt: -1
   });
   const last = innermost(scanned);
