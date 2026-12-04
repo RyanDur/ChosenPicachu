@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {sources} from './sources';
 import {carve, Codes, lines, Mdn, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
 
 export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({listSource, itemSource}) =>
@@ -25,7 +26,8 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
-        ...carve.between(listSource, '<ol aria-label="sortable list"', 'onDrop={event => sort.held.map(() => event.preventDefault())}'), lines.blank,
+        ...carve.between(listSource, '<ol aria-label="sortable list"', 'onDrop={dragSort.acceptHeld(sort.held)}'), lines.blank,
+        ...carve.unit(sources.dragSort, 'const acceptHeld'), lines.blank,
         ...carve.between(itemSource, 'onDragOver={event => held.map(() => {', '})}')
       ]}/>
     </Codes>
