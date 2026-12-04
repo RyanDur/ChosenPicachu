@@ -22,6 +22,7 @@ import heldTradesSource from '../Market/held-trades.ts?sample';
 import marketReadsSource from '../Market/marketReads.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
 import cellsSource from '../Market/cells.ts?sample';
+import countsSource from '../Market/counts.ts?sample';
 import recentTradesSource from '../Market/recent-trades.ts?sample';
 import liveTradesSource from '../Market/live-trades.ts?sample';
 import marketReadSource from '../Market/Trading/useMarketRead.ts?sample';
@@ -199,7 +200,7 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
 </AnnotatedListing>;
 
 const marketCode = [marketActionsSource, exchangeSource, liveTradesSource, recentTradesSource, marketSliceSource,
-  marketStoreSource, heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource];
+  marketStoreSource, heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource, countsSource];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [inItsWorldSource, liveTableSource, tradePathSource, tradePathStepLookSource, tradePathNameLookSource,
