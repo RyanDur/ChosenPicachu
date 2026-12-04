@@ -5,7 +5,7 @@ import {tradePathLook} from './tradePathLook';
 import './TradePath.css';
 
 const steps = [
-  {name: tradePathSaid.steps.socket, says: 'a message passes its checks'},
+  {name: tradePathSaid.steps.socket, says: tradePathSaid.socket},
   {name: tradePathSaid.steps.action, says: tradePathSaid.action(nothing())},
   {name: tradePathSaid.steps.store, says: tradePathSaid.store(0)},
   {name: tradePathSaid.steps.read, says: tradePathSaid.read},
