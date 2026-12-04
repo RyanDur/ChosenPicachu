@@ -66,6 +66,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       style={has(height) ? {'--stage-block-size': `${height}px`} : undefined}
       onLoad={({currentTarget}) => bodyOf(currentTarget).map(frameBody => {
         dispatch(tableFrameChange.loaded(currentTarget, frameBody));
+        dispatchHeard(frameHeardChange.stood());
         measured(currentTarget, frameBody, dispatch);
       })}
       srcDoc={frameMarkup}/>}
