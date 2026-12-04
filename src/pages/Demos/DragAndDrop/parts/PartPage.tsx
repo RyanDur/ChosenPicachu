@@ -6,6 +6,7 @@ import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DragSortPage, dragSortBook} from '../drag-sort-book';
 import {TheListThatTakesADrop} from './TheListThatTakesADrop';
+import {TheDropThatMovesAnItem} from './TheDropThatMovesAnItem';
 import {useShownPart} from './useShownPart';
 
 type PartWriting = {
@@ -15,7 +16,7 @@ type PartWriting = {
 
 const partWritings: Record<DragSortPage, PartWriting> = {
   'where-it-may-land': {introduction: <p className="paragraph">{dragSortBook.whereItMayLand.says}</p>, exhibit: <TheListThatTakesADrop/>},
-  'the-order-changes': {introduction: <p className="paragraph">{dragSortBook.theOrderChanges.says}</p>, exhibit: null}
+  'the-order-changes': {introduction: <p className="paragraph">{dragSortBook.theOrderChanges.says}</p>, exhibit: <TheDropThatMovesAnItem/>}
 };
 
 export const PartPage: FC = () => useShownPart().either(page => {
