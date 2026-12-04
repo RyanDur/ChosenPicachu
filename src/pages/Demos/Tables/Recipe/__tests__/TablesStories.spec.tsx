@@ -14,7 +14,7 @@ describe('the stories the table is sliced into', () => {
 
     expect(tableStories.cards()).toEqual([
       ['Story 1', 'The trader can read the market in a table',
-        'so that the measures they compare, for each period they look back over, are in one place.',
+        'so that the measures they compare for each lookback, the period they look back over, are in one place.',
         'The trader said: “always comparing the same few things”', 'Part 4 builds this story'],
       ['Story 2', 'The trader can watch the market live, one lookback beside another',
         'so that the numbers stay current without a single refresh.',
@@ -23,7 +23,7 @@ describe('the stories the table is sliced into', () => {
         'so that the measures they compare sit beside each other.',
         'The trader said: “never next to each other”', 'Part 6 builds this story'],
       ['Story 4', 'The trader can move a row',
-        'so that the periods they watch closest sit on top.',
+        'so that the lookbacks they watch closest sit on top.',
         'The trader said: “on top without hunting for it”', 'Part 7 builds this story'],
       ['Story 5', 'The trader can order the rows by any measure, largest or smallest first, and go back to their own order',
         'so that what matters most right now rises to the top.',
@@ -55,7 +55,7 @@ describe('the stories the table is sliced into', () => {
     await tablesTab.place();
 
     expect(tableStories.paragraphsOf(1)).toEqual(['Story 1',
-      'so that the measures they compare, for each period they look back over, are in one place.',
+      'so that the measures they compare for each lookback, the period they look back over, are in one place.',
       'The trader said: “always comparing the same few things”']);
   });
 
@@ -79,7 +79,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesTab.place();
 
-    expect(tableStories.wholeStory()).toHaveTextContent('The trader can watch the live market over periods they '
+    expect(tableStories.wholeStory()).toHaveTextContent('The trader can watch the live market over the lookbacks they '
       + 'arrange, so that what they compare sits side by side, and what matters most sits on top.');
     expect(tableStories.wholeStoryAndCardsInOrder()).toEqual(['The story', 'the stories']);
   });

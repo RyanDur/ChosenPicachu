@@ -21,7 +21,7 @@ const builtInTutorial = (tutorial: Tutorial): Pick<Story, 'ordinal' | 'builtAt'>
 const stories: Story[] = [
   {
     can: 'The trader can read the market in a table',
-    soThat: 'so that the measures they compare, for each period they look back over, are in one place.',
+    soThat: 'so that the measures they compare for each lookback, the period they look back over, are in one place.',
     said: 'always comparing the same few things',
     ...builtInPart('the-still-table')
   },
@@ -39,7 +39,7 @@ const stories: Story[] = [
   },
   {
     can: 'The trader can move a row',
-    soThat: 'so that the periods they watch closest sit on top.',
+    soThat: 'so that the lookbacks they watch closest sit on top.',
     said: 'on top without hunting for it',
     ...builtInTutorial('row')
   },
@@ -67,7 +67,7 @@ export const TablesStories: FC = () => {
       feature first.</p>
     <section className="whole-story" aria-labelledby={storyId}>
       <h3 id={storyId} className={kickerLook}>The story</h3>
-      <p className="sub-title">The trader can watch the live market over periods they arrange, so that what they
+      <p className="sub-title">The trader can watch the live market over the lookbacks they arrange, so that what they
         compare sits side by side, and what matters most sits on top.</p>
     </section>
     <p className="paragraph">That is too much to build and show the trader in one go, so we slice it into six smaller
