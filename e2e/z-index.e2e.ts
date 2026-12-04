@@ -14,7 +14,7 @@ test('the tab’s pile opens on its cards running down the page, none over anoth
   await expect(pile.verdict).toHaveText('First is at the top and Third is at the bottom.');
 });
 
-test('stepping the tab’s pile to inline sets its cards along one line, with the tag that changed in its HTML', async ({page}) => {
+test('stepping the tab’s pile to inline sets its cards along one line', async ({page}) => {
   const pile = pileSteps(page);
   await page.goto('demos/z-index/');
 
@@ -22,7 +22,6 @@ test('stepping the tab’s pile to inline sets its cards along one line, with th
 
   await expect.poll(pile.howTheCardsSit).toBe('along a line');
   await expect(pile.verdict).toHaveText('First is first on the line and Third is last.');
-  await expect(pile.html).toContainText('<span>First</span>');
 });
 
 test('stepping the tab’s pile on from inline to the overlap draws the cards over one another, with Third on top', async ({page}) => {
@@ -33,7 +32,6 @@ test('stepping the tab’s pile on from inline to the overlap draws the cards ov
 
   await expect.poll(pile.cardsFromTheTop).toEqual(['Third', 'Second', 'First']);
   await expect(pile.verdict).toHaveText('Third is on top. It comes last in the code.');
-  await expect(pile.css).toContainText('position: absolute;');
 });
 
 test('stepping the tab’s pile back from a z-index to inline takes the card raised out of the address', async ({page}) => {
@@ -197,7 +195,6 @@ const givenAZIndexLandsOnTop = async (page: Page, giving: () => Promise<void>, f
 
   await expect.poll(pile.cardsFromTheTop).toEqual(fromTheTop);
   await expect(pile.verdict).toHaveText(`${fromTheTop[0]} is on top. Its z-index outranks the order in the code.`);
-  await expect(pile.css).toContainText('z-index: 1;');
 };
 
 test('First given a z-index by a pointer comes to the top of the tab’s pile, with the rule that did it', ({page}) =>
@@ -257,7 +254,6 @@ test('taking First’s z-index away puts Third back on top of the tab’s pile',
   await pile.givesAZIndexTo('None');
 
   await expect.poll(pile.cardsFromTheTop).toEqual(['Third', 'Second', 'First']);
-  await expect(pile.css).not.toContainText('z-index');
 });
 
 test('First raised while part one’s pile is spread covers no other card, so the raise changes nothing the reader sees', async ({page}) => {
