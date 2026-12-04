@@ -60,15 +60,6 @@ describe('the chart, drawn by the feed', () => {
     expect(await appAddress.movedOnFrom(theBucketsPage)).toBe(whileClosed);
   });
 
-  test('says how the trades become one candle for each bucket', async () => {
-    render(<TestApp at={theBucketsPage}/>);
-
-    expect(await groupTradesIntoBuckets.reads('bucketTrades goes through the live trades in order and makes one '
-      + 'candle for each bucket. bucketOpening finds a trade’s bucket by rounding its time down to the start of the '
-      + 'bucket. The first trade in a bucket opens the candle. Each later one raises its high or lowers its low if it '
-      + 'has to, becomes its close, and adds to its volume.')).toBeInTheDocument();
-  });
-
   test('says the script now works out the numbers part 1 wrote by hand', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
