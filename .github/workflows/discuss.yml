@@ -152,7 +152,7 @@ jobs:
           run=$(gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty')
           if [ -z "$run" ]; then exit 0; fi
           for try in 1 2 3 4 5 6; do
-            gh run watch "$run" --interval 30 > /dev/null
+            gh run watch "$run" --interval 30 > /dev/null || true
             read -r id status conclusion < <(gh run view "$run" --json jobs \
               -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"') || true
             if [ "$status" = completed ]; then
