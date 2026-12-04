@@ -1,5 +1,15 @@
 import {FC, ReactNode} from 'react';
-import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, carve, lines, listingHeadings} from '../Recipe';
+import {
+  AnnotatedListing,
+  InkedLines,
+  Piece,
+  PieceCode,
+  PieceNote,
+  WorkingCode,
+  carve,
+  lines,
+  listingHeadings
+} from '../Recipe';
 import {ClassGloss} from '@pages/Demos/Accordions';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import {useControls} from '../Controls';
@@ -116,7 +126,7 @@ const markupPieces: Record<World, ReactNode> = {
   </AnnotatedListing>
 };
 
-const stylePieces = <AnnotatedListing heading={listingHeadings.style}>
+const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(stillCss, '.still-table {', 'min-width: 75.3rem;'),

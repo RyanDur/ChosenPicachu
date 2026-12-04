@@ -1,5 +1,16 @@
 import {FC, ReactNode} from 'react';
-import {AnnotatedListing, carve, InkedLines, Line, lines, Piece, PieceCode, PieceNote, WorkingCode, listingHeadings} from '../../Recipe';
+import {
+  AnnotatedListing,
+  carve,
+  InkedLines,
+  Line,
+  lines,
+  Piece,
+  PieceCode,
+  PieceNote,
+  WorkingCode,
+  listingHeadings
+} from '../../Recipe';
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
@@ -205,7 +216,7 @@ const scriptPieces: Record<World, ReactNode> = {
   </AnnotatedListing>
 };
 
-const stylePieces = <AnnotatedListing heading={listingHeadings.style}>
+const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(sortableCss, '.sortable {', '}'), lines.blank,
