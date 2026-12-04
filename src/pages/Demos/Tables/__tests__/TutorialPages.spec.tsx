@@ -309,6 +309,14 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(appAddress.fragment()).toBe('');
   });
 
+  test('a link saved to Move a column’s own page at the column story lands at its top', async () => {
+    const old = `${demosAt('tables/column')}#sort-column-story`;
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+    expect(appAddress.fragment()).toBe('');
+  });
+
   test('a link saved to the retired sort address at the column story lands on Move a column, at its top', async () => {
     const old = `${demosAt('tables/sort')}#sort-column-story`;
     render(<TestApp at={old}/>);
