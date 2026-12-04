@@ -5,7 +5,7 @@ import {partFoot, pillSwitch, siteFrame} from './__test_support';
 const theExhibit = (page: Page) => page.getByRole('region', {name: 'The past, then the live trades'});
 
 const theMinutes = (page: Page) => theExhibit(page)
-  .getByRole('list', {name: 'One box for each minute · light is fetched, dark is live'}).getByRole('listitem');
+  .getByRole('list', {name: 'One box for each minute · light is fetched, dark is live, dashed is fetched and dropped by the join'}).getByRole('listitem');
 
 test('a reader follows the socket part on to the third, where the fetched candles meet the live ones at one minute', async ({page}) => {
   await page.goto('demos/charts/open-a-socket/');

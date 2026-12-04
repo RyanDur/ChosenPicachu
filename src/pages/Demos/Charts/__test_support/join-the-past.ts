@@ -8,7 +8,7 @@ const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: '
 export const joinThePast = {
   place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Charts · part /),
   minutes: async (): Promise<string[]> => within(within(await theExhibit())
-    .getByRole('list', {name: 'One box for each minute · light is fetched, dark is live'})).getAllByRole('listitem')
+    .getByRole('list', {name: 'One box for each minute · light is fetched, dark is live, dashed is fetched and dropped by the join'})).getAllByRole('listitem')
     .map(minute => (minute.textContent ?? '').replace(/\s+/g, ' ').trim()),
   result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^(\d+ fetched candles|Only the live)/),
   announced: async (): Promise<HTMLElement> =>
