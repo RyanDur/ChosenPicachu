@@ -8,6 +8,7 @@ import {tableFrame} from './table-frame';
 import {TableFrameSource} from './table-frame-source';
 import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import {FramedTableTold} from './framed-table-told';
+import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
 import './TableFrame.css';
 
@@ -44,18 +45,18 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     return () => watcher.disconnect();
   })).orElse(() => undefined), [frame, body]);
 
-  const {heard} = useContext(FramedTableTold);
+  const dispatchHeard = useContext(FramedTableTold).dispatch;
   const page = usePageMessages();
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
-        tableTold.heard(data).map(heard);
+        tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
       }
     };
     page.addEventListener('message', hearing);
     framed.postMessage(tableTold.asking, page.origin);
     return () => page.removeEventListener('message', hearing);
-  }).orElse(() => undefined), [frame, heard, page]);
+  }).orElse(() => undefined), [frame, dispatchHeard, page]);
 
   const stood = is(frame);
 

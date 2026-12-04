@@ -1,10 +1,8 @@
 import {FC, PropsWithChildren, useReducer} from 'react';
-import {TableTold, tableTold} from '../table-told';
+import {frameHeard} from './frame-heard';
 import {FramedTableTold} from './framed-table-told';
 
-const latest = (_: TableTold, heard: TableTold): TableTold => heard;
-
 export const HearsTheFrame: FC<PropsWithChildren> = ({children}) => {
-  const [told, heard] = useReducer(latest, tableTold.unheard);
-  return <FramedTableTold value={{told, heard}}>{children}</FramedTableTold>;
+  const [heard, dispatch] = useReducer(frameHeard.reduce, frameHeard.initial);
+  return <FramedTableTold value={{heard, dispatch}}>{children}</FramedTableTold>;
 };
