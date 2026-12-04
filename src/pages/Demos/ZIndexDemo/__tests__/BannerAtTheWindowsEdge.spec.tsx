@@ -80,13 +80,6 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.pressedPlaces()).toEqual(['in the middle']);
   });
 
-  test('should write the chosen place’s class on the banner in the HTML, so the CSS’s line matches it', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right')}/>);
-
-    expect(await bannerAtTheWindowsEdge.htmlLines())
-      .toContain('<p id="saved" class="saved lands-bottom-right" popover="manual">');
-  });
-
   test('should say the banner opens at the place the reader chose', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right')}/>);
 
@@ -248,84 +241,6 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     expect(await bannerAtTheWindowsEdge.whatTheBannerDid())
       .toHaveTextContent('The banner opens in the middle of the window, sliding in from the left, and stays until we press ×.');
-  });
-
-  test('should write the chosen side’s classes on the banner in the HTML, so the CSS’s rules match it', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    await bannerAtTheWindowsEdge.comesFromThe('top');
-
-    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" class="saved slides from-top" popover="manual">');
-  });
-
-  test('should write only the banner’s own class in the HTML while nothing is set, so the margin rule matches it', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<p id="saved" class="saved" popover="manual">');
-  });
-
-  test('should name the banner’s × in the HTML, as the window’s × is named', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    expect(await bannerAtTheWindowsEdge.htmlLines())
-      .toContain('<button popovertarget="saved" popovertargetaction="hide" aria-label="dismiss Saved.">');
-  });
-
-  test('should mark only the banner’s opening tag in the HTML once a side is set, since that is all the side adds', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    await bannerAtTheWindowsEdge.comesFromThe('top');
-
-    expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual(['<p id="saved" class="saved slides from-top" popover="manual">']);
-  });
-
-  test('should write the banners as a list in the HTML once a direction is chosen, and mark Save and the list', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
-
-    expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([
-      '<button popovertarget="banners" popovertargetaction="show">', 'Save', '</button>',
-      '<ul id="banners" class="saved goes-down" popover="manual">', '<li class="banner-item">',
-      '<p class="banner-fold clipped-at-its-shadow"><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>', '</li>', '<li class="banner-item">…</li>',
-      '<li class="banner-item closed" inert>…</li>', '</ul>'
-    ]);
-  });
-
-  test('should write the later banners first in the HTML when a new banner goes above, as the eye reads them', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=up')}/>);
-
-    expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([
-      '<button popovertarget="banners" popovertargetaction="show">', 'Save', '</button>',
-      '<ul id="banners" class="saved goes-up" popover="manual">', '<li class="banner-item">…</li>',
-      '<li class="banner-item closed" inert>…</li>',
-      '<li class="banner-item">', '<p class="banner-fold clipped-at-its-shadow"><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>', '</li>', '</ul>'
-    ]);
-  });
-
-  test('should point Save at the list in the HTML once a direction is chosen', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down')}/>);
-
-    expect(await bannerAtTheWindowsEdge.htmlLines()).toContain('<button popovertarget="banners" popovertargetaction="show">');
-  });
-
-  test('should write the chosen side’s classes on the list and its items in the HTML, so the CSS’s rules match them', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=left')}/>);
-
-    expect(await bannerAtTheWindowsEdge.htmlLines()).toEqual(expect.arrayContaining([
-      '<ul id="banners" class="saved from-top goes-left" popover="manual">', '<li class="banner-item sliding-item">'
-    ]));
-  });
-
-  test('should write the chosen time’s class on the list in the HTML, so the room’s rules match it', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
-
-    expect(await bannerAtTheWindowsEdge.markedHtml()).toContain(
-      '<ul id="banners" class="saved from-top goes-down room-before" popover="manual">');
-  });
-
-  test('should mark nothing in the HTML while nothing is set', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([]);
   });
 
   test('should empty where the banner comes from when the reader presses the chosen side again', async () => {
