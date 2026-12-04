@@ -292,7 +292,7 @@ describe('the open a socket part', () => {
   test('links the working code on the site to its files on GitHub', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    expect(listings.workingCode(await openASocket.workingCode())).toEqual([
+    expect(await openASocket.workingCode()).toEqual([
       ['Market/coinbase.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbase.ts'],
       ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
       ['Market/live-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts']
