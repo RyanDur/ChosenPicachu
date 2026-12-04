@@ -33,6 +33,15 @@ const introductions: Record<Tutorial, string> = {
 
 const widenedName = 'A column the trader can widen';
 
+const movedName = 'A column the trader can move';
+
+const MovedTable: FC = () =>
+  <Exhibit name={movedName}>
+    <Aggregations/>
+    <ExhibitFoot><strong className="bold">{`${movedName}.`}</strong> Drag a header between the first and the last, or
+      focus one and press an arrow key.</ExhibitFoot>
+  </Exhibit>;
+
 const WidenedTable: FC = () =>
   <Exhibit name={widenedName}>
     <Aggregations/>
@@ -41,7 +50,7 @@ const WidenedTable: FC = () =>
   </Exhibit>;
 
 const tables: Record<Tutorial, FC> = {
-  column: StillTableAbove,
+  column: MovedTable,
   row: StillTableAbove,
   menu: StillTableAbove,
   resize: WidenedTable

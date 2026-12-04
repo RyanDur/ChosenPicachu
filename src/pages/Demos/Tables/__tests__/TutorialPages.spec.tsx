@@ -6,10 +6,10 @@ import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {site} from '@pages/__test_support';
 
 describe('the table tutorials, each on its own page', () => {
-  test('should show the tutorial Move a column the table standing still, until that tutorial builds its own', async () => {
+  test('should frame the live table on the tutorial Move a column as a column the trader can move', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
-    expect(await tablesTab.stillTableFramedBy('The table, standing still')).toBeInTheDocument();
+    expect(await aggregations.framedBy('A column the trader can move')).toBeInTheDocument();
   });
 
   test('should show the tutorial Order the rows by a measure the table standing still, until that tutorial builds its own', async () => {
