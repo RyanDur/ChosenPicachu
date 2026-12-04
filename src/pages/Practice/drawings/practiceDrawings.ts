@@ -1,6 +1,7 @@
 import {has} from '@ryandur/sand';
 
-// the build requires this module before Vite's aliases exist, so it imports nothing of the site's own
+// vite.config.cjs loads this module with Node's require, which never reads Vite's aliases, so it imports nothing
+// of the site's own
 
 export type Size = {readonly width: number; readonly height: number};
 
