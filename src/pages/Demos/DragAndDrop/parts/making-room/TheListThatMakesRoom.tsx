@@ -131,8 +131,9 @@ export const TheListThatMakesRoom: FC = () => {
     <figure className="drag-exhibit code-beside-window field">
       <p className="paragraph">So far the list waits for the drop. A list can also make room while the item is still
         in the air, so we see the new order before we let go.</p>
-      <p className="paragraph">Two features of the API make that possible. Each <code
-        className="monospaced">dragover</code> event names the element the pointer is over, and the browser reports
+      <p className="paragraph">Two things make that possible. Each <code className="monospaced">dragover</code> event
+        names the element under the pointer and gives the pointer’s position, <code
+        className="monospaced">clientX</code>. And <code className="monospaced">getBoundingClientRect()</code> gives
         that element’s box: where it sits and how big it is. With those we can tell when the pointer has gone far
         enough into a neighbor for the two to trade places.</p>
       <p className="paragraph">One thing changes during the drag. The specification seals the payload until the drop.
