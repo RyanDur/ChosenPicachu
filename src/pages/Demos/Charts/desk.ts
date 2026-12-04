@@ -82,10 +82,8 @@ const without = (at: number, seats: readonly Seat[]): string =>
   written(seats.filter((_, other) => other !== at));
 
 const seated = (from: number, to: number, seats: readonly Seat[]): string => {
-  const next = [...seats];
-  const [lifted] = next.splice(from, 1);
-  next.splice(to, 0, lifted);
-  return written(next);
+  const others = [...seats.slice(0, from), ...seats.slice(from + 1)];
+  return written([...others.slice(0, to), ...seats.slice(from, from + 1), ...others.slice(to)]);
 };
 
 const periodChosen = (kind: ChartKind, period: Period, seats: readonly Seat[]): string =>
