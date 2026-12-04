@@ -58,4 +58,4 @@ const joined = (seed: readonly Candle[]): Joined => {
 const clockTime = (openedAt: number): string =>
   new Date(openedAt).toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC'});
 
-export const thePast = {seeds, joined, clockTime};
+export const thePast = {seeds, shown, joined, clockTime};
