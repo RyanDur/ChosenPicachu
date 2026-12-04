@@ -1,7 +1,7 @@
 import {matchPath} from 'react-router';
 import {is, Maybe, maybe, not} from '@ryandur/sand';
 import {Paths} from '../Paths';
-import {queryWithout} from './query-without';
+import {addressQuery} from './address-query';
 
 const named = new Map<string, string>([
   [Paths.demos, 'demos-place'],
@@ -23,11 +23,11 @@ const carriedOn = (shown: URLSearchParams, from: string, to: string): URLSearchP
   const remembered = pages.filter(([tabbedPage]) => not(enters(tabbedPage, to)) && leaves(tabbedPage, from));
   const rewritten = [...forgotten, ...remembered].map(([, name]) => name);
   const places = remembered.map(([tabbedPage, name]): [string, string] => [name, placeIn(tabbedPage, from)]);
-  return new URLSearchParams([...queryWithout(rewritten, shown), ...places]);
+  return new URLSearchParams([...addressQuery.without(rewritten, shown), ...places]);
 };
 
 const arrivedIn = (tabbedPage: string, shown: URLSearchParams): URLSearchParams =>
-  queryWithout(maybe(named.get(tabbedPage)).map(name => [name]).orElse([]), shown);
+  addressQuery.without(maybe(named.get(tabbedPage)).map(name => [name]).orElse([]), shown);
 
 const leftIn = (tabbedPage: string, shown: URLSearchParams): Maybe<string> =>
   maybe(named.get(tabbedPage)).mBind(name => maybe(shown.get(name))).map(place => `${tabbedPage}${place}/`);

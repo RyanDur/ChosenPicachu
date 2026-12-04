@@ -3,7 +3,6 @@ export {useSearchParamsObject} from './useSearchParamsObject';
 export {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
 export {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 export {addressQuery} from './address-query';
-export {queryWithout} from './query-without';
 export {useCarriedAddress} from './useCarriedAddress';
 export {places, type Place} from './places';
 export {placesKept} from './places-kept';

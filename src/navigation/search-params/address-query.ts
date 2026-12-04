@@ -1,4 +1,4 @@
-import {empty, has} from '@ryandur/sand';
+import {empty, has, not} from '@ryandur/sand';
 
 type QueryParams = URLSearchParams | {[name: string]: string | number | undefined};
 
@@ -13,5 +13,7 @@ export const addressQuery = {
   from: (params: QueryParams): string => {
     const written = readable(new URLSearchParams(pairsOf(params)).toString());
     return empty(written) ? '' : `?${written}`;
-  }
+  },
+  without: (names: readonly string[], shown: URLSearchParams): URLSearchParams =>
+    new URLSearchParams([...shown].filter(([name]) => not(names.includes(name))))
 };
