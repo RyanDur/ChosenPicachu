@@ -6,7 +6,7 @@
   .connection-choice {
     display: flex;
     flex-wrap: wrap;
-    align-items: end;
+    align-items: center;
     gap: var(--base);
   }
 

@@ -12,7 +12,8 @@ export const ConnectionChoice: FC = () => {
   const {connection, change} = useControls();
   const [, dispatch] = useFeed();
   const waiting = not(useHydrated());
-  return <section className="connection-choice">
+  return <fieldset className="connection-choice">
+    <legend className="off-screen">the socket</legend>
     <LegendDrawn.Provider value={true}>
       <PillGlider label="The connection"
         name="connection"
@@ -29,5 +30,5 @@ export const ConnectionChoice: FC = () => {
     <DemoButton type="button" onClick={() => dispatch(feed.messageSent())} disabled={waiting}
       className={littleButtonLook}>send the next
       message</DemoButton>
-  </section>;
+  </fieldset>;
 };
