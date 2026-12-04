@@ -49,7 +49,10 @@ const scripts: Record<TheItems, Line[]> = {
   ])
 };
 
-const TheWindow: FC<{readonly accepts: boolean}> = ({accepts}) => {
+const useTheItems = () => useExhibitStep('demos-the-items', choices, 'accept');
+
+const TheWindow: FC = () => {
+  const accepts = useTheItems().step === 'accept';
   const [sent, send] = useState(eventsSent.none);
 
   return <figure className="little-window card hairline-outline rounded-corners">
@@ -84,7 +87,7 @@ const TheWindow: FC<{readonly accepts: boolean}> = ({accepts}) => {
 };
 
 export const TheListThatTakesADrop: FC = () => {
-  const {step: items, choose} = useExhibitStep('demos-the-items', choices, 'accept');
+  const {step: items, choose} = useTheItems();
   const {verdict, how} = told[items];
 
   return <Exhibit name="The list that takes a drop">
@@ -98,7 +101,7 @@ export const TheListThatTakesADrop: FC = () => {
         method that tells the browser not to do what it would by default.</p>
       <p className="caption uppercase" aria-hidden="true">The items</p>
       <PillGlider label="The items" name="the-items" choices={choices} chosen={items} onChosen={choose}/>
-      <TheWindow key={items} accepts={items === 'accept'}/>
+      <TheWindow key={items}/>
       <Snippet label="HTML" lines={markup}/>
       <Snippet label="TS" lines={scripts[items]}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>

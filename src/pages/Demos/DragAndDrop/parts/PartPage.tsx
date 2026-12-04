@@ -7,6 +7,7 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {DragSortPage, dragSortBook} from '../drag-sort-book';
 import {WhereItMayLandIntroduction} from './WhereItMayLand';
 import {TheListThatTakesADrop} from './TheListThatTakesADrop';
+import {useShownPart} from './useShownPart';
 
 type PartWriting = {
   readonly introduction: ReactNode;
@@ -17,7 +18,7 @@ const partWritings: Record<DragSortPage, PartWriting> = {
   'where-it-may-land': {introduction: <WhereItMayLandIntroduction/>, exhibit: <TheListThatTakesADrop/>}
 };
 
-export const PartPage: FC<{readonly page: DragSortPage}> = ({page}) => {
+export const PartPage: FC = () => useShownPart().either(page => {
   const part = dragSortBook.pages[page];
   return <ThePart value={{
     heading: part.name,
@@ -34,4 +35,4 @@ export const PartPage: FC<{readonly page: DragSortPage}> = ({page}) => {
       </PartItself>
     </PartSection>
   </ThePart>;
-};
+}, () => null);
