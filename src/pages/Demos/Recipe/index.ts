@@ -17,7 +17,7 @@ export {Defined} from './Defined';
 export {ClueOverview} from './ClueOverview';
 export {Design} from './Design';
 export {designWords} from './design-words';
-export {Slices} from './Slices';
+export {StorySplit} from './StorySplit';
 export {Codes} from './Codes';
 export {Snippet} from './Snippet';
 export {writtenForThisPage} from './written-for-this-page';

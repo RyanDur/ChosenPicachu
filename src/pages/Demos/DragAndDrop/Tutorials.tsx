@@ -1,5 +1,5 @@
 import {FC, useId} from 'react';
-import {Design, Slices} from '../Recipe';
+import {Design, StorySplit} from '../Recipe';
 import {DialNote, Exercise, Station} from '../Recipe';
 import {NativeRecipe} from './NativeRecipe';
 import '../Tutorials.css';
@@ -32,10 +32,10 @@ export const ListTutorials: FC = () => {
         </Design>
       </Station>
       <Station at={2}>
-        <Slices can="The user can keep the list in the order they mean"
+        <StorySplit can="The user can keep the list in the order they mean"
           soThat="so that what belongs above sits above"
-          slices="I cut it into two thin stories, the same reorder each time. One moves the order by pointer, on the platform’s own drag and drop. The other moves the order directly, from the keyboard. Both are cards in the last station, and each opens into its build."
-          sliced={[
+          howItSplits="I cut it into two thin stories, the same reorder each time. One moves the order by pointer, on the platform’s own drag and drop. The other moves the order directly, from the keyboard. Both are cards in the last station, and each opens into its build."
+          smallerStories={[
             ['The user can arrange the list by hand', 3],
             ['The user can arrange the list from the keyboard', 3]
           ]}/>

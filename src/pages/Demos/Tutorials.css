@@ -1,4 +1,4 @@
-:root:has(.slice-ordinal:hover, .slice-ordinal:focus) {
+:root:has(.story-ordinal:hover, .story-ordinal:focus) {
   scroll-behavior: smooth;
 }
 
@@ -179,7 +179,7 @@
     padding-inline-start: var(--base-x-2_5);
   }
 
-  .sliced,
+  .smaller-stories,
   .confirmation {
     margin: 0;
     padding-inline-start: var(--base-x-2_5);
@@ -187,7 +187,7 @@
     gap: var(--base-x-0_5);
   }
 
-  .slice-ordinal {
+  .story-ordinal {
     margin-inline-start: var(--base);
   }
 
