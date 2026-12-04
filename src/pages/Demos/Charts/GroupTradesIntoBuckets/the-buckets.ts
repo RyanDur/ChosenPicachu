@@ -3,6 +3,7 @@ import {Candle, candles, Period, periods, Trade} from '@pages/Demos/Market';
 import {madeUpFeed} from '../OpenASocket';
 import {thePast} from '../JoinThePast';
 import {PressureBucket, pressureShapes} from '../Pressure';
+import {pieShapes} from '../Pie';
 import {Drawings, handDrawn, handDrawnCandles, handDrawnPie, handDrawnPressure} from '../DrawTheChart';
 
 const shown = 6;
@@ -40,10 +41,7 @@ const drawnAfter = (arrived: number): Drawings => {
     line: handDrawn.ofCloses(drawn.map(({close}) => close)),
     candles: handDrawnCandles.ofCandles(drawn, bucketMilliseconds),
     pressure: handDrawnPressure.ofPressures(pressures, bucketMilliseconds),
-    pie: handDrawnPie.ofTotals({
-      bought: pressures.reduce((sum, {bought}) => sum + bought, 0),
-      sold: pressures.reduce((sum, {sold}) => sum + sold, 0)
-    })
+    pie: handDrawnPie.ofTotals(pieShapes.sideTotals(trades))
   };
 };
 

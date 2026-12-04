@@ -169,6 +169,15 @@ describe('the group trades into buckets part', () => {
     expect(await groupTradesIntoBuckets.drawingSays('81% bought, 13 bitcoin')).toBeInTheDocument();
   });
 
+  test('cuts the pie from every live trade, after the oldest live buckets leave the drawing', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
+    await groupTradesIntoBuckets.result();
+
+    await groupTradesIntoBuckets.wait(aSecondAndAHalf * 15);
+
+    expect(await groupTradesIntoBuckets.drawingSays('83% bought, 33 bitcoin')).toBeInTheDocument();
+  });
+
   test('draws each trade the reader brings into the chosen chart', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie&demos-connection=closed')}/>);
 
