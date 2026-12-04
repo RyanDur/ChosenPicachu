@@ -37,4 +37,16 @@ describe('the three items', () => {
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
+
+  it('keep their order when a drop, while an item is held, carries nothing', () => {
+    const {order} = after(true, threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', ''));
+
+    expect(order).toEqual(['A', 'B', 'C']);
+  });
+
+  it('keep their order when a drop, while an item is held, carries text the list does not hold', () => {
+    const {order} = after(true, threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', 'hello'));
+
+    expect(order).toEqual(['A', 'B', 'C']);
+  });
 });
