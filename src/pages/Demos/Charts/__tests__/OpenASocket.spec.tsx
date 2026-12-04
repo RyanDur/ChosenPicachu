@@ -166,6 +166,16 @@ describe('what a screen reader hears', () => {
       'The connection is closed, so nothing more arrives by itself\\.$'));
   });
 
+  test('the newest count with the closed connection, never an older one', async () => {
+    render(<TestApp at={theSocketPage}/>);
+    await openASocket.bringTheNextMessage();
+    await openASocket.wait(aSecondAndAHalf);
+
+    const heard = await openASocket.heardWhile(() => openASocket.choose('closed'));
+
+    expect(heard.filter(said => said.includes('closed'))).toEqual([expect.stringMatching(/^6 messages so far: /)]);
+  });
+
   test('the count, when the reader goes back to the open connection', async () => {
     render(<TestApp cameFrom={theSocketPage} at={whileClosed}/>);
     await openASocket.result();

@@ -22,6 +22,18 @@ export const openASocket = {
     within(await theExhibit()).getByText(/ messages so far: /, {ignore: 'output, script, style'}),
   announced: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('status', {name: 'what the feed kept'}),
+  heardWhile: async (act: () => Promise<void>): Promise<string[]> => {
+    const region = await openASocket.announced();
+    const replaced: string[] = [];
+    const listening = new MutationObserver(changes => replaced.push(...changes.flatMap(change =>
+      change.type === 'characterData'
+        ? [change.oldValue ?? '']
+        : [...change.removedNodes].map(node => node.textContent ?? ''))));
+    listening.observe(region, {childList: true, characterData: true, characterDataOldValue: true, subtree: true});
+    await act();
+    listening.disconnect();
+    return [...replaced, region.textContent ?? ''];
+  },
   bringTheNextMessage: async (times = 1): Promise<void> => {
     const bring = within(await theExhibit()).getByRole('button', {name: 'bring the next message'});
     await [...Array(times).keys()].reduce(async (sent: Promise<void>) => {
