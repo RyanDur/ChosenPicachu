@@ -7,7 +7,7 @@ import {bookEnds} from '@pages/Demos/book-ends';
 
 export type DragSortPage = keyof typeof dragSortPartListings;
 
-type DragSortPart = {
+export type DragSortPart = {
   readonly name: string;
   readonly says: string;
   readonly minutes: number;
@@ -38,11 +38,19 @@ const theOrderChanges: DragSortPart = {
   address: `${tabAddress}the-order-changes/`
 };
 
-const all: readonly DragSortPart[] = [listItemThatDrags, whereItMayLand, theOrderChanges];
+const makingRoom: DragSortPart = {
+  name: 'Making room: as we hover, or on the drop',
+  says: dragSortPartListings['making-room'].description,
+  minutes: 2,
+  address: `${tabAddress}making-room/`
+};
+
+const all: readonly DragSortPart[] = [listItemThatDrags, whereItMayLand, theOrderChanges, makingRoom];
 
 const pages: Record<DragSortPage, DragSortPart> = {
   'where-it-may-land': whereItMayLand,
-  'the-order-changes': theOrderChanges
+  'the-order-changes': theOrderChanges,
+  'making-room': makingRoom
 };
 
 const isPage = (name: string): name is DragSortPage => Object.keys(pages).includes(name);
@@ -66,5 +74,6 @@ const shownAt = (pathname: string): Maybe<DragSortPage> =>
   maybe(Object.keys(pages).filter(isPage).find(page => pages[page].address === pathname));
 
 export const dragSortBook = {
-  listItemThatDrags, whereItMayLand, theOrderChanges, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
+  listItemThatDrags, whereItMayLand, theOrderChanges, makingRoom,
+  all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
 };

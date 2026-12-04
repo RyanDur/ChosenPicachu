@@ -8,10 +8,10 @@ import {whereItMayLand} from '@pages/Demos/DragAndDrop/__test_support';
 const whereItMayLandAt = 'drag-and-drop/where-it-may-land';
 
 describe('the drag sort tab’s second part, where it may land, on its own page', () => {
-  test('should say in its head that it is part 2 of 3', async () => {
+  test('should say in its head that it is part 2 of 4', async () => {
     render(<TestApp at={demosAt(whereItMayLandAt)}/>);
 
-    expect(await whereItMayLand.place()).toHaveTextContent('Drag sort · part 2 of 3');
+    expect(await whereItMayLand.place()).toHaveTextContent('Drag sort · part 2 of 4');
   });
 
   test('should be the current part in the parts list', async () => {
