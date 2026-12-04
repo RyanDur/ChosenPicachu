@@ -8,11 +8,11 @@ type Step = {name: string; says: string};
 
 export const TradePath: FC = () => {
   const steps: readonly Step[] = [
-    {name: '1 · the socket', says: 'a message passes its checks'},
-    {name: '2 · an action', says: tradePathSaid.action(useMarketRead(marketReads.lastDelivery))},
-    {name: '3 · the store', says: tradePathSaid.store(useMarketRead(marketReads.tradesInTheHour))},
-    {name: '4 · a read', says: tradePathSaid.read},
-    {name: '5 · the table', says: tradePathSaid.table(useMarketRead(marketReads.cellsWritten))}
+    {name: tradePathSaid.steps.socket, says: 'a message passes its checks'},
+    {name: tradePathSaid.steps.action, says: tradePathSaid.action(useMarketRead(marketReads.lastDelivery))},
+    {name: tradePathSaid.steps.store, says: tradePathSaid.store(useMarketRead(marketReads.tradesInTheHour))},
+    {name: tradePathSaid.steps.read, says: tradePathSaid.read},
+    {name: tradePathSaid.steps.table, says: tradePathSaid.table(useMarketRead(marketReads.cellsWritten))}
   ];
   return <section className="trade-path-drawing">
     <ol aria-label="The path of a trade" className="trade-path">
