@@ -38,6 +38,14 @@ describe('the drag sort tab’s second part, where it may land, on its own page'
 });
 
 describe('the list that takes a drop', () => {
+  test('should send the reader to the z-index tab, which teaches events', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    await whereItMayLand.follow('events');
+
+    expect(appAddress.shown()).toBe(demosAt('z-index'));
+  });
+
   test('should stand in the second part', async () => {
     render(<TestApp at={demosAt(whereItMayLandAt)}/>);
 

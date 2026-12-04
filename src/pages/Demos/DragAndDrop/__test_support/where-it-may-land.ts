@@ -27,6 +27,7 @@ export const whereItMayLand = {
   marksInTheScript: async (): Promise<HTMLElement[]> =>
     exhibitSamples.marksIn(exhibitSamples.script(await theExhibit())),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
+  follow: async (name: string): Promise<void> => userEvent.click(within(await theExhibit()).getByRole('link', {name})),
   foot: async (): Promise<HTMLElement> => within(await theExhibit()).getAllByRole('paragraph')
     .filter(({textContent}) => (textContent ?? '').startsWith('The list that takes a drop.'))[0]
 };
