@@ -160,6 +160,22 @@ describe('the arrangement', () => {
 describe('a sizing', () => {
   const after = (...actions: Parameters<typeof tableReducer>[1][]) => actions.reduce(tableReducer, tableState.resting);
 
+  test('a lift clears the report the last move left', () => {
+    const order = ['trades', 'volume', 'price', 'lookback'];
+    const widths = {trades: 100, volume: 80, price: 80, lookback: 60};
+    const walked = tableReducer(tableState.resting, tableActions.columnWalkedTo('volume', 2, widths, order));
+    const grab = {
+      survey: {left: 0, top: 0, width: 320, height: 200, columnWidths: widths, rowHeights: {}},
+      box: {x: 100, y: 0, width: 80},
+      at: {x: 140, y: 10}
+    };
+
+    const lifted = tableReducer(walked, tableActions.lifted({axis: 'column', held: 'price'}, grab));
+
+    expect(walked.report).toBeDefined();
+    expect(lifted.report).toBeUndefined();
+  });
+
   test('says nothing when it ends on the whole percent it began at, however far the fractions drifted', () => {
     const ended = after(
       tableActions.measured({lookback: 12.999544950163525, trades: 40, buys: 47.000455049836475}, noFloors),
