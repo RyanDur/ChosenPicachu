@@ -73,15 +73,8 @@ describe('the chart, drawn by the feed', () => {
     render(<TestApp at={theBucketsPage}/>);
 
     expect(await groupTradesIntoBuckets.says('Those are the numbers we wrote by hand in part 1. Now the script works '
-      + 'them out on every trade and writes them onto the shapes. The CSS has not changed, so each shape slides to its '
-      + 'new place by itself.')).toBeInTheDocument();
-  });
-
-  test('says the CSS is part 1’s, with the hand-written numbers taken out', async () => {
-    render(<TestApp at={theBucketsPage}/>);
-
-    expect(await groupTradesIntoBuckets.says('The CSS: the rules from part 1, with the blocks of hand-written numbers '
-      + 'taken out. Nothing else in it changed.')).toBeInTheDocument();
+      + 'them out on every trade and sets them on the shapes. The rules that place the shapes haven’t changed, so each '
+      + 'shape slides to its new place by itself.')).toBeInTheDocument();
   });
 
   test('says the trades are made up, and how often one arrives', async () => {
