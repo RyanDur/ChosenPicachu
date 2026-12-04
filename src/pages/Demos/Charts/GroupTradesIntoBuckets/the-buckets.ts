@@ -39,8 +39,8 @@ const drawnAfter = (arrived: number): Drawings => {
     maybe(livePressures.find(pressure => pressure.openedAt === openedAt)).orElse(noSides(openedAt)));
   return {
     line: handDrawn.ofCloses(drawn.map(({close}) => close)),
-    candles: handDrawnCandles.ofCandles(drawn, bucketMilliseconds),
-    pressure: handDrawnPressure.ofPressures(pressures, bucketMilliseconds),
+    candles: handDrawnCandles.of(drawn, bucketMilliseconds),
+    pressure: handDrawnPressure.of(pressures, bucketMilliseconds),
     pie: handDrawnPie.ofTotals(pieShapes.sideTotals(trades))
   };
 };
