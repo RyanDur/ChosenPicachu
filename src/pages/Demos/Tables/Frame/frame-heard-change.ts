@@ -7,5 +7,5 @@ export type FrameHeardChange = Stood | Told;
 
 export const frameHeardChange = {
   stood: (): Stood => ({type: 'stood'}),
-  told: (heard: TableTold): Told => ({type: 'told', told: heard})
+  told: (told: TableTold): Told => ({type: 'told', told})
 };
