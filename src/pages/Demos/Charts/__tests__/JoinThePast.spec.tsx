@@ -163,6 +163,24 @@ describe('the live trades', () => {
 });
 
 describe('what the part tells the reader', () => {
+  test('says the count when the reader brings a message, as part 2 does', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.bringTheNextMessage();
+
+    expect(await joinThePast.whatTheFeedKept())
+      .toHaveTextContent(/^10 messages so far: 8 kept as trades, 2 dropped\.$/);
+  });
+
+  test('says the count and that nothing more arrives when the reader closes the connection, as part 2 does', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.choose('closed');
+
+    expect(await joinThePast.whatTheFeedKept()).toHaveTextContent(new RegExp('^9 messages so far: 8 kept as trades, '
+      + '1 dropped\\. The connection is closed, so nothing more arrives by itself\\.$'));
+  });
+
   test('opens with the trader arriving after the session began', async () => {
     render(<TestApp at={thePastPage}/>);
 

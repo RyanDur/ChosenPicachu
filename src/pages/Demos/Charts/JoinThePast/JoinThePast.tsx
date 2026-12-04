@@ -11,7 +11,7 @@ import {candleDefinedAt} from '../candle-defined';
 import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
 import {useControls} from '../../Controls';
-import {ConnectionChoice, FeedProvider} from '../OpenASocket';
+import {ConnectionChoice, FeedAnnounced, FeedProvider} from '../OpenASocket';
 import {PastChoice} from './PastChoice';
 import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
@@ -56,6 +56,7 @@ export const JoinThePast: FC = () =>
           <ThePastJoined/>
           <PastFoot/>
         </Exhibit>
+        <FeedAnnounced/>
       </FeedProvider></section>
       <PartFoot/>
     </PartItself>
