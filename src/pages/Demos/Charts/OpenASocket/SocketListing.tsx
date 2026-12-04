@@ -15,8 +15,8 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, '.onOpen(socket', '})')}/></PieceCode>
     <PieceNote when="Runs once, when the connection opens.">Subscribe. Once the connection is open, we send one message
-      asking for one product’s matches, and tell the page the feed is open. subscribeTo writes that request as JSON
-      text.</PieceNote>
+      asking for one product’s matches, and tell the page the feed is open. subscribeTo writes that request as JSON,
+      the text format the exchange writes its messages in.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, '.onMessage(event', '.onMessage(event')}/>
@@ -50,8 +50,8 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
       ...carve.unit(coinbaseSource, 'const toTrade')
     ]}/></PieceCode>
     <PieceNote when="Runs on every message that is a match.">Check 3: are its numbers real? Number and Date.parse hand
-      back NaN when the text is not a number or a time. toTrade hands back nothing when any of the three is NaN, and a
-      Maybe holding the trade when all are real.</PieceNote>
+      back NaN, JavaScript’s value for not a number, when the text is not a number or a time. toTrade hands back
+      nothing when any of the three is NaN, and a Maybe holding the trade when all are real.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
