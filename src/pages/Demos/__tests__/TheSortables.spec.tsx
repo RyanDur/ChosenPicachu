@@ -306,7 +306,7 @@ describe('the drag sort tab’s introduction', () => {
       .toEqual([]);
   });
 
-  test('should head Three items to put in order at the tab’s own rank, beside Before we build, not under part 1', async () => {
+  test('should head Three items to put in order at the tab’s own rank', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(await dragSortTab.threeItemsHeading()).toBeInTheDocument();
