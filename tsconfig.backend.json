@@ -15,7 +15,7 @@
     "backend/users/fake-people.ts",
     "src/pages/Users/profile.ts",
     "src/pages/Users/usersServer.ts",
-    "src/components/fibs",
+    "src/components/fibs/index.ts",
     "src/components/store",
     "src/components/keyed.ts"
   ],
