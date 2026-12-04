@@ -17,7 +17,10 @@ export const openASocket = {
     .map(message => message.textContent ?? ''),
   newest: async (): Promise<string> => (await messagesIn())[0]?.textContent ?? '',
   trace: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^the newest message: |^no messages yet$/),
-  result: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: 'what the feed kept'}),
+  result: async (): Promise<HTMLElement> =>
+    within(await theExhibit()).getByText(/ messages so far: /, {ignore: 'output, script, style'}),
+  announced: async (): Promise<HTMLElement> =>
+    within(await theExhibit()).getByRole('status', {name: 'what the feed kept'}),
   sendTheNextMessage: async (times = 1): Promise<void> => {
     const send = within(await theExhibit()).getByRole('button', {name: 'send the next message'});
     await [...Array(times).keys()].reduce(async (sent: Promise<void>) => {

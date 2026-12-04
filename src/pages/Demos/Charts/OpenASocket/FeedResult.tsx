@@ -1,15 +1,17 @@
 import {FC} from 'react';
+import {maybe} from '@ryandur/sand';
 import {liveTrades} from '@pages/Demos/Market';
 import {useControls} from '../../Controls';
-import {ResultLine, Verdict} from '../../Exhibit';
+import {ResultLine} from '../../Exhibit';
+import {feed} from './feed';
 import {useFeed} from './useFeed';
 
 export const FeedResult: FC = () => {
   const {connection} = useControls();
-  const [{arrived, kept}] = useFeed();
+  const [{arrived, kept, told}] = useFeed();
   return <>
-    <Verdict aria-label="what the feed kept">{`${arrived} messages so far: ${kept} kept as trades, ${arrived - kept} dropped.`}
-      {connection === 'closed' && ' The connection is closed, so nothing more arrives by itself.'}</Verdict>
+    <p className="paragraph bold">{feed.said({arrived, kept, connection})}</p>
+    <output className="off-screen" aria-label="what the feed kept">{maybe(told).map(feed.said).orElse('')}</output>
     <p className="paragraph">A message counts only if it passes all three checks. What fails never reaches the data the
       page draws from.</p>
     <ResultLine label="How many we keep:">the newest {liveTrades.cap.toLocaleString('en-US')} trades. The feed never
