@@ -84,7 +84,7 @@
     pointer-events: none;
   }
 
-  .banner-item > * {
+  .banner-fold {
     display: grid;
     pointer-events: auto;
   }
@@ -130,7 +130,7 @@
       content: '';
     }
 
-    > * {
+    .banner-fold {
       min-block-size: 0;
       overflow: hidden;
     }
@@ -148,7 +148,7 @@
     grid-template-rows: 1fr;
     grid-template-columns: var(--half-gap) 1fr var(--half-gap);
 
-    > * {
+    .banner-fold {
       min-inline-size: 0;
     }
 

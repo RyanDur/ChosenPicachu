@@ -151,7 +151,7 @@ const theList = (settings: Settings, travel: Travel): Line[] => lines.marked([
   lines.plain(`<ul id="banners" class="${listClasses(settings, travel)}" popover="manual">`),
   ...asWritten(travel, [
     lines.plain(`  <li class="${itemClasses(settings.from)}">`),
-    lines.plain('    <p><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>'),
+    lines.plain('    <p class="banner-fold"><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>'),
     lines.plain('  </li>')
   ], [
     lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`),
@@ -203,7 +203,7 @@ const theListsRules = (lands?: Landing) => (travel: Travel): Line[] => [
     ...carve.unit(sheet, `.goes-${travel}`),
     ...wrapsInward(travel, lands) ? carve.unit(sheet, ':is(.lands-right') : [],
     ...carve.unit(sheet, ':where(.goes-down'),
-    ...carve.unit(sheet, '.banner-item > * {'),
+    ...carve.unit(sheet, '.banner-fold {'),
     ...carve.unit(sheet, '.banner-item.closed {'),
     ...carve.unit(sheet, ':not(:has(> .banner-item')
   ]))
@@ -293,7 +293,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 className={classNames(listClasses({lands, from, room}, travel), 'unfilled')}>
                 {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
                   className={classNames(itemClasses(from), not(banner.open) && 'closed')}>
-                  <p>
+                  <p className="banner-fold">
                     <span className={bannerLook}>
                       <span>{banner.news}</span>
                       <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={littleButtonLook}
