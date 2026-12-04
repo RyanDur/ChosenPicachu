@@ -14,6 +14,10 @@ export const joinThePast = {
     .map(minute => (minute.textContent ?? '').replace(/\s+/g, ' ').trim()),
   announced: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('status', {name: 'what the drawing shows'}),
+  result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(
+    /^(\d+ fetched candles?, then|\d+ live candles\.|The fetched candles have all left)/,
+    {ignore: 'output, script, style'}
+  ),
   whatTheFeedKept: async (): Promise<HTMLElement> =>
     within(await thePart()).getByRole('status', {name: 'what the feed kept'}),
   says: async (sentence: string): Promise<HTMLElement> => within(await thePart()).getByText(sentence),
