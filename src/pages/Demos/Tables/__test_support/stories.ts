@@ -2,10 +2,13 @@ import {screen, within} from '@testing-library/react';
 
 const theStories = (): HTMLElement => screen.getByRole('list', {name: 'the stories'});
 
-const linesOf = (card: HTMLElement): string[] => Array.from(card.children).map(line => line.textContent ?? '');
+const linesOf = (card: HTMLElement): string[] => Array.from(card.children)
+  .flatMap(line => line instanceof HTMLElement && line.tagName === 'HGROUP' ? Array.from(line.children) : [line])
+  .map(line => line.textContent ?? '');
 
 export const tableStories = {
   cards: (): string[][] => within(theStories()).getAllByRole('listitem').map(linesOf),
+  headings: (): string[] => within(theStories()).getAllByRole('heading', {level: 4}).map(heading => heading.textContent ?? ''),
   links: (): string[][] => within(theStories()).getAllByRole('link')
     .map(link => [link.textContent ?? '', link.getAttribute('href') ?? '']),
   wholeStory: (): HTMLElement => screen.getByRole('region', {name: 'The story'}),

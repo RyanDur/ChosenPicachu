@@ -1,5 +1,6 @@
 .whole-story,
-.story-card {
+.story-card,
+.story-title {
   display: grid;
   gap: var(--base-x-0_5);
 }

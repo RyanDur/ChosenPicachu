@@ -76,8 +76,10 @@ export const StorySlices: FC = () => {
     <ol className="story-cards" aria-label="the stories">
       {stories.map(({can, soThat, said, ordinal, builtAt}, index) =>
         <li key={can} className="story-card card rounded-corners lifted">
-          <span className={labelLook}>Story {index + 1}</span>
-          <strong className="large-body bold">{can}</strong>
+          <hgroup className="story-title">
+            <p className={labelLook}>Story {index + 1}</p>
+            <h4 className="large-body bold">{can}</h4>
+          </hgroup>
           <span className="paragraph">{soThat}</span>
           <span className="paragraph"><span className="muted-ink">The trader said:</span> <em className="italic">“{said}”</em></span>
           <DemoLink className="paragraph" to={builtAt}>Part {ordinal} builds this story</DemoLink>
