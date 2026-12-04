@@ -4,9 +4,11 @@ import {inDocumentOrder} from '@__test_support/reading-order';
 
 const theStories = (): HTMLElement => screen.getByRole('list', {name: 'the stories'});
 
-const linesOf = (card: HTMLElement): string[] => Array.from(card.children)
-  .flatMap(line => line instanceof HTMLElement && line.tagName === 'HGROUP' ? Array.from(line.children) : [line])
-  .map(line => line.textContent ?? '');
+const linesOf = (card: HTMLElement): string[] => [
+  ...within(card).getAllByRole('paragraph'),
+  within(card).getByRole('heading', {level: 4}),
+  within(card).getByRole('link')
+].sort(inDocumentOrder).map(line => line.textContent ?? '');
 
 export const tableStories = {
   cards: (): string[][] => within(theStories()).getAllByRole('listitem').map(linesOf),
