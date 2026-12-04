@@ -168,8 +168,7 @@ jobs:
           reviewJob() {
             retrying gh run view "$run" --json jobs -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"'
           }
-          opened=$(retrying gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q '.head.sha + " " + .head.ref') || exit 1
-          read -r head branch <<< "$opened"
+          head=$(retrying gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
           run=$(retrying gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
           if [ -z "$run" ]; then
             echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
@@ -207,9 +206,14 @@ jobs:
             fi
             if [ "$status" = completed ]; then
               case "$conclusion" in success|skipped|neutral) exit 0;; esac
-              latest=$(retrying gh run list --workflow checks.yml --event pull_request --branch "$branch" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
-              if [ "$latest" != "$run" ]; then
-                echo "A newer checks run, $latest, has started on $branch, so it reviews the pull request" >> "$GITHUB_STEP_SUMMARY"
+              latest=$(retrying gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
+              if [ -n "$latest" ] && [ "$latest" != "$run" ]; then
+                echo "A newer checks run, $latest, reviews $head" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+              current=$(retrying gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
+              if [ "$current" != "$head" ]; then
+                echo "The head moved from $head to $current, so the new head's own run reviews it" >> "$GITHUB_STEP_SUMMARY"
                 exit 0
               fi
               asked=$id
