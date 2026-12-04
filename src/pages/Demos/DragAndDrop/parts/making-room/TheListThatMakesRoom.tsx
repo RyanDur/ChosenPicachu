@@ -5,6 +5,8 @@ import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext, useThreeItems} from '../ThreeItemsContext';
 import {ThreeItemsRules} from '../ThreeItemsRules';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {dragSortBook} from '../../drag-sort-book';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
 import {payloadDuringTheDrag} from './payload-during-the-drag';
@@ -136,10 +138,11 @@ export const TheListThatMakesRoom: FC = () => {
         className="monospaced">clientX</code>. And <code className="monospaced">getBoundingClientRect()</code> gives
         that element’s box: where it sits and how big it is. With those we can tell when the pointer has gone far
         enough into a neighbor for the two to trade places.</p>
-      <p className="paragraph">One thing changes during the drag. The specification seals the payload until the drop.
-        Chromium and Safari keep that seal, so their <code className="monospaced">dragover</code> cannot read the name
-        we wrote at <code className="monospaced">dragstart</code>; Firefox lets our own handlers read it. A list that
-        works in one browser isn’t a list, so we keep the lifted item’s name in our own script as well.</p>
+      <p className="paragraph">One thing changes during the drag. In Chromium and Safari, <code
+        className="monospaced">dragover</code> can’t read the name we wrote at <code
+        className="monospaced">dragstart</code>, for the reason <DemoLink to={dragSortBook.theOrderChanges.address}
+        heading="when-we-can-read-it">part 3</DemoLink> gives. So we keep the lifted item’s name in our own script as
+        well.</p>
       <p className="caption uppercase" aria-hidden="true">The list makes room</p>
       <PillGlider label="The list makes room" name="makes-room" choices={choices} chosen={room} onChosen={choose}/>
       <ThreeItemsContext key={room}>

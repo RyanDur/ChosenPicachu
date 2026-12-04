@@ -147,6 +147,15 @@ describe('the list that makes room', () => {
     ]);
   });
 
+  test('should send the reader to part 3’s line on when the payload can be read', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+
+    await makingRoom.follow('part 3');
+
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-order-changes'));
+    expect(appAddress.fragment()).toBe('#when-we-can-read-it');
+  });
+
   test('should sum itself up at its foot', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
 
