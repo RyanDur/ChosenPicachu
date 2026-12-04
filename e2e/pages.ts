@@ -75,7 +75,7 @@ export const pages: readonly SitePage[] = [
     name: 'Read the market in a table',
     path: 'demos/tables/the-still-table/',
     ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: /^trades/}),
+    loaded: page => page.getByRole('region', {name: 'the still table'}).getByRole('columnheader', {name: 'trades'}),
     budgeted: true
   },
   {
@@ -127,7 +127,7 @@ export const pages: readonly SitePage[] = [
     name: 'column tutorial',
     path: 'demos/tables/column/',
     ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'the still table'}).getByRole('columnheader', {name: 'trades'}),
+    loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('columnheader', {name: /^trades/}),
     budgeted: true
   },
   {name: 'row tutorial', path: 'demos/tables/row/', ready: 'main', loaded: page => demosPage(page).recipeStory, budgeted: true},
