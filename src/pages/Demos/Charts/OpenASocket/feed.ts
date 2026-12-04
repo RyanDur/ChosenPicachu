@@ -8,14 +8,14 @@ type Counts = {
 
 export type Feed = Counts & {
   newestFirst: readonly MadeUpMessage[];
-  socket: Connection;
+  connectionHeard: Connection;
   told?: Counts;
 };
 
 export type FeedAction =
   | {type: 'messageArrived'}
   | {type: 'messageBrought'}
-  | {type: 'connectionChanged'; socket: Connection};
+  | {type: 'connectionChanged'; connectionHeard: Connection};
 
 const shownAtOnce = 6;
 
@@ -31,14 +31,14 @@ const arrival = (feed: Feed): Feed => {
 
 const telling = (feed: Feed): Feed => ({...feed, told: {arrived: feed.arrived, kept: feed.kept}});
 
-const startedOn = (socket: Connection): Feed =>
-  [...Array(4).keys()].reduce(arrival, {arrived: 0, kept: 0, newestFirst: [], socket});
+const startedOn = (connectionHeard: Connection): Feed =>
+  [...Array(4).keys()].reduce(arrival, {arrived: 0, kept: 0, newestFirst: [], connectionHeard});
 
 const initial: Feed = startedOn('open');
 
 const messageArrived = (): FeedAction => ({type: 'messageArrived'});
 const messageBrought = (): FeedAction => ({type: 'messageBrought'});
-const connectionChanged = (socket: Connection): FeedAction => ({type: 'connectionChanged', socket});
+const connectionChanged = (connectionHeard: Connection): FeedAction => ({type: 'connectionChanged', connectionHeard});
 
 const reduce = (feed: Feed, action: FeedAction): Feed => {
   switch (action.type) {
@@ -47,7 +47,9 @@ const reduce = (feed: Feed, action: FeedAction): Feed => {
     case 'messageBrought':
       return telling(arrival(feed));
     case 'connectionChanged':
-      return action.socket === feed.socket ? feed : telling({...feed, socket: action.socket});
+      return action.connectionHeard === feed.connectionHeard
+        ? feed
+        : telling({...feed, connectionHeard: action.connectionHeard});
   }
 };
 
