@@ -69,12 +69,19 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.examples()).toEqual([
-      ['Given the trader opens the page', 'When the table shows',
-        'Then each measure has a column and each period has a row, with a name on both.'],
-      ['Given a number in the table becomes longer', 'When the table shows it', 'Then no column changes its width.'],
-      ['Given the trader uses a screen reader', 'When they move to a number',
-        'Then they hear its period and its measure with it.']
+    expect(await storyBuilt.howWeWillKnow()).toEqual([
+      'How we will know it is done',
+      'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
+        + 'check.',
+      'Given the trader opens the page',
+      'When the table shows',
+      'Then each measure has a column and each period has a row, with a name on both.',
+      'Given a number in the table becomes longer',
+      'When the table shows it',
+      'Then no column changes its width.',
+      'Given the trader uses a screen reader',
+      'When they move to a number',
+      'Then they hear its period and its measure with it.'
     ]);
   });
 
