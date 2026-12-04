@@ -34,22 +34,23 @@ const itemLines: Record<EachItem, Line[]> = {
   draggable: lines.marked(letters.map(letter => lines.plain(`  <li draggable="true">${letter}</li>`)))
 };
 
-const markup = (item: EachItem): Line[] => [lines.plain('<ol>'), ...itemLines[item], lines.plain('</ol>')];
+const markup = (kindOfItem: EachItem): Line[] => [lines.plain('<ol>'), ...itemLines[kindOfItem], lines.plain('</ol>')];
 
 const script: Line[] = [lines.plain('// none')];
 
 export const TheItemThatLifts: FC = () => {
-  const {item, choose} = useEachItem();
-  const lifts = item === 'draggable';
-  const {verdict, how} = told[item];
+  const {kindOfItem, choose} = useEachItem();
+  const lifts = kindOfItem === 'draggable';
+  const {verdict, how} = told[kindOfItem];
 
   return <Exhibit name="The item that lifts">
     <figure className="the-item-that-lifts code-beside-window field">
       <p className="paragraph">An ordered list holds the items, because their position is their meaning. To let one
         be dragged we need no script. <code className="monospaced">draggable</code> is an attribute, a setting written
-        on the element, and it tells the browser that the element may be lifted.</p>
+        on the element, and it tells the browser that the element may be lifted.
+      </p>
       <p className="caption uppercase" aria-hidden="true">Each item is</p>
-      <PillGlider label="Each item is" name="each-item" choices={choices} chosen={item} onChosen={choose}/>
+      <PillGlider label="Each item is" name="each-item" choices={choices} chosen={kindOfItem} onChosen={choose}/>
       <figure className="little-window card hairline-outline rounded-corners">
         <figcaption className="little-bar caption uppercase field hairline-rule-below">
           The window · press an item and pull
@@ -62,7 +63,7 @@ export const TheItemThatLifts: FC = () => {
           </ol>
         </section>
       </figure>
-      <Snippet label="HTML" lines={markup(item)}/>
+      <Snippet label="HTML" lines={markup(kindOfItem)}/>
       <Snippet label="TS" lines={script}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>
       <Verdict aria-label="what pressing and pulling does">{verdict}</Verdict>
