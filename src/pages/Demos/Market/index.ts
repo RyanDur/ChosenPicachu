@@ -15,6 +15,7 @@ export {liveTrades} from './live-trades';
 export type {PeriodHistory} from './period-history';
 export {periodHistory} from './period-history';
 export {money} from './money';
+export {counts} from './counts';
 export type {Candle} from './candles';
 export {candles} from './candles';
 export {recentTrades} from './recent-trades';
