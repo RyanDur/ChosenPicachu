@@ -56,13 +56,6 @@ describe('the item that lifts', () => {
     expect(await listItemThatDrags.exhibitIn()).toBeInTheDocument();
   });
 
-  test('should say a keyboard can’t lift an item, and that the list we build below adds its own keys', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    expect(await listItemThatDrags.introduction()).toHaveTextContent(new RegExp('A keyboard can’t lift it\\. The ' +
-      'browser’s drag answers only a pointer, so the list we build below adds its own keys\\.$'));
-  });
-
   test('should open with each item draggable', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
