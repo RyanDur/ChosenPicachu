@@ -98,7 +98,8 @@ describe('the list that makes room', () => {
 
     await makingRoom.verdict();
 
-    expect(await makingRoom.resultLine('The payload during the drag:')).toBeInTheDocument();
+    expect(await makingRoom.resultLine('The payload during the drag:'))
+      .toHaveTextContent(/^The payload during the drag: drag an item, and this line says what dragover could read\.$/);
   });
 
   test('should say what the keyboard does when the list makes room as we hover', async () => {
