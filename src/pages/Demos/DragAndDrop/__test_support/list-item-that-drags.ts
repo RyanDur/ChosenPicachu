@@ -26,7 +26,7 @@ export const listItemThatDrags = {
   verdict: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('status', {name: 'what pressing and pulling does'}),
   how: async (): Promise<HTMLElement> =>
-    within(await theExhibit()).getByText(/^(When the drag starts|A list item is not draggable)/),
+    within(await theExhibit()).getByRole('status', {name: 'how the browser treats the item'}),
   resultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
     within(await theExhibit()).queryByRole('status', {name: label}),
   marksInTheHtml: async (): Promise<HTMLElement[]> =>
