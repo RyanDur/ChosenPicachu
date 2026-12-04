@@ -104,8 +104,9 @@ const mutation = [
   {selector: 'AssignmentExpression:not([left.type="MemberExpression"]), UpdateExpression', message: `${noMutation}.`},
   {selector: 'UnaryExpression[operator="delete"]', message: `${noMutation}; leave the name out of a new object.`},
   {
-    selector: `AssignmentExpression[left.type="MemberExpression"]:not([left.property.name=/^(${platformFields})$/])` +
-      ':not([left.object.property.name="dataset"])',
+    selector: 'AssignmentExpression[left.type="MemberExpression"]' +
+      `:not([left.computed=false][left.property.name=/^(${platformFields})$/])` +
+      ':not([left.computed=false][left.object.property.name="dataset"])',
     message: `${noMutation}. Writing a DOM element’s, an event’s or a ref’s own field is allowed.`
   },
   {
