@@ -1,6 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
+import {listings} from '@pages/Demos/Recipe/__test_support';
 import {connectionChoice} from './connection-choice';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The messages, as they arrive'});
@@ -48,5 +49,5 @@ export const openASocket = {
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
-  workingCode: theExhibit
+  workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit())
 };
