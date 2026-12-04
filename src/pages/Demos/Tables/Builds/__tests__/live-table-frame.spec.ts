@@ -12,9 +12,9 @@ import {ticked} from '../../__test_support/ticked';
 const now = 1700000000000;
 const refusal = 'The market didn’t answer. Reload to try again.';
 
-const standStreaming = async (exchange = environment): Promise<Feed> => {
+const standStreaming = async (exchange = environment, html = liveHtml): Promise<Feed> => {
   const feed = await listeningFeed();
-  document.body.innerHTML = liveHtml;
+  document.body.innerHTML = html;
   liveFill.into(document, {...exchange, tradeFeed: feed.url});
   await feedIsSubscribed(feed);
   return feed;
@@ -127,6 +127,16 @@ describe('the live frame', () => {
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
     expect(screen.getByRole('status')).toHaveTextContent('');
+  });
+
+  test('fills its numbers even with no path of a trade above it', async () => {
+    tradeHistoryAnswers(recentTradesNewestFirst);
+    const withoutThePath = new DOMParser().parseFromString(liveHtml, 'text/html');
+    withoutThePath.querySelector('.trade-path')?.remove();
+    await standStreaming(environment, withoutThePath.body.innerHTML);
+
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
+      .toEqual(['4', '3', '1', '0.41', '$50,001.93', '+$3.00']));
   });
 
   test('holds no grip, no menu and no handle', async () => {
