@@ -5,7 +5,12 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
-import {Mdn} from '../../Recipe';
+import {Mdn, WorkingCode} from '../../Recipe';
+import candlesSource from '../../Market/candles.ts?sample';
+import historySource from '../../Market/coinbase-history.ts?sample';
+import exchangeSource from '../../Market/exchange.ts?sample';
+import httpSource from '@transport/http.ts?sample';
+import decodedSource from '@transport/decoded.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {candleDefinedAt} from '../candle-defined';
 import {chartsBook} from '../charts-book';
@@ -40,6 +45,8 @@ const ThePastJoined: FC = () =>
     <PastChoice/>
     <TheMinutes/>
     <PastListing/>
+    <WorkingCode
+      paths={[candlesSource.path, historySource.path, exchangeSource.path, httpSource.path, decodedSource.path]}/>
     <PastResult/>
   </section>;
 
