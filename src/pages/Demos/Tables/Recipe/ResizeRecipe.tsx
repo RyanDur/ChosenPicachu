@@ -173,7 +173,7 @@ const WidenStory: FC = () => {
   return <Story titleId={tableTutorials.storyIdOf('resize')}
     can={tableStories.resize.can} soThat={tableStories.resize.soThat}>
     <Tell>The ledger is the table’s record of each column’s share of the width.</Tell>
-    <TheImplementation react="Builds" vanilla="Frame/Vanilla/table/resize.ts"/>
+    <TheImplementation/>
     <Tell>I could resize with absolute pixel widths, but one drag would break the
       table’s guarantee to fill its container. So widths are shares of a hundred, measured from the rendered headers
       at the first touch, and every resize is a trade

@@ -74,7 +74,7 @@ const RankStory: FC = () => {
   const menuSource = sources.menu;
   return <Story titleId={tableTutorials.storyIdOf('menu')}
     can={tableStories.menu.can} soThat={tableStories.menu.soThat}>
-    <TheImplementation react="Builds" vanilla="Frame/Vanilla/table/menus.ts"/>
+    <TheImplementation/>
     <Tell>I could build the popup from divs, but then I would have to build focus, dismissal and
       stacking myself. So the chooser uses the platform’s popover, the one the menu is built on in the z-index
       part <PartLink part="why-the-popover-wins"/>, and the first steps below collect
