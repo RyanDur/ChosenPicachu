@@ -10,3 +10,4 @@ export {useDragSortable} from './useDragSortable';
 export type {BodyEvents, ColumnMoved, HeaderEvents, RowMoved, Sorted} from './tableContexts';
 export {ResizeHandle} from './ResizeHandle';
 export {SortMenu} from './SortMenu';
+export {useTableRead} from './useTableRead';

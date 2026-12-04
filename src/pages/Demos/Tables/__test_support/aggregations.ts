@@ -1,3 +1,4 @@
+import {maybe} from '@ryandur/sand';
 import {screen, waitFor, within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import userEvent from '@testing-library/user-event';
@@ -32,6 +33,20 @@ const afterItsFirstTrade = async (feed: Feed, trade: string): Promise<void> => {
   });
 };
 
+type Hand = {
+  readonly press: () => Promise<void>;
+  readonly letGo: () => Promise<void>;
+};
+
+const handOn = (measure: string): Hand => {
+  const hand = userEvent.setup();
+  const header = within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)});
+  return {
+    press: async (): Promise<void> => hand.pointer({keys: '[MouseLeft>]', target: header}),
+    letGo: async (): Promise<void> => hand.pointer({keys: '[/MouseLeft]', target: header})
+  };
+};
+
 export const aggregations = {
   arrived,
   afterItsFirstTrade,
@@ -59,6 +74,10 @@ export const aggregations = {
     within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}).focus();
     await userEvent.keyboard(key);
   },
+  handOn,
+  told: (label: string): string =>
+    maybe(within(card()).getAllByRole('paragraph').find(({textContent}) => textContent.startsWith(label)))
+      .map(({textContent}) => textContent.slice(label.length).trim()).orElse(''),
   sort: async (measure: string, direction: 'ascending' | 'descending'): Promise<void> =>
     userEvent.click(within(within(card()).getByLabelText(`sort ${measure} by`)).getByRole('button', {name: direction, hidden: true}))
 };
