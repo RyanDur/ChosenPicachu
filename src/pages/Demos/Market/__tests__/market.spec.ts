@@ -154,15 +154,46 @@ describe('the market store', () => {
     expect(marketReads.cellsWritten(store.state)).toBe(30);
   });
 
-  it('a refusal after trades have streamed marks no number, since the table showed only dashes', () => {
+  it('a refusal after trades have streamed marks no number in the live table, since it showed only dashes', () => {
     const store = marketStore();
     store.dispatch(marketActions.tradesArrived([trade(1, 100)]));
     store.dispatch(marketActions.tradesArrived([trade(2, 101)]));
 
     store.dispatch(marketActions.historyRefused());
 
-    expect(marketReads.rows(store.state).flatMap(row => [row.trades, row.vwap].map(measure => measure?.ticked)))
+    expect(marketReads.lookbackRows(store.state).flatMap(row => [row.trades, row.vwap].map(measure => measure?.ticked)))
       .toEqual(Array(10).fill(undefined));
+  });
+
+  it('after a refusal, the next delivery writes only what changed from the unmarked numbers the table showed', () => {
+    const store = marketStore();
+    store.dispatch(marketActions.tradesArrived([trade(1, 100)]));
+    store.dispatch(marketActions.tradesArrived([trade(2, 101)]));
+    store.dispatch(marketActions.historyRefused());
+
+    store.dispatch(marketActions.tradesArrived([]));
+
+    expect(marketReads.cellsWritten(store.state)).toBe(0);
+  });
+
+  it('a refusal after trades have streamed keeps the marks the newest trade left in the rows', () => {
+    const store = marketStore();
+    store.dispatch(marketActions.tradesArrived([trade(1, 100)]));
+    store.dispatch(marketActions.tradesArrived([trade(2, 101)]));
+
+    store.dispatch(marketActions.historyRefused());
+
+    expect(marketReads.rows(store.state)[0]?.trades?.ticked).toBe('up');
+  });
+
+  it('a recent past never asked for, after trades have streamed, keeps the marks the newest trade left in the rows', () => {
+    const store = marketStore();
+    store.dispatch(marketActions.tradesArrived([trade(1, 100)]));
+    store.dispatch(marketActions.tradesArrived([trade(2, 101)]));
+
+    store.dispatch(marketActions.historyUnasked());
+
+    expect(marketReads.rows(store.state)[0]?.trades?.ticked).toBe('up');
   });
 
   it('a recent past never asked for, after trades have streamed, writes every cell over the dashes', () => {
