@@ -8,8 +8,8 @@ import './ChartFigure.css';
 export const LineFigure: FC = () => {
   const {first, newest, points, highest, lowest, side} = useChartDrawings().line;
   return <figure className="little-window chart-figure card hairline-outline rounded-corners">
-    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing · 240 across, 60
-      down</figcaption>
+    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
+      · {handDrawn.width} across, {handDrawn.height} down</figcaption>
     <section className="little-view">
       <p className="caption monospaced">highest close: {highest}</p>
       <svg className={classNames('hand-drawn-line', 'side-ink', side)}
