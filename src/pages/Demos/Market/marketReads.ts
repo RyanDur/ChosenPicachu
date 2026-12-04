@@ -32,12 +32,12 @@ type MarketReads = {
 export const marketReads: MarketReads = {
   columns: ({arrangement}) => arrangedView.columnsOf(arrangement),
   rows: ({arrangement, trades}) => arrangedView.rowsOf(arrangement, heldTrades.marked(trades)),
-  lookbackRows: ({trades}) => heldTrades.liveTableShows(trades),
+  lookbackRows: ({trades}) => heldTrades.rowsMarked(trades),
   liveTrades: ({trades}) => trades.trades,
   feedStatus: ({trades}) => trades.status,
   historyStatus: ({trades}) => trades.historyStatus,
-  cellsWritten: ({trades}) => trades.historyStatus === 'waiting' ? 0 : heldTrades.liveTableShows(trades)
-    .reduce((written, now, at) => written + writtenIn(heldTrades.liveTableShowed(trades)[at], now), 0),
+  cellsWritten: ({trades}) => trades.historyStatus === 'waiting' ? 0 : heldTrades.rowsMarked(trades)
+    .reduce((written, now, at) => written + writtenIn(heldTrades.rowsComparedAgainst(trades)[at], now), 0),
   tradesInTheHour: ({trades: {history, streamed}}) => recentTrades.hydrated(history, streamed).length,
   lastDelivery: ({trades}) => maybe(trades.lastDelivery),
   periodHistoryOf: period => ({candles}) => candles[period]
