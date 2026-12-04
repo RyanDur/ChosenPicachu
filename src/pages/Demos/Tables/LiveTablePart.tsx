@@ -230,9 +230,9 @@ const TheCode: FC = () => {
 export const LiveTablePart: FC = () => <>
   <LiveExhibit>
     {opening}
+    <TradePathInItsWorld/>
     <p className="caption uppercase muted-ink">The table · a number the newest trade raised is green, and one it
       lowered is orange</p>
-    <TradePathInItsWorld/>
     <LiveTableInItsWorld/>
     <p className="paragraph">The lookbacks nearest the top change most. A new trade always lands in “this minute”, and
       an old one leaves it, while the session only grows.</p>
