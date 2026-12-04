@@ -155,7 +155,8 @@ describe('what the part tells the reader', () => {
     render(<TestApp at={thePastPage}/>);
 
     expect(await joinThePast.says('A fetched candle that opened at or after the first live one is dropped, so no '
-      + 'minute is counted twice. The dashed boxes are those. The drawing then keeps the newest 7.')).toBeInTheDocument();
+      + 'minute is counted twice. The dashed boxes are those. The drawing then keeps the newest 7, so the oldest '
+      + 'candles leave from the left as new ones arrive.')).toBeInTheDocument();
   });
 
   test('with the past not fetched yet, says the left of the chart is empty until the past arrives', async () => {
