@@ -141,6 +141,16 @@ describe('the live trades', () => {
     expect(await joinThePast.announced())
       .toHaveTextContent(/^The fetched candles have all left the drawing\. All 7 candles are live\.$/);
   });
+
+  test('lets a dashed box go once its minute leaves the drawing', async () => {
+    render(<TestApp at={thePastPage}/>);
+    await joinThePast.minutes();
+
+    await joinThePast.wait(aSecondAndAHalf * 13);
+
+    expect((await joinThePast.minutes()).filter(minute => minute.endsWith('fetched, dropped')))
+      .toEqual(['09:01 102 fetched, dropped']);
+  });
 });
 
 describe('what the part tells the reader', () => {

@@ -43,8 +43,9 @@ const joined = (seed: readonly Candle[], arrived: number): Joined => {
   const liveCandles = liveCandlesFrom(arrived);
   const meetAt = maybe(liveCandles[0]).map(({openedAt}) => openedAt);
   const kept = candles.mergeLive(seed, liveCandles, thePeriod).slice(-shown);
+  const drawnAt = (openedAt: number): boolean => kept.some(candle => candle.openedAt === openedAt);
   const dropped = meetAt
-    .map(firstLiveOpenedAt => seed.filter(({openedAt}) => openedAt >= firstLiveOpenedAt))
+    .map(firstLiveOpenedAt => seed.filter(({openedAt}) => openedAt >= firstLiveOpenedAt && drawnAt(openedAt)))
     .orElse([]);
   const minuteOf = (candle: Candle): Minute => ({candle, kind: seed.includes(candle) ? 'fetched' : 'live'});
   return {
