@@ -1,7 +1,7 @@
 import {NavigateOptions, useNavigate} from 'react-router';
 import {has, maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import {useHydrated} from '@components';
+import {keysOf, useHydrated} from '@components';
 import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 import {addressQuery} from './address-query';
 import {keepingThePlace} from './keeping-the-place';
@@ -10,11 +10,11 @@ const filterEmpty = (params: {[key: string]: string | number}): {[key: string]: 
   Object.entries(params).reduce((kept, [key, value]) => has(value) ? {...kept, [key]: value} : kept, {});
 
 const keptAndSet = (kept: [string, string][], params: {[key: string]: string | number}): URLSearchParams => {
-  const set = new Map(Object.entries(filterEmpty(params)).map(([key, value]) => [key, String(value)]));
-  const firstOf = (name: string, at: number): boolean => kept.findIndex(([key]) => key === name) === at;
-  const replaced = kept.filter(([key], at) => not(set.has(key)) || firstOf(key, at))
-    .map(([key, value]): [string, string] => [key, maybe(set.get(key)).orElse(value)]);
-  const added = [...set.entries()].filter(([name]) => not(kept.some(([key]) => key === name)));
+  const written = new Map(Object.entries(filterEmpty(params)).map(([key, value]) => [key, String(value)]));
+  const isFirstOf = (name: string, at: number): boolean => kept.findIndex(([key]) => key === name) === at;
+  const replaced = kept.filter(([key], at) => not(written.has(key)) || isFirstOf(key, at))
+    .map(([key, value]): [string, string] => [key, maybe(written.get(key)).orElse(value)]);
+  const added = [...written.entries()].filter(([name]) => not(kept.some(([key]) => key === name)));
   return new URLSearchParams([...replaced, ...added]);
 };
 
@@ -24,12 +24,8 @@ type UpdateOptions = NavigateOptions & {
   without?: string[];
 };
 
-function* namesIn<T>(decoders: ParamDecoders<T>): Generator<keyof T & string> {
-  for (const key in decoders) yield key;
-}
-
 const decodeParams = <T>(decoders: ParamDecoders<T>, raw: Record<string, unknown>): Partial<T> =>
-  [...namesIn(decoders)].reduce<Partial<T>>((decoded, key) =>
+  keysOf(decoders).reduce<Partial<T>>((decoded, key) =>
     maybe(decoders[key].decode(raw[key])).map((value): Partial<T> => ({...decoded, [key]: value})).orElse(decoded), {});
 
 type Given<T, D> = Partial<T> & Required<Pick<T, keyof D & keyof T>>;
