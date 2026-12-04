@@ -57,7 +57,8 @@ const smallerStoryStations = (): string[] => within(smallerStories()).getAllByRo
 const missing = (stations: string[]): string[] => stations.filter(station => not(document.getElementById(station)));
 
 export const demoPage = {
-  assumedLinks: (): (string | null)[][] => assumedLinksIn(document.body),
+  assumedPlaces: (): string[] =>
+    within(screen.getByText(/^This tab assumes/)).getAllByRole('link').map(link => link.textContent ?? ''),
   part: (name: string): HTMLElement => screen.getByRole('region', {name}),
   findExhibit: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTabMounts),
   kindHeardIn: (exhibit: HTMLElement, kind: string): boolean => not(isInaccessible(within(exhibit).getByText(kind))),
