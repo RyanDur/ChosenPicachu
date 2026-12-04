@@ -164,7 +164,8 @@ const markupPieces = <AnnotatedListing heading="HTML · under each piece, what i
 </AnnotatedListing>;
 
 const workingCode = [arrangementSource, marketReadsSource, liftSource, surveySource, draggableColumnSource,
-  placingSource, frameColumnsSource, reportSource, sortableCss, frameHtml].map(({path}) => path);
+  aggregationsSource, rowSource, placingSource, frameColumnsSource, reportSource, sortableCss, frameHtml]
+  .map(({path}) => path);
 
 export const ColumnRecipe: FC = () => {
   const {world} = useControls();
