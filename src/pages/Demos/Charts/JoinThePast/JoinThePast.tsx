@@ -50,8 +50,8 @@ export const JoinThePast: FC = () => {
       <section className="part-demo tutorials">
         <Exhibit name={exhibitName}>
           <ThePastJoined/>
-          <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Fetched candles on the left, live ones on
-            the right, and the minute where they meet.</ExhibitFoot>
+          <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> Fetched candles on the left, live ones after
+            them, and the fetched candles the join dropped at the end, dashed.</ExhibitFoot>
         </Exhibit>
       </section>
       <PartFoot/>

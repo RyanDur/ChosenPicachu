@@ -14,7 +14,7 @@ export const TheMinutes: FC = () => {
   const barId = useId();
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption id={barId} className="little-bar caption uppercase field hairline-rule-below">One box for each minute ·
-      light is fetched, dark is live</figcaption>
+      light is fetched, dark is live, dashed is fetched and dropped by the join</figcaption>
     <ol className="past-minutes little-view" aria-labelledby={barId}>
       {minutes.map(minute => <li key={`${minute.kind} ${minute.candle.openedAt}`}
         className={classNames('past-minute caption rounded-corners', minuteLook[minute.kind])}>
