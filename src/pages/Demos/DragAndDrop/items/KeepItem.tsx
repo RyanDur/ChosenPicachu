@@ -11,12 +11,12 @@ import '../Item.css';
 export const KeepItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) => {
   const {held, gripped} = useDragSort();
   const dispatch = useDragSortDispatch();
-  const liftedByItsGrip = gripped.map(pressed => pressed === item).orElse(false);
+  const grippedHere = gripped.map(pressed => pressed === item).orElse(false);
 
   return <li {...li}
     className={classNames('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised', className)}
     onDragStart={event => {
-      if (liftedByItsGrip) {
+      if (grippedHere) {
         event.dataTransfer.effectAllowed = 'move';
         dispatch(dragSortChange.lifted(item));
       }
@@ -28,7 +28,7 @@ export const KeepItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
     })}
     onDrop={dragSort.acceptHeld(held)}
     onDragEnd={() => dispatch(dragSortChange.released())}
-    draggable={liftedByItsGrip}>
+    draggable={grippedHere}>
     <Grip item={item}/>
     <span className="value display-figure">{item}</span>
   </li>;

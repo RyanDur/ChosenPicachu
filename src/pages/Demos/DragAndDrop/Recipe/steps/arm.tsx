@@ -24,8 +24,8 @@ export const ArmTheDrag: FC<{itemSource: Sample}> = ({itemSource}) =>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
-        ...carve.between(itemSource, 'const liftedByItsGrip', 'const liftedByItsGrip'), lines.blank,
-        ...carve.elided(carve.between(itemSource, '<li', 'draggable={liftedByItsGrip}>'),
+        ...carve.between(itemSource, 'const grippedHere', 'const grippedHere'), lines.blank,
+        ...carve.elided(carve.between(itemSource, '<li', 'draggable={grippedHere}>'),
           'onDragOver={event => held.map(() => {', 'onDragEnd=', '// … the drop, which step 3 builds')
       ]}/>
     </Codes>
