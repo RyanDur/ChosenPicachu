@@ -285,7 +285,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([
       '<button popovertarget="banners" popovertargetaction="show">', 'Save', '</button>',
       '<ul id="banners" class="saved goes-down" popover="manual">', '<li class="banner-item">',
-      '<p class="banner-fold"><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>', '</li>', '<li class="banner-item">…</li>',
+      '<p class="banner-fold clipped-at-its-shadow"><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>', '</li>', '<li class="banner-item">…</li>',
       '<li class="banner-item closed" inert>…</li>', '</ul>'
     ]);
   });
@@ -297,7 +297,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       '<button popovertarget="banners" popovertargetaction="show">', 'Save', '</button>',
       '<ul id="banners" class="saved goes-up" popover="manual">', '<li class="banner-item">…</li>',
       '<li class="banner-item closed" inert>…</li>',
-      '<li class="banner-item">', '<p class="banner-fold"><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>', '</li>', '</ul>'
+      '<li class="banner-item">', '<p class="banner-fold clipped-at-its-shadow"><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>', '</li>', '</ul>'
     ]);
   });
 

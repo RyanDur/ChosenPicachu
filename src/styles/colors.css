@@ -53,6 +53,7 @@
 
   --light-box-shadow: 0 1px 3px var(--faint-shadow),
   0 1px 2px rgb(from var(--black) r g b / 0.24);
+  --light-box-shadow-reach: 4px;
   --shadow-far: 0 14px 28px;
   --shadow-near: 0 10px 10px;
   --shadow-lifted-far: 0 24px 48px;
