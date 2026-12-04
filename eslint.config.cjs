@@ -92,9 +92,12 @@ const platformFields = 'textContent|value|defaultValue|checked|open|hidden|tabIn
   'effectAllowed|dropEffect';
 const mutators = 'push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|delete|add|clear|append';
 // Sorting or reversing an array literal, [...list].sort(), orders a copy and changes nothing outside it.
-const orderedCopy = ':not([callee.property.name=/^(sort|reverse)$/][callee.object.type="ArrayExpression"])';
-// http's delete is HTTP's DELETE, and usersApi's add and delete are requests to the server, not changes to a value.
-const serverRequests = ':not([callee.object.name=/^(http|usersApi)$/])';
+const freshArray = 'map|filter|flatMap|slice|concat|split|keys|values|entries|from';
+const orderedCopy = ':not([callee.property.name=/^(sort|reverse)$/]:matches([callee.object.type="ArrayExpression"], ' +
+  `[callee.object.type="CallExpression"][callee.object.callee.property.name=/^(${freshArray})$/]))`;
+// http's delete is HTTP's DELETE, usersApi's add and delete are requests to the server, and tally's add returns a new
+// tally: each returns a new value and changes nothing.
+const returnsANewValue = ':not([callee.object.name=/^(http|usersApi|tally)$/])';
 const mutation = [
   {selector: 'VariableDeclaration[kind="let"]', message: `${noMutation}; name each value with const.`},
   {selector: 'AssignmentExpression[left.type="Identifier"], UpdateExpression', message: `${noMutation}.`},
@@ -106,7 +109,7 @@ const mutation = [
   },
   {
     selector: `CallExpression[callee.property.name=/^(${mutators})$/]:not([callee.object.property.name="classList"])` +
-      orderedCopy + serverRequests,
+      orderedCopy + returnsANewValue,
     message: `${noMutation}: map, filter, concat, a sorted copy, or a Map or URLSearchParams built from entries.`
   },
   {
@@ -134,18 +137,12 @@ const owedFiles = [
   'src/navigation/search-params/useCarriedAddress.ts',
   'src/navigation/search-params/useSearchParamsObject.ts',
   'src/page/ToSavedTab.tsx',
-  'src/pages/Demos/Charts/Pressure/pressure-shapes.ts',
   'src/pages/Demos/Charts/desk.ts',
   'src/pages/Demos/Charts/period-display.ts',
-  'src/pages/Demos/Market/coinbase-history.ts',
   'src/pages/Demos/Market/exchange.ts',
-  'src/pages/Demos/Market/recent-trades.ts',
   'src/pages/Demos/Recipe/carve.ts',
-  'src/pages/Demos/Recipe/fileNames.ts',
   'src/pages/Demos/Recipe/highlight.ts',
   'src/pages/Demos/Recipe/type-script-scan.ts',
-  'src/pages/Demos/Tables/tutorial-pages.ts',
-  'src/pages/Demos/ZIndexDemo/edgeBanners.ts',
   'src/pages/Gallery/Search/useSuggestions.ts',
   'src/pages/Users/usersStore.ts'
 ];
