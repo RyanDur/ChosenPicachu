@@ -7,7 +7,7 @@ import './TradePath.css';
 
 export const TradePath: FC = () => {
   const steps = [
-    {name: tradePathSaid.steps.socket, says: 'a message passes its checks'},
+    {name: tradePathSaid.steps.socket, says: tradePathSaid.socket},
     {name: tradePathSaid.steps.action, says: tradePathSaid.action(useMarketRead(marketReads.lastDelivery))},
     {name: tradePathSaid.steps.store, says: tradePathSaid.store(useMarketRead(marketReads.tradesInTheHour))},
     {name: tradePathSaid.steps.read, says: tradePathSaid.read},

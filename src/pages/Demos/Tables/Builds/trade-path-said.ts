@@ -12,6 +12,8 @@ const steps = {
 
 const tradeSaid = ({takerSide, size}: Trade): string => `a ${takerSide} of ${money.bitcoin(size)}`;
 
+const socket = 'a message passes its checks';
+
 const action = (lastDelivery: Maybe<Delivery>): string => lastDelivery
   .map(({tradeCount, newest}) => tradeCount === 1
     ? `tradesArrived: ${tradeSaid(newest)}`
@@ -26,4 +28,4 @@ const read = `${tradeTotals.lookbacks.length} rows worked out from them`;
 const table = (cellsWritten: number): string =>
   `${cellsWritten} of ${tradeTotals.lookbacks.length * cells.numberNames.length} cells written`;
 
-export const tradePathSaid = {steps, action, store, read, table};
+export const tradePathSaid = {steps, socket, action, store, read, table};
