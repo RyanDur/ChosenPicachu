@@ -9,11 +9,11 @@ const letsBuild = 'z-index/lets-build-this-feature';
 describe('the menu beside its button, in let’s build this feature', () => {
   test('should mark the sample once the reader anchors the list, where nothing was marked before', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
-    expect(await menuBesideItsButton.marks()).toEqual([]);
+    expect(await menuBesideItsButton.marks()).toHaveLength(0);
 
     await menuBesideItsButton.stepsTo('2 · Anchor it');
 
-    expect(await menuBesideItsButton.marks()).not.toEqual([]);
+    expect(await menuBesideItsButton.marks()).not.toHaveLength(0);
   });
 
   test('should say the list follows its button once the reader anchors the list', async () => {

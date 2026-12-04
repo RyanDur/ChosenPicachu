@@ -1,6 +1,6 @@
 import {within} from '@testing-library/react';
 
-type SampleLabel = 'HTML' | 'CSS';
+type SampleLabel = 'HTML' | 'CSS' | 'TS';
 
 const samplesLabeled = (exhibit: HTMLElement, label: SampleLabel): HTMLElement[] => within(exhibit).getAllByRole('figure')
   .filter(sample => (sample.textContent ?? '').startsWith(label));
@@ -8,6 +8,10 @@ const samplesLabeled = (exhibit: HTMLElement, label: SampleLabel): HTMLElement[]
 const cssSamples = (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'CSS');
 
 const htmlSamples = (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'HTML');
+
+const scriptSamples = (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'TS');
+
+const marksIn = (samples: HTMLElement[]): HTMLElement[] => samples.flatMap(sample => within(sample).queryAllByRole('mark'));
 
 const markedLines = (sample: HTMLElement): string[] =>
   within(sample).queryAllByRole('mark').map(({textContent}) => (textContent ?? '').trim());
@@ -27,10 +31,14 @@ const whatTheListDid = (exhibit: HTMLElement): HTMLElement =>
 type ExhibitReads = {
   cssSamples: typeof cssSamples;
   htmlSamples: typeof htmlSamples;
+  scriptSamples: typeof scriptSamples;
+  marksIn: typeof marksIn;
   markedLines: typeof markedLines;
   cssLines: typeof cssLines;
   htmlLines: typeof htmlLines;
   whatTheListDid: typeof whatTheListDid;
 };
 
-export const exhibitReads: ExhibitReads = {cssSamples, htmlSamples, markedLines, cssLines, htmlLines, whatTheListDid};
+export const exhibitReads: ExhibitReads = {
+  cssSamples, htmlSamples, scriptSamples, marksIn, markedLines, cssLines, htmlLines, whatTheListDid
+};
