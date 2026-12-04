@@ -54,7 +54,6 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       }
     };
     page.addEventListener('message', hearing);
-    framed.postMessage(tableTold.asking, page.origin);
     return () => page.removeEventListener('message', hearing);
   }).orElse(() => undefined), [frame, dispatchHeard, page]);
 
