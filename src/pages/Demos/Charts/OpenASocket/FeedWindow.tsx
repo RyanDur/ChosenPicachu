@@ -13,8 +13,8 @@ export const FeedWindow: FC = () => {
       <ol className="feed-messages" aria-labelledby={barId}>
         {newestFirst.map(message => <li key={message.at} className="feed-message caption">
           {madeUpFeed.kept(message)
-            ? <code className="feed-text monospaced unbroken">{message.text}</code>
-            : <s className="muted-ink"><code className="feed-text monospaced unbroken">{message.text}</code></s>}
+            ? <code className="monospaced ellipsis">{message.text}</code>
+            : <s className="muted-ink ellipsis"><code className="monospaced">{message.text}</code></s>}
           {' '}<span>{madeUpFeed.saidOf(message)}</span>
         </li>)}
       </ol>
