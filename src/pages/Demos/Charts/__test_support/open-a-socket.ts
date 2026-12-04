@@ -1,6 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
+import {connectionChoice} from './connection-choice';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The messages, as they arrive'});
 
@@ -38,13 +39,8 @@ export const openASocket = {
     listening.disconnect();
     return [...replaced, region.textContent ?? ''];
   },
-  bringTheNextMessage: async (times = 1): Promise<void> => {
-    const bring = within(await theExhibit()).getByRole('button', {name: 'bring the next message'});
-    await [...Array(times).keys()].reduce(async (sent: Promise<void>) => {
-      await sent;
-      await userEvent.click(bring);
-    }, Promise.resolve());
-  },
+  bringTheNextMessage: async (times = 1): Promise<void> =>
+    connectionChoice.bringTheNextMessage(await theExhibit(), times),
   choose: async (connection: 'open' | 'closed'): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: connection})),
   connection: async (connection: 'open' | 'closed'): Promise<HTMLElement> =>
