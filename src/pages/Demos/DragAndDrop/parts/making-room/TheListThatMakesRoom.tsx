@@ -56,7 +56,7 @@ const theMove: Line[] = [
   lines.plain('  draw();'),
   lines.plain('};'),
   lines.blank,
-  lines.plain('const draw = () => list.replaceChildren(...order.map(name => {'),
+  lines.plain('const itemFor = Object.fromEntries(order.map(name => {'),
   lines.plain('  const item = document.createElement(\'li\');'),
   lines.plain('  item.draggable = true;'),
   lines.plain('  item.textContent = name;')
@@ -96,13 +96,13 @@ const theDropOpens: Line[] = [
 
 const theDropMoves: Line[] = [lines.plain('    move(lifted, item.textContent);')];
 
-const theDropLetsGo: Line[] = [lines.plain('    lifted = undefined;')];
-
 const theDropEnds: Line[] = [lines.plain('  };')];
 
 const theDrawing: Line[] = [
-  lines.plain('  return item;'),
+  lines.plain('  return [name, item];'),
   lines.plain('}));'),
+  lines.blank,
+  lines.plain('const draw = () => list.replaceChildren(...order.map(name => itemFor[name]));'),
   lines.blank,
   lines.plain('draw();')
 ];
@@ -110,12 +110,11 @@ const theDrawing: Line[] = [
 const scripts: Record<MakingRoom, Line[]> = {
   drop: [
     ...theOrder, ...theLifted, ...theMove, ...theLift, ...theLetGo, ...theHover, ...theHoverEnds,
-    ...lines.marked([...theDropOpens, ...theDropMoves, ...theDropLetsGo, ...theDropEnds]), ...theDrawing
+    ...lines.marked([...theDropOpens, ...theDropMoves, ...theDropEnds]), ...theDrawing
   ],
   hover: [
     ...theOrder, ...lines.marked(theLifted), ...theMove, ...lines.marked([...theLift, ...theLetGo]), ...theHover,
-    ...lines.marked(theTrade), ...theHoverEnds, ...theDropOpens, ...lines.marked(theDropLetsGo), ...theDropEnds,
-    ...theDrawing
+    ...lines.marked(theTrade), ...theHoverEnds, ...theDropOpens, ...theDropEnds, ...theDrawing
   ]
 };
 
