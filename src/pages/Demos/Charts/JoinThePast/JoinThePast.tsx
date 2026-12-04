@@ -5,7 +5,6 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
-import {DemoLink} from '@pages/Demos/DemoLink';
 import {Mdn} from '../../Recipe';
 import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
@@ -17,7 +16,6 @@ import '../../Tutorials.css';
 import './JoinThePast.css';
 
 const exhibitName = 'The past, then the live trades';
-const socketPart = chartsBook.openASocket;
 
 const ThePastJoined: FC = () =>
   <section className="join-the-past">
@@ -26,10 +24,6 @@ const ThePastJoined: FC = () =>
       size of one bucket of time, and check them as we check the live messages.</p>
     <p className="paragraph">Then we join the two. The fetched candles run up to where the live ones begin, the live
       ones follow, and we keep only the chart’s period.</p>
-    <p className="paragraph">A request has more ways to fail than a message has. It may never reach the exchange, the
-      exchange may refuse it, or the answer may be something we cannot read. We write it in the railway style
-      from <DemoLink to={chartsBook.address(socketPart)}>part {chartsBook.ordinalOf(socketPart)}</DemoLink>, and here
-      the second track carries the reason.</p>
     <PastChoice/>
     <TheMinutes/>
     <PastResult/>
