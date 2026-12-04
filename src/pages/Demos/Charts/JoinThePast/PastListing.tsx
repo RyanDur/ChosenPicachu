@@ -1,5 +1,7 @@
 import {FC} from 'react';
+import {DemoLink} from '@pages/Demos/DemoLink';
 import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote} from '../../Recipe';
+import {maybeTaughtAt} from '../maybe-taught';
 import historySource from '../../Market/coinbase-history.ts?sample';
 import exchangeSource from '../../Market/exchange.ts?sample';
 import candlesSource from '../../Market/candles.ts?sample';
@@ -63,9 +65,9 @@ export const PastListing: FC = () => <AnnotatedListing heading="Script · what i
       className="monospaced">decoded.by</code> runs a decoder over the body. <code
       className="monospaced">HistoryRowsDecoder</code> is written with schemawax. It keeps each row that is six
       numbers, and fails when the answer has rows and none of them is. <code className="monospaced">decode</code> hands
-      back the rows, or null. <code className="monospaced">maybe</code> wraps the rows, or nothing for null. <code
-      className="monospaced">map</code> makes the rows a success, and <code className="monospaced">orElse</code> makes
-      nothing a failure with its reason.</PieceNote>
+      back the rows, or null. <DemoLink to={maybeTaughtAt}><code className="monospaced">maybe</code></DemoLink> wraps
+      the rows, or nothing for null. <code className="monospaced">map</code> makes the rows a success, and <code
+      className="monospaced">orElse</code> makes nothing a failure with its reason.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[

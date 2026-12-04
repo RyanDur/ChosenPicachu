@@ -319,6 +319,15 @@ describe('the join the past part', () => {
     expect(await demoPage.findTitle('Open a socket')).toBeVisible();
   });
 
+  test('links maybe in the listing to part 2, where Maybe is taught', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.follow('maybe');
+
+    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+    expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
+  });
+
   test('is the third of the eight chart parts', async () => {
     render(<TestApp at={thePastPage}/>);
 
