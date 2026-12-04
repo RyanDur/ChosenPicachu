@@ -312,8 +312,8 @@ const WidenStory: FC = () => {
         <Words>
           <Want>Pointer positions arrive in pixels while the ledger holds shares. <WhatTheDomIs/> Asking it for
             the table’s width on every move forces a layout each time, since every move changes a width.</Want>
-          <Says>Capture on the handle, which is safe here because unlike the sort’s cells the
-            handle never moves in the DOM, and measure the table once: pixels per share, the
+          <Says>Capture on the handle, which is safe here because unlike a moved column’s
+            cells the handle never moves in the DOM, and measure the table once: pixels per share, the
             resize’s own <Term word="survey">survey</Term>.</Says>
         </Words>
         <Reveal>

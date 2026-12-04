@@ -113,8 +113,12 @@ const scriptPieces: Record<World, ReactNode> = {
         While the header is held, each move of the pointer records how far it has drifted, then asks the survey which
         column is under it. When a neighbor gives way, <code className="monospaced">beside</code> records the move and tells the
         page through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small store of its
-        own, and that is where these dispatches go. The header takes the keyboard’s focus only when it can move, and an
-        arrow key walks it one place.</PieceNote>
+        own, and that is where these dispatches go. Each move takes the pointer’s capture again, and once more just
+        after it, because a cell that moves in the page loses the capture it held. A lost capture is read as one more
+        move, so the drag ends only when the button is up. The header takes the keyboard’s focus only when it can move,
+        and an arrow key walks it one place. Its keydown claims only the left and right arrows, with preventDefault, so
+        the page does not scroll and every other key keeps its use. An anchored column does not walk, a walk stops
+        short of the anchors, and the column and the one it passes both slide into their new seats.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(aggregationsSource, 'onColumnMoved={({column, to})',
@@ -144,8 +148,13 @@ const scriptPieces: Record<World, ReactNode> = {
         header in the table’s head, each given its listeners when the frame loads: pointerdown and keydown, and the
         four the carry adds, which act only while a pointer drags it. The anchored first and last lose only their
         class and their place in the Tab order. On pointerdown the header runs the lift above. <code className="monospaced">carry.follow</code> passes each move of the held pointer to <code
-        className="monospaced">moved</code> below, and ends the drag when the pointer is let go. An arrow key walks the
-        column one place, through <code className="monospaced">arrows.column</code>.</PieceNote>
+        className="monospaced">moved</code> below, and ends the drag when the pointer is let go. Each move takes the
+        pointer’s capture again, and once more just after it, because a cell that moves in the page loses the capture
+        it held. A lost capture is read as one more move, so the drag ends only when the button is up. An arrow key
+        walks the column one place, through <code className="monospaced">arrows.column</code>. Its keydown claims only
+        the left and right arrows, with preventDefault, so the page does not scroll and every other key keeps its use.
+        An anchored column does not walk, a walk stops short of the anchors, and the column and the one it passes both
+        slide into their new seats.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.elided(carve.unit(eagerSource, 'const moved = (context'),
