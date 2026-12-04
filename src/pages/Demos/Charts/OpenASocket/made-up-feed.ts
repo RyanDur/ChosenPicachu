@@ -60,7 +60,7 @@ const reasons: Record<WrongOnPurpose, string> = {
   priceNotANumber: 'dropped: its price is not a number'
 };
 
-const kept = ({text}: MadeUpMessage): boolean => coinbase.decodeTrade(text).map(() => true).orElse(false);
+const kept = ({text}: MadeUpMessage): boolean => passesEveryCheck(text);
 
 const saidOf = ({text, wrong}: MadeUpMessage): string => passesEveryCheck(text)
   ? 'a trade'
