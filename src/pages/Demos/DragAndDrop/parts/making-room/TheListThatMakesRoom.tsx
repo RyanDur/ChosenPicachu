@@ -30,7 +30,7 @@ const told: Record<MakingRoom, Told> = {
     words: 'as we hover',
     verdict: 'Drag an item across a neighbor: the two trade places once the pointer is a quarter of the way in, and ' +
       'the order is settled before we let go.',
-    how: 'The red lines mark a quarter in from each edge of an item’s box. A trade at the first touch would flip the ' +
+    how: 'The orange lines mark a quarter in from each edge of an item’s box. A trade at the first touch would flip the ' +
       'order back and forth at the boundary, so a crossing counts only once the pointer is past the first line it ' +
       'meets. Carrying the item back is only more crossings.'
   }
