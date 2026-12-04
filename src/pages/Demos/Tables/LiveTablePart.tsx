@@ -118,6 +118,16 @@ const storePieces = <>
       keeps only the rows last shown, so each number can say which way the newest trades moved it.</PieceNote>
   </Piece>
   <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(marketReadsSource, 'const changed ='), lines.blank,
+      ...carve.unit(marketReadsSource, 'const writtenIn ='), lines.blank,
+      ...carve.between(marketReadsSource, '  cellsWritten: ({trades})',
+        'recentTrades.hydrated(history, streamed).length,')
+    ]}/></PieceCode>
+    <PieceNote when="Runs each time the path is drawn.">What the path counts: the trades the store holds for the hour,
+      and the cells whose number or mark differs from the rows last shown.</PieceNote>
+  </Piece>
+  <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(tradeTotalsSource, 'const lookbacks =')}/></PieceCode>
     <PieceNote when="Never changes.">The lookbacks, each with how far back it reaches.</PieceNote>
   </Piece>
@@ -162,8 +172,9 @@ const scriptPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const fill =')}/></PieceCode>
       <PieceNote when="Runs once, when the frame loads. What it subscribes runs each time the state changes.">The frame
-        builds a store of its own over a socket of its own. Each time the state changes, it writes the rows and says
-        under the table when the feed stopped or the market refused the recent past.</PieceNote>
+        builds a store of its own over a socket of its own. Each time the state changes, it writes the rows, tells
+        the path what the delivery changed, and says under the table when the feed stopped or the market refused the
+        recent past.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
