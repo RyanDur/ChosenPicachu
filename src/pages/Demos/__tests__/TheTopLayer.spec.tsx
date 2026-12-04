@@ -5,11 +5,8 @@ import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support
 import {outOfReadingOrder} from '@__test_support/reading-order';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
-import {seed} from '@components/fibs';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {siteBanners, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
-
-beforeEach(() => seed('top-layer'));
 
 const buildThisFeature = 'z-index/lets-build-this-feature';
 

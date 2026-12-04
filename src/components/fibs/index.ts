@@ -2,36 +2,50 @@ import {store} from '@components/store';
 
 type Roll = () => number;
 
+type Rolled = {readonly type: 'rolled'};
+
+type Reseeded = {readonly type: 'reseeded'; readonly roll: Roll};
+
+type CardDealt = {readonly type: 'cardDealt'};
+
+type DeckShuffled<Card> = {readonly type: 'deckShuffled'; readonly cards: readonly Card[]};
+
+type DeckChange<Card> = CardDealt | DeckShuffled<Card>;
+
+const rolled = (): Rolled => ({type: 'rolled'});
+
+const reseeded = (roll: Roll): Reseeded => ({type: 'reseeded', roll});
+
+const cardDealt = (): CardDealt => ({type: 'cardDealt'});
+
+const deckShuffled = <Card>(cards: readonly Card[]): DeckShuffled<Card> => ({type: 'deckShuffled', cards});
+
 const hashOf = (phrase: string): number =>
   Array.from({length: phrase.length}, (_, at) => phrase.charCodeAt(at))
     .reduce((hash, code) => Math.imul(hash ^ code, 0x01000193), 0x811c9dc5) >>> 0;
 
-const stepped = (state: number): number => (state + 0x6d2b79f5) >>> 0;
+const stepped = (position: number): number => (position + 0x6d2b79f5) >>> 0;
 
-const mixed = (state: number): number => {
-  const first = Math.imul(state ^ (state >>> 15), 1 | state);
+const mixed = (position: number): number => {
+  const first = Math.imul(position ^ (position >>> 15), 1 | position);
   const second = (first + Math.imul(first ^ (first >>> 7), 61 | first)) ^ first;
   return ((second ^ (second >>> 14)) >>> 0) / 4294967296;
 };
 
 const rollFrom = (start: number): Roll => {
-  const state = store<number, 'rolled'>({slice: {initial: start, reduce: stepped}});
+  const position = store<number, Rolled>({slice: {initial: start, reduce: stepped}});
   return () => {
-    state.dispatch('rolled');
-    return mixed(state.state);
+    position.dispatch(rolled());
+    return mixed(position.state);
   };
 };
 
-const sharedRoll = store<Roll, Roll>({
-  slice: {initial: rollFrom(Math.floor(Math.random() * 0xffffffff)), reduce: (_, seeded) => seeded}
+const rollInUse = store<Roll, Reseeded>({
+  slice: {initial: rollFrom(Math.floor(Math.random() * 0xffffffff)), reduce: (_, {roll}) => roll}
 });
 
-export const seed = (phrase: string): void => sharedRoll.dispatch(rollFrom(hashOf(phrase)));
-
-const roll: Roll = () => sharedRoll.state();
-
-export const randBetweenDate = ({from, to}: {from: Date; to: Date}): Date =>
-  new Date(from.getTime() + roll() * (to.getTime() - from.getTime()));
+const dealing = <Card>(cards: readonly Card[], change: DeckChange<Card>): readonly Card[] =>
+  change.type === 'cardDealt' ? cards.slice(1) : change.cards;
 
 const firstNames = ['Ada', 'Alan', 'Basil', 'Clara', 'Dora', 'Edsger', 'Elena', 'Felix', 'Grace', 'Hedy',
   'Igor', 'Iris', 'Jun', 'Kai', 'Lena', 'Marco', 'Nadia', 'Otto', 'Priya', 'Quinn',
@@ -90,45 +104,64 @@ const quotes = ['Simplicity is the whole of the craft.',
   'Order is a promise you keep in public.',
   'The quiet feature is the finished one.'];
 
-export const news: readonly string[] = [...phrases, ...catchPhrases, ...quotes];
+const news: readonly string[] = [...phrases, ...catchPhrases, ...quotes];
 
-const drawsWith = (rolled: Roll) => {
-  const rand = <T>(pool: readonly T[]): T => pool[Math.floor(rolled() * pool.length)];
-  const randNumber = ({min, max}: {min: number; max: number}): number => min + Math.floor(rolled() * (max - min + 1));
+type Draws = {
+  readonly rand: <Card>(pool: readonly Card[]) => Card;
+  readonly randNumber: (range: {min: number; max: number}) => number;
+  readonly randParagraph: () => string;
+  readonly decked: <Card>(pool: readonly Card[]) => () => Card;
+  readonly wordDeck: () => () => string;
+  readonly randSentence: () => string;
+  readonly randBetweenDate: (span: {from: Date; to: Date}) => Date;
+  readonly randFirstName: () => string;
+  readonly randLastName: () => string;
+  readonly randCity: () => string;
+  readonly randStreetName: () => string;
+  readonly randStateAbbr: () => string;
+  readonly randZipCode: () => string;
+  readonly randEmail: () => string;
+};
+
+const drawsWith = (roll: Roll): Draws => {
+  const rand = <Card>(pool: readonly Card[]): Card => pool[Math.floor(roll() * pool.length)];
+  const randNumber = ({min, max}: {min: number; max: number}): number => min + Math.floor(roll() * (max - min + 1));
   // a random comparator leaves the order to each engine's sort, so a seed would deal Node one deck and Firefox another
-  const swapped = <T>(cards: readonly T[], at: number, other: number): readonly T[] =>
+  const swapped = <Card>(cards: readonly Card[], at: number, other: number): readonly Card[] =>
     cards.map((card, place) => place === at ? cards[other] : place === other ? cards[at] : card);
-  const shuffled = <T>(pool: readonly T[]): readonly T[] =>
+  const shuffled = <Card>(pool: readonly Card[]): readonly Card[] =>
     Array.from({length: Math.max(pool.length - 1, 0)}, (_, step) => pool.length - 1 - step)
-      .reduce((cards, at) => swapped(cards, at, Math.floor(rolled() * (at + 1))), pool);
-  const decked = <T>(pool: readonly T[]): () => T => {
-    const deck = store<readonly T[], 'dealt'>({
-      slice: {initial: [], reduce: dealt => dealt.length > 1 ? dealt.slice(1) : shuffled(pool)}
-    });
+      .reduce((cards, at) => swapped(cards, at, Math.floor(roll() * (at + 1))), pool);
+  const decked = <Card>(pool: readonly Card[]): () => Card => {
+    const deck = store<readonly Card[], DeckChange<Card>>({slice: {initial: [], reduce: dealing}});
     return () => {
-      deck.dispatch('dealt');
+      deck.dispatch(deck.state.length > 1 ? cardDealt() : deckShuffled(shuffled(pool)));
       return deck.state[0];
     };
   };
   const randWord = (): string => rand(words);
   const randSentence = (): string => {
-    const length = randNumber({min: 6, max: 12});
-    const [head, ...rest] = Array.from({length}, randWord);
+    const [head, ...rest] = Array.from({length: randNumber({min: 6, max: 12})}, randWord);
     return `${head[0].toUpperCase()}${head.slice(1)} ${rest.join(' ')}.`;
   };
   const randParagraph = (): string => Array.from({length: randNumber({min: 3, max: 6})}, randSentence).join(' ');
-  return {rand, randNumber, decked, randWord, randSentence, randParagraph, wordDeck: (): () => string => decked(words)};
+  return {
+    rand, randNumber, randParagraph, decked, randSentence,
+    wordDeck: () => decked(words),
+    randBetweenDate: ({from, to}) => new Date(from.getTime() + roll() * (to.getTime() - from.getTime())),
+    randFirstName: decked(firstNames),
+    randLastName: decked(lastNames),
+    randCity: () => rand(cities),
+    randStreetName: () => rand(streets),
+    randStateAbbr: () => rand(states),
+    randZipCode: () => String(randNumber({min: 10000, max: 99999})),
+    randEmail: () => `${rand(firstNames).toLowerCase()}.${rand(lastNames).toLowerCase()}@example.com`
+  };
 };
 
-export const {rand, randNumber, decked, randWord, randSentence, randParagraph, wordDeck} = drawsWith(roll);
-
-export const seeded = (phrase: string) => drawsWith(rollFrom(hashOf(phrase)));
-
-export const randFirstName: () => string = decked(firstNames);
-export const randLastName: () => string = decked(lastNames);
-export const randCity = (): string => rand(cities);
-export const randStreetName = (): string => rand(streets);
-export const randStateAbbr = (): string => rand(states);
-export const randZipCode = (): string => String(randNumber({min: 10000, max: 99999}));
-export const randEmail = (): string =>
-  `${rand(firstNames).toLowerCase()}.${rand(lastNames).toLowerCase()}@example.com`;
+export const fibs = {
+  seeded: (phrase: string): Draws => drawsWith(rollFrom(hashOf(phrase))),
+  shared: drawsWith(() => rollInUse.state()),
+  seed: (phrase: string): void => rollInUse.dispatch(reseeded(rollFrom(hashOf(phrase)))),
+  news
+};

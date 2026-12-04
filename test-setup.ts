@@ -4,11 +4,11 @@ import '@testing-library/jest-dom/vitest';
 import {afterAll, afterEach, beforeAll, beforeEach, expect, vi} from 'vitest';
 import 'vitest-location-mock';
 import {faker} from '@faker-js/faker';
-import {seed} from '@components/fibs';
+import {fibs} from '@components/fibs';
 import {server} from '@__test_support/server';
 
 faker.seed(1978);
-seed('the same draw every run');
+fibs.seed('the same draw every run');
 
 beforeAll(() => server.listen({onUnhandledRequest: 'error'}));
 afterEach(() => {
