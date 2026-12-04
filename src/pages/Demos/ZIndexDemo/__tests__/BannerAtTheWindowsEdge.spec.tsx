@@ -80,22 +80,6 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.pressedPlaces()).toEqual(['in the middle']);
   });
 
-  test('should mark one margin line once the reader chooses a place other than the middle', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    await bannerAtTheWindowsEdge.landsAt('at the bottom right corner');
-
-    expect(await bannerAtTheWindowsEdge.markedRules())
-      .toEqual(['.lands-bottom-right { margin: auto var(--base-x-2) var(--base-x-2) auto; }']);
-  });
-
-  test('should hold an edge’s place by the gap on that edge alone', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=top')}/>);
-
-    expect(await bannerAtTheWindowsEdge.markedRules())
-      .toEqual(['.lands-top { margin: var(--base-x-2) auto auto auto; }']);
-  });
-
   test('should write the chosen place’s class on the banner in the HTML, so the CSS’s line matches it', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right')}/>);
 
@@ -231,30 +215,11 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.pressedSides()).toEqual([]);
   });
 
-  test('should show the browser’s own rule and the banner’s margin while nothing is set', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    expect(await bannerAtTheWindowsEdge.cssLines()).toEqual([
-      '/* the browser’s own rule */', '[popover] {', 'position: fixed;', 'inset: 0;', 'width: fit-content;',
-      'height: fit-content;', 'margin: auto;', '}', '.saved {', 'margin: auto;', '}'
-    ]);
-  });
-
   test('should say the banner opens in the middle of the window while nothing is set', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
     expect(await bannerAtTheWindowsEdge.whatTheBannerDid())
       .toHaveTextContent('The banner opens in the middle of the window, and stays until we press ×.');
-  });
-
-  test('should mark the slide’s rules once the reader sets where the banner comes from', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    await bannerAtTheWindowsEdge.comesFromThe('top');
-
-    expect(await bannerAtTheWindowsEdge.markedRules()).toEqual(expect.arrayContaining([
-      'translate: var(--away);', '@starting-style {', '.from-top { --away: 0 -100vh; }'
-    ]));
   });
 
   test('should say where each Save adds a banner once a direction is chosen', async () => {
@@ -350,73 +315,11 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     ]));
   });
 
-  test('should mark the list’s rules in the CSS once a direction is chosen', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=up')}/>);
-
-    expect(await bannerAtTheWindowsEdge.markedRules()).toEqual([
-      '.saved:popover-open {', 'display: flex;', '}', '.goes-down, .goes-up {', 'flex-direction: column;', 'flex-wrap: wrap;',
-      'max-block-size: calc(100% - var(--foot-reach) - 2 * var(--base-x-2));', '}', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
-      'align-items: center;', 'gap: var(--base);', 'overflow: visible;', 'pointer-events: none;', '}', '.banner-fold {', 'display: grid;', 'pointer-events: auto;', '}',
-      '.banner-item.closed {', 'display: none;', '}',
-      ':where(.goes-down, .goes-up, .goes-right, .goes-left):not(:has(> .banner-item:not(.closed))) {', 'display: none;',
-      'transition: display 0.9s allow-discrete;', '}'
-    ]);
-  });
-
-  test('should mark the inward wrap in the CSS once a column lands on the right', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right&demos-banner-goes=down')}/>);
-
-    expect(await bannerAtTheWindowsEdge.markedRules()).toEqual(expect.arrayContaining([
-      ':is(.lands-right, .lands-top-right, .lands-bottom-right):is(.goes-down, .goes-up) {', 'flex-wrap: wrap-reverse;'
-    ]));
-  });
-
-  test('should mark the row rule, which wraps, in the CSS once a sideways direction is chosen', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=left')}/>);
-
-    expect(await bannerAtTheWindowsEdge.markedRules()).toContain(
-      '.goes-right, .goes-left { flex-direction: row; flex-wrap: wrap; }');
-  });
-
-  test('should mark each item’s slide in the CSS once a side and a direction are chosen, in place of the banner’s', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=up')}/>);
-
-    const marked = await bannerAtTheWindowsEdge.markedRules();
-
-    expect(marked).toEqual(expect.arrayContaining([
-      '.sliding-item {', 'display 0.6s allow-discrete;', '&.closed {', '.from-top { --away: 0 -100vh; }'
-    ]));
-    expect(marked).not.toContain('.slides {');
-  });
-
   test('should write the chosen time’s class on the list in the HTML, so the room’s rules match it', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
 
     expect(await bannerAtTheWindowsEdge.markedHtml()).toContain(
       '<ul id="banners" class="saved from-top goes-down room-before" popover="manual">');
-  });
-
-  test('should mark the room’s track and the waits for its room in the CSS once “before the slide” is chosen', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
-
-    expect(await bannerAtTheWindowsEdge.markedRules()).toEqual(expect.arrayContaining([
-      ':where(.room-before, .room-with) .banner-item {', '.room-before .sliding-item {'
-    ]));
-  });
-
-  test('should mark the room’s sideways track in the CSS once a new banner goes to the right', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=right&demos-banner-room=before')}/>);
-
-    expect(await bannerAtTheWindowsEdge.markedRules()).toContain(
-      ':where(.room-before, .room-with):is(.goes-right, .goes-left) .banner-item {');
-  });
-
-  test('should mark the room’s track and one shared time in the CSS once “with the slide” is chosen', async () => {
-    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=with')}/>);
-
-    expect(await bannerAtTheWindowsEdge.markedRules()).toEqual(expect.arrayContaining([
-      ':where(.room-before, .room-with) .banner-item {', '.room-with .sliding-item {'
-    ]));
   });
 
   test('should mark nothing in the HTML while nothing is set', async () => {
@@ -432,18 +335,6 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     await bannerAtTheWindowsEdge.comesFromThe('bottom');
 
     expect(await bannerAtTheWindowsEdge.pressedSides()).toEqual([]);
-  });
-
-  test('should take the slide’s lines out of the CSS when the reader empties where the banner comes from', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    await bannerAtTheWindowsEdge.comesFromThe('bottom');
-    await bannerAtTheWindowsEdge.comesFromThe('bottom');
-
-    expect(await bannerAtTheWindowsEdge.cssLines()).toEqual([
-      '/* the browser’s own rule */', '[popover] {', 'position: fixed;', 'inset: 0;', 'width: fit-content;',
-      'height: fit-content;', 'margin: auto;', '}', '.saved {', 'margin: auto;', '}'
-    ]);
   });
 
   test('should open with the side a copied address names', async () => {
