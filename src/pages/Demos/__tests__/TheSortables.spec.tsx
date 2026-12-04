@@ -280,7 +280,7 @@ describe('the native drag sort tutorial’s steps', () => {
     expect(recipeFolds.stepTitles(story)).toEqual([
       'Arm the drag from its grip',
       'Keep which item is held in state, not in the drag’s payload',
-      'Accept the drop, or the platform takes it back',
+      'Accept the drop, or the platform calls it off',
       'A swap counts once the pointer is a quarter of the way into a neighbor',
       'Commit inside the crossing',
       'Fade the lifted card almost away',
@@ -298,7 +298,7 @@ describe('the native drag sort tutorial’s steps', () => {
     expect(recipeFolds.stepTitles(story)).toEqual([
       'Arm the drag from its grip',
       'Keep which item is held in state, not in the drag’s payload',
-      'Accept the drop, or the platform takes it back',
+      'Accept the drop, or the platform calls it off',
       'Stash the landing, settle after the drag',
       'Fade the lifted card almost away',
       'Slide every moved item home on release',
