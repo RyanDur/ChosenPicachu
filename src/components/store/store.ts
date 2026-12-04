@@ -27,11 +27,16 @@ type Storing<State, Action> = {
 export const store = <State, Action>(
   {slice: {initial, reduce: reducer}, middleware = []}: Storing<State, Action>
 ): Store<State, Action> => {
+  // eslint-disable-next-line no-restricted-syntax -- the store is the one module that holds state between events
   let held: Held<State, Action> = {state: initial, listeners: []};
+  const keep = (next: Held<State, Action>): void => {
+    // eslint-disable-next-line no-restricted-syntax -- the store's one write
+    held = next;
+  };
   const current = (): State => held.state;
   const hold = (state: State, action: Action): void => {
     const previous = held.state;
-    held = {...held, state};
+    keep({...held, state});
     held.listeners.forEach(listener => listener(previous, current, dispatchThroughMiddleware, action));
   };
 
@@ -50,9 +55,9 @@ export const store = <State, Action>(
     },
     dispatch: dispatchThroughMiddleware,
     subscribe: (listener: Listener<State, Action>) => {
-      held = {...held, listeners: [...held.listeners, listener]};
+      keep({...held, listeners: [...held.listeners, listener]});
       return () => {
-        held = {...held, listeners: held.listeners.filter(heard => heard !== listener)};
+        keep({...held, listeners: held.listeners.filter(heard => heard !== listener)});
       };
     }
   });
