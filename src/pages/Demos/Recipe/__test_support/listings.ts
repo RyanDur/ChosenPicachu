@@ -11,6 +11,10 @@ export const listings = {
   headed: (holder: HTMLElement, heading: string): HTMLElement => within(holder).getByRole('figure', {name: heading}),
   noteNumbers: (listing: HTMLElement): string[] =>
     within(within(listing).getByRole('list')).getAllByRole('listitem').map(note => numbersIn(note)[0]),
+  steps: (listing: HTMLElement): string[][] =>
+    within(within(listing).getByRole('list')).getAllByRole('listitem')
+      .map(piece => within(piece).getAllByRole('paragraph').map(({textContent}) => textContent))
+      .map(([note, when]) => [note.split(/[.:]/)[0], when]),
   linksInNote: (listing: HTMLElement, number: string): (string | null)[][] => {
     const note = within(within(listing).getByRole('list')).getAllByRole('listitem')
       .filter(item => numbersIn(item)[0] === number)[0];
