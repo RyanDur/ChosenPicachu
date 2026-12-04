@@ -33,7 +33,10 @@ const subscribeTo = (product: string): string => JSON.stringify({
   channels: [{name: 'matches', product_ids: [product]}]
 });
 
-const numberIn = (text: string): number => has(text.trim()) ? Number(text) : Number.NaN;
+const numberIn = (text: string): number => {
+  const read = Number(text);
+  return has(text.trim()) && Number.isFinite(read) ? read : Number.NaN;
+};
 
 const toTrade = (row: TradeRow): Maybe<Trade> => {
   const price = numberIn(row.price);
