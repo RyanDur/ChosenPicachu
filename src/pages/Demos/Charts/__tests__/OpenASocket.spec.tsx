@@ -294,10 +294,10 @@ describe('the open a socket part', () => {
     expect(appAddress.shown()).toBe(chartPageAt('price'));
   });
 
-  test('sends the reader back to part 1, where a WebSocket is defined', async () => {
+  test('sends the reader back to part 1, which first uses a WebSocket', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.follow('WebSocket');
+    await openASocket.follow('part 1');
 
     expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
     expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart'));
