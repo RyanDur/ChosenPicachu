@@ -211,6 +211,35 @@
           }
         },
         {
+          "matchingUrlPattern": "/ChosenPicachu/demos/drag\\-and\\-drop/where\\-it\\-may\\-land/$",
+          "assertions": {
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "resource-summary:document:size": [
+              "error",
+              {
+                "maxNumericValue": 4608
+              }
+            ],
+            "resource-summary:stylesheet:size": [
+              "error",
+              {
+                "maxNumericValue": 24576
+              }
+            ],
+            "resource-summary:script:size": [
+              "error",
+              {
+                "maxNumericValue": 146432
+              }
+            ]
+          }
+        },
+        {
           "matchingUrlPattern": "/ChosenPicachu/gallery/\\?gallery-tab=vam$",
           "assertions": {
             "categories:accessibility": [
