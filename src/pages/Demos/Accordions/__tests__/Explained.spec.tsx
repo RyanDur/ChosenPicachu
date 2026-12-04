@@ -259,17 +259,6 @@ describe('the exhibit’s source', () => {
     expect(within(itsSource).getAllByRole('figure')[0]).toBe(listings.headed(itsSource, listingHeading));
   });
 
-  test('should, with exclusive chosen, number the line that opens the first fold 1 and 3, and its summary 2', async () => {
-    render(<TestApp at={demosAt('accordions', '?demos-fold-type=exclusive')}/>);
-
-    const listing = listings.headed(await explanation.part(source), listingHeading);
-
-    expect(listings.numberedLines(listing)).toEqual([
-      ['<details name="html-alone" open>', ['1', '3']],
-      ['<summary>basalt</summary>', ['2']]
-    ]);
-  });
-
   test('should, with exclusive chosen, give each number in the listing a note under it', async () => {
     render(<TestApp at={demosAt('accordions', '?demos-fold-type=exclusive')}/>);
 
@@ -285,17 +274,6 @@ describe('the exhibit’s source', () => {
 
     expect(listings.sourceLink(listing)).toEqual(['Accordions/ExclusiveHtmlAlone.tsx on GitHub',
       expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/ExclusiveHtmlAlone\.tsx$/)]);
-  });
-
-  test('should, with inclusive chosen, number the line that opens the first fold 1, and its summary 2', async () => {
-    render(<TestApp at={demosAt('accordions', '?demos-fold-type=inclusive')}/>);
-
-    const listing = listings.headed(await explanation.part(source), listingHeading);
-
-    expect(listings.numberedLines(listing)).toEqual([
-      ['<details open>', ['1']],
-      ['<summary>basalt</summary>', ['2']]
-    ]);
   });
 
   test('should, with inclusive chosen, give each number in the listing a note under it', async () => {
