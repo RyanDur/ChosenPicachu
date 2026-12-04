@@ -24,7 +24,7 @@ test('the list written inside card A, at z-index 9999, opens under card B', asyn
   await expect(exhibit.verdict).toHaveText('The list opens under card B.');
 });
 
-test('the same list written outside, with the same 9999, opens over card B', async ({page}) => {
+test('the same list written outside card A opens over card B', async ({page}) => {
   const exhibit = nestingExhibit(page);
   await page.goto(address);
   await exhibit.stepsTo('3 · The list inside');

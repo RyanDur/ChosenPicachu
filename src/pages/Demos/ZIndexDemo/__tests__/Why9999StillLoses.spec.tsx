@@ -9,6 +9,15 @@ const stillLoses = 'z-index/why-9999-still-loses';
 const title = 'Why 9999 still loses';
 
 describe('why 9999 still loses, on its own page', () => {
+
+  test('should leave the sample marked where nothing was marked, once a step changes it', async () => {
+    render(<TestApp at={demosAt(stillLoses)}/>);
+    expect(await contextInside.marks()).toEqual([]);
+
+    await contextInside.stepsTo('2 · A context inside');
+
+    expect(await contextInside.marks()).not.toEqual([]);
+  });
   test('should say its place in the z-index book', async () => {
     render(<TestApp at={demosAt(stillLoses)}/>);
 
