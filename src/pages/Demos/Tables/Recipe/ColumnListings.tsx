@@ -14,6 +14,8 @@ import {
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {maybeTaughtAt} from '@pages/Demos/Charts';
 import {tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
@@ -78,8 +80,10 @@ const sharedPieces = <>
     <PieceNote when="Runs once for each drag, on pointerdown.">The lift. It runs when the pointer goes down on a header.
       The first and the last column are anchored, so for those it leaves at once. <code
       className="monospaced">setPointerCapture</code> tells the browser to keep sending this header the pointer’s
-      moves, wherever the pointer goes. Then it takes the survey, the one measurement of the table, and notes where the
-      pointer was.</PieceNote>
+      moves, wherever the pointer goes. <code className="monospaced">maybe</code> wraps the header’s table in a <DemoLink
+      to={maybeTaughtAt}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
+      className="monospaced">map</code> runs only when it holds the table. Then it takes the survey, the one
+      measurement of the table, and notes where the pointer was.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(surveySource, 'const bounded = (')}/></PieceCode>
