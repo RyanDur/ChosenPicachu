@@ -59,7 +59,7 @@
 
   --page-inset: var(--base-x-3);
 
-  /* media lines. var() cannot appear inside @media, so the sheets write these numbers by hand and lines.spec.ts holds them to these. */
+  /* var() cannot appear inside @media */
   --no-gutters: 1547px;
   --nav-in-a-row: 1100px;
   --search-under-the-title: 600px;

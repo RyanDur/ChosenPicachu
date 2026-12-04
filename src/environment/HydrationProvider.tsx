@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren, startTransition, useEffect, useState} from 'react';
 import {hydration} from '@components';
 
-// a page drawn at build time is taken over by the script, and React's first draw over it must match the document;
-// the draw that follows hydration may not yield, so what the script changes then arrives in a transition
+// React's first draw over a page drawn at build time must match the document, and the draw that follows
+// hydration may not yield
 export const HydrationProvider: FC<PropsWithChildren> = ({children}) => {
   const [taken, take] = useState(false);
   useEffect(() => startTransition(() => take(true)), []);

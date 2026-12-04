@@ -36,8 +36,7 @@ declare global {
   }
 }
 
-// the build pre-renders the pages in Node, where there is no env.js, so they are drawn from the values env.js is built
-// from
+// the build pre-renders the pages in Node, where there is no env.js
 export const environment: Environment = import.meta.env.SSR
   ? __BUILT_ENVIRONMENT__
   : {

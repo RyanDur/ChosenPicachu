@@ -14,7 +14,7 @@ type Placed = {
   readonly x: number;
 };
 
-// A monospace face advances 0.6em a character, so a run's width follows from the one size its text is set at.
+// A monospace face advances 0.6em a character
 const codeSize = 8;
 const advance = codeSize * 0.6;
 const runSpacing = 5;

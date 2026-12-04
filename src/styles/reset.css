@@ -5,10 +5,8 @@
   box-sizing: border-box;
 }
 
-/* Elements with load-bearing UA styles stay untouched on purpose:
-   dialog's margin and placement (auto-centering), template and datalist
-   (hidden by default), progress and meter (native widgets), [popover]
-   hiding on any element. */
+/* The page relies on the UA styles of dialog (margin and placement), template and datalist (hidden), progress and
+   meter (native widgets) and [popover] (hidden). */
 html, body, main, div, span, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 a, abbr, address, cite, code, data,
@@ -115,13 +113,13 @@ h1, h2, h3, h4, h5, h6, p {
   }
 }
 
-/* :root, not html, so a drawing written as an image file, whose root is its svg, reads the same size and face */
+/* a drawing loaded as an image file has its svg as its root */
 :root {
   font-size: 62.5%;
   font-family: Arial, sans-serif;
 }
 
-/* clip, not hidden: a hidden box is a scroll container, so scrolling to a step inside an opening fold would scroll the fold */
+/* a box with overflow hidden is a scroll container, so scrolling to a step inside it scrolls the box */
 details::details-content {
   block-size: 0;
   overflow-x: visible;

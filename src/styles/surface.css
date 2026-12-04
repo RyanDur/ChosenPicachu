@@ -83,7 +83,7 @@
     box-shadow: initial;
   }
 }
-/* no filter on a hung piece, at rest or lifted: WebKit left the page's top-left corner unpainted while one was on the wall (2edcb100) */
+/* WebKit left the page's top-left corner unpainted while a hung piece with a filter was on the wall (2edcb100) */
 .hung { box-shadow: var(--shadow-far) var(--shadow), var(--shadow-near) var(--dark-shadow); }
 .backdrop { background: var(--backdrop); }
 

@@ -19,8 +19,7 @@ const whenEntered = (send: (field: HTMLInputElement) => void) => (event: Keyboar
   if (event.key === 'Enter' && not(confirmsAComposition(event))) send(event.currentTarget);
 };
 
-// A browser blurs the focused field when the whole window loses focus, as when a phone reader switches apps,
-// so only a move to something else on the page counts as leaving the field
+// A browser blurs the focused field when the whole window loses focus, as when a phone reader switches apps
 const whenLeftForThePage = (pageHasFocus: () => boolean) =>
   (send: (field: HTMLInputElement) => void) => (event: FocusEvent<HTMLInputElement>) => {
     if (pageHasFocus()) send(event.currentTarget);
@@ -34,8 +33,7 @@ const refusedGoesBackTo = (shown: number) => (field: HTMLInputElement): boolean 
   return false;
 };
 
-// A change sent from inside the open popover moves the page while Page may hold the focus,
-// and react-dom leaves a focused number field's default as it was, so the row that sent it puts Page there itself
+// react-dom leaves a focused number field's default as it was
 const pageFieldShows = (page: number) => (sentFrom: HTMLElement): void => {
   maybe(sentFrom.closest('fieldset'))
     .mBind(fieldset => maybe(fieldset.elements.namedItem('gallery-page')))

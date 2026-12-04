@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Snippet, lines, Line, CodeFile} from '@pages/Demos/Recipe';
 
-// sand ships only its built files, so its source is carved by hand from the commit the installed 10.0.0 was built from
+// sand ships only its built files
 const sandUtil: CodeFile = {
   path: 'src/lib/util/index.ts',
   owner: 'sand',

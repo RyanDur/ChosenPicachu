@@ -137,8 +137,7 @@ const frameCss = () => ({
   }
 });
 
-// a drawing loaded as an image cannot read the page's style sheets, so its frames are written as files carrying the
-// site's own
+// a drawing loaded as an image cannot read the page's style sheets
 /** @returns {import('vite').Plugin} */
 const drawings = () => {
   const siteSheets = ['./src/styles/reset.css', './src/styles/colors.css', './src/styles/spacing.css', './src/styles/typography.css',
@@ -274,7 +273,6 @@ const pagesAsPublished = () => ({
   }
 });
 
-// https://vitejs.dev/config/
 module.exports = defineConfig(({mode}) => ({
   base: '/ChosenPicachu/',
   css: {

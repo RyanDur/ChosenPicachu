@@ -5,8 +5,7 @@ import {stageEnvironment} from './lighthouse/stage-environment.mjs';
 
 const port = maybe(process.env.STAGE_PORT).orElse('4520');
 
-// the Feedback slot and the chart's product are drawn into the page, and React throws a page away whose markup
-// differs from what its script draws (#418), so the build takes them from the env.js the stage will serve
+// React throws away a page whose markup differs from what its script draws (#418)
 const {feedbackToken, tradeProduct} = stageEnvironment(Number(port));
 const asTheStageServesIt = {
   ...process.env,
