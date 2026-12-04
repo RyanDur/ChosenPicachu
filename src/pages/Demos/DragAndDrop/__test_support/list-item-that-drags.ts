@@ -22,9 +22,6 @@ export const listItemThatDrags = {
       .map(anchor => [computeAccessibleName(anchor), anchor.getAttribute('href')]),
   exhibitIn: async (): Promise<HTMLElement | null> =>
     within(await thePart()).queryByRole('region', {name: 'The item that lifts'}),
-  items: async (): Promise<HTMLElement[]> =>
-    within(within(await theExhibit()).getByRole('figure', {name: 'The window · press an item and pull'}))
-      .getAllByRole('listitem'),
   eachItemIs: async (choice: KindOfItemIs): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: choice})),
   chosen: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('radio', {checked: true}),
