@@ -11,6 +11,8 @@ const lastWordOfLine = /^(.*\S)( +)([^\s<>{}]+)$/;
 const firstWordOfLine = /^([^\s<>{}]+) +(\S.*)$/;
 const breakThenWord = /^[ \t]*\n\s*[\p{L}\p{N}]/u;
 const wordThenBreak = /[\p{L}\p{N}][ \t]*\n\s*$/u;
+const onlyABreak = /^\s*\n\s*$/;
+const proseOnTheLine = /^[ \t]*\S/;
 
 /** A space held in `{' '}` at a line's end, which JSX needs only because the break sits beside an element. */
 /** @type {import('eslint').Rule.RuleModule} */
@@ -65,10 +67,20 @@ const breaksBetweenWords = {
       .map(({type, openingElement}) => type === 'JSXElement' && openingElement.selfClosing === true
         && openingElement.name.type === 'JSXIdentifier' && /^[A-Z]/.test(openingElement.name.name))
       .orElse(false);
+    /**
+     * @param {any} element
+     * @returns {boolean}
+     */
+    const proseCarriesOnAfter = element => maybe(element.parent?.children)
+      .mBind(children => maybe(children[children.indexOf(element) + 1]))
+      .map(next => next.type === 'JSXText' && proseOnTheLine.test(next.value))
+      .orElse(false);
     return {
       JSXText: text => {
         const siblings = text.parent.children;
         const at = siblings.indexOf(text);
+        const breaksInsideInlineProse = onlyABreak.test(text.value) && proseCarriesOnAfter(text.parent);
+        if (breaksInsideInlineProse) return context.report({node: text, messageId: 'beside'});
         const joinedAfter = (showsWords(siblings[at - 1]) || selfClosingComponent(siblings[at - 1]))
           && breakThenWord.test(text.value);
         const joinedBefore = showsWords(siblings[at + 1]) && wordThenBreak.test(text.value);

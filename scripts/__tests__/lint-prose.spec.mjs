@@ -20,9 +20,23 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     {name: 'should accept a quotation mark that ends the line before an element', code: 'const said = <p>\n  read “\n  <a href="/">the record</a>”\n</p>;'},
     {name: 'should accept a space held mid-line', code: 'const said = <p>\n  read the{\' \'}<a href="/">record</a>\n</p>;'},
     {name: 'should accept a line break held at a line\'s end, which a code sample keeps', code: 'const sample = <span>\n  x =&gt;{\'\\n\'}\n</span>;'},
-    {name: 'should leave a space held as an attribute value alone', code: 'export const said = <abbr title={\' \'}\n  className="term"/>;'}
+    {name: 'should leave a space held as an attribute value alone', code: 'export const said = <abbr title={\' \'}\n  className="term"/>;'},
+    {name: 'should accept an expression on its own line before a block element closes', code: 'const said = <p>\n  {count}\n</p>;'},
+    {name: 'should accept an inline element that closes on its own line at the end of its block', code: 'const said = <p>\n  read <a href="/">part {n}\n  </a>\n</p>;'}
   ],
   invalid: [
+    {
+      name: 'should refuse a break between an expression and a closing tag when the prose carries on after the tag',
+      code: 'const said = <p>\n  in <a href="/">part {n}\n  </a> carry a volume\n</p>;',
+      output: null,
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should refuse a break between an element and a closing tag when the prose carries on after the tag',
+      code: 'const said = <p>\n  in <a href="/">part <b>three</b>\n  </a> carry a volume\n</p>;',
+      output: null,
+      errors: [{messageId: 'beside'}]
+    },
     {
       name: 'should refuse a word that starts the line after a self-closing component, which writes words of its own',
       code: 'const said = <p>\n  what <PartLink part="x"/>\n  give: a z-index\n</p>;',
