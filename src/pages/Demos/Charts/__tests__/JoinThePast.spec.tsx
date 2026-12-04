@@ -274,8 +274,8 @@ describe('the listing of the fetch and the join', () => {
     expect(listings.steps(listings.headed(demoPage.part('Join the past to the present'),
       'Script · what it means, and when it runs'))).toEqual([
       ['Ask', 'Runs when the page’s script starts, and again when the reader chooses another period.'],
-      ['The chain', 'Runs once for each period the reader looks at.'],
-      ['Check 1', 'Runs once for each period the reader looks at.'],
+      ['The chain', 'Runs each time the reader chooses a period.'],
+      ['Check 1', 'Runs each time the reader chooses a period.'],
       ['Check 2', 'Runs when the answer arrives.'],
       ['Check 3', 'Runs on every answer the exchange said yes to.'],
       ['Check 4', 'Runs on every body that was JSON.'],
