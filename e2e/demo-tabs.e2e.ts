@@ -23,7 +23,7 @@ test('a reader who follows a tab from a page reached with a dial lands on the ta
 
   await page.getByRole('navigation', {name: 'demos'}).getByRole('link', {name: 'Accordions'}).click();
 
-  await expect(page).toHaveURL(/\/demos\/accordions\/.*[?&]demos-world=vanilla(&|$)/);
+  await expect(page).toHaveURL(/\/demos\/accordions\/\?demos-world=vanilla$/);
 });
 
 test('a reader on a part’s page follows the charts tab to its page', async ({page}) => {
