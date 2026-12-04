@@ -16,28 +16,28 @@ type Joined = {
 };
 
 const thePeriod = Period.hour;
-const aBucket = periods.bucketMilliseconds[thePeriod];
+const bucketMilliseconds = periods.bucketMilliseconds[thePeriod];
 const shown = 7;
 const messagesAtTheStart = 9;
 
 type Prices = Pick<Candle, 'open' | 'high' | 'low' | 'close'>;
 
-const fetchedAt = (bucketsBefore: number, prices: Prices): Candle =>
-  ({openedAt: madeUpFeed.opening - bucketsBefore * aBucket, ...prices, volume: 1});
+const fetchedCandle = (bucketsBefore: number, prices: Prices): Candle =>
+  ({openedAt: madeUpFeed.opening - bucketsBefore * bucketMilliseconds, ...prices, volume: 1});
 
 const fetchedCandles: readonly Candle[] = [
-  fetchedAt(4, {open: 98, high: 101, low: 97, close: 100}),
-  fetchedAt(3, {open: 100, high: 102, low: 99, close: 99}),
-  fetchedAt(2, {open: 99, high: 100, low: 96, close: 97}),
-  fetchedAt(1, {open: 97, high: 101, low: 97, close: 100}),
-  fetchedAt(0, {open: 100, high: 104, low: 100, close: 103}),
-  fetchedAt(-1, {open: 103, high: 105, low: 101, close: 102})
+  fetchedCandle(4, {open: 98, high: 101, low: 97, close: 100}),
+  fetchedCandle(3, {open: 100, high: 102, low: 99, close: 99}),
+  fetchedCandle(2, {open: 99, high: 100, low: 96, close: 97}),
+  fetchedCandle(1, {open: 97, high: 101, low: 97, close: 100}),
+  fetchedCandle(0, {open: 100, high: 104, low: 100, close: 103}),
+  fetchedCandle(-1, {open: 103, high: 105, low: 101, close: 102})
 ];
 
 const liveCandles = (): readonly Candle[] => candles.bucketTrades(
   Array.from({length: messagesAtTheStart}, (_, at) => madeUpFeed.messageAt(at))
     .flatMap(({text}) => coinbase.decodeTrade(text).map(trade => [trade]).orElse([])),
-  aBucket);
+  bucketMilliseconds);
 
 const seeds: Record<Past, readonly Candle[]> = {'fetched': fetchedCandles, 'not-fetched': []};
 
