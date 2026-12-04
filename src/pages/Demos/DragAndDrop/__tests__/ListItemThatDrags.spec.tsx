@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {appAddress} from '@__test_support/address';
-import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demoPage, demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {listItemThatDrags} from '@pages/Demos/DragAndDrop/__test_support';
 
 describe('the drag sort tab’s first part, a list item that drags', () => {
@@ -31,6 +31,12 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('A list item that drags');
+  });
+
+  test('should say on its tab that its one part takes about a minute', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    expect(await demoPage.findSays('One part, about 1 minute.')).toBeInTheDocument();
   });
 
   test('should lead back to the z-index tab and on to the charts tab', async () => {
