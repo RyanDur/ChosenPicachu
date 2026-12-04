@@ -1,10 +1,10 @@
 import {render} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demoPage, demosAt, dials} from '@pages/Demos/__test_support';
 import {tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
 
-const onTheVanillaBuild = '?demos-world=vanilla';
-const theSlicesPage = demosAt('tables/the-slices', onTheVanillaBuild);
+const theSlicesPage = demosAt('tables/the-slices', '?demos-world=vanilla');
 
 describe('the stories the table is sliced into', () => {
   test('the slices’ page tells six stories in order, each with why the trader wants it and what they said', async () => {
@@ -59,19 +59,64 @@ describe('the stories the table is sliced into', () => {
       'The trader said: “always comparing the same few things”']);
   });
 
-  test('each story links to the part that builds it, with the build carried', async () => {
+  test('the first story takes the reader to part 4, Read the market in a table, on the build they chose', async () => {
     render(<TestApp at={theSlicesPage}/>);
-
     await tablesTab.place();
 
-    expect(tableStories.links()).toEqual([
-      ['Part 4 builds this story', demosAt('tables/the-still-table', onTheVanillaBuild)],
-      ['Part 5 builds this story', demosAt('tables/the-live-table-and-the-store', onTheVanillaBuild)],
-      ['Part 6 builds this story', demosAt('tables/column', onTheVanillaBuild)],
-      ['Part 7 builds this story', demosAt('tables/row', onTheVanillaBuild)],
-      ['Part 8 builds this story', demosAt('tables/menu', onTheVanillaBuild)],
-      ['Part 9 builds this story', demosAt('tables/resize', onTheVanillaBuild)]
-    ]);
+    await tableStories.followToItsPart(1);
+
+    expect(await demoPage.findTitle('Read the market in a table')).toBeVisible();
+    expect(await dials.choice('world', 'Vanilla')).toBeChecked();
+  });
+
+  test('the second story takes the reader to part 5, Watch the market live, on the build they chose', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+    await tablesTab.place();
+
+    await tableStories.followToItsPart(2);
+
+    expect(await demoPage.findTitle('Watch the market live')).toBeVisible();
+    expect(await dials.choice('world', 'Vanilla')).toBeChecked();
+  });
+
+  test('the third story takes the reader to part 6, Move a column, on the build they chose', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+    await tablesTab.place();
+
+    await tableStories.followToItsPart(3);
+
+    expect(await demoPage.findTitle('Move a column')).toBeVisible();
+    expect(await dials.choice('world', 'Vanilla')).toBeChecked();
+  });
+
+  test('the fourth story takes the reader to part 7, Move a row, on the build they chose', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+    await tablesTab.place();
+
+    await tableStories.followToItsPart(4);
+
+    expect(await demoPage.findTitle('Move a row')).toBeVisible();
+    expect(await dials.choice('world', 'Vanilla')).toBeChecked();
+  });
+
+  test('the fifth story takes the reader to part 8, Order the rows by a measure, on the build they chose', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+    await tablesTab.place();
+
+    await tableStories.followToItsPart(5);
+
+    expect(await demoPage.findTitle('Order the rows by a measure')).toBeVisible();
+    expect(await dials.choice('world', 'Vanilla')).toBeChecked();
+  });
+
+  test('the sixth story takes the reader to part 9, Widen a column, on the build they chose', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+    await tablesTab.place();
+
+    await tableStories.followToItsPart(6);
+
+    expect(await demoPage.findTitle('Widen a column')).toBeVisible();
+    expect(await dials.choice('world', 'Vanilla')).toBeChecked();
   });
 
   test('the story for the whole feature comes before the six', async () => {
@@ -84,12 +129,13 @@ describe('the stories the table is sliced into', () => {
     expect(tableStories.wholeStoryAndCardsInOrder()).toEqual(['The story', 'the stories']);
   });
 
-  test('the slices’ page links the word story to the z-index part that teaches it, with the build carried', async () => {
+  test('the word story takes the reader to the z-index part that teaches it', async () => {
     render(<TestApp at={theSlicesPage}/>);
-
     await tablesTab.place();
 
-    expect(demoPage.signpost('story')).toHaveAttribute('href', demosAt('z-index/lets-build-this-feature', onTheVanillaBuild));
+    await userEvent.click(demoPage.signpost('story'));
+
+    expect(await demoPage.findTitle('Let’s build this feature')).toBeVisible();
   });
 
   test('the slices’ page opens on what a story says', async () => {
