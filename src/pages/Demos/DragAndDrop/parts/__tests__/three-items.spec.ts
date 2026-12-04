@@ -11,6 +11,13 @@ describe('the three items', () => {
     expect(order).toEqual(['B', 'C', 'A']);
   });
 
+  it('move an item lifted from lower in the list up to where it lands', () => {
+    const {order} = after(true,
+      {type: 'started', on: 'C'}, {type: 'over', on: 'A'}, {type: 'dropped', on: 'A', carried: 'C'});
+
+    expect(order).toEqual(['C', 'A', 'B']);
+  });
+
   it('keep their order when the list does not move a drop', () => {
     const {order} = after(false,
       {type: 'started', on: 'A'}, {type: 'over', on: 'C'}, {type: 'dropped', on: 'C', carried: 'A'});
