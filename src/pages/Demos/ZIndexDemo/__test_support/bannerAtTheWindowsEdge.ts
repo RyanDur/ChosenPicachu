@@ -63,15 +63,10 @@ export const bannerAtTheWindowsEdge = {
   pressedTimings: async (): Promise<string[]> => within(await itsRoomOpens())
     .queryAllByRole('button', {pressed: true}).map(({textContent}) => textContent ?? ''),
   itsRoomOpens: async (named: Timing): Promise<void> => userEvent.click(await timing(named)),
-  cssLines: async (): Promise<string[]> => exhibitReads.cssLines(await exhibitRegion()),
   htmlLines: async (): Promise<string[]> => exhibitReads.htmlLines(await exhibitRegion()),
   markedHtml: async (): Promise<string[]> => {
     const [html] = exhibitReads.htmlSamples(await exhibitRegion());
     return exhibitReads.markedLines(html);
-  },
-  markedRules: async (): Promise<string[]> => {
-    const [css] = exhibitReads.cssSamples(await exhibitRegion());
-    return exhibitReads.markedLines(css);
   },
   whatTheBannerDid: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the banner did'}),
