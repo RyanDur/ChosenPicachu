@@ -44,6 +44,35 @@ describe('the chart, drawn by the feed', () => {
     expect(await groupTradesIntoBuckets.result()).toHaveTextContent(atTheStart);
   });
 
+  test('with the connection open, the drawing changes as trades arrive', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+    await groupTradesIntoBuckets.result();
+
+    await groupTradesIntoBuckets.wait(aSecondAndAHalf * 4);
+
+    expect(await groupTradesIntoBuckets.drawingSays(/^lowest close: 95\. /)).toBeInTheDocument();
+  });
+
+  test('while the connection is closed, the drawing holds still', async () => {
+    render(<TestApp at={whileClosed}/>);
+    await groupTradesIntoBuckets.result();
+
+    await groupTradesIntoBuckets.wait(aSecondAndAHalf * 4);
+
+    expect(await groupTradesIntoBuckets.drawingSays(/^lowest close: 97\. /)).toBeInTheDocument();
+  });
+
+  test('a trade in the newest minute changes only the newest bucket', async () => {
+    render(<TestApp at={whileClosed}/>);
+    await groupTradesIntoBuckets.bringTheNextMessage(4);
+    await groupTradesIntoBuckets.drawingSays(/^lowest close: 95\. /);
+
+    await groupTradesIntoBuckets.bringTheNextMessage();
+
+    expect(await groupTradesIntoBuckets.drawingSays(/^lowest close: 97\. /)).toBeInTheDocument();
+    expect(await groupTradesIntoBuckets.result()).toHaveTextContent(/^12 trades so far, in 5 live buckets\./);
+  });
+
   test('brings one message for each press while the connection is closed', async () => {
     render(<TestApp at={whileClosed}/>);
 
