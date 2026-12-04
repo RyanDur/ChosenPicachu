@@ -6,7 +6,7 @@ import {demoPage, demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_suppo
 import {listItemThatDrags} from '@pages/Demos/DragAndDrop/__test_support';
 
 describe('the drag sort tab’s first part, a list item that drags', () => {
-  test('should be the first of the drag sort parts listed, and while it is the only one, part 1 of 1', async () => {
+  test('should say in its head that it is part 1 of 1', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(await listItemThatDrags.place()).toHaveTextContent('Drag sort · part 1 of 1');
