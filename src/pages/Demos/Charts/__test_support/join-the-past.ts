@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {heldClock} from '@__test_support/heldClock';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The past, then the live trades'});
 
@@ -17,6 +18,14 @@ export const joinThePast = {
     within(await theExhibit()).getByRole('status', {name: 'In this drawing:'}),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
-  choose: async (past: 'not fetched yet' | 'fetched'): Promise<void> =>
-    userEvent.click(within(await theExhibit()).getByRole('radio', {name: past}))
+  choose: async (pill: 'not fetched yet' | 'fetched' | 'open' | 'closed'): Promise<void> =>
+    userEvent.click(within(await theExhibit()).getByRole('radio', {name: pill})),
+  bringTheNextMessage: async (times = 1): Promise<void> => {
+    const bring = within(await theExhibit()).getByRole('button', {name: 'bring the next message'});
+    await [...Array(times).keys()].reduce(async (brought: Promise<void>) => {
+      await brought;
+      await userEvent.click(bring);
+    }, Promise.resolve());
+  },
+  wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds)
 };

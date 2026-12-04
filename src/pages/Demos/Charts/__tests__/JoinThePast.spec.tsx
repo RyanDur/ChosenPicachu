@@ -6,6 +6,10 @@ import {joinThePast} from '@pages/Demos/Charts/__test_support';
 
 const thePastPage = chartPageAt('join-the-past');
 const notFetchedYet = chartPageAt('join-the-past', '?demos-past=not-fetched');
+const whileClosed = chartPageAt('join-the-past', '?demos-connection=closed');
+const aSecondAndAHalf = 1500;
+const theNewMinute = ['08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
+  '09:00 106 live', '09:01 107 live', '09:02 102 live', '09:03 97 live'];
 
 describe('the past, then the live trades', () => {
   test('with the past fetched, gives each minute one box, fetched before the live ones begin', async () => {
@@ -58,6 +62,54 @@ describe('the past, then the live trades', () => {
     await joinThePast.choose('not fetched yet');
 
     expect(await appAddress.movedOnFrom(thePastPage)).toBe(notFetchedYet);
+  });
+});
+
+describe('the live trades', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({toFake: ['setInterval', 'clearInterval']});
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  test('while the connection is open, a trade in a new minute adds a live box on the right, and the oldest leaves '
+    + 'from the left', async () => {
+    render(<TestApp at={thePastPage}/>);
+    await joinThePast.minutes();
+
+    await joinThePast.wait(aSecondAndAHalf * 2);
+
+    expect((await joinThePast.minutes()).slice(0, 7)).toEqual(theNewMinute);
+  });
+
+  test('while the connection is closed, no box is added as time passes', async () => {
+    render(<TestApp at={whileClosed}/>);
+    await joinThePast.minutes();
+
+    await joinThePast.wait(aSecondAndAHalf * 3);
+
+    expect((await joinThePast.minutes()).slice(0, 7)).toEqual([
+      '08:56 100 fetched', '08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
+      '09:00 106 live', '09:01 107 live', '09:02 102 live'
+    ]);
+  });
+
+  test('a trade the reader brings in a new minute adds its live box', async () => {
+    render(<TestApp at={whileClosed}/>);
+
+    await joinThePast.bringTheNextMessage(2);
+
+    expect((await joinThePast.minutes()).slice(0, 7)).toEqual(theNewMinute);
+  });
+
+  test('keeps the reader’s choice of the connection in the address', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.choose('closed');
+
+    expect(await appAddress.movedOnFrom(thePastPage)).toBe(whileClosed);
   });
 });
 

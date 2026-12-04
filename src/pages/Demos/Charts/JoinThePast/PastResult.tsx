@@ -1,16 +1,21 @@
 import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {ResultLine} from '../../Exhibit';
+import {useFeed} from '../OpenASocket';
 import {thePast} from './the-past';
 
 const FetchedCount: FC = () => {
-  const {fetchedCount, liveCount, meetAt} = thePast.joined(thePast.seeds.fetched);
+  const [{arrived}] = useFeed();
+  const {fetchedCount, liveCount, meetAt} = thePast.joined(thePast.seeds.fetched, arrived);
   return `${fetchedCount} fetched candles, then ${liveCount} live ones.${meetAt
     .map(openedAt => ` They meet at ${thePast.clockTime(openedAt)}.`).orElse('')}`;
 };
 
-const NotFetchedCount: FC = () =>
-  `Only the live candles so far: ${thePast.joined(thePast.seeds['not-fetched']).liveCount}. The chart starts at the minute the reader arrived.`;
+const NotFetchedCount: FC = () => {
+  const [{arrived}] = useFeed();
+  return `Only the live candles so far: ${thePast.joined(thePast.seeds['not-fetched'], arrived).liveCount}. The `
+    + 'chart starts at the minute the reader arrived.';
+};
 
 export const PastResult: FC = () => {
   const pastFetched = useControls().past === 'fetched';

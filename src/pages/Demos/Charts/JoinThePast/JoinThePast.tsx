@@ -11,6 +11,7 @@ import {candleDefinedAt} from '../candle-defined';
 import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
 import {useControls} from '../../Controls';
+import {ConnectionChoice, FeedProvider} from '../OpenASocket';
 import {PastChoice} from './PastChoice';
 import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
@@ -33,6 +34,7 @@ const ThePastJoined: FC = () =>
       messages.</p>
     <p className="paragraph">Then we join the two. The fetched candles run up to where the live ones begin, the live
       ones follow, and we keep only the chart’s period.</p>
+    <ConnectionChoice/>
     <PastChoice/>
     <TheMinutes/>
     <PastResult/>
@@ -48,12 +50,12 @@ export const JoinThePast: FC = () =>
   <ThePart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
     <PartItself>
       <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
-      <section className="part-demo tutorials">
+      <section className="part-demo tutorials"><FeedProvider>
         <Exhibit name={exhibitName}>
           <ThePastJoined/>
           <PastFoot/>
         </Exhibit>
-      </section>
+      </FeedProvider></section>
       <PartFoot/>
     </PartItself>
   </PartSection></ThePart>;
