@@ -20,8 +20,10 @@ const exhibitName = 'The past, then the live trades';
 const ThePastJoined: FC = () =>
   <section className="join-the-past">
     <p className="paragraph">The exchange also answers plain requests over <Mdn
-      path="Web/API/Fetch_API">HTTP</Mdn>. We ask it once for each period the chart shows, for recent candles, each the
-      size of one bucket of time, and check them as we check the live messages.</p>
+      path="Web/API/Fetch_API">HTTP</Mdn>. Trades are grouped into equal buckets of time, and each bucket becomes one
+      candle: a record of where the price opened, how high and how low it reached, and where it closed. The chart shows
+      one period, the last hour, day or week, as the trader chooses. We ask the exchange once for each period for its
+      recent candles, and check them as we check the live messages.</p>
     <p className="paragraph">Then we join the two. The fetched candles run up to where the live ones begin, the live
       ones follow, and we keep only the chart’s period.</p>
     <PastChoice/>
