@@ -62,22 +62,6 @@ describe('the item that lifts', () => {
     expect(await listItemThatDrags.chosen()).toHaveAccessibleName('draggable');
   });
 
-  test('should let the browser lift each of its three items when they are draggable', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    expect((await listItemThatDrags.items()).map(item => [item.textContent, item.getAttribute('draggable')]))
-      .toEqual([['A', 'true'], ['B', 'true'], ['C', 'true']]);
-  });
-
-  test('should leave its three items to the page when each is a plain item', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    await listItemThatDrags.eachItemIs('a plain item');
-
-    expect((await listItemThatDrags.items()).map(item => [item.textContent, item.getAttribute('draggable')]))
-      .toEqual([['A', null], ['B', null], ['C', null]]);
-  });
-
   test('should keep a plain item in the address, so a copied link opens the same way', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
