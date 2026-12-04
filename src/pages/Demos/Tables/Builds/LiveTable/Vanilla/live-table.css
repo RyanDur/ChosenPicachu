@@ -1,0 +1,3 @@
+.trade-path-drawing {
+  margin-block-end: calc(2 * var(--base-x-2));
+}
