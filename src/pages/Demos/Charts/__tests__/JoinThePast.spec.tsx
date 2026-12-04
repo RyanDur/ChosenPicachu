@@ -52,7 +52,7 @@ describe('the past, then the live trades', () => {
     render(<TestApp at={notFetchedYet}/>);
 
     expect(await joinThePast.announced())
-      .toHaveTextContent(/^Only the live candles so far: 3\. The chart starts at the minute the reader arrived\.$/);
+      .toHaveTextContent(/^3 live candles\. Nothing before them has been fetched\.$/);
   });
 
   test('announces the new count when the reader chooses another past', async () => {
@@ -61,7 +61,7 @@ describe('the past, then the live trades', () => {
     await joinThePast.choose('not fetched yet');
 
     expect(await joinThePast.announced())
-      .toHaveTextContent(/^Only the live candles so far: 3\. The chart starts at the minute the reader arrived\.$/);
+      .toHaveTextContent(/^3 live candles\. Nothing before them has been fetched\.$/);
   });
 
   test('keeps the reader’s choice of the past in the address', async () => {
@@ -151,6 +151,15 @@ describe('the live trades', () => {
     expect((await joinThePast.minutes()).filter(minute => minute.endsWith('fetched, dropped')))
       .toEqual(['09:01 102 fetched, dropped']);
   });
+
+  test('with the past not fetched yet, counts the live candles as they arrive, up to the seven drawn', async () => {
+    render(<TestApp at={notFetchedYet}/>);
+    await joinThePast.minutes();
+
+    await joinThePast.wait(aSecondAndAHalf * 13);
+
+    expect(await joinThePast.announced()).toHaveTextContent(/^7 live candles\. Nothing before them has been fetched\.$/);
+  });
 });
 
 describe('what the part tells the reader', () => {
@@ -169,18 +178,19 @@ describe('what the part tells the reader', () => {
       + 'candles leave from the left as new ones arrive.')).toBeInTheDocument();
   });
 
-  test('with the past not fetched yet, says the left of the chart is empty until the past arrives', async () => {
+  test('with the past not fetched yet, says the drawing holds only live candles until the past is fetched', async () => {
     render(<TestApp at={notFetchedYet}/>);
 
-    expect(await joinThePast.says('Until the past arrives, the left of the chart is empty.')).toBeInTheDocument();
+    expect(await joinThePast.says('Until the past is fetched, the drawing holds only live candles.'))
+      .toBeInTheDocument();
   });
 
   test('with the past fetched, says what in the drawing is made up, and why two fetched candles overlap the live ones', async () => {
     render(<TestApp at={thePastPage}/>);
 
     expect(await joinThePast.inThisDrawing()).toHaveTextContent('In this drawing: the fetched candles and the live '
-      + 'trades are made up. Two of the fetched candles cover minutes the live trades also cover, so the join has '
-      + 'something to drop.');
+      + 'trades are made up. At first, two of the fetched candles cover minutes the live trades also cover, so the '
+      + 'join has something to drop.');
   });
 
   test('with the past not fetched yet, says only the live trades in the drawing are made up', async () => {
@@ -189,10 +199,17 @@ describe('what the part tells the reader', () => {
     expect(await joinThePast.inThisDrawing()).toHaveTextContent(/^In this drawing: the live trades are made up\.$/);
   });
 
-  test('with the past not fetched yet, the foot says the drawing holds only the live candles', async () => {
+  test('with the past not fetched yet, the foot says the drawing holds only live candles, up to the newest seven', async () => {
     render(<TestApp at={notFetchedYet}/>);
 
-    expect(await joinThePast.says('Only the live candles, from the minute the trader arrived.')).toBeInTheDocument();
+    expect(await joinThePast.says('Only live candles, up to the newest 7.')).toBeInTheDocument();
+  });
+
+  test('with the past fetched, the foot says the dashed candles stay while their minutes are drawn', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect(await joinThePast.says('Fetched candles on the left, live ones after them, and the fetched candles the '
+      + 'join dropped at the end, dashed, while their minutes are drawn.')).toBeInTheDocument();
   });
 });
 

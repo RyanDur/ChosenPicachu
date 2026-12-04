@@ -27,7 +27,7 @@ test('a reader chooses “not fetched yet” and finds only the live minutes, ke
 
   await expect(page).toHaveURL(/demos\/charts\/join-the-past\/\?demos-past=not-fetched$/);
   await expect(joinThePast(page).minutes()).toHaveText(['09:00 106 live', '09:01 107 live', '09:02 102 live']);
-  await expect(joinThePast(page).exhibit).toContainText('Only the live candles so far: 3. The chart starts at the minute the reader arrived.');
+  await expect(joinThePast(page).exhibit).toContainText('3 live candles. Nothing before them has been fetched.');
 });
 
 test('with the connection open, a trade in a new minute adds a live box on the right, and the oldest box leaves from the left', async ({page}) => {
