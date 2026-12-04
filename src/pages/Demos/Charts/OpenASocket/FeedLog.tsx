@@ -3,7 +3,7 @@ import {maybe} from '@ryandur/sand';
 import {madeUpFeed} from './made-up-feed';
 import {useFeed} from './useFeed';
 
-export const FeedWindow: FC = () => {
+export const FeedLog: FC = () => {
   const [{newestFirst}] = useFeed();
   const barId = useId();
   return <figure className="little-window card hairline-outline rounded-corners">

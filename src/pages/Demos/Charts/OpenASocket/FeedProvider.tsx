@@ -9,7 +9,7 @@ export const FeedProvider: FC<PropsWithChildren> = ({children}) => {
   const [, dispatch] = arriving;
   useEffect(() => {
     if (connection === 'closed') return undefined;
-    const ticking = setInterval(() => dispatch(feed.messageArrived()), feed.every);
+    const ticking = setInterval(() => dispatch(feed.messageArrived()), feed.arrivesEveryMilliseconds);
     return () => clearInterval(ticking);
   }, [connection, dispatch]);
   return <feeding.Provider value={arriving}>{children}</feeding.Provider>;

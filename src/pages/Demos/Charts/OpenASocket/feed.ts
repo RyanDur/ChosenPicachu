@@ -51,4 +51,6 @@ const said = ({arrived, kept}: Counts, connection: Connection): string =>
   `${arrived} messages so far: ${kept} kept as trades, ${arrived - kept} dropped.` +
   (connection === 'closed' ? ' The connection is closed, so nothing more arrives by itself.' : '');
 
-export const feed = {initial, reduce, messageArrived, messageSent, connectionChosen, said, every: 1500};
+export const feed = {
+  initial, reduce, messageArrived, messageSent, connectionChosen, said, arrivesEveryMilliseconds: 1500
+};
