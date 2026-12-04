@@ -4,6 +4,7 @@ import {computeAccessibleName} from 'dom-accessibility-api';
 import {maybe, not} from '@ryandur/sand';
 import {untilTheTablesTabRenders} from './patience';
 import {inDocumentOrder} from '@__test_support/reading-order';
+import {listingHeadings} from '@pages/Demos/Recipe';
 
 type Headers = {
   readonly columns: HTMLElement[];
@@ -84,7 +85,9 @@ export const tablesTab = {
   needsStated: (): HTMLElement[] => within(whatTheTraderTold()).getAllByRole('definition'),
   whatTheTraderToldShown: (): HTMLElement | null => screen.queryByRole('region', traderToldUs),
   buildsOn: (): HTMLElement => screen.getByRole('region', {name: 'What this tab builds on'}),
-  listingShown: (heading: string): HTMLElement | null => screen.queryByRole('figure', {name: heading}),
+  columnScriptShown: (): HTMLElement | null => maybe(screen.queryByRole('region', {name: 'Move a column'}))
+    .map(part => within(part).queryByRole('figure', {name: listingHeadings.script}))
+    .orNull(),
   recipeShown: (part: string): HTMLElement | null => screen.queryByRole('region', {name: `build it yourself: ${part}`}),
   frame: (): HTMLElement | null => screen.queryByTitle('the living table, in vanilla'),
   findRadios: (name: string): Promise<HTMLElement[]> => screen.findAllByRole('radio', {name, hidden: true}),

@@ -1,5 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, carve, lines} from '../Recipe';
+import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, carve, lines, listingHeadings} from '../Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '@pages/Demos/Charts';
 import {useControls} from '../Controls';
@@ -59,8 +59,6 @@ const opening = <>
   <p className="paragraph">Each time the state changes, we write the rows into the table, and only into the cells whose
     text changed.</p>
 </>;
-
-const scriptHeading = 'Script · under each piece, what it means and when it runs';
 
 const storePieces = <>
   <Piece>
@@ -124,7 +122,7 @@ const storePieces = <>
 </>;
 
 const scriptPieces: Record<World, ReactNode> = {
-  react: <AnnotatedListing heading={scriptHeading}>
+  react: <AnnotatedListing heading={listingHeadings.script}>
     {storePieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -137,7 +135,7 @@ const scriptPieces: Record<World, ReactNode> = {
         up or down, and a screen reader hears the same word.</PieceNote>
     </Piece>
   </AnnotatedListing>,
-  vanilla: <AnnotatedListing heading={scriptHeading}>
+  vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {storePieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(numberCellSource, 'const write =')}/></PieceCode>
@@ -154,7 +152,7 @@ const scriptPieces: Record<World, ReactNode> = {
   </AnnotatedListing>
 };
 
-const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it means and when it changes">
+const stylePieces = <AnnotatedListing heading={listingHeadings.style}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(surfaceCss, "  [data-ticked='up'] {", 'inset 0 calc(-1 * (var(--hairline-x-2)'),

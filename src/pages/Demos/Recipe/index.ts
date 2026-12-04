@@ -21,6 +21,7 @@ export {Codes} from './Codes';
 export {Snippet} from './Snippet';
 export {writtenForThisPage} from './written-for-this-page';
 export {AnnotatedListing} from './AnnotatedListing';
+export {listingHeadings} from './listing-headings';
 export {Piece} from './Piece';
 export {PieceCode} from './PieceCode';
 export {PieceNote} from './PieceNote';

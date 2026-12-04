@@ -1,5 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {AnnotatedListing, carve, InkedLines, Line, lines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
+import {AnnotatedListing, carve, InkedLines, Line, lines, Piece, PieceCode, PieceNote, WorkingCode, listingHeadings} from '../../Recipe';
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
@@ -25,8 +25,6 @@ const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 const sortMenuPart = tableTutorials.ordinalOf('menu');
 const resizePart = tableTutorials.ordinalOf('resize');
 const rowPart = tableTutorials.ordinalOf('row');
-
-const scriptHeading = 'Script · under each piece, what it means and when it runs';
 
 const sharedPieces = <>
   <Piece>
@@ -100,7 +98,7 @@ const reportPiece =
   </Piece>;
 
 const scriptPieces: Record<World, ReactNode> = {
-  react: <AnnotatedListing heading={scriptHeading}>
+  react: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -140,7 +138,7 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     {reportPiece}
   </AnnotatedListing>,
-  vanilla: <AnnotatedListing heading={scriptHeading}>
+  vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
     <Piece>
       <PieceCode><InkedLines label="TS"
@@ -197,7 +195,7 @@ const scriptPieces: Record<World, ReactNode> = {
   </AnnotatedListing>
 };
 
-const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it means and when it changes">
+const stylePieces = <AnnotatedListing heading={listingHeadings.style}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(sortableCss, '.sortable {', '}'), lines.blank,
@@ -213,7 +211,7 @@ const stylePieces = <AnnotatedListing heading="CSS · under each piece, what it 
 
 const underTheRow = (header: readonly Line[]): Line[] => header.map(line => ({...line, text: `    ${line.text}`}));
 
-const markupPieces = <AnnotatedListing heading="HTML · under each piece, what it means and when it changes">
+const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
   <Piece>
     <PieceCode><InkedLines label="HTML" lines={[
       ...carve.between(frameHtml, '<table class="sortable', '<table class="sortable'),
