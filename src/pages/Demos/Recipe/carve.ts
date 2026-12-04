@@ -1,4 +1,4 @@
-import {empty, has, maybe, not} from '@ryandur/sand';
+import {Maybe, empty, has, maybe, not, nothing, some} from '@ryandur/sand';
 import {Line, Sample} from './sample';
 import {lines} from './lines';
 
@@ -26,19 +26,28 @@ const closesTheUnit = (source: string, at: number, closer: Exclude<Closer, ']'>)
     return not('=:{>~+[|'.includes(ahead));
   }).orElse(true);
 
-const opensABlock = (line: string, pending: Closer[]): boolean =>
+const opensABlock = (line: string, pending: readonly Closer[]): boolean =>
   pending.length === 1 && pending[0] === '}' && line.trimEnd().endsWith('{');
 
-const halfAStatement = (line: string): boolean => {
-  const pending: Closer[] = [];
-  for (const glyph of line.split('')) {
-    if (glyph in openers) {
-      pending.push(openers[glyph]);
-    } else if ('})]'.includes(glyph) && pending.pop() !== glyph) {
-      return true;
-    }
-  }
-  return has(pending) && not(opensABlock(line, pending));
+const stacked = (pending: readonly Closer[], glyph: string): Maybe<readonly Closer[]> => {
+  if (glyph in openers) return some([...pending, openers[glyph]]);
+  if (not('})]'.includes(glyph))) return some(pending);
+  return pending[pending.length - 1] === glyph ? some(pending.slice(0, -1)) : nothing();
+};
+
+const halfAStatement = (line: string): boolean => line.split('')
+  .reduce<Maybe<readonly Closer[]>>((pending, glyph) => pending.mBind(open => stacked(open, glyph)), some([]))
+  .either(pending => has(pending) && not(opensABlock(line, pending)), () => true);
+
+type Walk = {readonly pending: readonly Closer[]; readonly end: Maybe<number>};
+
+const walkedTo = (source: string, walk: Walk, glyph: string, at: number): Walk => {
+  if (glyph === ';' && empty(walk.pending)) return {...walk, end: some(at)};
+  if (glyph in openers) return {...walk, pending: [...walk.pending, openers[glyph]]};
+  const closer = walk.pending[walk.pending.length - 1];
+  if (glyph !== closer) return walk;
+  const pending = walk.pending.slice(0, -1);
+  return {pending, end: empty(pending) && closer !== ']' && closesTheUnit(source, at, closer) ? some(at) : nothing()};
 };
 
 const unit = (sample: Sample, anchor: string): Line[] => {
@@ -48,24 +57,9 @@ const unit = (sample: Sample, anchor: string): Line[] => {
     throw new Error(`no unit anchored at "${anchor}"`);
   }
   const start = source.lastIndexOf('\n', found) + 1;
-  const pending: Closer[] = [];
-  let at = found;
-  while (at < source.length) {
-    const glyph = source[at];
-    if (glyph === ';' && empty(pending)) {
-      break;
-    }
-    if (glyph in openers) {
-      pending.push(openers[glyph]);
-    } else if (glyph === pending[pending.length - 1]) {
-      const closer = pending[pending.length - 1];
-      pending.pop();
-      if (empty(pending) && closer !== ']' && closesTheUnit(source, at, closer)) {
-        break;
-      }
-    }
-    at += 1;
-  }
+  const stepped = (walk: Walk, glyph: string, offset: number): Walk =>
+    walk.end.either(() => walk, () => walkedTo(source, walk, glyph, found + offset));
+  const at = source.slice(found).split('').reduce<Walk>(stepped, {pending: [], end: nothing()}).end.orElse(source.length);
   const close = source.indexOf('\n', at);
   return dedented(source.slice(start, close < 0 ? source.length : close).split('\n'), sample, lineAt(source, start));
 };
@@ -101,15 +95,11 @@ const withoutImports = (sample: Sample): Line[] => {
   const lines = sample.text.split('\n');
   const lastImport = lines.reduce((found, line, at) => line.startsWith('import ') ? at : found, -1);
   const belowImports = lines.slice(lastImport + 1);
-  let firstLine = lastImport + 2;
-  while (maybe(belowImports[0]).map(line => line.trim() === '').orElse(false)) {
-    belowImports.shift();
-    firstLine += 1;
-  }
-  while (maybe(belowImports[belowImports.length - 1]).map(line => line.trim() === '').orElse(false)) {
-    belowImports.pop();
-  }
-  return dedented(belowImports, sample, firstLine);
+  const written = (line: string): boolean => line.trim() !== '';
+  const firstWritten = belowImports.findIndex(written);
+  const leading = firstWritten < 0 ? belowImports.length : firstWritten;
+  const lastWritten = belowImports.reduce((found, line, at) => written(line) ? at : found, -1);
+  return dedented(belowImports.slice(leading, lastWritten + 1), sample, lastImport + 2 + leading);
 };
 
 const asideIn = ({text}: Line, note: string): Line =>
