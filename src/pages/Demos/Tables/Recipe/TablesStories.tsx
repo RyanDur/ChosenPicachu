@@ -4,6 +4,9 @@ import {Exercise} from '../../Recipe';
 import {TablePart, tableParts} from '../part-pages';
 import {tableTutorials, Tutorial} from '../tutorial-pages';
 import {tableStories, TableStory} from './table-stories';
+import {kickerLook} from './kickerLook';
+import {SoThat} from './SoThat';
+import {TraderSaid} from './TraderSaid';
 import './TablesStories.css';
 
 type Story = TableStory & {
@@ -44,8 +47,6 @@ const stories: Story[] = [
   }
 ];
 
-const kickerLook = 'caption uppercase muted-ink';
-
 const ordinals = stories.map(({ordinal}) => ordinal);
 const partsBuildingThem = `${Math.min(...ordinals)} to ${Math.max(...ordinals)}`;
 
@@ -70,8 +71,8 @@ export const TablesStories: FC = () => {
             <p className={kickerLook}>Story {index + 1}</p>
             <h3 className="large-body bold">{can}</h3>
           </hgroup>
-          <p className="paragraph">so that {soThat}.</p>
-          <p className="paragraph"><span className="muted-ink">The trader said:</span> <em className="italic">“{said}”</em></p>
+          <SoThat>{soThat}</SoThat>
+          <TraderSaid>{said}</TraderSaid>
           <DemoLink className="paragraph reachable" to={builtAt}>Part {ordinal} builds this story</DemoLink>
         </li>)}
     </ol>
