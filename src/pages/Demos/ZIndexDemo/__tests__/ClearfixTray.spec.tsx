@@ -10,7 +10,7 @@ const title = 'How position places a box';
 
 describe('the clearfix tray, in where Second goes', () => {
   test('should mark the sample once the reader steps to float, where nothing was marked before', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute')}/>);
+    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
     await explanation.part(title);
     expect(clearfixTray.marks()).toHaveLength(0);
 
