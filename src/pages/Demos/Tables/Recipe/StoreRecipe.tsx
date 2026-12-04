@@ -19,6 +19,7 @@ import {livingStories} from '../living-stories';
 import {tableParts} from '../part-pages';
 import {buildRegion} from './build-region';
 import '../../Recipe/Recipe.css';
+import {dials} from '../../ReaderSettings';
 
 const OneState: FC = () => {
   const {world} = useControls();
@@ -38,8 +39,8 @@ const OneState: FC = () => {
     <Reveal>
       <Says>The seam between the worlds is exactly here: the store is identical, and what differs is who
         subscribes. That is the last step of this story.</Says>
-      {world === 'react'
-        ? <>
+      {dials.world(world, {
+        react: () => <>
           <Says>The page’s <Term word="provider">provider</Term>, Trading, creates its store once, with the exchange
             as its middleware, and subscribes to it. The charts and the tables below the provider read the same trades
             and the same arrangement.</Says>
@@ -49,13 +50,15 @@ const OneState: FC = () => {
           <Says><code className="monospaced">useDragSortable</code> creates the table’s own store once, empty, and every
             part inside <code className="monospaced">DragSortable</code>,
             the provider, reads and writes through that one.</Says>
-        </>
-        : <Says>The page and the table split the stores as React does. The page, in boot.ts, builds the trades and the
+        </>,
+        vanilla: () => <Says>The page and the table split the stores as React does. The page, in boot.ts, builds the
+          trades and the
           arrangement in one store with the same exchange as middleware, and
           gives <code className="monospaced">dragSortable</code> two functions that read its columns and
           rows. <code className="monospaced">dragSortable</code> keeps only the hand, empty, as a store of its own.
           Its listeners dispatch the drag, the widths and the moves to the hand, and raise on the table whatever changes
-          the order.</Says>}
+          the order.</Says>
+      })}
       <Codes>
         <Snippet label="TS" lines={[
           ...carve.unit(marketSliceSource, 'export type MarketState'), lines.blank,
@@ -132,15 +135,17 @@ const NamedReads: FC = () => {
         file.</Says>
     </Words>
     <Reveal>
-      {world === 'react'
-        ? <>
+      {dials.world(world, {
+        react: () => <>
           <Says>A header passes a read to useTableRead and gets the answer for the current state. When the
             state changes, it asks again.</Says>
           <Says>Anything a component would derive from state is a read instead, so the component holds no
             arithmetic over the store.</Says>
-        </>
-        : <Says>The table reads the order and the standing from the page’s store, through the two functions it was
-          given, at the moment it needs an answer, so a listener never keeps a stale copy of either.</Says>}
+        </>,
+        vanilla: () => <Says>The table reads the order and the standing from the page’s store, through the two
+          functions it was
+          given, at the moment it needs an answer, so a listener never keeps a stale copy of either.</Says>
+      })}
       <Codes>
         <Snippet label="TS" lines={[
           ...carve.unit(useTableReadSource, 'export const useTableRead'), lines.blank,
@@ -149,12 +154,13 @@ const NamedReads: FC = () => {
           ...carve.unit(readsSource, 'const columnTravels'),
           lines.aside('// the question is the name; the state stays in one file')
         ]}/>
-        {world === 'react'
-          ? <Snippet label="TS" lines={[
+        {dials.world(world, {
+          react: () => <Snippet label="TS" lines={[
             ...carve.between(headerSource, 'const {sorted, data} = useTableRead(tableReads.columnNamed', 'const carried = useTableRead(tableReads.columnHeld'), lines.blank,
             ...carve.between(headerSource, 'const travels = useTableRead(tableReads.columnTravels', 'const travels = useTableRead(tableReads.columnTravels')
-          ]}/>
-          : undefined}
+          ]}/>,
+          vanilla: () => undefined
+        })}
       </Codes>
     </Reveal>
   </Step>;
@@ -177,8 +183,8 @@ const WhoSubscribes: FC = () => {
       <Says>A listener that mirrored the state to a backend would read the action and know exactly what to send.</Says>
     </Words>
     <Reveal>
-      {world === 'react'
-        ? <>
+      {dials.world(world, {
+        react: () => <>
           <Says>The page’s provider and <code className="monospaced">useDragSortable</code> each subscribe through
             useSyncExternalStore, React’s hook for reading a store kept outside React.</Says>
           <Says>So a trade or a move re-renders the page’s rows, and a drag re-renders the carried cells’ marks. The
@@ -187,8 +193,8 @@ const WhoSubscribes: FC = () => {
           <Says>The table raises what the trader did as an event, onColumnMoved, onRowMoved or onSorted, and the page
             dispatches it.</Says>
           <Says>You never touch the page’s elements yourself. You only dispatch what happened.</Says>
-        </>
-        : <>
+        </>,
+        vanilla: () => <>
           <Says>The page listens three times and subscribes once.</Says>
           <Says>The three listeners take the events the table
             raises, <code className="monospaced">column-moved</code>, <code className="monospaced">row-moved</code> and <code className="monospaced">sorted</code>, each dispatched into the arrangement; the one subscription calls <code className="monospaced">reconcile</code> whenever the store changes, and <code className="monospaced">reconcile</code> moves the real cells, touching only the ones whose place changed.</Says>
@@ -196,16 +202,18 @@ const WhoSubscribes: FC = () => {
             custom properties, sets the widths, writes the move report, and tells the page what the table holds.</Says>
           <Says>The store gives every listener the state before the change and a way to read the state now. The page’s
             listener uses the state before the change, the columns as they stood, and keeps nothing of its own.</Says>
-        </>}
+        </>
+      })}
       <Codes>
-        {world === 'react'
-          ? <Snippet label="TS" lines={[
+        {dials.world(world, {
+          react: () => <Snippet label="TS" lines={[
             ...carve.unit(elementSource, 'export const useDragSortable')
-          ]}/>
-          : <Snippet label="TS" lines={[
+          ]}/>,
+          vanilla: () => <Snippet label="TS" lines={[
             ...carve.between(buildSource, 'hand.subscribe(', 'hand.subscribe('), lines.blank,
             ...carve.between(bootSource, "table.addEventListener('column-moved'", 'page.subscribe(previous =>')
-          ]}/>}
+          ]}/>
+        })}
       </Codes>
     </Reveal>
   </Step>;

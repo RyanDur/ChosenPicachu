@@ -5,6 +5,7 @@ import {carve, Codes, lines, Reveal, Sample, Says, Snippet, Step, StepHeading, W
 import {useControls} from '../../../Controls';
 import {Term} from '../Term';
 import {sources} from './sources';
+import {dials} from '../../../ReaderSettings';
 
 export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({rowSource, buildSource}) => {
   const {world} = useControls();
@@ -24,46 +25,50 @@ export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({row
         vertical. One more word: the <Term word="seats">seats</Term> are the seating chart, the rows’ order; a row keeps its key as the seats
         shuffle. The moved row takes its new seat as soon as the pointer is far enough into the next row, and slides
         into it when the reader lets go.</Says>
-      {world === 'react'
-        ? <Says>The grip does the traveling as well as the lifting, and that is Safari’s doing.
+      {dials.world(world, {
+        react: () => <Says>The grip does the traveling as well as the lifting, and that is Safari’s doing.
           The grip takes the pointer at the lift; if the header cell retakes it on the first
           move, WebKit lets the grip’s capture go at once, with no button down, and the drag
           reads that loss as the drop. Chrome lets go lazily, on the next move, so it never
           shows there. The element that lifts is the element that travels, and the loss never
-          fires.</Says>
-        : <Says>The grip does the traveling as well as the lifting: the move, the drop and the capture loss are wired
+          fires.</Says>,
+        vanilla: () => <Says>The grip does the traveling as well as the lifting: the move, the drop and the capture
+          loss are wired
           on the grip itself, never on the cell around it. Safari requires it: when another element takes the pointer,
           WebKit drops the grip’s capture at once, with no button down, and the drag reads that loss as the
-          drop.</Says>}
+          drop.</Says>
+      })}
       {world === 'vanilla' && <Says>In the vanilla build the grip is the button the page writes,
         marked <code className="monospaced">data-row-grip</code>. When boot
         calls <code className="monospaced">dragSortable</code> it attaches the lift, the carry and the arrow keys to
         that button.</Says>}
       <Codes>
-        {world === 'react'
-          ? <Snippet label="HTML" lines={[
+        {dials.world(world, {
+          react: () => <Snippet label="HTML" lines={[
             ...carve.between(sources.grip, '<button', '</button>'),
             lines.aside('{/* focusable by birth; the tabindex is for Safari, whose plain Tab skips buttons */}')
-          ]}/>
-          : <Snippet label="HTML" lines={[
+          ]}/>,
+          vanilla: () => <Snippet label="HTML" lines={[
             ...carve.between(sources.frameHtml, '<button type="button" tabindex="0" data-row-grip', '</button>this minute'),
             lines.aside('<!-- focusable by birth; the tabindex is for Safari, whose plain Tab skips buttons -->')
-          ]}/>}
-        {world === 'react'
-          ? <Snippet label="TS" lines={[
+          ]}/>
+        })}
+        {dials.world(world, {
+          react: () => <Snippet label="TS" lines={[
             ...carve.unit(sources.survey, 'const rowUnder'), lines.blank,
             ...carve.unit(rowSource, 'const beside = '), lines.blank,
             ...carve.between(rowSource, 'onPointerDown={lifting.row(', '{...travel.whileHeld(drag, moved, release)}'),
             lines.aside('{/* the grip lifts and the grip travels; retake the pointer anywhere else and Safari drops it */}')
-          ]}/>
-          : <Snippet label="TS" lines={[
+          ]}/>,
+          vanilla: () => <Snippet label="TS" lines={[
             ...carve.unit(sources.survey, 'const rowUnder'), lines.blank,
             ...carve.unit(buildSource, 'const rowBeside = '), lines.blank,
             ...carve.unit(sources.frameGrip, 'const gripping = '), lines.blank,
             ...carve.unit(sources.frameGrip, 'export const rowGrip = '), lines.blank,
             ...carve.unit(sources.frameParts, 'export const wireParts = '),
             lines.aside('// the grip lifts and the grip travels; retake the pointer anywhere else and Safari drops it')
-          ]}/>}
+          ]}/>
+        })}
       </Codes>
     </Reveal>
   </Step>;

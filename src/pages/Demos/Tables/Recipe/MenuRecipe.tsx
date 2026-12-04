@@ -20,6 +20,7 @@ import '../../Recipe/Recipe.css';
 import {tableTutorials} from '../tutorial-pages';
 import {buildRegion} from './build-region';
 import {tableStories} from './table-stories';
+import {dials} from '../../ReaderSettings';
 
 const SortedDirectly: FC = () => {
   const {world} = useControls();
@@ -32,11 +33,11 @@ const SortedDirectly: FC = () => {
         move: a column or a row, and what it shoved aside.</Says>
     </Words>
     <Reveal>
-      {world === 'react'
-        ? <Says><code className="monospaced">SortMenu</code> is the whole chooser: three buttons naming the three
+      {dials.world(world, {
+        react: () => <Says><code className="monospaced">SortMenu</code> is the whole chooser: three buttons naming the three
           choices, raising <code className="monospaced">onSorted</code> with which column asked for what. React draws the
-          new order on the next frame.</Says>
-        : <>
+          new order on the next frame.</Says>,
+        vanilla: () => <>
           <Says>The toggle and its menu are the button and the menu the page writes,
             marked <code className="monospaced">data-sort-toggle</code> and <code className="monospaced">data-sort-menu</code>. When boot calls <code className="monospaced">dragSortable</code> it finds the menu’s direction buttons and wires each.</Says>
           <Says>When the reader chooses a direction, the handler <code className="monospaced">dragSortable</code> wired
@@ -50,16 +51,18 @@ const SortedDirectly: FC = () => {
             reader what happened. The page
             dispatches the sort into its arrangement and calls <code className="monospaced">reconcile</code>, which
             reseats the rows.</Says>
-        </>}
+        </>
+      })}
       <Codes>
-        {world === 'react'
-          ? <Snippet label="TS" lines={[
+        {dials.world(world, {
+          react: () => <Snippet label="TS" lines={[
             ...carve.between(sources.menu, 'export const SortMenu', '</>;')
-          ]}/>
-          : <Snippet label="TS" lines={[
+          ]}/>,
+          vanilla: () => <Snippet label="TS" lines={[
             ...carve.unit(frameMenus, 'const choosing = '), lines.blank,
             ...carve.unit(frameMenus, 'const choose = ')
-          ]}/>}
+          ]}/>
+        })}
       </Codes>
     </Reveal>
   </Step>;
@@ -115,21 +118,25 @@ const RankStory: FC = () => {
           <Says>In the React world the sample is built from Menu, Entry and Item. Each is a component, a function that
             writes a piece of the page, and each writes one element, as taught in the z-index
             part <PartLink part="why-the-popover-wins"/>.</Says>
-          {world === 'react'
-            ? <Says>Item gives its button the site’s shared classes, looks that live in the site’s shared style sheet
-              and that an element wears by name, and the page passes Menu the menu’s own, as the sample shows.</Says>
-            : <Says>In the vanilla world the buttons carry the same shared classes Item gives them in React, looks
+          {dials.world(world, {
+            react: () => <Says>Item gives its button the site’s shared classes, looks that live in the site’s shared
+              style sheet
+              and that an element wears by name, and the page passes Menu the menu’s own, as the sample shows.</Says>,
+            vanilla: () => <Says>In the vanilla world the buttons carry the same shared classes Item gives them in
+              React, looks
               that live in the site’s shared style sheet and that an element wears by name, and the menu’s own classes
-              are written on it by hand, as the sample shows.</Says>}
+              are written on it by hand, as the sample shows.</Says>
+          })}
           <Codes>
-            {world === 'react'
-              ? <Snippet label="HTML" lines={[
+            {dials.world(world, {
+              react: () => <Snippet label="HTML" lines={[
                 ...carve.between(menuSource, 'className="menu-toggle', 'aria-label={`sort ${column}`}/>'), lines.blank,
                 ...carve.between(menuSource, '<Menu id={`sort-${column}`}', '</Menu>')
-              ]}/>
-              : <Snippet label="HTML" lines={[
+              ]}/>,
+              vanilla: () => <Snippet label="HTML" lines={[
                 ...carve.between(frameTable, '<button type="button" tabindex="0" data-sort-toggle', '</menu>')
-              ]}/>}
+              ]}/>
+            })}
           </Codes>
         </Reveal>
       </Step>
@@ -192,13 +199,14 @@ const RankStory: FC = () => {
             the single signal read from it, and let the glyph be CSS reading that attribute.</Says>
         </Words>
         <Reveal>
-          {world === 'react'
-            ? <Says>The sort is one value in the page’s arrangement, a column name and a
+          {dials.world(world, {
+            react: () => <Says>The sort is one value in the page’s arrangement, a column name and a
               direction. When the page gives the table its columns it marks the sorting one, and
               only that one, so
               the <code className="monospaced">th</code> announces <code className="monospaced">aria-sort</code> from
-              what it was given and the toggle wears the direction’s glyph from that attribute.</Says>
-            : <Says>The sort is one value in the page’s arrangement, a column name and a direction. When the page
+              what it was given and the toggle wears the direction’s glyph from that attribute.</Says>,
+            vanilla: () => <Says>The sort is one value in the page’s arrangement, a column name and a direction. When
+              the page
               calls <code className="monospaced">reconcile</code> after a new
               sort, <code className="monospaced">sortMenus.announceChanged</code> walks the columns and
               calls <code className="monospaced">sortMenus.announce</code> for each one. Given
@@ -207,32 +215,35 @@ const RankStory: FC = () => {
               Given none, it removes the attribute. So the
               sorting <code className="monospaced">th</code> gains <code className="monospaced">aria-sort</code>, and
               every other <code className="monospaced">th</code> loses it. One value holds the sort, so the headers
-              always agree with it.</Says>}
+              always agree with it.</Says>
+          })}
           <Codes>
-            {world === 'react'
-              ? <Snippet label="TS" lines={[
+            {dials.world(world, {
+              react: () => <Snippet label="TS" lines={[
                 ...carve.unit(arrangementSource, 'export type Arrangement'), lines.blank,
                 ...carve.unit(arrangedViewSource, '  columnsOf: arrangement =>')
-              ]}/>
-              : <Snippet label="TS" lines={[
+              ]}/>,
+              vanilla: () => <Snippet label="TS" lines={[
                 ...carve.unit(arrangementSource, 'export type Arrangement'), lines.blank,
                 ...carve.unit(frameMenus, 'const announceChanged = '), lines.blank,
                 ...carve.unit(frameMenus, 'const announce = ')
-              ]}/>}
+              ]}/>
+            })}
             <Snippet label="CSS" lines={[
               ...carve.unit(headerCss, '.sortable .header-cell .menu-toggle::before {'), lines.blank,
               ...carve.unit(headerCss, ".sortable [aria-sort='ascending'] .menu-toggle::before {"), lines.blank,
               ...carve.unit(headerCss, ".sortable [aria-sort='descending'] .menu-toggle::before {"),
               lines.aside('/* the glyph is CSS reading the one attribute; no world writes it */')
             ]}/>
-            {world === 'react'
-              ? <Snippet label="TS" lines={[
+            {dials.world(world, {
+              react: () => <Snippet label="TS" lines={[
                 ...carve.between(headerSource, 'const {sorted, data} = useTableRead(tableReads.columnNamed', '.orElse(tableReads.unknownColumn'), lines.blank,
                 ...carve.between(headerSource, 'aria-sort={sorted}', 'aria-sort={sorted}')
-              ]}/>
-              : <Snippet label="HTML" lines={[
+              ]}/>,
+              vanilla: () => <Snippet label="HTML" lines={[
                 ...carve.between(frameTable, '<th scope="col" class="trades header-cell cell', 'aria-label="sort trades"></button>')
-              ]}/>}
+              ]}/>
+            })}
           </Codes>
         </Reveal>
       </Step>
@@ -278,18 +289,19 @@ const RankStory: FC = () => {
             your drag proceeds from what you saw. Choosing "reset" clears the sort the other way:
             back to the <Term word="seats">seats</Term> as they stood before the sort.</Says>
           <Codes>
-            {world === 'react'
-              ? <Snippet label="TS" lines={[
+            {dials.world(world, {
+              react: () => <Snippet label="TS" lines={[
                 ...carve.unit(arrangementSource, 'const sortEnded'), lines.blank,
                 ...carve.between(arrangementSource, "case 'rowMoved':", "case 'rowMoved':"), lines.blank,
                 ...carve.unit(rowSource, 'const beside = ')
-              ]}/>
-              : <Snippet label="TS" lines={[
+              ]}/>,
+              vanilla: () => <Snippet label="TS" lines={[
                 ...carve.unit(arrangementSource, 'const sortEnded'), lines.blank,
                 ...carve.between(arrangementSource, "case 'rowMoved':", "case 'rowMoved':"), lines.blank,
                 ...carve.unit(buildSource, 'const rowBeside = '),
                 lines.aside('// the pointer’s move and the arrow key’s nudge each carry the standing in their own action; the sort ends as the row moves')
-              ]}/>}
+              ]}/>
+            })}
           </Codes>
         </Reveal>
       </Step>
@@ -303,45 +315,48 @@ const RankStory: FC = () => {
             where ranking the column means something.</Says>
         </Words>
         <Reveal>
-          {world === 'react'
-            ? <Says>The toggle and the menu each stop the <code className="monospaced">pointerdown</code>, so the header
+          {dials.world(world, {
+            react: () => <Says>The toggle and the menu each stop the <code className="monospaced">pointerdown</code>, so the header
               never gets your press. The toggle sits itself at the header’s end edge. And not every column offers a
               menu: a menu exists only where the page writes one inside the header, and
               a <Mdn path="Web/CSS/:has"><code className="monospaced">:has()</code></Mdn> rule on the cell, which
-              matches an element by what it contains, pads for the toggle when one is there.</Says>
-            : <Says>The toggle and the menu each stop the <code className="monospaced">pointerdown</code>, so the header
+              matches an element by what it contains, pads for the toggle when one is there.</Says>,
+            vanilla: () => <Says>The toggle and the menu each stop the <code className="monospaced">pointerdown</code>, so the header
               never gets your press. The toggle sits itself at the header’s end edge. And not every column offers a
               menu: menus exist only where the markup writes them,
               a <Mdn path="Web/CSS/:has"><code className="monospaced">:has()</code></Mdn> rule on the cell, which
               matches an element by what it contains, pads for the toggle when one is there,
               and <code className="monospaced">reconcile</code> reads the sortable set off the table’s markup each time
-              it writes the cells.</Says>}
+              it writes the cells.</Says>
+          })}
           <Says>The toggle’s look is shared
             classes. <code className="monospaced">borderless</code> and <code className="monospaced">unfilled</code> take off the
             browser’s button chrome, <code className="monospaced">muted-ink</code> grays its glyph,
             and <code className="monospaced">attentive</code> fills it with the approach color, the pale green, under
             a hovering pointer and draws the site’s ring when the keyboard reaches it.</Says>
           <Codes>
-            {world === 'react'
-              ? <Snippet label="TS" lines={[
+            {dials.world(world, {
+              react: () => <Snippet label="TS" lines={[
                 ...carve.between(menuSource, 'onPointerDown={event => event.stopPropagation()}',
                   'onPointerDown={event => event.stopPropagation()}'),
                 lines.aside('// on the toggle and on the menu both')
-              ]}/>
-              : <Snippet label="TS" lines={[
+              ]}/>,
+              vanilla: () => <Snippet label="TS" lines={[
                 ...carve.unit(frameMenus, 'const keepingTheColumnStill = '), lines.blank,
                 ...carve.between(frameMenus, "[menu, ...th.querySelectorAll('[data-sort-toggle]')]", "[menu, ...th.querySelectorAll('[data-sort-toggle]')]"),
                 lines.aside('// on the toggle and on the menu both')
-              ]}/>}
-            {world === 'react'
-              ? <Snippet label="HTML" lines={[
+              ]}/>
+            })}
+            {dials.world(world, {
+              react: () => <Snippet label="HTML" lines={[
                 ...carve.between(tableSource, '<Column column="lookback"', '</Column>'),
                 ...carve.between(tableSource, '<DraggableColumn column="trades"', '</DraggableColumn>'), lines.blank,
                 ...carve.unit(baseCss, '    &:has(.menu-toggle) {')
-              ]}/>
-              : <Snippet label="TS" lines={[
+              ]}/>,
+              vanilla: () => <Snippet label="TS" lines={[
                 ...carve.unit(frameColumns, 'const sortable = ')
-              ]}/>}
+              ]}/>
+            })}
             <Snippet label="CSS" lines={[
               ...carve.unit(headerCss, '.sortable .header-cell .menu-toggle {'), lines.blank,
               ...carve.unit(sources.surfaceCss, '.borderless {'), lines.blank,

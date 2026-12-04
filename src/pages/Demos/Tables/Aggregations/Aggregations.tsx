@@ -7,6 +7,7 @@ import {marketReads} from '../../Market';
 import {useMarketDispatch, useMarketRead} from '../../Market/Trading';
 import {arrangements} from '@components/DragSortableTable/model';
 import '../Aggregations.css';
+import {dials} from '../../ReaderSettings';
 
 const LiveTable: FC<PropsWithChildren> = ({children}) => {
   const dispatch = useMarketDispatch();
@@ -25,12 +26,13 @@ export const Aggregations: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => liveFrame.prefetch(), []);
 
   return <section aria-label="live aggregations" className="aggregations padded contained">
-    {world === 'vanilla'
-      ? <HearsTheFrame>
+    {dials.world(world, {
+      react: () => <LiveTable>{children}</LiveTable>,
+      vanilla: () => <HearsTheFrame>
         <TableFrame><LiveTable>{children}</LiveTable></TableFrame>
         <AfterTheFrame>{children}</AfterTheFrame>
       </HearsTheFrame>
-      : <LiveTable>{children}</LiveTable>}
+    })}
     <Explainer>
       The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per
       measure: how many trades arrived, the split of buys and sells, the bitcoin traded, the volume-weighted average

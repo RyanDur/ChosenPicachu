@@ -5,6 +5,7 @@ import {marketRefusal} from './Builds';
 import {stillTableFrame} from './Builds/StillTable/Vanilla';
 import {TableFrame, TableFrameSource} from './Frame';
 import {useMarketSnapshot} from './useMarketSnapshot';
+import {dials} from '../ReaderSettings';
 
 const Refusal: FC = () =>
   <output className="paragraph">
@@ -17,6 +18,7 @@ const ReactStillTable: FC = () =>
     <Refusal/>
   </TableSnapshot>;
 
-export const StillTableInItsWorld: FC = () => useControls().world === 'vanilla'
-  ? <TableFrameSource value={stillTableFrame}><TableFrame><StillTable/></TableFrame></TableFrameSource>
-  : <ReactStillTable/>;
+export const StillTableInItsWorld: FC = () => dials.world(useControls().world, {
+  react: () => <ReactStillTable/>,
+  vanilla: () => <TableFrameSource value={stillTableFrame}><TableFrame><StillTable/></TableFrame></TableFrameSource>
+});
