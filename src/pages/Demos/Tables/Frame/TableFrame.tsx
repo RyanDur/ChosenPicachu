@@ -7,7 +7,7 @@ import {bannerChange, useBannerDispatch} from '@banners';
 import {tableFrame} from './table-frame';
 import {TableFrameSource} from './table-frame-source';
 import {TableFrameChange, tableFrameChange} from './table-frame-change';
-import {FramedTableTold} from './framed-table-told';
+import {useFramedTableTold} from './useFramedTableTold';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
 import './TableFrame.css';
@@ -45,7 +45,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     return () => watcher.disconnect();
   })).orElse(() => undefined), [frame, body]);
 
-  const dispatchHeard = useContext(FramedTableTold).dispatch;
+  const dispatchHeard = useFramedTableTold().dispatch;
   const page = usePageMessages();
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
