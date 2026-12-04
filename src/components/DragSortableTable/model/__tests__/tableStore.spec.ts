@@ -74,10 +74,10 @@ describe('the table store', () => {
     const store = tableStore();
 
     expect(() => {
-      (store as {dispatch: unknown}).dispatch = () => undefined;
+      Object.defineProperty(store, 'dispatch', {value: () => undefined});
     }).toThrow(TypeError);
     expect(() => {
-      (store as {state: unknown}).state = tableState.resting;
+      Object.defineProperty(store, 'state', {value: tableState.resting});
     }).toThrow(TypeError);
   });
 
