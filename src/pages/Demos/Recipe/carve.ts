@@ -59,7 +59,8 @@ const unit = (sample: Sample, anchor: string): Line[] => {
   const start = source.lastIndexOf('\n', found) + 1;
   const stepped = (walk: Walk, glyph: string, offset: number): Walk =>
     walk.end.either(() => walk, () => walkedTo(source, walk, glyph, found + offset));
-  const at = source.slice(found).split('').reduce<Walk>(stepped, {pending: [], end: nothing()}).end.orElse(source.length);
+  const at = source.slice(found).split('')
+    .reduce<Walk>(stepped, {pending: [], end: nothing()}).end.orElse(source.length);
   const close = source.indexOf('\n', at);
   return dedented(source.slice(start, close < 0 ? source.length : close).split('\n'), sample, lineAt(source, start));
 };
@@ -95,7 +96,7 @@ const withoutImports = (sample: Sample): Line[] => {
   const lines = sample.text.split('\n');
   const lastImport = lines.reduce((found, line, at) => line.startsWith('import ') ? at : found, -1);
   const belowImports = lines.slice(lastImport + 1);
-  const written = (line: string): boolean => line.trim() !== '';
+  const written = (line: string): boolean => has(line.trim());
   const firstWritten = belowImports.findIndex(written);
   const leading = firstWritten < 0 ? belowImports.length : firstWritten;
   const lastWritten = belowImports.reduce((found, line, at) => written(line) ? at : found, -1);
