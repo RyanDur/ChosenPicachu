@@ -47,7 +47,7 @@ export const OpenASocket: FC = () =>
   <ThePart value={chartsBookPlace.partOf(chartsBook.openASocket)}><PartSection>
     <PartItself>
       <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.openASocket].says}</p></PartOpening>
-      <section className="part-demo tutorials"><FeedProvider>
+      <section className="part-demo tutorials"><FeedProvider part={chartsBook.openASocket}>
         <Exhibit name={exhibitName}>
           <TheFeed/>
           <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> A connection that stays open, and the

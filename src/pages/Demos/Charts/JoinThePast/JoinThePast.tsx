@@ -51,7 +51,7 @@ export const JoinThePast: FC = () =>
   <ThePart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
     <PartItself>
       <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
-      <section className="part-demo tutorials"><FeedProvider>
+      <section className="part-demo tutorials"><FeedProvider part={chartsBook.joinThePast}>
         <Exhibit name={exhibitName}>
           <ThePastJoined/>
           <PastFoot/>
