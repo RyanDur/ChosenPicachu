@@ -30,7 +30,7 @@ export const listItemThatDrags = {
   resultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
     within(await theExhibit()).queryByRole('status', {name: label}),
   marksInTheHtml: async (): Promise<HTMLElement[]> =>
-    exhibitSamples.marksIn(exhibitSamples.htmlSamples(await theExhibit())),
+    exhibitSamples.marksIn(exhibitSamples.html(await theExhibit())),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
   foot: async (): Promise<HTMLElement> => within(await theExhibit()).getAllByRole('paragraph')
     .filter(({textContent}) => (textContent ?? '').startsWith('The item that lifts.'))[0]

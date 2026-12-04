@@ -12,9 +12,9 @@ const marksIn = (samples: HTMLElement[]): HTMLElement[] => {
 };
 
 export const exhibitSamples = {
-  cssSamples: (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'CSS'),
-  htmlSamples: (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'HTML'),
-  scriptSamples: (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'TS'),
+  css: (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'CSS'),
+  html: (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'HTML'),
+  script: (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(exhibit, 'TS'),
   marksIn,
   markedWords: (marks: HTMLElement[]): string[] => marks.map(({textContent}) => (textContent ?? '').trim())
 };
