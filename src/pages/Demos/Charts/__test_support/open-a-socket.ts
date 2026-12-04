@@ -4,6 +4,8 @@ import {heldClock} from '@__test_support/heldClock';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The messages, as they arrive'});
 
+const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Open a socket'});
+
 const theFeed = async (): Promise<HTMLElement> =>
   within(await theExhibit()).getByRole('list', {name: 'A made-up feed · the newest message is at the top'});
 
@@ -11,17 +13,19 @@ const messagesIn = async (): Promise<HTMLElement[]> => within(await theFeed()).q
 
 export const openASocket = {
   place: async (): Promise<HTMLElement> =>
-    within(await screen.findByRole('region', {name: 'Open a socket'})).getByText(/^Charts · part /),
+    within(await thePart()).getByText(/^Charts · part /),
   messages: async (): Promise<string[]> => (await messagesIn()).map(message => message.textContent ?? ''),
   dropped: async (): Promise<string[]> => (await messagesIn())
     .filter(message => (message.textContent ?? '').includes('dropped: '))
     .map(message => message.textContent ?? ''),
   newest: async (): Promise<string> => (await messagesIn())[0]?.textContent ?? '',
   trace: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^the newest message: /),
+  countsReadInOrder: async (): Promise<string[]> =>
+    (await theExhibit()).textContent?.match(/\d+ messages so far/g) ?? [],
   result: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByText(/ messages so far: /, {ignore: 'output, script, style'}),
   announced: async (): Promise<HTMLElement> =>
-    within(await theExhibit()).getByRole('status', {name: 'what the feed kept'}),
+    within(await thePart()).getByRole('status', {name: 'what the feed kept'}),
   heardWhile: async (act: () => Promise<void>): Promise<string[]> => {
     const region = await openASocket.announced();
     const replaced: string[] = [];
