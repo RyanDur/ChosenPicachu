@@ -3,12 +3,12 @@ import {sources} from './sources';
 import {carve, Codes, Line, lines, Mdn, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
 
 const throughItsDrop = (carved: Line[]): Line[] => {
-  const drop = carved.findIndex(({text}) => text.includes('onDrop='));
-  const closing = carved.findIndex(({text}, at) => drop >= 0 && at > drop && text.includes('}}'));
-  if (closing < 0) {
+  const onDropAt = carved.findIndex(({text}) => text.includes('onDrop='));
+  const closingAt = carved.findIndex(({text}, at) => onDropAt >= 0 && at > onDropAt && text.includes('}}'));
+  if (closingAt < 0) {
     throw new Error('no onDrop block closes in the list');
   }
-  return carved.slice(0, closing + 1);
+  return carved.slice(0, closingAt + 1);
 };
 
 export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({listSource, itemSource}) =>
