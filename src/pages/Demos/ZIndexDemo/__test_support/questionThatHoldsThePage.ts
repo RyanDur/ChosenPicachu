@@ -23,5 +23,10 @@ export const questionThatHoldsThePage = {
     within(await exhibitRegion()).getByRole('status', {name: 'how the way works'}),
   resultLine: async (label: ResultLabel): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: label}),
-  scriptSamples
+  scriptSamples,
+  markedWords: async (): Promise<string[]> => {
+    const region = await exhibitRegion();
+    const samples = [...exhibitReads.htmlSamples(region), ...exhibitReads.scriptSamples(region)];
+    return exhibitReads.markedWords(exhibitReads.marksIn(samples));
+  }
 };

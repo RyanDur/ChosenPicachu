@@ -16,6 +16,16 @@ describe('the menu beside its button, in let’s build this feature', () => {
     expect(await menuBesideItsButton.marks()).not.toHaveLength(0);
   });
 
+  test('should mark another part of the sample once the reader adds the second placement', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+    await menuBesideItsButton.stepsTo('2 · Anchor it');
+    const anchored = await menuBesideItsButton.markedWords();
+
+    await menuBesideItsButton.stepsTo('3 · A second placement');
+
+    expect(await menuBesideItsButton.markedWords()).not.toEqual(anchored);
+  });
+
   test('should say the list follows its button once the reader anchors the list', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 

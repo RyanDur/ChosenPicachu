@@ -37,6 +37,53 @@ describe('the menu in the top layer, in why the popover wins', () => {
   });
 });
 
+describe('the marks in the menu in the top layer, in why the popover wins', () => {
+  test('should mark another part of the CSS once the reader gives card one z-index 9999', async () => {
+    render(<TestApp at={demosAt(popoverWins)}/>);
+    const before = await menuInTheTopLayer.markedWords();
+
+    await menuInTheTopLayer.togglesCardOne();
+
+    expect(await menuInTheTopLayer.markedWords()).not.toEqual(before);
+  });
+
+  test('should mark another part of the CSS once the reader takes card one’s 9999 away', async () => {
+    render(<TestApp at={demosAt(popoverWins, '?demos-card-one-z=9999')}/>);
+    const raised = await menuInTheTopLayer.markedWords();
+
+    await menuInTheTopLayer.togglesCardOne();
+
+    expect(await menuInTheTopLayer.markedWords()).not.toEqual(raised);
+  });
+
+  test('should mark another part of the CSS once the reader places the list in the top corner', async () => {
+    render(<TestApp at={demosAt(popoverWins)}/>);
+    const leftAlone = await menuInTheTopLayer.markedWords();
+
+    await menuInTheTopLayer.placesTheList('top corner');
+
+    expect(await menuInTheTopLayer.markedWords()).not.toEqual(leftAlone);
+  });
+
+  test('should mark another part of the CSS once the reader places the list in the bottom middle', async () => {
+    render(<TestApp at={demosAt(popoverWins)}/>);
+    const leftAlone = await menuInTheTopLayer.markedWords();
+
+    await menuInTheTopLayer.placesTheList('bottom middle');
+
+    expect(await menuInTheTopLayer.markedWords()).not.toEqual(leftAlone);
+  });
+
+  test('should mark another part of the CSS once the reader places the list in the bottom corner', async () => {
+    render(<TestApp at={demosAt(popoverWins)}/>);
+    const leftAlone = await menuInTheTopLayer.markedWords();
+
+    await menuInTheTopLayer.placesTheList('bottom corner');
+
+    expect(await menuInTheTopLayer.markedWords()).not.toEqual(leftAlone);
+  });
+});
+
 const theAnchorComesLater =
   /To place the list against its button we need an anchor, and the steps further down this page use one\.$/;
 

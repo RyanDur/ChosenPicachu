@@ -25,5 +25,7 @@ export const menuInTheTopLayer = {
     within(await exhibitRegion()).getByRole('status', {name: 'Where we meet it:'}),
   paragraphOpening: async (opening: string): Promise<HTMLElement | undefined> =>
     within(await exhibitRegion()).getAllByRole('paragraph')
-      .find(({textContent}) => (textContent ?? '').startsWith(opening))
+      .find(({textContent}) => (textContent ?? '').startsWith(opening)),
+  markedWords: async (): Promise<string[]> =>
+    exhibitReads.markedWords(exhibitReads.marksIn(exhibitReads.cssSamples(await exhibitRegion())))
 };

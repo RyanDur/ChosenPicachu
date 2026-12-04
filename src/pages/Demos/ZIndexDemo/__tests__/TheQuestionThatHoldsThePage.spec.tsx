@@ -26,6 +26,24 @@ describe('the question that holds the page, in a modal with the dialog element',
     expect(await questionThatHoldsThePage.scriptSamples()).toEqual([]);
   });
 
+  test('should mark another part of the samples once the reader opens the dialog with show()', async () => {
+    render(<TestApp at={demosAt(aModal)}/>);
+    const withCommand = await questionThatHoldsThePage.markedWords();
+
+    await questionThatHoldsThePage.opensWith('show()');
+
+    expect(await questionThatHoldsThePage.markedWords()).not.toEqual(withCommand);
+  });
+
+  test('should mark another part of the samples once the reader goes back to command="show-modal"', async () => {
+    render(<TestApp at={demosAt(aModal, '?demos-opens-with=show')}/>);
+    const withShow = await questionThatHoldsThePage.markedWords();
+
+    await questionThatHoldsThePage.opensWith('command="show-modal"');
+
+    expect(await questionThatHoldsThePage.markedWords()).not.toEqual(withShow);
+  });
+
   test('should tell what the dialog did in a line of its own', async () => {
     render(<TestApp at={demosAt(aModal)}/>);
 
