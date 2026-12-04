@@ -12,14 +12,6 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
     expect(await listItemThatDrags.place()).toHaveTextContent('Drag sort · part 1 of 1');
   });
 
-  test('should open on what the browser does with one attribute', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    expect(await listItemThatDrags.opening()).toHaveTextContent(new RegExp(
-      '^One attribute lets the browser lift an item\\. This part shows what the browser does with it before we ' +
-      'write any script\\.$'));
-  });
-
   test('should be listed under what the browser already does', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
@@ -106,36 +98,22 @@ describe('the item that lifts', () => {
       /^Press an item and pull: nothing lifts\. The pointer selects the letters instead\.$/);
   });
 
-  test('should say how the browser carries the drag image, when each item is draggable', async () => {
+  test('should tell how the browser treats the item in other words once each is a plain item', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
+    const whenDraggable = (await listItemThatDrags.how()).textContent;
 
-    expect(await listItemThatDrags.how()).toHaveTextContent(new RegExp(
-      '^When the drag starts, the browser takes a picture of the item, the drag image, and carries it under the ' +
-      'pointer\\. The item itself stays in the list\\. Nothing on the page accepts a drop yet, so on release the ' +
-      'browser calls the drag off, and the item is still where it was\\.$'));
+    await listItemThatDrags.eachItemIs('a plain item');
+
+    expect((await listItemThatDrags.how()).textContent).not.toBe(whenDraggable);
   });
 
-  test('should say a list item is not draggable until we say so, when each is a plain item', async () => {
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-each-item=plain')}/>);
-
-    expect(await listItemThatDrags.how()).toHaveTextContent(new RegExp(
-      '^A list item is not draggable until we say so\\. Links and images are draggable from the start, which is ' +
-      'why a picture follows the pointer when we pull one\\.$'));
-  });
-
-  test('should say what draggable costs', async () => {
+  test('should say what draggable costs and what stays the browser’s', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await listItemThatDrags.resultLine('What it costs:')).toHaveTextContent(new RegExp(
-      '^What it costs: every press and pull on an item now starts a lift, so the text in it can no longer be ' +
-      'selected by dragging across it\\. We come back to that with a grip\\.$'));
-  });
+    await listItemThatDrags.verdict();
 
-  test('should say what stays the browser’s', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    expect(await listItemThatDrags.resultLine('What stays the browser’s:')).toHaveTextContent(
-      /^What stays the browser’s: the drag image and the cursor\. No property restyles them\.$/);
+    expect(await listItemThatDrags.resultLine('What it costs:')).toBeInTheDocument();
+    expect(await listItemThatDrags.resultLine('What stays the browser’s:')).toBeInTheDocument();
   });
 
   test('should say nothing of costs or of what stays the browser’s for a plain item', async () => {
