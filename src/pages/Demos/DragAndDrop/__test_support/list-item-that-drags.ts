@@ -28,8 +28,6 @@ export const listItemThatDrags = {
   eachItemIs: async (choice: KindOfItemIs): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: choice})),
   chosen: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('radio', {checked: true}),
-  introduction: async (): Promise<HTMLElement> =>
-    within(await theExhibit()).getByText(/^An ordered list holds the items/),
   verdict: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('status', {name: 'what pressing and pulling does'}),
   how: async (): Promise<HTMLElement> =>
