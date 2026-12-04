@@ -32,7 +32,8 @@ const sharedPieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'export type Arrangement = {'), lines.blank,
-      ...carve.between(arrangementSource, '| {readonly type: \'columnMoved\'', '| {readonly type: \'columnMoved\''),
+      ...carve.elidedFrom(carve.unit(arrangementSource, 'export type ArrangementAction ='),
+        '| {readonly type: \'rowMoved\'', '// … the other actions'),
       lines.blank,
       ...carve.unit(arrangementSource, 'const columnMoved = ')
     ]}/></PieceCode>
