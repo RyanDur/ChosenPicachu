@@ -23,8 +23,15 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
   test('should be listed under what the browser already does', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await listItemThatDrags.partsIn('What the browser already does'))
-      .toEqual([['A list item that drags', demosAt('drag-and-drop')]]);
+    expect(await listItemThatDrags.partsIn('What the browser already does')).toEqual(['A list item that drags']);
+  });
+
+  test('should open its own page when followed from the parts listed', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    await listItemThatDrags.openPart('What the browser already does', 'A list item that drags');
+
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
   });
 
   test('should be the current part in the parts list', async () => {

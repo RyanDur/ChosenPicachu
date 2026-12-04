@@ -17,9 +17,10 @@ const theHtml = async (): Promise<HTMLElement> => within(await theExhibit()).get
 export const listItemThatDrags = {
   place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Drag sort · part \d+ of \d+$/),
   opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^One attribute lets the browser /),
-  partsIn: async (group: string): Promise<(string | null)[][]> =>
-    within(await screen.findByRole('list', {name: group})).getAllByRole('link')
-      .map(anchor => [computeAccessibleName(anchor), anchor.getAttribute('href')]),
+  partsIn: async (group: string): Promise<string[]> =>
+    within(await screen.findByRole('list', {name: group})).getAllByRole('link').map(anchor => computeAccessibleName(anchor)),
+  openPart: async (group: string, name: string): Promise<void> =>
+    userEvent.click(within(await screen.findByRole('list', {name: group})).getByRole('link', {name})),
   exhibitIn: async (): Promise<HTMLElement | null> =>
     within(await thePart()).queryByRole('region', {name: 'The item that lifts'}),
   eachItemIs: async (choice: KindOfItemIs): Promise<void> =>
