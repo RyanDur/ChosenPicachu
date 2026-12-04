@@ -22,16 +22,16 @@ const messagesAtTheStart = 9;
 
 type Prices = Pick<Candle, 'open' | 'high' | 'low' | 'close'>;
 
-const fetchedCandle = (bucketsBefore: number, prices: Prices): Candle =>
-  ({openedAt: madeUpFeed.opening - bucketsBefore * bucketMilliseconds, ...prices, volume: 1});
+const fetchedCandle = (minutesFromTheOpening: number, prices: Prices): Candle =>
+  ({openedAt: madeUpFeed.opening + minutesFromTheOpening * bucketMilliseconds, ...prices, volume: 1});
 
 const fetchedCandles: readonly Candle[] = [
-  fetchedCandle(4, {open: 98, high: 101, low: 97, close: 100}),
-  fetchedCandle(3, {open: 100, high: 102, low: 99, close: 99}),
-  fetchedCandle(2, {open: 99, high: 100, low: 96, close: 97}),
-  fetchedCandle(1, {open: 97, high: 101, low: 97, close: 100}),
+  fetchedCandle(-4, {open: 98, high: 101, low: 97, close: 100}),
+  fetchedCandle(-3, {open: 100, high: 102, low: 99, close: 99}),
+  fetchedCandle(-2, {open: 99, high: 100, low: 96, close: 97}),
+  fetchedCandle(-1, {open: 97, high: 101, low: 97, close: 100}),
   fetchedCandle(0, {open: 100, high: 104, low: 100, close: 103}),
-  fetchedCandle(-1, {open: 103, high: 105, low: 101, close: 102})
+  fetchedCandle(1, {open: 103, high: 105, low: 101, close: 102})
 ];
 
 const liveCandles: readonly Candle[] = candles.bucketTrades(
