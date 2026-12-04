@@ -84,7 +84,7 @@ describe('the connection', () => {
       'The connection is closed, so nothing more arrives by itself\\.$'));
   });
 
-  test('when closed, sending the next message lists one message', async () => {
+  test('when closed, sending the next message lists one more message', async () => {
     render(<TestApp at={whileClosed}/>);
 
     await openASocket.sendTheNextMessage();
