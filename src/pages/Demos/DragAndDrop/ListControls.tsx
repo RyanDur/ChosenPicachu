@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {ControlDials, Copy, useControls} from '../Controls';
 import {capitalized} from '../capitalized';
-import {TabSidecar} from '../TabSidecar';
+import './ListControls.css';
 
 const copy: Copy = {
   kind: 'list',
@@ -23,8 +23,8 @@ const copy: Copy = {
 
 export const ListControls: FC = () => {
   const {pace, origin, motion} = useControls();
-  return <TabSidecar label="dials">
+  return <aside aria-label="dials" className="list-dials">
     <ControlDials copy={copy}/>
     <code className="caption monospaced">{copy.readout(pace, origin, motion)}</code>
-  </TabSidecar>;
+  </aside>;
 };
