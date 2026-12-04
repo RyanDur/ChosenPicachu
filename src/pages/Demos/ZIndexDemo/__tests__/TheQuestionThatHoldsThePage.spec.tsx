@@ -14,6 +14,18 @@ describe('the question that holds the page, in a modal with the dialog element',
     expect(await questionThatHoldsThePage.wayPill('show()')).toBeChecked();
   });
 
+  test('should show a script sample while the reader opens the dialog with show()', async () => {
+    render(<TestApp at={demosAt(aModal, '?demos-opens-with=show')}/>);
+
+    expect(await questionThatHoldsThePage.scriptSamples()).toHaveLength(1);
+  });
+
+  test('should show no script sample while the reader opens the dialog with command="show-modal"', async () => {
+    render(<TestApp at={demosAt(aModal)}/>);
+
+    expect(await questionThatHoldsThePage.scriptSamples()).toEqual([]);
+  });
+
   test('should tell what the dialog did in a line of its own', async () => {
     render(<TestApp at={demosAt(aModal)}/>);
 
