@@ -16,7 +16,7 @@ export const openASocket = {
     .filter(message => (message.textContent ?? '').includes('dropped: '))
     .map(message => message.textContent ?? ''),
   newest: async (): Promise<string> => (await messagesIn())[0]?.textContent ?? '',
-  trace: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^the newest message: |^no messages yet$/),
+  trace: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^the newest message: /),
   result: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByText(/ messages so far: /, {ignore: 'output, script, style'}),
   announced: async (): Promise<HTMLElement> =>
