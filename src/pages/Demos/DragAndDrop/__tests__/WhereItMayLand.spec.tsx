@@ -115,6 +115,16 @@ describe('the list that takes a drop', () => {
     expect(await whereItMayLand.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
   });
 
+  test('should forget the last drag when the reader switches away and back', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+    await whereItMayLand.dropOnto('A', 'C');
+    await whereItMayLand.theItems('refuse the drop');
+
+    await whereItMayLand.theItems('accept the drop');
+
+    expect(await whereItMayLand.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
+  });
+
   test('should mark something in its script when the items accept the drop', async () => {
     render(<TestApp at={demosAt(whereItMayLandAt)}/>);
 

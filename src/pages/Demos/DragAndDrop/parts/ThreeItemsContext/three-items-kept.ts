@@ -1,9 +1,9 @@
 import {createContext, Dispatch} from 'react';
-import {KeptUnder, Sent} from './kept-under';
+import {Happened, ThreeItems} from '../three-items';
 
 export type ThreeItemsKept = {
-  kept: KeptUnder;
-  send: Dispatch<Sent>;
+  items: ThreeItems;
+  dispatch: Dispatch<Happened>;
 };
 
 export const ThreeItemsKept = createContext<ThreeItemsKept | undefined>(undefined);

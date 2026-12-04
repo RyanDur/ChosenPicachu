@@ -114,6 +114,17 @@ describe('the list that makes room', () => {
     expect(await makingRoom.order()).toEqual(['B', 'C', 'A']);
   });
 
+  test('should start the list fresh when the reader switches away and back', async () => {
+    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
+    await makingRoom.dropOnto('A', 'C');
+    await makingRoom.theList('as we hover');
+
+    await makingRoom.theList('on the drop');
+
+    expect([await makingRoom.order(), (await makingRoom.eventsSent()).textContent])
+      .toEqual([['A', 'B', 'C'], 'Events the browser sent none yet']);
+  });
+
   test('should invite a drag on the payload line before one has happened', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
 
