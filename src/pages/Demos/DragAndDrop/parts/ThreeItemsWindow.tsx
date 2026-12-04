@@ -35,7 +35,7 @@ export const ThreeItemsWindow: FC = () => {
       }}>
         {order.map((letter, drawnAt) =>
           <li className={classNames('little-box plan-blue hairline-outline rounded-corners',
-            whatTheListDoes(rule).makesRoom && 'quarter-marked')}
+            whatTheListDoes[rule].makesRoom && 'quarter-marked')}
           key={letter} draggable
           onDragStart={event => {
             event.dataTransfer.effectAllowed = 'move';
@@ -43,22 +43,22 @@ export const ThreeItemsWindow: FC = () => {
             dispatch(threeItems.started(letter));
           }}
           onDragOver={event => {
-            if (whatTheListDoes(rule).accepts) {
+            if (whatTheListDoes[rule].accepts) {
               event.preventDefault();
               event.dataTransfer.dropEffect = 'move';
             }
             dispatch(threeItems.over(letter, {
-              pointerOverNeighbor: whatTheListDoes(rule).makesRoom
+              pointerOverNeighbor: whatTheListDoes[rule].makesRoom
                 ? pointerOverNeighbor(event, drawnAt)
                 : undefined,
-              readDuringTheDrag: whatTheListDoes(rule).readsOnDragOver
+              readDuringTheDrag: whatTheListDoes[rule].readsOnDragOver
                 ? event.dataTransfer.getData('text/plain')
                 : undefined
             }));
           }}
           onDrop={event => {
             event.preventDefault();
-            dispatch(threeItems.dropped(letter, carried[whatTheListDoes(rule).movesBy]({event, sent})));
+            dispatch(threeItems.dropped(letter, carried[whatTheListDoes[rule].movesBy]({event, sent})));
           }}
           onDragEnd={() => dispatch(threeItems.ended)}>{letter}</li>)}
       </ol>
