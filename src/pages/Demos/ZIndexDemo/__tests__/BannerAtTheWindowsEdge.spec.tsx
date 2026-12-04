@@ -320,7 +320,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.markedHtml()).toEqual([
       '<button popovertarget="banners" popovertargetaction="show">', 'Save', '</button>',
       '<ul id="banners" class="saved goes-down" popover="manual">', '<li class="banner-item">',
-      '<p>Saved. <button aria-label="dismiss Saved.">×</button></p>', '</li>', '<li class="banner-item">…</li>',
+      '<p><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>', '</li>', '<li class="banner-item">…</li>',
       '<li class="banner-item closed" inert>…</li>', '</ul>'
     ]);
   });
@@ -332,7 +332,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       '<button popovertarget="banners" popovertargetaction="show">', 'Save', '</button>',
       '<ul id="banners" class="saved goes-up" popover="manual">', '<li class="banner-item">…</li>',
       '<li class="banner-item closed" inert>…</li>',
-      '<li class="banner-item">', '<p>Saved. <button aria-label="dismiss Saved.">×</button></p>', '</li>', '</ul>'
+      '<li class="banner-item">', '<p><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>', '</li>', '</ul>'
     ]);
   });
 
@@ -356,7 +356,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.markedRules()).toEqual([
       '.saved:popover-open {', 'display: flex;', '}', '.goes-down, .goes-up {', 'flex-direction: column;', 'flex-wrap: wrap;',
       'max-block-size: calc(100% - var(--foot-reach) - 2 * var(--base-x-2));', '}', ':where(.goes-down, .goes-up, .goes-right, .goes-left) {',
-      'align-items: center;', 'gap: var(--base);', 'overflow: visible;', 'pointer-events: none;', '}', '.banner-item {', 'pointer-events: auto;', '}',
+      'align-items: center;', 'gap: var(--base);', 'overflow: visible;', 'pointer-events: none;', '}', '.banner-item > * {', 'display: grid;', 'pointer-events: auto;', '}',
       '.banner-item.closed {', 'display: none;', '}',
       ':where(.goes-down, .goes-up, .goes-right, .goes-left):not(:has(> .banner-item:not(.closed))) {', 'display: none;',
       'transition: display 0.9s allow-discrete;', '}'
@@ -489,8 +489,11 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should say how a banner’s room waits once “before the slide” is chosen', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
 
-    expect(await bannerAtTheWindowsEdge.resultLine('Its room:')).toHaveTextContent('Its room: each item is a grid with ' +
-      'one track, and the track is the room the banner takes: 1fr is open and 0fr is closed. The track and the translate ' +
+    expect(await bannerAtTheWindowsEdge.resultLine('Its room:')).toHaveTextContent('Its room: each item is a grid of ' +
+      'three tracks, the banner’s room between two half gaps. Open, they are half a gap, 1fr and half a gap; closed, ' +
+      'they are 0px, 0fr and 0px. The p is what the track ' +
+      'opens and closes, so the card’s look sits on a span inside it; a track can’t close past its item’s own padding ' +
+      'and border. The track and the translate ' +
       'are two properties in one transition, so each can have its own delay. Here an arriving banner waits 0.3s for its ' +
       'room to open. For a banner that leaves, the delays swap: the room waits 0.6s for the slide.');
   });

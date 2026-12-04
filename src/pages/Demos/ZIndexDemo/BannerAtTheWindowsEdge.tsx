@@ -151,7 +151,7 @@ const theList = (settings: Settings, travel: Travel): Line[] => lines.marked([
   lines.plain(`<ul id="banners" class="${listClasses(settings, travel)}" popover="manual">`),
   ...asWritten(travel, [
     lines.plain(`  <li class="${itemClasses(settings.from)}">`),
-    lines.plain('    <p>Saved. <button aria-label="dismiss Saved.">×</button></p>'),
+    lines.plain('    <p><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>'),
     lines.plain('  </li>')
   ], [
     lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`),
@@ -203,7 +203,7 @@ const theListsRules = (lands?: Landing) => (travel: Travel): Line[] => [
     ...carve.unit(sheet, `.goes-${travel}`),
     ...wrapsInward(travel, lands) ? carve.unit(sheet, ':is(.lands-right') : [],
     ...carve.unit(sheet, ':where(.goes-down'),
-    ...carve.unit(sheet, '.banner-item {'),
+    ...carve.unit(sheet, '.banner-item > * {'),
     ...carve.unit(sheet, '.banner-item.closed {'),
     ...carve.unit(sheet, ':not(:has(> .banner-item')
   ]))
@@ -212,6 +212,9 @@ const theListsRules = (lands?: Landing) => (travel: Travel): Line[] => [
 const theRoom = (travel: Travel, from?: Side) => (room: Timing): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
+    ...carve.unit(sheet, sideways.has(travel)
+      ? ':where(.room-before, .room-with):where(.goes-right'
+      : ':where(.room-before, .room-with):where(.goes-down'),
     ...carve.unit(sheet, ':where(.room-before, .room-with) .banner-item {'),
     ...sideways.has(travel) ? carve.unit(sheet, ':where(.room-before, .room-with):is(.goes-right') : [],
     ...has(from) ? carve.unit(sheet, `.room-${room} .sliding-item {`) : [],
@@ -290,13 +293,15 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 className={classNames(listClasses({lands, from, room}, travel), 'unfilled')}>
                 {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
                   className={classNames(itemClasses(from), not(banner.open) && 'closed')}>
-                  <p className={bannerLook}>
-                    <span>{banner.news}</span>
-                    <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={littleButtonLook}
-                      onClick={event => {
-                        focusAfterClosing(event, banners, banner);
-                        dispatch(edgeBannerChange.closed(banner));
-                      }}>×</DemoButton>
+                  <p>
+                    <span className={bannerLook}>
+                      <span>{banner.news}</span>
+                      <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={littleButtonLook}
+                        onClick={event => {
+                          focusAfterClosing(event, banners, banner);
+                          dispatch(edgeBannerChange.closed(banner));
+                        }}>×</DemoButton>
+                    </span>
                   </p>
                 </li>)}
               </ul>, () => <p id={bannerId} popover="manual" className={classNames(bannerClasses({lands, from}), bannerLook)}>
@@ -345,9 +350,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
         ended. Once no item is open, :has() hides the empty panel as well, so a screen reader meets no empty
         list.</ResultLine>}
       {maybe(from).mBind(() => maybe(goes)).mBind(() => maybe(room)).map(timing =>
-        <ResultLine key={timing} label="Its room:">each item is a
-          grid with one track, and the track is the room the banner takes: 1fr is open and 0fr is closed. The track and
-          the translate are two properties in one transition, so each can have its own delay. {roomWaits[timing]}
+        <ResultLine key={timing} label="Its room:">each item is a grid of three tracks, the banner’s room between two
+          half gaps. Open, they are half a gap, 1fr and half a gap; closed, they are 0px, 0fr and 0px. The p is what
+          the track opens and closes, so the card’s look
+          sits on a span inside it; a track can’t close past its item’s own padding and border. The track and the
+          translate are two properties in one transition, so each can have its own delay. {roomWaits[timing]}
         </ResultLine>).orElse(null)}
       {(has(from) || has(room)) &&
         <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set

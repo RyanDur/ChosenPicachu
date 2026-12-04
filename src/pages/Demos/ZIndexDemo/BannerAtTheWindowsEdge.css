@@ -84,7 +84,8 @@
     pointer-events: none;
   }
 
-  .banner-item {
+  .banner-item > * {
+    display: grid;
     pointer-events: auto;
   }
 
@@ -111,13 +112,23 @@
     }
   }
 
+  :where(.room-before, .room-with):where(.goes-down, .goes-up) { row-gap: 0; }
+
+  :where(.room-before, .room-with):where(.goes-right, .goes-left) { column-gap: 0; }
+
   :where(.room-before, .room-with) .banner-item {
+    --half-gap: calc(var(--base) / 2);
+
     display: grid;
-    grid-template-rows: 1fr;
+    grid-template-rows: var(--half-gap) 1fr var(--half-gap);
     transition:
       grid-template-rows 0.3s,
       grid-template-columns 0.3s,
       display 0.3s allow-discrete;
+
+    &::before, &::after {
+      content: '';
+    }
 
     > * {
       min-block-size: 0;
@@ -125,16 +136,17 @@
     }
 
     &.closed {
-      grid-template-rows: 0fr;
+      grid-template-rows: 0px 0fr 0px;
     }
 
     @starting-style {
-      grid-template-rows: 0fr;
+      grid-template-rows: 0px 0fr 0px;
     }
   }
 
   :where(.room-before, .room-with):is(.goes-right, .goes-left) .banner-item {
-    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    grid-template-columns: var(--half-gap) 1fr var(--half-gap);
 
     > * {
       min-inline-size: 0;
@@ -142,12 +154,12 @@
 
     &.closed {
       grid-template-rows: 1fr;
-      grid-template-columns: 0fr;
+      grid-template-columns: 0px 0fr 0px;
     }
 
     @starting-style {
       grid-template-rows: 1fr;
-      grid-template-columns: 0fr;
+      grid-template-columns: 0px 0fr 0px;
     }
   }
 
