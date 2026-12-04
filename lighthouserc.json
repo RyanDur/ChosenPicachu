@@ -269,6 +269,35 @@
           }
         },
         {
+          "matchingUrlPattern": "/ChosenPicachu/demos/drag\\-and\\-drop/making\\-room/$",
+          "assertions": {
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "resource-summary:document:size": [
+              "error",
+              {
+                "maxNumericValue": 5632
+              }
+            ],
+            "resource-summary:stylesheet:size": [
+              "error",
+              {
+                "maxNumericValue": 24576
+              }
+            ],
+            "resource-summary:script:size": [
+              "error",
+              {
+                "maxNumericValue": 149504
+              }
+            ]
+          }
+        },
+        {
           "matchingUrlPattern": "/ChosenPicachu/gallery/\\?gallery-tab=vam$",
           "assertions": {
             "categories:accessibility": [
