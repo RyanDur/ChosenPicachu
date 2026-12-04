@@ -14,8 +14,8 @@ const LinePlaces: FC = () => <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={scaling}/></PieceCode>
     <PieceNote when="Runs for every point, each time a trade arrives.">Turns a price and a time into a place in the
-      drawing. The highest price lands at the top, the lowest at the bottom, and the newest time at the right edge.
-      With one price, or no time shown, the point sits in the middle.</PieceNote>
+      drawing. The highest price lands at the top and the lowest at the bottom. The time runs across, with room left at
+      the right for two more buckets. When every price is the same, the line runs across the middle.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(handDrawnSource, 'const pointsText = ')}/></PieceCode>
