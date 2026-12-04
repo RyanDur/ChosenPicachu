@@ -212,9 +212,9 @@ describe('the live frame', () => {
     test('the table counts only the cells that leave their dash once an empty recent past arrives', async () => {
       tradeHistoryAnswers([]);
       await standStreaming();
-      const table = await tradePath.step('5 · the table');
+      const tableStep = await tradePath.step('5 · the table');
 
-      await waitFor(() => expect(table).toHaveTextContent('20 of 30 cells written'));
+      await waitFor(() => expect(tableStep).toHaveTextContent('20 of 30 cells written'));
     });
   });
 });
