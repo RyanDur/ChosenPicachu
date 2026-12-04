@@ -72,8 +72,8 @@ const sharedPieces = <>
     <PieceCode><InkedLines label="TS" lines={carve.unit(surveySource, 'const bounded = (')}/></PieceCode>
     <PieceNote when="Runs once for each drag, inside the lift.">The survey. <code
       className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which makes
-      the browser finish its layout first. We ask for the table and for each header, once. The answer is kept with the
-      drag.</PieceNote>
+      the browser finish its layout first. We ask for the table, for each header and for each row’s height, once.
+      Part {rowPart} puts the heights to use. The answer is kept with the drag.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
