@@ -335,6 +335,22 @@ describe('carving examples out of the source they teach', () => {
     expect(() => carve.elided(rule, 'onPointerMove', 'onGone', '// …')).toThrow(/onGone/);
   });
 
+  test('a run elided from a line through the carve’s end gives way to an aside standing at that line’s indent', () => {
+    const chain = carve.unit(source, 'const decoded');
+
+    expect(carve.elidedFrom(chain, '.mBind(check)', '// …and the rest').map(({text}) => text)).toEqual([
+      'const decoded = (raw) =>',
+      '    attempt(() => parse(raw))',
+      '        // …and the rest'
+    ]);
+  });
+
+  test('a run elided from a line the carve never holds fails loudly instead of dropping the wrong lines', () => {
+    const chain = carve.unit(source, 'const decoded');
+
+    expect(() => carve.elidedFrom(chain, 'onGone', '// …')).toThrow(/onGone/);
+  });
+
   test('a missing anchor fails loudly instead of teaching nothing', () => {
     expect(() => carve.unit(source, 'const vanished = ')).toThrow(/vanished/);
     expect(() => carve.between(source, 'onPointerMove', 'onGone')).toThrow(/onGone/);

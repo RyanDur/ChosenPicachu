@@ -112,18 +112,29 @@ const withoutImports = (sample: Sample): Line[] => {
   return dedented(belowImports, sample, firstLine);
 };
 
-const elided = (carved: Line[], from: string, until: string, note: string): Line[] => {
+const openingOf = (carved: Line[], from: string): number => {
   const first = carved.findIndex(({text}) => text.includes(from));
   if (first < 0) {
     throw new Error(`no elided run opens at "${from}"`);
   }
+  return first;
+};
+
+const asideIn = ({text}: Line, note: string): Line =>
+  lines.aside(text.slice(0, text.length - text.trimStart().length) + note);
+
+const elided = (carved: Line[], from: string, until: string, note: string): Line[] => {
+  const first = openingOf(carved, from);
   const last = carved.findIndex(({text}, at) => at > first && text.includes(until));
   if (last < 0) {
     throw new Error(`no elided run closes before "${until}"`);
   }
-  const {text} = carved[first];
-  const indent = text.slice(0, text.length - text.trimStart().length);
-  return [...carved.slice(0, first), lines.aside(indent + note), ...carved.slice(last)];
+  return [...carved.slice(0, first), asideIn(carved[first], note), ...carved.slice(last)];
+};
+
+const elidedFrom = (carved: Line[], from: string, note: string): Line[] => {
+  const first = openingOf(carved, from);
+  return [...carved.slice(0, first), asideIn(carved[first], note)];
 };
 
 type Carve = {
@@ -132,6 +143,7 @@ type Carve = {
   markup: (sample: Sample, from: string, to: string) => Line[];
   withoutImports: (sample: Sample) => Line[];
   elided: (carved: Line[], from: string, until: string, note: string) => Line[];
+  elidedFrom: (carved: Line[], from: string, note: string) => Line[];
 };
 
-export const carve: Carve = {unit, between, markup, withoutImports, elided};
+export const carve: Carve = {unit, between, markup, withoutImports, elided, elidedFrom};
