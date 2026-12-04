@@ -82,12 +82,24 @@ describe('what the part tells the reader', () => {
     expect(await joinThePast.says('Until the past arrives, the left of the chart is empty.')).toBeInTheDocument();
   });
 
-  test('says what in the drawing is made up, and why two fetched candles overlap the live ones', async () => {
+  test('with the past fetched, says what in the drawing is made up, and why two fetched candles overlap the live ones', async () => {
     render(<TestApp at={thePastPage}/>);
 
     expect(await joinThePast.inThisDrawing()).toHaveTextContent('In this drawing: the fetched candles and the live '
       + 'trades are made up. Two of the fetched candles cover minutes the live trades also cover, so the join has '
       + 'something to drop.');
+  });
+
+  test('with the past not fetched yet, says only the live trades in the drawing are made up', async () => {
+    render(<TestApp at={notFetchedYet}/>);
+
+    expect(await joinThePast.inThisDrawing()).toHaveTextContent(/^In this drawing: the live trades are made up\.$/);
+  });
+
+  test('with the past not fetched yet, the foot says the drawing holds only the live candles', async () => {
+    render(<TestApp at={notFetchedYet}/>);
+
+    expect(await joinThePast.says('Only the live candles, from the minute the trader arrived.')).toBeInTheDocument();
   });
 });
 
