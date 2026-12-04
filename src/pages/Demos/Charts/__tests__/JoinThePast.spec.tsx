@@ -38,7 +38,7 @@ describe('the past, then the live trades', () => {
   test('with the past fetched, names the minute where the fetched candles and the live ones meet', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    expect(await joinThePast.announced())
+    expect(await joinThePast.result())
       .toHaveTextContent(/^4 fetched candles, then 3 live ones\. They meet at 09:00\.$/);
   });
 
@@ -51,17 +51,16 @@ describe('the past, then the live trades', () => {
   test('with the past not fetched yet, counts only the live candles', async () => {
     render(<TestApp at={notFetchedYet}/>);
 
-    expect(await joinThePast.announced())
+    expect(await joinThePast.result())
       .toHaveTextContent(/^3 live candles\. Nothing before them has been fetched\.$/);
   });
 
-  test('announces the new count when the reader chooses another past', async () => {
+  test('says the drawing holds only live candles when the reader chooses not to fetch the past', async () => {
     render(<TestApp at={thePastPage}/>);
 
     await joinThePast.choose('not fetched yet');
 
-    expect(await joinThePast.announced())
-      .toHaveTextContent(/^3 live candles\. Nothing before them has been fetched\.$/);
+    expect(await joinThePast.announced()).toHaveTextContent(/^The drawing holds only live candles\.$/);
   });
 
   test('keeps the reader’s choice of the past in the address', async () => {
@@ -129,17 +128,15 @@ describe('the live trades', () => {
     await joinThePast.wait(aSecondAndAHalf * 2);
 
     expect(await joinThePast.announced())
-      .toHaveTextContent(/^4 fetched candles, then 3 live ones\. They meet at 09:00\.$/);
+      .toHaveTextContent(/^The drawing joins the fetched candles to the live ones\.$/);
   });
 
-  test('says what the drawing holds at the moment the reader chooses another past', async () => {
-    render(<TestApp at={thePastPage}/>);
-    await joinThePast.minutes();
-    await joinThePast.wait(aSecondAndAHalf * 2);
+  test('says the drawing joins the fetched candles to the live ones when the reader chooses to fetch the past', async () => {
+    render(<TestApp at={notFetchedYet}/>);
 
-    await joinThePast.choose('not fetched yet');
+    await joinThePast.choose('fetched');
 
-    expect(await joinThePast.announced()).toHaveTextContent(/^4 live candles\. Nothing before them has been fetched\.$/);
+    expect(await joinThePast.announced()).toHaveTextContent(/^The drawing joins the fetched candles to the live ones\.$/);
   });
 
   test('leaves the drawing unsaid when the reader brings a message, which the feed says', async () => {
@@ -148,7 +145,7 @@ describe('the live trades', () => {
     await joinThePast.bringTheNextMessage(2);
 
     expect(await joinThePast.announced())
-      .toHaveTextContent(/^4 fetched candles, then 3 live ones\. They meet at 09:00\.$/);
+      .toHaveTextContent(/^The drawing joins the fetched candles to the live ones\.$/);
   });
 
   test('counts one fetched candle in the singular, once only one is left in the drawing', async () => {

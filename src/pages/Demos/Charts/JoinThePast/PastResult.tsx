@@ -1,4 +1,4 @@
-import {FC, useState} from 'react';
+import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {ResultLine} from '../../Exhibit';
 import {useFeed} from '../OpenASocket';
@@ -17,25 +17,19 @@ const notFetchedSays = (arrived: number): string =>
   `${thePast.joined(thePast.seeds['not-fetched'], arrived).liveCount} live candles. Nothing before them has been `
   + 'fetched.';
 
-const useDrawingSays = (): string => {
+const WhatTheDrawingShows: FC = () => {
   const pastFetched = useControls().past === 'fetched';
   const [{arrived}] = useFeed();
-  return pastFetched ? fetchedSays(arrived) : notFetchedSays(arrived);
-};
-
-const WhatTheDrawingShows: FC = () => <p className="paragraph bold">{useDrawingSays()}</p>;
-
-const WhatThePastChoiceShowed: FC = () => {
-  const [said] = useState(useDrawingSays());
-  return <output aria-label="what the drawing shows" className="off-screen">{said}</output>;
+  return <p className="paragraph bold">{pastFetched ? fetchedSays(arrived) : notFetchedSays(arrived)}</p>;
 };
 
 export const PastResult: FC = () => {
-  const {past} = useControls();
-  const pastFetched = past === 'fetched';
+  const pastFetched = useControls().past === 'fetched';
   return <>
     <WhatTheDrawingShows/>
-    <WhatThePastChoiceShowed key={past}/>
+    <output aria-label="what the drawing shows" className="off-screen">{pastFetched
+      ? 'The drawing joins the fetched candles to the live ones.'
+      : 'The drawing holds only live candles.'}</output>
     {pastFetched
       ? <p className="paragraph">A fetched candle that opened at or after the first live one is dropped, so no minute
         is counted twice. The dashed boxes are those. The drawing then keeps the newest {thePast.shown}, so the oldest
