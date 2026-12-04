@@ -83,6 +83,16 @@ describe('the live table on its part', () => {
     await waitFor(() => expect(action).toHaveTextContent('tradesArrived: 3 trades, the newest a buy of 0.2 BTC'));
   });
 
+  test('the path’s action names the newest trade by its time, when a batch comes out of order', async () => {
+    const feed = await theLivePartStreaming();
+
+    const action = await theStep('2 · an action');
+
+    broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought'), tradeFrame(50002, now - 1, '0.3', 'sold')]);
+
+    await waitFor(() => expect(action).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC'));
+  });
+
   test('the path’s store counts the trades it holds for the last hour', async () => {
     const feed = await theLivePartStreaming();
 
