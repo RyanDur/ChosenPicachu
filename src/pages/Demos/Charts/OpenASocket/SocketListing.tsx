@@ -91,8 +91,7 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS"
-      lines={carve.elided(carve.between(exchangeSource, 'return () => {', '};'), 'arriving.discard()', 'stream.close()',
-        heldForThePage)}/></PieceCode>
+      lines={carve.between(exchangeSource, 'return () => {', '};')}/></PieceCode>
     <PieceNote when="Runs when the reader leaves the demos.">Stop. A way to close the connection. A close we ask for is
       quiet: neither <code className="monospaced">onClose</code> nor <code
       className="monospaced">onFailure</code> runs.</PieceNote>
