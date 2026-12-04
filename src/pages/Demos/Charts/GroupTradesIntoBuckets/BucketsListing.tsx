@@ -1,10 +1,12 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
+import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import candlesSource from '../../Market/candles.ts?sample';
 import sparklineSource from '../sparkline.ts?sample';
 import handDrawnSource from '../DrawTheChart/hand-drawn.ts?sample';
 import shapesSource from '../shapes.ts?sample';
 import pieSource from '../Pie/pie-shapes.ts?sample';
+import tallySource from '../tally.ts?sample';
+import pressureSource from '../Pressure/pressure-shapes.ts?sample';
 import {chartKinds} from '../chart-kinds';
 import {useControls} from '../../Controls';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -37,13 +39,46 @@ const BarPlaces: FC = () => <Piece>
     numbers into each bar’s style attribute.</PieceNote>
 </Piece>;
 
-const PieSwings: FC = () => <Piece>
-  <PieceCode><InkedLines label="TS" lines={carve.unit(pieSource, 'const sweepGates =')}/></PieceCode>
-  <PieceNote when="Runs each time a trade arrives.">How far each half disc swings, worked out from the wedge’s share
-    of the turn. In <DemoLink
-    to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> we typed those angles into
-    each half disc’s style attribute.</PieceNote>
+const SidesCounted: FC = () => <Piece>
+  <PieceCode><InkedLines label="TS" lines={carve.unit(tallySource, 'const add: ')}/></PieceCode>
+  <PieceNote when="Runs for every trade.">Counts one trade on its side. If the taker bought, the trade’s size is added
+    to bought. Otherwise it is added to sold.</PieceNote>
 </Piece>;
+
+const PressureCounted: FC = () => <>
+  <SidesCounted/>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(pressureSource, 'const fold = '),
+      lines.blank,
+      ...carve.unit(pressureSource, 'const openedBy = '),
+      lines.blank,
+      ...carve.unit(pressureSource, 'const buckets = ')
+    ]}/></PieceCode>
+    <PieceNote when="Runs each time a trade arrives.">The pressure’s own grouping. It goes through the trades in order
+      as <code className="monospaced">bucketTrades</code> does, and finds each trade’s bucket with the same <code
+      className="monospaced">bucketOpening</code>. Each bucket keeps only what was bought and what was sold. The first
+      trade in a bucket opens it, and each later one is added to it.</PieceNote>
+  </Piece>
+  <BarPlaces/>
+</>;
+
+const PieCut: FC = () => <>
+  <SidesCounted/>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(pieSource, 'const sideTotals = ')}/></PieceCode>
+    <PieceNote when="Runs each time a trade arrives.">The pie needs no buckets. <code
+      className="monospaced">reduce</code> adds every live trade to one pair of totals, bought and sold, and the two
+      wedges are cut from those.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(pieSource, 'const sweepGates =')}/></PieceCode>
+    <PieceNote when="Runs each time a trade arrives.">How far each half disc swings, worked out from the wedge’s share
+      of the turn. In <DemoLink
+      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> we typed those angles
+      into each half disc’s style attribute.</PieceNote>
+  </Piece>
+</>;
 
 export const BucketsListing: FC = () => {
   const {builds} = useControls();
@@ -80,16 +115,18 @@ export const BucketsListing: FC = () => {
     {chartKinds.match(builds, {
       price: () => <LinePlaces/>,
       candles: () => <BarPlaces/>,
-      pressure: () => <BarPlaces/>,
-      pie: () => <PieSwings/>
+      pressure: () => <PressureCounted/>,
+      pie: () => <PieCut/>
     }).orNull()}
   </AnnotatedListing>
   <WorkingCode paths={[
     candlesSource.path,
+    tallySource.path,
     shapesSource.path,
     'src/pages/Demos/Charts/Bar.tsx',
     sparklineSource.path,
     handDrawnSource.path,
+    pressureSource.path,
     pieSource.path
   ]}/>
   </>;

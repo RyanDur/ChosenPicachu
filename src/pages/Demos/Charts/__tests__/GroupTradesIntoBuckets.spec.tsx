@@ -236,6 +236,8 @@ describe('the listing of the grouping', () => {
     await groupTradesIntoBuckets.place();
 
     expect(theScript().slice(groupingSteps)).toEqual([
+      ['Counts one trade on its side', 'Runs for every trade.'],
+      ['The pressure’s own grouping', 'Runs each time a trade arrives.'],
       ['Turns a bar’s place and size into the four properties the CSS reads', 'Runs for every bar, each time a trade arrives.']
     ]);
   });
@@ -245,6 +247,8 @@ describe('the listing of the grouping', () => {
     await groupTradesIntoBuckets.place();
 
     expect(theScript().slice(groupingSteps)).toEqual([
+      ['Counts one trade on its side', 'Runs for every trade.'],
+      ['The pie needs no buckets', 'Runs each time a trade arrives.'],
       ['How far each half disc swings, worked out from the wedge’s share of the turn', 'Runs each time a trade arrives.']
     ]);
   });
@@ -282,10 +286,12 @@ describe('the working code', () => {
 
     expect(await groupTradesIntoBuckets.workingCode()).toEqual([
       ['Market/candles.ts', repository.file('src/pages/Demos/Market/candles.ts')],
+      ['Charts/tally.ts', repository.file('src/pages/Demos/Charts/tally.ts')],
       ['Charts/shapes.ts', repository.file('src/pages/Demos/Charts/shapes.ts')],
       ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')],
       ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')],
       ['DrawTheChart/hand-drawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts')],
+      ['Pressure/pressure-shapes.ts', repository.file('src/pages/Demos/Charts/Pressure/pressure-shapes.ts')],
       ['Pie/pie-shapes.ts', repository.file('src/pages/Demos/Charts/Pie/pie-shapes.ts')]
     ]);
   });
