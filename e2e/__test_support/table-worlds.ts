@@ -27,8 +27,10 @@ const columnPart: Stage = {
   holder: page => tablesCard(page).vanillaFrame
 };
 
+const toldTerms = ['The arrangement the store holds:', 'Measured at the grab:', 'The move report, which a screen reader announces:'];
+
 const toldLine = (page: Page, label: string): Locator =>
-  page.getByRole('region', {name: 'A column the trader can move'}).getByRole('paragraph').filter({hasText: label});
+  page.getByRole('region', {name: 'A column the trader can move'}).getByRole('definition').nth(toldTerms.indexOf(label));
 
 const stagesWith = (dials: string): readonly Stage[] =>
   stages.map(stage => ({...stage, name: `${stage.name}, ${dials}`, at: `${stage.at}&${dials}`}));

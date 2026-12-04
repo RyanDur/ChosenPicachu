@@ -76,8 +76,9 @@ export const aggregations = {
   },
   handOn,
   told: (label: string): string =>
-    maybe(within(card()).getAllByRole('paragraph').find(({textContent}) => textContent.startsWith(label)))
-      .map(({textContent}) => textContent.slice(label.length).trim()).orElse(''),
+    maybe(within(card()).getAllByRole('definition')[
+      within(card()).getAllByRole('term').findIndex(({textContent}) => textContent === label)])
+      .map(({textContent}) => textContent).orElse(''),
   sort: async (measure: string, direction: 'ascending' | 'descending'): Promise<void> =>
     userEvent.click(within(within(card()).getByLabelText(`sort ${measure} by`)).getByRole('button', {name: direction, hidden: true}))
 };
