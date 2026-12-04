@@ -1,5 +1,6 @@
 import {FC} from 'react';
 import {classNames} from '@components';
+import {dragSort} from '../drag-sort';
 import {dragSortChange} from '../drag-sort-change';
 import {useDragSort} from '../useDragSort';
 import {useDragSortDispatch} from '../useDragSortDispatch';
@@ -22,7 +23,7 @@ export const KeepItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
       event.dataTransfer.dropEffect = 'move';
       onDragOver?.(event);
     })}
-    onDrop={event => held.map(() => event.preventDefault())}
+    onDrop={dragSort.acceptHeld(held)}
     onDragEnd={() => dispatch(dragSortChange.released())}
     draggable={gripped.map(pressed => pressed === item).orElse(false)}>
     <Grip item={item}/>

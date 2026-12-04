@@ -14,8 +14,8 @@ export const LazyHideStaticList: FC<Props> = ({list}) => {
 
   return <dragSorting.Provider value={[sort, dispatch]}>
     <ol aria-label="sortable list"
-      onDragOver={event => sort.held.map(() => event.preventDefault())}
-      onDrop={event => sort.held.map(() => event.preventDefault())}
+      onDragOver={dragSort.acceptHeld(sort.held)}
+      onDrop={dragSort.acceptHeld(sort.held)}
       onDragLeave={() => dispatch(dragSortChange.left())}
       className="sortable-list reorderable padded contained">{
         sort.order.map((item, index) =>
