@@ -143,6 +143,13 @@ describe('what a screen reader hears', () => {
     expect(await openASocket.announced()).toHaveTextContent(/^5 messages so far: 4 kept as trades, 1 dropped\.$/);
   });
 
+  test('nothing, when the page opens', async () => {
+    render(<TestApp at={theSocketPage}/>);
+    await openASocket.result();
+
+    expect(await openASocket.announced()).toBeEmptyDOMElement();
+  });
+
   test('the count and that nothing more arrives, when the reader closes the connection', async () => {
     render(<TestApp at={theSocketPage}/>);
 
