@@ -63,8 +63,9 @@ export const PastListing: FC = () => <AnnotatedListing heading="Script · what i
       className="monospaced">decoded.by</code> runs a decoder over the body. <code
       className="monospaced">HistoryRowsDecoder</code> is written with schemawax. It keeps each row that is six
       numbers, and fails when the answer has rows and none of them is. <code className="monospaced">decode</code> hands
-      back the rows, or null. <code className="monospaced">maybe</code> turns the rows into a success, and null into a
-      failure with its reason.</PieceNote>
+      back the rows, or null. <code className="monospaced">maybe</code> wraps the rows, or nothing for null. <code
+      className="monospaced">map</code> makes the rows a success, and <code className="monospaced">orElse</code> makes
+      nothing a failure with its reason.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
