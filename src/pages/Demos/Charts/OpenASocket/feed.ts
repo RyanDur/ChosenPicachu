@@ -36,7 +36,7 @@ const announcing = (feed: Feed, connection: Connection): Feed =>
 
 const heardSilently = (feed: Feed, connection: Connection): Feed => ({...feed, announced: maybe({connection})});
 
-const initial: Feed = [...Array(4).keys()]
+const startingWith = (count: number): Feed => [...Array(count).keys()]
   .reduce(arrival, {arrived: 0, kept: 0, newestFirst: [], announced: nothing()});
 
 const messageArrived = (): FeedAction => ({type: 'messageArrived'});
@@ -62,5 +62,5 @@ const said = ({arrived, kept}: Counts, connection: Connection): string =>
   (connection === 'closed' ? ' The connection is closed, so nothing more arrives by itself.' : '');
 
 export const feed = {
-  initial, reduce, messageArrived, messageBrought, connectionChanged, said, arrivesEveryMilliseconds: 1500
+  startingWith, reduce, messageArrived, messageBrought, connectionChanged, said, arrivesEveryMilliseconds: 1500
 };

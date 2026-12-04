@@ -2,6 +2,7 @@ import {Maybe, maybe} from '@ryandur/sand';
 import {Candle, candles, coinbase, Period, periods} from '@pages/Demos/Market';
 import {Past} from '../../ReaderSettings';
 import {madeUpFeed} from '../OpenASocket';
+import {chartsBook} from '../charts-book';
 
 export type Minute = {
   candle: Candle;
@@ -18,7 +19,7 @@ type Joined = {
 const thePeriod = Period.hour;
 const bucketMilliseconds = periods.bucketMilliseconds[thePeriod];
 const shown = 7;
-const messagesAtTheStart = 9;
+const messagesAtTheStart = chartsBook.feedStartOf(chartsBook.joinThePast).orElse(0);
 
 type Prices = Pick<Candle, 'open' | 'high' | 'low' | 'close'>;
 
