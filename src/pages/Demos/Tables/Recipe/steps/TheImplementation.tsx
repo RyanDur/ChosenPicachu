@@ -14,7 +14,7 @@ const vanillaFileOf: Partial<Record<Tutorial, string>> = {
 
 export const TheImplementation: FC = () => {
   const {world} = useControls();
-  return useShownTutorial().mBind(tutorial => maybe(vanillaFileOf[tutorial])).map(vanilla => {
+  return useShownTutorial().mBind(tutorial => maybe(vanillaFileOf[tutorial])).either(vanilla => {
     const source = dials.world(world, {
       react: () => repository.directory('src/pages/Demos/Tables/Builds'),
       vanilla: () => repository.file(`src/pages/Demos/Tables/${vanilla}`)
@@ -22,5 +22,5 @@ export const TheImplementation: FC = () => {
     return <Tell>Every block below is carved from the source as it stands, so it cannot drift from the
       build. To read the whole thing in one place, here is <a className="signpost" href={source} target="_blank"
       rel="noreferrer">the implementation</a>.</Tell>;
-  }).orNull();
+  }, () => null);
 };
