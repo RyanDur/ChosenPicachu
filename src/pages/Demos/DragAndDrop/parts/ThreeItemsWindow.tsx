@@ -1,7 +1,8 @@
-import {FC, useReducer} from 'react';
+import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {eventsSent} from './events-sent';
 import {threeItems} from './three-items';
+import {useThreeItems} from './ThreeItemsContext';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
 
@@ -11,7 +12,7 @@ type Props = {
 };
 
 export const ThreeItemsWindow: FC<Props> = ({accepts, moves = false}) => {
-  const [{order, sent}, dispatch] = useReducer(threeItems.next, threeItems.untouched);
+  const {items: {order, sent}, dispatch} = useThreeItems();
 
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">
