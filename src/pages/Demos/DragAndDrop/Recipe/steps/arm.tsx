@@ -3,7 +3,8 @@ import {FC} from 'react';
 import {Codes, Mdn, Says, Snippet, Step, StepHeading, Want, Words, carve, Line, lines, Sample} from '../../../Recipe';
 
 const withTheFadeElided = (carved: Line[]): Line[] => carved.some(({text}) => text.includes('fadedWhileHeld'))
-  ? carve.elided(carved, 'className={classNames(', 'onDragStart=', '// … faded while held, which a later step builds')
+  ? carve.elided(carved, 'className={classNames(', 'onDragStart=',
+    '// … the four shared classes, and the fade a later step builds')
   : carved;
 
 export const ArmTheDrag: FC<{itemSource: Sample}> = ({itemSource}) =>
