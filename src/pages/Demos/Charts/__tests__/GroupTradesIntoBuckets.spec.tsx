@@ -1,9 +1,15 @@
 import {render} from '@testing-library/react';
+import {repository} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, pageFoot} from '@pages/Demos/__test_support';
 import {chartChooser, groupTradesIntoBuckets} from '@pages/Demos/Charts/__test_support';
+import {listings} from '@pages/Demos/Recipe/__test_support';
 
+const thePart = 'Group trades into buckets, and let the script set the numbers';
+const theScript = (): string[][] =>
+  listings.steps(listings.headed(demoPage.part(thePart), 'Script · what it means, and when it runs'));
+const groupingSteps = 5;
 const theBucketsPage = chartPageAt('group-trades-into-buckets');
 const whileClosed = chartPageAt('group-trades-into-buckets', '?demos-connection=closed');
 const aSecondAndAHalf = 1500;
@@ -197,6 +203,65 @@ describe('the group trades into buckets part', () => {
     await groupTradesIntoBuckets.bringTheNextMessage(2);
 
     expect(await groupTradesIntoBuckets.drawingSays('83% bought, 15 bitcoin')).toBeInTheDocument();
+  });
+});
+
+describe('the listing of the grouping', () => {
+  test('groups the trades and places the line, each step with a line saying when it runs', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+    await groupTradesIntoBuckets.place();
+
+    expect(theScript()).toEqual([
+      ['The type', 'Never runs. Types are checked before the script runs, and are gone when it does.'],
+      ['Finds a trade’s bucket', 'Runs for every trade.'],
+      ['Opens a candle from the first trade in a bucket', 'Runs for the first trade in each bucket.'],
+      ['Adds one trade to a candle that is already open', 'Runs for every trade after the first in a bucket.'],
+      ['The grouping', 'Runs each time a trade arrives.'],
+      ['Turns a price and a time into a place in the drawing', 'Runs for every point, each time a trade arrives.'],
+      ['Joins the points into the text the polyline reads', 'Runs each time a trade arrives.']
+    ]);
+  });
+
+  test('with the candles chosen, groups the trades and places each bar', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+    await groupTradesIntoBuckets.place();
+
+    expect(theScript().slice(groupingSteps)).toEqual([
+      ['Turns a bar’s place and size into the four properties the CSS reads', 'Runs for every bar, each time a trade arrives.']
+    ]);
+  });
+
+  test('with the pressure chosen, groups the trades and places each bar', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
+    await groupTradesIntoBuckets.place();
+
+    expect(theScript().slice(groupingSteps)).toEqual([
+      ['Turns a bar’s place and size into the four properties the CSS reads', 'Runs for every bar, each time a trade arrives.']
+    ]);
+  });
+
+  test('with the pie chosen, groups the trades and swings each half disc', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
+    await groupTradesIntoBuckets.place();
+
+    expect(theScript().slice(groupingSteps)).toEqual([
+      ['How far each half disc swings, worked out from the wedge’s share of the turn', 'Runs each time a trade arrives.']
+    ]);
+  });
+});
+
+describe('the working code', () => {
+  test('links the working code on the site to its files on GitHub', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    expect(await groupTradesIntoBuckets.workingCode()).toEqual([
+      ['Market/candles.ts', repository.file('src/pages/Demos/Market/candles.ts')],
+      ['Charts/shapes.ts', repository.file('src/pages/Demos/Charts/shapes.ts')],
+      ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')],
+      ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')],
+      ['PriceChart/PriceChart.tsx', repository.file('src/pages/Demos/Charts/PriceChart/PriceChart.tsx')],
+      ['Pie/pie-shapes.ts', repository.file('src/pages/Demos/Charts/Pie/pie-shapes.ts')]
+    ]);
   });
 });
 

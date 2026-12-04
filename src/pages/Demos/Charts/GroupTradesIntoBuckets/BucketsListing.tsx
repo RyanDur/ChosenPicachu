@@ -1,0 +1,78 @@
+import {FC} from 'react';
+import {AnnotatedListing, carve, InkedLines, Piece, PieceCode, PieceNote} from '../../Recipe';
+import candlesSource from '../../Market/candles.ts?sample';
+import sparklineSource from '../sparkline.ts?sample';
+import priceSource from '../PriceChart/PriceChart.tsx?sample';
+import shapesSource from '../shapes.ts?sample';
+import pieSource from '../Pie/pie-shapes.ts?sample';
+import {chartKinds} from '../chart-kinds';
+import {useControls} from '../../Controls';
+
+const scaling = carve.between(sparklineSource, '  const scaleY = ', '((at - from) / timeShown) * width;');
+
+const LinePlaces: FC = () => <>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={scaling}/></PieceCode>
+    <PieceNote when="Runs for every point, each time a trade arrives.">Turns a price and a time into a place in the
+      drawing. The highest price lands at the top, the lowest at the bottom, and the newest time at the right edge.
+      With one price, or no time shown, the point sits in the middle.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(priceSource, 'const trendPoints = ')}/></PieceCode>
+    <PieceNote when="Runs each time a trade arrives.">Joins the points into the text the polyline reads. In part 1 we
+      typed that text ourselves.</PieceNote>
+  </Piece>
+</>;
+
+const BarPlaces: FC = () => <Piece>
+  <PieceCode><InkedLines label="TS" lines={carve.unit(shapesSource, 'const placed = ')}/></PieceCode>
+  <PieceNote when="Runs for every bar, each time a trade arrives.">Turns a bar’s place and size into the four
+    properties the CSS reads. In part 1 we typed those four numbers into the CSS for each bar.</PieceNote>
+</Piece>;
+
+const PieSwings: FC = () => <Piece>
+  <PieceCode><InkedLines label="TS" lines={carve.unit(pieSource, 'const sweepGates =')}/></PieceCode>
+  <PieceNote when="Runs each time a trade arrives.">How far each half disc swings, worked out from the wedge’s share
+    of the turn. In part 1 we typed those angles into the CSS.</PieceNote>
+</Piece>;
+
+export const BucketsListing: FC = () => {
+  const {builds} = useControls();
+  return <AnnotatedListing heading="Script · what it means, and when it runs">
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'export type Candle')}/></PieceCode>
+      <PieceNote when="Never runs. Types are checked before the script runs, and are gone when it does.">The type. A
+        candle is one bucket of time: the moment it opened, the first, highest, lowest and last price in it, and how
+        much was traded.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'const bucketOpening = ')}/></PieceCode>
+      <PieceNote when="Runs for every trade.">Finds a trade’s bucket. Dividing its time by the bucket’s length, rounding
+        down and multiplying back gives the moment the bucket opened.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'const openedBy = ')}/></PieceCode>
+      <PieceNote when="Runs for the first trade in each bucket.">Opens a candle from the first trade in a bucket. With
+        one trade, the open, high, low and close are all that trade’s price.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'const fold = ')}/></PieceCode>
+      <PieceNote when="Runs for every trade after the first in a bucket.">Adds one trade to a candle that is already
+        open. The trade raises the high or lowers the low if it has to, becomes the close, and adds its size to the
+        volume.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'const bucketTrades = ')}/></PieceCode>
+      <PieceNote when="Runs each time a trade arrives.">The grouping. <code className="monospaced">reduce</code> goes
+        through the trades in order and builds the list of candles. <code className="monospaced">has</code> asks whether
+        there is a newest candle yet. If the trade belongs to that candle, the candle is replaced by the folded one. If
+        not, the trade opens a new candle.</PieceNote>
+    </Piece>
+    {chartKinds.match(builds, {
+      price: () => <LinePlaces/>,
+      candles: () => <BarPlaces/>,
+      pressure: () => <BarPlaces/>,
+      pie: () => <PieSwings/>
+    }).orNull()}
+  </AnnotatedListing>;
+};
