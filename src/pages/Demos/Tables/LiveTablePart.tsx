@@ -57,7 +57,7 @@ import {LiveExhibit} from './LiveExhibit';
 import {LiveTableInItsWorld} from './LiveTableInItsWorld';
 import {WorldDial} from './WorldDial';
 
-const opensTheSocket = 'price';
+const opensTheSocket = chartsBook.openASocket;
 
 const opening = <>
   <p className="paragraph">Part 4 filled the table once, from one call to the exchange for its last thousand trades.

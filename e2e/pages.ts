@@ -112,6 +112,12 @@ export const pages: readonly SitePage[] = [
     ready: 'main',
     loaded: page => page.getByRole('region', {name: 'A line through the closing prices'})
   },
+  {
+    name: 'open a socket',
+    path: 'demos/charts/open-a-socket/',
+    ready: 'main',
+    loaded: page => page.getByRole('region', {name: 'The messages, as they arrive'})
+  },
   {name: 'price chart tutorial', path: 'demos/charts/price/', ready: 'main', loaded: page => demosPage(page).recipeStory},
   {name: 'candles chart tutorial', path: 'demos/charts/candles/', ready: 'main', loaded: page => demosPage(page).recipeStory},
   {name: 'pressure chart tutorial', path: 'demos/charts/pressure/', ready: 'main', loaded: page => demosPage(page).recipeStory},

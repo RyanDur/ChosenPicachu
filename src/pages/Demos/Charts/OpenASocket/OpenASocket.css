@@ -1,0 +1,35 @@
+.open-a-socket {
+  display: grid;
+  row-gap: var(--base-x-2);
+  padding: var(--base-x-2);
+
+  .connection-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--base);
+  }
+
+  .feed-view {
+    display: grid;
+    gap: var(--base);
+    padding: var(--base) var(--base-x-2);
+  }
+
+  .feed-messages {
+    display: grid;
+  }
+
+  .feed-message {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: var(--base-x-2);
+    align-items: center;
+    padding-block: var(--base);
+
+    .feed-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}

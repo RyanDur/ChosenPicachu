@@ -1,0 +1,36 @@
+import {act, screen, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The messages, as they arrive'});
+
+const theFeed = async (): Promise<HTMLElement> =>
+  within(await theExhibit()).getByRole('list', {name: 'A made-up feed · the newest message is at the top'});
+
+const messagesIn = async (): Promise<HTMLElement[]> => within(await theFeed()).queryAllByRole('listitem');
+
+export const openASocket = {
+  place: async (): Promise<HTMLElement> =>
+    within(await screen.findByRole('region', {name: 'Open a socket'})).getByText(/^Charts · part /),
+  messages: async (): Promise<string[]> => (await messagesIn()).map(message => message.textContent ?? ''),
+  dropped: async (): Promise<string[]> => (await messagesIn())
+    .filter(message => (message.textContent ?? '').includes('dropped: '))
+    .map(message => message.textContent ?? ''),
+  newest: async (): Promise<string> => (await messagesIn())[0]?.textContent ?? '',
+  trace: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^the newest message: |^no messages yet$/),
+  result: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: 'what the feed kept'}),
+  sendTheNextMessage: async (times = 1): Promise<void> => {
+    const send = within(await theExhibit()).getByRole('button', {name: 'send the next message'});
+    await [...Array(times).keys()].reduce(async (sent: Promise<void>) => {
+      await sent;
+      await userEvent.click(send);
+    }, Promise.resolve());
+  },
+  choose: async (connection: 'open' | 'closed'): Promise<void> =>
+    userEvent.click(within(await theExhibit()).getByRole('radio', {name: connection})),
+  connection: async (connection: 'open' | 'closed'): Promise<HTMLElement> =>
+    within(await theExhibit()).getByRole('radio', {name: connection}),
+  wait: (milliseconds: number): void => act(() => {
+    vi.advanceTimersByTime(milliseconds);
+  }),
+  workingCode: theExhibit
+};

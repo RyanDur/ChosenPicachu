@@ -8,6 +8,7 @@ export type {Measure, Measured, Measures, Tick} from './cells';
 export type {Lookback} from './trade-totals';
 export {cells} from './cells';
 export type {Trade} from './coinbase';
+export {coinbase} from './coinbase';
 export {Period} from './Period';
 export {periods} from './periods';
 export type {LiveTradesState} from './live-trades';

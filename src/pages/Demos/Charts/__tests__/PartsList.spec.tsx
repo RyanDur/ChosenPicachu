@@ -8,7 +8,7 @@ import {chartPage, chartsDesk} from '@pages/Demos/Charts/__test_support';
 import {chartKinds} from '@pages/Demos/Charts/chart-kinds';
 
 describe('the charts parts list', () => {
-  test('should list the six parts in order, each a link to its page', async () => {
+  test('should list the seven parts in order, each a link to its page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
@@ -17,6 +17,7 @@ describe('the charts parts list', () => {
 
     expect(chartPage.partsIn(index)).toEqual([
       ['Draw the chart', chartPageAt('draw-the-chart')],
+      ['Open a socket', chartPageAt('open-a-socket')],
       ['Price line', chartPageAt('price')],
       ['Candles', chartPageAt('candles')],
       ['Pressure', chartPageAt('pressure')],
@@ -36,12 +37,12 @@ describe('the charts parts list', () => {
       await chartsDesk.findChartList()])).toEqual([]);
   });
 
-  test('should say on its tab that the six parts take about 33 minutes', async () => {
+  test('should say on its tab that the seven parts take about 37 minutes', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(await demoPage.findSays('Six parts, about 33 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Seven parts, about 37 minutes.')).toBeInTheDocument();
   });
 
   test('should give the price line its minutes, as 8 min', async () => {
