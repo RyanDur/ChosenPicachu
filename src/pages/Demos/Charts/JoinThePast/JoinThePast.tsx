@@ -48,8 +48,13 @@ const ThePastJoined: FC = () =>
     <PastChoice/>
     <TheMinutes/>
     <PastListing/>
-    <WorkingCode
-      paths={[candlesSource.path, historySource.path, exchangeSource.path, httpSource.path, decodedSource.path]}/>
+    <WorkingCode paths={[
+      candlesSource.path,
+      historySource.path,
+      exchangeSource.path,
+      httpSource.path,
+      decodedSource.path
+    ]}/>
     <PastResult/>
   </section>;
 
