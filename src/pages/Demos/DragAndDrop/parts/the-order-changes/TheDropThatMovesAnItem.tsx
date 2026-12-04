@@ -28,36 +28,59 @@ const told: Record<TheDrop, Told> = {
 
 const choices: Choice<TheDrop>[] = theDrop.map(value => ({words: told[value].words, value}));
 
-const acceptingLines: Line[] = [
-  lines.plain('item.ondragover = (event) => {'),
-  lines.plain('  event.preventDefault();'),
+const theOrder: Line[] = [
+  lines.plain('const list = document.querySelector(\'ol\');'),
+  lines.plain('let order = [\'A\', \'B\', \'C\'];'),
+  lines.blank
+];
+
+const theMove: Line[] = lines.marked([
+  lines.plain('const move = (lifted, onto) => {'),
+  lines.plain('  const rest = order.filter(name => name !== lifted);'),
+  lines.plain('  order = [...rest.slice(0, order.indexOf(onto)), lifted, ...rest.slice(order.indexOf(onto))];'),
+  lines.plain('  draw();'),
   lines.plain('};')
+]);
+
+const drawingAnItem: Line[] = [
+  lines.plain('const draw = () => list.replaceChildren(...order.map(name => {'),
+  lines.plain('  const item = document.createElement(\'li\');'),
+  lines.plain('  item.draggable = true;'),
+  lines.plain('  item.textContent = name;')
+];
+
+const theLift: Line[] = lines.marked([
+  lines.plain('  item.ondragstart = (event) => {'),
+  lines.plain('    const data = event.dataTransfer;'),
+  lines.plain('    data.setData(\'text/plain\', item.textContent);'),
+  lines.plain('  };')
+]);
+
+const theLanding: Line[] = [
+  lines.plain('  item.ondragover = (event) => {'),
+  lines.plain('    event.preventDefault();'),
+  lines.plain('  };'),
+  lines.plain('  item.ondrop = (event) => {'),
+  lines.plain('    event.preventDefault();')
+];
+
+const theRead: Line[] = lines.marked([
+  lines.plain('    const data = event.dataTransfer;'),
+  lines.plain('    const lifted = data.getData(\'text/plain\');'),
+  lines.plain('    move(lifted, item.textContent);')
+]);
+
+const theDrawing: Line[] = [
+  lines.plain('  };'),
+  lines.plain('  return item;'),
+  lines.plain('}));'),
+  lines.blank,
+  lines.plain('draw();')
 ];
 
 const scripts: Record<TheDrop, Line[]> = {
-  ignored: [
-    ...acceptingLines,
-    lines.plain('item.ondrop = (event) => {'),
-    lines.plain('  event.preventDefault();'),
-    lines.plain('};')
-  ],
-  moves: [
-    ...lines.marked([
-      lines.plain('item.ondragstart = (event) => {'),
-      lines.plain('  const data = event.dataTransfer;'),
-      lines.plain('  data.setData(\'text/plain\', item.textContent);'),
-      lines.plain('};')
-    ]),
-    ...acceptingLines,
-    ...lines.marked([lines.plain('item.ondrop = (event) => {')]),
-    lines.plain('  event.preventDefault();'),
-    ...lines.marked([
-      lines.plain('  const data = event.dataTransfer;'),
-      lines.plain('  const lifted = data.getData(\'text/plain\');'),
-      lines.plain('  move(lifted, item.textContent);'),
-      lines.plain('};')
-    ])
-  ]
+  ignored: [...theOrder, ...drawingAnItem, ...theLanding, ...theDrawing],
+  moves: [...theOrder, ...theMove, lines.blank, ...drawingAnItem, ...theLift, ...theLanding, ...theRead, ...theDrawing]
 };
 
 const useTheDrop = () => useExhibitStep('demos-the-drop', choices, 'moves');
