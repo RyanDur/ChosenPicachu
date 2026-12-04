@@ -2,9 +2,7 @@ import {useSearchParamsObject} from '@navigation/search-params';
 import {Placement, unplaced} from '@banners';
 import {
   Address, ChartKind, Connection, FoldMotion, FoldType, Motion, Origin, Pace, ParentPosition, PartsShown, Past,
-  Position,
-  readerSettings,
-  Track, World, Worn
+  Position, readerSettings, Track, World, Worn
 } from '../ReaderSettings';
 
 export type {Motion, Origin};
