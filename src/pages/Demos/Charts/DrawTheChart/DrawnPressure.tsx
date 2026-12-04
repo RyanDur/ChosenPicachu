@@ -101,7 +101,7 @@ export const DrawnPressure: FC = () => {
       the numbers. Both sides share one scale: the tallest side of any bucket gets half the height, and every other bar
       is its share of that.</p>
     <BucketButtons><BoughtAndSold/></BucketButtons>
-    <PressureWindow {...pressure}/>
+    <PressureWindow/>
     <HtmlListing/>
     <ShapeCssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>

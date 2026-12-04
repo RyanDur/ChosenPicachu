@@ -21,6 +21,7 @@ import {DrawnCandles} from './DrawnCandles';
 import {DrawnPressure} from './DrawnPressure';
 import {DrawnPie} from './DrawnPie';
 import {drawnCharts} from './drawn-charts';
+import {ChartDrawings} from './chart-drawings';
 import {OffersAChart} from '@pages/Demos/OffersAChart';
 import {useControls} from '@pages/Demos/Controls';
 import '../../Recipe/Recipe.css';
@@ -214,7 +215,7 @@ const DrawnByHand: FC = () => {
       risen or fallen since. A dot marks the newest close, and it slides to its new place when a bucket is
       added.</p>
     <BucketButtons><p className="caption monospaced">closing prices: {drawing.prices.join(', ')}</p></BucketButtons>
-    <LineWindow {...drawing}/>
+    <LineWindow/>
     <HtmlListing/>
     <CssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> a few lines work out every number above from
@@ -231,6 +232,11 @@ const DrawnByHand: FC = () => {
     <p className="paragraph">Nothing on the page is measured. The points are worked out in the drawing’s own 240 by
       60, and the browser stretches the drawing to the width it has.</p>
   </section>;
+};
+
+const HandDrawnCharts: FC<PropsWithChildren> = ({children}) => {
+  const {drawing, candles, pressure, pie} = useBuckets();
+  return <ChartDrawings.Provider value={{line: drawing, candles, pressure, pie}}>{children}</ChartDrawings.Provider>;
 };
 
 const BuildingAChart: FC<PropsWithChildren> = ({children}) => {
@@ -267,12 +273,14 @@ export const DrawTheChart: FC = () => {
     </header>
     <PartItself>
       <BuildingAChart>
-        {chartKinds.match(builds, {
-          price: () => <DrawnByHand/>,
-          candles: () => <DrawnCandles/>,
-          pressure: () => <DrawnPressure/>,
-          pie: () => <DrawnPie/>
-        }).orNull()}
+        <HandDrawnCharts>
+          {chartKinds.match(builds, {
+            price: () => <DrawnByHand/>,
+            candles: () => <DrawnCandles/>,
+            pressure: () => <DrawnPressure/>,
+            pie: () => <DrawnPie/>
+          }).orNull()}
+        </HandDrawnCharts>
       </BuildingAChart>
       <PartFoot/>
     </PartItself>

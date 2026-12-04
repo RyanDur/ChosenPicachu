@@ -1,43 +1,42 @@
 import {maybe} from '@ryandur/sand';
-import {candles, Period, periods} from '@pages/Demos/Market';
+import {Candle, candles, Period, periods, Trade} from '@pages/Demos/Market';
 import {madeUpFeed} from '../OpenASocket';
 import {thePast} from '../JoinThePast';
 import {PressureBucket, pressureShapes} from '../Pressure';
-import {
-  Drawing,
-  DrawnCandles,
-  handDrawn,
-  handDrawnCandles,
-  handDrawnPie,
-  handDrawnPressure,
-  PieDrawing,
-  PressureDrawing
-} from '../DrawTheChart';
+import {Drawings, handDrawn, handDrawnCandles, handDrawnPie, handDrawnPressure} from '../DrawTheChart';
 
 const shown = 6;
 const bucketMilliseconds = periods.bucketMilliseconds[Period.hour];
 
-type Buckets = {
+type Counted = {
   trades: number;
   liveBuckets: number;
-  line: Drawing;
-  candles: DrawnCandles;
-  pressure: PressureDrawing;
-  pie: PieDrawing;
 };
 
 const noSides = (openedAt: number): PressureBucket => ({openedAt, bought: 0, sold: 0});
 
-const drawnAfter = (arrived: number): Buckets => {
+type Arrived = {
+  trades: readonly Trade[];
+  live: readonly Candle[];
+};
+
+const liveBucketsAfter = (arrived: number): Arrived => {
   const trades = madeUpFeed.tradesAmong(arrived);
-  const live = candles.bucketTrades(trades, bucketMilliseconds);
+  return {trades, live: candles.bucketTrades(trades, bucketMilliseconds)};
+};
+
+const countedAfter = (arrived: number): Counted => {
+  const {trades, live} = liveBucketsAfter(arrived);
+  return {trades: trades.length, liveBuckets: live.length};
+};
+
+const drawnAfter = (arrived: number): Drawings => {
+  const {trades, live} = liveBucketsAfter(arrived);
   const drawn = candles.mergeLive(thePast.seeds.fetched, live, Period.hour).slice(-shown);
   const livePressures = pressureShapes.buckets(trades, bucketMilliseconds);
   const pressures = drawn.map(({openedAt}) =>
     maybe(livePressures.find(pressure => pressure.openedAt === openedAt)).orElse(noSides(openedAt)));
   return {
-    trades: trades.length,
-    liveBuckets: live.length,
     line: handDrawn.ofCloses(drawn.map(({close}) => close)),
     candles: handDrawnCandles.ofCandles(drawn, bucketMilliseconds),
     pressure: handDrawnPressure.ofPressures(pressures, bucketMilliseconds),
@@ -48,4 +47,4 @@ const drawnAfter = (arrived: number): Buckets => {
   };
 };
 
-export const theBuckets = {drawnAfter};
+export const theBuckets = {countedAfter, drawnAfter};
