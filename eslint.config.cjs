@@ -186,14 +186,6 @@ const mutationFree = {
     markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], ...mutation]}
   }
 };
-const owedFiles = [
-  'src/pages/Demos/Charts/desk.ts',
-  'src/pages/Demos/Charts/period-display.ts',
-  'src/pages/Demos/Market/exchange.ts',
-  'src/pages/Demos/Recipe/carve.ts',
-  'src/pages/Demos/Recipe/highlight.ts'
-];
-
 const specs = Object.fromEntries([
   'await-async-events', 'await-async-queries', 'await-async-utils', 'no-await-sync-events', 'no-await-sync-queries',
   'no-container', 'no-debugging-utils', 'no-dom-import', 'no-global-regexp-flag-in-query', 'no-manual-cleanup',
@@ -294,22 +286,20 @@ module.exports = [
   },
   {
     files: ['src/**/*.ts'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts', ...shapedByTheFramework, ...owedFiles],
+    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts', ...shapedByTheFramework],
     rules: mutationFree.presence
   },
   {
     files: ['src/**/*.tsx'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', ...shapedByTheFramework, ...owedFiles],
+    ignores: ['**/__tests__/**', '**/__test_support/**', ...shapedByTheFramework],
     rules: mutationFree.markup
   },
   {
     files: shapedByTheFramework.filter(file => file.endsWith('.ts')),
-    ignores: owedFiles,
     rules: mutationFree.framework.presence
   },
   {
     files: shapedByTheFramework.filter(file => file.endsWith('.tsx')),
-    ignores: owedFiles,
     rules: mutationFree.framework.markup
   },
   {
