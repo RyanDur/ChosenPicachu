@@ -1,5 +1,7 @@
 import {FC} from 'react';
+import {DemoLink} from '@pages/Demos/DemoLink';
 import {sources} from './sources';
+import {dragSortBook} from '../../drag-sort-book';
 import {carve, Codes, Line, lines, Mdn, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
 
 const throughItsDrop = (carved: Line[]): Line[] => {
@@ -11,27 +13,26 @@ const throughItsDrop = (carved: Line[]): Line[] => {
   return carved.slice(0, closingAt + 1);
 };
 
+const {whereItMayLand} = dragSortBook;
+
 export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({listSource, itemSource}) =>
   <Step>
-    <StepHeading title="Accept the drop, or the platform calls it off"/>
+    <StepHeading title="Accept a drop only from the list’s own items"/>
     <Words>
-      <Want>By default nothing accepts a drop: release over the list and the browser calls the drag off, and the card
-        stays where it was.</Want>
-      <Says>A bare list looks finished. Then you release over it, the card stays where it was, and your drop handler
-        never ran.</Says>
-      <Says>One call accepts the <Mdn path="Web/API/HTMLElement/drop_event">drop</Mdn>: the dragover handler
-        calls <Mdn path="Web/API/Event/preventDefault">preventDefault</Mdn>, the method that tells the browser not to do
-        what it would by default. It calls it only while one of the list’s own items is held, so a drag from elsewhere
-        on the page is still refused: <code className="monospaced">held</code> is the item of this list the reader is
-        holding, or nothing. <code className="monospaced">accepts</code> says yes only when there is one, and only
-        then does the handler call <code className="monospaced">preventDefault</code>. The default is to refuse the drop, so
-        preventing it accepts the drop, and nothing else stops the cancel.</Says>
+      <Want>The list takes a drop from one of its own items and refuses everything else dragged over it, such as a
+        link or a file.</Want>
+      <Says><DemoLink to={whereItMayLand.address}>Part {dragSortBook.ordinalOf(whereItMayLand)}, <cite>{
+        whereItMayLand.name}</cite></DemoLink>, shows the one call that accepts a drop: the dragover handler
+        calls <Mdn path="Web/API/Event/preventDefault">preventDefault</Mdn>. Here the handler calls it only while one of
+        the list’s own items is held. <code className="monospaced">held</code> is the item of this list the reader is
+        holding, or nothing, and <code className="monospaced">accepts</code> says yes only when there is one. A link, a
+        file or an item from another list leaves <code className="monospaced">held</code> empty, so the browser
+        refuses it as it refuses every drop by default.</Says>
       <Says>The item’s dragover handler also sets <Mdn path="Web/API/DataTransfer/dropEffect">dropEffect</Mdn>, a
         property of dataTransfer. It is optional and only picks the cursor, and its value has to be one of the effects
         effectAllowed permits, which dragstart sets to say what effects a drag allows, here move.</Says>
-      <Says>The drop handler, for the event of a release over a target, calls preventDefault too. The browser’s default
-        for a dropped link, file or address is to open it as a page; this list drags none of those, so the call changes
-        nothing today and keeps the list safe the day a payload is added.</Says>
+      <Says>The list’s drop handler asks <code className="monospaced">accepts</code> too, so it runs only on a drop the
+        list took.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[

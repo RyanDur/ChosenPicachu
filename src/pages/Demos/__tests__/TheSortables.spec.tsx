@@ -258,13 +258,20 @@ describe('arriving at a station', () => {
 });
 
 describe('the native drag sort tutorial’s steps', () => {
+  test('should send the reader to where it may land for the call that accepts a drop', async () => {
+    const story = await recipeFolds.press(await nativeRecipe(), 'The user can arrange the list by hand');
+
+    expect(explanation.linkNamed(recipeFolds.steps(story)[2], 'Part 2, Where it may land'))
+      .toHaveAttribute('href', demosAt('drag-and-drop/where-it-may-land'));
+  });
+
   test('should head the by-hand story’s steps in order', async () => {
     const story = await recipeFolds.press(await nativeRecipe(), 'The user can arrange the list by hand');
 
     expect(recipeFolds.stepTitles(story)).toEqual([
       'Arm the drag from its grip',
       'Keep which item is held in state, not in the drag’s payload',
-      'Accept the drop, or the platform calls it off',
+      'Accept a drop only from the list’s own items',
       'A swap counts once the pointer is a quarter of the way into a neighbor',
       'Commit inside the crossing',
       'Fade the lifted card almost away',
@@ -282,7 +289,7 @@ describe('the native drag sort tutorial’s steps', () => {
     expect(recipeFolds.stepTitles(story)).toEqual([
       'Arm the drag from its grip',
       'Keep which item is held in state, not in the drag’s payload',
-      'Accept the drop, or the platform calls it off',
+      'Accept a drop only from the list’s own items',
       'Stash the landing, settle after the drag',
       'Fade the lifted card almost away',
       'Slide every moved item home on release',

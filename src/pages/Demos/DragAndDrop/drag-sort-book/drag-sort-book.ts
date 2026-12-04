@@ -55,4 +55,6 @@ const placeOf = (part: DragSortPart): string =>
 const shownAt = (pathname: string): Maybe<DragSortPage> =>
   maybe(Object.keys(pages).filter(isPage).find(page => pages[page].address === pathname));
 
-export const dragSortBook = {listItemThatDrags, whereItMayLand, all, pages, previousOf, nextOf, placeOf, shownAt};
+export const dragSortBook = {
+  listItemThatDrags, whereItMayLand, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
+};
