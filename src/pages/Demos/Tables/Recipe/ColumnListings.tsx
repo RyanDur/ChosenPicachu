@@ -11,6 +11,7 @@ import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import rowSource from '@components/DragSortableTable/Row.tsx?sample';
+import headersSource from '@components/DragSortableTable/Headers.tsx?sample';
 import placingSource from '@components/DragSortableTable/placing.ts?sample';
 import sortableCss from '@components/DragSortableTable/sortable.css?sample';
 import marketReadsSource from '../../Market/marketReads.ts?sample';
@@ -129,12 +130,14 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.between(rowSource, 'const order = useTableRead', 'const order = useTableRead'), lines.blank,
         ...carve.between(rowSource, 'return <tr', 'return <tr'), lines.blank,
+        ...carve.between(headersSource, '<tr {...tr}', '<tr {...tr}'), lines.blank,
         ...carve.unit(placingSource, 'export const placed = ')
       ]}/></PieceCode>
-      <PieceNote when="Runs for each row, each time the order changes.">Puts the cells in order. Each <code
-        className="monospaced">Row</code> reads the order of the columns and hands its cells to <code
-        className="monospaced">placed</code>, which lines them up by the column each one names. Each cell is given its
-        column’s name as its key, so React moves the cell that is already on the page and makes no new one.</PieceNote>
+      <PieceNote when="Runs for each row, each time the order changes.">Puts the cells in order, header row
+        included. Each <code className="monospaced">Row</code>, and <code className="monospaced">Headers</code> in the
+        table’s head, reads the order of the columns and hands its cells to <code className="monospaced">placed</code>,
+        which lines them up by the column each one names. Each cell is given its column’s name as its key, so React
+        moves the cell that is already on the page and makes no new one.</PieceNote>
     </Piece>
     {reportPiece}
   </AnnotatedListing>,
@@ -241,7 +244,8 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
 const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, draggableColumnSource, aggregationsSource, rowSource, placingSource, reportSource, sortableCss]
+  react: [...sharedCode, draggableColumnSource, aggregationsSource, rowSource, headersSource,
+    placingSource, reportSource, sortableCss]
     .map(({path}) => path),
   vanilla: [...sharedCode, eagerSource, carrySource, bootSource, frameColumnsSource, reportSource, sortableCss,
     frameHtml].map(({path}) => path)
