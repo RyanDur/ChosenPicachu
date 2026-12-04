@@ -37,6 +37,9 @@ const missingOnlyInPartsUnused = [
   'intrinsic-width', // Firefox lacks stretch; the site uses fit-content and max-content
   'css-text-indent', // Samsung Internet lacks each-line and hanging; the site indents by length
   'css-display-contents', // buttons lose their role; the site sets it on a section and a form
+  // caniuse's partial is url() references and shapes; the site uses only inset() on an element, which Chromium,
+  // Firefox and WebKit all clip alike (probed 2026-12-03)
+  'css-clip-path',
   // caniuse's note says Safari lacks text-decoration-style, but WebKit 27.2 draws `underline dotted` unprefixed
   // (checked 2026-11-27); where a style is missing, the underline is solid
   'text-decoration'
