@@ -1,5 +1,5 @@
 import {Maybe} from '@ryandur/sand';
-import {cells, money, tradeTotals} from '@pages/Demos/Market';
+import {cells, counts, money, tradeTotals} from '@pages/Demos/Market';
 import type {Delivery, Trade} from '@pages/Demos/Market';
 
 const steps = {
@@ -15,11 +15,11 @@ const tradeSaid = ({takerSide, size}: Trade): string => `a ${takerSide} of ${mon
 const action = (lastDelivery: Maybe<Delivery>): string => lastDelivery
   .map(({tradeCount, newest}) => tradeCount === 1
     ? `tradesArrived: ${tradeSaid(newest)}`
-    : `tradesArrived: ${tradeCount} trades, the newest ${tradeSaid(newest)}`)
+    : `tradesArrived: ${counts.written(tradeCount)} trades, the newest ${tradeSaid(newest)}`)
   .orElse('waiting for the first trade');
 
 const store = (tradesInTheHour: number): string =>
-  `${tradesInTheHour} ${tradesInTheHour === 1 ? 'trade' : 'trades'} in the last hour`;
+  `${counts.written(tradesInTheHour)} ${tradesInTheHour === 1 ? 'trade' : 'trades'} in the last hour`;
 
 const read = `${tradeTotals.lookbacks.length} rows worked out from them`;
 

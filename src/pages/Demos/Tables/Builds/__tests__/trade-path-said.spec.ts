@@ -13,3 +13,14 @@ describe('the action a delivery is said as on the path of a trade', () => {
     expect(tradePathSaid.action(some({tradeCount: 1, newest: bought(0.01234567)}))).toBe('tradesArrived: a buy of 0.0123 BTC');
   });
 });
+
+describe('the counts on the path of a trade', () => {
+  it('writes a batch’s count with a thousands separator, as the page does', () => {
+    expect(tradePathSaid.action(some({tradeCount: 1500, newest: bought(0.5)})))
+      .toBe('tradesArrived: 1,500 trades, the newest a buy of 0.5 BTC');
+  });
+
+  it('writes the hour’s count with a thousands separator, as the page does', () => {
+    expect(tradePathSaid.store(8412)).toBe('8,412 trades in the last hour');
+  });
+});
