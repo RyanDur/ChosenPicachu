@@ -19,13 +19,17 @@ import './JoinThePast.css';
 
 const exhibitName = 'The past, then the live trades';
 
+const socketPart = chartsBook.openASocket;
+
 const ThePastJoined: FC = () =>
   <section className="join-the-past">
     <p className="paragraph">The exchange also answers plain requests over <Mdn
       path="Web/API/Fetch_API">HTTP</Mdn>. Trades are grouped into equal buckets of time, and each bucket becomes one <DemoLink
       to={candleDefinedAt}>candle</DemoLink>, its open, high, low and close. The chart shows
       one period, the last hour, day or week, as the trader chooses. We ask the exchange once for each period for its
-      recent candles, and check them as we check the live messages.</p>
+      recent candles, and check them as <DemoLink
+      to={chartsBook.address(socketPart)}>part {chartsBook.ordinalOf(socketPart)}</DemoLink> checks the live
+      messages.</p>
     <p className="paragraph">Then we join the two. The fetched candles run up to where the live ones begin, the live
       ones follow, and we keep only the chart’s period.</p>
     <PastChoice/>

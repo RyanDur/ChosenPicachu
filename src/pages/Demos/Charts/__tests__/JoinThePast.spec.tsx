@@ -101,6 +101,14 @@ describe('the join the past part', () => {
     expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
   });
 
+  test('links the checks on the fetched candles to part 2, which teaches them', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.follow('part 2');
+
+    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+  });
+
   test('is the third of the eight chart parts', async () => {
     render(<TestApp at={thePastPage}/>);
 
