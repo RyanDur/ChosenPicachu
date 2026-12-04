@@ -30,7 +30,7 @@ const told: Record<TheDrop, Told> = {
   }
 };
 
-const choices: Choice<TheDrop>[] = theDrop.map(value => ({words: told[value].words, value}));
+const choices: Choice<TheDrop>[] = theDrop.map(drop => ({words: told[drop].words, value: drop}));
 
 const theOrder: Line[] = [
   lines.plain('const list = document.querySelector(\'ol\');'),

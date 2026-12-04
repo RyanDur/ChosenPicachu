@@ -31,7 +31,7 @@ const told: Record<TheItems, Told> = {
   }
 };
 
-const choices: Choice<TheItems>[] = theItems.map(value => ({words: told[value].words, value}));
+const choices: Choice<TheItems>[] = theItems.map(items => ({words: told[items].words, value: items}));
 
 const scripts: Record<TheItems, Line[]> = {
   refuse: [lines.plain('// none')],
