@@ -2,7 +2,7 @@ import {Dispatch, createContext} from 'react';
 import {MarketAction} from '../marketActions';
 import {MarketState, marketSlice} from '../marketSlice';
 
-type Market = {
+export type Market = {
   state: MarketState;
   dispatch: Dispatch<MarketAction>;
 };
