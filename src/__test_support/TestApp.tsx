@@ -15,7 +15,7 @@ import {
 } from 'react';
 import {Outlet, Route, RouteObject, RouterProvider, createMemoryRouter, createRoutesFromElements, matchRoutes, useLocation, useNavigate} from 'react-router';
 import {arrival, ArrivalDrawn} from '@navigation/arrival';
-import {PageFocus, PagePaints} from '@page';
+import {PageFocus, PageMessages, PagePaints} from '@page';
 import {SiteProviders} from '../SiteProviders';
 import {Opener, RoomModule, roomsOpenedBy, siteHolding} from '../routes';
 import {Environment, environment} from '@transport';
@@ -97,7 +97,9 @@ export const TestApp: FC<Props> = ({at = '/', cameFrom, feed, environment: overr
         <ArrivalDrawn.Provider value={arrived.drawn}>
           <PageFocus.Provider value={pageHasFocus}>
             <PagePaints.Provider value={window}>
-              <RouterProvider router={memory} onError={report}/>
+              <PageMessages.Provider value={window}>
+                <RouterProvider router={memory} onError={report}/>
+              </PageMessages.Provider>
             </PagePaints.Provider>
           </PageFocus.Provider>
         </ArrivalDrawn.Provider>
