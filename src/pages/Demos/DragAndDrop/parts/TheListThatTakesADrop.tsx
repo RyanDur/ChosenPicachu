@@ -108,8 +108,8 @@ export const TheListThatTakesADrop: FC = () => {
       <Verdict aria-label="what letting go does">{verdict}</Verdict>
       <output aria-label="how the browser treats the drop" className="paragraph">{how}</output>
       {items === 'accept' && <ResultLine label="The drop handler:">it calls preventDefault too. For a dropped link or
-        file the browser’s default is to open it as a page. This list carries neither, so the call changes nothing
-        today and keeps the list safe on the day it does.</ResultLine>}
+        file the browser’s default is to open it as a page. This list accepts whatever is dragged over it, so the call
+        matters here: without it, a link or a file let go over an item would open in the tab.</ResultLine>}
     </figure>
     <ExhibitFoot>
       <strong className="bold">The list that takes a drop.</strong> Three draggable items that refuse a drop, then
