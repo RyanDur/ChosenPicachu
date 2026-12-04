@@ -1,23 +1,20 @@
-import {FC, PropsWithChildren} from 'react';
+import {FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {tableTold} from './table-told';
 import {useTableTold} from './useTableTold';
-
-const ToldLine: FC<PropsWithChildren<{label: string}>> = ({label, children}) =>
-  <p className="paragraph"><span className="bold">{label}</span> {children}</p>;
+import {toldLabelLook} from './toldLabelLook';
 
 const ArrangementHeld: FC = () =>
-  <ToldLine label="The arrangement the store holds:">{useTableTold().arrangement.join(', ')}</ToldLine>;
+  <p className="paragraph"><span className={toldLabelLook}>The arrangement the store holds:</span> {
+    useTableTold().arrangement.join(', ')}</p>;
 
 const MeasuredAtTheGrab: FC = () =>
-  <ToldLine label="Measured at the grab:">
-    {maybe(useTableTold().measured).map(tableTold.measured).orElse('nothing yet. Press a header.')}
-  </ToldLine>;
+  <p className="paragraph"><span className={toldLabelLook}>Measured at the grab:</span> {
+    maybe(useTableTold().measured).map(tableTold.measured).orElse('nothing yet. Press a header.')}</p>;
 
 const MoveReported: FC = () =>
-  <ToldLine label="The move report, which a screen reader announces:">
-    {maybe(useTableTold().report).orElse('nothing yet')}
-  </ToldLine>;
+  <p className="paragraph"><span className={toldLabelLook}>The move report, which a screen reader announces:</span> {
+    maybe(useTableTold().report).orElse('nothing yet')}</p>;
 
 export const TableTold: FC = () => <>
   <ArrangementHeld/>
