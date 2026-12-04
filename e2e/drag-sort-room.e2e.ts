@@ -62,7 +62,9 @@ test('the payload line says what dragover could read in this browser, when the l
   await page.goto(makingRoom);
   const list = landingList(page, 'The list that makes room');
 
-  await (await list.holdAcross('A', 'B')).letGo();
+  const held = await list.holdAcross('A', 'B');
+  await expect(list.items).toHaveText(['B', 'A', 'C']);
+  await held.letGo();
 
   await expect(list.payload).toHaveText(`The payload during the drag: ${whatDragoverRead[browserName]}`);
 });
