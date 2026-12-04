@@ -23,10 +23,10 @@ const tell = (path: Element, state: MarketState): void => {
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>
   maybe(document.querySelector('table')).mBind(table => table instanceof HTMLTableElement ? some(table) : nothing());
 
-const fill = (table: HTMLTableElement, status: Element, path: Element, environment: Exchange): void => {
+const fill = (table: HTMLTableElement, status: Element, path: Maybe<Element>, environment: Exchange): void => {
   const market = marketStore(exchange(environment, window, () => undefined));
   market.subscribe(() => {
-    tell(path, market.state);
+    path.map(steps => tell(steps, market.state));
     const trouble = marketTrouble.said(market.state);
     if (status.textContent !== trouble) status.textContent = trouble;
     if (marketReads.historyStatus(market.state) === 'waiting') return;
@@ -38,7 +38,7 @@ const fill = (table: HTMLTableElement, status: Element, path: Element, environme
 
 const into = (document: Document, environment: Exchange): void => {
   tableIn(document).map(table => maybe(document.querySelector('output')).map(status =>
-    maybe(document.querySelector('.trade-path')).map(path => fill(table, status, path, environment))));
+    fill(table, status, maybe(document.querySelector('.trade-path')), environment)));
 };
 
 export const liveFill = {into};
