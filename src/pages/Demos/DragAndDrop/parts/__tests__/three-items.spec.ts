@@ -4,7 +4,7 @@ const after = (...happenings: Happened[]) => happenings.reduce(threeItems.next, 
 
 const box = {left: 100, width: 80};
 
-const pointerAt = (pointer: number) => ({...box, pointer});
+const pointerAt = (pointer: number, drawnAt = 1) => ({...box, pointer, drawnAt});
 
 describe('the three items', () => {
   it('move an item lifted from the list to where it lands', () => {
@@ -66,14 +66,21 @@ describe('the three items', () => {
 
   it('trade back once the held item is carried past a quarter of the way into its old place', () => {
     const {order} = after(
-      threeItems.started('A'), threeItems.over('B', {hover: pointerAt(121)}), threeItems.over('B', {hover: pointerAt(159)}));
+      threeItems.started('A'), threeItems.over('B', {hover: pointerAt(121)}), threeItems.over('B', {hover: pointerAt(159, 0)}));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('keep their order when the pointer comes back only a quarter into a neighbor homeward', () => {
     const {order} = after(
-      threeItems.started('A'), threeItems.over('B', {hover: pointerAt(121)}), threeItems.over('B', {hover: pointerAt(160)}));
+      threeItems.started('A'), threeItems.over('B', {hover: pointerAt(121)}), threeItems.over('B', {hover: pointerAt(160, 0)}));
+
+    expect(order).toEqual(['B', 'A', 'C']);
+  });
+
+  it('keep the trade when a dragover arrives measured from where the neighbor was drawn before it', () => {
+    const {order} = after(
+      threeItems.started('A'), threeItems.over('B', {hover: pointerAt(125)}), threeItems.over('B', {hover: pointerAt(127)}));
 
     expect(order).toEqual(['B', 'A', 'C']);
   });
