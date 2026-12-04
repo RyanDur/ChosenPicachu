@@ -14,8 +14,9 @@ export const ArmTheDrag: FC<{itemSource: Sample}> = ({itemSource}) =>
         a mouse button, a pen or a finger pressing down, the list records the pressed item as gripped, and the card
         renders <code className="monospaced">draggable</code> only while it is the gripped one.</Says>
       <Says>Then the browser fires <Mdn path="Web/API/HTMLElement/dragstart_event">dragstart</Mdn>, the event for a drag
-        beginning, and its handler sets <code className="monospaced">effectAllowed</code> to move, but only when the
-        grip lifted the card. A selection dragged out of the card fires dragstart too, and lifts nothing.</Says>
+        beginning, and its handler sets <code className="monospaced">effectAllowed</code> to move, so this drag moves
+        the card and does not copy or link it, but only when the grip lifted the card. A selection dragged out of the
+        card fires dragstart too, and lifts nothing.</Says>
       <Says>The li, the list item that is the card, also wears four shared classes, looks that live in the site’s shared
         style sheet and that an element wears by
         name: <code className="monospaced">soft-cornered</code>, <code className="monospaced">field</code>, <code className="monospaced">hairline-outline</code> and <code className="monospaced">handle-raised</code>. They are the

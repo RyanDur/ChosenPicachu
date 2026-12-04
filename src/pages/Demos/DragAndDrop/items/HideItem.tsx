@@ -13,10 +13,11 @@ export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
   const {held, gripped} = useDragSort();
   const dispatch = useDragSortDispatch();
   const liftedByItsGrip = gripped.map(pressed => pressed === item).orElse(false);
+  const hidden = held.map(lifted => lifted.item === item).orElse(false);
 
   return <li {...li}
     className={classNames('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised',
-      held.map(lifted => lifted.item === item).orElse(false) && 'hide', className)}
+      hidden && 'hide', className)}
     onDragStart={event => {
       if (liftedByItsGrip) {
         event.dataTransfer.effectAllowed = 'move';
