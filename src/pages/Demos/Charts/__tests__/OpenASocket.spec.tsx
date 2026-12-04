@@ -294,7 +294,7 @@ describe('the open a socket part', () => {
     expect(appAddress.shown()).toBe(chartPageAt('price'));
   });
 
-  test('sends the reader back to part 1, which first uses a WebSocket', async () => {
+  test('sends the reader back to part 1, which first names a WebSocket', async () => {
     render(<TestApp at={theSocketPage}/>);
 
     await openASocket.follow('part 1');
