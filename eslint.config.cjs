@@ -127,7 +127,11 @@ const mutation = [
 ];
 const mutationFree = {
   presence: {'no-restricted-syntax': [...promiseFree.presence['no-restricted-syntax'], ...mutation]},
-  markup: {'no-restricted-syntax': [...promiseFree.markup['no-restricted-syntax'], ...mutation]}
+  markup: {'no-restricted-syntax': [...promiseFree.markup['no-restricted-syntax'], ...mutation]},
+  framework: {
+    presence: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], ...mutation]},
+    markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], ...mutation]}
+  }
 };
 const holdsState = ['src/components/store/store.ts'];
 // React Router's own seam: the client entry finishes the route module the router hands it before the page hydrates.
@@ -136,6 +140,7 @@ const owedFiles = [
   'src/components/DragSortableTable/model/survey.ts',
   'src/components/fibs/index.ts',
   'src/components/store/slices.ts',
+  'src/entry.server.tsx',
   'src/navigation/arrival/arrival.ts',
   'src/navigation/search-params/places-kept.ts',
   'src/navigation/search-params/useCarriedAddress.ts',
@@ -259,6 +264,16 @@ module.exports = [
     files: ['src/**/*.tsx'],
     ignores: ['**/__tests__/**', '**/__test_support/**', ...shapedByTheFramework, ...finishesTheRoute, ...owedFiles],
     rules: mutationFree.markup
+  },
+  {
+    files: shapedByTheFramework.filter(file => file.endsWith('.ts')),
+    ignores: owedFiles,
+    rules: mutationFree.framework.presence
+  },
+  {
+    files: shapedByTheFramework.filter(file => file.endsWith('.tsx')),
+    ignores: owedFiles,
+    rules: mutationFree.framework.markup
   },
   {
     files: ['src/**/*.tsx'],
