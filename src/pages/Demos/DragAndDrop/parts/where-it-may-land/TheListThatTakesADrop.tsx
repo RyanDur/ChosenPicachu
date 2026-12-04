@@ -43,16 +43,6 @@ const scripts: Record<TheItems, Line[]> = {
 
 const useTheItems = () => useExhibitStep('demos-the-items', choices, 'accept');
 
-const TheWindow: FC = () => {
-  const accepts = useTheItems().step === 'accept';
-  return <ThreeItemsWindow orderAfterDrop={({order}) => order} overItem={event => {
-    if (accepts) {
-      event.preventDefault();
-      event.dataTransfer.dropEffect = 'move';
-    }
-  }}/>;
-};
-
 export const TheListThatTakesADrop: FC = () => {
   const {step: items, choose} = useTheItems();
   const {verdict, how} = told[items];
@@ -69,7 +59,7 @@ export const TheListThatTakesADrop: FC = () => {
         method that tells the browser not to do what it would by default.</p>
       <p className="caption uppercase" aria-hidden="true">The items</p>
       <PillGlider label="The items" name="the-items" choices={choices} chosen={items} onChosen={choose}/>
-      <TheWindow key={items}/>
+      <ThreeItemsWindow key={items} accepts={items === 'accept'}/>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[items]}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>
