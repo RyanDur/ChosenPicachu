@@ -108,7 +108,7 @@ const mutation = [
     selector: 'AssignmentExpression[left.type="MemberExpression"]' +
       `:not([left.computed=false][left.property.name=/^(${platformFields})$/])` +
       ':not([left.computed=false][left.object.property.name="dataset"])',
-    message: `${noMutation}. Writing a DOM element’s, an event’s or a ref’s own field is allowed.`
+    message: `${noMutation}. Only a field named in platformFields, or a dataset entry written by name, passes.`
   },
   {
     selector: `CallExpression[callee.property.name=/^(${mutators})$/]:not([callee.object.property.name="classList"])` +
