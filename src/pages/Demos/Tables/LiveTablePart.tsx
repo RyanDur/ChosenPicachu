@@ -50,7 +50,7 @@ import directionWordSource from './DirectionWord.tsx?sample';
 import liveScriptSource from './Builds/LiveTable/Vanilla/live.main.ts?sample';
 import stillCss from './Builds/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
-import {StoreRecipe, Term, TradePath} from './Recipe';
+import {LiveTableCaption, StoreRecipe, Term, TradePath} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableInItsWorld} from './LiveTableInItsWorld';
@@ -212,7 +212,7 @@ const workingCode: Record<World, readonly string[]> = {
     .map(({path}) => path)
 };
 
-const TradePathInItsWorld: FC = () => useControls().world === 'react' ? <TradePath/> : null;
+const ReactWorldPathAndCaption: FC = () => useControls().world === 'react' ? <><TradePath/><LiveTableCaption/></> : null;
 
 const TheCode: FC = () => {
   const {world} = useControls();
@@ -220,9 +220,9 @@ const TheCode: FC = () => {
     <WorldDial/>
     {scriptPieces[world]}
     {stylePieces}
-    {world === 'vanilla' && <p className="paragraph">HTML: as part 4 left it, but for the table’s name and the path of a
-      trade above it. The cells hold a dash until the first numbers are written, and the HTML says nothing about
-      which way a number moved.</p>}
+    {world === 'vanilla' && <p className="paragraph">HTML: as part 4 left it, but for the table’s name, the path of a
+      trade above it, and the caption between them. The cells hold a dash until the first numbers are written, and
+      the HTML says nothing about which way a number moved.</p>}
     <WorkingCode paths={workingCode[world]}/>
   </>;
 };
@@ -230,9 +230,7 @@ const TheCode: FC = () => {
 export const LiveTablePart: FC = () => <>
   <LiveExhibit>
     {opening}
-    <TradePathInItsWorld/>
-    <p className="caption uppercase muted-ink">The table · a number the newest trade raised is green, and one it
-      lowered is orange</p>
+    <ReactWorldPathAndCaption/>
     <LiveTableInItsWorld/>
     <p className="paragraph">The lookbacks nearest the top change most. A new trade always lands in “this minute”, and
       an old one leaves it, while the session only grows.</p>
