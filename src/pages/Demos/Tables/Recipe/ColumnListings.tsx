@@ -2,8 +2,7 @@ import {FC, ReactNode} from 'react';
 import {AnnotatedListing, carve, InkedLines, Line, lines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
-import {DemoLink} from '@pages/Demos/DemoLink';
-import {zIndexParts} from '@pages/Demos/ZIndexDemo/part-pages';
+import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
@@ -151,8 +150,8 @@ const scriptPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.elided(carve.unit(eagerSource, 'const moved = (context'),
         "} else if (has(drag) && drag.axis === 'row')", '}', `// … the rows, from part ${rowPart}`)}/></PieceCode>
-      <PieceNote when="Runs on every move of the pointer while a header is held."><DemoLink
-        to={zIndexParts.addressOf('lets-build-this-feature')}><code className="monospaced">has</code></DemoLink> is
+      <PieceNote when="Runs on every move of the pointer while a header is held."><PartTermLink
+        part="lets-build-this-feature"><code className="monospaced">has</code></PartTermLink> is
         sand’s check that a value is there. Each move of the held pointer. It records how far the pointer has
         drifted, then asks <code className="monospaced">survey.columnUnder</code> which column is under it. When a neighbor gives way, <code className="monospaced">columnBeside</code> below moves the
         column.</PieceNote>
