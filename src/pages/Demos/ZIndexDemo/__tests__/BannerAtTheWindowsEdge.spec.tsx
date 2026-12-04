@@ -319,7 +319,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.resultLine('For a reader who asks for less motion:')).toBeInTheDocument();
   });
 
-  test('should tell a reader who asks for less motion that the banner opens in place, once a room is chosen', async () => {
+  test('should speak to a reader who asks for less motion once a direction and a time are chosen, with no side', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down&demos-banner-room=with')}/>);
 
     expect(await bannerAtTheWindowsEdge.resultLine('For a reader who asks for less motion:')).toBeInTheDocument();
