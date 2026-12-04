@@ -98,7 +98,7 @@ describe('the story part 4 builds', () => {
     ]);
   });
 
-  test('puts the story and its examples before the table, and the trader after it', async () => {
+  test('puts the story and its examples before the table, and what we put in front of the trader after it', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
