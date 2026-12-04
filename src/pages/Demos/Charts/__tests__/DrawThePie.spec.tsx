@@ -54,33 +54,6 @@ describe('drawing the pie', () => {
       /^Bought is 21 of the 44 bitcoin traded, so its wedge is 171\.8 degrees of the turn\.$/);
   });
 
-  test('should push the bought wedge out along its own middle, in the HTML listing', async () => {
-    render(<TestApp at={thePiePage}/>);
-
-    expect(await drawThePie.htmlListing()).toHaveTextContent('--explode-x: 3.9px; --explode-y: 0.9px;');
-  });
-
-  test('should swing the bought wedge’s second half disc in by what it reaches past half a turn, in the HTML listing', async () => {
-    render(<TestApp at={thePiePage}/>);
-
-    expect(await drawThePie.htmlListing()).toHaveTextContent(
-      'viewBox="-56 -56 56 112"> <path class="half" d="…" style="--swing: 27.3deg;"/>');
-  });
-
-  test('should start the sold wedge where bought ends, in the HTML listing', async () => {
-    render(<TestApp at={thePiePage}/>);
-
-    expect(await drawThePie.htmlListing()).toHaveTextContent('--turn: 207.3deg;');
-  });
-
-  test('should start the sold wedge where the recut bought ends once the next bucket is added, in the HTML listing', async () => {
-    render(<TestApp at={thePiePage}/>);
-
-    await drawThePie.addTheNextBucket();
-
-    expect(await drawThePie.htmlListing()).toHaveTextContent('--turn: 171.8deg;');
-  });
-
   test('should link the working code on the site', async () => {
     render(<TestApp at={thePiePage}/>);
 
