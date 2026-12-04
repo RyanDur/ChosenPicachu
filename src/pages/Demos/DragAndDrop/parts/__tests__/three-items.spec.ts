@@ -71,7 +71,7 @@ describe('the three items', () => {
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
-  it('keep their order when the pointer comes back only a quarter into a neighbor homeward', () => {
+  it('keep their order when the pointer comes back only a quarter into a neighbor that is before it', () => {
     const {order} = after(
       threeItems.started('A'), threeItems.over('B', {hover: pointerAt(121)}), threeItems.over('B', {hover: pointerAt(160, 0)}));
 
