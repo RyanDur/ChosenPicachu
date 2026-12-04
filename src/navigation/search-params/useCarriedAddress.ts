@@ -5,11 +5,6 @@ import {addressQuery} from './address-query';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
 import {placesKept} from './places-kept';
 
-export type Place = {
-  to: string;
-  heading?: string;
-};
-
 const carriedWith = (shown: URLSearchParams, own: URLSearchParams): URLSearchParams => {
   const carried = new URLSearchParams([...shown].filter(([name]) => not(own.has(name))));
   own.forEach((value, name) => carried.append(name, value));
