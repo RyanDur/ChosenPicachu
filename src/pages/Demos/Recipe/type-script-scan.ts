@@ -1,4 +1,4 @@
-import {maybe, not} from '@ryandur/sand';
+import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {typeScriptWords} from './type-script-words';
 
 export type Run = {
@@ -27,9 +27,11 @@ const typeParameters = /^<(?:(?:const|in|out)\s+)?(?:[A-Za-z_$][\w$]*(?:\s+exten
 const regularExpressionCanStart = (before: string): boolean =>
   valueCanStart.test(before) && not(valueEnded.test(before));
 
+const lengthMatching = (pattern: RegExp, text: string): number =>
+  maybe(pattern.exec(text)).map(([found]) => found.length).orElse(0);
+
 const endOfQuoted = (text: string, from: number, quote: string): number => {
-  let at = from + 1;
-  while (at < text.length && text[at] !== quote && text[at] !== '\n') at += text[at] === '\\' ? 2 : 1;
+  const at = from + 1 + lengthMatching(new RegExp(String.raw`^(?:\\[\s\S]?|[^\\\n${quote}])*`), text.slice(from + 1));
   return text[at] === quote ? at + 1 : Math.min(at, text.length);
 };
 
@@ -43,25 +45,23 @@ const endOfLine = (text: string, from: number): number => {
   return found === -1 ? text.length : found;
 };
 
-const endOfTypeArguments = (text: string, from: number): number => {
-  let depth = 0;
-  let at = from;
-  do {
-    if (text[at] === '<') depth += 1;
-    if (text[at] === '>' && text[at - 1] !== '=') depth -= 1;
-    at += 1;
-  } while (at < text.length && depth > 0);
-  return at;
-};
+type Nesting = {readonly depth: number; readonly end: Maybe<number>};
+
+const nestedTo = (text: string, from: number) => (nesting: Nesting, glyph: string, offset: number): Nesting =>
+  nesting.end.either(() => nesting, () => {
+    const at = from + offset;
+    const depth = nesting.depth + (glyph === '<' ? 1 : 0) - (glyph === '>' && text[at - 1] !== '=' ? 1 : 0);
+    return {depth, end: depth > 0 ? nothing() : some(at + 1)};
+  });
+
+const endOfTypeArguments = (text: string, from: number): number => text.slice(from).split('')
+  .reduce<Nesting>(nestedTo(text, from), {depth: 0, end: nothing()})
+  .end.orElse(text.length);
+
+const regularExpressionBody = /^(?:\\[\s\S]?|\[(?:\\[\s\S]?|[^\]\\\n])*\]?|[^\\\n/[])*/;
 
 const endOfRegularExpression = (text: string, from: number): number => {
-  let at = from + 1;
-  let inClass = false;
-  while (at < text.length && text[at] !== '\n' && (inClass || text[at] !== '/')) {
-    if (text[at] === '[') inClass = true;
-    if (text[at] === ']') inClass = false;
-    at += text[at] === '\\' ? 2 : 1;
-  }
+  const at = from + 1 + lengthMatching(regularExpressionBody, text.slice(from + 1));
   return text[at] === '/' ? at + 1 : at;
 };
 
@@ -73,134 +73,145 @@ const isJsxComment = (text: string, at: number): boolean =>
 const nameAt = (line: string, from: number): number =>
   maybe(/^[A-Za-z_$][\w$.:-]*/.exec(line.slice(from))).map(([name]) => name.length).orElse(0);
 
+type Stretch = {readonly start: number; readonly end: number};
+
+type Scanning = {
+  readonly at: number;
+  readonly stack: readonly ScanState[];
+  readonly runs: readonly Run[];
+  readonly code: readonly Stretch[];
+  readonly stretch: Stretch;
+  readonly lineComments: ReadonlyMap<number, number>;
+  readonly elementEndedAt: number;
+};
+
+const positionsIn = ({start, end}: Stretch): number[] =>
+  Array.from({length: end - start}, (_, offset) => start + offset);
+
 const scanFrom = (text: string, first: ScanState): Scanned => {
-  const runs: Run[] = [];
-  const isCode = Array.from({length: text.length}, () => false);
-  const lineCommentStarts = new Map<number, number>();
-  const stack: ScanState[] = [first];
-  let elementEndedAt = -1;
-  const recordRun = (start: number, end: number, kind: Run['kind']): number => {
-    runs.push({start, length: end - start, kind});
-    return end;
+  const innermost = ({stack}: Scanning): ScanState => stack[stack.length - 1];
+  const pushed = (scanning: Scanning, frame: ScanState): Scanning => ({...scanning, stack: [...scanning.stack, frame]});
+  const popped = (scanning: Scanning): Scanning => ({...scanning, stack: scanning.stack.slice(0, -1)});
+  const withInnermost = (scanning: Scanning, frame: ScanState): Scanning =>
+    ({...scanning, stack: [...scanning.stack.slice(0, -1), frame]});
+  const movedTo = (scanning: Scanning, at: number): Scanning => ({...scanning, at});
+  const withRun = (scanning: Scanning, start: number, end: number, kind: Run['kind']): Scanning =>
+    ({...scanning, runs: [...scanning.runs, {start, length: end - start, kind}]});
+  const recorded = (scanning: Scanning, start: number, end: number, kind: Run['kind']): Scanning =>
+    movedTo(withRun(scanning, start, end, kind), end);
+  const codeAt = (scanning: Scanning, at: number): Scanning => scanning.stretch.end === at
+    ? {...scanning, stretch: {...scanning.stretch, end: at + 1}}
+    : {...scanning, code: [...scanning.code, scanning.stretch], stretch: {start: at, end: at + 1}};
+
+  const codeEndsBefore = (lineComments: ReadonlyMap<number, number>, at: number): number => {
+    const trimmed = text.slice(0, at).trimEnd().length;
+    return maybe(lineComments.get(trimmed)).either(start => codeEndsBefore(lineComments, start), () => trimmed);
   };
-  const innermost = (): ScanState => stack[stack.length - 1];
-  const codeBefore = (at: number): string => {
-    let from = at;
-    while (from > 0 && (/\s/.test(text[from - 1]) || lineCommentStarts.has(from))) {
-      from = lineCommentStarts.get(from) ?? from - 1;
-    }
+  const codeBefore = (lineComments: ReadonlyMap<number, number>, at: number): string => {
+    const from = codeEndsBefore(lineComments, at);
     return text.slice(startOfLine(text, from), from);
   };
-  const openTag = (at: number): number => {
+
+  const openTag = (scanning: Scanning, at: number): Scanning => {
     const closing = text[at + 1] === '/';
-    stack.push({within: 'tag', closing});
+    const inTheTag = pushed(scanning, {within: 'tag', closing});
     const nameStart = at + (closing ? 2 : 1);
     const length = nameAt(text, nameStart);
-    return length === 0 ? nameStart : recordRun(nameStart, nameStart + length, 'tag');
+    return length === 0 ? movedTo(inTheTag, nameStart) : recorded(inTheTag, nameStart, nameStart + length, 'tag');
   };
-  const closeTag = (closing: boolean, selfClosing: boolean): void => {
-    stack.pop();
-    const around = innermost();
-    if (around.within !== 'text') return;
-    around.openElements += closing ? -1 : selfClosing ? 0 : 1;
-    if (around.openElements <= 0) stack.pop();
+  const closeTag = (scanning: Scanning, closing: boolean, selfClosing: boolean): Scanning => {
+    const outOfTheTag = popped(scanning);
+    const around = innermost(outOfTheTag);
+    if (around.within !== 'text') return outOfTheTag;
+    const openElements = around.openElements + (closing ? -1 : selfClosing ? 0 : 1);
+    const counted = withInnermost(outOfTheTag, {...around, openElements});
+    return openElements <= 0 ? popped(counted) : counted;
   };
-  const enterBraces = (at: number): number => {
-    stack.push({within: 'code', closesOnBrace: true, braces: 0});
-    return at + 1;
-  };
-  const leaveBraces = (at: number): number => {
-    stack.pop();
-    const around = innermost();
-    if (around.within === 'template') around.from = at;
-    return at + 1;
+  const enterBraces = (scanning: Scanning, at: number): Scanning =>
+    movedTo(pushed(scanning, {within: 'code', closesOnBrace: true, braces: 0}), at + 1);
+  const leaveBraces = (scanning: Scanning, at: number): Scanning => {
+    const outOfTheBraces = popped(scanning);
+    const around = innermost(outOfTheBraces);
+    return movedTo(around.within === 'template' ? withInnermost(outOfTheBraces, {...around, from: at}) : outOfTheBraces, at + 1);
   };
   const opensAnElement = (at: number, before: string): boolean => /[A-Za-z/>]/.test(text[at + 1] ?? '')
     && (text[at + 1] === '/' || plainlyAnElement.test(text.slice(at))
       || (elementCanStart.test(before) && not(typeParameters.test(text.slice(at)))));
 
-  const inCode = (frame: CodeState, at: number): number => {
+  const inCode = (scanning: Scanning, frame: CodeState): Scanning => {
+    const {at} = scanning;
     const here = text[at];
     const before = text.slice(startOfLine(text, at), at);
-    if (isJsxComment(text, at)) return recordRun(at, endOf(text, at + 3, '*/}'), 'comment');
+    if (isJsxComment(text, at)) return recorded(scanning, at, endOf(text, at + 3, '*/}'), 'comment');
     if (text.startsWith('//', at)) {
       const end = endOfLine(text, at);
-      lineCommentStarts.set(end, at);
-      return recordRun(at, end, 'comment');
+      return recorded({...scanning, lineComments: new Map([...scanning.lineComments, [end, at]])}, at, end, 'comment');
     }
-    if (text.startsWith('/*', at)) return recordRun(at, endOf(text, at + 2, '*/'), 'comment');
-    if (here === '/' && regularExpressionCanStart(codeBefore(at))) {
-      return endOfRegularExpression(text, at);
+    if (text.startsWith('/*', at)) return recorded(scanning, at, endOf(text, at + 2, '*/'), 'comment');
+    if (here === '/' && regularExpressionCanStart(codeBefore(scanning.lineComments, at))) {
+      return movedTo(scanning, endOfRegularExpression(text, at));
     }
-    if (here === '`') {
-      stack.push({within: 'template', from: at});
-      return at + 1;
+    if (here === '`') return movedTo(pushed(scanning, {within: 'template', from: at}), at + 1);
+    if ((here === '"' || here === '\'') && at !== scanning.elementEndedAt && valueCanStart.test(before)) {
+      return recorded(scanning, at, endOfQuoted(text, at, here), 'string');
     }
-    if ((here === '"' || here === '\'') && at !== elementEndedAt && valueCanStart.test(before)) {
-      return recordRun(at, endOfQuoted(text, at, here), 'string');
-    }
-    if (here === '<' && opensAnElement(at, before)) {
-      stack.push({within: 'text', openElements: 0});
-      return openTag(at);
-    }
-    if (here === '}' && frame.braces === 0 && frame.closesOnBrace) return leaveBraces(at);
-    if (here === '{') frame.braces += 1;
-    if (here === '}') frame.braces -= 1;
-    isCode[at] = true;
-    return at + 1;
+    if (here === '<' && opensAnElement(at, before)) return openTag(pushed(scanning, {within: 'text', openElements: 0}), at);
+    if (here === '}' && frame.braces === 0 && frame.closesOnBrace) return leaveBraces(scanning, at);
+    const braces = frame.braces + (here === '{' ? 1 : 0) - (here === '}' ? 1 : 0);
+    return movedTo(codeAt(withInnermost(scanning, {...frame, braces}), at), at + 1);
   };
 
-  const inTemplate = (frame: TemplateLiteralState, at: number): number => {
-    if (text[at] === '\\') return at + 2;
-    if (text[at] === '`') {
-      stack.pop();
-      return recordRun(frame.from, at + 1, 'string');
-    }
-    if (text.startsWith('${', at)) {
-      recordRun(frame.from, at + 2, 'string');
-      return enterBraces(at + 1);
-    }
-    return at + 1;
+  const inTemplate = (scanning: Scanning, frame: TemplateLiteralState): Scanning => {
+    const {at} = scanning;
+    if (text[at] === '\\') return movedTo(scanning, at + 2);
+    if (text[at] === '`') return recorded(popped(scanning), frame.from, at + 1, 'string');
+    if (text.startsWith('${', at)) return enterBraces(withRun(scanning, frame.from, at + 2, 'string'), at + 1);
+    return movedTo(scanning, at + 1);
   };
 
-  const inTag = (frame: TagState, at: number): number => {
+  const inTag = (scanning: Scanning, frame: TagState): Scanning => {
+    const {at} = scanning;
     const here = text[at];
     const length = nameAt(text, at);
     if (here === '>' || text.startsWith('/>', at)) {
       const selfClosing = here === '/';
-      closeTag(frame.closing, selfClosing);
-      elementEndedAt = at + (selfClosing ? 2 : 1);
-      return elementEndedAt;
+      const ended = at + (selfClosing ? 2 : 1);
+      return movedTo({...closeTag(scanning, frame.closing, selfClosing), elementEndedAt: ended}, ended);
     }
-    if (here === '"' || here === '\'') return recordRun(at, endOf(text, at + 1, here), 'string');
-    if (here === '<') return endOfTypeArguments(text, at);
-    if (here === '{') return enterBraces(at);
-    if (length > 0 && text[at + length] === '=') return recordRun(at, at + length, 'attribute');
-    return at + Math.max(length, 1);
+    if (here === '"' || here === '\'') return recorded(scanning, at, endOf(text, at + 1, here), 'string');
+    if (here === '<') return movedTo(scanning, endOfTypeArguments(text, at));
+    if (here === '{') return enterBraces(scanning, at);
+    if (length > 0 && text[at + length] === '=') return recorded(scanning, at, at + length, 'attribute');
+    return movedTo(scanning, at + Math.max(length, 1));
   };
 
-  const inText = (at: number): number => {
+  const inText = (scanning: Scanning): Scanning => {
+    const {at} = scanning;
     const here = text[at];
-    if (isJsxComment(text, at)) return recordRun(at, endOf(text, at + 3, '*/}'), 'comment');
-    if (text.startsWith('<!--', at)) return recordRun(at, endOf(text, at + 4, '-->'), 'comment');
-    if (here === '{') return enterBraces(at);
-    if (here === '<' && /[A-Za-z/>]/.test(text[at + 1] ?? '')) return openTag(at);
-    return at + 1;
+    if (isJsxComment(text, at)) return recorded(scanning, at, endOf(text, at + 3, '*/}'), 'comment');
+    if (text.startsWith('<!--', at)) return recorded(scanning, at, endOf(text, at + 4, '-->'), 'comment');
+    if (here === '{') return enterBraces(scanning, at);
+    if (here === '<' && /[A-Za-z/>]/.test(text[at + 1] ?? '')) return openTag(scanning, at);
+    return movedTo(scanning, at + 1);
   };
 
-  const step = (at: number): number => {
-    const frame = innermost();
-    if (frame.within === 'code') return inCode(frame, at);
-    if (frame.within === 'tag') return inTag(frame, at);
-    if (frame.within === 'template') return inTemplate(frame, at);
-    return inText(at);
+  const step = (scanning: Scanning): Scanning => {
+    const frame = innermost(scanning);
+    if (frame.within === 'code') return inCode(scanning, frame);
+    if (frame.within === 'tag') return inTag(scanning, frame);
+    if (frame.within === 'template') return inTemplate(scanning, frame);
+    return inText(scanning);
   };
 
-  let at = 0;
-  while (at < text.length) at = step(at);
-  const last = innermost();
-  if (last.within === 'template' && last.from < text.length) recordRun(last.from, text.length, 'string');
-  return {runs, isCode};
+  const scanned = text.split('').reduce<Scanning>((scanning, _glyph, at) => at === scanning.at ? step(scanning) : scanning, {
+    at: 0, stack: [first], runs: [], code: [], stretch: {start: 0, end: 0}, lineComments: new Map(), elementEndedAt: -1
+  });
+  const last = innermost(scanned);
+  const {runs} = last.within === 'template' && last.from < text.length
+    ? withRun(scanned, last.from, text.length, 'string')
+    : scanned;
+  const code = new Set([...scanned.code, scanned.stretch].flatMap(positionsIn));
+  return {runs: [...runs], isCode: Array.from({length: text.length}, (_, at) => code.has(at))};
 };
 
 type Scan = {

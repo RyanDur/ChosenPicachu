@@ -191,8 +191,7 @@ const owedFiles = [
   'src/pages/Demos/Charts/period-display.ts',
   'src/pages/Demos/Market/exchange.ts',
   'src/pages/Demos/Recipe/carve.ts',
-  'src/pages/Demos/Recipe/highlight.ts',
-  'src/pages/Demos/Recipe/type-script-scan.ts'
+  'src/pages/Demos/Recipe/highlight.ts'
 ];
 
 const specs = Object.fromEntries([
