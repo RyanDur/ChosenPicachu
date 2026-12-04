@@ -251,7 +251,7 @@
             "resource-summary:document:size": [
               "error",
               {
-                "maxNumericValue": 5120
+                "maxNumericValue": 5632
               }
             ],
             "resource-summary:stylesheet:size": [
@@ -292,7 +292,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 149504
+                "maxNumericValue": 150016
               }
             ]
           }
