@@ -1,4 +1,7 @@
 .the-item-that-lifts {
+  display: grid;
+  row-gap: var(--base-x-2);
+
   .lifting-items {
     display: flex;
     gap: var(--base);
