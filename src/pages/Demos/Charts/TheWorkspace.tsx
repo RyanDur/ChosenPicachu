@@ -24,16 +24,8 @@ import '../Tutorials.css';
 import './TheWorkspace.css';
 
 export const TheWorkspace: FC = () => {
-  const {place, previous, next} = chartsBookPlace.of(chartsBook.theWorkspace);
   const deskLink = useDeskLink().whole;
-  const part = {
-    heading: chartsBook.names[chartsBook.theWorkspace],
-    headingId: `${chartsBook.theWorkspace}-heading`,
-    place,
-    previous,
-    next
-  };
-  return <ThePart value={part}><PartSection>
+  return <ThePart value={chartsBookPlace.partOf(chartsBook.theWorkspace)}><PartSection>
     <PartItself>
       <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.theWorkspace].says}</p></PartOpening>
       <section className="part-demo tutorials">

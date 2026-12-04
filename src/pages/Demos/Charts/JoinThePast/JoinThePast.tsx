@@ -33,16 +33,8 @@ const ThePastJoined: FC = () =>
     <PastResult/>
   </section>;
 
-export const JoinThePast: FC = () => {
-  const {place, previous, next} = chartsBookPlace.of(chartsBook.joinThePast);
-  const part = {
-    heading: chartsBook.names[chartsBook.joinThePast],
-    headingId: `${chartsBook.joinThePast}-heading`,
-    place,
-    previous,
-    next
-  };
-  return <ThePart value={part}><PartSection>
+export const JoinThePast: FC = () =>
+  <ThePart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
     <PartItself>
       <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
       <section className="part-demo tutorials">
@@ -55,4 +47,3 @@ export const JoinThePast: FC = () => {
       <PartFoot/>
     </PartItself>
   </PartSection></ThePart>;
-};

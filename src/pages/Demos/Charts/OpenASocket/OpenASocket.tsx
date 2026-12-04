@@ -43,16 +43,8 @@ const TheFeed: FC = () =>
     <FeedResult/>
   </section>;
 
-export const OpenASocket: FC = () => {
-  const {place, previous, next} = chartsBookPlace.of(chartsBook.openASocket);
-  const part = {
-    heading: chartsBook.names[chartsBook.openASocket],
-    headingId: `${chartsBook.openASocket}-heading`,
-    place,
-    previous,
-    next
-  };
-  return <ThePart value={part}><PartSection>
+export const OpenASocket: FC = () =>
+  <ThePart value={chartsBookPlace.partOf(chartsBook.openASocket)}><PartSection>
     <PartItself>
       <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.openASocket].says}</p></PartOpening>
       <section className="part-demo tutorials"><FeedProvider>
@@ -66,4 +58,3 @@ export const OpenASocket: FC = () => {
       <PartFoot/>
     </PartItself>
   </PartSection></ThePart>;
-};
