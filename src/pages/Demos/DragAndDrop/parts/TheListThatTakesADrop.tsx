@@ -1,4 +1,5 @@
 import {FC, useState} from 'react';
+import {not} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
@@ -61,7 +62,10 @@ const TheWindow: FC = () => {
     <figcaption className="little-bar caption uppercase field hairline-rule-below">
       The window · drag one item onto another</figcaption>
     <section className="little-view">
-      <ol className="three-items">
+      <ol className="three-items" onDragLeave={event => {
+        const {currentTarget, relatedTarget} = event;
+        if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) send(eventsSent.left);
+      }}>
         {letters.map(letter =>
           <li className="little-box plan-blue hairline-outline rounded-corners" key={letter} draggable
             onDragStart={event => {

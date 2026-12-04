@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 
 type Start = {readonly on: string} | 'outside';
 
@@ -16,7 +16,7 @@ const fromOutside: EventsSent = {started: 'outside', ended: false};
 const startedOn = (item: string): EventsSent => ({started: {on: item}, ended: false});
 
 const underWay = ({started, droppedOn: dropped, ended: isEnded}: EventsSent): boolean => maybe(started)
-  .map(start => start === 'outside' ? maybe(dropped).map(() => false).orElse(true) : !isEnded)
+  .map(start => not(isEnded) && (start !== 'outside' || maybe(dropped).map(() => false).orElse(true)))
   .orElse(false);
 
 const going = (sent: EventsSent): EventsSent => underWay(sent) ? sent : fromOutside;
@@ -30,16 +30,20 @@ const droppedOn = (sent: EventsSent, item: string): EventsSent => ({...going(sen
 
 const ended = (sent: EventsSent): EventsSent => ({...sent, ended: true});
 
-const eventsOf = ({over, droppedOn: dropped, ended: isEnded}: EventsSent): string[] => [
+const left = (sent: EventsSent): EventsSent => sent.started === 'outside' ? ended(sent) : sent;
+
+const eventsOf = ({over, droppedOn: dropped}: EventsSent): string[] => [
   ...maybe(over).map(({on, times}) => [`dragover on ${on} ×${times}`]).orElse([]),
-  ...maybe(dropped).map(on => [`drop on ${on}`]).orElse([]),
-  ...isEnded ? [`dragend${maybe(dropped).map(() => '').orElse(', with no drop')}`] : []
+  ...maybe(dropped).map(on => [`drop on ${on}`]).orElse([])
 ];
+
+const endOf = ({droppedOn: dropped, ended: isEnded}: EventsSent): string[] =>
+  isEnded ? [`dragend${maybe(dropped).map(() => '').orElse(', with no drop')}`] : [];
 
 const toldOf = (sent: EventsSent): string => maybe(sent.started)
   .map(start => start === 'outside'
     ? `from outside the list: ${eventsOf(sent).join(' → ')}`
-    : [`dragstart on ${start.on}`, ...eventsOf(sent)].join(' → '))
+    : [`dragstart on ${start.on}`, ...eventsOf(sent), ...endOf(sent)].join(' → '))
   .orElse('none yet');
 
-export const eventsSent = {none, startedOn, overOn, droppedOn, ended, toldOf};
+export const eventsSent = {none, startedOn, overOn, droppedOn, ended, left, toldOf};
