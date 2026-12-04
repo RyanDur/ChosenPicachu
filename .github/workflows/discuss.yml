@@ -169,7 +169,8 @@ jobs:
             echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          for try in 1 2 3 4 5 6; do
+          rerunFrom=''
+          for try in $(seq 20); do
             until state=$(ask gh run view "$run" --json status -q .status) || exit 1; [ "$state" = completed ]; do
               if [ "$SECONDS" -gt 14400 ]; then
                 echo "The checks run $run had not ended after four hours, so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
@@ -177,6 +178,13 @@ jobs:
               fi
               timeout 600 gh run watch "$run" --interval 30 > /dev/null || sleep 30
             done
+            if [ -n "$rerunFrom" ]; then
+              attempt=$(ask gh run view "$run" --json attempt -q .attempt) || exit 1
+              if [ "$attempt" -gt "$rerunFrom" ]; then
+                echo "GitHub answered the rerun with a server error but queued it anyway; attempt $attempt ran the review" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            fi
             jobs=$(ask gh run view "$run" --json jobs \
               -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"') || exit 1
             read -r id status conclusion <<< "$jobs" || true
@@ -191,9 +199,15 @@ jobs:
                 echo "The head moved from $head to $current, so the new head's own run reviews it" >> "$GITHUB_STEP_SUMMARY"
                 exit 0
               fi
-              if gh run rerun --job "$id"; then exit 0; fi
+              rerunFrom=$(ask gh run view "$run" --json attempt -q .attempt) || exit 1
+              if gh run rerun --job "$id" 2> "$RUNNER_TEMP/rerun.err"; then exit 0; fi
+              cat "$RUNNER_TEMP/rerun.err" >&2
+              if ! grep -qE 'HTTP 5[0-9]{2}|status code: 5[0-9]{2}|error connecting|connection reset|i/o timeout|unexpected EOF' "$RUNNER_TEMP/rerun.err"; then
+                echo "\`gh run rerun --job $id\` failed: $(head -n 1 "$RUNNER_TEMP/rerun.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
+                exit 1
+              fi
             fi
             sleep 30
           done
-          echo "The review job of run $run could not be rerun after 6 tries" >> "$GITHUB_STEP_SUMMARY"
+          echo "The review job of run $run could not be rerun after 20 tries" >> "$GITHUB_STEP_SUMMARY"
           exit 1
