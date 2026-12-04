@@ -1,8 +1,10 @@
 import {FC, useId} from 'react';
 import {maybe} from '@ryandur/sand';
-import {MadeUpMessage, madeUpFeed} from './made-up-feed';
+import {madeUpFeed} from './made-up-feed';
+import {useFeed} from './useFeed';
 
-export const FeedWindow: FC<{newestFirst: readonly MadeUpMessage[]}> = ({newestFirst}) => {
+export const FeedWindow: FC = () => {
+  const [{newestFirst}] = useFeed();
   const barId = useId();
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption id={barId} className="little-bar caption uppercase field hairline-rule-below">A made-up feed · the
