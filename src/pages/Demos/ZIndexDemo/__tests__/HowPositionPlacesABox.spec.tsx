@@ -84,11 +84,10 @@ describe('how position places a box, on its own page', () => {
     expect(positionExhibit.queryParentPills()).not.toBeInTheDocument();
   });
 
-  test('should mark something in its samples once the reader chooses where Second goes', async () => {
+  test('should open with something marked in its samples', async () => {
     render(<TestApp at={demosAt(howPosition)}/>);
-    await explanation.part(title);
 
-    await positionExhibit.choose('relative');
+    await explanation.part(title);
 
     expect(positionExhibit.markedWords()).not.toHaveLength(0);
   });
