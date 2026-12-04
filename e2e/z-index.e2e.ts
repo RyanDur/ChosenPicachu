@@ -112,7 +112,7 @@ test('pressing a line’s arrow in the tab’s pile by keyboard moves the line o
 
   await page.keyboard.press('Enter');
 
-  await expect(pile.verdict).toHaveText('First’s line is now second of three. Second is at the top and Third is at the bottom.');
+  await expect(pile.verdict).toHaveText('First’s line is now second of three. Third is on top. It comes last in the code.');
   await expect(pile.arrow('First', 'down')).toBeFocused();
 });
 
