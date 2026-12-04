@@ -16,7 +16,7 @@ export const KeepItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
   return <li {...li}
     className={classNames('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised', className)}
     onDragStart={event => {
-      if (grippedHere) {
+      if (event.target === event.currentTarget) {
         event.dataTransfer.effectAllowed = 'move';
         dispatch(dragSortChange.lifted(item));
       }
