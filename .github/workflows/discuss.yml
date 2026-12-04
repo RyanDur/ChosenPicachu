@@ -154,11 +154,12 @@ jobs:
           if [ -z "$run" ]; then exit 0; fi
           for try in 1 2 3 4 5 6; do
             # GitHub answers the watch with a server error at times
+            finished=
             for _ in $(seq 60); do
-              [ "$(gh run view "$run" --json status -q .status)" = completed ] && break
+              [ "$(gh run view "$run" --json status -q .status)" = completed ] && { finished=1; break; }
               gh run watch "$run" --interval 30 > /dev/null || sleep 30
             done
-            [ "$(gh run view "$run" --json status -q .status)" = completed ] || exit 1
+            [ -n "$finished" ] || exit 1
             read -r id status conclusion < <(gh run view "$run" --json jobs \
               -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"') || true
             if [ "$status" = completed ]; then
