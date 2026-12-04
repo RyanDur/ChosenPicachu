@@ -21,11 +21,13 @@ export const KeepItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
         dispatch(dragSortChange.lifted(item));
       }
     }}
-    onDragOver={event => held.map(() => {
-      event.preventDefault();
-      event.dataTransfer.dropEffect = 'move';
-      onDragOver?.(event);
-    })}
+    onDragOver={event => {
+      if (dragSort.accepts(held)) {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+        onDragOver?.(event);
+      }
+    }}
     onDrop={event => {
       if (dragSort.accepts(held)) event.preventDefault();
     }}
