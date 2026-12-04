@@ -17,39 +17,30 @@ type Found = {
 
 type TokenPattern = {pattern: RegExp; kind: Kind};
 
-const matchesOf = (text: string, tokenPatterns: ReadonlyArray<TokenPattern>, taken: Found[],
-  allowed: (start: number, end: number) => boolean): Found[] => {
-  const found = [...taken];
-  tokenPatterns.forEach(tokenPattern => {
-    for (const match of text.matchAll(tokenPattern.pattern)) {
+const matchesOf = (text: string, tokenPatterns: ReadonlyArray<TokenPattern>, taken: readonly Found[],
+  allowed: (start: number, end: number) => boolean): readonly Found[] =>
+  tokenPatterns.reduce<readonly Found[]>((found, {pattern, kind}) => [...text.matchAll(pattern)]
+    .reduce<readonly Found[]>((kept, match) => {
       const start = match.index;
-      const overlaps = found.some(other =>
-        start < other.start + other.length && other.start < start + match[0].length);
-      if (not(overlaps) && has(match[0]) && allowed(start, start + match[0].length)) {
-        found.push({start, length: match[0].length, kind: tokenPattern.kind});
-      }
-    }
-  });
-  return found;
+      const {length} = match[0];
+      const overlaps = kept.some(other => start < other.start + other.length && other.start < start + length);
+      return not(overlaps) && has(match[0]) && allowed(start, start + length) ? [...kept, {start, length, kind}] : kept;
+    }, found), taken);
+
+const plain = (text: string): readonly Token[] => has(text) ? [{text, kind: 'plain'}] : [];
+
+type Laid = {readonly tokens: readonly Token[]; readonly at: number};
+
+const tokensFrom = (text: string, found: readonly Found[]): readonly Token[] => {
+  const {tokens, at} = [...found].sort((left, right) => left.start - right.start)
+    .reduce<Laid>((laid, {start, length, kind}) => ({
+      tokens: [...laid.tokens, ...plain(text.slice(laid.at, start)), {text: text.slice(start, start + length), kind}],
+      at: start + length
+    }), {tokens: [], at: 0});
+  return [...tokens, ...plain(text.slice(at))];
 };
 
-const tokensFrom = (text: string, found: Found[]): Token[] => {
-  const tokens: Token[] = [];
-  let at = 0;
-  [...found].sort((left, right) => left.start - right.start).forEach(({start, length, kind}) => {
-    if (start > at) {
-      tokens.push({text: text.slice(at, start), kind: 'plain'});
-    }
-    tokens.push({text: text.slice(start, start + length), kind});
-    at = start + length;
-  });
-  if (at < text.length) {
-    tokens.push({text: text.slice(at), kind: 'plain'});
-  }
-  return tokens;
-};
-
-const tokensMatching = (line: string, tokenPatterns: ReadonlyArray<TokenPattern>): Token[] =>
+const tokensMatching = (line: string, tokenPatterns: ReadonlyArray<TokenPattern>): readonly Token[] =>
   tokensFrom(line, matchesOf(line, tokenPatterns, [], () => true));
 
 const typeScriptPatterns: ReadonlyArray<TokenPattern> = [
@@ -61,7 +52,7 @@ const typeScriptPatterns: ReadonlyArray<TokenPattern> = [
   {pattern: /\b\d+(?:\.\d+)?\b/g, kind: 'number'}
 ];
 
-const typeScript = (text: string): Token[] => {
+const typeScript = (text: string): readonly Token[] => {
   const {runs, isCode} = scan.typeScript(text);
   return tokensFrom(text, matchesOf(text, typeScriptPatterns, runs,
     (start, end) => isCode.slice(start, end).every(Boolean)));
@@ -78,21 +69,23 @@ const css: ReadonlyArray<TokenPattern> = [
   {pattern: /[a-z-]+(?=\()/g, kind: 'call'}
 ];
 
-const markup = (text: string): Token[] => {
+const markup = (text: string): readonly Token[] => {
   const {runs} = scan.markup(text);
   return tokensFrom(text, matchesOf(text, [{pattern: /\b\d+(?:\.\d+)?\b/g, kind: 'number'}], runs, () => true));
 };
 
-const linesOf = (tokens: Token[]): Token[][] => tokens.reduce<Token[][]>((lines, {text, kind}) => {
-  text.split('\n').forEach((piece, at) => {
-    if (at > 0) lines.push([]);
-    if (has(piece)) lines[lines.length - 1].push({text: piece, kind});
-  });
-  return lines;
-}, [[]]);
+const addedTo = (lines: readonly (readonly Token[])[], token: Token): readonly (readonly Token[])[] =>
+  [...lines.slice(0, -1), [...lines[lines.length - 1], token]];
 
-const wholeSample = (grammar: (text: string) => Token[]) =>
-  (lines: readonly string[]): Token[][] => linesOf(grammar(lines.join('\n')));
+const linesOf = (tokens: readonly Token[]): readonly (readonly Token[])[] =>
+  tokens.reduce<readonly (readonly Token[])[]>((lines, {text, kind}) => text.split('\n')
+    .reduce((built, piece, at) => {
+      const opened = at > 0 ? [...built, []] : built;
+      return has(piece) ? addedTo(opened, {text: piece, kind}) : opened;
+    }, lines), [[]]);
+
+const wholeSample = (grammar: (text: string) => readonly Token[]) =>
+  (lines: readonly string[]): readonly (readonly Token[])[] => linesOf(grammar(lines.join('\n')));
 
 const grammars = {
   TS: wholeSample(typeScript),
@@ -103,7 +96,7 @@ const grammars = {
 export type Label = keyof typeof grammars;
 
 type Highlight = {
-  tokensOf: (label: Label, lines: readonly string[]) => Token[][];
+  tokensOf: (label: Label, lines: readonly string[]) => readonly (readonly Token[])[];
 };
 
 export const highlight: Highlight = {

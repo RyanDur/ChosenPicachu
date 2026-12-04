@@ -7,7 +7,7 @@ const shared: CodeFile = {path: 'src/shared.ts', url: 'https://github.com/RyanDu
 
 const carved = (text: string, file: CodeFile, line: number): Line => ({text, from: {file, line, kind: 'linked'}});
 
-const kindOfConst = (tokens: {text: string; kind: string}[]): string | undefined =>
+const kindOfConst = (tokens: readonly {text: string; kind: string}[]): string | undefined =>
   tokens.find(({text}) => text === 'const')?.kind;
 
 describe('the code voice, excerpt by excerpt', () => {

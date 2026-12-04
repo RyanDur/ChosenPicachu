@@ -29,7 +29,7 @@ const linesBefore = (label: Label, line: Line): string[] => maybe(line.from)
   .orElse([]);
 
 type Excerpts = {
-  tokensOf: (label: Label, lines: readonly Line[]) => Token[][];
+  tokensOf: (label: Label, lines: readonly Line[]) => readonly (readonly Token[])[];
 };
 
 export const excerpts: Excerpts = {
@@ -37,7 +37,7 @@ export const excerpts: Excerpts = {
     const inked = new Map(excerptsOf(lines).flatMap(excerpt => {
       const before = linesBefore(label, lines[excerpt[0]]);
       const tokens = highlight.tokensOf(label, [...before, ...excerpt.map(at => lines[at].text)]).slice(before.length);
-      return excerpt.map((at, index): [number, Token[]] => [at, tokens[index]]);
+      return excerpt.map((at, index): [number, readonly Token[]] => [at, tokens[index]]);
     }));
     return lines.map(({text}, at) => inked.get(at) ?? [{text, kind: 'plain'}]);
   }
