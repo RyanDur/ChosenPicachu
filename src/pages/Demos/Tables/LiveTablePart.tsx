@@ -50,7 +50,7 @@ import directionWordSource from './DirectionWord.tsx?sample';
 import liveScriptSource from './Builds/LiveTable/Vanilla/live.main.ts?sample';
 import stillCss from './Builds/still-table.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
-import {LiveTableCaption, StoreRecipe, Term, TradePath} from './Recipe';
+import {StoreRecipe, Term} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableInItsWorld} from './LiveTableInItsWorld';
@@ -212,8 +212,6 @@ const workingCode: Record<World, readonly string[]> = {
     .map(({path}) => path)
 };
 
-const ReactWorldPathAndCaption: FC = () => useControls().world === 'react' ? <><TradePath/><LiveTableCaption/></> : null;
-
 const TheCode: FC = () => {
   const {world} = useControls();
   return <>
@@ -230,7 +228,6 @@ const TheCode: FC = () => {
 export const LiveTablePart: FC = () => <>
   <LiveExhibit>
     {opening}
-    <ReactWorldPathAndCaption/>
     <LiveTableInItsWorld/>
     <p className="paragraph">The lookbacks nearest the top change most. A new trade always lands in “this minute”, and
       an old one leaves it, while the session only grows.</p>
