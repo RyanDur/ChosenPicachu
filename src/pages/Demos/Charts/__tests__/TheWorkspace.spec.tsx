@@ -122,16 +122,18 @@ describe('the workspace part', () => {
 
       expect(link).toHaveTextContent(`https://reader.example${here}. Anyone who opens it sees these charts in this `
         + 'order. So does a bookmark of it.');
-      expect(theWorkspacePart.linkIn(link, `https://reader.example${here}`)).toHaveAttribute('href', here);
+      await theWorkspacePart.followTheDeskLink();
+      await waitFor(() => expect(appAddress.shown()).toBe(here));
     });
 
     test('should leave the Practice tab the reader came from out of the link to this desk', async () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
       render(<TestApp at={`${here}&practice-place=behavior`} environment={{origin: 'https://reader.example'}}/>);
 
-      const link = await theWorkspacePart.description('The link to this desk:');
+      const shown = await theWorkspacePart.followTheDeskLink();
 
-      expect(theWorkspacePart.linkIn(link, `https://reader.example${here}`)).toHaveAttribute('href', here);
+      expect(shown).toBe(`https://reader.example${here}`);
+      await waitFor(() => expect(appAddress.shown()).toBe(here));
     });
 
     test('should take the reader to the address the link to this desk shows', async () => {
@@ -147,9 +149,10 @@ describe('the workspace part', () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
       render(<TestApp at={`${here}&demos-place=tables/menu`} environment={{origin: 'https://reader.example'}}/>);
 
-      const link = await theWorkspacePart.description('The link to this desk:');
+      const shown = await theWorkspacePart.followTheDeskLink();
 
-      expect(theWorkspacePart.linkIn(link, `https://reader.example${here}`)).toHaveAttribute('href', here);
+      expect(shown).toBe(`https://reader.example${here}`);
+      await waitFor(() => expect(appAddress.shown()).toBe(here));
     });
   });
 
