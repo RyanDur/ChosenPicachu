@@ -19,10 +19,8 @@ export const storyBuilt = {
   storyHeading: async (): Promise<string> =>
     within(await screen.findByRole('region', {name: 'The story this part builds'}))
       .getByRole('heading', {level: 3}).textContent ?? '',
-  examples: async (): Promise<string[][]> =>
-    within(within(await screen.findByRole('region', {name: 'How we will know it is done'})).getByRole('list'))
-      .getAllByRole('listitem')
-      .map(example => within(example).getAllByRole('paragraph').map(line => line.textContent ?? '')),
+  howWeWillKnow: async (): Promise<string[]> =>
+    linesOf(await screen.findByRole('region', {name: 'How we will know it is done'})),
   whatWePutInFrontOfTheTrader: async (): Promise<string[]> =>
     linesOf(await screen.findByRole('region', {name: 'What we put in front of the trader'})),
   inOrderAround: async (exhibit: string): Promise<string[]> =>
