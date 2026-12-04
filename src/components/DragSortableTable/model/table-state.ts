@@ -195,7 +195,7 @@ const dragOf = (carry: Carry, grab: Grab): Drag =>
   ({...carry, ...flying(grab)});
 
 const lift = (state: TableState, carry: Carry, grab: Grab): TableState =>
-  ({...unmarked(state), drag: dragOf(carry, grab)});
+  ({...unmarked(state), drag: dragOf(carry, grab), report: undefined});
 
 const drift = (state: TableState, moving: Moving): TableState =>
   has(state.drag) ? {...state, drag: {...state.drag, drift: travel.drifted(moving, state.drag.origin)}} : state;
