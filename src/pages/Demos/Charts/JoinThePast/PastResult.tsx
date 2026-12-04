@@ -8,8 +8,10 @@ const FetchedCount: FC = () => {
   const [{arrived}] = useFeed();
   const {fetchedCount, liveCount, meetAt} = thePast.joined(thePast.seeds.fetched, arrived);
   const fetchedCandles = fetchedCount === 1 ? '1 fetched candle' : `${fetchedCount} fetched candles`;
-  return `${fetchedCandles}, then ${liveCount} live ones.${meetAt
-    .map(openedAt => ` They meet at ${thePast.clockTime(openedAt)}.`).orElse('')}`;
+  return fetchedCount === 0
+    ? `The fetched candles have all left the drawing. All ${thePast.shown} candles are live.`
+    : `${fetchedCandles}, then ${liveCount} live ones.${meetAt
+      .map(openedAt => ` They meet at ${thePast.clockTime(openedAt)}.`).orElse('')}`;
 };
 
 const NotFetchedCount: FC = () => {
