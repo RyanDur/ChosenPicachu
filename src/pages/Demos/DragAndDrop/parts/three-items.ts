@@ -2,15 +2,24 @@ import {maybe} from '@ryandur/sand';
 import {Line, lines} from '@pages/Demos/Recipe';
 import {EventsSent, eventsSent} from './events-sent';
 
-export type ThreeItems = {readonly order: readonly string[]; readonly sent: EventsSent; readonly read?: string};
+export type ThreeItems = {
+  readonly order: readonly string[];
+  readonly sent: EventsSent;
+  readonly readDuringTheDrag?: string;
+};
 
-type Dragover = {readonly pointerX: number; readonly left: number; readonly width: number; readonly drawnAt: number};
+type PointerOverNeighbor = {
+  readonly pointerX: number;
+  readonly left: number;
+  readonly width: number;
+  readonly drawnAt: number;
+};
 
-type Learned = {readonly dragover?: Dragover; readonly read?: string};
+type PointerAndRead = {readonly pointerOverNeighbor?: PointerOverNeighbor; readonly readDuringTheDrag?: string};
 
 export type Happened =
   | {readonly type: 'started'; readonly on: string}
-  | {readonly type: 'over'; readonly on: string; readonly learned: Learned}
+  | {readonly type: 'over'; readonly on: string; readonly learned: PointerAndRead}
   | {readonly type: 'left'}
   | {readonly type: 'dropped'; readonly on: string; readonly carried?: string}
   | {readonly type: 'ended'}
@@ -28,7 +37,7 @@ const markup: Line[] = markupOpenedBy('<ol>');
 
 const started = (on: string): Happened => ({type: 'started', on});
 
-const over = (on: string, learned: Learned = {}): Happened => ({type: 'over', on, learned});
+const over = (on: string, learned: PointerAndRead = {}): Happened => ({type: 'over', on, learned});
 
 const left: Happened = {type: 'left'};
 
@@ -49,15 +58,18 @@ const orderAfter = ({order, sent}: ThreeItems, onto: string, carried?: string): 
   maybe(carried).map(name => eventsSent.anItemIsHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)
     .orElse(order);
 
-const pastAQuarter = (neighborComesFirst: boolean, {pointerX, left, width}: Dragover): boolean => neighborComesFirst
-  ? pointerX < left + width - width / 4
-  : pointerX > left + width / 4;
+const pastAQuarter = (neighborComesFirst: boolean, {pointerX, left, width}: PointerOverNeighbor): boolean =>
+  neighborComesFirst
+    ? pointerX < left + width - width / 4
+    : pointerX > left + width / 4;
 
-const drawnWhereItIs = (order: readonly string[], neighbor: string, {drawnAt}: Dragover): boolean =>
+const drawnWhereItIs = (order: readonly string[], neighbor: string, {drawnAt}: PointerOverNeighbor): boolean =>
   order.indexOf(neighbor) === drawnAt;
 
-const orderUnder = ({order, sent}: ThreeItems, neighbor: string, dragover?: Dragover): readonly string[] =>
-  maybe(dragover).mBind(where => eventsSent.itemHeld(sent)
+const orderUnder = (
+  {order, sent}: ThreeItems, neighbor: string, pointerOverNeighbor?: PointerOverNeighbor
+): readonly string[] =>
+  maybe(pointerOverNeighbor).mBind(where => eventsSent.itemHeld(sent)
     .map(held => drawnWhereItIs(order, neighbor, where)
     && pastAQuarter(order.indexOf(neighbor) < order.indexOf(held), where)
       ? moved(order, held, neighbor)
@@ -71,8 +83,8 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
       return {order: items.order, sent: eventsSent.startedOn(happened.on)};
     case 'over':
       return {
-        order: orderUnder(items, happened.on, happened.learned.dragover),
-        read: happened.learned.read,
+        order: orderUnder(items, happened.on, happened.learned.pointerOverNeighbor),
+        readDuringTheDrag: happened.learned.readDuringTheDrag,
         sent: eventsSent.overOn(sent, happened.on)
       };
     case 'left':

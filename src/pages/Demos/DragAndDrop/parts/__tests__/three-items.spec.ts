@@ -53,34 +53,40 @@ describe('the three items', () => {
   });
 
   it('trade a held item with a neighbor once the pointer is past a quarter of the way into it', () => {
-    const {order} = after(threeItems.started('A'), threeItems.over('B', {dragover: pointerAt(121)}));
+    const {order} = after(threeItems.started('A'), threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}));
 
     expect(order).toEqual(['B', 'A', 'C']);
   });
 
   it('keep their order while the pointer is no further than a quarter into the neighbor', () => {
-    const {order} = after(threeItems.started('A'), threeItems.over('B', {dragover: pointerAt(120)}));
+    const {order} = after(threeItems.started('A'), threeItems.over('B', {pointerOverNeighbor: pointerAt(120)}));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('trade back once the held item is carried past a quarter of the way into its old place', () => {
     const {order} = after(
-      threeItems.started('A'), threeItems.over('B', {dragover: pointerAt(121)}), threeItems.over('B', {dragover: pointerAt(159, 0)}));
+      threeItems.started('A'),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(159, 0)}));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('keep their order when the pointer comes back only a quarter into a neighbor that is before it', () => {
     const {order} = after(
-      threeItems.started('A'), threeItems.over('B', {dragover: pointerAt(121)}), threeItems.over('B', {dragover: pointerAt(160, 0)}));
+      threeItems.started('A'),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(160, 0)}));
 
     expect(order).toEqual(['B', 'A', 'C']);
   });
 
   it('keep the trade when a dragover arrives measured from where the neighbor was drawn before it', () => {
     const {order} = after(
-      threeItems.started('A'), threeItems.over('B', {dragover: pointerAt(125)}), threeItems.over('B', {dragover: pointerAt(127)}));
+      threeItems.started('A'),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(125)}),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(127)}));
 
     expect(order).toEqual(['B', 'A', 'C']);
   });
@@ -92,34 +98,40 @@ describe('the three items', () => {
   });
 
   it('keep their order under the pointer of a drag from outside the list', () => {
-    const {order} = after(threeItems.over('B', {dragover: pointerAt(170)}));
+    const {order} = after(threeItems.over('B', {pointerOverNeighbor: pointerAt(170)}));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('remember what dragover read from the payload', () => {
-    const {read} = after(threeItems.started('A'), threeItems.over('B', {read: 'A'}));
+    const {readDuringTheDrag} = after(threeItems.started('A'), threeItems.over('B', {readDuringTheDrag: 'A'}));
 
-    expect(read).toBe('A');
+    expect(readDuringTheDrag).toBe('A');
   });
 
   it('remember that dragover read nothing from the payload', () => {
-    const {read} = after(threeItems.started('A'), threeItems.over('B', {read: ''}));
+    const {readDuringTheDrag} = after(threeItems.started('A'), threeItems.over('B', {readDuringTheDrag: ''}));
 
-    expect(read).toBe('');
+    expect(readDuringTheDrag).toBe('');
   });
 
   it('still remember what dragover read once the item is dropped and the drag ends', () => {
-    const {read} = after(
-      threeItems.started('A'), threeItems.over('C', {read: ''}), threeItems.dropped('C', 'A'), threeItems.ended);
+    const {readDuringTheDrag} = after(
+      threeItems.started('A'),
+      threeItems.over('C', {readDuringTheDrag: ''}),
+      threeItems.dropped('C', 'A'),
+      threeItems.ended);
 
-    expect(read).toBe('');
+    expect(readDuringTheDrag).toBe('');
   });
 
   it('forget what an earlier drag read once a new drag starts', () => {
-    const {read} = after(
-      threeItems.started('A'), threeItems.over('B', {read: 'A'}), threeItems.ended, threeItems.started('B'));
+    const {readDuringTheDrag} = after(
+      threeItems.started('A'),
+      threeItems.over('B', {readDuringTheDrag: 'A'}),
+      threeItems.ended,
+      threeItems.started('B'));
 
-    expect(read).toBeUndefined();
+    expect(readDuringTheDrag).toBeUndefined();
   });
 });

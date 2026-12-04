@@ -10,15 +10,15 @@ describe('the payload during the drag', () => {
   });
 
   it('says dragover got nothing back, and names the item our script kept', () => {
-    expect(toldAfter(threeItems.started('A'), threeItems.over('B', {read: ''}), threeItems.ended))
+    expect(toldAfter(threeItems.started('A'), threeItems.over('B', {readDuringTheDrag: ''}), threeItems.ended))
       .toBe('dragover read it and got nothing back. The lifted item, A, came from our own script.');
   });
 
   it('says dragover got nothing back, and names no item, for a drag from outside the list', () => {
-    expect(toldAfter(threeItems.over('B', {read: ''}))).toBe('dragover read it and got nothing back.');
+    expect(toldAfter(threeItems.over('B', {readDuringTheDrag: ''}))).toBe('dragover read it and got nothing back.');
   });
 
   it('quotes what dragover read when the browser let it read', () => {
-    expect(toldAfter(threeItems.started('A'), threeItems.over('B', {read: 'A'}))).toBe('dragover read “A” from it.');
+    expect(toldAfter(threeItems.started('A'), threeItems.over('B', {readDuringTheDrag: 'A'}))).toBe('dragover read “A” from it.');
   });
 });
