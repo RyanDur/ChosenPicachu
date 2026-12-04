@@ -10,7 +10,6 @@ export type TableTold = {
 };
 
 type Told = {readonly type: 'tableTold'; readonly told: TableTold};
-type Asked = {readonly type: 'tableToldAsked'};
 
 const measureOf = ({left, columnWidths}: Survey): GrabMeasure => ({left, widths: Object.values(columnWidths)});
 
@@ -48,10 +47,6 @@ const heard = (data: unknown): Maybe<TableTold> =>
     ? toldIn(data.told)
     : nothing();
 
-const isAsk = (data: unknown): boolean =>
-  isObject(data) && 'type' in data && data.type === 'tableToldAsked';
-
 const telling = (told: TableTold): Told => ({type: 'tableTold', told});
-const asking: Asked = {type: 'tableToldAsked'};
 
-export const tableTold = {of, measured, heard, isAsk, telling, asking};
+export const tableTold = {of, measured, heard, telling};

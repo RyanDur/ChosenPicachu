@@ -105,15 +105,6 @@ const tellThePage = ({order, store, table}: MountedTable): void => {
 
 const surveyOf = ({drag}: TableState) => maybe(drag).map(held => held.survey).orNull();
 
-const answeringAsks = (context: MountedTable): void => {
-  maybe(context.table.ownerDocument.defaultView).map(framed =>
-    framed.addEventListener('message', ({source, origin, data}) => {
-      if (source === framed.parent && origin === framed.origin && tableTold.isAsk(data)) {
-        tellThePage(context);
-      }
-    }));
-};
-
 const dress = (context: MountedTable, previous: TableState, next: TableState): void => {
   if (previous.widths !== next.widths || previous.sizing !== next.sizing) {
     dressWidths(context);
@@ -157,7 +148,6 @@ const wired = (context: TableContext): void => {
   hand.subscribe((previous, current) => dress(context, previous, current()));
   frameColumns.markMovableHeaders(table);
   wireParts(context);
-  answeringAsks(context);
   frameColumns.headers(table).forEach(th => {
     const held = mountedTable.columnOfHeader(th);
     th.addEventListener('pointerdown', lifting.column(held, order, standing, grab => context.lifted({axis: 'column', held}, grab)));
