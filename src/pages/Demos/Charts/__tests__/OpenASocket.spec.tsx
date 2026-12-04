@@ -157,6 +157,15 @@ describe('what a screen reader hears', () => {
     expect(await openASocket.announced()).toBeEmptyDOMElement();
   });
 
+  test('nothing, when the reader arrives from drawing the chart', async () => {
+    render(<TestApp at={chartPageAt('draw-the-chart')}/>);
+
+    await pageFoot.follow('Next: 2. Open a socket');
+    await openASocket.result();
+
+    expect(await openASocket.announced()).toBeEmptyDOMElement();
+  });
+
   test('the count and that nothing more arrives, when the reader closes the connection', async () => {
     render(<TestApp at={theSocketPage}/>);
 
