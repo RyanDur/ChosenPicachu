@@ -1,0 +1,22 @@
+import {ReactNode} from 'react';
+import {maybe, Maybe} from '@ryandur/sand';
+import {useShownPart} from '../useShownPart';
+import {useShownTutorial} from '../useShownTutorial';
+import {Example, TableStory, tableStories} from './table-stories';
+
+const storyAt = (page: string): Maybe<TableStory> =>
+  maybe(Object.entries(tableStories).find(([name]) => name === page)).map(([, story]) => story);
+
+type StoryThisPartBuilds = {
+  drawn: (draw: (story: TableStory) => ReactNode) => ReactNode;
+  examplesDrawn: (draw: (examples: readonly Example[]) => ReactNode) => ReactNode;
+};
+
+export const useStoryThisPartBuilds = (): StoryThisPartBuilds => {
+  const part = useShownPart();
+  const story = useShownTutorial().mBind(storyAt).or(() => part.mBind(storyAt));
+  return {
+    drawn: draw => story.map(draw).orNull(),
+    examplesDrawn: draw => story.mBind(({examples}) => maybe(examples)).map(draw).orNull()
+  };
+};
