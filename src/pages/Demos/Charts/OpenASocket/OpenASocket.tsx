@@ -13,7 +13,7 @@ import {FeedProvider} from './FeedProvider';
 import {ConnectionChoice} from './ConnectionChoice';
 import {FeedLog} from './FeedLog';
 import {FeedResult} from './FeedResult';
-import {FeedTold} from './FeedTold';
+import {FeedAnnounced} from './FeedAnnounced';
 import {SocketListing} from './SocketListing';
 import exchangeSource from '../../Market/exchange.ts?sample';
 import coinbaseSource from '../../Market/coinbase.ts?sample';
@@ -61,7 +61,7 @@ export const OpenASocket: FC = () => {
           <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> A connection that stays open, and the
             three checks every message has to pass.</ExhibitFoot>
         </Exhibit>
-        <FeedTold/>
+        <FeedAnnounced/>
       </FeedProvider></section>
       <PartFoot/>
     </PartItself>
