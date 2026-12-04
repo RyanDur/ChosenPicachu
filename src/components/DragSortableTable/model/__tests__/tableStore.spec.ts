@@ -157,10 +157,8 @@ describe('the arrangement', () => {
   });
 });
 
-describe('a sizing', () => {
-  const after = (...actions: Parameters<typeof tableReducer>[1][]) => actions.reduce(tableReducer, tableState.resting);
-
-  test('a lift clears the report the last move left', () => {
+describe('a lift', () => {
+  test('clears the report the last move left', () => {
     const order = ['trades', 'volume', 'price', 'lookback'];
     const widths = {trades: 100, volume: 80, price: 80, lookback: 60};
     const walked = tableReducer(tableState.resting, tableActions.columnWalkedTo('volume', 2, widths, order));
@@ -175,6 +173,10 @@ describe('a sizing', () => {
     expect(walked.report).toBeDefined();
     expect(lifted.report).toBeUndefined();
   });
+});
+
+describe('a sizing', () => {
+  const after = (...actions: Parameters<typeof tableReducer>[1][]) => actions.reduce(tableReducer, tableState.resting);
 
   test('says nothing when it ends on the whole percent it began at, however far the fractions drifted', () => {
     const ended = after(
