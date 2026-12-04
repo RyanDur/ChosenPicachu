@@ -98,7 +98,7 @@ export const PastListing: FC = () => <AnnotatedListing heading="Script · what i
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS"
-      lines={carve.between(candlesSource, 'return periods.lastOf(period', 'return periods.lastOf(period')}/>
+      lines={carve.unit(candlesSource, 'return periods.lastOf')}/>
     </PieceCode>
     <PieceNote when="Runs each time the chart is drawn.">The join. <code
       className="monospaced">seed</code> holds the fetched candles and <code className="monospaced">streamed</code> the
