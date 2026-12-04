@@ -131,6 +131,16 @@ describe('the live trades', () => {
     expect(await joinThePast.announced())
       .toHaveTextContent(/^1 fetched candle, then 6 live ones\. They meet at 09:00\.$/);
   });
+
+  test('says the fetched candles have all left once every candle drawn is live', async () => {
+    render(<TestApp at={thePastPage}/>);
+    await joinThePast.minutes();
+
+    await joinThePast.wait(aSecondAndAHalf * 10);
+
+    expect(await joinThePast.announced())
+      .toHaveTextContent(/^The fetched candles have all left the drawing\. All 7 candles are live\.$/);
+  });
 });
 
 describe('what the part tells the reader', () => {
