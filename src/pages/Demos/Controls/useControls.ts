@@ -1,7 +1,8 @@
 import {useSearchParamsObject} from '@navigation/search-params';
 import {Placement, unplaced} from '@banners';
 import {
-  Address, ChartKind, Connection, FoldMotion, FoldType, Motion, Origin, Pace, ParentPosition, PartsShown, Position,
+  Address, ChartKind, Connection, FoldMotion, FoldType, Motion, Origin, Pace, ParentPosition, PartsShown, Past,
+  Position,
   readerSettings,
   Track, World, Worn
 } from '../ReaderSettings';
@@ -21,6 +22,7 @@ export type Settings = Placement & {
   chosenPosition: Position;
   chosenParentPosition: ParentPosition;
   connection: Connection;
+  past: Past;
 };
 
 export type Controls = Settings & {change: (next: Partial<Settings>) => void};
@@ -40,7 +42,8 @@ const defaults: Address = {
   'demos-builds': 'price',
   'demos-second-position': 'static',
   'demos-parent-position': 'positioned',
-  'demos-connection': 'open'
+  'demos-connection': 'open',
+  'demos-past': 'fetched'
 };
 
 const settingsFrom = (address: Address): Settings => ({
@@ -58,7 +61,8 @@ const settingsFrom = (address: Address): Settings => ({
   builds: address['demos-builds'],
   chosenPosition: address['demos-second-position'],
   chosenParentPosition: address['demos-parent-position'],
-  connection: address['demos-connection']
+  connection: address['demos-connection'],
+  past: address['demos-past']
 });
 
 type EveryNameOf<T> = {[K in keyof T]: T[K] | undefined};
@@ -78,7 +82,8 @@ const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
   'demos-builds': settings.builds,
   'demos-second-position': settings.chosenPosition,
   'demos-parent-position': settings.chosenParentPosition,
-  'demos-connection': settings.connection
+  'demos-connection': settings.connection,
+  'demos-past': settings.past
 });
 
 export const useControls = (): Controls => {

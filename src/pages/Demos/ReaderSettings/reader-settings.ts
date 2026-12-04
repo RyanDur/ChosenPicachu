@@ -13,6 +13,7 @@ export type RaisedCard = typeof inOrder.raisedCards[number];
 export type Worn = typeof inOrder.worn[number];
 export type PartsShown = 'shown' | 'hidden';
 export type Connection = 'open' | 'closed';
+export type Past = 'fetched' | 'not-fetched';
 export type Position = typeof inOrder.positions[number];
 export type ParentPosition = typeof inOrder.parentPositions[number];
 export type ChartKind = typeof inOrder.chartKinds[number];
@@ -33,6 +34,7 @@ export type Address = {
   'demos-second-position': Position;
   'demos-parent-position': ParentPosition;
   'demos-connection': Connection;
+  'demos-past': Past;
 };
 
 const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
@@ -50,7 +52,8 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-builds': schema.literalUnion(...inOrder.chartKinds),
   'demos-second-position': schema.literalUnion(...inOrder.positions),
   'demos-parent-position': schema.literalUnion(...inOrder.parentPositions),
-  'demos-connection': schema.literalUnion('open', 'closed')
+  'demos-connection': schema.literalUnion('open', 'closed'),
+  'demos-past': schema.literalUnion('fetched', 'not-fetched')
 };
 
 const deskParam = 'demos-charts';
