@@ -17,6 +17,14 @@ describe('the code of the part Move a column', () => {
     expect(listings.headings(demoPage.part(movingAColumn))).toContain(htmlListing);
   });
 
+  test('takes the vanilla reader from has to the z-index part that teaches it', async () => {
+    render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
+
+    await tablesTab.follow('has');
+
+    expect(await demoPage.findTitle('Let’s build this feature')).toBeVisible();
+  });
+
   test('shows the reader of the React build no HTML listing', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
