@@ -150,6 +150,7 @@
 
     .banner-fold {
       min-inline-size: 0;
+      grid-template-columns: max-content;
     }
 
     &.closed {
