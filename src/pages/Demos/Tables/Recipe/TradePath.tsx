@@ -2,7 +2,9 @@ import {FC} from 'react';
 import {marketReads} from '@pages/Demos/Market';
 import {useMarketRead} from '@pages/Demos/Market/Trading';
 import {tradePathSaid} from '../Builds';
-import {tradePathLook} from './tradePathLook';
+import {tradePathNameLook} from './tradePathNameLook';
+import {tradePathSaysLook} from './tradePathSaysLook';
+import {tradePathStepLook} from './tradePathStepLook';
 import './TradePath.css';
 
 export const TradePath: FC = () => {
@@ -16,9 +18,9 @@ export const TradePath: FC = () => {
   return <section className="trade-path-drawing">
     <ol aria-label="The path of a trade" className="trade-path">
       {steps.map(({name, says}) =>
-        <li className={tradePathLook.step} key={name}>
-          <strong className={tradePathLook.name}>{name}</strong>
-          <p className={tradePathLook.says}>{says}</p>
+        <li className={tradePathStepLook} key={name}>
+          <strong className={tradePathNameLook}>{name}</strong>
+          <p className={tradePathSaysLook}>{says}</p>
         </li>)}
     </ol>
   </section>;
