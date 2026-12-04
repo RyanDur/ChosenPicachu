@@ -22,8 +22,8 @@ export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({row
         has a target and the keyboard will later get one for free. The survey learns row heights at lift, measured
         once like everything else. And rowUnder reports which seat sits under the pointer, columnUnder turned
         vertical. One more word: the <Term word="seats">seats</Term> are the seating chart, the rows’ order; a row keeps its key as the seats
-        shuffle. When the pointer is far enough into the next row, the rows it passed shift to make room, and the
-        moved row takes its new seat when the reader lets go.</Says>
+        shuffle. The moved row takes its new seat as soon as the pointer is far enough into the next row, and slides
+        into it when the reader lets go.</Says>
       {world === 'react'
         ? <Says>The grip does the traveling as well as the lifting, and that is Safari’s doing.
           The grip takes the pointer at the lift; if the header cell retakes it on the first
