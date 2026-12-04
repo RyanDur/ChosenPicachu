@@ -1,8 +1,8 @@
-import {seeded} from '@components/fibs';
+import {fibs} from '@components/fibs';
 import {FoldType} from '../ReaderSettings';
 import {Fold} from './accordion-props';
 
-const draws = seeded('the accordion exhibits');
+const draws = fibs.seeded('the accordion exhibits');
 const dealt = draws.wordDeck();
 
 const dealFolds = (count: number): Fold[] =>

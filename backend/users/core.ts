@@ -2,19 +2,9 @@ import {nanoid} from 'nanoid';
 import {startOfDay} from 'date-fns';
 import {AvatarGenerator} from 'random-avatar-generator';
 import {Address, NewUser, Person, User} from '@pages/Users/profile';
-import {
-  rand,
-  randBetweenDate,
-  randCity,
-  randEmail,
-  randFirstName,
-  randLastName,
-  randNumber,
-  randSentence,
-  randStateAbbr,
-  randStreetName,
-  randZipCode
-} from '@components/fibs';
+import {fibs} from '@components/fibs';
+
+const draws = fibs.shared;
 
 export type Roster = readonly User[];
 
@@ -39,28 +29,28 @@ export const without = (roster: Roster, id: string): Roster =>
     .map(known => ({...known, friends: known.friends.filter(friend => friend !== id)}))
     .filter(known => known.id !== id);
 
-const randomNumberFromRange = (min: number, max = 6) => randNumber({min, max: min + max - 1});
+const randomNumberFromRange = (min: number, max = 6) => draws.randNumber({min, max: min + max - 1});
 const generator = new AvatarGenerator();
 
 const createDetails = (num = 10) =>
-  Array.from({length: randomNumberFromRange(2, num)}, () => randSentence()).join(' ');
+  Array.from({length: randomNumberFromRange(2, num)}, () => draws.randSentence()).join(' ');
 
 export const createPerson = (): Person => ({
-  firstName: randFirstName(),
-  lastName: randLastName(),
-  email: randEmail(),
-  dateOfBirth: startOfDay(randBetweenDate({
+  firstName: draws.randFirstName(),
+  lastName: draws.randLastName(),
+  email: draws.randEmail(),
+  dateOfBirth: startOfDay(draws.randBetweenDate({
     from: new Date(1946, 0, 1),
     to: new Date(2006, 0, 1)
   }))
 });
 
 export const createAddress = (): Address => ({
-  city: randCity(),
-  state: randStateAbbr(),
-  streetAddress: randStreetName(),
-  streetAddressTwo: `Apt. ${randNumber({min: 1, max: 999})}`,
-  zip: randZipCode()
+  city: draws.randCity(),
+  state: draws.randStateAbbr(),
+  streetAddress: draws.randStreetName(),
+  streetAddressTwo: `Apt. ${draws.randNumber({min: 1, max: 999})}`,
+  zip: draws.randZipCode()
 });
 
 export const createUser = (
@@ -81,4 +71,4 @@ export const createUser = (
 };
 
 export const createRandomUsers = (num = randomNumberFromRange(3, 15)): User[] =>
-  [...Array(num)].map(() => createUser(rand([true, false])));
+  [...Array(num)].map(() => createUser(draws.rand([true, false])));

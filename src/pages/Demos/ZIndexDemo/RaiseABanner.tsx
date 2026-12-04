@@ -1,12 +1,12 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {decked, news} from '@components/fibs';
+import {fibs} from '@components/fibs';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import './RaiseABanner.css';
 
-const nextNews = decked(news);
+const nextNews = fibs.shared.decked(fibs.news);
 
 export const RaiseABanner: FC = () => {
   const hydrated = useHydrated();

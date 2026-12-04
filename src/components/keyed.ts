@@ -1,7 +1,7 @@
-const isNameIn = <Keyed extends object>(record: Keyed) => (name: string): name is keyof Keyed & string =>
-  Object.keys(record).includes(name);
+type NameOf<Keyed> = keyof Keyed & string;
 
 export const keyed = {
-  names: <Keyed extends object>(record: Keyed): readonly (keyof Keyed & string)[] =>
-    Object.keys(record).filter(isNameIn(record))
+  // TypeScript types Object.keys as string[], because an object may hold more keys than its type names
+  // oxlint-disable-next-line typescript/consistent-type-assertions
+  names: <Keyed extends object>(record: Keyed): readonly NameOf<Keyed>[] => Object.keys(record) as NameOf<Keyed>[]
 };
