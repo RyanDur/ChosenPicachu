@@ -119,12 +119,12 @@ const refsRestricted = {
   message: 'a ref holds a dialog shown as a modal, reads an element\'s details nothing else gives, shows a popover the site raises with no invoker, or shows a dialog that is not modal by show() where a tutorial\'s sample calls it; list the file in refsWithAReason. An element an event hands over, and what a walk from it reaches among the component\'s own parts, need no ref'
 };
 
-const carriedLink = 'src/navigation/carried-link/CarriedLink.tsx';
+const carriedLinks = ['src/navigation/carried-link/CarriedLink.tsx', 'src/navigation/carried-link/CarriedNavLink.tsx'];
 
 const linksRestricted = {
   name: 'react-router',
   importNames: ['Link', 'NavLink'],
-  message: 'a link keeps the reader\'s address: use CarriedLink from @navigation/carried-link'
+  message: 'a link keeps the reader\'s address: use CarriedLink or CarriedNavLink from @navigation/carried-link'
 };
 
 const oldWayExhibits = [
@@ -260,7 +260,7 @@ module.exports = [
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: [...specsAndTheirSupport, ...refsWithAReason, carriedLink],
+    ignores: [...specsAndTheirSupport, ...refsWithAReason, ...carriedLinks],
     rules: {'no-restricted-imports': ['error', {paths: [refsRestricted, linksRestricted]}]}
   },
   {
@@ -268,7 +268,7 @@ module.exports = [
     rules: {'no-restricted-imports': ['error', {paths: [linksRestricted]}]}
   },
   {
-    files: [carriedLink],
+    files: carriedLinks,
     rules: {'no-restricted-imports': ['error', {paths: [refsRestricted]}]}
   },
   {

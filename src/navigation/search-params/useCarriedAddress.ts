@@ -15,7 +15,10 @@ export type CarriedAddress = {readonly address: string};
 
 type Toward = {toward: (to: string) => CarriedAddress};
 
-type Carried = Toward & {without: (names: string[]) => Toward};
+type Carried = Toward & {
+  without: (names: string[]) => Toward;
+  addressOf: (to: string | CarriedAddress) => string;
+};
 
 export const useCarriedAddress = (): Carried => {
   const shown = useSearchParamsOnceHydrated();
@@ -32,6 +35,7 @@ export const useCarriedAddress = (): Carried => {
   };
   return {
     toward: to => ({address: carriedTo(to)}),
-    without: names => ({toward: to => ({address: carriedTo(to, names)})})
+    without: names => ({toward: to => ({address: carriedTo(to, names)})}),
+    addressOf: to => typeof to === 'string' ? carriedTo(to) : to.address
   };
 };
