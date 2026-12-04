@@ -159,7 +159,7 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.elided(carve.unit(eagerSource, 'const moved = (context'),
-        "} else if (has(drag) && drag.axis === 'row')", '}', `// … the rows, from part ${rowPart}`)}/></PieceCode>
+        'travel.eager(survey.rowUnder', '}', `// … the rows, from part ${rowPart}`)}/></PieceCode>
       <PieceNote when="Runs on every move of the pointer while a header is held.">Each move of the held
         pointer. It records how far the pointer has drifted, then asks <code
         className="monospaced">survey.columnUnder</code> which column is under it. When a neighbor gives way, <code
