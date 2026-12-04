@@ -1,4 +1,4 @@
-import {Slice, slices} from '@components/store';
+import type {Slice} from '@components/store';
 import {Arrangement, arrangements} from '@components/DragSortableTable/model';
 import {User} from './profile';
 import {UsersAction} from './usersActions';
@@ -67,11 +67,21 @@ const requesting = (request: RosterRequest, action: UsersAction): RosterRequest 
 const seating = (arrangement: Arrangement, action: UsersAction): Arrangement =>
   arrangements.reducer(arrangement, action.type === 'usersArrived' ? arrangements.arrived(ids(action.users)) : action);
 
-export const usersSlice: Slice<UsersState, UsersAction> = slices.combined<UsersState, UsersAction>({
-  users: {initial: [], reduce: roster},
-  arrangement: {initial: arrangements.of(userColumns.all.map(({name}) => name)), reduce: seating},
-  friendsReports: {initial: {}, reduce: reporting},
-  confirmedAdds: {initial: 0, reduce: confirming},
-  addInFlight: {initial: false, reduce: awaitingAdd},
-  rosterRequest: {initial: 'waiting', reduce: requesting}
-});
+export const usersSlice: Slice<UsersState, UsersAction> = {
+  initial: {
+    users: [],
+    arrangement: arrangements.of(userColumns.all.map(({name}) => name)),
+    friendsReports: {},
+    confirmedAdds: 0,
+    addInFlight: false,
+    rosterRequest: 'waiting'
+  },
+  reduce: (state, action) => ({
+    users: roster(state.users, action),
+    arrangement: seating(state.arrangement, action),
+    friendsReports: reporting(state.friendsReports, action),
+    confirmedAdds: confirming(state.confirmedAdds, action),
+    addInFlight: awaitingAdd(state.addInFlight, action),
+    rosterRequest: requesting(state.rosterRequest, action)
+  })
+};

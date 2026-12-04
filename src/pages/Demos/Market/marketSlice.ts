@@ -1,5 +1,5 @@
 import {Maybe, maybe, not} from '@ryandur/sand';
-import {slices} from '@components/store';
+import type {Slice} from '@components/store';
 import {Arrangement, arrangements} from '@components/DragSortableTable/model';
 import {Trade} from './coinbase';
 import {LiveTradesState, liveTrades} from './live-trades';
@@ -113,8 +113,11 @@ const arranged = arrangements.of(
   tradeTotals.lookbacks.map(({lookback}) => lookback)
 );
 
-export const marketSlice = slices.combined<MarketState, MarketAction>({
-  trades: {initial: noTrades, reduce: tradesReducer},
-  candles: {initial: unaskedCandles, reduce: candlesReducer},
-  arrangement: {initial: arranged, reduce: arrangements.reducer}
-});
+export const marketSlice: Slice<MarketState, MarketAction> = {
+  initial: {trades: noTrades, candles: unaskedCandles, arrangement: arranged},
+  reduce: (state, action) => ({
+    trades: tradesReducer(state.trades, action),
+    candles: candlesReducer(state.candles, action),
+    arrangement: arrangements.reducer(state.arrangement, action)
+  })
+};

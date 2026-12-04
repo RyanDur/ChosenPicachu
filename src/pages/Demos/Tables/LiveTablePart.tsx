@@ -106,7 +106,7 @@ const storePieces = <>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...carve.unit(marketSliceSource, 'export const marketSlice ='), lines.blank,
+      ...carve.unit(marketSliceSource, 'export const marketSlice:'), lines.blank,
       ...carve.unit(marketStoreSource, 'export const marketStore =')
     ]}/></PieceCode>
     <PieceNote when="Runs once, when the page’s script starts.">The store joins the trades with the rest of the
