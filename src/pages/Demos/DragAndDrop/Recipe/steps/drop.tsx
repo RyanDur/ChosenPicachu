@@ -16,7 +16,7 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
     <StepHeading title="Accept the drop, or the platform calls it off"/>
     <Words>
       <Want>By default nothing accepts a drop: release over the list and the browser calls the drag off, and the card
-        stays where it was, and you cannot stop it.</Want>
+        stays where it was.</Want>
       <Says>A bare list looks finished. Then you release over it, the card stays where it was, and your drop handler
         never ran.</Says>
       <Says>One call accepts the <Mdn path="Web/API/HTMLElement/drop_event">drop</Mdn>: the dragover handler
