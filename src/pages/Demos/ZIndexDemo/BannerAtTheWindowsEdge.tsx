@@ -356,7 +356,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
           sits on a span inside it; a track can’t close past its item’s own padding and border. The track and the
           translate are two properties in one transition, so each can have its own delay. {roomWaits[timing]}
         </ResultLine>).orElse(null)}
-      {(has(from) || has(room)) &&
+      {(has(from) || (has(goes) && has(room))) &&
         <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set
           the durations{has(goes) && has(room) && ' and the delays'} to 0s, and the banner opens in place.</ResultLine>}
       <ResultLine label="For a screen reader:">showing a popover announces nothing, so the site’s banner panel is also
