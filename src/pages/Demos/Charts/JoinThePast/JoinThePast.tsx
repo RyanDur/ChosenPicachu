@@ -2,7 +2,6 @@ import {FC} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
-import {TheChartPart} from '../the-chart-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
@@ -12,7 +11,7 @@ import {candleDefinedAt} from '../candle-defined';
 import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
 import {useControls} from '../../Controls';
-import {ConnectionChoice, FeedAnnounced, FeedProvider} from '../OpenASocket';
+import {ConnectionChoice, FeedAnnounced, FeedProvider, FeedStart} from '../OpenASocket';
 import {PastChoice} from './PastChoice';
 import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
@@ -49,7 +48,7 @@ const PastFoot: FC = () => useControls().past === 'fetched'
     newest {thePast.shown}.</ExhibitFoot>;
 
 export const JoinThePast: FC = () =>
-  <TheChartPart value={chartsBook.joinThePast}>
+  <FeedStart.Provider value={9}>
     <ThePart value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
       <PartItself>
         <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
@@ -62,4 +61,4 @@ export const JoinThePast: FC = () =>
         </FeedProvider></section>
         <PartFoot/>
       </PartItself>
-    </PartSection></ThePart></TheChartPart>;
+    </PartSection></ThePart></FeedStart.Provider>;
