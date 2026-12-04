@@ -11,9 +11,10 @@ export const HoldTheAloft: FC = () =>
         the payload. It exists to carry data between windows, and mid-drag it is locked: a handler
         for <Mdn path="Web/API/HTMLElement/dragover_event">dragover</Mdn>, the event the browser fires again and again
         on whatever the pointer is over, may not read what dragstart wrote. So the payload cannot steer the sort.</Want>
-      <Says>Your first try writes the item into the payload at dragstart and reads it back in dragover, and the read
-        comes back empty. That is not a bug: the browser seals the payload during the drag, so a window the pointer
-        passes over cannot read data that was never dropped on it.</Says>
+      <Says>Your first try writes the item into the payload at dragstart and reads it back in dragover, and in Chromium
+        and Safari the read comes back empty. That is not a bug: the specification seals the payload during the drag, so
+        a window the pointer passes over cannot read data that was never dropped on it. Firefox lets the page’s own
+        handlers read it, but a sort that works in one browser isn’t a sort.</Says>
       <Says>Keep it in state instead. <PartTermLink part="why-the-popover-wins">State</PartTermLink> is the data a
         render draws from. React keeps the list’s state and hands every change to
         a <PartTermLink part="lets-build-this-feature">reducer</PartTermLink>, a function that takes the state and an
