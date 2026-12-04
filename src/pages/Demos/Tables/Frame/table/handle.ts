@@ -1,14 +1,8 @@
 import {maybe, not} from '@ryandur/sand';
-import {shares, TableAction, tableActions, tableState} from '@components/DragSortableTable/model';
+import {shares, tableActions, tableState} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './table-state';
 
-type Resizing = Pick<MountedTable, 'table' | 'store' | 'order' | 'report'>;
-
-const saidAfter = ({store, report}: Pick<MountedTable, 'store' | 'report'>, happened: TableAction): void => {
-  const said = store.state.report;
-  store.dispatch(happened);
-  maybe(store.state.report).map(now => now === said ? undefined : report(now));
-};
+type Resizing = Pick<MountedTable, 'table' | 'store' | 'order'>;
 
 const awaken = ({table, store, order}: Resizing): void => {
   const widths = tableState.widthsOf(store.state)
@@ -22,7 +16,7 @@ const resizing = (context: Resizing, column: string, handle: HTMLElement): void 
     event.stopPropagation();
     awaken(context);
     shares.grippedAt(context.table.getBoundingClientRect().width, event.clientX)
-      .map(grip => saidAfter(context, tableActions.gripped(column, grip)));
+      .map(grip => context.store.dispatch(tableActions.gripped(column, grip)));
     handle.setPointerCapture(event.pointerId);
   });
   handle.addEventListener('pointermove', event => not(tableState.pointerHolds(context.store.state, column))
@@ -30,12 +24,12 @@ const resizing = (context: Resizing, column: string, handle: HTMLElement): void 
     : context.store.dispatch(
       tableActions.handleDragged(column, shares.neighborOf(context.order(), column), event.clientX)));
   (['pointerup', 'pointercancel', 'lostpointercapture'] as const).forEach(landing =>
-    handle.addEventListener(landing, () => saidAfter(context, tableActions.handleReleased(column))));
-  handle.addEventListener('keyup', shares.resizeArrowLifted(() => saidAfter(context, tableActions.arrowLifted(column))));
-  handle.addEventListener('blur', () => saidAfter(context, tableActions.handleLeft(column)));
+    handle.addEventListener(landing, () => context.store.dispatch(tableActions.handleReleased(column))));
+  handle.addEventListener('keyup', shares.resizeArrowLifted(() => context.store.dispatch(tableActions.arrowLifted(column))));
+  handle.addEventListener('blur', () => context.store.dispatch(tableActions.handleLeft(column)));
   handle.addEventListener('keydown', shares.resizeArrows(delta => {
     awaken(context);
-    saidAfter(context, tableActions.tradedBy(column, shares.neighborOf(context.order(), column), delta));
+    context.store.dispatch(tableActions.tradedBy(column, shares.neighborOf(context.order(), column), delta));
   }));
 };
 

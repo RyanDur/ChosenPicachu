@@ -6,5 +6,5 @@ export type TableContext = MountedTable & {
   readonly moved: (moving: Moving) => void;
   readonly dropped: () => void;
   readonly rowNudged: (row: string, nudge: RowNudge) => void;
-  readonly rowMoved: (row: string, to: number) => void;
+  readonly rowMoved: (row: string, nudge: RowNudge) => void;
 };

@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {Maybe, maybe} from '@ryandur/sand';
 import {Labeled, Report, TableColumn, TableStore} from '@components/DragSortableTable/model';
 import {Measures} from '@pages/Demos/Market';
 
@@ -8,7 +8,7 @@ export type MountedTable = {
   rows: () => readonly Measures[];
   order: () => readonly string[];
   standing: () => readonly string[];
-  report: (said: Report) => void;
+  report: (said: Maybe<Report>) => void;
   table: HTMLTableElement;
   body: HTMLTableSectionElement;
   lanes: ReadonlyMap<string, HTMLTableRowElement>;

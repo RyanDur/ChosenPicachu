@@ -8,7 +8,7 @@ const gripping = (context: TableContext, grip: HTMLElement, held: string): void 
   const {order, standing, lifted, rowNudged, rowMoved} = context;
   grip.addEventListener('pointerdown', lifting.row(order, standing, grab => lifted({axis: 'row', held}, grab)));
   carry.follow(grip, context);
-  grip.addEventListener('keydown', arrows.row(held, standing, {nudged: nudge => rowNudged(held, nudge), moved: ({to}) => rowMoved(held, to)}));
+  grip.addEventListener('keydown', arrows.row(held, standing, {nudged: nudge => rowNudged(held, nudge), moved: nudge => rowMoved(held, nudge)}));
 };
 
 export const rowGrip = (context: TableContext, grip: HTMLElement): void => {
