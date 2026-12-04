@@ -6,7 +6,7 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
-import {ThreeItemsRules} from '../ThreeItemsRules';
+import {ThreeItemsRule} from '../ThreeItemsRule';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
 
@@ -14,7 +14,7 @@ const theItems = ['refuse', 'accept'] as const;
 
 type TheItems = typeof theItems[number];
 
-const rules: Record<TheItems, ThreeItemsRules> = {refuse: 'refuses the drop', accept: 'takes the drop'};
+const rules: Record<TheItems, ThreeItemsRule> = {refuse: 'refuses the drop', accept: 'takes the drop'};
 
 const told: Record<TheItems, Told> = {
   refuse: {
@@ -63,9 +63,9 @@ export const TheListThatTakesADrop: FC = () => {
         method that tells the browser not to do what it would by default.</p>
       <p className="caption uppercase" aria-hidden="true">The items</p>
       <PillGlider label="The items" name="the-items" choices={choices} chosen={items} onChosen={choose}/>
-      <ThreeItemsRules.Provider value={rules[items]}>
+      <ThreeItemsRule.Provider value={rules[items]}>
         <ThreeItemsContext><ThreeItemsWindow/></ThreeItemsContext>
-      </ThreeItemsRules.Provider>
+      </ThreeItemsRule.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[items]}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>
