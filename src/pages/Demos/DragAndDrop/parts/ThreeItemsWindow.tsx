@@ -31,7 +31,9 @@ export const ThreeItemsWindow: FC = () => {
     <section className="little-view">
       <ol className="three-items" onDragLeave={event => {
         const {currentTarget, relatedTarget} = event;
-        if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) dispatch(threeItems.left);
+        if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) {
+          dispatch(threeItems.leftTheList);
+        }
       }}>
         {order.map((letter, drawnAt) =>
           <li className={classNames('little-box plan-blue hairline-outline rounded-corners',

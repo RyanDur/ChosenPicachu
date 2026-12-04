@@ -20,7 +20,7 @@ export const LazyHideStaticList: FC<Props> = ({list}) => {
       onDrop={event => {
         if (dragSort.accepts(sort.held)) event.preventDefault();
       }}
-      onDragLeave={() => dispatch(dragSortChange.left())}
+      onDragLeave={() => dispatch(dragSortChange.leftTheList())}
       className="sortable-list reorderable padded contained">{
         sort.order.map((item, index) =>
           <HideItem key={item} item={item}
