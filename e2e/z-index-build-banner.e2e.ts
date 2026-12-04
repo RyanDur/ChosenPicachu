@@ -181,6 +181,22 @@ test('with two banners up, pressing × on the first closes only that banner, and
   await expect(exhibit.news).toHaveText([/^Copied\./]);
 });
 
+test('with “below” chosen, closing the only banner leaves no empty list, and Save brings a banner back', async ({page}) => {
+  const exhibit = bannerWindowsEdge(page);
+  await page.goto(`${address}?demos-banner-goes=down`);
+  await siteFrame(page).hydrated();
+  await exhibit.saves();
+
+  await exhibit.dismisses();
+
+  await expect(exhibit.lists).toHaveCount(0);
+
+  await exhibit.saves();
+
+  await expect(exhibit.news).toHaveCount(1);
+  await expect(exhibit.news).toBeVisible();
+});
+
 test('emptying where a new banner goes closes the banners, and the next Save shows the single banner', async ({page}) => {
   const exhibit = bannerWindowsEdge(page);
   await page.goto(`${address}?demos-banner-goes=down`);

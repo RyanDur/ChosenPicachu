@@ -16,6 +16,7 @@ export const bannerWindowsEdge = (page: Page) => {
     banner,
     closedBanner: exhibit.getByRole('paragraph', {includeHidden: true}).filter({hasText: /^Saved\./}),
     news,
+    lists: exhibit.getByRole('list'),
     eachBelowTheOneBefore: (): Promise<boolean> => news.evaluateAll(shown => shown.every((item, index) =>
       index === 0 || item.getBoundingClientRect().top >= shown[index - 1].getBoundingClientRect().bottom)),
     eachRightOfTheOneBefore: (): Promise<boolean> => news.evaluateAll(shown => shown.every((item, index) =>
