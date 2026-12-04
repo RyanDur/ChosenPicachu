@@ -13,8 +13,7 @@ const scriptSamples = (exhibit: HTMLElement): HTMLElement[] => samplesLabeled(ex
 
 const marksIn = (samples: HTMLElement[]): HTMLElement[] => samples.flatMap(sample => within(sample).queryAllByRole('mark'));
 
-const markedLines = (sample: HTMLElement): string[] =>
-  within(sample).queryAllByRole('mark').map(({textContent}) => (textContent ?? '').trim());
+const markedWords = (marks: HTMLElement[]): string[] => marks.map(({textContent}) => (textContent ?? '').trim());
 
 const whatTheListDid = (exhibit: HTMLElement): HTMLElement =>
   within(exhibit).getByRole('status', {name: 'what the list did'});
@@ -24,10 +23,10 @@ type ExhibitReads = {
   htmlSamples: typeof htmlSamples;
   scriptSamples: typeof scriptSamples;
   marksIn: typeof marksIn;
-  markedLines: typeof markedLines;
+  markedWords: typeof markedWords;
   whatTheListDid: typeof whatTheListDid;
 };
 
 export const exhibitReads: ExhibitReads = {
-  cssSamples, htmlSamples, scriptSamples, marksIn, markedLines, whatTheListDid
+  cssSamples, htmlSamples, scriptSamples, marksIn, markedWords, whatTheListDid
 };

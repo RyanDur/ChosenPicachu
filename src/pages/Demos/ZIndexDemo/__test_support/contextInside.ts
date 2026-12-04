@@ -14,7 +14,6 @@ export const contextInside = {
       .getByRole('radio', {name: step})),
   marks: async (): Promise<HTMLElement[]> => {
     const region = await screen.findByRole('region', named);
-    return [...exhibitReads.htmlSamples(region), ...exhibitReads.cssSamples(region)]
-      .flatMap(sample => within(sample).queryAllByRole('mark'));
+    return exhibitReads.marksIn([...exhibitReads.htmlSamples(region), ...exhibitReads.cssSamples(region)]);
   }
 };
