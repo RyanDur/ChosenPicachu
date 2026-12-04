@@ -1,4 +1,4 @@
-import {Maybe, maybe} from '@ryandur/sand';
+import {Maybe, maybe, not} from '@ryandur/sand';
 import {Candle, candles, coinbase, Period} from '@pages/Demos/Market';
 import {Past} from '../../ReaderSettings';
 import {madeUpFeed} from '../OpenASocket';
@@ -45,7 +45,7 @@ const joined = (past: Past): Joined => {
   const live = liveCandles();
   const merged = candles.mergeLive(seed, live, Period.hour);
   const kept = merged.slice(-shown);
-  const dropped = seed.filter(candle => !merged.includes(candle));
+  const dropped = seed.filter(candle => not(merged.includes(candle)));
   const minuteOf = (candle: Candle): Minute => ({candle, kind: seed.includes(candle) ? 'fetched' : 'live'});
   return {
     minutes: [...kept.map(minuteOf), ...dropped.map((candle): Minute => ({candle, kind: 'fetched, dropped'}))],
