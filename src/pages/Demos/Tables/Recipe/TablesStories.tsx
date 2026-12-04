@@ -86,7 +86,7 @@ export const TablesStories: FC = () => {
           </hgroup>
           <p className="paragraph">{soThat}</p>
           <p className="paragraph"><span className="muted-ink">The trader said:</span> <em className="italic">“{said}”</em></p>
-          <DemoLink className="paragraph" to={builtAt}>Part {ordinal} builds this story</DemoLink>
+          <DemoLink className="paragraph reachable" to={builtAt}>Part {ordinal} builds this story</DemoLink>
         </li>)}
     </ol>
     <p className="paragraph">Stories 4 and 5 answer the same need: what matters most on top. One puts it there by
