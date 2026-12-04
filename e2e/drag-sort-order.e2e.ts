@@ -31,3 +31,12 @@ test('a drop that moves the item puts it where it landed', async ({page}) => {
 
   await expect(list.items).toHaveText(['B', 'C', 'A']);
 });
+
+test('a drop that moves the item still hears the drag end', async ({page}) => {
+  await page.goto(theOrderChanges);
+  const list = landingList(page, 'The drop that moves an item');
+
+  await (await list.holdOver('A', 'C')).letGo();
+
+  await expect(list.eventsSent).toHaveText(/drop on C → dragend$/);
+});
