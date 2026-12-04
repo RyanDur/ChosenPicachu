@@ -19,6 +19,13 @@ describe('what the table tells under it on the part Move a column', () => {
     expect(aggregations.told(arrangementLine)).toBe('lookback, trades, buys, sells, volume, vwap, change');
   });
 
+  test('in the vanilla world, holds the columns in their first order before the frame tells', async () => {
+    render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
+    await aggregations.framedBy('A column the trader can move');
+
+    expect(aggregations.told(arrangementLine)).toBe('lookback, trades, buys, sells, volume, vwap, change');
+  });
+
   test('before any press, has measured nothing', async () => {
     await theColumnPart();
 

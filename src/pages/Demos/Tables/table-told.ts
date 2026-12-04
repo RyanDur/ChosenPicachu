@@ -12,8 +12,6 @@ export type TableTold = {
 type Told = {readonly type: 'tableTold'; readonly told: TableTold};
 type Asked = {readonly type: 'tableToldAsked'};
 
-const unheard: TableTold = {arrangement: []};
-
 const measureOf = ({left, columnWidths}: Survey): GrabMeasure => ({left, widths: Object.values(columnWidths)});
 
 const of = (arrangement: readonly string[], {drag, report}: TableState): TableTold => ({
@@ -56,4 +54,4 @@ const isAsk = (data: unknown): boolean =>
 const telling = (told: TableTold): Told => ({type: 'tableTold', told});
 const asking: Asked = {type: 'tableToldAsked'};
 
-export const tableTold = {unheard, of, measured, heard, isAsk, telling, asking};
+export const tableTold = {of, measured, heard, isAsk, telling, asking};
