@@ -30,6 +30,8 @@ const told: Record<MakingRoom, Told> = {
 
 const choices: Choice<MakingRoom>[] = makingRoom.map(value => ({words: told[value].words, value}));
 
+const theRow: Line[] = [lines.plain('.row { display: flex; gap: 8px; }')];
+
 const theOrder: Line[] = [
   lines.plain('const list = document.querySelector(\'ol\');'),
   lines.plain('let order = [\'A\', \'B\', \'C\'];')
@@ -133,7 +135,8 @@ export const TheListThatMakesRoom: FC = () => {
       <PillGlider label="The list makes room" name="makes-room" choices={choices} chosen={room} onChosen={choose}/>
       <ThreeItemsContext key={room}>
         <ThreeItemsWindow accepts moves={room === 'drop'} makesRoom={room === 'hover'} readsOnDragOver/>
-        <Snippet label="HTML" lines={threeItems.markup}/>
+        <Snippet label="HTML" lines={threeItems.markupOpenedBy('<ol class="row">')}/>
+        <Snippet label="CSS" lines={theRow}/>
         <Snippet label="TS" lines={scripts[room]}/>
         <WorkingCode
           paths={['src/pages/Demos/DragAndDrop/crossing.ts', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>
