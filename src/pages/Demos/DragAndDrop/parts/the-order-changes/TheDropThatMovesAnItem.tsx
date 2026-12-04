@@ -102,9 +102,9 @@ export const TheDropThatMovesAnItem: FC = () => {
         the array redraws the list in the new order.</p>
       <p className="caption uppercase" aria-hidden="true">The drop</p>
       <PillGlider label="The drop" name="the-drop" choices={choices} chosen={drop} onChosen={choose}/>
-      <ThreeItemsContext key={drop}>
-        <ThreeItemsRules.Provider value={rules[drop]}><ThreeItemsWindow/></ThreeItemsRules.Provider>
-      </ThreeItemsContext>
+      <ThreeItemsRules.Provider value={rules[drop]}>
+        <ThreeItemsContext><ThreeItemsWindow/></ThreeItemsContext>
+      </ThreeItemsRules.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[drop]}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>

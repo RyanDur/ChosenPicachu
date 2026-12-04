@@ -63,9 +63,9 @@ export const TheListThatTakesADrop: FC = () => {
         method that tells the browser not to do what it would by default.</p>
       <p className="caption uppercase" aria-hidden="true">The items</p>
       <PillGlider label="The items" name="the-items" choices={choices} chosen={items} onChosen={choose}/>
-      <ThreeItemsContext key={items}>
-        <ThreeItemsRules.Provider value={rules[items]}><ThreeItemsWindow/></ThreeItemsRules.Provider>
-      </ThreeItemsContext>
+      <ThreeItemsRules.Provider value={rules[items]}>
+        <ThreeItemsContext><ThreeItemsWindow/></ThreeItemsContext>
+      </ThreeItemsRules.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[items]}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>
