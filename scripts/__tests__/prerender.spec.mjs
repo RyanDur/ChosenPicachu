@@ -27,6 +27,7 @@ describe('the pages drawn into the build', () => {
     `${Paths.demos}z-index/lets-build-this-feature/`,
     `${Paths.demos}drag-and-drop/where-it-may-land/`,
     `${Paths.demos}drag-and-drop/the-order-changes/`,
+    `${Paths.demos}drag-and-drop/making-room/`,
     `${Paths.demos}tables/the-need-and-its-clues/`,
     `${Paths.demos}tables/the-sketch/`,
     `${Paths.demos}tables/the-slices/`,

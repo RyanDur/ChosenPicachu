@@ -6,5 +6,9 @@ export const dragSortPartListings = {
   'the-order-changes': {
     title: 'The order changes · Drag sort · Chosen Picachu',
     description: 'A drop that lands still has to mean something. This part carries the lifted item’s name through the drag and moves the item where it lands.'
+  },
+  'making-room': {
+    title: 'Making room: as we hover, or on the drop · Drag sort · Chosen Picachu',
+    description: 'A list can change its order on the drop, or while the item is still in the air. This part builds both from what a drag event tells us.'
   }
 };

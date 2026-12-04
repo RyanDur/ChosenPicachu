@@ -8,10 +8,10 @@ import {theOrderChanges} from '@pages/Demos/DragAndDrop/__test_support';
 const theOrderChangesAt = 'drag-and-drop/the-order-changes';
 
 describe('the drag sort tab’s third part, the order changes, on its own page', () => {
-  test('should say in its head that it is part 3 of 3', async () => {
+  test('should say in its head that it is part 3 of 4', async () => {
     render(<TestApp at={demosAt(theOrderChangesAt)}/>);
 
-    expect(await theOrderChanges.place()).toHaveTextContent('Drag sort · part 3 of 3');
+    expect(await theOrderChanges.place()).toHaveTextContent('Drag sort · part 3 of 4');
   });
 
   test('should be the current part in the parts list', async () => {
@@ -28,12 +28,12 @@ describe('the drag sort tab’s third part, the order changes, on its own page',
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/where-it-may-land'));
   });
 
-  test('should lead on to the charts tab', async () => {
+  test('should lead on to making room', async () => {
     render(<TestApp at={demosAt(theOrderChangesAt)}/>);
 
-    await pageFoot.follow('Next tab: Charts');
+    await pageFoot.follow('Next: 4. Making room: as we hover, or on the drop');
 
-    expect(appAddress.shown()).toBe(demosAt('charts'));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/making-room'));
   });
 });
 
