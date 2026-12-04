@@ -6,6 +6,7 @@ import {eagerBuild} from './eagerBuild';
 import {tableTutorials} from '../tutorial-pages';
 import {buildRegion} from './build-region';
 import '../../Recipe/Recipe.css';
+import {tableStories} from './table-stories';
 
 const {buildSource, rowSource} = eagerBuild;
 
@@ -15,8 +16,7 @@ export const RowRecipe: FC = () => {
     <TrackDial/>
     <Stories>
       <Story titleId={tableTutorials.storyIdOf('row')}
-        can="The trader can move a row"
-        soThat="the lookbacks they watch closest sit on top">
+        can={tableStories.row.can} soThat={tableStories.row.soThat}>
         {track === 'pointer'
           ? <>
             <TurnedVertical/>

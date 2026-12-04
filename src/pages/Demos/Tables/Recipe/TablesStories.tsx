@@ -3,11 +3,10 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {Exercise} from '../../Recipe';
 import {TablePart, tableParts} from '../part-pages';
 import {tableTutorials, Tutorial} from '../tutorial-pages';
+import {tableStories, TableStory} from './table-stories';
 import './TablesStories.css';
 
-type Story = {
-  can: string;
-  soThat: string;
+type Story = TableStory & {
   said: string;
   ordinal: number;
   builtAt: string;
@@ -21,38 +20,32 @@ const builtInTutorial = (tutorial: Tutorial): Pick<Story, 'ordinal' | 'builtAt'>
 
 const stories: Story[] = [
   {
-    can: 'The trader can read the market in a table',
-    soThat: 'so that the measures they compare for each lookback, the period they look back over, are in one place.',
+    ...tableStories['the-still-table'],
     said: 'always comparing the same few things',
     ...builtInPart('the-still-table')
   },
   {
-    can: 'The trader can watch the market live, one lookback beside another',
-    soThat: 'so that the numbers stay current without a single refresh.',
+    ...tableStories['the-live-table-and-the-store'],
     said: 'the numbers are old',
     ...builtInPart('the-live-table-and-the-store')
   },
   {
-    can: 'The trader can move a column',
-    soThat: 'so that the measures they compare sit beside each other.',
+    ...tableStories['column'],
     said: 'never next to each other',
     ...builtInTutorial('column')
   },
   {
-    can: 'The trader can move a row',
-    soThat: 'so that the lookbacks they watch closest sit on top.',
+    ...tableStories['row'],
     said: 'on top without hunting for it',
     ...builtInTutorial('row')
   },
   {
-    can: 'The trader can order the rows by any measure, largest or smallest first, and go back to their own order',
-    soThat: 'so that what matters most right now rises to the top.',
+    ...tableStories['menu'],
     said: 'changes through the day',
     ...builtInTutorial('menu')
   },
   {
-    can: 'The trader can widen a column',
-    soThat: 'so that they can read every price to the cent.',
+    ...tableStories['resize'],
     said: 'can’t read them to the cent',
     ...builtInTutorial('resize')
   }
@@ -84,7 +77,7 @@ export const TablesStories: FC = () => {
             <p className={kickerLook}>Story {index + 1}</p>
             <h3 className="large-body bold">{can}</h3>
           </hgroup>
-          <p className="paragraph">{soThat}</p>
+          <p className="paragraph">so that {soThat}.</p>
           <p className="paragraph"><span className="muted-ink">The trader said:</span> <em className="italic">“{said}”</em></p>
           <DemoLink className="paragraph reachable" to={builtAt}>Part {ordinal} builds this story</DemoLink>
         </li>)}
