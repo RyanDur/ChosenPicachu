@@ -20,3 +20,4 @@ export {usePageMessages} from './usePageMessages';
 export {usePagePaints} from './usePagePaints';
 export {usePushedLast} from './usePushedLast';
 export {WaitingRoom} from './WaitingRoom';
+export {closedListings} from './closed-listings';

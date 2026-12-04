@@ -1,6 +1,17 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import names from '../src/navigation/names.json' with {type: 'json'};
+import {accordionPartListings} from '../src/pages/Demos/Accordions/part-pages/accordion-part-listings';
+import {chartPartListings} from '../src/pages/Demos/Charts/chart-part-listings';
+import {demoTabListings} from '../src/pages/Demos/demo-tab-listings';
+import {dragSortPartListings} from '../src/pages/Demos/DragAndDrop/drag-sort-part-listings';
+import {galleryListing} from '../src/pages/Gallery/gallery-listing';
+import {gamesListing} from '../src/pages/Games/games-listing';
+import {homeListing} from '../src/pages/Home/home-listing';
+import {practiceTabListings} from '../src/pages/Practice/practice-tab-listings';
+import {recordListing} from '../src/pages/Record/record-listing';
+import {tablePartListings} from '../src/pages/Demos/Tables/table-part-listings';
+import {usersListing} from '../src/pages/Users/users-listing';
+import {zIndexPartListings} from '../src/pages/Demos/ZIndexDemo/part-pages/z-index-part-listings';
 
 const headOf = (html: string) => ({
   title: html.match(/<title>([^<]*)<\/title>/)?.[1],
@@ -8,17 +19,17 @@ const headOf = (html: string) => ({
 });
 
 const listed = {
-  '': names.home,
-  'users/': names.users,
-  'gallery/': names.gallery,
-  'games/': names.games,
-  ...Object.fromEntries(Object.entries(names.demos).map(([tab, listing]) => [`demos/${tab}/`, listing])),
-  ...Object.fromEntries(Object.entries(names.charts).map(([kind, listing]) => [`demos/charts/${kind}/`, listing])),
-  ...Object.fromEntries(Object.entries(names.tableParts).map(([part, listing]) => [`demos/tables/${part}/`, listing])),
-  ...Object.fromEntries(Object.entries(names.accordions).map(([part, listing]) => [`demos/accordions/${part}/`, listing])),
-  ...Object.fromEntries(Object.entries(names['z-index']).map(([part, listing]) => [`demos/z-index/${part}/`, listing])),
-  ...Object.fromEntries(Object.entries(names['drag-and-drop']).map(([part, listing]) => [`demos/drag-and-drop/${part}/`, listing])),
-  ...Object.fromEntries(Object.entries(names.practice).map(([tab, listing]) => [`practice/${tab}/`, listing]))
+  '': homeListing,
+  'users/': usersListing,
+  'gallery/': galleryListing,
+  'games/': gamesListing,
+  ...Object.fromEntries(Object.entries(demoTabListings).map(([tab, listing]) => [`demos/${tab}/`, listing])),
+  ...Object.fromEntries(Object.entries(chartPartListings).map(([kind, listing]) => [`demos/charts/${kind}/`, listing])),
+  ...Object.fromEntries(Object.entries(tablePartListings).map(([part, listing]) => [`demos/tables/${part}/`, listing])),
+  ...Object.fromEntries(Object.entries(accordionPartListings).map(([part, listing]) => [`demos/accordions/${part}/`, listing])),
+  ...Object.fromEntries(Object.entries(zIndexPartListings).map(([part, listing]) => [`demos/z-index/${part}/`, listing])),
+  ...Object.fromEntries(Object.entries(dragSortPartListings).map(([part, listing]) => [`demos/drag-and-drop/${part}/`, listing])),
+  ...Object.fromEntries(Object.entries(practiceTabListings).map(([tab, listing]) => [`practice/${tab}/`, listing]))
 };
 
 test('a search engine that runs no script reads each page’s own title and description', async ({request}) => {
@@ -32,5 +43,5 @@ test('a search engine that runs no script reads the Record’s description count
   const page = await (await request.get('record/')).text();
   const [, told] = /one sentence said (?:<!-- -->)?([a-z-]+)(?:<!-- -->)? ways/.exec(page) ?? [];
 
-  expect(headOf(page)).toEqual({title: names.record.title, description: names.record.descriptionTemplate.replace('{moments}', told)});
+  expect(headOf(page)).toEqual({title: recordListing.title, description: recordListing.descriptionTemplate.replace('{moments}', told)});
 });

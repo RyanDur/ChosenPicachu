@@ -7,6 +7,7 @@ const {structure} = require('./scripts/lint/structure.mjs');
 const {bareInlineCode} = require('./scripts/lint/inline-code.mjs');
 const {wrap} = require('./scripts/lint/wrap.mjs');
 const {page} = require('./scripts/lint/page.mjs');
+const {modules} = require('./scripts/lint/modules.mjs');
 const {components} = require('./scripts/lint/components.mjs');
 const {prose} = require('./scripts/lint/prose.mjs');
 const {elements} = require('./scripts/lint/elements.mjs');
@@ -385,6 +386,11 @@ module.exports = [
     rules: {'no-restricted-exports': ['error', {
       restrictDefaultExports: {direct: true, named: true, defaultFrom: true, namedFrom: true, namespaceFrom: true}
     }]}
+  },
+  {
+    files: ['src/**/*.{ts,tsx}', 'e2e/**/*.e2e.ts'],
+    plugins: {modules},
+    rules: {'modules/no-json-default-import': 'error'}
   },
   {
     files: ['src/**/*.{ts,tsx}'],

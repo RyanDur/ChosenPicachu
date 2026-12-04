@@ -1,9 +1,9 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import names from '@navigation/names.json';
+import {zIndexPartListings} from './z-index-part-listings';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
 
-export type ZIndexPart = keyof typeof names['z-index'];
+export type ZIndexPart = keyof typeof zIndexPartListings;
 
 const labels = [
   'The order HTML gives', 'How we used to raise things', 'What the platform gives now', 'Apply it'
@@ -68,7 +68,7 @@ const partAt = (pathname: string): Maybe<ZIndexPart> => {
 export const zIndexParts: ZIndexParts = {
   told: part => {
     const {title, minutes} = book[part];
-    return {name: title, minutes, ordinal: placeOf(part) + 1, says: names['z-index'][part].description};
+    return {name: title, minutes, ordinal: placeOf(part) + 1, says: zIndexPartListings[part].description};
   },
   addressOf,
   shownAt: partAt,

@@ -4,9 +4,8 @@ import {FC, PropsWithChildren} from 'react';
 import './index.css';
 import './BasePage.css';
 import {environment} from '@transport';
-import {centeredMainLook, Frame, Header, PageError, PageRenaming, usePushedLast} from '@page';
+import {centeredMainLook, closedListings, Frame, Header, PageError, PageRenaming, usePushedLast} from '@page';
 import {classNames} from '@components';
-import names from '@navigation/names.json';
 import {SiteProviders} from './SiteProviders';
 
 const base = import.meta.env.BASE_URL;
@@ -38,7 +37,7 @@ export const Layout: FC<PropsWithChildren> = ({children}) => {
 
 export const ErrorBoundary: FC = () =>
   <BannerProvider>
-    <Header pageName="Closed site" listed={names.closedSite}/>
+    <Header pageName="Closed site" listed={closedListings.site}/>
     <main className={centeredMainLook}>
       <PageError>Part of the frame around every page broke, so no page can open right now.</PageError>
     </main>

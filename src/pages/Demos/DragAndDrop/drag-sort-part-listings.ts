@@ -1,0 +1,10 @@
+export const dragSortPartListings = {
+  'where-it-may-land': {
+    title: 'Where it may land · Drag sort · Chosen Picachu',
+    description: 'A lifted item needs somewhere to land. This part shows why the browser refuses a drop on most elements until we say otherwise.'
+  },
+  'the-order-changes': {
+    title: 'The order changes · Drag sort · Chosen Picachu',
+    description: 'A drop that lands still has to mean something. This part carries the lifted item’s name through the drag and moves the item where it lands.'
+  }
+};

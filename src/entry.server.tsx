@@ -2,13 +2,18 @@ import {ReactNode} from 'react';
 import {renderToReadableStream} from 'react-dom/server';
 import {createStaticHandler, createStaticRouter, RouteObject, StaticRouterProvider} from 'react-router';
 import {Paths} from '@navigation';
-import names from '@navigation/names.json';
+import {accordionPartListings} from '@pages/Demos/Accordions/part-pages';
+import {chartPartListings} from '@pages/Demos/Charts';
+import {demoTabListings} from '@pages/Demos';
+import {dragSortPartListings} from '@pages/Demos/DragAndDrop';
+import {practiceTabListings} from '@pages/Practice';
+import {tablePartListings, tableTutorialListings, tableTutorials} from '@pages/Demos/Tables';
+import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/part-pages';
 import {FallbackPage} from '@page';
 import {Site} from './Site';
 import {is, not} from '@ryandur/sand';
 import {lazily, siteOpenedBy} from './routes';
 import {store} from '@components/store';
-import {tableTutorials} from '@pages/Demos/Tables';
 
 const basename = import.meta.env.BASE_URL;
 
@@ -17,15 +22,15 @@ const tabsOf = (page: string, listings: object): string[] => Object.keys(listing
 
 const pages = [
   ...fixed,
-  ...tabsOf(Paths.demos, names.demos),
-  ...tabsOf(`${Paths.demos}accordions/`, names.accordions),
-  ...tabsOf(`${Paths.demos}z-index/`, names['z-index']),
-  ...tabsOf(`${Paths.demos}drag-and-drop/`, names['drag-and-drop']),
-  ...tabsOf(`${Paths.demos}charts/`, names.charts),
-  ...tabsOf(`${Paths.demos}tables/`, names.tables),
+  ...tabsOf(Paths.demos, demoTabListings),
+  ...tabsOf(`${Paths.demos}accordions/`, accordionPartListings),
+  ...tabsOf(`${Paths.demos}z-index/`, zIndexPartListings),
+  ...tabsOf(`${Paths.demos}drag-and-drop/`, dragSortPartListings),
+  ...tabsOf(`${Paths.demos}charts/`, chartPartListings),
+  ...tabsOf(`${Paths.demos}tables/`, tableTutorialListings),
   ...[...tableTutorials.retired.keys()].map(slug => `${Paths.demos}tables/${slug}/`),
-  ...tabsOf(`${Paths.demos}tables/`, names.tableParts),
-  ...tabsOf(Paths.practice, names.practice)
+  ...tabsOf(`${Paths.demos}tables/`, tablePartListings),
+  ...tabsOf(Paths.practice, practiceTabListings)
 ];
 
 const collecting = <Value,>() =>

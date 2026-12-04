@@ -1,10 +1,10 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import names from '@navigation/names.json';
+import {accordionPartListings} from './accordion-part-listings';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
 import type {Place} from '@navigation/search-params';
 
-export type AccordionPart = keyof typeof names.accordions;
+export type AccordionPart = keyof typeof accordionPartListings;
 
 const bookParts = [
   'html-alone-heading',
@@ -83,7 +83,7 @@ const listed = (heading: BookPart): Listed => ({
   ...whereIs(heading),
   title: titles[heading],
   ...partWith(heading).either(
-    part => ({minutes: listings[part].minutes, says: names.accordions[part].description}),
+    part => ({minutes: listings[part].minutes, says: accordionPartListings[part].description}),
     () => htmlAlone)
 });
 
@@ -100,7 +100,7 @@ export const accordionParts: AccordionParts = {
       name: titles[heading],
       minutes,
       ordinal: placeOf(heading) + 1,
-      says: names.accordions[part].description
+      says: accordionPartListings[part].description
     };
   },
   addressOf,

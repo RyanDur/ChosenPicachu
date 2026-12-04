@@ -1,11 +1,11 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import names from '@navigation/names.json';
+import {tablePartListings} from './table-part-listings';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
 import {designHeading, needHeading, storiesHeading} from '@pages/Demos/headings';
 import type {Place} from '@navigation/search-params';
 
-export type TablePart = keyof typeof names.tableParts;
+export type TablePart = keyof typeof tablePartListings;
 
 type Told = {
   name: string;
@@ -56,7 +56,7 @@ export const tableParts = {
     name: titles[part],
     minutes: minutes[part],
     ordinal: ordinalOf(part),
-    says: names.tableParts[part].description
+    says: tablePartListings[part].description
   }),
   tabAddress,
   addressOf,

@@ -1,8 +1,8 @@
 import {Header} from '@page';
 import {GallerySettings} from '@pages/Gallery/Settings';
-import names from '@navigation/names.json';
+import {galleryListing} from './gallery-listing';
 
 export const GalleryHeader = () =>
-  <Header pageName="Gallery" listed={names.gallery}>
+  <Header pageName="Gallery" listed={galleryListing}>
     <GallerySettings/>
   </Header>;

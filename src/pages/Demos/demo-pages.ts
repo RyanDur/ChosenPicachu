@@ -1,6 +1,12 @@
-import {Maybe} from '@ryandur/sand';
+import {matchOn, Maybe} from '@ryandur/sand';
+import {Paths} from '@navigation';
 import type {Listing} from '@page';
-import names from '@navigation/names.json';
+import {accordionPartListings} from '@pages/Demos/Accordions/part-pages';
+import {chartPartListings} from '@pages/Demos/Charts';
+import {demoTabListings} from './demo-tab-listings';
+import {dragSortPartListings} from '@pages/Demos/DragAndDrop';
+import {tablePartListings, tableTutorialListings} from '@pages/Demos/Tables';
+import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/part-pages';
 import {DemoTopics} from './demo-topics';
 import {demoTab} from './demo-tab';
 import {tableParts, tableTutorials} from './Tables';
@@ -13,38 +19,30 @@ export type Demo = {topic: DemoTopics; pageName: string; listed: Listing};
 
 const headingOf = (topic: DemoTopics): string => `Demos ${demoTab.names[topic]}`;
 
-const shownAt = (pathname: string): Maybe<Demo> => tableTutorials.at(pathname)
-  .map((tutorial): Demo => ({
-    topic: DemoTopics.tables,
-    pageName: `${headingOf(DemoTopics.tables)} · ${tableTutorials.nameOf(tutorial)}`,
-    listed: names.tables[tutorial]
-  }))
-  .or(() => tableParts.shownAt(pathname).map((part): Demo => ({
-    topic: DemoTopics.tables,
-    pageName: `${headingOf(DemoTopics.tables)} · ${tableParts.told(part).name}`,
-    listed: names.tableParts[part]
-  })))
-  .or(() => accordionParts.shownAt(pathname).map((part): Demo => ({
-    topic: DemoTopics.accordions,
-    pageName: `${headingOf(DemoTopics.accordions)} · ${accordionParts.told(part).name}`,
-    listed: names.accordions[part]
-  })))
-  .or(() => zIndexParts.shownAt(pathname).map((part): Demo => ({
-    topic: DemoTopics.zIndex,
-    pageName: `${headingOf(DemoTopics.zIndex)} · ${zIndexParts.told(part).name}`,
-    listed: names['z-index'][part]
-  })))
-  .or(() => dragSortBook.shownAt(pathname).map((page): Demo => ({
-    topic: DemoTopics.dragAndDrop,
-    pageName: `${headingOf(DemoTopics.dragAndDrop)} · ${dragSortBook.pages[page].name}`,
-    listed: names['drag-and-drop'][page]
-  })))
-  .or(() => chartsBook.shownAt(pathname).map((part): Demo => ({
-    topic: DemoTopics.charts,
-    pageName: `${headingOf(DemoTopics.charts)} · ${chartsBook.names[part]}`,
-    listed: names.charts[part]
-  })))
-  .or(() => demoTab.addressedAt(pathname)
-    .map((topic): Demo => ({topic, pageName: headingOf(topic), listed: names.demos[topic]})));
+const partDemo = (topic: DemoTopics, name: string, listed: Listing): Demo =>
+  ({topic, pageName: `${headingOf(topic)} · ${name}`, listed});
+
+const tabDemo = (pathname: string): Maybe<Demo> => demoTab.addressedAt(pathname)
+  .map((topic): Demo => ({topic, pageName: headingOf(topic), listed: demoTabListings[topic]}));
+
+const tabIn = (pathname: string): string | undefined =>
+  pathname.startsWith(Paths.demos) ? pathname.slice(Paths.demos.length).split('/')[0] : undefined;
+
+const matchTopic = matchOn(Object.values(DemoTopics));
+
+const shownAt = (pathname: string): Maybe<Demo> => matchTopic(demoTab.topicAt(tabIn(pathname)).orNull(), {
+  [DemoTopics.accordions]: () => accordionParts.shownAt(pathname).map(part =>
+    partDemo(DemoTopics.accordions, accordionParts.told(part).name, accordionPartListings[part])),
+  [DemoTopics.zIndex]: () => zIndexParts.shownAt(pathname).map(part =>
+    partDemo(DemoTopics.zIndex, zIndexParts.told(part).name, zIndexPartListings[part])),
+  [DemoTopics.dragAndDrop]: () => dragSortBook.shownAt(pathname).map(page =>
+    partDemo(DemoTopics.dragAndDrop, dragSortBook.pages[page].name, dragSortPartListings[page])),
+  [DemoTopics.charts]: () => chartsBook.shownAt(pathname).map(part =>
+    partDemo(DemoTopics.charts, chartsBook.names[part], chartPartListings[part])),
+  [DemoTopics.tables]: () => tableTutorials.at(pathname)
+    .map(tutorial => partDemo(DemoTopics.tables, tableTutorials.nameOf(tutorial), tableTutorialListings[tutorial]))
+    .or(() => tableParts.shownAt(pathname)
+      .map(part => partDemo(DemoTopics.tables, tableParts.told(part).name, tablePartListings[part])))
+}).mBind(part => part.or(() => tabDemo(pathname)));
 
 export const demoPages = {shownAt, headingOf};

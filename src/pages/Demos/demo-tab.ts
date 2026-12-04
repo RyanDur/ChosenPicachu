@@ -49,7 +49,8 @@ type DemoTab = {
   currentAt: (pathname: string, topic: DemoTopics) => 'page' | 'true';
   names: Record<DemoTopics, string>;
   points: Record<DemoTopics, string>;
+  topicAt: (segment?: string) => Maybe<DemoTopics>;
   topicOf: (tab?: string) => DemoTopics;
 };
 
-export const demoTab: DemoTab = {address, addressedAt, currentAt, names, next, points, previous, topicOf};
+export const demoTab: DemoTab = {address, addressedAt, currentAt, names, next, points, previous, topicAt, topicOf};
