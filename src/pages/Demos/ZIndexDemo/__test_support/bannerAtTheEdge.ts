@@ -14,5 +14,8 @@ export const bannerAtTheEdge = {
   stepTo: async (step: Step): Promise<void> => userEvent.click(stepIn(await find(), step)),
   verdict: async (): Promise<HTMLElement> => within(await find()).getByRole('status', {name: 'what the browser drew'}),
   line: async (label: string): Promise<HTMLElement> => within(await find()).getByRole('status', {name: label}),
-  whereWeMeetIt: async (): Promise<HTMLElement> => within(await find()).getByRole('definition')
+  whereWeMeetIt: async (): Promise<HTMLElement> => within(await find()).getByRole('definition'),
+  marksInTheCss: async (): Promise<HTMLElement[]> => within(await find()).getAllByRole('figure')
+    .filter(sample => (sample.textContent ?? '').startsWith('CSS'))
+    .flatMap(sample => within(sample).queryAllByRole('mark'))
 };

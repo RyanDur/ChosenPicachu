@@ -15,5 +15,6 @@ export const menuBesideItsButton = {
   stepsTo: async (named: Step): Promise<void> => userEvent.click(await step(named)),
   windowBar: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByText(/^The window/),
   whatTheListDid: async (): Promise<HTMLElement> => exhibitReads.whatTheListDid(await exhibitRegion()),
-  howItGotThere: (opening: RegExp): HTMLElement => paragraphOpening(opening)
+  howItGotThere: (opening: RegExp): HTMLElement => paragraphOpening(opening),
+  marks: async (): Promise<HTMLElement[]> => within(await exhibitRegion()).queryAllByRole('mark')
 };
