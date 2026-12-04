@@ -45,6 +45,19 @@ describe('the market store', () => {
     expect(marketReads.lastDelivery(marketStore().state).orNull()).toBeNull();
   });
 
+  it('counts the trades of the last hour once each, from the recent past and the feed', () => {
+    const store = marketStore();
+    store.dispatch(marketActions.historyArrived([tradeAfter(0, 1), tradeAfter(20, 2)]));
+
+    store.dispatch(marketActions.tradesArrived([tradeAfter(20, 2), tradeAfter(65, 3)]));
+
+    expect(marketReads.tradesInTheHour(store.state)).toBe(2);
+  });
+
+  it('counts no trades in the hour before any arrive', () => {
+    expect(marketReads.tradesInTheHour(marketStore().state)).toBe(0);
+  });
+
   it('the trades of the recent past are waited for until they arrive', () => {
     const store = marketStore();
     expect(marketReads.historyStatus(store.state)).toBe('waiting');
