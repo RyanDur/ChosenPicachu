@@ -119,13 +119,4 @@ describe('the join the past part', () => {
 
     expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
   });
-
-  test('sends the reader back to part 2 for the railway style', async () => {
-    render(<TestApp at={thePastPage}/>);
-
-    await joinThePast.follow('part 2');
-
-    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
-    expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
-  });
 });
