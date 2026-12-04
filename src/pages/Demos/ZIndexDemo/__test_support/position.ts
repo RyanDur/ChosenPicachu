@@ -1,10 +1,13 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {exhibitReads} from './exhibit-reads';
 
 type Position = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
 type ParentPillWords = 'position: relative' | 'not positioned';
 
 const pillsOf = (name: string): HTMLElement => screen.getByRole('group', {name});
+
+const exhibit = (): HTMLElement => screen.getByRole('region', {name: 'Where Second goes'});
 
 export const positionExhibit = {
   choose: async (position: Position): Promise<void> =>
@@ -18,5 +21,7 @@ export const positionExhibit = {
   measuredFrom: (): HTMLElement => screen.getByRole('status', {name: 'Measured from:'}),
   whereSecondWent: (): HTMLElement => screen.getByRole('status', {name: 'where Second went'}),
   parentPills: (): HTMLElement => pillsOf('And its parent is'),
-  queryParentPills: (): HTMLElement | null => screen.queryByRole('group', {name: 'And its parent is'})
+  queryParentPills: (): HTMLElement | null => screen.queryByRole('group', {name: 'And its parent is'}),
+  htmlSamples: (): HTMLElement[] => exhibitReads.htmlSamples(exhibit()),
+  cssSamples: (): HTMLElement[] => exhibitReads.cssSamples(exhibit())
 };
