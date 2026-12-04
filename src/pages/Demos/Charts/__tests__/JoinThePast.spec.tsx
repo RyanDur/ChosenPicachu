@@ -3,6 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, pageFoot} from '@pages/Demos/__test_support';
 import {joinThePast} from '@pages/Demos/Charts/__test_support';
+import {listings} from '@pages/Demos/Recipe/__test_support';
 
 const thePastPage = chartPageAt('join-the-past');
 const notFetchedYet = chartPageAt('join-the-past', '?demos-past=not-fetched');
@@ -254,6 +255,28 @@ describe('what the part tells the reader', () => {
 
     expect(await joinThePast.says('Fetched candles on the left, live ones after them, and the fetched candles the '
       + 'join dropped at the end, dashed, while their minutes are drawn.')).toBeInTheDocument();
+  });
+});
+
+describe('the listing of the fetch and the join', () => {
+  test('runs its steps in order, each with a line saying when it runs', async () => {
+    render(<TestApp at={thePastPage}/>);
+    await joinThePast.place();
+
+    expect(listings.steps(listings.headed(demoPage.part('Join the past to the present'),
+      'Script · what it means, and when it runs'))).toEqual([
+      ['Ask', 'Runs when the page’s script starts, and again when the reader chooses another period.'],
+      ['The chain', 'Runs once for each period the reader looks at.'],
+      ['Check 1', 'Runs once for each period the reader looks at.'],
+      ['Check 2', 'Runs when the answer arrives.'],
+      ['Check 3', 'Runs on every answer the exchange said yes to.'],
+      ['Check 4', 'Runs on every body that was JSON.'],
+      ['Name the numbers', 'Runs for every fetched row.'],
+      ['Use it, or fail', 'Runs once, when the chain ends.'],
+      ['Stop', 'Runs when the reader leaves or changes the period.'],
+      ['The cut', 'Runs each time the chart is drawn.'],
+      ['The join', 'Runs each time the chart is drawn.']
+    ]);
   });
 });
 

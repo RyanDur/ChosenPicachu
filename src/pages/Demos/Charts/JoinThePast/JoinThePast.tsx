@@ -15,6 +15,7 @@ import {ConnectionChoice, FeedAnnounced, FeedProvider, MessagesAtTheStart} from 
 import {PastChoice} from './PastChoice';
 import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
+import {PastListing} from './PastListing';
 import {thePast} from './the-past';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
@@ -38,6 +39,7 @@ const ThePastJoined: FC = () =>
     <ConnectionChoice/>
     <PastChoice/>
     <TheMinutes/>
+    <PastListing/>
     <PastResult/>
   </section>;
 
