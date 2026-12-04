@@ -4,21 +4,21 @@ import {ResultLine} from '../../Exhibit';
 import {thePast} from './the-past';
 
 const FetchedCount: FC = () => {
-  const {fetched, live, meetAt} = thePast.joined(thePast.seeds.fetched);
-  return `${fetched} fetched candles, then ${live} live ones.${meetAt
+  const {fetchedCount, liveCount, meetAt} = thePast.joined(thePast.seeds.fetched);
+  return `${fetchedCount} fetched candles, then ${liveCount} live ones.${meetAt
     .map(openedAt => ` They meet at ${thePast.clockTime(openedAt)}.`).orElse('')}`;
 };
 
 const NotFetchedCount: FC = () =>
-  `Only the live candles so far: ${thePast.joined(thePast.seeds['not-fetched']).live}. The chart starts at the minute the reader arrived.`;
+  `Only the live candles so far: ${thePast.joined(thePast.seeds['not-fetched']).liveCount}. The chart starts at the minute the reader arrived.`;
 
 export const PastResult: FC = () => {
-  const fetched = useControls().past === 'fetched';
+  const pastFetched = useControls().past === 'fetched';
   return <>
     <output aria-label="what the join kept" className="paragraph bold">
-      {fetched ? <FetchedCount/> : <NotFetchedCount/>}
+      {pastFetched ? <FetchedCount/> : <NotFetchedCount/>}
     </output>
-    {fetched
+    {pastFetched
       ? <p className="paragraph">A fetched candle that opened at or after the first live one is dropped, so no minute
         is counted twice. The dashed boxes are those. The drawing then keeps the newest {thePast.shown}.</p>
       : <p className="paragraph">Until the past arrives, the left of the chart is empty.</p>}

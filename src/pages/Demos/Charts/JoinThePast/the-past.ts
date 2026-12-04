@@ -10,8 +10,8 @@ export type Minute = {
 
 type Joined = {
   minutes: readonly Minute[];
-  fetched: number;
-  live: number;
+  fetchedCount: number;
+  liveCount: number;
   meetAt: Maybe<number>;
 };
 
@@ -49,8 +49,8 @@ const joined = (seed: readonly Candle[]): Joined => {
   const minuteOf = (candle: Candle): Minute => ({candle, kind: seed.includes(candle) ? 'fetched' : 'live'});
   return {
     minutes: [...kept.map(minuteOf), ...dropped.map((candle): Minute => ({candle, kind: 'dropped'}))],
-    fetched: kept.filter(candle => seed.includes(candle)).length,
-    live: kept.filter(candle => live.includes(candle)).length,
+    fetchedCount: kept.filter(candle => seed.includes(candle)).length,
+    liveCount: kept.filter(candle => live.includes(candle)).length,
     meetAt
   };
 };
