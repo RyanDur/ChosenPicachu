@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {exhibitSamples} from '@pages/Demos/__test_support';
 import {exhibitReads} from './exhibit-reads';
 
 type Place = 'left alone' | 'top corner' | 'bottom middle' | 'bottom corner';
@@ -27,5 +28,5 @@ export const menuInTheTopLayer = {
     within(await exhibitRegion()).getAllByRole('paragraph')
       .find(({textContent}) => (textContent ?? '').startsWith(opening)),
   markedWords: async (): Promise<string[]> =>
-    exhibitReads.markedWords(exhibitReads.marksIn(exhibitReads.cssSamples(await exhibitRegion())))
+    exhibitSamples.markedWords(exhibitSamples.marksIn(exhibitSamples.css(await exhibitRegion())))
 };

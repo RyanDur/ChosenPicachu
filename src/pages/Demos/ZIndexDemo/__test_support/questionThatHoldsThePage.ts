@@ -1,6 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {exhibitReads} from './exhibit-reads';
+import {exhibitSamples} from '@pages/Demos/__test_support';
 
 type Way = 'command="show-modal"' | 'show()';
 
@@ -9,7 +9,7 @@ type ResultLabel = 'Where we meet it:' | 'Tab order:' | 'Closing:';
 const exhibitRegion = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'The question that holds the page'});
 
-const scriptSamples = async (): Promise<HTMLElement[]> => exhibitReads.scriptSamples(await exhibitRegion());
+const scriptSamples = async (): Promise<HTMLElement[]> => exhibitSamples.script(await exhibitRegion());
 
 const wayPill = async (way: Way): Promise<HTMLElement> =>
   within(within(await exhibitRegion()).getByRole('group', {name: 'Open the dialog with'})).getByRole('radio', {name: way});
@@ -26,7 +26,7 @@ export const questionThatHoldsThePage = {
   scriptSamples,
   markedWords: async (): Promise<string[]> => {
     const region = await exhibitRegion();
-    const samples = [...exhibitReads.htmlSamples(region), ...exhibitReads.scriptSamples(region)];
-    return exhibitReads.markedWords(exhibitReads.marksIn(samples));
+    const samples = [...exhibitSamples.html(region), ...exhibitSamples.script(region)];
+    return exhibitSamples.markedWords(exhibitSamples.marksIn(samples));
   }
 };

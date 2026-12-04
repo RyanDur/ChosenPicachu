@@ -1,6 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {paragraphOpening} from '@__test_support/paragraph';
+import {exhibitSamples} from '@pages/Demos/__test_support';
 import {exhibitReads} from './exhibit-reads';
 
 type Step = '1 · A popover' | '2 · Anchor it' | '3 · A second placement';
@@ -16,7 +17,7 @@ export const menuBesideItsButton = {
   windowBar: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByText(/^The window/),
   whatTheListDid: async (): Promise<HTMLElement> => exhibitReads.whatTheListDid(await exhibitRegion()),
   howItGotThere: (opening: RegExp): HTMLElement => paragraphOpening(opening),
-  marks: async (): Promise<HTMLElement[]> => exhibitReads.marksIn(exhibitReads.cssSamples(await exhibitRegion())),
+  marks: async (): Promise<HTMLElement[]> => exhibitSamples.marksIn(exhibitSamples.css(await exhibitRegion())),
   markedWords: async (): Promise<string[]> =>
-    exhibitReads.markedWords(exhibitReads.marksIn(exhibitReads.cssSamples(await exhibitRegion())))
+    exhibitSamples.markedWords(exhibitSamples.marksIn(exhibitSamples.css(await exhibitRegion())))
 };

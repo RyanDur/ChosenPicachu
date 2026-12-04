@@ -1,6 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {exhibitReads} from './exhibit-reads';
+import {exhibitSamples} from '@pages/Demos/__test_support';
 
 type Step = '1 · The page' | '2 · A context inside' | '3 · The list inside' | '4 · The list outside';
 
@@ -14,6 +14,6 @@ export const contextInside = {
       .getByRole('radio', {name: step})),
   marks: async (): Promise<HTMLElement[]> => {
     const region = await screen.findByRole('region', named);
-    return exhibitReads.marksIn([...exhibitReads.htmlSamples(region), ...exhibitReads.cssSamples(region)]);
+    return exhibitSamples.marksIn([...exhibitSamples.html(region), ...exhibitSamples.css(region)]);
   }
 };

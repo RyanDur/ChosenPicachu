@@ -1,6 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {exhibitReads} from './exhibit-reads';
+import {exhibitSamples} from '@pages/Demos/__test_support';
 
 type Position = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
 type ParentPillWords = 'position: relative' | 'not positioned';
@@ -22,6 +22,6 @@ export const positionExhibit = {
   whereSecondWent: (): HTMLElement => screen.getByRole('status', {name: 'where Second went'}),
   parentPills: (): HTMLElement => pillsOf('And its parent is'),
   queryParentPills: (): HTMLElement | null => screen.queryByRole('group', {name: 'And its parent is'}),
-  htmlSamples: (): HTMLElement[] => exhibitReads.htmlSamples(exhibit()),
-  cssSamples: (): HTMLElement[] => exhibitReads.cssSamples(exhibit())
+  htmlSamples: (): HTMLElement[] => exhibitSamples.html(exhibit()),
+  cssSamples: (): HTMLElement[] => exhibitSamples.css(exhibit())
 };
