@@ -55,12 +55,14 @@ export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({row
         })}
         {dials.world(world, {
           react: () => <Snippet label="TS" lines={[
+            ...carve.unit(sources.survey, 'const laidFrom = <'), lines.blank,
             ...carve.unit(sources.survey, 'const rowUnder'), lines.blank,
             ...carve.unit(rowSource, 'const beside = '), lines.blank,
             ...carve.between(rowSource, 'onPointerDown={lifting.row(', '{...travel.whileHeld(drag, moved, release)}'),
             lines.aside('{/* the grip lifts and the grip travels; retake the pointer anywhere else and Safari drops it */}')
           ]}/>,
           vanilla: () => <Snippet label="TS" lines={[
+            ...carve.unit(sources.survey, 'const laidFrom = <'), lines.blank,
             ...carve.unit(sources.survey, 'const rowUnder'), lines.blank,
             ...carve.unit(buildSource, 'const rowBeside = '), lines.blank,
             ...carve.unit(sources.frameGrip, 'const gripping = '), lines.blank,
