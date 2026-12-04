@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {PressureWindow} from './PressureWindow';
+import {PressureFigure} from './PressureFigure';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Verdict} from '../../Exhibit';
 import {pressureShapes} from '../Pressure';
@@ -101,7 +101,7 @@ export const DrawnPressure: FC = () => {
       the numbers. Both sides share one scale: the tallest side of any bucket gets half the height, and every other bar
       is its share of that.</p>
     <BucketButtons><BoughtAndSold/></BucketButtons>
-    <PressureWindow/>
+    <PressureFigure/>
     <HtmlListing/>
     <ShapeCssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>

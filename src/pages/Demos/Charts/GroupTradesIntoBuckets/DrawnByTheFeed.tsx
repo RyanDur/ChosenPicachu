@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {ConnectionChoice, useFeed} from '../OpenASocket';
-import {CandlesWindow, ChartDrawings, LineWindow, PieWindow, PressureWindow} from '../DrawTheChart';
+import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../DrawTheChart';
 import {chartKinds} from '../chart-kinds';
 import {useControls} from '../../Controls';
 import {theBuckets} from './the-buckets';
@@ -31,10 +31,10 @@ export const DrawnByTheFeed: FC = () => {
     <ConnectionChoice/>
     <FeedDrawnCharts>
       {chartKinds.match(builds, {
-        price: () => <LineWindow/>,
-        candles: () => <CandlesWindow/>,
-        pressure: () => <PressureWindow/>,
-        pie: () => <PieWindow/>
+        price: () => <LineFigure/>,
+        candles: () => <CandlesFigure/>,
+        pressure: () => <PressureFigure/>,
+        pie: () => <PieFigure/>
       }).orNull()}
     </FeedDrawnCharts>
     <TradesSoFar/>

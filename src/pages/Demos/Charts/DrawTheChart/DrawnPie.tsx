@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {PieWindow} from './PieWindow';
+import {PieFigure} from './PieFigure';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Verdict} from '../../Exhibit';
 import {pieMeasures, pieShapes, SideWedge} from '../Pie';
@@ -185,7 +185,7 @@ export const DrawnPie: FC = () => {
       only. Past half a turn, the second swings in after it. One more rotation turns the whole wedge to where it
       starts.</p>
     <BucketButtons><BoughtAndSold/></BucketButtons>
-    <PieWindow/>
+    <PieFigure/>
     <HtmlListing/>
     <CssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>
