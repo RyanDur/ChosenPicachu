@@ -3,6 +3,7 @@ import {DemoTopics} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {TabLink} from '@pages/Demos/TabLink';
 import {tableParts} from '../part-pages';
+import {DeadZoneFigure} from './DeadZoneFigure';
 
 export const ColumnOpening: FC = () => <>
   <p className="paragraph">Two things now change the same table: the trader’s drag, and the trades that keep
@@ -21,4 +22,5 @@ export const ColumnOpening: FC = () => <>
     wide each column is. Every move after that is arithmetic against those numbers. A column gives up its place once
     the pointer is a quarter of the way into it, or further in when it is much wider than the column being
     carried.</p>
+  <DeadZoneFigure/>
 </>;
