@@ -43,7 +43,7 @@ import tradePathStepLookSource from './Recipe/tradePathStepLook.ts?sample';
 import tradePathNameLookSource from './Recipe/tradePathNameLook.ts?sample';
 import tradePathSaysLookSource from './Recipe/tradePathSaysLook.ts?sample';
 import fillSource from './Builds/LiveTable/Vanilla/fill.ts?sample';
-import numberCellSource from './Frame/table/number-cell.ts?sample';
+import numberCellSource from './Frame/Vanilla/table/number-cell.ts?sample';
 import headerCellLookSource from './Builds/StillTable/headerCellLook.ts?sample';
 import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
 import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';

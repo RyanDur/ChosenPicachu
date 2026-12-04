@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import bootSource from '@pages/Demos/Tables/Frame/boot.ts?sample';
+import bootSource from '@pages/Demos/Tables/Frame/Vanilla/boot.ts?sample';
 import {Snippet, carve} from '@pages/Demos/Recipe';
 
 export const TableEventsCarve: FC = () =>

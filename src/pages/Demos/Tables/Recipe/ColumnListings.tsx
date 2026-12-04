@@ -31,11 +31,11 @@ import placingSource from '@components/DragSortableTable/placing.ts?sample';
 import sortableCss from '@components/DragSortableTable/sortable.css?sample';
 import marketReadsSource from '../../Market/marketReads.ts?sample';
 import aggregationsSource from '../Aggregations/Aggregations.tsx?sample';
-import frameColumnsSource from '../Frame/table/columns.ts?sample';
+import frameColumnsSource from '../Frame/Vanilla/table/columns.ts?sample';
 import frameHtml from '../Frame/table.html?sample';
-import eagerSource from '../Frame/Eager.ts?sample';
-import carrySource from '../Frame/table/carry.ts?sample';
-import bootSource from '../Frame/boot.ts?sample';
+import eagerSource from '../Frame/Vanilla/Eager.ts?sample';
+import carrySource from '../Frame/Vanilla/table/carry.ts?sample';
+import bootSource from '../Frame/Vanilla/boot.ts?sample';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 const sortMenuPart = tableTutorials.ordinalOf('menu');

@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import {environment} from '@transport';
 import {Feed} from '@pages/Demos/__test_support/feed';
 import tableHtml from '../table.html?raw';
-import {boot} from '../boot';
+import {boot} from '../Vanilla/boot';
 import {ticked} from '../../__test_support/ticked';
 
 type Stage = {

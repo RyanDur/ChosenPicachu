@@ -11,8 +11,8 @@ import sortingSource from '@components/DragSortableTable/model/sorting.ts?sample
 import frameTable from '../Frame/table.html?sample';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
 import arrangedViewSource from '@pages/Demos/Market/arrangedView.ts?sample';
-import frameMenus from '../Frame/table/menus.ts?sample';
-import frameColumns from '../Frame/table/columns.ts?sample';
+import frameMenus from '../Frame/Vanilla/table/menus.ts?sample';
+import frameColumns from '../Frame/Vanilla/table/columns.ts?sample';
 import {eagerBuild} from './eagerBuild';
 import {sources, TheImplementation} from './steps';
 import baseCss from '@components/DragSortableTable/Table.css?sample';
@@ -69,7 +69,7 @@ const RankStory: FC = () => {
   const menuSource = sources.menu;
   return <Story titleId={tableTutorials.storyIdOf('menu')}
     can={tableStories.menu.can} soThat={tableStories.menu.soThat}>
-    <TheImplementation react="Builds" vanilla="Frame/table/menus.ts"/>
+    <TheImplementation react="Builds" vanilla="Frame/Vanilla/table/menus.ts"/>
     <Tell>I could build the popup from divs, but then I would have to build focus, dismissal and
       stacking myself. So the chooser uses the platform’s popover, the one the menu is built on in the z-index
       part <PartLink part="why-the-popover-wins"/>, and the first steps below collect
