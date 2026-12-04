@@ -1,7 +1,7 @@
 import {TestApp} from '@__test_support/TestApp';
 import {paragraphOpening} from '@__test_support/paragraph';
 import {Paths} from '@navigation';
-import {demoPage, demosAt, demoTabs} from '@pages/Demos/__test_support';
+import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
@@ -170,10 +170,15 @@ describe('the links to other tabs', () => {
 
     const tab = await demoTabs.arrivedOn('Z-index');
 
-    expect(demoPage.linksToTabsIn(tab)).toEqual([
-      ['dials', `${Paths.demos}accordions/`],
-      ['Next tab: Drag sort', `${Paths.demos}drag-and-drop/`]
-    ]);
+    expect(demoPage.linksToTabsIn(tab)).toEqual([['dials', `${Paths.demos}accordions/`]]);
+  });
+
+  test('should lead on, from let’s build this feature’s page, to the drag sort tab', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+
+    await pageFoot.follow('Next tab: Drag sort');
+
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
   });
 
   test('should link custom property, where the banner’s steps gloss it, to the accordions part that defines it', async () => {

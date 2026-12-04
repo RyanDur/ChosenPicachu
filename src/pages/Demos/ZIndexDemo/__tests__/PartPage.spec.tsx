@@ -1,5 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {demoPage, demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {contextInside, stackingPile, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -47,10 +48,15 @@ describe('why Third is on top, on its own page', () => {
 
     const page = await demoTabs.arrivedOn('Z-index');
 
-    expect(demoPage.linksToTabsIn(page)).toEqual([
-      ['accordions tab', `${Paths.demos}accordions/`],
-      ['Previous tab: Accordions', `${Paths.demos}accordions/`]
-    ]);
+    expect(demoPage.linksToTabsIn(page)).toEqual([['accordions tab', `${Paths.demos}accordions/`]]);
+  });
+
+  test('should lead back to the accordions tab', async () => {
+    render(<TestApp at={demosAt(thirdOnTop)}/>);
+
+    await pageFoot.follow('Previous tab: Accordions');
+
+    expect(appAddress.shown()).toBe(demosAt('accordions'));
   });
 
   test('should send the class its opener assumes to the accordions part that defines it', async () => {

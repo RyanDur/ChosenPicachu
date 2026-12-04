@@ -21,7 +21,12 @@ const openingIfAny = (): HTMLElement | undefined => {
     .find(paragraph => tabs.compareDocumentPosition(paragraph) === Node.DOCUMENT_POSITION_PRECEDING);
 };
 
-const linksToTabsIn = (holder: HTMLElement): string[][] => toTabs(within(holder).getAllByRole('link'));
+const linksInTheWordsOf = (holder: HTMLElement): HTMLElement[] => {
+  const wayfinding = within(holder).queryAllByRole('navigation').flatMap(nav => within(nav).queryAllByRole('link'));
+  return within(holder).queryAllByRole('link').filter(link => not(wayfinding.includes(link)));
+};
+
+const linksToTabsIn = (holder: HTMLElement): string[][] => toTabs(linksInTheWordsOf(holder));
 
 const pageAndPlaceOf = (link: HTMLElement): string => {
   const {pathname, hash} = addressOf(link);

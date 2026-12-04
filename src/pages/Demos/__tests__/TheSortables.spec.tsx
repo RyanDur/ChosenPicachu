@@ -379,14 +379,11 @@ describe('the links to other tabs', () => {
     const tab = await demoTabs.arrivedOn('Drag sort');
 
     expect(demoPage.linksToTabsIn(tab)).toEqual([
-      ['A list item that drags', `${Paths.demos}drag-and-drop/`],
       ['accordions tab', `${Paths.demos}accordions/`],
       ['z-index tab', `${Paths.demos}z-index/`],
       ['accordions tab', `${Paths.demos}accordions/`],
       ['dials', `${Paths.demos}accordions/`],
-      ['custom property', `${Paths.demos}accordions/`],
-      ['Previous tab: Z-index', `${Paths.demos}z-index/`],
-      ['Next tab: Charts', `${Paths.demos}charts/`]
+      ['custom property', `${Paths.demos}accordions/`]
     ]);
   });
 
