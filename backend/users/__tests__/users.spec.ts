@@ -1,6 +1,6 @@
 import {User} from '@pages/Users/profile';
 import {maybe, not} from '@ryandur/sand';
-import {createUser} from '../core';
+import {createPerson, createUser} from '../core';
 import {api, respond} from '../respond';
 
 const at = (path = ''): string => `http://localhost${api}${path}`;
@@ -118,5 +118,13 @@ describe('the users backend', () => {
 
       expect(friendsOf(next, c.id)).toEqual([]);
     });
+  });
+});
+
+describe('a made-up person', () => {
+  test('has an email made from their own name', () => {
+    const {firstName, lastName, email} = createPerson();
+
+    expect(email).toBe(`${firstName.toLowerCase()}.${lastName.toLowerCase()}@example.com`);
   });
 });

@@ -36,15 +36,17 @@ const generator = new AvatarGenerator();
 const createDetails = (num = 10) =>
   Array.from({length: randomNumberFromRange(2, num)}, () => draws.randSentence()).join(' ');
 
-export const createPerson = (): Person => ({
-  firstName: fakePeople.firstName(),
-  lastName: fakePeople.lastName(),
-  email: fakePeople.email(),
+const named = (firstName: string, lastName: string): Person => ({
+  firstName,
+  lastName,
+  email: fakePeople.emailOf(firstName, lastName),
   dateOfBirth: startOfDay(draws.randBetweenDate({
     from: new Date(1946, 0, 1),
     to: new Date(2006, 0, 1)
   }))
 });
+
+export const createPerson = (): Person => named(fakePeople.firstName(), fakePeople.lastName());
 
 export const createAddress = (): Address => ({
   city: fakePeople.city(),

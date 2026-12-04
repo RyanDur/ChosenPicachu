@@ -26,7 +26,8 @@ const draws = fibs.shared;
 export const fakePeople = {
   firstName: draws.decked(firstNames),
   lastName: draws.decked(lastNames),
-  email: (): string => `${draws.rand(firstNames).toLowerCase()}.${draws.rand(lastNames).toLowerCase()}@example.com`,
+  emailOf: (firstName: string, lastName: string): string =>
+    `${firstName.toLowerCase()}.${lastName.toLowerCase()}@example.com`,
   city: (): string => draws.rand(cities),
   streetName: (): string => draws.rand(streets),
   stateAbbr: (): string => draws.rand(states),
