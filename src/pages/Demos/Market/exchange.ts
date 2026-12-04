@@ -124,7 +124,8 @@ const streamOf = ({address, product}: Subscription, paints: Paints, dispatch: Di
       socket.send(coinbase.subscribeTo(product));
       dispatch(marketActions.feedOpened());
     })
-    .onMessage(event => coinbase.decodeTrade(event.data).map(arriving.hold))
+    .onMessage(event => coinbase.decodeTrade(event.data)
+      .map(arriving.hold))
     .onClose(() => {
       arriving.handOver();
       dispatch(marketActions.feedFailed());
