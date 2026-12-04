@@ -14,7 +14,7 @@ export const HoldTheAloft: FC = () =>
       <Says>Your first try writes the item into the payload at dragstart and reads it back in dragover, and in Chromium
         and Safari the read comes back empty. That is not a bug: the specification seals the payload during the drag, so
         a window the pointer passes over cannot read data that was never dropped on it. Firefox lets the page’s own
-        handlers read it, but a sort that works in one browser isn’t a sort.</Says>
+        handlers read it, but the sort has to work in every browser, so it keeps the held item in state.</Says>
       <Says>Keep it in state instead. <PartTermLink part="why-the-popover-wins">State</PartTermLink> is the data a
         render draws from. React keeps the list’s state and hands every change to
         a <PartTermLink part="lets-build-this-feature">reducer</PartTermLink>, a function that takes the state and an

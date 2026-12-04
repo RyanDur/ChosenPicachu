@@ -110,9 +110,9 @@ export const TheDropThatMovesAnItem: FC = () => {
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>
       <Verdict aria-label="what the drop does">{verdict}</Verdict>
       <output aria-label="how the list treats the drop" className="paragraph">{how}</output>
-      {drop === 'moves' && <ResultLine label="When we can read it:">the specification seals the payload, the data a
-        drag carries, from the moment the drag starts until the drop. The events in between, <code
-        className="monospaced">dragenter</code> when the pointer comes onto an element, <code
+      {drop === 'moves' && <ResultLine id="when-we-can-read-it" label="When we can read it:">the specification seals
+        the payload, the data a drag carries, from the moment the drag starts until the drop. The events in
+        between, <code className="monospaced">dragenter</code> when the pointer comes onto an element, <code
         className="monospaced">dragover</code> while it is over one, and <code
         className="monospaced">dragleave</code> when it goes off, can see what kinds of data it holds but not the
         data, so a page the pointer passes over cannot read data that was never dropped on it. Chromium and Safari
