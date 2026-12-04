@@ -4,13 +4,12 @@ import {Held} from './drag-sort';
 
 type Struck = (neighborComesFirst: boolean) => void;
 
-const passedAQuarter = (event: DragEvent<HTMLElement>, neighborComesFirst: boolean): boolean => {
-  const space = event.currentTarget.getBoundingClientRect();
-  const quarter = space.width / 4;
-  return neighborComesFirst
-    ? event.clientX < space.right - quarter
-    : event.clientX > space.left + quarter;
-};
+export type PointerInBox = {readonly pointerX: number; readonly left: number; readonly width: number};
+
+const pastAQuarter = (neighborComesFirst: boolean, {pointerX, left, width}: PointerInBox): boolean =>
+  neighborComesFirst
+    ? pointerX < left + width - width / 4
+    : pointerX > left + width / 4;
 
 const strayed = (pageY: number, anchor: number, strayDistance: number, upward: boolean): boolean =>
   upward
@@ -30,16 +29,18 @@ const over = (held: Maybe<Held>, order: readonly string[]) =>
           return;
         }
         const neighborComesFirst = index < order.indexOf(lifted.item);
-        if (passedAQuarter(event, neighborComesFirst)) {
+        const {left, width} = event.currentTarget.getBoundingClientRect();
+        if (pastAQuarter(neighborComesFirst, {pointerX: event.clientX, left, width})) {
           struck(neighborComesFirst);
         }
       });
     };
 
 type Crossing = {
+  pastAQuarter: (neighborComesFirst: boolean, pointer: PointerInBox) => boolean;
   strayedTo: (pageY: number, anchor: number, strayDistance: number, at: number) => number;
   over: (held: Maybe<Held>, order: readonly string[]) =>
   (item: string, index: number, struck: Struck) => (event: DragEvent<HTMLElement>) => void;
 };
 
-export const crossing: Crossing = {strayedTo, over};
+export const crossing: Crossing = {pastAQuarter, strayedTo, over};
