@@ -151,13 +151,13 @@ describe('what a screen reader hears', () => {
     expect(await openASocket.countsReadInOrder()).toEqual(['5 messages so far']);
   });
 
-  test('nothing more, once the next message arrives by itself', async () => {
+  test('the count the reader sent, while later messages arrive by themselves', async () => {
     render(<TestApp at={theSocketPage}/>);
     await openASocket.bringTheNextMessage();
 
-    await openASocket.wait(aSecondAndAHalf);
+    await openASocket.wait(aSecondAndAHalf * 2);
 
-    expect(await openASocket.announced()).toBeEmptyDOMElement();
+    expect(await openASocket.announced()).toHaveTextContent(/^5 messages so far: 4 kept as trades, 1 dropped\.$/);
   });
 
   test('nothing, when the page opens', async () => {
