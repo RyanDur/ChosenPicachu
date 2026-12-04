@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {Maybe, maybe} from '@ryandur/sand';
 import {Line, lines} from '@pages/Demos/Recipe';
 import {EventsSent, eventsSent} from './events-sent';
 
@@ -21,7 +21,7 @@ export type Happened =
   | {readonly type: 'started'; readonly on: string}
   | {readonly type: 'over'; readonly on: string; readonly learned: PointerAndRead}
   | {readonly type: 'left'}
-  | {readonly type: 'dropped'; readonly on: string; readonly carried?: string}
+  | {readonly type: 'dropped'; readonly on: string; readonly carried: Maybe<string>}
   | {readonly type: 'ended'}
   | {readonly type: 'switched'};
 
@@ -41,7 +41,7 @@ const over = (on: string, learned: PointerAndRead = {}): Happened => ({type: 'ov
 
 const left: Happened = {type: 'left'};
 
-const dropped = (on: string, carried?: string): Happened => ({type: 'dropped', on, carried});
+const dropped = (on: string, carried: Maybe<string>): Happened => ({type: 'dropped', on, carried});
 
 const ended: Happened = {type: 'ended'};
 
@@ -54,8 +54,8 @@ const moved = (order: readonly string[], lifted: string, onto: string): readonly
   return [...without.slice(0, order.indexOf(onto)), lifted, ...without.slice(order.indexOf(onto))];
 };
 
-const orderAfter = ({order, sent}: ThreeItems, onto: string, carried?: string): readonly string[] =>
-  maybe(carried).map(name => eventsSent.anItemIsHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)
+const orderAfter = ({order, sent}: ThreeItems, onto: string, carried: Maybe<string>): readonly string[] =>
+  carried.map(name => eventsSent.anItemIsHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)
     .orElse(order);
 
 const pastAQuarter = (neighborComesFirst: boolean, {pointerX, left, width}: PointerOverNeighbor): boolean =>

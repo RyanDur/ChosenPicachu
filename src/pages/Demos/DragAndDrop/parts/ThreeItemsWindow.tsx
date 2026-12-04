@@ -1,6 +1,6 @@
 import {DragEvent, FC} from 'react';
 import {classNames} from '@components';
-import {not} from '@ryandur/sand';
+import {Maybe, not, nothing, some} from '@ryandur/sand';
 import {EventsSent, eventsSent} from './events-sent';
 import {threeItems} from './three-items';
 import {useThreeItems} from './ThreeItemsContext';
@@ -10,10 +10,10 @@ import '../DragExhibit.css';
 
 type AtTheDrop = {readonly event: DragEvent<HTMLElement>; readonly sent: EventsSent};
 
-const carried: Record<MovesBy, (atTheDrop: AtTheDrop) => string | undefined> = {
-  nothing: () => undefined,
-  'the payload': ({event}) => event.dataTransfer.getData('text/plain'),
-  'the held item': ({sent}) => eventsSent.itemHeld(sent).either(held => held, () => undefined)
+const carried: Record<MovesBy, (atTheDrop: AtTheDrop) => Maybe<string>> = {
+  nothing: () => nothing(),
+  'the payload': ({event}) => some(event.dataTransfer.getData('text/plain')),
+  'the held item': ({sent}) => eventsSent.itemHeld(sent)
 };
 
 const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
