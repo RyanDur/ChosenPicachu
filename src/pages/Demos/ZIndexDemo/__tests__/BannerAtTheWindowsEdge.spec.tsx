@@ -409,6 +409,13 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     ]));
   });
 
+  test('should mark the room’s sideways track in the CSS once a new banner goes to the right', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=right&demos-banner-room=before')}/>);
+
+    expect(await bannerAtTheWindowsEdge.markedRules()).toContain(
+      ':where(.room-before, .room-with):is(.goes-right, .goes-left) .banner-item {');
+  });
+
   test('should mark the room’s track and one shared time in the CSS once “with the slide” is chosen', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=with')}/>);
 
