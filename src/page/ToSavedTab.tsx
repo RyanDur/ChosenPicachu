@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {Navigate, useHref, useLocation} from 'react-router';
 import {useHydrated} from '@components';
 import {maybe} from '@ryandur/sand';
-import {addressQuery, placesKept, useSearchParamsOnceHydrated} from '@navigation/search-params';
+import {addressQuery, placesKept, queryWithout, useSearchParamsOnceHydrated} from '@navigation/search-params';
 import {usePlaceLeftIn} from './usePlaceLeftIn';
 
 export const ToSavedTab: FC<{addressOf: (tab?: string) => string}> = ({addressOf}) => {
@@ -12,8 +12,7 @@ export const ToSavedTab: FC<{addressOf: (tab?: string) => string}> = ({addressOf
   const placeLeft = usePlaceLeftIn(tabbedPage);
   const first = useHref(addressOf());
   const hydrated = useHydrated();
-  const dials = placesKept.arrivedIn(tabbedPage, params);
-  dials.delete('tab');
+  const dials = queryWithout(['tab'], placesKept.arrivedIn(tabbedPage, params));
   const pathname = placeLeft.orElse(addressOf(maybe(params.get('tab')).orElse('')));
   const savedTab = {pathname, search: addressQuery.from(dials), hash};
   return <>
