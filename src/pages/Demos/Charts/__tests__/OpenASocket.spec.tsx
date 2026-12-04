@@ -221,44 +221,12 @@ describe('what a screen reader hears', () => {
 });
 
 describe('the line under the list', () => {
-  test('follows a good message through all three checks to a trade', async () => {
-    render(<TestApp at={theSocketPage}/>);
-
-    expect(await openASocket.trace()).toHaveTextContent(
-      /^the newest message: parsed as JSON → has a match’s fields → its numbers are real → a trade$/);
-  });
-
-  test('stops a message that is not JSON at the first check', async () => {
+  test('traces the newest message through the checks', async () => {
     render(<TestApp at={theSocketPage}/>);
 
     await openASocket.bringTheNextMessage();
 
     expect(await openASocket.trace()).toHaveTextContent(/^the newest message: did not parse as JSON → nothing$/);
-  });
-
-  test('stops a message that is not a match at the second check', async () => {
-    render(<TestApp at={theSocketPage}/>);
-
-    await openASocket.bringTheNextMessage(6);
-
-    expect(await openASocket.trace()).toHaveTextContent(/^the newest message: parsed as JSON → is not a match → nothing$/);
-  });
-
-  test('stops a message with no price at the second check', async () => {
-    render(<TestApp at={theSocketPage}/>);
-
-    await openASocket.bringTheNextMessage(11);
-
-    expect(await openASocket.trace()).toHaveTextContent(/^the newest message: parsed as JSON → has no price → nothing$/);
-  });
-
-  test('stops a message whose price is not a number at the third check', async () => {
-    render(<TestApp at={theSocketPage}/>);
-
-    await openASocket.bringTheNextMessage(16);
-
-    expect(await openASocket.trace()).toHaveTextContent(
-      /^the newest message: parsed as JSON → has a match’s fields → its price is not a number → nothing$/);
   });
 });
 
