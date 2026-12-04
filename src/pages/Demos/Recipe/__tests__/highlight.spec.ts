@@ -426,6 +426,11 @@ describe('the code voice', () => {
     expect(tested.find(({text}) => text === '"a"')?.kind).toBe('string');
   });
 
+  it('reads a slash that starts the line after a comment ending in a space as a regular expression', () => {
+    const [, tested] = highlight.tokensOf('TS', ['// keep digits ', '/\\d+/.test(x) && go("a");']);
+    expect(tested.find(({text}) => text === '"a"')?.kind).toBe('string');
+  });
+
   it('opens an element whose text starts with a parenthesis, and reads the line after it as code', () => {
     expect(constOnTheLineAfter('return <p>(press ` to open)</p>;')).toBe('keyword');
   });
