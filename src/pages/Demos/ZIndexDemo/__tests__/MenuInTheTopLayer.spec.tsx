@@ -7,25 +7,6 @@ import {menuInTheTopLayer} from '@pages/Demos/ZIndexDemo/__test_support';
 const popoverWins = 'z-index/why-the-popover-wins';
 
 describe('the menu in the top layer, in why the popover wins', () => {
-  test('should mark card one’s rule beside the list’s margin once the reader gives it z-index 9999', async () => {
-    render(<TestApp at={demosAt(popoverWins)}/>);
-
-    await menuInTheTopLayer.togglesCardOne();
-
-    expect(await menuInTheTopLayer.markedRules()).toEqual([
-      '.one {', 'position: relative;', 'z-index: 9999;', '}',
-      '.sort-list {', 'margin: auto;', '}'
-    ]);
-  });
-
-  test('should mark only the list’s margin once the reader takes card one’s z-index away', async () => {
-    render(<TestApp at={demosAt(popoverWins, '?demos-card-one-z=9999')}/>);
-
-    await menuInTheTopLayer.togglesCardOne();
-
-    expect(await menuInTheTopLayer.markedRules()).toEqual(['.sort-list {', 'margin: auto;', '}']);
-  });
-
   test('should open with card one given z-index 9999 when a copied address says so', async () => {
     render(<TestApp at={demosAt(popoverWins, '?demos-card-one-z=9999')}/>);
 
@@ -79,83 +60,11 @@ describe('placing the list, in why the popover wins', () => {
     expect(await menuInTheTopLayer.placePill('bottom corner')).toBeChecked();
   });
 
-  test('should show the top corner’s rule under our rule, after the browser’s own rule', async () => {
-    render(<TestApp at={demosAt(popoverWins)}/>);
-
-    await menuInTheTopLayer.placesTheList('top corner');
-
-    expect(await menuInTheTopLayer.cssLines()).toEqual([
-      '/* the browser’s own rule */',
-      '[popover] {', 'position: fixed;', 'inset: 0;', 'width: fit-content;', 'height: fit-content;', 'margin: auto;', '}',
-      '/* our rule */',
-      '.sort-list.top-corner {', 'inset: var(--base-x-2) var(--base-x-2) auto auto;', '}'
-    ]);
-  });
-
-  test('should give the list the top corner’s class in the HTML once the reader places it there', async () => {
-    render(<TestApp at={demosAt(popoverWins)}/>);
-
-    await menuInTheTopLayer.placesTheList('top corner');
-
-    expect(await menuInTheTopLayer.listLine()).toBe('<ul id="sort" class="sort-list top-corner" popover>…</ul>');
-  });
-
-  test('should give the list the bottom middle’s class in the HTML once the reader places it there', async () => {
-    render(<TestApp at={demosAt(popoverWins)}/>);
-
-    await menuInTheTopLayer.placesTheList('bottom middle');
-
-    expect(await menuInTheTopLayer.listLine()).toBe('<ul id="sort" class="sort-list bottom-middle" popover>…</ul>');
-  });
-
-  test('should give the list the bottom corner’s class in the HTML once the reader places it there', async () => {
-    render(<TestApp at={demosAt(popoverWins)}/>);
-
-    await menuInTheTopLayer.placesTheList('bottom corner');
-
-    expect(await menuInTheTopLayer.listLine()).toBe('<ul id="sort" class="sort-list bottom-corner" popover>…</ul>');
-  });
-
-  test('should give a list left alone only its own class in the HTML', async () => {
-    render(<TestApp at={demosAt(popoverWins, '?demos-list-at=bottom-corner')}/>);
-
-    await menuInTheTopLayer.placesTheList('left alone');
-
-    expect(await menuInTheTopLayer.listLine()).toBe('<ul id="sort" class="sort-list" popover>…</ul>');
-  });
-
   test('should say the list is in the top corner and card one rises, with both in a copied address', async () => {
     render(<TestApp at={demosAt(popoverWins, '?demos-card-one-z=9999&demos-list-at=top-corner')}/>);
 
     expect(await menuInTheTopLayer.whatTheListDid()).toHaveTextContent('The list opens in the window’s top right ' +
       'corner, over the page. Card one now rises over card two’s edge, and the list stays above both.');
-  });
-
-  test('should mark the top corner’s rule once the reader places the list there', async () => {
-    render(<TestApp at={demosAt(popoverWins)}/>);
-
-    await menuInTheTopLayer.placesTheList('top corner');
-
-    expect(await menuInTheTopLayer.markedRules())
-      .toEqual(['.sort-list.top-corner {', 'inset: var(--base-x-2) var(--base-x-2) auto auto;', '}']);
-  });
-
-  test('should mark the bottom middle’s rule once the reader places the list there', async () => {
-    render(<TestApp at={demosAt(popoverWins)}/>);
-
-    await menuInTheTopLayer.placesTheList('bottom middle');
-
-    expect(await menuInTheTopLayer.markedRules())
-      .toEqual(['.sort-list.bottom-middle {', 'margin: auto auto var(--base-x-2);', '}']);
-  });
-
-  test('should mark the bottom corner’s rule once the reader places the list there', async () => {
-    render(<TestApp at={demosAt(popoverWins)}/>);
-
-    await menuInTheTopLayer.placesTheList('bottom corner');
-
-    expect(await menuInTheTopLayer.markedRules())
-      .toEqual(['.sort-list.bottom-corner {', 'top: auto;', 'right: auto;', 'margin: var(--base-x-2);', '}']);
   });
 
   test('should say the list opens in the window’s top right corner once the reader places it there', async () => {

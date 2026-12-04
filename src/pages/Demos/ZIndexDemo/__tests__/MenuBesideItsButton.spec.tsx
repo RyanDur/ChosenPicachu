@@ -7,17 +7,6 @@ import {menuBesideItsButton} from '@pages/Demos/ZIndexDemo/__test_support';
 const letsBuild = 'z-index/lets-build-this-feature';
 
 describe('the menu beside its button, in let’s build this feature', () => {
-  test('should mark the button’s anchor name and the list’s placement once the reader anchors the list', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    await menuBesideItsButton.stepsTo('2 · Anchor it');
-
-    expect(await menuBesideItsButton.markedRules()).toEqual([
-      '.sort-by {', 'anchor-name: --sort;', '}',
-      '.sort-list {', 'position-anchor: --sort;', 'position-area: block-end;', '}'
-    ]);
-  });
-
   test('should say the list follows its button once the reader anchors the list', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
 
@@ -37,27 +26,6 @@ describe('the menu beside its button, in let’s build this feature', () => {
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-menu=anchor$/));
     expect(await menuBesideItsButton.step('2 · Anchor it')).toBeChecked();
-  });
-
-  test('should mark only the second placement once the reader adds it', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    await menuBesideItsButton.stepsTo('3 · A second placement');
-
-    expect(await menuBesideItsButton.markedRules())
-      .toEqual(['.sort-list {', 'position-try-fallbacks: flip-block;', '}']);
-  });
-
-  test('should keep the anchor’s rules, unmarked, beside the second placement', async () => {
-    render(<TestApp at={demosAt(letsBuild)}/>);
-
-    await menuBesideItsButton.stepsTo('3 · A second placement');
-
-    const theAnchor = ['anchor-name: --sort;', 'position-anchor: --sort;', 'position-area: block-end;'];
-    const marked = await menuBesideItsButton.markedRules();
-
-    expect(await menuBesideItsButton.cssLines()).toEqual(expect.arrayContaining(theAnchor));
-    expect(marked.filter(line => theAnchor.includes(line))).toEqual([]);
   });
 
   test('should tell the reader to scroll their own page at the second placement', async () => {

@@ -6,8 +6,6 @@ type ParentPillWords = 'position: relative' | 'not positioned';
 
 const pillsOf = (name: string): HTMLElement => screen.getByRole('group', {name});
 
-const codeIn = (sample: HTMLElement): string => within(sample).getByRole('code').textContent ?? '';
-
 export const positionExhibit = {
   choose: async (position: Position): Promise<void> =>
     userEvent.click(within(pillsOf('Second’s position is')).getByRole('radio', {name: position})),
@@ -17,12 +15,6 @@ export const positionExhibit = {
     userEvent.click(within(pillsOf('And its parent is')).getByRole('radio', {name: parentPillWords})),
   parentPill: (parentPillWords: ParentPillWords): HTMLElement =>
     within(pillsOf('And its parent is')).getByRole('radio', {name: parentPillWords}),
-  samples: (): {html: string; css: string} => {
-    const figures = within(screen.getByRole('region', {name: 'Where Second goes'})).getAllByRole('figure');
-    const [html] = figures.filter(sample => (sample.textContent ?? '').startsWith('HTML'));
-    const [css] = figures.filter(sample => (sample.textContent ?? '').startsWith('CSS'));
-    return {html: codeIn(html), css: codeIn(css)};
-  },
   measuredFrom: (): HTMLElement => screen.getByRole('status', {name: 'Measured from:'}),
   whereSecondWent: (): HTMLElement => screen.getByRole('status', {name: 'where Second went'}),
   parentPills: (): HTMLElement => pillsOf('And its parent is'),

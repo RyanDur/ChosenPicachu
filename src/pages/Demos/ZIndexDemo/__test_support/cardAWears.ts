@@ -1,7 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {exhibitReads} from './exhibit-reads';
 
 const named = {name: 'What card A wears'};
 
@@ -15,9 +14,5 @@ export const cardAWears = {
   wearsOffered: (exhibit: HTMLElement): string[] =>
     within(wears(exhibit)).getAllByRole('radio').map(choice => computeAccessibleName(choice)),
   wear,
-  putOn: async (exhibit: HTMLElement, worn: string): Promise<void> => userEvent.click(wear(exhibit, worn)),
-  markedRules: (exhibit: HTMLElement): string[] => {
-    const [css] = exhibitReads.cssSamples(exhibit);
-    return exhibitReads.markedLines(css);
-  }
+  putOn: async (exhibit: HTMLElement, worn: string): Promise<void> => userEvent.click(wear(exhibit, worn))
 };

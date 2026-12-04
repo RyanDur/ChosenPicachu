@@ -1,6 +1,5 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {exhibitReads} from './exhibit-reads';
 
 type Step = '1 · In the flow' | '2 · Float' | '3 · The clearfix' | '4 · What we have now';
 
@@ -10,9 +9,5 @@ const steps = (): HTMLElement => within(exhibit()).getByRole('group', {name: 'Th
 
 export const clearfixTray = {
   stepsTo: async (step: Step): Promise<void> => userEvent.click(within(steps()).getByRole('radio', {name: step})),
-  step: (step: Step): HTMLElement => within(steps()).getByRole('radio', {name: step}),
-  markedRules: (): string[] => {
-    const [css] = exhibitReads.cssSamples(exhibit()).slice(-1);
-    return exhibitReads.markedLines(css);
-  }
+  step: (step: Step): HTMLElement => within(steps()).getByRole('radio', {name: step})
 };

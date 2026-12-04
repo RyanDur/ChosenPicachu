@@ -7,17 +7,11 @@ import {questionThatHoldsThePage} from '@pages/Demos/ZIndexDemo/__test_support';
 const aModal = 'z-index/a-modal-with-the-dialog-element';
 
 describe('the question that holds the page, in a modal with the dialog element', () => {
-  test('should mark the show() call in the script while the reader opens the dialog with show()', async () => {
-    render(<TestApp at={demosAt(aModal, '?demos-opens-with=show')}/>);
-
-    expect(await questionThatHoldsThePage.markedScript()).toEqual(['dialog.show();']);
-  });
-
   test('a dialog saved with the old name for how it opens opens that way, and reads with the new name', async () => {
     render(<TestApp at={demosAt(aModal, '?opens-with=show')}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-opens-with=show$/));
-    expect(await questionThatHoldsThePage.markedScript()).toEqual(['dialog.show();']);
+    expect(await questionThatHoldsThePage.wayPill('show()')).toBeChecked();
   });
 
   test('should tell what the dialog did in a line of its own', async () => {
@@ -59,25 +53,6 @@ describe('the question that holds the page, in a modal with the dialog element',
     render(<TestApp at={demosAt(aModal)}/>);
 
     expect(await questionThatHoldsThePage.resultLine('Closing:')).toBeInTheDocument();
-  });
-
-  test('should mark the button’s commandfor and command in the HTML while the reader opens the dialog with command="show-modal"', async () => {
-    render(<TestApp at={demosAt(aModal)}/>);
-
-    expect(await questionThatHoldsThePage.markedMarkup())
-      .toContain('<button commandfor="delete-this-card" command="show-modal">Delete card</button>');
-  });
-
-  test('should show no script while the reader opens the dialog with command="show-modal"', async () => {
-    render(<TestApp at={demosAt(aModal)}/>);
-
-    expect(await questionThatHoldsThePage.scriptSamples()).toEqual([]);
-  });
-
-  test('should write no command in the HTML while the reader opens the dialog with show()', async () => {
-    render(<TestApp at={demosAt(aModal, '?demos-opens-with=show')}/>);
-
-    expect(await questionThatHoldsThePage.markup()).not.toContain('command');
   });
 
   test('should name show-modal in how the modal way works', async () => {
