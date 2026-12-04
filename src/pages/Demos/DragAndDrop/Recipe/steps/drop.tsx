@@ -4,7 +4,11 @@ import {carve, Codes, Line, lines, Mdn, Sample, Says, Snippet, Step, StepHeading
 
 const throughItsDrop = (carved: Line[]): Line[] => {
   const drop = carved.findIndex(({text}) => text.includes('onDrop='));
-  return carved.slice(0, carved.findIndex(({text}, at) => at > drop && text.includes('}}')) + 1);
+  const closing = carved.findIndex(({text}, at) => drop >= 0 && at > drop && text.includes('}}'));
+  if (closing < 0) {
+    throw new Error('no onDrop block closes in the list');
+  }
+  return carved.slice(0, closing + 1);
 };
 
 export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({listSource, itemSource}) =>
