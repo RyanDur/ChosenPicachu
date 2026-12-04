@@ -635,6 +635,8 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
       ['Tables/LiveTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/LiveTableInItsWorld.tsx'],
       ['LiveTable/LiveTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/LiveTable.tsx'],
+      ['Recipe/TradePath.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.tsx'],
+      ['Builds/trade-path-said.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/trade-path-said.ts'],
       ['StillTable/headerCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/headerCellLook.ts'],
       ['StillTable/rowHeaderLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/rowHeaderLook.ts'],
       ['StillTable/numberCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberCellLook.ts'],
@@ -655,6 +657,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
       ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
       ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
+      ['Recipe/TradePath.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.css'],
       ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
     ]);
   });
