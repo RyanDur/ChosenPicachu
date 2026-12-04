@@ -45,7 +45,7 @@ test('a reader who follows a link out of the part Watch the market live and come
   await siteFrame(page).hydrated();
 
   await page.getByRole('link', {name: 'Charts part 2', exact: true}).click();
-  await expect(page).toHaveURL(/demos\/charts\/price\/\?demos-world=vanilla$/);
+  await expect(page).toHaveURL(/demos\/charts\/open-a-socket\/\?demos-world=vanilla$/);
   await page.goBack();
 
   await expect(page).toHaveURL(/demos\/tables\/the-live-table-and-the-store\/\?demos-world=vanilla$/);
