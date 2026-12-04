@@ -15,6 +15,7 @@ import {BeforeWeBuild} from './BeforeWeBuild';
 import {dragSortBook} from './drag-sort-book';
 import {ThePart} from '../the-part';
 import {PartSection} from '../PartSection';
+import {PartFoot} from '../PartFoot';
 import {ExhibitRank} from '../Exhibit';
 import {useControls} from '../Controls';
 import {ListControls} from './ListControls';
@@ -56,5 +57,6 @@ export const Room: FC = () => {
       </ThreeItemsToPutInOrder>
       <ListTutorials/>
     </ExhibitRank.Provider>
+    <PartFoot/>
   </PartSection></ThePart>;
 };
