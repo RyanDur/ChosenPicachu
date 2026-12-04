@@ -112,7 +112,7 @@ describe('the item that lifts', () => {
     expect(await listItemThatDrags.how()).toHaveTextContent(new RegExp(
       '^When the drag starts, the browser takes a picture of the item, the drag image, and carries it under the ' +
       'pointer\\. The item itself stays in the list\\. Nothing on the page accepts a drop yet, so on release the ' +
-      'browser calls the drag off and returns the picture to where it came from\\.$'));
+      'browser calls the drag off, and the item is still where it was\\.$'));
   });
 
   test('should say a list item is not draggable until we say so, when each is a plain item', async () => {
@@ -135,7 +135,7 @@ describe('the item that lifts', () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(await listItemThatDrags.resultLine('What stays the browser’s:')).toHaveTextContent(
-      /^What stays the browser’s: the drag image, the cursor and the flight back\. No property restyles them\.$/);
+      /^What stays the browser’s: the drag image and the cursor\. No property restyles them\.$/);
   });
 
   test('should say nothing of costs or of what stays the browser’s for a plain item', async () => {
