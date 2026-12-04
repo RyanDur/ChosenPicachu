@@ -112,10 +112,14 @@ const storePieces = <>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(heldTradesSource, 'const rows ='), lines.blank,
       ...carve.unit(heldTradesSource, 'const marked ='), lines.blank,
+      ...carve.unit(heldTradesSource, 'const liveTableShowed ='), lines.blank,
+      ...carve.unit(heldTradesSource, 'const liveTableShows ='), lines.blank,
       ...carve.unit(heldTradesSource, 'export const heldTrades =')
     ]}/></PieceCode>
     <PieceNote when="Runs each time the state changes.">The rows are worked out when they are asked for. The store
-      keeps only the rows last shown, so each number can say which way the newest trades moved it.</PieceNote>
+      keeps only the rows last shown, so each number can say which way the newest trades moved it. Until the next
+      delivery after the recent past arrives, is refused or is never asked for, the table marks and counts against
+      dashes, since dashes are what it showed while it waited.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
