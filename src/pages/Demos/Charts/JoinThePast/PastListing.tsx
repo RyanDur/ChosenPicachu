@@ -39,8 +39,8 @@ export const PastListing: FC = () => <AnnotatedListing heading="Script · what i
     ]}/></PieceCode>
     <PieceNote when="Runs when the answer arrives.">Check 2: did the exchange say yes? <code
       className="monospaced">isOk</code> asks whether the status is 200. If it is, we go on to read the body. If it is
-      not, <code className="monospaced">fail</code> looks up the reason for that status: forbidden, not found, or a
-      server error.</PieceNote>
+      not, <code className="monospaced">fail</code> looks up the reason for that status: forbidden, not found, a server
+      error, or unknown for any other status.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(httpSource, 'const bodyResult')}/></PieceCode>
