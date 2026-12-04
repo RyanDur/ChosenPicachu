@@ -1,5 +1,4 @@
-import {DemoTopics} from '../demo-topics';
-import {demoTab} from '../demo-tab';
+import {demoTab, DemoTopics} from '@pages/Demos';
 import {bookEnds} from '../book-ends';
 
 const partsDrawn = 7;
