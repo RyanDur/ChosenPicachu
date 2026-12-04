@@ -3,6 +3,8 @@ import {Paths} from '@navigation';
 import {itemHeadedBy} from '@__test_support/headed-item';
 import {demoPage, demosAt, demoTabs, feedIsSubscribed} from '@pages/Demos/__test_support';
 import {render, waitFor} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {appAddress} from '@__test_support/address';
 import {listeningFeed} from '@pages/Demos/__test_support/feed';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {titleAbove} from '@__test_support/title-above';
@@ -261,8 +263,9 @@ describe('the native drag sort tutorial’s steps', () => {
   test('should send the reader to where it may land for the call that accepts a drop', async () => {
     const story = await recipeFolds.press(await nativeRecipe(), 'The user can arrange the list by hand');
 
-    expect(explanation.linkNamed(recipeFolds.steps(story)[2], 'Part 2, Where it may land'))
-      .toHaveAttribute('href', demosAt('drag-and-drop/where-it-may-land'));
+    await userEvent.click(explanation.linkNamed(recipeFolds.steps(story)[2], 'Part 2, Where it may land'));
+
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/where-it-may-land'));
   });
 
   test('should head the by-hand story’s steps in order', async () => {
