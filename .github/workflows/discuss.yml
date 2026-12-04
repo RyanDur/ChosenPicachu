@@ -183,6 +183,11 @@ jobs:
               fi
               timeout 600 gh run watch "$run" --interval 30 > /dev/null || sleep 30
             done
+            current=$(retrying gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
+            if [ "$current" != "$head" ]; then
+              echo "The head moved from $head to $current, so the new head's own run reviews it" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
             job=$(reviewJob) || exit 1
             read -r id status conclusion <<< "$job" || true
             if [ -z "$id" ]; then
@@ -195,11 +200,6 @@ jobs:
             fi
             if [ "$status" = completed ]; then
               case "$conclusion" in success|skipped|neutral) exit 0;; esac
-              current=$(retrying gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
-              if [ "$current" != "$head" ]; then
-                echo "The head moved from $head to $current, so the new head's own run reviews it" >> "$GITHUB_STEP_SUMMARY"
-                exit 0
-              fi
               asked=$id
               if gh run rerun --job "$id" 2> "$RUNNER_TEMP/rerun.err"; then exit 0; fi
               cat "$RUNNER_TEMP/rerun.err" >&2
