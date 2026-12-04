@@ -3,7 +3,7 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 
-type EachItemIs = 'a plain item' | 'draggable';
+type KindOfItemIs = 'a plain item' | 'draggable';
 
 type ResultLabel = 'What it costs:' | 'What stays the browser’s:';
 
@@ -25,7 +25,7 @@ export const listItemThatDrags = {
   items: async (): Promise<HTMLElement[]> =>
     within(within(await theExhibit()).getByRole('figure', {name: 'The window · press an item and pull'}))
       .getAllByRole('listitem'),
-  eachItemIs: async (choice: EachItemIs): Promise<void> =>
+  eachItemIs: async (choice: KindOfItemIs): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: choice})),
   chosen: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('radio', {checked: true}),
   introduction: async (): Promise<HTMLElement> =>
