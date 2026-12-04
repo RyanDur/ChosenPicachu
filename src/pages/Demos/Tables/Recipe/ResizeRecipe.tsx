@@ -20,6 +20,7 @@ import {WhatTheDomIs} from './WhatTheDomIs';
 import '../../Recipe/Recipe.css';
 import {tableTutorials} from '../tutorial-pages';
 import {buildRegion} from './build-region';
+import {tableStories} from './table-stories';
 
 const ledgerCodes: Record<World, ReactNode> = {
   react: <Codes>
@@ -170,8 +171,7 @@ const gestureCodes: Record<World, ReactNode> = {
 const WidenStory: FC = () => {
   const {world} = useControls();
   return <Story titleId={tableTutorials.storyIdOf('resize')}
-    can="The trader can widen a column"
-    soThat="they can read every price to the cent">
+    can={tableStories.resize.can} soThat={tableStories.resize.soThat}>
     <Tell>The ledger is the table’s record of each column’s share of the width.</Tell>
     <TheImplementation react="Builds" vanilla="Frame/table/resize.ts"/>
     <Tell>I could resize with absolute pixel widths, but one drag would break the
