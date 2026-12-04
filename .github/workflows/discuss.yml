@@ -138,7 +138,6 @@ jobs:
       group: discuss-rerun-${{ github.event.pull_request.number || inputs.pull }}
       cancel-in-progress: false
     runs-on: ubuntu-26.04
-    timeout-minutes: 120
     permissions:
       actions: write
       pull-requests: read
@@ -149,22 +148,24 @@ jobs:
     steps:
       - name: Rerun the head's review job, so the review reads the agreement
         run: |
-          head=$(gh pr view "$PULL" --json headRefOid -q .headRefOid)
-          run=$(gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty')
+          # GitHub answers a read with a server error at times, so each read is tried again
+          ask() {
+            for _ in $(seq 20); do "$@" && return 0; sleep 30; done
+            echo "GitHub refused \`$*\` 20 times, so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
+            return 1
+          }
+          head=$(ask gh pr view "$PULL" --json headRefOid -q .headRefOid) || exit 1
+          run=$(ask gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
           if [ -z "$run" ]; then exit 0; fi
           for try in 1 2 3 4 5 6; do
-            # GitHub answers the watch with a server error at times
-            finished=
-            for _ in $(seq 60); do
-              [ "$(gh run view "$run" --json status -q .status)" = completed ] && { finished=1; break; }
+            until state=$(ask gh run view "$run" --json status -q .status) || exit 1; [ "$state" = completed ]; do
               gh run watch "$run" --interval 30 > /dev/null || sleep 30
             done
-            [ -n "$finished" ] || exit 1
             read -r id status conclusion < <(gh run view "$run" --json jobs \
               -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"') || true
             if [ "$status" = completed ]; then
               case "$conclusion" in failure|cancelled) ;; *) exit 0;; esac
-              current=$(gh pr view "$PULL" --json headRefOid -q .headRefOid) || exit 1
+              current=$(ask gh pr view "$PULL" --json headRefOid -q .headRefOid) || exit 1
               if [ "$current" != "$head" ]; then
                 echo "The head moved from $head to $current, so the new head's own run reviews it" >> "$GITHUB_STEP_SUMMARY"
                 exit 0
@@ -173,4 +174,5 @@ jobs:
             fi
             sleep 30
           done
+          echo "The review job of run $run could not be rerun after 6 tries" >> "$GITHUB_STEP_SUMMARY"
           exit 1
