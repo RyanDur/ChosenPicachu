@@ -187,9 +187,38 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       {'demos-banner-from': 'top', 'demos-banner-goes': 'down', 'demos-banner-room': 'before'}));
   });
 
-  test('should mark the CSS once the reader chooses a time, where nothing was marked before', async () => {
+  test('should mark nothing in the CSS while nothing is set', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
+
     expect(await bannerAtTheWindowsEdge.marksInTheCss()).toBe(0);
+  });
+
+  test('should mark the CSS once the reader chooses a place', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.landsAt('at the bottom right corner');
+
+    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).toBeGreaterThan(0));
+  });
+
+  test('should mark the CSS once the reader chooses a side', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.comesFromThe('left');
+
+    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).toBeGreaterThan(0));
+  });
+
+  test('should mark the CSS once the reader chooses a direction', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    await bannerAtTheWindowsEdge.aNewBannerGoes('below');
+
+    await waitFor(async () => expect(await bannerAtTheWindowsEdge.marksInTheCss()).toBeGreaterThan(0));
+  });
+
+  test('should mark the CSS once the reader chooses a time', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
 
     await bannerAtTheWindowsEdge.itsRoomOpens('before the slide');
 
