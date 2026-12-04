@@ -10,6 +10,7 @@ import {homeListing} from '../src/pages/Home/home-listing';
 import {practiceTabListings} from '../src/pages/Practice/practice-tab-listings';
 import {recordListing} from '../src/pages/Record/record-listing';
 import {tablePartListings} from '../src/pages/Demos/Tables/table-part-listings';
+import {tableTutorialListings} from '../src/pages/Demos/Tables/table-tutorial-listings';
 import {usersListing} from '../src/pages/Users/users-listing';
 import {zIndexPartListings} from '../src/pages/Demos/ZIndexDemo/part-pages/z-index-part-listings';
 
@@ -26,6 +27,8 @@ const listed = {
   ...Object.fromEntries(Object.entries(demoTabListings).map(([tab, listing]) => [`demos/${tab}/`, listing])),
   ...Object.fromEntries(Object.entries(chartPartListings).map(([kind, listing]) => [`demos/charts/${kind}/`, listing])),
   ...Object.fromEntries(Object.entries(tablePartListings).map(([part, listing]) => [`demos/tables/${part}/`, listing])),
+  ...Object.fromEntries(Object.entries(tableTutorialListings)
+    .map(([tutorial, listing]) => [`demos/tables/${tutorial}/`, listing])),
   ...Object.fromEntries(Object.entries(accordionPartListings).map(([part, listing]) => [`demos/accordions/${part}/`, listing])),
   ...Object.fromEntries(Object.entries(zIndexPartListings).map(([part, listing]) => [`demos/z-index/${part}/`, listing])),
   ...Object.fromEntries(Object.entries(dragSortPartListings).map(([part, listing]) => [`demos/drag-and-drop/${part}/`, listing])),
