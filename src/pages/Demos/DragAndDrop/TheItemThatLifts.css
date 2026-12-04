@@ -1,0 +1,8 @@
+.the-item-that-lifts {
+  .lifting-items {
+    display: flex;
+    gap: var(--base);
+    margin: 0;
+    padding: var(--base-x-2);
+  }
+}
