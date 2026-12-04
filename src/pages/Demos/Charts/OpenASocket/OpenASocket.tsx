@@ -23,14 +23,15 @@ import '../../Tutorials.css';
 import './OpenASocket.css';
 
 const exhibitName = 'The messages, as they arrive';
+const chartDrawn = chartsBook.drawTheChart;
 
 const TheFeed: FC = () =>
   <section className="open-a-socket">
     <p className="paragraph">A page usually asks and the server answers, once. We open a <Mdn
       path="Web/API/WebSocket"><code className="monospaced">WebSocket</code></Mdn> to the exchange, a connection the
       server can keep sending on, which <DemoLink
-      to={chartsBook.address(chartsBook.drawTheChart)}>part 1</DemoLink> first names, and ask for one product’s
-      matches. A match is one trade.</p>
+      to={chartsBook.address(chartDrawn)}>part {chartsBook.ordinalOf(chartDrawn)}</DemoLink> first names, and ask for
+      one product’s matches. A match is one trade.</p>
     <p className="paragraph">Each message arrives as JSON, the text format the exchange writes its messages in, and is
       checked three ways before it counts as a trade. We write the checks in a style called railway oriented
       programming. The code runs along one track while every check passes. A message that fails a check moves to a
