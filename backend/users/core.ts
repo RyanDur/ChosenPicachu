@@ -3,6 +3,7 @@ import {startOfDay} from 'date-fns';
 import {AvatarGenerator} from 'random-avatar-generator';
 import {Address, NewUser, Person, User} from '@pages/Users/profile';
 import {fibs} from '@components/fibs';
+import {fakePeople} from './fake-people';
 
 const draws = fibs.shared;
 
@@ -36,9 +37,9 @@ const createDetails = (num = 10) =>
   Array.from({length: randomNumberFromRange(2, num)}, () => draws.randSentence()).join(' ');
 
 export const createPerson = (): Person => ({
-  firstName: draws.randFirstName(),
-  lastName: draws.randLastName(),
-  email: draws.randEmail(),
+  firstName: fakePeople.firstName(),
+  lastName: fakePeople.lastName(),
+  email: fakePeople.email(),
   dateOfBirth: startOfDay(draws.randBetweenDate({
     from: new Date(1946, 0, 1),
     to: new Date(2006, 0, 1)
@@ -46,11 +47,11 @@ export const createPerson = (): Person => ({
 });
 
 export const createAddress = (): Address => ({
-  city: draws.randCity(),
-  state: draws.randStateAbbr(),
-  streetAddress: draws.randStreetName(),
+  city: fakePeople.city(),
+  state: fakePeople.stateAbbr(),
+  streetAddress: fakePeople.streetName(),
   streetAddressTwo: `Apt. ${draws.randNumber({min: 1, max: 999})}`,
-  zip: draws.randZipCode()
+  zip: fakePeople.zipCode()
 });
 
 export const createUser = (
