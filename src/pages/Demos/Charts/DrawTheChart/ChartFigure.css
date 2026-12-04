@@ -1,4 +1,4 @@
-.chart-window {
+.chart-figure {
   .little-view {
     display: grid;
     gap: var(--base-x-0_5);

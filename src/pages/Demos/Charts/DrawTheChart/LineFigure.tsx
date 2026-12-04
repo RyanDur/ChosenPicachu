@@ -3,11 +3,11 @@ import {classNames} from '@components';
 import {handDrawn} from './hand-drawn';
 import {useChartDrawings} from './useChartDrawings';
 import '../../LittleWindow.css';
-import './ChartWindow.css';
+import './ChartFigure.css';
 
-export const LineWindow: FC = () => {
+export const LineFigure: FC = () => {
   const {first, newest, points, highest, lowest, side} = useChartDrawings().line;
-  return <figure className="little-window chart-window card hairline-outline rounded-corners">
+  return <figure className="little-window chart-figure card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing · 240 across, 60
       down</figcaption>
     <section className="little-view">

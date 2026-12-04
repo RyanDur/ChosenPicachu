@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {CandlesWindow} from './CandlesWindow';
+import {CandlesFigure} from './CandlesFigure';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Verdict} from '../../Exhibit';
 import {barDepth} from '../bar-depth';
@@ -111,7 +111,7 @@ export const DrawnCandles: FC = () => {
       new size when a bucket is added. A second rect, set a little down and to the right, gives the bar its depth.</p>
     <BucketButtons><p className="caption monospaced">open, high, low, close, volume: {buckets
       .map(bucketNumbers).join(' | ')}</p></BucketButtons>
-    <CandlesWindow/>
+    <CandlesFigure/>
     <HtmlListing/>
     <ShapeCssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>

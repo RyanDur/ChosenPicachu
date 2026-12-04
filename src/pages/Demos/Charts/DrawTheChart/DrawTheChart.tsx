@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
-import {LineWindow} from './LineWindow';
+import {LineFigure} from './LineFigure';
 import {has} from '@ryandur/sand';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
@@ -215,7 +215,7 @@ const DrawnByHand: FC = () => {
       risen or fallen since. A dot marks the newest close, and it slides to its new place when a bucket is
       added.</p>
     <BucketButtons><p className="caption monospaced">closing prices: {drawing.prices.join(', ')}</p></BucketButtons>
-    <LineWindow/>
+    <LineFigure/>
     <HtmlListing/>
     <CssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> a few lines work out every number above from

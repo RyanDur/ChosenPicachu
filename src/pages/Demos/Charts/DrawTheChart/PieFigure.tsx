@@ -2,11 +2,11 @@ import {FC} from 'react';
 import {pieMeasures, PieWedges, ShapedPie} from '../Pie';
 import {useChartDrawings} from './useChartDrawings';
 import '../../LittleWindow.css';
-import './ChartWindow.css';
+import './ChartFigure.css';
 
-export const PieWindow: FC = () => {
+export const PieFigure: FC = () => {
   const {cut, totals, percents: [boughtPercent, soldPercent]} = useChartDrawings().pie;
-  return <figure className="little-window chart-window card hairline-outline rounded-corners">
+  return <figure className="little-window chart-figure card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
       · {pieMeasures.size} across</figcaption>
     <section className="little-view">

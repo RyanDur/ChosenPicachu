@@ -3,11 +3,11 @@ import {PressureBars, ShapedPressure} from '../Pressure';
 import {handDrawnPressure} from './hand-drawn-pressure';
 import {useChartDrawings} from './useChartDrawings';
 import '../../LittleWindow.css';
-import './ChartWindow.css';
+import './ChartFigure.css';
 
-export const PressureWindow: FC = () => {
+export const PressureFigure: FC = () => {
   const {pressures, bars, peak} = useChartDrawings().pressure;
-  return <figure className="little-window chart-window card hairline-outline rounded-corners">
+  return <figure className="little-window chart-figure card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
       · {handDrawnPressure.width} across, {handDrawnPressure.height} down</figcaption>
     <section className="little-view">

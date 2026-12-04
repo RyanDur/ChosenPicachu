@@ -3,11 +3,11 @@ import {Candlesticks, ShapedCandles} from '../Candles';
 import {handDrawnCandles} from './hand-drawn-candles';
 import {useChartDrawings} from './useChartDrawings';
 import '../../LittleWindow.css';
-import './ChartWindow.css';
+import './ChartFigure.css';
 
-export const CandlesWindow: FC = () => {
+export const CandlesFigure: FC = () => {
   const {candles, bodies, volumes, highest, lowest} = useChartDrawings().candles;
-  return <figure className="little-window chart-window card hairline-outline rounded-corners">
+  return <figure className="little-window chart-figure card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
       · {handDrawnCandles.width} across, {handDrawnCandles.height} down, and the volume under it</figcaption>
     <section className="little-view">
