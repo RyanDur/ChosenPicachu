@@ -4,9 +4,9 @@ import {EventsSent, eventsSent} from './events-sent';
 
 export type ThreeItems = {readonly order: readonly string[]; readonly sent: EventsSent; readonly read?: string};
 
-type Hover = {readonly pointer: number; readonly left: number; readonly width: number; readonly drawnAt: number};
+type Dragover = {readonly pointerX: number; readonly left: number; readonly width: number; readonly drawnAt: number};
 
-type Learned = {readonly hover?: Hover; readonly read?: string};
+type Learned = {readonly dragover?: Dragover; readonly read?: string};
 
 export type Happened =
   | {readonly type: 'started'; readonly on: string}
@@ -46,15 +46,15 @@ const orderAfter = ({order, sent}: ThreeItems, onto: string, carried?: string): 
   maybe(carried).map(name => eventsSent.anItemIsHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)
     .orElse(order);
 
-const pastAQuarter = (before: boolean, {pointer, left, width}: Hover): boolean => before
-  ? pointer < left + width - width / 4
-  : pointer > left + width / 4;
+const pastAQuarter = (before: boolean, {pointerX, left, width}: Dragover): boolean => before
+  ? pointerX < left + width - width / 4
+  : pointerX > left + width / 4;
 
-const drawnWhereItIs = (order: readonly string[], neighbor: string, {drawnAt}: Hover): boolean =>
+const drawnWhereItIs = (order: readonly string[], neighbor: string, {drawnAt}: Dragover): boolean =>
   order.indexOf(neighbor) === drawnAt;
 
-const orderUnder = ({order, sent}: ThreeItems, neighbor: string, hover?: Hover): readonly string[] =>
-  maybe(hover).mBind(where => eventsSent.itemHeld(sent)
+const orderUnder = ({order, sent}: ThreeItems, neighbor: string, dragover?: Dragover): readonly string[] =>
+  maybe(dragover).mBind(where => eventsSent.itemHeld(sent)
     .map(held => drawnWhereItIs(order, neighbor, where)
     && pastAQuarter(order.indexOf(neighbor) < order.indexOf(held), where)
       ? moved(order, held, neighbor)
@@ -68,7 +68,7 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
       return {order: items.order, sent: eventsSent.startedOn(happened.on)};
     case 'over':
       return {
-        order: orderUnder(items, happened.on, happened.learned.hover),
+        order: orderUnder(items, happened.on, happened.learned.dragover),
         read: happened.learned.read,
         sent: eventsSent.overOn(sent, happened.on)
       };
