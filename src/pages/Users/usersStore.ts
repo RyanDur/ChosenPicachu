@@ -17,7 +17,7 @@ export const usersStore = (...listening: UsersListener[]): UsersStore => {
     dispatch: held.dispatch,
     subscribe: held.subscribe,
     onSaved: (listener: () => void) => held.subscribe((_previous, _current, _dispatch, action) => {
-      if (action.type === 'editSaved') listener();
+      if (action.type === 'changeSaved') listener();
     })
   });
 };

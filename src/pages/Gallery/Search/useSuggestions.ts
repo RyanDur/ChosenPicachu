@@ -39,11 +39,14 @@ const nextDraft = (draft: Draft, change: DraftChange): Draft => {
 type Asked = {cancel: () => void};
 
 const afterAPause = (ask: () => Asked): () => void => {
-  const left = new AbortController();
-  const pause = setTimeout(() => left.signal.addEventListener('abort', ask().cancel), suggestionPause);
+  const movedOn = new AbortController();
+  const pause = setTimeout(() => {
+    const asked = ask();
+    movedOn.signal.addEventListener('abort', () => asked.cancel());
+  }, suggestionPause);
   return () => {
     clearTimeout(pause);
-    left.abort();
+    movedOn.abort();
   };
 };
 

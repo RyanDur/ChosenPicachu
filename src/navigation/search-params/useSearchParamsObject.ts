@@ -1,7 +1,7 @@
 import {NavigateOptions, useNavigate} from 'react-router';
 import {has, maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import {keysOf, useHydrated} from '@components';
+import {keyed, useHydrated} from '@components';
 import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 import {addressQuery} from './address-query';
 import {keepingThePlace} from './keeping-the-place';
@@ -25,7 +25,7 @@ type UpdateOptions = NavigateOptions & {
 };
 
 const decodeParams = <T>(decoders: ParamDecoders<T>, raw: Record<string, unknown>): Partial<T> =>
-  keysOf(decoders).reduce<Partial<T>>((decoded, key) =>
+  keyed.names(decoders).reduce<Partial<T>>((decoded, key) =>
     maybe(decoders[key].decode(raw[key])).map((value): Partial<T> => ({...decoded, [key]: value})).orElse(decoded), {});
 
 type Given<T, D> = Partial<T> & Required<Pick<T, keyof D & keyof T>>;

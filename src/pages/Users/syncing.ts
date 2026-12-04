@@ -26,13 +26,13 @@ export const syncing = (usersApi: UsersAPI, refused: (error: HTTPError) => void)
       case 'userUpdated':
         usersSelectors.withId(action.edit.id)(current()).map(known => usersApi.update({...known, ...action.edit})
           .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
-          .onSuccess(() => dispatch(usersActions.editSaved()))
+          .onSuccess(() => dispatch(usersActions.changeSaved()))
           .onFailure(refused));
         return;
       case 'userRemoved':
         usersApi.delete(action.user)
           .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
-          .onSuccess(() => dispatch(usersActions.editSaved()))
+          .onSuccess(() => dispatch(usersActions.changeSaved()))
           .onFailure(refused);
         return;
       case 'friendAdded':
