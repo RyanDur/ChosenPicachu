@@ -89,7 +89,7 @@ const comparedToUndefined = {
 };
 
 const inlineAction = {
-  selector: 'CallExpression[callee.name="dispatch"] > ObjectExpression.arguments',
+  selector: 'CallExpression:matches([callee.name="dispatch"], [callee.property.name="dispatch"]) > ObjectExpression.arguments',
   message: 'Dispatch what an action creator returns, as Feedback and UserInformation do, never an object written here.'
 };
 
