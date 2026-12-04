@@ -285,6 +285,14 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(appAddress.fragment()).toBe('');
   });
 
+  test('a link saved at the column story with the row story open lands on Move a column, at its top', async () => {
+    const old = demosAt('tables', '?tut=sort&sort=row#sort-column-story');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+    expect(appAddress.fragment()).toBe('');
+  });
+
   test('a link saved to the retired sort address at the column story lands on Move a column, at its top', async () => {
     const old = `${demosAt('tables/sort')}#sort-column-story`;
     render(<TestApp at={old}/>);
