@@ -1,3 +1,4 @@
+import {Maybe, maybe, nothing} from '@ryandur/sand';
 import {Connection} from '../../ReaderSettings';
 import {MadeUpMessage, madeUpFeed} from './made-up-feed';
 
@@ -8,7 +9,7 @@ type Counts = {
 
 export type Feed = Counts & {
   newestFirst: readonly MadeUpMessage[];
-  connectionHeard: Connection;
+  connectionHeard: Maybe<Connection>;
   told?: Counts;
 };
 
@@ -31,10 +32,10 @@ const arrival = (feed: Feed): Feed => {
 
 const telling = (feed: Feed): Feed => ({...feed, told: {arrived: feed.arrived, kept: feed.kept}});
 
-const startedOn = (connectionHeard: Connection): Feed =>
-  [...Array(4).keys()].reduce(arrival, {arrived: 0, kept: 0, newestFirst: [], connectionHeard});
+const initial: Feed =
+  [...Array(4).keys()].reduce(arrival, {arrived: 0, kept: 0, newestFirst: [], connectionHeard: nothing()});
 
-const initial: Feed = startedOn('open');
+const heard = (feed: Feed, connection: Connection): Feed => ({...feed, connectionHeard: maybe(connection)});
 
 const messageArrived = (): FeedAction => ({type: 'messageArrived'});
 const messageBrought = (): FeedAction => ({type: 'messageBrought'});
@@ -47,9 +48,10 @@ const reduce = (feed: Feed, action: FeedAction): Feed => {
     case 'messageBrought':
       return telling(arrival(feed));
     case 'connectionChanged':
-      return action.connectionHeard === feed.connectionHeard
-        ? feed
-        : telling({...feed, connectionHeard: action.connectionHeard});
+      return feed.connectionHeard.either(
+        lastHeard => lastHeard === action.connectionHeard ? feed : telling(heard(feed, action.connectionHeard)),
+        () => heard(feed, action.connectionHeard)
+      );
   }
 };
 
@@ -58,5 +60,5 @@ const said = ({arrived, kept}: Counts, connection: Connection): string =>
   (connection === 'closed' ? ' The connection is closed, so nothing more arrives by itself.' : '');
 
 export const feed = {
-  initial, startedOn, reduce, messageArrived, messageBrought, connectionChanged, said, arrivesEveryMilliseconds: 1500
+  initial, reduce, messageArrived, messageBrought, connectionChanged, said, arrivesEveryMilliseconds: 1500
 };
