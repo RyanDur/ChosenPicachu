@@ -4,11 +4,9 @@ import {marketTrouble} from '../../market-trouble';
 import {tradePathSaid} from '../../trade-path-said';
 import {numberCell} from '../../../Frame/table';
 
-const numberNames = cells.measures.map(({name}) => name).filter(name => name !== 'lookback');
-
 const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
   [...table.tBodies[0].rows].forEach((row, at) =>
-    [...row.cells].slice(1).forEach((cell, column) => numberCell.write(cell, rows[at][numberNames[column]])));
+    [...row.cells].slice(1).forEach((cell, column) => numberCell.write(cell, rows[at][cells.numberNames[column]])));
 
 const says = (path: Element, step: number, words: string): void => {
   maybe(path.children[step - 1]?.querySelector('.trade-path-says')).map(line => {

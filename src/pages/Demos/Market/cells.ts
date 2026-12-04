@@ -17,15 +17,19 @@ export type Measure = {
 
 export type Tick = 'up' | 'down';
 
-const measureNames = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'] as const;
+const numberNames = ['trades', 'buys', 'sells', 'volume', 'vwap', 'change'] as const;
+
+const measureNames = ['lookback', ...numberNames] as const;
 
 export type MeasureName = typeof measureNames[number];
+
+type NumberName = typeof numberNames[number];
 
 const isMeasure = (name: string): name is MeasureName => measureNames.some(known => known === name);
 
 export type LookbackMeasure = Measure & {key: Lookback};
 
-export type Measures = Readonly<{lookback: LookbackMeasure} & Record<Exclude<MeasureName, 'lookback'>, Measure>>;
+export type Measures = Readonly<{lookback: LookbackMeasure} & Record<NumberName, Measure>>;
 
 export type Measured = Labeled;
 
@@ -81,6 +85,7 @@ const waiting: readonly Measures[] = tradeTotals.lookbacks.map(({lookback, name}
 
 type Cells = {
   measures: readonly {name: MeasureName; data: Measured}[];
+  numberNames: readonly NumberName[];
   isMeasure: (name: string) => name is MeasureName;
   seated: (rows: readonly Measures[]) => readonly Seated[];
   from: (aggregate: LookbackTotals) => Measures;
@@ -88,4 +93,4 @@ type Cells = {
   waiting: readonly Measures[];
 };
 
-export const cells: Cells = {measures, isMeasure, seated, from, markedAgainst, waiting};
+export const cells: Cells = {measures, numberNames, isMeasure, seated, from, markedAgainst, waiting};

@@ -10,13 +10,11 @@ import {Delivery, HistoryStatus, MarketState} from './marketSlice';
 import {heldTrades} from './held-trades';
 import {recentTrades} from './recent-trades';
 
-const numberNames = cells.measures.map(({name}) => name).filter(name => name !== 'lookback');
-
 const changed = (was: Measure, now: Measure): boolean => was.display !== now.display || was.ticked !== now.ticked;
 
 const writtenIn = (was: Measures | undefined, now: Measures): number => maybe(was)
-  .map(before => numberNames.filter(name => changed(before[name], now[name])).length)
-  .orElse(numberNames.length);
+  .map(before => cells.numberNames.filter(name => changed(before[name], now[name])).length)
+  .orElse(cells.numberNames.length);
 
 type MarketReads = {
   columns: (state: MarketState) => readonly TableColumn<Measured>[];
