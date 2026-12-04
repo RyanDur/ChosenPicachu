@@ -82,7 +82,7 @@ export const TablesStories: FC = () => {
         <li key={can} className="story-card card rounded-corners lifted">
           <hgroup className="story-title">
             <p className={kickerLook}>Story {index + 1}</p>
-            <h4 className="large-body bold">{can}</h4>
+            <h3 className="large-body bold">{can}</h3>
           </hgroup>
           <p className="paragraph">{soThat}</p>
           <p className="paragraph"><span className="muted-ink">The trader said:</span> <em className="italic">“{said}”</em></p>

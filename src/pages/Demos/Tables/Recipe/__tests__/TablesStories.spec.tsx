@@ -34,7 +34,7 @@ describe('the stories the table is sliced into', () => {
     ]);
   });
 
-  test('each story is headed one level under the whole story, so a reader can find it by heading', async () => {
+  test('each story is headed at the whole story’s level, so a reader can find it by heading', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
     await tablesTab.place();
