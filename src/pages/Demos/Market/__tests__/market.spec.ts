@@ -136,6 +136,45 @@ describe('the market store', () => {
     expect(marketReads.rows(store.state)[0]?.trades?.ticked).toBeUndefined();
   });
 
+  it('an empty recent past writes only the cells that leave their dash', () => {
+    const store = marketStore();
+
+    store.dispatch(marketActions.historyArrived([]));
+
+    expect(marketReads.cellsWritten(store.state)).toBe(20);
+  });
+
+  it('a refusal after trades have streamed writes every cell over the dashes', () => {
+    const store = marketStore();
+    store.dispatch(marketActions.tradesArrived([trade(1, 100)]));
+    store.dispatch(marketActions.tradesArrived([trade(2, 101)]));
+
+    store.dispatch(marketActions.historyRefused());
+
+    expect(marketReads.cellsWritten(store.state)).toBe(30);
+  });
+
+  it('a refusal after trades have streamed marks no number, since the table showed only dashes', () => {
+    const store = marketStore();
+    store.dispatch(marketActions.tradesArrived([trade(1, 100)]));
+    store.dispatch(marketActions.tradesArrived([trade(2, 101)]));
+
+    store.dispatch(marketActions.historyRefused());
+
+    expect(marketReads.rows(store.state).flatMap(row => [row.trades, row.vwap].map(measure => measure?.ticked)))
+      .toEqual(Array(10).fill(undefined));
+  });
+
+  it('a recent past never asked for, after trades have streamed, writes every cell over the dashes', () => {
+    const store = marketStore();
+    store.dispatch(marketActions.tradesArrived([trade(1, 100)]));
+    store.dispatch(marketActions.tradesArrived([trade(2, 101)]));
+
+    store.dispatch(marketActions.historyUnasked());
+
+    expect(marketReads.cellsWritten(store.state)).toBe(30);
+  });
+
   it('past the newest 1500 trades the oldest fall off the front', () => {
     const store = marketStore();
 

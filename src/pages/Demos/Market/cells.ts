@@ -1,7 +1,7 @@
 import {has, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {Labeled, Seated} from '@components/DragSortableTable/model';
 import {money} from './money';
-import {Lookback, LookbackTotals, Traded} from './trade-totals';
+import {Lookback, LookbackTotals, Traded, tradeTotals} from './trade-totals';
 
 const priceChange = (traded?: Traded): Measure =>
   has(traded) ? {display: money.deltaLabel(traded.opened, traded.closed), value: traded.closed - traded.opened} : {display: '—'};
@@ -67,12 +67,25 @@ const markedAgainst = (was: Measures, now: Measures): Measures => ({
   change: marked(was.change, now.change)
 });
 
+const dash: Measure = {display: '—'};
+
+const waiting: readonly Measures[] = tradeTotals.lookbacks.map(({lookback, name}) => ({
+  lookback: {display: name, key: lookback},
+  trades: dash,
+  buys: dash,
+  sells: dash,
+  volume: dash,
+  vwap: dash,
+  change: dash
+}));
+
 type Cells = {
   measures: readonly {name: MeasureName; data: Measured}[];
   isMeasure: (name: string) => name is MeasureName;
   seated: (rows: readonly Measures[]) => readonly Seated[];
   from: (aggregate: LookbackTotals) => Measures;
   markedAgainst: (was: Measures, now: Measures) => Measures;
+  waiting: readonly Measures[];
 };
 
-export const cells: Cells = {measures, isMeasure, seated, from, markedAgainst};
+export const cells: Cells = {measures, isMeasure, seated, from, markedAgainst, waiting};
