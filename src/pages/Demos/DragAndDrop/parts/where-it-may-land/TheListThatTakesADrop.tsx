@@ -5,6 +5,7 @@ import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
+import {ThreeItemsContext} from '../ThreeItemsContext';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
 
@@ -59,7 +60,7 @@ export const TheListThatTakesADrop: FC = () => {
         method that tells the browser not to do what it would by default.</p>
       <p className="caption uppercase" aria-hidden="true">The items</p>
       <PillGlider label="The items" name="the-items" choices={choices} chosen={items} onChosen={choose}/>
-      <ThreeItemsWindow key={items} accepts={items === 'accept'}/>
+      <ThreeItemsContext key={items}><ThreeItemsWindow accepts={items === 'accept'}/></ThreeItemsContext>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[items]}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>

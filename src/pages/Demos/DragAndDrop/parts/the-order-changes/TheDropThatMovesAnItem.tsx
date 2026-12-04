@@ -5,6 +5,7 @@ import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
+import {ThreeItemsContext} from '../ThreeItemsContext';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
 
@@ -98,7 +99,7 @@ export const TheDropThatMovesAnItem: FC = () => {
         the array redraws the list in the new order.</p>
       <p className="caption uppercase" aria-hidden="true">The drop</p>
       <PillGlider label="The drop" name="the-drop" choices={choices} chosen={drop} onChosen={choose}/>
-      <ThreeItemsWindow key={drop} accepts moves={drop === 'moves'}/>
+      <ThreeItemsContext key={drop}><ThreeItemsWindow accepts moves={drop === 'moves'}/></ThreeItemsContext>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[drop]}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>
