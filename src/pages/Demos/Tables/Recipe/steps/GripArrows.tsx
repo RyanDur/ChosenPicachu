@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {carve, Codes, lines, Reveal, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
 import {useControls} from '../../../Controls';
 import {sources} from './sources';
+import {dials} from '../../../ReaderSettings';
 
 export const GripArrows: FC<{rowSource: Sample; buildSource: Sample}> = ({rowSource, buildSource}) => {
   const {world} = useControls();
@@ -14,22 +15,20 @@ export const GripArrows: FC<{rowSource: Sample; buildSource: Sample}> = ({rowSou
         except that rows have no anchors: any row may move, and a walk stops at the table’s ends.</Says>
     </Words>
     <Reveal>
-      {world === 'react'
-        ? <Says>The grip handles the arrows itself, and the walk is the column walk with the axis turned: the seats
-          shuffle instead of the order, and a walk stops at the first and last seat.</Says>
-        : <Says>The grip handles the arrows itself, and the walk is the column walk with the axis turned: the seats
-          shuffle instead of the order, and a walk stops at the first and last seat.</Says>}
+      <Says>The grip handles the arrows itself, and the walk is the column walk with the axis turned: the seats
+        shuffle instead of the order, and a walk stops at the first and last seat.</Says>
       <Codes>
-        {world === 'react'
-          ? <Snippet label="TS" lines={[
+        {dials.world(world, {
+          react: () => <Snippet label="TS" lines={[
             ...carve.between(rowSource, 'onKeyDown={arrows.row(', '})}/>'),
             lines.aside('// the grip handles its own arrows; the walk is shared')
-          ]}/>
-          : <Snippet label="TS" lines={[
+          ]}/>,
+          vanilla: () => <Snippet label="TS" lines={[
             ...carve.unit(sources.frameGrip, "grip.addEventListener('keydown'"), lines.blank,
             ...carve.unit(buildSource, 'const rowTo = '),
             lines.aside('// the grip handles its own arrows; the walk is shared')
-          ]}/>}
+          ]}/>
+        })}
         <Snippet label="TS" lines={[
           ...carve.unit(sources.arrows, 'const row: Arrows')
         ]}/>
