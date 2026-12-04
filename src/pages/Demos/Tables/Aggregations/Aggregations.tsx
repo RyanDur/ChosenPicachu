@@ -2,7 +2,7 @@ import {Explainer} from '@components/Explainer';
 import {FC, PropsWithChildren, useEffect} from 'react';
 import {EagerTable} from '../Builds/EagerTable';
 import {useControls} from '../../Controls';
-import {liveFrame, TableFrame} from '../Frame';
+import {HearsTheFrame, liveFrame, TableFrame} from '../Frame';
 import {marketReads} from '../../Market';
 import {useMarketDispatch, useMarketRead} from '../../Market/Trading';
 import {arrangements} from '@components/DragSortableTable/model';
@@ -26,7 +26,7 @@ export const Aggregations: FC<PropsWithChildren> = ({children}) => {
 
   return <section aria-label="live aggregations" className="aggregations padded contained">
     {world === 'vanilla'
-      ? <TableFrame><LiveTable/></TableFrame>
+      ? <HearsTheFrame><TableFrame><LiveTable/></TableFrame>{children}</HearsTheFrame>
       : <LiveTable>{children}</LiveTable>}
     <Explainer>
       The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per

@@ -2,7 +2,7 @@ import {Report} from './report';
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {shares} from './shares';
 import {TableColumn, ColumnDrag, ColumnShove, Labeled, Marks, RowDrag, RowShove, Settling, TableView, tableState} from './table-state';
-import {Survey, survey} from './survey';
+import {survey} from './survey';
 import {Drift} from './travel';
 
 const order = ({columns}: TableView): readonly string[] => columns.map(({name}) => name);
@@ -49,8 +49,6 @@ const columnGripped = (name: string) => ({state}: TableView): boolean => tableSt
 
 const report = ({state}: TableView): Maybe<Report> => maybe(state.report);
 
-const surveyAtTheGrab = ({state}: TableView): Maybe<Survey> => maybe(state.drag).map(drag => drag.survey);
-
 const rowHeld = (key: string) => (view: TableView): boolean => not(rowDrag(key)(view).isNothing);
 
 const seatOffset = (view: TableView): Maybe<Drift> =>
@@ -94,7 +92,6 @@ export const tableReads = {
   columnHeld,
   columnGripped,
   report,
-  surveyAtTheGrab,
   rowHeld,
   seatOfColumn,
   seatOfRow,
