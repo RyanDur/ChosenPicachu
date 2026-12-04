@@ -31,15 +31,15 @@ test('a reader on the first chart part’s page follows its foot back to the dra
   await expect(page).toHaveURL(/demos\/drag-and-drop\/$/);
 });
 
-test('a reader at the end of the pie part follows its foot on to the workspace, the eighth of eight parts, and finds the desk', async ({page}) => {
+test('a reader at the end of the pie part follows its foot on to the workspace, the ninth of nine parts, and finds the desk', async ({page}) => {
   await page.goto('demos/charts/pie/');
   await siteFrame(page).hydrated();
 
-  await partFoot(page).link('Next: 8. The workspace').click();
+  await partFoot(page).link('Next: 9. The workspace').click();
 
   await expect(page).toHaveURL(/demos\/charts\/the-workspace\/$/);
-  await expect(page.getByRole('region', {name: 'The workspace'})).toContainText('Charts · part 8 of 8');
-  await expect(partFoot(page).link('Previous: 7. Pie')).toBeVisible();
+  await expect(page.getByRole('region', {name: 'The workspace'})).toContainText('Charts · part 9 of 9');
+  await expect(partFoot(page).link('Previous: 8. Pie')).toBeVisible();
   await expect(page.getByRole('region', {name: 'A desk of charts, kept in the address'})).toBeVisible();
 });
 
@@ -49,9 +49,9 @@ test('a reader opens the candles doorway on the workspace and comes back by the 
 
   await chartsPage(page).doorway('Candles').click();
   await expect(page).toHaveURL(/demos\/charts\/candles\/\?demos-charts=candles,price$/);
-  await partFoot(page).link('Next: 6. Pressure').click();
-  await partFoot(page).link('Next: 7. Pie').click();
-  await partFoot(page).link('Next: 8. The workspace').click();
+  await partFoot(page).link('Next: 7. Pressure').click();
+  await partFoot(page).link('Next: 8. Pie').click();
+  await partFoot(page).link('Next: 9. The workspace').click();
 
   await expect(page).toHaveURL(/demos\/charts\/the-workspace\/\?demos-charts=candles,price$/);
   await expect(chartsPage(page).doorway('Candles')).toBeAttached();

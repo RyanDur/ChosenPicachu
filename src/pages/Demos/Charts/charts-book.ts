@@ -7,12 +7,15 @@ import {ChartKind} from '../ReaderSettings';
 const drawTheChart = 'draw-the-chart' as const;
 const openASocket = 'open-a-socket' as const;
 const joinThePast = 'join-the-past' as const;
+const groupTradesIntoBuckets = 'group-trades-into-buckets' as const;
 const theWorkspace = 'the-workspace' as const;
 
 export type ChartPart =
-  | typeof drawTheChart | typeof openASocket | typeof joinThePast | ChartKind | typeof theWorkspace;
+  | typeof drawTheChart | typeof openASocket | typeof joinThePast | typeof groupTradesIntoBuckets | ChartKind
+  | typeof theWorkspace;
 
-const all: readonly ChartPart[] = [drawTheChart, openASocket, joinThePast, ...chartKinds.all, theWorkspace];
+const all: readonly ChartPart[] =
+  [drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, ...chartKinds.all, theWorkspace];
 
 type Told = {
   says: string;
@@ -23,6 +26,7 @@ const names: Record<ChartPart, string> = {
   [drawTheChart]: 'Draw the chart',
   [openASocket]: 'Open a socket',
   [joinThePast]: 'Join the past to the present',
+  [groupTradesIntoBuckets]: 'Group trades into buckets, and let the script set the numbers',
   ...chartKinds.names,
   [theWorkspace]: 'The workspace'
 };
@@ -37,6 +41,10 @@ const told: Record<ChartPart, Told> = {
   [joinThePast]: {
     says: 'The trader arrives mid-session. The left of the chart happened before they came.',
     minutes: 4
+  },
+  [groupTradesIntoBuckets]: {
+    says: 'Raw trades arrive too fast to draw. A chart needs one set of numbers for each bucket of time.',
+    minutes: 1
   },
   ...chartKinds.told,
   [theWorkspace]: {
@@ -60,6 +68,6 @@ const address = (part: ChartPart): string => `${generatePath(Paths.chartTutorial
 const shownAt = (pathname: string): Maybe<ChartPart> => maybe(all.find(part => pathname === address(part)));
 
 export const chartsBook = {
-  drawTheChart, openASocket, joinThePast, theWorkspace, all, names, told, address, shownAt, previous, next, ordinalOf,
-  numbered
+  drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, theWorkspace, all, names, told, address, shownAt,
+  previous, next, ordinalOf, numbered
 };

@@ -249,10 +249,10 @@ describe('the listing of the socket’s script', () => {
 });
 
 describe('the open a socket part', () => {
-  test('is the second of the eight chart parts', async () => {
+  test('is the second of the nine chart parts', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    expect(await openASocket.place()).toHaveTextContent('Charts · part 2 of 8');
+    expect(await openASocket.place()).toHaveTextContent('Charts · part 2 of 9');
   });
 
   test('leads back to drawing the chart', async () => {
@@ -271,10 +271,10 @@ describe('the open a socket part', () => {
     expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
   });
 
-  test('sends the reader on to part 4, which explains how a trade is held for the page', async () => {
+  test('sends the reader on to part 5, which explains how a trade is held for the page', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.follow('part 4');
+    await openASocket.follow('part 5');
 
     expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
     expect(appAddress.shown()).toBe(chartPageAt('price'));

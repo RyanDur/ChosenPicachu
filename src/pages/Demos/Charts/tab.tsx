@@ -9,6 +9,7 @@ import {ChartPage} from './ChartPage';
 import {DrawTheChart} from './DrawTheChart';
 import {OpenASocket} from './OpenASocket';
 import {JoinThePast} from './JoinThePast';
+import {GroupTradesIntoBuckets} from './GroupTradesIntoBuckets';
 import {TheWorkspace} from './TheWorkspace';
 import {chartKinds} from './chart-kinds';
 import {chartsBook} from './charts-book';
@@ -25,6 +26,8 @@ export const Room: FC = () =>
           return <OpenASocket/>;
         case chartsBook.joinThePast:
           return <JoinThePast/>;
+        case chartsBook.groupTradesIntoBuckets:
+          return <GroupTradesIntoBuckets/>;
         case chartsBook.theWorkspace:
           return <TheWorkspace/>;
       }

@@ -328,10 +328,10 @@ describe('the join the past part', () => {
     expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
   });
 
-  test('is the third of the eight chart parts', async () => {
+  test('is the third of the nine chart parts', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    expect(await joinThePast.place()).toHaveTextContent('Charts · part 3 of 8');
+    expect(await joinThePast.place()).toHaveTextContent('Charts · part 3 of 9');
   });
 
   test('leads back to opening a socket', async () => {
@@ -342,11 +342,11 @@ describe('the join the past part', () => {
     expect(await demoPage.findTitle('Open a socket')).toBeVisible();
   });
 
-  test('leads on to the price line', async () => {
+  test('leads on to grouping trades into buckets', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    await pageFoot.follow('Next: 4. Price line');
+    await pageFoot.follow('Next: 4. Group trades into buckets, and let the script set the numbers');
 
-    expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
+    expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
   });
 });
