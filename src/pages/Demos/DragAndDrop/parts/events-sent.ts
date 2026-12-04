@@ -46,4 +46,7 @@ const toldOf = (sent: EventsSent): string => maybe(sent.started)
     : [`dragstart on ${start.on}`, ...eventsOf(sent), ...endOf(sent)].join(' → '))
   .orElse('none yet');
 
-export const eventsSent = {none, startedOn, overOn, droppedOn, ended, left, toldOf};
+const startedOnAnItem = ({started}: EventsSent): boolean =>
+  maybe(started).map(start => start !== 'outside').orElse(false);
+
+export const eventsSent = {none, startedOn, overOn, droppedOn, ended, left, startedOnAnItem, toldOf};
