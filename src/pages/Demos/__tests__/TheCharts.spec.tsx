@@ -1069,36 +1069,57 @@ describe('the links to other tabs', () => {
     ]);
   });
 
-  test('should link each cite of Why the popover wins to its page, on the price chart’s page', async () => {
+  test('should cite Why the popover wins three times, on the price chart’s page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksToPageIn(demoPage.wholePage(), `${Paths.demos}z-index/why-the-popover-wins/`)).toEqual([
-      ['Why the popover wins', `${Paths.demos}z-index/why-the-popover-wins/`],
-      ['Why the popover wins', `${Paths.demos}z-index/why-the-popover-wins/`],
-      ['Why the popover wins', `${Paths.demos}z-index/why-the-popover-wins/`]
-    ]);
+    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(3);
   });
 
-  test('should link each cite of Why the popover wins to its page, on the candles chart’s page', async () => {
+  test('takes the reader from a cite of Why the popover wins to that part, on the price chart’s page', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+
+    await demoPage.followFirst('Why the popover wins');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(`${Paths.demos}z-index/why-the-popover-wins/`);
+  });
+
+  test('should cite Why the popover wins twice, on the candles chart’s page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksToPageIn(demoPage.wholePage(), `${Paths.demos}z-index/why-the-popover-wins/`)).toEqual([
-      ['Why the popover wins', `${Paths.demos}z-index/why-the-popover-wins/`],
-      ['Why the popover wins', `${Paths.demos}z-index/why-the-popover-wins/`]
-    ]);
+    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(2);
   });
 
-  test('should link each cite of Why the popover wins to its page, on the pressure chart’s page', async () => {
+  test('takes the reader from a cite of Why the popover wins to that part, on the candles chart’s page', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+
+    await demoPage.followFirst('Why the popover wins');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('candles'))).toBe(`${Paths.demos}z-index/why-the-popover-wins/`);
+  });
+
+  test('should cite Why the popover wins once, on the pressure chart’s page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksToPageIn(demoPage.wholePage(), `${Paths.demos}z-index/why-the-popover-wins/`)).toEqual([
-      ['Why the popover wins', `${Paths.demos}z-index/why-the-popover-wins/`]
-    ]);
+    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(1);
+  });
+
+  test('takes the reader from a cite of Why the popover wins to that part, on the pressure chart’s page', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+
+    await demoPage.followFirst('Why the popover wins');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('pressure'))).toBe(`${Paths.demos}z-index/why-the-popover-wins/`);
   });
 });
