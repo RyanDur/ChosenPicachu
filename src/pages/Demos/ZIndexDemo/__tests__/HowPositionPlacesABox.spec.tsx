@@ -9,11 +9,9 @@ const howPosition = 'z-index/how-position-places-a-box';
 const title = 'How position places a box';
 
 describe('how position places a box, on its own page', () => {
-  test('should show the markup and the style sheet for a fixed Second, each found by the word that heads it', async () => {
+  test('should show the markup and the style sheet for where Second goes, each found by the word that heads it', async () => {
     render(<TestApp at={demosAt(howPosition)}/>);
     await explanation.part(title);
-
-    await positionExhibit.choose('fixed');
 
     expect(positionExhibit.htmlSamples()).toHaveLength(1);
     expect(positionExhibit.cssSamples()).toHaveLength(1);
