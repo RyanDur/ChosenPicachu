@@ -152,11 +152,12 @@ describe('the drop that moves an item', () => {
     expect(await theOrderChanges.marksInTheScript()).toEqual([]);
   });
 
-  test('should link its working code to the kept item on GitHub', async () => {
+  test('should link its working code to the kept item and to the reducer that moves it, on GitHub', async () => {
     render(<TestApp at={demosAt(theOrderChangesAt)}/>);
 
     expect(await theOrderChanges.workingCode()).toEqual([
-      ['DragAndDrop/items/KeepItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/KeepItem.tsx')]
+      ['DragAndDrop/items/KeepItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/KeepItem.tsx')],
+      ['DragAndDrop/drag-sort.ts', repository.file('src/pages/Demos/DragAndDrop/drag-sort.ts')]
     ]);
   });
 
