@@ -25,8 +25,8 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...carve.elidedFrom(carve.between(exchangeSource, '.onMessage(event', '.map(arriving.hold))'),
-        '.map(arriving.hold))', heldForThePage), lines.plain(')')
+      ...carve.notedAfter(carve.between(exchangeSource, '.onMessage(event', '.map(arriving.hold))'),
+        '.map(arriving.hold))', heldForThePage)
     ]}/>
     </PieceCode>
     <PieceNote when="Runs on every message.">Receive. decodeTrade hands back a Maybe: the trade, or nothing

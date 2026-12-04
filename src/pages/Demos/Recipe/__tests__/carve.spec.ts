@@ -351,6 +351,24 @@ describe('carving examples out of the source they teach', () => {
     expect(() => carve.elidedFrom(chain, 'onGone', '// …')).toThrow(/onGone/);
   });
 
+  test('a note after a kept line stands at that line’s indent, and the lines after it stay', () => {
+    const chain = carve.unit(source, 'const decoded');
+
+    expect(carve.notedAfter(chain, '.mBind(check)', '// …checked').map(({text}) => text)).toEqual([
+      'const decoded = (raw) =>',
+      '    attempt(() => parse(raw))',
+      '        .mBind(check)',
+      '        // …checked',
+      '        .mBind(shape);'
+    ]);
+  });
+
+  test('a note after a line the carve never holds fails loudly instead of landing in the wrong place', () => {
+    const chain = carve.unit(source, 'const decoded');
+
+    expect(() => carve.notedAfter(chain, 'onGone', '// …')).toThrow(/onGone/);
+  });
+
   test('a missing anchor fails loudly instead of teaching nothing', () => {
     expect(() => carve.unit(source, 'const vanished = ')).toThrow(/vanished/);
     expect(() => carve.between(source, 'onPointerMove', 'onGone')).toThrow(/onGone/);
