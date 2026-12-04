@@ -6,7 +6,6 @@ import {chartKinds} from '../chart-kinds';
 import {chartsBook} from '../charts-book';
 import {useControls} from '../../Controls';
 import {theBuckets} from './the-buckets';
-import './GroupTradesIntoBuckets.css';
 
 const FeedDrawnCharts: FC<PropsWithChildren> = ({children}) => {
   const [{arrived}] = useFeed();
@@ -22,7 +21,7 @@ const TradesSoFar: FC = () => {
 
 export const DrawnByTheFeed: FC = () => {
   const {builds} = useControls();
-  return <section className="drawn-by-the-feed">
+  return <section className="exhibit-telling">
     <p className="paragraph"><code className="monospaced">bucketTrades</code> goes through the live trades in order
       and makes one candle for each bucket. <code className="monospaced">bucketOpening</code> finds a trade’s bucket
       by rounding its time down to the start of the bucket. The first trade in a bucket opens the candle. Each later

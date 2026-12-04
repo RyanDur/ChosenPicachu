@@ -92,7 +92,7 @@ const HtmlListing: FC = () => {
 export const DrawnPressure: FC = () => {
   const {pressure} = useBuckets();
   const {peak} = pressure;
-  return <section className="drawn-by-hand">
+  return <section className="exhibit-telling">
     <p className="paragraph">Every trade has a side: someone bought, or someone sold. Pressure adds up each side for
       each bucket. What was bought rises above a line across the middle, and what was sold falls below it.</p>
     <p className="paragraph">The bars are rects, the SVG element for a rectangle, each one unit wide and one unit tall.

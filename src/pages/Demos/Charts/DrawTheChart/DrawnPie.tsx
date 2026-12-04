@@ -177,7 +177,7 @@ const CssListing: FC = () =>
 export const DrawnPie: FC = () => {
   const {pie} = useBuckets();
   const {cut: [bought], totals} = pie;
-  return <section className="drawn-by-hand">
+  return <section className="exhibit-telling">
     <p className="paragraph">The pie asks nothing about time. It adds up everything bought and everything sold, and
       shows each as its share of one circle.</p>
     <p className="paragraph">A wedge is made from two half discs. Each sits behind a window, a nested svg that shows
