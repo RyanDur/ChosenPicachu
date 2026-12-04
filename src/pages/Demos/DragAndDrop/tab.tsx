@@ -41,10 +41,10 @@ export const Room: FC = () => {
     <DragSortIntroduction/>
     <ListItemThatDrags/>
     <BeforeWeBuild/>
+    <ListControls/>
     <ThreeItemsToPutInOrder>
       <List list={new Set(['A', 'B', 'C'])}/>
     </ThreeItemsToPutInOrder>
-    <ListControls/>
     <ListTutorials/>
   </PartSection></ThePart>;
 };
