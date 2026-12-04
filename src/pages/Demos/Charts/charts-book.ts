@@ -6,11 +6,13 @@ import {ChartKind} from '../ReaderSettings';
 
 const drawTheChart = 'draw-the-chart' as const;
 const openASocket = 'open-a-socket' as const;
+const joinThePast = 'join-the-past' as const;
 const theWorkspace = 'the-workspace' as const;
 
-export type ChartPart = typeof drawTheChart | typeof openASocket | ChartKind | typeof theWorkspace;
+export type ChartPart =
+  | typeof drawTheChart | typeof openASocket | typeof joinThePast | ChartKind | typeof theWorkspace;
 
-const all: readonly ChartPart[] = [drawTheChart, openASocket, ...chartKinds.all, theWorkspace];
+const all: readonly ChartPart[] = [drawTheChart, openASocket, joinThePast, ...chartKinds.all, theWorkspace];
 
 type Told = {
   says: string;
@@ -20,6 +22,7 @@ type Told = {
 const names: Record<ChartPart, string> = {
   [drawTheChart]: 'Draw the chart',
   [openASocket]: 'Open a socket',
+  [joinThePast]: 'Join the past to the present',
   ...chartKinds.names,
   [theWorkspace]: 'The workspace'
 };
@@ -29,6 +32,10 @@ const told: Record<ChartPart, Told> = {
   [openASocket]: {
     says: 'A live chart starts with a connection to the exchange, and nothing it sends is trusted until it has been '
       + 'checked.',
+    minutes: 4
+  },
+  [joinThePast]: {
+    says: 'The trader arrives mid-session. The left of the chart happened before they came.',
     minutes: 4
   },
   ...chartKinds.told,
@@ -53,5 +60,6 @@ const address = (part: ChartPart): string => `${generatePath(Paths.chartTutorial
 const shownAt = (pathname: string): Maybe<ChartPart> => maybe(all.find(part => pathname === address(part)));
 
 export const chartsBook = {
-  drawTheChart, openASocket, theWorkspace, all, names, told, address, shownAt, previous, next, ordinalOf, numbered
+  drawTheChart, openASocket, joinThePast, theWorkspace, all, names, told, address, shownAt, previous, next, ordinalOf,
+  numbered
 };

@@ -847,7 +847,7 @@ describe('a chart page’s foot', () => {
     render(<TestApp at={chartPageAt('candles', '?demos-wears=opacity')} feed={feed}/>);
     await chartsDesk.findTitle('Candles tutorial', 2);
 
-    await pageFoot.follow('Previous: 3. Price line');
+    await pageFoot.follow('Previous: 4. Price line');
 
     expect(await appAddress.movedOnFrom(chartPageAt('candles', '?demos-wears=opacity'))).toBe(chartPageAt('price', '?demos-wears=opacity'));
   });
@@ -857,19 +857,19 @@ describe('a chart page’s foot', () => {
     render(<TestApp at={chartPageAt('candles', '?demos-wears=opacity')} feed={feed}/>);
     await chartsDesk.findTitle('Candles tutorial', 2);
 
-    await pageFoot.follow('Next: 5. Pressure');
+    await pageFoot.follow('Next: 6. Pressure');
 
     expect(await appAddress.movedOnFrom(chartPageAt('candles', '?demos-wears=opacity'))).toBe(chartPageAt('pressure', '?demos-wears=opacity'));
   });
 
-  test('should lead back from the price line to opening a socket', async () => {
+  test('should lead back from the price line to joining the past to the present', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await chartsDesk.findTitle('Price line tutorial', 2);
 
-    await pageFoot.follow('Previous: 2. Open a socket');
+    await pageFoot.follow('Previous: 3. Join the past to the present');
 
-    expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('open-a-socket'));
+    expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('join-the-past'));
   });
 
   test('should lead on from the price line to candles', async () => {
@@ -877,7 +877,7 @@ describe('a chart page’s foot', () => {
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await chartsDesk.findTitle('Price line tutorial', 2);
 
-    await pageFoot.follow('Next: 4. Candles');
+    await pageFoot.follow('Next: 5. Candles');
 
     expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('candles'));
   });
@@ -887,7 +887,7 @@ describe('a chart page’s foot', () => {
     render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
     await chartsDesk.findTitle('Pie tutorial', 2);
 
-    await pageFoot.follow('Previous: 5. Pressure');
+    await pageFoot.follow('Previous: 6. Pressure');
 
     expect(await appAddress.movedOnFrom(chartPageAt('pie'))).toBe(chartPageAt('pressure'));
   });
@@ -897,7 +897,7 @@ describe('a chart page’s foot', () => {
     render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
     await chartsDesk.findTitle('Pie tutorial', 2);
 
-    await pageFoot.follow('Next: 7. The workspace');
+    await pageFoot.follow('Next: 8. The workspace');
 
     expect(await appAddress.movedOnFrom(chartPageAt('pie'))).toBe(chartPageAt('the-workspace'));
   });
@@ -907,7 +907,7 @@ describe('a chart page’s foot', () => {
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
     await chartsDesk.findTitle('The workspace', 2);
 
-    await pageFoot.follow('Previous: 6. Pie');
+    await pageFoot.follow('Previous: 7. Pie');
 
     expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(chartPageAt('pie'));
   });

@@ -1,0 +1,30 @@
+.join-the-past {
+  display: grid;
+  row-gap: var(--base-x-2);
+  padding: var(--base-x-2);
+
+  > .pill-glider {
+    justify-self: start;
+    margin-block-start: var(--room-for-a-drawn-legend);
+  }
+
+  .past-minutes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--base);
+    padding: var(--base-x-2);
+  }
+
+  .past-minute,
+  .past-minute-words {
+    display: grid;
+    justify-items: center;
+    row-gap: var(--hairline-x-2);
+  }
+
+  .past-minute {
+    min-inline-size: calc(var(--base) * 10.5);
+    padding: var(--base);
+  }
+}

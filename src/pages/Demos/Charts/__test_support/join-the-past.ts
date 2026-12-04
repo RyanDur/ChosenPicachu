@@ -1,0 +1,18 @@
+import {screen, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The past, then the live trades'});
+
+const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Join the past to the present'});
+
+export const joinThePast = {
+  place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Charts · part /),
+  minutes: async (): Promise<string[]> => within(within(await theExhibit())
+    .getByRole('list', {name: 'One box for each minute · light is fetched, dark is live'})).getAllByRole('listitem')
+    .map(minute => (minute.textContent ?? '').replace(/\s+/g, ' ').trim()),
+  result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^(\d+ fetched candles|Only the live)/),
+  choose: async (past: 'not fetched yet' | 'fetched'): Promise<void> =>
+    userEvent.click(within(await theExhibit()).getByRole('radio', {name: past})),
+  follow: async (link: string): Promise<void> =>
+    userEvent.click(within(await theExhibit()).getByRole('link', {name: link}))
+};

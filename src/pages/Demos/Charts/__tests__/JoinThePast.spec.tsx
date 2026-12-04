@@ -1,0 +1,85 @@
+import {render} from '@testing-library/react';
+import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
+import {chartPageAt, demoPage, pageFoot} from '@pages/Demos/__test_support';
+import {joinThePast} from '@pages/Demos/Charts/__test_support';
+
+const thePastPage = chartPageAt('join-the-past');
+const notFetchedYet = chartPageAt('join-the-past', '?demos-past=not-fetched');
+
+describe('the past, then the live trades', () => {
+  test('with the past fetched, gives each minute one box, fetched before the live ones begin', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect((await joinThePast.minutes()).slice(0, 7)).toEqual([
+      '08:56 100 fetched', '08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
+      '09:00 106 live', '09:01 107 live', '09:02 102 live'
+    ]);
+  });
+
+  test('after the last live box, shows the fetched candles the join cut, marked “fetched, dropped”', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect((await joinThePast.minutes()).slice(7)).toEqual(['09:00 103 fetched, dropped', '09:01 102 fetched, dropped']);
+  });
+
+  test('with the past fetched, names the minute where the fetched candles and the live ones meet', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect(await joinThePast.result()).toHaveTextContent(/^4 fetched candles, then 3 live ones\. They meet at 09:00\.$/);
+  });
+
+  test('with the past not fetched yet, shows only the live boxes', async () => {
+    render(<TestApp at={notFetchedYet}/>);
+
+    expect(await joinThePast.minutes()).toEqual(['09:00 106 live', '09:01 107 live', '09:02 102 live']);
+  });
+
+  test('with the past not fetched yet, counts only the live candles', async () => {
+    render(<TestApp at={notFetchedYet}/>);
+
+    expect(await joinThePast.result())
+      .toHaveTextContent(/^Only the live candles so far: 3\. The chart starts at the minute the reader arrived\.$/);
+  });
+
+  test('keeps the reader’s choice of the past in the address', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.choose('not fetched yet');
+
+    expect(await appAddress.movedOnFrom(thePastPage)).toBe(notFetchedYet);
+  });
+});
+
+describe('the join the past part', () => {
+  test('is the third of the eight chart parts', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect(await joinThePast.place()).toHaveTextContent('Charts · part 3 of 8');
+  });
+
+  test('leads back to opening a socket', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await pageFoot.follow('Previous: 2. Open a socket');
+
+    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+  });
+
+  test('leads on to the price line', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await pageFoot.follow('Next: 4. Price line');
+
+    expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
+  });
+
+  test('sends the reader back to part 2 for the railway style', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.follow('part 2');
+
+    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+    expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
+  });
+});

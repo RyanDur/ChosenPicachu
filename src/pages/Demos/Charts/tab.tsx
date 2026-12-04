@@ -8,6 +8,7 @@ import {deskExhibit} from './desk-exhibit';
 import {ChartPage} from './ChartPage';
 import {DrawTheChart} from './DrawTheChart';
 import {OpenASocket} from './OpenASocket';
+import {JoinThePast} from './JoinThePast';
 import {TheWorkspace} from './TheWorkspace';
 import {chartKinds} from './chart-kinds';
 import {chartsBook} from './charts-book';
@@ -22,6 +23,8 @@ export const Room: FC = () =>
           return <DrawTheChart/>;
         case chartsBook.openASocket:
           return <OpenASocket/>;
+        case chartsBook.joinThePast:
+          return <JoinThePast/>;
         case chartsBook.theWorkspace:
           return <TheWorkspace/>;
       }

@@ -1,0 +1,61 @@
+import {Maybe, maybe} from '@ryandur/sand';
+import {Candle, candles, coinbase, Period} from '@pages/Demos/Market';
+import {Past} from '../../ReaderSettings';
+import {madeUpFeed} from '../OpenASocket';
+
+export type Minute = {
+  candle: Candle;
+  kind: 'fetched' | 'live' | 'fetched, dropped';
+};
+
+export type Joined = {
+  minutes: readonly Minute[];
+  fetched: number;
+  live: number;
+  meetAt: Maybe<number>;
+};
+
+const aMinute = 60_000;
+const shown = 7;
+const messagesAtTheStart = 9;
+const theOpening = Date.UTC(2026, 11, 3, 9);
+
+type Prices = Pick<Candle, 'open' | 'high' | 'low' | 'close'>;
+
+const fetchedAt = (minutesBefore: number, prices: Prices): Candle =>
+  ({openedAt: theOpening - minutesBefore * aMinute, ...prices, volume: 1});
+
+const fetchedCandles: readonly Candle[] = [
+  fetchedAt(5, {open: 97, high: 99, low: 96, close: 98}),
+  fetchedAt(4, {open: 98, high: 101, low: 97, close: 100}),
+  fetchedAt(3, {open: 100, high: 102, low: 99, close: 99}),
+  fetchedAt(2, {open: 99, high: 100, low: 96, close: 97}),
+  fetchedAt(1, {open: 97, high: 101, low: 97, close: 100}),
+  fetchedAt(0, {open: 100, high: 104, low: 100, close: 103}),
+  fetchedAt(-1, {open: 103, high: 105, low: 101, close: 102})
+];
+
+const liveCandles = (): readonly Candle[] => candles.bucketTrades(
+  Array.from({length: messagesAtTheStart}, (_, at) => madeUpFeed.messageAt(at))
+    .flatMap(({text}) => coinbase.decodeTrade(text).map(trade => [trade]).orElse([])),
+  aMinute);
+
+const joined = (past: Past): Joined => {
+  const seed = past === 'fetched' ? fetchedCandles : [];
+  const live = liveCandles();
+  const merged = candles.mergeLive(seed, live, Period.hour);
+  const kept = merged.slice(-shown);
+  const dropped = seed.filter(candle => !merged.includes(candle));
+  const minuteOf = (candle: Candle): Minute => ({candle, kind: seed.includes(candle) ? 'fetched' : 'live'});
+  return {
+    minutes: [...kept.map(minuteOf), ...dropped.map((candle): Minute => ({candle, kind: 'fetched, dropped'}))],
+    fetched: kept.filter(candle => seed.includes(candle)).length,
+    live: kept.filter(candle => live.includes(candle)).length,
+    meetAt: maybe(live[0]).map(({openedAt}) => openedAt)
+  };
+};
+
+const minuteOfDay = (openedAt: number): string =>
+  new Date(openedAt).toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC'});
+
+export const thePast = {joined, minuteOfDay};
