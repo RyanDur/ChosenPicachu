@@ -62,7 +62,7 @@ describe('the connection', () => {
     render(<TestApp at={theSocketPage}/>);
     await openASocket.result();
 
-    openASocket.wait(aSecondAndAHalf);
+    await openASocket.wait(aSecondAndAHalf);
 
     expect(await openASocket.messages()).toHaveLength(5);
     expect(await openASocket.newest()).toMatch(/dropped: it is not JSON$/);
@@ -72,7 +72,7 @@ describe('the connection', () => {
     render(<TestApp at={whileClosed}/>);
     await openASocket.result();
 
-    openASocket.wait(aSecondAndAHalf * 3);
+    await openASocket.wait(aSecondAndAHalf * 3);
 
     expect(await openASocket.messages()).toHaveLength(4);
   });
@@ -96,7 +96,7 @@ describe('the connection', () => {
     render(<TestApp at={theSocketPage}/>);
 
     await openASocket.choose('closed');
-    openASocket.wait(aSecondAndAHalf * 3);
+    await openASocket.wait(aSecondAndAHalf * 3);
 
     expect(await openASocket.messages()).toHaveLength(4);
   });
@@ -121,7 +121,7 @@ describe('what a screen reader hears', () => {
     render(<TestApp at={theSocketPage}/>);
     await openASocket.result();
 
-    openASocket.wait(aSecondAndAHalf);
+    await openASocket.wait(aSecondAndAHalf);
 
     expect(await openASocket.announced()).toBeEmptyDOMElement();
   });
