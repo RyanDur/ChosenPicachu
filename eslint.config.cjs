@@ -374,7 +374,7 @@ module.exports = [
   {
     files: ['e2e/**/*.ts'],
     ignores: ['e2e/looks/**', 'e2e/media/**', ...owedHrefReads],
-    rules: {'no-restricted-syntax': ['error', {
+    rules: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], {
       selector: "CallExpression[callee.property.name='toHaveAttribute'][arguments.0.value='href']"
         + ':not([arguments.1.value=/^https:\\/\\/(?!ryandur\\.github\\.io)/])',
       message: 'a link within the site is followed and checked by where the reader lands; only a link off the site is checked by its address'
