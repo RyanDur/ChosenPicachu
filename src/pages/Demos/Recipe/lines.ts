@@ -4,7 +4,7 @@ import {Line} from './sample';
 const fromTheExhibit = ({from, ...line}: Line): Line =>
   maybe(from).map((origin): Line => ({...line, from: {...origin, kind: 'exhibit'}})).orElse(line);
 
-const lineAt = (carved: readonly Line[], anchor: string): number => {
+const indexOfLineHolding = (carved: readonly Line[], anchor: string): number => {
   const at = carved.findIndex(({text}) => text.includes(anchor));
   if (at < 0) {
     throw new Error(`no line at "${anchor}"`);
@@ -13,12 +13,12 @@ const lineAt = (carved: readonly Line[], anchor: string): number => {
 };
 
 const markedAt = (carved: readonly Line[], anchor: string): Line[] => {
-  const at = lineAt(carved, anchor);
+  const at = indexOfLineHolding(carved, anchor);
   return carved.map((line, index) => index === at ? {...line, marked: true} : line);
 };
 
 const numbered = (carved: readonly Line[], anchor: string, noteNumbers: readonly number[]): Line[] => {
-  const at = lineAt(carved, anchor);
+  const at = indexOfLineHolding(carved, anchor);
   return carved.map((line, index) => index === at ? {...line, marked: true, noteNumbers} : line);
 };
 
