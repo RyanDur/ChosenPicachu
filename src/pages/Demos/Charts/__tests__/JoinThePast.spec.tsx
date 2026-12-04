@@ -11,6 +11,14 @@ const aSecondAndAHalf = 1500;
 const theNewMinute = ['08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
   '09:00 106 live', '09:01 107 live', '09:02 102 live', '09:03 97 live'];
 
+beforeEach(() => {
+  vi.useFakeTimers({toFake: ['setInterval', 'clearInterval']});
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe('the past, then the live trades', () => {
   test('with the past fetched, gives each minute one box, fetched before the live ones begin', async () => {
     render(<TestApp at={thePastPage}/>);
@@ -66,14 +74,6 @@ describe('the past, then the live trades', () => {
 });
 
 describe('the live trades', () => {
-  beforeEach(() => {
-    vi.useFakeTimers({toFake: ['setInterval', 'clearInterval']});
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   test('while the connection is open, a trade in a new minute adds a live box on the right, and the oldest leaves '
     + 'from the left', async () => {
     render(<TestApp at={thePastPage}/>);
