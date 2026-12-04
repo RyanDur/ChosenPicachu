@@ -124,6 +124,12 @@ export const pages: readonly SitePage[] = [
     ready: 'main',
     loaded: page => page.getByRole('region', {name: 'The past, then the live trades'})
   },
+  {
+    name: 'group trades into buckets',
+    path: 'demos/charts/group-trades-into-buckets/',
+    ready: 'main',
+    loaded: page => page.getByRole('region', {name: 'Group trades into buckets, and let the script set the numbers'})
+  },
   {name: 'price chart tutorial', path: 'demos/charts/price/', ready: 'main', loaded: page => demosPage(page).recipeStory},
   {name: 'candles chart tutorial', path: 'demos/charts/candles/', ready: 'main', loaded: page => demosPage(page).recipeStory},
   {name: 'pressure chart tutorial', path: 'demos/charts/pressure/', ready: 'main', loaded: page => demosPage(page).recipeStory},
