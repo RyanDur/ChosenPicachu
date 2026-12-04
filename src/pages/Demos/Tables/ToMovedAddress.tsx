@@ -28,10 +28,12 @@ const carrying = (params: URLSearchParams, hash: string) => (pathname: string): 
 const openedStories = (params: URLSearchParams): string[] =>
   maybe(params.get(retiredChoices.openedStories)).orElse('').split(',');
 
-const pageForNamedTutorial = (params: URLSearchParams, hash: string): Maybe<Path> =>
-  maybe(params.get(retiredChoices.tutorial))
+const pageForNamedTutorial = (params: URLSearchParams, hash: string): Maybe<Path> => {
+  const kept = stationed.has(hash) ? '' : tableTutorials.fragmentKept(hash);
+  return maybe(params.get(retiredChoices.tutorial))
     .mBind(name => tableTutorials.called(name, hash, openedStories(params)))
-    .map(tutorial => carrying(params, stationed.has(hash) ? '' : tableTutorials.fragmentKept(hash))(tableTutorials.addressOf(tutorial)));
+    .map(tutorial => carrying(params, kept)(tableTutorials.addressOf(tutorial)));
+};
 
 const pageTelling = (story: string): Maybe<string> => maybe(tellers.get(story)).map(tableParts.addressOf);
 
