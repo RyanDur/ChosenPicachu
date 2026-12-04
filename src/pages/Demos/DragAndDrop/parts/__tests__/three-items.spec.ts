@@ -1,51 +1,93 @@
-import {Happened, threeItems} from '../three-items';
+import {Happened, ListRules, threeItems} from '../three-items';
 
-const after = (moves: boolean, ...happenings: Happened[]) =>
-  happenings.reduce(threeItems.next(moves), threeItems.untouched);
+const after = (rules: ListRules, ...happenings: Happened[]) =>
+  happenings.reduce(threeItems.next(rules), threeItems.untouched);
+
+const box = {left: 100, width: 80};
+
+const pointerAt = (pointer: number) => ({...box, pointer});
 
 describe('the three items', () => {
   it('move an item lifted from the list to where it lands', () => {
-    const {order} = after(true,
+    const {order} = after({moves: true},
       threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', 'A'));
 
     expect(order).toEqual(['B', 'C', 'A']);
   });
 
   it('move an item lifted from lower in the list up to where it lands', () => {
-    const {order} = after(true,
+    const {order} = after({moves: true},
       threeItems.started('C'), threeItems.over('A'), threeItems.dropped('A', 'C'));
 
     expect(order).toEqual(['C', 'A', 'B']);
   });
 
   it('keep their order when the list does not move a drop', () => {
-    const {order} = after(false,
+    const {order} = after({},
       threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', 'A'));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('keep their order for text that names an item but was dragged from outside the list', () => {
-    const {order} = after(true, threeItems.over('A'), threeItems.dropped('A', 'B'));
+    const {order} = after({moves: true}, threeItems.over('A'), threeItems.dropped('A', 'B'));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('keep their order for text from outside dropped straight after an item’s drag ended', () => {
-    const {order} = after(true,
+    const {order} = after({moves: true},
       threeItems.started('A'), threeItems.ended, threeItems.dropped('C', 'B'));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('keep their order when a drop, while an item is held, carries nothing', () => {
-    const {order} = after(true, threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', ''));
+    const {order} = after({moves: true}, threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', ''));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
 
   it('keep their order when a drop, while an item is held, carries text the list does not hold', () => {
-    const {order} = after(true, threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', 'hello'));
+    const {order} = after({moves: true}, threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', 'hello'));
+
+    expect(order).toEqual(['A', 'B', 'C']);
+  });
+
+  it('trade a held item with a neighbor once the pointer is past a quarter of the way into it', () => {
+    const {order} = after({makesRoom: true}, threeItems.started('A'), threeItems.over('B', pointerAt(121)));
+
+    expect(order).toEqual(['B', 'A', 'C']);
+  });
+
+  it('keep their order while the pointer is no further than a quarter into the neighbor', () => {
+    const {order} = after({makesRoom: true}, threeItems.started('A'), threeItems.over('B', pointerAt(120)));
+
+    expect(order).toEqual(['A', 'B', 'C']);
+  });
+
+  it('trade back once the held item is carried past a quarter of the way into its old place', () => {
+    const {order} = after({makesRoom: true},
+      threeItems.started('A'), threeItems.over('B', pointerAt(121)), threeItems.over('B', pointerAt(159)));
+
+    expect(order).toEqual(['A', 'B', 'C']);
+  });
+
+  it('keep their order when the pointer comes back only a quarter into a neighbor homeward', () => {
+    const {order} = after({makesRoom: true},
+      threeItems.started('A'), threeItems.over('B', pointerAt(121)), threeItems.over('B', pointerAt(160)));
+
+    expect(order).toEqual(['B', 'A', 'C']);
+  });
+
+  it('keep their order under the pointer when the list does not make room', () => {
+    const {order} = after({moves: true}, threeItems.started('A'), threeItems.over('B', pointerAt(170)));
+
+    expect(order).toEqual(['A', 'B', 'C']);
+  });
+
+  it('keep their order under the pointer of a drag from outside the list', () => {
+    const {order} = after({makesRoom: true}, threeItems.over('B', pointerAt(170)));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });

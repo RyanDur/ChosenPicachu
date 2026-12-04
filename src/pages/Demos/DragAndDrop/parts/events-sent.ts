@@ -1,4 +1,4 @@
-import {maybe, not} from '@ryandur/sand';
+import {Maybe, maybe, not, nothing} from '@ryandur/sand';
 
 type Start = {readonly on: string} | 'outside';
 
@@ -46,7 +46,9 @@ const toldOf = (sent: EventsSent): string => maybe(sent.started)
     : [`dragstart on ${start.on}`, ...eventsOf(sent), ...endOf(sent)].join(' → '))
   .orElse('none yet');
 
-const anItemIsHeld = ({started, ended: isEnded}: EventsSent): boolean =>
-  maybe(started).map(start => start !== 'outside' && not(isEnded)).orElse(false);
+const itemHeld = ({started, ended: isEnded}: EventsSent): Maybe<string> =>
+  maybe(started).mBind(start => start !== 'outside' && not(isEnded) ? maybe(start.on) : nothing());
 
-export const eventsSent = {none, startedOn, overOn, droppedOn, ended, left, anItemIsHeld, toldOf};
+const anItemIsHeld = (sent: EventsSent): boolean => itemHeld(sent).map(() => true).orElse(false);
+
+export const eventsSent = {none, startedOn, overOn, droppedOn, ended, left, itemHeld, anItemIsHeld, toldOf};

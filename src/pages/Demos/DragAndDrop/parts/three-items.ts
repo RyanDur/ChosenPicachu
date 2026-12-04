@@ -1,11 +1,16 @@
+import {maybe} from '@ryandur/sand';
 import {Line, lines} from '@pages/Demos/Recipe';
 import {EventsSent, eventsSent} from './events-sent';
 
 export type ThreeItems = {readonly order: readonly string[]; readonly sent: EventsSent};
 
+export type ListRules = {readonly moves?: boolean; readonly makesRoom?: boolean};
+
+type Hover = {readonly pointer: number; readonly left: number; readonly width: number};
+
 export type Happened =
   | {readonly type: 'started'; readonly on: string}
-  | {readonly type: 'over'; readonly on: string}
+  | {readonly type: 'over'; readonly on: string; readonly hover?: Hover}
   | {readonly type: 'left'}
   | {readonly type: 'dropped'; readonly on: string; readonly carried: string}
   | {readonly type: 'ended'};
@@ -20,7 +25,7 @@ const markup: Line[] = [
 
 const started = (on: string): Happened => ({type: 'started', on});
 
-const over = (on: string): Happened => ({type: 'over', on});
+const over = (on: string, hover?: Hover): Happened => ({type: 'over', on, hover});
 
 const left: Happened = {type: 'left'};
 
@@ -38,13 +43,27 @@ const moved = (order: readonly string[], lifted: string, onto: string): readonly
 const orderAfter = (moves: boolean, {order, sent}: ThreeItems, carried: string, onto: string): readonly string[] =>
   moves && eventsSent.anItemIsHeld(sent) && order.includes(carried) ? moved(order, carried, onto) : order;
 
-const next = (moves: boolean) => (items: ThreeItems, happened: Happened): ThreeItems => {
+const pastAQuarter = (homeward: boolean, {pointer, left, width}: Hover): boolean => homeward
+  ? pointer < left + width - width / 4
+  : pointer > left + width / 4;
+
+const orderUnder = ({order, sent}: ThreeItems, neighbor: string, hover?: Hover): readonly string[] =>
+  maybe(hover).mBind(where => eventsSent.itemHeld(sent)
+    .map(held => pastAQuarter(order.indexOf(neighbor) < order.indexOf(held), where)
+      ? moved(order, held, neighbor)
+      : order))
+    .orElse(order);
+
+const next = ({moves = false, makesRoom = false}: ListRules) => (items: ThreeItems, happened: Happened): ThreeItems => {
   const {sent} = items;
   switch (happened.type) {
     case 'started':
       return {...items, sent: eventsSent.startedOn(happened.on)};
     case 'over':
-      return {...items, sent: eventsSent.overOn(sent, happened.on)};
+      return {
+        order: makesRoom ? orderUnder(items, happened.on, happened.hover) : items.order,
+        sent: eventsSent.overOn(sent, happened.on)
+      };
     case 'left':
       return {...items, sent: eventsSent.left(sent)};
     case 'dropped':
