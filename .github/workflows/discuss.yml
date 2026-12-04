@@ -211,10 +211,7 @@ jobs:
                   exit 0
                 fi
                 state=$(retrying gh run view "$run" --json status -q .status) || exit 1
-                if [ "$state" != completed ]; then
-                  asked=''
-                  continue
-                fi
+                if [ "$state" != completed ]; then continue; fi
                 echo "\`gh run rerun --job $id\` failed: $(head -n 1 "$RUNNER_TEMP/rerun.err"), so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
                 exit 1
               fi
