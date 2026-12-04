@@ -31,8 +31,9 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
       <Says>The item’s dragover handler also sets <Mdn path="Web/API/DataTransfer/dropEffect">dropEffect</Mdn>, a
         property of dataTransfer. It is optional and only picks the cursor, and its value has to be one of the effects
         effectAllowed permits, which dragstart sets to say what effects a drag allows, here move.</Says>
-      <Says>The list’s drop handler asks <code className="monospaced">accepts</code> too, so it runs only on a drop the
-        list took.</Says>
+      <Says>The list’s drop handler calls <code className="monospaced">preventDefault</code> only
+        when <code className="monospaced">accepts</code> says yes, so the browser doesn’t open a link or a file let go
+        over the list.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
