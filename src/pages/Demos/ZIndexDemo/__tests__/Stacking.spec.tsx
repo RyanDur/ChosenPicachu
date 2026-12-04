@@ -15,15 +15,6 @@ describe('part one’s stacking pile', () => {
     expect(demoPage.kindHeardIn(pile, 'Exhibit')).toBe(false);
   });
 
-  test('should show the tab’s pile with its markup and its style sheet, each found by its label, once the cards overlap', async () => {
-    render(<TestApp at={demosAt('z-index', '?demos-pile=overlap')}/>);
-
-    const pile = await demoPage.findExhibit('The pile');
-
-    expect(stackingPile.markupIn(pile)).toHaveLength(1);
-    expect(stackingPile.styleSheetIn(pile)).toHaveLength(1);
-  });
-
   test('should open with no card raised', async () => {
     render(<TestApp at={demosAt(partOne)}/>);
 
@@ -55,5 +46,16 @@ describe('part one’s stacking pile', () => {
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-raised=third$/));
     expect(stackingPile.card(await stackingPile.findCardRaised(), 'Third')).toBeChecked();
+  });
+});
+
+describe('the tab’s pile', () => {
+  test('should show its markup and its style sheet, each found by the word that heads it', async () => {
+    render(<TestApp at={demosAt('z-index')}/>);
+
+    const pile = await demoPage.findExhibit('The pile');
+
+    expect(stackingPile.markupIn(pile)).toHaveLength(1);
+    expect(stackingPile.styleSheetIn(pile)).toHaveLength(1);
   });
 });
