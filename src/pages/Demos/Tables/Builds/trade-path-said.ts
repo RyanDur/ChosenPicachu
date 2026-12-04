@@ -1,5 +1,5 @@
 import {Maybe} from '@ryandur/sand';
-import {money} from '@pages/Demos/Market';
+import {cells, money, tradeTotals} from '@pages/Demos/Market';
 import type {Delivery, Trade} from '@pages/Demos/Market';
 
 const tradeSaid = ({takerSide, size}: Trade): string => `a ${takerSide} of ${money.bitcoin(size)}`;
@@ -13,6 +13,9 @@ const action = (lastDelivery: Maybe<Delivery>): string => lastDelivery
 const store = (tradesInTheHour: number): string =>
   `${tradesInTheHour} ${tradesInTheHour === 1 ? 'trade' : 'trades'} in the last hour`;
 
-const table = (cellsWritten: number): string => `${cellsWritten} of 30 cells written`;
+const read = `${tradeTotals.lookbacks.length} rows worked out from them`;
 
-export const tradePathSaid = {action, store, table};
+const table = (cellsWritten: number): string =>
+  `${cellsWritten} of ${tradeTotals.lookbacks.length * cells.numberNames.length} cells written`;
+
+export const tradePathSaid = {action, store, read, table};
