@@ -26,7 +26,8 @@ describe('the past, then the live trades', () => {
   test('with the past fetched, names the minute where the fetched candles and the live ones meet', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    expect(await joinThePast.result()).toHaveTextContent(/^4 fetched candles, then 3 live ones\. They meet at 09:00\.$/);
+    expect(await joinThePast.announced())
+      .toHaveTextContent(/^4 fetched candles, then 3 live ones\. They meet at 09:00\.$/);
   });
 
   test('with the past not fetched yet, shows only the live boxes', async () => {
@@ -38,14 +39,8 @@ describe('the past, then the live trades', () => {
   test('with the past not fetched yet, counts only the live candles', async () => {
     render(<TestApp at={notFetchedYet}/>);
 
-    expect(await joinThePast.result())
+    expect(await joinThePast.announced())
       .toHaveTextContent(/^Only the live candles so far: 3\. The chart starts at the minute the reader arrived\.$/);
-  });
-
-  test('counts the fetched and the live candles the join kept', async () => {
-    render(<TestApp at={thePastPage}/>);
-
-    expect(await joinThePast.announced()).toHaveTextContent(/^4 fetched candles, then 3 live ones\./);
   });
 
   test('announces the new count when the reader chooses another past', async () => {
