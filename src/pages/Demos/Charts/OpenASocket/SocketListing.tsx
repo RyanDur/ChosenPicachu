@@ -14,8 +14,8 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
       lines={carve.between(exchangeSource, 'const stream = streaming(address', 'const stream = streaming(address')}/>
     </PieceCode>
     <PieceNote when="Runs once, when the page asks for the feed.">Open. streaming opens the WebSocket, and hands back a
-      value we can chain the next four steps onto. The second argument makes the reason to report if the connection
-      never opens.</PieceNote>
+      value we chain onOpen, onMessage, onClose and onFailure onto. The second argument makes the reason to report if
+      the connection never opens.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, '.onOpen(socket', '})')}/></PieceCode>
