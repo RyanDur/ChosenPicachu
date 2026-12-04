@@ -34,6 +34,21 @@ describe('the stories the table is sliced into', () => {
     ]);
   });
 
+  test('each story is headed one level under the whole story, so a reader can find it by heading', async () => {
+    render(<TestApp at={theSlicesPage}/>);
+
+    await tablesTab.place();
+
+    expect(tableStories.headings()).toEqual([
+      'The trader can read the market in a table',
+      'The trader can watch the market live, one lookback beside another',
+      'The trader can move a column',
+      'The trader can move a row',
+      'The trader can order the rows by any measure, largest or smallest first, and go back to their own order',
+      'The trader can widen a column'
+    ]);
+  });
+
   test('each story links to the part that builds it, with the build carried', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
