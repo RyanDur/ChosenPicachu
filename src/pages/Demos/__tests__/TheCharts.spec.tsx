@@ -15,6 +15,7 @@ import {recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {format} from 'date-fns';
 import {tradeHistoryRefuses} from '@__test_support/server';
 import {blurFocusOnMoves} from '@__test_support/focus';
+import {appAddress} from '@__test_support/address';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 
 describe('a list of charts', () => {
@@ -377,7 +378,7 @@ describe('a list of charts', () => {
     expect(await chartsDesk.findTitle('Price line tutorial', 2)).toBeInTheDocument();
     expect(chartsDesk.title('let’s build this feature', 3)).toBeInTheDocument();
     expect(chartsDesk.title('The trader can watch the price move, live', 4)).toBeInTheDocument();
-    expect(chartsDesk.title('Open a socket, and keep only what decodes', 5)).toBeInTheDocument();
+    expect(chartsDesk.title('Hold the trades, and hand them to the store in batches', 5)).toBeInTheDocument();
   });
 
   describe('the price line’s story', () => {
@@ -388,6 +389,16 @@ describe('a list of charts', () => {
       return recipeFolds.story(document.body, 'The trader can watch the price move, live');
     };
 
+    test('should send the reader to part 2 for the socket and its checks', async () => {
+      const story = await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
+
+      await chartsDesk.followInStory(story, 'Part 2');
+
+      expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
+    });
+
     test('should link where it glosses class and where it names the combinator to the accordions part that teaches both, leaving the chart’s story behind', async () => {
       await priceStory();
       const remembersTheFold = demosAt('accordions/a-box-remembers-the-fold');
@@ -397,7 +408,7 @@ describe('a list of charts', () => {
 
     test('should head each step with what happens', async () => {
       expect(recipeFolds.stepTitles(await priceStory())).toEqual([
-        'Open a socket, and keep only what decodes',
+        'Hold the trades, and hand them to the store in batches',
         'Fetch the recent past, and join it to the live trades',
         'Group the live trades into candles',
         'Let the trader choose the period',
@@ -1017,7 +1028,6 @@ describe('the links to other tabs', () => {
     await feedIsSubscribed(feed);
 
     expect(demoPage.linksToPageIn(demoPage.wholePage(), `${Paths.demos}z-index/why-the-popover-wins/`)).toEqual([
-      ['Why the popover wins', `${Paths.demos}z-index/why-the-popover-wins/`],
       ['Why the popover wins', `${Paths.demos}z-index/why-the-popover-wins/`],
       ['Why the popover wins', `${Paths.demos}z-index/why-the-popover-wins/`],
       ['Why the popover wins', `${Paths.demos}z-index/why-the-popover-wins/`]
