@@ -11,6 +11,8 @@ export const joinThePast = {
     .getByRole('list', {name: 'One box for each minute · light is fetched, dark is live'})).getAllByRole('listitem')
     .map(minute => (minute.textContent ?? '').replace(/\s+/g, ' ').trim()),
   result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^(\d+ fetched candles|Only the live)/),
+  announced: async (): Promise<HTMLElement> =>
+    within(await theExhibit()).getByRole('status', {name: 'what the join kept'}),
   choose: async (past: 'not fetched yet' | 'fetched'): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: past})),
   follow: async (link: string): Promise<void> =>

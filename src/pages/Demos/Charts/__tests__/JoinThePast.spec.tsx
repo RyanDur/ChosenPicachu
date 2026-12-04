@@ -42,6 +42,15 @@ describe('the past, then the live trades', () => {
       .toHaveTextContent(/^Only the live candles so far: 3\. The chart starts at the minute the reader arrived\.$/);
   });
 
+  test('announces the new count when the reader chooses another past', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.choose('not fetched yet');
+
+    expect(await joinThePast.announced())
+      .toHaveTextContent(/^Only the live candles so far: 3\. The chart starts at the minute the reader arrived\.$/);
+  });
+
   test('keeps the reader’s choice of the past in the address', async () => {
     render(<TestApp at={thePastPage}/>);
 
