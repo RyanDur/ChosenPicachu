@@ -8,7 +8,7 @@ import {repository} from '@navigation';
 const drawTheChartsPage = chartPageAt('draw-the-chart');
 
 describe('drawing the chart', () => {
-  test('should draw the line from four made-up buckets, their closing prices listed beside the buttons', async () => {
+  test('should list the four made-up buckets’ closing prices beside the buttons', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 
     expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104$/);
