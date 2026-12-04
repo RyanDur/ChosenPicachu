@@ -2,12 +2,11 @@ import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {LegendDrawn, PillGlider} from '@components/PillGlider';
+import {DemoButton} from '@pages/Demos/DemoButton';
 import {useControls} from '../../Controls';
+import {littleButtonLook} from '../littleButtonLook';
 import {feed} from './feed';
 import {useFeed} from './useFeed';
-
-const sendLook =
-  'little-button button card hairline-outline rounded-corners caption ink attentive smoked-while-disabled reachable';
 
 export const ConnectionChoice: FC = () => {
   const {connection, change} = useControls();
@@ -24,7 +23,8 @@ export const ConnectionChoice: FC = () => {
         chosen={connection}
         onChosen={next => change({connection: next})}/>
     </LegendDrawn.Provider>
-    <button type="button" tabIndex={0} onClick={() => dispatch(feed.messageArrived())} disabled={waiting} className={sendLook}>send the next
-      message</button>
+    <DemoButton type="button" onClick={() => dispatch(feed.messageArrived())} disabled={waiting}
+      className={littleButtonLook}>send the next
+      message</DemoButton>
   </section>;
 };
