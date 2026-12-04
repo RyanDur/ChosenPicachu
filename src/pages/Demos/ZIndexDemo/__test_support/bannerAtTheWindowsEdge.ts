@@ -1,6 +1,5 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {exhibitReads} from './exhibit-reads';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
@@ -63,11 +62,6 @@ export const bannerAtTheWindowsEdge = {
   pressedTimings: async (): Promise<string[]> => within(await itsRoomOpens())
     .queryAllByRole('button', {pressed: true}).map(({textContent}) => textContent ?? ''),
   itsRoomOpens: async (named: Timing): Promise<void> => userEvent.click(await timing(named)),
-  htmlLines: async (): Promise<string[]> => exhibitReads.htmlLines(await exhibitRegion()),
-  markedHtml: async (): Promise<string[]> => {
-    const [html] = exhibitReads.htmlSamples(await exhibitRegion());
-    return exhibitReads.markedLines(html);
-  },
   whatTheBannerDid: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the banner did'}),
   paragraphs: async (): Promise<string[]> => within(await exhibitRegion()).getAllByRole('paragraph')
