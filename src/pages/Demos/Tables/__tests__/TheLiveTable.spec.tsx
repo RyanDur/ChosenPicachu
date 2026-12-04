@@ -96,12 +96,12 @@ describe('the live table on its part', () => {
     await waitFor(() => expect(store).toHaveTextContent('1 trade in the last hour'));
   });
 
-  test('the path’s table counts every cell written once the recent past arrives', async () => {
+  test('the path’s table counts only the cells that leave their dash once an empty recent past arrives', async () => {
     await theLivePartStreaming();
 
     const table = await theStep(5);
 
-    await waitFor(() => expect(table).toHaveTextContent('30 of 30 cells written'));
+    await waitFor(() => expect(table).toHaveTextContent('20 of 30 cells written'));
   });
 
   test('links to the charts part that opens the socket', async () => {

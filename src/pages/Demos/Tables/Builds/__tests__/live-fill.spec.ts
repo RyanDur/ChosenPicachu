@@ -53,9 +53,9 @@ describe('the path of a trade, in the vanilla build', () => {
     await waitFor(() => expect(theStep(3)).toHaveTextContent('2 trades in the last hour'));
   });
 
-  test('the table counts every cell written once the recent past arrives', async () => {
+  test('the table counts only the cells that leave their dash once an empty recent past arrives', async () => {
     await theVanillaBuildStreaming();
 
-    await waitFor(() => expect(theStep(5)).toHaveTextContent('30 of 30 cells written'));
+    await waitFor(() => expect(theStep(5)).toHaveTextContent('20 of 30 cells written'));
   });
 });

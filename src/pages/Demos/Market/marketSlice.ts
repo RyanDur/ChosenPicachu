@@ -39,7 +39,7 @@ const noTrades: TradesState = {
   ...liveTrades.opening,
   historyStatus: 'waiting',
   ...heldTrades.none,
-  markedRowsLastShown: []
+  markedRowsLastShown: cells.waiting
 };
 
 const settled = (trades: TradesState, history: readonly Trade[], streamed: readonly Trade[]): TradesState => {
@@ -72,10 +72,10 @@ const tradesReducer = (trades: TradesState, action: MarketAction): TradesState =
       [...trades.streamed, ...action.trades]);
     case 'historyArrived': {
       const hydrated = settled(trades, action.trades, trades.streamed);
-      return {...hydrated, historyStatus: 'arrived', markedRowsLastShown: []};
+      return {...hydrated, historyStatus: 'arrived', markedRowsLastShown: cells.waiting};
     }
-    case 'historyRefused': return {...trades, historyStatus: 'refused'};
-    case 'historyUnasked': return {...trades, historyStatus: 'unasked'};
+    case 'historyRefused': return {...trades, historyStatus: 'refused', markedRowsLastShown: cells.waiting};
+    case 'historyUnasked': return {...trades, historyStatus: 'unasked', markedRowsLastShown: cells.waiting};
     default: return trades;
   }
 };
