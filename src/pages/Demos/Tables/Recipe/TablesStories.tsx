@@ -7,7 +7,6 @@ import {tableStories, TableStory} from './table-stories';
 import './TablesStories.css';
 
 type Story = TableStory & {
-  said: string;
   ordinal: number;
   builtAt: string;
 };
@@ -21,32 +20,26 @@ const builtInTutorial = (tutorial: Tutorial): Pick<Story, 'ordinal' | 'builtAt'>
 const stories: Story[] = [
   {
     ...tableStories['the-still-table'],
-    said: 'always comparing the same few things',
     ...builtInPart('the-still-table')
   },
   {
     ...tableStories['the-live-table-and-the-store'],
-    said: 'the numbers are old',
     ...builtInPart('the-live-table-and-the-store')
   },
   {
     ...tableStories['column'],
-    said: 'never next to each other',
     ...builtInTutorial('column')
   },
   {
     ...tableStories['row'],
-    said: 'on top without hunting for it',
     ...builtInTutorial('row')
   },
   {
     ...tableStories['menu'],
-    said: 'changes through the day',
     ...builtInTutorial('menu')
   },
   {
     ...tableStories['resize'],
-    said: 'can’t read them to the cent',
     ...builtInTutorial('resize')
   }
 ];
