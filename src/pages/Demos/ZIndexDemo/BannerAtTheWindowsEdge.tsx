@@ -12,6 +12,7 @@ import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import {EdgeBanner, edgeBanners, Travel} from './edgeBanners';
 import {edgeBannerChange} from './edgeBannerChange';
 import sheet from './BannerAtTheWindowsEdge.css?sample';
+import surfaceSheet from '../../../styles/surface.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './BannerAtTheWindowsEdge.css';
@@ -219,7 +220,8 @@ const theRoom = (travel: Travel, from?: Side) => (room: Timing): Line[] => [
     ...sideways.has(travel) ? carve.unit(sheet, ':where(.room-before, .room-with):is(.goes-right') : [],
     ...has(from) ? carve.unit(sheet, `.room-${room} .sliding-item {`) : [],
     ...carve.unit(sheet, '@media (prefers-reduced-motion')
-  ]))
+  ])),
+  ...lines.marked(carve.unit(surfaceSheet, '.clipped-at-its-shadow {'))
 ];
 
 const theRules = ({lands, from, goes, room}: Settings): Line[] => [
@@ -352,9 +354,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
       {maybe(from).mBind(() => maybe(goes)).mBind(() => maybe(room)).map(timing =>
         <ResultLine key={timing} label="Its room:">each item is a grid of three tracks, the banner’s room between two
           half gaps. Open, they are half a gap, 1fr and half a gap; closed, they are 0px, 0fr and 0px. The p is what
-          the track opens and closes, so the card’s look
-          sits on a span inside it; a track can’t close past its item’s own padding and border. The track and the
-          translate are two properties in one transition, so each can have its own delay. {roomWaits[timing]}
+          the track opens and closes, so the card’s look sits on a span inside it; a track can’t close past its item’s
+          own padding and border. The p also wears clipped-at-its-shadow, a clip-path that cuts off whatever its
+          closing track leaves outside the p, except the shadow’s own reach, so a closing banner’s words never spill
+          over its neighbors. The track and the translate are two properties in one transition, so each can have its
+          own delay. {roomWaits[timing]}
         </ResultLine>).orElse(null)}
       {(has(from) || (has(goes) && has(room))) &&
         <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set
