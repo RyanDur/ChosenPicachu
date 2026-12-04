@@ -13,6 +13,8 @@
 
 .lifted { box-shadow: var(--light-box-shadow); }
 
+.clipped-at-its-shadow { clip-path: inset(calc(-1 * var(--light-box-shadow-reach))); }
+
 .floating { box-shadow: var(--raised); }
 .bare { appearance: none; }
 .borderless { border: none; }

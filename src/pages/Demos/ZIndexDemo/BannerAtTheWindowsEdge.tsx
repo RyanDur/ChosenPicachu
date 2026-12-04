@@ -151,7 +151,7 @@ const theList = (settings: Settings, travel: Travel): Line[] => lines.marked([
   lines.plain(`<ul id="banners" class="${listClasses(settings, travel)}" popover="manual">`),
   ...asWritten(travel, [
     lines.plain(`  <li class="${itemClasses(settings.from)}">`),
-    lines.plain('    <p class="banner-fold"><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>'),
+    lines.plain('    <p class="banner-fold clipped-at-its-shadow"><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>'),
     lines.plain('  </li>')
   ], [
     lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`),
@@ -293,7 +293,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 className={classNames(listClasses({lands, from, room}, travel), 'unfilled')}>
                 {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
                   className={classNames(itemClasses(from), not(banner.open) && 'closed')}>
-                  <p className="banner-fold">
+                  <p className="banner-fold clipped-at-its-shadow">
                     <span className={bannerLook}>
                       <span>{banner.news}</span>
                       <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={littleButtonLook}

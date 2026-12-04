@@ -132,7 +132,6 @@
 
     .banner-fold {
       min-block-size: 0;
-      overflow: hidden;
     }
 
     &.closed {
