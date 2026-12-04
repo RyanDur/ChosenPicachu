@@ -26,7 +26,6 @@ const fetchedAt = (minutesBefore: number, prices: Prices): Candle =>
   ({openedAt: theOpening - minutesBefore * aMinute, ...prices, volume: 1});
 
 const fetchedCandles: readonly Candle[] = [
-  fetchedAt(5, {open: 97, high: 99, low: 96, close: 98}),
   fetchedAt(4, {open: 98, high: 101, low: 97, close: 100}),
   fetchedAt(3, {open: 100, high: 102, low: 99, close: 99}),
   fetchedAt(2, {open: 99, high: 100, low: 96, close: 97}),
@@ -49,8 +48,8 @@ const joined = (past: Past): Joined => {
   const minuteOf = (candle: Candle): Minute => ({candle, kind: seed.includes(candle) ? 'fetched' : 'live'});
   return {
     minutes: [...kept.map(minuteOf), ...dropped.map((candle): Minute => ({candle, kind: 'fetched, dropped'}))],
-    fetched: kept.filter(candle => seed.includes(candle)).length,
-    live: kept.filter(candle => live.includes(candle)).length,
+    fetched: merged.filter(candle => seed.includes(candle)).length,
+    live: merged.filter(candle => live.includes(candle)).length,
     meetAt: maybe(live[0]).map(({openedAt}) => openedAt)
   };
 };
