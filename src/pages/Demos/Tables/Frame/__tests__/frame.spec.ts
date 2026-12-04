@@ -35,6 +35,15 @@ describe('the frame table', () => {
     expect(vanillaFrame.moveReport()).toHaveTextContent('session moved to 3 of 5');
   });
 
+  it('a new press empties the last move’s report', async () => {
+    vanillaFrame.stand();
+    await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
+
+    await vanillaFrame.pressHeader('buys');
+
+    expect(vanillaFrame.moveReport()).toHaveTextContent(/^$/);
+  });
+
   it('should sort buys from its menu after trades walks past it', async () => {
     vanillaFrame.stand();
 

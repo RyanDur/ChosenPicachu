@@ -57,6 +57,16 @@ describe('columns by hand', () => {
     expect(liveTable.announced()).toEqual(['trades moved to column 3 of 7']);
   });
 
+  test('a new press empties the last move’s report', async () => {
+    seat();
+    liveTable.focusColumn('trades');
+    await liveTable.press('{ArrowRight}');
+
+    await liveTable.pressHeader('buys');
+
+    expect(liveTable.announced()).toEqual([]);
+  });
+
   test('a key that is no arrow leaves the columns where they stand', async () => {
     seat();
 

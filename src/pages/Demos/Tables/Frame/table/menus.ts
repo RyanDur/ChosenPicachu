@@ -1,5 +1,5 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
-import {Direction, Labeled, TableColumn, sorting} from '@components/DragSortableTable/model';
+import {Direction, Labeled, TableColumn, sorting, tableActions} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './table-state';
 import {tell} from './events';
 
@@ -22,12 +22,12 @@ const announceChanged = ({table, columns}: Pick<MountedTable, 'table' | 'columns
   }
 };
 
-const choose = ({table, report}: Pick<MountedTable, 'table' | 'report'>, column: string, chosen: Maybe<Direction>): void => {
+const choose = ({table, store}: Pick<MountedTable, 'table' | 'store'>, column: string, chosen: Maybe<Direction>): void => {
   tell(table, 'sorted', {column, direction: chosen});
-  report({about: 'sort', name: column, direction: chosen});
+  store.dispatch(tableActions.sortChosen(column, chosen));
 };
 
-const choosing = (context: Pick<MountedTable, 'table' | 'report'>, column: string, item: HTMLButtonElement): void => {
+const choosing = (context: Pick<MountedTable, 'table' | 'store'>, column: string, item: HTMLButtonElement): void => {
   item.addEventListener('click', () => sorting.choiceOf(item.value)
     .map(choice => choose(context, column, sorting.directionOf(choice))));
 };
@@ -36,7 +36,7 @@ const keepingTheColumnStill = (chrome: Element): void => {
   chrome.addEventListener('pointerdown', event => event.stopPropagation());
 };
 
-const wire = (context: Pick<MountedTable, 'table' | 'report'>, menu: HTMLElement): void => {
+const wire = (context: Pick<MountedTable, 'table' | 'store'>, menu: HTMLElement): void => {
   maybe(menu.closest('th')).map(th => {
     menu.querySelectorAll('button').forEach(item => choosing(context, mountedTable.columnOfHeader(th), item));
     [menu, ...th.querySelectorAll('[data-sort-toggle]')].forEach(keepingTheColumnStill);

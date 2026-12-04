@@ -65,6 +65,9 @@ export const vanillaFrame = {
     const held = numberedGrip(rowNumber);
     await userEvent.pointer([{keys: '[MouseLeft>]', target: held}, {keys: '[/MouseLeft]', target: held}]);
   },
+  pressHeader: async (name: string): Promise<void> => {
+    await userEvent.pointer({keys: '[MouseLeft>]', target: header(name)});
+  },
   focusColumn: (name: string): void => header(name).focus(),
   focusRow: (lookback: string): void => grip(lookback).focus(),
   press,

@@ -31,6 +31,9 @@ export const liveTable = {
     .map(column => column.getAttribute('aria-label') ?? '')
     .filter(column => within(header(column)).queryByText(column) !== header(column)),
   lookbackNames: (): string[] => lanes().map(lane => ownText(lane.cells[0])),
+  pressHeader: async (name: string): Promise<void> => {
+    await userEvent.pointer({keys: '[MouseLeft>]', target: header(name)});
+  },
   announced: (): string[] => screen.getAllByRole('status', {name: 'move report'}).map(({textContent}) => textContent ?? '').filter(text => text !== ''),
   moveReports: (): HTMLElement[] => screen.getAllByRole('status', {name: 'move report'}),
   sortToggle: (column: string): HTMLElement | null => screen.queryByRole('button', {name: `sort ${column}`}),

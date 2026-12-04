@@ -1,5 +1,5 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
-import {arrows, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, Report, TableState, tableStore, tableActions, tableState, survey, travel, lifting, tableReports} from '@components/DragSortableTable/model';
+import {arrows, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting} from '@components/DragSortableTable/model';
 import {
   dressWidths,
   Given,
@@ -29,7 +29,7 @@ const columnTo = (context: MountedTable, name: string, to: number, widths: Pixel
   const from = current.indexOf(name);
   const over = survey.distanceCrossed(current, widths, from, to);
   columnShoving(context, name, to, widths);
-  context.report({about: 'column', name, landedAt: to, outOf: current.length});
+  context.store.dispatch(tableActions.columnWalkedTo(name, to, widths, current));
   settle.column(context, name, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
 };
 
@@ -51,10 +51,10 @@ const rowNudged = (context: MountedTable, row: string, {from, to, heights}: RowN
   settle.row(context, row, tableState.settlingFromSeat({x: 0, y: to > from ? -crossed : crossed}));
 };
 
-const rowTo = (context: MountedTable, row: string, to: number): void => {
+const rowTo = (context: MountedTable, row: string, {to, heights}: RowNudge): void => {
   const before = context.standing();
   tell(context.table, 'row-moved', {row, to, standing: before});
-  context.report({about: 'row', name: row, landedAt: to, outOf: before.length});
+  context.store.dispatch(tableActions.rowWalkedTo({row, label: row}, to, heights, before));
 };
 
 const rowBeside = (context: MountedTable, row: string, neighbor: string): void => {
@@ -69,9 +69,8 @@ const drop = (context: MountedTable): void => {
   const {store: hand, order, standing} = context;
   const {drag} = hand.state;
   if (has(drag)) {
-    tableReports.landing(drag.axis, tableState.orderAtLift(drag), drag.held, {name: drag.held, order: drag.axis === 'column' ? order() : standing()}).map(context.report);
     const from = tableState.settlingAt(hand.state, order(), standing());
-    hand.dispatch(tableActions.released());
+    hand.dispatch(tableActions.dropped(drag, from, {name: drag.held, order: drag.axis === 'column' ? order() : standing()}));
     if (drag.axis === 'column') {
       settle.column(context, drag.held, from);
     } else {
@@ -105,6 +104,9 @@ const dress = (context: MountedTable, previous: TableState, next: TableState): v
   if (previous.drag !== next.drag) {
     carry.dress(context, next);
   }
+  if (previous.report !== next.report) {
+    context.report(maybe(next.report));
+  }
 };
 
 const withVerbs = (parts: MountedTable): TableContext => {
@@ -114,7 +116,7 @@ const withVerbs = (parts: MountedTable): TableContext => {
     moved: moving => moved(context, moving),
     dropped: () => drop(context),
     rowNudged: (row, nudge) => rowNudged(context, row, nudge),
-    rowMoved: (row, to) => rowTo(context, row, to)
+    rowMoved: (row, nudge) => rowTo(context, row, nudge)
   };
   return context;
 };
@@ -149,7 +151,7 @@ export const dragSortable = (table: HTMLTableElement, {columns, rows}: Given): R
     rows,
     order: () => columns().map(({name}) => name),
     standing: () => rows().map(row => row.lookback.display),
-    report: (said: Report) => output.map(found => moveReport.write(found, said)),
+    report: said => output.map(found => moveReport.write(found, said)),
     table,
     body,
     lanes: frameRows.lanes(body)
