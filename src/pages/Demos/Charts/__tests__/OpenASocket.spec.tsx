@@ -9,6 +9,14 @@ const theSocketPage = chartPageAt('open-a-socket');
 const whileClosed = chartPageAt('open-a-socket', '?demos-connection=closed');
 const aSecondAndAHalf = 1500;
 
+beforeEach(() => {
+  vi.useFakeTimers({toFake: ['setInterval', 'clearInterval']});
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe('the messages, as they arrive', () => {
   test('arrive four to begin with, every one kept as a trade', async () => {
     render(<TestApp at={theSocketPage}/>);
@@ -50,14 +58,6 @@ describe('the messages, as they arrive', () => {
 });
 
 describe('the connection', () => {
-  beforeEach(() => {
-    vi.useFakeTimers({shouldAdvanceTime: true});
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   test('while open, lists a new message at the top every second and a half', async () => {
     render(<TestApp at={theSocketPage}/>);
     await openASocket.result();
