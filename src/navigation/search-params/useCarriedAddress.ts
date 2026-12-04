@@ -1,15 +1,13 @@
 import {useLocation} from 'react-router';
 import {useHydrated} from '@components';
-import {empty, maybe, not} from '@ryandur/sand';
+import {empty, maybe} from '@ryandur/sand';
 import {addressQuery} from './address-query';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
 import {placesKept} from './places-kept';
+import {queryWithout} from './query-without';
 
-const carriedWith = (shown: URLSearchParams, own: URLSearchParams): URLSearchParams => {
-  const carried = new URLSearchParams([...shown].filter(([name]) => not(own.has(name))));
-  own.forEach((value, name) => carried.append(name, value));
-  return carried;
-};
+const carriedWith = (shown: URLSearchParams, own: URLSearchParams): URLSearchParams =>
+  new URLSearchParams([...queryWithout([...own.keys()], shown), ...own]);
 
 export type CarriedAddress = {readonly address: string};
 
@@ -28,8 +26,8 @@ export const useCarriedAddress = (): Carried => {
     const [pathAndQuery, fragment] = to.split('#');
     const [path, ownQuery = ''] = pathAndQuery.split('?');
     const toward = empty(path) ? pathname : path;
-    const kept = hydrated ? placesKept.carriedOn(shown, pathname, toward) : new URLSearchParams();
-    leaving.forEach(name => kept.delete(name));
+    const carried = hydrated ? placesKept.carriedOn(shown, pathname, toward) : new URLSearchParams();
+    const kept = queryWithout(leaving, carried);
     const search = addressQuery.from(carriedWith(kept, new URLSearchParams(ownQuery)));
     return `${path}${search}${maybe(fragment).map(id => `#${id}`).orElse('')}`;
   };
