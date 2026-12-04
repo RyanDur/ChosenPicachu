@@ -177,3 +177,22 @@ describe('the group trades into buckets part', () => {
     expect(await groupTradesIntoBuckets.drawingSays('83% bought, 15 bitcoin')).toBeInTheDocument();
   });
 });
+
+describe('what a screen reader hears', () => {
+  test('no count while the feed ticks by itself', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+    await groupTradesIntoBuckets.result();
+
+    await groupTradesIntoBuckets.wait(aSecondAndAHalf * 2);
+
+    expect(await groupTradesIntoBuckets.liveRegionsCounting()).toEqual([]);
+  });
+
+  test('what the feed kept, when the reader brings a message', async () => {
+    render(<TestApp at={whileClosed}/>);
+
+    await groupTradesIntoBuckets.bringTheNextMessage();
+
+    expect(await groupTradesIntoBuckets.whatTheFeedKept()).toHaveTextContent(/^10 messages so far: /);
+  });
+});
