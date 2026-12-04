@@ -5,8 +5,6 @@ import headerSource from '@components/DragSortableTable/DraggableColumn.tsx?samp
 import rowSource from '@components/DragSortableTable/RowHeader.tsx?sample';
 
 export const eagerBuild: SortBuild = {
-  react: 'Builds/EagerTable',
-  vanilla: 'Frame/Eager.ts',
   tableSource,
   buildSource,
   headerSource,

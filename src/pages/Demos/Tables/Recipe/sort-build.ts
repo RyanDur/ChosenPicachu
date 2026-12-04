@@ -1,8 +1,6 @@
 import {Sample} from '../../Recipe';
 
 export type SortBuild = {
-  react: string;
-  vanilla: string;
   tableSource: Sample;
   buildSource: Sample;
   headerSource: Sample;
