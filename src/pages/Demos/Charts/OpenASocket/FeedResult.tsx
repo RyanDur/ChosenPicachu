@@ -11,7 +11,7 @@ export const FeedResult: FC = () => {
   const [{arrived, kept, told}] = useFeed();
   return <>
     <p className="paragraph bold">{feed.said({arrived, kept}, connection)}</p>
-    <output className="off-screen" aria-label="what the feed kept">{maybe(told).map(counts => feed.said(counts, connection)).orElse('')}</output>
+    <output className="off-screen" aria-label="what the feed kept">{maybe(told).map(snapshot => feed.said(snapshot, snapshot.connection)).orElse('')}</output>
     <p className="paragraph">A message counts only if it passes all three checks. What fails never reaches the data the
       page draws from.</p>
     <ResultLine label="How many we keep:">the newest {liveTrades.cap.toLocaleString('en-US')} trades. The feed never
