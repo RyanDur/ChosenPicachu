@@ -28,8 +28,8 @@ export const fakePeople = {
   lastName: draws.decked(lastNames),
   emailOf: (firstName: string, lastName: string): string =>
     `${firstName.toLowerCase()}.${lastName.toLowerCase()}@example.com`,
-  city: (): string => draws.rand(cities),
-  streetName: (): string => draws.rand(streets),
-  stateAbbr: (): string => draws.rand(states),
-  zipCode: (): string => String(draws.randNumber({min: 10000, max: 99999}))
+  city: (): string => draws.pick(cities),
+  streetName: (): string => draws.pick(streets),
+  stateCode: (): string => draws.pick(states),
+  zipCode: (): string => String(draws.numberBetween({min: 10000, max: 99999}))
 };
