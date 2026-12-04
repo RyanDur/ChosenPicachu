@@ -325,6 +325,14 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     expect(await bannerAtTheWindowsEdge.resultLine('For a reader who asks for less motion:')).toBeInTheDocument();
   });
 
+  test('should say nothing to a reader who asks for less motion from a link with a time and no direction, since nothing moves', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-room=with')}/>);
+
+    await bannerAtTheWindowsEdge.resultLine('Tab order:');
+
+    expect(await bannerAtTheWindowsEdge.missingResultLine('For a reader who asks for less motion:')).not.toBeInTheDocument();
+  });
+
   test('should tell a reader who asks for less motion that the banner opens in place, once a side is set', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top')}/>);
 
