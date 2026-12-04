@@ -1,6 +1,11 @@
 import {FC} from 'react';
 import {sources} from './sources';
-import {carve, Codes, lines, Mdn, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
+import {carve, Codes, Line, lines, Mdn, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
+
+const throughItsDrop = (carved: Line[]): Line[] => {
+  const drop = carved.findIndex(({text}) => text.includes('onDrop='));
+  return carved.slice(0, carved.findIndex(({text}, at) => at > drop && text.includes('}}')) + 1);
+};
 
 export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({listSource, itemSource}) =>
   <Step>
@@ -26,7 +31,8 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
-        ...carve.between(listSource, '<ol aria-label="sortable list"', '}}'), lines.blank,
+        ...throughItsDrop(carve.between(listSource, '<ol aria-label="sortable list"', 'className="sortable-list')),
+        lines.blank,
         ...carve.unit(sources.dragSort, 'const accepts'), lines.blank,
         ...carve.between(itemSource, 'onDragOver={event => {', '    }}')
       ]}/>
