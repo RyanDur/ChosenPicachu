@@ -1,18 +1,18 @@
-import {maybe, not} from '@ryandur/sand';
+import {not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 type MenuChoice = 'ascending' | 'descending' | 'reset';
 
-const table = (): HTMLTableElement => maybe(document.querySelector('table')).either(found => found, () => {
-  throw new Error('no table');
-});
+const table = (): HTMLElement => screen.getAllByRole('table')[0];
 const ownText = (cell: Element): string =>
   cell.getAttribute('aria-label')
   ?? [...cell.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent ?? '').join('').trim();
-const lanes = (): HTMLTableRowElement[] => [...table().tBodies[0].rows];
-const rowOf = (lookback: string): HTMLTableRowElement => {
-  const row = lanes().find(lane => ownText(lane.cells[0]) === lookback);
+const lookbackOf = (lane: HTMLElement): string => ownText(within(lane).getByRole('rowheader'));
+const lanes = (): HTMLElement[] => within(table()).getAllByRole('row')
+  .filter(row => within(row).queryAllByRole('rowheader').length > 0);
+const rowOf = (lookback: string): HTMLElement => {
+  const row = lanes().find(lane => lookbackOf(lane) === lookback);
   if (row) return row;
   throw new Error(`no row for ${lookback}`);
 };
@@ -28,7 +28,7 @@ export const liveTable = {
   columnsNotReadingTheirName: (): string[] => within(table()).getAllByRole('columnheader')
     .map(column => column.getAttribute('aria-label') ?? '')
     .filter(column => within(header(column)).queryByText(column) !== header(column)),
-  lookbackNames: (): string[] => lanes().map(lane => ownText(lane.cells[0])),
+  lookbackNames: (): string[] => lanes().map(lookbackOf),
   pressHeader: async (name: string): Promise<void> => {
     await userEvent.pointer({keys: '[MouseLeft>]', target: header(name)});
   },
