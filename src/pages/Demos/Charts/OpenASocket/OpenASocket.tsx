@@ -13,6 +13,7 @@ import {FeedProvider} from './FeedProvider';
 import {ConnectionChoice} from './ConnectionChoice';
 import {FeedLog} from './FeedLog';
 import {FeedResult} from './FeedResult';
+import {FeedTold} from './FeedTold';
 import {SocketListing} from './SocketListing';
 import exchangeSource from '../../Market/exchange.ts?sample';
 import coinbaseSource from '../../Market/coinbase.ts?sample';
@@ -24,7 +25,7 @@ import './OpenASocket.css';
 const exhibitName = 'The messages, as they arrive';
 
 const TheFeed: FC = () =>
-  <FeedProvider><section className="open-a-socket">
+  <section className="open-a-socket">
     <p className="paragraph">A page usually asks and the server answers, once. We open a <DemoLink
       to={chartsBook.address(chartsBook.drawTheChart)}><code className="monospaced">WebSocket</code></DemoLink> to the
       exchange and ask for one product’s matches. A match is one trade.</p>
@@ -37,7 +38,7 @@ const TheFeed: FC = () =>
     <SocketListing/>
     <WorkingCode paths={[coinbaseSource.path, exchangeSource.path, liveTradesSource.path]}/>
     <FeedResult/>
-  </section></FeedProvider>;
+  </section>;
 
 export const OpenASocket: FC = () => {
   const {place, previous, next} = chartsBookPlace.of(chartsBook.openASocket);
@@ -51,13 +52,14 @@ export const OpenASocket: FC = () => {
   return <ThePart value={part}><PartSection>
     <PartItself>
       <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.openASocket].says}</p></PartOpening>
-      <section className="part-demo tutorials">
+      <section className="part-demo tutorials"><FeedProvider>
         <Exhibit name={exhibitName}>
           <TheFeed/>
           <ExhibitFoot><strong className="bold">{`${exhibitName}.`}</strong> A connection that stays open, and the
             three checks every message has to pass.</ExhibitFoot>
         </Exhibit>
-      </section>
+        <FeedTold/>
+      </FeedProvider></section>
       <PartFoot/>
     </PartItself>
   </PartSection></ThePart>;
