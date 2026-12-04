@@ -1,6 +1,6 @@
 export {MenuRecipe} from './MenuRecipe';
 export {ColumnOpening} from './ColumnOpening';
-export {ColumnRecipe} from './ColumnRecipe';
+export {ColumnListings} from './ColumnListings';
 export {RowOpening} from './RowOpening';
 export {RowRecipe} from './RowRecipe';
 export {ResizeRecipe} from './ResizeRecipe';

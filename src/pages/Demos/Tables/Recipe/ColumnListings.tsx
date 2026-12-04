@@ -1,5 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode, carve, lines} from '../../Recipe';
+import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {useControls} from '../../Controls';
 import {World} from '../../ReaderSettings';
 import {tableParts} from '../part-pages';
@@ -27,7 +27,7 @@ const rowPart = tableTutorials.ordinalOf('row');
 
 const scriptHeading = 'Script · under each piece, what it means and when it runs';
 
-const storePieces = <>
+const sharedPieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'export type Arrangement = {'), lines.blank,
@@ -91,7 +91,7 @@ const storePieces = <>
 
 const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={scriptHeading}>
-    {storePieces}
+    {sharedPieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(draggableColumnSource, 'const lift = (grab'),
@@ -132,7 +132,7 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={scriptHeading}>
-    {storePieces}
+    {sharedPieces}
     <Piece>
       <PieceCode><InkedLines label="TS"
         lines={carve.between(eagerSource, 'frameColumns.headers(table).forEach(th => {', '});')}/></PieceCode>
@@ -221,16 +221,16 @@ const markupPieces = <AnnotatedListing heading="HTML · under each piece, what i
   </Piece>
 </AnnotatedListing>;
 
-const storeCode = [arrangementSource, marketReadsSource, liftSource, surveySource];
+const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...storeCode, draggableColumnSource, aggregationsSource, rowSource, placingSource, reportSource, sortableCss]
+  react: [...sharedCode, draggableColumnSource, aggregationsSource, rowSource, placingSource, reportSource, sortableCss]
     .map(({path}) => path),
-  vanilla: [...storeCode, eagerSource, carrySource, bootSource, frameColumnsSource, reportSource, sortableCss,
+  vanilla: [...sharedCode, eagerSource, carrySource, bootSource, frameColumnsSource, reportSource, sortableCss,
     frameHtml].map(({path}) => path)
 };
 
-export const ColumnRecipe: FC = () => {
+export const ColumnListings: FC = () => {
   const {world} = useControls();
   return <>
     {scriptPieces[world]}

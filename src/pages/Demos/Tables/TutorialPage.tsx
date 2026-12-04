@@ -7,7 +7,7 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {Aggregations} from './Aggregations';
 import {Tutorial, tableTutorials} from './tutorial-pages';
-import {ColumnOpening, ColumnRecipe, MenuRecipe, ResizeRecipe, RowOpening, RowRecipe} from './Recipe';
+import {ColumnListings, ColumnOpening, MenuRecipe, ResizeRecipe, RowOpening, RowRecipe} from './Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {tableParts} from './part-pages';
 import {tablesBook} from './tables-book';
@@ -18,7 +18,7 @@ import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {StillTableAbove} from './StillTableAbove';
 
 const recipes: Record<Tutorial, FC> = {
-  column: ColumnRecipe,
+  column: ColumnListings,
   row: RowRecipe,
   menu: MenuRecipe,
   resize: ResizeRecipe
