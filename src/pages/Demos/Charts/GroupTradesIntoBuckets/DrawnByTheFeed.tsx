@@ -7,6 +7,8 @@ import {chartsBook} from '../charts-book';
 import {useControls} from '../../Controls';
 import {theBuckets} from './the-buckets';
 
+const pastPart = chartsBook.joinThePast;
+
 const FeedDrawnCharts: FC<PropsWithChildren> = ({children}) => {
   const [{arrived}] = useFeed();
   return <ChartDrawings.Provider value={theBuckets.drawnAfter(arrived)}>{children}</ChartDrawings.Provider>;
@@ -42,7 +44,7 @@ export const DrawnByTheFeed: FC = () => {
     <TradesSoFar/>
     <p className="caption ink"><strong className="bold">In this drawing:</strong> the trades are made up, and one
       arrives every second or two while the connection is open. The built page draws from Coinbase. The minutes fetched
-      in <DemoLink to={chartsBook.address(chartsBook.joinThePast)}>part {chartsBook.ordinalOf(chartsBook.joinThePast)}
-    </DemoLink> carry a volume but no sides, so pressure and the pie count only the live trades.</p>
+      in <DemoLink to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink> carry a volume
+      but no sides, so pressure and the pie count only the live trades.</p>
   </section>;
 };
