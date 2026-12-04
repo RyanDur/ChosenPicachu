@@ -14,3 +14,7 @@
 .story-card {
   padding: var(--base-x-1_5) var(--base-x-2);
 }
+
+.story-example {
+  padding: var(--base) var(--base-x-1_5);
+}

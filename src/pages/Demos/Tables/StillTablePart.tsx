@@ -29,6 +29,7 @@ import recentTradesSource from '../Market/recent-trades.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
 import cellsSource from '../Market/cells.ts?sample';
 import {StillExhibit} from './StillExhibit';
+import {Example, HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {StillTableInItsWorld} from './StillTableInItsWorld';
 import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
@@ -217,4 +218,26 @@ const TheCode: FC = () => {
   </>;
 };
 
-export const StillTablePart: FC = () => <StillExhibit>{opening}<StillTableInItsWorld/><TheCode/></StillExhibit>;
+const examples: readonly Example[] = [
+  {
+    given: 'the trader opens the page',
+    when: 'the table shows',
+    then: 'each measure has a column and each period has a row, with a name on both.'
+  },
+  {given: 'a number in the table becomes longer', when: 'the table shows it', then: 'no column changes its width.'},
+  {
+    given: 'the trader uses a screen reader',
+    when: 'they move to a number',
+    then: 'they hear its period and its measure with it.'
+  }
+];
+
+export const StillTablePart: FC = () => <>
+  <StoryThisPartBuilds story="the-still-table"/>
+  <HowWeWillKnow examples={examples}/>
+  <StillExhibit>{opening}<StillTableInItsWorld/><TheCode/></StillExhibit>
+  <WhatWePutInFrontOfTheTrader>A table with their periods and their measures, holding numbers that do not move yet.
+    We go through the three examples with them. We also ask two things the sketch left open: whether these are the
+    measures they compare, and whether these are the periods they look back over. What they say confirms this story or
+    changes it before we build the next.</WhatWePutInFrontOfTheTrader>
+</>;

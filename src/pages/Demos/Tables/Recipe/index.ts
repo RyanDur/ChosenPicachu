@@ -12,3 +12,6 @@ export {Term} from './Term';
 export {TradePath} from './TradePath';
 export {TradePathBeforeTheFirstTrade} from './TradePathBeforeTheFirstTrade';
 export {StoreRecipe} from './StoreRecipe';
+export {StoryThisPartBuilds} from './StoryThisPartBuilds';
+export {HowWeWillKnow, type Example} from './HowWeWillKnow';
+export {WhatWePutInFrontOfTheTrader} from './WhatWePutInFrontOfTheTrader';
