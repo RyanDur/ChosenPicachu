@@ -52,6 +52,7 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.between(coinbaseSource, '.mBind(toTrade);', '.mBind(toTrade);'), lines.blank,
+      ...carve.unit(coinbaseSource, 'const numberIn'), lines.blank,
       ...carve.unit(coinbaseSource, 'const toTrade')
     ]}/></PieceCode>
     <PieceNote when="Runs on every message that is a match.">Check 3: are its numbers real? Number and Date.parse hand

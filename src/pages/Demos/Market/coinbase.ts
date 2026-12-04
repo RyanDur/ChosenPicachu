@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {attempt, Maybe, maybe, nothing} from '@ryandur/sand';
+import {attempt, has, Maybe, maybe, nothing} from '@ryandur/sand';
 
 const tradeFields = {
   trade_id: schema.number,
@@ -33,10 +33,12 @@ const subscribeTo = (product: string): string => JSON.stringify({
   channels: [{name: 'matches', product_ids: [product]}]
 });
 
+const numberIn = (text: string): number => has(text.trim()) ? Number(text) : Number.NaN;
+
 const toTrade = (row: TradeRow): Maybe<Trade> => {
-  const price = Number(row.price);
+  const price = numberIn(row.price);
   const tradedAt = Date.parse(row.time);
-  const size = Number(row.size);
+  const size = numberIn(row.size);
   return Number.isNaN(price) || Number.isNaN(tradedAt) || Number.isNaN(size)
     ? nothing()
     : maybe({id: row.trade_id, price, tradedAt, size, takerSide: takerSideOf(row.side)});
