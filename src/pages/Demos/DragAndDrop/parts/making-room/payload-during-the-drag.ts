@@ -2,7 +2,7 @@ import {maybe} from '@ryandur/sand';
 import {EventsSent} from '../events-sent';
 import {ThreeItems} from '../three-items';
 
-const before = 'drag an item, and this line says what dragover could read.';
+const beforeAnyDrag = 'drag an item, and this line says what dragover could read.';
 
 const nothingBack = ({started}: EventsSent): string => maybe(started)
   .map(start => start === 'outside' ? '' : ` The lifted item, ${start.on}, came from our own script.`)
@@ -11,6 +11,6 @@ const nothingBack = ({started}: EventsSent): string => maybe(started)
 
 const told = ({read, sent}: ThreeItems): string => maybe(read)
   .map(text => text === '' ? nothingBack(sent) : `dragover read “${text}” from it.`)
-  .orElse(before);
+  .orElse(beforeAnyDrag);
 
 export const payloadDuringTheDrag = {told};
