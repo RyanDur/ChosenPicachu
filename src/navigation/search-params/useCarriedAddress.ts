@@ -13,15 +13,14 @@ export type CarriedAddress = {readonly address: string};
 type Toward = {toward: (to: string) => CarriedAddress};
 
 type Carried = Toward & {
-  without: (names: string[]) => Toward;
-  addressOf: (to: string | CarriedAddress) => string;
+  without: (names: readonly string[]) => Toward;
 };
 
 export const useCarriedAddress = (): Carried => {
   const shown = useSearchParamsOnceHydrated();
   const {pathname} = useLocation();
   const hydrated = useHydrated();
-  const carriedTo = (to: string, leaving: string[] = []): string => {
+  const carriedTo = (to: string, leaving: readonly string[] = []): string => {
     const [pathAndQuery, fragment] = to.split('#');
     const [path, ownQuery = ''] = pathAndQuery.split('?');
     const toward = empty(path) ? pathname : path;
@@ -32,7 +31,6 @@ export const useCarriedAddress = (): Carried => {
   };
   return {
     toward: to => ({address: carriedTo(to)}),
-    without: names => ({toward: to => ({address: carriedTo(to, names)})}),
-    addressOf: to => typeof to === 'string' ? carriedTo(to) : to.address
+    without: names => ({toward: to => ({address: carriedTo(to, names)})})
   };
 };
