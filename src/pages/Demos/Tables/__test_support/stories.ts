@@ -2,6 +2,7 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {inDocumentOrder} from '@__test_support/reading-order';
+import {storiesHeading} from '@pages/Demos/headings';
 
 const theStories = (): HTMLElement => screen.getByRole('list', {name: 'the stories'});
 
@@ -16,7 +17,13 @@ export const tableStories = {
   headings: (): string[] => within(theStories()).getAllByRole('heading', {level: 3}).map(heading => heading.textContent ?? ''),
   paragraphsOf: (story: number): string[] => within(within(theStories()).getAllByRole('listitem')[story - 1])
     .getAllByRole('paragraph').map(paragraph => paragraph.textContent ?? ''),
-  paragraphs: (): string[] => screen.getAllByRole('paragraph').map(paragraph => paragraph.textContent ?? ''),
+  paragraphs: (): string[] => {
+    const part = within(screen.getByRole('region', {name: storiesHeading.title}));
+    const foot = part.getByRole('navigation', {name: 'Parts, in order'});
+    return part.getAllByRole('paragraph')
+      .filter(paragraph => inDocumentOrder(paragraph, foot) < 0)
+      .map(paragraph => paragraph.textContent ?? '');
+  },
   followToItsPart: (story: number): Promise<void> =>
     userEvent.click(within(within(theStories()).getAllByRole('listitem')[story - 1]).getByRole('link')),
   wholeStory: (): HTMLElement => screen.getByRole('region', {name: 'The story'}),
