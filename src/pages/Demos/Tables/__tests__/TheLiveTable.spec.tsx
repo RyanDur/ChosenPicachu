@@ -111,9 +111,9 @@ describe('the live table on its part', () => {
   test('the path’s table counts only the cells that leave their dash once an empty recent past arrives', async () => {
     await theLivePartStreaming();
 
-    const table = await tradePath.step('5 · the table');
+    const tableStep = await tradePath.step('5 · the table');
 
-    await waitFor(() => expect(table).toHaveTextContent('20 of 30 cells written'));
+    await waitFor(() => expect(tableStep).toHaveTextContent('20 of 30 cells written'));
   });
 
   test('links to the charts part that opens the socket', async () => {
