@@ -7,7 +7,7 @@ import {tableParts, tableTutorials} from './Tables';
 import {accordionParts} from './Accordions/part-pages';
 import {zIndexParts} from './ZIndexDemo/part-pages';
 import {chartsBook} from './Charts';
-import {dragSortBook} from './DragAndDrop/drag-sort-book';
+import {dragSortBook} from './DragAndDrop';
 
 export type Demo = {topic: DemoTopics; pageName: string; listed: Listing};
 
