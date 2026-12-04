@@ -10,7 +10,7 @@ const shownAtOnce = 6;
 
 const initial: Feed = {arrived: 4};
 
-const messageArrived: FeedAction = {type: 'messageArrived'};
+const messageArrived = (): FeedAction => ({type: 'messageArrived'});
 
 const reduce = (feed: Feed, action: FeedAction): Feed => {
   switch (action.type) {
