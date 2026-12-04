@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, pageFoot} from '@pages/Demos/__test_support';
-import {groupTradesIntoBuckets} from '@pages/Demos/Charts/__test_support';
+import {chartChooser, groupTradesIntoBuckets} from '@pages/Demos/Charts/__test_support';
 
 const theBucketsPage = chartPageAt('group-trades-into-buckets');
 const whileClosed = chartPageAt('group-trades-into-buckets', '?demos-connection=closed');
@@ -127,5 +127,45 @@ describe('the group trades into buckets part', () => {
     await pageFoot.follow('Next: 5. Price line');
 
     expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
+  });
+
+  test('offers the chart chooser, and keeps the chosen chart in the address', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    await chartChooser.choose('candles');
+
+    expect(await appAddress.movedOnFrom(theBucketsPage)).toBe(`${theBucketsPage}?demos-builds=candles`);
+  });
+
+  test('draws the chart the reader chose', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+
+    expect(await groupTradesIntoBuckets.drawingNamed('The drawing · 240 across, 80 down, and the volume under it'))
+      .toBeInTheDocument();
+  });
+
+  test('stretches the candles’ wicks to the lowest price traded, below the lowest close', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+
+    expect(await groupTradesIntoBuckets.drawingSays(/^lowest: 96\. /)).toBeInTheDocument();
+  });
+
+  test('stretches the candles’ wicks to the highest price traded', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+
+    expect(await groupTradesIntoBuckets.drawingSays('highest: 107')).toBeInTheDocument();
+  });
+
+  test('draws the pressure of the live trades, with no sides for the fetched buckets', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
+
+    expect(await groupTradesIntoBuckets.drawingSays('above the line: bought. The tallest side is 5 bitcoin.'))
+      .toBeInTheDocument();
+  });
+
+  test('cuts the pie from what the live trades bought and sold', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
+
+    expect(await groupTradesIntoBuckets.drawingSays('81% bought, 13 bitcoin')).toBeInTheDocument();
   });
 });

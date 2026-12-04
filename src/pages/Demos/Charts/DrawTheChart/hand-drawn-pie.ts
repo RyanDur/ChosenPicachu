@@ -11,10 +11,12 @@ export type PieDrawing = {
 const added = (totals: SideTotals, {bought, sold}: MadeUpBucket): SideTotals =>
   ({bought: totals.bought + bought, sold: totals.sold + sold});
 
-const ofBuckets = (count: number): PieDrawing => {
-  const totals = madeUpBuckets.slice(0, count).reduce(added, {bought: 0, sold: 0});
+const ofTotals = (totals: SideTotals): PieDrawing => {
   const cut = pieShapes.sideWedges(totals);
   return {totals, cut, percents: pieShapes.wholePercents(cut)};
 };
 
-export const handDrawnPie = {ofBuckets};
+const ofBuckets = (count: number): PieDrawing =>
+  ofTotals(madeUpBuckets.slice(0, count).reduce(added, {bought: 0, sold: 0}));
+
+export const handDrawnPie = {ofTotals, ofBuckets};
