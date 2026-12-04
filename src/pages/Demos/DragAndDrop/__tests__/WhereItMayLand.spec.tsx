@@ -1,6 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
+import {repository} from '@navigation';
 import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {whereItMayLand} from '@pages/Demos/DragAndDrop/__test_support';
 
@@ -33,5 +34,103 @@ describe('the drag sort tab’s second part, where it may land, on its own page'
     await pageFoot.follow('Next tab: Charts');
 
     expect(appAddress.shown()).toBe(demosAt('charts'));
+  });
+});
+
+describe('the list that takes a drop', () => {
+  test('should stand in the second part', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    expect(await whereItMayLand.exhibitIn()).toBeInTheDocument();
+  });
+
+  test('should open with the items accepting the drop', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    expect(await whereItMayLand.chosen()).toHaveAccessibleName('accept the drop');
+  });
+
+  test('should keep refusing the drop in the address, so a copied link opens the same way', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    await whereItMayLand.theItems('refuse the drop');
+
+    expect(appAddress.search()).toHaveTextContent('?demos-the-items=refuse');
+  });
+
+  test('should open refusing the drop from a link that chose it', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt, '?demos-the-items=refuse')}/>);
+
+    expect(await whereItMayLand.chosen()).toHaveAccessibleName('refuse the drop');
+  });
+
+  test('should say the picture stays down and a drop event arrives, when the items accept the drop', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    expect(await whereItMayLand.verdict()).toHaveTextContent(/^Drag an item over another and let go: the picture stays down, and a drop event arrives\. The order does not change yet\.$/);
+  });
+
+  test('should say the drag is called off and no drop event arrives, when the items refuse the drop', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt, '?demos-the-items=refuse')}/>);
+
+    expect(await whereItMayLand.verdict()).toHaveTextContent(/^Let go, and the drag is called off: the item stays where it was, and no drop event arrives\.$/);
+  });
+
+  test('should tell how the browser treats the drop in other words once the items refuse it', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+    const whenAccepted = (await whereItMayLand.how()).textContent;
+
+    await whereItMayLand.theItems('refuse the drop');
+
+    expect((await whereItMayLand.how()).textContent).not.toBe(whenAccepted);
+  });
+
+  test('should say what the drop handler does when the items accept the drop', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    await whereItMayLand.verdict();
+
+    expect(await whereItMayLand.dropHandler()).toBeInTheDocument();
+  });
+
+  test('should say nothing of a drop handler when the items refuse the drop', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt, '?demos-the-items=refuse')}/>);
+
+    await whereItMayLand.verdict();
+
+    expect(await whereItMayLand.dropHandler()).not.toBeInTheDocument();
+  });
+
+  test('should say no events have been sent before a drag', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    expect(await whereItMayLand.eventsSent()).toHaveTextContent(/^Events the browser sent none yet$/);
+  });
+
+  test('should mark something in its script when the items accept the drop', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    expect(await whereItMayLand.marksInTheScript()).not.toEqual([]);
+  });
+
+  test('should mark nothing in its script when the items refuse the drop', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt, '?demos-the-items=refuse')}/>);
+
+    expect(await whereItMayLand.marksInTheScript()).toEqual([]);
+  });
+
+  test('should link its working code to the kept item on GitHub', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    expect(await whereItMayLand.workingCode()).toEqual([
+      ['DragAndDrop/items/KeepItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/KeepItem.tsx')]
+    ]);
+  });
+
+  test('should sum itself up at its foot', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    expect(await whereItMayLand.foot()).toHaveTextContent(
+      /^The list that takes a drop\. Three draggable items that refuse a drop, then accept one\.$/);
   });
 });

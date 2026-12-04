@@ -6,8 +6,16 @@ import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DragSortPage, dragSortBook} from './drag-sort-book';
 import {WhereItMayLandIntroduction} from './WhereItMayLand';
+import {TheListThatTakesADrop} from './TheListThatTakesADrop';
 
-const introductions: Record<DragSortPage, ReactNode> = {'where-it-may-land': <WhereItMayLandIntroduction/>};
+type PartWriting = {
+  readonly introduction: ReactNode;
+  readonly exhibit: ReactNode;
+};
+
+const partWritings: Record<DragSortPage, PartWriting> = {
+  'where-it-may-land': {introduction: <WhereItMayLandIntroduction/>, exhibit: <TheListThatTakesADrop/>}
+};
 
 export const PartPage: FC<{readonly page: DragSortPage}> = ({page}) => {
   const part = dragSortBook.pages[page];
@@ -20,7 +28,8 @@ export const PartPage: FC<{readonly page: DragSortPage}> = ({page}) => {
   }}>
     <PartSection>
       <PartItself>
-        <PartOpening>{introductions[page]}</PartOpening>
+        <PartOpening>{partWritings[page].introduction}</PartOpening>
+        <section className="part-demo">{partWritings[page].exhibit}</section>
         <PartFoot/>
       </PartItself>
     </PartSection>

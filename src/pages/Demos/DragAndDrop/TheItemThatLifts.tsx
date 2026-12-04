@@ -3,7 +3,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import '../LittleWindow.css';
-import './TheItemThatLifts.css';
+import './DragExhibit.css';
 
 const kindsOfItem = ['plain', 'draggable'] as const;
 
@@ -46,7 +46,7 @@ export const TheItemThatLifts: FC = () => {
   const {verdict, how} = told[kindOfItem];
 
   return <Exhibit name="The item that lifts">
-    <figure className="the-item-that-lifts code-beside-window field">
+    <figure className="drag-exhibit code-beside-window field">
       <p className="paragraph">An ordered list holds the items, because their position is their meaning. To let one
         be dragged we need no script. <code className="monospaced">draggable</code> is an attribute, a setting written
         on the element, and it tells the browser that the element may be lifted. A keyboard can’t lift it. The
@@ -57,7 +57,7 @@ export const TheItemThatLifts: FC = () => {
         <figcaption className="little-bar caption uppercase field hairline-rule-below">
           The window · press an item and pull</figcaption>
         <section className="little-view">
-          <ol className="lifting-items">
+          <ol className="three-items">
             {letters.map(letter =>
               <li className="little-box plan-blue hairline-outline rounded-corners" key={letter}
                 draggable={lifts ? true : undefined}>{letter}</li>)}
