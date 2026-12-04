@@ -25,10 +25,10 @@ type UpdateOptions = NavigateOptions & {
 };
 
 const decodeParams = <T>(decoders: ParamDecoders<T>, raw: Record<string, unknown>): Partial<T> => {
-  const named = new Map(Object.entries<schema.Decoder<unknown>>(decoders));
-  const fitting = Object.fromEntries(Object.entries(raw)
-    .filter(([key, value]) => maybe(named.get(key)).map(decoder => decoder.is(value)).orElse(false)));
-  return schema.object({optional: decoders}).forceDecode(fitting);
+  const decoderByName = new Map(Object.entries<schema.Decoder<unknown>>(decoders));
+  const accepted = Object.fromEntries(Object.entries(raw)
+    .filter(([name, value]) => maybe(decoderByName.get(name)).map(decoder => decoder.is(value)).orElse(false)));
+  return schema.object({optional: decoders}).forceDecode(accepted);
 };
 
 type Given<T, D> = Partial<T> & Required<Pick<T, keyof D & keyof T>>;
