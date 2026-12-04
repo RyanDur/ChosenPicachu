@@ -113,9 +113,9 @@ const storePieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(heldTradesSource, 'const rows ='), lines.blank,
-      ...carve.unit(heldTradesSource, 'const marked ='), lines.blank,
+      ...carve.unit(heldTradesSource, 'const markedAgainstLastShown ='), lines.blank,
       ...carve.unit(heldTradesSource, 'const rowsComparedAgainst ='), lines.blank,
-      ...carve.unit(heldTradesSource, 'const rowsMarked ='), lines.blank,
+      ...carve.unit(heldTradesSource, 'const markedAgainstWhatTheLiveTableShowed ='), lines.blank,
       ...carve.unit(heldTradesSource, 'export const heldTrades =')
     ]}/></PieceCode>
     <PieceNote when="Runs each time the state changes.">The rows are worked out when they are asked for. The store

@@ -18,19 +18,19 @@ type Shown = Held & {
 const rows = ({history, streamed, agedOut}: Held): readonly Measures[] =>
   tradeTotals.perLookback(recentTrades.hydrated(history, streamed), agedOut).map(cells.from);
 
-const marked = (shown: Shown): readonly Measures[] => rows(shown).map((now, at) =>
+const markedAgainstLastShown = (shown: Shown): readonly Measures[] => rows(shown).map((now, at) =>
   maybe(shown.markedRowsLastShown[at]).map(was => cells.markedAgainst(was, now)).orElse(now));
 
 const rowsComparedAgainst = (shown: Shown): readonly Measures[] =>
   shown.historySettledSinceLastDelivery ? cells.waiting : shown.markedRowsLastShown;
 
-const rowsMarked = (shown: Shown): readonly Measures[] =>
-  marked({...shown, markedRowsLastShown: rowsComparedAgainst(shown)});
+const markedAgainstWhatTheLiveTableShowed = (shown: Shown): readonly Measures[] =>
+  markedAgainstLastShown({...shown, markedRowsLastShown: rowsComparedAgainst(shown)});
 
 export const heldTrades = {
   none: {history: [], streamed: [], agedOut: tradeTotals.noTally} satisfies Held,
   rows,
-  marked,
+  markedAgainstLastShown,
   rowsComparedAgainst,
-  rowsMarked
+  markedAgainstWhatTheLiveTableShowed
 };

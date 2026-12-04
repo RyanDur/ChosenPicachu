@@ -54,7 +54,7 @@ const settled = (trades: TradesState, history: readonly Trade[], streamed: reado
     history: history.filter(fresh),
     streamed: streamed.filter(fresh),
     agedOut,
-    markedRowsLastShown: heldTrades.rowsMarked(trades),
+    markedRowsLastShown: heldTrades.markedAgainstWhatTheLiveTableShowed(trades),
     historySettledSinceLastDelivery: false
   };
 };
