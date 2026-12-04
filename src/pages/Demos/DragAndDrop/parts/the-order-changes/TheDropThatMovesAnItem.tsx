@@ -101,7 +101,7 @@ export const TheDropThatMovesAnItem: FC = () => {
       <ThreeItemsWindow key={drop} accepts moves={drop === 'moves'}/>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[drop]}/>
-      <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>
+      <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>
       <Verdict aria-label="what the drop does">{verdict}</Verdict>
       <output aria-label="how the list treats the drop" className="paragraph">{how}</output>
       {drop === 'moves' && <ResultLine label="When we can read it:">once the drag starts, the browser seals the
