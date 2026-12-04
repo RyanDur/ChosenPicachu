@@ -8,9 +8,9 @@ import {useThreeItemsRules} from './ThreeItemsRules';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
 
-const hoverIn = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
+const dragoverAt = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
   const {left, width} = currentTarget.getBoundingClientRect();
-  return {pointer: clientX, left, width, drawnAt};
+  return {pointerX: clientX, left, width, drawnAt};
 };
 
 export const ThreeItemsWindow: FC = () => {
@@ -39,7 +39,7 @@ export const ThreeItemsWindow: FC = () => {
                 event.dataTransfer.dropEffect = 'move';
               }
               dispatch(threeItems.over(letter, {
-                hover: makesRoom ? hoverIn(event, drawnAt) : undefined,
+                dragover: makesRoom ? dragoverAt(event, drawnAt) : undefined,
                 read: readsOnDragOver ? event.dataTransfer.getData('text/plain') : undefined
               }));
             }}
