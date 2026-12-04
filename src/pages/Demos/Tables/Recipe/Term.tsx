@@ -9,7 +9,7 @@ export type Word =
 
 const definitions: Record<Word, ReactNode> = {
   survey: 'the one measurement taken at the grab: the table’s box and the size of everything that can move',
-  settle: 'the reorder once the pointer is far enough into a neighbor, and the shove it passes to the neighbors it crossed',
+  settle: 'the moved column or row taking its new seat, once the pointer is far enough into a neighbor',
   seats: 'the rows’ order: a row keeps its key while its seat changes',
   share: 'a column’s slice of the table’s width: a fraction, not a pixel',
   reconcile: 'changing the page’s elements to match the state, touching only the ones that differ',

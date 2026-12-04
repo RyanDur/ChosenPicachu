@@ -286,7 +286,7 @@ const RankStory: FC = () => {
                 ...carve.unit(arrangementSource, 'const sortEnded'), lines.blank,
                 ...carve.between(arrangementSource, "case 'rowMoved':", "case 'rowMoved':"), lines.blank,
                 ...carve.unit(buildSource, 'const rowBeside = '),
-                lines.aside('// the strike and the nudge each carry the standing in their own action; the sort ends as the row moves')
+                lines.aside('// the pointer’s move and the arrow key’s nudge each carry the standing in their own action; the sort ends as the row moves')
               ]}/>}
           </Codes>
         </Reveal>
