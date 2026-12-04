@@ -203,7 +203,7 @@ const markupPieces = <AnnotatedListing heading="HTML · under each piece, what i
       ...carve.between(frameHtml, '<table class="sortable', '<table class="sortable'), lines.blank,
       ...carve.between(frameHtml, '<th scope="col" class="trades', 'data-column="trades"'),
       lines.aside(`    <!-- … the sort button and its menu, from part ${sortMenuPart}, and the resize handle, from part ${resizePart} -->`), lines.plain('</th>'),
-      lines.blank,
+      lines.aside('  <!-- … the rest of the table -->'), lines.plain('</table>'), lines.blank,
       ...carve.between(frameHtml, '<output class="off-screen"', '<output class="off-screen"')
     ]}/></PieceCode>
     <PieceNote when="Never changes.">What this story adds to the HTML of part {tableParts.told('the-still-table')
