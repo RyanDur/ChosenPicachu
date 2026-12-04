@@ -81,7 +81,8 @@ const PriceStory: FC = () =>
           <Says>The trades reach the store in batches: one each time the browser paints, one every 1,500 trades while
             the tab is hidden, and one with whatever is left when the feed closes. The same store holds the last hour
             for <DemoLink to={liveTableAt}>the Tables tab’s live table</DemoLink>. The store also keeps the last
-            delivery, which the path above the Tables tab’s live table names.</Says>
+            delivery. The React world’s path above the live table names this store’s last delivery. The vanilla frame
+            keeps its own.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
