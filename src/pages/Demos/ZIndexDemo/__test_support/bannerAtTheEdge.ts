@@ -1,6 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {exhibitReads} from './exhibit-reads';
+import {exhibitSamples} from '@pages/Demos/__test_support';
 
 type Step = '1 · Written in a card' | '2 · Moved to the page' | '3 · A bigger number arrives';
 
@@ -17,7 +17,7 @@ export const bannerAtTheEdge = {
   verdict: async (): Promise<HTMLElement> => within(await find()).getByRole('status', {name: 'what the browser drew'}),
   line: async (label: string): Promise<HTMLElement> => within(await find()).getByRole('status', {name: label}),
   whereWeMeetIt: async (): Promise<HTMLElement> => within(await find()).getByRole('definition'),
-  marksInTheCss: async (): Promise<HTMLElement[]> => exhibitReads.marksIn(exhibitReads.cssSamples(await find())),
+  marksInTheCss: async (): Promise<HTMLElement[]> => exhibitSamples.marksIn(exhibitSamples.css(await find())),
   markedWordsInTheHtml: async (): Promise<string[]> =>
-    exhibitReads.markedWords(exhibitReads.marksIn(exhibitReads.htmlSamples(await find())))
+    exhibitSamples.markedWords(exhibitSamples.marksIn(exhibitSamples.html(await find())))
 };

@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {exhibitReads} from './exhibit-reads';
+import {exhibitSamples} from '@pages/Demos/__test_support';
 
 const named = {name: 'What card A wears'};
 
@@ -17,5 +17,5 @@ export const cardAWears = {
   wear,
   putOn: async (exhibit: HTMLElement, worn: string): Promise<void> => userEvent.click(wear(exhibit, worn)),
   markedWords: (exhibit: HTMLElement): string[] =>
-    exhibitReads.markedWords(exhibitReads.marksIn(exhibitReads.cssSamples(exhibit)))
+    exhibitSamples.markedWords(exhibitSamples.marksIn(exhibitSamples.css(exhibit)))
 };
