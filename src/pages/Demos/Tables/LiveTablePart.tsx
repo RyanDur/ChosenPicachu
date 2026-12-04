@@ -95,9 +95,10 @@ const storePieces = <>
     <PieceCode><InkedLines label="TS" lines={carve.unit(marketSliceSource, 'const tradesReducer =')}/></PieceCode>
     <PieceNote when="Runs on every action.">The <Term word="reducer">reducer</Term> takes the trades as they were
       and an action, and returns the trades as they now are. New trades join the stream, and the store keeps the last
-      delivery, how many trades came and the newest, for the path above the table. The recent past arrives or is
-      refused. <code className="monospaced">settled</code> keeps the last hour, and counts the session’s older
-      trades as one tally.</PieceNote>
+      delivery, how many trades came and the newest, for the path above the table. The recent past arrives, is
+      refused or is never asked for. Each of the three also records that the recent past has settled since the last
+      delivery, and the next delivery clears it. <code className="monospaced">settled</code> keeps the last hour, and
+      counts the session’s older trades as one tally.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
