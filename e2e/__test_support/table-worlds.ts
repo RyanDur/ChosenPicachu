@@ -27,6 +27,12 @@ const columnPart: Stage = {
   holder: page => tablesCard(page).vanillaFrame
 };
 
+const columnPartInReact: Stage = {
+  name: 'react',
+  at: '/ChosenPicachu/demos/tables/column/?demos-world=react',
+  holder: page => tablesCard(page).card
+};
+
 const toldTerms = ['The arrangement the store holds:', 'Measured at the grab:', 'The move report, which a screen reader announces:'];
 
 const toldLine = (page: Page, label: string): Locator =>
@@ -49,5 +55,6 @@ export const tableWorlds = {
   card: tablesCard,
   opened,
   columnPart,
+  columnPartInReact,
   toldLine
 };
