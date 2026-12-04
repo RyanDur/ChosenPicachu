@@ -5,6 +5,7 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
+import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {TablePart, tableParts} from './part-pages';
 import {tablesBook} from './tables-book';
 import {tablesBookNeighbors} from './parts-beside';
@@ -24,8 +25,8 @@ const parts: Record<TablePart, FC> = {
 const introductions: Record<TablePart, ReactNode> = {
   'the-need-and-its-clues': 'Before a design and before a story, someone tells us what gets in their way.',
   'the-sketch': 'Each need points to a piece of the design.',
-  'the-slices': <>A <a className="signpost" href="https://initialcapacity.io/insights/user-story" target="_blank"
-    rel="noreferrer">story</a> says what a person will be able to do, and why they want it.</>,
+  'the-slices': <>A <PartTermLink part="lets-build-this-feature">story</PartTermLink> says what a person will be able
+    to do, and why they want it.</>,
   'the-still-table': 'The first story, built all the way through.',
   'the-live-table-and-the-store': 'The second story, built all the way through.'
 };
