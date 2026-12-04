@@ -111,6 +111,16 @@ describe('the live trades', () => {
 
     expect(await appAddress.movedOnFrom(thePastPage)).toBe(whileClosed);
   });
+
+  test('announces what the drawing shows when a trade in a new minute arrives', async () => {
+    render(<TestApp at={thePastPage}/>);
+    await joinThePast.minutes();
+
+    await joinThePast.wait(aSecondAndAHalf * 2);
+
+    expect(await joinThePast.announced())
+      .toHaveTextContent(/^3 fetched candles, then 4 live ones\. They meet at 09:00\.$/);
+  });
 });
 
 describe('what the part tells the reader', () => {
