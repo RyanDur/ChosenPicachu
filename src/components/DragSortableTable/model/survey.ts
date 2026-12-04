@@ -47,16 +47,21 @@ const deadZone = (struckSize: number, aloftSize: number): number =>
 const sizeOf = <Seat extends string | number>(sizes: Readonly<Partial<Record<Seat, number>>>, seat: Seat): number =>
   maybe<number>(sizes[seat]).orElse(0);
 
+const stackedLength = <Seat extends string | number>(
+  seats: readonly Seat[],
+  sizes: Readonly<Partial<Record<Seat, number>>>
+): number => seats.reduce((sum, seat) => sum + sizeOf(sizes, seat), 0);
+
 type MeasuredSeat<Identity> = {holds: Identity; at: number; size: number; start: number; end: number};
 
 const laidFrom = <Identity>(
   start: number,
-  holds: readonly Identity[],
-  sized: (seat: Identity) => number
-): readonly MeasuredSeat<Identity>[] => holds.reduce<readonly MeasuredSeat<Identity>[]>((seats, seat, at) => {
-  const seatStart = maybe(seats[seats.length - 1]).map(({end}) => end).orElse(start);
-  const size = sized(seat);
-  return [...seats, {holds: seat, at, size, start: seatStart, end: seatStart + size}];
+  identities: readonly Identity[],
+  sized: (identity: Identity) => number
+): readonly MeasuredSeat<Identity>[] => identities.reduce<readonly MeasuredSeat<Identity>[]>((laid, identity, at) => {
+  const seatStart = maybe(laid[laid.length - 1]).map(({end}) => end).orElse(start);
+  const size = sized(identity);
+  return [...laid, {holds: identity, at, size, start: seatStart, end: seatStart + size}];
 }, []);
 
 const struckPast = <Identity>(
@@ -77,7 +82,7 @@ const struckPast = <Identity>(
 const columnUnder = (order: readonly string[], bounds: Bounds) =>
   (x: number, y: number, aloft: string): Maybe<string> => {
     if (y >= bounds.top && y <= bounds.top + bounds.height) {
-      const total = order.reduce((sum, name) => sum + sizeOf(bounds.columnWidths, name), 0) || 1;
+      const total = stackedLength(order, bounds.columnWidths) || 1;
       const widthOf = (column: string): number => sizeOf(bounds.columnWidths, column) / total * bounds.width;
       const measuredSeats = laidFrom(bounds.left, order, widthOf);
       return struckPast(measuredSeats, order.indexOf(aloft), x);
@@ -86,15 +91,14 @@ const columnUnder = (order: readonly string[], bounds: Bounds) =>
   };
 
 const columnLeft = (order: readonly string[], bounds: Bounds) => (column: string): number => {
-  const total = order.reduce((sum, name) => sum + sizeOf(bounds.columnWidths, name), 0) || 1;
-  const before = order.slice(0, order.indexOf(column))
-    .reduce((sum, name) => sum + sizeOf(bounds.columnWidths, name), 0);
+  const total = stackedLength(order, bounds.columnWidths) || 1;
+  const before = stackedLength(order.slice(0, order.indexOf(column)), bounds.columnWidths);
   return bounds.left + before / total * bounds.width;
 };
 
 const rowTop = (seats: readonly string[], bounds: Survey) => (seat: string): number => {
-  const all = seats.reduce((sum, row) => sum + sizeOf(bounds.rowHeights, row), 0);
-  const before = seats.slice(0, seats.indexOf(seat)).reduce((sum, row) => sum + sizeOf(bounds.rowHeights, row), 0);
+  const all = stackedLength(seats, bounds.rowHeights);
+  const before = stackedLength(seats.slice(0, seats.indexOf(seat)), bounds.rowHeights);
   return bounds.top + bounds.height - all + before;
 };
 
@@ -102,7 +106,7 @@ const rowUnder = (seats: readonly string[], bounds: Survey) =>
   (x: number, y: number, aloft: string): Maybe<string> => {
     if (x >= bounds.left && x <= bounds.left + bounds.width) {
       const {top, height, rowHeights} = bounds;
-      const firstEdge = top + height - seats.reduce((total, row) => total + sizeOf(rowHeights, row), 0);
+      const firstEdge = top + height - stackedLength(seats, rowHeights);
       const measuredSeats = laidFrom(firstEdge, seats, row => sizeOf(rowHeights, row));
       return struckPast(measuredSeats, seats.indexOf(aloft), y);
     }
@@ -117,7 +121,7 @@ const distanceCrossed = <Seat extends string | number>(
   sizes: Readonly<Partial<Record<Seat, number>>>,
   from: number,
   to: number
-): number => displacedBetween(seats, from, to).reduce((sum, seat) => sum + sizeOf(sizes, seat), 0);
+): number => stackedLength(displacedBetween(seats, from, to), sizes);
 
 const anchored = (position: number, count: number): boolean =>
   position === 0 || position === count - 1;
