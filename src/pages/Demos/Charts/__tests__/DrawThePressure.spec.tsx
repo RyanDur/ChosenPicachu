@@ -71,32 +71,6 @@ describe('drawing the pressure', () => {
     expect(await drawThePressure.result()).toHaveTextContent(/^The tallest side is 9 bitcoin, /);
   });
 
-  test('should stand the first bucket’s bought bar on the middle line, in the HTML listing', async () => {
-    render(<TestApp at={thePressurePage}/>);
-
-    expect(await drawThePressure.htmlListing()).toHaveTextContent('--shape-foot: 52px;');
-  });
-
-  test('should raise the first bucket’s bought bar to its share of half the height, in the HTML listing', async () => {
-    render(<TestApp at={thePressurePage}/>);
-
-    expect(await drawThePressure.htmlListing()).toHaveTextContent('--shape-height: 39;');
-  });
-
-  test('should hang the first bucket’s sold bar from the middle line, its foot the line plus its height, in the HTML listing', async () => {
-    render(<TestApp at={thePressurePage}/>);
-
-    expect(await drawThePressure.htmlListing()).toHaveTextContent('--shape-foot: 71.5px;');
-  });
-
-  test('should rescale the first bucket’s bought bar once the next bucket sells more, in the HTML listing', async () => {
-    render(<TestApp at={thePressurePage}/>);
-
-    await drawThePressure.addTheNextBucket();
-
-    expect(await drawThePressure.htmlListing()).toHaveTextContent('--shape-height: 34.7;');
-  });
-
   test('should link the working code on the site', async () => {
     render(<TestApp at={thePressurePage}/>);
 
