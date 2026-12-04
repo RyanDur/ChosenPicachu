@@ -4,7 +4,7 @@ import {Codes, Mdn, Says, Snippet, Step, StepHeading, Want, Words, lines, carve}
 import {sources} from './sources';
 
 export const HoldTheAloft: FC = () =>
-  <Step>
+  <Step id="step-held-in-state">
     <StepHeading title="Keep which item is held in state, not in the drag’s payload"/>
     <Words>
       <Want><Mdn path="Web/API/DataTransfer">dataTransfer</Mdn> is the object a drag event carries its data in,
