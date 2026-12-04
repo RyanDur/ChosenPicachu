@@ -137,6 +137,8 @@ const listClasses = ({lands, from, room}: Settings, travel: Travel): string =>
 
 const itemClasses = (from?: Side): string => classNames('banner-item', has(from) && 'sliding-item');
 
+const foldClasses = (room?: Timing): string => classNames('banner-fold', has(room) && 'clipped-at-its-shadow');
+
 const theBanner = (settings: Settings): Line[] => {
   const opening = lines.plain(`<p id="saved" class="${bannerClasses(settings)}" popover="manual">`);
   return has(settings.lands) || has(settings.from) ? lines.marked([opening]) : [opening];
@@ -152,7 +154,7 @@ const theList = (settings: Settings, travel: Travel): Line[] => lines.marked([
   lines.plain(`<ul id="banners" class="${listClasses(settings, travel)}" popover="manual">`),
   ...asWritten(travel, [
     lines.plain(`  <li class="${itemClasses(settings.from)}">`),
-    lines.plain('    <p class="banner-fold clipped-at-its-shadow"><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>'),
+    lines.plain(`    <p class="${foldClasses(settings.room)}"><span>Saved. <button aria-label="dismiss Saved.">×</button></span></p>`),
     lines.plain('  </li>')
   ], [
     lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`),
@@ -295,7 +297,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 className={classNames(listClasses({lands, from, room}, travel), 'unfilled')}>
                 {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
                   className={classNames(itemClasses(from), not(banner.open) && 'closed')}>
-                  <p className="banner-fold clipped-at-its-shadow">
+                  <p className={foldClasses(room)}>
                     <span className={bannerLook}>
                       <span>{banner.news}</span>
                       <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={littleButtonLook}
