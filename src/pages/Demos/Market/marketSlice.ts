@@ -1,4 +1,4 @@
-import {maybe, not} from '@ryandur/sand';
+import {Maybe, maybe, not} from '@ryandur/sand';
 import {slices} from '@components/store';
 import {Arrangement, arrangements} from '@components/DragSortableTable/model';
 import {Trade} from './coinbase';
@@ -59,6 +59,9 @@ const settled = (trades: TradesState, history: readonly Trade[], streamed: reado
   };
 };
 
+const newestOf = (batch: readonly Trade[]): Maybe<Trade> => maybe(batch[0])
+  .map(first => batch.reduce((newest, trade) => trade.tradedAt >= newest.tradedAt ? trade : newest, first));
+
 const tradesReducer = (trades: TradesState, action: MarketAction): TradesState => {
   switch (action.type) {
     case 'feedOpened': return {...trades, status: 'streaming'};
@@ -67,7 +70,7 @@ const tradesReducer = (trades: TradesState, action: MarketAction): TradesState =
       {
         ...trades,
         trades: [...trades.trades, ...action.trades].slice(-liveTrades.cap),
-        lastDelivery: maybe(action.trades[action.trades.length - 1])
+        lastDelivery: newestOf(action.trades)
           .map(newest => ({tradeCount: action.trades.length, newest}))
           .orElse(trades.lastDelivery)
       },
