@@ -842,48 +842,84 @@ describe('the charts tab’s introduction', () => {
 });
 
 describe('a chart page’s foot', () => {
-  test('should lead to the chart before it and the chart after it, by number and title, with the reader’s dials carried', async () => {
+  test('should lead back from candles to the price line, with the reader’s dials carried', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('candles', '?demos-wears=opacity')} feed={feed}/>);
     await chartsDesk.findTitle('Candles tutorial', 2);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 3. Price line', chartPageAt('price', '?demos-wears=opacity')],
-      ['Next: 5. Pressure', chartPageAt('pressure', '?demos-wears=opacity')]
-    ]);
+    await pageFoot.follow('Previous: 3. Price line');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('candles', '?demos-wears=opacity'))).toBe(chartPageAt('price', '?demos-wears=opacity'));
   });
 
-  test('should lead back to opening a socket and on to the next chart from the price line', async () => {
+  test('should lead on from candles to pressure, with the reader’s dials carried', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('candles', '?demos-wears=opacity')} feed={feed}/>);
+    await chartsDesk.findTitle('Candles tutorial', 2);
+
+    await pageFoot.follow('Next: 5. Pressure');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('candles', '?demos-wears=opacity'))).toBe(chartPageAt('pressure', '?demos-wears=opacity'));
+  });
+
+  test('should lead back from the price line to opening a socket', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await chartsDesk.findTitle('Price line tutorial', 2);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 2. Open a socket', chartPageAt('open-a-socket')],
-      ['Next: 4. Candles', chartPageAt('candles')]
-    ]);
+    await pageFoot.follow('Previous: 2. Open a socket');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('open-a-socket'));
   });
 
-  test('should lead back from the pie to pressure and on to the workspace', async () => {
+  test('should lead on from the price line to candles', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
+    await chartsDesk.findTitle('Price line tutorial', 2);
+
+    await pageFoot.follow('Next: 4. Candles');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('candles'));
+  });
+
+  test('should lead back from the pie to pressure', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
     await chartsDesk.findTitle('Pie tutorial', 2);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 5. Pressure', chartPageAt('pressure')],
-      ['Next: 7. The workspace', chartPageAt('the-workspace')]
-    ]);
+    await pageFoot.follow('Previous: 5. Pressure');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('pie'))).toBe(chartPageAt('pressure'));
   });
 
-  test('should lead back from the workspace, the last part, to the pie and on to the tables tab', async () => {
+  test('should lead on from the pie to the workspace', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
+    await chartsDesk.findTitle('Pie tutorial', 2);
+
+    await pageFoot.follow('Next: 7. The workspace');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('pie'))).toBe(chartPageAt('the-workspace'));
+  });
+
+  test('should lead back from the workspace, the last part, to the pie', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
     await chartsDesk.findTitle('The workspace', 2);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 6. Pie', chartPageAt('pie')],
-      ['Next tab: Tables', demosAt('tables')]
-    ]);
+    await pageFoot.follow('Previous: 6. Pie');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(chartPageAt('pie'));
+  });
+
+  test('should lead on from the workspace, the last part, to the tables tab', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    await chartsDesk.findTitle('The workspace', 2);
+
+    await pageFoot.follow('Next tab: Tables');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(demosAt('tables'));
   });
 });
 
