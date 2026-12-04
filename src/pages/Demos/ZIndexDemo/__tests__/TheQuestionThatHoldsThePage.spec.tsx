@@ -32,7 +32,9 @@ describe('the question that holds the page, in a modal with the dialog element',
 
     await questionThatHoldsThePage.opensWith('show()');
 
-    expect(await questionThatHoldsThePage.markedWords()).not.toEqual(withCommand);
+    const after = await questionThatHoldsThePage.markedWords();
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(withCommand);
   });
 
   test('should mark another part of the samples once the reader goes back to command="show-modal"', async () => {
@@ -41,7 +43,9 @@ describe('the question that holds the page, in a modal with the dialog element',
 
     await questionThatHoldsThePage.opensWith('command="show-modal"');
 
-    expect(await questionThatHoldsThePage.markedWords()).not.toEqual(withShow);
+    const after = await questionThatHoldsThePage.markedWords();
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(withShow);
   });
 
   test('should tell what the dialog did in a line of its own', async () => {

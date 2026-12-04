@@ -26,7 +26,9 @@ describe('the clearfix tray, in where Second goes', () => {
 
     await clearfixTray.stepsTo('3 · The clearfix');
 
-    expect(clearfixTray.markedWords()).not.toEqual(atFloat);
+    const after = clearfixTray.markedWords();
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(atFloat);
   });
 
   test('should mark another part of the sample once the reader steps on to what we have now', async () => {
@@ -36,7 +38,9 @@ describe('the clearfix tray, in where Second goes', () => {
 
     await clearfixTray.stepsTo('4 · What we have now');
 
-    expect(clearfixTray.markedWords()).not.toEqual(atTheClearfix);
+    const after = clearfixTray.markedWords();
+    expect(after).not.toHaveLength(0);
+    expect(after).not.toEqual(atTheClearfix);
   });
 
   test('a tray saved with the old name for its step opens at that step, and reads with the new name', async () => {
