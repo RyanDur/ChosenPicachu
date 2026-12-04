@@ -1,7 +1,8 @@
 import {FC} from 'react';
+import {PieWindow} from './PieWindow';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Verdict} from '../../Exhibit';
-import {pieMeasures, pieShapes, PieWedges, ShapedPie, SideWedge} from '../Pie';
+import {pieMeasures, pieShapes, SideWedge} from '../Pie';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {BoughtAndSold} from './BoughtAndSold';
@@ -173,21 +174,9 @@ const CssListing: FC = () =>
     </Piece>
   </AnnotatedListing>;
 
-const TheDrawing: FC = () => {
-  const {cut, totals, percents: [boughtPercent, soldPercent]} = useBuckets().pie;
-  return <figure className="little-window card hairline-outline rounded-corners">
-    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
-      · {size} across</figcaption>
-    <section className="little-view">
-      <p className="caption monospaced">{`${boughtPercent}% bought, ${totals.bought} bitcoin`}</p>
-      <ShapedPie.Provider value={{cut}}><PieWedges/></ShapedPie.Provider>
-      <p className="caption monospaced">{`${soldPercent}% sold, ${totals.sold} bitcoin`}</p>
-    </section>
-  </figure>;
-};
-
 export const DrawnPie: FC = () => {
-  const {cut: [bought], totals} = useBuckets().pie;
+  const {pie} = useBuckets();
+  const {cut: [bought], totals} = pie;
   return <section className="drawn-by-hand">
     <p className="paragraph">The pie asks nothing about time. It adds up everything bought and everything sold, and
       shows each as its share of one circle.</p>
@@ -196,7 +185,7 @@ export const DrawnPie: FC = () => {
       only. Past half a turn, the second swings in after it. One more rotation turns the whole wedge to where it
       starts.</p>
     <BucketButtons><BoughtAndSold/></BucketButtons>
-    <TheDrawing/>
+    <PieWindow {...pie}/>
     <HtmlListing/>
     <CssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>

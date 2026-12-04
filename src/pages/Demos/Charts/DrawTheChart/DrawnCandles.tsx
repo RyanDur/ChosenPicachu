@@ -1,7 +1,7 @@
 import {FC} from 'react';
+import {CandlesWindow} from './CandlesWindow';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {Verdict} from '../../Exhibit';
-import {Candlesticks, ShapedCandles} from '../Candles';
 import {barDepth} from '../bar-depth';
 import {sideOf} from '../sides';
 import {handDrawnCandles} from './hand-drawn-candles';
@@ -94,34 +94,12 @@ const HtmlListing: FC = () => {
   </AnnotatedListing>;
 };
 
-const TheDrawing: FC = () => {
-  const {candles, bodies, volumes, highest, lowest} = useBuckets().candles;
-  return <figure className="little-window card hairline-outline rounded-corners">
-    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing
-      · {handDrawnCandles.width} across, {handDrawnCandles.height} down, and the volume under it</figcaption>
-    <section className="little-view">
-      <p className="caption monospaced">highest: {highest}</p>
-      <ShapedCandles.Provider value={{
-        candles,
-        bodies,
-        volumes,
-        drawingWidth: handDrawnCandles.width,
-        candlesHeight: handDrawnCandles.height,
-        volumeHeight: handDrawnCandles.volumeHeight
-      }}>
-        <Candlesticks/>
-      </ShapedCandles.Provider>
-      <p className="caption monospaced">lowest: {lowest}. Under the candles: how much changed hands in each
-        bucket.</p>
-    </section>
-  </figure>;
-};
-
 const bucketNumbers = ({open, high, low, close, bought, sold}: MadeUpBucket): string =>
   `${open} ${high} ${low} ${close} ${bought + sold}`;
 
 export const DrawnCandles: FC = () => {
-  const {candles: {buckets}, allDrawn} = useBuckets();
+  const {candles, allDrawn} = useBuckets();
+  const {buckets} = candles;
   return <section className="drawn-by-hand">
     <p className="paragraph">A candle is one mark that carries four numbers for a bucket of time: the price the bucket
       opened at, the price it closed at, and the highest and the lowest it reached. The body runs from open to close,
@@ -134,7 +112,7 @@ export const DrawnCandles: FC = () => {
       new size when a bucket is added. A second rect, set a little down and to the right, gives the bar its depth.</p>
     <BucketButtons><p className="caption monospaced">open, high, low, close, volume: {buckets
       .map(bucketNumbers).join(' | ')}</p></BucketButtons>
-    <TheDrawing/>
+    <CandlesWindow {...candles}/>
     <HtmlListing/>
     <ShapeCssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>

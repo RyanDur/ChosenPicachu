@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
+import {LineWindow} from './LineWindow';
 import {has} from '@ryandur/sand';
-import {classNames} from '@components';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
@@ -32,14 +32,12 @@ const {neverChanges} = listingNotes;
 
 const pointsShownOnTheFirstLine = 4;
 
-const pairs = (points: readonly PrintedPoint[]): string => points.map(({x, y}) => `${x},${y}`).join(' ');
-
 const pointsLines = (points: readonly PrintedPoint[]): string[] => {
   const shownFirst = points.slice(0, pointsShownOnTheFirstLine);
   const rest = points.slice(pointsShownOnTheFirstLine);
   return [
-    `    points="${pairs(shownFirst)}`,
-    has(rest) ? `            ${pairs(rest)}"/>` : '    "/>'
+    `    points="${handDrawn.pointsText(shownFirst)}`,
+    has(rest) ? `            ${handDrawn.pointsText(rest)}"/>` : '    "/>'
   ];
 };
 
@@ -206,26 +204,6 @@ const CssListing: FC = () => {
   </AnnotatedListing>;
 };
 
-const TheDrawing: FC = () => {
-  const {first, newest, points, highest, lowest, side} = useBuckets().drawing;
-  return <figure className="little-window card hairline-outline rounded-corners">
-    <figcaption className="little-bar caption uppercase field hairline-rule-below">The drawing · 240 across, 60
-      down</figcaption>
-    <section className="little-view">
-      <p className="caption monospaced">highest close: {highest}</p>
-      <svg className={classNames('hand-drawn-line', 'side-ink', side)}
-        viewBox={`0 0 ${handDrawn.width} ${handDrawn.height}`} preserveAspectRatio="none" aria-hidden="true">
-        <line className="drawn drawn-line dashed-drawn" x1={0} x2={handDrawn.width} y1={first.y} y2={first.y}/>
-        <polyline className="trend current-stroke" fill="none" points={pairs(points)}/>
-        <line className="newest-close current-stroke" strokeLinecap="round" vectorEffect="non-scaling-stroke"
-          style={{translate: `${newest.x}px ${newest.y}px`}}/>
-      </svg>
-      <p className="caption monospaced">lowest close: {lowest}. The dashed line is the first close, and the dot is
-        the newest.</p>
-    </section>
-  </figure>;
-};
-
 const DrawnByHand: FC = () => {
   const {drawing} = useBuckets();
   return <section className="drawn-by-hand">
@@ -236,7 +214,7 @@ const DrawnByHand: FC = () => {
       risen or fallen since. A dot marks the newest close, and it slides to its new place when a bucket is
       added.</p>
     <BucketButtons><p className="caption monospaced">closing prices: {drawing.prices.join(', ')}</p></BucketButtons>
-    <TheDrawing/>
+    <LineWindow {...drawing}/>
     <HtmlListing/>
     <CssListing/>
     <p className="caption ink"><strong className="bold">Script:</strong> a few lines work out every number above from

@@ -44,4 +44,6 @@ const ofBuckets = (buckets: number): Drawing => {
   };
 };
 
-export const handDrawn = {width, height, fewest, most, ofBuckets};
+const pointsText = (points: readonly PrintedPoint[]): string => points.map(({x, y}) => `${x},${y}`).join(' ');
+
+export const handDrawn = {width, height, fewest, most, ofBuckets, pointsText};
