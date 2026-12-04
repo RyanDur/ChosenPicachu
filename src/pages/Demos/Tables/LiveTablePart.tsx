@@ -34,6 +34,9 @@ import inItsWorldSource from './LiveTableInItsWorld.tsx?sample';
 import liveTableSource from './Builds/LiveTable/LiveTable.tsx?sample';
 import liveSnapshotSource from './Builds/LiveTable/useLiveSnapshot.ts?sample';
 import liveHtml from './Builds/LiveTable/Vanilla/live-table.html?sample';
+import liveTableCss from './Builds/LiveTable/Vanilla/live-table.css?sample';
+import tradePathSaidSource from './Builds/trade-path-said.ts?sample';
+import tradePathCss from './Recipe/TradePath.css?sample';
 import fillSource from './Builds/LiveTable/Vanilla/fill.ts?sample';
 import numberCellSource from './Frame/table/number-cell.ts?sample';
 import headerCellLookSource from './Builds/StillTable/headerCellLook.ts?sample';
@@ -184,7 +187,7 @@ const workingCode: Record<World, readonly string[]> = {
     stillSnapshotSource, ...marketCode, stillCss, surfaceCss]
     .map(({path}) => path),
   vanilla: [liveHtml, liveScriptSource, fillSource, numberCellSource, ...marketCode, marketRefusalSource,
-    marketTroubleSource, stillCss, surfaceCss]
+    marketTroubleSource, tradePathSaidSource, stillCss, tradePathCss, liveTableCss, surfaceCss]
     .map(({path}) => path)
 };
 
