@@ -8,7 +8,7 @@ export type Minute = {
   kind: 'fetched' | 'live' | 'dropped';
 };
 
-export type Joined = {
+type Joined = {
   minutes: readonly Minute[];
   fetched: number;
   live: number;
