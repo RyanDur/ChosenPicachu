@@ -2,7 +2,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
 import {itemHeadedBy} from '@__test_support/headed-item';
 import {demoPage, demosAt, demoTabs, feedIsSubscribed} from '@pages/Demos/__test_support';
-import {render, waitFor} from '@testing-library/react';
+import {render, screen, waitFor} from '@testing-library/react';
 import {listeningFeed} from '@pages/Demos/__test_support/feed';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {titleAbove} from '@__test_support/title-above';
@@ -304,6 +304,12 @@ describe('the drag sort tab’s introduction', () => {
 
     expect(outOfReadingOrder([...opening, asked, await dragSortTab.beforeWeBuild(), await dragSortTab.exhibit()]))
       .toEqual([]);
+  });
+
+  test('should head Three items to put in order at the tab’s own rank, beside Before we build, not under part 1', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    expect(await screen.findByRole('heading', {name: 'Three items to put in order', level: 2})).toBeInTheDocument();
   });
 
   test('should attribute what the user asked for to a user', async () => {
