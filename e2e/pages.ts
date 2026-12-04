@@ -140,6 +140,7 @@ export const pages: readonly SitePage[] = [
     loaded: page => page.getByRole('list', {name: 'sortable list'}).getByRole('listitem').first(),
     budgeted: true
   },
+  {name: 'where it may land', path: 'demos/drag-and-drop/where-it-may-land/', ready: 'main'},
   {name: 'users', path: 'users/', ready: 'table', budgeted: true},
   {
     name: 'gallery',

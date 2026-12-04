@@ -25,6 +25,7 @@ describe('the pages drawn into the build', () => {
     `${Paths.demos}z-index/a-modal-with-the-dialog-element/`,
     `${Paths.demos}z-index/why-a-fixed-banner-still-loses/`,
     `${Paths.demos}z-index/lets-build-this-feature/`,
+    `${Paths.demos}drag-and-drop/where-it-may-land/`,
     `${Paths.demos}tables/the-need-and-its-clues/`,
     `${Paths.demos}tables/the-sketch/`,
     `${Paths.demos}tables/the-slices/`,

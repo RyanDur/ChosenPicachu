@@ -19,6 +19,7 @@ const pages = [
   ...tabsOf(Paths.demos, names.demos),
   ...tabsOf(`${Paths.demos}accordions/`, names.accordions),
   ...tabsOf(`${Paths.demos}z-index/`, names['z-index']),
+  ...tabsOf(`${Paths.demos}drag-and-drop/`, names['drag-and-drop']),
   ...tabsOf(`${Paths.demos}charts/`, names.charts),
   ...tabsOf(`${Paths.demos}tables/`, names.tables),
   ...[...tableTutorials.retired.keys()].map(slug => `${Paths.demos}tables/${slug}/`),

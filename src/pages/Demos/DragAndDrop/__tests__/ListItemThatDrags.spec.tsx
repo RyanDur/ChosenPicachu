@@ -6,16 +6,17 @@ import {demoPage, demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_suppo
 import {listItemThatDrags} from '@pages/Demos/DragAndDrop/__test_support';
 
 describe('the drag sort tab’s first part, a list item that drags', () => {
-  test('should say in its head that it is part 1 of 1', async () => {
+  test('should say in its head that it is part 1 of 2', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await listItemThatDrags.place()).toHaveTextContent('Drag sort · part 1 of 1');
+    expect(await listItemThatDrags.place()).toHaveTextContent('Drag sort · part 1 of 2');
   });
 
   test('should be listed under what the browser already does', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await listItemThatDrags.partsIn('What the browser already does')).toEqual(['A list item that drags']);
+    expect(await listItemThatDrags.partsIn('What the browser already does'))
+      .toEqual(['A list item that drags', 'Where it may land']);
   });
 
   test('should open at the top of its page, with the reader’s dials kept, when followed from the parts listed',
@@ -34,10 +35,10 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
     expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('A list item that drags');
   });
 
-  test('should say on its tab that its one part takes about a minute', async () => {
+  test('should say on its tab that its two parts take about three minutes', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await demoPage.findSays('One part, about 1 minute.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Two parts, about 3 minutes.')).toBeInTheDocument();
   });
 
   test('should lead back to the z-index tab', async () => {
@@ -48,12 +49,12 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
     expect(appAddress.shown()).toBe(demosAt('z-index'));
   });
 
-  test('should lead on to the charts tab', async () => {
+  test('should lead on to where it may land', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    await pageFoot.follow('Next tab: Charts');
+    await pageFoot.follow('Next: 2. Where it may land');
 
-    expect(appAddress.shown()).toBe(demosAt('charts'));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/where-it-may-land'));
   });
 });
 

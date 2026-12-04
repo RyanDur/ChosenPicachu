@@ -32,6 +32,9 @@
     "what-the-platform-gives-now": {"title": "What the platform gives now · Accordions · Chosen Picachu", "description": "Details and summary slide to the height the text needs, with no script."},
     "how-a-sliding-fold-moves": {"title": "How a sliding fold moves · Accordions · Chosen Picachu", "description": "A fold slides by transition, which turns around when the reader presses again, and stops sliding when the reader asks for less motion."}
   },
+  "drag-and-drop": {
+    "where-it-may-land": {"title": "Where it may land · Drag sort · Chosen Picachu", "description": "A lifted item needs somewhere to land. This part shows why the browser refuses every drop until we say otherwise."}
+  },
   "z-index": {
     "a-modal-with-the-dialog-element": {"title": "A modal with the dialog element · Z-index · Chosen Picachu", "description": "A button with commandfor naming the dialog’s id and command set to show-modal opens it in the top layer, over a page that can’t be pressed."},
     "how-position-places-a-box": {"title": "How position places a box · Z-index · Chosen Picachu", "description": "Static, relative, absolute, fixed and sticky: where each one puts a box, what it is measured from, and which of them form a stacking context."},
