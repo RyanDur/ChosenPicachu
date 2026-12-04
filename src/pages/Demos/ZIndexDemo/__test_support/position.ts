@@ -23,5 +23,7 @@ export const positionExhibit = {
   parentPills: (): HTMLElement => pillsOf('And its parent is'),
   queryParentPills: (): HTMLElement | null => screen.queryByRole('group', {name: 'And its parent is'}),
   htmlSamples: (): HTMLElement[] => exhibitSamples.html(exhibit()),
-  cssSamples: (): HTMLElement[] => exhibitSamples.css(exhibit())
+  cssSamples: (): HTMLElement[] => exhibitSamples.css(exhibit()),
+  markedWords: (): string[] => exhibitSamples.markedWords(exhibitSamples.marksIn(
+    [exhibitSamples.html(exhibit())[0], exhibitSamples.css(exhibit())[0]]))
 };

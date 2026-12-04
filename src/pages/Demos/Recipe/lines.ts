@@ -4,11 +4,21 @@ import {Line} from './sample';
 const fromTheExhibit = ({from, ...line}: Line): Line =>
   maybe(from).map((origin): Line => ({...line, from: {...origin, kind: 'exhibit'}})).orElse(line);
 
-const numbered = (carved: readonly Line[], anchor: string, noteNumbers: readonly number[]): Line[] => {
+const lineAt = (carved: readonly Line[], anchor: string): number => {
   const at = carved.findIndex(({text}) => text.includes(anchor));
   if (at < 0) {
-    throw new Error(`no line to number at "${anchor}"`);
+    throw new Error(`no line at "${anchor}"`);
   }
+  return at;
+};
+
+const markedAt = (carved: readonly Line[], anchor: string): Line[] => {
+  const at = lineAt(carved, anchor);
+  return carved.map((line, index) => index === at ? {...line, marked: true} : line);
+};
+
+const numbered = (carved: readonly Line[], anchor: string, noteNumbers: readonly number[]): Line[] => {
+  const at = lineAt(carved, anchor);
   return carved.map((line, index) => index === at ? {...line, marked: true, noteNumbers} : line);
 };
 
@@ -17,6 +27,7 @@ type Lines = {
   blank: Line;
   aside: (text: string) => Line;
   marked: (shown: readonly Line[]) => Line[];
+  markedAt: (carved: readonly Line[], anchor: string) => Line[];
   numbered: (carved: readonly Line[], anchor: string, noteNumbers: readonly number[]) => Line[];
   fromTheExhibit: (carved: readonly Line[]) => Line[];
 };
@@ -26,6 +37,7 @@ export const lines: Lines = {
   blank: {text: ' '},
   aside: text => ({text, dim: true}),
   marked: shown => shown.map(line => ({...line, marked: true})),
+  markedAt,
   numbered,
   fromTheExhibit: carved => carved.map(fromTheExhibit)
 };

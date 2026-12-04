@@ -126,12 +126,15 @@ const insideTheTransformedView = (markup: string[]): string[] =>
 
 const markupShown = (position: Position, measuredFrom: MeasuredFrom): Line[] => {
   const markup = pageMarkup(position, measuredFrom);
-  return (measuredFrom === 'view' ? insideTheTransformedView(markup) : markup).map(lines.plain);
+  return lines.markedAt((measuredFrom === 'view' ? insideTheTransformedView(markup) : markup).map(lines.plain),
+    'class="second');
 };
 
 const rulesShown = (position: Position, measuredFrom: MeasuredFrom): Line[] => lines.fromTheExhibit([
-  ...carve.unit(whereSecondGoesCss, `.second.${position} {`),
-  ...measuredFrom === 'parent' ? [lines.blank, ...carve.unit(whereSecondGoesCss, '.parent.positioned {')] : [],
+  ...lines.markedAt(carve.unit(whereSecondGoesCss, `.second.${position} {`), `position: ${position};`),
+  ...measuredFrom === 'parent'
+    ? [lines.blank, ...lines.markedAt(carve.unit(whereSecondGoesCss, '.parent.positioned {'), 'position: relative;')]
+    : [],
   ...measuredFrom === 'view' ? [lines.blank, ...carve.unit(whereSecondGoesCss, '.little-view.transformed {')] : []
 ]);
 
