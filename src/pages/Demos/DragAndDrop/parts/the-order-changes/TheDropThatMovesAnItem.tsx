@@ -5,9 +5,9 @@ import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Re
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
-import {eventsSent} from './events-sent';
+import {eventsSent} from '../events-sent';
 import '@pages/Demos/LittleWindow.css';
-import '../DragExhibit.css';
+import '../../DragExhibit.css';
 
 const theDrop = ['ignored', 'moves'] as const;
 
