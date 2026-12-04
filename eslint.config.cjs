@@ -90,7 +90,9 @@ const noMutation = 'No mutation in src (AGENTS.md): build a new value, or keep s
   '@components/store';
 const platformFields = 'textContent|value|defaultValue|checked|open|hidden|tabIndex|className|current|' +
   'effectAllowed|dropEffect';
-const mutators = 'push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|delete|add|clear|append';
+const dateSetters = ['FullYear', 'Month', 'Date', 'Hours', 'Minutes', 'Seconds', 'Milliseconds']
+  .flatMap(part => [`set${part}`, `setUTC${part}`]).concat('setTime').join('|');
+const mutators = `push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|delete|add|clear|append|${dateSetters}`;
 // Sorting or reversing an array literal, [...list].sort(), orders a copy and changes nothing outside it.
 const freshArray = 'map|filter|flatMap|slice|concat|split|keys|values|entries|from';
 const orderedCopy = ':not([callee.property.name=/^(sort|reverse)$/]:matches([callee.object.type="ArrayExpression"], ' +
@@ -99,8 +101,8 @@ const orderedCopy = ':not([callee.property.name=/^(sort|reverse)$/]:matches([cal
 // tally: each returns a new value and changes nothing.
 const returnsANewValue = ':not([callee.object.name=/^(http|usersApi|tally)$/])';
 const mutation = [
-  {selector: 'VariableDeclaration[kind="let"]', message: `${noMutation}; name each value with const.`},
-  {selector: 'AssignmentExpression[left.type="Identifier"], UpdateExpression', message: `${noMutation}.`},
+  {selector: 'VariableDeclaration[kind!="const"]', message: `${noMutation}; name each value with const.`},
+  {selector: 'AssignmentExpression:not([left.type="MemberExpression"]), UpdateExpression', message: `${noMutation}.`},
   {selector: 'UnaryExpression[operator="delete"]', message: `${noMutation}; leave the name out of a new object.`},
   {
     selector: `AssignmentExpression[left.type="MemberExpression"]:not([left.property.name=/^(${platformFields})$/])` +
@@ -115,6 +117,11 @@ const mutation = [
   {
     selector: 'CallExpression[callee.object.name="Object"][callee.property.name="assign"]' +
       ':not([arguments.0.type="ObjectExpression"])',
+    message: `${noMutation}; spread into a new object.`
+  },
+  {
+    selector: 'CallExpression[callee.object.name="Object"][callee.property.name=/^define(Property|Properties)$/], ' +
+      'CallExpression[callee.object.name="Reflect"][callee.property.name=/^(set|deleteProperty|defineProperty)$/]',
     message: `${noMutation}; spread into a new object.`
   }
 ];
