@@ -55,7 +55,6 @@ export const theWorkspacePart = {
   addButton: async (): Promise<HTMLElement> => within(await thePart()).findByRole('button', {name: 'Add a chart'}),
   copiesTheLink: async (): Promise<void> => userEvent.click(await copyButton()),
   triesTheMessyDesk: async (): Promise<void> => userEvent.click(await tryLink()),
-  linkIn: (description: HTMLElement, name: string): HTMLElement => within(description).getByRole('link', {name}),
   copyOutcome: (words: string): Promise<HTMLElement> => saying('status', words),
   shownCopyOutcome: async (words: string): Promise<HTMLElement | undefined> =>
     within(await thePart()).queryAllByRole('status').find(status => says(status, words))
