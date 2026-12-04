@@ -6,7 +6,7 @@ import {thePast} from './the-past';
 const FetchedCount: FC = () => {
   const {fetched, live, meetAt} = thePast.joined(thePast.seeds.fetched);
   return `${fetched} fetched candles, then ${live} live ones.${meetAt
-    .map(openedAt => ` They meet at ${thePast.minuteOfDay(openedAt)}.`).orElse('')}`;
+    .map(openedAt => ` They meet at ${thePast.clockTime(openedAt)}.`).orElse('')}`;
 };
 
 const NotFetchedCount: FC = () =>

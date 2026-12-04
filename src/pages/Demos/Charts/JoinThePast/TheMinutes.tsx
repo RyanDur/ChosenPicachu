@@ -3,10 +3,11 @@ import {classNames} from '@components';
 import {useControls} from '../../Controls';
 import {Minute, thePast} from './the-past';
 import {minuteLook} from './minuteLook';
+import {minuteWords} from './minuteWords';
 
 const MinuteWritten: FC<{minute: Minute}> = ({minute: {candle, kind}}) => <>
-  <span>{thePast.minuteOfDay(candle.openedAt)}</span> <strong className="large-body bold">{candle.close}</strong>
-  {' '}<span>{kind}</span>
+  <span>{thePast.clockTime(candle.openedAt)}</span> <strong className="large-body bold">{candle.close}</strong>
+  {' '}<span>{minuteWords[kind]}</span>
 </>;
 
 export const TheMinutes: FC = () => {
@@ -18,7 +19,7 @@ export const TheMinutes: FC = () => {
     <ol className="past-minutes little-view" aria-labelledby={barId}>
       {minutes.map(minute => <li key={`${minute.kind} ${minute.candle.openedAt}`}
         className={classNames('past-minute caption rounded-corners', minuteLook[minute.kind])}>
-        {minute.kind === 'fetched, dropped'
+        {minute.kind === 'dropped'
           ? <s className="past-minute-words"><MinuteWritten minute={minute}/></s>
           : <MinuteWritten minute={minute}/>}
       </li>)}

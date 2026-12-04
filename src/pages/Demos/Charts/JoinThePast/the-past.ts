@@ -5,7 +5,7 @@ import {madeUpFeed} from '../OpenASocket';
 
 export type Minute = {
   candle: Candle;
-  kind: 'fetched' | 'live' | 'fetched, dropped';
+  kind: 'fetched' | 'live' | 'dropped';
 };
 
 export type Joined = {
@@ -48,14 +48,14 @@ const joined = (seed: readonly Candle[]): Joined => {
   const dropped = seed.filter(candle => not(merged.includes(candle)));
   const minuteOf = (candle: Candle): Minute => ({candle, kind: seed.includes(candle) ? 'fetched' : 'live'});
   return {
-    minutes: [...kept.map(minuteOf), ...dropped.map((candle): Minute => ({candle, kind: 'fetched, dropped'}))],
+    minutes: [...kept.map(minuteOf), ...dropped.map((candle): Minute => ({candle, kind: 'dropped'}))],
     fetched: merged.filter(candle => seed.includes(candle)).length,
     live: merged.filter(candle => live.includes(candle)).length,
     meetAt: maybe(live[0]).map(({openedAt}) => openedAt)
   };
 };
 
-const minuteOfDay = (openedAt: number): string =>
+const clockTime = (openedAt: number): string =>
   new Date(openedAt).toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC'});
 
-export const thePast = {seeds, joined, minuteOfDay};
+export const thePast = {seeds, joined, clockTime};
