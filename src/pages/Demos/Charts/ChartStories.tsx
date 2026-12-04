@@ -69,8 +69,9 @@ const PriceStory: FC = () =>
       <Step>
         <StepHeading title="Hold the trades, and hand them to the store in batches"/>
         <Words>
-          <Want><DemoLink to={chartsBook.address('open-a-socket')}>Part 2</DemoLink> opens the socket and keeps only
-            the messages that decode.</Want>
+          <Want><DemoLink to={chartsBook.address(chartsBook.openASocket)}>
+            Part {chartsBook.ordinalOf(chartsBook.openASocket)}</DemoLink> opens the socket and keeps only the messages
+            that decode.</Want>
           <Says>The charts draw only the newest 1,500 trades.</Says>
           <Says>The trades reach the store in batches: one each time the browser paints, one every 1,500 trades while
             the tab is hidden, and one with whatever is left when the feed closes. The same store holds the last hour
