@@ -7,18 +7,17 @@ type Counts = {
   kept: number;
 };
 
-type Told = Counts & {connection: Connection};
+type Told = {connection: Connection; counts?: Counts};
 
 export type Feed = Counts & {
   newestFirst: readonly MadeUpMessage[];
-  connectionHeard: Maybe<Connection>;
-  told?: Told;
+  told: Maybe<Told>;
 };
 
 export type FeedAction =
   | {type: 'messageArrived'}
   | {type: 'messageBrought'; connection: Connection}
-  | {type: 'connectionChanged'; connectionHeard: Connection};
+  | {type: 'connectionChanged'; connection: Connection};
 
 const shownAtOnce = 6;
 
@@ -33,16 +32,15 @@ const arrival = (feed: Feed): Feed => {
 };
 
 const telling = (feed: Feed, connection: Connection): Feed =>
-  ({...feed, told: {arrived: feed.arrived, kept: feed.kept, connection}});
+  ({...feed, told: maybe({connection, counts: {arrived: feed.arrived, kept: feed.kept}})});
 
-const initial: Feed =
-  [...Array(4).keys()].reduce(arrival, {arrived: 0, kept: 0, newestFirst: [], connectionHeard: nothing()});
+const heardSilently = (feed: Feed, connection: Connection): Feed => ({...feed, told: maybe({connection})});
 
-const heard = (feed: Feed, connection: Connection): Feed => ({...feed, connectionHeard: maybe(connection)});
+const initial: Feed = [...Array(4).keys()].reduce(arrival, {arrived: 0, kept: 0, newestFirst: [], told: nothing()});
 
 const messageArrived = (): FeedAction => ({type: 'messageArrived'});
 const messageBrought = (connection: Connection): FeedAction => ({type: 'messageBrought', connection});
-const connectionChanged = (connectionHeard: Connection): FeedAction => ({type: 'connectionChanged', connectionHeard});
+const connectionChanged = (connection: Connection): FeedAction => ({type: 'connectionChanged', connection});
 
 const reduce = (feed: Feed, action: FeedAction): Feed => {
   switch (action.type) {
@@ -51,11 +49,9 @@ const reduce = (feed: Feed, action: FeedAction): Feed => {
     case 'messageBrought':
       return telling(arrival(feed), action.connection);
     case 'connectionChanged':
-      return feed.connectionHeard.either(
-        lastHeard => lastHeard === action.connectionHeard
-          ? feed
-          : telling(heard(feed, action.connectionHeard), action.connectionHeard),
-        () => heard(feed, action.connectionHeard)
+      return feed.told.either(
+        () => telling(feed, action.connection),
+        () => heardSilently(feed, action.connection)
       );
   }
 };
