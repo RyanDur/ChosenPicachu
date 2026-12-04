@@ -8,7 +8,7 @@ const movingAColumn = 'Move a column';
 const onGitHub = 'https://github.com/RyanDur/ChosenPicachu/blob/main/src';
 
 describe('the code of the part Move a column', () => {
-  test('links each file of its working code to that file on GitHub', async () => {
+  test('links the React build’s working code to its files on GitHub', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
     await tablesTab.place();
@@ -22,6 +22,24 @@ describe('the code of the part Move a column', () => {
       ['Aggregations/Aggregations.tsx', `${onGitHub}/pages/Demos/Tables/Aggregations/Aggregations.tsx`],
       ['DragSortableTable/Row.tsx', `${onGitHub}/components/DragSortableTable/Row.tsx`],
       ['DragSortableTable/placing.ts', `${onGitHub}/components/DragSortableTable/placing.ts`],
+      ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
+      ['DragSortableTable/sortable.css', `${onGitHub}/components/DragSortableTable/sortable.css`]
+    ]);
+  });
+
+  test('links the vanilla build’s working code to its files on GitHub', async () => {
+    render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
+
+    await tablesTab.place();
+
+    expect(listings.workingCode(demoPage.part(movingAColumn))).toEqual([
+      ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
+      ['Market/marketReads.ts', `${onGitHub}/pages/Demos/Market/marketReads.ts`],
+      ['DragSortableTable/model/lift.ts', `${onGitHub}/components/DragSortableTable/model/lift.ts`],
+      ['DragSortableTable/model/survey.ts', `${onGitHub}/components/DragSortableTable/model/survey.ts`],
+      ['Frame/Eager.ts', `${onGitHub}/pages/Demos/Tables/Frame/Eager.ts`],
+      ['Frame/table/carry.ts', `${onGitHub}/pages/Demos/Tables/Frame/table/carry.ts`],
+      ['Frame/boot.ts', `${onGitHub}/pages/Demos/Tables/Frame/boot.ts`],
       ['Frame/table/columns.ts', `${onGitHub}/pages/Demos/Tables/Frame/table/columns.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/sortable.css', `${onGitHub}/components/DragSortableTable/sortable.css`],
