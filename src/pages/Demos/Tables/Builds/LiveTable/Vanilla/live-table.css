@@ -1,3 +1,7 @@
 .trade-path-drawing {
   margin-block-end: var(--base-x-4);
 }
+
+.still-table {
+  margin-block-start: var(--base-x-4);
+}
