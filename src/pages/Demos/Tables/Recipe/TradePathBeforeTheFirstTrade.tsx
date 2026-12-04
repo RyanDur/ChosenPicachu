@@ -1,7 +1,9 @@
 import {FC} from 'react';
 import {nothing} from '@ryandur/sand';
 import {tradePathSaid} from '../Builds';
-import {tradePathLook} from './tradePathLook';
+import {tradePathNameLook} from './tradePathNameLook';
+import {tradePathSaysLook} from './tradePathSaysLook';
+import {tradePathStepLook} from './tradePathStepLook';
 import './TradePath.css';
 
 const steps = [
@@ -16,9 +18,9 @@ export const TradePathBeforeTheFirstTrade: FC = () =>
   <section className="trade-path-drawing">
     <ol aria-label="The path of a trade" className="trade-path">
       {steps.map(({name, says}) =>
-        <li className={tradePathLook.step} key={name}>
-          <strong className={tradePathLook.name}>{name}</strong>
-          <p className={tradePathLook.says}>{says}</p>
+        <li className={tradePathStepLook} key={name}>
+          <strong className={tradePathNameLook}>{name}</strong>
+          <p className={tradePathSaysLook}>{says}</p>
         </li>)}
     </ol>
   </section>;
