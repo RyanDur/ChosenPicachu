@@ -68,7 +68,7 @@ export const TheItemThatLifts: FC = () => {
       <Snippet label="TS" lines={script}/>
       <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>
       <Verdict aria-label="what pressing and pulling does">{verdict}</Verdict>
-      <p className="paragraph">{how}</p>
+      <output aria-label="how the browser treats the item" className="paragraph">{how}</output>
       {lifts && <>
         <ResultLine label="What it costs:">every press and pull on an item now starts a lift, so the text in it can
           no longer be selected by dragging across it. We come back to that with a grip.</ResultLine>
