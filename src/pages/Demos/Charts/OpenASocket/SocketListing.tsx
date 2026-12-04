@@ -13,15 +13,17 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
     <PieceCode><InkedLines label="TS"
       lines={carve.between(exchangeSource, 'const stream = streaming(address', 'const stream = streaming(address')}/>
     </PieceCode>
-    <PieceNote when="Runs once, when the page asks for the feed.">Open. streaming opens the WebSocket, and hands back a
-      value we chain onOpen, onMessage, onClose and onFailure onto. The second argument makes the reason to report if
-      the connection never opens.</PieceNote>
+    <PieceNote when="Runs once, when the page asks for the feed.">Open. <code
+      className="monospaced">streaming</code> opens the <code className="monospaced">WebSocket</code>, and hands back
+      a value we chain <code className="monospaced">onOpen</code>, <code className="monospaced">onMessage</code>, <code
+      className="monospaced">onClose</code> and <code className="monospaced">onFailure</code> onto. The second argument
+      makes the reason to report if the connection never opens.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.between(exchangeSource, '.onOpen(socket', '})')}/></PieceCode>
     <PieceNote when="Runs once, when the connection opens.">Subscribe. Once the connection is open, we send one message
-      asking for one product’s matches, and tell the page the feed is open. subscribeTo writes that request as
-      JSON.</PieceNote>
+      asking for one product’s matches, and tell the page the feed is open. <code
+      className="monospaced">subscribeTo</code> writes that request as JSON.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
@@ -29,8 +31,9 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
         '.map(arriving.hold))', heldForThePage)
     ]}/>
     </PieceCode>
-    <PieceNote when="Runs on every message.">Receive. decodeTrade hands back a Maybe: the trade, or nothing
-      when a check failed. <code className="monospaced">map</code> runs its function only when the Maybe holds a
+    <PieceNote when="Runs on every message.">Receive. <code
+      className="monospaced">decodeTrade</code> hands back a Maybe: the trade, or nothing when a check failed. <code
+      className="monospaced">map</code> runs its function only when the Maybe holds a
       value, so only a trade reaches <code className="monospaced">arriving.hold</code>. Use <code
       className="monospaced">mBind</code> for a step that returns a Maybe of its own, and <code
       className="monospaced">map</code> for one that returns a plain value. <code
@@ -42,8 +45,9 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
     <PieceCode><InkedLines label="TS"
       lines={carve.between(coinbaseSource, 'const decodeTrade', 'attempt((): unknown => JSON.parse(String(raw)))')}/>
     </PieceCode>
-    <PieceNote when="Runs on every message.">Check 1: is it JSON? JSON.parse throws when the text is not JSON. attempt
-      runs the parse, and hands back nothing if it throws. Every later step is then passed by.</PieceNote>
+    <PieceNote when="Runs on every message.">Check 1: is it JSON? <code className="monospaced">JSON.parse</code> throws
+      when the text is not JSON. <code className="monospaced">attempt</code> runs the parse, and hands back nothing if
+      it throws. Every later step is then passed by.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
@@ -52,10 +56,13 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
       ...carve.unit(coinbaseSource, 'const tradeFields'), lines.blank,
       ...carve.unit(coinbaseSource, 'const MatchDecoder')
     ]}/></PieceCode>
-    <PieceNote when="Runs on every message that parsed.">Check 2: is it a match? MatchDecoder lists each field a match
-      has and its kind. We write it with schemawax, a small library for checking data that comes from outside the page.
-      decode hands back the match, or null. maybe turns null into a Maybe holding nothing, and mBind runs its function
-      only when the step before handed on a value.</PieceNote>
+    <PieceNote when="Runs on every message that parsed.">Check 2: is it a match? <code
+      className="monospaced">MatchDecoder</code> lists each field a match has and its kind. We write it with schemawax,
+      a small library for checking data that comes from outside the page. <code
+      className="monospaced">decode</code> hands back the match, or <code className="monospaced">null</code>. <code
+      className="monospaced">maybe</code> turns <code className="monospaced">null</code> into a Maybe holding nothing,
+      and <code className="monospaced">mBind</code> runs its function only when the step before handed on a
+      value.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
@@ -63,25 +70,31 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
       ...carve.unit(coinbaseSource, 'const numberIn'), lines.blank,
       ...carve.unit(coinbaseSource, 'const toTrade')
     ]}/></PieceCode>
-    <PieceNote when="Runs on every message that is a match.">Check 3: are its numbers real? Number and Date.parse hand
-      back NaN, JavaScript’s value for not a number, when the text is not a number or a time. Number reads blank
-      text as 0 and too large a number as Infinity, so numberIn turns both into NaN first. toTrade hands back nothing
-      when any of the three is NaN, and a Maybe holding the trade when all are real.</PieceNote>
+    <PieceNote when="Runs on every message that is a match.">Check 3: are its numbers real? <code
+      className="monospaced">Number</code> and <code className="monospaced">Date.parse</code> hand back <code
+      className="monospaced">NaN</code>, JavaScript’s value for not a number, when the text is not a number or a
+      time. <code className="monospaced">Number</code> reads blank text as 0 and too large a number as <code
+      className="monospaced">Infinity</code>, so <code className="monospaced">numberIn</code> turns both into <code
+      className="monospaced">NaN</code> first. <code className="monospaced">toTrade</code> hands back nothing when
+      any of the three is <code className="monospaced">NaN</code>, and a Maybe holding the trade when all are
+      real.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.elided(carve.between(exchangeSource, '.onClose(() => {', 'onTrouble(trouble);'), 'arriving.handOver()',
         'dispatch(marketActions.feedFailed())', heldForThePage), lines.plain('});')
     ]}/></PieceCode>
-    <PieceNote when="Runs if the exchange hangs up or refuses.">Fail. onClose runs when a connection that opened comes
-      to an end. onFailure runs when it never opens, with the reason made in the Open step. Either way the page records
-      that the feed has failed, and reports what went wrong.</PieceNote>
+    <PieceNote when="Runs if the exchange hangs up or refuses.">Fail. <code className="monospaced">onClose</code> runs
+      when a connection that opened comes to an end. <code className="monospaced">onFailure</code> runs when it never
+      opens, with the reason made in the Open step. Either way the page records that the feed has failed, and reports
+      what went wrong.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS"
       lines={carve.elided(carve.between(exchangeSource, 'return () => {', '};'), 'arriving.discard()', 'stream.close()',
         heldForThePage)}/></PieceCode>
     <PieceNote when="Runs when the reader leaves the demos.">Stop. A way to close the connection. A close we ask for is
-      quiet: neither onClose nor onFailure runs.</PieceNote>
+      quiet: neither <code className="monospaced">onClose</code> nor <code
+      className="monospaced">onFailure</code> runs.</PieceNote>
   </Piece>
 </AnnotatedListing>;
