@@ -1,14 +1,12 @@
-import {not} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 type MenuChoice = 'ascending' | 'descending' | 'reset';
 
-const table = (): HTMLTableElement => {
-  const found = screen.getAllByRole('table')[0];
-  if (found instanceof HTMLTableElement) return found;
+const table = (): HTMLTableElement => maybe(document.querySelector('table')).either(found => found, () => {
   throw new Error('no table');
-};
+});
 const ownText = (cell: Element): string =>
   cell.getAttribute('aria-label')
   ?? [...cell.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent ?? '').join('').trim();
