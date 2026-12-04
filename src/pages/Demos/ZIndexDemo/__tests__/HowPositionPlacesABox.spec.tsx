@@ -84,76 +84,67 @@ describe('how position places a box, on its own page', () => {
     expect(positionExhibit.queryParentPills()).not.toBeInTheDocument();
   });
 
-  test('should mark another part of the samples once the reader gives Second static', async () => {
+  test('should mark the static line in Second’s rule once the reader gives Second static', async () => {
     render(<TestApp at={demosAt(howPosition, '?demos-second-position=sticky')}/>);
     await explanation.part(title);
-    const atSticky = positionExhibit.markedWords();
 
     await positionExhibit.choose('static');
 
-    const after = positionExhibit.markedWords();
-    expect(after).not.toHaveLength(0);
-    expect(after).not.toEqual(atSticky);
+    expect(positionExhibit.markedWords()).toContain('position: static;');
   });
 
-  test('should mark another part of the samples once the reader gives Second relative', async () => {
+  test('should mark the relative line in Second’s rule once the reader gives Second relative', async () => {
     render(<TestApp at={demosAt(howPosition, '?demos-second-position=static')}/>);
     await explanation.part(title);
-    const atStatic = positionExhibit.markedWords();
 
     await positionExhibit.choose('relative');
 
-    const after = positionExhibit.markedWords();
-    expect(after).not.toHaveLength(0);
-    expect(after).not.toEqual(atStatic);
+    expect(positionExhibit.markedWords()).toContain('position: relative;');
   });
 
-  test('should mark another part of the samples once the reader gives Second absolute', async () => {
+  test('should mark the absolute line in Second’s rule once the reader gives Second absolute', async () => {
     render(<TestApp at={demosAt(howPosition, '?demos-second-position=static')}/>);
     await explanation.part(title);
-    const atStatic = positionExhibit.markedWords();
 
     await positionExhibit.choose('absolute');
 
-    const after = positionExhibit.markedWords();
-    expect(after).not.toHaveLength(0);
-    expect(after).not.toEqual(atStatic);
+    expect(positionExhibit.markedWords()).toContain('position: absolute;');
   });
 
-  test('should mark another part of the samples once the reader gives Second fixed', async () => {
+  test('should mark the fixed line in Second’s rule once the reader gives Second fixed', async () => {
     render(<TestApp at={demosAt(howPosition, '?demos-second-position=static')}/>);
     await explanation.part(title);
-    const atStatic = positionExhibit.markedWords();
 
     await positionExhibit.choose('fixed');
 
-    const after = positionExhibit.markedWords();
-    expect(after).not.toHaveLength(0);
-    expect(after).not.toEqual(atStatic);
+    expect(positionExhibit.markedWords()).toContain('position: fixed;');
   });
 
-  test('should mark another part of the samples once the reader gives Second sticky', async () => {
+  test('should mark the sticky line in Second’s rule once the reader gives Second sticky', async () => {
     render(<TestApp at={demosAt(howPosition, '?demos-second-position=static')}/>);
     await explanation.part(title);
-    const atStatic = positionExhibit.markedWords();
 
     await positionExhibit.choose('sticky');
 
-    const after = positionExhibit.markedWords();
-    expect(after).not.toHaveLength(0);
-    expect(after).not.toEqual(atStatic);
+    expect(positionExhibit.markedWords()).toContain('position: sticky;');
   });
 
-  test('should mark another part of the samples once the reader takes the parent’s position away', async () => {
+  test('should mark the parent’s position line while Second is absolute under a positioned parent', async () => {
+    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-parent-position=positioned')}/>);
+
+    await explanation.part(title);
+
+    expect(positionExhibit.markedWords()).toEqual(expect.arrayContaining(['position: absolute;', 'position: relative;']));
+  });
+
+  test('should take the parent’s mark away once the reader takes the parent’s position away', async () => {
     render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-parent-position=positioned')}/>);
     await explanation.part(title);
-    const withAPositionedParent = positionExhibit.markedWords();
 
     await positionExhibit.chooseParent('not positioned');
 
-    const after = positionExhibit.markedWords();
-    expect(after).not.toHaveLength(0);
-    expect(after).not.toEqual(withAPositionedParent);
+    expect(positionExhibit.markedWords()).toContain('position: absolute;');
+    expect(positionExhibit.markedWords()).not.toContain('position: relative;');
   });
 
   test('should open with the positions a shared address names already chosen', async () => {
