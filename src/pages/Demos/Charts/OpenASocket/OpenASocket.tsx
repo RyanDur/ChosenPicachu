@@ -28,7 +28,7 @@ const TheFeed: FC = () => {
   const [arriving, dispatch] = useReducer(feed.reduce, feed.initial);
   useEffect(() => {
     if (connection === 'closed') return undefined;
-    const ticking = setInterval(() => dispatch(feed.messageArrived), feed.every);
+    const ticking = setInterval(() => dispatch(feed.messageArrived()), feed.every);
     return () => clearInterval(ticking);
   }, [connection]);
   return <section className="open-a-socket">
@@ -38,7 +38,7 @@ const TheFeed: FC = () => {
     <p className="paragraph">Each message is checked three ways before it counts as a trade. We write the checks in a
       style called railway oriented programming. The code runs along one track while every check passes. A message
       that fails a check moves to a second track, which passes by every later step.</p>
-    <ConnectionChoice onSent={() => dispatch(feed.messageArrived)}/>
+    <ConnectionChoice onSent={() => dispatch(feed.messageArrived())}/>
     <FeedWindow newestFirst={feed.newestFirst(arriving)}/>
     <SocketListing/>
     <WorkingCode paths={[coinbaseSource.path, exchangeSource.path, liveTradesSource.path]}/>
