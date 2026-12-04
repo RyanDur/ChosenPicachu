@@ -39,10 +39,10 @@ const TheFeed: FC = () => {
       style called railway oriented programming. The code runs along one track while every check passes. A message
       that fails a check moves to a second track, which passes by every later step.</p>
     <ConnectionChoice onSent={() => dispatch(feed.messageArrived())}/>
-    <FeedWindow newestFirst={feed.newestFirst(arriving)}/>
+    <FeedWindow newestFirst={arriving.newestFirst}/>
     <SocketListing/>
     <WorkingCode paths={[coinbaseSource.path, exchangeSource.path, liveTradesSource.path]}/>
-    <FeedResult arrived={arriving.arrived} kept={feed.keptIn(arriving)} connection={connection}/>
+    <FeedResult arrived={arriving.arrived} kept={arriving.kept} connection={connection}/>
   </section>;
 };
 
