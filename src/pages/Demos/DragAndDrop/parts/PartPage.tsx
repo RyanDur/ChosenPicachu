@@ -14,7 +14,8 @@ type PartWriting = {
 };
 
 const partWritings: Record<DragSortPage, PartWriting> = {
-  'where-it-may-land': {introduction: <p className="paragraph">{dragSortBook.whereItMayLand.says}</p>, exhibit: <TheListThatTakesADrop/>}
+  'where-it-may-land': {introduction: <p className="paragraph">{dragSortBook.whereItMayLand.says}</p>, exhibit: <TheListThatTakesADrop/>},
+  'the-order-changes': {introduction: <p className="paragraph">{dragSortBook.theOrderChanges.says}</p>, exhibit: null}
 };
 
 export const PartPage: FC = () => useShownPart().either(page => {
