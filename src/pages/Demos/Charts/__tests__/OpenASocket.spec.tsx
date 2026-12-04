@@ -101,6 +101,15 @@ describe('the connection', () => {
     expect(await openASocket.messages()).toHaveLength(4);
   });
 
+  test('opening it again starts the feed', async () => {
+    render(<TestApp at={whileClosed}/>);
+
+    await openASocket.choose('open');
+    await openASocket.wait(aSecondAndAHalf);
+
+    expect(await openASocket.messages()).toHaveLength(5);
+  });
+
   test('closing it is kept in the address', async () => {
     render(<TestApp at={theSocketPage}/>);
 
