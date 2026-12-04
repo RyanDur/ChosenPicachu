@@ -45,7 +45,9 @@ const SortedDirectly: FC = () => {
             holds a choice or nothing. <code className="monospaced">map</code> calls <code className="monospaced">sortMenus.choose</code> only
             when the Maybe holds one.</Says>
           <Says>The handler passes <code className="monospaced">sortMenus.choose</code> the context <code className="monospaced">dragSortable</code> gave it: what the table knows about itself and the functions the table answers with. <code className="monospaced">sortMenus.choose</code> raises <code className="monospaced">sorted</code> to the
-            page and writes the move report, the output that tells a screen reader what happened. The page
+            page and dispatches the sort to the table’s store. The store’s listener, which the code
+            names <code className="monospaced">dress</code>, writes the move report, the output that tells a screen
+            reader what happened. The page
             dispatches the sort into its arrangement and calls <code className="monospaced">reconcile</code>, which
             reseats the rows.</Says>
         </>}

@@ -54,8 +54,8 @@ const OneState: FC = () => {
           arrangement in one store with the same exchange as middleware, and
           gives <code className="monospaced">dragSortable</code> two functions that read its columns and
           rows. <code className="monospaced">dragSortable</code> keeps only the hand, empty, as a store of its own.
-          Its listeners dispatch the drag and the widths to the hand, and raise on the table whatever changes the
-          order.</Says>}
+          Its listeners dispatch the drag, the widths and the moves to the hand, and raise on the table whatever changes
+          the order.</Says>}
       <Codes>
         <Snippet label="TS" lines={[
           ...carve.unit(marketSliceSource, 'export type MarketState'), lines.blank,
@@ -193,7 +193,7 @@ const WhoSubscribes: FC = () => {
           <Says>The three listeners take the events the table
             raises, <code className="monospaced">column-moved</code>, <code className="monospaced">row-moved</code> and <code className="monospaced">sorted</code>, each dispatched into the arrangement; the one subscription calls <code className="monospaced">reconcile</code> whenever the store changes, and <code className="monospaced">reconcile</code> moves the real cells, touching only the ones whose place changed.</Says>
           <Says>A listener on the hand, which the code names dress, adds and removes the carried cells’ classes and
-            custom properties and sets the widths.</Says>
+            custom properties, sets the widths, writes the move report, and tells the page what the table holds.</Says>
           <Says>The store gives every listener the state before the change and a way to read the state now. The page’s
             listener uses the state before the change, the columns as they stood, and keeps nothing of its own.</Says>
         </>}
