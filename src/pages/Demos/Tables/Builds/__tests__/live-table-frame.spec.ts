@@ -20,6 +20,11 @@ const standStreaming = async (exchange = environment, html = liveHtml): Promise<
   return feed;
 };
 
+const aTradeIsCounted = async (feed: Feed): Promise<void> => {
+  broadcast(feed, [tradeFrame(50001, now - 1000, '0.10', 'bought')]);
+  await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('1'));
+};
+
 describe('the live frame', () => {
   test('stands in a region named for it', async () => {
     tradeHistoryKeepsQuiet();
@@ -60,8 +65,7 @@ describe('the live frame', () => {
   test('tells a screen reader which way the newest trade moved a number', async () => {
     tradeHistoryAnswers([]);
     const feed = await standStreaming();
-    broadcast(feed, [tradeFrame(50001, now - 1000, '0.10', 'bought')]);
-    await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('1'));
+    await aTradeIsCounted(feed);
 
     broadcast(feed, [tradeFrame(50002, now, '0.10', 'bought')]);
 
@@ -102,8 +106,7 @@ describe('the live frame', () => {
     await waitFor(() => expect(status).toHaveTextContent(refusal));
     const said = status.firstChild;
 
-    broadcast(feed, [tradeFrame(50001, now - 1000, '0.10', 'bought')]);
-    await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('1'));
+    await aTradeIsCounted(feed);
     broadcast(feed, [tradeFrame(50002, now, '0.10', 'bought')]);
     await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('2'));
 
