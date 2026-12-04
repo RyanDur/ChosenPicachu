@@ -58,6 +58,13 @@ describe('the story part 4 builds', () => {
     ]);
   });
 
+  test('names the story as a heading, so a screen reader moving by headings reaches it', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await storyBuilt.storyHeading()).toBe('The trader can read the market in a table');
+  });
+
   test('says how we will know it is done in three examples, each a given, a when and a then', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
