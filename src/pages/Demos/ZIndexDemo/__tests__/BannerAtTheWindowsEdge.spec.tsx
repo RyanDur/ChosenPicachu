@@ -493,6 +493,14 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       'room to open. For a banner that leaves, the delays swap: the room waits 0.6s for the slide.');
   });
 
+  test('should say nothing of its room’s waits from a link with a time and no side, since nothing slides', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-goes=down&demos-banner-room=before')}/>);
+
+    await bannerAtTheWindowsEdge.resultLine('More than one:');
+
+    expect(await bannerAtTheWindowsEdge.missingResultLine('Its room:')).not.toBeInTheDocument();
+  });
+
   test('should say neither waits once “with the slide” is chosen', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=with')}/>);
 
