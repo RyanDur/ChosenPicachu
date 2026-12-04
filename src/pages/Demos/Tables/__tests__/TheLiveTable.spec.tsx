@@ -1,14 +1,14 @@
 import {render, screen, waitFor} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryRefuses} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demosAt, feedIsSubscribed} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt, feedIsSubscribed} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {stillTable} from '../Builds/__test_support/still-table';
 import {tradePath} from '../Builds/__test_support/trade-path';
 import {ticked} from '../__test_support/ticked';
+import {tablesTab} from '@pages/Demos/Tables/__test_support';
 
 const theLivePart = demosAt('tables/the-live-table-and-the-store', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -121,9 +121,9 @@ describe('the live table on its part', () => {
   test('links to the charts part that opens the socket', async () => {
     render(<TestApp at={theLivePart}/>);
 
-    await userEvent.click(await screen.findByRole('link', {name: 'Charts part 2'}));
+    await tablesTab.follow('Charts part 2');
 
-    expect(await screen.findByRole('heading', {name: 'Open a socket', level: 2})).toBeInTheDocument();
+    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
     expect(appAddress.shown()).toBe(chartPageAt('open-a-socket', '?demos-world=react'));
   });
 });
