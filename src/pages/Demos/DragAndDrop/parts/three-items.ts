@@ -2,13 +2,15 @@ import {maybe} from '@ryandur/sand';
 import {Line, lines} from '@pages/Demos/Recipe';
 import {EventsSent, eventsSent} from './events-sent';
 
-export type ThreeItems = {readonly order: readonly string[]; readonly sent: EventsSent};
+export type ThreeItems = {readonly order: readonly string[]; readonly sent: EventsSent; readonly read?: string};
 
 type Hover = {readonly pointer: number; readonly left: number; readonly width: number};
 
+type Learned = {readonly hover?: Hover; readonly read?: string};
+
 export type Happened =
   | {readonly type: 'started'; readonly on: string}
-  | {readonly type: 'over'; readonly on: string; readonly hover?: Hover}
+  | {readonly type: 'over'; readonly on: string; readonly learned: Learned}
   | {readonly type: 'left'}
   | {readonly type: 'dropped'; readonly on: string; readonly carried?: string}
   | {readonly type: 'ended'};
@@ -23,7 +25,7 @@ const markup: Line[] = [
 
 const started = (on: string): Happened => ({type: 'started', on});
 
-const over = (on: string, hover?: Hover): Happened => ({type: 'over', on, hover});
+const over = (on: string, learned: Learned = {}): Happened => ({type: 'over', on, learned});
 
 const left: Happened = {type: 'left'};
 
@@ -57,10 +59,11 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
   const {sent} = items;
   switch (happened.type) {
     case 'started':
-      return {...items, sent: eventsSent.startedOn(happened.on)};
+      return {order: items.order, sent: eventsSent.startedOn(happened.on)};
     case 'over':
       return {
-        order: orderUnder(items, happened.on, happened.hover),
+        order: orderUnder(items, happened.on, happened.learned.hover),
+        read: happened.learned.read,
         sent: eventsSent.overOn(sent, happened.on)
       };
     case 'left':
