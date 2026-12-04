@@ -143,11 +143,11 @@
     }
 
     &.closed {
-      grid-template-rows: 0px 0fr 0px;
+      grid-template-rows: 0 0fr 0;
     }
 
     @starting-style {
-      grid-template-rows: 0px 0fr 0px;
+      grid-template-rows: 0 0fr 0;
     }
   }
 
@@ -162,12 +162,12 @@
 
     &.closed {
       grid-template-rows: 1fr;
-      grid-template-columns: 0px 0fr 0px;
+      grid-template-columns: 0 0fr 0;
     }
 
     @starting-style {
       grid-template-rows: 1fr;
-      grid-template-columns: 0px 0fr 0px;
+      grid-template-columns: 0 0fr 0;
     }
   }
 
