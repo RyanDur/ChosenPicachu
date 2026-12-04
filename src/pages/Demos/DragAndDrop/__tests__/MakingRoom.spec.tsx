@@ -106,6 +106,14 @@ describe('the list that makes room', () => {
       .toEqual([['A', 'B', 'C'], 'Events the browser sent none yet']);
   });
 
+  test('should move the held item on the drop, as the sample does, even when the payload reads back empty', async () => {
+    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
+
+    await makingRoom.dropOnto('A', 'C', '');
+
+    expect(await makingRoom.order()).toEqual(['B', 'C', 'A']);
+  });
+
   test('should invite a drag on the payload line before one has happened', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
 
