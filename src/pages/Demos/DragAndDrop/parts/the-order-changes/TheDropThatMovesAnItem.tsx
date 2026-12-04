@@ -83,10 +83,11 @@ export const TheDropThatMovesAnItem: FC = () => {
       <Verdict aria-label="what the drop does">{verdict}</Verdict>
       <output aria-label="how the list treats the drop" className="paragraph">{how}</output>
       {drop === 'moves' && <ResultLine label="When we can read it:">once the drag starts, the browser seals the
-        payload, the data a drag carries, until the drop. A <code className="monospaced">dragenter</code>, <code
-        className="monospaced">dragover</code> or <code className="monospaced">dragleave</code> handler can see what
-        kinds of data it holds, but not the data, so a page the pointer passes over cannot read data that was never
-        dropped on it. The site’s own list keeps which item is held in state instead, for the reason <TabLink to={DemoTopics.dragAndDrop} heading="step-held-in-state">step 2</TabLink> gives.</ResultLine>}
+        payload, the data a drag carries, until the drop. The events in between, <code
+        className="monospaced">dragenter</code> when the pointer comes onto an element, <code
+        className="monospaced">dragover</code> while it is over one, and <code
+        className="monospaced">dragleave</code> when it goes off, can see what kinds of data the payload holds but
+        not the data, so a page the pointer passes over cannot read data that was never dropped on it. The site’s own list keeps which item is held in state instead, for the reason <TabLink to={DemoTopics.dragAndDrop} heading="step-held-in-state">step 2</TabLink> gives.</ResultLine>}
       <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
     </figure>
     <ExhibitFoot>
