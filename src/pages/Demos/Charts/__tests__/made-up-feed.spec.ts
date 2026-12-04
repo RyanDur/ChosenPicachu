@@ -1,11 +1,33 @@
 import {coinbase} from '../../Market';
 import {madeUpFeed} from '../OpenASocket/made-up-feed';
 
-const everyWayWrong = [...Array(20).keys()].map(madeUpFeed.messageAt);
+const droppedByDecodeTrade = (at: number): boolean => coinbase.decodeTrade(madeUpFeed.messageAt(at).text).isNothing;
 
-describe('the made-up feed’s trace', () => {
-  test('says a message passed every check exactly when decodeTrade keeps it', () => {
-    expect(everyWayWrong.map(message => madeUpFeed.traceOf(message).includes('its numbers are real')))
-      .toEqual(everyWayWrong.map(({text}) => coinbase.decodeTrade(text).map(() => true).orElse(false)));
+const traceAt = (at: number): string => madeUpFeed.traceOf(madeUpFeed.messageAt(at));
+
+describe('the made-up feed’s trace, against decodeTrade', () => {
+  test('a good match passes all three checks, and decodeTrade keeps it', () => {
+    expect(droppedByDecodeTrade(0)).toBe(false);
+    expect(traceAt(0)).toBe('parsed as JSON → has a match’s fields → its numbers are real → a trade');
+  });
+
+  test('a message that is not JSON stops at the first check, and decodeTrade drops it', () => {
+    expect(droppedByDecodeTrade(4)).toBe(true);
+    expect(traceAt(4)).toBe('did not parse as JSON → nothing');
+  });
+
+  test('a message that is not a match stops at the second check, and decodeTrade drops it', () => {
+    expect(droppedByDecodeTrade(9)).toBe(true);
+    expect(traceAt(9)).toBe('parsed as JSON → is not a match → nothing');
+  });
+
+  test('a match with no price stops at the second check, and decodeTrade drops it', () => {
+    expect(droppedByDecodeTrade(14)).toBe(true);
+    expect(traceAt(14)).toBe('parsed as JSON → has no price → nothing');
+  });
+
+  test('a match whose price is not a number stops at the third check, and decodeTrade drops it', () => {
+    expect(droppedByDecodeTrade(19)).toBe(true);
+    expect(traceAt(19)).toBe('parsed as JSON → has a match’s fields → its price is not a number → nothing');
   });
 });
