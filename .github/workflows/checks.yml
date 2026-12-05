@@ -207,7 +207,7 @@ jobs:
             ln -s "$PWD/node_modules" "$RUNNER_TEMP/base/node_modules"
             (cd "$RUNNER_TEMP/base" && npm run build > "$RUNNER_TEMP/base-build.log" 2>&1) \
               || { tail -n 20 "$RUNNER_TEMP/base-build.log" >&2; return 1; }
-            node --import ./scripts/node/imports-like-vite.mjs scripts/lighthouse/changed.mjs "$PWD/build/client" "$RUNNER_TEMP/base/build/client"
+            timeout 20m node --import ./scripts/node/imports-like-vite.mjs scripts/lighthouse/changed.mjs "$PWD/build/client" "$RUNNER_TEMP/base/build/client"
           }
           matrix=$(changes) || { echo "The pages could not be compared with the base's, so every page is audited" >> "$GITHUB_STEP_SUMMARY"; matrix=$(every); }
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"

@@ -14,4 +14,4 @@ const differing = async (pages, sameInBoth) => {
   return pages.filter((_, at) => not(same[at]));
 };
 
-export const selection = {differing};
+export const pagesToAudit = {differing};
