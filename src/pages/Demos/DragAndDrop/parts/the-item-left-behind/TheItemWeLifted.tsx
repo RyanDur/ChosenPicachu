@@ -75,7 +75,7 @@ export const TheItemWeLifted: FC = () => {
         <Snippet label="CSS" lines={styles[item]}/>
         <Snippet label="TS" lines={scripts[item]}/>
         <WorkingCode
-          paths={['src/pages/Demos/DragAndDrop/items/HideItem.tsx', 'src/styles/fading.css']}/>
+          paths={['src/pages/Demos/DragAndDrop/items/HideItem.tsx', 'src/pages/Demos/DragAndDrop/fading.css']}/>
         <Verdict aria-label="what the lifted item does">{verdict}</Verdict>
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
         {item === 'fades' && <ResultLine label="Why it fades and does not go:">the item stays in the page and keeps
