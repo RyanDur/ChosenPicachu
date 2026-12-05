@@ -216,7 +216,7 @@ const scriptPieces: Record<World, ReactNode> = {
         take their numbers as text.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const fill =')}/></PieceCode>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const ask =')}/></PieceCode>
       <PieceNote when="Runs once, when the frame loads.">It sends the request, then hands on the rows when they
         arrive, or the refusal when the call fails.</PieceNote>
     </Piece>

@@ -14,10 +14,10 @@ type Told = {
   unasked: () => void;
 };
 
-const fill = ({tradeHistory, tradeProduct}: Exchange, told: Told): void => {
+const ask = ({tradeHistory, tradeProduct}: Exchange, told: Told): void => {
   maybe(tradeHistory, has).either(
     base => marketSnapshot.taken(base, tradeProduct).onSuccess(told.arrived).onFailure(told.refused),
     told.unasked);
 };
 
-export const marketFill = {write, ask: fill};
+export const marketFill = {write, ask};
