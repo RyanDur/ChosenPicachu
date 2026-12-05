@@ -1,20 +1,18 @@
 import {NavigateOptions, useNavigate} from 'react-router';
-import {has, maybe, not} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {useHydrated} from '@components';
 import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
-import {addressQuery} from './address-query';
+import {addressQuery, Choices} from './address-query';
 import {keepingThePlace} from './keeping-the-place';
 
-type Params = {[name: string]: string | number};
+export type DecodedValues = {[name: string]: string | number};
 
-type Chosen = {[name: string]: string | number | undefined};
-
-const keptAndSet = (kept: [string, string][], chosen: Chosen): URLSearchParams => {
-  const written = new Map(Object.entries(chosen)
-    .flatMap(([name, value]): [string, string][] => has(value) ? [[name, String(value)]] : []));
-  const isFirstOf = (name: string, at: number): boolean => kept.findIndex(([key]) => key === name) === at;
-  const replaced = kept.filter(([name], at) => not(written.has(name)) || isFirstOf(name, at))
+const keptAndSet = (kept: [string, string][], chosen: Choices): URLSearchParams => {
+  const written = new Map(addressQuery.pairsOf(chosen));
+  const keptInItsPlace = (pair: [string, string], at: number, pairs: readonly [string, string][]): boolean =>
+    not(written.has(pair[0])) || addressQuery.firstOfItsName(pair, at, pairs);
+  const replaced = kept.filter(keptInItsPlace)
     .map(([name, value]): [string, string] => [name, maybe(written.get(name)).orElse(value)]);
   const added = [...written.entries()].filter(([name]) => not(kept.some(([key]) => key === name)));
   return new URLSearchParams([...replaced, ...added]);
@@ -40,14 +38,14 @@ export type DecodedSearchParams<T, D> = Given<T, D> & {
   drop: (names: readonly string[], options?: NavigateOptions) => void;
 };
 
-export function useDecodedSearchParams<T extends Params>(
+export function useDecodedSearchParams<T extends DecodedValues>(
   decoders: SearchParamDecoders<T>
 ): DecodedSearchParams<T, Record<never, never>>;
-export function useDecodedSearchParams<T extends Params, D extends Partial<NoInfer<T>>>(
+export function useDecodedSearchParams<T extends DecodedValues, D extends Partial<NoInfer<T>>>(
   decoders: SearchParamDecoders<T>,
   defaults: D
 ): DecodedSearchParams<T, D>;
-export function useDecodedSearchParams<T extends Params>(
+export function useDecodedSearchParams<T extends DecodedValues>(
   decoders: SearchParamDecoders<T>,
   defaults: Partial<T> = {}
 ): DecodedSearchParams<T, Record<never, never>> {
