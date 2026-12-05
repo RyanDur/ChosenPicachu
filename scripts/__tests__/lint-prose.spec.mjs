@@ -217,9 +217,9 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       errors: [{messageId: 'beside'}]
     },
     {
-      name: 'should keep a no-break space before a closing break and join only the break',
+      name: 'should take a no-break space before a closing break with the break, since JSX drops it at a line end',
       code: 'const said = <p>\n  in <a href="/">part {n}\u00a0\n  </a> carry\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part {n}\u00a0</a> carry\n</p>;',
+      output: 'const said = <p>\n  in <a href="/">part {n}</a> carry\n</p>;',
       errors: [{messageId: 'beside'}]
     },
     {
@@ -239,6 +239,30 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       code: `const said = <p>\r\n  ${'w'.repeat(100)} <i>part{' '}\r\n  </i> carry ${'w'.repeat(20)}\r\n</p>;`,
       output: null,
       errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should refuse a closing break when the sentence carries on with a no-break space',
+      code: 'const said = <p>\n  in <a href="/">part\n  </a>&nbsp;carry a volume\n</p>;',
+      output: 'const said = <p>\n  in <a href="/">part</a>&nbsp;carry a volume\n</p>;',
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should count a lone no-break space after the element as something that renders',
+      code: 'const said = <p>\n  in <a href="/">part\n  </a>&nbsp;\n</p>;',
+      output: 'const said = <p>\n  in <a href="/">part</a>&nbsp;\n</p>;',
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should move a word across a CRLF break with a CRLF',
+      code: `const said = <p>\r\n  ${'v'.repeat(100)} the{' '}\r\n  <i>part</i> and more\r\n</p>;`,
+      output: `const said = <p>\r\n  ${'v'.repeat(100)}\r\n  the <i>part</i> and more\r\n</p>;`,
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should leave a closing break unfixed when the line above ends in a held space that joins it too',
+      code: `const said = <p>\n  ${'w'.repeat(50)} words{' '}\n  <i>part\n  </i> carry ${'w'.repeat(50)}\n</p>;`,
+      output: `const said = <p>\n  ${'w'.repeat(50)} words <i>part\n  </i> carry ${'w'.repeat(50)}\n</p>;`,
+      errors: [{messageId: 'beside'}, {messageId: 'beside'}]
     },
     {
       name: 'should leave the inner break of two nested ones when joining both would pass the line limit',
