@@ -1,4 +1,5 @@
 import {Maybe, maybe} from '@ryandur/sand';
+import {Candle} from '@pages/Demos/Market';
 
 type Bounds = {high: number; low: number; times: readonly [number, ...number[]]};
 
@@ -11,4 +12,10 @@ const of = (times: readonly number[], high: number, low: number): AxisExtent => 
   return extentOf(maybe(first).map(at => ({high, low, times: [at, ...rest]})));
 };
 
-export const axisRange = {of};
+const ofCandles = (candles: readonly Candle[]): AxisExtent => of(
+  candles.map(candle => candle.openedAt),
+  Math.max(...candles.map(candle => candle.high)),
+  Math.min(...candles.map(candle => candle.low))
+);
+
+export const axisRange = {of, ofCandles};

@@ -29,11 +29,7 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
   const {period, fetchedPast, bucketMilliseconds, candles} = useShownCandles('candles');
   const bodies = candleShapes.drawn(candles, CHART_WIDTH, CANDLE_HEIGHT, bucketMilliseconds);
   const volumes = candleShapes.volumes(candles, CHART_WIDTH, VOLUME_HEIGHT, bucketMilliseconds);
-  const extent = axisRange.of(
-    candles.map(candle => candle.openedAt),
-    Math.max(...candles.map(candle => candle.high)),
-    Math.min(...candles.map(candle => candle.low))
-  );
+  const extent = axisRange.ofCandles(candles);
   return <section aria-labelledby={headingId} className="candles chart padded">
     <ChartHeading id={headingId}>{chartKinds.names.candles}</ChartHeading>
     <header className="chart-header">
