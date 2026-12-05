@@ -223,6 +223,16 @@ describe('chosen/named-breakpoints', () => {
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
+  it('should refuse a query that writes out a custom media with its conditions in another order', async () => {
+    expect(await lineWarnings('@media (width <= 600px), (height <= 600px) and (width <= 1100px) {}'))
+      .toEqual([expect.stringContaining('write (--phone) in its place')]);
+  });
+
+  it('should refuse a custom media defined outside spacing.css', async () => {
+    expect(await lineWarnings('@custom-media --phone (width <= 1100px);'))
+      .toEqual([expect.stringContaining('--phone is defined outside spacing.css')]);
+  });
+
   it('should leave alone a query that adds a condition to a custom media\'s query', async () => {
     expect(await lineWarnings('@media (width <= 600px), (width <= 1100px) and (height <= 600px) and (pointer: coarse) {}')).toEqual([]);
   });
@@ -232,7 +242,7 @@ describe('chosen/named-breakpoints', () => {
   });
 
   it('should refuse a custom media that breaks where spacing.css names no breakpoint', async () => {
-    expect(await lineWarnings('@custom-media --phone (width <= 610px);')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+    expect(await lineWarnings('@custom-media --phone (width <= 610px);')).toContainEqual(expect.stringContaining('610px is not a named breakpoint'));
   });
 
   it('should not count, on spacing.css, a named breakpoint that is commented out or part of a longer name', async () => {

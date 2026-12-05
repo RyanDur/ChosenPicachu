@@ -31,7 +31,7 @@ const spelledOut = query => query
  * @param {string} list
  * @returns {string[]}
  */
-const queriesOfList = list => spelledOut(list).split(', ');
+const queriesOfList = list => spelledOut(list).split(', ').map(query => query.split(' and ').toSorted().join(' and '));
 
 /**
  * @param {string} query
@@ -78,7 +78,9 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
   /** @param {string} name */
   undefinedCustomMedia: name => `${name} is not a custom media spacing.css defines; define it there with @custom-media`,
   /** @param {string} name */
-  writtenOut: name => `this query writes out ${name}, which spacing.css defines; write (${name}) in its place`
+  writtenOut: name => `this query writes out ${name}, which spacing.css defines; write (${name}) in its place`,
+  /** @param {string} name */
+  definedElsewhere: name => `${name} is defined outside spacing.css; define a custom media only in spacing.css`
 });
 
 const breakpointNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--room-to-stand-open',
@@ -159,6 +161,11 @@ const namedBreakpointsRule = (primary, {
     .map(namedBreakpointsMessages.stray)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   const mediaQueries = queries.filter(({name}) => /^(media|import)$/i.test(name));
+  if (sheet !== relative(theRepo, breakpointsFrom)) {
+    queries.filter(({name}) => /^custom-media$/i.test(name))
+      .map(({params}) => namedBreakpointsMessages.definedElsewhere(params.trim().split(/\s/)[0]))
+      .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: root, message}));
+  }
   mediaQueries.forEach(query => [...mediaListOf(query).matchAll(customMediaRead)].map(([, name]) => name)
     .filter(name => not(customMedia.some(media => media.name === name)))
     .map(namedBreakpointsMessages.undefinedCustomMedia)
