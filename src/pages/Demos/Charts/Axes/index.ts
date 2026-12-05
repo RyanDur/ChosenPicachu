@@ -1,2 +1,2 @@
 export {Axes} from './Axes';
-export {axisRange} from './axis-range';
+export {axisExtent} from './axisExtent';

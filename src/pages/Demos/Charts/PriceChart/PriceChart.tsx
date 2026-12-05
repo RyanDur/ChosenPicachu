@@ -9,7 +9,7 @@ import {chartCaption} from '../chart-caption';
 import {useShownCandles} from '../useShownCandles';
 import {PeriodMenu} from '../PeriodMenu';
 import {sparkline} from '../sparkline';
-import {Axes, axisRange} from '../Axes';
+import {Axes, axisExtent} from '../Axes';
 import '../chart-card.css';
 import './PriceChart.css';
 import {sideOf} from '../sides';
@@ -22,7 +22,7 @@ const CHART_HEIGHT = 60;
 type Prices = {first: number; last: number};
 
 type PriceHeadline = {
-  readonly trend: string;
+  readonly sideClass: string;
   readonly quoted: <Quote>(quote: (prices: Prices) => Quote) => Quote | null;
 };
 
@@ -33,7 +33,7 @@ const priceHeadline = {of: (candles: readonly Candle[], lastTrade?: Pick<Trade, 
     last: maybe(lastTrade).map(({price}) => price).orElse(candles[candles.length - 1].close)
   }));
   return {
-    trend: prices.map(({first, last}) => sideOf[last >= first ? 'rising' : 'falling']).orElse(''),
+    sideClass: prices.map(({first, last}) => sideOf[last >= first ? 'rising' : 'falling']).orElse(''),
     quoted: quote => prices.map(quote).orNull()
   };
 }};
@@ -51,16 +51,16 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
   const headline = priceHeadline.of(candles, trades[trades.length - 1]);
   const series = candles.map(candle => ({at: candle.openedAt, price: candle.close}));
   const points = sparkline.points(series, CHART_WIDTH, CHART_HEIGHT, 2 * bucketMilliseconds);
-  const range = axisRange.ofCandles(candles);
+  const extent = axisExtent.ofCandles(candles);
   const trendPoints = points.map(point => `${point.x},${point.y}`).join(' ');
-  return <section aria-labelledby={headingId} className={classNames('price-chart chart padded', headline.trend)}>
+  return <section aria-labelledby={headingId} className={classNames('price-chart chart padded', headline.sideClass)}>
     <ChartHeading id={headingId}>{chartKinds.names.price}</ChartHeading>
     <header className="chart-header">
       {children}
       <PeriodMenu id={`${id}-period`} kind="price"/>
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <Axes range={range}
+      <Axes extent={extent}
         kind="price"
         headroomMilliseconds={2 * bucketMilliseconds}>
         <svg className="sparkline" aria-hidden="true"
