@@ -10,10 +10,7 @@ import {dragSortBook} from '../../drag-sort-book';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
 import {payloadDuringTheDrag} from './payload-during-the-drag';
-
-const makingRoom = ['drop', 'hover'] as const;
-
-type MakingRoom = typeof makingRoom[number];
+import {MakingRoom, makingRoomSetting} from './makingRoomSetting';
 
 const behaviors: Record<MakingRoom, ThreeItemsBehavior> = {
   drop: 'moves on the drop, reading during the drag',
@@ -37,7 +34,7 @@ const told: Record<MakingRoom, Told> = {
   }
 };
 
-const choices: Choice<MakingRoom>[] = makingRoom.map(room => ({words: told[room].words, value: room}));
+const choices: Choice<MakingRoom>[] = makingRoomSetting.choices.map(room => ({words: told[room].words, value: room}));
 
 const theRow: Line[] = [lines.plain('.row { display: flex; gap: 8px; }')];
 
@@ -154,7 +151,7 @@ const scripts: Record<MakingRoom, Line[]> = {
   ]
 };
 
-const useMakingRoom = () => useExhibitStep('demos-makes-room', choices, 'hover');
+const useMakingRoom = () => useExhibitStep(makingRoomSetting.key, choices, 'hover');
 
 const ThePayloadDuringTheDrag: FC = () => {
   const {items} = useThreeItems();
