@@ -64,7 +64,7 @@ describe('the sortable list demo', () => {
     await feedIsSubscribed(feed);
     await sortableList.arrived();
 
-    expect(listControls.reading('motion')).toHaveTextContent('When one item passes another, the crossed item slides to its new place; a lazy list’s reorder on release glides once the drag has ended.');
+    expect(listControls.reading('motion')).toHaveTextContent('When one item passes another, the crossed item slides to its new place.');
   });
 
   test('should read the motion dial, static, in plain words', async () => {
