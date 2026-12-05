@@ -30,4 +30,4 @@ export const Room: FC = () => useAddressedDemo().shownOr(
   ({topic}) => <><MovesOn/><DemoHeader/><main className={mainLook}><Trading>
     <ShownTopic value={topic}><DemosPage><Outlet/></DemosPage></ShownTopic>
   </Trading></main></>,
-  () => <NoSuchRoom/>);
+  () => <><MovesOn/><NoSuchRoom/></>);

@@ -238,6 +238,13 @@ describe('The Demos page', () => {
     expect(await site.pageTitled()).toHaveTextContent('No such room');
   });
 
+  test('a part the demos do not have drops the retired settings its address still carries', async () => {
+    const from = demosAt('accordions/nope', '?demos-pace=lazy');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('accordions/nope'));
+  });
+
   test('each tab links to its own address and carries the dials along', async () => {
     render(<TestApp at={demosAt('tables', '?demos-world=vanilla')}/>);
 
