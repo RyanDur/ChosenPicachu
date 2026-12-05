@@ -2,7 +2,7 @@ import {FC, MouseEvent, PropsWithChildren, useId, useReducer} from 'react';
 import * as schema from 'schemawax';
 import {has, maybe, not} from '@ryandur/sand';
 import {classNames, useHydrated} from '@components';
-import {useSearchParamsObject} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {DemoButton} from '@pages/Demos/DemoButton';
@@ -113,14 +113,14 @@ const emptiedWith: Readonly<Partial<Record<SettingName, readonly SettingName[]>>
 type ChoiceProps = {name: SettingName; value: string};
 
 const Choice: FC<PropsWithChildren<ChoiceProps>> = ({name, value, children}) => {
-  const {updateSearchParams, removeSearchParams, ...chosen} = useSearchParamsObject(theSettings);
+  const {keep, drop, ...chosen} = useDecodedSearchParams(theSettings);
   const emptyFills = Object.fromEntries(maybe(filledWith[name]).orElse([])
     .filter(([setting]) => not(has(chosen[setting]))));
   const hydrated = useHydrated();
   return <DemoButton type="button" aria-pressed={chosen[name] === value}
     disabled={not(hydrated)} className={choiceLook} onClick={() => chosen[name] === value
-      ? removeSearchParams([name, ...maybe(emptiedWith[name]).orElse([])])
-      : updateSearchParams({...emptyFills, [name]: value})}>
+      ? drop([name, ...maybe(emptiedWith[name]).orElse([])])
+      : keep({...emptyFills, [name]: value})}>
     {children}
   </DemoButton>;
 };
@@ -238,9 +238,9 @@ const theRules = ({lands, from, goes, room}: Settings): Line[] => [
 export const BannerAtTheWindowsEdge: FC = () => {
   const {
     'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, 'demos-banner-room': room,
-    updateSearchParams,
-    removeSearchParams
-  } = useSearchParamsObject(theSettings);
+    keep,
+    drop
+  } = useDecodedSearchParams(theSettings);
   const [banners, dispatch] = useReducer(edgeBanners.reduce, edgeBanners.initial);
   if (not(has(goes)) && has(banners)) dispatch(edgeBannerChange.emptied());
   const listed = maybe(goes).and(maybe(banners[0])).map(([travel]) => travel);
@@ -262,9 +262,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
           className="lands-cell card hairline-outline pressed-filled ink attentive reachable"
           onClick={() => maybe(landing).either(
             chosen => chosen === lands
-              ? removeSearchParams(['demos-banner-lands'])
-              : updateSearchParams({'demos-banner-lands': chosen}),
-            () => maybe(lands).map(() => removeSearchParams(['demos-banner-lands'])))}/>)}
+              ? drop(['demos-banner-lands'])
+              : keep({'demos-banner-lands': chosen}),
+            () => maybe(lands).map(() => drop(['demos-banner-lands'])))}/>)}
         <output className="lands-name caption">{landingName.orElse('')}</output>
       </fieldset>
       <fieldset className="choices borderless">

@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {Route} from 'react-router';
 import * as schema from 'schemawax';
 import {Tabs} from '@navigation/Tabs';
-import {useSearchParamsObject} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/search-params';
 import {tabStrip} from '@navigation/Tabs/__test_support/tabStrip';
 import {appAddress} from '@__test_support/address';
 import {appErrors} from '@__test_support/errors';
@@ -11,7 +11,7 @@ import {TestApp} from '@__test_support/TestApp';
 const doors = [{display: 'First', param: 'first', to: '?tab=first'}, {display: 'Second', param: 'second', to: '?tab=second'}];
 
 const Doors = () => {
-  const {tab} = useSearchParamsObject({tab: schema.string});
+  const {tab} = useDecodedSearchParams({tab: schema.string});
   return <Tabs label="doors" current={tab} tabs={doors}/>;
 };
 

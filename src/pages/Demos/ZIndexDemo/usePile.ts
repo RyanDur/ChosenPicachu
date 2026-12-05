@@ -2,7 +2,7 @@ import {useLocation} from 'react-router';
 import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import * as schema from 'schemawax';
-import {useSearchParamsObject} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/search-params';
 import {RaisedCard} from '../ReaderSettings';
 import {Card, CardLines, pileLines, Way} from './pile-lines';
 import {raisedCardChoice} from './raised-card-choice';
@@ -24,8 +24,8 @@ type Pile = {
 
 export const usePile = (): Pile => {
   const {
-    'demos-pile': pile, 'demos-raised': chosen, 'demos-lines': written, updateSearchParams, removeSearchParams
-  } = useSearchParamsObject(
+    'demos-pile': pile, 'demos-raised': chosen, 'demos-lines': written, keep, drop
+  } = useDecodedSearchParams(
     {
       'demos-pile': schema.literalUnion('block', 'inline', 'overlap', 'z-index'),
       ...raisedCardChoice.decoders,
@@ -43,17 +43,17 @@ export const usePile = (): Pile => {
     cardLines,
     moved: hydrated ? maybe(movedLine.decode(state)).map(({moved}) => moved) : nothing(),
     chooseStep: next => {
-      if (next === 'block') removeSearchParams(['demos-pile', 'demos-raised']);
-      else if (next === 'z-index') updateSearchParams({'demos-pile': next});
-      else updateSearchParams({'demos-pile': next}, {without: ['demos-raised']});
+      if (next === 'block') drop(['demos-pile', 'demos-raised']);
+      else if (next === 'z-index') keep({'demos-pile': next});
+      else keep({'demos-pile': next}, {without: ['demos-raised']});
     },
-    raise: card => updateSearchParams({'demos-pile': 'z-index', 'demos-raised': card}),
+    raise: card => keep({'demos-pile': 'z-index', 'demos-raised': card}),
     moveLine: (card, way) => {
       const reordered = pileLines.moved(cardLines, card, way);
       const moved = {state: {moved: card}};
       if (pileLines.written(reordered) === pileLines.written(pileLines.inCode)) {
-        updateSearchParams({}, {...moved, without: ['demos-lines']});
-      } else updateSearchParams({'demos-lines': pileLines.written(reordered)}, moved);
+        keep({}, {...moved, without: ['demos-lines']});
+      } else keep({'demos-lines': pileLines.written(reordered)}, moved);
     }
   };
 };

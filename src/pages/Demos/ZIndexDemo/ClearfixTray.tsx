@@ -3,7 +3,7 @@ import * as schema from 'schemawax';
 import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classNames} from '@components';
-import {useSearchParamsObject} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, exhibitSteps, Line, lines, Snippet} from '../Recipe';
 import {Verdict} from '../Exhibit';
 import sheet from './ClearfixTray.css?sample';
@@ -65,7 +65,7 @@ const markup: Line[] = [
 const firstStep: Step = 'in-the-flow';
 
 export const ClearfixTray: FC = () => {
-  const {'demos-clearfix': chosen, updateSearchParams, removeSearchParams} = useSearchParamsObject({
+  const {'demos-clearfix': chosen, keep, drop} = useDecodedSearchParams({
     'demos-clearfix': schema.literalUnion('in-the-flow', 'float', 'the-clearfix', 'what-we-have-now')
   });
   const shown = maybe(chosen);
@@ -80,15 +80,15 @@ export const ClearfixTray: FC = () => {
     <details className="clearfix-tray" open={isOpen}
       onToggle={({currentTarget}) => {
         if (currentTarget.open === isOpen) return;
-        if (currentTarget.open) updateSearchParams({'demos-clearfix': firstStep});
-        else removeSearchParams(['demos-clearfix']);
+        if (currentTarget.open) keep({'demos-clearfix': firstStep});
+        else drop(['demos-clearfix']);
       }}>
       <summary className="tray-opener button primary reachable">{isOpen ? 'Close' : 'Show me the clearfix'}</summary>
       <section className="tray-content">
         <p className="caption uppercase" aria-hidden="true">The parent that lost its height</p>
         <section className="lost-height-steps">
           <PillGlider label="The parent that lost its height" name="clearfix" choices={steps} chosen={step}
-            onChosen={next => updateSearchParams({'demos-clearfix': next})} wraps/>
+            onChosen={next => keep({'demos-clearfix': next})} wraps/>
         </section>
         <p className="paragraph">{story}</p>
         <section className="side-by-side">
