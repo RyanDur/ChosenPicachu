@@ -42,6 +42,7 @@ import historySource from '@pages/Demos/Market/coinbase-history.ts?sample';
 import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
 import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
 import axesSource from './Axes/Axes.tsx?sample';
+import axisRangeSource from './Axes/axis-range.ts?sample';
 import axesCss from './Axes/Axes.css?sample';
 import '../Recipe/Recipe.css';
 import {CarriedLink} from '@navigation/carried-link';
@@ -210,9 +211,14 @@ const PriceStory: FC = () =>
             hours on the day chart, every two days on the week chart. Axes reads its chart’s period from the address and
             puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not
             a candle starts there.</Says>
+          <Says>Before the first candle arrives there is nothing to label. Axes gets an extent, and the extent’s <code
+            className="monospaced">whenKnown</code> draws the labels and the marks only once it holds the candles’
+            times, high and low. Until then it draws nothing.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
+            ...carve.unit(axisRangeSource, 'export type AxisExtent'), lines.blank,
+            ...carve.unit(axisRangeSource, 'const extentOf'), lines.blank,
             ...carve.unit(axesSource, 'export const Axes')
           ]}/>
           <Snippet label="CSS" lines={[
@@ -355,7 +361,8 @@ const CandlesStory: FC = () =>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
-            ...carve.between(candlesSource, 'const extent = axisRange.of(', '  );'), lines.blank,
+            ...carve.between(candlesSource, 'const extent = axisRange.ofCandles', 'const extent = axisRange.ofCandles'), lines.blank,
+            ...carve.unit(axisRangeSource, 'const ofCandles'), lines.blank,
             ...carve.between(candlesSource, '<Axes extent', 'headroomMilliseconds={2 * bucketMilliseconds}>')
           ]}/>
         </Codes>

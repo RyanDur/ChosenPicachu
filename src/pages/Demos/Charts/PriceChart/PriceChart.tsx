@@ -51,11 +51,7 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
   const view = viewOf(candles, trades[trades.length - 1]);
   const series = candles.map(candle => ({at: candle.openedAt, price: candle.close}));
   const points = sparkline.points(series, CHART_WIDTH, CHART_HEIGHT, 2 * bucketMilliseconds);
-  const extent = axisRange.of(
-    candles.map(candle => candle.openedAt),
-    Math.max(...candles.map(candle => candle.high)),
-    Math.min(...candles.map(candle => candle.low))
-  );
+  const extent = axisRange.ofCandles(candles);
   const trendPoints = points.map(point => `${point.x},${point.y}`).join(' ');
   return <section aria-labelledby={headingId} className={classNames('price-chart chart padded', view.side)}>
     <ChartHeading id={headingId}>{chartKinds.names.price}</ChartHeading>
