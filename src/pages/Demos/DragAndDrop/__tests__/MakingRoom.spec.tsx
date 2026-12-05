@@ -106,6 +106,15 @@ describe('the list that makes room', () => {
       .toEqual([['A', 'B', 'C'], 'Events the browser sent none yet']);
   });
 
+  test('should keep the room it made when the reader lets go in the list beside the items', async () => {
+    render(<TestApp at={demosAt(makingRoomAt)}/>);
+    await makingRoom.carryPast('A', 'B', 'C');
+
+    await makingRoom.letGoInTheList('A');
+
+    expect(await makingRoom.order()).toEqual(['B', 'C', 'A']);
+  });
+
   test('should move the held item on the drop, as the sample does, even when the payload reads back empty', async () => {
     render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
 

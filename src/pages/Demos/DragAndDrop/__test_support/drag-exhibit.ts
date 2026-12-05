@@ -5,6 +5,9 @@ import {exhibitSamples} from '@pages/Demos/__test_support';
 
 const reading = (payload: string) => ({dataTransfer: {setData: () => undefined, getData: () => payload}});
 
+const overAt = (clientX: number, payload: string): MouseEvent =>
+  Object.assign(new MouseEvent('dragover', {bubbles: true, cancelable: true, clientX}), reading(payload));
+
 type Names = {
   readonly part: string;
   readonly exhibit: string;
@@ -21,6 +24,8 @@ export const dragExhibit = <Choice extends string, Result extends string>({part,
     within(within(await theExhibit()).getByRole('figure', {name: /^The window/})).getAllByRole('listitem');
   const itemNamed = async (name: string): Promise<HTMLElement> =>
     (await theItems()).filter(({textContent}) => textContent === name)[0];
+  const theList = async (): Promise<HTMLElement> =>
+    within(within(await theExhibit()).getByRole('figure', {name: /^The window/})).getByRole('list');
 
   return {
     place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Drag sort · part \d+ of \d+$/),
@@ -45,6 +50,17 @@ export const dragExhibit = <Choice extends string, Result extends string>({part,
       fireEvent.dragOver(await itemNamed(onto), reading(payloadReads));
       fireEvent.drop(await itemNamed(onto), reading(payloadReads));
       fireEvent.dragEnd(await itemNamed(lifted), reading(payloadReads));
+    },
+    carryPast: async (lifted: string, ...neighbors: string[]): Promise<void> => {
+      fireEvent.dragStart(await itemNamed(lifted), reading(lifted));
+      for (const neighbor of neighbors) {
+        fireEvent(await itemNamed(neighbor), overAt(1, lifted));
+      }
+    },
+    letGoInTheList: async (lifted: string): Promise<void> => {
+      fireEvent.dragOver(await theList(), reading(lifted));
+      fireEvent.drop(await theList(), reading(lifted));
+      fireEvent.dragEnd(await itemNamed(lifted), reading(lifted));
     }
   };
 };
