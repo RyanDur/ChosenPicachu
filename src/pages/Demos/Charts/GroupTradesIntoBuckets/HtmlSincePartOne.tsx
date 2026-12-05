@@ -7,6 +7,7 @@ import {useChosenChart} from './useChosenChart';
 
 const writtenOnEveryTrade = 'Written again on every trade.';
 const changesWithItsBucket = 'Changes when a trade lands in its bucket or moves the scale.';
+const changesWithTheNewestClose = 'Changes when a trade changes the newest close or moves the scale.';
 
 const drawnLine = carve.between(lineFigureSource, '<line className="drawn drawn-line dashed-drawn"',
   'style={{translate: `${newest.x}px ${newest.y}px`}}/>');
@@ -20,8 +21,8 @@ const turnedWedge = carve.elided(carve.elided(carve.elided(
 
 const LineMarkup: FC = () => <Piece>
   <PieceCode><InkedLines label="HTML" lines={drawnLine}/></PieceCode>
-  <PieceNote when={writtenOnEveryTrade}>The three shapes are part 1’s. Shared classes now carry their strokes: <code
-    className="monospaced">drawn</code>, <code className="monospaced">drawn-line</code> and <code
+  <PieceNote when={changesWithTheNewestClose}>The three shapes are part 1’s. Shared classes now carry their
+    strokes: <code className="monospaced">drawn</code>, <code className="monospaced">drawn-line</code> and <code
     className="monospaced">dashed-drawn</code> on the dashed line, in place of part 1’s <code
     className="monospaced">.first-close</code>, and <code className="monospaced">current-stroke</code> on the polyline
     and the dot, in place of the strokes <code className="monospaced">.trend</code> and <code
