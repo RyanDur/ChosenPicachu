@@ -298,6 +298,35 @@
           }
         },
         {
+          "matchingUrlPattern": "/ChosenPicachu/demos/drag\\-and\\-drop/the\\-item\\-left\\-behind/$",
+          "assertions": {
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "resource-summary:document:size": [
+              "error",
+              {
+                "maxNumericValue": 4608
+              }
+            ],
+            "resource-summary:stylesheet:size": [
+              "error",
+              {
+                "maxNumericValue": 24576
+              }
+            ],
+            "resource-summary:script:size": [
+              "error",
+              {
+                "maxNumericValue": 151040
+              }
+            ]
+          }
+        },
+        {
           "matchingUrlPattern": "/ChosenPicachu/gallery/\\?gallery-tab=vam$",
           "assertions": {
             "categories:accessibility": [
