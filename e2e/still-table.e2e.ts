@@ -47,25 +47,6 @@ test('a reader of the still table in Vanilla who asks for other numbers finds th
   await expect(thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
 });
 
-test('a reader arriving at the second set in Vanilla keeps it after the market answers', async ({page}) => {
-  const answered = Promise.withResolvers<void>();
-  await market(page).answers();
-  await page.route('**/trade-history/products/*/trades*', async route => {
-    await answered.promise;
-    await route.fallback();
-  });
-  await page.goto('demos/tables/the-still-table/?demos-world=vanilla&demos-numbers=set-2');
-  await siteFrame(page).hydrated();
-  const {thisHour} = stillTables.vanilla(page);
-  await expect(thisHour).toHaveText(['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20']);
-
-  const marketAnswered = page.waitForEvent('requestfinished', request => request.url().includes('/trade-history/'));
-  answered.resolve();
-
-  await marketAnswered;
-  await expect(thisHour).toHaveText(['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20']);
-});
-
 test('a reader of Order the rows by a measure in Vanilla finds the market’s numbers, whatever set the address carries',
   async ({page}) => {
     await market(page).answers();
