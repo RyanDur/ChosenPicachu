@@ -5,11 +5,13 @@ import {tokenRead} from '../lint/tokens.mjs';
 
 const readIn = join(import.meta.dirname, 'fixtures', 'tokens');
 
-const warningsFor = async code => {
+const held = {names: ['--named-by-a-rule'], sheet: 'src/styles/held.css'};
+
+const warningsFor = async (code, codeFilename = 'src/styles/a.css') => {
   const {results: [{warnings}]} = await stylelint.lint({
     code,
-    codeFilename: 'src/styles/a.css',
-    config: {plugins: [tokenRead], rules: {'chosen/token-read': [true, {readIn: [readIn], held: ['--named-by-a-rule']}]}}
+    codeFilename,
+    config: {plugins: [tokenRead], rules: {'chosen/token-read': [true, {readIn: [readIn], held}]}}
   });
   return warnings.map(({text}) => text);
 };
@@ -23,8 +25,12 @@ describe('chosen/token-read', () => {
     expect(await warningsFor(':root { --read-by-a-script: 500px; }')).toEqual([]);
   });
 
-  it('should accept a token a lint rule holds the sheets to, as the named breakpoints are', async () => {
-    expect(await warningsFor(':root { --named-by-a-rule: 600px; }')).toEqual([]);
+  it('should accept a token a lint rule holds the sheets to, in the sheet it holds, as the named breakpoints are', async () => {
+    expect(await warningsFor(':root { --named-by-a-rule: 600px; }', 'src/styles/held.css')).toEqual([]);
+  });
+
+  it('should refuse a held token another sheet defines and nothing reads', async () => {
+    expect(await warningsFor(':root { --named-by-a-rule: 600px; }')).toHaveLength(1);
   });
 
   it('should accept a token markup reads with var()', async () => {

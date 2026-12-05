@@ -1,6 +1,6 @@
 import {not} from '@ryandur/sand';
 import {readdirSync, readFileSync} from 'node:fs';
-import {join} from 'node:path';
+import {join, resolve} from 'node:path';
 
 import stylelint from 'stylelint';
 import {breakpointsHeld} from './media.mjs';
@@ -32,9 +32,10 @@ const readsIn = file => {
 };
 
 /** @type {import('stylelint').Rule} */
-const rule = (primary, {readIn = [theSite], held = breakpointsHeld.names} = {}) => (root, result) => {
+const rule = (primary, {readIn = [theSite], held = breakpointsHeld} = {}) => (root, result) => {
   if (primary !== true) return;
-  const read = new Set([...readIn.flatMap(filesIn).flatMap(readsIn), ...held]);
+  const heldHere = resolve(root.source?.input.file ?? '') === resolve(held.sheet) ? held.names : [];
+  const read = new Set([...readIn.flatMap(filesIn).flatMap(readsIn), ...heldHere]);
   root.walkDecls(/^--/, declaration => {
     if (not(read.has(declaration.prop))) {
       stylelint.utils.report({ruleName: name, result, node: declaration, message: messages.unread(declaration.prop)});
