@@ -73,8 +73,7 @@ export const changed = async (headClient, baseClient) => {
   const starting = builds.map(({client, port}) => served(client, port));
   const launching = chromium.launch();
   try {
-    await Promise.all(starting);
-    const browser = await launching;
+    const [browser] = await Promise.all([launching, ...starting]);
     const pages = audited();
     /** @type {(paths: string[]) => Promise<boolean[]>} */
     const sameInTurn = async paths => not(paths.length) ? []
