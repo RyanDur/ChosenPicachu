@@ -29,6 +29,7 @@ import recentTradesSource from '../Market/recent-trades.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
 import cellsSource from '../Market/cells.ts?sample';
 import {StillExhibit} from './StillExhibit';
+import {StillExhibitFoot} from './StillExhibitFoot';
 import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {StillTableInItsWorld} from './StillTableInItsWorld';
 import {StillTableChoices} from './StillTableChoices';
@@ -237,7 +238,10 @@ export const StillTablePart: FC = () => <>
   <StoryThisPartBuilds/>
   <HowWeWillKnow/>
   <StillExhibit>{opening}<StillTableChoices/><StillTableInItsWorld/><TheCode/>
-    <WhatTheColumnsDid/></StillExhibit>
+    <WhatTheColumnsDid/>
+    <StillExhibitFoot>Headers on both axes, columns that hold their widths, and numbers from the exchange or a
+      made-up set.</StillExhibitFoot>
+  </StillExhibit>
   <WhatWePutInFrontOfTheTrader>A table with their periods and their measures, holding numbers that do not move yet.
     We go through the examples with them. We also ask two things the sketch left open: whether these are the measures
     they compare, and whether these are the periods they look back over. What they say confirms this story or changes
