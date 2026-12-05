@@ -48,6 +48,34 @@ describe('chosen/phone-query', () => {
     expect(await phoneWarnings('@media (width > 1100px), (width > 600px) and (height > 600px) {}')).toEqual([]);
   });
 
+  it('should accept the turned-around range as phoneQuery says it', async () => {
+    expect(await phoneWarnings('@media (width > 1100px), (600px < width <= 1100px) and (height > 600px) {}')).toEqual([]);
+  });
+
+  it('should refuse the turned-around range with another number', async () => {
+    expect(await phoneWarnings('@media (width > 1100px), (600px < width <= 1100px) and (height > 500px) {}')).toHaveLength(1);
+  });
+
+  it('should accept the tablet range held upright as phoneQuery says it', async () => {
+    expect(await phoneWarnings('@media (600px < width <= 1100px) and (height > 600px) {}')).toEqual([]);
+  });
+
+  it('should refuse the tablet range held upright with another number', async () => {
+    expect(await phoneWarnings('@media (600px < width <= 1100px) and (height > 500px) {}')).toHaveLength(1);
+  });
+
+  it('should leave a tablet range of its own alone when it stops short of the wide line', async () => {
+    expect(await phoneWarnings('@media (600px < width <= 760px) and (height > 600px) {}')).toEqual([]);
+  });
+
+  it('should read a copy written in capitals', async () => {
+    expect(await phoneWarnings('@media (WIDTH <= 600px), (width <= 1100px) AND (height <= 500px) {}')).toHaveLength(1);
+  });
+
+  it('should read a copy with no space before and', async () => {
+    expect(await phoneWarnings('@media (width <= 1100px)and (height <= 500px) {}')).toHaveLength(1);
+  });
+
   it('should refuse the query turned around with another number', async () => {
     expect(await phoneWarnings('@media (width > 1100px), (width > 600px) and (height > 500px) {}')).toHaveLength(1);
   });
@@ -102,6 +130,26 @@ describe('chosen/named-lines', () => {
 
   it('should read a line in em', async () => {
     expect(await lineWarnings('@container (width < 14em) {}', ['14em'])).toEqual([]);
+  });
+
+  it('should hold a line in em in a media query to the sheet\'s own lines', async () => {
+    expect(await lineWarnings('@media (width < 16em) {}', ['16em'])).toEqual([]);
+  });
+
+  it('should refuse a line written with =', async () => {
+    expect(await lineWarnings('@media (width = 610px) {}')).toEqual([expect.stringContaining('a form this rule can\'t read')]);
+  });
+
+  it('should refuse a line in a unit it can\'t read', async () => {
+    expect(await lineWarnings('@media (width <= 50vw) {}')).toEqual([expect.stringContaining('a form this rule can\'t read')]);
+  });
+
+  it('should refuse a device feature', async () => {
+    expect(await lineWarnings('@media (max-device-width: 610px) {}')).toEqual([expect.stringContaining('a form this rule can\'t read')]);
+  });
+
+  it('should read a line written in capitals', async () => {
+    expect(await lineWarnings('@media (width <= 610PX) {}')).toEqual([expect.stringContaining('610px is not a named line')]);
   });
 
   it('should refuse a line in rem in a media query, which reads rem at 16px', async () => {
