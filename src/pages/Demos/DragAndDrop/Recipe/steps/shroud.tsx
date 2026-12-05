@@ -17,13 +17,16 @@ export const FadeOrigin: FC = () => {
         source, and the reader sees one card moving with the pointer.</Says>
       <Says>The item fades only after the browser has taken its picture. The browser takes the picture once our
         dragstart handler returns, and React would have drawn the faded item by then. So the handler records the lift
-        at once, and waits one frame, with <code className="monospaced">requestAnimationFrame</code>, before it fades the
-        item. Without that wait, the picture under the pointer would fade too.</Says>
+        at once, and waits one frame with <code className="monospaced">paints.requestAnimationFrame</code> before it fades
+        the item. <code className="monospaced">paints</code> is the page’s frame clock, which the site hands to any
+        component that asks through <code className="monospaced">usePagePaints</code>, so a test can run the frames
+        itself. Without that wait, the picture under the pointer would fade too.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
         ...carve.between(itemSource, 'const {held, pictureTaken, gripped} = useDragSort();',
-          'const {held, pictureTaken, gripped} = useDragSort();'), lines.blank,
+          'const {held, pictureTaken, gripped} = useDragSort();'),
+        ...carve.between(itemSource, 'const paints = usePagePaints();', 'const paints = usePagePaints();'), lines.blank,
         ...carve.between(itemSource, 'const fadedWhileHeld', 'const fadedWhileHeld'), lines.blank,
         ...carve.between(itemSource, "className={classNames('draggable'", "fadedWhileHeld && 'left-behind', className)}"),
         lines.blank,
