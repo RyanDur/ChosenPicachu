@@ -18,7 +18,7 @@ const message: schema.Decoder<Chose> = schema.object({
   }
 });
 
-const heard = (data: unknown): Maybe<ReaderChoices> => maybe(message.decode(data)).map(({chose}) => chose);
+const heard = (posted: unknown): Maybe<ReaderChoices> => maybe(message.decode(posted)).map(({chose}) => chose);
 
 const telling = (chose: ReaderChoices): Chose => ({type: 'readerChose', chose});
 
