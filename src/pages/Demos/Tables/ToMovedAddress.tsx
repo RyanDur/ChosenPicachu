@@ -10,6 +10,7 @@ import {livingStories} from './living-stories';
 import {stations} from '../headings';
 import {featuresPlace} from './features-place';
 import {MovesOn} from '../MovesOn';
+import {movedAddress} from '../moved-address';
 
 const tellers = new Map<string, TablePart>([
   [livingStories.ids.still, 'the-still-table'],
@@ -71,5 +72,5 @@ export const ToMovedAddress: FC = () => {
     .or(() => placeForStation(params, location.hash))
     .or(() => pageForNamedStory(params, location).map(keepingTheFragment));
   useLiveChoices(retiredChoices, moved.isNothing);
-  return <MovesOn to={moved}/>;
+  return <MovesOn to={movedAddress(moved)}/>;
 };

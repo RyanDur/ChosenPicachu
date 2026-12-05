@@ -1,9 +1,9 @@
 import {FC} from 'react';
-import {Navigate, Path} from 'react-router';
-import {Maybe} from '@ryandur/sand';
+import {Navigate} from 'react-router';
 import {useHydrated} from '@components';
+import {MovedAddress} from './moved-address';
 
-export const MovesOn: FC<{to: Maybe<Path>}> = ({to}) => {
+export const MovesOn: FC<{to: MovedAddress}> = ({to}) => {
   const hydrated = useHydrated();
-  return to.either(place => hydrated && <Navigate replace to={place}/>, () => null);
+  return hydrated && to.whenMoved(place => <Navigate replace to={place}/>);
 };

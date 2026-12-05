@@ -3,6 +3,7 @@ import {Path} from 'react-router';
 import {Maybe, maybe} from '@ryandur/sand';
 import {useSearchParamsOnceHydrated} from '@navigation/search-params';
 import {MovesOn} from '../MovesOn';
+import {movedAddress} from '../moved-address';
 import {retiring} from '../retiring';
 import {dragSortBook} from './drag-sort-book';
 
@@ -19,4 +20,4 @@ const makingRoomFor = (params: URLSearchParams): Maybe<Path> =>
     hash: ''
   }));
 
-export const ToMovedAddress: FC = () => <MovesOn to={makingRoomFor(useSearchParamsOnceHydrated())}/>;
+export const ToMovedAddress: FC = () => <MovesOn to={movedAddress(makingRoomFor(useSearchParamsOnceHydrated()))}/>;
