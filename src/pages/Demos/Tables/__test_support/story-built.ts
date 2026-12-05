@@ -17,6 +17,16 @@ const linesOf = (section: HTMLElement): string[] => linesIn(section).map(textOf)
 
 export const storyBuilt = {
   card: async (story: string): Promise<string[]> => linesOf(await screen.findByRole('region', {name: story})),
+  firstUnderThePartHead: async (part: string): Promise<string> => {
+    const thePart = await screen.findByRole('region', {name: part});
+    const partHead = within(thePart).getByRole('heading', {level: 2, name: part}).closest('header');
+    const [first] = [
+      ...within(thePart).getAllByRole('region'),
+      ...within(thePart).getAllByRole('paragraph'),
+      ...within(thePart).getAllByRole('heading')
+    ].filter(shown => not(partHead?.contains(shown) ?? false)).sort(inDocumentOrder);
+    return computeAccessibleName(first) || textOf(first);
+  },
   howWeWillKnow: async (): Promise<string[]> => {
     const section = await screen.findByRole('region', {name: 'How we will know it is done'});
     const examples = within(section).getByRole('list');
