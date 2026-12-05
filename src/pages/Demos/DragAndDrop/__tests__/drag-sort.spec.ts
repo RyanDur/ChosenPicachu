@@ -69,7 +69,8 @@ describe('a crossing', () => {
 
   it('a carried item still sliding ignores a crossing', () => {
     const pastB = dragSort.reduce(dragSort.reduce(resting, dragSortChange.lifted('A')), dragSortChange.crossed(1, false));
-    const liftedWhileSliding = dragSort.reduce(dragSort.reduce(pastB, dragSortChange.released()), dragSortChange.lifted('B'));
+    const droppedPastB = dragSort.reduce(dragSort.reduce(pastB, dragSortChange.dropped()), dragSortChange.released());
+    const liftedWhileSliding = dragSort.reduce(droppedPastB, dragSortChange.lifted('B'));
 
     expect(dragSort.reduce(liftedWhileSliding, dragSortChange.crossed(1, false)).order).toEqual(['B', 'A', 'C']);
   });

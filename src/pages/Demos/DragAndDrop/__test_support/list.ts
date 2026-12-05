@@ -1,9 +1,22 @@
-import {screen, within} from '@testing-library/react';
+import {fireEvent, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 const untilTheTabMounts = {timeout: 5000};
 
 const grip = (item: string): HTMLElement => screen.getByRole('button', {name: `grip for ${item}`});
+
+const theList = (): HTMLElement => screen.getByRole('list', {name: 'sortable list'});
+
+const itemNamed = (item: string): HTMLElement =>
+  within(theList()).getAllByRole('listitem').filter(({textContent}) => textContent === item)[0];
+
+const carrying = {dataTransfer: {}};
+
+const carryPast = (lifted: string, neighbor: string): void => {
+  fireEvent.dragStart(itemNamed(lifted), carrying);
+  fireEvent(itemNamed(neighbor),
+    Object.assign(new MouseEvent('dragover', {bubbles: true, cancelable: true, clientX: 1}), carrying));
+};
 
 const fingerDown = async (item: string): Promise<void> => {
   await userEvent.pointer({keys: '[TouchA>]', target: grip(item)});
@@ -17,6 +30,14 @@ export const sortableList = {
     within(screen.getByRole('list', {name: 'sortable list'})).getAllByRole('listitem').map(({textContent}) => textContent ?? ''),
   moveReport: (): HTMLElement => screen.getByRole('status', {name: 'move report'}),
   fingerDown,
+  carryPast,
+  cancel: (lifted: string): void => {
+    fireEvent.dragEnd(itemNamed(lifted), carrying);
+  },
+  letGoInTheList: (lifted: string): void => {
+    fireEvent.drop(theList(), carrying);
+    fireEvent.dragEnd(itemNamed(lifted), carrying);
+  },
   fingerTap: async (item: string): Promise<void> => {
     await userEvent.pointer({keys: '[TouchA]', target: grip(item)});
   },

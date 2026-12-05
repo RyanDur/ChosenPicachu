@@ -135,6 +135,30 @@ describe('the sortable list demo', () => {
     expect(demoPage.says('<KeepStaticList/>')).toBeVisible();
   });
 
+  test('a drag the reader cancels puts the list back in the order it started in', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await sortableList.arrived();
+    sortableList.carryPast('A', 'B');
+
+    sortableList.cancel('A');
+
+    await waitFor(() => expect(sortableList.seats()).toEqual(['A', 'B', 'C']));
+  });
+
+  test('a drag let go in the list keeps the order the hover made', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await sortableList.arrived();
+    sortableList.carryPast('A', 'B');
+
+    sortableList.letGoInTheList('A');
+
+    await waitFor(() => expect(sortableList.seats()).toEqual(['B', 'A', 'C']));
+  });
+
   test('an arrow key walks an item past its neighbor, and back', async () => {
     const feed = await listeningFeed();
 
