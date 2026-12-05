@@ -324,10 +324,10 @@ describe('the working code', () => {
 });
 
 describe('the parts it builds on', () => {
-  test('should link part 1, where the numbers were worked out once', async () => {
+  test('links part 1, where the numbers were worked out from buckets we made up', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
-    await groupTradesIntoBuckets.follow('part 1');
+    await groupTradesIntoBuckets.follow('Part 1');
 
     expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
   });

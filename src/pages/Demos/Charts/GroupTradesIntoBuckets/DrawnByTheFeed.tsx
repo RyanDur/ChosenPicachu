@@ -29,10 +29,11 @@ export const DrawnByTheFeed: FC = () => {
       and makes one candle for each bucket. <code className="monospaced">bucketOpening</code> finds a trade’s bucket
       by rounding its time down to the start of the bucket. The first trade in a bucket opens the candle. Each later
       one raises its high or lowers its low if it has to, becomes its close, and adds to its volume.</p>
-    <p className="paragraph">Those are the numbers <DemoLink
-      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> worked out once. Now the
-      script works them out on every trade and writes them onto the shapes. The CSS has not changed, so each bar,
-      candle and wedge slides to its new place by itself.</p>
+    <p className="paragraph"><DemoLink
+      to={chartsBook.address(drawingPart)}>Part {chartsBook.ordinalOf(drawingPart)}</DemoLink> worked out these
+      numbers from buckets we made up, again each time we added one. Now the script works them out from live trades,
+      on every trade, and writes them onto the shapes. The CSS has not changed, so each bar, candle and wedge slides
+      to its new place by itself.</p>
     <ConnectionChoice/>
     <FeedDrawnCharts>
       {chosenChart.pick({

@@ -28,7 +28,7 @@ const LinePlaces: FC = () => <>
     <PieceCode><InkedLines label="TS" lines={carve.unit(handDrawnSource, 'const pointsText = ')}/></PieceCode>
     <PieceNote when="Runs each time a trade arrives.">Joins the points into the text the polyline reads. In <DemoLink
       to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> a few
-      lines worked that text out once, for a list of trades that never changed.</PieceNote>
+      lines worked that text out from buckets we made up, each time we added one.</PieceNote>
   </Piece>
 </>;
 
@@ -37,7 +37,7 @@ const BarPlaces: FC = () => <Piece>
   <PieceNote when="Runs for every bar, each time a trade arrives.">Turns a bar’s place and size into the four
     properties the CSS reads. In <DemoLink
     to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those four
-    numbers were worked out once, for a list of trades that never changed.</PieceNote>
+    numbers were worked out from buckets we made up, each time we added one.</PieceNote>
 </Piece>;
 
 const CandlesScaled: FC = () => <>
@@ -98,7 +98,7 @@ const PieCut: FC = () => <>
     <PieceNote when="Runs each time a trade arrives.">How far each half disc swings, worked out from the wedge’s share
       of the turn. In <DemoLink
       to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those angles
-      were worked out once, for a list of trades that never changed.</PieceNote>
+      were worked out from buckets we made up, each time we added one.</PieceNote>
   </Piece>
 </>;
 
