@@ -5,8 +5,10 @@ import {Codes, Mdn, Says, Snippet, Step, StepHeading, Want, Words, carve, Line, 
 import {itemSources} from './itemSources';
 
 const withTheFadeElided = (carved: Line[]): Line[] => carved.some(({text}) => text.includes('fadedWhileHeld'))
-  ? carve.elided(carved, 'className={classNames(', 'onDragStart=',
-    '// … the four shared classes, and the fade a later step builds')
+  ? carve.elided(
+    carve.elided(carved, 'className={classNames(', 'onDragStart=',
+      '// … the four shared classes, and the fade a later step builds'),
+    'requestAnimationFrame(', '}', '// … the wait for the fade, built in a later step')
   : carved;
 
 export const ArmTheDrag: FC = () => {
