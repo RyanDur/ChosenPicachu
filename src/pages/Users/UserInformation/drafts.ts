@@ -36,17 +36,21 @@ const of = ({work, ...user}: NewUser | User): Draft => ({
 
 const edited = (draft: Draft, user: Draft['user']): Draft => ({...draft, user});
 
+type Person = Draft['user']['person'];
+
 const reduce = (draft: Draft, action: DraftAction): Draft => {
   const {user} = draft;
+  const personEdited = <Field extends keyof Person>(edit: Pick<Person, Field>): Draft =>
+    edited(draft, {...user, person: {...user.person, ...edit}});
   switch (action.type) {
     case 'firstNameEdited':
-      return edited(draft, {...user, person: {...user.person, firstName: action.firstName}});
+      return personEdited({firstName: action.firstName});
     case 'lastNameEdited':
-      return edited(draft, {...user, person: {...user.person, lastName: action.lastName}});
+      return personEdited({lastName: action.lastName});
     case 'emailEdited':
-      return edited(draft, {...user, person: {...user.person, email: action.email}});
+      return personEdited({email: action.email});
     case 'dateOfBirthEdited':
-      return edited(draft, {...user, person: {...user.person, dateOfBirth: action.dateOfBirth}});
+      return personEdited({dateOfBirth: action.dateOfBirth});
     case 'addressEdited':
       return action.name === 'home'
         ? edited(draft, {...user, homeAddress: action.address})
