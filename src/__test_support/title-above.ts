@@ -1,4 +1,5 @@
 import {screen} from '@testing-library/react';
+import {maybe} from '@ryandur/sand';
 
 export const titleAbove = (element: Element): string | undefined =>
   screen.getAllByRole('heading')
@@ -6,13 +7,11 @@ export const titleAbove = (element: Element): string | undefined =>
     .map(heading => heading.textContent)
     .pop();
 
-const levelOf = (heading: Element): number => {
-  const level = /^H([1-6])$/.exec(heading.tagName)?.[1];
-  if (level) {
-    return Number(level);
-  }
-  throw new Error(`${heading.tagName.toLowerCase()} "${heading.textContent}" has no heading level`);
-};
+const levelOf = (heading: Element): number => maybe(/^H([1-6])$/.exec(heading.tagName)?.[1]).either(
+  level => Number(level),
+  () => {
+    throw new Error(`${heading.tagName.toLowerCase()} "${heading.textContent}" has no heading level`);
+  });
 
 export const titleOver = (heading: Element): string | undefined =>
   screen.getAllByRole('heading')
