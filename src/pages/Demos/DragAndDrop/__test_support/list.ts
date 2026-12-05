@@ -15,10 +15,14 @@ const itemNamed = (item: string): HTMLElement => {
 
 const carrying = {dataTransfer: {}};
 
+const overNeighbor = (neighbor: string, clientX: number): void => {
+  fireEvent(itemNamed(neighbor),
+    Object.assign(new MouseEvent('dragover', {bubbles: true, cancelable: true, clientX}), carrying));
+};
+
 const carryPast = (lifted: string, neighbor: string): void => {
   fireEvent.dragStart(itemNamed(lifted), carrying);
-  fireEvent(itemNamed(neighbor),
-    Object.assign(new MouseEvent('dragover', {bubbles: true, cancelable: true, clientX: 1}), carrying));
+  overNeighbor(neighbor, 1);
 };
 
 const fingerDown = async (item: string): Promise<void> => {
@@ -33,6 +37,7 @@ export const sortableList = {
   moveReport: (): HTMLElement => screen.getByRole('status', {name: 'move report'}),
   fingerDown,
   carryPast,
+  carryBackPast: (neighbor: string): void => overNeighbor(neighbor, -1),
   cancel: (lifted: string): void => {
     fireEvent.dragEnd(itemNamed(lifted), carrying);
   },
