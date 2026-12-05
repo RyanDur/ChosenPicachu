@@ -142,16 +142,12 @@ export const BucketsListing: FC = () => {
       pie: () => <PieCut/>
     })}
   </AnnotatedListing>
-  <WorkingCode paths={[
-    candlesSource.path,
-    tallySource.path,
-    shapesSource.path,
-    'src/pages/Demos/Charts/Bar.tsx',
-    sparklineSource.path,
-    handDrawnSource.path,
-    candleShapesSource.path,
-    pressureSource.path,
-    pieSource.path
-  ]}/>
+  {chosenChart.drawn({
+    price: () => <WorkingCode paths={[candlesSource.path, sparklineSource.path, handDrawnSource.path]}/>,
+    candles: () => <WorkingCode paths={[candlesSource.path, candleShapesSource.path, shapesSource.path]}/>,
+    pressure: () =>
+      <WorkingCode paths={[candlesSource.path, tallySource.path, pressureSource.path, shapesSource.path]}/>,
+    pie: () => <WorkingCode paths={[candlesSource.path, tallySource.path, pieSource.path]}/>
+  })}
   </>;
 };

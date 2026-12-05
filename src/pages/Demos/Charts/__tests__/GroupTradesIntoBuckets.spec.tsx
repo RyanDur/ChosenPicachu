@@ -277,18 +277,47 @@ describe('the listing sends the reader back to part 1', () => {
 });
 
 describe('the working code', () => {
-  test('links the working code on the site to its files on GitHub', async () => {
+  const candles = ['Market/candles.ts', repository.file('src/pages/Demos/Market/candles.ts')];
+  const tally = ['Charts/tally.ts', repository.file('src/pages/Demos/Charts/tally.ts')];
+  const shapes = ['Charts/shapes.ts', repository.file('src/pages/Demos/Charts/shapes.ts')];
+
+  test('links the files behind the line’s steps to GitHub', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
     expect(await groupTradesIntoBuckets.workingCode()).toEqual([
-      ['Market/candles.ts', repository.file('src/pages/Demos/Market/candles.ts')],
-      ['Charts/tally.ts', repository.file('src/pages/Demos/Charts/tally.ts')],
-      ['Charts/shapes.ts', repository.file('src/pages/Demos/Charts/shapes.ts')],
-      ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')],
+      candles,
       ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')],
-      ['DrawTheChart/hand-drawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts')],
+      ['DrawTheChart/hand-drawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts')]
+    ]);
+  });
+
+  test('with the candles chosen, links the files behind the candles’ steps', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+
+    expect(await groupTradesIntoBuckets.workingCode()).toEqual([
+      candles,
       ['Candles/candle-shapes.ts', repository.file('src/pages/Demos/Charts/Candles/candle-shapes.ts')],
+      shapes
+    ]);
+  });
+
+  test('with the pressure chosen, links the files behind the pressure’s steps', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
+
+    expect(await groupTradesIntoBuckets.workingCode()).toEqual([
+      candles,
+      tally,
       ['Pressure/pressure-shapes.ts', repository.file('src/pages/Demos/Charts/Pressure/pressure-shapes.ts')],
+      shapes
+    ]);
+  });
+
+  test('with the pie chosen, links the files behind the pie’s steps', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
+
+    expect(await groupTradesIntoBuckets.workingCode()).toEqual([
+      candles,
+      tally,
       ['Pie/pie-shapes.ts', repository.file('src/pages/Demos/Charts/Pie/pie-shapes.ts')]
     ]);
   });
