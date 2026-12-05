@@ -29,51 +29,49 @@ const aliases = {
   '@__test_support': at('./src/__test_support')
 };
 
-/** @returns {import('vite').Plugin} */
-const frameScript = () => ({
-  name: 'frame-script',
-  enforce: 'pre',
-  async resolveId(source, importer) {
-    if (source.endsWith('.ts?frame')) {
-      const resolved = await this.resolve(source.slice(0, -'?frame'.length), importer, {skipSelf: true});
-      if (has(resolved)) {
-        return '\0framejs' + resolved.id + '.js';
+/**
+ * @param {string} name
+ * @param {string} ending
+ * @param {(context: import('rolldown').PluginContext, file: string, root: string) => string | Promise<string>} written
+ * @returns {import('vite').Plugin}
+ */
+const queriedImport = (name, ending, written) => {
+  const query = ending.slice(ending.indexOf('?'));
+  const marker = '\0' + name;
+  return {
+    name,
+    enforce: 'pre',
+    async resolveId(source, importer) {
+      if (source.endsWith(ending)) {
+        const resolved = await this.resolve(source.slice(0, -query.length), importer, {skipSelf: true});
+        if (has(resolved)) {
+          return marker + resolved.id + '.js';
+        }
+      }
+    },
+    load(id) {
+      if (id.startsWith(marker)) {
+        return written(this, id.slice(marker.length, -'.js'.length), this.environment.config.root);
       }
     }
-  },
-  async load(id) {
-    if (id.startsWith('\0framejs')) {
-      const path = id.slice('\0framejs'.length, -'.js'.length);
-      // the frame is bundled outside Vite, which is what fills in import.meta.env, and it runs only in the browser
-      const bundle = await rolldown({input: path, resolve: {alias: aliases}, transform: {define: {'import.meta.env.SSR': 'false'}}, logLevel: 'silent'});
-      const {output} = await bundle.generate({format: 'esm'});
-      output[0].moduleIds
-        .filter(module => not(module.startsWith('\0')))
-        .forEach(module => this.addWatchFile(module));
-      return `export default ${JSON.stringify(output[0].code)};`;
-    }
-  }
+  };
+};
+
+/** @returns {import('vite').Plugin} */
+const frameScript = () => queriedImport('frame-script', '.ts?frame', async (context, file) => {
+  // the frame is bundled outside Vite, which is what fills in import.meta.env, and it runs only in the browser
+  const bundle = await rolldown({input: file, resolve: {alias: aliases}, transform: {define: {'import.meta.env.SSR': 'false'}}, logLevel: 'silent'});
+  const {output} = await bundle.generate({format: 'esm'});
+  output[0].moduleIds
+    .filter(module => not(module.startsWith('\0')))
+    .forEach(module => context.addWatchFile(module));
+  return `export default ${JSON.stringify(output[0].code)};`;
 });
 
 /** @returns {import('vite').Plugin} */
-const rawCss = () => ({
-  name: 'raw-css',
-  enforce: 'pre',
-  async resolveId(source, importer) {
-    if (source.endsWith('.css?raw')) {
-      const resolved = await this.resolve(source.slice(0, -'?raw'.length), importer, {skipSelf: true});
-      if (has(resolved)) {
-        return '\0rawcss' + resolved.id + '.js';
-      }
-    }
-  },
-  load(id) {
-    if (id.startsWith('\0rawcss')) {
-      const path = id.slice('\0rawcss'.length, -'.js'.length);
-      this.addWatchFile(path);
-      return `export default ${JSON.stringify(readFileSync(path, 'utf8'))};`;
-    }
-  }
+const rawCss = () => queriedImport('raw-css', '.css?raw', (context, file) => {
+  context.addWatchFile(file);
+  return `export default ${JSON.stringify(readFileSync(file, 'utf8'))};`;
 });
 
 const builtCommit = () => {
@@ -87,81 +85,26 @@ const builtCommit = () => {
 /** @returns {import('vite').Plugin} */
 const sample = () => {
   const commit = builtCommit();
-  let root = process.cwd();
-  return {
-    name: 'sample',
-    enforce: 'pre',
-    configResolved(config) {
-      root = config.root;
-    },
-    async resolveId(source, importer) {
-      if (source.endsWith('?sample')) {
-        const resolved = await this.resolve(source.slice(0, -'?sample'.length), importer, {skipSelf: true});
-        if (has(resolved)) {
-          return '\0sample' + resolved.id + '.js';
-        }
-      }
-    },
-    load(id) {
-      if (id.startsWith('\0sample')) {
-        const file = id.slice('\0sample'.length, -'.js'.length);
-        this.addWatchFile(file);
-        const path = relative(root, file);
-        return `export default ${JSON.stringify({
-          text: readFileSync(file, 'utf8'),
-          path,
-          url: `https://github.com/RyanDur/ChosenPicachu/blob/${commit}/${path}`
-        })};`;
-      }
-    }
-  };
+  return queriedImport('sample', '?sample', (context, file, root) => {
+    context.addWatchFile(file);
+    const path = relative(root, file);
+    return `export default ${JSON.stringify({
+      text: readFileSync(file, 'utf8'),
+      path,
+      url: `https://github.com/RyanDur/ChosenPicachu/blob/${commit}/${path}`
+    })};`;
+  });
 };
 
 /** @returns {import('vite').Plugin} */
-const filePath = () => {
-  let root = process.cwd();
-  return {
-    name: 'file-path',
-    enforce: 'pre',
-    configResolved(config) {
-      root = config.root;
-    },
-    async resolveId(source, importer) {
-      if (source.endsWith('?path')) {
-        const resolved = await this.resolve(source.slice(0, -'?path'.length), importer, {skipSelf: true});
-        if (has(resolved)) {
-          return '\0path' + resolved.id + '.js';
-        }
-      }
-    },
-    load(id) {
-      if (id.startsWith('\0path')) {
-        return `export default ${JSON.stringify(relative(root, id.slice('\0path'.length, -'.js'.length)))};`;
-      }
-    }
-  };
-};
+const filePath = () => queriedImport('file-path', '?path', (_context, file, root) =>
+  `export default ${JSON.stringify(relative(root, file))};`);
 
 /** @returns {import('vite').Plugin} */
-const frameCss = () => ({
-  name: 'frame-css',
-  enforce: 'pre',
-  async resolveId(source, importer) {
-    if (source.endsWith('.css?frame')) {
-      const resolved = await this.resolve(source.slice(0, -'?frame'.length), importer, {skipSelf: true});
-      if (has(resolved)) {
-        return '\0framecss' + resolved.id + '.js';
-      }
-    }
-  },
-  load(id) {
-    if (id.startsWith('\0framecss')) {
-      const path = id.slice('\0framecss'.length, -'.js'.length);
-      this.addWatchFile(path);
-      this.addWatchFile(customMedia.definedIn);
-      return `export default ${JSON.stringify(forTheSiteBrowsers(path, readFileSync(path, 'utf8')))};`;
-    }
-  }
+const frameCss = () => queriedImport('frame-css', '.css?frame', (context, file) => {
+  context.addWatchFile(file);
+  context.addWatchFile(customMedia.definedIn);
+  return `export default ${JSON.stringify(forTheSiteBrowsers(file, readFileSync(file, 'utf8')))};`;
 });
 
 // a drawing loaded as an image cannot read the page's style sheets
