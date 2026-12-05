@@ -48,7 +48,7 @@ export const NativeStories: FC = () => {
         <InnerHalf/>
         <CommitCrossing listSource={listSource}/>
         {origin === 'keep' ? <KeepStanding listSource={listSource}/> : <FadeOrigin itemSource={itemSource}/>}
-        {motion === 'static' ? <DirectState listSource={listSource}/> : <SlideCrossed/>}
+        {motion === 'static' ? <DirectState listSource={listSource}/> : <SlideCrossed listSource={listSource}/>}
         <RoadEnd/>
       </Steps>
     </Story>
