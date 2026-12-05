@@ -349,7 +349,7 @@ describe('the native drag sort tutorial’s steps', () => {
       'Keep which item is held in state, not in the drag’s payload',
       'Accept a drop only from the list’s own items',
       'A swap counts once the pointer is a quarter of the way into a neighbor',
-      'Commit inside the crossing',
+      'Reorder at the crossing',
       'Fade the lifted card almost away',
       'Slide the crossed item into place',
       'What drag and drop cannot give you'
