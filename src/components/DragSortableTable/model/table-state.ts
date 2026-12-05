@@ -168,7 +168,7 @@ const unsettledTrace = <Shove>(
   traces: Readonly<Record<string, Traces<Shove>>>,
   key: string
 ): Readonly<Record<string, Traces<Shove>>> =>
-  Object.fromEntries(Object.entries(traces).filter(([held]) => held !== key));
+  Object.fromEntries(Object.entries(traces).filter(([tracedKey]) => tracedKey !== key));
 
 const unsettle = (state: TableState, carry: Carry, from: Settling): TableState =>
   carry.axis === 'column'
