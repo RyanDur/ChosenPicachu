@@ -35,7 +35,8 @@ import recentTradesSource from '../Market/recent-trades.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
 import cellsSource from '../Market/cells.ts?sample';
 import {StillExhibit} from './StillExhibit';
-import {StillExhibitFoot} from './StillExhibitFoot';
+import {ExhibitFoot} from '../Exhibit';
+import {stillExhibitName} from './stillExhibitName';
 import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {StillTableAsChosen} from './StillTableAsChosen';
 import {StillTableChoices} from './StillTableChoices';
@@ -261,8 +262,8 @@ export const StillTablePart: FC = () => <>
   <HowWeWillKnow/>
   <StillExhibit>{opening}<StillTableChoices/><StillTableAsChosen/><TheCode/>
     <WhatTheColumnsDid/>
-    <StillExhibitFoot>Headers on both axes, columns sized by their numbers or dealt by the style sheet, and numbers
-      from the exchange or a made-up set.</StillExhibitFoot>
+    <ExhibitFoot><strong className="bold">{`${stillExhibitName}.`}</strong> Headers on both axes, columns sized by
+      their numbers or dealt by the style sheet, and numbers from the exchange or a made-up set.</ExhibitFoot>
   </StillExhibit>
   <WhatWePutInFrontOfTheTrader>A table with their periods and their measures, holding numbers that do not move yet.
     We go through the examples with them. We also ask two things the sketch left open: whether these are the measures
