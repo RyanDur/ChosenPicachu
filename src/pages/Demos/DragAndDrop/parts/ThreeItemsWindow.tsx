@@ -47,7 +47,6 @@ export const ThreeItemsWindow: FC = () => {
           <li className={classNames('little-box plan-blue hairline-outline rounded-corners',
             whatTheListDoes[behavior].makesRoom && 'quarter-marked')}
           key={letter} draggable
-          onDragEnter={letInWhileMakingRoom}
           onDragStart={event => {
             event.dataTransfer.effectAllowed = 'move';
             event.dataTransfer.setData('text/plain', letter);

@@ -25,7 +25,6 @@ export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
         dispatch(dragSortChange.lifted(item));
       }
     }}
-    onDragEnter={dropTarget.acceptsTheHeld(held)}
     onDragOver={event => {
       if (dragSort.accepts(held)) {
         event.preventDefault();
