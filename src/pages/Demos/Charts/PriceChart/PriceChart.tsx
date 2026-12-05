@@ -41,8 +41,12 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
       <PeriodMenu id={`${id}-period`} kind="price"/>
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <ChartAxes.Provider
-        value={{kind: 'price', extent, headroomMilliseconds: 2 * bucketMilliseconds, scaleText: money.wholeDollars}}>
+      <ChartAxes.Provider value={{
+        kind: 'price',
+        extent,
+        headroomMilliseconds: 2 * bucketMilliseconds,
+        scaleText: money.wholeDollars
+      }}>
         <Axes>
           <svg className="sparkline" aria-hidden="true"
             viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
