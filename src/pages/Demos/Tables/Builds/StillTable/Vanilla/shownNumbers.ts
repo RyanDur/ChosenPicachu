@@ -8,24 +8,34 @@ export type ShownNumbers = {readonly market: Snapshot; readonly numbers: Numbers
 
 export type ShownNumbersAction =
   | {readonly type: 'marketAnswered'; readonly rows: readonly Measures[]}
+  | {readonly type: 'marketRefused'}
+  | {readonly type: 'noMarketToAsk'}
   | {readonly type: 'readerChose'; readonly numbers: NumbersShown};
 
-const initial: ShownNumbers = {market: {rows: marketSnapshot.waitingRows, busy: true, refused: false}, numbers: 'market'};
+const waitingRows = marketSnapshot.waitingRows;
+
+const initial: ShownNumbers = {market: {rows: waitingRows, busy: true, refused: false}, numbers: 'market'};
 
 const reduce = (shown: ShownNumbers, action: ShownNumbersAction): ShownNumbers => {
   switch (action.type) {
     case 'marketAnswered':
       return {...shown, market: {rows: action.rows, busy: false, refused: false}};
+    case 'marketRefused':
+      return {...shown, market: {rows: waitingRows, busy: false, refused: true}};
+    case 'noMarketToAsk':
+      return {...shown, market: {rows: waitingRows, busy: false, refused: false}};
     case 'readerChose':
       return {...shown, numbers: action.numbers};
   }
 };
 
-const rowsOf = ({market, numbers}: ShownNumbers): readonly Measures[] => numberSets.shown(numbers, market).rows;
+const snapshotOf = ({market, numbers}: ShownNumbers): Snapshot => numberSets.shown(numbers, market);
 
 export const shownNumbers = {
   slice: {initial, reduce},
-  rowsOf,
+  snapshotOf,
   marketAnswered: (rows: readonly Measures[]): ShownNumbersAction => ({type: 'marketAnswered', rows}),
+  marketRefused: (): ShownNumbersAction => ({type: 'marketRefused'}),
+  noMarketToAsk: (): ShownNumbersAction => ({type: 'noMarketToAsk'}),
   readerChose: (numbers: NumbersShown): ShownNumbersAction => ({type: 'readerChose', numbers})
 };
