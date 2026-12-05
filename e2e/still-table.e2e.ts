@@ -10,6 +10,9 @@ const stillTableIn = (page: Page, world: World): Locator =>
   (world === 'vanilla' ? page.getByTitle('the still table, in vanilla').contentFrame() : page)
     .getByRole('table', {name: 'Totals by lookback'});
 
+const frameOrTableIn = (page: Page, world: World): Locator =>
+  world === 'vanilla' ? page.getByTitle('the still table, in vanilla') : stillTableIn(page, world);
+
 const vwapStartsAt = async (table: Locator): Promise<number> => {
   const vwap = table.getByRole('columnheader', {name: 'vwap'});
   await expect(vwap).toBeVisible();
@@ -25,6 +28,7 @@ const vwapAcrossAPress = async (page: Page, world: World, widths: Widths): Promi
   const table = stillTableIn(page, world);
   const tradesThisHour = table.getByRole('row', {name: /this hour/}).getByRole('cell').first();
   await expect(tradesThisHour).toHaveText('702');
+  await expect(frameOrTableIn(page, world)).toBeVisible();
   const before = await vwapStartsAt(table);
 
   await page.getByRole('button', {name: 'show other numbers'}).click();
