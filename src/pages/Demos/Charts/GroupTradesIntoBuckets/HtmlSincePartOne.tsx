@@ -42,7 +42,7 @@ const WedgeMarkup: FC = () => <Piece>
     element’s style attribute.</PieceNote>
 </Piece>;
 
-export const ChangedHtml: FC = () => <AnnotatedListing heading="HTML · since part 1">
+export const HtmlSincePartOne: FC = () => <AnnotatedListing heading="HTML · since part 1">
   {useChosenChart().pick({
     price: () => <LineMarkup/>,
     candles: () => <BarMarkup/>,
