@@ -116,4 +116,11 @@ describe('the item left behind', () => {
 
     expect(late.pictureTaken).toBe(false);
   });
+
+  it('should fade nothing on a new lift until its picture is taken, even after a drag that never ended', () => {
+    const relifted = [dragSortChange.lifted('A'), dragSortChange.pictureTaken(), dragSortChange.lifted('B')]
+      .reduce(dragSort.reduce, resting);
+
+    expect(relifted.pictureTaken).toBe(false);
+  });
 });
