@@ -5,8 +5,9 @@ import {join} from 'node:path';
 import stylelint from 'stylelint';
 
 const name = 'chosen/token-read';
-const sources = /\.(css|ts|tsx|html|svg)$/;
+const sources = /\.(css|ts|tsx|html|svg|mjs)$/;
 const theSite = join(import.meta.dirname, '..', '..', 'src');
+const theLintRules = import.meta.dirname;
 
 const messages = stylelint.utils.ruleMessages(name, {
   /** @param {string} token */
@@ -31,9 +32,9 @@ const readsIn = file => {
 };
 
 /** @type {import('stylelint').Rule} */
-const rule = (primary, {readIn = theSite} = {}) => (root, result) => {
+const rule = (primary, {readIn = [theSite, theLintRules]} = {}) => (root, result) => {
   if (primary !== true) return;
-  const read = new Set(filesIn(readIn).flatMap(readsIn));
+  const read = new Set(readIn.flatMap(filesIn).flatMap(readsIn));
   root.walkDecls(/^--/, declaration => {
     if (not(read.has(declaration.prop))) {
       stylelint.utils.report({ruleName: name, result, node: declaration, message: messages.unread(declaration.prop)});

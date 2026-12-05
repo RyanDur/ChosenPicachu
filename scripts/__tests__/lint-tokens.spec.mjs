@@ -9,7 +9,7 @@ const warningsFor = async code => {
   const {results: [{warnings}]} = await stylelint.lint({
     code,
     codeFilename: 'src/styles/a.css',
-    config: {plugins: [tokenRead], rules: {'chosen/token-read': [true, {readIn}]}}
+    config: {plugins: [tokenRead], rules: {'chosen/token-read': [true, {readIn: [readIn]}]}}
   });
   return warnings.map(({text}) => text);
 };
@@ -21,6 +21,10 @@ describe('chosen/token-read', () => {
 
   it('should accept a token a script spells with its dashes', async () => {
     expect(await warningsFor(':root { --read-by-a-script: 500px; }')).toEqual([]);
+  });
+
+  it('should accept a token a lint rule spells, as the named lines are', async () => {
+    expect(await warningsFor(':root { --named-by-a-rule: 600px; }')).toEqual([]);
   });
 
   it('should accept a token markup reads with var()', async () => {

@@ -1,4 +1,5 @@
 const {join} = require('node:path');
+const {namedLines, phoneQuery} = require('./scripts/lint/media.mjs');
 const {motion} = require('./scripts/lint/motion.mjs');
 const {reducedMotionOnce} = require('./scripts/lint/reduced-motion.mjs');
 const {tokenRead} = require('./scripts/lint/tokens.mjs');
@@ -19,6 +20,21 @@ const structure = [
   'counter-reset', 'counter-increment', 'list-style-type',
   'stroke-width', 'vector-effect', 'stroke-dasharray', 'stroke-linejoin', 'stroke-linecap'
 ];
+
+const ownLines = {
+  'src/components/PillGlider/PillGlider.css': ['390px', '430px', '630px'],
+  'src/pages/Demos/Charts/ChartDesk.css': ['870px'],
+  'src/pages/Demos/PageWithParts.css': ['900px', '16em', '14em', '44em', '22em'],
+  'src/pages/Demos/PartsIndex.css': ['900px'],
+  'src/pages/Demos/Recipe/NumberedListing.css': ['760px'],
+  'src/pages/Demos/Runs.css': ['92ch'],
+  'src/pages/Demos/Tables/Recipe/TradePath.css': ['592px'],
+  'src/pages/Home/Home.css': ['688px'],
+  'src/pages/Practice/PracticeDrawing.css': ['855px'],
+  'src/pages/Practice/presentation/ClassList.css': ['860px'],
+  'src/pages/Users/UserInformation/AddressFields/AddressFields.css': ['456px'],
+  'src/styles/placement.css': ['440px']
+};
 
 const motionWithAReason = ['src/pages/Demos/Accordions/OldWayMotion.css'];
 
@@ -63,6 +79,8 @@ module.exports = {
   extends: ['stylelint-config-recommended'],
   plugins: [
     motion,
+    namedLines,
+    phoneQuery,
     reducedMotionOnce,
     tokenRead,
     'stylelint-declaration-strict-value',
@@ -71,6 +89,8 @@ module.exports = {
   ],
   rules: {
     'chosen/compositor-motion': true,
+    'chosen/named-lines': [true, {own: ownLines}],
+    'chosen/phone-query': true,
     'plugin/no-unsupported-browser-features': [true, {
       browsers: supportedBrowsers,
       ignore: [...unneededWhereUnsupported, ...missingOnlyInPartsUnused]

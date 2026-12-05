@@ -1,0 +1,93 @@
+import {join} from 'node:path';
+import stylelint from 'stylelint';
+import {describe, expect, it} from 'vitest';
+import {namedLines, phoneQuery} from '../lint/media.mjs';
+
+const fixtures = join(import.meta.dirname, 'fixtures', 'media');
+
+const warningsFor = async (code, rules) => {
+  const {results: [{warnings}]} = await stylelint.lint({
+    code,
+    codeFilename: join(import.meta.dirname, '..', '..', 'src', 'a.css'),
+    config: {plugins: [phoneQuery, namedLines], rules}
+  });
+  return warnings.map(({text}) => text);
+};
+
+const phoneWarnings = code => warningsFor(code, {'chosen/phone-query': [true, {queryIn: join(fixtures, 'phoneQuery.ts')}]});
+const lineWarnings = (code, own = []) =>
+  warningsFor(code, {'chosen/named-lines': [true, {linesFrom: join(fixtures, 'spacing.css'), own: {'src/a.css': own}}]});
+
+describe('chosen/phone-query', () => {
+  it('should accept the whole query as phoneQuery writes it', async () => {
+    expect(await phoneWarnings('@media (width <= 600px), (width <= 1100px) and (height <= 600px) {}')).toEqual([]);
+  });
+
+  it('should refuse a whole copy with another number', async () => {
+    expect(await phoneWarnings('@media (width <= 600px), (width <= 1000px) and (height <= 600px) {}')).toHaveLength(1);
+  });
+
+  it('should refuse a stale copy that another condition follows', async () => {
+    expect(await phoneWarnings('@media (width <= 610px), (width <= 1100px) and (height <= 600px), (pointer: coarse) {}'))
+      .toHaveLength(1);
+  });
+
+  it('should refuse a stale copy the sheet wraps across lines', async () => {
+    expect(await phoneWarnings('@media (width <= 600px),\n  (width <= 1100px) and (height <= 500px) {}')).toHaveLength(1);
+  });
+
+  it('should accept the sideways half as phoneQuery writes it', async () => {
+    expect(await phoneWarnings('@media (width <= 1100px) and (height <= 600px) {}')).toEqual([]);
+  });
+
+  it('should refuse a sideways half with another number', async () => {
+    expect(await phoneWarnings('@media (width <= 1100px) and (height <= 500px) {}')).toHaveLength(1);
+  });
+
+  it('should accept the query turned around, for a window that is not a phone, as phoneQuery says it', async () => {
+    expect(await phoneWarnings('@media (width > 1100px), (width > 600px) and (height > 600px) {}')).toEqual([]);
+  });
+
+  it('should refuse the query turned around with another number', async () => {
+    expect(await phoneWarnings('@media (width > 1100px), (width > 600px) and (height > 500px) {}')).toHaveLength(1);
+  });
+
+  it('should leave a query of another shape alone', async () => {
+    expect(await phoneWarnings('@media (width > 900px) and (height > 600px) {}')).toEqual([]);
+  });
+});
+
+describe('chosen/named-lines', () => {
+  it('should accept a query that breaks at a named line', async () => {
+    expect(await lineWarnings('@media (width <= 600px) {}')).toEqual([]);
+  });
+
+  it('should read a line in rem at the root\'s 10px', async () => {
+    expect(await lineWarnings('@container (width <= 110rem) {}')).toEqual([]);
+  });
+
+  it('should read a line written before its feature', async () => {
+    expect(await lineWarnings('@media (600px < width <= 1100px) {}')).toEqual([]);
+  });
+
+  it('should refuse a line spacing.css does not name', async () => {
+    expect(await lineWarnings('@media (width <= 610px) {}')).toHaveLength(1);
+  });
+
+  it('should accept a line the sheet lists as its own', async () => {
+    expect(await lineWarnings('@container (width >= 92ch) {}', ['92ch'])).toEqual([]);
+  });
+
+  it('should hold one sheet\'s own line against another sheet', async () => {
+    const {results: [{warnings}]} = await stylelint.lint({
+      code: '@container (width >= 92ch) {}',
+      codeFilename: join(import.meta.dirname, '..', '..', 'src', 'b.css'),
+      config: {plugins: [namedLines], rules: {'chosen/named-lines': [true, {linesFrom: join(fixtures, 'spacing.css'), own: {'src/a.css': ['92ch']}}]}}
+    });
+    expect(warnings).toHaveLength(1);
+  });
+
+  it('should refuse an own line the sheet no longer breaks at', async () => {
+    expect(await lineWarnings('@media (width <= 600px) {}', ['92ch'])).toHaveLength(1);
+  });
+});
