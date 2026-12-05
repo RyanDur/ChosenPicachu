@@ -237,8 +237,8 @@ const scriptPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const obey =')}/></PieceCode>
       <PieceNote when="Runs when the page first sends the reader’s choices, and again at each change.">It hears the
-        page’s message, puts the sizing class on the table or takes it off, and hands the chosen numbers to the
-        store.</PieceNote>
+        page’s message, puts the sizing class on the table or takes it off, hands the chosen numbers to the store,
+        then tells the page it has done so, so the page can show the table.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
