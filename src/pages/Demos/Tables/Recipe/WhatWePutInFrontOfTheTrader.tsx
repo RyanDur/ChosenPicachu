@@ -1,10 +1,12 @@
-import {FC, PropsWithChildren, useId} from 'react';
+import {FC, useId} from 'react';
 import {kickerLook} from './kickerLook';
+import {useStoryThisPartBuilds} from './useStoryThisPartBuilds';
 
-export const WhatWePutInFrontOfTheTrader: FC<PropsWithChildren> = ({children}) => {
+export const WhatWePutInFrontOfTheTrader: FC = () => {
   const headingId = useId();
-  return <section className="exhibit-telling" aria-labelledby={headingId}>
-    <h3 id={headingId} className={kickerLook}>What we put in front of the trader</h3>
-    <p className="paragraph">{children}</p>
-  </section>;
+  return useStoryThisPartBuilds().shownToTheTraderDrawn(shown =>
+    <section className="exhibit-telling" aria-labelledby={headingId}>
+      <h3 id={headingId} className={kickerLook}>What we put in front of the trader</h3>
+      <p className="paragraph">{shown}</p>
+    </section>);
 };
