@@ -31,7 +31,7 @@ import cellsSource from '../Market/cells.ts?sample';
 import {StillExhibit} from './StillExhibit';
 import {StillExhibitFoot} from './StillExhibitFoot';
 import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
-import {StillTableInItsWorld} from './StillTableInItsWorld';
+import {StillTableAsChosen} from './StillTableAsChosen';
 import {StillTableChoices} from './StillTableChoices';
 import {WhatTheColumnsDid} from './WhatTheColumnsDid';
 import {WorldDial} from './WorldDial';
@@ -237,7 +237,7 @@ const TheCode: FC = () => {
 export const StillTablePart: FC = () => <>
   <StoryThisPartBuilds/>
   <HowWeWillKnow/>
-  <StillExhibit>{opening}<StillTableChoices/><StillTableInItsWorld/><TheCode/>
+  <StillExhibit>{opening}<StillTableChoices/><StillTableAsChosen/><TheCode/>
     <WhatTheColumnsDid/>
     <StillExhibitFoot>Headers on both axes, columns that hold their widths, and numbers from the exchange or a
       made-up set.</StillExhibitFoot>
