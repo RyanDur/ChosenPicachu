@@ -3,15 +3,15 @@ import {readdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 
 import stylelint from 'stylelint';
+import {linesHeld} from './media.mjs';
 
 const name = 'chosen/token-read';
 const sources = /\.(css|ts|tsx|html|svg|mjs)$/;
 const theSite = join(import.meta.dirname, '..', '..', 'src');
-const theLintRules = import.meta.dirname;
 
 const messages = stylelint.utils.ruleMessages(name, {
   /** @param {string} token */
-  unread: token => `"${token}" is defined, and nothing in src or scripts/lint reads it, by var(), or spelled with its dashes in a script; delete it`
+  unread: token => `"${token}" is defined, and nothing in src reads it, by var(), or spelled with its dashes in a script, and no lint rule holds the sheets to it; delete it`
 });
 
 /**
@@ -32,9 +32,9 @@ const readsIn = file => {
 };
 
 /** @type {import('stylelint').Rule} */
-const rule = (primary, {readIn = [theSite, theLintRules]} = {}) => (root, result) => {
+const rule = (primary, {readIn = [theSite], held = linesHeld.names} = {}) => (root, result) => {
   if (primary !== true) return;
-  const read = new Set(readIn.flatMap(filesIn).flatMap(readsIn));
+  const read = new Set([...readIn.flatMap(filesIn).flatMap(readsIn), ...held]);
   root.walkDecls(/^--/, declaration => {
     if (not(read.has(declaration.prop))) {
       stylelint.utils.report({ruleName: name, result, node: declaration, message: messages.unread(declaration.prop)});
