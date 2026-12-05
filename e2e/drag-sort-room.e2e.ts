@@ -24,6 +24,20 @@ test('a list that makes room as we hover trades the two back when the item is ca
   await expect(list.items).toHaveText(['A', 'B', 'C']);
 });
 
+test('a list that makes room as we hover keeps the room it made when the item is let go beside the items', async ({page}) => {
+  await page.goto(makingRoom);
+  const list = landingList(page, 'The list that makes room');
+  const held = await list.holdAcross('A', 'B');
+  await expect(list.items).toHaveText(['B', 'A', 'C']);
+  await held.carryOnTo('C');
+  await expect(list.items).toHaveText(['B', 'C', 'A']);
+
+  await held.letGoBesideTheItems();
+
+  await expect(list.eventsSent).toContainText('drop on the list → dragend');
+  await expect(list.items).toHaveText(['B', 'C', 'A']);
+});
+
 test('a list that makes room on the drop holds its shape while the item crosses its neighbors', async ({page}) => {
   await page.goto(`${makingRoom}?demos-makes-room=drop`);
   const list = landingList(page, 'The list that makes room');
