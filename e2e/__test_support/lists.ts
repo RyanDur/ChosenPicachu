@@ -42,8 +42,8 @@ export const sortableList = (page: Page) => {
       ? {x: along(box.x, box.width, from.x, middle.x), y: middle.y}
       : {x: middle.x, y: along(box.y, box.height, from.y, middle.y)};
   };
-  // the grip lets go when the drag begins, so draggable goes false long before the release; the drag's end reaching
-  // the page is what says React has handled the release
+  // a drop that keeps the order changes nothing the reader sees, so the browser's own dragend reaching the page is the
+  // only sign that React has handled the release
   const letGoUntilTheDragEnds = async (): Promise<void> => {
     await page.evaluate(() => {
       Reflect.set(window, 'heardTheDragEnd', false);
