@@ -1,5 +1,5 @@
-import {not} from '@ryandur/sand';
-import {readFileSync} from 'node:fs';
+import {is, not} from '@ryandur/sand';
+import {existsSync, readFileSync} from 'node:fs';
 import {join, relative} from 'node:path';
 
 import stylelint from 'stylelint';
@@ -15,10 +15,22 @@ const queriesIn = container => (container.nodes ?? []).flatMap(node => node.type
   ? [...(/^(media|container)$/.test(node.name) ? [node] : []), ...queriesIn(node)]
   : 'nodes' in node ? queriesIn(node) : []);
 
+/**
+ * @param {string} query
+ * @returns {string}
+ */
+const spelledOut = query => query
+  .replace(/\s+/g, ' ')
+  .replace(/ ?([<>]=?) ?/g, ' $1 ')
+  .replace(/ ?, ?/g, ', ')
+  .replace(/\( /g, '(')
+  .replace(/ \)/g, ')');
+
 const phoneQueryName = 'chosen/phone-query';
 const phoneQueryMessages = stylelint.utils.ruleMessages(phoneQueryName, {
   /** @param {string} copy @param {string} written */
-  stale: (copy, written) => `"${copy}" copies the phone query by hand, and phoneQuery.ts says "${written}"`
+  stale: (copy, written) => `"${copy}" copies the phone query by hand, and phoneQuery.ts says "${written}"`,
+  unread: () => 'phoneQuery.ts holds no phoneQuery written as \'(width <= Npx), (width <= Npx) and (height <= Npx)\', so no copy can be checked'
 });
 
 const wholeShape = /\(width <= \d+px\), \(width <= \d+px\) and \(height <= \d+px\)/g;
@@ -27,24 +39,26 @@ const notAPhoneShape = /\(width > \d+px\), \(width > \d+px\) and \(height > \d+p
 const written = /phoneQuery = '(?<whole>\(width <= (?<upright>\d+px)\), (?<sideways>\(width <= (?<wide>\d+px)\) and \(height <= (?<low>\d+px)\)))'/;
 
 /**
- * @param {string} file
+ * @param {Record<string, string>} parts
  * @returns {{shape: RegExp, as: string}[]}
  */
-const copiesOf = file => {
-  const {whole = '', upright = '', sideways = '', wide = '', low = ''} = written.exec(readFileSync(file, 'utf8'))?.groups ?? {};
-  return [
-    {shape: wholeShape, as: whole},
-    {shape: sidewaysShape, as: sideways},
-    {shape: notAPhoneShape, as: `(width > ${wide}), (width > ${upright}) and (height > ${low})`}
-  ];
-};
+const copiesOf = ({whole, upright, sideways, wide, low}) => [
+  {shape: wholeShape, as: whole},
+  {shape: sidewaysShape, as: sideways},
+  {shape: notAPhoneShape, as: `(width > ${wide}), (width > ${upright}) and (height > ${low})`}
+];
 
 /** @type {import('stylelint').Rule} */
 const phoneQueryRule = (primary, {queryIn = join(theSite, 'page', 'phoneQuery.ts')} = {}) => (root, result) => {
   if (primary !== true) return;
-  const copies = copiesOf(queryIn);
+  const parts = written.exec(readFileSync(queryIn, 'utf8'))?.groups;
+  if (not(parts)) {
+    stylelint.utils.report({ruleName: phoneQueryName, result, node: root, message: phoneQueryMessages.unread()});
+    return;
+  }
+  const copies = copiesOf(parts);
   queriesIn(root).filter(({name}) => name === 'media').forEach(media => {
-    const query = media.params.replace(/\s+/g, ' ');
+    const query = spelledOut(media.params);
     const outsideWholeCopies = query.replace(wholeShape, '');
     copies.flatMap(({shape, as}) => [...(shape === sidewaysShape ? outsideWholeCopies : query).matchAll(shape)]
       .map(([copy]) => copy)
@@ -61,11 +75,14 @@ const namedLinesMessages = stylelint.utils.ruleMessages(namedLinesName, {
   /** @param {string} line */
   stray: line => `${line} is not a named line in spacing.css; name it there, or list it as this sheet's own line`,
   /** @param {string} line */
-  unused: line => `${line} is listed as this sheet's own line, and the sheet no longer breaks at it; take it off the list`
+  unused: line => `${line} is listed as this sheet's own line, and the sheet no longer breaks at it; take it off the list`,
+  /** @param {string} sheet */
+  gone: sheet => `${sheet} has its own lines listed, and no such sheet exists; take its entry off the list`
 });
 
 const namedLine = /(?:--no-gutters|--nav-in-a-row|--search-under-the-title|--room-to-stand-open|--phone-held-upright|--phone-on-its-side):\s*(\d+)px/g;
-const queriedLine = /\((?:width|height) [<>]=? ([\d.]+(?:px|rem|ch|em))\)|\(([\d.]+(?:px|rem|ch|em)) [<>]=? (?:width|height)\)/g;
+const length = String.raw`([\d.]+(?:px|rem|ch|em))`;
+const queriedLine = new RegExp(String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`, 'g');
 
 /**
  * @param {string} length
@@ -77,7 +94,8 @@ const asLine = length => length.endsWith('rem') ? `${Math.round(parseFloat(lengt
  * @param {string} query
  * @returns {string[]}
  */
-const linesIn = query => [...query.matchAll(queriedLine)].map(([, after, before]) => asLine(after ?? before));
+const linesIn = query => [...spelledOut(query).matchAll(queriedLine)]
+  .flatMap(([, ...lengths]) => lengths.filter(found => is(found)).map(asLine));
 
 /** @type {import('stylelint').Rule} */
 const namedLinesRule = (primary, {linesFrom = join(theSite, 'styles', 'spacing.css'), own = {}} = {}) => (root, result) => {
@@ -93,6 +111,10 @@ const namedLinesRule = (primary, {linesFrom = join(theSite, 'styles', 'spacing.c
   const broken = queries.flatMap(({params}) => linesIn(params));
   ownLines.filter(line => not(broken.includes(line))).forEach(line =>
     stylelint.utils.report({ruleName: namedLinesName, result, node: root, message: namedLinesMessages.unused(line)}));
+  if (sheet === relative(theRepo, linesFrom)) {
+    Object.keys(own).filter(listed => not(existsSync(join(theRepo, listed)))).forEach(listed =>
+      stylelint.utils.report({ruleName: namedLinesName, result, node: root, message: namedLinesMessages.gone(listed)}));
+  }
 };
 namedLinesRule.ruleName = namedLinesName;
 namedLinesRule.messages = namedLinesMessages;

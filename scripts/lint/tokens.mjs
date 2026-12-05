@@ -11,7 +11,7 @@ const theLintRules = import.meta.dirname;
 
 const messages = stylelint.utils.ruleMessages(name, {
   /** @param {string} token */
-  unread: token => `"${token}" is defined, and nothing in src reads it, by var(), or spelled with its dashes in a script; delete it`
+  unread: token => `"${token}" is defined, and nothing in src or scripts/lint reads it, by var(), or spelled with its dashes in a script; delete it`
 });
 
 /**

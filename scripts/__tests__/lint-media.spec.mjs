@@ -52,6 +52,15 @@ describe('chosen/phone-query', () => {
     expect(await phoneWarnings('@media (width > 1100px), (width > 600px) and (height > 500px) {}')).toHaveLength(1);
   });
 
+  it('should read a copy however its spaces are written', async () => {
+    expect(await phoneWarnings('@media (width<=1100px) and (height<=500px) {}')).toHaveLength(1);
+  });
+
+  it('should say so once when phoneQuery.ts holds no query it can read', async () => {
+    expect(await warningsFor('@media (width <= 600px) {}',
+      {'chosen/phone-query': [true, {queryIn: join(fixtures, 'spacing.css')}]})).toEqual([expect.stringContaining('holds no phoneQuery')]);
+  });
+
   it('should leave a query of another shape alone', async () => {
     expect(await phoneWarnings('@media (width > 900px) and (height > 600px) {}')).toEqual([]);
   });
@@ -67,7 +76,23 @@ describe('chosen/named-lines', () => {
   });
 
   it('should read a line written before its feature', async () => {
+    expect(await lineWarnings('@media (600px <= width) {}')).toEqual([]);
+  });
+
+  it('should refuse a line written before its feature that spacing.css does not name', async () => {
+    expect(await lineWarnings('@media (610px <= width) {}')).toHaveLength(1);
+  });
+
+  it('should read both lines of a range', async () => {
     expect(await lineWarnings('@media (600px < width <= 1100px) {}')).toEqual([]);
+  });
+
+  it('should refuse the second line of a range when spacing.css does not name it', async () => {
+    expect(await lineWarnings('@media (600px < width <= 1111px) {}')).toHaveLength(1);
+  });
+
+  it('should read a line however its spaces are written', async () => {
+    expect(await lineWarnings('@media (width<=610px) {}')).toHaveLength(1);
   });
 
   it('should refuse a line spacing.css does not name', async () => {
@@ -85,6 +110,16 @@ describe('chosen/named-lines', () => {
       config: {plugins: [namedLines], rules: {'chosen/named-lines': [true, {linesFrom: join(fixtures, 'spacing.css'), own: {'src/a.css': ['92ch']}}]}}
     });
     expect(warnings).toHaveLength(1);
+  });
+
+  it('should refuse, on spacing.css, an own-lines entry for a sheet that does not exist', async () => {
+    const {results: [{warnings}]} = await stylelint.lint({
+      code: ':root {}',
+      codeFilename: join(fixtures, 'spacing.css'),
+      config: {plugins: [namedLines], rules: {'chosen/named-lines': [true, {linesFrom: join(fixtures, 'spacing.css'),
+        own: {'src/BasePage.css': [], 'src/gone.css': ['92ch']}}]}}
+    });
+    expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('src/gone.css has its own lines listed')]);
   });
 
   it('should refuse an own line the sheet no longer breaks at', async () => {
