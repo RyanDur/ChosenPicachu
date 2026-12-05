@@ -75,7 +75,8 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
 
 const breakpointNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--room-to-stand-open',
   '--phone-held-upright', '--phone-on-its-side'];
-const namedBreakpoint = new RegExp(String.raw`(${breakpointNames.join('|')}):\s*(\d+)px`, 'g');
+const namedBreakpoint = new RegExp(String.raw`(?<![\w-])(${breakpointNames.join('|')}):\s*(\d+)px`, 'g');
+const comments = /\/\*[\s\S]*?\*\//g;
 const length = String.raw`([\d.]+(?:px|rem|ch|em))`;
 const breakpointSource = String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`;
 const queriedBreakpoint = new RegExp(breakpointSource, 'g');
@@ -89,12 +90,12 @@ const phoneQueryDeclaration = /phoneQuery = '([^']*)'/;
 const asBreakpoint = measure => measure.endsWith('rem') ? `${Math.round(parseFloat(measure) * 10)}px` : measure;
 
 /**
- * A media query reads rem at the initial 16px, not the root's 10px, so a media query's rem can't be read.
+ * A media query, an import's included, reads rem at the initial 16px, not the root's 10px, so its rem can't be read.
  * @param {import('postcss').AtRule} query
  * @returns {(feature: string) => boolean}
  */
 const readableIn = ({name}) => feature => aReadableBreakpoint.test(feature) && not(/\.\d{2,}rem\b/.test(feature))
-  && (name !== 'media' || not(/\drem\b/.test(feature)));
+  && (/^container$/i.test(name) || not(/\drem\b/.test(feature)));
 
 const importedSheet = /^\s*(?:url\([^)]*\)|"[^"]*"|'[^']*')/i;
 const importConditions = /(?:layer|supports)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\blayer\b/gi;
@@ -134,7 +135,7 @@ const namedBreakpointsRule = (primary, {
     });
     return;
   }
-  const defined = [...readFileSync(breakpointsFrom, 'utf8').matchAll(namedBreakpoint)];
+  const defined = [...readFileSync(breakpointsFrom, 'utf8').replace(comments, '').matchAll(namedBreakpoint)];
   const named = defined.map(([, , px]) => `${px}px`);
   const sheet = relative(theRepo, root.source?.input.file ?? '');
   const ownBreakpoints = own[sheet] ?? [];
@@ -162,7 +163,7 @@ const namedBreakpointsRule = (primary, {
         ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.phoneQueryUnread()
       });
     }
-    [...new Set(phoneQuery?.match(/[\d.]+[a-z]+/g) ?? [])].filter(breakpoint => not(named.includes(breakpoint))).forEach(breakpoint =>
+    [...new Set(phoneQuery?.toLowerCase().match(/[\d.]+[a-z]+/g) ?? [])].filter(breakpoint => not(named.includes(breakpoint))).forEach(breakpoint =>
       stylelint.utils.report({
         ruleName: namedBreakpointsName, result, node: root,
         message: namedBreakpointsMessages.phoneQueryUnnamed(breakpoint)
