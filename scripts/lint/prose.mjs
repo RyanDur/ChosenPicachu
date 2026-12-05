@@ -1,4 +1,4 @@
-import {empty, has, maybe, not, nothing, some} from '@ryandur/sand';
+import {empty, has, maybe, not} from '@ryandur/sand';
 import {limit} from './wrap.mjs';
 
 const stringTokenTypes = new Set(['String', 'Template']);
@@ -91,26 +91,25 @@ const breaksBetweenWords = {
     const rendersNothing = node => node.type === 'JSXText' && whitespaceOnly.test(node.value);
     /**
      * @param {any} element
-     * @returns {import('@ryandur/sand').Maybe<any>}
+     * @returns {boolean}
      */
-    const whereProseCarriesOn = element => {
+    const proseCarriesOnPast = element => {
       const placed = placeAmongSiblings(element);
       /** @type {any[]} */
       const siblings = maybe(placed.parent?.children).orElse([]);
-      if (not(siblings.includes(placed))) return nothing();
+      if (not(siblings.includes(placed))) return false;
       /** @type {any[]} */
       const following = siblings.slice(siblings.indexOf(placed) + 1).filter(node => not(isComment(node)));
       if (following.every(rendersNothing)) {
-        return maybe(placed.parent).mBind(parent => parent.type === 'JSXElement' && startsInline(parent)
-          ? whereProseCarriesOn(parent)
-          : nothing());
+        return maybe(placed.parent)
+          .map(parent => parent.type === 'JSXElement' && startsInline(parent) && proseCarriesOnPast(parent))
+          .orElse(false);
       }
       const [next, after] = following;
-      const carriesOn = next.type === 'JSXText'
+      return next.type === 'JSXText'
         ? proseOnTheLine.test(next.value) || (spacesOnly.test(next.value)
           && maybe(after).map(({loc}) => loc.start.line === placed.loc.end.line).orElse(false))
         : next.loc.start.line === placed.loc.end.line;
-      return carriesOn ? some(placed) : nothing();
     };
     /**
      * @param {any} element
@@ -136,8 +135,7 @@ const breaksBetweenWords = {
         const closesBeforeProseCarriesOn = at === siblings.length - 1 && has(closingBreak)
           && text.parent.type === 'JSXElement' && startsInline(text.parent)
           && not(heldSpace(siblings[at - 1]) && breakAtTheStart.test(written));
-        const carriedOnAfter = closesBeforeProseCarriesOn ? whereProseCarriesOn(text.parent) : nothing();
-        carriedOnAfter.map(() => context.report({node: text, messageId: 'beside'}));
+        if (closesBeforeProseCarriesOn && proseCarriesOnPast(text.parent)) context.report({node: text, messageId: 'beside'});
         const joinedAfter = (showsWords(siblings[at - 1]) || selfClosingComponent(siblings[at - 1]))
           && breakThenWord.test(text.value);
         const joinedBefore = showsWords(siblings[at + 1]) && wordThenBreak.test(text.value);
@@ -155,6 +153,9 @@ const breaksBetweenWords = {
         if (textBeforeSpace.trim() === '') return report(null);
         const nextAt = held.range[1] + lineBreak[0].length;
         const nextLineNumber = source.getLocFromIndex(nextAt).line;
+        const nextLineHeldToo = source.ast.tokens
+          .some(token => heldAtLineEnd(token) && token.loc.start.line === nextLineNumber);
+        if (nextLineHeldToo) return report(null);
         const nextLineIndent = lineBreak[1];
         const newline = lineBreak[0].includes('\r') ? '\r\n' : '\n';
         const proseIndent = textBeforeSpace.match(indentOfLine)[0];
