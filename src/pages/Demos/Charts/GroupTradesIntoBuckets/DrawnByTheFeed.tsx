@@ -31,8 +31,8 @@ export const DrawnByTheFeed: FC = () => {
       one raises its high or lowers its low if it has to, becomes its close, and adds to its volume.</p>
     <p className="paragraph">Those are the numbers <DemoLink
       to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> worked out once. Now the
-      script works them out on every trade and writes them onto the shapes. The CSS has not changed, so each shape
-      slides to its new place by itself.</p>
+      script works them out on every trade and writes them onto the shapes. The CSS has not changed, so each bar,
+      candle and wedge slides to its new place by itself.</p>
     <ConnectionChoice/>
     <FeedDrawnCharts>
       {chosenChart.drawn({
