@@ -201,6 +201,27 @@ describe('the frame in Vanilla', () => {
       await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
     });
 
+  test('shows the frame in place of the table it drew a second after its document is built again, though the frame never says it has applied the reader’s choices',
+    async () => {
+      heldClock.hold();
+      onTestFinished(() => {
+        vi.useRealTimers();
+      });
+      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
+      const frame = await stillFrame.found();
+      expect(frame).toBeInTheDocument();
+      const heard = stillFrame.choicesHeardBy(frame);
+      await waitFor(() => expect(heard).toHaveLength(1));
+      await heldClock.moves(1000);
+      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
+      stillFrame.rebuilt(frame);
+      await waitFor(() => expect(heard).toHaveLength(2));
+
+      await heldClock.moves(1000);
+
+      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
+    });
+
   test('tells its frame the reader’s choices again when the frame’s document is built again', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
     const frame = await stillFrame.found();
