@@ -148,7 +148,7 @@ const wired = (context: TableContext): void => {
   hand.subscribe((previous, current) => dress(context, previous, current()));
   frameColumns.makeMovableHeadersGrabbable(table);
   wireParts(context);
-  frameColumns.headers(table).forEach(th => {
+  mountedTable.headers(table).forEach(th => {
     const held = mountedTable.columnOfHeader(th);
     th.addEventListener('pointerdown', lifting.column(held, order, standing, grab => context.lifted({axis: 'column', held}, grab)));
     carry.follow(th, context);

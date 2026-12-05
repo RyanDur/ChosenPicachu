@@ -1,4 +1,4 @@
-import {not} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -9,12 +9,12 @@ const ownText = (cell: Element): string =>
   cell.getAttribute('aria-label')
   ?? [...cell.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent ?? '').join('').trim();
 const lookbacks = (): HTMLElement[] => within(table()).getAllByRole('rowheader');
-const rowOf = (lookback: string): HTMLElement => {
-  const named = lookbacks().find(cell => ownText(cell) === lookback);
-  const row = within(table()).getAllByRole('row').find(each => each.contains(named ?? null));
-  if (row) return row;
-  throw new Error(`no row for ${lookback}`);
-};
+const rowOf = (lookback: string): HTMLElement =>
+  maybe(lookbacks().find(cell => ownText(cell) === lookback))
+    .mBind(named => maybe(within(table()).getAllByRole('row').find(each => each.contains(named))))
+    .either(row => row, () => {
+      throw new Error(`no row for ${lookback}`);
+    });
 const header = (name: string): HTMLElement => within(table()).getByRole('columnheader', {name});
 const grip = (lookback: string): HTMLElement => within(rowOf(lookback)).getByRole('button', {name: /move row/});
 const menuChoice = (column: string, choice: MenuChoice): HTMLElement =>

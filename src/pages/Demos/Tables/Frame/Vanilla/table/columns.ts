@@ -5,15 +5,13 @@ import {orders} from './orders';
 import {keepingFocus} from './focus';
 import {dressWidths} from './resize';
 
-const {headers} = mountedTable;
-
-const shown = (table: HTMLTableElement): string[] => headers(table).map(mountedTable.columnOfHeader);
+const shown = (table: HTMLTableElement): string[] => mountedTable.headers(table).map(mountedTable.columnOfHeader);
 
 const sortable = (table: HTMLTableElement): string[] =>
   shown(table).filter(column => is(table.querySelector(`#sort-${column}`)));
 
 const makeMovableHeadersGrabbable = (table: HTMLTableElement): void => {
-  const all = headers(table);
+  const all = mountedTable.headers(table);
   all.forEach((th, at) => {
     if (survey.anchored(at, all.length)) {
       th.classList.remove('grabbable');
@@ -48,7 +46,6 @@ const arrange = (context: Pick<MountedTable, 'table' | 'store' | 'order'>): void
 };
 
 export const frameColumns = {
-  headers,
   shown,
   sortable,
   makeMovableHeadersGrabbable,
