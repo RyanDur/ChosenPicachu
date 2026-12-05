@@ -112,7 +112,7 @@ describe('the still frame', () => {
     expect(stillTable.refusalShown()).not.toBeInTheDocument();
   });
 
-  test('tells its page it has applied the reader’s choices, with the set already in the table', async () => {
+  test('tells its page it has applied the reader’s choices', async () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
     const tablesWhenHeard = framedPage.heardItApplied(framed);
