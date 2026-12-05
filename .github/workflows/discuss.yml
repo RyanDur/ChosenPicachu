@@ -182,7 +182,9 @@ jobs:
                 echo "The checks run $run had not ended after four hours, so the review was not rerun" >> "$GITHUB_STEP_SUMMARY"
                 exit 1
               fi
-              timeout 600 gh run watch "$run" --interval 30 > /dev/null || sleep 30
+              # one status read every five minutes: a watch polls run and jobs every 30 seconds, and a dozen of
+              # these waiting on queued runs spent the repository's token budget and failed the Pages deploy
+              sleep 300
             done
             pull=$(retrying gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q '.state + " " + .head.sha') || exit 1
             read -r prState current <<< "$pull"
