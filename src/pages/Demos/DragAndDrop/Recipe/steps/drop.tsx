@@ -28,6 +28,9 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
         holding, or nothing, and <code className="monospaced">accepts</code> says yes only when there is one. A link, a
         file or an item from another list leaves <code className="monospaced">held</code> empty, so the browser
         refuses it, as it refuses a drop on a list item by default.</Says>
+      <Says>Each item cancels <code className="monospaced">dragenter</code> as well
+        as <code className="monospaced">dragover</code>. A drop target has to cancel both, or when the list moves an item
+        under the pointer, the browser can hand the drop to the page around it.</Says>
       <Says>The item’s dragover handler also sets <Mdn path="Web/API/DataTransfer/dropEffect">dropEffect</Mdn>, a
         property of dataTransfer. It is optional and only picks the cursor, and its value has to be one of the effects
         effectAllowed permits, which dragstart sets to say what effects a drag allows, here move.</Says>
@@ -45,7 +48,9 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
         ...throughItsDrop(carve.between(listSource, '<ol aria-label="sortable list"', 'className="sortable-list')),
         lines.blank,
         ...carve.unit(sources.dragSort, 'const accepts'), lines.blank,
+        ...carve.unit(itemSource, 'onDragEnter='),
         ...carve.between(itemSource, 'onDragOver={event => {', '    }}'), lines.blank,
+        ...carve.unit(sources.acceptTheHeld, 'export const acceptTheHeld'), lines.blank,
         ...carve.between(sources.dragSort, "case 'dropped':", "case 'released':"), lines.blank,
         ...carve.unit(sources.dragSort, 'const released')
       ]}/>

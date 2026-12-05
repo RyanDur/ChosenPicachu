@@ -6,6 +6,7 @@ import {useDragSort} from '../useDragSort';
 import {useDragSortDispatch} from '../useDragSortDispatch';
 import {ItemProps} from './props';
 import {Grip} from './Grip';
+import {acceptTheHeld} from './acceptTheHeld';
 import '../Item.css';
 
 export const KeepItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) => {
@@ -21,6 +22,7 @@ export const KeepItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
         dispatch(dragSortChange.lifted(item));
       }
     }}
+    onDragEnter={acceptTheHeld(held)}
     onDragOver={event => {
       if (dragSort.accepts(held)) {
         event.preventDefault();
@@ -28,9 +30,7 @@ export const KeepItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
         onDragOver?.(event);
       }
     }}
-    onDrop={event => {
-      if (dragSort.accepts(held)) event.preventDefault();
-    }}
+    onDrop={acceptTheHeld(held)}
     onDragEnd={() => dispatch(dragSortChange.released())}
     draggable={grippedHere}>
     <Grip item={item}/>
