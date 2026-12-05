@@ -211,9 +211,12 @@ const PriceStory: FC = () =>
             hours on the day chart, every two days on the week chart. Axes reads its chart’s period from the address and
             puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not
             a candle starts there.</Says>
-          <Says>Before the first candle arrives there is nothing to label. Axes gets an extent, and the extent’s <code
-            className="monospaced">labeled</code> writes the labels and the marks only once it holds the candles’
-            times, high and low. Until then it writes nothing.</Says>
+          <Says>Before the first candle arrives there is nothing to label. Axes gets an extent: the times, the high and
+            the low that the labels are drawn from. <code className="monospaced">ofCandles</code> reads them off the
+            candles. The first time can be missing, so the extent keeps them in a Maybe, as the <DemoLink
+            to={maybeTaughtAt}>Open a socket part</DemoLink> explains, and its <code
+            className="monospaced">labeled</code> writes the labels and the marks only once it holds them. Until then
+            it writes nothing.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
@@ -221,6 +224,9 @@ const PriceStory: FC = () =>
             ...carve.unit(axisExtentSource, 'export type AxisExtent'), lines.blank,
             ...carve.unit(axisExtentSource, 'const extentOf'), lines.blank,
             ...carve.unit(axisExtentSource, 'const of ='), lines.blank,
+            ...carve.unit(axisExtentSource, 'const ofCandles'), lines.blank,
+            ...carve.between(priceSource, 'const extent = axisExtent.ofCandles', 'const extent = axisExtent.ofCandles'),
+            lines.blank,
             ...carve.unit(axesSource, 'export const Axes')
           ]}/>
           <Snippet label="CSS" lines={[

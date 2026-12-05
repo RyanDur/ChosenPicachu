@@ -19,11 +19,19 @@ describe('the axes of a chart', () => {
 
   test('should label the highest high, the midpoint and the lowest low once candles arrive', () => {
     render(<TestApp at="/"><section aria-label="a chart">
-      <Axes extent={axisExtent.ofCandles([candle(0, 110, 90), candle(60_000, 130, 100)])} kind="price"/>
+      <Axes extent={axisExtent.ofCandles([candle(0, 120, 90), candle(60_000, 140, 100)])} kind="price"/>
     </section></TestApp>);
 
-    expect(within(theAxes()).getByText(money.wholeDollars(130))).toBeInTheDocument();
-    expect(within(theAxes()).getByText(money.wholeDollars(110))).toBeInTheDocument();
+    expect(within(theAxes()).getByText(money.wholeDollars(140))).toBeInTheDocument();
+    expect(within(theAxes()).getByText(money.wholeDollars(115))).toBeInTheDocument();
     expect(within(theAxes()).getByText(money.wholeDollars(90))).toBeInTheDocument();
+  });
+
+  test('should mark the time once candles arrive', () => {
+    render(<TestApp at="/"><section aria-label="a chart">
+      <Axes extent={axisExtent.ofCandles([candle(0, 120, 90), candle(3_600_000, 140, 100)])} kind="price"/>
+    </section></TestApp>);
+
+    expect(within(theAxes()).getAllByRole('time')).not.toHaveLength(0);
   });
 });
