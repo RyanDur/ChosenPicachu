@@ -29,7 +29,7 @@ const theLiveTablesPage = demosAt('tables/the-live-table-and-the-store');
 const standingStill = 'The table, standing still';
 
 describe('the table’s exhibit', () => {
-  test('the tables tab shows no table', async () => {
+  test('the tables tab should show no table', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.opening();
@@ -37,7 +37,7 @@ describe('the table’s exhibit', () => {
     expect(aggregations.shown()).not.toBeInTheDocument();
   });
 
-  test('the part Read the market in a table frames the table standing still', async () => {
+  test('the part Read the market in a table should frame the table standing still', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
@@ -51,7 +51,7 @@ describe('the table’s exhibit', () => {
 });
 
 describe('the tables tab’s parts, each on its own page', () => {
-  test('the need’s page opens with the tab’s own opening, above the part’s title', async () => {
+  test('the need’s page should open with the tab’s own opening, above the part’s title', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     await tablesTab.place();
@@ -60,15 +60,16 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.tabsOpeningLeads(theNeed)).toBe(true);
   });
 
-  test('the tab’s own opening on the need’s page stands outside the part, so the part opens with its own title', async () => {
-    render(<TestApp at={theNeedsPage}/>);
+  test('the tab’s own opening on the need’s page should stand outside the part, so the part opens with its own title',
+    async () => {
+      render(<TestApp at={theNeedsPage}/>);
 
-    await tablesTab.place();
+      await tablesTab.place();
 
-    expect(tablesTab.tabsOpeningInPart(theNeed)).toBe(false);
-  });
+      expect(tablesTab.tabsOpeningInPart(theNeed)).toBe(false);
+    });
 
-  test('the sketch’s page leaves the tab’s own opening to the need’s page', async () => {
+  test('the sketch’s page should leave the tab’s own opening to the need’s page', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     await tablesTab.place();
@@ -76,7 +77,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.tabsOpening()).not.toBeInTheDocument();
   });
 
-  test('following the need from the tables tab opens its page', async () => {
+  test('following the need from the tables tab should open its page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.followPart(theNeed);
@@ -86,7 +87,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.whatTheTraderToldShown()).toBeVisible();
   });
 
-  test('the need’s page shows no table, only the need', async () => {
+  test('the need’s page should show no table, only the need', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     await tablesTab.place();
@@ -96,7 +97,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titleShown('Sketch a design from the need')).not.toBeInTheDocument();
   });
 
-  test('the need’s page quotes each need’s words from what the trader said', async () => {
+  test('the need’s page should quote each need’s words from what the trader said', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     await tablesTab.place();
@@ -106,7 +107,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(phrases.filter(phrase => not(said.includes(phrase)))).toEqual([]);
   });
 
-  test('no need on the need’s page names a table or any other element', async () => {
+  test('no need on the need’s page should name a table or any other element', async () => {
     const elements =
       /\b(elements?|tables?|columns?|rows?|cells?|headers?|lists?|grids?|charts?|menus?|buttons?|links?|dialogs?|inputs?|forms?)\b/i;
     render(<TestApp at={theNeedsPage}/>);
@@ -116,13 +117,13 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.needsStated().map(need => need.textContent).filter(need => elements.test(need))).toEqual([]);
   });
 
-  test('the need’s page says its place among the parts', async () => {
+  test('the need’s page should say its place among the parts', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     expect(await tablesTab.place()).toHaveTextContent('Tables · part 1 of 9');
   });
 
-  test('the need’s page heads the need once, as its title', async () => {
+  test('the need’s page should head the need once, as its title', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     await tablesTab.place();
@@ -131,7 +132,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titles(theNeed)).toHaveLength(1);
   });
 
-  test('the need’s page links each tab it builds on to that tab', async () => {
+  test('the need’s page should link each tab it builds on to that tab', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     await tablesTab.place();
@@ -144,7 +145,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     ]);
   });
 
-  test('the need’s page takes the reader to the charts’ open a socket part, where Maybe is taught', async () => {
+  test('the need’s page should take the reader to the charts’ open a socket part, where Maybe is taught', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     await tablesTab.follow('Open a socket part');
@@ -152,7 +153,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await appAddress.movedOnFrom(theNeedsPage)).toBe(chartPageAt('open-a-socket'));
   });
 
-  test('the need’s page links the z-index part that reads needs out of what someone said', async () => {
+  test('the need’s page should link the z-index part that reads needs out of what someone said', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
     await tablesTab.place();
@@ -161,7 +162,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       .toEqual([['Let’s build this feature', demosAt('z-index/lets-build-this-feature')]]);
   });
 
-  test('the build chosen on the tables tab carries into the part it opens', async () => {
+  test('the build chosen on the tables tab should carry into the part it opens', async () => {
     render(<TestApp at={demosAt('tables', '?demos-world=vanilla')}/>);
 
     await tablesTab.followPart(theNeed);
@@ -169,16 +170,17 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await appAddress.movedOnFrom(demosAt('tables', '?demos-world=vanilla'))).toBe(demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla'));
   });
 
-  test('the need’s page leads back to the charts tab and on to the sketch’s page, by number and title, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla')}/>);
+  test('the need’s page should lead back to the charts tab and on to the sketch’s page, by number and title, with the build carried',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
-      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
-    ]);
-  });
+      expect(await pageFoot.leadsOn()).toEqual([
+        ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
+        ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
+      ]);
+    });
 
-  test('the tables tab leads to the need’s page instead of showing what the trader told us', async () => {
+  test('the tables tab should lead to the need’s page instead of showing what the trader told us', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.partLink(theNeed);
@@ -198,7 +200,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await demoTabs.currentButNotThePage()).toEqual(['Tables']);
   });
 
-  test('following the sketch from the tables tab opens its page', async () => {
+  test('following the sketch from the tables tab should open its page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.followPart(theSketch);
@@ -208,7 +210,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titleShown(unanswered)).toBeVisible();
   });
 
-  test('the sketch’s page shows no table, only the sketch', async () => {
+  test('the sketch’s page should show no table, only the sketch', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     await tablesTab.place();
@@ -219,7 +221,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titleShown('Slice the design into stories')).not.toBeInTheDocument();
   });
 
-  test('the sketch’s table names its rows and columns', async () => {
+  test('the sketch’s table should name its rows and columns', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     await tablesTab.place();
@@ -229,19 +231,19 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect((await tablesTab.sketchHeaders(theSketchDrawn)).rows).toHaveLength(5);
   });
 
-  test('the sketch’s table is named for what it shows', async () => {
+  test('the sketch’s table should be named for what it shows', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     expect(await tablesTab.sketchNamed(theSketchDrawn)).toBeVisible();
   });
 
-  test('the sketch’s page says its place among the parts', async () => {
+  test('the sketch’s page should say its place among the parts', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     expect(await tablesTab.place()).toHaveTextContent('Tables · part 2 of 9');
   });
 
-  test('the sketch’s page heads the sketch once, as its title', async () => {
+  test('the sketch’s page should head the sketch once, as its title', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     await tablesTab.place();
@@ -250,7 +252,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titles(theSketch)).toHaveLength(1);
   });
 
-  test('the sketch’s page heads what a design cannot tell us one level under its title', async () => {
+  test('the sketch’s page should head what a design cannot tell us one level under its title', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     await tablesTab.place();
@@ -258,56 +260,59 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titles(unanswered, 3)).toHaveLength(1);
   });
 
-  test('the sketch’s page sets out what we choose for each need, under the need, what we choose and why', async () => {
-    render(<TestApp at={theSketchsPage}/>);
+  test('the sketch’s page should set out what we choose for each need, under the need, what we choose and why',
+    async () => {
+      render(<TestApp at={theSketchsPage}/>);
 
-    await tablesTab.place();
+      await tablesTab.place();
 
-    expect(tablesTab.designHeadings()).toEqual(['the need', 'what we choose', 'why']);
-  });
+      expect(tablesTab.designHeadings()).toEqual(['the need', 'what we choose', 'why']);
+    });
 
-  test('the sketch’s page says, under its name, that each need points to a piece of the design', async () => {
+  test('the sketch’s page should say, under its name, that each need points to a piece of the design', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     expect(await demoPage.findSays('Each need points to a piece of the design.')).toBeVisible();
   });
 
-  test('the sketch’s page makes its seven choices in the board’s order, the table first and moving a column and moving a row in rows of their own', async () => {
-    render(<TestApp at={theSketchsPage}/>);
+  test('the sketch’s page should make its seven choices in the board’s order, the table first and moving a column and moving a row in rows of their own',
+    async () => {
+      render(<TestApp at={theSketchsPage}/>);
 
-    await tablesTab.place();
+      await tablesTab.place();
 
-    expect(tablesTab.choices().map(choice => choice.textContent)).toEqual([
-      'A table.',
-      'The cells rewrite themselves in place.',
-      'A column moves by its header, with the pointer or the arrow keys.',
-      'A row moves by its grip, with the pointer or the arrow keys.',
-      'A menu on the column’s header.',
-      'A handle on the column’s edge.',
-      'No submit button and no reload.'
-    ].map(choice => expect.stringContaining(choice)));
-  });
+      expect(tablesTab.choices().map(choice => choice.textContent)).toEqual([
+        'A table.',
+        'The cells rewrite themselves in place.',
+        'A column moves by its header, with the pointer or the arrow keys.',
+        'A row moves by its grip, with the pointer or the arrow keys.',
+        'A menu on the column’s header.',
+        'A handle on the column’s edge.',
+        'No submit button and no reload.'
+      ].map(choice => expect.stringContaining(choice)));
+    });
 
-  test('the sketch’s page says what the sketch settles: the measures, the periods, the precision and the density', async () => {
-    render(<TestApp at={theSketchsPage}/>);
+  test('the sketch’s page should say what the sketch settles: the measures, the periods, the precision and the density',
+    async () => {
+      render(<TestApp at={theSketchsPage}/>);
 
-    const lines = explanation.runsIn(await explanation.part(settled));
+      const lines = explanation.runsIn(await explanation.part(settled));
 
-    expect(lines.map(line => line.textContent)).toEqual([
-      'Which measures: trades, buys, sells, volume, vwap and change.',
-      'Which periods: this minute, the last 5 minutes, the last 15 minutes, this hour and the session.',
-      'How much precision each number shows.',
-      'How dense the table is.'
-    ]);
-  });
+      expect(lines.map(line => line.textContent)).toEqual([
+        'Which measures: trades, buys, sells, volume, vwap and change.',
+        'Which periods: this minute, the last 5 minutes, the last 15 minutes, this hour and the session.',
+        'How much precision each number shows.',
+        'How dense the table is.'
+      ]);
+    });
 
-  test('the sketch’s page closes on the questions going back to the people asking for the feature', async () => {
+  test('the sketch’s page should close on the questions going back to the people asking for the feature', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     expect(await tablesTab.lastRunIn(theSketch)).toMatch(/^These are questions for the people asking for the feature\./);
   });
 
-  test('the sketch leaves every number’s cell empty', async () => {
+  test('the sketch should leave every number’s cell empty', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     await tablesTab.place();
@@ -315,30 +320,32 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(new Set(await tablesTab.sketchCells(theSketchDrawn))).toEqual(new Set(['']));
   });
 
-  test('the sketch’s page puts what a design cannot tell us last among its headings', async () => {
+  test('the sketch’s page should put what a design cannot tell us last among its headings', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
     expect(await tablesTab.lastTitleIn(theSketch)).toBe(unanswered);
   });
 
-  test('the sketch’s page holds what a design cannot tell us as a section of its own, its questions under its title', async () => {
-    render(<TestApp at={theSketchsPage}/>);
+  test('the sketch’s page should hold what a design cannot tell us as a section of its own, its questions under its title',
+    async () => {
+      render(<TestApp at={theSketchsPage}/>);
 
-    const [firstQuestion] = explanation.runsIn(await explanation.part(unanswered));
+      const [firstQuestion] = explanation.runsIn(await explanation.part(unanswered));
 
-    expect(headingsOver.nearest(firstQuestion)).toBe(unanswered);
-  });
+      expect(headingsOver.nearest(firstQuestion)).toBe(unanswered);
+    });
 
-  test('the sketch’s page leads back to the need’s page and on to the slices’ page, by number and title, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-sketch', '?demos-world=vanilla')}/>);
+  test('the sketch’s page should lead back to the need’s page and on to the slices’ page, by number and title, with the build carried',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-sketch', '?demos-world=vanilla')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 1. Start with the need', demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla')],
-      ['Next: 3. Slice the design into stories', demosAt('tables/the-slices', '?demos-world=vanilla')]
-    ]);
-  });
+      expect(await pageFoot.leadsOn()).toEqual([
+        ['Previous: 1. Start with the need', demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla')],
+        ['Next: 3. Slice the design into stories', demosAt('tables/the-slices', '?demos-world=vanilla')]
+      ]);
+    });
 
-  test('the tables tab leads to the sketch’s page instead of showing the sketch', async () => {
+  test('the tables tab should lead to the sketch’s page instead of showing the sketch', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.partLink(theSketch);
@@ -346,13 +353,13 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titleShown(unanswered)).not.toBeInTheDocument();
   });
 
-  test('the tables tab gives the need its minutes, as 2 min', async () => {
+  test('the tables tab should give the need its minutes, as 2 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     expect(await tablesTab.minutesOf(theNeed)).toHaveTextContent(/^2 min$/);
   });
 
-  test('the tables tab gives the sketch its minutes, as 3 min', async () => {
+  test('the tables tab should give the sketch its minutes, as 3 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     expect(await tablesTab.minutesOf(theSketch)).toHaveTextContent(/^3 min$/);
@@ -364,7 +371,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await demoTabs.title('Demos Tables')).toBeInTheDocument();
   });
 
-  test('following the slices from the tables tab opens their page', async () => {
+  test('following the slices from the tables tab should open their page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.followPart(theSlices);
@@ -374,7 +381,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tableStories.wholeStory()).toBeVisible();
   });
 
-  test('the slices’ page shows no table, only the stories', async () => {
+  test('the slices’ page should show no table, only the stories', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
     await tablesTab.place();
@@ -385,13 +392,13 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.tableShown('the features')).not.toBeInTheDocument();
   });
 
-  test('the slices’ page says its place among the parts', async () => {
+  test('the slices’ page should say its place among the parts', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
     expect(await tablesTab.place()).toHaveTextContent('Tables · part 3 of 9');
   });
 
-  test('the slices’ page heads the slices once, as its title', async () => {
+  test('the slices’ page should head the slices once, as its title', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
     await tablesTab.place();
@@ -400,7 +407,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titles(theSlices)).toHaveLength(1);
   });
 
-  test('the slices’ page heads its story one level under its title', async () => {
+  test('the slices’ page should head its story one level under its title', async () => {
     render(<TestApp at={theSlicesPage}/>);
 
     await tablesTab.place();
@@ -408,16 +415,17 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titles(theStory, 3)).toHaveLength(1);
   });
 
-  test('the slices’ page leads back to the sketch’s page and on to the part Read the market in a table, by number and title, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-slices', '?demos-world=vanilla')}/>);
+  test('the slices’ page should lead back to the sketch’s page and on to the part Read the market in a table, by number and title, with the build carried',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-slices', '?demos-world=vanilla')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')],
-      ['Next: 4. Read the market in a table', demosAt('tables/the-still-table', '?demos-world=vanilla')]
-    ]);
-  });
+      expect(await pageFoot.leadsOn()).toEqual([
+        ['Previous: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')],
+        ['Next: 4. Read the market in a table', demosAt('tables/the-still-table', '?demos-world=vanilla')]
+      ]);
+    });
 
-  test('the tables tab leads to the slices’ page instead of showing the slices', async () => {
+  test('the tables tab should lead to the slices’ page instead of showing the slices', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.partLink(theSlices);
@@ -425,7 +433,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titleShown(theStory)).not.toBeInTheDocument();
   });
 
-  test('the tables tab gives the slices their minutes, as 2 min', async () => {
+  test('the tables tab should give the slices their minutes, as 2 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     expect(await tablesTab.minutesOf(theSlices)).toHaveTextContent(/^2 min$/);
@@ -437,16 +445,17 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await demoTabs.title('Demos Tables')).toBeInTheDocument();
   });
 
-  test('following the part Read the market in a table from the tables tab opens its page on the table standing still', async () => {
-    render(<TestApp at={demosAt('tables')}/>);
+  test('following the part Read the market in a table from the tables tab should open its page on the table standing still',
+    async () => {
+      render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab.followPart(theStillTable);
+      await tablesTab.followPart(theStillTable);
 
-    expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(theStillTablesPage);
-    expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
-  });
+      expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(theStillTablesPage);
+      expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
+    });
 
-  test('the part Read the market in a table names its section by its title', async () => {
+  test('the part Read the market in a table should name its section by its title', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     await tablesTab.place();
@@ -454,7 +463,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(demoPage.part(theStillTable)).toBeVisible();
   });
 
-  test('the part Read the market in a table shows the table, then only that part', async () => {
+  test('the part Read the market in a table should show the table, then only that part', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     await tablesTab.place();
@@ -465,67 +474,69 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.exhibitShown(theLiveExhibit)).not.toBeInTheDocument();
   });
 
-  test('the part Read the market in a table links each file of the React build’s working code to that file on GitHub', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
+  test('the part Read the market in a table should link each file of the React build’s working code to that file on GitHub',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
-    expect(listings.workingCode(await tablesTab.region(standingStill))).toEqual([
-      ['StillTable/StillTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/StillTable.tsx'],
-      ['StillTable/headerCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/headerCellLook.ts'],
-      ['StillTable/rowHeaderLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/rowHeaderLook.ts'],
-      ['StillTable/numberCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberCellLook.ts'],
-      ['Tables/useMarketSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useMarketSnapshot.ts'],
-      ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
-      ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
-      ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
-      ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
-      ['StillTable/numberSets.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberSets.ts'],
-      ['Tables/StillTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableInItsWorld.tsx'],
-      ['Builds/market-refusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-refusal.ts'],
-      ['Tables/ColumnWidthsChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/ColumnWidthsChoice.tsx'],
-      ['Tables/NumbersChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/NumbersChoice.tsx'],
-      ['Tables/theReadersChoices.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/theReadersChoices.ts'],
-      ['Tables/StillTableAsChosen.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableAsChosen.tsx'],
-      ['Tables/useChosenForTheTable.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useChosenForTheTable.ts'],
-      ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
-      ['Tables/StillTablePart.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTablePart.css'],
-      ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
-    ]);
-  });
+      expect(listings.workingCode(await tablesTab.region(standingStill))).toEqual([
+        ['StillTable/StillTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/StillTable.tsx'],
+        ['StillTable/headerCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/headerCellLook.ts'],
+        ['StillTable/rowHeaderLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/rowHeaderLook.ts'],
+        ['StillTable/numberCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberCellLook.ts'],
+        ['Tables/useMarketSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useMarketSnapshot.ts'],
+        ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
+        ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
+        ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
+        ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
+        ['StillTable/numberSets.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberSets.ts'],
+        ['Tables/StillTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableInItsWorld.tsx'],
+        ['Builds/market-refusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-refusal.ts'],
+        ['Tables/ColumnWidthsChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/ColumnWidthsChoice.tsx'],
+        ['Tables/NumbersChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/NumbersChoice.tsx'],
+        ['Tables/theReadersChoices.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/theReadersChoices.ts'],
+        ['Tables/StillTableAsChosen.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableAsChosen.tsx'],
+        ['Tables/useChosenForTheTable.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useChosenForTheTable.ts'],
+        ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
+        ['Tables/StillTablePart.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTablePart.css'],
+        ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
+      ]);
+    });
 
-  test('the part Read the market in a table links each file of the vanilla build’s working code to that file on GitHub', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
+  test('the part Read the market in a table should link each file of the vanilla build’s working code to that file on GitHub',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
-    expect(listings.workingCode(await tablesTab.region(standingStill))).toEqual([
-      ['Vanilla/still-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still-table.html'],
-      ['Vanilla/still.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still.main.ts'],
-      ['Vanilla/still-frame.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still-frame.ts'],
-      ['Vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/fill.ts'],
-      ['Vanilla/framedFill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/framedFill.ts'],
-      ['Builds/market-refusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-refusal.ts'],
-      ['Vanilla/shownNumbers.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/shownNumbers.ts'],
-      ['components/store/store.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/store/store.ts'],
-      ['Tables/ColumnWidthsChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/ColumnWidthsChoice.tsx'],
-      ['Tables/NumbersChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/NumbersChoice.tsx'],
-      ['Tables/theReadersChoices.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/theReadersChoices.ts'],
-      ['Tables/StillTableAsChosen.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableAsChosen.tsx'],
-      ['Tables/useChosenForTheTable.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useChosenForTheTable.ts'],
-      ['Frame/TableFrame.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/TableFrame.tsx'],
-      ['Tables/choicesMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/choicesMessage.ts'],
-      ['Tables/choicesAppliedMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/choicesAppliedMessage.ts'],
-      ['ReaderSettings/reader-settings.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/ReaderSettings/reader-settings.ts'],
-      ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
-      ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
-      ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
-      ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
-      ['StillTable/numberSets.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberSets.ts'],
-      ['StillTable/table-snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/table-snapshot.ts'],
-      ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
-      ['Tables/StillTablePart.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTablePart.css'],
-      ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
-    ]);
-  });
+      expect(listings.workingCode(await tablesTab.region(standingStill))).toEqual([
+        ['Vanilla/still-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still-table.html'],
+        ['Vanilla/still.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still.main.ts'],
+        ['Vanilla/still-frame.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still-frame.ts'],
+        ['Vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/fill.ts'],
+        ['Vanilla/framedFill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/framedFill.ts'],
+        ['Builds/market-refusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-refusal.ts'],
+        ['Vanilla/shownNumbers.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/shownNumbers.ts'],
+        ['components/store/store.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/store/store.ts'],
+        ['Tables/ColumnWidthsChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/ColumnWidthsChoice.tsx'],
+        ['Tables/NumbersChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/NumbersChoice.tsx'],
+        ['Tables/theReadersChoices.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/theReadersChoices.ts'],
+        ['Tables/StillTableAsChosen.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableAsChosen.tsx'],
+        ['Tables/useChosenForTheTable.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useChosenForTheTable.ts'],
+        ['Frame/TableFrame.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/TableFrame.tsx'],
+        ['Tables/choicesMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/choicesMessage.ts'],
+        ['Tables/choicesAppliedMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/choicesAppliedMessage.ts'],
+        ['ReaderSettings/reader-settings.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/ReaderSettings/reader-settings.ts'],
+        ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
+        ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
+        ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
+        ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
+        ['StillTable/numberSets.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberSets.ts'],
+        ['StillTable/table-snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/table-snapshot.ts'],
+        ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
+        ['Tables/StillTablePart.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTablePart.css'],
+        ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
+      ]);
+    });
 
-  test('the part Read the market in a table shows the React build’s listings when React is chosen', async () => {
+  test('the part Read the market in a table should show the React build’s listings when React is chosen', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
     expect(listings.headings(await tablesTab.region(standingStill))).toEqual([
@@ -535,55 +546,60 @@ describe('the tables tab’s parts, each on its own page', () => {
     ]);
   });
 
-  test('the part Read the market in a table shows the vanilla build’s listings when vanilla is chosen', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
+  test('the part Read the market in a table should show the vanilla build’s listings when vanilla is chosen',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
-    expect(listings.headings(await tablesTab.region(standingStill))).toEqual([
-      'HTML · under each piece, what it means and when it changes',
-      'CSS · under each piece, what it means and when it changes',
-      'Script · under each piece, what it means and when it runs'
-    ]);
-  });
+      expect(listings.headings(await tablesTab.region(standingStill))).toEqual([
+        'HTML · under each piece, what it means and when it changes',
+        'CSS · under each piece, what it means and when it changes',
+        'Script · under each piece, what it means and when it runs'
+      ]);
+    });
 
-  test('the part Read the market in a table leads its React reader to the z-index part that teaches a component', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
+  test('the part Read the market in a table should lead its React reader to the z-index part that teaches a component',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
-    expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('z-index/why-the-popover-wins')))
-      .toEqual([['Why the popover wins', demosAt('z-index/why-the-popover-wins')]]);
-  });
+      expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('z-index/why-the-popover-wins')))
+        .toEqual([['Why the popover wins', demosAt('z-index/why-the-popover-wins')]]);
+    });
 
-  test('the part Read the market in a table leads its React reader to the accordions part that teaches a class', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
+  test('the part Read the market in a table should lead its React reader to the accordions part that teaches a class',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
-    expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
-      .toHaveLength(1);
-  });
+      expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+        .toHaveLength(1);
+    });
 
-  test('the part Read the market in a table leads its vanilla reader to the accordions part that teaches a class', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
+  test('the part Read the market in a table should lead its vanilla reader to the accordions part that teaches a class',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
-    expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
-      .toHaveLength(1);
-  });
+      expect(demoPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+        .toHaveLength(1);
+    });
 
-  test('the part Read the market in a table leads to Apple’s and Microsoft’s guides for reading a table aloud', async () => {
-    render(<TestApp at={theStillTablesPage}/>);
+  test('the part Read the market in a table should lead to Apple’s and Microsoft’s guides for reading a table aloud',
+    async () => {
+      render(<TestApp at={theStillTablesPage}/>);
 
-    await tablesTab.place();
+      await tablesTab.place();
 
-    expect(demoPage.signpost('Apple’s guide to tables in VoiceOver'))
-      .toHaveAttribute('href', 'https://support.apple.com/guide/voiceover/webpage-tables-vo27958/mac');
-    expect(demoPage.signpost('Microsoft’s Narrator guide'))
-      .toHaveAttribute('href', expect.stringContaining('support.microsoft.com/en-us/windows/complete-guide-to-narrator'));
-  });
+      expect(demoPage.signpost('Apple’s guide to tables in VoiceOver'))
+        .toHaveAttribute('href', 'https://support.apple.com/guide/voiceover/webpage-tables-vo27958/mac');
+      expect(demoPage.signpost('Microsoft’s Narrator guide'))
+        .toHaveAttribute('href', expect.stringContaining('support.microsoft.com/en-us/windows/complete-guide-to-narrator'));
+    });
 
-  test('the part Read the market in a table says its place among the parts', async () => {
+  test('the part Read the market in a table should say its place among the parts', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await tablesTab.place()).toHaveTextContent('Tables · part 4 of 9');
   });
 
-  test('the part Read the market in a table heads its page once, with its title', async () => {
+  test('the part Read the market in a table should head its page once, with its title', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     await tablesTab.place();
@@ -592,16 +608,17 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titles(theStillTable)).toHaveLength(1);
   });
 
-  test('the part Read the market in a table leads back to the slices’ page and on to the part Watch the market live, by number and title, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
+  test('the part Read the market in a table should lead back to the slices’ page and on to the part Watch the market live, by number and title, with the build carried',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 3. Slice the design into stories', demosAt('tables/the-slices', '?demos-world=vanilla')],
-      ['Next: 5. Watch the market live', demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')]
-    ]);
-  });
+      expect(await pageFoot.leadsOn()).toEqual([
+        ['Previous: 3. Slice the design into stories', demosAt('tables/the-slices', '?demos-world=vanilla')],
+        ['Next: 5. Watch the market live', demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')]
+      ]);
+    });
 
-  test('the tables tab leads to the part Read the market in a table instead of showing it', async () => {
+  test('the tables tab should lead to the part Read the market in a table instead of showing it', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.partLink(theStillTable);
@@ -615,7 +632,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(await demoTabs.title('Demos Tables')).toBeInTheDocument();
   });
 
-  test('the part Watch the market live names its section by its title', async () => {
+  test('the part Watch the market live should name its section by its title', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
 
     await tablesTab.place();
@@ -623,13 +640,13 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(demoPage.part(theLiveTable)).toBeVisible();
   });
 
-  test('the part Watch the market live says its place among the parts', async () => {
+  test('the part Watch the market live should say its place among the parts', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
 
     expect(await tablesTab.place()).toHaveTextContent('Tables · part 5 of 9');
   });
 
-  test('the part Watch the market live heads its page once, with its title', async () => {
+  test('the part Watch the market live should head its page once, with its title', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
 
     await tablesTab.place();
@@ -638,16 +655,17 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titles(theLiveTable)).toHaveLength(1);
   });
 
-  test('the part Watch the market live leads back to the part Read the market in a table and on to the first tutorial, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
+  test('the part Watch the market live should lead back to the part Read the market in a table and on to the first tutorial, with the build carried',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 4. Read the market in a table', demosAt('tables/the-still-table', '?demos-world=vanilla')],
-      ['Next: 6. Move a column', demosAt('tables/column', '?demos-world=vanilla')]
-    ]);
-  });
+      expect(await pageFoot.leadsOn()).toEqual([
+        ['Previous: 4. Read the market in a table', demosAt('tables/the-still-table', '?demos-world=vanilla')],
+        ['Next: 6. Move a column', demosAt('tables/column', '?demos-world=vanilla')]
+      ]);
+    });
 
-  test('the tables tab leads to the part Watch the market live instead of showing it', async () => {
+  test('the tables tab should lead to the part Watch the market live instead of showing it', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.partLink(theLiveTable);
@@ -655,73 +673,75 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.exhibitShown(theLiveExhibit)).not.toBeInTheDocument();
   });
 
-  test('the part Watch the market live links each file of the React build’s working code to that file on GitHub', async () => {
-    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=react')}/>);
+  test('the part Watch the market live should link each file of the React build’s working code to that file on GitHub',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=react')}/>);
 
-    expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
-      ['Tables/LiveTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/LiveTableInItsWorld.tsx'],
-      ['LiveTable/LiveTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/LiveTable.tsx'],
-      ['Recipe/TradePath.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.tsx'],
-      ['Recipe/tradePathStepLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathStepLook.ts'],
-      ['Recipe/tradePathNameLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathNameLook.ts'],
-      ['Recipe/tradePathSaysLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathSaysLook.ts'],
-      ['Builds/trade-path-said.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/trade-path-said.ts'],
-      ['StillTable/headerCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/headerCellLook.ts'],
-      ['StillTable/rowHeaderLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/rowHeaderLook.ts'],
-      ['StillTable/numberCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberCellLook.ts'],
-      ['Tables/DirectionWord.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/DirectionWord.tsx'],
-      ['StillTable/useTableSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/useTableSnapshot.ts'],
-      ['StillTable/table-snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/table-snapshot.ts'],
-      ['LiveTable/useLiveSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/useLiveSnapshot.ts'],
-      ['Trading/useMarketRead.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/Trading/useMarketRead.ts'],
-      ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
-      ['Market/marketActions.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketActions.ts'],
-      ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
-      ['Market/live-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts'],
-      ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
-      ['Market/marketSlice.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketSlice.ts'],
-      ['Market/marketStore.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketStore.ts'],
-      ['Market/held-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/held-trades.ts'],
-      ['Market/marketReads.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketReads.ts'],
-      ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
-      ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
-      ['Market/counts.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/counts.ts'],
-      ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
-      ['Recipe/TradePath.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.css'],
-      ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
-    ]);
-  });
+      expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
+        ['Tables/LiveTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/LiveTableInItsWorld.tsx'],
+        ['LiveTable/LiveTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/LiveTable.tsx'],
+        ['Recipe/TradePath.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.tsx'],
+        ['Recipe/tradePathStepLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathStepLook.ts'],
+        ['Recipe/tradePathNameLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathNameLook.ts'],
+        ['Recipe/tradePathSaysLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathSaysLook.ts'],
+        ['Builds/trade-path-said.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/trade-path-said.ts'],
+        ['StillTable/headerCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/headerCellLook.ts'],
+        ['StillTable/rowHeaderLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/rowHeaderLook.ts'],
+        ['StillTable/numberCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberCellLook.ts'],
+        ['Tables/DirectionWord.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/DirectionWord.tsx'],
+        ['StillTable/useTableSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/useTableSnapshot.ts'],
+        ['StillTable/table-snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/table-snapshot.ts'],
+        ['LiveTable/useLiveSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/useLiveSnapshot.ts'],
+        ['Trading/useMarketRead.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/Trading/useMarketRead.ts'],
+        ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
+        ['Market/marketActions.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketActions.ts'],
+        ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
+        ['Market/live-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts'],
+        ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
+        ['Market/marketSlice.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketSlice.ts'],
+        ['Market/marketStore.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketStore.ts'],
+        ['Market/held-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/held-trades.ts'],
+        ['Market/marketReads.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketReads.ts'],
+        ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
+        ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
+        ['Market/counts.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/counts.ts'],
+        ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
+        ['Recipe/TradePath.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.css'],
+        ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
+      ]);
+    });
 
-  test('the part Watch the market live links each file of the vanilla build’s working code to that file on GitHub', async () => {
-    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
+  test('the part Watch the market live should link each file of the vanilla build’s working code to that file on GitHub',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
-    expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
-      ['Vanilla/live-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/live-table.html'],
-      ['Vanilla/live.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/live.main.ts'],
-      ['Vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/fill.ts'],
-      ['Vanilla/table/number-cell.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/Vanilla/table/number-cell.ts'],
-      ['Market/marketActions.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketActions.ts'],
-      ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
-      ['Market/live-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts'],
-      ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
-      ['Market/marketSlice.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketSlice.ts'],
-      ['Market/marketStore.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketStore.ts'],
-      ['Market/held-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/held-trades.ts'],
-      ['Market/marketReads.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketReads.ts'],
-      ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
-      ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
-      ['Market/counts.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/counts.ts'],
-      ['Builds/market-refusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-refusal.ts'],
-      ['Builds/market-trouble.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-trouble.ts'],
-      ['Builds/trade-path-said.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/trade-path-said.ts'],
-      ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
-      ['Recipe/TradePath.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.css'],
-      ['Vanilla/live-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/live-table.css'],
-      ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
-    ]);
-  });
+      expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
+        ['Vanilla/live-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/live-table.html'],
+        ['Vanilla/live.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/live.main.ts'],
+        ['Vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/fill.ts'],
+        ['Vanilla/table/number-cell.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/Vanilla/table/number-cell.ts'],
+        ['Market/marketActions.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketActions.ts'],
+        ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
+        ['Market/live-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts'],
+        ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
+        ['Market/marketSlice.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketSlice.ts'],
+        ['Market/marketStore.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketStore.ts'],
+        ['Market/held-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/held-trades.ts'],
+        ['Market/marketReads.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketReads.ts'],
+        ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
+        ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
+        ['Market/counts.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/counts.ts'],
+        ['Builds/market-refusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-refusal.ts'],
+        ['Builds/market-trouble.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-trouble.ts'],
+        ['Builds/trade-path-said.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/trade-path-said.ts'],
+        ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
+        ['Recipe/TradePath.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.css'],
+        ['Vanilla/live-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/live-table.css'],
+        ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
+      ]);
+    });
 
-  test('the part Watch the market live tells the table’s own store as a story, open', async () => {
+  test('the part Watch the market live should tell the table’s own store as a story, open', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
 
     await tablesTab.place();
@@ -729,7 +749,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(recipeFolds.story(demoPage.part(theLiveTable), theStoreStory)).toHaveAttribute('open');
   });
 
-  test('the part Watch the market live shows the live table before the table’s own store story', async () => {
+  test('the part Watch the market live should show the live table before the table’s own store story', async () => {
     render(<TestApp at={theLiveTablesPage}/>);
 
     await tablesTab.place();
@@ -741,7 +761,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     ])).toEqual([]);
   });
 
-  test('the part Watch the market live tells the table’s own store in the vanilla world too', async () => {
+  test('the part Watch the market live should tell the table’s own store in the vanilla world too', async () => {
     render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
     expect(await demoPage.findTitle(theStoreStory)).toBeInTheDocument();
@@ -769,12 +789,13 @@ describe('a link saved to a story when it was on the tables tab', () => {
     expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
   });
 
-  test('should open the part Watch the market live when it names the flow story, in the build the address carries', async () => {
-    const old = demosAt('tables', '?world=vanilla&living=flow');
-    render(<TestApp at={old}/>);
+  test('should open the part Watch the market live when it names the flow story, in the build the address carries',
+    async () => {
+      const old = demosAt('tables', '?world=vanilla&living=flow');
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'));
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'));
+    });
 
   test('should open the part Watch the market live when it names the store story', async () => {
     const old = demosAt('tables', '?living=store');
@@ -816,13 +837,14 @@ describe('a link saved to a story when it was on the tables tab', () => {
     expect(appAddress.fragment()).toBe('#living-store-story');
   });
 
-  test('should open the page of the story its place points to, whatever story it names, without a place that page lacks', async () => {
-    const old = demosAt('tables', '?living=flow');
-    render(<TestApp at={`${old}#living-still-story`}/>);
+  test('should open the page of the story its place points to, whatever story it names, without a place that page lacks',
+    async () => {
+      const old = demosAt('tables', '?living=flow');
+      render(<TestApp at={`${old}#living-still-story`}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(theStillTablesPage);
-    expect(appAddress.fragment()).toBe('');
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(theStillTablesPage);
+      expect(appAddress.fragment()).toBe('');
+    });
 
   test('should open the page of the story its place points to, over the tutorial it names', async () => {
     const old = demosAt('tables', '?tut=menu&living=still');
@@ -885,14 +907,15 @@ describe('a part page reached by a link saved with a story or a tutorial in its 
     expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla'));
   });
 
-  test('a link from a page reached by an address naming a story leads on to the tab and the next part', async () => {
-    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&living=still')}/>);
+  test('a link from a page reached by an address naming a story should lead on to the tab and the next part',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&living=still')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
-      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
-    ]);
-  });
+      expect(await pageFoot.leadsOn()).toEqual([
+        ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
+        ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
+      ]);
+    });
 
   test('should lead on with everything the address holds, the gallery’s choices too', async () => {
     render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&gallery-tab=harvard&gallery-page=2')}/>);
@@ -903,12 +926,13 @@ describe('a part page reached by a link saved with a story or a tutorial in its 
     ]);
   });
 
-  test('a link from a page reached by an address naming a tutorial leads on to the tab and the next part', async () => {
-    render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&tut=menu')}/>);
+  test('a link from a page reached by an address naming a tutorial should lead on to the tab and the next part',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-need-and-its-clues', '?world=vanilla&tut=menu')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
-      ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
-    ]);
-  });
+      expect(await pageFoot.leadsOn()).toEqual([
+        ['Previous tab: Charts', demosAt('charts', '?demos-world=vanilla')],
+        ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
+      ]);
+    });
 });
