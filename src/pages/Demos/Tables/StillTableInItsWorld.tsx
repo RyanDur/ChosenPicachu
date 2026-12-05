@@ -1,11 +1,11 @@
-import {FC, useContext} from 'react';
+import {FC} from 'react';
 import {useControls} from '../Controls';
 import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from './Builds/StillTable';
 import {marketRefusal} from './Builds';
 import {stillTableFrame} from './Builds/StillTable/Vanilla';
 import {TableFrame, TableFrameSource} from './Frame';
 import {useMarketSnapshot} from './useMarketSnapshot';
-import {TheReadersChoices} from './theReadersChoices';
+import {useReadersChoices} from './useReadersChoices';
 import {dials} from '../ReaderSettings';
 
 const Refusal: FC = () =>
@@ -14,7 +14,7 @@ const Refusal: FC = () =>
   </output>;
 
 const ReactStillTable: FC = () => {
-  const numbers = useContext(TheReadersChoices).map(chosen => chosen.numbers).orElse('market');
+  const numbers = useReadersChoices().numbersOr('market');
   return <TableSnapshot value={numberSets.shown(numbers, useMarketSnapshot())}>
     <StillTable/>
     <Refusal/>
