@@ -242,6 +242,14 @@ describe('the listing of the grouping', () => {
     ]);
   });
 
+  test('with the pressure chosen, says in plain words which side a trade counts on', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
+    await groupTradesIntoBuckets.place();
+
+    expect(await groupTradesIntoBuckets.says('Counts one trade on its side. If the trader who took a waiting order was '
+      + 'buying, the trade’s size is added to bought. Otherwise it is added to sold.')).toBeVisible();
+  });
+
   test('with the pie chosen, groups the trades and swings each half disc', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
     await groupTradesIntoBuckets.place();
