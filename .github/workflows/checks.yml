@@ -141,7 +141,6 @@ jobs:
   audited:
     needs: build_test
     runs-on: ubuntu-24.04
-    # the same image as the journeys, for its Chromium
     container:
       image: mcr.microsoft.com/playwright:v1.64.1-noble
       options: --user 1001
@@ -180,15 +179,13 @@ jobs:
         with:
           name: site
           path: ./build/client
-      # A page whose files match its base's weighs what it weighed when the base passed, so only the pages whose files
-      # differ are audited. A change to what measures or what is measured audits every page, and so does any failure here.
       - name: Name the pages the pull request changes
         id: audited
         run: |
           every() { node --import ./scripts/node/imports-like-vite.mjs scripts/lighthouse/audited.mjs; }
           changes() {
             git fetch --no-tags --depth=1 origin "$BASE" || return 1
-            if git diff --name-only "$BASE" HEAD | grep -qE '^(lighthouserc\.json|e2e/pages\.ts|scripts/lighthouse/|package-lock\.json|\.nvmrc|\.github/workflows/checks\.yml)'; then
+            if git diff --name-only "$BASE" HEAD | grep -qE '^(lighthouserc\.json|e2e/pages\.ts|scripts/lighthouse/|package-lock\.json|patches/|\.nvmrc|\.github/workflows/checks\.yml)'; then
               echo "This pull request changes how pages are measured or which are, so every page is audited" >> "$GITHUB_STEP_SUMMARY"
               every
               return
