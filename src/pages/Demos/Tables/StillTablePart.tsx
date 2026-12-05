@@ -227,8 +227,7 @@ const scriptPieces: Record<World, ReactNode> = {
     {fetchPieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const write =')}/></PieceCode>
-      <PieceNote when="Runs whenever the table is shown.">Each row’s cells
-        take their numbers as text.</PieceNote>
+      <PieceNote when="Runs whenever the table is shown.">Each row’s cells take their numbers as text.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const ask =')}/></PieceCode>
