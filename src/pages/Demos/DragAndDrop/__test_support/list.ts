@@ -7,8 +7,11 @@ const grip = (item: string): HTMLElement => screen.getByRole('button', {name: `g
 
 const theList = (): HTMLElement => screen.getByRole('list', {name: 'sortable list'});
 
-const itemNamed = (item: string): HTMLElement =>
-  within(theList()).getAllByRole('listitem').filter(({textContent}) => textContent === item)[0];
+const itemNamed = (item: string): HTMLElement => {
+  const named = within(theList()).getAllByRole('listitem').find(({textContent}) => textContent === item);
+  if (named) return named;
+  throw new Error(`the sortable list has no item named ${item}`);
+};
 
 const carrying = {dataTransfer: {}};
 
@@ -26,8 +29,7 @@ export const sortableList = {
   arrived: (): Promise<HTMLElement> => screen.findByRole('list', {name: 'sortable list'}, untilTheTabMounts),
   heldBy: (holder: HTMLElement): HTMLElement => within(holder).getByRole('list', {name: 'sortable list'}),
   itemsIn: (list: HTMLElement): HTMLElement[] => within(list).getAllByRole('listitem'),
-  seats: (): string[] =>
-    within(screen.getByRole('list', {name: 'sortable list'})).getAllByRole('listitem').map(({textContent}) => textContent ?? ''),
+  seats: (): string[] => within(theList()).getAllByRole('listitem').map(({textContent}) => textContent ?? ''),
   moveReport: (): HTMLElement => screen.getByRole('status', {name: 'move report'}),
   fingerDown,
   carryPast,
