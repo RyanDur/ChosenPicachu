@@ -26,12 +26,16 @@ const underway = (starts: SlideStarts, item: string): Maybe<Slide> =>
 const ended = (starts: SlideStarts, item: string): SlideStarts =>
   maybe(starts[item]).map(slide => ({...starts, [item]: {...slide, running: false}})).orElse(starts);
 
+const stopped = (starts: SlideStarts, items: readonly string[]): SlideStarts =>
+  Object.fromEntries(Object.entries(starts).filter(([item]) => not(items.includes(item))));
+
 type SlideStartsModule = {
   underway: (starts: SlideStarts, item: string) => Maybe<Slide>;
   afterCrossing: (item: string, neighborComesFirst: boolean) => Places;
   afterKeyboardStep: (order: readonly string[], walker: string, step: 1 | -1) => Places;
   begun: (starts: SlideStarts, places: Places) => SlideStarts;
   ended: (starts: SlideStarts, item: string) => SlideStarts;
+  stopped: (starts: SlideStarts, items: readonly string[]) => SlideStarts;
 };
 
-export const slideStarts: SlideStartsModule = {underway, afterCrossing, afterKeyboardStep, begun, ended};
+export const slideStarts: SlideStartsModule = {underway, afterCrossing, afterKeyboardStep, begun, ended, stopped};
