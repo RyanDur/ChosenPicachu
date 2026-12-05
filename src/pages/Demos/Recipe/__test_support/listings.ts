@@ -1,9 +1,12 @@
 import {within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
+import {inDocumentOrder} from '@__test_support/reading-order';
 
-const kindOf = (paragraph: HTMLElement): string => /^(Never runs|Runs|Written|Changes)\b/.test(paragraph.textContent)
-  ? 'when it runs'
-  : 'a note';
+const partsOf = (piece: HTMLElement): string[] => {
+  const whenLines = within(piece).queryAllByRole('note');
+  return [...within(piece).getAllByRole('paragraph'), ...whenLines].sort(inDocumentOrder)
+    .map(part => whenLines.includes(part) ? 'when it runs' : 'a note');
+};
 
 const numbersIn = (holder: HTMLElement): string[] =>
   within(holder).getAllByText(/^\d+$/).map(({textContent}) => textContent ?? '');
@@ -17,11 +20,13 @@ export const listings = {
     within(within(listing).getByRole('list')).getAllByRole('listitem').map(note => numbersIn(note)[0]),
   steps: (listing: HTMLElement): string[][] =>
     within(within(listing).getByRole('list')).getAllByRole('listitem')
-      .map(piece => within(piece).getAllByRole('paragraph').map(({textContent}) => textContent))
-      .map(([note, when]) => [note.split(/[.:]/)[0], when]),
+      .map(piece => [
+        within(piece).getAllByRole('paragraph')[0].textContent.split(/[.:]/)[0],
+        within(piece).getByRole('note').textContent
+      ]),
   stepParts: (listing: HTMLElement): string[][] =>
     within(within(listing).getByRole('list')).getAllByRole('listitem')
-      .map(piece => within(piece).getAllByRole('paragraph').map(kindOf)),
+      .map(partsOf),
   stepsRead: (listing: HTMLElement): string[] =>
     within(within(listing).getByRole('list')).getAllByRole('listitem').map(({textContent}) => textContent),
   linksInNote: (listing: HTMLElement, number: string): (string | null)[][] => {

@@ -12,9 +12,6 @@ const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: p
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A line through the closing prices'});
 
-const piecesOf = (listing: HTMLElement): HTMLElement[] =>
-  within(within(listing).getByRole('list')).getAllByRole('listitem');
-
 const theNextBucket = async (): Promise<HTMLElement> =>
   within(await theExhibit()).getByRole('button', {name: 'add the next bucket'});
 
@@ -39,8 +36,7 @@ export const drawTheChart = {
   result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/ closing prices, one line\. /),
   htmlListing: async (): Promise<HTMLElement> => listings.headed(await theExhibit(), htmlListing),
   cssListing: async (): Promise<HTMLElement> => listings.headed(await theExhibit(), cssListing),
-  linesUnderEachPiece: (listing: HTMLElement): number[] =>
-    piecesOf(listing).map(piece => within(piece).getAllByRole('paragraph').length),
+  linesUnderEachPiece: (listing: HTMLElement): number[] => listings.stepParts(listing).map(lines => lines.length),
   place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Charts · part \d+ of \d+$/),
   opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^A few closing prices become /),
   buckets: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('group'),
