@@ -22,12 +22,13 @@ const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, d
 };
 
 export const ThreeItemsWindow: FC = () => {
-  const {items: {order, sent}, dispatch} = useThreeItems();
+  const {items: {order, sent, pictureTaken}, dispatch} = useThreeItems();
   const behavior = useThreeItemsBehavior();
   const letInWhileMakingRoom = (event: DragEvent<HTMLElement>): void => {
     if (whatTheListDoes[behavior].makesRoom) event.preventDefault();
   };
-  const isLifted = (letter: string): boolean => eventsSent.itemHeld(sent).map(held => held === letter).orElse(false);
+  const fadedWhileHeld = (letter: string): boolean =>
+    pictureTaken && eventsSent.itemHeld(sent).map(held => held === letter).orElse(false);
 
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">
@@ -47,12 +48,13 @@ export const ThreeItemsWindow: FC = () => {
         {order.map((letter, drawnAt) =>
           <li className={classNames('little-box plan-blue hairline-outline rounded-corners',
             whatTheListDoes[behavior].marksTheQuarters && 'quarter-marked',
-            whatTheListDoes[behavior].fadesTheLifted && isLifted(letter) && 'left-behind')}
+            whatTheListDoes[behavior].fadesTheLifted && fadedWhileHeld(letter) && 'left-behind')}
           key={letter} draggable
           onDragStart={event => {
             event.dataTransfer.effectAllowed = 'move';
             event.dataTransfer.setData('text/plain', letter);
             dispatch(threeItems.started(letter));
+            requestAnimationFrame(() => dispatch(threeItems.pictureTaken));
           }}
           onDragOver={event => {
             if (whatTheListDoes[behavior].accepts) {

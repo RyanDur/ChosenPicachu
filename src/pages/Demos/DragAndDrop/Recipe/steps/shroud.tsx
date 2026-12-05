@@ -15,12 +15,19 @@ export const FadeOrigin: FC = () => {
         held from the list’s state and wears the class while it is the held one. The CSS behind the class is
         an <Mdn path="Web/CSS/opacity">opacity</Mdn> of nearly nothing: the node stays in the page, the drag keeps its
         source, and the reader sees one card moving with the pointer.</Says>
+      <Says>The item fades only after the browser has taken its picture. The browser takes the picture once our
+        dragstart handler returns, and React would have drawn the faded item by then. So the handler records the lift
+        at once, and waits one frame, with <code className="monospaced">requestAnimationFrame</code>, before it fades the
+        item. Without that wait, the picture under the pointer would fade too.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
-        ...carve.between(itemSource, 'const {held, gripped} = useDragSort();', 'const {held, gripped} = useDragSort();'), lines.blank,
+        ...carve.between(itemSource, 'const {held, pictureTaken, gripped} = useDragSort();',
+          'const {held, pictureTaken, gripped} = useDragSort();'), lines.blank,
         ...carve.between(itemSource, 'const fadedWhileHeld', 'const fadedWhileHeld'), lines.blank,
-        ...carve.between(itemSource, "className={classNames('draggable'", "fadedWhileHeld && 'left-behind', className)}")
+        ...carve.between(itemSource, "className={classNames('draggable'", "fadedWhileHeld && 'left-behind', className)}"),
+        lines.blank,
+        ...carve.between(itemSource, 'onDragStart={event => {', '    }}')
       ]}/>
       <Snippet label="CSS" lines={[
         ...carve.unit(sources.fadingCss, '.left-behind {'),
