@@ -227,6 +227,24 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       code: 'const said = <p>\n  in <a href="/">part{\' \'}\n  </a> carry\n</p>;',
       output: 'const said = <p>\n  in <a href="/">part </a> carry\n</p>;',
       errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should report a held space at the end of a line in a file written with CRLF',
+      code: 'const said = <p>\r\n  in <a href="/">part{\' \'}\r\n  </a> carry\r\n</p>;',
+      output: 'const said = <p>\r\n  in <a href="/">part </a> carry\r\n</p>;',
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should not count a held space at the end of a CRLF line as a string that lifts the line limit',
+      code: `const said = <p>\r\n  ${'w'.repeat(100)} <i>part{' '}\r\n  </i> carry ${'w'.repeat(20)}\r\n</p>;`,
+      output: null,
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should leave the inner break of two nested ones when joining both would pass the line limit',
+      code: `const said = <p>\n  ${'w'.repeat(55)} <i><b>part\n  </b>\n  </i> carry ${'w'.repeat(45)}\n</p>;`,
+      output: `const said = <p>\n  ${'w'.repeat(55)} <i><b>part\n  </b></i> carry ${'w'.repeat(45)}\n</p>;`,
+      errors: [{messageId: 'beside'}, {messageId: 'beside'}]
     }
   ]
 });

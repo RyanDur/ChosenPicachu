@@ -1,11 +1,11 @@
-import {empty, has, maybe, not} from '@ryandur/sand';
+import {empty, has, maybe, not, nothing, some} from '@ryandur/sand';
 import {limit} from './wrap.mjs';
 
 const stringTokenTypes = new Set(['String', 'Template']);
-const spaceClosedAtLineEnd = /^}[ \t]*\n/;
+const spaceClosedAtLineEnd = /^}[ \t]*\r?\n/;
 const endsInWord = /[^\s<>{}]$/;
 const startsWithMarkup = /^[<{]/;
-const lineBreakAhead = /^[ \t]*\n(?:[ \t]*\n)*([ \t]*)/;
+const lineBreakAhead = /^[ \t]*\r?\n(?:[ \t]*\r?\n)*([ \t]*)/;
 const indentOfLine = /^[ \t]*/;
 const lastWordOfLine = /^(.*\S)( +)([^\s<>{}]+)$/;
 const firstWordOfLine = /^([^\s<>{}]+) +(\S.*)$/;
@@ -15,6 +15,7 @@ const breakAtTheEnd = /[ \t]*(?:\r?\n[ \t]*)+$/;
 const breakAtTheStart = /^[ \t]*\r?\n/;
 const proseOnTheLine = /^[ \t]*\S/;
 const spacesOnly = /^[ \t]+$/;
+const everyBreak = /[ \t]*\r?\n[ \t]*/g;
 const whitespaceOnly = /^\s*$/;
 
 /** A space held in `{' '}` at a line's end, which JSX needs only because the break sits beside an element. */
@@ -90,26 +91,28 @@ const breaksBetweenWords = {
      */
     const rendersNothing = node => node.type === 'JSXText' && whitespaceOnly.test(node.value);
     /**
+     * The element, or the inline element around it, after which the sentence carries on
      * @param {any} element
-     * @returns {boolean}
+     * @returns {import('@ryandur/sand').Maybe<any>}
      */
-    const proseCarriesOnAfter = element => {
+    const whereProseCarriesOn = element => {
       const placed = placeAmongSiblings(element);
       /** @type {any[]} */
       const siblings = maybe(placed.parent?.children).orElse([]);
-      if (not(siblings.includes(placed))) return false;
+      if (not(siblings.includes(placed))) return nothing();
       /** @type {any[]} */
       const following = siblings.slice(siblings.indexOf(placed) + 1).filter(node => not(isComment(node)));
       if (following.every(rendersNothing)) {
-        return maybe(placed.parent)
-          .map(parent => parent.type === 'JSXElement' && startsInline(parent) && proseCarriesOnAfter(parent))
-          .orElse(false);
+        return maybe(placed.parent).mBind(parent => parent.type === 'JSXElement' && startsInline(parent)
+          ? whereProseCarriesOn(parent)
+          : nothing());
       }
       const [next, after] = following;
-      return next.type === 'JSXText'
+      const carriesOn = next.type === 'JSXText'
         ? proseOnTheLine.test(next.value) || (spacesOnly.test(next.value)
           && maybe(after).map(({loc}) => loc.start.line === placed.loc.end.line).orElse(false))
         : next.loc.start.line === placed.loc.end.line;
+      return carriesOn ? some(placed) : nothing();
     };
     /**
      * @param {any} element
@@ -132,23 +135,29 @@ const breaksBetweenWords = {
         const at = siblings.indexOf(text);
         const written = source.text.slice(...text.range);
         const closingBreak = written.match(breakAtTheEnd);
-        const breaksBeforeProseCarriesOn = at === siblings.length - 1 && has(closingBreak)
-          && text.parent.type === 'JSXElement' && startsInline(text.parent) && proseCarriesOnAfter(text.parent)
+        const closesBeforeProseCarriesOn = at === siblings.length - 1 && has(closingBreak)
+          && text.parent.type === 'JSXElement' && startsInline(text.parent)
           && not(heldSpace(siblings[at - 1]) && breakAtTheStart.test(written));
-        if (breaksBeforeProseCarriesOn) {
+        const carriedOnAfter = closesBeforeProseCarriesOn ? whereProseCarriesOn(text.parent) : nothing();
+        carriedOnAfter.map(outermost => {
           const breakStart = text.range[1] - closingBreak[0].length;
           const lineOfTheBreak = source.getLocFromIndex(breakStart);
-          const lineOfTheTag = source.getLocFromIndex(text.range[1]);
+          const lineOfTheProse = source.getLocFromIndex(outermost.range[1]);
+          const endOfTheProseLine = source.getIndexFromLoc({
+            line: lineOfTheProse.line,
+            column: source.lines[lineOfTheProse.line - 1].length
+          });
           const lineOnceJoined = source.lines[lineOfTheBreak.line - 1].slice(0, lineOfTheBreak.column)
-            + source.lines[lineOfTheTag.line - 1].slice(lineOfTheTag.column);
+            + source.text.slice(breakStart, endOfTheProseLine).replace(everyBreak, '');
           context.report({
             node: text,
             messageId: 'beside',
-            fix: fits(lineOnceJoined, stringsOn(lineOfTheBreak.line) || stringsOn(lineOfTheTag.line))
+            fix: fits(lineOnceJoined, stringsOn(lineOfTheBreak.line) || stringsOn(lineOfTheProse.line))
               ? fixer => fixer.removeRange([breakStart, text.range[1]])
               : null
           });
-        }
+          return outermost;
+        });
         const joinedAfter = (showsWords(siblings[at - 1]) || selfClosingComponent(siblings[at - 1]))
           && breakThenWord.test(text.value);
         const joinedBefore = showsWords(siblings[at + 1]) && wordThenBreak.test(text.value);
