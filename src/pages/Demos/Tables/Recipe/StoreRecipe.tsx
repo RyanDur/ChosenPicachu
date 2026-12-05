@@ -88,8 +88,8 @@ const ActionsAreData: FC = () =>
     <Reveal>
       <Says>A <Term word="slice">slice</Term> is a reducer with the state it starts from, and a store starts from its
         slice’s beginning, so nobody names an initial state.</Says>
-      <Says>Slices combine by key when a state has more than one concern, each seeing only its own. The page’s
-        store is three: the trades, the candles and the arrangement.</Says>
+      <Says>The page’s state has three parts, the trades, the candles and the arrangement, and its slice’s
+        reduce hands each part to its own reducer, which sees only that part.</Says>
       <Says>The arrangement’s reducer handles what a drag and the menu decided: a column moved to a position, a row
         moved in the standing it was shown, a sort chosen or cleared, keys that arrived. A moved row ends the sort
         first, so the ranked order becomes the real one and the move lands in it.</Says>
