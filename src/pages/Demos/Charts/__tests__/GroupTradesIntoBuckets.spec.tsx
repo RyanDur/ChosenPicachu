@@ -265,7 +265,7 @@ describe('the HTML since part 1', () => {
     expect(theHtml()).toEqual([noted]);
   });
 
-  test('choosing the candles on the page changes the markup and its note to the bar’s', async () => {
+  test('choosing the candles on the page changes the HTML listing’s note to the bar’s', async () => {
     render(<TestApp at={theBucketsPage}/>);
     await groupTradesIntoBuckets.place();
 
