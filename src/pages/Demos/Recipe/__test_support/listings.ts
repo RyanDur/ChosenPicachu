@@ -1,10 +1,5 @@
 import {within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {maybe} from '@ryandur/sand';
-
-const declaredIn = (piece: HTMLElement): string =>
-  maybe(/^(?:export )?(?:const|type) (\w+)/.exec(within(piece).getAllByRole('code')[0].textContent))
-    .map(([, name]) => name).orElse('nothing declared');
 
 const kindOf = (paragraph: HTMLElement): string => /^(Never runs|Runs)\b/.test(paragraph.textContent)
   ? 'when it runs'
@@ -24,9 +19,11 @@ export const listings = {
     within(within(listing).getByRole('list')).getAllByRole('listitem')
       .map(piece => within(piece).getAllByRole('paragraph').map(({textContent}) => textContent))
       .map(([note, when]) => [note.split(/[.:]/)[0], when]),
-  declaredSteps: (listing: HTMLElement): string[][] =>
+  stepParts: (listing: HTMLElement): string[][] =>
     within(within(listing).getByRole('list')).getAllByRole('listitem')
-      .map(piece => [declaredIn(piece), ...within(piece).getAllByRole('paragraph').map(kindOf)]),
+      .map(piece => within(piece).getAllByRole('paragraph').map(kindOf)),
+  stepsRead: (listing: HTMLElement): string[] =>
+    within(within(listing).getByRole('list')).getAllByRole('listitem').map(({textContent}) => textContent),
   linksInNote: (listing: HTMLElement, number: string): (string | null)[][] => {
     const note = within(within(listing).getByRole('list')).getAllByRole('listitem')
       .filter(item => numbersIn(item)[0] === number)[0];
