@@ -46,6 +46,13 @@ describe('a link saved with the drag sort tab’s retired pace dial', () => {
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-origin=hide&demos-motion=static'));
   });
 
+  test('should leave a link whose pace is neither eager nor lazy on part 1, with only the pace dropped', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=fast&demos-origin=hide');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-origin=hide'));
+  });
+
   test('should keep the fragment of a link that chose the eager pace', async () => {
     const from = demosAt('drag-and-drop', '?demos-pace=eager');
     render(<TestApp at={`${from}#native-sort-story`}/>);
