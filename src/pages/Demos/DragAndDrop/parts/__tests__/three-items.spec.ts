@@ -92,6 +92,25 @@ describe('the three items', () => {
     expect(order).toEqual(['B', 'A', 'C']);
   });
 
+  it('go back to the order the drag started with when the reader cancels the drag', () => {
+    const {order} = after(
+      threeItems.started('A'),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.ended);
+
+    expect(order).toEqual(['A', 'B', 'C']);
+  });
+
+  it('keep the trades a drag made when it ends with a drop', () => {
+    const {order} = after(
+      threeItems.started('A'),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.dropped('A', nothing()),
+      threeItems.ended);
+
+    expect(order).toEqual(['B', 'A', 'C']);
+  });
+
   it('keep their order when a dragover measures nothing', () => {
     const {order} = after(threeItems.started('A'), threeItems.over('B'));
 

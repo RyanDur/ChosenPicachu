@@ -5,6 +5,7 @@ import {crossing, PointerInBox} from '../crossing';
 
 export type ThreeItems = {
   readonly order: readonly string[];
+  readonly orderAtStart?: readonly string[];
   readonly sent: EventsSent;
   readonly readDuringTheDrag?: string;
 };
@@ -51,6 +52,9 @@ const orderAfter = ({order, sent}: ThreeItems, onto: string, carried: Maybe<stri
   carried.map(name => eventsSent.anItemIsHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)
     .orElse(order);
 
+const orderAtTheEnd = ({order, orderAtStart, sent}: ThreeItems): readonly string[] =>
+  maybe(sent.droppedOn).map(() => order).orElse(maybe(orderAtStart).orElse(order));
+
 const drawnWhereItIs = (order: readonly string[], neighbor: string, {drawnAt}: PointerOverNeighbor): boolean =>
   order.indexOf(neighbor) === drawnAt;
 
@@ -68,10 +72,11 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
   const {sent} = items;
   switch (happened.type) {
     case 'started':
-      return {order: items.order, sent: eventsSent.startedOn(happened.on)};
+      return {order: items.order, orderAtStart: items.order, sent: eventsSent.startedOn(happened.on)};
     case 'over':
       return {
         order: orderUnder(items, happened.on, happened.learned.pointerOverNeighbor),
+        orderAtStart: items.orderAtStart,
         readDuringTheDrag: happened.learned.readDuringTheDrag,
         sent: eventsSent.overOn(sent, happened.on)
       };
@@ -84,7 +89,7 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
         sent: eventsSent.droppedOn(sent, happened.on)
       };
     case 'ended':
-      return {...items, sent: eventsSent.ended(sent)};
+      return {order: orderAtTheEnd(items), readDuringTheDrag: items.readDuringTheDrag, sent: eventsSent.ended(sent)};
   }
 };
 

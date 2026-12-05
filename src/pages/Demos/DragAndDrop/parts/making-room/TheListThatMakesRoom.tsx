@@ -71,6 +71,31 @@ const theLift: Line[] = [
 
 const theLetGo: Line[] = [lines.plain('  item.ondragend = () => { lifted = undefined; };')];
 
+const theLiftedAndWhereItStarted: Line[] = [
+  lines.plain('let lifted;'),
+  lines.plain('let orderAtStart;'),
+  lines.plain('let dropped;')
+];
+
+const theLiftRemembersTheOrder: Line[] = [
+  lines.plain('  item.ondragstart = (event) => {'),
+  lines.plain('    event.dataTransfer.setData(\'text/plain\', item.textContent);'),
+  lines.plain('    lifted = item.textContent;'),
+  lines.plain('    orderAtStart = order;'),
+  lines.plain('    dropped = false;'),
+  lines.plain('  };')
+];
+
+const theLetGoPutsBackACancel: Line[] = [
+  lines.plain('  item.ondragend = () => {'),
+  lines.plain('    if (!dropped) {'),
+  lines.plain('      order = orderAtStart;'),
+  lines.plain('      draw();'),
+  lines.plain('    }'),
+  lines.plain('    lifted = undefined;'),
+  lines.plain('  };')
+];
+
 const theHover: Line[] = [
   lines.plain('  item.ondragover = (event) => {'),
   lines.plain('    event.preventDefault();')
@@ -98,6 +123,8 @@ const theDropMoves: Line[] = [lines.plain('    move(lifted, item.textContent);')
 
 const theDropEnds: Line[] = [lines.plain('  };')];
 
+const theDropCounts: Line[] = [lines.plain('    dropped = true;')];
+
 const theDrawing: Line[] = [
   lines.plain('  return [name, item];'),
   lines.plain('}));'),
@@ -113,8 +140,9 @@ const scripts: Record<MakingRoom, Line[]> = {
     ...lines.marked([...theDropOpens, ...theDropMoves, ...theDropEnds]), ...theDrawing
   ],
   hover: [
-    ...theOrder, ...lines.marked(theLifted), ...theMove, ...lines.marked([...theLift, ...theLetGo]), ...theHover,
-    ...lines.marked(theTrade), ...theHoverEnds, ...theDropOpens, ...theDropEnds, ...theDrawing
+    ...theOrder, ...lines.marked(theLiftedAndWhereItStarted), ...theMove,
+    ...lines.marked([...theLiftRemembersTheOrder, ...theLetGoPutsBackACancel]), ...theHover, ...lines.marked(theTrade),
+    ...theHoverEnds, ...theDropOpens, ...lines.marked(theDropCounts), ...theDropEnds, ...theDrawing
   ]
 };
 
