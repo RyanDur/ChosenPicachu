@@ -26,8 +26,8 @@ const LinePlaces: FC = () => <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(handDrawnSource, 'const pointsText = ')}/></PieceCode>
     <PieceNote when="Runs each time a trade arrives.">Joins the points into the text the polyline reads. In <DemoLink
-      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> we typed
-      that text ourselves.</PieceNote>
+      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> a few
+      lines worked that text out once, for a list of trades that never changed.</PieceNote>
   </Piece>
 </>;
 
@@ -35,8 +35,8 @@ const BarPlaces: FC = () => <Piece>
   <PieceCode><InkedLines label="TS" lines={carve.unit(shapesSource, 'const placed = ')}/></PieceCode>
   <PieceNote when="Runs for every bar, each time a trade arrives.">Turns a bar’s place and size into the four
     properties the CSS reads. In <DemoLink
-    to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> we typed those four
-    numbers into each bar’s style attribute.</PieceNote>
+    to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those four
+    numbers were worked out once, for a list of trades that never changed.</PieceNote>
 </Piece>;
 
 const SidesCounted: FC = () => <Piece>
@@ -75,8 +75,8 @@ const PieCut: FC = () => <>
     <PieceCode><InkedLines label="TS" lines={carve.unit(pieSource, 'const sweepGates =')}/></PieceCode>
     <PieceNote when="Runs each time a trade arrives.">How far each half disc swings, worked out from the wedge’s share
       of the turn. In <DemoLink
-      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> we typed those angles
-      into each half disc’s style attribute.</PieceNote>
+      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those angles
+      were worked out once, for a list of trades that never changed.</PieceNote>
   </Piece>
 </>;
 
