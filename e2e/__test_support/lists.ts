@@ -107,7 +107,7 @@ export const sortableList = (page: Page) => {
           await page.mouse.move(there.x, there.y, {steps: 12});
           at = there;
         },
-        drop: (): Promise<void> => page.mouse.up()
+        drop: letGoUntilTheDragEnds
       };
     },
     fingerOnTheGrip: async (item: string): Promise<Pressed> => {
