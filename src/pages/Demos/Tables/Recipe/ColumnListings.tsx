@@ -164,7 +164,7 @@ const scriptPieces: Record<World, ReactNode> = {
     {sharedPieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
-        ...carve.between(eagerSource, 'mountedTable.headers(table).forEach(th => {', '});'), lines.blank,
+        ...carve.between(eagerSource, 'mountedTable.columnHeaders(table).forEach(th => {', '});'), lines.blank,
         ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
         ...carve.unit(arrowsSource, 'const column: Arrows')
       ]}/></PieceCode>
