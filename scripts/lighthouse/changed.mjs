@@ -2,9 +2,9 @@ import {chromium} from '@playwright/test';
 import {spawn} from 'node:child_process';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {not} from '@ryandur/sand';
 import {audited, stage} from './audited.mjs';
 import {pageFiles} from './page-files.mjs';
+import {selection} from './selection.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const {sitePath} = pageFiles;
@@ -74,12 +74,8 @@ export const changed = async (headClient, baseClient) => {
   const launching = chromium.launch();
   try {
     const [browser] = await Promise.all([launching, ...starting]);
-    const pages = audited();
-    /** @type {(paths: string[]) => Promise<boolean[]>} */
-    const sameInTurn = async paths => not(paths.length) ? []
-      : [await sameOn(browser, builds, paths[0]), ...await sameInTurn(paths.slice(1))];
-    const same = await sameInTurn(pages.map(({url}) => url.slice(stage.length)));
-    return pages.filter((_, at) => not(same[at]));
+    const differing = await selection.differing(audited(), ({url}) => sameOn(browser, builds, url.slice(stage.length)));
+    return differing;
   } finally {
     await Promise.allSettled([launching.then(browser => browser.close())]);
     (await Promise.allSettled(starting)).forEach(start => start.status === 'fulfilled' && start.value.kill());
