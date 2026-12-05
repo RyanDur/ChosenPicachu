@@ -46,8 +46,6 @@ jobs:
       VITE_APP_CLEVELAND_API: https://openaccess-api.clevelandart.org/api/artworks
       VITE_APP_USERS_API: /api/users
       VITE_APP_FEEDBACK_TOKEN: ${{ secrets.CHOSEN_PICACHU_FEEDBACK }}
-    outputs:
-      budgeted: ${{ steps.budgeted.outputs.matrix }}
     steps:
       # the pull request's own head is built, never GitHub's temporary merge commit, which is gone after the merge while
       # the head stays, so the samples' links to it keep working
@@ -77,11 +75,6 @@ jobs:
           npm run lint:style
       - name: Test
         run: npm test
-      - name: Name the pages under a performance budget
-        id: budgeted
-        run: |
-          matrix=$(node --import ./scripts/node/imports-like-vite.mjs scripts/lighthouse/audited.mjs)
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
       - name: Upload
         uses: actions/upload-artifact@v6
         with:
@@ -145,13 +138,78 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
-  lighthouse:
+  audited:
     needs: build_test
+    runs-on: ubuntu-24.04
+    # the same image as the journeys, for its Chromium
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --user 1001
+    env:
+      VITE_APP_API_AIC: ${{ vars.VITE_APP_API_AIC }}
+      VITE_APP_HARVARD_API: ${{ vars.VITE_APP_HARVARD_API }}
+      VITE_APP_HARVARD_API_KEY: ${{ secrets.VITE_APP_HARVARD_API_KEY }}
+      VITE_APP_VAM_API: ${{ vars.VITE_APP_VAM_API }}
+      VITE_APP_AIC_PICTURES: https://www.artic.edu/iiif/2
+      VITE_APP_VAM_PICTURES: https://framemark.vam.ac.uk/collections
+      VITE_APP_CLEVELAND_API: https://openaccess-api.clevelandart.org/api/artworks
+      VITE_APP_USERS_API: /api/users
+      VITE_APP_FEEDBACK_TOKEN: ${{ secrets.CHOSEN_PICACHU_FEEDBACK }}
+      VITE_APP_TRADE_FEED: wss://ws-feed.exchange.coinbase.com
+      VITE_APP_TRADE_PRODUCT: BTC-USD
+      VITE_APP_TRADE_HISTORY: https://api.exchange.coinbase.com
+      BASE: ${{ github.event.pull_request.base.sha }}
+    outputs:
+      matrix: ${{ steps.audited.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+          registry-url: 'https://npm.pkg.github.com'
+      - name: Install
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm ci
+      - name: Take the shipped bundle
+        uses: actions/download-artifact@v7
+        with:
+          name: site
+          path: ./build/client
+      # A page whose files match its base's weighs what it weighed when the base passed, so only the pages whose files
+      # differ are audited. A change to what measures or what is measured audits every page, and so does any failure here.
+      - name: Name the pages the pull request changes
+        id: audited
+        run: |
+          every() { node --import ./scripts/node/imports-like-vite.mjs scripts/lighthouse/audited.mjs; }
+          changes() {
+            git fetch --no-tags --depth=1 origin "$BASE" || return 1
+            if git diff --name-only "$BASE" HEAD | grep -qE '^(lighthouserc\.json|e2e/pages\.ts|scripts/lighthouse/|package-lock\.json|\.nvmrc|\.github/workflows/checks\.yml)'; then
+              echo "This pull request changes how pages are measured or which are, so every page is audited" >> "$GITHUB_STEP_SUMMARY"
+              every
+              return
+            fi
+            git worktree add --detach "$RUNNER_TEMP/base" "$BASE" > /dev/null || return 1
+            ln -s "$PWD/node_modules" "$RUNNER_TEMP/base/node_modules"
+            (cd "$RUNNER_TEMP/base" && npm run build > "$RUNNER_TEMP/base-build.log" 2>&1) \
+              || { tail -n 20 "$RUNNER_TEMP/base-build.log" >&2; return 1; }
+            node --import ./scripts/node/imports-like-vite.mjs scripts/lighthouse/changed.mjs "$PWD/build/client" "$RUNNER_TEMP/base/build/client"
+          }
+          matrix=$(changes) || { echo "The pages could not be compared with the base's, so every page is audited" >> "$GITHUB_STEP_SUMMARY"; matrix=$(every); }
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "Audited: $(node -e 'console.log(JSON.parse(process.argv[1]).map(({page}) => page).join(", ") || "none")' "$matrix")" >> "$GITHUB_STEP_SUMMARY"
+  lighthouse:
+    needs: audited
+    if: needs.audited.outputs.matrix != '[]'
     runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.build_test.outputs.budgeted) }}
+        include: ${{ fromJSON(needs.audited.outputs.matrix) }}
     name: lighthouse (${{ matrix.page }})
     steps:
       - uses: actions/checkout@v5
@@ -284,7 +342,7 @@ jobs:
         run: printf '%s' "$REVIEW_FINDINGS" | node scripts/review/report.mjs >> "$GITHUB_STEP_SUMMARY"
 
   ready:
-    needs: [changes, build_test, journeys, lighthouse, lighthouse_scores, review]
+    needs: [changes, build_test, journeys, audited, lighthouse, lighthouse_scores, review]
     if: always()
     runs-on: ubuntu-26.04
     steps:
