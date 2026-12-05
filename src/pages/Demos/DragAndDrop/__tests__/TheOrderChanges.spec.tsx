@@ -8,10 +8,10 @@ import {theOrderChanges} from '@pages/Demos/DragAndDrop/__test_support';
 const theOrderChangesAt = 'drag-and-drop/the-order-changes';
 
 describe('the drag sort tab’s third part, the order changes, on its own page', () => {
-  test('should say in its head that it is part 3 of 4', async () => {
+  test('should say in its head that it is part 3 of 5', async () => {
     render(<TestApp at={demosAt(theOrderChangesAt)}/>);
 
-    expect(await theOrderChanges.place()).toHaveTextContent('Drag sort · part 3 of 4');
+    expect(await theOrderChanges.place()).toHaveTextContent('Drag sort · part 3 of 5');
   });
 
   test('should be the current part in the parts list', async () => {
