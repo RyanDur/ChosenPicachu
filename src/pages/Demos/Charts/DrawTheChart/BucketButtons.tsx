@@ -2,7 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {littleButtonLook} from '../littleButtonLook';
+import {littleButtonLook} from '@pages/Demos/littleButtonLook';
 import {useBuckets} from './useBuckets';
 
 export const BucketButtons: FC<PropsWithChildren> = ({children}) => {
