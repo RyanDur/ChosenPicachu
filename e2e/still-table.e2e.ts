@@ -1,12 +1,32 @@
 import {expect, Locator, Page} from '@playwright/test';
+import {maybe} from '@ryandur/sand';
 import {test} from './__test_support/journey';
 import {market, pillSwitch, siteFrame} from './__test_support';
 
 type World = 'react' | 'vanilla';
+type Widths = 'sized' | 'dealt';
 
 const stillTableIn = (page: Page, world: World): Locator =>
   (world === 'vanilla' ? page.getByTitle('the still table, in vanilla').contentFrame() : page)
     .getByRole('table', {name: 'Totals by lookback'});
+
+const vwapStartsAt = async (table: Locator): Promise<number> =>
+  maybe(await table.getByRole('columnheader', {name: 'vwap'}).boundingBox()).map(({x}) => x).orElse(Number.NaN);
+
+const vwapAcrossAPress = async (page: Page, world: World, widths: Widths): Promise<readonly [number, number]> => {
+  await market(page).answers();
+  await page.goto(`demos/tables/the-still-table/?demos-world=${world}&demos-widths=${widths}&demos-numbers=set-1`);
+  await siteFrame(page).hydrated();
+  const table = stillTableIn(page, world);
+  const tradesThisHour = table.getByRole('row', {name: /this hour/}).getByRole('cell').first();
+  await expect(tradesThisHour).toHaveText('702');
+  const before = await vwapStartsAt(table);
+
+  await page.getByRole('button', {name: 'show other numbers'}).click();
+
+  await expect(tradesThisHour).toHaveText('755');
+  return [before, await vwapStartsAt(table)];
+};
 
 test('a reader of the still table in React finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
@@ -87,4 +107,31 @@ test('a reader of Order the rows by a measure in Vanilla finds the market’s nu
 
     await expect(stillTableIn(page, 'vanilla').getByRole('row', {name: /this hour/}).getByRole('cell'))
       .toHaveText(market(page).thisHour);
+  });
+
+test('a reader of the still table in React, its columns sized by what is in them, sees vwap move with the numbers',
+  async ({page}) => {
+    const [before, after] = await vwapAcrossAPress(page, 'react', 'sized');
+
+    expect(after).not.toBe(before);
+  });
+
+test('a reader of the still table in React, its columns dealt by the style sheet, sees vwap hold still', async ({page}) => {
+  const [before, after] = await vwapAcrossAPress(page, 'react', 'dealt');
+
+  expect(after).toBe(before);
+});
+
+test('a reader of the still table in Vanilla, its columns sized by what is in them, sees vwap move with the numbers',
+  async ({page}) => {
+    const [before, after] = await vwapAcrossAPress(page, 'vanilla', 'sized');
+
+    expect(after).not.toBe(before);
+  });
+
+test('a reader of the still table in Vanilla, its columns dealt by the style sheet, sees vwap hold still',
+  async ({page}) => {
+    const [before, after] = await vwapAcrossAPress(page, 'vanilla', 'dealt');
+
+    expect(after).toBe(before);
   });

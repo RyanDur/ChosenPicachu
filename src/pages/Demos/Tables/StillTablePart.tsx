@@ -37,6 +37,7 @@ import {WhatTheColumnsDid} from './WhatTheColumnsDid';
 import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
 import {tableTutorials} from './tutorial-pages';
+import './StillTablePart.css';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 
