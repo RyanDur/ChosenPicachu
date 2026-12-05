@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {not} from '@ryandur/sand';
+import {empty, maybe, not} from '@ryandur/sand';
 import {inDocumentOrder} from '@__test_support/reading-order';
 
 const sectionNames = ['How we will know it is done', 'What we put in front of the trader'];
@@ -11,7 +11,7 @@ const linesIn = (section: HTMLElement): HTMLElement[] => [
   ...within(section).getAllByRole('paragraph')
 ].sort(inDocumentOrder);
 
-const textOf = (line: HTMLElement): string => line.textContent ?? '';
+const textOf = (line: HTMLElement): string => line.textContent;
 
 const linesOf = (section: HTMLElement): string[] => linesIn(section).map(textOf);
 
@@ -24,8 +24,8 @@ export const storyBuilt = {
       ...within(thePart).getAllByRole('region'),
       ...within(thePart).getAllByRole('paragraph'),
       ...within(thePart).getAllByRole('heading')
-    ].filter(shown => not(partHead?.contains(shown) ?? false)).sort(inDocumentOrder);
-    return computeAccessibleName(first) || textOf(first);
+    ].filter(shown => not(maybe(partHead).map(head => head.contains(shown)).orElse(false))).sort(inDocumentOrder);
+    return maybe(computeAccessibleName(first), name => not(empty(name))).orElse(textOf(first));
   },
   howWeWillKnow: async (): Promise<string[]> => {
     const section = await screen.findByRole('region', {name: 'How we will know it is done'});
