@@ -1,0 +1,18 @@
+import {bounded} from '@navigation/search-params/bounded';
+
+const pages = bounded.addressNumber(1, Infinity);
+const sizes = bounded.addressNumber(1, 100);
+
+describe('a number the address holds between two bounds', () => {
+  test('should read a number inside the bounds', () => {
+    expect(pages.decode('3')).toBe(3);
+  });
+
+  test('should refuse a number below the least', () => {
+    expect(pages.decode('0')).toBeNull();
+  });
+
+  test('should refuse a number above the most', () => {
+    expect(sizes.decode('101')).toBeNull();
+  });
+});

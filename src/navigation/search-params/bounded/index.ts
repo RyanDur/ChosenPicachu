@@ -1,1 +1,1 @@
-export {boundedNumberParam} from './boundedNumberParam';
+export {bounded} from './bounded';
