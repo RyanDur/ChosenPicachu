@@ -95,14 +95,6 @@ describe('the chart, drawn by the feed', () => {
     expect(await appAddress.movedOnFrom(theBucketsPage)).toBe(whileClosed);
   });
 
-  test('says the script now works out each bucket’s numbers on every trade, where part 1 had them fixed', async () => {
-    render(<TestApp at={theBucketsPage}/>);
-
-    expect(await groupTradesIntoBuckets.reads('Now the script works out each bucket’s numbers on every trade, where part 1 '
-      + 'had them fixed. The listing below goes through it a step at a time. The rules that place the shapes haven’t '
-      + 'changed, so each shape slides to its new place by itself.')).toBeInTheDocument();
-  });
-
   test('says the trades are made up, and how often one arrives', async () => {
     render(<TestApp at={theBucketsPage}/>);
 

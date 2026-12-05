@@ -25,9 +25,13 @@ const TradesSoFar: FC = () => {
 export const DrawnByTheFeed: FC = () => {
   const chosenChart = useChosenChart();
   return <section className="exhibit-telling">
-    <p className="paragraph">Now the script works out each bucket’s numbers on every trade, where <DemoLink
-      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> had them fixed. The
-      listing below goes through it a step at a time. The rules that place the shapes haven’t changed, so each shape
+    <p className="paragraph"><code className="monospaced">bucketTrades</code> goes through the live trades in order
+      and makes one candle for each bucket. <code className="monospaced">bucketOpening</code> finds a trade’s bucket
+      by rounding its time down to the start of the bucket. The first trade in a bucket opens the candle. Each later
+      one raises its high or lowers its low if it has to, becomes its close, and adds to its volume.</p>
+    <p className="paragraph">Those are the numbers <DemoLink
+      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> worked out once. Now the
+      script works them out on every trade and writes them onto the shapes. The CSS has not changed, so each shape
       slides to its new place by itself.</p>
     <ConnectionChoice/>
     <FeedDrawnCharts>
