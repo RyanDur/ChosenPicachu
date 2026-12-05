@@ -2,6 +2,7 @@ import {Paths} from '@navigation';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
 import {chartsBook} from '@pages/Demos/Charts/charts-book';
+import {dragSortPartListings} from '@pages/Demos/DragAndDrop/drag-sort-part-listings';
 import {practiceAddress} from '@pages/Practice';
 import {concerns} from '@pages/Record/concerns';
 import {not} from '@ryandur/sand';
@@ -25,9 +26,7 @@ describe('the pages drawn into the build', () => {
     `${Paths.demos}z-index/a-modal-with-the-dialog-element/`,
     `${Paths.demos}z-index/why-a-fixed-banner-still-loses/`,
     `${Paths.demos}z-index/lets-build-this-feature/`,
-    `${Paths.demos}drag-and-drop/where-it-may-land/`,
-    `${Paths.demos}drag-and-drop/the-order-changes/`,
-    `${Paths.demos}drag-and-drop/making-room/`,
+    ...Object.keys(dragSortPartListings).map(part => `${Paths.demos}drag-and-drop/${part}/`),
     `${Paths.demos}tables/the-need-and-its-clues/`,
     `${Paths.demos}tables/the-sketch/`,
     `${Paths.demos}tables/the-slices/`,
