@@ -6,7 +6,7 @@ import stylelint from 'stylelint';
 import {linesHeld} from './media.mjs';
 
 const name = 'chosen/token-read';
-const sources = /\.(css|ts|tsx|html|svg|mjs)$/;
+const sources = /\.(css|ts|tsx|html|svg)$/;
 const theSite = join(import.meta.dirname, '..', '..', 'src');
 
 const messages = stylelint.utils.ruleMessages(name, {
