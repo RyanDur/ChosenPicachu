@@ -8,7 +8,6 @@ import {ItemProps} from './props';
 import {Grip} from './Grip';
 import {dropTarget} from './dropTarget';
 import '../Item.css';
-import './HideItem.css';
 
 export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) => {
   const {held, gripped} = useDragSort();
@@ -18,7 +17,7 @@ export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
 
   return <li {...li}
     className={classNames('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised',
-      fadedWhileHeld && 'hide', className)}
+      fadedWhileHeld && 'left-behind', className)}
     onDragStart={event => {
       if (event.target === event.currentTarget) {
         event.dataTransfer.effectAllowed = 'move';
