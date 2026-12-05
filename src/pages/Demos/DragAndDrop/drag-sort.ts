@@ -5,11 +5,9 @@ import {Places, SlideStarts, slideStarts} from './slide-starts';
 
 export type Report = {readonly item: string; readonly landedAt: number; readonly stayed: boolean};
 
-export type Held = {readonly item: string; readonly landing: Maybe<number>};
-
 export type DragSort = {
   readonly order: readonly string[];
-  readonly held: Maybe<Held>;
+  readonly held: Maybe<string>;
   readonly report: Maybe<Report>;
   readonly slideStarts: SlideStarts;
   readonly gripped: Maybe<string>;
@@ -48,26 +46,11 @@ const sliding = (sort: DragSort, item: string): boolean => not(slideStarts.under
 const crossed = (sort: DragSort, at: number, neighborComesFirst: boolean): DragSort => {
   const neighbor = sort.order[at];
   return sort.held
-    .map(({item}) => neighbor === item || sliding(sort, item) || sliding(sort, neighbor)
+    .map(item => neighbor === item || sliding(sort, item) || sliding(sort, neighbor)
       ? sort
       : moved(sort, item, array.moveToIndex(at, item, sort.order),
         slideStarts.afterCrossing(neighbor, neighborComesFirst)))
     .orElse(sort);
-};
-
-const anySliding = (sort: DragSort, starts: Places): boolean =>
-  Object.keys(starts).some(item => sliding(sort, item));
-
-const settled = (sort: DragSort): DragSort => {
-  const withNothingHeld: DragSort = {...sort, held: nothing(), gripped: nothing()};
-  return sort.held
-    .mBind(({item, landing}) => landing.map(at => {
-      const order = array.moveToIndex(at, item, sort.order);
-      const starts = slideStarts.afterSettle(sort.order, order);
-      if (at === sort.order.indexOf(item)) return withNothingHeld;
-      return anySliding(sort, starts) ? stayed(withNothingHeld, item) : moved(withNothingHeld, item, order, starts);
-    }))
-    .orElse(withNothingHeld);
 };
 
 const stepped = (sort: DragSort, item: string, step: 1 | -1): DragSort => {
@@ -81,11 +64,9 @@ const stepped = (sort: DragSort, item: string, step: 1 | -1): DragSort => {
 
 const reduce = (sort: DragSort, change: DragSortChange): DragSort => {
   switch (change.type) {
-    case 'lifted': return {...sort, held: some({item: change.item, landing: nothing()})};
-    case 'released': return settled(sort);
+    case 'lifted': return {...sort, held: some(change.item)};
+    case 'released': return {...sort, held: nothing(), gripped: nothing()};
     case 'crossed': return crossed(sort, change.at, change.neighborComesFirst);
-    case 'hovered': return {...sort, held: sort.held.map(held => ({...held, landing: some(change.at)}))};
-    case 'leftTheList': return {...sort, held: sort.held.map(held => ({...held, landing: nothing()}))};
     case 'stepped': return stepped(sort, change.item, change.step);
     case 'slid': return {...sort, slideStarts: slideStarts.ended(sort.slideStarts, change.item)};
     case 'gripped': return {...sort, gripped: some(change.item)};
@@ -93,6 +74,6 @@ const reduce = (sort: DragSort, change: DragSortChange): DragSort => {
   }
 };
 
-const accepts = (held: Maybe<Held>): boolean => not(held.isNothing);
+const accepts = (held: Maybe<string>): boolean => not(held.isNothing);
 
 export const dragSort = {initial, reduce, accepts};
