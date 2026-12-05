@@ -1,14 +1,13 @@
 import {FC} from 'react';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
-import {MotionDial, useControls} from '../../../Controls';
+import {MotionDial} from '../../../Controls';
 import {Codes, Mdn, Says, Snippet, DialStep, StepHeading, Want, Words, lines, carve} from '../../../Recipe';
 import {sources} from './sources';
-import {listSources} from './listSources';
+import {useListSource} from './useListSource';
 
 export const SlideCrossed: FC = () => {
-  const {origin, motion} = useControls();
-  const listSource = listSources[origin][motion];
+  const listSource = useListSource();
   return <DialStep>
     <StepHeading title="Slide the crossed item into place"><MotionDial name="native-motion"/></StepHeading>
     <Words>

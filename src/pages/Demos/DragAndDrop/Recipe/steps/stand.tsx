@@ -1,11 +1,10 @@
 import {FC} from 'react';
-import {OriginDial, useControls} from '../../../Controls';
+import {OriginDial} from '../../../Controls';
 import {carve, Codes, DialStep, lines, Says, Snippet, StepHeading, Want, Words} from '../../../Recipe';
-import {listSources} from './listSources';
+import {useListSource} from './useListSource';
 
 export const KeepStanding: FC = () => {
-  const {origin, motion} = useControls();
-  const listSource = listSources[origin][motion];
+  const listSource = useListSource();
   return <DialStep>
     <StepHeading title="Leave the lifted card where it was"><OriginDial name="native-origin"/></StepHeading>
     <Words>

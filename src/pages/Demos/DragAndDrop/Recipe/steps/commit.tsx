@@ -1,13 +1,11 @@
 import {FC} from 'react';
-import {useControls} from '../../../Controls';
 import {carve, Codes, lines, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
 import {Term} from '../Term';
 import {sources} from './sources';
-import {listSources} from './listSources';
+import {useListSource} from './useListSource';
 
 export const CommitCrossing: FC = () => {
-  const {origin, motion} = useControls();
-  const listSource = listSources[origin][motion];
+  const listSource = useListSource();
   return <Step>
     <StepHeading title="Reorder at the crossing"/>
     <Words>
