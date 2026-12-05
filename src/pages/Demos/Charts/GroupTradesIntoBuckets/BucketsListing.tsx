@@ -134,14 +134,14 @@ export const BucketsListing: FC = () => {
         there is a newest candle yet. If the trade belongs to that candle, the candle is replaced by the folded one. If
         not, the trade opens a new candle.</PieceNote>
     </Piece>
-    {chosenChart.drawn({
+    {chosenChart.pick({
       price: () => <LinePlaces/>,
       candles: () => <CandlesScaled/>,
       pressure: () => <PressureCounted/>,
       pie: () => <PieCut/>
     })}
   </AnnotatedListing>
-  {chosenChart.drawn({
+  {chosenChart.pick({
     price: () => <WorkingCode paths={[candlesSource.path, sparklineSource.path, handDrawnSource.path]}/>,
     candles: () => <WorkingCode paths={[candlesSource.path, candleShapesSource.path, shapesSource.path]}/>,
     pressure: () =>

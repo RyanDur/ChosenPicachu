@@ -35,7 +35,7 @@ export const DrawnByTheFeed: FC = () => {
       candle and wedge slides to its new place by itself.</p>
     <ConnectionChoice/>
     <FeedDrawnCharts>
-      {chosenChart.drawn({
+      {chosenChart.pick({
         price: () => <LineFigure/>,
         candles: () => <CandlesFigure/>,
         pressure: () => <PressureFigure/>,
