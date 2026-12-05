@@ -13,7 +13,7 @@ const shown = (table: HTMLTableElement): string[] => headers(table).map(mountedT
 const sortable = (table: HTMLTableElement): string[] =>
   shown(table).filter(column => is(table.querySelector(`#sort-${column}`)));
 
-const markMovableHeaders = (table: HTMLTableElement): void => {
+const makeMovableHeadersGrabbable = (table: HTMLTableElement): void => {
   const all = headers(table);
   all.forEach((th, at) => {
     if (survey.anchored(at, all.length)) {
@@ -43,7 +43,7 @@ const arrange = (context: Pick<MountedTable, 'table' | 'store' | 'order'>): void
   const onPage = shown(table);
   if (orders.differ(onPage, order())) {
     keepingFocus(maybe(table.ownerDocument.activeElement), () => reconcileColumns(table, onPage, order()));
-    markMovableHeaders(table);
+    makeMovableHeadersGrabbable(table);
     dressWidths(context);
   }
 };
@@ -52,6 +52,6 @@ export const frameColumns = {
   headers,
   shown,
   sortable,
-  markMovableHeaders,
+  makeMovableHeadersGrabbable,
   arrange
 };
