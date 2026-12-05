@@ -3,7 +3,7 @@ import {FC, PropsWithChildren, useId} from 'react';
 import {notEmpty} from '@ryandur/sand';
 import {liveTrades, marketReads, money, periods} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
-import {Axes, axisRange} from '../Axes';
+import {Axes, axisExtent} from '../Axes';
 import {pressureShapes} from './pressure-shapes';
 import {PressureBars} from './PressureBars';
 import {ShapedPressure} from './ShapedPressure';
@@ -29,7 +29,7 @@ export const Pressure: FC<PropsWithChildren> = ({children}) => {
       {children}
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <Axes range={axisRange.of(pressures.map(pressure => pressure.openedAt), peak, -peak)} scaleText={money.bitcoin}
+      <Axes extent={axisExtent.of(pressures.map(pressure => pressure.openedAt), peak, -peak)} scaleText={money.bitcoin}
         kind="pressure"
         headroomMilliseconds={2 * bucketMilliseconds}>
         <ShapedPressure.Provider

@@ -6,7 +6,7 @@ import {chartCaption} from '../chart-caption';
 import {useShownCandles} from '../useShownCandles';
 import {Loading} from '@components/Loading';
 import {PeriodMenu} from '../PeriodMenu';
-import {Axes, axisRange} from '../Axes';
+import {Axes, axisExtent} from '../Axes';
 import '../chart-card.css';
 import './Candles.css';
 import {chartKinds} from '../chart-kinds';
@@ -29,7 +29,7 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
   const {period, fetchedPast, bucketMilliseconds, candles} = useShownCandles('candles');
   const bodies = candleShapes.drawn(candles, CHART_WIDTH, CANDLE_HEIGHT, bucketMilliseconds);
   const volumes = candleShapes.volumes(candles, CHART_WIDTH, VOLUME_HEIGHT, bucketMilliseconds);
-  const range = axisRange.ofCandles(candles);
+  const extent = axisExtent.ofCandles(candles);
   return <section aria-labelledby={headingId} className="candles chart padded">
     <ChartHeading id={headingId}>{chartKinds.names.candles}</ChartHeading>
     <header className="chart-header">
@@ -37,7 +37,7 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
       <PeriodMenu id={`${id}-period`} kind="candles"/>
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <Axes range={range}
+      <Axes extent={extent}
         kind="candles"
         headroomMilliseconds={2 * bucketMilliseconds}>
         <ShapedCandles.Provider
