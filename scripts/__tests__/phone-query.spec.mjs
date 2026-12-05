@@ -5,9 +5,11 @@ import {describe, expect, it} from 'vitest';
 import {phoneQuery} from '../../src/page/phoneQuery.ts';
 import {practiceDrawings} from '../../src/pages/Practice/drawings/practiceDrawings.ts';
 
-const spacing = readFileSync(join(import.meta.dirname, '..', '..', 'src', 'styles', 'spacing.css'), 'utf8');
+const spacing = readFileSync(join(import.meta.dirname, '..', '..', 'src', 'styles', 'spacing.css'), 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '');
 const phone = maybe(/@custom-media --phone ([^;]+);/.exec(spacing)).map(([, query]) => query).orElse('');
-const [upright, sideways] = phone.split(', ');
+const [upright] = phone.split(', ');
+const navInARow = maybe(/--nav-in-a-row:\s*([^;]+);/.exec(spacing)).map(([, breakpoint]) => breakpoint).orElse('');
 
 describe('the phone query a script reads', () => {
   it('should be the --phone spacing.css defines', () => {
@@ -18,7 +20,7 @@ describe('the phone query a script reads', () => {
     expect(practiceDrawings.phoneHeldUpright).toEqual(upright);
   });
 
-  it('should hold the drawings’ rail above the header to the width of --phone’s sideways query', () => {
-    expect(sideways).toMatch(new RegExp(`^${RegExp.escape(practiceDrawings.railAboveTheHeader)} and `));
+  it('should hold the drawings’ rail above the header to --nav-in-a-row', () => {
+    expect(practiceDrawings.railAboveTheHeader).toEqual(`(width <= ${navInARow})`);
   });
 });
