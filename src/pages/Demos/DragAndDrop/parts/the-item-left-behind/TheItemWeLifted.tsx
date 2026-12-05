@@ -30,7 +30,8 @@ const told: Record<LeftBehind, Told> = {
   }
 };
 
-const choices: Choice<LeftBehind>[] = leftBehind.map(item => ({words: told[item].words, value: item}));
+const choices: Choice<LeftBehind>[] =
+  leftBehind.map(whatItDoes => ({words: told[whatItDoes].words, value: whatItDoes}));
 
 const styles: Record<LeftBehind, Line[]> = {
   stays: [lines.plain('/* none */')],
@@ -59,8 +60,8 @@ const scripts: Record<LeftBehind, Line[]> = {
 const useLeftBehind = () => useExhibitStep('demos-left-behind', choices, 'fades');
 
 export const TheItemWeLifted: FC = () => {
-  const {step: item, choose} = useLeftBehind();
-  const {verdict, how} = told[item];
+  const {step: whatItDoes, choose} = useLeftBehind();
+  const {verdict, how} = told[whatItDoes];
 
   return <Exhibit name="The item we lifted">
     <figure className="drag-exhibit code-beside-window field">
@@ -69,17 +70,18 @@ export const TheItemWeLifted: FC = () => {
       <p className="paragraph">That leaves a choice. The item can stay as it is, so nothing vanishes while we decide
         where to put it. Or it can fade, so we follow one item and not two.</p>
       <p className="caption uppercase" aria-hidden="true">The item we lifted</p>
-      <PillGlider label="The item we lifted" name="left-behind" choices={choices} chosen={item} onChosen={choose}/>
-      <ThreeItemsBehavior.Provider value={behaviors[item]}><ThreeItemsContext>
+      <PillGlider label="The item we lifted" name="left-behind" choices={choices} chosen={whatItDoes}
+        onChosen={choose}/>
+      <ThreeItemsBehavior.Provider value={behaviors[whatItDoes]}><ThreeItemsContext>
         <ThreeItemsWindow/>
-        <Snippet label="CSS" lines={styles[item]}/>
-        <Snippet label="TS" lines={scripts[item]}/>
+        <Snippet label="CSS" lines={styles[whatItDoes]}/>
+        <Snippet label="TS" lines={scripts[whatItDoes]}/>
         <WorkingCode
           paths={['src/pages/Demos/DragAndDrop/items/HideItem.tsx', 'src/pages/Demos/DragAndDrop/fading.css']}/>
         <Verdict aria-label="what the lifted item does">{verdict}</Verdict>
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
-        {item === 'fades' && <ResultLine label="Why it fades and does not go:">the item stays in the page and keeps
-          its place, because some browsers end a drag when the item it started from disappears.</ResultLine>}
+        {whatItDoes === 'fades' && <ResultLine label="Why it fades and does not go:">the item stays in the page and
+          keeps its place, because some browsers end a drag when the item it started from disappears.</ResultLine>}
         <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
