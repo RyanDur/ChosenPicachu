@@ -51,7 +51,7 @@ import directionWordPath from './DirectionWord.tsx?path';
 import liveScriptPath from './Builds/LiveTable/Vanilla/live.main.ts?path';
 import stillCssPath from './Builds/still-table.css?path';
 import surfaceCss from '../../../styles/surface.css?sample';
-import {StoreRecipe, Term} from './Recipe';
+import {HowWeWillKnow, StoreRecipe, StoryThisPartBuilds, Term, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableInItsWorld} from './LiveTableInItsWorld';
@@ -229,6 +229,8 @@ const TheCode: FC = () => {
 };
 
 export const LiveTablePart: FC = () => <>
+  <StoryThisPartBuilds/>
+  <HowWeWillKnow/>
   <LiveExhibit>
     {opening}
     <LiveTableInItsWorld/>
@@ -237,4 +239,7 @@ export const LiveTablePart: FC = () => <>
     <TheCode/>
   </LiveExhibit>
   <StoreRecipe/>
+  <WhatWePutInFrontOfTheTrader>The same table, now moving. We go through the five examples with them. We also ask
+    something the sketch left open: what it is like when a number changes while they are reading it. What they say
+    confirms this story or changes it before we build the next.</WhatWePutInFrontOfTheTrader>
 </>;

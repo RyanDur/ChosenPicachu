@@ -33,7 +33,34 @@ export const tableStories = {
   'the-live-table-and-the-store': {
     can: 'The trader can watch the market live, one lookback beside another',
     soThat: 'the numbers stay current without a single refresh',
-    said: 'the numbers are old'
+    said: 'the numbers are old',
+    examples: [
+      {
+        context: 'the trader opens the page part-way through a session',
+        action: 'the table shows',
+        outcome: 'it holds the recent past, not zeros.'
+      },
+      {
+        context: 'the page is open',
+        action: 'a trade arrives',
+        outcome: 'every lookback that trade falls in shows new totals, with no refresh.'
+      },
+      {
+        context: 'a trade is more than a minute older than the newest one',
+        action: 'the table shows',
+        outcome: '“this minute” does not count it.'
+      },
+      {
+        context: 'a trade changed a number',
+        action: 'the trader looks at it',
+        outcome: 'they can see whether it went up or down.'
+      },
+      {
+        context: 'the trader is reading a number the new trade did not change',
+        action: 'the trade arrives',
+        outcome: 'that number is left as it is, in the same place.'
+      }
+    ]
   },
   column: {
     can: 'The trader can move a column',

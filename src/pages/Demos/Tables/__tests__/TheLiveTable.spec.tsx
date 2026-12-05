@@ -1,6 +1,6 @@
 import {render, screen, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {tradeHistoryAnswers, tradeHistoryRefuses} from '@__test_support/server';
+import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, feedIsSubscribed} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
@@ -8,7 +8,7 @@ import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/
 import {stillTable} from '../Builds/__test_support/still-table';
 import {tradePath} from '../Builds/__test_support/trade-path';
 import {ticked} from '../__test_support/ticked';
-import {tablesTab} from '@pages/Demos/Tables/__test_support';
+import {storyBuilt, tablesTab} from '@pages/Demos/Tables/__test_support';
 
 const theLivePart = demosAt('tables/the-live-table-and-the-store', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -126,4 +126,63 @@ describe('the live table on its part', () => {
     expect(await demoPage.findTitle('Open a socket')).toBeVisible();
     expect(appAddress.shown()).toBe(chartPageAt('open-a-socket', '?demos-world=react'));
   });
+});
+
+describe('the story part 5 builds', () => {
+  const theStory = 'The trader can watch the market live, one lookback beside another';
+
+  test('should open the part on the story, before anything else under the part’s head', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theLivePart}/>);
+
+    expect(await storyBuilt.firstUnderThePartHead('Watch the market live')).toBe(theStory);
+  });
+
+  test('should name the card by the story as its heading, with the trader’s words', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theLivePart}/>);
+
+    expect(await storyBuilt.card(theStory)).toEqual([
+      'The story this part builds',
+      theStory,
+      'so that the numbers stay current without a single refresh.',
+      'The trader said: “the numbers are old”'
+    ]);
+  });
+
+  test('should write five examples, each a given, a when and a then', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theLivePart}/>);
+
+    expect(await storyBuilt.examples()).toEqual([
+      ['Given', 'When', 'Then'],
+      ['Given', 'When', 'Then'],
+      ['Given', 'When', 'Then'],
+      ['Given', 'When', 'Then'],
+      ['Given', 'When', 'Then']
+    ]);
+  });
+
+  test('should end on what we put in front of the trader, and what their answer decides', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theLivePart}/>);
+
+    expect(await storyBuilt.whatWePutInFrontOfTheTrader()).toEqual([
+      'What we put in front of the trader',
+      expect.stringMatching(/ What they say confirms this story or changes it before we build the next\.$/)
+    ]);
+  });
+
+  test('should put the story and its examples before the table, and what we put in front of the trader after it',
+    async () => {
+      tradeHistoryKeepsQuiet();
+      render(<TestApp at={theLivePart}/>);
+
+      expect(await storyBuilt.inOrderAround('The table, kept current by a store', theStory)).toEqual([
+        theStory,
+        'How we will know it is done',
+        'The table, kept current by a store',
+        'What we put in front of the trader'
+      ]);
+    });
 });
