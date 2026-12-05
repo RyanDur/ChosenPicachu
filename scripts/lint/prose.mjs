@@ -15,7 +15,6 @@ const breakAtTheEnd = /[^\S\r\n]*(?:\r?\n[^\S\r\n]*)+$/;
 const breakAtTheStart = /^[ \t]*\r?\n/;
 const proseOnTheLine = /^[ \t]*[^ \t\r\n]/;
 const spacesOnly = /^[ \t]+$/;
-const everyBreak = /[ \t]*\r?\n[ \t]*/g;
 const whitespaceOnly = /^[ \t\r\n]*$/;
 
 /** A space held in `{' '}` at a line's end, which JSX needs only because the break sits beside an element. */
@@ -43,12 +42,6 @@ const breaksBetweenWords = {
      * @returns {boolean}
      */
     const heldAtLineEnd = token => token.value === "' '" && spaceClosedAtLineEnd.test(source.text.slice(token.range[1]));
-    /**
-     * @param {number} line
-     * @returns {boolean}
-     */
-    const heldSpaceEndsLine = line => line >= 1
-      && source.ast.tokens.some(token => heldAtLineEnd(token) && token.loc.end.line === line);
     /**
      * @param {number} line
      * @returns {boolean}
@@ -144,26 +137,7 @@ const breaksBetweenWords = {
           && text.parent.type === 'JSXElement' && startsInline(text.parent)
           && not(heldSpace(siblings[at - 1]) && breakAtTheStart.test(written));
         const carriedOnAfter = closesBeforeProseCarriesOn ? whereProseCarriesOn(text.parent) : nothing();
-        carriedOnAfter.map(outermost => {
-          const breakStart = text.range[1] - closingBreak[0].length;
-          const lineOfTheBreak = source.getLocFromIndex(breakStart);
-          const lineOfTheProse = source.getLocFromIndex(outermost.range[1]);
-          const endOfTheProseLine = source.getIndexFromLoc({
-            line: lineOfTheProse.line,
-            column: source.lines[lineOfTheProse.line - 1].length
-          });
-          const lineOnceJoined = source.lines[lineOfTheBreak.line - 1].slice(0, lineOfTheBreak.column)
-            + source.text.slice(breakStart, endOfTheProseLine).replace(everyBreak, '');
-          context.report({
-            node: text,
-            messageId: 'beside',
-            fix: not(heldSpaceEndsLine(lineOfTheBreak.line - 1))
-              && fits(lineOnceJoined, stringsOn(lineOfTheBreak.line) || stringsOn(lineOfTheProse.line))
-              ? fixer => fixer.removeRange([breakStart, text.range[1]])
-              : null
-          });
-          return outermost;
-        });
+        carriedOnAfter.map(() => context.report({node: text, messageId: 'beside'}));
         const joinedAfter = (showsWords(siblings[at - 1]) || selfClosingComponent(siblings[at - 1]))
           && breakThenWord.test(text.value);
         const joinedBefore = showsWords(siblings[at + 1]) && wordThenBreak.test(text.value);
