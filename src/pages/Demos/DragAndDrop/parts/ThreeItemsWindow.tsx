@@ -1,5 +1,6 @@
 import {DragEvent, FC} from 'react';
 import {classNames} from '@components';
+import {usePagePaints} from '@page';
 import {Maybe, not, nothing, some} from '@ryandur/sand';
 import {EventsSent, eventsSent} from './events-sent';
 import {threeItems} from './three-items';
@@ -25,6 +26,7 @@ const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, d
 export const ThreeItemsWindow: FC = () => {
   const {items: {order, sent, pictureTaken}, dispatch} = useThreeItems();
   const behavior = useThreeItemsBehavior();
+  const paints = usePagePaints();
   const letInWhileMakingRoom = (event: DragEvent<HTMLElement>): void => {
     if (whatTheListDoes[behavior].makesRoom) event.preventDefault();
   };
@@ -55,7 +57,7 @@ export const ThreeItemsWindow: FC = () => {
             event.dataTransfer.effectAllowed = 'move';
             event.dataTransfer.setData('text/plain', letter);
             dispatch(threeItems.started(letter));
-            requestAnimationFrame(() => dispatch(threeItems.pictureTaken));
+            paints.requestAnimationFrame(() => dispatch(threeItems.pictureTaken));
           }}
           onDragOver={event => {
             if (whatTheListDoes[behavior].accepts) {
