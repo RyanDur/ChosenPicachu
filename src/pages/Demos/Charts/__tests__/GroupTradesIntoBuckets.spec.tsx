@@ -302,7 +302,7 @@ describe('the working code', () => {
 });
 
 describe('the parts it builds on', () => {
-  test('links part 1, where the numbers were written by hand', async () => {
+  test('should link part 1, where the numbers were worked out once', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
     await groupTradesIntoBuckets.follow('part 1');
