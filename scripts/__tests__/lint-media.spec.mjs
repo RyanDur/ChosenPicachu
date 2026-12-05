@@ -99,6 +99,14 @@ describe('chosen/named-breakpoints', () => {
     expect(await lineWarnings('@import url(x.css) (width <= 610px);')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
   });
 
+  it('should leave alone an import whose file is named for a size', async () => {
+    expect(await lineWarnings('@import url(height.css);')).toEqual([]);
+  });
+
+  it('should leave alone an import\'s supports condition', async () => {
+    expect(await lineWarnings('@import url(x.css) supports(width: 1px);')).toEqual([]);
+  });
+
   it('should read a media query written in capitals', async () => {
     expect(await lineWarnings('@MEDIA (width <= 610px) {}')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
   });
