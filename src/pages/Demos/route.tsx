@@ -10,7 +10,7 @@ import {Trading} from './Market/Trading';
 import {useLiveChoices} from './useLiveChoices';
 import {Demo, demoPages} from './demo-pages';
 import {retiredChoices} from './retired-choices';
-import {retiredPace} from './retired-pace';
+import {retiredPace} from './DragAndDrop';
 import {MovesOn} from './MovesOn';
 import {movedAddress} from './moved-address';
 

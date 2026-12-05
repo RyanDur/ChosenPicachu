@@ -2,8 +2,8 @@ import {Path} from 'react-router';
 import * as schema from 'schemawax';
 import {Maybe, maybe, nothing} from '@ryandur/sand';
 import {addressQuery} from '@navigation/search-params';
-import {dragSortBook} from './DragAndDrop';
-import {retiring} from './retiring';
+import {retiring} from '../retiring';
+import {dragSortBook} from './drag-sort-book';
 
 const key = 'demos-pace';
 
