@@ -4,7 +4,7 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {audited, stage} from './audited.mjs';
 import {pageFiles} from './page-files.mjs';
-import {selection} from './selection.mjs';
+import {pagesToAudit} from './pagesToAudit.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const {sitePath} = pageFiles;
@@ -74,7 +74,8 @@ export const changed = async (headClient, baseClient) => {
   const launching = chromium.launch();
   try {
     const [browser] = await Promise.all([launching, ...starting]);
-    const differing = await selection.differing(audited(), ({url}) => sameOn(browser, builds, url.slice(stage.length)));
+    const differing = await pagesToAudit.differing(audited(), ({url}) =>
+      sameOn(browser, builds, url.slice(stage.length)));
     return differing;
   } finally {
     await Promise.allSettled([launching.then(browser => browser.close())]);
