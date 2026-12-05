@@ -41,7 +41,12 @@ import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {stillExhibitName} from './stillExhibitName';
 import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {StillTableAsChosen} from './StillTableAsChosen';
-import {StillTableChoices} from './StillTableChoices';
+import {classNames} from '@components';
+import {controlRowLook} from '@pages/Demos/controlRowLook';
+import '@pages/Demos/ControlRow.css';
+import {ColumnWidthsChoice} from './ColumnWidthsChoice';
+import {NumbersChoice} from './NumbersChoice';
+import './StillTableChoices.css';
 import {WhatTheColumnsDid} from './WhatTheColumnsDid';
 import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
@@ -269,7 +274,13 @@ const TheCode: FC = () => {
 export const StillTablePart: FC = () => <>
   <StoryThisPartBuilds/>
   <HowWeWillKnow/>
-  <Exhibit name={stillExhibitName}>{opening}<StillTableChoices/><StillTableAsChosen/><TheCode/>
+  <Exhibit name={stillExhibitName}>{opening}
+    <fieldset className={classNames('still-table-choices', controlRowLook)}>
+      <legend className="off-screen">the table’s choices</legend>
+      <ColumnWidthsChoice/>
+      <NumbersChoice/>
+    </fieldset>
+    <StillTableAsChosen/><TheCode/>
     <WhatTheColumnsDid/>
     <ExhibitFoot><strong className="bold">{`${stillExhibitName}.`}</strong> Headers on both axes, columns sized by
       their numbers or dealt by the style sheet, and numbers from the exchange or a made-up set.</ExhibitFoot>
