@@ -91,8 +91,7 @@ const PieCut: FC = () => <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(pieSource, 'const sideTotals = ')}/></PieceCode>
     <PieceNote when="Runs each time a trade arrives.">The pie needs no buckets. <code
-      className="monospaced">reduce</code> adds every live trade to one pair of totals, bought and sold, and the two
-      wedges are cut from those.</PieceNote>
+      className="monospaced">reduce</code> adds every live trade to one pair of totals, bought and sold.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(pieSource, 'const sweepGates =')}/></PieceCode>
