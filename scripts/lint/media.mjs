@@ -20,6 +20,8 @@ const queriesIn = container => (container.nodes ?? []).flatMap(node => node.type
  * @returns {string}
  */
 const spelledOut = query => query
+  .toLowerCase()
+  .replace(/\)\s*and\s*\(/g, ') and (')
   .replace(/\s+/g, ' ')
   .replace(/ ?([<>]=?) ?/g, ' $1 ')
   .replace(/ ?, ?/g, ', ')
@@ -28,14 +30,16 @@ const spelledOut = query => query
 
 const phoneQueryName = 'chosen/phone-query';
 const phoneQueryMessages = stylelint.utils.ruleMessages(phoneQueryName, {
-  /** @param {string} copy @param {string} written */
-  stale: (copy, written) => `"${copy}" copies the phone query by hand, and phoneQuery.ts says "${written}"`,
+  /** @param {string} copy @param {string} inPhoneQuery */
+  stale: (copy, inPhoneQuery) => `"${copy}" copies the phone query by hand, and phoneQuery.ts says "${inPhoneQuery}"`,
   unread: () => 'phoneQuery.ts holds no phoneQuery written as \'(width <= Npx), (width <= Npx) and (height <= Npx)\', or can\'t be found, so no copy can be checked'
 });
 
 const wholeShape = /\(width <= \d+px\), \(width <= \d+px\) and \(height <= \d+px\)/g;
 const sidewaysShape = /\(width <= \d+px\) and \(height <= \d+px\)/g;
 const notAPhoneShape = /\(width > \d+px\), \(width > \d+px\) and \(height > \d+px\)/g;
+const notAPhoneRangeShape = /\(width > \d+px\), \(\d+px < width <= \d+px\) and \(height > \d+px\)/g;
+const sidewaysTabletShape = /\(\d+px < width <= \d+px\) and \(height > \d+px\)/g;
 const written = /phoneQuery = '(?<whole>\(width <= (?<upright>\d+px)\), (?<sideways>\(width <= (?<wide>\d+px)\) and \(height <= (?<low>\d+px)\)))'/;
 
 /**
@@ -45,14 +49,16 @@ const written = /phoneQuery = '(?<whole>\(width <= (?<upright>\d+px)\), (?<sidew
 const copiesOf = ({whole, upright, sideways, wide, low}) => [
   {shape: wholeShape, as: whole},
   {shape: sidewaysShape, as: sideways},
-  {shape: notAPhoneShape, as: `(width > ${wide}), (width > ${upright}) and (height > ${low})`}
+  {shape: notAPhoneShape, as: `(width > ${wide}), (width > ${upright}) and (height > ${low})`},
+  {shape: notAPhoneRangeShape, as: `(width > ${wide}), (${upright} < width <= ${wide}) and (height > ${low})`},
+  {shape: sidewaysTabletShape, as: `(${upright} < width <= ${wide}) and (height > ${low})`}
 ];
 
 /**
  * @param {Record<string, string>} parts
  * @returns {(copy: string) => boolean}
  */
-const breaksAtTheWideLine = ({wide}) => copy => copy.startsWith(`(width <= ${wide})`);
+const breaksAtTheWideLine = ({wide}) => copy => copy.includes(`width <= ${wide})`);
 
 /** @type {import('stylelint').Rule} */
 const phoneQueryRule = (primary, {queryIn = join(theSite, 'page', 'phoneQuery.ts')} = {}) => (root, result) => {
@@ -65,10 +71,11 @@ const phoneQueryRule = (primary, {queryIn = join(theSite, 'page', 'phoneQuery.ts
   const copies = copiesOf(parts);
   queriesIn(root).filter(({name}) => name === 'media').forEach(media => {
     const query = spelledOut(media.params);
-    const outsideWholeCopies = query.replace(wholeShape, '');
-    copies.flatMap(({shape, as}) => [...(shape === sidewaysShape ? outsideWholeCopies : query).matchAll(shape)]
+    const outsideWholeCopies = query.replace(wholeShape, '').replace(notAPhoneRangeShape, '');
+    const partial = [sidewaysShape, sidewaysTabletShape];
+    copies.flatMap(({shape, as}) => [...(partial.includes(shape) ? outsideWholeCopies : query).matchAll(shape)]
       .map(([copy]) => copy)
-      .filter(copy => copy !== as && (shape !== sidewaysShape || breaksAtTheWideLine(parts)(copy)))
+      .filter(copy => copy !== as && (not(partial.includes(shape)) || breaksAtTheWideLine(parts)(copy)))
       .map(copy => phoneQueryMessages.stale(copy, as)))
       .forEach(message => stylelint.utils.report({ruleName: phoneQueryName, result, node: media, message}));
   });
@@ -86,8 +93,8 @@ const namedLinesMessages = stylelint.utils.ruleMessages(namedLinesName, {
   gone: sheet => `${sheet} has its own lines listed, and no such sheet exists; take its entry off the list`,
   /** @param {string} name */
   undefinedLine: name => `${name} is a named line this rule holds the sheets to, and spacing.css no longer defines it in whole px`,
-  /** @param {string} written */
-  form: written => `${written} is written in a form this rule can't read; write the line as (width <= N) or (height <= N)`,
+  /** @param {string} unreadable */
+  form: unreadable => `${unreadable} is written in a form this rule can't read; write the line as (width <= N) or (height <= N)`,
   noLines: () => 'spacing.css can\'t be found, so no line can be checked'
 });
 
@@ -95,22 +102,26 @@ const namedLineNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-ti
   '--phone-held-upright', '--phone-on-its-side'];
 const namedLine = new RegExp(String.raw`(${namedLineNames.join('|')}):\s*(\d+)px`, 'g');
 const remInAMedia = /\([^)]*\d(?:\.\d+)?rem[^)]*\)/g;
-const unreadForm = /\((?:min-|max-)?(?:width|height|inline-size|block-size)\s*:[^)]*\)|\([^)]*(?:inline-size|block-size)[^)]*\)/g;
+const sizeFeature = /\([^()]*(?:width|height|inline-size|block-size)[^()]*\)/g;
 const length = String.raw`([\d.]+(?:px|rem|ch|em))`;
-const queriedLine = new RegExp(String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`, 'g');
+const line = String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`;
+const queriedLine = new RegExp(line, 'g');
+const aReadableLine = new RegExp(String.raw`^(?:${line})$`);
 
 /**
- * @param {string} length
+ * @param {string} measure
  * @returns {string}
  */
-const asLine = length => length.endsWith('rem') ? `${Math.round(parseFloat(length) * 10)}px` : length;
+const asLine = measure => measure.endsWith('rem') ? `${Math.round(parseFloat(measure) * 10)}px` : measure;
 
 /**
- * @param {string} query
+ * A media query's rem is refused as unreadable, so it's never counted as a line.
+ * @param {import('postcss').AtRule} query
  * @returns {string[]}
  */
-const linesIn = query => [...spelledOut(query).matchAll(queriedLine)]
-  .flatMap(([, ...lengths]) => lengths.filter(found => is(found)).map(asLine));
+const linesIn = ({name, params}) => [...spelledOut(params).matchAll(queriedLine)]
+  .flatMap(([, ...lengths]) => lengths.filter(found => is(found))
+    .filter(found => name !== 'media' || not(found.endsWith('rem'))).map(asLine));
 
 /** @type {import('stylelint').Rule} */
 const namedLinesRule = (primary, {linesFrom = join(theSite, 'styles', 'spacing.css'), own = {}} = {}) => (root, result) => {
@@ -124,15 +135,16 @@ const namedLinesRule = (primary, {linesFrom = join(theSite, 'styles', 'spacing.c
   const sheet = relative(theRepo, root.source?.input.file ?? '');
   const ownLines = own[sheet] ?? [];
   const queries = queriesIn(root);
-  queries.forEach(query => [...spelledOut(query.params).matchAll(unreadForm),
+  queries.forEach(query => [
+    ...[...spelledOut(query.params).matchAll(sizeFeature)].filter(([feature]) => not(aReadableLine.test(feature))),
     ...query.name === 'media' ? spelledOut(query.params).matchAll(remInAMedia) : []]
     .map(([form]) => namedLinesMessages.form(form))
     .forEach(message => stylelint.utils.report({ruleName: namedLinesName, result, node: query, message})));
-  queries.forEach(query => linesIn(query.params)
+  queries.forEach(query => linesIn(query)
     .filter(line => not(named.includes(line)) && not(ownLines.includes(line)))
     .map(namedLinesMessages.stray)
     .forEach(message => stylelint.utils.report({ruleName: namedLinesName, result, node: query, message})));
-  const broken = queries.flatMap(({params}) => linesIn(params));
+  const broken = queries.flatMap(linesIn);
   ownLines.filter(line => not(broken.includes(line))).forEach(line =>
     stylelint.utils.report({ruleName: namedLinesName, result, node: root, message: namedLinesMessages.unused(line)}));
   if (sheet === relative(theRepo, linesFrom)) {
