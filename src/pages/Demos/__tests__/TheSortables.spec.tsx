@@ -159,7 +159,7 @@ describe('the sortable list demo', () => {
     await waitFor(() => expect(sortableList.moveReport()).toHaveTextContent('A went back to 1 of 3'));
   });
 
-  test('a drag carried back to where it started and cancelled does not say the item went back', async () => {
+  test('a drag carried back to where it started and canceled does not say the item went back', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
     await feedIsSubscribed(feed);
@@ -172,7 +172,7 @@ describe('the sortable list demo', () => {
     await waitFor(() => expect(sortableList.moveReport()).toHaveTextContent('A moved to 1 of 3'));
   });
 
-  test('a drag cancelled while its neighbor slides leaves the next drag free to cross', async () => {
+  test('a drag canceled while its neighbor slides leaves the next drag free to cross', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=animated')} feed={feed}/>);
     await feedIsSubscribed(feed);
@@ -185,7 +185,7 @@ describe('the sortable list demo', () => {
     await waitFor(() => expect(sortableList.seats()).toEqual(['B', 'A', 'C']));
   });
 
-  test('a drag cancelled where it started leaves a neighbor still sliding from the last drop', async () => {
+  test('a drag canceled where it started leaves a neighbor still sliding from the last drop', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=animated')} feed={feed}/>);
     await feedIsSubscribed(feed);

@@ -122,7 +122,7 @@ describe('the list that makes room', () => {
     expect(await makingRoom.verdict()).toHaveTextContent(/^Drag an item across its neighbors: the list holds its shape, and takes the new order on the drop\.$/);
   });
 
-  test('should say a cancelled drag puts the list back in the order it started in, when it makes room as we hover', async () => {
+  test('should say a canceled drag puts the list back in the order it started in, when it makes room as we hover', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
 
     expect(await makingRoom.how()).toHaveTextContent(/If we cancel the drag, with Escape or by letting go outside the list, the list goes back to the order it started in\.$/);
