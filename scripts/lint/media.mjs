@@ -116,8 +116,8 @@ const importConditions = /(?:layer|supports)\((?:[^()]|\((?:[^()]|\([^()]*\))*\)
  * @returns {string}
  */
 const mediaListOf = ({name, params}) => /^import$/i.test(name)
-  ? params.replace(importedSheet, '').replace(importConditions, '')
-  : /^custom-media$/i.test(name) ? params.replace(/^\s*--[\w-]+/, '') : params;
+  ? params.replace(importedSheet, '').replace(importConditions, '').trim()
+  : /^custom-media$/i.test(name) ? params.replace(/^\s*--[\w-]+/, '').trim() : params;
 
 /**
  * @param {import('postcss').AtRule} query
