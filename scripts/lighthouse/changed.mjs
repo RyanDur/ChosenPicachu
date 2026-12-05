@@ -6,7 +6,7 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {empty, not} from '@ryandur/sand';
 import {budgeted} from '../../e2e/pages';
-import {slug, stage} from './audited.mjs';
+import {audited} from './audited.mjs';
 import {pageFiles} from './page-files.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -27,15 +27,19 @@ const served = (site, port) => new Promise((resolve, reject) => {
   server.on('exit', code => reject(new Error(`the stage for ${site} stopped with ${code}`)));
 });
 
+// The context's requests, unlike the page's resource timing, include the service worker's own script and are not
+// cut off at the timing buffer's 250 entries
 const sameSiteFetchedBy = async (browser, origin, path) => Promise.all(phoneAndDesktop.map(async device => {
   const context = await browser.newContext(device);
+  /** @type {string[]} */
+  const requested = [];
+  context.on('request', request => requested.push(request.url()));
   const page = await context.newPage();
   await page.goto(`${origin}${sitePath}${path}`, {waitUntil: 'networkidle'});
   await page.waitForTimeout(lateChunks);
   await page.waitForLoadState('networkidle');
-  const fetched = await page.evaluate(() => [location.href, ...performance.getEntriesByType('resource').map(({name}) => name)]);
   await context.close();
-  return fetched.filter(address => address.startsWith(`${origin}${sitePath}`));
+  return requested.filter(address => address.startsWith(`${origin}${sitePath}`));
 })).then(loads => [...new Set(loads.flat())]);
 
 const fingerprint = (client, addresses) => {
@@ -62,7 +66,7 @@ export const changed = async (headClient, baseClient) => {
     const sameInTurn = async paths => empty(paths) ? []
       : [await sameOn(browser, builds, paths[0]), ...await sameInTurn(paths.slice(1))];
     const same = await sameInTurn(pages.map(({path}) => path));
-    return pages.filter((_, at) => not(same[at])).map(({name, path}) => ({page: slug(name), url: `${stage}${path}`}));
+    return audited().filter((_, at) => not(same[at]));
   } finally {
     await browser.close();
     servers.forEach(server => server.kill());
