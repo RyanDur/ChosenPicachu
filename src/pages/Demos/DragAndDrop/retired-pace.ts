@@ -3,6 +3,7 @@ import * as schema from 'schemawax';
 import {Maybe, maybe, nothing} from '@ryandur/sand';
 import {addressQuery} from '@navigation/search-params';
 import {retiring} from '../retiring';
+import {retiredAsked} from '../retiredAsked';
 import type {Mover} from '../movers';
 import {dragSortBook} from './drag-sort-book';
 import {MakingRoom, makingRoomSetting} from './parts/making-room';
@@ -18,7 +19,7 @@ const retiredAsks = schema.object({optional: {[key]: pace}});
 const askedNothing: schema.Output<typeof retiredAsks> = {};
 
 const paceAskedIn = (params: URLSearchParams): Maybe<Pace> =>
-  maybe(maybe(retiredAsks.decode(Object.fromEntries(params))).orElse(askedNothing)[key]);
+  maybe(retiredAsked(retiredAsks, params, askedNothing)[key]);
 
 const retired = retiring([key]);
 
