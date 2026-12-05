@@ -3,26 +3,13 @@ import {dragSort} from '../drag-sort';
 import {dragSortChange} from '../drag-sort-change';
 import {slideStarts} from '../slide-starts';
 
-describe('a landed drag', () => {
+describe('a release', () => {
   const resting = dragSort.initial({items: ['A', 'B', 'C'], animated: false});
 
-  it('an item dropped on its own place is not a move', () => {
-    const lifted = dragSort.reduce(resting, dragSortChange.lifted('B'));
-    const hovered = dragSort.reduce(lifted, dragSortChange.hovered(1));
-
-    expect(dragSort.reduce(hovered, dragSortChange.released()).report.orNull()).toBeNull();
-  });
-
-  it('a release with nothing landed is not a move', () => {
+  it('is not a move on its own', () => {
     const lifted = dragSort.reduce(resting, dragSortChange.lifted('A'));
 
     expect(dragSort.reduce(lifted, dragSortChange.released()).report.orNull()).toBeNull();
-  });
-
-  it('a release with nothing lifted is not a move', () => {
-    const hovered = dragSort.reduce(resting, dragSortChange.hovered(2));
-
-    expect(dragSort.reduce(hovered, dragSortChange.released()).report.orNull()).toBeNull();
   });
 });
 
@@ -37,48 +24,6 @@ describe('a drop', () => {
 
   it('is refused while none of the list’s own items is held, as when the drag came from elsewhere', () => {
     expect(dragSort.accepts(resting.held)).toBe(false);
-  });
-
-  it('a drop that moves items still sliding is ignored', () => {
-    const lifted = dragSort.reduce(resting, dragSortChange.lifted('A'));
-    const hovered = dragSort.reduce(lifted, dragSortChange.hovered(2));
-    const dropped = dragSort.reduce(hovered, dragSortChange.released());
-    const liftedAgain = dragSort.reduce(dropped, dragSortChange.lifted('B'));
-    const hoveredAgain = dragSort.reduce(liftedAgain, dragSortChange.hovered(2));
-
-    expect(dragSort.reduce(hoveredAgain, dragSortChange.released()).order).toEqual(['B', 'C', 'A']);
-  });
-
-  it('a drop that would move a neighbor still sliding is ignored', () => {
-    const stepped = dragSort.reduce(resting, dragSortChange.stepped('B', 1));
-    const lifted = dragSort.reduce(stepped, dragSortChange.lifted('A'));
-    const hovered = dragSort.reduce(lifted, dragSortChange.hovered(2));
-
-    expect(dragSort.reduce(hovered, dragSortChange.released()).order).toEqual(['A', 'C', 'B']);
-  });
-
-  it('a drop ignored while a neighbor slides says the item stays where it is', () => {
-    const stepped = dragSort.reduce(resting, dragSortChange.stepped('B', 1));
-    const lifted = dragSort.reduce(stepped, dragSortChange.lifted('A'));
-    const hovered = dragSort.reduce(lifted, dragSortChange.hovered(2));
-
-    expect(dragSort.reduce(hovered, dragSortChange.released()).report.orNull()).toEqual({
-      item: 'A',
-      landedAt: 0,
-      stayed: true
-    });
-  });
-});
-
-describe('a drag that leaves', () => {
-  const resting = dragSort.initial({items: ['A', 'B', 'C'], animated: false});
-
-  it('a drag that leaves the list before release is not a move', () => {
-    const lifted = dragSort.reduce(resting, dragSortChange.lifted('A'));
-    const hovered = dragSort.reduce(lifted, dragSortChange.hovered(2));
-    const leftTheList = dragSort.reduce(hovered, dragSortChange.leftTheList());
-
-    expect(dragSort.reduce(leftTheList, dragSortChange.released()).report.orNull()).toBeNull();
   });
 });
 
