@@ -49,7 +49,14 @@ describe('the still table on its part', () => {
 describe('the story part 4 builds', () => {
   const theStory = 'The trader can read the market in a table';
 
-  test('opens on the story as its heading, with the trader’s words', async () => {
+  test('opens the part on the story, before anything else under the part’s head', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await storyBuilt.firstUnderThePartHead('Read the market in a table')).toBe(theStory);
+  });
+
+  test('names the card by the story as its heading, with the trader’s words', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
