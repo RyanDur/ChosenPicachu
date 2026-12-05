@@ -18,8 +18,8 @@ const FeedDrawnCharts: FC<PropsWithChildren> = ({children}) => {
 const TradesSoFar: FC = () => {
   const [{arrived}] = useFeed();
   const {trades, liveBuckets} = theBuckets.countedAfter(arrived);
-  return <p className="paragraph bold">{`${trades} trades so far, in ${liveBuckets} live buckets. Each trade changes the `
-    + 'newest bucket, and the shapes follow.'}</p>;
+  return <p className="paragraph bold">{`${trades} trades so far, in ${liveBuckets} live buckets. `
+    + 'Each trade changes the newest bucket, and the shapes follow.'}</p>;
 };
 
 export const DrawnByTheFeed: FC = () => {
