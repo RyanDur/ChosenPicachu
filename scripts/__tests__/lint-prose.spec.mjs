@@ -24,7 +24,8 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     {name: 'should accept an expression on its own line before a closing tag with nothing after the tag', code: 'const said = <p>\n  {count}\n</p>;'},
     {name: 'should accept a break after an opening tag, which JSX drops', code: 'const said = <p>\n  read <a href="/">\n    {n} part</a> on\n</p>;'},
     {name: 'should accept an inline element that closes on its own line at the end of its block', code: 'const said = <p>\n  read <a href="/">part {n}\n  </a>\n</p>;'},
-    {name: 'should accept a closing break in an element whose words start on their own line, as a block of links does', code: 'const nav = <nav>\n  <a href="/">\n    <span>first</span>\n  </a> <a href="/">\n    <span>last</span>\n  </a>\n</nav>;'}
+    {name: 'should accept a closing break in an element whose words start on their own line, as a block of links does', code: 'const nav = <nav>\n  <a href="/">\n    <span>first</span>\n  </a> <a href="/">\n    <span>last</span>\n  </a>\n</nav>;'},
+    {name: 'should accept a closing break when only a comment follows the element', code: 'const said = <p>\n  in <a href="/">part\n  </a>{/* note */}\n</p>;'}
   ],
   invalid: [
     {
@@ -182,6 +183,24 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       code: 'const said = <p>\n  in <a href="/">part <b>x</b>\n  word\n  </a> carry\n</p>;',
       output: 'const said = <p>\n  in <a href="/">part <b>x</b>\n  word</a> carry\n</p>;',
       errors: [{messageId: 'beside'}, {messageId: 'joined'}]
+    },
+    {
+      name: 'should refuse a closing break in an element nested inside another when the prose carries on after the outer one',
+      code: 'const said = <p>\n  in <a href="/"><b>part\n  </b>\n  </a> carry\n</p>;',
+      output: 'const said = <p>\n  in <a href="/"><b>part</b></a> carry\n</p>;',
+      errors: [{messageId: 'beside'}, {messageId: 'beside'}]
+    },
+    {
+      name: 'should refuse a closing break in an element written inside an expression when the prose carries on after it',
+      code: 'const said = <p>\n  in {on && <a href="/">part\n  </a>} carry\n</p>;',
+      output: 'const said = <p>\n  in {on && <a href="/">part</a>} carry\n</p>;',
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should take the carriage return with the break in a file written with CRLF',
+      code: 'const said = <p>\r\n  in <a href="/">part\r\n  </a> carry\r\n</p>;',
+      output: 'const said = <p>\r\n  in <a href="/">part</a> carry\r\n</p>;',
+      errors: [{messageId: 'beside'}]
     },
     {
       name: 'should keep a space written as an entity before a closing break and join only the break',

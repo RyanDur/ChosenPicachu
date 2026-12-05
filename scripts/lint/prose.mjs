@@ -11,10 +11,11 @@ const lastWordOfLine = /^(.*\S)( +)([^\s<>{}]+)$/;
 const firstWordOfLine = /^([^\s<>{}]+) +(\S.*)$/;
 const breakThenWord = /^[ \t]*\n\s*[\p{L}\p{N}]/u;
 const wordThenBreak = /[\p{L}\p{N}][ \t]*\n\s*$/u;
-const breakAtTheEnd = /[ \t]*(?:\n[ \t]*)+$/;
-const breakAtTheStart = /^[ \t]*\n/;
+const breakAtTheEnd = /[ \t]*(?:\r?\n[ \t]*)+$/;
+const breakAtTheStart = /^[ \t]*\r?\n/;
 const proseOnTheLine = /^[ \t]*\S/;
 const spacesOnly = /^[ \t]+$/;
+const whitespaceOnly = /^\s*$/;
 
 /** A space held in `{' '}` at a line's end, which JSX needs only because the break sits beside an element. */
 /** @type {import('eslint').Rule.RuleModule} */
@@ -73,13 +74,48 @@ const breaksBetweenWords = {
      * @param {any} element
      * @returns {boolean}
      */
-    const proseCarriesOnAfter = element => maybe(element.parent?.children)
-      .map(children => children.slice(children.indexOf(element) + 1))
-      .mBind(([next, after]) => maybe(next).map(following => following.type === 'JSXText'
-        ? proseOnTheLine.test(following.value) || (spacesOnly.test(following.value)
-          && maybe(after).map(({loc}) => loc.start.line === element.loc.end.line).orElse(false))
-        : following.loc.start.line === element.loc.end.line))
-      .orElse(false);
+    /**
+     * The node that sits among the element's siblings: the element itself, or the `{...}` it is written inside.
+     * @param {any} node
+     * @returns {any}
+     */
+    const placeAmongSiblings = node => maybe(node.parent)
+      .map(parent => parent.type === 'JSXElement' || parent.type === 'JSXFragment' || parent.type === 'Program'
+        ? node
+        : placeAmongSiblings(parent))
+      .orElse(node);
+    /**
+     * @param {any} node
+     * @returns {boolean}
+     */
+    const isComment = node => node.type === 'JSXExpressionContainer' && node.expression.type === 'JSXEmptyExpression';
+    /**
+     * @param {any} node
+     * @returns {boolean}
+     */
+    const rendersNothing = node => node.type === 'JSXText' && whitespaceOnly.test(node.value);
+    /**
+     * @param {any} element
+     * @returns {boolean}
+     */
+    const proseCarriesOnAfter = element => {
+      const placed = placeAmongSiblings(element);
+      /** @type {any[]} */
+      const following = maybe(placed.parent?.children)
+        .map(children => children.slice(children.indexOf(placed) + 1)
+          .filter(node => not(isComment(node))))
+        .orElse([]);
+      if (following.every(rendersNothing)) {
+        return maybe(placed.parent)
+          .map(parent => parent.type === 'JSXElement' && startsInline(parent) && proseCarriesOnAfter(parent))
+          .orElse(false);
+      }
+      const [next, after] = following;
+      return next.type === 'JSXText'
+        ? proseOnTheLine.test(next.value) || (spacesOnly.test(next.value)
+          && maybe(after).map(({loc}) => loc.start.line === placed.loc.end.line).orElse(false))
+        : next.loc.start.line === placed.loc.end.line;
+    };
     /**
      * @param {any} element
      * @returns {boolean}
@@ -99,20 +135,22 @@ const breaksBetweenWords = {
       JSXText: text => {
         const siblings = text.parent.children;
         const at = siblings.indexOf(text);
-        const raw = source.text.slice(...text.range);
-        const closingBreak = raw.match(breakAtTheEnd);
+        const written = source.text.slice(...text.range);
+        const closingBreak = written.match(breakAtTheEnd);
         const breaksBeforeProseCarriesOn = at === siblings.length - 1 && has(closingBreak)
           && text.parent.type === 'JSXElement' && startsInline(text.parent) && proseCarriesOnAfter(text.parent)
-          && not(heldSpace(siblings[at - 1]) && breakAtTheStart.test(raw));
+          && not(heldSpace(siblings[at - 1]) && breakAtTheStart.test(written));
         if (breaksBeforeProseCarriesOn) {
-          const from = source.getLocFromIndex(text.range[1] - closingBreak[0].length);
-          const to = source.getLocFromIndex(text.range[1]);
-          const joined = source.lines[from.line - 1].slice(0, from.column) + source.lines[to.line - 1].slice(to.column);
+          const breakStart = text.range[1] - closingBreak[0].length;
+          const lineOfTheBreak = source.getLocFromIndex(breakStart);
+          const lineOfTheTag = source.getLocFromIndex(text.range[1]);
+          const lineOnceJoined = source.lines[lineOfTheBreak.line - 1].slice(0, lineOfTheBreak.column)
+            + source.lines[lineOfTheTag.line - 1].slice(lineOfTheTag.column);
           context.report({
             node: text,
             messageId: 'beside',
-            fix: fits(joined, stringsOn(from.line) || stringsOn(to.line))
-              ? fixer => fixer.removeRange([text.range[1] - closingBreak[0].length, text.range[1]])
+            fix: fits(lineOnceJoined, stringsOn(lineOfTheBreak.line) || stringsOn(lineOfTheTag.line))
+              ? fixer => fixer.removeRange([breakStart, text.range[1]])
               : null
           });
         }
