@@ -12,7 +12,7 @@ const theRepo = join(theSite, '..');
  * @returns {import('postcss').AtRule[]}
  */
 const queriesIn = sheetPart => (sheetPart.nodes ?? []).flatMap(child => child.type === 'atrule'
-  ? [...(/^(media|container)$/.test(child.name) ? [child] : []), ...queriesIn(child)]
+  ? [...(/^(media|container|import)$/i.test(child.name) ? [child] : []), ...queriesIn(child)]
   : 'nodes' in child ? queriesIn(child) : []);
 
 /**
@@ -27,13 +27,12 @@ const spelledOut = query => query
   .replace(/ \)/g, ')');
 
 /**
- * Every parenthesized group in a query, at any depth, as written.
  * @param {string} query
  * @returns {string[]}
  */
-const groupsIn = query => query.split('').reduce(({open, groups}, char, at) => char === '('
+const parenthesizedGroupsIn = query => query.split('').reduce(({open, groups}, char, at) => char === '('
   ? {open: [...open, at], groups}
-  : char === ')' && open.length > 0
+  : char === ')' && is(open.length)
     ? {open: open.slice(0, -1), groups: [...groups, query.slice(open.at(-1), at + 1)]}
     : {open, groups}, {open: [], groups: []}).groups;
 
@@ -42,15 +41,24 @@ const namesASize = new RegExp(String.raw`^(?:min-|max-)?(?:device-)?${sizeWord}`
 const comparesASize = new RegExp(String.raw`[<>=]=? ?${sizeWord}`);
 
 /**
+ * @param {string} text
+ * @returns {string}
+ */
+const withoutInnerGroups = text => /\([^()]*\)/.test(text) ? withoutInnerGroups(text.replace(/\([^()]*\)/g, '')) : text;
+
+/**
  * @param {string} group
  * @returns {boolean}
  */
-const isASizeFeature = group => namesASize.test(group.slice(1)) || comparesASize.test(group);
+const isASizeFeature = group => {
+  const ownWords = withoutInnerGroups(group.slice(1, -1));
+  return namesASize.test(ownWords) || comparesASize.test(ownWords);
+};
 
 const namedBreakpointsName = 'chosen/named-breakpoints';
 const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsName, {
   /** @param {string} breakpoint */
-  stray: breakpoint => `${breakpoint} is not a named breakpoint in spacing.css; name it there, or list it as this sheet's own breakpoint`,
+  stray: breakpoint => `${breakpoint} is not a named breakpoint in spacing.css; name it there and add the name to breakpointNames in scripts/lint/media.mjs, or list it as this sheet's own breakpoint`,
   /** @param {string} breakpoint */
   unused: breakpoint => `${breakpoint} is listed as this sheet's own breakpoint, and the sheet no longer breaks at it; take it off the list`,
   /** @param {string} sheet */
@@ -61,7 +69,7 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
   unreadable: feature => `${feature} is written in a way this rule can't read; write the breakpoint as (width <= N) or (height <= N)`,
   noBreakpoints: () => 'spacing.css can\'t be found, so no breakpoint can be checked',
   /** @param {string} px */
-  phoneQueryUnnamed: px => `phoneQuery.ts breaks at ${px}, which spacing.css doesn't name; name it here, so every sheet's copy is held to it`,
+  phoneQueryUnnamed: px => `phoneQuery.ts breaks at ${px}, which spacing.css doesn't name in whole px; name it here and add the name to breakpointNames in scripts/lint/media.mjs`,
   phoneQueryUnread: () => 'phoneQuery.ts can\'t be found or holds no phoneQuery string, so its breakpoints can\'t be checked'
 });
 
@@ -85,13 +93,14 @@ const asBreakpoint = measure => measure.endsWith('rem') ? `${Math.round(parseFlo
  * @param {import('postcss').AtRule} query
  * @returns {(feature: string) => boolean}
  */
-const readableIn = ({name}) => feature => aReadableBreakpoint.test(feature) && (name !== 'media' || not(/\drem\b/.test(feature)));
+const readableIn = ({name}) => feature => aReadableBreakpoint.test(feature) && not(/\.\d{2,}rem\b/.test(feature))
+  && (name !== 'media' || not(/\drem\b/.test(feature)));
 
 /**
  * @param {import('postcss').AtRule} query
  * @returns {string[]}
  */
-const sizeFeaturesIn = query => groupsIn(spelledOut(query.params)).filter(isASizeFeature);
+const sizeFeaturesIn = query => parenthesizedGroupsIn(spelledOut(query.params)).filter(isASizeFeature);
 
 /**
  * @param {import('postcss').AtRule} query
@@ -142,7 +151,7 @@ const namedBreakpointsRule = (primary, {
         ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.phoneQueryUnread()
       });
     }
-    [...new Set(phoneQuery?.match(/\d+px/g) ?? [])].filter(px => not(named.includes(px))).forEach(px =>
+    [...new Set(phoneQuery?.match(/[\d.]+[a-z]+/g) ?? [])].filter(px => not(named.includes(px))).forEach(px =>
       stylelint.utils.report({
         ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.phoneQueryUnnamed(px)
       }));

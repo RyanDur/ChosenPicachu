@@ -86,6 +86,23 @@ describe('chosen/named-breakpoints', () => {
     expect(await lineWarnings('@media not (width <= 610px) {}')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
   });
 
+  it('should read each breakpoint of a grouped condition', async () => {
+    expect(await lineWarnings('@media ((610px < width) or (height < 600px)) {}'))
+      .toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+  });
+
+  it('should refuse a breakpoint in rem that isn\'t whole px', async () => {
+    expect(await lineWarnings('@container (width <= 60.04rem) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
+  });
+
+  it('should read the media list of an import', async () => {
+    expect(await lineWarnings('@import url(x.css) (width <= 610px);')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+  });
+
+  it('should read a media query written in capitals', async () => {
+    expect(await lineWarnings('@MEDIA (width <= 610px) {}')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+  });
+
   it('should refuse a device feature', async () => {
     expect(await lineWarnings('@media (max-device-width: 610px) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
@@ -178,6 +195,10 @@ describe('chosen/named-breakpoints', () => {
 
   it('should refuse, on spacing.css, a phoneQuery breakpoint spacing.css doesn\'t name', async () => {
     expect(await spacingWarnings('phoneQueryMoved.ts')).toEqual([expect.stringContaining('phoneQuery.ts breaks at 1200px')]);
+  });
+
+  it('should refuse, on spacing.css, a phoneQuery breakpoint that isn\'t whole px', async () => {
+    expect(await spacingWarnings('phoneQueryInPart.ts')).toEqual([expect.stringContaining('phoneQuery.ts breaks at 600.5px')]);
   });
 
   it('should say so, on spacing.css, when phoneQuery.ts can\'t be found', async () => {
