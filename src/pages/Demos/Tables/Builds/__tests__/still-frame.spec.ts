@@ -5,9 +5,8 @@ import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
 import {framedFill} from '../StillTable/Vanilla';
-import {ReaderChoices, choicesMessage} from '../../choicesMessage';
-import {choicesAppliedMessage} from '../../choicesAppliedMessage';
 import {stillTable} from '../__test_support/still-table';
+import {framedPage} from '../__test_support/framedPage';
 
 const aWindowOfItsOwn = (): Window => {
   const frame = document.createElement('iframe');
@@ -20,10 +19,6 @@ const stand = (exchange = environment): Window => {
   const framed = aWindowOfItsOwn();
   framedFill.into(document, framed, exchange);
   return framed;
-};
-
-const thePageSays = (framed: Window, choices: ReaderChoices, origin = framed.origin): void => {
-  framed.dispatchEvent(new MessageEvent('message', {data: choicesMessage.telling(choices), origin, source: framed.parent}));
 };
 
 const setOne = ['702', '371', '331', '31.45', '$97,356.80', '+$31.70'];
@@ -65,7 +60,7 @@ describe('the still frame', () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
 
-    thePageSays(framed, {widths: 'sized', numbers: 'set-1'});
+    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'});
 
     expect(stillTable.numbersOf('this hour')).toEqual(setOne);
   });
@@ -74,7 +69,7 @@ describe('the still frame', () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
 
-    thePageSays(framed, {widths: 'sized', numbers: 'set-1'}, 'https://elsewhere.example');
+    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'}, 'https://elsewhere.example');
 
     expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
   });
@@ -83,7 +78,7 @@ describe('the still frame', () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
 
-    thePageSays(framed, {widths: 'sized', numbers: 'set-1'});
+    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'});
 
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
   });
@@ -93,7 +88,7 @@ describe('the still frame', () => {
     const framed = stand();
     expect(await stillTable.refusal()).toBeInTheDocument();
 
-    thePageSays(framed, {widths: 'sized', numbers: 'set-1'});
+    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'});
 
     expect(stillTable.refusalShown()).not.toBeInTheDocument();
   });
@@ -101,16 +96,12 @@ describe('the still frame', () => {
   test('tells its page it has applied the reader’s choices, with the set already in the table', async () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
-    const numbersWhenTold: string[][] = [];
-    const listening = new AbortController();
-    onTestFinished(() => listening.abort());
-    window.addEventListener('message', ({data}) => {
-      if (choicesAppliedMessage.heard(data)) numbersWhenTold.push(stillTable.numbersOf('this hour'));
-    }, {signal: listening.signal});
+    const tablesWhenHeard = framedPage.heardItApplied(framed);
 
-    thePageSays(framed, {widths: 'sized', numbers: 'set-1'});
+    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'});
 
-    await waitFor(() => expect(numbersWhenTold).toContainEqual(setOne));
+    await waitFor(() => expect(tablesWhenHeard.map(table => stillTable.numbersOf('this hour', table)))
+      .toContainEqual(setOne));
   });
 
   test('keeps an earlier frame’s table as it was when the page speaks to a later frame', () => {
@@ -119,7 +110,7 @@ describe('the still frame', () => {
     const earlierTable = stillTable.drawn();
     const later = stand();
 
-    thePageSays(later, {widths: 'sized', numbers: 'set-1'});
+    framedPage.says(later, {widths: 'sized', numbers: 'set-1'});
 
     expect(stillTable.numbersOf('this hour', earlierTable)).toEqual(['—', '—', '—', '—', '—', '—']);
   });
