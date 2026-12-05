@@ -37,6 +37,16 @@ test('a list keeps following a carried item back across a neighbor, so the drag 
   await carried.drop();
 });
 
+test('a list keeps the order it made for a carried item let go the moment it crosses', async ({page}) => {
+  await page.goto('demos/drag-and-drop/');
+  const list = sortableList(page);
+
+  await list.letGoTheMomentItCrosses('A', 'B');
+
+  await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
+  await expect(list.moveReport).toHaveText('A moved to 2 of 3');
+});
+
 test('a dragged item says where it landed', async ({page}) => {
   await page.goto('demos/drag-and-drop/');
   const list = sortableList(page);

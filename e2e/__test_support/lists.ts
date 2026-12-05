@@ -63,6 +63,19 @@ export const sortableList = (page: Page) => {
       await grip.dragTo(items.nth(1),
         {force: true, sourcePosition: {x: box.width / 2 + fingertipMiss, y: box.height / 2}});
     },
+    letGoTheMomentItCrosses: async (item: string, neighbor: string): Promise<void> => {
+      const from = await middleOf(await pressable(gripFor(item)));
+      const past = await pastTheMiddleOf(seatOf(neighbor), from);
+      const seatsBefore = (await items.allInnerTexts()).join();
+      await page.mouse.move(from.x, from.y);
+      await page.mouse.down();
+      const steps = 40;
+      for (let step = 1; step <= steps; step++) {
+        await page.mouse.move(from.x + (past.x - from.x) * step / steps, from.y + (past.y - from.y) * step / steps);
+        if ((await items.allInnerTexts()).join() !== seatsBefore) break;
+      }
+      await page.mouse.up();
+    },
     carry: async (item: string, onto: string): Promise<Carried> => {
       const from = await middleOf(await pressable(gripFor(item)));
       const to = await pastTheMiddleOf(seatOf(onto), from);
