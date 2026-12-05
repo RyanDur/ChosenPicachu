@@ -70,7 +70,8 @@ const toItsOwnAddress = (pathname: string, params: URLSearchParams, hash: string
   const arrived = (tutorial: Tutorial): boolean => pathname === tableTutorials.addressOf(tutorial) && kept === hash;
   return tableTutorials.movedTo(pathname, hash)
     .mBind(tutorial => arrived(tutorial) ? nothing() : some(tutorial))
-    .map(tutorial => ({pathname: tableTutorials.addressOf(tutorial), search: addressQuery.from(params), hash: kept}));
+    .map(tutorial =>
+      ({pathname: tableTutorials.addressOf(tutorial), search: addressQuery.fromParams(params), hash: kept}));
 };
 
 export const tablesOldLinks: Mover = {

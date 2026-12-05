@@ -55,7 +55,7 @@ export function useDecodedSearchParams<T extends Params>(
   const navigate = useNavigate();
   const shown = useHydrated() ? searchParams : new URLSearchParams();
   const goTo = (search: URLSearchParams, options?: NavigateOptions) =>
-    void navigate({search: addressQuery.from(search)}, {...keepingThePlace, ...options});
+    void navigate({search: addressQuery.fromParams(search)}, {...keepingThePlace, ...options});
 
   return {
     ...defaults,

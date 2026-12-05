@@ -52,7 +52,7 @@ export const SideNav: FC = () =>
     <SectionLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}>Demos</SectionLink>
     <PathLink id="navigate-users" to={Paths.users}>Users</PathLink>
     <PathLink id="navigate-form"
-      to={`${Paths.artGallery}${addressQuery.from({
+      to={`${Paths.artGallery}${addressQuery.fromChoices({
         'gallery-page': opening.page,
         'gallery-size': opening.size,
         'gallery-tab': opening.museum

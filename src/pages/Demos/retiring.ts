@@ -9,7 +9,8 @@ export type Retiring = {
 
 const retiringWhere = (named: (name: string) => boolean): Retiring => ({
   named,
-  searchWithout: params => addressQuery.from(new URLSearchParams([...params].filter(([name]) => not(named(name))))),
+  searchWithout: params =>
+    addressQuery.fromParams(new URLSearchParams([...params].filter(([name]) => not(named(name))))),
   and: other => retiringWhere(name => named(name) || other.named(name))
 });
 

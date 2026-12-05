@@ -39,12 +39,13 @@ export function useSearchParamsObject<T extends Params>(
   const shown = useHydrated() ? searchParams : new URLSearchParams();
 
   const searchFromShown = (params = {}): string =>
-    addressQuery.from({...addressQuery.firstOfEach(shown), ...filterEmpty(params)});
+    addressQuery.fromChoices({...addressQuery.firstOfEach(shown), ...filterEmpty(params)});
 
   const searchFromAddress = (params = {}): string =>
-    addressQuery.from({...addressQuery.firstOfEach(searchParams), ...filterEmpty(params)});
+    addressQuery.fromChoices({...addressQuery.firstOfEach(searchParams), ...filterEmpty(params)});
 
-  const searchWithout = (params: string[]): string => addressQuery.from(addressQuery.without(params, searchParams));
+  const searchWithout = (params: string[]): string =>
+    addressQuery.fromParams(addressQuery.without(params, searchParams));
 
   return {
     ...decoded,
