@@ -50,7 +50,7 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.story()).toEqual([
+    expect(await storyBuilt.card()).toEqual([
       'The story this part builds',
       'The trader can read the market in a table',
       'so that the measures they compare for each lookback, the period they look back over, are in one place.',
