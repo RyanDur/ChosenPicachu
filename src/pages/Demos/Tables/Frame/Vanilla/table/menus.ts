@@ -4,7 +4,7 @@ import {MountedTable, mountedTable} from './table-state';
 import {tell} from './events';
 
 const announce = (table: ParentNode, column: string, sorted?: Direction): void => {
-  mountedTable.headerOf(table, column).map(header => {
+  mountedTable.columnHeaderOf(table, column).map(header => {
     if (has(sorted)) {
       header.setAttribute('aria-sort', sorted);
     } else {
