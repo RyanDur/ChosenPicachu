@@ -1,9 +1,11 @@
 import {FC} from 'react';
-import {Report} from '../drag-sort';
+import {Outcome, Report} from '../drag-sort';
 import {useDragSort} from '../useDragSort';
 
-const moveReport = ({item, landedAt, stayed}: Report, count: number): string =>
-  `${item} ${stayed ? 'stays at' : 'moved to'} ${landedAt + 1} of ${count}`;
+const told: Record<Outcome, string> = {moved: 'moved to', stayed: 'stays at', 'went back': 'went back to'};
+
+const moveReport = ({item, landedAt, outcome}: Report, count: number): string =>
+  `${item} ${told[outcome]} ${landedAt + 1} of ${count}`;
 
 export const MoveReport: FC = () => {
   const {report, order} = useDragSort();
