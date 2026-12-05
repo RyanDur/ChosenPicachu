@@ -10,8 +10,13 @@ const stillTableIn = (page: Page, world: World): Locator =>
   (world === 'vanilla' ? page.getByTitle('the still table, in vanilla').contentFrame() : page)
     .getByRole('table', {name: 'Totals by lookback'});
 
-const vwapStartsAt = async (table: Locator): Promise<number> =>
-  maybe(await table.getByRole('columnheader', {name: 'vwap'}).boundingBox()).map(({x}) => x).orElse(Number.NaN);
+const vwapStartsAt = async (table: Locator): Promise<number> => {
+  const vwap = table.getByRole('columnheader', {name: 'vwap'});
+  await expect(vwap).toBeVisible();
+  const box = await vwap.boundingBox();
+  expect(box).not.toBeNull();
+  return maybe(box).map(({x}) => x).orElse(Number.NaN);
+};
 
 const vwapAcrossAPress = async (page: Page, world: World, widths: Widths): Promise<readonly [number, number]> => {
   await market(page).answers();
