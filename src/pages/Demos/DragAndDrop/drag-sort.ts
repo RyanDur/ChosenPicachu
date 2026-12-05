@@ -8,6 +8,7 @@ export type Report = {readonly item: string; readonly landedAt: number; readonly
 export type DragSort = {
   readonly order: readonly string[];
   readonly held: Maybe<string>;
+  readonly orderToPutBack: Maybe<readonly string[]>;
   readonly report: Maybe<Report>;
   readonly slideStarts: SlideStarts;
   readonly gripped: Maybe<string>;
@@ -20,6 +21,7 @@ const initial = ({items, animated}: Start): DragSort =>
   ({
     order: [...items],
     held: nothing(),
+    orderToPutBack: nothing(),
     report: nothing(),
     slideStarts: {},
     gripped: nothing(),
@@ -62,10 +64,19 @@ const stepped = (sort: DragSort, item: string, step: 1 | -1): DragSort => {
     : moved(sort, item, array.moveToIndex(to, item, sort.order), slideStarts.afterKeyboardStep(sort.order, item, step));
 };
 
+const released = (sort: DragSort): DragSort => ({
+  ...sort,
+  order: sort.orderToPutBack.orElse(sort.order),
+  held: nothing(),
+  orderToPutBack: nothing(),
+  gripped: nothing()
+});
+
 const reduce = (sort: DragSort, change: DragSortChange): DragSort => {
   switch (change.type) {
-    case 'lifted': return {...sort, held: some(change.item)};
-    case 'released': return {...sort, held: nothing(), gripped: nothing()};
+    case 'lifted': return {...sort, held: some(change.item), orderToPutBack: some(sort.order)};
+    case 'dropped': return {...sort, orderToPutBack: nothing()};
+    case 'released': return released(sort);
     case 'crossed': return crossed(sort, change.at, change.neighborComesFirst);
     case 'stepped': return stepped(sort, change.item, change.step);
     case 'slid': return {...sort, slideStarts: slideStarts.ended(sort.slideStarts, change.item)};

@@ -21,7 +21,10 @@ export const KeepAnimatedList: FC<Props> = ({list}) => {
         if (dragSort.accepts(sort.held)) event.preventDefault();
       }}
       onDrop={event => {
-        if (dragSort.accepts(sort.held)) event.preventDefault();
+        if (dragSort.accepts(sort.held)) {
+          event.preventDefault();
+          dispatch(dragSortChange.dropped());
+        }
       }}
       className="sortable-list reorderable padded contained">{
         sort.order.map((item, index) => {
