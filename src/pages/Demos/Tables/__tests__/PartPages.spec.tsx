@@ -6,7 +6,7 @@ import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/_
 import {aggregations, tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
 import {stillTable} from '@pages/Demos/Tables/Builds/__test_support/still-table';
 import {explanation, listings, recipeFolds} from '@pages/Demos/Recipe/__test_support';
-import {titleAbove} from '@__test_support/title-above';
+import {headingsOver} from '@__test_support/headings-over';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 
 const theNeed = 'Start with the need';
@@ -326,7 +326,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     const [firstQuestion] = explanation.runsIn(await explanation.part(unanswered));
 
-    expect(titleAbove(firstQuestion)).toBe(unanswered);
+    expect(headingsOver.nearest(firstQuestion)).toBe(unanswered);
   });
 
   test('the sketch’s page leads back to the need’s page and on to the slices’ page, by number and title, with the build carried', async () => {

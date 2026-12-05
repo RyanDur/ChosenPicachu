@@ -7,7 +7,7 @@ import userEvent from '@testing-library/user-event';
 import {appAddress} from '@__test_support/address';
 import {listeningFeed} from '@pages/Demos/__test_support/feed';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
-import {titleAbove} from '@__test_support/title-above';
+import {headingsOver} from '@__test_support/headings-over';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 import {dragSortTab, listControls, sortableList} from '@pages/Demos/DragAndDrop/__test_support';
 
@@ -180,7 +180,7 @@ describe('the sortable list demo', () => {
 
     const [firstQuestion] = explanation.runsIn(await explanation.part('what a design cannot tell us'));
 
-    expect(titleAbove(firstQuestion)).toBe('what a design cannot tell us');
+    expect(headingsOver.nearest(firstQuestion)).toBe('what a design cannot tell us');
   });
 
   test('should head the stations from design to layers, linking the user story and dataTransfer', async () => {
