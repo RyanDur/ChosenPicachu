@@ -23,7 +23,7 @@ export const KeepAnimatedList: FC<Props> = ({list}) => {
       onDrop={event => {
         if (dragSort.accepts(sort.held)) event.preventDefault();
       }}
-      className="sortable-list reorderable eager-paced padded contained">{
+      className="sortable-list reorderable padded contained">{
         sort.order.map((item, index) => {
           const slideStart = slideStarts.underway(sort.slideStarts, item);
           return <KeepItem key={item} item={item}
