@@ -1,11 +1,10 @@
 import {FC} from 'react';
-import {MotionDial, useControls} from '../../../Controls';
+import {MotionDial} from '../../../Controls';
 import {Codes, Says, Snippet, DialStep, StepHeading, Want, Words, lines, carve} from '../../../Recipe';
-import {listSources} from './listSources';
+import {useListSource} from './useListSource';
 
 export const DirectState: FC = () => {
-  const {origin, motion} = useControls();
-  const listSource = listSources[origin][motion];
+  const listSource = useListSource();
   return <DialStep>
     <StepHeading title="Start the static list with motion off"><MotionDial name="native-motion"/></StepHeading>
     <Words>
