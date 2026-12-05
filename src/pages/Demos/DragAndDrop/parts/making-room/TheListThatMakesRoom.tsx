@@ -180,7 +180,7 @@ export const TheListThatMakesRoom: FC = () => {
       <p className="caption uppercase" aria-hidden="true">The list makes room</p>
       <PillGlider label="The list makes room" name="makes-room" choices={choices} chosen={room} onChosen={choose}/>
       <ThreeItemsBehavior.Provider value={behaviors[room]}><ThreeItemsContext>
-        <ThreeItemsWindow instruction="drag one item onto another"/>
+        <ThreeItemsWindow/>
         <Snippet label="HTML" lines={threeItems.markupOpenedBy('<ol class="row">')}/>
         <Snippet label="CSS" lines={theRow}/>
         <Snippet label="TS" lines={scripts[room]}/>
