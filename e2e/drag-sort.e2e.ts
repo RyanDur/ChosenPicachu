@@ -48,7 +48,7 @@ test('a list keeps the order it made for a carried item let go the moment it cro
 });
 
 test('a list keeps the order it made for a carried item let go in the gap the moment it crosses', async ({page}) => {
-  await page.goto('demos/drag-and-drop/');
+  await page.goto('demos/drag-and-drop/?demos-motion=static');
   const list = sortableList(page);
 
   await list.letGoInTheGapTheMomentItCrosses('A', 'B');
