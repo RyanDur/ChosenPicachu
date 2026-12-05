@@ -318,6 +318,34 @@ describe('the HTML since part 1', () => {
 
     expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, unchanged.')).toBeInTheDocument();
   });
+
+  test('says the line’s markup is written again on every trade', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    expect(await groupTradesIntoBuckets.reads('Written again on every trade.')).toBeInTheDocument();
+  });
+
+  test('with the candles chosen, says a bar changes when a trade lands in its bucket or moves the scale',
+    async () => {
+      render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+
+      expect(await groupTradesIntoBuckets.reads('Changes when a trade lands in its bucket or moves the scale.'))
+        .toBeInTheDocument();
+    });
+
+  test('with the pressure chosen, says a bar changes when a trade lands in its bucket or moves the scale',
+    async () => {
+      render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
+
+      expect(await groupTradesIntoBuckets.reads('Changes when a trade lands in its bucket or moves the scale.'))
+        .toBeInTheDocument();
+    });
+
+  test('with the pie chosen, says the wedges are written again on every trade', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
+
+    expect(await groupTradesIntoBuckets.reads('Written again on every trade.')).toBeInTheDocument();
+  });
 });
 
 describe('the listing sends the reader back to part 1', () => {
