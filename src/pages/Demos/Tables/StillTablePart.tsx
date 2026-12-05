@@ -24,6 +24,12 @@ import surfaceCss from '../../../styles/surface.css?sample';
 import snapshotSource from './Builds/StillTable/snapshot.ts?sample';
 import fillSource from './Builds/StillTable/Vanilla/fill.ts?sample';
 import stillScriptSource from './Builds/StillTable/Vanilla/still.main.ts?sample';
+import framedFillSource from './Builds/StillTable/Vanilla/framedFill.ts?sample';
+import shownNumbersSource from './Builds/StillTable/Vanilla/shownNumbers.ts?sample';
+import numberSetsSource from './Builds/StillTable/numberSets.ts?sample';
+import readerChoseSource from './readerChose.ts?sample';
+import storeSource from '@components/store/store.ts?sample';
+import stillPartCss from './StillTablePart.css?sample';
 import snapshotHookSource from './useMarketSnapshot.ts?sample';
 import recentTradesSource from '../Market/recent-trades.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
@@ -214,6 +220,17 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceNote when="Runs once, when the frame loads.">It sends the request, then hands on the rows when they
         arrive, or the refusal when the call fails.</PieceNote>
     </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const show =')}/></PieceCode>
+      <PieceNote when="Runs when the market answers or refuses, and again at each press of “show other numbers”.">The
+        one place that writes the table: the rows, <code className="monospaced">aria-busy</code> and the line under it,
+        all from the numbers being shown.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const stand =')}/></PieceCode>
+      <PieceNote when="Runs once, when the frame loads.">It keeps the market’s answer and the reader’s choice in one
+        store, and shows the table again whenever either changes.</PieceNote>
+    </Piece>
   </AnnotatedListing>
 };
 
@@ -221,8 +238,9 @@ const fetchCode = [snapshotSource, recentTradesSource, tradeTotalsSource, cellsS
 
 const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource, headerCellLookSource, rowHeaderLookSource, numberCellLookSource, snapshotHookSource,
-    ...fetchCode, stillCss, surfaceCss].map(({path}) => path),
-  vanilla: [stillHtml, stillScriptSource, fillSource, ...fetchCode, stillCss, surfaceCss].map(({path}) => path)
+    ...fetchCode, numberSetsSource, stillCss, stillPartCss, surfaceCss].map(({path}) => path),
+  vanilla: [stillHtml, stillScriptSource, fillSource, framedFillSource, shownNumbersSource, storeSource,
+    readerChoseSource, ...fetchCode, numberSetsSource, stillCss, stillPartCss, surfaceCss].map(({path}) => path)
 };
 
 const TheCode: FC = () => {
