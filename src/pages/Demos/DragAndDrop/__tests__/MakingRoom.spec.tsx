@@ -62,6 +62,14 @@ describe('a link saved with the drag sort tab’s retired pace dial', () => {
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=drop'));
   });
 
+  test('should keep the live dials of a link that chose the lazy pace, dropping only the pace', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-origin=keep&demos-motion=static');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from))
+      .toBe(demosAt(makingRoomAt, '?demos-origin=keep&demos-motion=static&demos-makes-room=drop'));
+  });
+
   test('should follow the first pace a link chose, when it chose two', async () => {
     const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-pace=eager');
     render(<TestApp at={from}/>);
@@ -74,13 +82,6 @@ describe('a link saved with the drag sort tab’s retired pace dial', () => {
     render(<TestApp at={from}/>);
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-parts=hidden&demos-makes-room=drop'));
-  });
-
-  test('should leave behind the tab’s other dials, which this part does not have', async () => {
-    const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-origin=keep&demos-motion=static');
-    render(<TestApp at={from}/>);
-
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=drop'));
   });
 
   test('should open on the drop the pace chose, even when the link also kept a choice from this part', async () => {

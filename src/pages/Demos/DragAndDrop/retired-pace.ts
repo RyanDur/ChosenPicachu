@@ -14,13 +14,11 @@ const retiredAsks = schema.object({optional: {[key]: schema.literalUnion('eager'
 
 const askedNothing: schema.Output<typeof retiredAsks> = {};
 
-const leftBehind = retiring([key, 'demos-origin', 'demos-motion']);
-
 const onTheDrop: MakingRoom = 'drop';
 
 const makingRoomOnTheDrop = (params: URLSearchParams): Path => ({
   pathname: dragSortBook.makingRoom.address,
-  search: leftBehind.searchWithout(new URLSearchParams([
+  search: addressQuery.from(new URLSearchParams([
     ...addressQuery.without([makingRoomSetting.key], params),
     [makingRoomSetting.key, onTheDrop]
   ])),
