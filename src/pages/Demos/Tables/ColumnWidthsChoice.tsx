@@ -6,6 +6,7 @@ export const ColumnWidthsChoice: FC = () => {
   const {widths, change} = useControls();
   return <LegendDrawn.Provider value={true}>
     <PillGlider label="The columns’ widths"
+      wraps
       name="widths"
       choices={[
         {words: 'sized by what is in them', value: 'sized'},
