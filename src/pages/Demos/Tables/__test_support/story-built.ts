@@ -14,7 +14,7 @@ const linesOf = (section: HTMLElement): string[] => [
 ].sort(inDocumentOrder).map(line => line.textContent ?? '');
 
 export const storyBuilt = {
-  story: async (): Promise<string[]> =>
+  card: async (): Promise<string[]> =>
     linesOf(await screen.findByRole('region', {name: 'The story this part builds'})),
   howWeWillKnow: async (): Promise<string[]> =>
     linesOf(await screen.findByRole('region', {name: 'How we will know it is done'})),
