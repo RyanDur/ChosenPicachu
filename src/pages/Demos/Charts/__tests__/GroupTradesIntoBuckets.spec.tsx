@@ -333,6 +333,7 @@ describe('the working code', () => {
   const candles = ['Market/candles.ts', repository.file('src/pages/Demos/Market/candles.ts')];
   const tally = ['Charts/tally.ts', repository.file('src/pages/Demos/Charts/tally.ts')];
   const shapes = ['Charts/shapes.ts', repository.file('src/pages/Demos/Charts/shapes.ts')];
+  const bar = ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')];
 
   test('links the files behind the line’s steps to GitHub', async () => {
     render(<TestApp at={theBucketsPage}/>);
@@ -340,7 +341,8 @@ describe('the working code', () => {
     expect(await groupTradesIntoBuckets.workingCode()).toEqual([
       candles,
       ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')],
-      ['DrawTheChart/hand-drawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts')]
+      ['DrawTheChart/hand-drawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts')],
+      ['DrawTheChart/LineFigure.tsx', repository.file('src/pages/Demos/Charts/DrawTheChart/LineFigure.tsx')]
     ]);
   });
 
@@ -350,7 +352,8 @@ describe('the working code', () => {
     expect(await groupTradesIntoBuckets.workingCode()).toEqual([
       candles,
       ['Candles/candle-shapes.ts', repository.file('src/pages/Demos/Charts/Candles/candle-shapes.ts')],
-      shapes
+      shapes,
+      bar
     ]);
   });
 
@@ -361,7 +364,8 @@ describe('the working code', () => {
       candles,
       tally,
       ['Pressure/pressure-shapes.ts', repository.file('src/pages/Demos/Charts/Pressure/pressure-shapes.ts')],
-      shapes
+      shapes,
+      bar
     ]);
   });
 
@@ -371,7 +375,8 @@ describe('the working code', () => {
     expect(await groupTradesIntoBuckets.workingCode()).toEqual([
       candles,
       tally,
-      ['Pie/pie-shapes.ts', repository.file('src/pages/Demos/Charts/Pie/pie-shapes.ts')]
+      ['Pie/pie-shapes.ts', repository.file('src/pages/Demos/Charts/Pie/pie-shapes.ts')],
+      ['Pie/PieWedges.tsx', repository.file('src/pages/Demos/Charts/Pie/PieWedges.tsx')]
     ]);
   });
 });

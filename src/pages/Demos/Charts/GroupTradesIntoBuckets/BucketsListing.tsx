@@ -8,6 +8,9 @@ import pieSource from '../Pie/pie-shapes.ts?sample';
 import tallySource from '../tally.ts?sample';
 import pressureSource from '../Pressure/pressure-shapes.ts?sample';
 import candleShapesSource from '../Candles/candle-shapes.ts?sample';
+import lineFigureSource from '../DrawTheChart/LineFigure.tsx?sample';
+import barSource from '../Bar.tsx?sample';
+import pieWedgesSource from '../Pie/PieWedges.tsx?sample';
 import {useChosenChart} from './useChosenChart';
 import {ChangedHtml} from './ChangedHtml';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -146,11 +149,13 @@ export const BucketsListing: FC = () => {
   </AnnotatedListing>
   <ChangedHtml/>
   {chosenChart.pick({
-    price: () => <WorkingCode paths={[candlesSource.path, sparklineSource.path, handDrawnSource.path]}/>,
-    candles: () => <WorkingCode paths={[candlesSource.path, candleShapesSource.path, shapesSource.path]}/>,
-    pressure: () =>
-      <WorkingCode paths={[candlesSource.path, tallySource.path, pressureSource.path, shapesSource.path]}/>,
-    pie: () => <WorkingCode paths={[candlesSource.path, tallySource.path, pieSource.path]}/>
+    price: () =>
+      <WorkingCode paths={[candlesSource.path, sparklineSource.path, handDrawnSource.path, lineFigureSource.path]}/>,
+    candles: () =>
+      <WorkingCode paths={[candlesSource.path, candleShapesSource.path, shapesSource.path, barSource.path]}/>,
+    pressure: () => <WorkingCode
+      paths={[candlesSource.path, tallySource.path, pressureSource.path, shapesSource.path, barSource.path]}/>,
+    pie: () => <WorkingCode paths={[candlesSource.path, tallySource.path, pieSource.path, pieWedgesSource.path]}/>
   })}
   </>;
 };
