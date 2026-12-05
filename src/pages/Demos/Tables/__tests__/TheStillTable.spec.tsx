@@ -150,6 +150,22 @@ describe('the numbers', () => {
       .toBe(demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-1'));
   });
 
+  test('moves on from set 1 of 3 to set 2', async () => {
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-1')}/>);
+
+    await numbersChoice.showOtherNumbers();
+
+    await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 2 of 3'));
+  });
+
+  test('moves on from set 2 of 3 to set 3', async () => {
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-2')}/>);
+
+    await numbersChoice.showOtherNumbers();
+
+    await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 3 of 3'));
+  });
+
   test('goes round from set 3 of 3 to set 1', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-3')}/>);
 
