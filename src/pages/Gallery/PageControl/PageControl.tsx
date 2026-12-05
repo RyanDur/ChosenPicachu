@@ -48,7 +48,7 @@ export const PageControl = () => {
     <input type="number"
       defaultValue={size}
       className="per-page control borderless focus-ringed"
-      min={1}
+      min={limits.fewestPerPage}
       max={limits.mostPerPage}
       id={perPage}
       name="gallery-size"/>
