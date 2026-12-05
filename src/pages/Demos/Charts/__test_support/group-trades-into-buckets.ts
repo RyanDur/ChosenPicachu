@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {not} from '@ryandur/sand';
 import {heldClock} from '@__test_support/heldClock';
 import {paragraphOpening, paragraphReading} from '@__test_support/paragraph';
 import {listings} from '@pages/Demos/Recipe/__test_support';
@@ -37,7 +38,7 @@ export const groupTradesIntoBuckets = {
   follow: async (link: string): Promise<void> => {
     const exhibit = await theExhibit();
     const inTheScript = within(theScript(exhibit)).queryAllByRole('link', {name: link});
-    const told = within(exhibit).getAllByRole('link', {name: link}).filter(found => !inTheScript.includes(found));
+    const told = within(exhibit).getAllByRole('link', {name: link}).filter(found => not(inTheScript.includes(found)));
     return userEvent.click(told[0]);
   },
   followInTheScript: async (link: string): Promise<void> =>
