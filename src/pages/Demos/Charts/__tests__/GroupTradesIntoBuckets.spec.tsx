@@ -96,6 +96,16 @@ describe('the chart, drawn by the feed', () => {
     expect(await appAddress.movedOnFrom(theBucketsPage)).toBe(whileClosed);
   });
 
+  test('says part 1 worked the numbers out from made-up buckets, and the script now works them out from live trades',
+    async () => {
+      render(<TestApp at={theBucketsPage}/>);
+
+      expect(await groupTradesIntoBuckets.reads('Part 1 worked out these numbers from buckets we made up, again each '
+        + 'time we added one. Now the script works them out from live trades, on every trade, and writes them onto the '
+        + 'shapes. The CSS has not changed, so each bar, candle and wedge slides to its new place by itself.'))
+        .toBeInTheDocument();
+    });
+
   test('says the trades are made up, and how often one arrives', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
