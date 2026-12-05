@@ -1,10 +1,12 @@
 import {FC} from 'react';
-import {OriginDial} from '../../../Controls';
-import {carve, Codes, DialStep, lines, Mdn, Sample, Says, Snippet, StepHeading, Want, Words} from '../../../Recipe';
+import {OriginDial, useControls} from '../../../Controls';
+import {carve, Codes, DialStep, lines, Mdn, Says, Snippet, StepHeading, Want, Words} from '../../../Recipe';
+import {itemSources} from './itemSources';
 import {sources} from './sources';
 
-export const FadeOrigin: FC<{itemSource: Sample}> = ({itemSource}) =>
-  <DialStep>
+export const FadeOrigin: FC = () => {
+  const itemSource = itemSources[useControls().origin];
+  return <DialStep>
     <StepHeading title="Fade the lifted card almost away"><OriginDial name="native-origin"/></StepHeading>
     <Words>
       <Want>With the drag image under the pointer, the card it came from reads as a duplicate, but removing it can end
@@ -26,3 +28,4 @@ export const FadeOrigin: FC<{itemSource: Sample}> = ({itemSource}) =>
       ]}/>
     </Codes>
   </DialStep>;
+};

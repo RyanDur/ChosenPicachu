@@ -1,14 +1,17 @@
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {FC} from 'react';
-import {Codes, Mdn, Says, Snippet, Step, StepHeading, Want, Words, carve, Line, lines, Sample} from '../../../Recipe';
+import {useControls} from '../../../Controls';
+import {Codes, Mdn, Says, Snippet, Step, StepHeading, Want, Words, carve, Line, lines} from '../../../Recipe';
+import {itemSources} from './itemSources';
 
 const withTheFadeElided = (carved: Line[]): Line[] => carved.some(({text}) => text.includes('fadedWhileHeld'))
   ? carve.elided(carved, 'className={classNames(', 'onDragStart=',
     '// … the four shared classes, and the fade a later step builds')
   : carved;
 
-export const ArmTheDrag: FC<{itemSource: Sample}> = ({itemSource}) =>
-  <Step>
+export const ArmTheDrag: FC = () => {
+  const itemSource = itemSources[useControls().origin];
+  return <Step>
     <StepHeading title="Arm the drag from its grip"/>
     <Words>
       <Want>The browser will drag anything marked draggable, but marking the whole card turns every press into a lift
@@ -37,3 +40,4 @@ export const ArmTheDrag: FC<{itemSource: Sample}> = ({itemSource}) =>
       ]}/>
     </Codes>
   </Step>;
+};
