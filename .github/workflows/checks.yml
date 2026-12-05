@@ -1,6 +1,7 @@
 name: Checks
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - main
   # A pull request audits only the pages it changes, so main is audited whole each night: Lighthouse's action and the
@@ -286,7 +287,8 @@ jobs:
   review:
     needs: [changes, build_test]
     if: >-
-      github.event_name == 'pull_request' && !cancelled() && needs.changes.result == 'success'
+      github.event_name == 'pull_request' && !github.event.pull_request.draft
+      && !cancelled() && needs.changes.result == 'success'
       && contains(fromJSON('["success", "skipped"]'), needs.build_test.result)
     runs-on: ubuntu-26.04
     permissions:
