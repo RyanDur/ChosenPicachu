@@ -1,4 +1,4 @@
-import {expect} from '@playwright/test';
+import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {addressTrail, documentScrollY, hydration, siteFrame, tablesDemo, twoFramesLater} from './__test_support';
 
@@ -109,18 +109,34 @@ test('a link saved to one story while the address named another lands on the par
   await expect(page.getByRole('heading', {level: 2, name: 'Read the market in a table'})).toBeVisible();
 });
 
-test('a reader who scrolls a tables part opened from a link with a retired choice keeps their place once the choice is dropped', async ({page}) => {
-  const address = 'demos/tables/the-still-table/?sort=menu';
+type ScrolledBeforeItsScript = {readonly scrolledTo: number; readonly release: () => Promise<boolean>};
+
+const scrolledBeforeItsScriptRuns = async (page: Page, address: string): Promise<ScrolledBeforeItsScript> => {
   const script = hydration(page);
   await script.holdBack(address);
   await page.goto(address);
   await page.mouse.wheel(0, 400);
   await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
-  const scrolledTo = await documentScrollY(page);
+  return {scrolledTo: await documentScrollY(page), release: script.release};
+};
 
-  await script.release();
+test('a reader who scrolls a tables part opened from a link with a retired choice keeps their place once the choice is dropped', async ({page}) => {
+  const {scrolledTo, release} = await scrolledBeforeItsScriptRuns(page, 'demos/tables/the-still-table/?sort=menu');
+
+  await release();
 
   await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
+  await siteFrame(page).hydrated();
+  await twoFramesLater(page);
+  expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
+});
+
+test('a reader who scrolls part 1 of the drag sort tab, opened from a link with the retired eager pace, keeps their place once the pace is dropped', async ({page}) => {
+  const {scrolledTo, release} = await scrolledBeforeItsScriptRuns(page, 'demos/drag-and-drop/?demos-pace=eager');
+
+  await release();
+
+  await expect(page).toHaveURL(/\/demos\/drag-and-drop\/$/);
   await siteFrame(page).hydrated();
   await twoFramesLater(page);
   expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
