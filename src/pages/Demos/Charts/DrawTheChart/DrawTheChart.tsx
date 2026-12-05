@@ -27,7 +27,6 @@ import {useControls} from '@pages/Demos/Controls';
 import '../../Recipe/Recipe.css';
 import '../../Tutorials.css';
 import '../../LittleWindow.css';
-import './DrawTheChart.css';
 
 const {neverChanges} = listingNotes;
 
