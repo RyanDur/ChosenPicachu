@@ -1,12 +1,9 @@
 import {chromium} from '@playwright/test';
 import {spawn} from 'node:child_process';
-import {createHash} from 'node:crypto';
-import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {empty, not} from '@ryandur/sand';
-import {budgeted} from '../../e2e/pages';
-import {audited} from './audited.mjs';
+import {not} from '@ryandur/sand';
+import {audited, stage} from './audited.mjs';
 import {pageFiles} from './page-files.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -64,16 +61,9 @@ const sameSiteFetchedBy = async (browser, origin, path) => Promise.all(phoneAndD
   return requested.filter(address => address.startsWith(`${origin}${sitePath}`));
 })).then(loads => [...new Set(loads.flat())]);
 
-const fingerprint = (client, addresses) => {
-  const assets = readdirSync(join(client, 'assets'));
-  const files = addresses.map(address => pageFiles.fileOf(client, address)).filter(existsSync);
-  const texts = files.map(file => pageFiles.blanked(readFileSync(file, 'utf8'), assets)).sort();
-  return createHash('sha256').update(texts.join('\0')).digest('hex');
-};
-
 const sameOn = async (browser, builds, path) => {
   const [ofHead, ofBase] = await Promise.all(builds.map(async ({client, origin}) =>
-    fingerprint(client, await sameSiteFetchedBy(browser, origin, path))));
+    pageFiles.fingerprint(client, await sameSiteFetchedBy(browser, origin, path))));
   return ofHead === ofBase;
 };
 
@@ -85,12 +75,12 @@ export const changed = async (headClient, baseClient) => {
   try {
     await Promise.all(starting);
     const browser = await launching;
-    const pages = budgeted();
+    const pages = audited();
     /** @type {(paths: string[]) => Promise<boolean[]>} */
-    const sameInTurn = async paths => empty(paths) ? []
+    const sameInTurn = async paths => not(paths.length) ? []
       : [await sameOn(browser, builds, paths[0]), ...await sameInTurn(paths.slice(1))];
-    const same = await sameInTurn(pages.map(({path}) => path));
-    return audited().filter((_, at) => not(same[at]));
+    const same = await sameInTurn(pages.map(({url}) => url.slice(stage.length)));
+    return pages.filter((_, at) => not(same[at]));
   } finally {
     await Promise.allSettled([launching.then(browser => browser.close())]);
     (await Promise.allSettled(starting)).forEach(start => start.status === 'fulfilled' && start.value.kill());
