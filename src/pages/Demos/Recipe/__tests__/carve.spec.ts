@@ -97,6 +97,18 @@ describe('carving examples out of the source they teach', () => {
     expect(carve.unit(source, 'const travel = ').map(({from}) => from?.line)).toEqual([3, 4, 5, 6, 7]);
   });
 
+  test('a carve without imports drops the blank lines around the code', () => {
+    const module = aSample("import {a} from './a';\nimport {b} from './b';\n\n\nconst c = a + b;\nexport {c};\n\n");
+
+    expect(carve.withoutImports(module).map(({text}) => text)).toEqual(['const c = a + b;', 'export {c};']);
+  });
+
+  test('a carve without imports starts at the first written line\'s place in the file', () => {
+    const module = aSample("import {a} from './a';\nimport {b} from './b';\n\n\nconst c = a + b;\nexport {c};\n\n");
+
+    expect(carve.withoutImports(module).map(({from}) => from?.line)).toEqual([5, 6]);
+  });
+
   test('a braced unit runs from its anchor to the bracket that closes it', () => {
     expect(carve.unit(source, 'const travel = ').map(({text}) => text)).toEqual([
       'const travel = (event) => {',

@@ -431,6 +431,18 @@ describe('the code voice', () => {
     expect(tested.find(({text}) => text === '"a"')?.kind).toBe('string');
   });
 
+  it('keeps an escaped quote inside its string', () => {
+    expect(kinds('TS', "const s = 'it\\'s';")["'it\\'s'"]).toBe('string');
+  });
+
+  it('reads an escaped bracket inside a regular expression\'s class as part of the class, and the line after it as code', () => {
+    expect(constOnTheLineAfter('const re = /[\\]/`]/;')).toBe('keyword');
+  });
+
+  it('ends a regular expression\'s class left open at the end of its line, and reads the line after it as code', () => {
+    expect(constOnTheLineAfter('const re = /[a`b')).toBe('keyword');
+  });
+
   it('opens an element whose text starts with a parenthesis, and reads the line after it as code', () => {
     expect(constOnTheLineAfter('return <p>(press ` to open)</p>;')).toBe('keyword');
   });
