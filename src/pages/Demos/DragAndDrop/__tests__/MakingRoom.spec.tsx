@@ -1,8 +1,8 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
-import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {makingRoom, theOrderChanges} from '@pages/Demos/DragAndDrop/__test_support';
 
 const makingRoomAt = 'drag-and-drop/making-room';
@@ -65,6 +65,21 @@ describe('a link saved with the drag sort tab’s retired pace dial', () => {
     render(<TestApp at={from}/>);
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=drop'));
+  });
+
+  test('should open on the drop the pace chose, even when the link also kept a choice from this part', async () => {
+    const from = demosAt('drag-and-drop', '?demos-makes-room=hover&demos-pace=lazy');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=drop'));
+  });
+
+  test('should not be carried to the drag sort tab from another tab, so the reader lands on part 1', async () => {
+    render(<TestApp at={demosAt('charts', '?demos-pace=lazy')}/>);
+
+    await demoTabs.open('Drag sort');
+
+    await waitFor(() => expect(appAddress.shown()).toBe(demosAt('drag-and-drop')));
   });
 });
 
