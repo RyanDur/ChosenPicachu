@@ -33,6 +33,12 @@ import storePath from '@components/store/store.ts?path';
 import marketRefusalPath from './Builds/market-refusal.ts?path';
 import readerSettingsPath from '../ReaderSettings/reader-settings.ts?path';
 import stillPartCssPath from './StillTablePart.css?path';
+import stillTableInItsWorldPath from './StillTableInItsWorld.tsx?path';
+import columnWidthsChoicePath from './ColumnWidthsChoice.tsx?path';
+import numbersChoicePath from './NumbersChoice.tsx?path';
+import useChosenForTheTablePath from './useChosenForTheTable.ts?path';
+import stillFramePath from './Builds/StillTable/Vanilla/still-frame.ts?path';
+import tableSnapshotPath from './Builds/StillTable/table-snapshot.ts?path';
 import snapshotHookSource from './useMarketSnapshot.ts?sample';
 import recentTradesSource from '../Market/recent-trades.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
@@ -253,11 +259,11 @@ const fetchCode = [snapshotPath, recentTradesSource.path, tradeTotalsSource.path
 
 const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, headerCellLookSource.path, rowHeaderLookSource.path, numberCellLookSource.path,
-    snapshotHookSource.path, ...fetchCode, numberSetsPath, stillCss.path, stillPartCssPath,
-    surfaceCssPath],
-  vanilla: [stillHtml.path, stillScriptPath, fillSource.path, framedFillSource.path, marketRefusalPath,
-    shownNumbersPath, storePath, choicesMessagePath, choicesAppliedMessagePath, readerSettingsPath, ...fetchCode,
-    numberSetsPath, stillCss.path, stillPartCssPath, surfaceCssPath]
+    snapshotHookSource.path, ...fetchCode, numberSetsPath, stillTableInItsWorldPath, columnWidthsChoicePath,
+    numbersChoicePath, useChosenForTheTablePath, stillCss.path, stillPartCssPath, surfaceCssPath],
+  vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
+    marketRefusalPath, shownNumbersPath, storePath, choicesMessagePath, choicesAppliedMessagePath, readerSettingsPath,
+    ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, stillPartCssPath, surfaceCssPath]
 };
 
 const TheCode: FC = () => {
