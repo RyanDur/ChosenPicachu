@@ -18,8 +18,9 @@ type Names = {
 export const dragExhibit = <Choice extends string, Result extends string>({part, exhibit, verdict, how}: Names) => {
   const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: part});
   const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: exhibit});
-  const paragraphStarting = async (start: string): Promise<HTMLElement> => within(await theExhibit())
-    .getAllByRole('paragraph').filter(({textContent}) => (textContent ?? '').startsWith(start))[0];
+  const paragraphsStarting = async (start: string): Promise<HTMLElement[]> => within(await theExhibit())
+    .getAllByRole('paragraph').filter(({textContent}) => (textContent ?? '').startsWith(start));
+  const paragraphStarting = async (start: string): Promise<HTMLElement> => (await paragraphsStarting(start))[0];
   const theItems = async (): Promise<HTMLElement[]> =>
     within(within(await theExhibit()).getByRole('figure', {name: /^The window/})).getAllByRole('listitem');
   const itemNamed = async (name: string): Promise<HTMLElement> =>
@@ -38,6 +39,7 @@ export const dragExhibit = <Choice extends string, Result extends string>({part,
     resultLine: async (label: Result): Promise<HTMLElement | null> =>
       within(await theExhibit()).queryByRole('status', {name: label}),
     eventsSent: (): Promise<HTMLElement> => paragraphStarting('Events the browser sent'),
+    paragraphsStarting,
     marksInTheScript: async (): Promise<HTMLElement[]> =>
       exhibitSamples.marksIn(exhibitSamples.script(await theExhibit())),
     workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
