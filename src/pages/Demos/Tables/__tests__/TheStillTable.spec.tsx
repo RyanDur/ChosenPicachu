@@ -1,4 +1,5 @@
-import {render, screen, waitFor} from '@testing-library/react';
+import {fireEvent, render, screen, waitFor} from '@testing-library/react';
+import {maybe} from '@ryandur/sand';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses, tradeHistoryUnreachable} from '@__test_support/server';
@@ -7,6 +8,7 @@ import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {stillTable} from '../Builds/__test_support/still-table';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {numbersChoice, storyBuilt, tablesTab, widthsChoice} from '../__test_support';
+import {ReaderChoices, readerChose} from '../readerChose';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -138,6 +140,41 @@ describe('the numbers', () => {
     await numbersChoice.showOtherNumbers();
 
     await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 1 of 3'));
+  });
+});
+
+describe('the frame in Vanilla', () => {
+  const theFrame = async (): Promise<HTMLIFrameElement> => {
+    const frame = await screen.findByTitle('the still table, in vanilla');
+    expect(frame).toBeInstanceOf(HTMLIFrameElement);
+    return frame instanceof HTMLIFrameElement ? frame : document.createElement('iframe');
+  };
+
+  const choicesHeardBy = (frame: HTMLIFrameElement): ReaderChoices[] => {
+    const heard: ReaderChoices[] = [];
+    frame.contentWindow?.addEventListener('message', ({data}) => readerChose.heard(data).map(told => heard.push(told)));
+    return heard;
+  };
+
+  const builtAgain = (frame: HTMLIFrameElement): void => {
+    maybe(frame.contentDocument).map(framed => {
+      framed.body = framed.createElement('body');
+      fireEvent.load(frame);
+    });
+  };
+
+  test('tells its frame the reader’s choices again when the frame’s document is built again', async () => {
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
+    const frame = await theFrame();
+    const heard = choicesHeardBy(frame);
+    await waitFor(() => expect(heard).toHaveLength(1));
+
+    builtAgain(frame);
+
+    await waitFor(() => expect(heard).toEqual([
+      {widths: 'sized', numbers: 'set-2'},
+      {widths: 'sized', numbers: 'set-2'}
+    ]));
   });
 });
 

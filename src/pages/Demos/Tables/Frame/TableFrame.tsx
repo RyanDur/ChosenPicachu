@@ -61,9 +61,9 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   }).orElse(() => undefined), [frame, dispatchHeard, page]);
 
   useEffect(() => {
-    maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed =>
+    maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
       readerChoices.whenChosen(chose => framed.postMessage(readerChose.telling(chose), page.origin)));
-  }, [frame, readerChoices, page]);
+  }, [frame, body, readerChoices, page]);
 
   const stood = is(frame);
 
