@@ -9,7 +9,7 @@ import {chartCaption} from '../chart-caption';
 import {useShownCandles} from '../useShownCandles';
 import {PeriodMenu} from '../PeriodMenu';
 import {sparkline} from '../sparkline';
-import {Axes, axisExtent} from '../Axes';
+import {Axes, axisExtent, ChartAxes} from '../Axes';
 import '../chart-card.css';
 import './PriceChart.css';
 import {chartKinds} from '../chart-kinds';
@@ -41,20 +41,21 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
       <PeriodMenu id={`${id}-period`} kind="price"/>
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <Axes extent={extent}
-        kind="price"
-        headroomMilliseconds={2 * bucketMilliseconds}>
-        <svg className="sparkline" aria-hidden="true"
-          viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
-          preserveAspectRatio="none">
-          {notEmpty(points) && <line className="baseline drawn"
-            x1={0} y1={points[0].y}
-            x2={CHART_WIDTH} y2={points[0].y}/>}
-          <polyline className="trend side-line line-shadowed" points={trendPoints} fill="none" vectorEffect="non-scaling-stroke"/>
-          {notEmpty(points) && <circle className="marker side-dot" r={3}
-            style={{translate: `${points[points.length - 1].x}px ${points[points.length - 1].y}px`}}/>}
-        </svg>
-      </Axes>
+      <ChartAxes.Provider
+        value={{kind: 'price', extent, headroomMilliseconds: 2 * bucketMilliseconds, scaleText: money.wholeDollars}}>
+        <Axes>
+          <svg className="sparkline" aria-hidden="true"
+            viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
+            preserveAspectRatio="none">
+            {notEmpty(points) && <line className="baseline drawn"
+              x1={0} y1={points[0].y}
+              x2={CHART_WIDTH} y2={points[0].y}/>}
+            <polyline className="trend side-line line-shadowed" points={trendPoints} fill="none" vectorEffect="non-scaling-stroke"/>
+            {notEmpty(points) && <circle className="marker side-dot" r={3}
+              style={{translate: `${points[points.length - 1].x}px ${points[points.length - 1].y}px`}}/>}
+          </svg>
+        </Axes>
+      </ChartAxes.Provider>
       <p className="headline monospaced">{headline.quoted(({first, last}) => <>
         <data className="title bold ink" value={last}>{money.dollarsAndCents(last)}</data>
         <data className="side-ink" value={last - first}>{money.deltaLabel(first, last)}</data>

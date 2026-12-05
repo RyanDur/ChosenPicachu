@@ -3,7 +3,7 @@ import {FC, PropsWithChildren, useId} from 'react';
 import {notEmpty} from '@ryandur/sand';
 import {liveTrades, marketReads, money, periods} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
-import {Axes, axisExtent} from '../Axes';
+import {Axes, axisExtent, ChartAxes} from '../Axes';
 import {pressureShapes} from './pressure-shapes';
 import {PressureBars} from './PressureBars';
 import {ShapedPressure} from './ShapedPressure';
@@ -29,14 +29,19 @@ export const Pressure: FC<PropsWithChildren> = ({children}) => {
       {children}
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <Axes extent={axisExtent.of(pressures.map(pressure => pressure.openedAt), peak, -peak)} scaleText={money.bitcoin}
-        kind="pressure"
-        headroomMilliseconds={2 * bucketMilliseconds}>
-        <ShapedPressure.Provider
-          value={{pressures, bars, drawingWidth: CHART_WIDTH, drawingHeight: CHART_HEIGHT}}>
-          <PressureBars/>
-        </ShapedPressure.Provider>
-      </Axes>
+      <ChartAxes.Provider value={{
+        kind: 'pressure',
+        extent: axisExtent.of(pressures.map(pressure => pressure.openedAt), peak, -peak),
+        headroomMilliseconds: 2 * bucketMilliseconds,
+        scaleText: money.bitcoin
+      }}>
+        <Axes>
+          <ShapedPressure.Provider
+            value={{pressures, bars, drawingWidth: CHART_WIDTH, drawingHeight: CHART_HEIGHT}}>
+            <PressureBars/>
+          </ShapedPressure.Provider>
+        </Axes>
+      </ChartAxes.Provider>
       <figcaption className="chart-caption caption">
         {notEmpty(pressures)
           ? `${pressures.length} ${pressures.length === 1 ? 'minute' : 'minutes'} · up to the last ${liveTrades.cap.toLocaleString('en-US')} trades`

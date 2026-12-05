@@ -371,7 +371,7 @@ const CandlesStory: FC = () =>
           <Snippet label="TS" lines={[
             ...carve.between(candlesSource, 'const extent = axisExtent.ofCandles', 'const extent = axisExtent.ofCandles'), lines.blank,
             ...carve.unit(axisExtentSource, 'const ofCandles'), lines.blank,
-            ...carve.between(candlesSource, '<Axes extent', 'headroomMilliseconds={2 * bucketMilliseconds}>')
+            ...carve.between(candlesSource, '<ChartAxes.Provider', '<Axes>')
           ]}/>
         </Codes>
       </Step>
