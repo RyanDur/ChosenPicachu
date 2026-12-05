@@ -14,13 +14,15 @@ import {chartsBook} from '../charts-book';
 
 const drawingPart = chartsBook.drawTheChart;
 
-const scaling = carve.between(sparklineSource, '  const timeShown = ', '((at - from) / timeShown) * width;');
+const scaling = carve.between(sparklineSource, '  const prices = ',
+  'return series.map(timed => ({x: scaleX(timed.at), y: scaleY(timed.price)}));');
 
 const LinePlaces: FC = () => <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={scaling}/></PieceCode>
     <PieceNote when="Runs each time a trade arrives.">Builds the two scales once for each drawing, then runs them for
-      every point. The highest price lands at the top and the lowest at the bottom. Across, the buckets sit in order,
+      every point. The width, the height and the headroom come in from the drawing; part 1 asks for room for two more
+      buckets. The highest price lands at the top and the lowest at the bottom. Across, the buckets sit in order,
       with room left at the right for two more. When every price is the same, the line runs across the
       middle.</PieceNote>
   </Piece>
