@@ -34,7 +34,7 @@ export const Room: FC = () => {
   const {origin, motion} = useControls();
   const List = lists[origin][motion];
 
-  return <><ThePart value={part}><PartSection>
+  return <ThePart value={part}><PartSection>
     <DragSortIntroduction/>
     <ListItemThatDrags/>
     <ExhibitRank.Provider value={2}>
@@ -46,5 +46,5 @@ export const Room: FC = () => {
       <ListTutorials/>
     </ExhibitRank.Provider>
     <PartFoot/>
-  </PartSection></ThePart></>;
+  </PartSection></ThePart>;
 };
