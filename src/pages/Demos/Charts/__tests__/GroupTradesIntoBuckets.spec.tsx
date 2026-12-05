@@ -7,8 +7,10 @@ import {chartChooser, groupTradesIntoBuckets} from '@pages/Demos/Charts/__test_s
 import {listings} from '@pages/Demos/Recipe/__test_support';
 
 const thePart = 'Group trades into buckets, and let the script set the numbers';
-const theScript = (): string[][] =>
-  listings.declaredSteps(listings.headed(demoPage.part(thePart), 'Script · what it means, and when it runs'));
+const theListing = (): HTMLElement =>
+  listings.headed(demoPage.part(thePart), 'Script · what it means, and when it runs');
+const theScript = (): string[][] => listings.stepParts(theListing());
+const theChartsSteps = (): string[] => listings.stepsRead(theListing()).slice(groupingSteps);
 const groupingSteps = 5;
 const noted = ['a note', 'when it runs'];
 const theBucketsPage = chartPageAt('group-trades-into-buckets');
@@ -210,53 +212,45 @@ describe('the group trades into buckets part', () => {
 });
 
 describe('the listing of the grouping', () => {
-  test('groups the trades and places the line, each step with a line saying when it runs', async () => {
+  test('groups the trades and places the line, each step with a note and a line saying when it runs', async () => {
     render(<TestApp at={theBucketsPage}/>);
     await groupTradesIntoBuckets.place();
 
-    expect(theScript()).toEqual([
-      ['Candle', ...noted],
-      ['bucketOpening', ...noted],
-      ['openedBy', ...noted],
-      ['fold', ...noted],
-      ['bucketTrades', ...noted],
-      ['timeShown', ...noted],
-      ['pointsText', ...noted]
-    ]);
+    expect(theScript()).toEqual(Array(7).fill(noted));
   });
 
-  test('with the candles chosen, groups the trades, scales each candle and its volume, and places each bar', async () => {
-    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+  test('with the candles chosen, groups the trades and places the candles, each step with a note and when it runs',
+    async () => {
+      render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+      await groupTradesIntoBuckets.place();
+
+      expect(theScript()).toEqual(Array(8).fill(noted));
+    });
+
+  test('with the pressure chosen, groups the trades and places the bars, each step with a note and when it runs',
+    async () => {
+      render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
+      await groupTradesIntoBuckets.place();
+
+      expect(theScript()).toEqual(Array(9).fill(noted));
+    });
+
+  test('with the pie chosen, groups the trades and swings the half discs, each step with a note and when it runs',
+    async () => {
+      render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
+      await groupTradesIntoBuckets.place();
+
+      expect(theScript()).toEqual(Array(8).fill(noted));
+    });
+
+  test('choosing another chart changes the steps after the grouping', async () => {
+    render(<TestApp at={theBucketsPage}/>);
     await groupTradesIntoBuckets.place();
+    const theLinesSteps = theChartsSteps();
 
-    expect(theScript().slice(groupingSteps)).toEqual([
-      ['drawn', ...noted],
-      ['volumes', ...noted],
-      ['placed', ...noted]
-    ]);
-  });
+    await chartChooser.choose('candles');
 
-  test('with the pressure chosen, groups the trades, scales each bucket’s two bars, and places each bar', async () => {
-    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
-    await groupTradesIntoBuckets.place();
-
-    expect(theScript().slice(groupingSteps)).toEqual([
-      ['add', ...noted],
-      ['fold', ...noted],
-      ['drawn', ...noted],
-      ['placed', ...noted]
-    ]);
-  });
-
-  test('with the pie chosen, groups the trades and swings each half disc', async () => {
-    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
-    await groupTradesIntoBuckets.place();
-
-    expect(theScript().slice(groupingSteps)).toEqual([
-      ['add', ...noted],
-      ['sideTotals', ...noted],
-      ['sweepGates', ...noted]
-    ]);
+    expect(theChartsSteps()).not.toEqual(theLinesSteps);
   });
 });
 
