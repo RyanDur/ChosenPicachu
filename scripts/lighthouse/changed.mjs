@@ -18,14 +18,37 @@ const phoneAndDesktop = [
 ];
 
 // Lighthouse waits on a throttled phone for a longer quiet than Playwright's half second, so a chunk that a timer or a
-// slow fixture asks for late would be missed without a second settle
-const lateChunks = 3000;
+// slow fixture asks for late, or one that a late chunk imports, would be missed without a longer quiet of our own
+const quiet = 2000;
+const longestSettle = 10;
+const stageStarts = 60_000;
 
 const served = (site, port) => new Promise((resolve, reject) => {
-  const server = spawn('node', [join(here, 'server.mjs')], {env: {...process.env, STAGE_SITE: site, STAGE_PORT: String(port)}});
-  server.stdout.on('data', chunk => String(chunk).includes('stub ready') && resolve(server));
-  server.on('exit', code => reject(new Error(`the stage for ${site} stopped with ${code}`)));
+  const server = spawn('node', [join(here, 'server.mjs')], {
+    env: {...process.env, STAGE_SITE: site, STAGE_PORT: String(port)},
+    stdio: ['ignore', 'pipe', 'inherit']
+  });
+  const late = setTimeout(() => {
+    server.kill();
+    reject(new Error(`the stage for ${site} was not ready in ${stageStarts} ms`));
+  }, stageStarts);
+  server.stdout.on('data', chunk => String(chunk).includes('stub ready') && (clearTimeout(late), resolve(server)));
+  server.on('exit', code => (clearTimeout(late), reject(new Error(`the stage for ${site} stopped with ${code}`))));
 });
+
+/**
+ * @param {string[]} requested
+ * @param {number} heard
+ * @param {number} rounds
+ * @param {import('@playwright/test').Page} page
+ * @returns {Promise<void>}
+ */
+const settled = async (requested, heard, rounds, page) => {
+  await page.waitForTimeout(quiet);
+  return requested.length === heard || rounds === longestSettle
+    ? undefined
+    : settled(requested, requested.length, rounds + 1, page);
+};
 
 // The context's requests, unlike the page's resource timing, include the service worker's own script and are not
 // cut off at the timing buffer's 250 entries
@@ -36,8 +59,7 @@ const sameSiteFetchedBy = async (browser, origin, path) => Promise.all(phoneAndD
   context.on('request', request => requested.push(request.url()));
   const page = await context.newPage();
   await page.goto(`${origin}${sitePath}${path}`, {waitUntil: 'networkidle'});
-  await page.waitForTimeout(lateChunks);
-  await page.waitForLoadState('networkidle');
+  await settled(requested, requested.length, 1, page);
   await context.close();
   return requested.filter(address => address.startsWith(`${origin}${sitePath}`));
 })).then(loads => [...new Set(loads.flat())]);
@@ -58,9 +80,11 @@ const sameOn = async (browser, builds, path) => {
 export const changed = async (headClient, baseClient) => {
   const builds = [{client: headClient, port: 4517}, {client: baseClient, port: 4518}]
     .map(build => ({...build, origin: `http://localhost:${build.port}`}));
-  const servers = await Promise.all(builds.map(({client, port}) => served(client, port)));
-  const browser = await chromium.launch();
+  const starting = builds.map(({client, port}) => served(client, port));
+  const launching = chromium.launch();
   try {
+    await Promise.all(starting);
+    const browser = await launching;
     const pages = budgeted();
     /** @type {(paths: string[]) => Promise<boolean[]>} */
     const sameInTurn = async paths => empty(paths) ? []
@@ -68,8 +92,8 @@ export const changed = async (headClient, baseClient) => {
     const same = await sameInTurn(pages.map(({path}) => path));
     return audited().filter((_, at) => not(same[at]));
   } finally {
-    await browser.close();
-    servers.forEach(server => server.kill());
+    await Promise.allSettled([launching.then(browser => browser.close())]);
+    (await Promise.allSettled(starting)).forEach(start => start.status === 'fulfilled' && start.value.kill());
   }
 };
 

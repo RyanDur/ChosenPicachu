@@ -9,7 +9,7 @@ on:
     - cron: '0 8 * * *'
   workflow_dispatch:
 concurrency:
-  group: checks-${{ github.event.pull_request.number || github.event_name }}
+  group: checks-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   changes:
@@ -146,6 +146,7 @@ jobs:
   audited:
     needs: build_test
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     container:
       image: mcr.microsoft.com/playwright:v1.64.1-noble
       options: --user 1001
@@ -190,12 +191,12 @@ jobs:
           every() { node --import ./scripts/node/imports-like-vite.mjs scripts/lighthouse/audited.mjs; }
           changes() {
             if [ -z "$BASE" ]; then
-              echo "A run on main audits every page" >> "$GITHUB_STEP_SUMMARY"
+              echo "A run outside a pull request audits every page" >> "$GITHUB_STEP_SUMMARY"
               every
               return
             fi
             git fetch --no-tags --depth=1 origin "$BASE" || return 1
-            if git diff --name-only "$BASE" HEAD | grep -qE '^(lighthouserc\.json|e2e/pages\.ts|scripts/lighthouse/|package-lock\.json|patches/|\.nvmrc|\.github/workflows/checks\.yml)'; then
+            if git diff --no-renames --name-only "$BASE" HEAD | grep -qE '^(lighthouserc\.json|e2e/pages\.ts|scripts/lighthouse/|package-lock\.json|patches/|\.nvmrc|\.github/workflows/checks\.yml)'; then
               echo "This pull request changes how pages are measured or which are, so every page is audited" >> "$GITHUB_STEP_SUMMARY"
               every
               return

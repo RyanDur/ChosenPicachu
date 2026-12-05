@@ -3,8 +3,7 @@ import {join} from 'node:path';
 
 const sitePath = '/ChosenPicachu/';
 
-// A built asset's name carries a hash of its content, and a sample's link carries the commit it was built from. Both
-// change with any commit while the page weighs the same, so both are blanked before two builds are compared.
+// The bundler names each asset with a hash of its content, which moves whenever anything it imports moves
 const contentHash = /-[\w-]{8}(\.\w+)$/;
 const builtCommit = /RyanDur\/ChosenPicachu\/blob\/[0-9a-f]{40}\//g;
 

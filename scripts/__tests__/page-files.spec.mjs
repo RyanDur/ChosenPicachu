@@ -1,4 +1,4 @@
-import {mkdirSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pageFiles} from '../lighthouse/page-files.mjs';
@@ -45,7 +45,7 @@ describe('a page file, made comparable across builds', () => {
 });
 
 describe('the file a page fetched', () => {
-  const client = join(tmpdir(), 'page-files-client');
+  const client = mkdtempSync(join(tmpdir(), 'page-files-'));
 
   beforeAll(() => {
     mkdirSync(join(client, 'demos', 'z index'), {recursive: true});
