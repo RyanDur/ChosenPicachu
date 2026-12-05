@@ -32,7 +32,8 @@ const told: Record<MakingRoom, Told> = {
       'the order is settled before we let go.',
     how: 'The orange lines mark a quarter in from each edge of an item’s box. A trade at the first touch would flip the ' +
       'order back and forth at the boundary, so a crossing counts only once the pointer is past the first line it ' +
-      'meets. Carrying the item back is only more crossings.'
+      'meets. Carrying the item back is only more crossings. If we cancel the drag, with Escape or by letting go ' +
+      'outside the list, the list goes back to the order it started in.'
   }
 };
 
