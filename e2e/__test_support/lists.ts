@@ -73,6 +73,13 @@ export const sortableList = (page: Page) => {
       await carryAcross(item, neighbor);
       await page.mouse.up();
     },
+    letGoInTheGapTheMomentItCrosses: async (item: string, neighbor: string): Promise<void> => {
+      await carryAcross(item, neighbor);
+      const first = await boxOf(items.first(), 'the first seat never stood');
+      const second = await boxOf(items.nth(1), 'the second seat never stood');
+      await page.mouse.move((first.x + first.width + second.x) / 2, first.y + first.height / 2);
+      await page.mouse.up();
+    },
     carry: async (item: string, onto: string): Promise<Carried> => {
       const from = await middleOf(await pressable(gripFor(item)));
       const to = await pastTheMiddleOf(seatOf(onto), from);
