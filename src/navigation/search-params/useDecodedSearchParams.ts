@@ -1,4 +1,4 @@
-import {NavigateOptions, useNavigate} from 'react-router';
+import {NavigateOptions, useLocation, useNavigate} from 'react-router';
 import {maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
@@ -52,8 +52,11 @@ export function useDecodedSearchParams<T extends DecodedValues>(
   const searchParams = useSearchParamsWithNewNames();
   const navigate = useNavigate();
   const shown = useSearchParamsOnceHydrated();
-  const goTo = (search: URLSearchParams, options?: NavigateOptions) =>
-    void navigate({search: addressQuery.fromParams(search)}, {...keepingThePlace, ...options});
+  const {hash} = useLocation();
+  const goTo = (search: URLSearchParams, options: NavigateOptions = {}) => void navigate(
+    {search: addressQuery.fromParams(search), hash: options.replace === true ? hash : ''},
+    {...keepingThePlace, ...options}
+  );
 
   return {
     ...defaults,

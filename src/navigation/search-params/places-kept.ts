@@ -1,8 +1,8 @@
 import {matchPath} from 'react-router';
 import {is, Maybe, maybe, not} from '@ryandur/sand';
-import * as schema from 'schemawax';
 import {Paths} from '../Paths';
 import {addressQuery} from './address-query';
+import {choicesAsWritten, ChoicesAsWritten} from './choicesAsWritten';
 
 const named = new Map<string, string>([
   [Paths.demos, 'demos-place'],
@@ -27,12 +27,9 @@ const carriedOn = (shown: URLSearchParams, from: string, to: string): URLSearchP
   return new URLSearchParams([...addressQuery.without(rewritten, shown), ...places]);
 };
 
-type PlacesLeft = Readonly<Partial<Record<string, string>>>;
-
-const leftIn = (tabbedPage: string, left: PlacesLeft): Maybe<string> =>
+const leftIn = (tabbedPage: string, left: ChoicesAsWritten): Maybe<string> =>
   maybe(named.get(tabbedPage)).mBind(name => maybe(left[name])).map(place => `${tabbedPage}${place}/`);
 
-const decoders: Readonly<Record<string, schema.Decoder<string>>> =
-  Object.fromEntries([...named.values()].map(name => [name, schema.string]));
+const names = [...named.values()];
 
-export const placesKept = {carriedOn, leftIn, decoders, names: [...named.values()]};
+export const placesKept = {carriedOn, leftIn, decoders: choicesAsWritten.decodersOf(names), names};

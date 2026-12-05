@@ -1,7 +1,5 @@
 import * as schema from 'schemawax';
 
-export type RetiredAsked = Readonly<Partial<Record<string, string>>>;
-
 export type RetiredDecoders = Readonly<Record<string, schema.Decoder<string>>>;
 
 export type Retiring = {
