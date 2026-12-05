@@ -30,6 +30,8 @@ import numberSetsPath from './Builds/StillTable/numberSets.ts?path';
 import choicesMessagePath from './choicesMessage.ts?path';
 import choicesAppliedMessagePath from './choicesAppliedMessage.ts?path';
 import storePath from '@components/store/store.ts?path';
+import marketRefusalPath from './Builds/market-refusal.ts?path';
+import readerSettingsPath from '../ReaderSettings/reader-settings.ts?path';
 import stillPartCssPath from './StillTablePart.css?path';
 import snapshotHookSource from './useMarketSnapshot.ts?sample';
 import recentTradesSource from '../Market/recent-trades.ts?sample';
@@ -248,9 +250,9 @@ const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, headerCellLookSource.path, rowHeaderLookSource.path, numberCellLookSource.path,
     snapshotHookSource.path, ...fetchCode, numberSetsPath, stillCss.path, stillPartCssPath,
     surfaceCssPath],
-  vanilla: [stillHtml.path, stillScriptPath, fillSource.path, framedFillSource.path, shownNumbersPath, storePath,
-    choicesMessagePath, choicesAppliedMessagePath, ...fetchCode, numberSetsPath, stillCss.path, stillPartCssPath,
-    surfaceCssPath]
+  vanilla: [stillHtml.path, stillScriptPath, fillSource.path, framedFillSource.path, marketRefusalPath,
+    shownNumbersPath, storePath, choicesMessagePath, choicesAppliedMessagePath, readerSettingsPath, ...fetchCode,
+    numberSetsPath, stillCss.path, stillPartCssPath, surfaceCssPath]
 };
 
 const TheCode: FC = () => {
