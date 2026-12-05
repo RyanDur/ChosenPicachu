@@ -1,5 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, demoTabs, dials, partsFold} from '@pages/Demos/__test_support';
 
 const readsAs = async (search: RegExp): Promise<void> => {
@@ -11,13 +12,10 @@ const buildThisFeature = 'z-index/lets-build-this-feature';
 const howPosition = 'z-index/how-position-places-a-box';
 
 describe('a link saved with the old name of a reader setting', () => {
-  test('opens at the pace it saved, and the pace dial writes the new name', async () => {
+  test('opens on Making room, on the drop, when it saved the retired lazy pace', async () => {
     render(<TestApp at={demosAt(dragSort, '?pace=lazy')}/>);
 
-    await readsAs(/^\?demos-pace=lazy$/);
-    expect(await dials.choice('pace', 'Lazy')).toBeChecked();
-    await dials.choose('pace', 'Eager');
-    await readsAs(/^\?demos-pace=eager$/);
+    await waitFor(() => expect(appAddress.shown()).toBe(demosAt('drag-and-drop/making-room', '?demos-makes-room=drop')));
   });
 
   test('opens with the origin it saved, and the origin dial writes the new name', async () => {

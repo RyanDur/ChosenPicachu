@@ -1,12 +1,10 @@
 import {FC, PropsWithChildren, ReactNode} from 'react';
 import {Defined} from '@pages/Demos/Recipe';
 
-export type Word = 'session' | 'crossing' | 'landing';
+export type Word = 'crossing';
 
 const definitions: Record<Word, ReactNode> = {
-  session: 'the platform’s drag, from dragstart to dragend: the part the browser does for you',
-  crossing: 'the moment the carried card passes far enough over a neighbor to trade places',
-  landing: 'the destination a lazy drag remembers instead of committing'
+  crossing: 'the moment the carried card passes far enough over a neighbor to trade places'
 };
 
 export const Term: FC<PropsWithChildren<{word: Word}>> = ({word, children}) =>

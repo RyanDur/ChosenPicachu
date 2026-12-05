@@ -38,6 +38,36 @@ describe('the drag sort tab’s fourth part, making room, on its own page', () =
   });
 });
 
+describe('a link saved with the drag sort tab’s retired pace dial', () => {
+  test('should open on this part making room as we hover, when it chose the eager pace', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=eager');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=hover'));
+  });
+
+  test('should open on this part making room on the drop, when it chose the lazy pace', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=lazy');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=drop'));
+  });
+
+  test('should keep the parts index as the reader left it', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-parts=hidden');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-parts=hidden&demos-makes-room=drop'));
+  });
+
+  test('should leave behind the tab’s other dials, which this part does not have', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-origin=keep&demos-motion=static');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=drop'));
+  });
+});
+
 describe('the list that makes room', () => {
   test('should stand in the fourth part', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
