@@ -43,6 +43,8 @@ import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
 import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
 import axesSource from './Axes/Axes.tsx?sample';
 import axisExtentSource from './Axes/axisExtent.ts?sample';
+import chartAxesSource from './Axes/ChartAxes.ts?sample';
+import useChartAxesSource from './Axes/useChartAxes.ts?sample';
 import axesCss from './Axes/Axes.css?sample';
 import '../Recipe/Recipe.css';
 import {CarriedLink} from '@navigation/carried-link';
@@ -230,7 +232,11 @@ const PriceStory: FC = () =>
             ...carve.unit(axisExtentSource, 'const ofCandles'), lines.blank,
             ...carve.between(priceSource, 'const extent = axisExtent.ofCandles', 'const extent = axisExtent.ofCandles'),
             lines.blank,
-            ...carve.between(priceSource, '<ChartAxes.Provider', '<Axes>'), lines.blank,
+            ...carve.unit(chartAxesSource, 'export type ChartAxes'), lines.blank,
+            ...carve.unit(chartAxesSource, 'export const ChartAxes'), lines.blank,
+            ...carve.unit(useChartAxesSource, 'export const useChartAxes'), lines.blank,
+            ...carve.elided(carve.between(priceSource, '<ChartAxes.Provider', '</ChartAxes.Provider>'),
+              '<svg className="sparkline"', '</Axes>', '{/* …the line */}'), lines.blank,
             ...carve.unit(axesSource, 'export const Axes')
           ]}/>
           <Snippet label="CSS" lines={[
@@ -375,7 +381,8 @@ const CandlesStory: FC = () =>
           <Snippet label="TS" lines={[
             ...carve.between(candlesSource, 'const extent = axisExtent.ofCandles', 'const extent = axisExtent.ofCandles'), lines.blank,
             ...carve.unit(axisExtentSource, 'const ofCandles'), lines.blank,
-            ...carve.between(candlesSource, '<ChartAxes.Provider', '<Axes>')
+            ...carve.elided(carve.between(candlesSource, '<ChartAxes.Provider', '</ChartAxes.Provider>'),
+              '<ShapedCandles.Provider', '</Axes>', '{/* …the candles */}')
           ]}/>
         </Codes>
       </Step>
@@ -494,7 +501,9 @@ const PressureStory: FC = () =>
           ]}/>
           <Snippet label="TS" lines={[
             ...carve.between(pressureBarsSource, 'const {pressures', 'useContext(ShapedPressure);'), lines.blank,
-            ...carve.between(pressureSource, '<ChartAxes.Provider', '<Axes>'), lines.blank,
+            ...carve.elided(carve.elided(carve.between(pressureSource, '<ChartAxes.Provider', '</ChartAxes.Provider>'),
+              'extent: axisExtent.of', 'headroomMilliseconds', '/* …the extent */'),
+            '<ShapedPressure.Provider', '</Axes>', '{/* …the bars */}'), lines.blank,
             ...carve.unit(moneySource, 'const bitcoin = ')
           ]}/>
         </Codes>
