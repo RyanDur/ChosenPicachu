@@ -6,10 +6,10 @@ import {demoPage, demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_suppo
 import {listItemThatDrags} from '@pages/Demos/DragAndDrop/__test_support';
 
 describe('the drag sort tab’s first part, a list item that drags', () => {
-  test('should say in its head that it is part 1 of 4', async () => {
+  test('should say in its head that it is part 1 of 5', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await listItemThatDrags.place()).toHaveTextContent('Drag sort · part 1 of 4');
+    expect(await listItemThatDrags.place()).toHaveTextContent('Drag sort · part 1 of 5');
   });
 
   test('should be listed under what the browser already does', async () => {
@@ -19,11 +19,11 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
       .toEqual(['A list item that drags', 'Where it may land', 'The order changes']);
   });
 
-  test('should list making room under what we build on it', async () => {
+  test('should list making room and the item left behind under what we build on it', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(await listItemThatDrags.partsIn('What we build on it'))
-      .toEqual(['Making room: as we hover, or on the drop']);
+      .toEqual(['Making room: as we hover, or on the drop', 'The item left behind: keep it or hide it']);
   });
 
   test('should open at the top of its page, with the reader’s dials kept, when followed from the parts listed',
@@ -42,10 +42,10 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
     expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('A list item that drags');
   });
 
-  test('should say on its tab that its four parts take about thirteen minutes', async () => {
+  test('should say on its tab that its five parts take about fifteen minutes', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await demoPage.findSays('Four parts, about 13 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Five parts, about 15 minutes.')).toBeInTheDocument();
   });
 
   test('should lead back to the z-index tab', async () => {

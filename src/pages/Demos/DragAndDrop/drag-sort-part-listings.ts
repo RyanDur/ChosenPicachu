@@ -10,5 +10,9 @@ export const dragSortPartListings = {
   'making-room': {
     title: 'Making room: as we hover, or on the drop · Drag sort · Chosen Picachu',
     description: 'A list can change its order on the drop, or while the item is still in the air. This part builds both from what a drag event tells us.'
+  },
+  'the-item-left-behind': {
+    title: 'The item left behind: keep it or hide it · Drag sort · Chosen Picachu',
+    description: 'While an item is in the air, the list still shows it where it was. This part decides what that item looks like for the length of the drag.'
   }
 };

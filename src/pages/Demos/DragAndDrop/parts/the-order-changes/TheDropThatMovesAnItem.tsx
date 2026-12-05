@@ -103,7 +103,7 @@ export const TheDropThatMovesAnItem: FC = () => {
       <p className="caption uppercase" aria-hidden="true">The drop</p>
       <PillGlider label="The drop" name="the-drop" choices={choices} chosen={drop} onChosen={choose}/>
       <ThreeItemsBehavior.Provider value={behaviors[drop]}>
-        <ThreeItemsContext><ThreeItemsWindow/></ThreeItemsContext>
+        <ThreeItemsContext><ThreeItemsWindow instruction="drag one item onto another"/></ThreeItemsContext>
       </ThreeItemsBehavior.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[drop]}/>
