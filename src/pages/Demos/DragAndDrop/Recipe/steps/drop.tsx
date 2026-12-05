@@ -45,9 +45,7 @@ export const AcceptTheDrop: FC = () => {
         refuses never reaches the handler. The browser deals with it as it would anywhere on the page, and for a link or
         a file that usually means opening it in the tab.</Says>
       <Says>When the list takes a drop, the handler also dispatches <code className="monospaced">dropped</code>, so
-        the reducer knows the drag landed. A drag that ends any other way dispatches
-        only <code className="monospaced">released</code>, and the reducer puts back the order it recorded at the
-        lift.</Says>
+        the reducer knows the drag landed.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
@@ -56,8 +54,7 @@ export const AcceptTheDrop: FC = () => {
         ...carve.unit(sources.dragSort, 'const accepts'), lines.blank,
         ...carve.between(itemSource, 'onDragOver={event => {', '    }}'), lines.blank,
         ...carve.unit(sources.dropTarget, 'const acceptsTheHeld'), lines.blank,
-        ...carve.between(sources.dragSort, "case 'dropped':", "case 'released':"), lines.blank,
-        ...carve.unit(sources.dragSort, 'const released')
+        ...carve.between(sources.dragSort, "case 'dropped':", "case 'released':")
       ]}/>
     </Codes>
   </Step>;

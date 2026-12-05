@@ -22,7 +22,9 @@ export const CommitCrossing: FC = () => {
       <Snippet label="TS" lines={[
         ...carve.unit(sources.crossing, 'const over'), lines.blank,
         ...carve.between(listSource, 'onDragOver={crossing.over(sort.held, sort.order)(item, index, neighborComesFirst =>', 'dispatch(dragSortChange.crossed(index, neighborComesFirst)))}'), lines.blank,
-        ...carve.unit(sources.dragSort, 'const crossed')
+        ...carve.unit(sources.dragSort, 'const crossed'), lines.blank,
+        ...carve.elided(carve.unit(sources.dragSort, 'const released'), 'slideStarts: wentBack', 'held: nothing()',
+          '// … and stops the slides this drag started, which only the animated list has')
       ]}/>
     </Codes>
   </Step>;

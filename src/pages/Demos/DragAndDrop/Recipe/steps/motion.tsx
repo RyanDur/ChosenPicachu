@@ -29,11 +29,17 @@ export const SlideCrossed: FC = () => {
         holds 0.15s.</Says>
       <Says>The slide has two names, <code className="monospaced">sliding-in</code> and <code className="monospaced">sliding-in-again</code>, and both run the same keyframes. A new start moves the item
         to the other name, so the browser starts the slide over even when the last one ended a moment before.</Says>
+      <Says>A drag that ends without a drop puts the order back, so the slides it started would run from places the
+        items no longer hold. The reducer keeps the items this drag set sliding
+        in <code className="monospaced">slidesThisDragStarted</code>, and <code className="monospaced">released</code> stops
+        only those, leaving any slide an earlier drop started.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
         ...carve.unit(sources.slideStarts, 'const afterCrossing'), lines.blank,
         ...carve.unit(sources.dragSort, 'const crossed'), lines.blank,
+        ...carve.unit(sources.slideStarts, 'const stopped'), lines.blank,
+        ...carve.between(sources.dragSort, 'slideStarts: wentBack(sort)', 'slidesThisDragStarted: [],'), lines.blank,
         ...carve.unit(sources.itemSlide, 'export const itemSlide'), lines.blank,
         ...carve.between(listSource, 'const slide = itemSlide(', 'style={slide.startingPlace()}')
       ]}/>
