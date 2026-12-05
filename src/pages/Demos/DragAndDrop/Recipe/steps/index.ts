@@ -5,7 +5,7 @@ export {AcceptTheDrop} from './drop';
 export {InnerHalf} from './zone';
 export {RoadEnd} from './end';
 export {StraightToOrder} from './order';
-export {CommitCrossing} from './pace';
+export {CommitCrossing} from './commit';
 export {FadeOrigin} from './shroud';
 export {KeepStanding} from './stand';
 export {SlideCrossed} from './motion';
