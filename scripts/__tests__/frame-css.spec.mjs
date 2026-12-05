@@ -1,5 +1,11 @@
+import {readFileSync} from 'node:fs';
+import {maybe} from '@ryandur/sand';
 import {describe, expect, it} from 'vitest';
+import {customMedia} from '../customMedia.mjs';
 import {forTheSiteBrowsers} from '../frame-css.cjs';
+
+const phone = maybe(/@custom-media --phone ([^;]+);/.exec(readFileSync(customMedia.definedIn, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')))
+  .map(([, query]) => query).orElse('');
 
 describe('a frame’s style sheet', () => {
   it('should carry the prefixes the site’s browsers need', () => {
@@ -8,7 +14,7 @@ describe('a frame’s style sheet', () => {
 
   it('should write out the phone query wherever it reads (--phone)', () => {
     expect(forTheSiteBrowsers('a.css', '@media (--phone) { .held { order: 1 } }'))
-      .toContain('@media (width <= 600px), (width <= 1100px) and (height <= 600px)');
+      .toContain(`@media ${phone} {`);
   });
 
   it('should keep the rules inside a query that reads (--phone)', () => {
