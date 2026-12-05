@@ -192,6 +192,13 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await tablesTab.recipe('Order the rows by a measure')).toBeVisible();
   });
 
+  test('should open the first tutorial it names, when it names two', async () => {
+    const old = demosAt('tables', '?tut=resize&tut=menu');
+    render(<TestApp at={old}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/resize'));
+  });
+
   test('should open the tutorial in the build the address carries', async () => {
     const old = demosAt('tables', '?tut=resize&world=vanilla');
     render(<TestApp at={old}/>);

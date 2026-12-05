@@ -62,6 +62,13 @@ describe('a link saved with the drag sort tab’s retired pace dial', () => {
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=drop'));
   });
 
+  test('should follow the first pace a link chose, when it chose two', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-pace=eager');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=drop'));
+  });
+
   test('should keep the parts index as the reader left it', async () => {
     const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-parts=hidden');
     render(<TestApp at={from}/>);
