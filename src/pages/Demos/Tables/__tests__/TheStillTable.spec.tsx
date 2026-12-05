@@ -75,6 +75,13 @@ describe('the columns’ widths', () => {
       .toHaveTextContent('The columns are as wide as their numbers, and each new set of numbers moves them.');
   });
 
+  test('tells, sized by what is in them, where a trader would find the vwap column and what to try', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await screen.findByText('A trader reading the vwap column would find it in a new place after each '
+      + 'change. Choose “dealt by the style sheet” and press the button again.')).toBeInTheDocument();
+  });
+
   test('shows, sized by what is in them, one piece of CSS whose note says it is not the site’s code', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
@@ -96,6 +103,15 @@ describe('the columns’ widths', () => {
 
     expect(await widthsChoice.whatTheColumnsDid())
       .toHaveTextContent('The columns hold still. The numbers change inside them.');
+  });
+
+  test('tells, dealt by the style sheet, that a long number is cut short until a later part', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    await widthsChoice.choose('dealt by the style sheet');
+
+    expect(await screen.findByText('A number longer than its column is cut short, as the trader told us. '
+      + 'Part 9 lets them widen the column.')).toBeInTheDocument();
   });
 });
 
