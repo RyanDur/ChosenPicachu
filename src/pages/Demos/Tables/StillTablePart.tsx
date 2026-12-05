@@ -35,8 +35,7 @@ import snapshotHookSource from './useMarketSnapshot.ts?sample';
 import recentTradesSource from '../Market/recent-trades.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
 import cellsPath from '../Market/cells.ts?path';
-import {StillExhibit} from './StillExhibit';
-import {ExhibitFoot} from '../Exhibit';
+import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {stillExhibitName} from './stillExhibitName';
 import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {StillTableAsChosen} from './StillTableAsChosen';
@@ -268,11 +267,11 @@ const TheCode: FC = () => {
 export const StillTablePart: FC = () => <>
   <StoryThisPartBuilds/>
   <HowWeWillKnow/>
-  <StillExhibit>{opening}<StillTableChoices/><StillTableAsChosen/><TheCode/>
+  <Exhibit name={stillExhibitName}>{opening}<StillTableChoices/><StillTableAsChosen/><TheCode/>
     <WhatTheColumnsDid/>
     <ExhibitFoot><strong className="bold">{`${stillExhibitName}.`}</strong> Headers on both axes, columns sized by
       their numbers or dealt by the style sheet, and numbers from the exchange or a made-up set.</ExhibitFoot>
-  </StillExhibit>
+  </Exhibit>
   <WhatWePutInFrontOfTheTrader>A table with their periods and their measures, holding numbers that do not move yet.
     We go through the examples with them. We also ask two things the sketch left open: whether these are the measures
     they compare, and whether these are the periods they look back over. What they say confirms this story or changes
