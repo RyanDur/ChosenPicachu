@@ -24,6 +24,9 @@ const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, d
 export const ThreeItemsWindow: FC = () => {
   const {items: {order, sent}, dispatch} = useThreeItems();
   const behavior = useThreeItemsBehavior();
+  const letInWhileMakingRoom = (event: DragEvent<HTMLElement>): void => {
+    if (whatTheListDoes[behavior].makesRoom) event.preventDefault();
+  };
 
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">
@@ -34,9 +37,7 @@ export const ThreeItemsWindow: FC = () => {
         if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) {
           dispatch(threeItems.leftTheList);
         }
-      }} onDragOver={event => {
-        if (whatTheListDoes[behavior].makesRoom) event.preventDefault();
-      }} onDrop={event => {
+      }} onDragEnter={letInWhileMakingRoom} onDragOver={letInWhileMakingRoom} onDrop={event => {
         if (whatTheListDoes[behavior].makesRoom && event.target === event.currentTarget) {
           event.preventDefault();
           dispatch(threeItems.dropped('the list', nothing()));
@@ -46,6 +47,7 @@ export const ThreeItemsWindow: FC = () => {
           <li className={classNames('little-box plan-blue hairline-outline rounded-corners',
             whatTheListDoes[behavior].makesRoom && 'quarter-marked')}
           key={letter} draggable
+          onDragEnter={letInWhileMakingRoom}
           onDragStart={event => {
             event.dataTransfer.effectAllowed = 'move';
             event.dataTransfer.setData('text/plain', letter);
