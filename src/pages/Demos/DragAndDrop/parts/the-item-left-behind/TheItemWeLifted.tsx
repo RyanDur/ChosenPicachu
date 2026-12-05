@@ -44,7 +44,7 @@ const scripts: Record<LeftBehind, Line[]> = {
     lines.plain('  // … as before'),
     ...lines.marked([
       lines.plain('  requestAnimationFrame(() => {'),
-      lines.plain('    item.classList.add(\'left-behind\');'),
+      lines.plain('    if (lifted === name) item.classList.add(\'left-behind\');'),
       lines.plain('  });')
     ]),
     lines.plain('};'),
