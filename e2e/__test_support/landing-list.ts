@@ -2,6 +2,7 @@ import {expect, type Locator, type Page} from '@playwright/test';
 import {boxOf} from './box';
 import {pointerCarry} from './pointer-carry';
 import {siteFrame} from './site';
+import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 
 type HeldOver = {
   readonly carryOnTo: (item: string) => Promise<void>;
@@ -35,10 +36,14 @@ export const landingList = (page: Page, name: ExhibitName) => {
         await page.mouse.move(middle.x, middle.y, {steps: 12});
       },
       letGoBesideTheItems: async (): Promise<void> => {
-        const list = await boxOf(theWindow.getByRole('list'), 'the list never stood');
+        const theList = theWindow.getByRole('list');
+        const list = await boxOf(theList, 'the list never stood');
         const last = await boxOf(items.last(), 'the last item never stood');
         const besideIt = {x: (last.x + last.width + list.x + list.width) / 2, y: last.y + last.height / 2};
         await page.mouse.move(besideIt.x, besideIt.y, {steps: 12});
+        // the list hears only once the pointer is in its padding, so a dragover heard is one aimed at the list itself
+        await nudgeUntilADragoverIsHeard(page, theList,
+          [1, 0, 1, 0, 1, 0, 1, 0].map(nudge => ({x: besideIt.x, y: besideIt.y + nudge})));
         await page.mouse.up();
       },
       letGo: (): Promise<void> => page.mouse.up()

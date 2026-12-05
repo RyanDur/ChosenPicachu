@@ -1,9 +1,9 @@
-import {not} from '@ryandur/sand';
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
 import {pointerCarry} from './pointer-carry';
 import {fingertipMiss} from './finger';
 import {assertionPatience} from './patience';
+import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 
 type Carried = {
   readonly carryOnTo: (onto: string) => Promise<void>;
@@ -67,29 +67,12 @@ export const sortableList = (page: Page) => {
       const from = await middleOf(await pressable(gripFor(item)));
       const to = await pastTheMiddleOf(seatOf(onto), from);
       await pointerCarry(page, from, to);
-      // a drop only lands where the page has heard a dragover. CI's WebKit log showed why one move is not enough: a
-      // move onto an element the eager list has just put under the pointer fires dragenter and no dragover, and only a
-      // further move over the same element fires one. So the page listens first, and the pointer nudges within the
-      // target until it is heard. It nudges across the carry, not along it: along it, an aim that lands a pixel inside
-      // the edge of the item's letter crosses that edge on every nudge, and each crossing is a dragenter again.
-      await page.evaluate(() => {
-        delete document.documentElement.dataset.dragoverHeard;
-        document.addEventListener('dragover', () => {
-          document.documentElement.dataset.dragoverHeard = 'yes';
-        }, {once: true});
-      });
-      const nudges = [1, 0, 1, 0, 1, 0, 1, 0];
+      // CI's WebKit log showed a move onto an element the eager list has just put under the pointer fires dragenter
+      // and no dragover. The nudges go across the carry, not along it: along it, an aim that lands a pixel inside the
+      // edge of the item's letter crosses that edge on every nudge, and each crossing is a dragenter again.
       const acrossTheCarry = (nudge: number): {x: number; y: number} =>
         Math.abs(to.x - from.x) > Math.abs(to.y - from.y) ? {x: to.x, y: to.y + nudge} : {x: to.x + nudge, y: to.y};
-      let heard = false;
-      for (const nudge of nudges) {
-        if (heard) break;
-        const {x, y} = acrossTheCarry(nudge);
-        await page.mouse.move(x, y);
-        heard = await page.waitForFunction(() => 'dragoverHeard' in document.documentElement.dataset, undefined, {timeout: 250})
-          .then(() => true, () => false);
-      }
-      if (not(heard)) throw new Error(`no dragover was heard at the target after ${nudges.length} nudges`);
+      await nudgeUntilADragoverIsHeard(page, list, [1, 0, 1, 0, 1, 0, 1, 0].map(acrossTheCarry));
       let at = acrossTheCarry(1);
       return {
         carryOnTo: async (next: string): Promise<void> => {
