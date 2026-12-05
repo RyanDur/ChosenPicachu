@@ -106,7 +106,8 @@ describe('the chart, drawn by the feed', () => {
 
       expect(await groupTradesIntoBuckets.reads('Part 1 worked out these numbers from buckets we made up, again each '
         + 'time we added one. Now the script works them out from live trades, on every trade, and writes them onto the '
-        + 'shapes. The CSS has not changed, so each bar, candle and wedge slides to its new place by itself.'))
+        + 'shapes. The CSS still holds the transitions, so each bar, candle and wedge slides to its new place by '
+        + 'itself.'))
         .toBeInTheDocument();
     });
 
