@@ -1,18 +1,9 @@
 import {FC, PropsWithChildren} from 'react';
 import {format} from 'date-fns';
-import {money} from '../../Market';
-import {ChartKind} from '../../ReaderSettings';
 import {periodDisplay} from '../period-display';
 import {useDesk} from '../useDesk';
-import {AxisExtent} from './axisExtent';
+import {useChartAxes} from './useChartAxes';
 import './Axes.css';
-
-type Props = PropsWithChildren<{
-  extent: AxisExtent;
-  kind: ChartKind;
-  headroomMilliseconds?: number;
-  scaleText?: (value: number) => string;
-}>;
 
 const placed = (
   times: readonly number[],
@@ -24,10 +15,8 @@ const placed = (
   return ticks.map(at => ({at, along: shownMilliseconds === 0 ? 50 : ((at - from) / shownMilliseconds) * 100}));
 };
 
-export const Axes: FC<Props> = ({
-  extent, kind, headroomMilliseconds = 0,
-  scaleText = money.wholeDollars, children
-}) => {
+export const Axes: FC<PropsWithChildren> = ({children}) => {
+  const {kind, extent, headroomMilliseconds, scaleText} = useChartAxes();
   const period = useDesk().periodOf(kind);
   const ticksOf = periodDisplay.ticks[period];
   const timePattern = periodDisplay.timePattern[period];

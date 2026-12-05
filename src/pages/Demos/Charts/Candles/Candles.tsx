@@ -1,12 +1,12 @@
 import {Explainer} from '@components/Explainer';
 import {FC, PropsWithChildren, useId} from 'react';
-import {periodHistory} from '../../Market';
+import {money, periodHistory} from '../../Market';
 import {candleShapes} from './candle-shapes';
 import {chartCaption} from '../chart-caption';
 import {useShownCandles} from '../useShownCandles';
 import {Loading} from '@components/Loading';
 import {PeriodMenu} from '../PeriodMenu';
-import {Axes, axisExtent} from '../Axes';
+import {Axes, axisExtent, ChartAxes} from '../Axes';
 import '../chart-card.css';
 import './Candles.css';
 import {chartKinds} from '../chart-kinds';
@@ -37,21 +37,22 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
       <PeriodMenu id={`${id}-period`} kind="candles"/>
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <Axes extent={extent}
-        kind="candles"
-        headroomMilliseconds={2 * bucketMilliseconds}>
-        <ShapedCandles.Provider
-          value={{
-            candles,
-            bodies,
-            volumes,
-            drawingWidth: CHART_WIDTH,
-            candlesHeight: CANDLE_HEIGHT,
-            volumeHeight: VOLUME_HEIGHT
-          }}>
-          <Candlesticks/>
-        </ShapedCandles.Provider>
-      </Axes>
+      <ChartAxes.Provider
+        value={{kind: 'candles', extent, headroomMilliseconds: 2 * bucketMilliseconds, scaleText: money.wholeDollars}}>
+        <Axes>
+          <ShapedCandles.Provider
+            value={{
+              candles,
+              bodies,
+              volumes,
+              drawingWidth: CHART_WIDTH,
+              candlesHeight: CANDLE_HEIGHT,
+              volumeHeight: VOLUME_HEIGHT
+            }}>
+            <Candlesticks/>
+          </ShapedCandles.Provider>
+        </Axes>
+      </ChartAxes.Provider>
       {periodHistory.stillComing(fetchedPast) && <Loading className="chart-loading"/>}
       <figcaption className="chart-caption caption">{chartCaption.of(fetchedPast, candles.length, period)}</figcaption>
     </figure>

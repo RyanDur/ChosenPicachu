@@ -2,6 +2,8 @@ import {ChartKind, inOrder} from '../ReaderSettings';
 
 export type PeriodChartKind = Extract<ChartKind, 'price' | 'candles'>;
 
+export type AxesChartKind = Extract<ChartKind, 'price' | 'candles' | 'pressure'>;
+
 const names: Record<ChartKind, string> = {
   price: 'Price line',
   candles: 'Candles',
