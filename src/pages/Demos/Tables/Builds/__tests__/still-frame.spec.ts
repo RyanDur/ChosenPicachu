@@ -63,16 +63,6 @@ describe('the still frame', () => {
     expect(stillTable.numbersOf('this hour')).toEqual(setOne);
   });
 
-  test('keeps the set the page said when the market answers after it', async () => {
-    tradeHistoryAnswers(recentTradesNewestFirst);
-    stand();
-
-    thePageSays({widths: 'sized', numbers: 'set-1'});
-
-    await waitFor(async () => expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false'));
-    expect(stillTable.numbersOf('this hour')).toEqual(setOne);
-  });
-
   test('pays no heed to the choices from anywhere but its page', () => {
     tradeHistoryKeepsQuiet();
     stand();

@@ -1,0 +1,14 @@
+import {shownNumbers} from '../StillTable/Vanilla/shownNumbers';
+import {marketSnapshot} from '../StillTable/snapshot';
+
+const {initial, reduce} = shownNumbers.slice;
+
+describe('the numbers the still frame shows', () => {
+  test('stay on the set the reader chose when the market answers after it', () => {
+    const chose = reduce(initial, shownNumbers.readerChose('set-1'));
+
+    const answered = reduce(chose, shownNumbers.marketAnswered(marketSnapshot.waitingRows));
+
+    expect(shownNumbers.snapshotOf(answered)).toEqual(shownNumbers.snapshotOf(chose));
+  });
+});

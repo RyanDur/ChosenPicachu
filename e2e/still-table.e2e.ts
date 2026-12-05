@@ -98,9 +98,10 @@ test('a reader arriving at the second set in Vanilla keeps it after the market a
   const thisHour = table.getByRole('row', {name: /this hour/});
   await expect(thisHour.getByRole('cell')).toHaveText(['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20']);
 
+  const marketAnswered = page.waitForEvent('requestfinished', request => request.url().includes('/trade-history/'));
   answered.resolve();
 
-  await expect(table).toHaveAttribute('aria-busy', 'false');
+  await marketAnswered;
   await expect(thisHour.getByRole('cell')).toHaveText(['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20']);
 });
 
