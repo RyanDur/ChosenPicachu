@@ -1,12 +1,11 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {joinThePast, partFoot, pillSwitch, siteFrame} from './__test_support';
+import {joinThePast, partFoot, pillSwitch, siteFrame, stoppedClock} from './__test_support';
 
 const theOpening = new Date('2026-12-04T09:00:00Z');
 
 test('a reader follows the socket part on to the third, where the fetched candles meet the live ones at one minute', async ({page}) => {
-  await page.clock.install({time: theOpening});
-  await page.clock.pauseAt(theOpening);
+  await stoppedClock(page).at(theOpening);
   await page.goto('demos/charts/open-a-socket/');
   await siteFrame(page).hydrated();
 
@@ -22,8 +21,7 @@ test('a reader follows the socket part on to the third, where the fetched candle
 });
 
 test('a reader chooses “not fetched yet” and finds only the live minutes, kept in the address', async ({page}) => {
-  await page.clock.install({time: theOpening});
-  await page.clock.pauseAt(theOpening);
+  await stoppedClock(page).at(theOpening);
   await page.goto('demos/charts/join-the-past/');
   await siteFrame(page).hydrated();
 
