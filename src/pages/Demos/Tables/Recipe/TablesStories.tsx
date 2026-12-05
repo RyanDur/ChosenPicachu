@@ -5,8 +5,8 @@ import {TablePart, tableParts} from '../part-pages';
 import {tableTutorials, Tutorial} from '../tutorial-pages';
 import {tableStories, TableStory} from './table-stories';
 import {kickerLook} from './kickerLook';
-import {SoThat} from './SoThat';
-import {TraderSaid} from './TraderSaid';
+import {storyLines} from './story-lines';
+import {traderSaidLook} from './traderSaidLook';
 import './TablesStories.css';
 
 type Story = TableStory & {
@@ -71,8 +71,9 @@ export const TablesStories: FC = () => {
             <p className={kickerLook}>Story {index + 1}</p>
             <h3 className="large-body bold">{can}</h3>
           </hgroup>
-          <SoThat>{soThat}</SoThat>
-          <TraderSaid>{said}</TraderSaid>
+          <p className="paragraph">{storyLines.soThat} {soThat}.</p>
+          <p className="paragraph"><span className={traderSaidLook}>{storyLines.traderSaid}</span> <em
+            className="italic">“{said}”</em></p>
           <DemoLink className="paragraph reachable" to={builtAt}>Part {ordinal} builds this story</DemoLink>
         </li>)}
     </ol>
