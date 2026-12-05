@@ -20,13 +20,11 @@ const keptAndSet = (kept: [string, string][], chosen: Chosen): URLSearchParams =
   return new URLSearchParams([...replaced, ...added]);
 };
 
-const firstOfEach = (shown: URLSearchParams): Record<string, string> => Object.fromEntries([...shown].reverse());
-
 export type SearchParamDecoders<T> = {[K in keyof T]: schema.Decoder<T[K]>};
 
 const decodedFrom = <T>(decoders: SearchParamDecoders<T>, shown: URLSearchParams): Partial<T> => {
   const decoderByName = new Map(Object.entries<schema.Decoder<unknown>>(decoders));
-  const accepted = Object.fromEntries(Object.entries(firstOfEach(shown))
+  const accepted = Object.fromEntries(Object.entries(addressQuery.firstOfEach(shown))
     .filter(([name, value]) => maybe(decoderByName.get(name)).map(decoder => decoder.is(value)).orElse(false)));
   return schema.object({optional: decoders}).forceDecode(accepted);
 };

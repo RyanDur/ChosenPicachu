@@ -4,7 +4,8 @@ import {render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {appAddress} from '@__test_support/address';
 import * as schema from 'schemawax';
-import {numberParam, renamedNames, useDecodedSearchParams} from '@navigation/search-params';
+import {numberParam, renamedNames, useDecodedSearchParams, useSearchParamsObject} from '@navigation/search-params';
+import {CarriedLink} from '@navigation/carried-link';
 import {RenamingAsWritten} from '@navigation/renaming';
 import {StartedAgainOnceHydrated} from '@navigation/search-params/__test_support/StartedAgainOnceHydrated';
 import {decodedParams} from '@navigation/search-params/__test_support/decodedParams';
@@ -151,5 +152,19 @@ describe('search params keep every pair they are not asked to change', () => {
 
     await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
     expect(appAddress.search()).toHaveTextContent(/^\?search=&tab=harvard$/);
+  });
+});
+
+const NextPage: FC = () => {
+  const {searchFromShown} = useSearchParamsObject({page: numberParam, tab: schema.string});
+  return <CarriedLink to={`/${searchFromShown({page: 2})}`}>Next</CarriedLink>;
+};
+
+describe('a link built from the shown address', () => {
+  it('should carry the first value of a name the address repeats, the one the page shows', async () => {
+    render(<TestApp at="/?tab=harvard&page=1&tab=met"><NextPage/></TestApp>);
+
+    await userEvent.click(await screen.findByRole('link', {name: 'Next'}));
+    expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard&page=2$/);
   });
 });
