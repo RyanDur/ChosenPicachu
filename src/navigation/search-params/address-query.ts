@@ -15,5 +15,7 @@ export const addressQuery = {
     return empty(written) ? '' : `?${written}`;
   },
   without: (names: readonly string[], shown: URLSearchParams): URLSearchParams =>
-    new URLSearchParams([...shown].filter(([name]) => not(names.includes(name))))
+    new URLSearchParams([...shown].filter(([name]) => not(names.includes(name)))),
+  firstOfEach: (shown: URLSearchParams): Record<string, string> =>
+    Object.fromEntries([...shown].filter(([name], at, pairs) => pairs.findIndex(([first]) => first === name) === at))
 };
