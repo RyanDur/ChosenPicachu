@@ -5,6 +5,7 @@ import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
 import {framedFill} from '../StillTable/Vanilla';
 import {ReaderChoices, readerChose} from '../../readerChose';
+import {readerChoseApplied} from '../../readerChoseApplied';
 import {stillTable} from '../__test_support/still-table';
 
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -98,5 +99,18 @@ describe('the still frame', () => {
     thePageSays({widths: 'sized', numbers: 'set-1'});
 
     expect(screen.queryByText(refusal)).not.toBeInTheDocument();
+  });
+
+  test('tells its page it has applied the reader’s choices, with the set already in the table', async () => {
+    tradeHistoryKeepsQuiet();
+    stand();
+    const numbersWhenTold: string[][] = [];
+    window.addEventListener('message', ({data}) => {
+      if (readerChoseApplied.heard(data)) numbersWhenTold.push(stillTable.numbersOf('this hour'));
+    });
+
+    thePageSays({widths: 'sized', numbers: 'set-1'});
+
+    await waitFor(() => expect(numbersWhenTold).toContainEqual(setOne));
   });
 });
