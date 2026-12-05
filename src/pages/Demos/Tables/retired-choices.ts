@@ -1,7 +1,7 @@
 import * as schema from 'schemawax';
 import {Maybe, maybe} from '@ryandur/sand';
 import {retiring} from '../retiring';
-import {retiredAsked} from '../retiredAsked';
+import {firstAsked} from '../firstAsked';
 import {livingStories} from './living-stories';
 
 const tutorial = 'tut';
@@ -22,7 +22,7 @@ const askedNothing: schema.Output<typeof retiredAsks> = {};
 const listed = (value?: string): string[] => maybe(value).orElse('').split(',');
 
 const askedIn = (params: URLSearchParams): Asked => {
-  const read = retiredAsked(retiredAsks, params, askedNothing);
+  const read = firstAsked.decodedBy(retiredAsks, params, askedNothing);
   return {
     tutorial: maybe(read[tutorial]),
     openedStories: listed(read[openedStories]),

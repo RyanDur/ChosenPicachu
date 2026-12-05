@@ -3,7 +3,7 @@ import * as schema from 'schemawax';
 import {nothing, some} from '@ryandur/sand';
 import {addressQuery} from '@navigation/search-params';
 import {retiring} from '../retiring';
-import {retiredAsked} from '../retiredAsked';
+import {firstAsked} from '../firstAsked';
 import type {Mover} from '../movers';
 import {dragSortBook} from './drag-sort-book';
 import {MakingRoom, makingRoomSetting} from './parts/making-room';
@@ -28,7 +28,7 @@ const makingRoomOnTheDrop = (params: URLSearchParams): Path => ({
 });
 
 const lazyOnTheDragSortTab = (pathname: string, params: URLSearchParams): boolean =>
-  pathname === dragSortBook.listItemThatDrags.address && retiredAsked(retiredAsks, params, askedNothing)[key] === 'lazy';
+  pathname === dragSortBook.listItemThatDrags.address && firstAsked.decodedBy(retiredAsks, params, askedNothing)[key] === 'lazy';
 
 export const retiredPace: Mover = {
   movedFrom: (pathname, params) =>
