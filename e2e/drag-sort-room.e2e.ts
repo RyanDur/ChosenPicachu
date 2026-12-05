@@ -13,6 +13,15 @@ test('a list that makes room as we hover trades an item with its neighbor before
   await expect(list.items).toHaveText(['B', 'A', 'C']);
 });
 
+test('a list that makes room as we hover keeps the trade when the item is let go the moment it crosses', async ({page}) => {
+  await page.goto(makingRoom);
+  const list = landingList(page, 'The list that makes room');
+
+  await list.letGoTheMomentItCrosses('A', 'B');
+
+  await expect(list.items).toHaveText(['B', 'A', 'C']);
+});
+
 test('a list that makes room as we hover trades the two back when the item is carried back', async ({page}) => {
   await page.goto(makingRoom);
   const list = landingList(page, 'The list that makes room');

@@ -3,6 +3,7 @@ import {boxOf} from './box';
 import {pointerCarry} from './pointer-carry';
 import {siteFrame} from './site';
 import {nudgeUntilADragoverIsHeard} from './dragover-heard';
+import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
 
 type HeldOver = {
   readonly carryOnTo: (item: string) => Promise<void>;
@@ -50,6 +51,13 @@ export const landingList = (page: Page, name: ExhibitName) => {
   };
 
   return {
+    letGoTheMomentItCrosses: async (item: string, onto: string): Promise<void> => {
+      await siteFrame(page).hydrated();
+      await theWindow.scrollIntoViewIfNeeded();
+      const from = await middleOf(itemNamed(item));
+      await carryUntilTheOrderChanges(page, from, await middleOf(itemNamed(onto)), () => items.allInnerTexts());
+      await page.mouse.up();
+    },
     eventsSent,
     payload: exhibit.getByRole('status', {name: 'The payload during the drag:'}),
     items,
