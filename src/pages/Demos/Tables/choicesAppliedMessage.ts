@@ -5,7 +5,7 @@ type Applied = {readonly type: 'readerChoseApplied'};
 
 const message: schema.Decoder<Applied> = schema.object({required: {type: schema.literal('readerChoseApplied')}});
 
-const heard = (data: unknown): boolean => is(message.decode(data));
+const heard = (posted: unknown): boolean => is(message.decode(posted));
 
 const telling = (): Applied => ({type: 'readerChoseApplied'});
 
