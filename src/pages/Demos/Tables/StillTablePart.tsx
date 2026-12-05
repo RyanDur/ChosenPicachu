@@ -223,7 +223,7 @@ export const StillTablePart: FC = () => <>
   <HowWeWillKnow/>
   <StillExhibit>{opening}<StillTableInItsWorld/><TheCode/></StillExhibit>
   <WhatWePutInFrontOfTheTrader>A table with their periods and their measures, holding numbers that do not move yet.
-    We go through the three examples with them. We also ask two things the sketch left open: whether these are the
-    measures they compare, and whether these are the periods they look back over. What they say confirms this story or
-    changes it before we build the next.</WhatWePutInFrontOfTheTrader>
+    We go through the examples with them. We also ask two things the sketch left open: whether these are the measures
+    they compare, and whether these are the periods they look back over. What they say confirms this story or changes
+    it before we build the next.</WhatWePutInFrontOfTheTrader>
 </>;
