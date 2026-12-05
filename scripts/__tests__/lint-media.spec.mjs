@@ -228,6 +228,11 @@ describe('chosen/named-breakpoints', () => {
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
+  it('should refuse an import whose media list writes out a custom media spacing.css defines', async () => {
+    expect(await lineWarnings('@import url(x.css) (width <= 600px), (width <= 1100px) and (height <= 600px);'))
+      .toEqual([expect.stringContaining('write (--phone) in its place')]);
+  });
+
   it('should refuse a custom media defined outside spacing.css', async () => {
     expect(await lineWarnings('@custom-media --phone (width <= 1100px);'))
       .toEqual([expect.stringContaining('--phone is defined outside spacing.css')]);
