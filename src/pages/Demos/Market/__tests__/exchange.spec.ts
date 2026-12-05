@@ -150,10 +150,10 @@ describe('the exchange as middleware', () => {
   it('should drop the trades it holds and cancel the paint it asked for when the feed is released', async () => {
     coinbaseOnSubscribe(client => client.send(tradeFrame(100)));
     const paints: FrameRequestCallback[] = [];
-    const cancelled: number[] = [];
+    const canceled: number[] = [];
     const store = marketStore(exchange({tradeFeed: 'ws://exchange.test', tradeHistory: '', tradeProduct: 'BTC-USD'}, {
       requestAnimationFrame: paint => paints.push(paint),
-      cancelAnimationFrame: frame => cancelled.push(frame)
+      cancelAnimationFrame: frame => canceled.push(frame)
     }, () => undefined));
     store.dispatch(marketActions.feedRequested());
     await vi.waitFor(() => expect(paints).toHaveLength(1));
@@ -161,7 +161,7 @@ describe('the exchange as middleware', () => {
     store.dispatch(marketActions.feedReleased());
     paints.forEach(paint => paint(0));
 
-    expect(cancelled).toEqual([1]);
+    expect(canceled).toEqual([1]);
     expect(marketReads.liveTrades(store.state)).toHaveLength(0);
   });
 
