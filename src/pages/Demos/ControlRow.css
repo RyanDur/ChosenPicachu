@@ -1,10 +1,10 @@
-.buckets {
+.control-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--base);
 
-  .buckets-legend {
+  .control-row-legend {
     margin-block-end: var(--base-x-0_75);
   }
 }
