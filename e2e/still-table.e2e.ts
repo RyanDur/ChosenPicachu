@@ -39,3 +39,36 @@ test('a reader of the still table in Vanilla whose market refuses after the tabl
 
   await expect(stillTable.contentFrame().getByText('The market didn’t answer. Reload to try again.')).toBeVisible();
 });
+
+test('a reader of the still table in Vanilla who asks for other numbers finds the first set in its cells', async ({page}) => {
+  await market(page).answers();
+  await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
+  await siteFrame(page).hydrated();
+  const thisHour = page.getByTitle('the still table, in vanilla').contentFrame()
+    .getByRole('table', {name: 'Totals by lookback'}).getByRole('row', {name: /this hour/});
+  await expect(thisHour.getByRole('cell')).toHaveText(market(page).thisHour);
+
+  await page.getByRole('button', {name: 'show other numbers'}).click();
+
+  await expect(thisHour.getByRole('cell')).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
+});
+
+test('a reader arriving at the second set in Vanilla keeps it after the market answers', async ({page}) => {
+  const answered = Promise.withResolvers<void>();
+  await market(page).answers();
+  await page.route('**/trade-history/products/*/trades*', async route => {
+    await answered.promise;
+    await route.fallback();
+  });
+  await page.goto('demos/tables/the-still-table/?demos-world=vanilla&demos-numbers=set-2');
+  await siteFrame(page).hydrated();
+  const table = page.getByTitle('the still table, in vanilla').contentFrame()
+    .getByRole('table', {name: 'Totals by lookback'});
+  const thisHour = table.getByRole('row', {name: /this hour/});
+  await expect(thisHour.getByRole('cell')).toHaveText(['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20']);
+
+  answered.resolve();
+
+  await expect(table).toHaveAttribute('aria-busy', 'false');
+  await expect(thisHour.getByRole('cell')).toHaveText(['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20']);
+});

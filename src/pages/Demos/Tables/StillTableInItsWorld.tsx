@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, useMemo} from 'react';
 import {useControls} from '../Controls';
 import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from './Builds/StillTable';
 import {marketRefusal} from './Builds';
@@ -18,7 +18,15 @@ const ReactStillTable: FC = () =>
     <Refusal/>
   </TableSnapshot>;
 
+const VanillaStillTable: FC = () => {
+  const {widths, numbers} = useControls();
+  const readerChoices = useMemo(() => ({widths, numbers}), [widths, numbers]);
+  return <TableFrameSource value={stillTableFrame}>
+    <TableFrame readerChoices={readerChoices}><StillTable/></TableFrame>
+  </TableFrameSource>;
+};
+
 export const StillTableInItsWorld: FC = () => dials.world(useControls().world, {
   react: () => <ReactStillTable/>,
-  vanilla: () => <TableFrameSource value={stillTableFrame}><TableFrame><StillTable/></TableFrame></TableFrameSource>
+  vanilla: () => <VanillaStillTable/>
 });

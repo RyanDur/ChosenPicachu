@@ -1,0 +1,25 @@
+import * as schema from 'schemawax';
+import {maybe, Maybe} from '@ryandur/sand';
+import {NumbersShown, readerSettings, Widths} from '../ReaderSettings';
+
+export type ReaderChoices = {readonly widths: Widths; readonly numbers: NumbersShown};
+
+type Chose = {readonly type: 'readerChose'; readonly chose: ReaderChoices};
+
+const message: schema.Decoder<Chose> = schema.object({
+  required: {
+    type: schema.literal('readerChose'),
+    chose: schema.object({
+      required: {
+        widths: readerSettings.decoders['demos-widths'],
+        numbers: readerSettings.decoders['demos-numbers']
+      }
+    })
+  }
+});
+
+const heard = (data: unknown): Maybe<ReaderChoices> => maybe(message.decode(data)).map(({chose}) => chose);
+
+const telling = (chose: ReaderChoices): Chose => ({type: 'readerChose', chose});
+
+export const readerChose = {heard, telling};
