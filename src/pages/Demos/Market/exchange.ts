@@ -173,7 +173,7 @@ const opened = (
   ...feed.either(address => [streamOf({address, product}, paints, dispatch, onTrouble)], () => [])
 ];
 
-type Open = {readonly closers: readonly Closer[]; readonly asked: ReadonlyMap<Period, Closer>};
+type OpenFeeds = {readonly closers: readonly Closer[]; readonly asked: ReadonlyMap<Period, Closer>};
 
 type Opening =
   | {readonly type: 'feedsOpened'; readonly closers: readonly Closer[]}
@@ -184,35 +184,35 @@ const feedsOpened = (closers: readonly Closer[]): Opening => ({type: 'feedsOpene
 const candlesAskedFor = (period: Period, close: Closer): Opening => ({type: 'candlesAskedFor', period, close});
 const released = (): Opening => ({type: 'released'});
 
-const nothingOpen: Open = {closers: [], asked: new Map()};
+const noFeeds: OpenFeeds = {closers: [], asked: new Map()};
 
-const opening = (state: Open, action: Opening): Open => {
+const opening = (state: OpenFeeds, action: Opening): OpenFeeds => {
   switch (action.type) {
     case 'feedsOpened':
       return {...state, closers: action.closers};
     case 'candlesAskedFor':
       return {...state, asked: new Map([...state.asked, [action.period, action.close]])};
     case 'released':
-      return nothingOpen;
+      return noFeeds;
   }
 };
 
 export const exchange = (environment: Exchange, paints: Paints, onTrouble: Trouble): MarketMiddleware => api => {
   const market = configured(environment);
-  const open = store<Open, Opening>({slice: {initial: nothingOpen, reduce: opening}});
+  const feeds = store<OpenFeeds, Opening>({slice: {initial: noFeeds, reduce: opening}});
   return next => action => {
     next(action);
     switch (action.type) {
       case 'feedRequested':
-        open.dispatch(feedsOpened(opened(market, paints, api.dispatch, onTrouble)));
+        feeds.dispatch(feedsOpened(opened(market, paints, api.dispatch, onTrouble)));
         break;
       case 'feedReleased':
-        [...open.state.closers, ...open.state.asked.values()].forEach(close => close());
-        open.dispatch(released());
+        [...feeds.state.closers, ...feeds.state.asked.values()].forEach(close => close());
+        feeds.dispatch(released());
         break;
       case 'candlesAsked':
-        maybe(open.state.asked.get(action.period)).map(close => close());
-        open.dispatch(candlesAskedFor(action.period, candlesFor(market, action.period, api.dispatch, onTrouble)));
+        maybe(feeds.state.asked.get(action.period)).map(close => close());
+        feeds.dispatch(candlesAskedFor(action.period, candlesFor(market, action.period, api.dispatch, onTrouble)));
         break;
       default:
         break;
