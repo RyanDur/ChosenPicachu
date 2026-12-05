@@ -16,9 +16,9 @@ const phoneAndDesktop = [
 
 // Lighthouse waits on a throttled phone for a longer quiet than Playwright's half second, so a chunk that a timer or a
 // slow fixture asks for late, or one that a late chunk imports, would be missed without a longer quiet of our own
-const quiet = 2000;
-const longestSettle = 10;
-const stageStarts = 60_000;
+const quietMilliseconds = 2000;
+const mostQuietRounds = 10;
+const stageStartMilliseconds = 60_000;
 
 const served = (site, port) => new Promise((resolve, reject) => {
   const server = spawn('node', [join(here, 'server.mjs')], {
@@ -27,8 +27,8 @@ const served = (site, port) => new Promise((resolve, reject) => {
   });
   const late = setTimeout(() => {
     server.kill();
-    reject(new Error(`the stage for ${site} was not ready in ${stageStarts} ms`));
-  }, stageStarts);
+    reject(new Error(`the stage for ${site} was not ready in ${stageStartMilliseconds} ms`));
+  }, stageStartMilliseconds);
   server.stdout.on('data', chunk => String(chunk).includes('stub ready') && (clearTimeout(late), resolve(server)));
   server.on('exit', code => (clearTimeout(late), reject(new Error(`the stage for ${site} stopped with ${code}`))));
 });
@@ -41,8 +41,8 @@ const served = (site, port) => new Promise((resolve, reject) => {
  * @returns {Promise<void>}
  */
 const settled = async (requested, heard, rounds, page) => {
-  await page.waitForTimeout(quiet);
-  return requested.length === heard || rounds === longestSettle
+  await page.waitForTimeout(quietMilliseconds);
+  return requested.length === heard || rounds === mostQuietRounds
     ? undefined
     : settled(requested, requested.length, rounds + 1, page);
 };
