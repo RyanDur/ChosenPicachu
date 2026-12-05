@@ -35,7 +35,7 @@ type Given<T, D> = Partial<T> & Required<Pick<T, keyof D & keyof T>>;
 
 export type DecodedSearchParams<T, D> = Given<T, D> & {
   keep: (chosen: Partial<T>, options?: KeepOptions) => void;
-  drop: (names: readonly string[], options?: NavigateOptions) => void;
+  without: (names: readonly string[], options?: NavigateOptions) => void;
 };
 
 export function useDecodedSearchParams<T extends DecodedValues>(
@@ -60,6 +60,6 @@ export function useDecodedSearchParams<T extends DecodedValues>(
     ...decodedFrom(decoders, shown),
     keep: (chosen, {without: dropped = [], ...options} = {}) =>
       goTo(keptAndSet([...addressQuery.without(dropped, searchParams)], chosen), options),
-    drop: (names, options) => goTo(addressQuery.without(names, searchParams), options)
+    without: (names, options) => goTo(addressQuery.without(names, searchParams), options)
   };
 }

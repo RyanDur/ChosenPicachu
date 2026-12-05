@@ -95,7 +95,7 @@ const comparedWith = {
 };
 
 export const MenuInTheTopLayer: FC = () => {
-  const {'demos-card-one-z': cardOneZ, keep, drop} = useDecodedSearchParams({
+  const {'demos-card-one-z': cardOneZ, keep, without} = useDecodedSearchParams({
     'demos-card-one-z': schema.literalUnion('9999')
   });
   const raised = is(cardOneZ);
@@ -152,7 +152,7 @@ export const MenuInTheTopLayer: FC = () => {
         <input type="checkbox" checked={raised} disabled={not(hydrated)}
           onChange={({currentTarget}) => currentTarget.checked
             ? keep({'demos-card-one-z': '9999'})
-            : drop(['demos-card-one-z'])}/>
+            : without(['demos-card-one-z'])}/>
         <span>Curious whether a z-index changes any of this? Give card one <code
           className="monospaced">z-index: 9999</code>.</span>
       </label>

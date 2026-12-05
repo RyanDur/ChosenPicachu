@@ -4,14 +4,14 @@ import {useHydrated} from '@components';
 import {numberParam, useDecodedSearchParams} from '@navigation/search-params';
 
 export const StartedAgainOnceHydrated: FC = () => {
-  const {drop} = useDecodedSearchParams({'demos-buckets': numberParam});
+  const {without} = useDecodedSearchParams({'demos-buckets': numberParam});
   const hydrated = useHydrated();
   const [startedAgain, startAgain] = useState(false);
   useEffect(() => {
     if (hydrated && not(startedAgain)) {
       startAgain(true);
-      drop(['demos-buckets']);
+      without(['demos-buckets']);
     }
-  }, [hydrated, startedAgain, drop]);
+  }, [hydrated, startedAgain, without]);
   return null;
 };

@@ -65,7 +65,7 @@ const markup: Line[] = [
 const firstStep: Step = 'in-the-flow';
 
 export const ClearfixTray: FC = () => {
-  const {'demos-clearfix': chosen, keep, drop} = useDecodedSearchParams({
+  const {'demos-clearfix': chosen, keep, without} = useDecodedSearchParams({
     'demos-clearfix': schema.literalUnion('in-the-flow', 'float', 'the-clearfix', 'what-we-have-now')
   });
   const shown = maybe(chosen);
@@ -81,7 +81,7 @@ export const ClearfixTray: FC = () => {
       onToggle={({currentTarget}) => {
         if (currentTarget.open === isOpen) return;
         if (currentTarget.open) keep({'demos-clearfix': firstStep});
-        else drop(['demos-clearfix']);
+        else without(['demos-clearfix']);
       }}>
       <summary className="tray-opener button primary reachable">{isOpen ? 'Close' : 'Show me the clearfix'}</summary>
       <section className="tray-content">

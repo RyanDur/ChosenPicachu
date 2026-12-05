@@ -113,13 +113,13 @@ const emptiedWith: Readonly<Partial<Record<SettingName, readonly SettingName[]>>
 type ChoiceProps = {name: SettingName; value: string};
 
 const Choice: FC<PropsWithChildren<ChoiceProps>> = ({name, value, children}) => {
-  const {keep, drop, ...chosen} = useDecodedSearchParams(theSettings);
+  const {keep, without, ...chosen} = useDecodedSearchParams(theSettings);
   const emptyFills = Object.fromEntries(maybe(filledWith[name]).orElse([])
     .filter(([setting]) => not(has(chosen[setting]))));
   const hydrated = useHydrated();
   return <DemoButton type="button" aria-pressed={chosen[name] === value}
     disabled={not(hydrated)} className={choiceLook} onClick={() => chosen[name] === value
-      ? drop([name, ...maybe(emptiedWith[name]).orElse([])])
+      ? without([name, ...maybe(emptiedWith[name]).orElse([])])
       : keep({...emptyFills, [name]: value})}>
     {children}
   </DemoButton>;
@@ -239,7 +239,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
   const {
     'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, 'demos-banner-room': room,
     keep,
-    drop
+    without
   } = useDecodedSearchParams(theSettings);
   const [banners, dispatch] = useReducer(edgeBanners.reduce, edgeBanners.initial);
   if (not(has(goes)) && has(banners)) dispatch(edgeBannerChange.emptied());
@@ -262,9 +262,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
           className="lands-cell card hairline-outline pressed-filled ink attentive reachable"
           onClick={() => maybe(landing).either(
             chosen => chosen === lands
-              ? drop(['demos-banner-lands'])
+              ? without(['demos-banner-lands'])
               : keep({'demos-banner-lands': chosen}),
-            () => maybe(lands).map(() => drop(['demos-banner-lands'])))}/>)}
+            () => maybe(lands).map(() => without(['demos-banner-lands'])))}/>)}
         <output className="lands-name caption">{landingName.orElse('')}</output>
       </fieldset>
       <fieldset className="choices borderless">
