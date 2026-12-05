@@ -1,3 +1,4 @@
+import * as schema from 'schemawax';
 import {Maybe, maybe} from '@ryandur/sand';
 import {RetiredAsked, retiring} from '../retiring';
 import {livingStories} from './living-stories';
@@ -19,4 +20,6 @@ const askedIn = (asked: RetiredAsked): Asked => ({
   namedStories: listed(asked[livingStories.param])
 });
 
-export const retiredChoices = {askedIn, ...retiring([tutorial, openedStories, livingStories.param])};
+export const retiredChoices = {askedIn, ...retiring({
+  [tutorial]: schema.string, [openedStories]: schema.string, [livingStories.param]: schema.string
+})};
