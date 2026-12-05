@@ -123,7 +123,14 @@ const theDropMoves: Line[] = [lines.plain('    move(lifted, item.textContent);')
 
 const theDropEnds: Line[] = [lines.plain('  };')];
 
-const theDropCounts: Line[] = [lines.plain('    dropped = true;')];
+const theListTakesTheDrop: Line[] = [
+  lines.blank,
+  lines.plain('list.ondragover = (event) => event.preventDefault();'),
+  lines.plain('list.ondrop = (event) => {'),
+  lines.plain('  event.preventDefault();'),
+  lines.plain('  dropped = true;'),
+  lines.plain('};')
+];
 
 const theDrawing: Line[] = [
   lines.plain('  return [name, item];'),
@@ -142,7 +149,7 @@ const scripts: Record<MakingRoom, Line[]> = {
   hover: [
     ...theOrder, ...lines.marked(theLiftedAndWhereItStarted), ...theMove,
     ...lines.marked([...theLiftRemembersTheOrder, ...theLetGoPutsBackACancel]), ...theHover, ...lines.marked(theTrade),
-    ...theHoverEnds, ...theDropOpens, ...lines.marked(theDropCounts), ...theDropEnds, ...theDrawing
+    ...theHoverEnds, ...theDropOpens, ...theDropEnds, ...theDrawing, ...lines.marked(theListTakesTheDrop)
   ]
 };
 

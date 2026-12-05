@@ -34,6 +34,13 @@ export const ThreeItemsWindow: FC = () => {
         if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) {
           dispatch(threeItems.leftTheList);
         }
+      }} onDragOver={event => {
+        if (whatTheListDoes[behavior].makesRoom) event.preventDefault();
+      }} onDrop={event => {
+        if (whatTheListDoes[behavior].makesRoom && event.target === event.currentTarget) {
+          event.preventDefault();
+          dispatch(threeItems.dropped('the list', nothing()));
+        }
       }}>
         {order.map((letter, drawnAt) =>
           <li className={classNames('little-box plan-blue hairline-outline rounded-corners',
