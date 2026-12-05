@@ -53,7 +53,8 @@ const opening = <>
     down its column, or along its row. From that alone a screen reader can say which lookback and which measure a number
     belongs to, as its reader moves from cell to cell. We write no script for it.</p>
   <p className="paragraph">One choice is ours: how the columns get their widths. Left alone, the browser sizes each
-    column from what is in it, so a longer number widens its column and moves the ones beside it.</p>
+    column from what is in it, so a longer number widens its column and moves the ones beside it. The control below
+    shows both ways.</p>
   <p className="paragraph">Try it with the screen reader your computer already has. On a Mac, Command-F5 starts
     VoiceOver and stops it again. On Windows, Control-Windows-Enter starts Narrator. Move through the table’s cells,
     and each number is read with its lookback and its measure. <a
