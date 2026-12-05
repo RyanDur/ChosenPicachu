@@ -73,7 +73,7 @@ const toItsOwnAddress = (pathname: string, params: URLSearchParams, hash: string
     .map(tutorial => ({pathname: tableTutorials.addressOf(tutorial), search: addressQuery.from(params), hash: kept}));
 };
 
-export const tableMoves: Mover = {
+export const tablesOldLinks: Mover = {
   movedFrom: (pathname, params, hash) =>
     fromTheTab(pathname, params, hash).or(() => toItsOwnAddress(pathname, params, hash)),
   retired: retiredChoices

@@ -28,7 +28,7 @@ const makingRoomOnTheDrop = (params: URLSearchParams): Path => ({
 const lazyOnTheDragSortTab = (pathname: string, params: URLSearchParams): boolean =>
   pathname === dragSortBook.listItemThatDrags.address && firstAsked.decodedBy(retiredAsks, params, askedNothing)[key] === 'lazy';
 
-export const retiredPace: Mover = {
+export const dragSortOldLinks: Mover = {
   movedFrom: (pathname, params) =>
     lazyOnTheDragSortTab(pathname, params) ? some(makingRoomOnTheDrop(params)) : nothing(),
   retired: retiring([key])
