@@ -2,11 +2,7 @@ import {screen, within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {inDocumentOrder} from '@__test_support/reading-order';
 
-const sectionNames = [
-  'The story this part builds',
-  'How we will know it is done',
-  'What we put in front of the trader'
-];
+const sectionNames = ['How we will know it is done', 'What we put in front of the trader'];
 
 const linesIn = (section: HTMLElement): HTMLElement[] => [
   within(section).getByRole('heading', {level: 3}),
@@ -18,8 +14,7 @@ const textOf = (line: HTMLElement): string => line.textContent ?? '';
 const linesOf = (section: HTMLElement): string[] => linesIn(section).map(textOf);
 
 export const storyBuilt = {
-  card: async (): Promise<string[]> =>
-    linesOf(await screen.findByRole('region', {name: 'The story this part builds'})),
+  card: async (story: string): Promise<string[]> => linesOf(await screen.findByRole('region', {name: story})),
   howWeWillKnow: async (): Promise<string[]> => {
     const section = await screen.findByRole('region', {name: 'How we will know it is done'});
     const examples = within(section).getByRole('list');
@@ -30,8 +25,8 @@ export const storyBuilt = {
       .map(example => within(example).getAllByRole('strong').map(opening => opening.textContent)),
   whatWePutInFrontOfTheTrader: async (): Promise<string[]> =>
     linesOf(await screen.findByRole('region', {name: 'What we put in front of the trader'})),
-  inOrderAround: async (exhibit: string): Promise<string[]> =>
-    [await screen.findByRole('region', {name: exhibit}), ...sectionNames.map(name => screen.getByRole('region', {name}))]
+  inOrderAround: async (exhibit: string, story: string): Promise<string[]> =>
+    [await screen.findByRole('region', {name: exhibit}), ...[story, ...sectionNames].map(name => screen.getByRole('region', {name}))]
       .sort(inDocumentOrder)
       .map(region => computeAccessibleName(region))
 };

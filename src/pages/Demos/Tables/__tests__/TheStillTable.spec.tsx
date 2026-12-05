@@ -46,11 +46,13 @@ describe('the still table on its part', () => {
 });
 
 describe('the story part 4 builds', () => {
+  const theStory = 'The trader can read the market in a table';
+
   test('opens on the story as its heading, with the trader’s words', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.card()).toEqual([
+    expect(await storyBuilt.card(theStory)).toEqual([
       'The story this part builds',
       'The trader can read the market in a table',
       'so that the measures they compare for each lookback, the period they look back over, are in one place.',
@@ -94,8 +96,8 @@ describe('the story part 4 builds', () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.inOrderAround('The table, standing still')).toEqual([
-      'The story this part builds',
+    expect(await storyBuilt.inOrderAround('The table, standing still', theStory)).toEqual([
+      theStory,
       'How we will know it is done',
       'The table, standing still',
       'What we put in front of the trader'
