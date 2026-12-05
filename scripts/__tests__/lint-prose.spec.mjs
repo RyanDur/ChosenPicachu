@@ -211,7 +211,13 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       errors: [{messageId: 'beside'}]
     },
     {
-      name: 'should report a closing break with no fix when joining would pass the line limit',
+      name: 'should report a closing break after a held space when words sit between them',
+      code: 'const said = <p>\n  in <i>part{\' \'}\n  more\n  </i> carry\n</p>;',
+      output: 'const said = <p>\n  in <i>part more\n  </i> carry\n</p>;',
+      errors: [{messageId: 'beside'}, {messageId: 'beside'}]
+    },
+    {
+      name: 'should report a closing break with no fix, even when the joined line would pass the line limit',
       code: `const said = <p>\n  ${long} words <i>part\n  </i> carry\n</p>;`,
       output: null,
       errors: [{messageId: 'beside'}]

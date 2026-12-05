@@ -134,7 +134,7 @@ const breaksBetweenWords = {
         const closingBreak = written.match(breakAtTheEnd);
         const closesBeforeProseCarriesOn = at === siblings.length - 1 && has(closingBreak)
           && text.parent.type === 'JSXElement' && startsInline(text.parent)
-          && not(heldSpace(siblings[at - 1]) && breakAtTheStart.test(written));
+          && not(heldSpace(siblings[at - 1]) && breakAtTheStart.test(written) && whitespaceOnly.test(written));
         if (closesBeforeProseCarriesOn && proseCarriesOnPast(text.parent)) context.report({node: text, messageId: 'beside'});
         const joinedAfter = (showsWords(siblings[at - 1]) || selfClosingComponent(siblings[at - 1]))
           && breakThenWord.test(text.value);
