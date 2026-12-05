@@ -178,6 +178,12 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       errors: [{messageId: 'beside'}]
     },
     {
+      name: 'should report both a closing break and a word joined to the element before it in the same text',
+      code: 'const said = <p>\n  in <a href="/">part <b>x</b>\n  word\n  </a> carry\n</p>;',
+      output: 'const said = <p>\n  in <a href="/">part <b>x</b>\n  word</a> carry\n</p>;',
+      errors: [{messageId: 'beside'}, {messageId: 'joined'}]
+    },
+    {
       name: 'should keep a space written as an entity before a closing break and join only the break',
       code: 'const said = <p>\n  in <a href="/">part&#32;\n  </a> carry\n</p>;',
       output: 'const said = <p>\n  in <a href="/">part&#32;</a> carry\n</p>;',

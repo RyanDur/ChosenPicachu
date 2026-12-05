@@ -108,7 +108,7 @@ const breaksBetweenWords = {
           const from = source.getLocFromIndex(text.range[1] - closingBreak[0].length);
           const to = source.getLocFromIndex(text.range[1]);
           const joined = source.lines[from.line - 1].slice(0, from.column) + source.lines[to.line - 1].slice(to.column);
-          return context.report({
+          context.report({
             node: text,
             messageId: 'beside',
             fix: fits(joined, stringsOn(from.line) || stringsOn(to.line))
