@@ -76,8 +76,9 @@ const markupPieces: Record<World, ReactNode> = {
         part="why-the-popover-wins"/>. It writes the table with the browser’s own elements: a th for each header, a th to start each row, and a td for each number. <code className="monospaced">scope="col"</code> says
         a header names every cell under it, and <code className="monospaced">scope="row"</code> every cell beside it,
         so a screen reader says each number with its lookback and its measure. The rows come from the market, filled
-        once by the script below, and <code className="monospaced">aria-busy</code> tells a screen reader the numbers
-        are still on their way. The section around the table takes <code className="monospaced">tabindex="0"</code>,
+        by the script below, and <code className="monospaced">aria-busy</code> tells a screen reader the numbers
+        are still on their way. “Show other numbers” swaps in one of three made-up sets. The section around the table
+        takes <code className="monospaced">tabindex="0"</code>,
         so a keyboard can reach it and scroll a table wider than the page.</PieceNote>
     </Piece>
     <Piece>
@@ -120,9 +121,10 @@ const markupPieces: Record<World, ReactNode> = {
         lines.aside(`  ${eachMeasureInHtml}`), lines.plain('</tr>'),
         lines.aside('<!-- … one row for each lookback -->'), lines.plain('</tbody>')
       ]}/></PieceCode>
-      <PieceNote when={`Filled once, when the page loads. Part ${livePart} keeps it current.`}>The
+      <PieceNote when={'Filled when the page loads, and again at each press of “show other numbers”. '
+        + `Part ${livePart} keeps it current.`}>The
         body: one row for each lookback. Each row starts with a header cell of its own. <code
-        className="monospaced">scope="row"</code> says it names every cell beside it, so the lookback is said with each
+          className="monospaced">scope="row"</code> says it names every cell beside it, so the lookback is said with each
         number in the row. <code className="monospaced">hover-approached</code> tints the row under the
         pointer.</PieceNote>
     </Piece>
@@ -201,7 +203,8 @@ const scriptPieces: Record<World, ReactNode> = {
     {fetchPieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const write =')}/></PieceCode>
-      <PieceNote when="Runs once, when the answer arrives.">Each row’s cells take their numbers as text.</PieceNote>
+      <PieceNote when="Runs when the answer arrives, and again at each press of “show other numbers”.">Each row’s cells
+        take their numbers as text.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const fill =')}/></PieceCode>
