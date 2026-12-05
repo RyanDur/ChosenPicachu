@@ -42,6 +42,16 @@ export const sortableList = (page: Page) => {
       ? {x: along(box.x, box.width, from.x, middle.x), y: middle.y}
       : {x: middle.x, y: along(box.y, box.height, from.y, middle.y)};
   };
+  // the grip lets go when the drag begins, so draggable goes false long before the release; the drag's end reaching
+  // the page is what says React has handled the release
+  const letGoUntilTheDragEnds = async (): Promise<void> => {
+    await page.evaluate(() => {
+      Reflect.set(window, 'heardTheDragEnd', false);
+      document.addEventListener('dragend', () => Reflect.set(window, 'heardTheDragEnd', true), {once: true});
+    });
+    await page.mouse.up();
+    await page.waitForFunction(() => Reflect.get(window, 'heardTheDragEnd') === true);
+  };
   const carryAcross = async (item: string, neighbor: string): Promise<void> => {
     const from = await middleOf(await pressable(gripFor(item)));
     const past = await pastTheMiddleOf(seatOf(neighbor), from);
@@ -71,14 +81,14 @@ export const sortableList = (page: Page) => {
     },
     letGoTheMomentItCrosses: async (item: string, neighbor: string): Promise<void> => {
       await carryAcross(item, neighbor);
-      await page.mouse.up();
+      await letGoUntilTheDragEnds();
     },
     letGoInTheGapTheMomentItCrosses: async (item: string, neighbor: string): Promise<void> => {
       await carryAcross(item, neighbor);
       const first = await boxOf(items.first(), 'the first seat never stood');
       const second = await boxOf(items.nth(1), 'the second seat never stood');
       await page.mouse.move((first.x + first.width + second.x) / 2, first.y + first.height / 2);
-      await page.mouse.up();
+      await letGoUntilTheDragEnds();
     },
     carry: async (item: string, onto: string): Promise<Carried> => {
       const from = await middleOf(await pressable(gripFor(item)));
