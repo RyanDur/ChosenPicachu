@@ -19,7 +19,7 @@ type Buckets = {
 };
 
 export const useBuckets = (): Buckets => {
-  const {'demos-buckets': bucketsDrawn, keep, drop} = useDecodedSearchParams(
+  const {'demos-buckets': bucketsDrawn, keep, without} = useDecodedSearchParams(
     {'demos-buckets': boundedNumberParam(handDrawn.fewest, handDrawn.most)},
     {'demos-buckets': handDrawn.fewest});
   const allDrawn = bucketsDrawn === handDrawn.most;
@@ -33,6 +33,6 @@ export const useBuckets = (): Buckets => {
     addTheNextBucket: () => {
       if (not(allDrawn)) keep({'demos-buckets': bucketsDrawn + 1});
     },
-    startAgain: () => drop(['demos-buckets'])
+    startAgain: () => without(['demos-buckets'])
   };
 };

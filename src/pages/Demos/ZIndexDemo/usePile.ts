@@ -24,7 +24,7 @@ type Pile = {
 
 export const usePile = (): Pile => {
   const {
-    'demos-pile': pile, 'demos-raised': chosen, 'demos-lines': written, keep, drop
+    'demos-pile': pile, 'demos-raised': chosen, 'demos-lines': written, keep, without
   } = useDecodedSearchParams(
     {
       'demos-pile': schema.literalUnion('block', 'inline', 'overlap', 'z-index'),
@@ -43,7 +43,7 @@ export const usePile = (): Pile => {
     cardLines,
     moved: hydrated ? maybe(movedLine.decode(state)).map(({moved}) => moved) : nothing(),
     chooseStep: next => {
-      if (next === 'block') drop(['demos-pile', 'demos-raised']);
+      if (next === 'block') without(['demos-pile', 'demos-raised']);
       else if (next === 'z-index') keep({'demos-pile': next});
       else keep({'demos-pile': next}, {without: ['demos-raised']});
     },

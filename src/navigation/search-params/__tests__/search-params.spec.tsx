@@ -95,8 +95,8 @@ describe('an address saved with an old name', () => {
 });
 
 const ThePageDropped: FC = () => {
-  const {drop} = useDecodedSearchParams({page: numberParam});
-  return <button type="button" onClick={() => drop(['page'])}>Drop the page</button>;
+  const {without} = useDecodedSearchParams({page: numberParam});
+  return <button type="button" onClick={() => without(['page'])}>Drop the page</button>;
 };
 
 const HarvardChosen: FC = () => {

@@ -52,6 +52,6 @@ export function useSearchParamsObject<T extends DecodedValues>(
     searchFromShown,
     searchFromAddress,
     searchWithout,
-    removeSearchParams: decoded.drop
+    removeSearchParams: decoded.without
   };
 }
