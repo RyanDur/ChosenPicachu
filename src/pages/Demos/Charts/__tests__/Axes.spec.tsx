@@ -19,7 +19,7 @@ describe('the axes of a chart', () => {
   test('should write no price labels and no time marks before the first candle', () => {
     renderAxesOf([]);
 
-    expect(chartAxes.theChart('a chart')).toHaveTextContent(/^$/);
+    expect(chartAxes.of('a chart')).toHaveTextContent(/^$/);
   });
 
   test('should label the highest high, the midpoint and the lowest low once candles arrive', () => {
