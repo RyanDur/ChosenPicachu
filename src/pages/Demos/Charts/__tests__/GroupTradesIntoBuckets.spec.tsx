@@ -275,24 +275,30 @@ describe('the HTML since part 1', () => {
       + 'its style attribute.')).toBeInTheDocument();
   });
 
-  test('with the candles chosen, shows the bar’s markup with a note and when it is written', async () => {
+  test('with the candles chosen, shows the bar’s row, with its note and when it is written', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
     await groupTradesIntoBuckets.place();
 
+    expect(await groupTradesIntoBuckets.reads('The rect itself has not changed. Its four properties still arrive in '
+      + 'its style attribute.')).toBeInTheDocument();
     expect(theHtml()).toEqual([noted]);
   });
 
-  test('with the pressure chosen, shows the bar’s markup with a note and when it is written', async () => {
+  test('with the pressure chosen, shows the bar’s row, with its note and when it is written', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
     await groupTradesIntoBuckets.place();
 
+    expect(await groupTradesIntoBuckets.reads('The rect itself has not changed. Its four properties still arrive in '
+      + 'its style attribute.')).toBeInTheDocument();
     expect(theHtml()).toEqual([noted]);
   });
 
-  test('with the pie chosen, shows the wedges’ markup with a note and when it is written', async () => {
+  test('with the pie chosen, shows the wedges’ row, with its note and when it is written', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
     await groupTradesIntoBuckets.place();
 
+    expect(await groupTradesIntoBuckets.reads('The shapes have not changed. The turn and the two swings still arrive in '
+      + 'each element’s style attribute.')).toBeInTheDocument();
     expect(theHtml()).toEqual([noted]);
   });
 });
