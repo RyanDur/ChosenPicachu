@@ -320,11 +320,31 @@ describe('the HTML since part 1', () => {
     expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, unchanged.')).toBeInTheDocument();
   });
 
+  test('with the pressure chosen, says the CSS is part 1’s, unchanged', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
+
+    expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, unchanged.')).toBeInTheDocument();
+  });
+
+  test('with the pie chosen, says the CSS is part 1’s, unchanged', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
+
+    expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, unchanged.')).toBeInTheDocument();
+  });
+
   test('says the line’s markup is written again on every trade', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
     expect(await groupTradesIntoBuckets.reads('Written again on every trade.')).toBeInTheDocument();
   });
+
+  test('with the candles chosen, says the rect has not changed and its properties still arrive in its style',
+    async () => {
+      render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+
+      expect(await groupTradesIntoBuckets.reads('The rect itself has not changed. Its four properties still arrive '
+        + 'in its style attribute.')).toBeInTheDocument();
+    });
 
   test('with the candles chosen, says a bar changes when a trade lands in its bucket or moves the scale',
     async () => {
@@ -340,6 +360,14 @@ describe('the HTML since part 1', () => {
 
       expect(await groupTradesIntoBuckets.reads('Changes when a trade lands in its bucket or moves the scale.'))
         .toBeInTheDocument();
+    });
+
+  test('with the pie chosen, says the shapes have not changed and the turn and swings still arrive in their style',
+    async () => {
+      render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
+
+      expect(await groupTradesIntoBuckets.reads('The shapes have not changed. The turn and the two swings still '
+        + 'arrive in each element’s style attribute.')).toBeInTheDocument();
     });
 
   test('with the pie chosen, says the wedges are written again on every trade', async () => {
