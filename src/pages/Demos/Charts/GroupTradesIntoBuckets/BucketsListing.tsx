@@ -19,9 +19,9 @@ const scaling = carve.between(sparklineSource, '  const timeShown = ', '((at - f
 const LinePlaces: FC = () => <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={scaling}/></PieceCode>
-    <PieceNote when="Runs for every point, each time a trade arrives.">Turns a price and a time into a place in the
-      drawing. The highest price lands at the top and the lowest at the bottom. The time runs across, with room left at
-      the right for two more buckets. When every price is the same, the line runs across the middle.</PieceNote>
+    <PieceNote when="Runs each time a trade arrives.">Builds the two scales once for each drawing, then runs them for
+      every point. The highest price lands at the top and the lowest at the bottom. Across, the buckets sit in order,
+      with room left at the right for two more. When every price is the same, the line runs across the middle.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(handDrawnSource, 'const pointsText = ')}/></PieceCode>
