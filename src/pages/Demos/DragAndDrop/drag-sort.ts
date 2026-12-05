@@ -3,7 +3,9 @@ import {array} from '@components';
 import {DragSortChange} from './drag-sort-change';
 import {Places, SlideStarts, slideStarts} from './slide-starts';
 
-export type Report = {readonly item: string; readonly landedAt: number; readonly stayed: boolean};
+export type Outcome = 'moved' | 'stayed' | 'went back';
+
+export type Report = {readonly item: string; readonly landedAt: number; readonly outcome: Outcome};
 
 export type DragSort = {
   readonly order: readonly string[];
@@ -36,12 +38,12 @@ const moved = (
 ): DragSort => ({
   ...sort,
   order,
-  report: some({item, landedAt: order.indexOf(item), stayed: false}),
+  report: some<Report>({item, landedAt: order.indexOf(item), outcome: 'moved'}),
   slideStarts: sort.animated ? slideStarts.begun(sort.slideStarts, starts) : {}
 });
 
 const stayed = (sort: DragSort, item: string): DragSort =>
-  ({...sort, report: some({item, landedAt: sort.order.indexOf(item), stayed: true})});
+  ({...sort, report: some<Report>({item, landedAt: sort.order.indexOf(item), outcome: 'stayed'})});
 
 const sliding = (sort: DragSort, item: string): boolean => not(slideStarts.underway(sort.slideStarts, item).isNothing);
 
@@ -64,9 +66,18 @@ const stepped = (sort: DragSort, item: string, step: 1 | -1): DragSort => {
     : moved(sort, item, array.moveToIndex(to, item, sort.order), slideStarts.afterKeyboardStep(sort.order, item, step));
 };
 
+const changedSince = (before: readonly string[], after: readonly string[]): boolean =>
+  before.some((item, at) => after[at] !== item);
+
+const wentBack = (sort: DragSort): Maybe<Report> => sort.orderToPutBack.mBind(order =>
+  changedSince(order, sort.order)
+    ? sort.held.map((item): Report => ({item, landedAt: order.indexOf(item), outcome: 'went back'}))
+    : nothing());
+
 const released = (sort: DragSort): DragSort => ({
   ...sort,
   order: sort.orderToPutBack.orElse(sort.order),
+  report: wentBack(sort).or(() => sort.report),
   held: nothing(),
   orderToPutBack: nothing(),
   gripped: nothing()
