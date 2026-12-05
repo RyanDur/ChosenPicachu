@@ -92,6 +92,16 @@ test('Back from the story\'s page after a saved story link returns to the page t
   await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
 });
 
+test('a link saved to an old tables story with the drag sort tab\'s retired pace lands on the part that story is built in, in one move', async ({page}) => {
+  const trail = addressTrail(page);
+  const saved = '?demos-pace=lazy';
+  await page.goto(`demos/tables/${saved}#living-still-story`);
+
+  await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
+  await siteFrame(page).hydrated();
+  expect(trail.searchesAt('/demos/tables/')).toEqual([saved]);
+});
+
 test('a link saved to one story while the address named another lands on the part that story is built in', async ({page}) => {
   await page.goto('demos/tables/?living=flow#living-still-story');
 
