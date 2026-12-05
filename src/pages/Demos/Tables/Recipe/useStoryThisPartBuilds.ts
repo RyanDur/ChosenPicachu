@@ -1,6 +1,7 @@
 import {ReactNode} from 'react';
 import {maybe, Maybe} from '@ryandur/sand';
 import {useShownPart} from '../useShownPart';
+import {useShownTutorial} from '../useShownTutorial';
 import {Example, TableStory, tableStories} from './table-stories';
 
 const storyAt = (page: string): Maybe<TableStory> =>
@@ -12,7 +13,8 @@ type StoryThisPartBuilds = {
 };
 
 export const useStoryThisPartBuilds = (): StoryThisPartBuilds => {
-  const story = useShownPart().mBind(storyAt);
+  const tutorial = useShownTutorial();
+  const story = useShownPart().mBind(storyAt).or(() => tutorial.mBind(storyAt));
   return {
     drawn: draw => story.map(draw).orNull(),
     examplesDrawn: draw => story.mBind(({examples}) => maybe(examples)).map(draw).orNull()
