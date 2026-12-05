@@ -10,7 +10,8 @@ const ownText = (cell: Element): string =>
   ?? [...cell.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent ?? '').join('').trim();
 const lookbacks = (): HTMLElement[] => within(table()).getAllByRole('rowheader');
 const rowOf = (lookback: string): HTMLElement => {
-  const row = lookbacks().find(cell => ownText(cell) === lookback)?.closest('tr');
+  const row = within(table()).getAllByRole('row')
+    .find(each => within(each).queryAllByRole('rowheader').some(cell => ownText(cell) === lookback));
   if (row) return row;
   throw new Error(`no row for ${lookback}`);
 };
