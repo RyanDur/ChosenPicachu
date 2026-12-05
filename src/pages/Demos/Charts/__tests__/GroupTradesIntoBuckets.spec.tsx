@@ -276,6 +276,16 @@ describe('the HTML since part 1', () => {
     expect(theHtml()).toEqual([noted]);
   });
 
+  test('choosing the candles on the page changes the markup and its note to the bar’s', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+    await groupTradesIntoBuckets.place();
+
+    await chartChooser.choose('candles');
+
+    expect(await groupTradesIntoBuckets.reads('The rect itself has not changed. Its four properties still arrive in '
+      + 'its style attribute.')).toBeInTheDocument();
+  });
+
   test('with the candles chosen, shows the bar’s markup with a note and when it is written', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
     await groupTradesIntoBuckets.place();
