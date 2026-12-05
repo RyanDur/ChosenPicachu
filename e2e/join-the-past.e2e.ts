@@ -5,7 +5,7 @@ import {joinThePast, partFoot, pillSwitch, siteFrame, stoppedClock} from './__te
 const theOpening = new Date('2026-12-04T09:00:00Z');
 
 test('a reader follows the socket part on to the third, where the fetched candles meet the live ones at one minute', async ({page}) => {
-  await stoppedClock(page).at(theOpening);
+  await stoppedClock(page).showing(theOpening);
   await page.goto('demos/charts/open-a-socket/');
   await siteFrame(page).hydrated();
 
@@ -21,7 +21,7 @@ test('a reader follows the socket part on to the third, where the fetched candle
 });
 
 test('a reader chooses “not fetched yet” and finds only the live minutes, kept in the address', async ({page}) => {
-  await stoppedClock(page).at(theOpening);
+  await stoppedClock(page).showing(theOpening);
   await page.goto('demos/charts/join-the-past/');
   await siteFrame(page).hydrated();
 

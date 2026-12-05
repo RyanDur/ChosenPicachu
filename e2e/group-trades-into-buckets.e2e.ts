@@ -5,7 +5,7 @@ import {partFoot, pillSwitch, siteFrame, stoppedClock} from './__test_support';
 const theOpening = new Date('2026-12-04T09:00:00Z');
 
 test('a reader follows the join part on to the fourth, which groups trades into buckets', async ({page}) => {
-  await stoppedClock(page).at(theOpening);
+  await stoppedClock(page).showing(theOpening);
   await page.goto('demos/charts/join-the-past/');
   await siteFrame(page).hydrated();
 
@@ -18,7 +18,7 @@ test('a reader follows the join part on to the fourth, which groups trades into 
 });
 
 test('a reader waits with the connection open, and the trades that arrive start a new bucket', async ({page}) => {
-  await stoppedClock(page).at(theOpening);
+  await stoppedClock(page).showing(theOpening);
   await page.goto('demos/charts/group-trades-into-buckets/');
   await siteFrame(page).hydrated();
   const theChart = page.getByRole('region', {name: 'The chart, drawn by the feed'});
@@ -30,7 +30,7 @@ test('a reader waits with the connection open, and the trades that arrive start 
 });
 
 test('a reader chooses candles, and the feed draws its buckets as candles', async ({page}) => {
-  await stoppedClock(page).at(theOpening);
+  await stoppedClock(page).showing(theOpening);
   await page.goto('demos/charts/group-trades-into-buckets/');
   await siteFrame(page).hydrated();
 
