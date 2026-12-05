@@ -197,7 +197,7 @@ jobs:
             fi
             git fetch --no-tags --depth=1 origin "$BASE" || return 1
             changed_files=$(git diff --no-renames --name-only "$BASE" HEAD) || return 1
-            if grep -qE '^(lighthouserc\.json|e2e/pages\.ts|scripts/lighthouse/|package-lock\.json|patches/|\.nvmrc|\.github/workflows/checks\.yml)' <<< "$changed_files"; then
+            if printf '%s\n' "$changed_files" | grep -qE '^(lighthouserc\.json|e2e/pages\.ts|scripts/lighthouse/|package-lock\.json|patches/|\.nvmrc|\.github/workflows/checks\.yml)'; then
               echo "This pull request changes how pages are measured or which are, so every page is audited" >> "$GITHUB_STEP_SUMMARY"
               every
               return
