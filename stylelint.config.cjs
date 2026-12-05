@@ -1,5 +1,5 @@
 const {join} = require('node:path');
-const {namedBreakpoints, phoneQuery} = require('./scripts/lint/media.mjs');
+const {namedBreakpointsPlugin, phoneQueryCopiesPlugin} = require('./scripts/lint/media.mjs');
 const {motion} = require('./scripts/lint/motion.mjs');
 const {reducedMotionOnce} = require('./scripts/lint/reduced-motion.mjs');
 const {tokenRead} = require('./scripts/lint/tokens.mjs');
@@ -80,8 +80,8 @@ module.exports = {
   extends: ['stylelint-config-recommended'],
   plugins: [
     motion,
-    namedBreakpoints,
-    phoneQuery,
+    namedBreakpointsPlugin,
+    phoneQueryCopiesPlugin,
     reducedMotionOnce,
     tokenRead,
     'stylelint-declaration-strict-value',

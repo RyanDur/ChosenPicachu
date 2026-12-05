@@ -8,12 +8,12 @@ const theSite = join(import.meta.dirname, '..', '..', 'src');
 const theRepo = join(theSite, '..');
 
 /**
- * @param {import('postcss').Container} container
+ * @param {import('postcss').Container} sheetPart
  * @returns {import('postcss').AtRule[]}
  */
-const queriesIn = container => (container.nodes ?? []).flatMap(node => node.type === 'atrule'
-  ? [...(/^(media|container)$/.test(node.name) ? [node] : []), ...queriesIn(node)]
-  : 'nodes' in node ? queriesIn(node) : []);
+const queriesIn = sheetPart => (sheetPart.nodes ?? []).flatMap(child => child.type === 'atrule'
+  ? [...(/^(media|container)$/.test(child.name) ? [child] : []), ...queriesIn(child)]
+  : 'nodes' in child ? queriesIn(child) : []);
 
 /**
  * @param {string} query
@@ -170,6 +170,6 @@ const namedBreakpointsRule = (primary, {breakpointsFrom = join(theSite, 'styles'
 namedBreakpointsRule.ruleName = namedBreakpointsName;
 namedBreakpointsRule.messages = namedBreakpointsMessages;
 
-export const phoneQuery = stylelint.createPlugin(phoneQueryName, phoneQueryRule);
-export const namedBreakpoints = stylelint.createPlugin(namedBreakpointsName, namedBreakpointsRule);
-export const breakpointsHeld = {names: breakpointNames};
+export const phoneQueryCopiesPlugin = stylelint.createPlugin(phoneQueryName, phoneQueryRule);
+export const namedBreakpointsPlugin = stylelint.createPlugin(namedBreakpointsName, namedBreakpointsRule);
+export const breakpointsHeld = {names: breakpointNames, sheet: join(theSite, 'styles', 'spacing.css')};

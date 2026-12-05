@@ -1,7 +1,7 @@
 import {join} from 'node:path';
 import stylelint from 'stylelint';
 import {describe, expect, it} from 'vitest';
-import {namedBreakpoints, phoneQuery} from '../lint/media.mjs';
+import {namedBreakpointsPlugin, phoneQueryCopiesPlugin} from '../lint/media.mjs';
 
 const fixtures = join(import.meta.dirname, 'fixtures', 'media');
 
@@ -9,7 +9,7 @@ const warningsFor = async (code, rules) => {
   const {results: [{warnings}]} = await stylelint.lint({
     code,
     codeFilename: join(import.meta.dirname, '..', '..', 'src', 'a.css'),
-    config: {plugins: [phoneQuery, namedBreakpoints], rules}
+    config: {plugins: [phoneQueryCopiesPlugin, namedBreakpointsPlugin], rules}
   });
   return warnings.map(({text}) => text);
 };
@@ -84,7 +84,7 @@ describe('chosen/phone-query', () => {
     expect(await phoneWarnings('@media (width<=1100px) and (height<=500px) {}')).toHaveLength(1);
   });
 
-  it('should say so once when phoneQuery.ts holds no query it can read', async () => {
+  it('should say so once per sheet when phoneQuery.ts holds no query it can read', async () => {
     expect(await warningsFor('@media (width <= 600px) {}',
       {'chosen/phone-query': [true, {queryIn: join(fixtures, 'spacing.css')}]})).toEqual([expect.stringContaining('holds no phoneQuery')]);
   });
@@ -152,6 +152,10 @@ describe('chosen/named-breakpoints', () => {
     expect(await lineWarnings('@media (width <= calc(610px)) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
 
+  it('should refuse a breakpoint written with calc() over two lengths', async () => {
+    expect(await lineWarnings('@media (width <= calc(610px + 1px)) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
+  });
+
   it('should refuse a breakpoint written with min()', async () => {
     expect(await lineWarnings('@media (width <= min(610px, 50vw)) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
   });
@@ -214,7 +218,7 @@ describe('chosen/named-breakpoints', () => {
     const {results: [{warnings}]} = await stylelint.lint({
       code: '@container (width >= 92ch) {}',
       codeFilename: join(import.meta.dirname, '..', '..', 'src', 'b.css'),
-      config: {plugins: [namedBreakpoints], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing.css'), own: {'src/a.css': ['92ch']}}]}}
+      config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing.css'), own: {'src/a.css': ['92ch']}}]}}
     });
     expect(warnings).toHaveLength(1);
   });
@@ -223,7 +227,7 @@ describe('chosen/named-breakpoints', () => {
     const {results: [{warnings}]} = await stylelint.lint({
       code: ':root {}',
       codeFilename: join(fixtures, 'spacing.css'),
-      config: {plugins: [namedBreakpoints], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing.css'),
+      config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing.css'),
         own: {'src/BasePage.css': [], 'src/gone.css': ['92ch']}}]}}
     });
     expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('src/gone.css has its own breakpoints listed')]);
@@ -233,7 +237,7 @@ describe('chosen/named-breakpoints', () => {
     const {results: [{warnings}]} = await stylelint.lint({
       code: ':root {}',
       codeFilename: join(fixtures, 'spacing-short.css'),
-      config: {plugins: [namedBreakpoints], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing-short.css')}]}}
+      config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing-short.css')}]}}
     });
     expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('--phone-on-its-side is a named breakpoint')]);
   });
