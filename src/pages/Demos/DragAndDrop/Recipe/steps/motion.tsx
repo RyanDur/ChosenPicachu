@@ -1,12 +1,15 @@
 import {FC} from 'react';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
-import {MotionDial} from '../../../Controls';
-import {Codes, Mdn, Says, Snippet, DialStep, StepHeading, Want, Words, lines, carve, Sample} from '../../../Recipe';
+import {MotionDial, useControls} from '../../../Controls';
+import {Codes, Mdn, Says, Snippet, DialStep, StepHeading, Want, Words, lines, carve} from '../../../Recipe';
 import {sources} from './sources';
+import {listSources} from './listSources';
 
-export const SlideCrossed: FC<{listSource: Sample}> = ({listSource}) =>
-  <DialStep>
+export const SlideCrossed: FC = () => {
+  const {origin, motion} = useControls();
+  const listSource = listSources[origin][motion];
+  return <DialStep>
     <StepHeading title="Slide the crossed item into place"><MotionDial name="native-motion"/></StepHeading>
     <Words>
       <Want>A swap that jumps is hard to follow. A view transition, the browser’s way of animating a page from
@@ -44,3 +47,4 @@ export const SlideCrossed: FC<{listSource: Sample}> = ({listSource}) =>
       ]}/>
     </Codes>
   </DialStep>;
+};

@@ -1,8 +1,10 @@
 import {FC} from 'react';
+import {useControls} from '../../../Controls';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {sources} from './sources';
 import {dragSortBook} from '../../drag-sort-book';
 import {carve, Codes, Line, lines, Mdn, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
+import {listSources} from './listSources';
 
 const throughItsDrop = (carved: Line[]): Line[] => {
   const onDropAt = carved.findIndex(({text}) => text.includes('onDrop='));
@@ -15,8 +17,10 @@ const throughItsDrop = (carved: Line[]): Line[] => {
 
 const {whereItMayLand} = dragSortBook;
 
-export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({listSource, itemSource}) =>
-  <Step>
+export const AcceptTheDrop: FC<{itemSource: Sample}> = ({itemSource}) => {
+  const {origin, motion} = useControls();
+  const listSource = listSources[origin][motion];
+  return <Step>
     <StepHeading title="Accept a drop only from the list’s own items"/>
     <Words>
       <Want>The list takes a drop from one of its own items and refuses everything else dragged over it, such as a
@@ -56,3 +60,4 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
       ]}/>
     </Codes>
   </Step>;
+};

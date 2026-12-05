@@ -1,9 +1,12 @@
 import {FC} from 'react';
-import {MotionDial} from '../../../Controls';
-import {Codes, Sample, Says, Snippet, DialStep, StepHeading, Want, Words, lines, carve} from '../../../Recipe';
+import {MotionDial, useControls} from '../../../Controls';
+import {Codes, Says, Snippet, DialStep, StepHeading, Want, Words, lines, carve} from '../../../Recipe';
+import {listSources} from './listSources';
 
-export const DirectState: FC<{listSource: Sample}> = ({listSource}) =>
-  <DialStep>
+export const DirectState: FC = () => {
+  const {origin, motion} = useControls();
+  const listSource = listSources[origin][motion];
+  return <DialStep>
     <StepHeading title="Start the static list with motion off"><MotionDial name="native-motion"/></StepHeading>
     <Words>
       <Want>Motion is not free: it competes with the drag, costs a frame, and some readers ask for none.</Want>
@@ -17,3 +20,4 @@ export const DirectState: FC<{listSource: Sample}> = ({listSource}) =>
       ]}/>
     </Codes>
   </DialStep>;
+};

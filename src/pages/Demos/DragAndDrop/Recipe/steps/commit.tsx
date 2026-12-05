@@ -1,10 +1,14 @@
 import {FC} from 'react';
-import {carve, Codes, lines, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
+import {useControls} from '../../../Controls';
+import {carve, Codes, lines, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
 import {Term} from '../Term';
 import {sources} from './sources';
+import {listSources} from './listSources';
 
-export const CommitCrossing: FC<{listSource: Sample}> = ({listSource}) =>
-  <Step>
+export const CommitCrossing: FC = () => {
+  const {origin, motion} = useControls();
+  const listSource = listSources[origin][motion];
+  return <Step>
     <StepHeading title="Reorder at the crossing"/>
     <Words>
       <Want>You want the order to move as you drag; waiting for the drop hides the result until it is too late to change
@@ -24,3 +28,4 @@ export const CommitCrossing: FC<{listSource: Sample}> = ({listSource}) =>
       ]}/>
     </Codes>
   </Step>;
+};
