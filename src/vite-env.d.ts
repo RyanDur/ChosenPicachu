@@ -10,3 +10,8 @@ declare module '*?sample' {
   const sample: Sample;
   export default sample;
 }
+
+declare module '*?path' {
+  const path: string;
+  export default path;
+}

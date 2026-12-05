@@ -25,31 +25,31 @@ import cellsSource from '../Market/cells.ts?sample';
 import countsSource from '../Market/counts.ts?sample';
 import recentTradesSource from '../Market/recent-trades.ts?sample';
 import liveTradesSource from '../Market/live-trades.ts?sample';
-import marketReadSource from '../Market/Trading/useMarketRead.ts?sample';
-import marketRefusalSource from './Builds/market-refusal.ts?sample';
-import marketTroubleSource from './Builds/market-trouble.ts?sample';
-import stillSnapshotSource from './Builds/StillTable/snapshot.ts?sample';
-import tableSnapshotSource from './Builds/StillTable/table-snapshot.ts?sample';
-import useTableSnapshotSource from './Builds/StillTable/useTableSnapshot.ts?sample';
-import inItsWorldSource from './LiveTableInItsWorld.tsx?sample';
+import marketReadPath from '../Market/Trading/useMarketRead.ts?path';
+import marketRefusalPath from './Builds/market-refusal.ts?path';
+import marketTroublePath from './Builds/market-trouble.ts?path';
+import stillSnapshotPath from './Builds/StillTable/snapshot.ts?path';
+import tableSnapshotPath from './Builds/StillTable/table-snapshot.ts?path';
+import useTableSnapshotPath from './Builds/StillTable/useTableSnapshot.ts?path';
+import inItsWorldPath from './LiveTableInItsWorld.tsx?path';
 import liveTableSource from './Builds/LiveTable/LiveTable.tsx?sample';
 import liveSnapshotSource from './Builds/LiveTable/useLiveSnapshot.ts?sample';
-import liveHtml from './Builds/LiveTable/Vanilla/live-table.html?sample';
-import liveTableCss from './Builds/LiveTable/Vanilla/live-table.css?sample';
-import tradePathSaidSource from './Builds/trade-path-said.ts?sample';
-import tradePathCss from './Recipe/TradePath.css?sample';
-import tradePathSource from './Recipe/TradePath.tsx?sample';
-import tradePathStepLookSource from './Recipe/tradePathStepLook.ts?sample';
-import tradePathNameLookSource from './Recipe/tradePathNameLook.ts?sample';
-import tradePathSaysLookSource from './Recipe/tradePathSaysLook.ts?sample';
+import liveHtmlPath from './Builds/LiveTable/Vanilla/live-table.html?path';
+import liveTableCssPath from './Builds/LiveTable/Vanilla/live-table.css?path';
+import tradePathSaidPath from './Builds/trade-path-said.ts?path';
+import tradePathCssPath from './Recipe/TradePath.css?path';
+import tradePathComponentPath from './Recipe/TradePath.tsx?path';
+import tradePathStepLookPath from './Recipe/tradePathStepLook.ts?path';
+import tradePathNameLookPath from './Recipe/tradePathNameLook.ts?path';
+import tradePathSaysLookPath from './Recipe/tradePathSaysLook.ts?path';
 import fillSource from './Builds/LiveTable/Vanilla/fill.ts?sample';
 import numberCellSource from './Frame/Vanilla/table/number-cell.ts?sample';
-import headerCellLookSource from './Builds/StillTable/headerCellLook.ts?sample';
-import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
-import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';
-import directionWordSource from './DirectionWord.tsx?sample';
-import liveScriptSource from './Builds/LiveTable/Vanilla/live.main.ts?sample';
-import stillCss from './Builds/still-table.css?sample';
+import headerCellLookPath from './Builds/StillTable/headerCellLook.ts?path';
+import rowHeaderLookPath from './Builds/StillTable/rowHeaderLook.ts?path';
+import numberCellLookPath from './Builds/StillTable/numberCellLook.ts?path';
+import directionWordPath from './DirectionWord.tsx?path';
+import liveScriptPath from './Builds/LiveTable/Vanilla/live.main.ts?path';
+import stillCssPath from './Builds/still-table.css?path';
 import surfaceCss from '../../../styles/surface.css?sample';
 import {StoreRecipe, Term} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
@@ -205,14 +205,13 @@ const marketCode = [marketActionsSource, exchangeSource, liveTradesSource, recen
   marketStoreSource, heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource, countsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [inItsWorldSource, liveTableSource, tradePathSource, tradePathStepLookSource, tradePathNameLookSource,
-    tradePathSaysLookSource, tradePathSaidSource, headerCellLookSource, rowHeaderLookSource, numberCellLookSource,
-    directionWordSource, useTableSnapshotSource, tableSnapshotSource, liveSnapshotSource, marketReadSource,
-    stillSnapshotSource, ...marketCode, stillCss, tradePathCss, surfaceCss]
-    .map(({path}) => path),
-  vanilla: [liveHtml, liveScriptSource, fillSource, numberCellSource, ...marketCode, marketRefusalSource,
-    marketTroubleSource, tradePathSaidSource, stillCss, tradePathCss, liveTableCss, surfaceCss]
-    .map(({path}) => path)
+  react: [inItsWorldPath, liveTableSource.path, tradePathComponentPath, tradePathStepLookPath, tradePathNameLookPath,
+    tradePathSaysLookPath, tradePathSaidPath, headerCellLookPath, rowHeaderLookPath, numberCellLookPath,
+    directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveSnapshotSource.path, marketReadPath,
+    stillSnapshotPath, ...marketCode.map(({path}) => path), stillCssPath, tradePathCssPath, surfaceCss.path],
+  vanilla: [liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode.map(({path}) => path),
+    marketRefusalPath, marketTroublePath, tradePathSaidPath, stillCssPath, tradePathCssPath, liveTableCssPath,
+    surfaceCss.path]
 };
 
 const TheCode: FC = () => {

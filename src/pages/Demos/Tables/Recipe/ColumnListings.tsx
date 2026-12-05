@@ -34,7 +34,7 @@ import aggregationsSource from '../Aggregations/Aggregations.tsx?sample';
 import frameColumnsSource from '../Frame/Vanilla/table/columns.ts?sample';
 import frameHtml from '../Frame/table.html?sample';
 import eagerSource from '../Frame/Vanilla/Eager.ts?sample';
-import carrySource from '../Frame/Vanilla/table/carry.ts?sample';
+import carryPath from '../Frame/Vanilla/table/carry.ts?path';
 import bootSource from '../Frame/Vanilla/boot.ts?sample';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
@@ -269,8 +269,8 @@ const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, draggableColumnSource, aggregationsSource, rowSource, headersSource,
     placingSource, reportSource, sortableCss]
     .map(({path}) => path),
-  vanilla: [...sharedCode, eagerSource, carrySource, bootSource, frameColumnsSource, reportSource, sortableCss,
-    frameHtml].map(({path}) => path)
+  vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path,
+    frameColumnsSource.path, reportSource.path, sortableCss.path, frameHtml.path]
 };
 
 export const ColumnListings: FC = () => {

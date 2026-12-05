@@ -118,6 +118,31 @@ const sample = () => {
 };
 
 /** @returns {import('vite').Plugin} */
+const filePath = () => {
+  let root = process.cwd();
+  return {
+    name: 'file-path',
+    enforce: 'pre',
+    configResolved(config) {
+      root = config.root;
+    },
+    async resolveId(source, importer) {
+      if (source.endsWith('?path')) {
+        const resolved = await this.resolve(source.slice(0, -'?path'.length), importer, {skipSelf: true});
+        if (has(resolved)) {
+          return '\0path' + resolved.id + '.js';
+        }
+      }
+    },
+    load(id) {
+      if (id.startsWith('\0path')) {
+        return `export default ${JSON.stringify(relative(root, id.slice('\0path'.length, -'.js'.length)))};`;
+      }
+    }
+  };
+};
+
+/** @returns {import('vite').Plugin} */
 const frameCss = () => ({
   name: 'frame-css',
   enforce: 'pre',
@@ -291,7 +316,7 @@ module.exports = defineConfig(({mode}) => ({
     rolldownOptions: {input: ['src/entry.client.tsx', 'src/entry.fallback.tsx']}
   },
   plugins: [
-    drawings(), rawCss(), sample(), frameCss(), frameScript(), usersServerPlugin(),
+    drawings(), rawCss(), sample(), filePath(), frameCss(), frameScript(), usersServerPlugin(),
     runtimeEnvironment(loadEnv(mode, process.cwd())), pagesAsPublished(), react(), svgr({
       svgrOptions: {exportType: 'default', ref: true, svgo: false, titleProp: true},
       include: '**/*.svg'
