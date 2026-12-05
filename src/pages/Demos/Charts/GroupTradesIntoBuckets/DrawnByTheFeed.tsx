@@ -34,8 +34,8 @@ export const DrawnByTheFeed: FC = () => {
     <p className="paragraph"><DemoLink
       to={chartsBook.address(drawingPart)}>Part {chartsBook.ordinalOf(drawingPart)}</DemoLink> worked out these
       numbers from buckets we made up, again each time we added one. Now the script works them out from live trades,
-      on every trade, and writes them onto the shapes. The CSS still holds the transitions, so each shape slides to its
-      new place by itself.</p>
+      on every trade, and writes them onto the shapes. The CSS still holds the transitions, so each bar, candle and
+      wedge, and the line’s dot, slides to its new place by itself. The line itself is redrawn at once.</p>
     <ConnectionChoice/>
     <FeedDrawnCharts>
       {chosenChart.pick({
