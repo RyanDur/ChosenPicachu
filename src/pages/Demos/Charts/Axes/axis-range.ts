@@ -3,16 +3,16 @@ import {Candle} from '@pages/Demos/Market';
 
 type Bounds = {high: number; low: number; times: readonly [number, ...number[]]};
 
-export type AxisExtent = {readonly whenKnown: <Drawn>(draw: (bounds: Bounds) => Drawn) => Drawn | null};
+export type AxisRange = {readonly labeled: <Label>(label: (bounds: Bounds) => Label) => Label | null};
 
-const extentOf = (bounds: Maybe<Bounds>): AxisExtent => ({whenKnown: draw => bounds.map(draw).orNull()});
+const rangeOf = (bounds: Maybe<Bounds>): AxisRange => ({labeled: label => bounds.map(label).orNull()});
 
-const of = (times: readonly number[], high: number, low: number): AxisExtent => {
+const of = (times: readonly number[], high: number, low: number): AxisRange => {
   const [first, ...rest] = times;
-  return extentOf(maybe(first).map(at => ({high, low, times: [at, ...rest]})));
+  return rangeOf(maybe(first).map(at => ({high, low, times: [at, ...rest]})));
 };
 
-const ofCandles = (candles: readonly Candle[]): AxisExtent => of(
+const ofCandles = (candles: readonly Candle[]): AxisRange => of(
   candles.map(candle => candle.openedAt),
   Math.max(...candles.map(candle => candle.high)),
   Math.min(...candles.map(candle => candle.low))

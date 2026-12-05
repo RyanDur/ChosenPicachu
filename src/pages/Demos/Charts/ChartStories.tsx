@@ -211,14 +211,14 @@ const PriceStory: FC = () =>
             hours on the day chart, every two days on the week chart. Axes reads its chart’s period from the address and
             puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not
             a candle starts there.</Says>
-          <Says>Before the first candle arrives there is nothing to label. Axes gets an extent, and the extent’s <code
-            className="monospaced">whenKnown</code> draws the labels and the marks only once it holds the candles’
-            times, high and low. Until then it draws nothing.</Says>
+          <Says>Before the first candle arrives there is nothing to label. Axes gets a range, and the range’s <code
+            className="monospaced">labeled</code> writes the labels and the marks only once it holds the candles’
+            times, high and low. Until then it writes nothing.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
-            ...carve.unit(axisRangeSource, 'export type AxisExtent'), lines.blank,
-            ...carve.unit(axisRangeSource, 'const extentOf'), lines.blank,
+            ...carve.unit(axisRangeSource, 'export type AxisRange'), lines.blank,
+            ...carve.unit(axisRangeSource, 'const rangeOf'), lines.blank,
             ...carve.unit(axesSource, 'export const Axes')
           ]}/>
           <Snippet label="CSS" lines={[
@@ -361,9 +361,9 @@ const CandlesStory: FC = () =>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
-            ...carve.between(candlesSource, 'const extent = axisRange.ofCandles', 'const extent = axisRange.ofCandles'), lines.blank,
+            ...carve.between(candlesSource, 'const range = axisRange.ofCandles', 'const range = axisRange.ofCandles'), lines.blank,
             ...carve.unit(axisRangeSource, 'const ofCandles'), lines.blank,
-            ...carve.between(candlesSource, '<Axes extent', 'headroomMilliseconds={2 * bucketMilliseconds}>')
+            ...carve.between(candlesSource, '<Axes range', 'headroomMilliseconds={2 * bucketMilliseconds}>')
           ]}/>
         </Codes>
       </Step>

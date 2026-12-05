@@ -4,11 +4,11 @@ import {money} from '../../Market';
 import {ChartKind} from '../../ReaderSettings';
 import {periodDisplay} from '../period-display';
 import {useDesk} from '../useDesk';
-import {AxisExtent} from './axis-range';
+import {AxisRange} from './axis-range';
 import './Axes.css';
 
 type Props = PropsWithChildren<{
-  extent: AxisExtent;
+  range: AxisRange;
   kind: ChartKind;
   headroomMilliseconds?: number;
   scaleText?: (value: number) => string;
@@ -25,20 +25,20 @@ const placed = (
 };
 
 export const Axes: FC<Props> = ({
-  extent, kind, headroomMilliseconds = 0,
+  range, kind, headroomMilliseconds = 0,
   scaleText = money.wholeDollars, children
 }) => {
   const period = useDesk().periodOf(kind);
   const ticksOf = periodDisplay.ticks[period];
   const timePattern = periodDisplay.timePattern[period];
   return <>
-    <p className="y-labels caption">{extent.whenKnown(({high, low}) => <>
+    <p className="y-labels caption">{range.labeled(({high, low}) => <>
       <data value={high}>{scaleText(high)}</data>
       <data value={(high + low) / 2}>{scaleText((high + low) / 2)}</data>
       <data value={low}>{scaleText(low)}</data>
     </>)}</p>
     {children}
-    <p className="x-labels caption">{extent.whenKnown(({times}) => placed(times, ticksOf(times), headroomMilliseconds).map(tick =>
+    <p className="x-labels caption">{range.labeled(({times}) => placed(times, ticksOf(times), headroomMilliseconds).map(tick =>
       <time key={tick.at}
         className="tick"
         dateTime={new Date(tick.at).toISOString()}
