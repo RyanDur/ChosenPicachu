@@ -58,7 +58,7 @@ const endOfTypeArguments = (text: string, from: number): number => text.slice(fr
   .reduce<Nesting>(nestedTo(text, from), {depth: 0, end: nothing()})
   .end.orElse(text.length);
 
-const regularExpressionBody = /^(?:\\[\s\S]?|\[(?:\\[\s\S]?|[^\]\\\n])*\]?|[^\\\n/[])*/;
+const regularExpressionBody = /^(?:\\[\s\S]|\[(?:\\[\s\S]?|[^\]\\\n])*\]?|[^\\\n/[])*/;
 
 const endOfRegularExpression = (text: string, from: number): number => {
   const at = from + 1 + lengthMatching(regularExpressionBody, text.slice(from + 1));

@@ -29,15 +29,14 @@ const matchesOf = (text: string, tokenPatterns: ReadonlyArray<TokenPattern>, tak
 
 const plain = (text: string): readonly Token[] => has(text) ? [{text, kind: 'plain'}] : [];
 
-type Laid = {readonly tokens: readonly Token[]; readonly at: number};
-
 const tokensFrom = (text: string, found: readonly Found[]): readonly Token[] => {
-  const {tokens, at} = [...found].sort((left, right) => left.start - right.start)
-    .reduce<Laid>((laid, {start, length, kind}) => ({
-      tokens: [...laid.tokens, ...plain(text.slice(laid.at, start)), {text: text.slice(start, start + length), kind}],
-      at: start + length
-    }), {tokens: [], at: 0});
-  return [...tokens, ...plain(text.slice(at))];
+  const ordered = [...found].sort((left, right) => left.start - right.start);
+  const endBefore = (at: number): number => at === 0 ? 0 : ordered[at - 1].start + ordered[at - 1].length;
+  return [
+    ...ordered.flatMap(({start, length, kind}, at) =>
+      [...plain(text.slice(endBefore(at), start)), {text: text.slice(start, start + length), kind}]),
+    ...plain(text.slice(endBefore(ordered.length)))
+  ];
 };
 
 const tokensMatching = (line: string, tokenPatterns: ReadonlyArray<TokenPattern>): readonly Token[] =>
@@ -74,15 +73,13 @@ const markup = (text: string): readonly Token[] => {
   return tokensFrom(text, matchesOf(text, [{pattern: /\b\d+(?:\.\d+)?\b/g, kind: 'number'}], runs, () => true));
 };
 
-const addedTo = (lines: readonly (readonly Token[])[], token: Token): readonly (readonly Token[])[] =>
-  [...lines.slice(0, -1), [...lines[lines.length - 1], token]];
-
-const linesOf = (tokens: readonly Token[]): readonly (readonly Token[])[] =>
-  tokens.reduce<readonly (readonly Token[])[]>((lines, {text, kind}) => text.split('\n')
-    .reduce((built, piece, at) => {
-      const opened = at > 0 ? [...built, []] : built;
-      return has(piece) ? addedTo(opened, {text: piece, kind}) : opened;
-    }, lines), [[]]);
+const linesOf = (tokens: readonly Token[]): readonly (readonly Token[])[] => {
+  const pieces = tokens.flatMap(({text, kind}) =>
+    text.split('\n').map((piece, at) => ({token: {text: piece, kind}, opensALine: at > 0})));
+  const edges = [0, ...pieces.flatMap(({opensALine}, at) => opensALine ? [at] : []), pieces.length];
+  return edges.slice(0, -1).map((from, line) =>
+    pieces.slice(from, edges[line + 1]).map(({token}) => token).filter(({text}) => has(text)));
+};
 
 const wholeSample = (grammar: (text: string) => readonly Token[]) =>
   (lines: readonly string[]): readonly (readonly Token[])[] => linesOf(grammar(lines.join('\n')));
