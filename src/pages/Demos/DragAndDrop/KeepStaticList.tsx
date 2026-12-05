@@ -3,7 +3,7 @@ import {dragSort} from './drag-sort';
 import {dragSortChange} from './drag-sort-change';
 import {dragSorting} from './drag-sorting';
 import {crossing} from './crossing';
-import {acceptTheHeld, KeepItem, MoveReport} from './items';
+import {dropTarget, KeepItem, MoveReport} from './items';
 import './sortable-list.css';
 
 type Props = {
@@ -15,8 +15,8 @@ export const KeepStaticList: FC<Props> = ({list}) => {
 
   return <dragSorting.Provider value={[sort, dispatch]}>
     <ol aria-label="sortable list"
-      onDragEnter={acceptTheHeld(sort.held)}
-      onDragOver={acceptTheHeld(sort.held)}
+      onDragEnter={dropTarget.acceptsTheHeld(sort.held)}
+      onDragOver={dropTarget.acceptsTheHeld(sort.held)}
       onDrop={event => {
         if (dragSort.accepts(sort.held)) {
           event.preventDefault();
