@@ -6,6 +6,7 @@ import pieWedgesSource from '../Pie/PieWedges.tsx?sample';
 import {useChosenChart} from './useChosenChart';
 
 const writtenOnEveryTrade = 'Written again on every trade.';
+const changesWithItsBucket = 'Changes when a trade lands in its bucket or moves the scale.';
 
 const drawnLine = carve.between(lineFigureSource, '<polyline className="trend',
   'style={{translate: `${newest.x}px ${newest.y}px`}}/>');
@@ -28,7 +29,7 @@ const LineMarkup: FC = () => <Piece>
 
 const BarMarkup: FC = () => <Piece>
   <PieceCode><InkedLines label="HTML" lines={barFace}/></PieceCode>
-  <PieceNote when={writtenOnEveryTrade}>The rect itself has not changed. Its four properties still arrive in its style
+  <PieceNote when={changesWithItsBucket}>The rect itself has not changed. Its four properties still arrive in its style
     attribute.</PieceNote>
 </Piece>;
 
