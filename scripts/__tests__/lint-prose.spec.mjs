@@ -172,8 +172,8 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     },
     {
       name: 'should report a held space at the end of a line inside an element once, with its own fix',
-      code: "const said = <p>\n  in <a href=\"/\">part{' '}\n  </a> carry\n</p>;",
-      output: "const said = <p>\n  in <a href=\"/\">part </a> carry\n</p>;",
+      code: 'const said = <p>\n  in <a href="/">part{\' \'}\n  </a> carry\n</p>;',
+      output: 'const said = <p>\n  in <a href="/">part </a> carry\n</p>;',
       errors: [{messageId: 'beside'}]
     }
   ]
