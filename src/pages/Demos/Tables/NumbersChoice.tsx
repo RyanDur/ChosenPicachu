@@ -4,7 +4,7 @@ import {useHydrated} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {littleButtonLook} from '@pages/Demos/littleButtonLook';
 import {useControls} from '../Controls';
-import {numberSets} from './numberSets';
+import {numberSets} from './Builds/StillTable';
 import './NumbersChoice.css';
 
 export const NumbersChoice: FC = () => {

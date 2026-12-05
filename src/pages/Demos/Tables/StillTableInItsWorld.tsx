@@ -1,11 +1,10 @@
 import {FC} from 'react';
 import {useControls} from '../Controls';
-import {TableSnapshot, StillTable, useTableSnapshot} from './Builds/StillTable';
+import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from './Builds/StillTable';
 import {marketRefusal} from './Builds';
 import {stillTableFrame} from './Builds/StillTable/Vanilla';
 import {TableFrame, TableFrameSource} from './Frame';
 import {useMarketSnapshot} from './useMarketSnapshot';
-import {numberSets} from './numberSets';
 import {dials} from '../ReaderSettings';
 
 const Refusal: FC = () =>
