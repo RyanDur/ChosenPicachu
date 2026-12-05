@@ -50,7 +50,8 @@ export const sortableList = (page: Page) => {
       document.addEventListener('dragend', () => Reflect.set(window, 'heardTheDragEnd', true), {once: true});
     });
     await page.mouse.up();
-    await page.waitForFunction(() => Reflect.get(window, 'heardTheDragEnd') === true);
+    await page.waitForFunction(() => Reflect.get(window, 'heardTheDragEnd') === true, undefined,
+      {timeout: assertionPatience});
   };
   const carryAcross = async (item: string, neighbor: string): Promise<void> => {
     const from = await middleOf(await pressable(gripFor(item)));
