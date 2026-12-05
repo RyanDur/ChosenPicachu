@@ -11,7 +11,7 @@ type Drawing<Frame extends string> = {
   readonly frames: (siteStyle: string) => Record<Frame, string>;
 };
 
-// a media attribute cannot read a custom property, so these repeat --phone-held-upright and --nav-in-a-row
+// a media attribute cannot read a custom property or a custom media, so these repeat parts of spacing.css's --phone
 const phoneHeldUpright = '(width <= 600px)';
 const railAboveTheHeader = '(width <= 1100px)';
 

@@ -5,4 +5,8 @@ describe('a frame’s style sheet', () => {
   it('should carry the prefixes the site’s browsers need', () => {
     expect(forTheSiteBrowsers('a.css', '.held { user-select: none }')).toContain('-webkit-user-select: none');
   });
+
+  it('should write out the phone query wherever it reads (--phone)', () => {
+    expect(forTheSiteBrowsers('a.css', '@media (--phone) { .held { order: 1 } }')).not.toContain('--phone');
+  });
 });

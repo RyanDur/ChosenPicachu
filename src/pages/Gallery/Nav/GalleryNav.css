@@ -60,7 +60,7 @@
   }
 }
 
-@media (width <= 600px), (width <= 1100px) and (height <= 600px) {
+@media (--phone) {
   .pagination {
     grid-template-columns: var(--pointer-reach) 1fr var(--pointer-reach);
     grid-template-areas: "prev info next";

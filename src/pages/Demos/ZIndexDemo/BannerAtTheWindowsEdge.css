@@ -53,7 +53,7 @@
   .lands-bottom { margin: auto auto var(--base-x-2) auto; }
   .lands-bottom-right { margin: auto var(--base-x-2) var(--base-x-2) auto; }
 
-  @media (width <= 600px), (width <= 1100px) and (height <= 600px) {
+  @media (--phone) {
     .lands-bottom-left,
     .lands-bottom,
     .lands-bottom-right {

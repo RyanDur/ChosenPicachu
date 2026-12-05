@@ -14,23 +14,12 @@ const warningsFor = async (code, rules) => {
   return warnings.map(({text}) => text);
 };
 
-const spacingWarnings = async phoneQueryFile => {
-  const {results: [{warnings}]} = await stylelint.lint({
-    code: ':root {}',
-    codeFilename: join(fixtures, 'spacing.css'),
-    config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {
-      breakpointsFrom: join(fixtures, 'spacing.css'), phoneQueryIn: join(fixtures, phoneQueryFile)
-    }]}}
-  });
-  return warnings.map(({text}) => text);
-};
-
 const spacingNamedWarnings = async spacingFile => {
   const {results: [{warnings}]} = await stylelint.lint({
     code: ':root {}',
     codeFilename: join(fixtures, spacingFile),
     config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {
-      breakpointsFrom: join(fixtures, spacingFile), phoneQueryIn: join(fixtures, 'phoneQuery.ts')
+      breakpointsFrom: join(fixtures, spacingFile)
     }]}}
   });
   return warnings.map(({text}) => text);
@@ -198,7 +187,6 @@ describe('chosen/named-breakpoints', () => {
       code: ':root {}',
       codeFilename: join(fixtures, 'spacing.css'),
       config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing.css'),
-        phoneQueryIn: join(fixtures, 'phoneQuery.ts'),
         own: {'scripts/__tests__/fixtures/media/spacing.css': [], 'src/gone.css': ['92ch']}}]}}
     });
     expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('src/gone.css has its own breakpoints listed')]);
@@ -208,8 +196,7 @@ describe('chosen/named-breakpoints', () => {
     const {results: [{warnings}]} = await stylelint.lint({
       code: ':root {}',
       codeFilename: join(fixtures, 'spacing-short.css'),
-      config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing-short.css'),
-        phoneQueryIn: join(fixtures, 'phoneQuery.ts')}]}}
+      config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing-short.css')}]}}
     });
     expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('--phone-on-its-side is a named breakpoint')]);
   });
@@ -218,27 +205,37 @@ describe('chosen/named-breakpoints', () => {
     expect(await lineWarnings('@media (width <= 600px) {}', ['92ch'])).toHaveLength(1);
   });
 
-  it('should accept, on spacing.css, a phoneQuery that breaks only at named breakpoints', async () => {
-    expect(await spacingWarnings('phoneQuery.ts')).toEqual([]);
+  it('should accept a query that reads a custom media spacing.css defines', async () => {
+    expect(await lineWarnings('@media (--phone), (pointer: coarse) {}')).toEqual([]);
   });
 
-  it('should refuse, on spacing.css, a phoneQuery breakpoint spacing.css doesn\'t name', async () => {
-    expect(await spacingWarnings('phoneQueryMoved.ts')).toEqual([expect.stringContaining('phoneQuery.ts breaks at 1200px')]);
+  it('should refuse a custom media spacing.css doesn\'t define', async () => {
+    expect(await lineWarnings('@media (--tablet) {}')).toEqual([expect.stringContaining('--tablet is not a custom media spacing.css defines')]);
   });
 
-  it('should refuse, on spacing.css, a phoneQuery breakpoint that isn\'t whole px', async () => {
-    expect(await spacingWarnings('phoneQueryInPart.ts')).toEqual([expect.stringContaining('phoneQuery.ts breaks at 600.5px')]);
+  it('should refuse a query that writes out a custom media spacing.css defines', async () => {
+    expect(await lineWarnings('@media (width <= 600px), (width <= 1100px) and (height <= 600px) {}'))
+      .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
-  it('should read, on spacing.css, a phoneQuery breakpoint written in capitals', async () => {
-    expect(await spacingWarnings('phoneQueryInCapitals.ts')).toEqual([expect.stringContaining('phoneQuery.ts breaks at 610px')]);
+  it('should refuse a query that writes out a custom media among other queries, however its spaces are written', async () => {
+    expect(await lineWarnings('@media (pointer: coarse),(width<=600px), (width <= 1100px) and (height <= 600px) {}'))
+      .toEqual([expect.stringContaining('write (--phone) in its place')]);
+  });
+
+  it('should leave alone a query that adds a condition to a custom media\'s query', async () => {
+    expect(await lineWarnings('@media (width <= 600px), (width <= 1100px) and (height <= 600px) and (pointer: coarse) {}')).toEqual([]);
+  });
+
+  it('should leave alone a query that writes only part of a custom media', async () => {
+    expect(await lineWarnings('@media (width <= 1100px) and (height <= 600px) {}')).toEqual([]);
+  });
+
+  it('should refuse a custom media that breaks where spacing.css names no breakpoint', async () => {
+    expect(await lineWarnings('@custom-media --phone (width <= 610px);')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
   });
 
   it('should not count, on spacing.css, a named breakpoint that is commented out or part of a longer name', async () => {
     expect(await spacingNamedWarnings('spacing-shadowed.css')).toEqual([expect.stringContaining('--phone-on-its-side is a named breakpoint')]);
-  });
-
-  it('should say so, on spacing.css, when phoneQuery.ts can\'t be found', async () => {
-    expect(await spacingWarnings('gone.ts')).toEqual([expect.stringContaining('phoneQuery.ts can\'t be found')]);
   });
 });

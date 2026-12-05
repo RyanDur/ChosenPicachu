@@ -8,7 +8,7 @@
 }
 
 .off-screen-on-a-phone {
-  @media (width <= 600px), (width <= 1100px) and (height <= 600px) {
+  @media (--phone) {
     position: absolute;
     right: 1000vw;
   }

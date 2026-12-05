@@ -1,0 +1,24 @@
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {maybe} from '@ryandur/sand';
+import {describe, expect, it} from 'vitest';
+import {phoneQuery} from '../../src/page/phoneQuery.ts';
+import {practiceDrawings} from '../../src/pages/Practice/drawings/practiceDrawings.ts';
+
+const spacing = readFileSync(join(import.meta.dirname, '..', '..', 'src', 'styles', 'spacing.css'), 'utf8');
+const phone = maybe(/@custom-media --phone ([^;]+);/.exec(spacing)).map(([, query]) => query).orElse('');
+const [upright, sideways] = phone.split(', ');
+
+describe('the phone query a script reads', () => {
+  it('should be the --phone spacing.css defines', () => {
+    expect(phoneQuery).toEqual(phone);
+  });
+
+  it('should hold the drawings’ upright phone to the first query of --phone', () => {
+    expect(practiceDrawings.phoneHeldUpright).toEqual(upright);
+  });
+
+  it('should hold the drawings’ rail above the header to the width of --phone’s sideways query', () => {
+    expect(sideways).toMatch(new RegExp(`^${RegExp.escape(practiceDrawings.railAboveTheHeader)} and `));
+  });
+});
