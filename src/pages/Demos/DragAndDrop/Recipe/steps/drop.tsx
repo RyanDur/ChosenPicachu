@@ -35,6 +35,10 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
         list took, one of its own items, so the browser doesn’t also act on the item’s text. A link or a file the list
         refuses never reaches the handler. The browser deals with it as it would anywhere on the page, and for a link or
         a file that usually means opening it in the tab.</Says>
+      <Says>When the list takes a drop, the handler also dispatches <code className="monospaced">dropped</code>, so
+        the reducer knows the drag landed. A drag that ends any other way dispatches
+        only <code className="monospaced">released</code>, and the reducer puts back the order it recorded at the
+        lift.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[

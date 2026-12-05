@@ -24,8 +24,10 @@ export const HoldTheAloft: FC = () =>
         without passing it through each one.</Says>
       <Says>To <PartTermLink part="lets-build-this-feature">dispatch</PartTermLink> is to send the reducer an action.
         The lift dispatches <code className="monospaced">lifted</code> with the item’s name, and the reducer records the
-        item as <code className="monospaced">held</code>. The release clears it, and every handler in between reads the
-        same value the render does. The payload is still there for the case where another window needs the data.</Says>
+        item as <code className="monospaced">held</code>. The lift also records the order the list had when it
+        started, so a drag that ends without a drop can put it back. The release clears it, and every handler in
+        between reads the same value the render does. The payload is still there for the case where another window
+        needs the data.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
