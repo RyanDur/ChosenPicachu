@@ -25,8 +25,8 @@ const told: Record<LeftBehind, Told> = {
   fades: {
     words: 'fades',
     verdict: 'Lift an item: it fades where it was, and the picture under the pointer is the one we follow.',
-    how: 'The class is an opacity of nearly nothing. The item wears it for as long as it is the lifted one, and loses ' +
-      'it when the drag ends.'
+    how: 'The class is an opacity of nearly nothing. The item puts it on one frame after the drag starts, once the ' +
+      'browser has taken its picture, and takes it off when the drag ends.'
   }
 };
 
@@ -40,13 +40,19 @@ const styles: Record<LeftBehind, Line[]> = {
 const scripts: Record<LeftBehind, Line[]> = {
   stays: [lines.plain('// nothing new')],
   fades: [
-    lines.plain('// each time the list is drawn'),
+    lines.plain('item.ondragstart = (event) => {'),
+    lines.plain('  // … as before'),
     ...lines.marked([
-      lines.plain('item.classList.toggle('),
-      lines.plain('  \'left-behind\','),
-      lines.plain('  lifted === item.textContent'),
-      lines.plain(');')
-    ])
+      lines.plain('  requestAnimationFrame(() => {'),
+      lines.plain('    item.classList.add(\'left-behind\');'),
+      lines.plain('  });')
+    ]),
+    lines.plain('};'),
+    lines.blank,
+    lines.plain('item.ondragend = () => {'),
+    lines.plain('  // … as before'),
+    ...lines.marked([lines.plain('  item.classList.remove(\'left-behind\');')]),
+    lines.plain('};')
   ]
 };
 
