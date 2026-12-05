@@ -23,7 +23,7 @@ describe('chosen/token-read', () => {
     expect(await warningsFor(':root { --read-by-a-script: 500px; }')).toEqual([]);
   });
 
-  it('should accept a token a lint rule holds the sheets to, as the named lines are', async () => {
+  it('should accept a token a lint rule holds the sheets to, as the named breakpoints are', async () => {
     expect(await warningsFor(':root { --named-by-a-rule: 600px; }')).toEqual([]);
   });
 
