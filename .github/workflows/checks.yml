@@ -170,6 +170,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -195,14 +196,14 @@ jobs:
               every
               return
             fi
-            git fetch --no-tags --depth=1 origin "$BASE" || return 1
-            changed_files=$(git diff --no-renames --name-only "$BASE" HEAD) || return 1
+            started=$(git merge-base HEAD "$BASE") || return 1
+            changed_files=$(git diff --no-renames --name-only "$started" HEAD) || return 1
             if printf '%s\n' "$changed_files" | grep -qE '^(lighthouserc\.json|e2e/pages\.ts|scripts/lighthouse/|package-lock\.json|patches/|\.nvmrc|\.github/workflows/checks\.yml)'; then
               echo "This pull request changes how pages are measured or which are, so every page is audited" >> "$GITHUB_STEP_SUMMARY"
               every
               return
             fi
-            git worktree add --detach "$RUNNER_TEMP/base" "$BASE" > /dev/null || return 1
+            git worktree add --detach "$RUNNER_TEMP/base" "$started" > /dev/null || return 1
             ln -s "$PWD/node_modules" "$RUNNER_TEMP/base/node_modules"
             (cd "$RUNNER_TEMP/base" && npm run build > "$RUNNER_TEMP/base-build.log" 2>&1) \
               || { tail -n 20 "$RUNNER_TEMP/base-build.log" >&2; return 1; }

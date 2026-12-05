@@ -10,9 +10,13 @@ describe('a page file, made comparable across builds', () => {
     expect(pageFiles.blanked('import "./tab-BVNnadoB.js"', ['tab-BVNnadoB.js'])).toBe('import "./tab.js"');
   });
 
-  test('should take a hash that holds a dash or an underscore', () => {
-    expect(pageFiles.blanked('src="hydrateTheSite-IYaw_oF2.js" href="tab-DLpt-p3d.js"',
-      ['hydrateTheSite-IYaw_oF2.js', 'tab-DLpt-p3d.js'])).toBe('src="hydrateTheSite.js" href="tab.js"');
+  test('should take a hash that holds a dash', () => {
+    expect(pageFiles.blanked('href="tab-DLpt-p3d.js"', ['tab-DLpt-p3d.js'])).toBe('href="tab.js"');
+  });
+
+  test('should take a hash that holds an underscore', () => {
+    expect(pageFiles.blanked('src="hydrateTheSite-IYaw_oF2.js"', ['hydrateTheSite-IYaw_oF2.js']))
+      .toBe('src="hydrateTheSite.js"');
   });
 
   test('should name a style sheet by its name alone', () => {
