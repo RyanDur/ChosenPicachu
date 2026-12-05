@@ -111,7 +111,8 @@ const markupPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(stillHtml, '<section aria-label', '<caption')}/>
       </PieceCode>
-      <PieceNote when="Never changes.">The table, inside a section the style sheet sizes it by. <ClassGloss/> A screen reader says
+      <PieceNote when="Its class follows the widths choice. Nothing else about it changes.">The table, inside a section
+        the style sheet sizes it by. <ClassGloss/> A screen reader says
         the caption when its reader enters the table, and the class <code className="monospaced">off-screen</code> keeps
         it out of sight. <code className="monospaced">tabindex="0"</code> lets a keyboard reach the section, to scroll a
         table wider than the page. <code className="monospaced">aria-busy</code> tells a screen reader the numbers
@@ -224,14 +225,20 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const show =')}/></PieceCode>
-      <PieceNote when="Runs when the market answers or refuses, and again at each press of “show other numbers”.">The
-        one place that writes the table: the rows, <code className="monospaced">aria-busy</code> and the line under it,
+      <PieceNote when={'Runs when the market answers or refuses, when the page first sends the reader’s choices, and '
+        + 'again at each change of widths and each press of “show other numbers”.'}>The one place that writes the table: the rows, <code className="monospaced">aria-busy</code> and the line under it,
         all from the numbers being shown.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const stand =')}/></PieceCode>
       <PieceNote when="Runs once, when the frame loads.">It keeps the market’s answer and the reader’s choice in one
         store, and shows the table again whenever either changes.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const obey =')}/></PieceCode>
+      <PieceNote when="Runs when the page first sends the reader’s choices, and again at each change.">It hears the
+        page’s message, puts the sizing class on the table or takes it off, and hands the chosen numbers to the
+        store.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
