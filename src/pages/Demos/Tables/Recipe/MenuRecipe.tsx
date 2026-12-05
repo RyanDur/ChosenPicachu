@@ -39,7 +39,7 @@ const SortedDirectly: FC = () => {
           new order on the next frame.</Says>,
         vanilla: () => <>
           <Says>The toggle and its menu are the button and the menu the page writes,
-            marked <code className="monospaced">data-sort-toggle</code> and <code className="monospaced">data-sort-menu</code>. When boot calls <code className="monospaced">dragSortable</code> it finds the menu’s direction buttons and wires each.</Says>
+            flagged <code className="monospaced">data-sort-toggle</code> and <code className="monospaced">data-sort-menu</code>. When boot calls <code className="monospaced">dragSortable</code> it finds the menu’s direction buttons and wires each.</Says>
           <Says>When the reader chooses a direction, the handler <code className="monospaced">dragSortable</code> wired
             to that button reads the button’s <code className="monospaced">value</code> attribute. <code className="monospaced">sorting.choiceOf</code> looks the value up and answers with a Maybe, which
             the Charts tab explains in its <DemoLink to={maybeTaughtAt}>Open a socket part</DemoLink>: the Maybe

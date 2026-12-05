@@ -94,7 +94,7 @@ const moved = (context: MountedTable, moving: Moving): void => {
 };
 
 const lift = (context: MountedTable, carry: Carry, grab: Grab): void => {
-  settle.unmarked(context);
+  settle.untraced(context);
   context.store.dispatch(tableActions.lifted(carry, grab));
 };
 

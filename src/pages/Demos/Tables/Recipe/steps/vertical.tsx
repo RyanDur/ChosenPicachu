@@ -42,7 +42,7 @@ export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({row
           drop.</Says>
       })}
       {world === 'vanilla' && <Says>In the vanilla build the grip is the button the page writes,
-        marked <code className="monospaced">data-row-grip</code>. When boot
+        flagged <code className="monospaced">data-row-grip</code>. When boot
         calls <code className="monospaced">dragSortable</code> it attaches the lift, the carry and the arrow keys to
         that button.</Says>}
       <Codes>
