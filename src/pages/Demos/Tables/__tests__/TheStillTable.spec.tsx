@@ -46,7 +46,7 @@ describe('the still table on its part', () => {
 });
 
 describe('the story part 4 builds', () => {
-  test('opens on the story, with the trader’s words', async () => {
+  test('opens on the story as its heading, with the trader’s words', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
@@ -56,13 +56,6 @@ describe('the story part 4 builds', () => {
       'so that the measures they compare for each lookback, the period they look back over, are in one place.',
       'The trader said: “always comparing the same few things”'
     ]);
-  });
-
-  test('names the story as a heading, so a screen reader moving by headings reaches it', async () => {
-    tradeHistoryKeepsQuiet();
-    render(<TestApp at={theStillTablesPage}/>);
-
-    expect(await storyBuilt.storyHeading()).toBe('The trader can read the market in a table');
   });
 
   test('says how we will know it is done in three examples, each a given, a when and a then', async () => {

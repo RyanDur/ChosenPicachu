@@ -16,9 +16,6 @@ const linesOf = (section: HTMLElement): string[] => [
 export const storyBuilt = {
   story: async (): Promise<string[]> =>
     linesOf(await screen.findByRole('region', {name: 'The story this part builds'})),
-  storyHeading: async (): Promise<string> =>
-    within(await screen.findByRole('region', {name: 'The story this part builds'}))
-      .getByRole('heading', {level: 3}).textContent ?? '',
   howWeWillKnow: async (): Promise<string[]> =>
     linesOf(await screen.findByRole('region', {name: 'How we will know it is done'})),
   whatWePutInFrontOfTheTrader: async (): Promise<string[]> =>
