@@ -1,4 +1,4 @@
-import {is, not} from '@ryandur/sand';
+import {not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -8,11 +8,9 @@ const table = (): HTMLElement => screen.getAllByRole('table')[0];
 const ownText = (cell: Element): string =>
   cell.getAttribute('aria-label')
   ?? [...cell.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent ?? '').join('').trim();
-const lookbackOf = (lane: HTMLElement): string => ownText(within(lane).getByRole('rowheader'));
-const lanes = (): HTMLElement[] => within(table()).getAllByRole('row')
-  .filter(row => is(within(row).queryAllByRole('rowheader').length));
+const lookbacks = (): HTMLElement[] => within(table()).getAllByRole('rowheader');
 const rowOf = (lookback: string): HTMLElement => {
-  const row = lanes().find(lane => lookbackOf(lane) === lookback);
+  const row = lookbacks().find(cell => ownText(cell) === lookback)?.closest('tr');
   if (row) return row;
   throw new Error(`no row for ${lookback}`);
 };
@@ -28,7 +26,7 @@ export const liveTable = {
   columnsNotReadingTheirName: (): string[] => within(table()).getAllByRole('columnheader')
     .map(column => column.getAttribute('aria-label') ?? '')
     .filter(column => within(header(column)).queryByText(column) !== header(column)),
-  lookbackNames: (): string[] => lanes().map(lookbackOf),
+  lookbackNames: (): string[] => lookbacks().map(ownText),
   pressHeader: async (name: string): Promise<void> => {
     await userEvent.pointer({keys: '[MouseLeft>]', target: header(name)});
   },
