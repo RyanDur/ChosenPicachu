@@ -16,9 +16,9 @@ import {FeedLog} from './FeedLog';
 import {FeedResult} from './FeedResult';
 import {FeedAnnounced} from './FeedAnnounced';
 import {SocketListing} from './SocketListing';
-import exchangeSource from '../../Market/exchange.ts?sample';
-import coinbaseSource from '../../Market/coinbase.ts?sample';
-import liveTradesSource from '../../Market/live-trades.ts?sample';
+import exchangePath from '../../Market/exchange.ts?path';
+import coinbasePath from '../../Market/coinbase.ts?path';
+import liveTradesPath from '../../Market/live-trades.ts?path';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
 import './OpenASocket.css';
@@ -40,7 +40,7 @@ const TheFeed: FC = () =>
     <ConnectionChoice/>
     <FeedLog/>
     <SocketListing/>
-    <WorkingCode paths={[coinbaseSource.path, exchangeSource.path, liveTradesSource.path]}/>
+    <WorkingCode paths={[coinbasePath, exchangePath, liveTradesPath]}/>
     <FeedResult/>
   </section>;
 

@@ -20,16 +20,16 @@ import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
 import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';
 import stillHtml from './Builds/StillTable/Vanilla/still-table.html?sample';
 import stillCss from './Builds/still-table.css?sample';
-import surfaceCss from '../../../styles/surface.css?sample';
+import surfaceCssPath from '../../../styles/surface.css?path';
 import snapshotSource from './Builds/StillTable/snapshot.ts?sample';
 import fillSource from './Builds/StillTable/Vanilla/fill.ts?sample';
-import stillScriptSource from './Builds/StillTable/Vanilla/still.main.ts?sample';
+import stillScriptPath from './Builds/StillTable/Vanilla/still.main.ts?path';
 import framedFillSource from './Builds/StillTable/Vanilla/framedFill.ts?sample';
-import shownNumbersSource from './Builds/StillTable/Vanilla/shownNumbers.ts?sample';
-import numberSetsSource from './Builds/StillTable/numberSets.ts?sample';
-import readerChoseSource from './readerChose.ts?sample';
-import storeSource from '@components/store/store.ts?sample';
-import stillPartCss from './StillTablePart.css?sample';
+import shownNumbersPath from './Builds/StillTable/Vanilla/shownNumbers.ts?path';
+import numberSetsPath from './Builds/StillTable/numberSets.ts?path';
+import readerChosePath from './readerChose.ts?path';
+import storePath from '@components/store/store.ts?path';
+import stillPartCssPath from './StillTablePart.css?path';
 import snapshotHookSource from './useMarketSnapshot.ts?sample';
 import recentTradesSource from '../Market/recent-trades.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
@@ -237,10 +237,12 @@ const scriptPieces: Record<World, ReactNode> = {
 const fetchCode = [snapshotSource, recentTradesSource, tradeTotalsSource, cellsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [stillTableSource, headerCellLookSource, rowHeaderLookSource, numberCellLookSource, snapshotHookSource,
-    ...fetchCode, numberSetsSource, stillCss, stillPartCss, surfaceCss].map(({path}) => path),
-  vanilla: [stillHtml, stillScriptSource, fillSource, framedFillSource, shownNumbersSource, storeSource,
-    readerChoseSource, ...fetchCode, numberSetsSource, stillCss, stillPartCss, surfaceCss].map(({path}) => path)
+  react: [stillTableSource.path, headerCellLookSource.path, rowHeaderLookSource.path, numberCellLookSource.path,
+    snapshotHookSource.path, ...fetchCode.map(({path}) => path), numberSetsPath, stillCss.path, stillPartCssPath,
+    surfaceCssPath],
+  vanilla: [stillHtml.path, stillScriptPath, fillSource.path, framedFillSource.path, shownNumbersPath, storePath,
+    readerChosePath, ...fetchCode.map(({path}) => path), numberSetsPath, stillCss.path, stillPartCssPath,
+    surfaceCssPath]
 };
 
 const TheCode: FC = () => {
