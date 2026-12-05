@@ -6,5 +6,6 @@ const theChoice = (): Promise<HTMLElement> => screen.findByRole('group', {name: 
 export const widthsChoice = {
   chosen: async (): Promise<HTMLElement> => within(await theChoice()).getByRole('radio', {checked: true}),
   choose: async (widths: 'sized by what is in them' | 'dealt by the style sheet'): Promise<void> =>
-    userEvent.click(within(await theChoice()).getByRole('radio', {name: widths}))
+    userEvent.click(within(await theChoice()).getByRole('radio', {name: widths})),
+  whatTheColumnsDid: (): Promise<HTMLElement> => screen.findByRole('status', {name: 'what the columns did'})
 };

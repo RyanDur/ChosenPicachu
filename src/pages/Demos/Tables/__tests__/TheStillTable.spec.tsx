@@ -61,6 +61,22 @@ describe('the columns’ widths', () => {
     expect(await appAddress.movedOnFrom(theStillTablesPage))
       .toBe(demosAt('tables/the-still-table', '?demos-world=react&demos-widths=dealt'));
   });
+
+  test('says, sized by what is in them, that the columns are as wide as their numbers and move', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await widthsChoice.whatTheColumnsDid())
+      .toHaveTextContent('The columns are as wide as their numbers, and each new set of numbers moves them.');
+  });
+
+  test('says, dealt by the style sheet, that the columns hold still', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    await widthsChoice.choose('dealt by the style sheet');
+
+    expect(await widthsChoice.whatTheColumnsDid())
+      .toHaveTextContent('The columns hold still. The numbers change inside them.');
+  });
 });
 
 describe('the story part 4 builds', () => {
