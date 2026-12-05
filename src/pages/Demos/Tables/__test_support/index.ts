@@ -3,3 +3,4 @@ export {untilTheTablesTabRenders} from './patience';
 export {tablesTab} from './tab';
 export {tableStories} from './stories';
 export {storyBuilt} from './story-built';
+export {widthsChoice} from './widthsChoice';

@@ -31,6 +31,7 @@ import cellsSource from '../Market/cells.ts?sample';
 import {StillExhibit} from './StillExhibit';
 import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {StillTableInItsWorld} from './StillTableInItsWorld';
+import {ColumnWidthsChoice} from './ColumnWidthsChoice';
 import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
 import {tableTutorials} from './tutorial-pages';
@@ -221,7 +222,7 @@ const TheCode: FC = () => {
 export const StillTablePart: FC = () => <>
   <StoryThisPartBuilds/>
   <HowWeWillKnow/>
-  <StillExhibit>{opening}<StillTableInItsWorld/><TheCode/></StillExhibit>
+  <StillExhibit>{opening}<ColumnWidthsChoice/><StillTableInItsWorld/><TheCode/></StillExhibit>
   <WhatWePutInFrontOfTheTrader>A table with their periods and their measures, holding numbers that do not move yet.
     We go through the examples with them. We also ask two things the sketch left open: whether these are the measures
     they compare, and whether these are the periods they look back over. What they say confirms this story or changes

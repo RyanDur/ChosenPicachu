@@ -5,7 +5,7 @@ import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses, tradeH
 import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {stillTable} from '../Builds/__test_support/still-table';
-import {storyBuilt} from '../__test_support';
+import {storyBuilt, widthsChoice} from '../__test_support';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -43,6 +43,23 @@ describe('the still table on its part', () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await screen.findByText(refusal)).toBeVisible();
+  });
+});
+
+describe('the columns’ widths', () => {
+  test('opens on the columns sized by what is in them', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await widthsChoice.chosen()).toHaveAccessibleName('sized by what is in them');
+  });
+
+  test('keeps the reader’s choice of the widths in the address', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    await widthsChoice.choose('dealt by the style sheet');
+
+    expect(await appAddress.movedOnFrom(theStillTablesPage))
+      .toBe(demosAt('tables/the-still-table', '?demos-world=react&demos-widths=dealt'));
   });
 });
 
