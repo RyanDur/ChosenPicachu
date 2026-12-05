@@ -160,11 +160,7 @@ describe('the numbers', () => {
 });
 
 describe('the frame in Vanilla', () => {
-  const aFrameToldTheChoicesOnAHeldClock = async () => {
-    heldClock.hold();
-    onTestFinished(() => {
-      vi.useRealTimers();
-    });
+  const aFrameToldTheChoices = async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
     const frame = await stillFrame.found();
     expect(frame).toBeInTheDocument();
@@ -173,24 +169,24 @@ describe('the frame in Vanilla', () => {
     return {frame, heard};
   };
 
+  const aFrameToldTheChoicesOnAHeldClock = async () => {
+    heldClock.hold();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    return aFrameToldTheChoices();
+  };
+
   test('keeps the table it drew in place of the frame until the frame says it has applied the reader’s choices',
     async () => {
-      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
-      const frame = await stillFrame.found();
-      expect(frame).toBeInTheDocument();
-      const heard = stillFrame.choicesHeardBy(frame);
-      await waitFor(() => expect(heard).toHaveLength(1));
+      await aFrameToldTheChoices();
 
       expect(stillTable.inThePage()).toBeInTheDocument();
     });
 
   test('shows the frame in place of the table it drew once the frame says it has applied the reader’s choices',
     async () => {
-      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
-      const frame = await stillFrame.found();
-      expect(frame).toBeInTheDocument();
-      const heard = stillFrame.choicesHeardBy(frame);
-      await waitFor(() => expect(heard).toHaveLength(1));
+      const {frame} = await aFrameToldTheChoices();
 
       stillFrame.saysItApplied(frame);
 
@@ -220,11 +216,7 @@ describe('the frame in Vanilla', () => {
     });
 
   test('tells its frame the reader’s choices again when the frame’s document is built again', async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
-    const frame = await stillFrame.found();
-    expect(frame).toBeInTheDocument();
-    const heard = stillFrame.choicesHeardBy(frame);
-    await waitFor(() => expect(heard).toHaveLength(1));
+    const {frame, heard} = await aFrameToldTheChoices();
 
     stillFrame.rebuilt(frame);
 
