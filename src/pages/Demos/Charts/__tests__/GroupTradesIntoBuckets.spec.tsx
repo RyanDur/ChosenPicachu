@@ -11,7 +11,7 @@ const theListing = (): HTMLElement =>
   listings.headed(demoPage.part(thePart), 'Script · what it means, and when it runs');
 const theScript = (): string[][] => listings.stepParts(theListing());
 const theHtml = (): string[][] =>
-  listings.stepParts(listings.headed(demoPage.part(thePart), 'HTML · what changed since part 1'));
+  listings.stepParts(listings.headed(demoPage.part(thePart), 'HTML · since part 1'));
 const theChartsSteps = (): string[] => listings.stepsRead(theListing()).slice(groupingSteps);
 const groupingSteps = 5;
 const noted = ['a note', 'when it runs'];
@@ -256,7 +256,7 @@ describe('the listing of the grouping', () => {
   });
 });
 
-describe('the HTML that changed since part 1', () => {
+describe('the HTML since part 1', () => {
   test('follows the script, after the drawing', async () => {
     render(<TestApp at={theBucketsPage}/>);
     await groupTradesIntoBuckets.place();
@@ -264,7 +264,7 @@ describe('the HTML that changed since part 1', () => {
     expect(listings.headings(demoPage.part(thePart))).toEqual([
       'The drawing · 240 across, 60 down',
       'Script · what it means, and when it runs',
-      'HTML · what changed since part 1'
+      'HTML · since part 1'
     ]);
   });
 
