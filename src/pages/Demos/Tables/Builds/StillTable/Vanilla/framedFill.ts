@@ -2,6 +2,7 @@ import {maybe} from '@ryandur/sand';
 import {Store, store} from '@components/store';
 import {Exchange} from '../../../../Market';
 import {ReaderChoices, readerChose} from '../../../readerChose';
+import {readerChoseApplied} from '../../../readerChoseApplied';
 import {marketRefusal} from '../..';
 import {Snapshot} from '../table-snapshot';
 import {marketFill} from './fill';
@@ -20,9 +21,10 @@ const show = ({table, status}: Framed, {rows, busy, refused}: Snapshot): void =>
 const fromItsPage = ({framed}: Framed, {source, origin}: MessageEvent): boolean =>
   source === framed.parent && origin === framed.origin;
 
-const obey = ({table}: Framed, shown: Shown, {widths, numbers}: ReaderChoices): void => {
+const obey = ({framed, table}: Framed, shown: Shown, {widths, numbers}: ReaderChoices): void => {
   table.classList.toggle('columns-sized-by-content', widths === 'sized');
   shown.dispatch(shownNumbers.readerChose(numbers));
+  framed.parent.postMessage(readerChoseApplied.telling(), framed.origin);
 };
 
 const hearing = (framing: Framed, shown: Shown) => (heard: MessageEvent): void => {

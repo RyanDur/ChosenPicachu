@@ -11,6 +11,7 @@ import {useFramedTableTold} from './useFramedTableTold';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
 import {readerChose} from '../readerChose';
+import {readerChoseApplied} from '../readerChoseApplied';
 import {useReadersChoices} from '../useReadersChoices';
 import './TableFrame.css';
 
@@ -33,7 +34,8 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const {title, assembled} = useContext(TableFrameSource);
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
-  const [{frameMarkup, frame, body, height}, dispatch] = useReducer(tableFrame.reduce, tableFrame.initial);
+  const [{frameMarkup, frame, body, height, choicesApplied}, dispatch] =
+    useReducer(tableFrame.reduce, tableFrame.initial);
 
   useEffect(() => assembled({tradeFeed, tradeHistory, tradeProduct})
     .onSuccess(frameMarkup => dispatch(tableFrameChange.assembled(frameMarkup)))
@@ -54,6 +56,9 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
         tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
+        if (readerChoseApplied.heard(data)) {
+          dispatch(tableFrameChange.choicesApplied());
+        }
       }
     };
     page.addEventListener('message', hearing);
@@ -65,7 +70,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       readerChoices.whenChosen(chose => framed.postMessage(readerChose.telling(chose), page.origin)));
   }, [frame, body, readerChoices, page]);
 
-  const stood = is(frame);
+  const stood = is(frame) && readerChoices.settledWhen(choicesApplied);
 
   return <>
     {has(frameMarkup) && <iframe className={classNames('table-frame', not(stood) && 'concealed')}

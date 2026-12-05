@@ -7,13 +7,15 @@ import {TheReadersChoices} from './theReadersChoices';
 type ReadersChoices = {
   numbersOr: (fallback: NumbersShown) => NumbersShown;
   whenChosen: (then: (choices: ReaderChoices) => void) => void;
+  settledWhen: (applied: boolean) => boolean;
 };
 
 const readersChoices = (chosen: Maybe<ReaderChoices>): ReadersChoices => ({
   numbersOr: fallback => chosen.map(({numbers}) => numbers).orElse(fallback),
   whenChosen: then => {
     chosen.map(then);
-  }
+  },
+  settledWhen: applied => chosen.map(() => applied).orElse(true)
 });
 
 export const useReadersChoices = (): ReadersChoices => {

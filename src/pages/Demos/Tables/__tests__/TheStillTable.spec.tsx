@@ -9,6 +9,7 @@ import {stillTable} from '../Builds/__test_support/still-table';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {numbersChoice, storyBuilt, tablesTab, widthsChoice} from '../__test_support';
 import {ReaderChoices, readerChose} from '../readerChose';
+import {readerChoseApplied} from '../readerChoseApplied';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -178,6 +179,34 @@ describe('the frame in Vanilla', () => {
       fireEvent.load(frame);
     });
   };
+
+  const answersFrom = (frame: HTMLIFrameElement): void => {
+    maybe(frame.contentWindow).map(framed =>
+      fireEvent(window, new MessageEvent('message', {data: readerChoseApplied.telling(), origin: window.origin,
+        source: framed})));
+  };
+
+  test('keeps the table it drew in place of the frame until the frame says it has applied the reader’s choices',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
+      const frame = await theFrame();
+      const heard = choicesHeardBy(frame);
+      await waitFor(() => expect(heard).toHaveLength(1));
+
+      expect(screen.getByRole('table', {name: 'Totals by lookback'})).toBeInTheDocument();
+    });
+
+  test('shows the frame in place of the table it drew once the frame says it has applied the reader’s choices',
+    async () => {
+      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
+      const frame = await theFrame();
+      const heard = choicesHeardBy(frame);
+      await waitFor(() => expect(heard).toHaveLength(1));
+
+      answersFrom(frame);
+
+      await waitFor(() => expect(screen.queryByRole('table', {name: 'Totals by lookback'})).not.toBeInTheDocument());
+    });
 
   test('tells its frame the reader’s choices again when the frame’s document is built again', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
