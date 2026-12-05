@@ -22,6 +22,8 @@ const TradesSoFar: FC = () => {
     + 'Each trade changes the newest bucket, and the shapes follow.'}</p>;
 };
 
+const CssUnchanged: FC = () => <p className="caption ink">The CSS: the rules from part 1, unchanged.</p>;
+
 export const DrawnByTheFeed: FC = () => {
   const chosenChart = useChosenChart();
   return <section className="exhibit-telling">
@@ -45,7 +47,13 @@ export const DrawnByTheFeed: FC = () => {
     </FeedDrawnCharts>
     <BucketsListing/>
     <TradesSoFar/>
-    <p className="caption ink">The CSS: the rules from part 1, unchanged.</p>
+    {chosenChart.pick({
+      price: () => <p className="caption ink">The CSS: the rules from part 1, with the dot’s translate moved into its
+        style attribute.</p>,
+      candles: () => <CssUnchanged/>,
+      pressure: () => <CssUnchanged/>,
+      pie: () => <CssUnchanged/>
+    })}
     <p className="caption ink"><strong className="bold">In this drawing:</strong> the trades are made up, and one
       arrives every second or two while the connection is open. The built page draws from Coinbase. The minutes fetched
       in <DemoLink to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink> carry a volume
