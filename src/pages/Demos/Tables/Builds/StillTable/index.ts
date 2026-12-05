@@ -6,3 +6,4 @@ export {useTableSnapshot} from './useTableSnapshot';
 export {headerCellLook} from './headerCellLook';
 export {rowHeaderLook} from './rowHeaderLook';
 export {numberCellLook} from './numberCellLook';
+export {numberSets} from './numberSets';
