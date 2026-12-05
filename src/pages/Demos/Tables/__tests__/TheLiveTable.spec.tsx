@@ -23,13 +23,13 @@ const theLivePartStreaming = async () => {
 };
 
 describe('the live table on its part', () => {
-  test('shows the path of a trade in the vanilla world before its frame stands', async () => {
+  test('should show the path of a trade in the vanilla world before its frame stands', async () => {
     render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
     expect(await tradePath.found()).toBeInTheDocument();
   });
 
-  test('fills its numbers from the market’s recent trades', async () => {
+  test('should fill its numbers from the market’s recent trades', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     render(<TestApp at={theLivePart}/>);
 
@@ -38,7 +38,7 @@ describe('the live table on its part', () => {
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
   });
 
-  test('tells a refused recent past once, in the banner, and not under the table', async () => {
+  test('should tell a refused recent past once, in the banner, and not under the table', async () => {
     tradeHistoryRefuses();
     render(<TestApp at={theLivePart}/>);
 
@@ -46,20 +46,20 @@ describe('the live table on its part', () => {
     expect(screen.queryByText(refusal)).not.toBeInTheDocument();
   });
 
-  test('names the five steps of a trade’s path, in order', async () => {
+  test('should name the five steps of a trade’s path, in order', async () => {
     render(<TestApp at={theLivePart}/>);
 
     expect(await tradePath.stepNames())
       .toEqual(['1 · the socket', '2 · an action', '3 · the store', '4 · a read', '5 · the table']);
   });
 
-  test('before the first trade, the path’s action waits for one', async () => {
+  test('before the first trade, the path’s action should wait for one', async () => {
     await theLivePartStreaming();
 
     expect(await tradePath.step('2 · an action')).toHaveTextContent('waiting for the first trade');
   });
 
-  test('the path’s action names a lone trade’s side and size', async () => {
+  test('the path’s action should name a lone trade’s side and size', async () => {
     const feed = await theLivePartStreaming();
 
     const action = await tradePath.step('2 · an action');
@@ -69,7 +69,7 @@ describe('the live table on its part', () => {
     await waitFor(() => expect(action).toHaveTextContent('tradesArrived: a buy of 0.2 BTC'));
   });
 
-  test('the path’s action names how many trades came together, and the newest', async () => {
+  test('the path’s action should name how many trades came together, and the newest', async () => {
     const feed = await theLivePartStreaming();
 
     const action = await tradePath.step('2 · an action');
@@ -80,7 +80,7 @@ describe('the live table on its part', () => {
     await waitFor(() => expect(action).toHaveTextContent('tradesArrived: 3 trades, the newest a buy of 0.2 BTC'));
   });
 
-  test('the path’s action names the newest trade by its time, when a batch comes out of order', async () => {
+  test('the path’s action should name the newest trade by its time, when a batch comes out of order', async () => {
     const feed = await theLivePartStreaming();
 
     const action = await tradePath.step('2 · an action');
@@ -90,7 +90,7 @@ describe('the live table on its part', () => {
     await waitFor(() => expect(action).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC'));
   });
 
-  test('the path’s store counts the trades it holds for the last hour', async () => {
+  test('the path’s store should count the trades it holds for the last hour', async () => {
     const feed = await theLivePartStreaming();
 
     const store = await tradePath.step('3 · the store');
@@ -100,7 +100,7 @@ describe('the live table on its part', () => {
     await waitFor(() => expect(store).toHaveTextContent('2 trades in the last hour'));
   });
 
-  test('the path’s store counts a lone trade as one', async () => {
+  test('the path’s store should count a lone trade as one', async () => {
     const feed = await theLivePartStreaming();
 
     const store = await tradePath.step('3 · the store');
@@ -110,15 +110,16 @@ describe('the live table on its part', () => {
     await waitFor(() => expect(store).toHaveTextContent('1 trade in the last hour'));
   });
 
-  test('the path’s table counts only the cells that leave their dash once an empty recent past arrives', async () => {
-    await theLivePartStreaming();
+  test('the path’s table should count only the cells that leave their dash once an empty recent past arrives',
+    async () => {
+      await theLivePartStreaming();
 
-    const tableStep = await tradePath.step('5 · the table');
+      const tableStep = await tradePath.step('5 · the table');
 
-    await waitFor(() => expect(tableStep).toHaveTextContent('20 of 30 cells written'));
-  });
+      await waitFor(() => expect(tableStep).toHaveTextContent('20 of 30 cells written'));
+    });
 
-  test('links to the charts part that opens the socket', async () => {
+  test('should link to the charts part that opens the socket', async () => {
     render(<TestApp at={theLivePart}/>);
 
     await tablesTab.follow('Charts part 2');
