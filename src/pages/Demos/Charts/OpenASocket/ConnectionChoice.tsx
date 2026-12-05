@@ -4,7 +4,7 @@ import {useHydrated} from '@components';
 import {LegendDrawn, PillGlider} from '@components/PillGlider';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {useControls} from '../../Controls';
-import {littleButtonLook} from '../littleButtonLook';
+import {littleButtonLook} from '@pages/Demos/littleButtonLook';
 import {feed} from './feed';
 import {useFeed} from './useFeed';
 import './ConnectionChoice.css';
