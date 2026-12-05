@@ -45,4 +45,4 @@ export {bannerWindowsEdge} from './banner-windows-edge';
 export {dialogExhibit, type OpenedWith, type ClosedBy} from './dialog-exhibit';
 export {market} from './market';
 export {stoppedClock} from './stoppedClock';
-export {stillTable} from './stillTable';
+export {stillTables} from './stillTables';
