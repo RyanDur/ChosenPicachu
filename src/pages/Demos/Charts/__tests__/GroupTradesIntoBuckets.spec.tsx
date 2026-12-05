@@ -296,8 +296,24 @@ describe('the HTML since part 1', () => {
     expect(theHtml()).toEqual([noted]);
   });
 
-  test('says the CSS is part 1’s, unchanged', async () => {
+  test('says the line’s dot now takes its place in its style attribute, where part 1 set it in the CSS', async () => {
     render(<TestApp at={theBucketsPage}/>);
+
+    expect(await groupTradesIntoBuckets.reads('The polyline is part 1’s. The dot’s place, which part 1 set with the '
+      + 'translate in .newest-close, now arrives in its style attribute, from numbers the script works out from live '
+      + 'trades.')).toBeInTheDocument();
+  });
+
+  test('with the line chosen, says the CSS is part 1’s with the dot’s translate moved into its style attribute',
+    async () => {
+      render(<TestApp at={theBucketsPage}/>);
+
+      expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, with the dot’s translate moved into '
+        + 'its style attribute.')).toBeInTheDocument();
+    });
+
+  test('with the candles chosen, says the CSS is part 1’s, unchanged', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
 
     expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, unchanged.')).toBeInTheDocument();
   });

@@ -19,8 +19,9 @@ const turnedWedge = carve.elided(carve.elided(
 
 const LineMarkup: FC = () => <Piece>
   <PieceCode><InkedLines label="HTML" lines={drawnLine}/></PieceCode>
-  <PieceNote when={writtenOnEveryTrade}>The polyline and the dot are part 1’s markup, unchanged. Their braces now take
-    numbers the script works out from live trades.</PieceNote>
+  <PieceNote when={writtenOnEveryTrade}>The polyline is part 1’s. The dot’s place, which part 1 set with the
+    translate in <code className="monospaced">.newest-close</code>, now arrives in its style attribute, from numbers
+    the script works out from live trades.</PieceNote>
 </Piece>;
 
 const BarMarkup: FC = () => <Piece>
