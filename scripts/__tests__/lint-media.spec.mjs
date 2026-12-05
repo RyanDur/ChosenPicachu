@@ -88,6 +88,10 @@ describe('chosen/named-lines', () => {
     expect(await lineWarnings('@container (width < 14em) {}', ['14em'])).toEqual([]);
   });
 
+  it('should refuse a line in rem in a media query, which reads rem at 16px', async () => {
+    expect(await lineWarnings('@media (width <= 60rem) {}')).toEqual([expect.stringContaining('a form this rule can\'t read')]);
+  });
+
   it('should refuse a line written with max-width', async () => {
     expect(await lineWarnings('@media (max-width: 600px) {}')).toEqual([expect.stringContaining('a form this rule can\'t read')]);
   });

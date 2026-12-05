@@ -95,6 +95,7 @@ const namedLinesMessages = stylelint.utils.ruleMessages(namedLinesName, {
 const namedLineNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--room-to-stand-open',
   '--phone-held-upright', '--phone-on-its-side'];
 const namedLine = new RegExp(String.raw`(${namedLineNames.join('|')}):\s*(\d+)px`, 'g');
+const remInAMedia = /\([^)]*\d(?:\.\d+)?rem[^)]*\)/g;
 const unreadForm = /\((?:min-|max-)?(?:width|height|inline-size|block-size)\s*:[^)]*\)|\([^)]*(?:inline-size|block-size)[^)]*\)/g;
 const length = String.raw`([\d.]+(?:px|rem|ch|em))`;
 const queriedLine = new RegExp(String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`, 'g');
@@ -124,7 +125,8 @@ const namedLinesRule = (primary, {linesFrom = join(theSite, 'styles', 'spacing.c
   const sheet = relative(theRepo, root.source?.input.file ?? '');
   const ownLines = own[sheet] ?? [];
   const queries = queriesIn(root);
-  queries.forEach(query => [...spelledOut(query.params).matchAll(unreadForm)]
+  queries.forEach(query => [...spelledOut(query.params).matchAll(unreadForm),
+    ...query.name === 'media' ? spelledOut(query.params).matchAll(remInAMedia) : []]
     .map(([form]) => namedLinesMessages.form(form))
     .forEach(message => stylelint.utils.report({ruleName: namedLinesName, result, node: query, message})));
   queries.forEach(query => linesIn(query.params)
