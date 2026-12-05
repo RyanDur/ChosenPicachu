@@ -8,6 +8,7 @@ import {useControls} from '../../Controls';
 import {theBuckets} from './the-buckets';
 import {BucketsListing} from './BucketsListing';
 
+const drawingPart = chartsBook.drawTheChart;
 const pastPart = chartsBook.joinThePast;
 
 const FeedDrawnCharts: FC<PropsWithChildren> = ({children}) => {
@@ -25,14 +26,10 @@ const TradesSoFar: FC = () => {
 export const DrawnByTheFeed: FC = () => {
   const {builds} = useControls();
   return <section className="exhibit-telling">
-    <p className="paragraph"><code className="monospaced">bucketTrades</code> goes through the live trades in order
-      and makes one candle for each bucket. <code className="monospaced">bucketOpening</code> finds a trade’s bucket
-      by rounding its time down to the start of the bucket. The first trade in a bucket opens the candle. Each later
-      one raises its high or lowers its low if it has to, becomes its close, and adds to its volume.</p>
-    <p className="paragraph">Those are the numbers we wrote by hand in <DemoLink
-      to={chartsBook.address(chartsBook.drawTheChart)}>part {chartsBook.ordinalOf(chartsBook.drawTheChart)}</DemoLink>.
-      Now the script works them out on every trade and sets them on the shapes. The rules that place the shapes
-      haven’t changed, so each shape slides to its new place by itself.</p>
+    <p className="paragraph">Now the script works out each bucket’s numbers on every trade, where <DemoLink
+      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> had them fixed. The
+      listing below goes through it a step at a time. The rules that place the shapes haven’t changed, so each shape
+      slides to its new place by itself.</p>
     <ConnectionChoice/>
     <FeedDrawnCharts>
       {chartKinds.match(builds, {
