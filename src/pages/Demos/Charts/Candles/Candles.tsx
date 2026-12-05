@@ -44,15 +44,14 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
         scaleText: money.wholeDollars
       }}>
         <Axes>
-          <ShapedCandles.Provider
-            value={{
-              candles,
-              bodies,
-              volumes,
-              drawingWidth: CHART_WIDTH,
-              candlesHeight: CANDLE_HEIGHT,
-              volumeHeight: VOLUME_HEIGHT
-            }}>
+          <ShapedCandles.Provider value={{
+            candles,
+            bodies,
+            volumes,
+            drawingWidth: CHART_WIDTH,
+            candlesHeight: CANDLE_HEIGHT,
+            volumeHeight: VOLUME_HEIGHT
+          }}>
             <Candlesticks/>
           </ShapedCandles.Provider>
         </Axes>

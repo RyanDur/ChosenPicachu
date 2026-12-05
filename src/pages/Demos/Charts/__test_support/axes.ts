@@ -1,9 +1,9 @@
 import {screen, within} from '@testing-library/react';
 
-const theChart = (): HTMLElement => screen.getByRole('region', {name: 'a chart'});
+const theChart = (name: string): HTMLElement => screen.getByRole('region', {name});
 
-const priceLabel = (price: string): HTMLElement => within(theChart()).getByText(price);
+const priceLabel = (chart: string, price: string): HTMLElement => within(theChart(chart)).getByText(price);
 
-const timeMarks = (): HTMLElement[] => within(theChart()).getAllByRole('time');
+const timeMarks = (chart: string): HTMLElement[] => within(theChart(chart)).getAllByRole('time');
 
 export const chartAxes = {theChart, priceLabel, timeMarks};
