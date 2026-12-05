@@ -10,8 +10,8 @@ export const WhatTheColumnsDid: FC = () => {
   return widths === 'dealt'
     ? <>
       <Verdict aria-label="what the columns did">The columns hold still. The numbers change inside them.</Verdict>
-      <p className="paragraph">A number longer than its column is cut short, as the trader told us. Part {widenedInPart}
-        {' '}lets them widen the column.</p>
+      <p className="paragraph">A number longer than its column is cut short, as the trader
+        told us. Part {widenedInPart} lets them widen the column.</p>
     </>
     : <>
       <Verdict aria-label="what the columns did">The columns are as wide as their numbers, and each new set of numbers
