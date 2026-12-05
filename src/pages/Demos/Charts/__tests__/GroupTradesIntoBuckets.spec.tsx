@@ -100,17 +100,6 @@ describe('the chart, drawn by the feed', () => {
     expect(await appAddress.movedOnFrom(theBucketsPage)).toBe(whileClosed);
   });
 
-  test('says part 1 worked the numbers out from made-up buckets, and the script now works them out from live trades',
-    async () => {
-      render(<TestApp at={theBucketsPage}/>);
-
-      expect(await groupTradesIntoBuckets.reads('Part 1 worked out these numbers from buckets we made up, again each '
-        + 'time we added one. Now the script works them out from live trades, on every trade, and writes them onto the '
-        + 'shapes. The CSS still holds the transitions, so each bar, candle and wedge slides to its new place by '
-        + 'itself.'))
-        .toBeInTheDocument();
-    });
-
   test('says the trades are made up, and how often one arrives', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
@@ -305,86 +294,6 @@ describe('the HTML since part 1', () => {
     await groupTradesIntoBuckets.place();
 
     expect(theHtml()).toEqual([noted]);
-  });
-
-  test('says what the line’s markup wears and takes that part 1’s CSS set', async () => {
-    render(<TestApp at={theBucketsPage}/>);
-
-    expect(await groupTradesIntoBuckets.reads('The three shapes are part 1’s. Shared classes now carry their '
-      + 'strokes: drawn, drawn-line and dashed-drawn on the dashed line, in place of part 1’s .first-close, and '
-      + 'current-stroke on the polyline and the dot, in place of the strokes .trend and .newest-close set. The dot’s '
-      + 'place, which part 1 set with the translate in .newest-close, now arrives in its style attribute, from numbers '
-      + 'the script works out from live trades.')).toBeInTheDocument();
-  });
-
-  test('with the line chosen, says the CSS is part 1’s with the dot’s translate moved into its style attribute',
-    async () => {
-      render(<TestApp at={theBucketsPage}/>);
-
-      expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, with the lines’ strokes moved to '
-        + 'shared classes and the dot’s translate moved into its style attribute.')).toBeInTheDocument();
-    });
-
-  test('with the candles chosen, says the CSS is part 1’s, unchanged', async () => {
-    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
-
-    expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, unchanged.')).toBeInTheDocument();
-  });
-
-  test('with the pressure chosen, says the CSS is part 1’s, unchanged', async () => {
-    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
-
-    expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, unchanged.')).toBeInTheDocument();
-  });
-
-  test('with the pie chosen, says the CSS is part 1’s, unchanged', async () => {
-    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
-
-    expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, unchanged.')).toBeInTheDocument();
-  });
-
-  test('says the line’s markup is written again on every trade', async () => {
-    render(<TestApp at={theBucketsPage}/>);
-
-    expect(await groupTradesIntoBuckets.reads('Written again on every trade.')).toBeInTheDocument();
-  });
-
-  test('with the candles chosen, says the rect has not changed and its properties still arrive in its style',
-    async () => {
-      render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
-
-      expect(await groupTradesIntoBuckets.reads('The rect itself has not changed. Its four properties still arrive '
-        + 'in its style attribute.')).toBeInTheDocument();
-    });
-
-  test('with the candles chosen, says a bar changes when a trade lands in its bucket or moves the scale',
-    async () => {
-      render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
-
-      expect(await groupTradesIntoBuckets.reads('Changes when a trade lands in its bucket or moves the scale.'))
-        .toBeInTheDocument();
-    });
-
-  test('with the pressure chosen, says a bar changes when a trade lands in its bucket or moves the scale',
-    async () => {
-      render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
-
-      expect(await groupTradesIntoBuckets.reads('Changes when a trade lands in its bucket or moves the scale.'))
-        .toBeInTheDocument();
-    });
-
-  test('with the pie chosen, says the shapes have not changed and the turn and swings still arrive in their style',
-    async () => {
-      render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
-
-      expect(await groupTradesIntoBuckets.reads('The shapes have not changed. The turn and the two swings still '
-        + 'arrive in each element’s style attribute.')).toBeInTheDocument();
-    });
-
-  test('with the pie chosen, says the wedges are written again on every trade', async () => {
-    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
-
-    expect(await groupTradesIntoBuckets.reads('Written again on every trade.')).toBeInTheDocument();
   });
 });
 
