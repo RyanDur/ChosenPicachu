@@ -241,8 +241,17 @@ describe('chosen/named-breakpoints', () => {
     expect(await lineWarnings('@media (width <= 1100px) and (height <= 600px) {}')).toEqual([]);
   });
 
-  it('should refuse a custom media that breaks where spacing.css names no breakpoint', async () => {
-    expect(await lineWarnings('@custom-media --phone (width <= 610px);')).toContainEqual(expect.stringContaining('610px is not a named breakpoint'));
+  it('should refuse, on spacing.css, a custom media that breaks where spacing.css names no breakpoint', async () => {
+    const {results: [{warnings}]} = await stylelint.lint({
+      code: '@custom-media --phone (width <= 610px);',
+      codeFilename: join(fixtures, 'spacing.css'),
+      config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing.css')}]}}
+    });
+    expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
+  });
+
+  it('should refuse a custom media spacing.css doesn\'t define, written with spaces inside its parentheses', async () => {
+    expect(await lineWarnings('@media ( --tablet ) {}')).toEqual([expect.stringContaining('--tablet is not a custom media spacing.css defines')]);
   });
 
   it('should not count, on spacing.css, a named breakpoint that is commented out or part of a longer name', async () => {
