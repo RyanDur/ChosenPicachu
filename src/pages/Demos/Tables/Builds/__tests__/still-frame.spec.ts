@@ -3,15 +3,22 @@ import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
-import {marketFill} from '../StillTable/Vanilla';
+import {framedFill} from '../StillTable/Vanilla';
+import {ReaderChoices, readerChose} from '../../readerChose';
 import {stillTable} from '../__test_support/still-table';
 
 const refusal = 'The market didn’t answer. Reload to try again.';
 
 const stand = (exchange = environment): void => {
   document.body.innerHTML = stillHtml;
-  marketFill.into(document, exchange);
+  framedFill.into(document, exchange);
 };
+
+const thePageSays = (choices: ReaderChoices, origin = window.origin): void => {
+  window.dispatchEvent(new MessageEvent('message', {data: readerChose.telling(choices), origin, source: window}));
+};
+
+const setOne = ['702', '371', '331', '31.45', '$97,356.80', '+$31.70'];
 
 describe('the still frame', () => {
   test('shows a dash for every number, and says it is busy, until the market answers', async () => {
@@ -44,5 +51,33 @@ describe('the still frame', () => {
     expect(stillTable.numberAt('this hour', 'trades')).toBe('—');
     expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'false');
     expect(screen.getByRole('status')).toHaveTextContent('');
+  });
+
+  test('fills its numbers from the set the page says the reader pressed', () => {
+    tradeHistoryKeepsQuiet();
+    stand();
+
+    thePageSays({widths: 'sized', numbers: 'set-1'});
+
+    expect(stillTable.numbersOf('this hour')).toEqual(setOne);
+  });
+
+  test('keeps the set the page said when the market answers after it', async () => {
+    tradeHistoryAnswers(recentTradesNewestFirst);
+    stand();
+
+    thePageSays({widths: 'sized', numbers: 'set-1'});
+
+    await waitFor(async () => expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false'));
+    expect(stillTable.numbersOf('this hour')).toEqual(setOne);
+  });
+
+  test('pays no heed to the choices from anywhere but its page', () => {
+    tradeHistoryKeepsQuiet();
+    stand();
+
+    thePageSays({widths: 'sized', numbers: 'set-1'}, 'https://elsewhere.example');
+
+    expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
   });
 });

@@ -1,4 +1,4 @@
 import {unconfigured} from '@transport';
-import {marketFill} from './fill';
+import {framedFill} from './framedFill';
 
-marketFill.into(document, {...unconfigured, ...window.__environment});
+framedFill.into(document, {...unconfigured, ...window.__environment});

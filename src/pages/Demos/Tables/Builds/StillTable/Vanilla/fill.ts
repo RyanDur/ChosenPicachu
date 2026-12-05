@@ -13,12 +13,16 @@ const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>
   maybe(document.querySelector('table'));
 
-const fill = (table: HTMLTableElement, status: Element, {tradeHistory, tradeProduct}: Exchange): void => {
+type Arrived = (rows: readonly Measures[]) => void;
+
+const fill = (
+  table: HTMLTableElement, status: Element, {tradeHistory, tradeProduct}: Exchange, arrived: Arrived
+): void => {
   const answered = (): void => table.setAttribute('aria-busy', 'false');
   maybe(tradeHistory, has).either(
     base => marketSnapshot.taken(base, tradeProduct)
       .onSuccess(rows => {
-        write(table, rows);
+        arrived(rows);
         answered();
       })
       .onFailure(() => {
@@ -28,8 +32,9 @@ const fill = (table: HTMLTableElement, status: Element, {tradeHistory, tradeProd
     answered);
 };
 
-const into = (document: Document, exchange: Exchange): void => {
-  tableIn(document).map(table => maybe(document.querySelector('output')).map(status => fill(table, status, exchange)));
+const into = (document: Document, exchange: Exchange, arrived: Arrived): void => {
+  tableIn(document).map(table =>
+    maybe(document.querySelector('output')).map(status => fill(table, status, exchange, arrived)));
 };
 
-export const marketFill = {into};
+export const marketFill = {into, write};
