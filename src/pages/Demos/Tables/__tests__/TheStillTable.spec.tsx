@@ -5,10 +5,14 @@ import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses, tradeH
 import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {stillTable} from '../Builds/__test_support/still-table';
-import {storyBuilt, widthsChoice} from '../__test_support';
+import {listings} from '@pages/Demos/Recipe/__test_support';
+import {storyBuilt, tablesTab, widthsChoice} from '../__test_support';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
+const theCssOf = async (): Promise<HTMLElement> => listings.headed(await tablesTab.region('The table, standing still'),
+  'CSS · under each piece, what it means and when it changes');
+const notesOpening = (listing: HTMLElement): string[] => listings.steps(listing).map(([note]) => note);
 
 describe('the still table on its part', () => {
   test('shows a dash for every number, and says it is busy, until the market answers', async () => {
@@ -67,6 +71,20 @@ describe('the columns’ widths', () => {
 
     expect(await widthsChoice.whatTheColumnsDid())
       .toHaveTextContent('The columns are as wide as their numbers, and each new set of numbers moves them.');
+  });
+
+  test('shows, sized by what is in them, one piece of CSS whose note says it is not the site’s code', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(notesOpening(await theCssOf())).toEqual(['This is not the site’s code']);
+  });
+
+  test('shows, dealt by the style sheet, the site’s own CSS', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    await widthsChoice.choose('dealt by the style sheet');
+
+    expect(notesOpening(await theCssOf())).not.toContain('This is not the site’s code');
   });
 
   test('says, dealt by the style sheet, that the columns hold still', async () => {

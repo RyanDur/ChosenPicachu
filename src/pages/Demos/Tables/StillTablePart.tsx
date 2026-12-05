@@ -129,7 +129,17 @@ const markupPieces: Record<World, ReactNode> = {
   </AnnotatedListing>
 };
 
-const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
+const sizedStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
+  <Piece>
+    <PieceCode><InkedLines label="CSS"
+      lines={['.still-table {', '  .fancy-table {', '    width: 100%;', '  }', '}'].map(lines.plain)}/></PieceCode>
+    <PieceNote when="Never changes.">This is not the site’s code. It is what we would have without the layout rule and
+      the widths: the browser sizes each column from what is in it, and each new set of numbers moves the
+      columns.</PieceNote>
+  </Piece>
+</AnnotatedListing>;
+
+const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(stillCss, '.still-table {', 'min-width: 75.3rem;'),
@@ -210,11 +220,11 @@ const workingCode: Record<World, readonly string[]> = {
 };
 
 const TheCode: FC = () => {
-  const {world} = useControls();
+  const {world, widths} = useControls();
   return <>
     <WorldDial/>
     {markupPieces[world]}
-    {stylePieces}
+    {widths === 'dealt' ? dealtStylePieces : sizedStylePieces}
     {scriptPieces[world]}
     <WorkingCode paths={workingCode[world]}/>
   </>;
