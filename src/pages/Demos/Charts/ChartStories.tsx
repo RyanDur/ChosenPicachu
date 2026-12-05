@@ -213,17 +213,19 @@ const PriceStory: FC = () =>
             hours on the day chart, every two days on the week chart. Axes reads its chart’s period from the address and
             puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not
             a candle starts there.</Says>
-          <Says>Before the first candle arrives there is nothing to label. The chart hands Axes what it labels through a
+          <Says>The chart hands Axes what it labels through a
             React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, <code
-            className="monospaced">ChartAxes</code>. Axes reads it with <code
-            className="monospaced">useChartAxes</code>, a hook that refuses to draw when no chart wraps it in one. From
-            it Axes gets an extent: the times, the high and the low that the labels are drawn from. <code
-            className="monospaced">ofCandles</code> reads them off the candles. The first
-            time can be missing, so the extent keeps them in a Maybe, as the <DemoLink
+            className="monospaced">ChartAxes</code>: the extent of the candles, the room the time axis leaves after the
+            newest candle, two buckets wide, and the function that writes each price. Axes reads it with <code
+            className="monospaced">useChartAxes</code>, a hook: a function a component calls to read something React
+            holds, such as a context. When no chart wraps Axes in <code className="monospaced">ChartAxes</code>, the
+            hook throws rather than draw empty axes.</Says>
+          <Says>Before the first candle arrives there is nothing to label. The extent holds the times, the high and the
+            low that the labels are drawn from, and <code className="monospaced">ofCandles</code> reads them off the
+            candles. The first time can be missing, so the extent keeps them in a Maybe, as the <DemoLink
             to={maybeTaughtAt}>Open a socket part</DemoLink> explains, and its <code
             className="monospaced">labeled</code> writes the labels and the marks only once it holds them. Until then
-            it writes nothing. <code className="monospaced">ChartAxes</code> also carries the room the time axis leaves
-            after the newest candle, two buckets wide, and the function that writes each price.</Says>
+            it writes nothing.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
