@@ -21,7 +21,8 @@ const LinePlaces: FC = () => <>
     <PieceCode><InkedLines label="TS" lines={scaling}/></PieceCode>
     <PieceNote when="Runs each time a trade arrives.">Builds the two scales once for each drawing, then runs them for
       every point. The highest price lands at the top and the lowest at the bottom. Across, the buckets sit in order,
-      with room left at the right for two more. When every price is the same, the line runs across the middle.</PieceNote>
+      with room left at the right for two more. When every price is the same, the line runs across the
+      middle.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(handDrawnSource, 'const pointsText = ')}/></PieceCode>
@@ -113,8 +114,8 @@ export const BucketsListing: FC = () => {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'const bucketOpening = ')}/></PieceCode>
-      <PieceNote when="Runs for every trade.">Finds a trade’s bucket. Dividing its time by the bucket’s length, rounding
-        down and multiplying back gives the moment the bucket opened.</PieceNote>
+      <PieceNote when="Runs for every trade.">Finds a trade’s bucket. Dividing its time by the bucket’s length,
+        rounding down and multiplying back gives the moment the bucket opened.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'const openedBy = ')}/></PieceCode>
