@@ -65,6 +65,14 @@ describe('chosen/phone-query', () => {
     expect(await phoneWarnings('@media (width <= 900px) and (height <= 500px) {}')).toEqual([]);
   });
 
+  it('should refuse a whole copy that shares no line with phoneQuery', async () => {
+    expect(await phoneWarnings('@media (width <= 640px), (width <= 1200px) and (height <= 640px) {}')).toHaveLength(1);
+  });
+
+  it('should refuse a turned-around copy that shares no line with phoneQuery', async () => {
+    expect(await phoneWarnings('@media (width > 1200px), (width > 640px) and (height > 640px) {}')).toHaveLength(1);
+  });
+
   it('should say so when phoneQuery.ts can\'t be found', async () => {
     expect(await warningsFor('@media (width <= 600px) {}',
       {'chosen/phone-query': [true, {queryIn: join(fixtures, 'gone.ts')}]})).toEqual([expect.stringContaining('can\'t be found')]);

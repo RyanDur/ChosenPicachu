@@ -69,7 +69,7 @@ const phoneQueryRule = (primary, {queryIn = join(theSite, 'page', 'phoneQuery.ts
     const outsideWholeCopies = query.replace(wholeShape, '');
     copies.flatMap(({shape, as}) => [...(shape === sidewaysShape ? outsideWholeCopies : query).matchAll(shape)]
       .map(([copy]) => copy)
-      .filter(copy => copy !== as && sharesALineWith(parts)(copy))
+      .filter(copy => copy !== as && (shape !== sidewaysShape || sharesALineWith(parts)(copy)))
       .map(copy => phoneQueryMessages.stale(copy, as)))
       .forEach(message => stylelint.utils.report({ruleName: phoneQueryName, result, node: media, message}));
   });
