@@ -30,7 +30,7 @@ const phoneQueryName = 'chosen/phone-query';
 const phoneQueryMessages = stylelint.utils.ruleMessages(phoneQueryName, {
   /** @param {string} copy @param {string} written */
   stale: (copy, written) => `"${copy}" copies the phone query by hand, and phoneQuery.ts says "${written}"`,
-  unread: () => 'phoneQuery.ts holds no phoneQuery written as \'(width <= Npx), (width <= Npx) and (height <= Npx)\', so no copy can be checked'
+  unread: () => 'phoneQuery.ts holds no phoneQuery written as \'(width <= Npx), (width <= Npx) and (height <= Npx)\', or can\'t be found, so no copy can be checked'
 });
 
 const wholeShape = /\(width <= \d+px\), \(width <= \d+px\) and \(height <= \d+px\)/g;
@@ -48,10 +48,17 @@ const copiesOf = ({whole, upright, sideways, wide, low}) => [
   {shape: notAPhoneShape, as: `(width > ${wide}), (width > ${upright}) and (height > ${low})`}
 ];
 
+/**
+ * @param {Record<string, string>} parts
+ * @returns {(copy: string) => boolean}
+ */
+const sharesALineWith = ({upright, wide, low}) => copy =>
+  (copy.match(/\d+px/g) ?? []).some(line => [upright, wide, low].includes(line));
+
 /** @type {import('stylelint').Rule} */
 const phoneQueryRule = (primary, {queryIn = join(theSite, 'page', 'phoneQuery.ts')} = {}) => (root, result) => {
   if (primary !== true) return;
-  const parts = written.exec(readFileSync(queryIn, 'utf8'))?.groups;
+  const parts = existsSync(queryIn) ? written.exec(readFileSync(queryIn, 'utf8'))?.groups : undefined;
   if (not(parts)) {
     stylelint.utils.report({ruleName: phoneQueryName, result, node: root, message: phoneQueryMessages.unread()});
     return;
@@ -62,7 +69,7 @@ const phoneQueryRule = (primary, {queryIn = join(theSite, 'page', 'phoneQuery.ts
     const outsideWholeCopies = query.replace(wholeShape, '');
     copies.flatMap(({shape, as}) => [...(shape === sidewaysShape ? outsideWholeCopies : query).matchAll(shape)]
       .map(([copy]) => copy)
-      .filter(copy => copy !== as)
+      .filter(copy => copy !== as && sharesALineWith(parts)(copy))
       .map(copy => phoneQueryMessages.stale(copy, as)))
       .forEach(message => stylelint.utils.report({ruleName: phoneQueryName, result, node: media, message}));
   });
@@ -77,10 +84,18 @@ const namedLinesMessages = stylelint.utils.ruleMessages(namedLinesName, {
   /** @param {string} line */
   unused: line => `${line} is listed as this sheet's own line, and the sheet no longer breaks at it; take it off the list`,
   /** @param {string} sheet */
-  gone: sheet => `${sheet} has its own lines listed, and no such sheet exists; take its entry off the list`
+  gone: sheet => `${sheet} has its own lines listed, and no such sheet exists; take its entry off the list`,
+  /** @param {string} name */
+  undefinedLine: name => `${name} is a named line this rule holds the sheets to, and spacing.css no longer defines it in whole px`,
+  /** @param {string} written */
+  form: written => `${written} is written in a form this rule can't read; write the line as (width <= N) or (height <= N)`,
+  noLines: () => 'spacing.css can\'t be found, so no line can be checked'
 });
 
-const namedLine = /(?:--no-gutters|--nav-in-a-row|--search-under-the-title|--room-to-stand-open|--phone-held-upright|--phone-on-its-side):\s*(\d+)px/g;
+const namedLineNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--room-to-stand-open',
+  '--phone-held-upright', '--phone-on-its-side'];
+const namedLine = new RegExp(String.raw`(${namedLineNames.join('|')}):\s*(\d+)px`, 'g');
+const unreadForm = /\((?:min-|max-)?(?:width|height|inline-size|block-size)\s*:[^)]*\)|\([^)]*(?:inline-size|block-size)[^)]*\)/g;
 const length = String.raw`([\d.]+(?:px|rem|ch|em))`;
 const queriedLine = new RegExp(String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`, 'g');
 
@@ -100,10 +115,18 @@ const linesIn = query => [...spelledOut(query).matchAll(queriedLine)]
 /** @type {import('stylelint').Rule} */
 const namedLinesRule = (primary, {linesFrom = join(theSite, 'styles', 'spacing.css'), own = {}} = {}) => (root, result) => {
   if (primary !== true) return;
-  const named = [...readFileSync(linesFrom, 'utf8').matchAll(namedLine)].map(([, px]) => `${px}px`);
+  if (not(existsSync(linesFrom))) {
+    stylelint.utils.report({ruleName: namedLinesName, result, node: root, message: namedLinesMessages.noLines()});
+    return;
+  }
+  const defined = [...readFileSync(linesFrom, 'utf8').matchAll(namedLine)];
+  const named = defined.map(([, , px]) => `${px}px`);
   const sheet = relative(theRepo, root.source?.input.file ?? '');
   const ownLines = own[sheet] ?? [];
   const queries = queriesIn(root);
+  queries.forEach(query => [...spelledOut(query.params).matchAll(unreadForm)]
+    .map(([form]) => namedLinesMessages.form(form))
+    .forEach(message => stylelint.utils.report({ruleName: namedLinesName, result, node: query, message})));
   queries.forEach(query => linesIn(query.params)
     .filter(line => not(named.includes(line)) && not(ownLines.includes(line)))
     .map(namedLinesMessages.stray)
@@ -114,6 +137,10 @@ const namedLinesRule = (primary, {linesFrom = join(theSite, 'styles', 'spacing.c
   if (sheet === relative(theRepo, linesFrom)) {
     Object.keys(own).filter(listed => not(existsSync(join(theRepo, listed)))).forEach(listed =>
       stylelint.utils.report({ruleName: namedLinesName, result, node: root, message: namedLinesMessages.gone(listed)}));
+    namedLineNames.filter(name => not(defined.some(([, found]) => found === name))).forEach(name =>
+      stylelint.utils.report({
+        ruleName: namedLinesName, result, node: root, message: namedLinesMessages.undefinedLine(name)
+      }));
   }
 };
 namedLinesRule.ruleName = namedLinesName;
@@ -121,3 +148,4 @@ namedLinesRule.messages = namedLinesMessages;
 
 export const phoneQuery = stylelint.createPlugin(phoneQueryName, phoneQueryRule);
 export const namedLines = stylelint.createPlugin(namedLinesName, namedLinesRule);
+export const linesHeld = {names: namedLineNames};
