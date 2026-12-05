@@ -10,7 +10,7 @@ type Props = {
   list: Set<string>;
 };
 
-export const EagerHideStaticList: FC<Props> = ({list}) => {
+export const HideStaticList: FC<Props> = ({list}) => {
   const [sort, dispatch] = useReducer(dragSort.reduce, {items: list, animated: false}, dragSort.initial);
 
   return <dragSorting.Provider value={[sort, dispatch]}>
