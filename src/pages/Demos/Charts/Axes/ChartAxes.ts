@@ -1,7 +1,6 @@
 import {createContext} from 'react';
-import {money} from '../../Market';
 import {AxesChartKind} from '../chart-kinds';
-import {AxisExtent, axisExtent} from './axisExtent';
+import {AxisExtent} from './axisExtent';
 
 export type ChartAxes = {
   kind: AxesChartKind;
@@ -10,6 +9,4 @@ export type ChartAxes = {
   scaleText: (value: number) => string;
 };
 
-export const ChartAxes = createContext<ChartAxes>({
-  kind: 'price', extent: axisExtent.of([], 0, 0), headroomMilliseconds: 0, scaleText: money.wholeDollars
-});
+export const ChartAxes = createContext<ChartAxes | undefined>(undefined);
