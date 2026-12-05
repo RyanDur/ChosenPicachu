@@ -67,7 +67,8 @@ describe('the story part 4 builds', () => {
     expect(await storyBuilt.howWeWillKnow()).toEqual([
       'How we will know it is done',
       'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
-        + 'check.'
+        + 'check.',
+      'the examples'
     ]);
   });
 

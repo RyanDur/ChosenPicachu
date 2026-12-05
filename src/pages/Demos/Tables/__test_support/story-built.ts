@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
+import {not} from '@ryandur/sand';
 import {inDocumentOrder} from '@__test_support/reading-order';
 
 const sectionNames = ['How we will know it is done', 'What we put in front of the trader'];
@@ -18,7 +19,9 @@ export const storyBuilt = {
   howWeWillKnow: async (): Promise<string[]> => {
     const section = await screen.findByRole('region', {name: 'How we will know it is done'});
     const examples = within(section).getByRole('list');
-    return linesIn(section).filter(line => !examples.contains(line)).map(textOf);
+    return [...linesIn(section).filter(line => not(examples.contains(line))), examples]
+      .sort(inDocumentOrder)
+      .map(part => part === examples ? 'the examples' : textOf(part));
   },
   examples: async (): Promise<string[][]> =>
     within(await screen.findByRole('region', {name: 'How we will know it is done'})).getAllByRole('listitem')
