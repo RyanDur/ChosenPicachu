@@ -1,13 +1,10 @@
 export {numberParam} from './numberParam';
 export {useSearchParamsObject} from './useSearchParamsObject';
 export {useDecodedSearchParams} from './useDecodedSearchParams';
-export {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
-export {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 export {addressQuery} from './address-query';
 export {useCarriedAddress} from './useCarriedAddress';
 export {places, type Place} from './places';
 export {placesKept} from './places-kept';
 export {useRenamedAddress} from './useRenamedAddress';
 export {renamedNames} from './renamed-names';
-export {useSearchReplaced} from './useSearchReplaced';
 export type {CarriedAddress} from './useCarriedAddress';

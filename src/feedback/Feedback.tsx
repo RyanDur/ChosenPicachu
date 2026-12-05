@@ -1,11 +1,12 @@
 import {FC, KeyboardEvent, MouseEvent, SubmitEvent, SyntheticEvent, useContext} from 'react';
 import {useHref, useLocation, useMatch} from 'react-router';
+import * as schema from 'schemawax';
 import {empty, has, is, maybe, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {usePageName} from '@page-name';
 import {useHydrated} from '@components';
 import {Paths} from '@navigation';
-import {useSearchParamsWithNewNames} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/search-params';
 import {trouble} from '@transport';
 import {github} from './github';
 import {feedbackChange} from './feedbackChange';
@@ -50,6 +51,8 @@ const NoteStatus: FC = () => {
   return <SentNoteLink/>;
 };
 
+const museumParam = {'gallery-tab': schema.string};
+
 const withItsSlash = (pathname: string): string => pathname.endsWith('/') ? pathname : `${pathname}/`;
 
 export const Feedback: FC = () => {
@@ -58,7 +61,7 @@ export const Feedback: FC = () => {
   const location = useLocation();
   const {pathname} = location;
   const sentFrom = `${Paths.site}${useHref(location)}`;
-  const params = useSearchParamsWithNewNames();
+  const {'gallery-tab': museum} = useDecodedSearchParams(museumParam);
   const onTheGallery = is(useMatch({path: Paths.artGallery, end: false}));
   const threadPath = is(useMatch({path: Paths.artGallery, end: true})) ? withItsSlash(pathname) : pathname;
   const pageName = usePageName();
@@ -68,8 +71,7 @@ export const Feedback: FC = () => {
   }
 
   // the discussions on GitHub are titled with each museum's address from before its name became gallery-tab
-  const pageThread = maybe(onTheGallery ? params.get('gallery-tab') : undefined)
-    .map(museum => `${threadPath}?tab=${museum}`).orElse(pathname);
+  const pageThread = maybe(onTheGallery ? museum : undefined).map(shown => `${threadPath}?tab=${shown}`).orElse(pathname);
 
   const opening = (event: MouseEvent<HTMLButtonElement>) => {
     event.currentTarget.focus();

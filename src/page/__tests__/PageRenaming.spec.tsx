@@ -2,31 +2,31 @@ import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {StartedAgainOnceHydrated} from '@navigation/search-params/__test_support/StartedAgainOnceHydrated';
-import {ShownSearch, shownSearch} from '../__test_support';
+import {ShownWorld, shownWorld} from '../__test_support';
 
 describe('a link saved with an old name', () => {
   it('is renamed with the Demos’ names on a Demos page', async () => {
-    render(<TestApp at="/demos/tables/?world=vanilla"><ShownSearch/></TestApp>);
+    render(<TestApp at="/demos/tables/?world=vanilla"><ShownWorld/></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-world=vanilla$/));
   });
 
   it('is renamed with the Gallery’s names in the Gallery', async () => {
-    render(<TestApp at="/gallery/?tab=harvard"><ShownSearch/></TestApp>);
+    render(<TestApp at="/gallery/?tab=harvard"><ShownWorld/></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard$/));
   });
 
   it('is renamed in the Gallery when its address has no slash after the page', async () => {
-    render(<TestApp at="/gallery?tab=harvard"><ShownSearch/></TestApp>);
+    render(<TestApp at="/gallery?tab=harvard"><ShownWorld/></TestApp>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard$/));
   });
 
   it('keeps its names on a page that renamed none of them', async () => {
-    render(<TestApp at="/users/?world=vanilla"><ShownSearch/></TestApp>);
+    render(<TestApp at="/users/?world=vanilla"><ShownWorld/></TestApp>);
 
-    expect(await shownSearch.onceHydrated()).toHaveTextContent(/^world=vanilla$/);
+    expect(await shownWorld.onceHydrated()).toHaveTextContent(/^vanilla$/);
     expect(appAddress.search()).toHaveTextContent(/^\?world=vanilla$/);
   });
 
