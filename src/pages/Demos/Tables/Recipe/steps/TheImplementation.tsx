@@ -7,17 +7,17 @@ import {dials} from '../../../ReaderSettings';
 import {Tutorial} from '../../tutorial-pages';
 import {useShownTutorial} from '../../useShownTutorial';
 
-const vanillaFileOf: Partial<Record<Tutorial, string>> = {
-  menu: 'Frame/Vanilla/table/menus.ts',
-  resize: 'Frame/Vanilla/table/resize.ts'
+const vanillaFileOf: Partial<Record<Tutorial, () => string>> = {
+  menu: () => repository.file('src/pages/Demos/Tables/Frame/Vanilla/table/menus.ts'),
+  resize: () => repository.file('src/pages/Demos/Tables/Frame/Vanilla/table/resize.ts')
 };
 
 export const TheImplementation: FC = () => {
   const {world} = useControls();
-  return useShownTutorial().mBind(tutorial => maybe(vanillaFileOf[tutorial])).either(vanilla => {
+  return useShownTutorial().mBind(tutorial => maybe(vanillaFileOf[tutorial])).either(vanillaFile => {
     const source = dials.world(world, {
       react: () => repository.directory('src/pages/Demos/Tables/Builds'),
-      vanilla: () => repository.file(`src/pages/Demos/Tables/${vanilla}`)
+      vanilla: vanillaFile
     });
     return <Tell>Every block below is carved from the source as it stands, so it cannot drift from the
       build. To read the whole thing in one place, here is <a className="signpost" href={source} target="_blank"
