@@ -8,8 +8,9 @@ import {listings} from '@pages/Demos/Recipe/__test_support';
 
 const thePart = 'Group trades into buckets, and let the script set the numbers';
 const theScript = (): string[][] =>
-  listings.steps(listings.headed(demoPage.part(thePart), 'Script · what it means, and when it runs'));
+  listings.declaredSteps(listings.headed(demoPage.part(thePart), 'Script · what it means, and when it runs'));
 const groupingSteps = 5;
+const noted = ['a note', 'when it runs'];
 const theBucketsPage = chartPageAt('group-trades-into-buckets');
 const whileClosed = chartPageAt('group-trades-into-buckets', '?demos-connection=closed');
 const aSecondAndAHalf = 1500;
@@ -204,13 +205,13 @@ describe('the listing of the grouping', () => {
     await groupTradesIntoBuckets.place();
 
     expect(theScript()).toEqual([
-      ['The type', 'Never runs. Types are checked before the script runs, and are gone when it does.'],
-      ['Finds a trade’s bucket', 'Runs for every trade.'],
-      ['Opens a candle from the first trade in a bucket', 'Runs for the first trade in each bucket.'],
-      ['Adds one trade to a candle that is already open', 'Runs for every trade after the first in a bucket.'],
-      ['The grouping', 'Runs each time a trade arrives.'],
-      ['Turns a price and a time into a place in the drawing', 'Runs for every point, each time a trade arrives.'],
-      ['Joins the points into the text the polyline reads', 'Runs each time a trade arrives.']
+      ['Candle', ...noted],
+      ['bucketOpening', ...noted],
+      ['openedBy', ...noted],
+      ['fold', ...noted],
+      ['bucketTrades', ...noted],
+      ['timeShown', ...noted],
+      ['pointsText', ...noted]
     ]);
   });
 
@@ -219,9 +220,9 @@ describe('the listing of the grouping', () => {
     await groupTradesIntoBuckets.place();
 
     expect(theScript().slice(groupingSteps)).toEqual([
-      ['Turns each candle into its shapes in the drawing', 'Runs each time a trade arrives.'],
-      ['Turns each candle’s volume into a bar in the strip below', 'Runs each time a trade arrives.'],
-      ['Turns a bar’s place and size into the four properties the CSS reads', 'Runs for every bar, each time a trade arrives.']
+      ['drawn', ...noted],
+      ['volumes', ...noted],
+      ['placed', ...noted]
     ]);
   });
 
@@ -230,10 +231,10 @@ describe('the listing of the grouping', () => {
     await groupTradesIntoBuckets.place();
 
     expect(theScript().slice(groupingSteps)).toEqual([
-      ['Counts one trade on its side', 'Runs for every trade.'],
-      ['The pressure’s own grouping', 'Runs each time a trade arrives.'],
-      ['Turns each bucket into two bars that meet at the middle line', 'Runs each time a trade arrives.'],
-      ['Turns a bar’s place and size into the four properties the CSS reads', 'Runs for every bar, each time a trade arrives.']
+      ['add', ...noted],
+      ['fold', ...noted],
+      ['drawn', ...noted],
+      ['placed', ...noted]
     ]);
   });
 
@@ -242,9 +243,9 @@ describe('the listing of the grouping', () => {
     await groupTradesIntoBuckets.place();
 
     expect(theScript().slice(groupingSteps)).toEqual([
-      ['Counts one trade on its side', 'Runs for every trade.'],
-      ['The pie needs no buckets', 'Runs each time a trade arrives.'],
-      ['How far each half disc swings, worked out from the wedge’s share of the turn', 'Runs each time a trade arrives.']
+      ['add', ...noted],
+      ['sideTotals', ...noted],
+      ['sweepGates', ...noted]
     ]);
   });
 });
