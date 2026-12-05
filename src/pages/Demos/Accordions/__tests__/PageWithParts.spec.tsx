@@ -4,7 +4,7 @@ import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
 import {outOfReadingOrder} from '@__test_support/reading-order';
-import {titleAbove} from '@__test_support/title-above';
+import {headingsOver} from '@__test_support/headings-over';
 
 const maxHeightGuess = 'accordions/the-max-height-guess';
 const chosen = '?demos-fold-type=inclusive&demos-fold-motion=drawer';
@@ -86,6 +86,6 @@ describe('the accordions parts panel', () => {
   test('should leave a part’s exhibit under the part’s own title, not under the parts', async () => {
     render(<TestApp at={demosAt(maxHeightGuess)}/>);
 
-    expect(titleAbove(await accordionsTab.firstFigure())).toBe('The max-height guess');
+    expect(headingsOver.nearest(await accordionsTab.firstFigure())).toBe('The max-height guess');
   });
 });

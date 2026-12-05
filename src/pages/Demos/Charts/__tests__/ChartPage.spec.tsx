@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {chartPageAt, demoPage, demoTabs, feedIsSubscribed, partsIndex} from '@pages/Demos/__test_support';
 import {listeningFeed} from '@pages/Demos/__test_support/feed';
 import {outOfReadingOrder} from '@__test_support/reading-order';
-import {titleAbove} from '@__test_support/title-above';
+import {headingsOver} from '@__test_support/headings-over';
 import {chartsDesk} from '@pages/Demos/Charts/__test_support';
 import {site} from '@pages/__test_support';
 
@@ -77,7 +77,7 @@ describe('a chart’s page', () => {
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(titleAbove(await chartsDesk.findTitle('A line through the closing prices', 3))).toBe('Price line tutorial');
+    expect(headingsOver.nearest(await chartsDesk.findTitle('A line through the closing prices', 3))).toBe('Price line tutorial');
   });
 
   test('should name its chart in the heading outline, one level under the exhibit', async () => {
@@ -85,7 +85,7 @@ describe('a chart’s page', () => {
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(titleAbove(await chartsDesk.findTitle('Price line', 4))).toBe('A line through the closing prices');
+    expect(headingsOver.nearest(await chartsDesk.findTitle('Price line', 4))).toBe('A line through the closing prices');
   });
 
   test('an address naming no chart should say there is no room there', async () => {

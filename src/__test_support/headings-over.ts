@@ -1,7 +1,7 @@
 import {screen} from '@testing-library/react';
 import {maybe} from '@ryandur/sand';
 
-export const titleAbove = (element: Element): string | undefined =>
+const nearest = (element: Element): string | undefined =>
   screen.getAllByRole('heading')
     .filter(heading => heading.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING)
     .map(heading => heading.textContent)
@@ -13,9 +13,11 @@ const levelOf = (heading: Element): number => maybe(/^H([1-6])$/.exec(heading.ta
     throw new Error(`${heading.tagName.toLowerCase()} "${heading.textContent}" has no heading level`);
   });
 
-export const titleOver = (heading: Element): string | undefined =>
+const ranked = (heading: Element): string | undefined =>
   screen.getAllByRole('heading')
     .filter(above => above.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING)
     .filter(above => levelOf(above) < levelOf(heading))
     .map(above => above.textContent)
     .pop();
+
+export const headingsOver = {nearest, ranked};
