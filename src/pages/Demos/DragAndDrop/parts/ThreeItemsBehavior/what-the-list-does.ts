@@ -9,9 +9,15 @@ type WhatTheListDoes = {
   readonly marksTheQuarters: boolean;
   readonly readsOnDragOver: boolean;
   readonly fadesTheLifted: boolean;
+  readonly instruction: string;
 };
 
-const stillAndPlain = {makesRoom: false, marksTheQuarters: false, readsOnDragOver: false, fadesTheLifted: false};
+const ontoAnother = 'drag one item onto another';
+
+const carried = 'lift an item and carry it';
+
+const stillAndPlain =
+  {makesRoom: false, marksTheQuarters: false, readsOnDragOver: false, fadesTheLifted: false, instruction: ontoAnother};
 
 const makingRoom = {accepts: true, movesBy: 'nothing', makesRoom: true, readsOnDragOver: true} as const;
 
@@ -21,8 +27,9 @@ export const whatTheListDoes: Record<ThreeItemsBehavior, WhatTheListDoes> = {
   'moves on the drop': {...stillAndPlain, accepts: true, movesBy: 'the payload'},
   'moves on the drop, reading during the drag':
     {...stillAndPlain, accepts: true, movesBy: 'the held item', readsOnDragOver: true},
-  'makes room as we hover': {...makingRoom, marksTheQuarters: true, fadesTheLifted: false},
+  'makes room as we hover': {...makingRoom, marksTheQuarters: true, fadesTheLifted: false, instruction: ontoAnother},
   'makes room as we hover, leaving the lifted item as it is':
-    {...makingRoom, marksTheQuarters: false, fadesTheLifted: false},
-  'makes room as we hover, fading the lifted item': {...makingRoom, marksTheQuarters: false, fadesTheLifted: true}
+    {...makingRoom, marksTheQuarters: false, fadesTheLifted: false, instruction: carried},
+  'makes room as we hover, fading the lifted item':
+    {...makingRoom, marksTheQuarters: false, fadesTheLifted: true, instruction: carried}
 };
