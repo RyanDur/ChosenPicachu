@@ -14,9 +14,11 @@ test.describe('a width between a phone\'s and a desk\'s', {tag: ['@iPadUpright',
       });
     }
   });
+});
 
+test.describe('a width narrower than the still table, its columns dealt', {tag: ['@splitViewWide', '@justPastAPhone']}, () => {
   test('scrolls the wide table to its last column', async ({page}) => {
-    await page.goto('demos/tables/the-still-table/');
+    await page.goto('demos/tables/the-still-table/?demos-widths=dealt');
     const table = page.getByRole('table', {name: 'Totals by lookback'});
     await table.hover();
 
