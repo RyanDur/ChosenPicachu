@@ -1,8 +1,8 @@
 import {FC, useId} from 'react';
 import {useStoryThisPartBuilds} from './useStoryThisPartBuilds';
 import {kickerLook} from './kickerLook';
-import {SoThat} from './SoThat';
-import {TraderSaid} from './TraderSaid';
+import {storyLines} from './story-lines';
+import {traderSaidLook} from './traderSaidLook';
 import './TablesStories.css';
 
 export const StoryThisPartBuilds: FC = () => {
@@ -12,7 +12,8 @@ export const StoryThisPartBuilds: FC = () => {
       <p className={kickerLook}>The story this part builds</p>
       <h3 id={storyCardName} className="large-body bold">{can}</h3>
     </hgroup>
-    <SoThat>{soThat}</SoThat>
-    <TraderSaid>{said}</TraderSaid>
+    <p className="paragraph">{storyLines.soThat} {soThat}.</p>
+    <p className="paragraph"><span className={traderSaidLook}>{storyLines.traderSaid}</span> <em
+      className="italic">“{said}”</em></p>
   </section>);
 };
