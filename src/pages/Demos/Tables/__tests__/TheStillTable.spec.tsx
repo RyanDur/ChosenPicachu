@@ -12,7 +12,6 @@ import {ReaderChoices, choicesMessage} from '../choicesMessage';
 import {choicesAppliedMessage} from '../choicesAppliedMessage';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
-const refusal = 'The market didn’t answer. Reload to try again.';
 const theCssOf = async (): Promise<HTMLElement> => listings.headed(await tablesTab.region('The table, standing still'),
   'CSS · under each piece, what it means and when it changes');
 const notesOpening = (listing: HTMLElement): string[] => listings.steps(listing).map(([note]) => note);
@@ -41,7 +40,7 @@ describe('the still table on its part', () => {
     tradeHistoryRefuses();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await screen.findByText(refusal)).toBeVisible();
+    expect(await stillTable.refusal()).toBeVisible();
     expect(stillTable.numberAt('this hour', 'trades')).toBe('—');
   });
 
@@ -49,7 +48,7 @@ describe('the still table on its part', () => {
     tradeHistoryUnreachable();
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await screen.findByText(refusal)).toBeVisible();
+    expect(await stillTable.refusal()).toBeVisible();
   });
 });
 
@@ -79,8 +78,8 @@ describe('the columns’ widths', () => {
   test('tells, sized by what is in them, where a trader would find the vwap column and what to try', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await screen.findByText('A trader reading the vwap column would find it in a new place after each '
-      + 'change. Choose “dealt by the style sheet” and press the button again.')).toBeInTheDocument();
+    expect(await widthsChoice.lineUnderTheResult()).toHaveTextContent('A trader reading the vwap column would find it '
+      + 'in a new place after each change. Choose “dealt by the style sheet” and press the button again.');
   });
 
   test('shows, sized by what is in them, one piece of CSS whose note says it is not the site’s code', async () => {
@@ -111,8 +110,8 @@ describe('the columns’ widths', () => {
 
     await widthsChoice.choose('dealt by the style sheet');
 
-    expect(await screen.findByText('A number longer than its column is cut short, as the trader told us. '
-      + 'Part 9 lets them widen the column.')).toBeInTheDocument();
+    expect(await widthsChoice.lineUnderTheResult()).toHaveTextContent('A number longer than its column is cut short, '
+      + 'as the trader told us. Part 9 lets them widen the column.');
   });
 });
 
@@ -193,7 +192,7 @@ describe('the frame in Vanilla', () => {
       const heard = choicesHeardBy(frame);
       await waitFor(() => expect(heard).toHaveLength(1));
 
-      expect(screen.getByRole('table', {name: 'Totals by lookback'})).toBeInTheDocument();
+      expect(stillTable.inThePage()).toBeInTheDocument();
     });
 
   test('shows the frame in place of the table it drew once the frame says it has applied the reader’s choices',
@@ -205,7 +204,7 @@ describe('the frame in Vanilla', () => {
 
       answersFrom(frame);
 
-      await waitFor(() => expect(screen.queryByRole('table', {name: 'Totals by lookback'})).not.toBeInTheDocument());
+      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
     });
 
   test('tells its frame the reader’s choices again when the frame’s document is built again', async () => {

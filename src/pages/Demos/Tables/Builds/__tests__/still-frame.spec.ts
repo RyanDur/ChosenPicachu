@@ -1,4 +1,4 @@
-import {screen, waitFor, within} from '@testing-library/react';
+import {waitFor} from '@testing-library/react';
 import {maybe} from '@ryandur/sand';
 import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
@@ -8,8 +8,6 @@ import {framedFill} from '../StillTable/Vanilla';
 import {ReaderChoices, choicesMessage} from '../../choicesMessage';
 import {choicesAppliedMessage} from '../../choicesAppliedMessage';
 import {stillTable} from '../__test_support/still-table';
-
-const refusal = 'The market didn’t answer. Reload to try again.';
 
 const aWindowOfItsOwn = (): Window => {
   const frame = document.createElement('iframe');
@@ -27,10 +25,6 @@ const stand = (exchange = environment): Window => {
 const thePageSays = (framed: Window, choices: ReaderChoices, origin = framed.origin): void => {
   framed.dispatchEvent(new MessageEvent('message', {data: choicesMessage.telling(choices), origin, source: framed.parent}));
 };
-
-const numbersIn = (table: HTMLElement): string[] =>
-  maybe(within(table).getByRole('rowheader', {name: 'this hour'}).closest('tr'))
-    .map(row => [...row.cells].slice(1).map(cell => cell.textContent ?? '')).orElse([]);
 
 const setOne = ['702', '371', '331', '31.45', '$97,356.80', '+$31.70'];
 
@@ -55,7 +49,7 @@ describe('the still frame', () => {
     tradeHistoryRefuses();
     stand();
 
-    expect(await screen.findByText(refusal)).toBeInTheDocument();
+    expect(await stillTable.refusal()).toBeInTheDocument();
     expect(stillTable.numberAt('this hour', 'trades')).toBe('—');
   });
 
@@ -63,8 +57,8 @@ describe('the still frame', () => {
     stand({...environment, tradeHistory: ''});
 
     expect(stillTable.numberAt('this hour', 'trades')).toBe('—');
-    expect(screen.getByRole('table', {name: 'Totals by lookback'})).toHaveAttribute('aria-busy', 'false');
-    expect(screen.getByRole('status')).toHaveTextContent('');
+    expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false');
+    expect(stillTable.lineUnder()).toHaveTextContent('');
   });
 
   test('fills its numbers from the set the page says the reader pressed', () => {
@@ -97,11 +91,11 @@ describe('the still frame', () => {
   test('takes away the line saying the market didn’t answer once the page says a set', async () => {
     tradeHistoryRefuses();
     const framed = stand();
-    expect(await screen.findByText(refusal)).toBeInTheDocument();
+    expect(await stillTable.refusal()).toBeInTheDocument();
 
     thePageSays(framed, {widths: 'sized', numbers: 'set-1'});
 
-    expect(screen.queryByText(refusal)).not.toBeInTheDocument();
+    expect(stillTable.refusalShown()).not.toBeInTheDocument();
   });
 
   test('tells its page it has applied the reader’s choices, with the set already in the table', async () => {
@@ -122,11 +116,11 @@ describe('the still frame', () => {
   test('keeps an earlier frame’s table as it was when the page speaks to a later frame', () => {
     tradeHistoryKeepsQuiet();
     stand();
-    const earlierTable = screen.getByRole('table', {name: 'Totals by lookback'});
+    const earlierTable = stillTable.drawn();
     const later = stand();
 
     thePageSays(later, {widths: 'sized', numbers: 'set-1'});
 
-    expect(numbersIn(earlierTable)).toEqual(['—', '—', '—', '—', '—', '—']);
+    expect(stillTable.numbersOf('this hour', earlierTable)).toEqual(['—', '—', '—', '—', '—', '—']);
   });
 });
