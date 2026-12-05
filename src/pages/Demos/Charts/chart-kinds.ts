@@ -1,4 +1,3 @@
-import {matchOn} from '@ryandur/sand';
 import {ChartKind, inOrder} from '../ReaderSettings';
 
 export type PeriodChartKind = Extract<ChartKind, 'price' | 'candles'>;
@@ -54,6 +53,6 @@ const pieNeed: Need = {
 const is = (kind?: string): kind is ChartKind =>
   all.some(candidate => candidate === kind);
 
-const match = matchOn([...all]);
+const match = <Drawn>(kind: ChartKind, cases: Record<ChartKind, () => Drawn>): Drawn => cases[kind]();
 
 export const chartKinds = {all, is, hasPeriods, match, names, told, candlesNeed, pressureNeed, pieNeed};

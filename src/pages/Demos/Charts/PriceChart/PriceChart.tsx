@@ -1,6 +1,6 @@
 import {Explainer} from '@components/Explainer';
 import {FC, PropsWithChildren, useId} from 'react';
-import {Maybe, maybe, notEmpty} from '@ryandur/sand';
+import {maybe, notEmpty} from '@ryandur/sand';
 import {Loading} from '@components/Loading';
 import {classNames} from '@components';
 import {Candle, marketReads, money, periodHistory, Trade} from '../../Market';
@@ -8,7 +8,7 @@ import {useMarketRead} from '../../Market/Trading';
 import {chartCaption} from '../chart-caption';
 import {useShownCandles} from '../useShownCandles';
 import {PeriodMenu} from '../PeriodMenu';
-import {sparkline, TimedPrice} from '../sparkline';
+import {sparkline} from '../sparkline';
 import {Axes, axisRange} from '../Axes';
 import '../chart-card.css';
 import './PriceChart.css';
@@ -19,27 +19,24 @@ import {ChartHeading} from '../ChartHeading';
 const CHART_WIDTH = 240;
 const CHART_HEIGHT = 60;
 
+type Headline = {first: number; last: number};
+
 type PriceView = {
-  series: readonly TimedPrice[];
-  high: number;
-  low: number;
-  first: number;
-  last: number;
+  readonly side: string;
+  readonly whenKnown: <Drawn>(draw: (headline: Headline) => Drawn) => Drawn | null;
 };
 
-const viewOf = (candles: readonly Candle[], lastTrade?: Pick<Trade, 'price'>): Maybe<PriceView> => {
-  const series = candles.map(candle => ({at: candle.openedAt, price: candle.close}));
-  const [opening] = series;
-  return maybe(opening).map(({price: first}) => ({
-    series,
-    high: Math.max(...candles.map(candle => candle.high)),
-    low: Math.min(...candles.map(candle => candle.low)),
+const viewOf = (candles: readonly Candle[], lastTrade?: Pick<Trade, 'price'>): PriceView => {
+  const [opening] = candles;
+  const headline = maybe(opening).map(({close: first}) => ({
     first,
     last: maybe(lastTrade).map(({price}) => price).orElse(candles[candles.length - 1].close)
   }));
+  return {
+    side: headline.map(({first, last}) => sideOf[last >= first ? 'rising' : 'falling']).orElse(''),
+    whenKnown: draw => headline.map(draw).orNull()
+  };
 };
-
-const trendOf = ({first, last}: PriceView): 'rising' | 'falling' => last >= first ? 'rising' : 'falling';
 
 type Props = {
   id?: string;
@@ -52,18 +49,22 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
   const headingId = `${id}-heading`;
   const {period, fetchedPast, bucketMilliseconds, candles} = useShownCandles('price');
   const view = viewOf(candles, trades[trades.length - 1]);
-  const points =
-    sparkline.points(view.map(({series}) => series).orElse([]), CHART_WIDTH, CHART_HEIGHT, 2 * bucketMilliseconds);
+  const series = candles.map(candle => ({at: candle.openedAt, price: candle.close}));
+  const points = sparkline.points(series, CHART_WIDTH, CHART_HEIGHT, 2 * bucketMilliseconds);
+  const extent = axisRange.of(
+    candles.map(candle => candle.openedAt),
+    Math.max(...candles.map(candle => candle.high)),
+    Math.min(...candles.map(candle => candle.low))
+  );
   const trendPoints = points.map(point => `${point.x},${point.y}`).join(' ');
-  const side = view.map(trendOf).map(trend => sideOf[trend]).orElse('');
-  return <section aria-labelledby={headingId} className={classNames('price-chart chart padded', side)}>
+  return <section aria-labelledby={headingId} className={classNames('price-chart chart padded', view.side)}>
     <ChartHeading id={headingId}>{chartKinds.names.price}</ChartHeading>
     <header className="chart-header">
       {children}
       <PeriodMenu id={`${id}-period`} kind="price"/>
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <Axes extent={view.mBind(({series, high, low}) => axisRange.of(series.map(timed => timed.at), high, low))}
+      <Axes extent={extent}
         kind="price"
         headroomMilliseconds={2 * bucketMilliseconds}>
         <svg className="sparkline" aria-hidden="true"
@@ -77,10 +78,10 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
             style={{translate: `${points[points.length - 1].x}px ${points[points.length - 1].y}px`}}/>}
         </svg>
       </Axes>
-      <p className="headline monospaced">{view.map(({first, last}) => <>
+      <p className="headline monospaced">{view.whenKnown(({first, last}) => <>
         <data className="title bold ink" value={last}>{money.dollarsAndCents(last)}</data>
         <data className="side-ink" value={last - first}>{money.deltaLabel(first, last)}</data>
-      </>).orNull()}</p>
+      </>)}</p>
       {periodHistory.stillComing(fetchedPast) && <Loading className="chart-loading"/>}
       <figcaption className="chart-caption caption">{chartCaption.of(fetchedPast, candles.length, period)}</figcaption>
     </figure>

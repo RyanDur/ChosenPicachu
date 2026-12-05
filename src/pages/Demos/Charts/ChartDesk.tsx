@@ -94,7 +94,7 @@ export const ChartDesk: FC = () => {
           candles: () => <Candles id={`chart-${kind}`}>{dismissal}</Candles>,
           pressure: () => <Pressure>{dismissal}</Pressure>,
           pie: () => <Pie>{dismissal}</Pie>
-        }).orNull()}
+        })}
       </li>;
     })}
     </ol>
