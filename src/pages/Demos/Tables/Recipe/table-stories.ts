@@ -9,6 +9,7 @@ export type TableStory = {
   soThat: string;
   said: string;
   examples?: readonly Example[];
+  shownToTheTrader?: string;
 };
 
 export const tableStories = {
@@ -22,13 +23,21 @@ export const tableStories = {
         action: 'the table shows',
         outcome: 'each measure has a column and each period has a row, with a name on both.'
       },
-      {context: 'a number in the table becomes longer', action: 'the table shows it', outcome: 'no column changes its width.'},
+      {
+        context: 'a number in the table becomes longer',
+        action: 'the table shows it',
+        outcome: 'no column changes its width.'
+      },
       {
         context: 'the trader uses a screen reader',
         action: 'they move to a number',
         outcome: 'they hear its period and its measure with it.'
       }
-    ]
+    ],
+    shownToTheTrader: 'A table with their periods and their measures, holding numbers that do not move yet. We go '
+      + 'through the examples with them. We also ask two things the sketch chose for them: whether these are the '
+      + 'measures they compare, and whether these are the periods they look back over. What they say confirms this '
+      + 'story or changes it before we build the next.'
   },
   'the-live-table-and-the-store': {
     can: 'The trader can watch the market live, one lookback beside another',
@@ -60,7 +69,10 @@ export const tableStories = {
         action: 'a trade arrives that does not count toward it',
         outcome: 'that number stays in its place.'
       }
-    ]
+    ],
+    shownToTheTrader: 'The same table, now moving. We go through the examples with them. We also ask '
+      + 'something the sketch left open: what it is like when a number changes while they are '
+      + 'reading it. What they say confirms this story or changes it before we build the next.'
   },
   column: {
     can: 'The trader can move a column',

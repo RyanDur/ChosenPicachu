@@ -239,7 +239,5 @@ export const LiveTablePart: FC = () => <>
     <TheCode/>
   </LiveExhibit>
   <StoreRecipe/>
-  <WhatWePutInFrontOfTheTrader>The same table, now moving. We go through the examples with them. We also ask
-    something the sketch left open: what it is like when a number changes while they are reading it. What they say
-    confirms this story or changes it before we build the next.</WhatWePutInFrontOfTheTrader>
+  <WhatWePutInFrontOfTheTrader/>
 </>;
