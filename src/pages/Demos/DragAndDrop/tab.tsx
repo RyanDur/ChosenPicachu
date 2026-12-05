@@ -15,7 +15,6 @@ import {PartFoot} from '../PartFoot';
 import {ExhibitRank} from '../Exhibit';
 import {useControls} from '../Controls';
 import {ListControls} from './ListControls';
-import {ToMovedAddress} from './ToMovedAddress';
 
 const lists = {
   keep: {animated: KeepAnimatedList, static: KeepStaticList},
@@ -35,7 +34,7 @@ export const Room: FC = () => {
   const {origin, motion} = useControls();
   const List = lists[origin][motion];
 
-  return <><ToMovedAddress/><ThePart value={part}><PartSection>
+  return <><ThePart value={part}><PartSection>
     <DragSortIntroduction/>
     <ListItemThatDrags/>
     <ExhibitRank.Provider value={2}>
