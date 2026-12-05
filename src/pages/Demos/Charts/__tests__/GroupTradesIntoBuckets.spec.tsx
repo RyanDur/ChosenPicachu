@@ -10,6 +10,8 @@ const thePart = 'Group trades into buckets, and let the script set the numbers';
 const theListing = (): HTMLElement =>
   listings.headed(demoPage.part(thePart), 'Script · what it means, and when it runs');
 const theScript = (): string[][] => listings.stepParts(theListing());
+const theHtml = (): string[][] =>
+  listings.stepParts(listings.headed(demoPage.part(thePart), 'HTML · what changed since part 1'));
 const theChartsSteps = (): string[] => listings.stepsRead(theListing()).slice(groupingSteps);
 const groupingSteps = 5;
 const noted = ['a note', 'when it runs'];
@@ -251,6 +253,53 @@ describe('the listing of the grouping', () => {
     await chartChooser.choose('candles');
 
     expect(theChartsSteps()).not.toEqual(theLinesSteps);
+  });
+});
+
+describe('the HTML that changed since part 1', () => {
+  test('follows the script, after the drawing', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+    await groupTradesIntoBuckets.place();
+
+    expect(listings.headings(demoPage.part(thePart))).toEqual([
+      'The drawing · 240 across, 60 down',
+      'Script · what it means, and when it runs',
+      'HTML · what changed since part 1'
+    ]);
+  });
+
+  test('shows the line’s markup with a note and a line saying when it is written', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+    await groupTradesIntoBuckets.place();
+
+    expect(theHtml()).toEqual([noted]);
+  });
+
+  test('with the candles chosen, shows the bar’s markup with a note and when it is written', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+    await groupTradesIntoBuckets.place();
+
+    expect(theHtml()).toEqual([noted]);
+  });
+
+  test('with the pressure chosen, shows the bar’s markup with a note and when it is written', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
+    await groupTradesIntoBuckets.place();
+
+    expect(theHtml()).toEqual([noted]);
+  });
+
+  test('with the pie chosen, shows the wedges’ markup with a note and when it is written', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
+    await groupTradesIntoBuckets.place();
+
+    expect(theHtml()).toEqual([noted]);
+  });
+
+  test('says the CSS is part 1’s, unchanged', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, unchanged.')).toBeInTheDocument();
   });
 });
 

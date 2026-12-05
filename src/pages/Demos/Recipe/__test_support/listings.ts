@@ -1,7 +1,7 @@
 import {within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 
-const kindOf = (paragraph: HTMLElement): string => /^(Never runs|Runs)\b/.test(paragraph.textContent)
+const kindOf = (paragraph: HTMLElement): string => /^(Never runs|Runs|Written)\b/.test(paragraph.textContent)
   ? 'when it runs'
   : 'a note';
 
