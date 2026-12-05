@@ -123,6 +123,7 @@ const theDropEnds: Line[] = [lines.plain('  };')];
 
 const theListTakesTheDrop: Line[] = [
   lines.blank,
+  lines.plain('list.ondragenter = (event) => event.preventDefault();'),
   lines.plain('list.ondragover = (event) => event.preventDefault();'),
   lines.plain('list.ondrop = (event) => {'),
   lines.plain('  event.preventDefault();'),
@@ -187,6 +188,11 @@ export const TheListThatMakesRoom: FC = () => {
           paths={['src/pages/Demos/DragAndDrop/crossing.ts', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>
         <Verdict aria-label="what the list does as we drag">{verdict}</Verdict>
         <output aria-label="how the list makes room" className="paragraph">{how}</output>
+        {room === 'hover' && <p className="paragraph">Making room as we hover has one more cost. When the list moves
+          an item under a pointer that’s holding still, the browser sends <code
+          className="monospaced">dragenter</code> to the item that arrived there. A drop target has to cancel <code
+          className="monospaced">dragenter</code> as well as <code className="monospaced">dragover</code>, or the
+          browser can hand the drop to the page around it, so the list cancels both.</p>}
         <ThePayloadDuringTheDrag/>
         <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
