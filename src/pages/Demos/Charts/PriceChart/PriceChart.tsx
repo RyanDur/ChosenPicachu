@@ -3,7 +3,7 @@ import {FC, PropsWithChildren, useId} from 'react';
 import {maybe, notEmpty} from '@ryandur/sand';
 import {Loading} from '@components/Loading';
 import {classNames} from '@components';
-import {Candle, marketReads, money, periodHistory, Trade} from '../../Market';
+import {marketReads, money, periodHistory} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
 import {chartCaption} from '../chart-caption';
 import {useShownCandles} from '../useShownCandles';
@@ -12,31 +12,12 @@ import {sparkline} from '../sparkline';
 import {Axes, axisExtent} from '../Axes';
 import '../chart-card.css';
 import './PriceChart.css';
-import {sideOf} from '../sides';
 import {chartKinds} from '../chart-kinds';
 import {ChartHeading} from '../ChartHeading';
+import {priceHeadline} from './priceHeadline';
 
 const CHART_WIDTH = 240;
 const CHART_HEIGHT = 60;
-
-type Prices = {first: number; last: number};
-
-type PriceHeadline = {
-  readonly sideClass: string;
-  readonly quoted: <Quote>(quote: (prices: Prices) => Quote) => Quote | null;
-};
-
-const priceHeadline = {of: (candles: readonly Candle[], lastTrade?: Pick<Trade, 'price'>): PriceHeadline => {
-  const [opening] = candles;
-  const prices = maybe(opening).map(({close: first}) => ({
-    first,
-    last: maybe(lastTrade).map(({price}) => price).orElse(candles[candles.length - 1].close)
-  }));
-  return {
-    sideClass: prices.map(({first, last}) => sideOf[last >= first ? 'rising' : 'falling']).orElse(''),
-    quoted: quote => prices.map(quote).orNull()
-  };
-}};
 
 type Props = {
   id?: string;
