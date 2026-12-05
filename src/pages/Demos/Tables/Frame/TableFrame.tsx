@@ -10,7 +10,8 @@ import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import {useFramedTableTold} from './useFramedTableTold';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
-import {ReaderChoices, readerChose} from '../readerChose';
+import {readerChose} from '../readerChose';
+import {TheReadersChoices} from '../theReadersChoices';
 import './TableFrame.css';
 
 const bodyOf = (frame: HTMLIFrameElement): Maybe<HTMLElement> =>
@@ -28,9 +29,7 @@ const measured = (frame: HTMLIFrameElement, body: HTMLElement, dispatch: (change
   }
 };
 
-type Props = PropsWithChildren<{readerChoices?: ReaderChoices}>;
-
-export const TableFrame: FC<Props> = ({readerChoices, children}) => {
+export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const {title, assembled} = useContext(TableFrameSource);
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
@@ -48,6 +47,7 @@ export const TableFrame: FC<Props> = ({readerChoices, children}) => {
     return () => watcher.disconnect();
   })).orElse(() => undefined), [frame, body]);
 
+  const readerChoices = useContext(TheReadersChoices);
   const dispatchHeard = useFramedTableTold().dispatch;
   const page = usePageMessages();
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
@@ -62,7 +62,7 @@ export const TableFrame: FC<Props> = ({readerChoices, children}) => {
 
   useEffect(() => {
     maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed =>
-      maybe(readerChoices).map(chose => framed.postMessage(readerChose.telling(chose), page.origin)));
+      readerChoices.map(chose => framed.postMessage(readerChose.telling(chose), page.origin)));
   }, [frame, readerChoices, page]);
 
   const stood = is(frame);

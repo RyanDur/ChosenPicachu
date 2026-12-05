@@ -1,6 +1,12 @@
-import {expect} from '@playwright/test';
+import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {market, pillSwitch, siteFrame} from './__test_support';
+
+type World = 'react' | 'vanilla';
+
+const stillTableIn = (page: Page, world: World): Locator =>
+  (world === 'vanilla' ? page.getByTitle('the still table, in vanilla').contentFrame() : page)
+    .getByRole('table', {name: 'Totals by lookback'});
 
 test('a reader of the still table in React finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
@@ -72,3 +78,13 @@ test('a reader arriving at the second set in Vanilla keeps it after the market a
   await expect(table).toHaveAttribute('aria-busy', 'false');
   await expect(thisHour.getByRole('cell')).toHaveText(['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20']);
 });
+
+test('a reader of Order the rows by a measure in Vanilla finds the market’s numbers, whatever set the address carries',
+  async ({page}) => {
+    await market(page).answers();
+    await page.goto('demos/tables/menu/?demos-world=vanilla&demos-numbers=set-2');
+    await siteFrame(page).hydrated();
+
+    await expect(stillTableIn(page, 'vanilla').getByRole('row', {name: /this hour/}).getByRole('cell'))
+      .toHaveText(market(page).thisHour);
+  });
