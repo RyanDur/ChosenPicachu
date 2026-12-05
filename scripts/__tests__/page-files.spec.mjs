@@ -57,12 +57,12 @@ describe('the file a page fetched', () => {
   afterAll(() => rmSync(client, {recursive: true, force: true}));
 
   test('should be the page document when the address names a page', () => {
-    expect(pageFiles.fileOf(client, 'http://localhost:4517/ChosenPicachu/demos/z%20index/'))
+    expect(pageFiles.servedFor(client, 'http://localhost:4517/ChosenPicachu/demos/z%20index/'))
       .toBe(join(client, 'demos', 'z index', 'index.html'));
   });
 
   test('should be the asset itself when the address names an asset', () => {
-    expect(pageFiles.fileOf(client, 'http://localhost:4517/ChosenPicachu/assets/tab-BVNnadoB.js'))
+    expect(pageFiles.servedFor(client, 'http://localhost:4517/ChosenPicachu/assets/tab-BVNnadoB.js'))
       .toBe(join(client, 'assets', 'tab-BVNnadoB.js'));
   });
 });

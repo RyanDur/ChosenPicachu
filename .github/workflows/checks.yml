@@ -9,7 +9,7 @@ on:
     - cron: '0 8 * * *'
   workflow_dispatch:
 concurrency:
-  group: checks-${{ github.event.pull_request.number || github.ref }}
+  group: checks-${{ github.event.pull_request.number || format('{0}-{1}', github.event_name, github.ref) }}
   cancel-in-progress: true
 jobs:
   changes:
@@ -196,7 +196,8 @@ jobs:
               return
             fi
             git fetch --no-tags --depth=1 origin "$BASE" || return 1
-            if git diff --no-renames --name-only "$BASE" HEAD | grep -qE '^(lighthouserc\.json|e2e/pages\.ts|scripts/lighthouse/|package-lock\.json|patches/|\.nvmrc|\.github/workflows/checks\.yml)'; then
+            changed_files=$(git diff --no-renames --name-only "$BASE" HEAD) || return 1
+            if grep -qE '^(lighthouserc\.json|e2e/pages\.ts|scripts/lighthouse/|package-lock\.json|patches/|\.nvmrc|\.github/workflows/checks\.yml)' <<< "$changed_files"; then
               echo "This pull request changes how pages are measured or which are, so every page is audited" >> "$GITHUB_STEP_SUMMARY"
               every
               return

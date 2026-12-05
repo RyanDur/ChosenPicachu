@@ -22,7 +22,7 @@ const blanked = (text, assets) => assets
  * @param {string} address
  * @returns {string}
  */
-const fileOf = (client, address) => {
+const servedFor = (client, address) => {
   const path = join(client, decodeURIComponent(new URL(address).pathname).slice(sitePath.length));
   return existsSync(path) && statSync(path).isDirectory() ? join(path, 'index.html') : path;
 };
@@ -34,9 +34,9 @@ const fileOf = (client, address) => {
  */
 const fingerprint = (client, addresses) => {
   const assets = readdirSync(join(client, 'assets'));
-  const files = addresses.map(address => fileOf(client, address)).filter(existsSync);
+  const files = addresses.map(address => servedFor(client, address)).filter(existsSync);
   const texts = files.map(file => blanked(readFileSync(file, 'utf8'), assets)).sort();
   return createHash('sha256').update(texts.join('\0')).digest('hex');
 };
 
-export const pageFiles = {sitePath, blanked, fileOf, fingerprint};
+export const pageFiles = {sitePath, blanked, servedFor, fingerprint};
