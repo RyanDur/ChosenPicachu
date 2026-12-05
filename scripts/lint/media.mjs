@@ -12,7 +12,7 @@ const theRepo = join(theSite, '..');
  * @returns {import('postcss').AtRule[]}
  */
 const queriesIn = sheetPart => (sheetPart.nodes ?? []).flatMap(child => child.type === 'atrule'
-  ? [...(/^(media|container|import)$/i.test(child.name) ? [child] : []), ...queriesIn(child)]
+  ? [...(/^(media|container|import|custom-media)$/i.test(child.name) ? [child] : []), ...queriesIn(child)]
   : 'nodes' in child ? queriesIn(child) : []);
 
 /**
@@ -24,7 +24,14 @@ const spelledOut = query => query
   .replace(/\s+/g, ' ')
   .replace(/ ?([<>]=?) ?/g, ' $1 ')
   .replace(/\( /g, '(')
-  .replace(/ \)/g, ')');
+  .replace(/ \)/g, ')')
+  .replace(/ ?, ?/g, ', ');
+
+/**
+ * @param {string} list
+ * @returns {string[]}
+ */
+const queriesOfList = list => spelledOut(list).split(', ');
 
 /**
  * @param {string} query
@@ -68,9 +75,10 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
   /** @param {string} feature */
   unreadable: feature => `${feature} is written in a way this rule can't read; write the breakpoint as (width <= N) or (height <= N)`,
   noBreakpoints: () => 'spacing.css can\'t be found, so no breakpoint can be checked',
-  /** @param {string} breakpoint */
-  phoneQueryUnnamed: breakpoint => `phoneQuery.ts breaks at ${breakpoint}, which spacing.css doesn't name in whole px; name it here and add the name to breakpointNames in scripts/lint/media.mjs`,
-  phoneQueryUnread: () => 'phoneQuery.ts can\'t be found or holds no phoneQuery string, so its breakpoints can\'t be checked'
+  /** @param {string} name */
+  undefinedCustomMedia: name => `${name} is not a custom media spacing.css defines; define it there with @custom-media`,
+  /** @param {string} name */
+  writtenOut: name => `this query writes out ${name}, which spacing.css defines; write (${name}) in its place`
 });
 
 const breakpointNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--room-to-stand-open',
@@ -81,7 +89,8 @@ const length = String.raw`([\d.]+(?:px|rem|ch|em))`;
 const breakpointSource = String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`;
 const queriedBreakpoint = new RegExp(breakpointSource, 'g');
 const aReadableBreakpoint = new RegExp(String.raw`^(?:${breakpointSource})$`);
-const phoneQueryDeclaration = /phoneQuery = '([^']*)'/;
+const customMediaDefinition = /@custom-media\s+(--[\w-]+)\s+([^;]+);/gi;
+const customMediaRead = /\((--[\w-]+)\)/g;
 
 /**
  * @param {string} measure
@@ -106,7 +115,7 @@ const importConditions = /(?:layer|supports)\((?:[^()]|\((?:[^()]|\([^()]*\))*\)
  */
 const mediaListOf = ({name, params}) => /^import$/i.test(name)
   ? params.replace(importedSheet, '').replace(importConditions, '')
-  : params;
+  : /^custom-media$/i.test(name) ? params.replace(/^\s*--[\w-]+/, '') : params;
 
 /**
  * @param {import('postcss').AtRule} query
@@ -125,7 +134,6 @@ const breakpointsIn = query => sizeFeaturesIn(query).filter(readableIn(query))
 /** @type {import('stylelint').Rule} */
 const namedBreakpointsRule = (primary, {
   breakpointsFrom = join(theSite, 'styles', 'spacing.css'),
-  phoneQueryIn = join(theSite, 'page', 'phoneQuery.ts'),
   own = {}
 } = {}) => (root, result) => {
   if (primary !== true) return;
@@ -135,7 +143,10 @@ const namedBreakpointsRule = (primary, {
     });
     return;
   }
-  const defined = [...readFileSync(breakpointsFrom, 'utf8').replace(comments, '').matchAll(namedBreakpoint)];
+  const spacing = readFileSync(breakpointsFrom, 'utf8').replace(comments, '');
+  const defined = [...spacing.matchAll(namedBreakpoint)];
+  const customMedia = [...spacing.matchAll(customMediaDefinition)]
+    .map(([, name, query]) => ({name, queries: queriesOfList(query.trim())}));
   const named = defined.map(([, , px]) => `${px}px`);
   const sheet = relative(theRepo, root.source?.input.file ?? '');
   const ownBreakpoints = own[sheet] ?? [];
@@ -147,6 +158,15 @@ const namedBreakpointsRule = (primary, {
     .filter(found => not(named.includes(found)) && not(ownBreakpoints.includes(found)))
     .map(namedBreakpointsMessages.stray)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
+  const mediaQueries = queries.filter(({name}) => /^(media|import)$/i.test(name));
+  mediaQueries.forEach(query => [...mediaListOf(query).matchAll(customMediaRead)].map(([, name]) => name)
+    .filter(name => not(customMedia.some(media => media.name === name)))
+    .map(namedBreakpointsMessages.undefinedCustomMedia)
+    .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
+  mediaQueries.forEach(query => customMedia
+    .filter(({queries}) => queries.every(one => queriesOfList(mediaListOf(query)).includes(one)))
+    .map(({name}) => namedBreakpointsMessages.writtenOut(name))
+    .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   const broken = queries.flatMap(breakpointsIn);
   ownBreakpoints.filter(listed => not(broken.includes(listed))).forEach(listed =>
     stylelint.utils.report({
@@ -156,17 +176,6 @@ const namedBreakpointsRule = (primary, {
     Object.keys(own).filter(listed => not(existsSync(join(theRepo, listed)))).forEach(listed =>
       stylelint.utils.report({
         ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.gone(listed)
-      }));
-    const phoneQuery = existsSync(phoneQueryIn) ? phoneQueryDeclaration.exec(readFileSync(phoneQueryIn, 'utf8'))?.[1] : undefined;
-    if (not(phoneQuery)) {
-      stylelint.utils.report({
-        ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.phoneQueryUnread()
-      });
-    }
-    [...new Set(phoneQuery?.toLowerCase().match(/[\d.]+[a-z]+/g) ?? [])].filter(breakpoint => not(named.includes(breakpoint))).forEach(breakpoint =>
-      stylelint.utils.report({
-        ruleName: namedBreakpointsName, result, node: root,
-        message: namedBreakpointsMessages.phoneQueryUnnamed(breakpoint)
       }));
     breakpointNames.filter(name => not(defined.some(([, found]) => found === name))).forEach(name =>
       stylelint.utils.report({

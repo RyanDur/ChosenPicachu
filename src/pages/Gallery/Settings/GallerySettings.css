@@ -2,7 +2,7 @@
   display: none;
 }
 
-@media (width <= 600px), (width <= 1100px) and (height <= 600px) {
+@media (--phone) {
   #root .filter.settings-standing,
   .search.settings-standing {
     display: none;

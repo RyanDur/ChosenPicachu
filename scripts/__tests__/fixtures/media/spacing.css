@@ -6,3 +6,5 @@
   --phone-held-upright: 600px;
   --phone-on-its-side: 1100px;
 }
+
+@custom-media --phone (width <= 600px), (width <= 1100px) and (height <= 600px);

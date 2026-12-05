@@ -7,6 +7,7 @@ const {rolldown} = require('rolldown');
 const {usersServer} = require('./src/pages/Users/usersServer.ts');
 const {practiceDrawings} = require('./src/pages/Practice/drawings/practiceDrawings.ts');
 const {forTheSiteBrowsers} = require('./scripts/frame-css.cjs');
+const {customMedia} = require('./scripts/customMedia.mjs');
 const react = require('@vitejs/plugin-react').default;
 const svgr = require('vite-plugin-svgr');
 const {has, maybe, not} = require('@ryandur/sand');
@@ -132,6 +133,7 @@ const frameCss = () => ({
     if (id.startsWith('\0framecss')) {
       const path = id.slice('\0framecss'.length, -'.js'.length);
       this.addWatchFile(path);
+      this.addWatchFile(customMedia.definedIn);
       return `export default ${JSON.stringify(forTheSiteBrowsers(path, readFileSync(path, 'utf8')))};`;
     }
   }
@@ -148,7 +150,8 @@ const drawings = () => {
   const draw = () => {
     mkdirSync(folder, {recursive: true});
     drawn.forEach(({name, sheet, frames}) => {
-      const drawnFrames = frames(practiceDrawings.minifiedCss([...siteSheets, sheet].map(read => readFileSync(read, 'utf8')).join('')));
+      const drawnFrames = frames(practiceDrawings.minifiedCss([...siteSheets, sheet]
+        .map(read => customMedia.expanded(read, readFileSync(read, 'utf8'))).join('')));
       Object.entries(drawnFrames).forEach(([frame, svg]) => writeFileSync(`${folder}${name}-${frame}.svg`, svg));
     });
   };
@@ -276,7 +279,7 @@ const pagesAsPublished = () => ({
 module.exports = defineConfig(({mode}) => ({
   base: '/ChosenPicachu/',
   css: {
-    postcss: {plugins: [autoprefixer()]}
+    postcss: {plugins: [...customMedia.plugins(), autoprefixer()]}
   },
   resolve: {
     alias: aliases
