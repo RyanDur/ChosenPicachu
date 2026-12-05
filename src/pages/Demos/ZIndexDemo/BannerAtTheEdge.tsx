@@ -5,7 +5,7 @@ import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
-import {littleButtonLook} from './littleButtonLook';
+import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import sheet from './BannerAtTheEdge.css?sample';
 import './ZIndexDemo.css';
@@ -95,7 +95,7 @@ const fourTexts = ['first', 'second', 'third', 'fourth'];
 
 const TheBanner: FC = () => <p className="banner words-and-button wrapping-row plan-mint hairline-outline rounded-corners caption">
   <span>Banner · 9999</span>
-  <DemoButton type="button" aria-label="Dismiss the banner" className={littleButtonLook}>×</DemoButton>
+  <DemoButton type="button" aria-label="Dismiss the banner" className={badgedLittleButtonLook}>×</DemoButton>
 </p>;
 
 const TheHelpButton: FC = () =>
@@ -127,13 +127,13 @@ export const BannerAtTheEdge: FC = () => {
           <section className="little-page tab-stops focus-ringed" aria-label="The little page" tabIndex={0}>
             <section className="one little-card words-and-button wrapping-row plan-blue ink-dashed-outline rounded-corners">
               <p className="paragraph">Card one</p>
-              <DemoButton type="button" className={littleButtonLook}>Raise a banner</DemoButton>
+              <DemoButton type="button" className={badgedLittleButtonLook}>Raise a banner</DemoButton>
               {step === 'written-in-a-card' && <TheBanner/>}
             </section>
             <TextOnThePage/>
             <section className="two little-card words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two · 1</p>
-              <DemoButton type="button" className={littleButtonLook}>Open</DemoButton>
+              <DemoButton type="button" className={badgedLittleButtonLook}>Open</DemoButton>
             </section>
             {fourTexts.map(text => <TextOnThePage key={text}/>)}
             {step !== 'written-in-a-card' && <TheBanner/>}
