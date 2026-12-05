@@ -19,24 +19,24 @@ import {ChartHeading} from '../ChartHeading';
 const CHART_WIDTH = 240;
 const CHART_HEIGHT = 60;
 
-type Headline = {first: number; last: number};
+type Prices = {first: number; last: number};
 
-type PriceView = {
-  readonly side: string;
-  readonly whenKnown: <Drawn>(draw: (headline: Headline) => Drawn) => Drawn | null;
+type PriceHeadline = {
+  readonly trend: string;
+  readonly quoted: <Quote>(quote: (prices: Prices) => Quote) => Quote | null;
 };
 
-const viewOf = (candles: readonly Candle[], lastTrade?: Pick<Trade, 'price'>): PriceView => {
+const priceHeadline = {of: (candles: readonly Candle[], lastTrade?: Pick<Trade, 'price'>): PriceHeadline => {
   const [opening] = candles;
-  const headline = maybe(opening).map(({close: first}) => ({
+  const prices = maybe(opening).map(({close: first}) => ({
     first,
     last: maybe(lastTrade).map(({price}) => price).orElse(candles[candles.length - 1].close)
   }));
   return {
-    side: headline.map(({first, last}) => sideOf[last >= first ? 'rising' : 'falling']).orElse(''),
-    whenKnown: draw => headline.map(draw).orNull()
+    trend: prices.map(({first, last}) => sideOf[last >= first ? 'rising' : 'falling']).orElse(''),
+    quoted: quote => prices.map(quote).orNull()
   };
-};
+}};
 
 type Props = {
   id?: string;
@@ -48,19 +48,19 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
   const id = maybe(given).orElse(`price${generated}`);
   const headingId = `${id}-heading`;
   const {period, fetchedPast, bucketMilliseconds, candles} = useShownCandles('price');
-  const view = viewOf(candles, trades[trades.length - 1]);
+  const headline = priceHeadline.of(candles, trades[trades.length - 1]);
   const series = candles.map(candle => ({at: candle.openedAt, price: candle.close}));
   const points = sparkline.points(series, CHART_WIDTH, CHART_HEIGHT, 2 * bucketMilliseconds);
-  const extent = axisRange.ofCandles(candles);
+  const range = axisRange.ofCandles(candles);
   const trendPoints = points.map(point => `${point.x},${point.y}`).join(' ');
-  return <section aria-labelledby={headingId} className={classNames('price-chart chart padded', view.side)}>
+  return <section aria-labelledby={headingId} className={classNames('price-chart chart padded', headline.trend)}>
     <ChartHeading id={headingId}>{chartKinds.names.price}</ChartHeading>
     <header className="chart-header">
       {children}
       <PeriodMenu id={`${id}-period`} kind="price"/>
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <Axes extent={extent}
+      <Axes range={range}
         kind="price"
         headroomMilliseconds={2 * bucketMilliseconds}>
         <svg className="sparkline" aria-hidden="true"
@@ -74,7 +74,7 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
             style={{translate: `${points[points.length - 1].x}px ${points[points.length - 1].y}px`}}/>}
         </svg>
       </Axes>
-      <p className="headline monospaced">{view.whenKnown(({first, last}) => <>
+      <p className="headline monospaced">{headline.quoted(({first, last}) => <>
         <data className="title bold ink" value={last}>{money.dollarsAndCents(last)}</data>
         <data className="side-ink" value={last - first}>{money.deltaLabel(first, last)}</data>
       </>)}</p>

@@ -29,7 +29,7 @@ export const Pressure: FC<PropsWithChildren> = ({children}) => {
       {children}
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <Axes extent={axisRange.of(pressures.map(pressure => pressure.openedAt), peak, -peak)} scaleText={money.bitcoin}
+      <Axes range={axisRange.of(pressures.map(pressure => pressure.openedAt), peak, -peak)} scaleText={money.bitcoin}
         kind="pressure"
         headroomMilliseconds={2 * bucketMilliseconds}>
         <ShapedPressure.Provider

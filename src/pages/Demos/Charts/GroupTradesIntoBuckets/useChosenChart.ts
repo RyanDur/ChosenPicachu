@@ -4,10 +4,10 @@ import {useControls} from '../../Controls';
 import {chartKinds} from '../chart-kinds';
 
 type ChosenChart = {
-  pick: (byChart: Record<ChartKind, () => ReactElement>) => ReactElement | null;
+  pick: (byChart: Record<ChartKind, () => ReactElement>) => ReactElement;
 };
 
 export const useChosenChart = (): ChosenChart => {
   const {builds} = useControls();
-  return {pick: byChart => chartKinds.match(builds, byChart).orNull()};
+  return {pick: byChart => chartKinds.match(builds, byChart)};
 };
