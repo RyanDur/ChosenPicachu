@@ -110,8 +110,8 @@ const markupPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(stillHtml, '<section aria-label', '<caption')}/>
       </PieceCode>
-      <PieceNote when="Its class follows the widths choice. Nothing else about it changes.">The table, inside a section
-        the style sheet sizes it by. <ClassGloss/> A screen reader says
+      <PieceNote when={'Its class follows the widths choice, and its aria-busy says whether numbers are still on their '
+        + 'way.'}>The table, inside a section the style sheet sizes it by. <ClassGloss/> A screen reader says
         the caption when its reader enters the table, and the class <code className="monospaced">off-screen</code> keeps
         it out of sight. <code className="monospaced">tabindex="0"</code> lets a keyboard reach the section, to scroll a
         table wider than the page. <code className="monospaced">aria-busy</code> tells a screen reader the numbers
@@ -214,7 +214,7 @@ const scriptPieces: Record<World, ReactNode> = {
     {fetchPieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const write =')}/></PieceCode>
-      <PieceNote when="Runs when the answer arrives, and again at each press of “show other numbers”.">Each row’s cells
+      <PieceNote when="Runs whenever the table is shown.">Each row’s cells
         take their numbers as text.</PieceNote>
     </Piece>
     <Piece>
@@ -235,8 +235,8 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const obey =')}/></PieceCode>
-      <PieceNote when="Runs when the page first sends the reader’s choices, and again at each change.">It hears the
-        page’s message, puts the sizing class on the table or takes it off, hands the chosen numbers to the store,
+      <PieceNote when="Runs when the page first sends the reader’s choices, and again at each change.">It acts on the
+        page’s message: it puts the sizing class on the table or takes it off, hands the chosen numbers to the store,
         then tells the page it has done so, so the page can show the table.</PieceNote>
     </Piece>
   </AnnotatedListing>
