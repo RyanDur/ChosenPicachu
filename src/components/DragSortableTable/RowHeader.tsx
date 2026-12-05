@@ -14,7 +14,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   const order = useTableRead(tableReads.order);
   const columnCarried = useTableRead(tableReads.columnHeld(column));
   const carried = useTableRead(tableReads.rowHeld(row));
-  const {settlingFrom, shoved} = useTableRead(tableReads.rowMarks(row));
+  const {settlingFrom, shoved} = useTableRead(tableReads.rowTraces(row));
   const standing = useTableRead(tableReads.standing);
   const position = useTableRead(tableReads.positionOfRow(row));
   const drag = useTableRead(tableReads.rowDrag(row));

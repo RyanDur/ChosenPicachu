@@ -32,7 +32,7 @@ const OneState: FC = () => {
         it shows the trades in: the columns and the rows, each in the order they stand, and the sort while one
         holds.</Says>
       <Says>A table’s state is only what the trader does to it: what the pointer is carrying, the widths once
-        measured, and in React the marks a move leaves. Never the data, and never the order.</Says>
+        measured, and in React the traces a move leaves. Never the data, and never the order.</Says>
       <Says>The charts and the tables read the page’s store. Every part inside a table reads the table’s
         own.</Says>
     </Words>
@@ -98,7 +98,7 @@ const ActionsAreData: FC = () =>
         for the rest.</Says>
       <Says>Each case passes the state and the facts to one verb of the table’s own, the way a move passes its
         neighbors a shove and the thing that moved a <Term word="settle">settle</Term>.</Says>
-      <Says>The marks a move leaves are measured from the order the page showed, which is carried in the action,
+      <Says>The traces a move leaves are measured from the order the page showed, which is carried in the action,
         because the table keeps no order of its own.</Says>
       <Says>The drag is a key on the same state, absent from a table that never lifts, and dragging is the only
         reducer that writes it.</Says>
@@ -187,7 +187,7 @@ const WhoSubscribes: FC = () => {
         react: () => <>
           <Says>The page’s provider and <code className="monospaced">useDragSortable</code> each subscribe through
             useSyncExternalStore, React’s hook for reading a store kept outside React.</Says>
-          <Says>So a trade or a move re-renders the page’s rows, and a drag re-renders the carried cells’ marks. The
+          <Says>So a trade or a move re-renders the page’s rows, and a drag re-renders the carried cells’ traces. The
             markup renders through the new state, and React reconciles the page’s elements, moving only the ones whose
             place changed.</Says>
           <Says>The table raises what the trader did as an event, onColumnMoved, onRowMoved or onSorted, and the page
@@ -226,7 +226,7 @@ const StoreStory: FC = () =>
     <Tell>Part 5’s store holds the trades and the order the page shows them in. The table keeps a second, smaller
       store of its own, for what the trader does to it.</Tell>
     <Tell>Both builds call the table’s store the hand. It holds the drag and the widths once measured. The React
-      build keeps the marks a move leaves in it too; the vanilla build writes those marks onto the cells as classes.
+      build keeps the traces a move leaves in it too; the vanilla build writes those traces onto the cells as classes.
       Each table has one. It holds only what the trader does to it, and it raises what the trader did back to the
       page.</Tell>
     <Tell>The stores are the same objects in both worlds. Only the subscriber differs.</Tell>

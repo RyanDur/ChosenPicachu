@@ -27,6 +27,10 @@ const columnOfHeader = (th: Element): string => maybe(th.getAttribute('data-colu
     throw new Error(`a sortable table’s header names no column: ${th.outerHTML.slice(0, th.outerHTML.indexOf('>') + 1)}`);
   });
 
+const headerOf = (table: ParentNode, column: string): Maybe<HTMLTableCellElement> =>
+  maybe([...table.querySelectorAll('th')].find(header => header.dataset.column === column));
+
 export const mountedTable = {
-  columnOfHeader
+  columnOfHeader,
+  headerOf
 };

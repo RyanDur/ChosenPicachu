@@ -1,9 +1,9 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {shares, tableState} from '@components/DragSortableTable/model';
-import {MountedTable} from './table-state';
+import {MountedTable, mountedTable} from './table-state';
 
 const dressColumn = (table: HTMLTableElement, column: string, share: number, named: Maybe<number>): void => {
-  maybe([...table.querySelectorAll('th')].find(header => header.dataset.column === column)).map(header => {
+  mountedTable.headerOf(table, column).map(header => {
     header.classList.add('shared');
     header.style.setProperty('--share', `${share}%`);
     maybe(header.querySelector('[data-resize-handle]')).map(handle =>
