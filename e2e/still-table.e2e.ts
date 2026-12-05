@@ -77,27 +77,51 @@ test('a reader of Order the rows by a measure in Vanilla finds the market’s nu
 
 test('a reader of the still table in React, its columns sized by what is in them, sees vwap move with the numbers',
   async ({page}) => {
-    const [before, after] = await stillTables.react(page).vwapAcrossAPress('sized');
+    const still = stillTables.react(page);
+    await still.open('sized');
+    await expect(still.thisHour.first()).toHaveText('702');
+    const before = await still.vwapStartsAt();
 
-    expect(after).not.toBe(before);
+    await still.showOtherNumbers();
+
+    await expect(still.thisHour.first()).toHaveText('755');
+    expect(await still.vwapStartsAt()).not.toBe(before);
   });
 
 test('a reader of the still table in React, its columns dealt by the style sheet, sees vwap hold still', async ({page}) => {
-  const [before, after] = await stillTables.react(page).vwapAcrossAPress('dealt');
+  const still = stillTables.react(page);
+  await still.open('dealt');
+  await expect(still.thisHour.first()).toHaveText('702');
+  const before = await still.vwapStartsAt();
 
-  expect(after).toBe(before);
+  await still.showOtherNumbers();
+
+  await expect(still.thisHour.first()).toHaveText('755');
+  expect(await still.vwapStartsAt()).toBe(before);
 });
 
 test('a reader of the still table in Vanilla, its columns sized by what is in them, sees vwap move with the numbers',
   async ({page}) => {
-    const [before, after] = await stillTables.vanilla(page).vwapAcrossAPress('sized');
+    const still = stillTables.vanilla(page);
+    await still.open('sized');
+    await expect(still.thisHour.first()).toHaveText('702');
+    const before = await still.vwapStartsAt();
 
-    expect(after).not.toBe(before);
+    await still.showOtherNumbers();
+
+    await expect(still.thisHour.first()).toHaveText('755');
+    expect(await still.vwapStartsAt()).not.toBe(before);
   });
 
 test('a reader of the still table in Vanilla, its columns dealt by the style sheet, sees vwap hold still',
   async ({page}) => {
-    const [before, after] = await stillTables.vanilla(page).vwapAcrossAPress('dealt');
+    const still = stillTables.vanilla(page);
+    await still.open('dealt');
+    await expect(still.thisHour.first()).toHaveText('702');
+    const before = await still.vwapStartsAt();
 
-    expect(after).toBe(before);
+    await still.showOtherNumbers();
+
+    await expect(still.thisHour.first()).toHaveText('755');
+    expect(await still.vwapStartsAt()).toBe(before);
   });

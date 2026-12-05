@@ -5,7 +5,6 @@ import {choicesAppliedMessage} from '../choicesAppliedMessage';
 
 const found = async (): Promise<HTMLIFrameElement> => {
   const frame = await screen.findByTitle('the still table, in vanilla');
-  expect(frame).toBeInstanceOf(HTMLIFrameElement);
   return frame instanceof HTMLIFrameElement ? frame : document.createElement('iframe');
 };
 

@@ -161,6 +161,7 @@ describe('the frame in Vanilla', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
       const frame = await stillFrame.found();
+      expect(frame).toBeInTheDocument();
       const heard = stillFrame.choicesHeardBy(frame);
       await waitFor(() => expect(heard).toHaveLength(1));
 
@@ -171,6 +172,7 @@ describe('the frame in Vanilla', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
       const frame = await stillFrame.found();
+      expect(frame).toBeInTheDocument();
       const heard = stillFrame.choicesHeardBy(frame);
       await waitFor(() => expect(heard).toHaveLength(1));
 
@@ -182,6 +184,7 @@ describe('the frame in Vanilla', () => {
   test('tells its frame the reader’s choices again when the frame’s document is built again', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
     const frame = await stillFrame.found();
+    expect(frame).toBeInTheDocument();
     const heard = stillFrame.choicesHeardBy(frame);
     await waitFor(() => expect(heard).toHaveLength(1));
 
