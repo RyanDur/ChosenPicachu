@@ -1,0 +1,92 @@
+import {FC} from 'react';
+import {Choice, PillGlider} from '@components/PillGlider';
+import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
+import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
+import {ThreeItemsWindow} from '../ThreeItemsWindow';
+import {ThreeItemsContext} from '../ThreeItemsContext';
+import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
+import {Told} from '../told';
+
+const leftBehind = ['stays', 'fades'] as const;
+
+type LeftBehind = typeof leftBehind[number];
+
+const behaviors: Record<LeftBehind, ThreeItemsBehavior> = {
+  stays: 'makes room as we hover, leaving the lifted item as it is',
+  fades: 'makes room as we hover, fading the lifted item'
+};
+
+const told: Record<LeftBehind, Told> = {
+  stays: {
+    words: 'stays',
+    verdict: 'Lift an item: it stays where it was, and a second, fainter one follows the pointer.',
+    how: 'We write nothing. The browser drew the picture, so for the length of the drag there are two of the item.'
+  },
+  fades: {
+    words: 'fades',
+    verdict: 'Lift an item: it fades where it was, and the picture under the pointer is the one we follow.',
+    how: 'The class is an opacity of nearly nothing. The item puts it on one frame after the drag starts, once the ' +
+      'browser has taken its picture, and takes it off when the drag ends.'
+  }
+};
+
+const choices: Choice<LeftBehind>[] =
+  leftBehind.map(whatItDoes => ({words: told[whatItDoes].words, value: whatItDoes}));
+
+const styles: Record<LeftBehind, Line[]> = {
+  stays: [lines.plain('/* none */')],
+  fades: lines.marked([lines.plain('.left-behind {'), lines.plain('  opacity: 0.1%;'), lines.plain('}')])
+};
+
+const scripts: Record<LeftBehind, Line[]> = {
+  stays: [lines.plain('// nothing new')],
+  fades: [
+    lines.plain('item.ondragstart = (event) => {'),
+    lines.plain('  // … as before'),
+    ...lines.marked([
+      lines.plain('  requestAnimationFrame(() => {'),
+      lines.plain('    if (lifted === name) item.classList.add(\'left-behind\');'),
+      lines.plain('  });')
+    ]),
+    lines.plain('};'),
+    lines.blank,
+    lines.plain('item.ondragend = () => {'),
+    lines.plain('  // … as before'),
+    ...lines.marked([lines.plain('  item.classList.remove(\'left-behind\');')]),
+    lines.plain('};')
+  ]
+};
+
+const useLeftBehind = () => useExhibitStep('demos-left-behind', choices, 'fades');
+
+export const TheItemWeLifted: FC = () => {
+  const {step: whatItDoes, choose} = useLeftBehind();
+  const {verdict, how} = told[whatItDoes];
+
+  return <Exhibit name="The item we lifted">
+    <figure className="drag-exhibit code-beside-window field">
+      <p className="paragraph">The picture under the pointer is taken once, as the drag starts. After that the picture
+        and the item are two separate things, so we can restyle the item and the picture keeps its look.</p>
+      <p className="paragraph">That leaves a choice. The item can stay as it is, so nothing vanishes while we decide
+        where to put it. Or it can fade, so we follow one item and not two.</p>
+      <p className="caption uppercase" aria-hidden="true">The item we lifted</p>
+      <PillGlider label="The item we lifted" name="left-behind" choices={choices} chosen={whatItDoes}
+        onChosen={choose}/>
+      <ThreeItemsBehavior.Provider value={behaviors[whatItDoes]}><ThreeItemsContext>
+        <ThreeItemsWindow/>
+        <Snippet label="CSS" lines={styles[whatItDoes]}/>
+        <Snippet label="TS" lines={scripts[whatItDoes]}/>
+        <WorkingCode
+          paths={['src/pages/Demos/DragAndDrop/items/HideItem.tsx', 'src/pages/Demos/DragAndDrop/fading.css']}/>
+        <Verdict aria-label="what the lifted item does">{verdict}</Verdict>
+        <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
+        {whatItDoes === 'fades' && <ResultLine label="Why it fades and does not go:">the item stays in the page and
+          keeps its place, because some browsers end a drag when the item it started from disappears.</ResultLine>}
+        <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
+      </ThreeItemsContext></ThreeItemsBehavior.Provider>
+    </figure>
+    <ExhibitFoot>
+      <strong className="bold">The item we lifted.</strong> One lifted item, kept in sight or faded where it was.
+    </ExhibitFoot>
+  </Exhibit>;
+};

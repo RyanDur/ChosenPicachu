@@ -10,6 +10,7 @@ export type Report = {readonly item: string; readonly landedAt: number; readonly
 export type DragSort = {
   readonly order: readonly string[];
   readonly held: Maybe<string>;
+  readonly pictureTaken: boolean;
   readonly orderToPutBack: Maybe<readonly string[]>;
   readonly report: Maybe<Report>;
   readonly slideStarts: SlideStarts;
@@ -24,6 +25,7 @@ const initial = ({items, animated}: Start): DragSort =>
   ({
     order: [...items],
     held: nothing(),
+    pictureTaken: false,
     orderToPutBack: nothing(),
     report: nothing(),
     slideStarts: {},
@@ -79,6 +81,14 @@ const wentBack = (sort: DragSort): Maybe<Report> => sort.orderToPutBack.mBind(or
     ? sort.held.map((item): Report => ({item, landedAt: order.indexOf(item), outcome: 'went back'}))
     : nothing());
 
+const lifted = (sort: DragSort, item: string): DragSort => ({
+  ...sort,
+  held: some(item),
+  pictureTaken: false,
+  orderToPutBack: some(sort.order),
+  slidesThisDragStarted: []
+});
+
 const released = (sort: DragSort): DragSort => ({
   ...sort,
   order: sort.orderToPutBack.orElse(sort.order),
@@ -86,6 +96,7 @@ const released = (sort: DragSort): DragSort => ({
   slideStarts: wentBack(sort).map(() => slideStarts.stopped(sort.slideStarts, sort.slidesThisDragStarted))
     .orElse(sort.slideStarts),
   slidesThisDragStarted: [],
+  pictureTaken: false,
   held: nothing(),
   orderToPutBack: nothing(),
   gripped: nothing()
@@ -93,7 +104,8 @@ const released = (sort: DragSort): DragSort => ({
 
 const reduce = (sort: DragSort, change: DragSortChange): DragSort => {
   switch (change.type) {
-    case 'lifted': return {...sort, held: some(change.item), orderToPutBack: some(sort.order), slidesThisDragStarted: []};
+    case 'lifted': return lifted(sort, change.item);
+    case 'pictureTaken': return {...sort, pictureTaken: not(sort.held.isNothing)};
     case 'dropped': return {...sort, orderToPutBack: nothing()};
     case 'released': return released(sort);
     case 'crossed': return crossed(sort, change.at, change.neighborComesFirst);

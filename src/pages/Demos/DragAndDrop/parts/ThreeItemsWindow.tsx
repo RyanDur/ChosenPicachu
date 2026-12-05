@@ -1,5 +1,6 @@
 import {DragEvent, FC} from 'react';
 import {classNames} from '@components';
+import {usePagePaints} from '@page';
 import {Maybe, not, nothing, some} from '@ryandur/sand';
 import {EventsSent, eventsSent} from './events-sent';
 import {threeItems} from './three-items';
@@ -7,6 +8,7 @@ import {useThreeItems} from './ThreeItemsContext';
 import {MovesBy, useThreeItemsBehavior, whatTheListDoes} from './ThreeItemsBehavior';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
+import '../fading.css';
 
 type AtTheDrop = {readonly event: DragEvent<HTMLElement>; readonly sent: EventsSent};
 
@@ -22,15 +24,18 @@ const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, d
 };
 
 export const ThreeItemsWindow: FC = () => {
-  const {items: {order, sent}, dispatch} = useThreeItems();
+  const {items: {order, sent, pictureTaken}, dispatch} = useThreeItems();
   const behavior = useThreeItemsBehavior();
+  const paints = usePagePaints();
   const letInWhileMakingRoom = (event: DragEvent<HTMLElement>): void => {
     if (whatTheListDoes[behavior].makesRoom) event.preventDefault();
   };
+  const fadedWhileHeld = (letter: string): boolean =>
+    pictureTaken && eventsSent.itemHeld(sent).map(held => held === letter).orElse(false);
 
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">
-      The window · drag one item onto another</figcaption>
+      The window · {whatTheListDoes[behavior].instruction}</figcaption>
     <section className="little-view">
       <ol className="three-items" onDragLeave={event => {
         const {currentTarget, relatedTarget} = event;
@@ -45,12 +50,14 @@ export const ThreeItemsWindow: FC = () => {
       }}>
         {order.map((letter, drawnAt) =>
           <li className={classNames('little-box plan-blue hairline-outline rounded-corners',
-            whatTheListDoes[behavior].makesRoom && 'quarter-marked')}
+            whatTheListDoes[behavior].marksTheQuarters && 'quarter-marked',
+            whatTheListDoes[behavior].fadesTheLifted && fadedWhileHeld(letter) && 'left-behind')}
           key={letter} draggable
           onDragStart={event => {
             event.dataTransfer.effectAllowed = 'move';
             event.dataTransfer.setData('text/plain', letter);
             dispatch(threeItems.started(letter));
+            paints.requestAnimationFrame(() => dispatch(threeItems.pictureTaken));
           }}
           onDragOver={event => {
             if (whatTheListDoes[behavior].accepts) {

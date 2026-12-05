@@ -6,14 +6,41 @@ type WhatTheListDoes = {
   readonly accepts: boolean;
   readonly movesBy: MovesBy;
   readonly makesRoom: boolean;
+  readonly marksTheQuarters: boolean;
   readonly readsOnDragOver: boolean;
+  readonly fadesTheLifted: boolean;
+  readonly instruction: string;
 };
 
+const dropOntoAnother = 'drag one item onto another';
+
+const liftAndCarry = 'lift an item and carry it';
+
+const stillAndPlain =
+  {
+    makesRoom: false,
+    marksTheQuarters: false,
+    readsOnDragOver: false,
+    fadesTheLifted: false,
+    instruction: dropOntoAnother
+  };
+
+const makingRoom = {accepts: true, movesBy: 'nothing', makesRoom: true, readsOnDragOver: true} as const;
+
 export const whatTheListDoes: Record<ThreeItemsBehavior, WhatTheListDoes> = {
-  'refuses the drop': {accepts: false, movesBy: 'nothing', makesRoom: false, readsOnDragOver: false},
-  'takes the drop': {accepts: true, movesBy: 'nothing', makesRoom: false, readsOnDragOver: false},
-  'moves on the drop': {accepts: true, movesBy: 'the payload', makesRoom: false, readsOnDragOver: false},
+  'refuses the drop': {...stillAndPlain, accepts: false, movesBy: 'nothing'},
+  'takes the drop': {...stillAndPlain, accepts: true, movesBy: 'nothing'},
+  'moves on the drop': {...stillAndPlain, accepts: true, movesBy: 'the payload'},
   'moves on the drop, reading during the drag':
-    {accepts: true, movesBy: 'the held item', makesRoom: false, readsOnDragOver: true},
-  'makes room as we hover': {accepts: true, movesBy: 'nothing', makesRoom: true, readsOnDragOver: true}
+    {...stillAndPlain, accepts: true, movesBy: 'the held item', readsOnDragOver: true},
+  'makes room as we hover': {
+    ...makingRoom,
+    marksTheQuarters: true,
+    fadesTheLifted: false,
+    instruction: dropOntoAnother
+  },
+  'makes room as we hover, leaving the lifted item as it is':
+    {...makingRoom, marksTheQuarters: false, fadesTheLifted: false, instruction: liftAndCarry},
+  'makes room as we hover, fading the lifted item':
+    {...makingRoom, marksTheQuarters: false, fadesTheLifted: true, instruction: liftAndCarry}
 };

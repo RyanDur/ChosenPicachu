@@ -1,5 +1,6 @@
 import {nothing, some} from '@ryandur/sand';
 import {Happened, threeItems} from '../three-items';
+import {eventsSent} from '../events-sent';
 
 const after = (...happenings: Happened[]) => happenings.reduce(threeItems.next, threeItems.untouched);
 
@@ -153,5 +154,19 @@ describe('the three items', () => {
       threeItems.started('B'));
 
     expect(readDuringTheDrag).toBeUndefined();
+  });
+
+  it('should leave the lifted item faded once the picture is taken', () => {
+    const {sent, pictureTaken} = after(threeItems.started('A'), threeItems.pictureTaken);
+
+    expect({held: eventsSent.itemHeld(sent).orNull(), pictureTaken}).toEqual({held: 'A', pictureTaken: true});
+  });
+
+  it('should fade nothing when the picture comes after the drop', () => {
+    const {pictureTaken} = after(
+      threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', some('A')), threeItems.ended,
+      threeItems.pictureTaken);
+
+    expect(pictureTaken).toBe(false);
   });
 });

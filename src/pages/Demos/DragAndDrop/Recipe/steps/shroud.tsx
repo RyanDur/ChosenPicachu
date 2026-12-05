@@ -15,15 +15,27 @@ export const FadeOrigin: FC = () => {
         held from the list’s state and wears the class while it is the held one. The CSS behind the class is
         an <Mdn path="Web/CSS/opacity">opacity</Mdn> of nearly nothing: the node stays in the page, the drag keeps its
         source, and the reader sees one card moving with the pointer.</Says>
+      <Says>The item fades only after the browser has taken its picture. The browser takes the picture once our
+        dragstart handler returns, and React would have drawn the faded item by then. So the handler records the lift
+        at once, and waits one frame with <code className="monospaced">paints.requestAnimationFrame</code> before it fades
+        the item. <code className="monospaced">paints</code> is the page’s frame clock, which the site hands to any
+        component that asks through <code className="monospaced">usePagePaints</code>, so a test can run the frames
+        itself. Without that wait, the picture under the pointer would fade too.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
-        ...carve.between(itemSource, 'const {held, gripped} = useDragSort();', 'const {held, gripped} = useDragSort();'), lines.blank,
+        ...carve.between(itemSource, 'const {held, pictureTaken, gripped} = useDragSort();',
+          'const {held, pictureTaken, gripped} = useDragSort();'),
+        ...carve.between(itemSource, 'const paints = usePagePaints();', 'const paints = usePagePaints();'), lines.blank,
         ...carve.between(itemSource, 'const fadedWhileHeld', 'const fadedWhileHeld'), lines.blank,
-        ...carve.between(itemSource, "className={classNames('draggable'", "fadedWhileHeld && 'hide', className)}")
+        ...carve.between(itemSource, "className={classNames('draggable'", "fadedWhileHeld && 'left-behind', className)}"),
+        lines.blank,
+        ...carve.between(itemSource, 'onDragStart={event => {', '    }}'), lines.blank,
+        ...carve.unit(sources.dragSort, 'const lifted'), lines.blank,
+        ...carve.between(sources.dragSort, "case 'pictureTaken':", "case 'pictureTaken':")
       ]}/>
       <Snippet label="CSS" lines={[
-        ...carve.unit(sources.hideItemCss, '.draggable.hide {'),
+        ...carve.unit(sources.fadingCss, '.left-behind {'),
         lines.aside('/* opacity, not visibility: a card hidden by visibility is out of view, and so is the drag’s source */')
       ]}/>
     </Codes>

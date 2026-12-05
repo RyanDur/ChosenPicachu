@@ -98,3 +98,29 @@ describe('a crossing', () => {
     });
   });
 });
+
+describe('the item left behind', () => {
+  const resting = dragSort.initial({items: ['A', 'B', 'C'], animated: false});
+
+  it('should leave the lifted item faded once the picture is taken', () => {
+    const pictured = [dragSortChange.lifted('A'), dragSortChange.pictureTaken()].reduce(dragSort.reduce, resting);
+
+    expect({held: pictured.held.orNull(), pictureTaken: pictured.pictureTaken})
+      .toEqual({held: 'A', pictureTaken: true});
+  });
+
+  it('should fade nothing when the picture comes after the drop', () => {
+    const late = [
+      dragSortChange.lifted('A'), dragSortChange.dropped(), dragSortChange.released(), dragSortChange.pictureTaken()
+    ].reduce(dragSort.reduce, resting);
+
+    expect(late.pictureTaken).toBe(false);
+  });
+
+  it('should fade nothing on a new lift until its picture is taken, even after a drag that never ended', () => {
+    const relifted = [dragSortChange.lifted('A'), dragSortChange.pictureTaken(), dragSortChange.lifted('B')]
+      .reduce(dragSort.reduce, resting);
+
+    expect(relifted.pictureTaken).toBe(false);
+  });
+});
