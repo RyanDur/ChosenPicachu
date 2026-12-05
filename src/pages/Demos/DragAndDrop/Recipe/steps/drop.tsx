@@ -45,7 +45,9 @@ export const AcceptTheDrop: FC<{listSource: Sample; itemSource: Sample}> = ({lis
         ...throughItsDrop(carve.between(listSource, '<ol aria-label="sortable list"', 'className="sortable-list')),
         lines.blank,
         ...carve.unit(sources.dragSort, 'const accepts'), lines.blank,
-        ...carve.between(itemSource, 'onDragOver={event => {', '    }}')
+        ...carve.between(itemSource, 'onDragOver={event => {', '    }}'), lines.blank,
+        ...carve.between(sources.dragSort, "case 'dropped':", "case 'released':"), lines.blank,
+        ...carve.unit(sources.dragSort, 'const released')
       ]}/>
     </Codes>
   </Step>;
