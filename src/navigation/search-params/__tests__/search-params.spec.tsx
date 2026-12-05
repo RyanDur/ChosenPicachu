@@ -155,6 +155,29 @@ describe('search params keep every pair they are not asked to change', () => {
   });
 });
 
+const ThePageCorrected: FC = () => {
+  const {without} = useDecodedSearchParams({page: numberParam});
+  return <button type="button" onClick={() => without(['page'], {replace: true})}>Correct the address</button>;
+};
+
+describe('the fragment of an address whose choices change', () => {
+  it('should stay when the address is replaced in place', async () => {
+    render(<TestApp at="/?page=3#part-two"><ThePageCorrected/></TestApp>);
+
+    await userEvent.click(screen.getByRole('button', {name: 'Correct the address'}));
+    expect(appAddress.search()).toBeEmptyDOMElement();
+    expect(appAddress.fragment()).toBe('#part-two');
+  });
+
+  it('should go when a choice is a new step', async () => {
+    render(<TestApp at="/?page=3#part-two"><ThePageDropped/></TestApp>);
+
+    await userEvent.click(screen.getByRole('button', {name: 'Drop the page'}));
+    expect(appAddress.search()).toBeEmptyDOMElement();
+    expect(appAddress.fragment()).toBe('');
+  });
+});
+
 const NextPage: FC = () => {
   const {searchFromShown} = useSearchParamsObject({page: numberParam, tab: schema.string});
   return <CarriedLink to={`/${searchFromShown({page: 2})}`}>Next</CarriedLink>;

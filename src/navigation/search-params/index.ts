@@ -2,6 +2,7 @@ export {numberParam} from './numberParam';
 export {useSearchParamsObject} from './useSearchParamsObject';
 export {useDecodedSearchParams} from './useDecodedSearchParams';
 export {addressQuery} from './address-query';
+export {choicesAsWritten, type ChoicesAsWritten} from './choicesAsWritten';
 export {useCarriedAddress} from './useCarriedAddress';
 export {places, type Place} from './places';
 export {placesKept} from './places-kept';
