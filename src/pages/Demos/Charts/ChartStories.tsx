@@ -211,9 +211,11 @@ const PriceStory: FC = () =>
             hours on the day chart, every two days on the week chart. Axes reads its chart’s period from the address and
             puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not
             a candle starts there.</Says>
-          <Says>Before the first candle arrives there is nothing to label. Axes gets an extent: the times, the high and
-            the low that the labels are drawn from. <code className="monospaced">ofCandles</code> reads them off the
-            candles. The first time can be missing, so the extent keeps them in a Maybe, as the <DemoLink
+          <Says>Before the first candle arrives there is nothing to label. The chart hands Axes what it labels through a
+            React context, <code className="monospaced">ChartAxes</code>, so nothing in between has to carry it. Axes
+            gets an extent: the times, the high and the low that the labels are drawn from. <code
+            className="monospaced">ofCandles</code> reads them off the candles. The first time can be missing, so the
+            extent keeps them in a Maybe, as the <DemoLink
             to={maybeTaughtAt}>Open a socket part</DemoLink> explains, and its <code
             className="monospaced">labeled</code> writes the labels and the marks only once it holds them. Until then
             it writes nothing.</Says>
@@ -227,6 +229,7 @@ const PriceStory: FC = () =>
             ...carve.unit(axisExtentSource, 'const ofCandles'), lines.blank,
             ...carve.between(priceSource, 'const extent = axisExtent.ofCandles', 'const extent = axisExtent.ofCandles'),
             lines.blank,
+            ...carve.between(priceSource, '<ChartAxes.Provider', '<Axes>'), lines.blank,
             ...carve.unit(axesSource, 'export const Axes')
           ]}/>
           <Snippet label="CSS" lines={[
@@ -470,8 +473,9 @@ const PressureStory: FC = () =>
             through <code className="monospaced">ShapedPressure</code>, a
             React <PartTermLink part="lets-build-this-feature">context</PartTermLink>. PressureBars reads them there
             and draws.</Says>
-          <Says>Axes takes a function for its labels on this chart, so the scale reads in bitcoin instead of dollars.
-            The caption says how many minutes are on show, up to the last 1,500 trades.</Says>
+          <Says>The chart gives Axes a function for its labels through <code
+            className="monospaced">ChartAxes</code>, so the scale reads in bitcoin instead of dollars. The caption says
+            how many minutes are on show, up to the last 1,500 trades.</Says>
         </Words>
         <Codes>
           <Snippet label="HTML" lines={[
