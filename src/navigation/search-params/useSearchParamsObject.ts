@@ -1,5 +1,5 @@
 import {NavigateOptions} from 'react-router';
-import {has, not} from '@ryandur/sand';
+import {has} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 import {addressQuery} from './address-query';
@@ -44,8 +44,7 @@ export function useSearchParamsObject<T extends Params>(
   const searchFromAddress = (params = {}): string =>
     addressQuery.from({...addressQuery.firstOfEach(searchParams), ...filterEmpty(params)});
 
-  const searchWithout = (params: string[]): string =>
-    addressQuery.from(new URLSearchParams([...searchParams].filter(([key]) => not(params.includes(key)))));
+  const searchWithout = (params: string[]): string => addressQuery.from(addressQuery.without(params, searchParams));
 
   return {
     ...decoded,

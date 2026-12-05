@@ -54,15 +54,14 @@ export function useDecodedSearchParams<T extends Params>(
   const searchParams = useSearchParamsWithNewNames();
   const navigate = useNavigate();
   const shown = useHydrated() ? searchParams : new URLSearchParams();
-  const without = (names: readonly string[]): [string, string][] =>
-    [...searchParams].filter(([name]) => not(names.includes(name)));
   const goTo = (search: URLSearchParams, options?: NavigateOptions) =>
     void navigate({search: addressQuery.from(search)}, {...keepingThePlace, ...options});
 
   return {
     ...defaults,
     ...decodedFrom(decoders, shown),
-    keep: (chosen, {without: dropped = [], ...options} = {}) => goTo(keptAndSet(without(dropped), chosen), options),
-    drop: (names, options) => goTo(new URLSearchParams(without(names)), options)
+    keep: (chosen, {without: dropped = [], ...options} = {}) =>
+      goTo(keptAndSet([...addressQuery.without(dropped, searchParams)], chosen), options),
+    drop: (names, options) => goTo(addressQuery.without(names, searchParams), options)
   };
 }
