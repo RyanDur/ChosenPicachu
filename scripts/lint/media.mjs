@@ -68,8 +68,8 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
   /** @param {string} feature */
   unreadable: feature => `${feature} is written in a way this rule can't read; write the breakpoint as (width <= N) or (height <= N)`,
   noBreakpoints: () => 'spacing.css can\'t be found, so no breakpoint can be checked',
-  /** @param {string} px */
-  phoneQueryUnnamed: px => `phoneQuery.ts breaks at ${px}, which spacing.css doesn't name in whole px; name it here and add the name to breakpointNames in scripts/lint/media.mjs`,
+  /** @param {string} breakpoint */
+  phoneQueryUnnamed: breakpoint => `phoneQuery.ts breaks at ${breakpoint}, which spacing.css doesn't name in whole px; name it here and add the name to breakpointNames in scripts/lint/media.mjs`,
   phoneQueryUnread: () => 'phoneQuery.ts can\'t be found or holds no phoneQuery string, so its breakpoints can\'t be checked'
 });
 
@@ -96,11 +96,22 @@ const asBreakpoint = measure => measure.endsWith('rem') ? `${Math.round(parseFlo
 const readableIn = ({name}) => feature => aReadableBreakpoint.test(feature) && not(/\.\d{2,}rem\b/.test(feature))
   && (name !== 'media' || not(/\drem\b/.test(feature)));
 
+const importedSheet = /^\s*(?:url\([^)]*\)|"[^"]*"|'[^']*')/i;
+const importConditions = /(?:layer|supports)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\blayer\b/gi;
+
+/**
+ * @param {import('postcss').AtRule} query
+ * @returns {string}
+ */
+const mediaListOf = ({name, params}) => /^import$/i.test(name)
+  ? params.replace(importedSheet, '').replace(importConditions, '')
+  : params;
+
 /**
  * @param {import('postcss').AtRule} query
  * @returns {string[]}
  */
-const sizeFeaturesIn = query => parenthesizedGroupsIn(spelledOut(query.params)).filter(isASizeFeature);
+const sizeFeaturesIn = query => parenthesizedGroupsIn(spelledOut(mediaListOf(query))).filter(isASizeFeature);
 
 /**
  * @param {import('postcss').AtRule} query
@@ -151,9 +162,10 @@ const namedBreakpointsRule = (primary, {
         ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.phoneQueryUnread()
       });
     }
-    [...new Set(phoneQuery?.match(/[\d.]+[a-z]+/g) ?? [])].filter(px => not(named.includes(px))).forEach(px =>
+    [...new Set(phoneQuery?.match(/[\d.]+[a-z]+/g) ?? [])].filter(breakpoint => not(named.includes(breakpoint))).forEach(breakpoint =>
       stylelint.utils.report({
-        ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.phoneQueryUnnamed(px)
+        ruleName: namedBreakpointsName, result, node: root,
+        message: namedBreakpointsMessages.phoneQueryUnnamed(breakpoint)
       }));
     breakpointNames.filter(name => not(defined.some(([, found]) => found === name))).forEach(name =>
       stylelint.utils.report({
