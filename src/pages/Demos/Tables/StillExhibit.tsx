@@ -8,6 +8,6 @@ export const StillExhibit: FC<PropsWithChildren> = ({children}) =>
     {children}
     <ExhibitFoot>
       <strong className="bold">{`${name}.`}</strong> Headers on both axes, columns that hold their widths, and
-      numbers filled once from the exchange.
+      numbers from the exchange or a made-up set.
     </ExhibitFoot>
   </Exhibit>;
