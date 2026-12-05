@@ -1,4 +1,4 @@
-import {expect, Page} from '@playwright/test';
+import {expect, type Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {market} from './market';
 import {siteFrame} from './site';
