@@ -39,11 +39,10 @@ export const landingList = (page: Page, name: ExhibitName) => {
         const theList = theWindow.getByRole('list');
         const list = await boxOf(theList, 'the list never stood');
         const last = await boxOf(items.last(), 'the last item never stood');
-        const besideIt = {x: (last.x + last.width + list.x + list.width) / 2, y: last.y + last.height / 2};
-        await page.mouse.move(besideIt.x, besideIt.y, {steps: 12});
-        // the list hears only once the pointer is in its padding, so a dragover heard is one aimed at the list itself
-        await nudgeUntilADragoverIsHeard(page, theList,
-          [1, 0, 1, 0, 1, 0, 1, 0].map(nudge => ({x: besideIt.x, y: besideIt.y + nudge})));
+        const inThePadding = {x: (last.x + last.width + list.x + list.width) / 2, y: last.y + last.height / 2};
+        await page.mouse.move(inThePadding.x, inThePadding.y, {steps: 12});
+        await nudgeUntilADragoverIsHeard(page, theList, 'at itself',
+          [1, 0, 1, 0, 1, 0, 1, 0].map(nudge => ({x: inThePadding.x, y: inThePadding.y + nudge})));
         await page.mouse.up();
       },
       letGo: (): Promise<void> => page.mouse.up()
