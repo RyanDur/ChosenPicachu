@@ -34,7 +34,7 @@ const choices: Choice<LeftBehind>[] = leftBehind.map(item => ({words: told[item]
 
 const styles: Record<LeftBehind, Line[]> = {
   stays: [lines.plain('/* none */')],
-  fades: lines.marked([lines.plain('.hide {'), lines.plain('  opacity: 0.1%;'), lines.plain('}')])
+  fades: lines.marked([lines.plain('.left-behind {'), lines.plain('  opacity: 0.1%;'), lines.plain('}')])
 };
 
 const scripts: Record<LeftBehind, Line[]> = {
@@ -43,7 +43,7 @@ const scripts: Record<LeftBehind, Line[]> = {
     lines.plain('// each time the list is drawn'),
     ...lines.marked([
       lines.plain('item.classList.toggle('),
-      lines.plain('  \'hide\','),
+      lines.plain('  \'left-behind\','),
       lines.plain('  lifted === item.textContent'),
       lines.plain(');')
     ])
