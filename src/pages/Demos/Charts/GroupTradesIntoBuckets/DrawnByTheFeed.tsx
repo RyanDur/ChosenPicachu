@@ -45,6 +45,7 @@ export const DrawnByTheFeed: FC = () => {
     </FeedDrawnCharts>
     <BucketsListing/>
     <TradesSoFar/>
+    <p className="caption ink">The CSS: the rules from part 1, unchanged.</p>
     <p className="caption ink"><strong className="bold">In this drawing:</strong> the trades are made up, and one
       arrives every second or two while the connection is open. The built page draws from Coinbase. The minutes fetched
       in <DemoLink to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink> carry a volume

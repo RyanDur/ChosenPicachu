@@ -9,6 +9,7 @@ import tallySource from '../tally.ts?sample';
 import pressureSource from '../Pressure/pressure-shapes.ts?sample';
 import candleShapesSource from '../Candles/candle-shapes.ts?sample';
 import {useChosenChart} from './useChosenChart';
+import {ChangedHtml} from './ChangedHtml';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
 
@@ -143,6 +144,7 @@ export const BucketsListing: FC = () => {
       pie: () => <PieCut/>
     })}
   </AnnotatedListing>
+  <ChangedHtml/>
   {chosenChart.pick({
     price: () => <WorkingCode paths={[candlesSource.path, sparklineSource.path, handDrawnSource.path]}/>,
     candles: () => <WorkingCode paths={[candlesSource.path, candleShapesSource.path, shapesSource.path]}/>,
