@@ -51,6 +51,20 @@ test('a link saved to an old tables tutorial address lands on that tutorial, and
   await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
 });
 
+test('a link saved with the drag sort tab\'s retired lazy pace lands on Making room, on the drop, and Back returns to where it was followed from', async ({page}) => {
+  await page.goto('');
+  await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+
+  await page.goto('demos/drag-and-drop/?demos-pace=lazy');
+
+  await expect(page).toHaveURL(/\/demos\/drag-and-drop\/making-room\/\?demos-makes-room=drop$/);
+  await expect(page.getByRole('radio', {name: 'on the drop'})).toBeChecked();
+
+  await page.goBack();
+
+  await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+});
+
 test('a link saved to the Drag sort part\'s address lands on Move a column, its build kept under its new name from the start', async ({page}) => {
   const trail = addressTrail(page);
   await page.goto('demos/tables/sort/?world=vanilla');

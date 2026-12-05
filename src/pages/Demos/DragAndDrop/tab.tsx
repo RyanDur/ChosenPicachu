@@ -3,10 +3,6 @@ import {EagerHideAnimatedList} from './EagerHideAnimatedList';
 import {EagerHideStaticList} from './EagerHideStaticList';
 import {EagerKeepAnimatedList} from './EagerKeepAnimatedList';
 import {EagerKeepStaticList} from './EagerKeepStaticList';
-import {LazyHideAnimatedList} from './LazyHideAnimatedList';
-import {LazyHideStaticList} from './LazyHideStaticList';
-import {LazyKeepAnimatedList} from './LazyKeepAnimatedList';
-import {LazyKeepStaticList} from './LazyKeepStaticList';
 import {ListTutorials} from './Tutorials';
 import {DragSortIntroduction} from './Introduction';
 import {ThreeItemsToPutInOrder} from './ThreeItemsToPutInOrder';
@@ -19,16 +15,11 @@ import {PartFoot} from '../PartFoot';
 import {ExhibitRank} from '../Exhibit';
 import {useControls} from '../Controls';
 import {ListControls} from './ListControls';
+import {ToMovedAddress} from './ToMovedAddress';
 
 const lists = {
-  eager: {
-    keep: {animated: EagerKeepAnimatedList, static: EagerKeepStaticList},
-    hide: {animated: EagerHideAnimatedList, static: EagerHideStaticList}
-  },
-  lazy: {
-    keep: {animated: LazyKeepAnimatedList, static: LazyKeepStaticList},
-    hide: {animated: LazyHideAnimatedList, static: LazyHideStaticList}
-  }
+  keep: {animated: EagerKeepAnimatedList, static: EagerKeepStaticList},
+  hide: {animated: EagerHideAnimatedList, static: EagerHideStaticList}
 };
 
 const {listItemThatDrags} = dragSortBook;
@@ -41,10 +32,10 @@ const part = {
 };
 
 export const Room: FC = () => {
-  const {pace, origin, motion} = useControls();
-  const List = lists[pace][origin][motion];
+  const {origin, motion} = useControls();
+  const List = lists[origin][motion];
 
-  return <ThePart value={part}><PartSection>
+  return <><ToMovedAddress/><ThePart value={part}><PartSection>
     <DragSortIntroduction/>
     <ListItemThatDrags/>
     <ExhibitRank.Provider value={2}>
@@ -56,5 +47,5 @@ export const Room: FC = () => {
       <ListTutorials/>
     </ExhibitRank.Provider>
     <PartFoot/>
-  </PartSection></ThePart>;
+  </PartSection></ThePart></>;
 };

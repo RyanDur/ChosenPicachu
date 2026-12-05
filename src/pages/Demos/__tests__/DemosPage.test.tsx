@@ -196,11 +196,11 @@ describe('The Demos page', () => {
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables', '?demos-world=vanilla'));
   });
 
-  test('an old drag sort address with its pace lands on the Drag sort tab with its pace kept', async () => {
+  test('an old drag sort address with its pace lands on Making room, on the drop', async () => {
     const from = `${Paths.demos}?tab=dragAndDrop&pace=lazy`;
     render(<TestApp at={from}/>);
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-pace=lazy'));
+    await waitFor(() => expect(appAddress.shown()).toBe(demosAt('drag-and-drop/making-room', '?demos-makes-room=drop')));
   });
 
   test('an old tables address pointing to a station lands on that station’s part page', async () => {

@@ -1,7 +1,6 @@
 import {FC} from 'react';
-import {Location, Navigate, Path, useLocation} from 'react-router';
+import {Location, Path, useLocation} from 'react-router';
 import {empty, Maybe, maybe} from '@ryandur/sand';
-import {useHydrated} from '@components';
 import {useSearchParamsOnceHydrated} from '@navigation/search-params';
 import {retiredChoices} from './retired-choices';
 import {useLiveChoices} from '../useLiveChoices';
@@ -10,6 +9,7 @@ import {TablePart, tableParts} from './part-pages';
 import {livingStories} from './living-stories';
 import {stations} from '../headings';
 import {featuresPlace} from './features-place';
+import {MovesOn} from '../MovesOn';
 
 const tellers = new Map<string, TablePart>([
   [livingStories.ids.still, 'the-still-table'],
@@ -65,12 +65,11 @@ const pageForNamedStory = (params: URLSearchParams, {pathname, hash}: Location):
 export const ToMovedAddress: FC = () => {
   const params = useSearchParamsOnceHydrated();
   const location = useLocation();
-  const hydrated = useHydrated();
   const keepingTheFragment = carrying(params, fragmentOnItsPage(location.hash));
   const moved = pageForFragment(location.hash).map(keepingTheFragment)
     .or(() => pageForNamedTutorial(params, location.hash))
     .or(() => placeForStation(params, location.hash))
     .or(() => pageForNamedStory(params, location).map(keepingTheFragment));
   useLiveChoices(retiredChoices, moved.isNothing);
-  return moved.either(to => hydrated && <Navigate replace to={to}/>, () => null);
+  return <MovesOn to={moved}/>;
 };

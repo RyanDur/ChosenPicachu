@@ -48,16 +48,14 @@ describe('the sortable list demo', () => {
     expect(first).toHaveAttribute('draggable', 'false');
   });
 
-  test('the tab holds its pace, origin and motion dials in a panel named dials', async () => {
+  test('the tab holds its origin and motion dials in a panel named dials, and no pace dial', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
     await listControls.panel();
 
-    expect(listControls.dial('pace')).toBeInTheDocument();
-    expect(listControls.dial('origin')).toBeInTheDocument();
-    expect(listControls.dial('motion')).toBeInTheDocument();
+    expect(listControls.dialNames()).toEqual(['origin', 'motion']);
   });
 
   test('should read the motion dial, animated, in plain words', async () => {
@@ -112,7 +110,7 @@ describe('the sortable list demo', () => {
     expect(recipeFolds.story(await dragSortTab.recipe(), 'The user can arrange the list by hand')).toHaveAttribute('open');
   });
 
-  test('the list starts eager, hiding and animated, and says so', async () => {
+  test('the list starts hiding and animated, and says so', async () => {
     const feed = await listeningFeed();
 
     render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
@@ -120,7 +118,6 @@ describe('the sortable list demo', () => {
     await feedIsSubscribed(feed);
     await sortableList.arrived();
     expect(sortableList.seats()).toEqual(['A', 'B', 'C']);
-    expect(listControls.option('Eager')).toBeChecked();
     expect(listControls.option('Hide')).toBeChecked();
     expect(listControls.option('Animate')).toBeChecked();
     expect(demoPage.says('<EagerHideAnimatedList/>')).toBeVisible();
@@ -129,14 +126,13 @@ describe('the sortable list demo', () => {
   test('the dials travel in the url', async () => {
     const feed = await listeningFeed();
 
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-pace=lazy&demos-origin=keep&demos-motion=static')} feed={feed}/>);
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-origin=keep&demos-motion=static')} feed={feed}/>);
 
     await feedIsSubscribed(feed);
     await sortableList.arrived();
-    expect(listControls.option('Lazy')).toBeChecked();
     expect(listControls.option('Keep')).toBeChecked();
     expect(listControls.option('Static')).toBeChecked();
-    expect(demoPage.says('<LazyKeepStaticList/>')).toBeVisible();
+    expect(demoPage.says('<EagerKeepStaticList/>')).toBeVisible();
   });
 
   test('an arrow key walks an item past its neighbor, and back', async () => {
@@ -216,34 +212,34 @@ describe('the sortable list demo', () => {
       .toHaveAttribute('href', '/demos/tables/column/');
   });
 
-  const byHandStoryDialedLazyKeep = async (): Promise<HTMLElement> => {
+  const byHandStoryDialedKeepStatic = async (): Promise<HTMLElement> => {
     const recipe = await nativeRecipe();
     await dragSortTab.press(recipe, /The user can arrange the list by hand/);
-    await dragSortTab.chooseIn(recipe, 'Lazy');
     await dragSortTab.chooseIn(recipe, 'Keep');
+    await dragSortTab.chooseIn(recipe, 'Static');
     return recipe;
   };
 
   test('the recipe teaches whatever the dials are set to', async () => {
-    const recipe = await byHandStoryDialedLazyKeep();
+    const recipe = await byHandStoryDialedKeepStatic();
 
-    expect(recipeFolds.stepTitled(recipe, 'Stash the landing, settle after the drag')).toBeInTheDocument();
     expect(recipeFolds.stepTitled(recipe, 'Leave the lifted card where it was')).toBeInTheDocument();
-    expect(recipeFolds.stepTitled(recipe, 'Slide every moved item home on release')).toBeInTheDocument();
-    expect(recipeFolds.queryStepTitled(recipe, 'Commit inside the crossing')).not.toBeInTheDocument();
+    expect(recipeFolds.stepTitled(recipe, 'Start the static list with motion off')).toBeInTheDocument();
+    expect(recipeFolds.queryStepTitled(recipe, 'Fade the lifted card almost away')).not.toBeInTheDocument();
+    expect(recipeFolds.queryStepTitled(recipe, 'Slide the crossed item into place')).not.toBeInTheDocument();
   });
 
   test('a dial turned in the recipe keeps the by-hand story open', async () => {
-    const recipe = await byHandStoryDialedLazyKeep();
+    const recipe = await byHandStoryDialedKeepStatic();
 
     expect(recipeFolds.story(recipe, 'The user can arrange the list by hand')).toHaveAttribute('open');
   });
 
   test("turning a dial in the recipe turns the list's own controls", async () => {
-    await byHandStoryDialedLazyKeep();
+    await byHandStoryDialedKeepStatic();
 
-    expect(listControls.option('Lazy')).toBeChecked();
     expect(listControls.option('Keep')).toBeChecked();
+    expect(listControls.option('Static')).toBeChecked();
   });
 });
 
@@ -279,23 +275,6 @@ describe('the native drag sort tutorial’s steps', () => {
       'Commit inside the crossing',
       'Fade the lifted card almost away',
       'Slide the crossed item into place',
-      'What drag and drop cannot give you'
-    ]);
-  });
-
-  test('should leave the quarter out of the lazy pace’s step headings', async () => {
-    const recipe = await nativeRecipe();
-    await recipeFolds.press(recipe, 'The user can arrange the list by hand');
-    await dragSortTab.chooseIn(recipe, 'Lazy');
-    const story = recipeFolds.story(recipe, 'The user can arrange the list by hand');
-
-    expect(recipeFolds.stepTitles(story)).toEqual([
-      'Arm the drag from its grip',
-      'Keep which item is held in state, not in the drag’s payload',
-      'Accept a drop only from the list’s own items',
-      'Stash the landing, settle after the drag',
-      'Fade the lifted card almost away',
-      'Slide every moved item home on release',
       'What drag and drop cannot give you'
     ]);
   });

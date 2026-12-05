@@ -2,7 +2,6 @@ import * as schema from 'schemawax';
 import type {Entrance, Stack} from '@banners';
 import {inOrder} from './in-order';
 
-export type Pace = 'eager' | 'lazy';
 export type Origin = 'keep' | 'hide';
 export type Motion = 'animated' | 'static';
 export type World = 'react' | 'vanilla';
@@ -19,7 +18,6 @@ export type ParentPosition = typeof inOrder.parentPositions[number];
 export type ChartKind = typeof inOrder.chartKinds[number];
 
 export type Address = {
-  'demos-pace': Pace;
   'demos-origin': Origin;
   'demos-motion': Motion;
   'demos-world': World;
@@ -38,7 +36,6 @@ export type Address = {
 };
 
 const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
-  'demos-pace': schema.literalUnion('eager', 'lazy'),
   'demos-origin': schema.literalUnion('keep', 'hide'),
   'demos-motion': schema.literalUnion('animated', 'static'),
   'demos-world': schema.literalUnion('react', 'vanilla'),

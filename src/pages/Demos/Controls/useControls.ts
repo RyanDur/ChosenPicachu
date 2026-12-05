@@ -1,13 +1,12 @@
 import {useSearchParamsObject} from '@navigation/search-params';
 import {Placement, unplaced} from '@banners';
 import {
-  Address, ChartKind, Connection, FoldMotion, FoldType, Motion, Origin, Pace, ParentPosition, PartsShown, Past,
+  Address, ChartKind, Connection, FoldMotion, FoldType, Motion, Origin, ParentPosition, PartsShown, Past,
   Position, readerSettings, Track, World, Worn
 } from '../ReaderSettings';
 
 export type {Motion, Origin};
 export type Settings = Placement & {
-  pace: Pace;
   origin: Origin;
   motion: Motion;
   world: World;
@@ -26,7 +25,6 @@ export type Settings = Placement & {
 export type Controls = Settings & {change: (next: Partial<Settings>) => void};
 
 const defaults: Address = {
-  'demos-pace': 'eager',
   'demos-origin': 'hide',
   'demos-motion': 'animated',
   'demos-world': 'react',
@@ -45,7 +43,6 @@ const defaults: Address = {
 };
 
 const settingsFrom = (address: Address): Settings => ({
-  pace: address['demos-pace'],
   origin: address['demos-origin'],
   motion: address['demos-motion'],
   world: address['demos-world'],
@@ -66,7 +63,6 @@ const settingsFrom = (address: Address): Settings => ({
 type EveryNameOf<T> = {[K in keyof T]: T[K] | undefined};
 
 const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
-  'demos-pace': settings.pace,
   'demos-origin': settings.origin,
   'demos-motion': settings.motion,
   'demos-world': settings.world,

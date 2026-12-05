@@ -2,7 +2,7 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {hydration, sortableList} from './__test_support';
 
-test('an eager list takes the new order the moment the carried item crosses a neighbor', async ({page}) => {
+test('a list takes the new order the moment the carried item crosses a neighbor', async ({page}) => {
   await page.goto('demos/drag-and-drop/');
   const list = sortableList(page);
 
@@ -25,19 +25,8 @@ test('an arrow key walks an item in an animated list past its neighbor, and back
   await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
 });
 
-test('a lazy list holds its order while an item is carried, and takes the new order when it is dropped', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?demos-pace=lazy');
-  const list = sortableList(page);
-
-  const carried = await list.carry('A', 'C');
-  await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
-  await carried.drop();
-
-  await expect.poll(list.seats).toEqual(['B', 'C', 'A']);
-});
-
-test('an eager list keeps following a carried item back across a neighbor, so the drag has not ended under the reader', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?demos-pace=eager');
+test('a list keeps following a carried item back across a neighbor, so the drag has not ended under the reader', async ({page}) => {
+  await page.goto('demos/drag-and-drop/');
   const list = sortableList(page);
   const carried = await list.carry('A', 'C');
   await expect(list.moveReport).toHaveText('A moved to 3 of 3');
@@ -48,18 +37,8 @@ test('an eager list keeps following a carried item back across a neighbor, so th
   await carried.drop();
 });
 
-test('a dragged item in an eager list says where it landed', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?demos-pace=eager');
-  const list = sortableList(page);
-
-  await (await list.carry('A', 'C')).drop();
-
-  await expect.poll(list.seats).toEqual(['B', 'C', 'A']);
-  await expect(list.moveReport).toHaveText('A moved to 3 of 3');
-});
-
-test('a dragged item in a lazy list says where it landed', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?demos-pace=lazy');
+test('a dragged item says where it landed', async ({page}) => {
+  await page.goto('demos/drag-and-drop/');
   const list = sortableList(page);
 
   await (await list.carry('A', 'C')).drop();

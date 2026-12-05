@@ -5,12 +5,7 @@ import './ListControls.css';
 
 const copy: Copy = {
   kind: 'list',
-  readout: (pace, origin, motion) =>
-    `<${capitalized(pace)}${capitalized(origin)}${capitalized(motion)}List/>`,
-  pace: {
-    eager: 'Items swap the moment the drag crosses them, so the order is already settled when you let go.',
-    lazy: 'The list holds its shape while you drag and commits the new order when the drag ends.'
-  },
+  readout: (origin, motion) => `<Eager${capitalized(origin)}${capitalized(motion)}List/>`,
   origin: {
     keep: 'The item you lifted stays put beneath the platform’s drag image, so there are two of it for the length of the drag.',
     hide: 'The item you lifted fades almost away where it was; the drag image under the pointer reads as the real thing.'
@@ -22,9 +17,9 @@ const copy: Copy = {
 };
 
 export const ListControls: FC = () => {
-  const {pace, origin, motion} = useControls();
+  const {origin, motion} = useControls();
   return <aside aria-label="dials" className="list-dials">
     <ControlDials copy={copy}/>
-    <code className="caption monospaced">{copy.readout(pace, origin, motion)}</code>
+    <code className="caption monospaced">{copy.readout(origin, motion)}</code>
   </aside>;
 };

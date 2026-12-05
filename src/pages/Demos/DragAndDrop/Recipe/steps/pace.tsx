@@ -1,12 +1,11 @@
 import {FC} from 'react';
-import {PaceDial} from '../../../Controls';
-import {carve, Codes, DialStep, lines, Sample, Says, Snippet, StepHeading, Want, Words} from '../../../Recipe';
+import {carve, Codes, lines, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
 import {Term} from '../Term';
 import {sources} from './sources';
 
 export const CommitCrossing: FC<{listSource: Sample}> = ({listSource}) =>
-  <DialStep>
-    <StepHeading title="Commit inside the crossing"><PaceDial name="native-pace"/></StepHeading>
+  <Step>
+    <StepHeading title="Commit inside the crossing"/>
     <Words>
       <Want>You want the order to move as you drag; waiting for the drop hides the result until it is too late to change
         your mind.</Want>
@@ -23,4 +22,4 @@ export const CommitCrossing: FC<{listSource: Sample}> = ({listSource}) =>
         ...carve.unit(sources.dragSort, 'const crossed')
       ]}/>
     </Codes>
-  </DialStep>;
+  </Step>;
