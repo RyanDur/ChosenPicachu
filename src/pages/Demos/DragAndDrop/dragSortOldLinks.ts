@@ -18,7 +18,7 @@ const onTheDrop: MakingRoom = 'drop';
 
 const makingRoomOnTheDrop = (params: URLSearchParams): Path => ({
   pathname: dragSortBook.makingRoom.address,
-  search: addressQuery.from(new URLSearchParams([
+  search: addressQuery.fromParams(new URLSearchParams([
     ...addressQuery.without([makingRoomSetting.key], params),
     [makingRoomSetting.key, onTheDrop]
   ])),

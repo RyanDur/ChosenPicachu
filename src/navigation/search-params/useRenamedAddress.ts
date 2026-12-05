@@ -7,6 +7,6 @@ import {useSearchReplaced} from './useSearchReplaced';
 export const useRenamedAddress = (renamed: ReadonlyMap<string, string>): boolean => {
   const [written] = useSearchParams();
   const renaming = useHydrated() && renamedNames.foundIn(written, renamed);
-  useSearchReplaced(renaming, addressQuery.from(renamedNames.appliedTo(written, renamed)));
+  useSearchReplaced(renaming, addressQuery.fromParams(renamedNames.appliedTo(written, renamed)));
   return renaming;
 };

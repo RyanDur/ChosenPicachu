@@ -14,7 +14,7 @@ export const ToSavedTab: FC<{addressOf: (tab?: string) => string}> = ({addressOf
   const hydrated = useHydrated();
   const dials = addressQuery.without(['tab'], placesKept.arrivedIn(tabbedPage, params));
   const pathname = placeLeft.orElse(addressOf(maybe(params.get('tab')).orElse('')));
-  const savedTab = {pathname, search: addressQuery.from(dials), hash};
+  const savedTab = {pathname, search: addressQuery.fromParams(dials), hash};
   return <>
     <noscript><meta httpEquiv="refresh" content={`0; url=${first}`}/></noscript>
     {hydrated && <Navigate replace to={savedTab}/>}

@@ -26,7 +26,7 @@ export const useCarriedAddress = (): Carried => {
     const toward = empty(path) ? pathname : path;
     const carried = hydrated ? placesKept.carriedOn(shown, pathname, toward) : new URLSearchParams();
     const kept = addressQuery.without(leaving, carried);
-    const search = addressQuery.from(carriedWith(kept, new URLSearchParams(ownQuery)));
+    const search = addressQuery.fromParams(carriedWith(kept, new URLSearchParams(ownQuery)));
     return `${path}${search}${maybe(fragment).map(id => `#${id}`).orElse('')}`;
   };
   return {
