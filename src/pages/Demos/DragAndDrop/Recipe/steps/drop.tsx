@@ -3,8 +3,9 @@ import {useControls} from '../../../Controls';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {sources} from './sources';
 import {dragSortBook} from '../../drag-sort-book';
-import {carve, Codes, Line, lines, Mdn, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
+import {carve, Codes, Line, lines, Mdn, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
 import {listSources} from './listSources';
+import {itemSources} from './itemSources';
 
 const throughItsDrop = (carved: Line[]): Line[] => {
   const onDropAt = carved.findIndex(({text}) => text.includes('onDrop='));
@@ -17,9 +18,10 @@ const throughItsDrop = (carved: Line[]): Line[] => {
 
 const {whereItMayLand} = dragSortBook;
 
-export const AcceptTheDrop: FC<{itemSource: Sample}> = ({itemSource}) => {
+export const AcceptTheDrop: FC = () => {
   const {origin, motion} = useControls();
   const listSource = listSources[origin][motion];
+  const itemSource = itemSources[origin];
   return <Step>
     <StepHeading title="Accept a drop only from the list’s own items"/>
     <Words>
