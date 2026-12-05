@@ -25,6 +25,8 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     {name: 'should accept a break after an opening tag, which JSX drops', code: 'const said = <p>\n  read <a href="/">\n    {n} part</a> on\n</p>;'},
     {name: 'should accept an inline element that closes on its own line at the end of its block', code: 'const said = <p>\n  read <a href="/">part {n}\n  </a>\n</p>;'},
     {name: 'should accept a closing break in an element whose words start on their own line, as a block of links does', code: 'const nav = <nav>\n  <a href="/">\n    <span>first</span>\n  </a> <a href="/">\n    <span>last</span>\n  </a>\n</nav>;'},
+    {name: 'should accept a closing break in an element passed as a prop', code: 'const said = <p>\n  <Tip tip={<b>a\n  </b>}>see this</Tip>\n</p>;'},
+    {name: 'should accept a closing break in an element a render prop returns', code: 'const said = <p>\n  <Tip render={() => <a>x\n  </a>}>see this</Tip>\n</p>;'},
     {name: 'should accept a closing break when only a comment follows the element', code: 'const said = <p>\n  in <a href="/">part\n  </a>{/* note */}\n</p>;'}
   ],
   invalid: [
