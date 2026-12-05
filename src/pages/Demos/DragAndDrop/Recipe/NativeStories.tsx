@@ -1,12 +1,13 @@
 import {FC} from 'react';
-import {Origin, useControls} from '../../Controls';
-import {Sample, Steps, Story} from '../../Recipe';
+import {useControls} from '../../Controls';
+import {Steps, Story} from '../../Recipe';
 import {
   AcceptTheDrop,
   ArmTheDrag,
   CommitCrossing,
   DirectState,
   FadeOrigin,
+  itemSources,
   HoldTheAloft,
   InnerHalf,
   KeepStanding,
@@ -17,10 +18,6 @@ import {
   StraightToOrder
 } from './steps';
 import gripSource from '../items/Grip.tsx?sample';
-import keepItemSource from '../items/KeepItem.tsx?sample';
-import hideItemSource from '../items/HideItem.tsx?sample';
-
-const itemSources: Record<Origin, Sample> = {keep: keepItemSource, hide: hideItemSource};
 
 export const NativeStories: FC = () => {
   const {origin, motion} = useControls();
@@ -34,7 +31,7 @@ export const NativeStories: FC = () => {
       <Steps>
         <ArmTheDrag itemSource={itemSource}/>
         <HoldTheAloft/>
-        <AcceptTheDrop itemSource={itemSource}/>
+        <AcceptTheDrop/>
         <InnerHalf/>
         <CommitCrossing/>
         {origin === 'keep' ? <KeepStanding/> : <FadeOrigin itemSource={itemSource}/>}
