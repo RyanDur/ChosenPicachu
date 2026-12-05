@@ -23,7 +23,8 @@ export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({row
         has a target and the keyboard will later get one for free. The survey learns row heights at lift, measured
         once like everything else. And rowUnder reports which seat sits under the pointer, columnUnder turned
         vertical. Both start from laidFrom, which lays the seats end to end from a first edge, so each seat knows
-        where it starts and ends. One more word: the <Term word="seats">seats</Term> are the seating chart, the rows’ order; a row keeps its key as the seats
+        where it starts and ends. One more word:
+        the <Term word="seats">seats</Term> are the seating chart, the rows’ order; a row keeps its key as the seats
         shuffle. The moved row takes its new seat as soon as the pointer is far enough into the next row, and slides
         into it when the reader lets go.</Says>
       {dials.world(world, {

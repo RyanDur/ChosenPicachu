@@ -439,6 +439,14 @@ describe('the code voice', () => {
     expect(constOnTheLineAfter('const re = /[\\]/`]/;')).toBe('keyword');
   });
 
+  it('ends a regular expression left open at the end of its line, and reads the line after it as code', () => {
+    expect(constOnTheLineAfter('const re = /a`b')).toBe('keyword');
+  });
+
+  it('ends a string at a lone backslash that ends the sample', () => {
+    expect(kinds('TS', "const s = 'a\\")["'a\\"]).toBe('string');
+  });
+
   it('ends a regular expression\'s class left open at the end of its line, and reads the line after it as code', () => {
     expect(constOnTheLineAfter('const re = /[a`b')).toBe('keyword');
   });
