@@ -261,11 +261,12 @@ const fetchCode = [snapshotPath, recentTradesSource.path, tradeTotalsSource.path
 
 const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, headerCellLookSource.path, rowHeaderLookSource.path, numberCellLookSource.path,
-    snapshotHookSource.path, ...fetchCode, numberSetsPath, stillTableInItsWorldPath, columnWidthsChoicePath,
-    numbersChoicePath, theReadersChoicesPath, stillTableAsChosenPath, useChosenForTheTablePath, stillCss.path,
-    stillPartCssPath, surfaceCssPath],
+    snapshotHookSource.path, ...fetchCode, numberSetsPath, stillTableInItsWorldPath, marketRefusalPath,
+    columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath, stillTableAsChosenPath, useChosenForTheTablePath,
+    stillCss.path, stillPartCssPath, surfaceCssPath],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
-    marketRefusalPath, shownNumbersPath, storePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
+    marketRefusalPath, shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
+    stillTableAsChosenPath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
     readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, stillPartCssPath,
     surfaceCssPath]
 };
