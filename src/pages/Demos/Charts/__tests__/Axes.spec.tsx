@@ -19,20 +19,20 @@ describe('the axes of a chart', () => {
   test('should write no price labels and no time marks before the first candle', () => {
     renderAxesOf([]);
 
-    expect(chartAxes.theChart()).toHaveTextContent(/^$/);
+    expect(chartAxes.theChart('a chart')).toHaveTextContent(/^$/);
   });
 
   test('should label the highest high, the midpoint and the lowest low once candles arrive', () => {
     renderAxesOf([candle(0, 120, 90), candle(60_000, 140, 100)]);
 
-    expect(chartAxes.priceLabel(money.wholeDollars(140))).toBeInTheDocument();
-    expect(chartAxes.priceLabel(money.wholeDollars(115))).toBeInTheDocument();
-    expect(chartAxes.priceLabel(money.wholeDollars(90))).toBeInTheDocument();
+    expect(chartAxes.priceLabel('a chart', money.wholeDollars(140))).toBeInTheDocument();
+    expect(chartAxes.priceLabel('a chart', money.wholeDollars(115))).toBeInTheDocument();
+    expect(chartAxes.priceLabel('a chart', money.wholeDollars(90))).toBeInTheDocument();
   });
 
   test('should mark the time once candles arrive', () => {
     renderAxesOf([candle(0, 120, 90), candle(3_600_000, 140, 100)]);
 
-    expect(chartAxes.timeMarks()).not.toHaveLength(0);
+    expect(chartAxes.timeMarks('a chart')).not.toHaveLength(0);
   });
 });

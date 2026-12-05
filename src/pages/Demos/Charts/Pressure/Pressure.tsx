@@ -36,8 +36,7 @@ export const Pressure: FC<PropsWithChildren> = ({children}) => {
         scaleText: money.bitcoin
       }}>
         <Axes>
-          <ShapedPressure.Provider
-            value={{pressures, bars, drawingWidth: CHART_WIDTH, drawingHeight: CHART_HEIGHT}}>
+          <ShapedPressure.Provider value={{pressures, bars, drawingWidth: CHART_WIDTH, drawingHeight: CHART_HEIGHT}}>
             <PressureBars/>
           </ShapedPressure.Provider>
         </Axes>
