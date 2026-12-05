@@ -3,7 +3,7 @@ import {readdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 
 import stylelint from 'stylelint';
-import {linesHeld} from './media.mjs';
+import {breakpointsHeld} from './media.mjs';
 
 const name = 'chosen/token-read';
 const sources = /\.(css|ts|tsx|html|svg)$/;
@@ -32,7 +32,7 @@ const readsIn = file => {
 };
 
 /** @type {import('stylelint').Rule} */
-const rule = (primary, {readIn = [theSite], held = linesHeld.names} = {}) => (root, result) => {
+const rule = (primary, {readIn = [theSite], held = breakpointsHeld.names} = {}) => (root, result) => {
   if (primary !== true) return;
   const read = new Set([...readIn.flatMap(filesIn).flatMap(readsIn), ...held]);
   root.walkDecls(/^--/, declaration => {

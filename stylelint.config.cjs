@@ -1,5 +1,5 @@
 const {join} = require('node:path');
-const {namedLines, phoneQuery} = require('./scripts/lint/media.mjs');
+const {namedBreakpoints, phoneQuery} = require('./scripts/lint/media.mjs');
 const {motion} = require('./scripts/lint/motion.mjs');
 const {reducedMotionOnce} = require('./scripts/lint/reduced-motion.mjs');
 const {tokenRead} = require('./scripts/lint/tokens.mjs');
@@ -21,7 +21,7 @@ const structure = [
   'stroke-width', 'vector-effect', 'stroke-dasharray', 'stroke-linejoin', 'stroke-linecap'
 ];
 
-const ownLines = {
+const ownBreakpoints = {
   'src/components/PillGlider/PillGlider.css': ['390px', '430px', '630px'],
   'src/pages/Demos/Charts/ChartDesk.css': ['870px'],
   'src/pages/Demos/DemoTabs.css': ['760px'],
@@ -80,7 +80,7 @@ module.exports = {
   extends: ['stylelint-config-recommended'],
   plugins: [
     motion,
-    namedLines,
+    namedBreakpoints,
     phoneQuery,
     reducedMotionOnce,
     tokenRead,
@@ -90,7 +90,7 @@ module.exports = {
   ],
   rules: {
     'chosen/compositor-motion': true,
-    'chosen/named-lines': [true, {own: ownLines}],
+    'chosen/named-breakpoints': [true, {own: ownBreakpoints}],
     'chosen/phone-query': true,
     'plugin/no-unsupported-browser-features': [true, {
       browsers: supportedBrowsers,
