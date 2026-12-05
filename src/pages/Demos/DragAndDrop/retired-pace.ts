@@ -24,21 +24,26 @@ const retired = retiring([key]);
 
 const leftBehind = retiring([key, 'demos-origin', 'demos-motion']);
 
-const roomForPace: Record<Pace, MakingRoom> = {eager: 'hover', lazy: 'drop'};
+const onTheDrop: MakingRoom = 'drop';
 
-const placeFor = (chosen: Pace, params: URLSearchParams): Path => ({
-  pathname: dragSortBook.makingRoom.address,
-  search: leftBehind.searchWithout(new URLSearchParams([
-    ...addressQuery.without([makingRoomSetting.key], params),
-    [makingRoomSetting.key, roomForPace[chosen]]
-  ])),
-  hash: ''
-});
+const placeFor: Record<Pace, (params: URLSearchParams, hash: string) => Path> = {
+  eager: (params, hash) =>
+    ({pathname: dragSortBook.listItemThatDrags.address, search: retired.searchWithout(params), hash}),
+  lazy: params => ({
+    pathname: dragSortBook.makingRoom.address,
+    search: leftBehind.searchWithout(new URLSearchParams([
+      ...addressQuery.without([makingRoomSetting.key], params),
+      [makingRoomSetting.key, onTheDrop]
+    ])),
+    hash: ''
+  })
+};
 
 const paceOnTheDragSortTab = (pathname: string, params: URLSearchParams): Maybe<Pace> =>
   pathname === dragSortBook.listItemThatDrags.address ? paceAskedIn(params) : nothing();
 
 export const retiredPace: Mover = {
-  movedFrom: (pathname, params) => paceOnTheDragSortTab(pathname, params).map(chosen => placeFor(chosen, params)),
+  movedFrom: (pathname, params, hash) =>
+    paceOnTheDragSortTab(pathname, params).map(chosen => placeFor[chosen](params, hash)),
   retired
 };

@@ -39,11 +39,20 @@ describe('the drag sort tab’s fourth part, making room, on its own page', () =
 });
 
 describe('a link saved with the drag sort tab’s retired pace dial', () => {
-  test('should open on this part making room as we hover, when it chose the eager pace', async () => {
-    const from = demosAt('drag-and-drop', '?demos-pace=eager');
+  test('should leave a link that chose the eager pace on part 1, its other dials kept and only the pace dropped', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=eager&demos-origin=hide&demos-motion=static');
     render(<TestApp at={from}/>);
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=hover'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-origin=hide&demos-motion=static'));
+  });
+
+  test('should keep the fragment of a link that chose the eager pace', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=eager');
+    render(<TestApp at={`${from}#native-sort-story`}/>);
+
+    await appAddress.movedOnFrom(from);
+
+    expect(appAddress.fragment()).toBe('#native-sort-story');
   });
 
   test('should open on this part making room on the drop, when it chose the lazy pace', async () => {
