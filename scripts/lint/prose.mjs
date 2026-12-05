@@ -153,9 +153,6 @@ const breaksBetweenWords = {
         if (textBeforeSpace.trim() === '') return report(null);
         const nextAt = held.range[1] + lineBreak[0].length;
         const nextLineNumber = source.getLocFromIndex(nextAt).line;
-        const nextLineHeldToo = source.ast.tokens
-          .some(token => heldAtLineEnd(token) && token.loc.start.line === nextLineNumber);
-        if (nextLineHeldToo) return report(null);
         const nextLineIndent = lineBreak[1];
         const newline = lineBreak[0].includes('\r') ? '\r\n' : '\n';
         const proseIndent = textBeforeSpace.match(indentOfLine)[0];

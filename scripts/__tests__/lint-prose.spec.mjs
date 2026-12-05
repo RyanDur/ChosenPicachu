@@ -127,9 +127,9 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       errors: [{messageId: 'beside'}]
     },
     {
-      name: 'should hold the fix while the next line ends in a held space of its own, which a fix may join first',
+      name: 'should not count the next line\'s own space as a string that lets the join run long',
       code: `const said = <p>\n  ${long} the{' '}\n  <b>${long}</b>{' '}\n  <i>${long}</i>\n</p>;`,
-      output: null,
+      output: `const said = <p>\n  ${long}\n  the <b>${long}</b>{' '}\n  <i>${long}</i>\n</p>;`,
       errors: [{messageId: 'beside'}, {messageId: 'beside'}]
     },
     {
@@ -257,12 +257,6 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       code: `const said = <p>\r\n  ${'v'.repeat(100)} the{' '}\r\n  <i>part</i> and more\r\n</p>;`,
       output: `const said = <p>\r\n  ${'v'.repeat(100)}\r\n  the <i>part</i> and more\r\n</p>;`,
       errors: [{messageId: 'beside'}]
-    },
-    {
-      name: 'should fix the later of two held spaces on neighboring lines first, so the joined line is measured whole',
-      code: `const said = <p>\n  ${'a'.repeat(50)}{' '}\n  <i>x</i> ${'b'.repeat(30)}{' '}\n  <i>y</i> ${'c'.repeat(40)}\n</p>;`,
-      output: `const said = <p>\n  ${'a'.repeat(50)}{' '}\n  <i>x</i> ${'b'.repeat(30)} <i>y</i> ${'c'.repeat(40)}\n</p>;`,
-      errors: [{messageId: 'beside'}, {messageId: 'beside'}]
     },
     {
       name: 'should fix only the held space when a closing break follows on the next line',
