@@ -1,4 +1,5 @@
 import {screen, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {not} from '@ryandur/sand';
 import {inDocumentOrder} from '@__test_support/reading-order';
@@ -23,6 +24,8 @@ export const storyBuilt = {
       .sort(inDocumentOrder)
       .map(part => part === examples ? 'the examples' : textOf(part));
   },
+  followFromTheExamples: async (link: string): Promise<void> => userEvent.click(within(
+    await screen.findByRole('region', {name: 'How we will know it is done'})).getByRole('link', {name: link})),
   examples: async (): Promise<string[][]> =>
     within(await screen.findByRole('region', {name: 'How we will know it is done'})).getAllByRole('listitem')
       .map(example => within(example).getAllByRole('strong').map(opening => opening.textContent)),

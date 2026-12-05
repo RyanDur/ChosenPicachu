@@ -1,5 +1,6 @@
 import {render, screen, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses, tradeHistoryUnreachable} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
@@ -70,6 +71,15 @@ describe('the story part 4 builds', () => {
         + 'check.',
       'the examples'
     ]);
+  });
+
+  test('links its examples to the z-index part that teaches a story’s confirmation', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theStillTablesPage}/>);
+
+    await storyBuilt.followFromTheExamples('examples');
+
+    expect(await appAddress.movedOnFrom(theStillTablesPage)).toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
   });
 
   test('writes three examples, each a given, a when and a then', async () => {
