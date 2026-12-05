@@ -3,7 +3,7 @@ import {shares, tableState} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './table-state';
 
 const dressColumn = (table: HTMLTableElement, column: string, share: number, named: Maybe<number>): void => {
-  mountedTable.headerOf(table, column).map(header => {
+  mountedTable.columnHeaderOf(table, column).map(header => {
     header.classList.add('shared');
     header.style.setProperty('--share', `${share}%`);
     maybe(header.querySelector('[data-resize-handle]')).map(handle =>
