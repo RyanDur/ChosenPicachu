@@ -14,6 +14,7 @@ const wordThenBreak = /[\p{L}\p{N}][ \t]*\n\s*$/u;
 const breakAtTheEnd = /[ \t]*(?:\n[ \t]*)+$/;
 const breakAtTheStart = /^[ \t]*\n/;
 const proseOnTheLine = /^[ \t]*\S/;
+const spacesOnly = /^[ \t]+$/;
 
 /** A space held in `{' '}` at a line's end, which JSX needs only because the break sits beside an element. */
 /** @type {import('eslint').Rule.RuleModule} */
@@ -73,10 +74,18 @@ const breaksBetweenWords = {
      * @returns {boolean}
      */
     const proseCarriesOnAfter = element => maybe(element.parent?.children)
-      .mBind(children => maybe(children[children.indexOf(element) + 1]))
-      .map(next => next.type === 'JSXText'
-        ? proseOnTheLine.test(next.value)
-        : next.loc.start.line === element.loc.end.line)
+      .map(children => children.slice(children.indexOf(element) + 1))
+      .mBind(([next, after]) => maybe(next).map(following => following.type === 'JSXText'
+        ? proseOnTheLine.test(following.value) || (spacesOnly.test(following.value)
+          && maybe(after).map(({loc}) => loc.start.line === element.loc.end.line).orElse(false))
+        : following.loc.start.line === element.loc.end.line))
+      .orElse(false);
+    /**
+     * @param {any} element
+     * @returns {boolean}
+     */
+    const startsInline = element => maybe(element.children[0])
+      .map(first => first.type !== 'JSXText' || not(breakAtTheStart.test(source.text.slice(...first.range))))
       .orElse(false);
     /**
      * @param {any} node
@@ -90,15 +99,23 @@ const breaksBetweenWords = {
       JSXText: text => {
         const siblings = text.parent.children;
         const at = siblings.indexOf(text);
-        const closingBreak = text.value.match(breakAtTheEnd);
+        const raw = source.text.slice(...text.range);
+        const closingBreak = raw.match(breakAtTheEnd);
         const breaksBeforeProseCarriesOn = at === siblings.length - 1 && has(closingBreak)
-          && text.parent.type === 'JSXElement' && proseCarriesOnAfter(text.parent)
-          && not(heldSpace(siblings[at - 1]) && breakAtTheStart.test(text.value));
-        if (breaksBeforeProseCarriesOn) return context.report({
-          node: text,
-          messageId: 'beside',
-          fix: fixer => fixer.removeRange([text.range[1] - closingBreak[0].length, text.range[1]])
-        });
+          && text.parent.type === 'JSXElement' && startsInline(text.parent) && proseCarriesOnAfter(text.parent)
+          && not(heldSpace(siblings[at - 1]) && breakAtTheStart.test(raw));
+        if (breaksBeforeProseCarriesOn) {
+          const from = source.getLocFromIndex(text.range[1] - closingBreak[0].length);
+          const to = source.getLocFromIndex(text.range[1]);
+          const joined = source.lines[from.line - 1].slice(0, from.column) + source.lines[to.line - 1].slice(to.column);
+          return context.report({
+            node: text,
+            messageId: 'beside',
+            fix: fits(joined, stringsOn(from.line) || stringsOn(to.line))
+              ? fixer => fixer.removeRange([text.range[1] - closingBreak[0].length, text.range[1]])
+              : null
+          });
+        }
         const joinedAfter = (showsWords(siblings[at - 1]) || selfClosingComponent(siblings[at - 1]))
           && breakThenWord.test(text.value);
         const joinedBefore = showsWords(siblings[at + 1]) && wordThenBreak.test(text.value);

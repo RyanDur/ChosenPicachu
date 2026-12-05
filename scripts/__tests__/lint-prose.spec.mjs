@@ -23,7 +23,8 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     {name: 'should leave a space held as an attribute value alone', code: 'export const said = <abbr title={\' \'}\n  className="term"/>;'},
     {name: 'should accept an expression on its own line before a closing tag with nothing after the tag', code: 'const said = <p>\n  {count}\n</p>;'},
     {name: 'should accept a break after an opening tag, which JSX drops', code: 'const said = <p>\n  read <a href="/">\n    {n} part</a> on\n</p>;'},
-    {name: 'should accept an inline element that closes on its own line at the end of its block', code: 'const said = <p>\n  read <a href="/">part {n}\n  </a>\n</p>;'}
+    {name: 'should accept an inline element that closes on its own line at the end of its block', code: 'const said = <p>\n  read <a href="/">part {n}\n  </a>\n</p>;'},
+    {name: 'should accept a closing break in an element whose words start on their own line, as a block of links does', code: 'const nav = <nav>\n  <a href="/">\n    <span>first</span>\n  </a> <a href="/">\n    <span>last</span>\n  </a>\n</nav>;'}
   ],
   invalid: [
     {
@@ -162,6 +163,30 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       name: 'should refuse a closing break when the prose carries on through an element',
       code: 'const said = <p>\n  in <a href="/">part {n}\n  </a><b>x</b> carry\n</p>;',
       output: 'const said = <p>\n  in <a href="/">part {n}</a><b>x</b> carry\n</p>;',
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should refuse a closing break when the prose carries on through a space and an expression',
+      code: 'const said = <p>\n  in <a href="/">part {n}\n  </a> {m} carry\n</p>;',
+      output: 'const said = <p>\n  in <a href="/">part {n}</a> {m} carry\n</p>;',
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should refuse a closing break when the prose carries on through a space and an element',
+      code: 'const said = <p>\n  in <a href="/">part {n}\n  </a> <b>x</b> carry\n</p>;',
+      output: 'const said = <p>\n  in <a href="/">part {n}</a> <b>x</b> carry\n</p>;',
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should keep a space written as an entity before a closing break and join only the break',
+      code: 'const said = <p>\n  in <a href="/">part&#32;\n  </a> carry\n</p>;',
+      output: 'const said = <p>\n  in <a href="/">part&#32;</a> carry\n</p>;',
+      errors: [{messageId: 'beside'}]
+    },
+    {
+      name: 'should report a closing break with no fix when joining would pass the line limit',
+      code: `const said = <p>\n  ${long} words <i>part\n  </i> carry\n</p>;`,
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
