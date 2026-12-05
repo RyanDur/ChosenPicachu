@@ -71,11 +71,6 @@ const breaksBetweenWords = {
         && openingElement.name.type === 'JSXIdentifier' && /^[A-Z]/.test(openingElement.name.name))
       .orElse(false);
     /**
-     * @param {any} element
-     * @returns {boolean}
-     */
-    /**
-     * The node that sits among the element's siblings: the element itself, or the `{...}` it is written inside.
      * @param {any} node
      * @returns {any}
      */
@@ -101,10 +96,10 @@ const breaksBetweenWords = {
     const proseCarriesOnAfter = element => {
       const placed = placeAmongSiblings(element);
       /** @type {any[]} */
-      const following = maybe(placed.parent?.children)
-        .map(children => children.slice(children.indexOf(placed) + 1)
-          .filter(node => not(isComment(node))))
-        .orElse([]);
+      const siblings = maybe(placed.parent?.children).orElse([]);
+      if (not(siblings.includes(placed))) return false;
+      /** @type {any[]} */
+      const following = siblings.slice(siblings.indexOf(placed) + 1).filter(node => not(isComment(node)));
       if (following.every(rendersNothing)) {
         return maybe(placed.parent)
           .map(parent => parent.type === 'JSXElement' && startsInline(parent) && proseCarriesOnAfter(parent))
