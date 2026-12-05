@@ -1,5 +1,4 @@
-import {fireEvent, render, screen, waitFor} from '@testing-library/react';
-import {maybe} from '@ryandur/sand';
+import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses, tradeHistoryUnreachable} from '@__test_support/server';
@@ -7,9 +6,7 @@ import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {stillTable} from '../Builds/__test_support/still-table';
 import {listings} from '@pages/Demos/Recipe/__test_support';
-import {numbersChoice, storyBuilt, tablesTab, widthsChoice} from '../__test_support';
-import {ReaderChoices, choicesMessage} from '../choicesMessage';
-import {choicesAppliedMessage} from '../choicesAppliedMessage';
+import {numbersChoice, stillFrame, storyBuilt, tablesTab, widthsChoice} from '../__test_support';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const theCssOf = async (): Promise<HTMLElement> => listings.headed(await tablesTab.region('The table, standing still'),
@@ -160,36 +157,11 @@ describe('the numbers', () => {
 });
 
 describe('the frame in Vanilla', () => {
-  const theFrame = async (): Promise<HTMLIFrameElement> => {
-    const frame = await screen.findByTitle('the still table, in vanilla');
-    expect(frame).toBeInstanceOf(HTMLIFrameElement);
-    return frame instanceof HTMLIFrameElement ? frame : document.createElement('iframe');
-  };
-
-  const choicesHeardBy = (frame: HTMLIFrameElement): ReaderChoices[] => {
-    const heard: ReaderChoices[] = [];
-    frame.contentWindow?.addEventListener('message', ({data}) => choicesMessage.heard(data).map(told => heard.push(told)));
-    return heard;
-  };
-
-  const builtAgain = (frame: HTMLIFrameElement): void => {
-    maybe(frame.contentDocument).map(framed => {
-      framed.body = framed.createElement('body');
-      fireEvent.load(frame);
-    });
-  };
-
-  const answersFrom = (frame: HTMLIFrameElement): void => {
-    maybe(frame.contentWindow).map(framed =>
-      fireEvent(window, new MessageEvent('message', {data: choicesAppliedMessage.telling(), origin: window.origin,
-        source: framed})));
-  };
-
   test('keeps the table it drew in place of the frame until the frame says it has applied the reader’s choices',
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
-      const frame = await theFrame();
-      const heard = choicesHeardBy(frame);
+      const frame = await stillFrame.found();
+      const heard = stillFrame.choicesHeardBy(frame);
       await waitFor(() => expect(heard).toHaveLength(1));
 
       expect(stillTable.inThePage()).toBeInTheDocument();
@@ -198,22 +170,22 @@ describe('the frame in Vanilla', () => {
   test('shows the frame in place of the table it drew once the frame says it has applied the reader’s choices',
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
-      const frame = await theFrame();
-      const heard = choicesHeardBy(frame);
+      const frame = await stillFrame.found();
+      const heard = stillFrame.choicesHeardBy(frame);
       await waitFor(() => expect(heard).toHaveLength(1));
 
-      answersFrom(frame);
+      stillFrame.saysItApplied(frame);
 
       await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
     });
 
   test('tells its frame the reader’s choices again when the frame’s document is built again', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
-    const frame = await theFrame();
-    const heard = choicesHeardBy(frame);
+    const frame = await stillFrame.found();
+    const heard = stillFrame.choicesHeardBy(frame);
     await waitFor(() => expect(heard).toHaveLength(1));
 
-    builtAgain(frame);
+    stillFrame.rebuilt(frame);
 
     await waitFor(() => expect(heard).toEqual([
       {widths: 'sized', numbers: 'set-2'},
