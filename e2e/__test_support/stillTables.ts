@@ -1,4 +1,4 @@
-import {expect, type FrameLocator, type Locator, type Page} from '@playwright/test';
+import {type FrameLocator, type Locator, type Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {market} from './market';
 import {siteFrame} from './site';
@@ -15,24 +15,17 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
 
   const vwapStartsAt = async (): Promise<number> => {
     const vwap = table.getByRole('columnheader', {name: 'vwap'});
-    await expect(vwap).toBeVisible();
-    const box = await vwap.boundingBox();
-    expect(box).not.toBeNull();
-    return maybe(box).map(({x}) => x).orElse(Number.NaN);
+    await shown.waitFor();
+    await vwap.waitFor();
+    return maybe(await vwap.boundingBox()).either(({x}) => x, () => {
+      throw new Error('the vwap header left the page before it was measured');
+    });
   };
 
-  const vwapAcrossAPress = async (widths: Widths): Promise<readonly [number, number]> => {
+  const open = async (widths: Widths): Promise<void> => {
     await market(page).answers();
     await page.goto(`demos/tables/the-still-table/?demos-world=${world}&demos-widths=${widths}&demos-numbers=set-1`);
     await siteFrame(page).hydrated();
-    await expect(thisHour.first()).toHaveText('702');
-    await expect(shown).toBeVisible();
-    const before = await vwapStartsAt();
-
-    await page.getByRole('button', {name: 'show other numbers'}).click();
-
-    await expect(thisHour.first()).toHaveText('755');
-    return [before, await vwapStartsAt()];
   };
 
   return {
@@ -40,8 +33,9 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
     shown,
     thisHour,
     refusal: holder.getByText('The market didn’t answer. Reload to try again.'),
+    open,
     vwapStartsAt,
-    vwapAcrossAPress
+    showOtherNumbers: (): Promise<void> => page.getByRole('button', {name: 'show other numbers'}).click()
   };
 };
 
