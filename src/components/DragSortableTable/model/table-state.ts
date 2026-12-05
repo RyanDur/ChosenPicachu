@@ -64,7 +64,7 @@ type Sizing =
 
 type PointerSizing = Exclude<Sizing, {stage: 'keyed'}>;
 
-export type Marks<Shove> = {
+export type Traces<Shove> = {
   readonly settlingFrom?: Settling;
   readonly shoved?: Shove;
 };
@@ -72,14 +72,14 @@ export type Marks<Shove> = {
 export type TableState = {
   readonly widths?: ColumnWidths;
   readonly floors: ColumnWidths;
-  readonly columnMarks: Readonly<Record<string, Marks<ColumnShove>>>;
-  readonly rowMarks: Readonly<Record<string, Marks<RowShove>>>;
+  readonly columnTraces: Readonly<Record<string, Traces<ColumnShove>>>;
+  readonly rowTraces: Readonly<Record<string, Traces<RowShove>>>;
   readonly drag?: Drag;
   readonly sizing?: Sizing;
   readonly report?: Report;
 };
 
-const resting: TableState = {columnMarks: {}, rowMarks: {}, floors: {}};
+const resting: TableState = {columnTraces: {}, rowTraces: {}, floors: {}};
 
 const columnOf = (order: readonly string[], cell: Element): string =>
   maybe(order.find(name => cell.classList.contains(name))).orElse('');
@@ -155,38 +155,38 @@ const endSizingOf = (state: TableState, column: string): TableState =>
 const namedShare = (state: TableState, column: string): Maybe<number> =>
   startedAt(state, column);
 
-const unmarked = (state: TableState): TableState => ({...state, columnMarks: {}, rowMarks: {}});
+const untraced = (state: TableState): TableState => ({...state, columnTraces: {}, rowTraces: {}});
 
-const marked = <Shove>(
-  marks: Readonly<Record<string, Marks<Shove>>>,
+const traced = <Shove>(
+  traces: Readonly<Record<string, Traces<Shove>>>,
   key: string,
-  mark: Marks<Shove>
-): Readonly<Record<string, Marks<Shove>>> =>
-  ({...marks, [key]: {...marks[key], ...mark}});
+  trace: Traces<Shove>
+): Readonly<Record<string, Traces<Shove>>> =>
+  ({...traces, [key]: {...traces[key], ...trace}});
 
-const unsettledMark = <Shove>(
-  marks: Readonly<Record<string, Marks<Shove>>>,
+const unsettledTrace = <Shove>(
+  traces: Readonly<Record<string, Traces<Shove>>>,
   key: string
-): Readonly<Record<string, Marks<Shove>>> =>
-  Object.fromEntries(Object.entries(marks).filter(([marked]) => marked !== key));
+): Readonly<Record<string, Traces<Shove>>> =>
+  Object.fromEntries(Object.entries(traces).filter(([held]) => held !== key));
 
 const unsettle = (state: TableState, carry: Carry, from: Settling): TableState =>
   carry.axis === 'column'
-    ? {...state, columnMarks: marked(state.columnMarks, carry.held, {settlingFrom: from})}
-    : {...state, rowMarks: marked(state.rowMarks, carry.held, {settlingFrom: from})};
+    ? {...state, columnTraces: traced(state.columnTraces, carry.held, {settlingFrom: from})}
+    : {...state, rowTraces: traced(state.rowTraces, carry.held, {settlingFrom: from})};
 
 const settlingFromSeat = (seat: Drift): Settling => ({seat, drift: travel.still});
 
 const settle = (state: TableState, carry: Carry): TableState =>
   carry.axis === 'column'
-    ? {...state, columnMarks: unsettledMark(state.columnMarks, carry.held)}
-    : {...state, rowMarks: unsettledMark(state.rowMarks, carry.held)};
+    ? {...state, columnTraces: unsettledTrace(state.columnTraces, carry.held)}
+    : {...state, rowTraces: unsettledTrace(state.rowTraces, carry.held)};
 
 const shoveColumns = (state: TableState, names: readonly string[], shove: ColumnShove): TableState =>
-  ({...state, columnMarks: names.reduce((marks, name) => marked(marks, name, {shoved: shove}), state.columnMarks)});
+  ({...state, columnTraces: names.reduce((traces, name) => traced(traces, name, {shoved: shove}), state.columnTraces)});
 
 const shoveRows = (state: TableState, keys: readonly string[], shove: RowShove): TableState =>
-  ({...state, rowMarks: keys.reduce((marks, key) => marked(marks, key, {shoved: shove}), state.rowMarks)});
+  ({...state, rowTraces: keys.reduce((traces, key) => traced(traces, key, {shoved: shove}), state.rowTraces)});
 
 const flying = (grab: Grab): Flying =>
   ({survey: grab.survey, box: grab.box, origin: grab.at, drift: travel.still});
@@ -195,7 +195,7 @@ const dragOf = (carry: Carry, grab: Grab): Drag =>
   ({...carry, ...flying(grab)});
 
 const lift = (state: TableState, carry: Carry, grab: Grab): TableState =>
-  ({...unmarked(state), drag: dragOf(carry, grab), report: undefined});
+  ({...untraced(state), drag: dragOf(carry, grab), report: undefined});
 
 const drift = (state: TableState, moving: Moving): TableState =>
   has(state.drag) ? {...state, drag: {...state.drag, drift: travel.drifted(moving, state.drag.origin)}} : state;

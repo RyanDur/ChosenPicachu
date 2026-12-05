@@ -21,7 +21,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const {sorted, data} = useTableRead(tableReads.columnNamed(column))
     .orElse(tableReads.unknownColumn(column));
   const width = useTableRead(tableReads.widthOfColumn(column));
-  const {settlingFrom, shoved} = useTableRead(tableReads.columnMarks(column));
+  const {settlingFrom, shoved} = useTableRead(tableReads.columnTraces(column));
   const carried = useTableRead(tableReads.columnHeld(column));
   const drag = useTableRead(tableReads.columnDrag(column));
   const seat = useTableRead(tableReads.seatOfColumn(column));

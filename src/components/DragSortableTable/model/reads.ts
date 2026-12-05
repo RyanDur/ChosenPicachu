@@ -1,7 +1,7 @@
 import {Report} from './report';
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {shares} from './shares';
-import {TableColumn, ColumnDrag, ColumnShove, Labeled, Marks, RowDrag, RowShove, Settling, TableView, tableState} from './table-state';
+import {TableColumn, ColumnDrag, ColumnShove, Labeled, Traces, RowDrag, RowShove, Settling, TableView, tableState} from './table-state';
 import {survey} from './survey';
 import {Drift} from './travel';
 
@@ -20,10 +20,10 @@ const widthOfColumn = (name: string) => ({state}: TableView): Maybe<number> =>
 const namedShareOfColumn = (name: string) => ({state}: TableView): Maybe<number> =>
   tableState.namedShare(state, name);
 
-const columnMarks = (name: string) => ({state}: TableView): Marks<ColumnShove> =>
-  maybe(state.columnMarks[name]).orElse({});
+const columnTraces = (name: string) => ({state}: TableView): Traces<ColumnShove> =>
+  maybe(state.columnTraces[name]).orElse({});
 
-const rowMarks = (key: string) => ({state}: TableView): Marks<RowShove> => maybe(state.rowMarks[key]).orElse({});
+const rowTraces = (key: string) => ({state}: TableView): Traces<RowShove> => maybe(state.rowTraces[key]).orElse({});
 
 const positionOfColumn = (name: string) => (view: TableView): number => order(view).indexOf(name);
 
@@ -80,8 +80,8 @@ export const tableReads = {
   unknownColumn,
   widthOfColumn,
   namedShareOfColumn,
-  columnMarks,
-  rowMarks,
+  columnTraces,
+  rowTraces,
   positionOfRow,
   columnCount,
   rowCount,

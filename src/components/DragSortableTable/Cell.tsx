@@ -5,8 +5,8 @@ import {tableReads, looks} from './model';
 import './motion.css';
 
 export const Cell: FC<ComponentProps<'td'> & {column: string; row: string}> = ({column, row, className, children, ...td}) => {
-  const {settlingFrom: columnFrom, shoved: columnShove} = useTableRead(tableReads.columnMarks(column));
-  const {settlingFrom: rowFrom, shoved: rowShove} = useTableRead(tableReads.rowMarks(row));
+  const {settlingFrom: columnFrom, shoved: columnShove} = useTableRead(tableReads.columnTraces(column));
+  const {settlingFrom: rowFrom, shoved: rowShove} = useTableRead(tableReads.rowTraces(row));
   const columnCarried = useTableRead(tableReads.columnHeld(column));
   const rowCarried = useTableRead(tableReads.rowHeld(row));
   const columnSeat = useTableRead(tableReads.seatOfColumn(column));
