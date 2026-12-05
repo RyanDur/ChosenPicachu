@@ -495,7 +495,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       ['Vanilla/framedFill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/framedFill.ts'],
       ['Vanilla/shownNumbers.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/shownNumbers.ts'],
       ['components/store/store.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/store/store.ts'],
-      ['Tables/readerChose.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/readerChose.ts'],
+      ['Tables/choicesMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/choicesMessage.ts'],
       ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
       ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
       ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],

@@ -5,7 +5,7 @@ import {marketRefusal} from './Builds';
 import {stillTableFrame} from './Builds/StillTable/Vanilla';
 import {TableFrame, TableFrameSource} from './Frame';
 import {useMarketSnapshot} from './useMarketSnapshot';
-import {useReadersChoices} from './useReadersChoices';
+import {useChosenForTheTable} from './useChosenForTheTable';
 import {dials} from '../ReaderSettings';
 
 const Refusal: FC = () =>
@@ -14,7 +14,7 @@ const Refusal: FC = () =>
   </output>;
 
 const ReactStillTable: FC = () => {
-  const numbers = useReadersChoices().numbersOr('market');
+  const numbers = useChosenForTheTable().numbersOr('market');
   return <TableSnapshot value={numberSets.shown(numbers, useMarketSnapshot())}>
     <StillTable/>
     <Refusal/>
