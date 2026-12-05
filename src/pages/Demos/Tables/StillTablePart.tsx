@@ -241,8 +241,8 @@ export const StillTablePart: FC = () => <>
   <HowWeWillKnow/>
   <StillExhibit>{opening}<StillTableChoices/><StillTableAsChosen/><TheCode/>
     <WhatTheColumnsDid/>
-    <StillExhibitFoot>Headers on both axes, columns that hold their widths, and numbers from the exchange or a
-      made-up set.</StillExhibitFoot>
+    <StillExhibitFoot>Headers on both axes, columns sized by their numbers or dealt by the style sheet, and numbers
+      from the exchange or a made-up set.</StillExhibitFoot>
   </StillExhibit>
   <WhatWePutInFrontOfTheTrader>A table with their periods and their measures, holding numbers that do not move yet.
     We go through the examples with them. We also ask two things the sketch left open: whether these are the measures
