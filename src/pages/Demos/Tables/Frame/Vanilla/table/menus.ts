@@ -3,7 +3,7 @@ import {Direction, Labeled, TableColumn, sorting, tableActions} from '@component
 import {MountedTable, mountedTable} from './table-state';
 import {tell} from './events';
 
-const announce = (table: ParentNode, column: string, sorted?: Direction): void => {
+const announce = (table: HTMLTableElement, column: string, sorted?: Direction): void => {
   mountedTable.columnHeaderOf(table, column).map(header => {
     if (has(sorted)) {
       header.setAttribute('aria-sort', sorted);

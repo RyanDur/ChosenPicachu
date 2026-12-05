@@ -5,10 +5,7 @@ import {orders} from './orders';
 import {keepingFocus} from './focus';
 import {dressWidths} from './resize';
 
-const headers = (table: HTMLTableElement): HTMLTableCellElement[] =>
-  maybe(table.tHead)
-    .map(head => [...head.rows].flatMap(row => [...row.cells]).filter(cell => cell.tagName === 'TH'))
-    .orElse([]);
+const {headers} = mountedTable;
 
 const shown = (table: HTMLTableElement): string[] => headers(table).map(mountedTable.columnOfHeader);
 
