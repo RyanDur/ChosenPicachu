@@ -75,8 +75,9 @@ describe('the columns’ widths', () => {
   test('tells, sized by what is in them, where a trader would find the vwap column and what to try', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await widthsChoice.lineUnderTheResult()).toHaveTextContent('A trader reading the vwap column would find it '
-      + 'in a new place after each change. Choose “dealt by the style sheet” and press the button again.');
+    expect(await widthsChoice.lineStarting(/^A trader reading the vwap column/))
+      .toHaveTextContent('A trader reading the vwap column would find it in a new place after each change. '
+        + 'Choose “dealt by the style sheet” and press the button again.');
   });
 
   test('shows, sized by what is in them, one piece of CSS whose note says it is not the site’s code', async () => {
@@ -107,8 +108,9 @@ describe('the columns’ widths', () => {
 
     await widthsChoice.choose('dealt by the style sheet');
 
-    expect(await widthsChoice.lineUnderTheResult()).toHaveTextContent('A number longer than its column is cut short, '
-      + 'as the trader told us. Part 9 lets them widen the column.');
+    expect(await widthsChoice.lineStarting(/^A number longer than its column/))
+      .toHaveTextContent('A number longer than its column is cut short, as the trader told us. '
+        + 'Part 9 lets them widen the column.');
   });
 });
 
