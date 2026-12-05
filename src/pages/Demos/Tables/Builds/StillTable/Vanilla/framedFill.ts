@@ -1,8 +1,8 @@
 import {maybe} from '@ryandur/sand';
 import {Store, store} from '@components/store';
 import {Exchange} from '../../../../Market';
-import {ReaderChoices, readerChose} from '../../../readerChose';
-import {readerChoseApplied} from '../../../readerChoseApplied';
+import {ReaderChoices, choicesMessage} from '../../../choicesMessage';
+import {choicesAppliedMessage} from '../../../choicesAppliedMessage';
 import {marketRefusal} from '../..';
 import {Snapshot} from '../table-snapshot';
 import {marketFill} from './fill';
@@ -24,12 +24,12 @@ const fromItsPage = ({framed}: Framed, {source, origin}: MessageEvent): boolean 
 const obey = ({framed, table}: Framed, shown: Shown, {widths, numbers}: ReaderChoices): void => {
   table.classList.toggle('columns-sized-by-content', widths === 'sized');
   shown.dispatch(shownNumbers.readerChose(numbers));
-  framed.parent.postMessage(readerChoseApplied.telling(), framed.origin);
+  framed.parent.postMessage(choicesAppliedMessage.telling(), framed.origin);
 };
 
 const hearing = (framing: Framed, shown: Shown) => (heard: MessageEvent): void => {
   if (fromItsPage(framing, heard)) {
-    readerChose.heard(heard.data).map(choices => obey(framing, shown, choices));
+    choicesMessage.heard(heard.data).map(choices => obey(framing, shown, choices));
   }
 };
 

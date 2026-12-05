@@ -5,8 +5,8 @@ import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
 import {framedFill} from '../StillTable/Vanilla';
-import {ReaderChoices, readerChose} from '../../readerChose';
-import {readerChoseApplied} from '../../readerChoseApplied';
+import {ReaderChoices, choicesMessage} from '../../choicesMessage';
+import {choicesAppliedMessage} from '../../choicesAppliedMessage';
 import {stillTable} from '../__test_support/still-table';
 
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -25,7 +25,7 @@ const stand = (exchange = environment): Window => {
 };
 
 const thePageSays = (framed: Window, choices: ReaderChoices, origin = framed.origin): void => {
-  framed.dispatchEvent(new MessageEvent('message', {data: readerChose.telling(choices), origin, source: framed.parent}));
+  framed.dispatchEvent(new MessageEvent('message', {data: choicesMessage.telling(choices), origin, source: framed.parent}));
 };
 
 const numbersIn = (table: HTMLElement): string[] =>
@@ -111,7 +111,7 @@ describe('the still frame', () => {
     const listening = new AbortController();
     onTestFinished(() => listening.abort());
     window.addEventListener('message', ({data}) => {
-      if (readerChoseApplied.heard(data)) numbersWhenTold.push(stillTable.numbersOf('this hour'));
+      if (choicesAppliedMessage.heard(data)) numbersWhenTold.push(stillTable.numbersOf('this hour'));
     }, {signal: listening.signal});
 
     thePageSays(framed, {widths: 'sized', numbers: 'set-1'});

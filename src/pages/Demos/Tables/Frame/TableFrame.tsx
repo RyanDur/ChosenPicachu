@@ -10,9 +10,9 @@ import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import {useFramedTableTold} from './useFramedTableTold';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
-import {readerChose} from '../readerChose';
-import {readerChoseApplied} from '../readerChoseApplied';
-import {useReadersChoices} from '../useReadersChoices';
+import {choicesMessage} from '../choicesMessage';
+import {choicesAppliedMessage} from '../choicesAppliedMessage';
+import {useChosenForTheTable} from '../useChosenForTheTable';
 import './TableFrame.css';
 
 const bodyOf = (frame: HTMLIFrameElement): Maybe<HTMLElement> =>
@@ -49,14 +49,14 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     return () => watcher.disconnect();
   })).orElse(() => undefined), [frame, body]);
 
-  const readerChoices = useReadersChoices();
+  const chosenForTheTable = useChosenForTheTable();
   const dispatchHeard = useFramedTableTold().dispatch;
   const page = usePageMessages();
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
         tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
-        if (readerChoseApplied.heard(data)) {
+        if (choicesAppliedMessage.heard(data)) {
           dispatch(tableFrameChange.choicesApplied());
         }
       }
@@ -67,10 +67,10 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
 
   useEffect(() => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
-      readerChoices.whenChosen(chose => framed.postMessage(readerChose.telling(chose), page.origin)));
-  }, [frame, body, readerChoices, page]);
+      chosenForTheTable.whenChosen(chose => framed.postMessage(choicesMessage.telling(chose), page.origin)));
+  }, [frame, body, chosenForTheTable, page]);
 
-  const stood = is(frame) && readerChoices.settledWhen(choicesApplied);
+  const stood = is(frame) && chosenForTheTable.settledWhen(choicesApplied);
 
   return <>
     {has(frameMarkup) && <iframe className={classNames('table-frame', not(stood) && 'concealed')}

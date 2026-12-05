@@ -27,7 +27,7 @@ import stillScriptPath from './Builds/StillTable/Vanilla/still.main.ts?path';
 import framedFillSource from './Builds/StillTable/Vanilla/framedFill.ts?sample';
 import shownNumbersPath from './Builds/StillTable/Vanilla/shownNumbers.ts?path';
 import numberSetsPath from './Builds/StillTable/numberSets.ts?path';
-import readerChosePath from './readerChose.ts?path';
+import choicesMessagePath from './choicesMessage.ts?path';
 import storePath from '@components/store/store.ts?path';
 import stillPartCssPath from './StillTablePart.css?path';
 import snapshotHookSource from './useMarketSnapshot.ts?sample';
@@ -242,7 +242,7 @@ const workingCode: Record<World, readonly string[]> = {
     snapshotHookSource.path, ...fetchCode, numberSetsPath, stillCss.path, stillPartCssPath,
     surfaceCssPath],
   vanilla: [stillHtml.path, stillScriptPath, fillSource.path, framedFillSource.path, shownNumbersPath, storePath,
-    readerChosePath, ...fetchCode, numberSetsPath, stillCss.path, stillPartCssPath,
+    choicesMessagePath, ...fetchCode, numberSetsPath, stillCss.path, stillPartCssPath,
     surfaceCssPath]
 };
 

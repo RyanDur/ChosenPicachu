@@ -1,16 +1,16 @@
 import {useContext, useMemo} from 'react';
 import {Maybe} from '@ryandur/sand';
 import {NumbersShown} from '../ReaderSettings';
-import {ReaderChoices} from './readerChose';
+import {ReaderChoices} from './choicesMessage';
 import {TheReadersChoices} from './theReadersChoices';
 
-type ReadersChoices = {
+type ChosenForTheTable = {
   numbersOr: (fallback: NumbersShown) => NumbersShown;
   whenChosen: (then: (choices: ReaderChoices) => void) => void;
   settledWhen: (applied: boolean) => boolean;
 };
 
-const readersChoices = (chosen: Maybe<ReaderChoices>): ReadersChoices => ({
+const chosenForTheTable = (chosen: Maybe<ReaderChoices>): ChosenForTheTable => ({
   numbersOr: fallback => chosen.map(({numbers}) => numbers).orElse(fallback),
   whenChosen: then => {
     chosen.map(then);
@@ -18,7 +18,7 @@ const readersChoices = (chosen: Maybe<ReaderChoices>): ReadersChoices => ({
   settledWhen: applied => chosen.map(() => applied).orElse(true)
 });
 
-export const useReadersChoices = (): ReadersChoices => {
+export const useChosenForTheTable = (): ChosenForTheTable => {
   const chosen = useContext(TheReadersChoices);
-  return useMemo(() => readersChoices(chosen), [chosen]);
+  return useMemo(() => chosenForTheTable(chosen), [chosen]);
 };

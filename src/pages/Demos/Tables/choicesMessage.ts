@@ -22,4 +22,4 @@ const heard = (data: unknown): Maybe<ReaderChoices> => maybe(message.decode(data
 
 const telling = (chose: ReaderChoices): Chose => ({type: 'readerChose', chose});
 
-export const readerChose = {heard, telling};
+export const choicesMessage = {heard, telling};

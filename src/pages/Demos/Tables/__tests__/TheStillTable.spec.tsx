@@ -8,8 +8,8 @@ import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {stillTable} from '../Builds/__test_support/still-table';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {numbersChoice, storyBuilt, tablesTab, widthsChoice} from '../__test_support';
-import {ReaderChoices, readerChose} from '../readerChose';
-import {readerChoseApplied} from '../readerChoseApplied';
+import {ReaderChoices, choicesMessage} from '../choicesMessage';
+import {choicesAppliedMessage} from '../choicesAppliedMessage';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -169,7 +169,7 @@ describe('the frame in Vanilla', () => {
 
   const choicesHeardBy = (frame: HTMLIFrameElement): ReaderChoices[] => {
     const heard: ReaderChoices[] = [];
-    frame.contentWindow?.addEventListener('message', ({data}) => readerChose.heard(data).map(told => heard.push(told)));
+    frame.contentWindow?.addEventListener('message', ({data}) => choicesMessage.heard(data).map(told => heard.push(told)));
     return heard;
   };
 
@@ -182,7 +182,7 @@ describe('the frame in Vanilla', () => {
 
   const answersFrom = (frame: HTMLIFrameElement): void => {
     maybe(frame.contentWindow).map(framed =>
-      fireEvent(window, new MessageEvent('message', {data: readerChoseApplied.telling(), origin: window.origin,
+      fireEvent(window, new MessageEvent('message', {data: choicesAppliedMessage.telling(), origin: window.origin,
         source: framed})));
   };
 

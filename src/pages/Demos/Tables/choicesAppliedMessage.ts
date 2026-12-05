@@ -9,4 +9,4 @@ const heard = (data: unknown): boolean => is(message.decode(data));
 
 const telling = (): Applied => ({type: 'readerChoseApplied'});
 
-export const readerChoseApplied = {heard, telling};
+export const choicesAppliedMessage = {heard, telling};
