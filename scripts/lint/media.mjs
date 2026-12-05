@@ -92,7 +92,7 @@ const breakpointSource = String.raw`\((?:width|height) [<>]=? ${length}\)|\(${le
 const queriedBreakpoint = new RegExp(breakpointSource, 'g');
 const aReadableBreakpoint = new RegExp(String.raw`^(?:${breakpointSource})$`);
 const customMediaDefinition = /@custom-media\s+(--[\w-]+)\s+([^;]+);/gi;
-const customMediaRead = /\((--[\w-]+)\)/g;
+const customMediaRead = /\(\s*(--[\w-]+)\s*\)/g;
 
 /**
  * @param {string} measure
@@ -162,9 +162,10 @@ const namedBreakpointsRule = (primary, {
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   const mediaQueries = queries.filter(({name}) => /^(media|import)$/i.test(name));
   if (sheet !== relative(theRepo, breakpointsFrom)) {
-    queries.filter(({name}) => /^custom-media$/i.test(name))
-      .map(({params}) => namedBreakpointsMessages.definedElsewhere(params.trim().split(/\s/)[0]))
-      .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: root, message}));
+    queries.filter(({name}) => /^custom-media$/i.test(name)).forEach(definition => stylelint.utils.report({
+      ruleName: namedBreakpointsName, result, node: definition,
+      message: namedBreakpointsMessages.definedElsewhere(definition.params.trim().split(/\s/)[0])
+    }));
   }
   mediaQueries.forEach(query => [...mediaListOf(query).matchAll(customMediaRead)].map(([, name]) => name)
     .filter(name => not(customMedia.some(media => media.name === name)))
