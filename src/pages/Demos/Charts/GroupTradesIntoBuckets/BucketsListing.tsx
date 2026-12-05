@@ -7,6 +7,7 @@ import shapesSource from '../shapes.ts?sample';
 import pieSource from '../Pie/pie-shapes.ts?sample';
 import tallySource from '../tally.ts?sample';
 import pressureSource from '../Pressure/pressure-shapes.ts?sample';
+import candleShapesSource from '../Candles/candle-shapes.ts?sample';
 import {chartKinds} from '../chart-kinds';
 import {useControls} from '../../Controls';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -39,6 +40,22 @@ const BarPlaces: FC = () => <Piece>
     numbers were worked out once, for a list of trades that never changed.</PieceNote>
 </Piece>;
 
+const CandlesScaled: FC = () => <>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const drawn = (')}/></PieceCode>
+    <PieceNote when="Runs each time a trade arrives.">Turns each candle into its shapes in the drawing. The highest high
+      lands at the top and the lowest low at the bottom. The body runs from the open to the close, and the wick from
+      the high to the low. A body is never less than one unit tall, so a candle that closed where it opened still
+      shows. When every price is the same, the candles sit across the middle.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const volumes = (')}/></PieceCode>
+    <PieceNote when="Runs each time a trade arrives.">Turns each candle’s volume into a bar in the strip below. The
+      bucket with the most traded fills the strip, and every other bar is measured against it.</PieceNote>
+  </Piece>
+  <BarPlaces/>
+</>;
+
 const SidesCounted: FC = () => <Piece>
   <PieceCode><InkedLines label="TS" lines={carve.unit(tallySource, 'const add: ')}/></PieceCode>
   <PieceNote when="Runs for every trade.">Counts one trade on its side. If the trader who took a waiting order
@@ -59,6 +76,12 @@ const PressureCounted: FC = () => <>
       as <code className="monospaced">bucketTrades</code> does, and finds each trade’s bucket with the same <code
       className="monospaced">bucketOpening</code>. Each bucket keeps only what was bought and what was sold. The first
       trade in a bucket opens it, and each later one is added to it.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(pressureSource, 'const drawn = (')}/></PieceCode>
+    <PieceNote when="Runs each time a trade arrives.">Turns each bucket into two bars that meet at the middle line.
+      What was bought rises from it and what was sold hangs below it. The heaviest side in any bucket reaches the edge,
+      and every other bar is measured against it.</PieceNote>
   </Piece>
   <BarPlaces/>
 </>;
@@ -114,7 +137,7 @@ export const BucketsListing: FC = () => {
     </Piece>
     {chartKinds.match(builds, {
       price: () => <LinePlaces/>,
-      candles: () => <BarPlaces/>,
+      candles: () => <CandlesScaled/>,
       pressure: () => <PressureCounted/>,
       pie: () => <PieCut/>
     }).orNull()}
@@ -126,6 +149,7 @@ export const BucketsListing: FC = () => {
     'src/pages/Demos/Charts/Bar.tsx',
     sparklineSource.path,
     handDrawnSource.path,
+    candleShapesSource.path,
     pressureSource.path,
     pieSource.path
   ]}/>

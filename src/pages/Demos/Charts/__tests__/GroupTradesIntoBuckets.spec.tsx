@@ -222,22 +222,25 @@ describe('the listing of the grouping', () => {
     ]);
   });
 
-  test('with the candles chosen, groups the trades and places each bar', async () => {
+  test('with the candles chosen, groups the trades, scales each candle and its volume, and places each bar', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
     await groupTradesIntoBuckets.place();
 
     expect(theScript().slice(groupingSteps)).toEqual([
+      ['Turns each candle into its shapes in the drawing', 'Runs each time a trade arrives.'],
+      ['Turns each candle’s volume into a bar in the strip below', 'Runs each time a trade arrives.'],
       ['Turns a bar’s place and size into the four properties the CSS reads', 'Runs for every bar, each time a trade arrives.']
     ]);
   });
 
-  test('with the pressure chosen, groups the trades and places each bar', async () => {
+  test('with the pressure chosen, groups the trades, scales each bucket’s two bars, and places each bar', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
     await groupTradesIntoBuckets.place();
 
     expect(theScript().slice(groupingSteps)).toEqual([
       ['Counts one trade on its side', 'Runs for every trade.'],
       ['The pressure’s own grouping', 'Runs each time a trade arrives.'],
+      ['Turns each bucket into two bars that meet at the middle line', 'Runs each time a trade arrives.'],
       ['Turns a bar’s place and size into the four properties the CSS reads', 'Runs for every bar, each time a trade arrives.']
     ]);
   });
@@ -291,6 +294,7 @@ describe('the working code', () => {
       ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')],
       ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')],
       ['DrawTheChart/hand-drawn.ts', repository.file('src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts')],
+      ['Candles/candle-shapes.ts', repository.file('src/pages/Demos/Charts/Candles/candle-shapes.ts')],
       ['Pressure/pressure-shapes.ts', repository.file('src/pages/Demos/Charts/Pressure/pressure-shapes.ts')],
       ['Pie/pie-shapes.ts', repository.file('src/pages/Demos/Charts/Pie/pie-shapes.ts')]
     ]);
