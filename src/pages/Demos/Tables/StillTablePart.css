@@ -1,0 +1,14 @@
+.exhibit:has([name="widths"][value="sized"]:checked) .still-table .fancy-table,
+.still-table .fancy-table.columns-sized-by-content {
+  table-layout: auto;
+  min-width: auto;
+
+  .header-cell {
+    width: auto;
+  }
+
+  .body .cell {
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
