@@ -20,8 +20,12 @@ const overNeighbor = (neighbor: string, clientX: number): void => {
     Object.assign(new MouseEvent('dragover', {bubbles: true, cancelable: true, clientX}), carrying));
 };
 
+const lift = (item: string): void => {
+  fireEvent.dragStart(itemNamed(item), carrying);
+};
+
 const carryPast = (lifted: string, neighbor: string): void => {
-  fireEvent.dragStart(itemNamed(lifted), carrying);
+  lift(lifted);
   overNeighbor(neighbor, 1);
 };
 
@@ -36,6 +40,7 @@ export const sortableList = {
   seats: (): string[] => within(theList()).getAllByRole('listitem').map(({textContent}) => textContent ?? ''),
   moveReport: (): HTMLElement => screen.getByRole('status', {name: 'move report'}),
   fingerDown,
+  lift,
   carryPast,
   carryBackPast: (neighbor: string): void => overNeighbor(neighbor, -1),
   cancel: (lifted: string): void => {
