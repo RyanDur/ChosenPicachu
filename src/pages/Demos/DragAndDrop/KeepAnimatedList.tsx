@@ -4,7 +4,7 @@ import {dragSort} from './drag-sort';
 import {dragSortChange} from './drag-sort-change';
 import {dragSorting} from './drag-sorting';
 import {crossing} from './crossing';
-import {slideStarts} from './slide-starts';
+import {itemSlide} from './itemSlide';
 import {dropTarget, KeepItem, MoveReport} from './items';
 import './sortable-list.css';
 
@@ -27,10 +27,10 @@ export const KeepAnimatedList: FC<Props> = ({list}) => {
       }}
       className="sortable-list reorderable padded contained">{
         sort.order.map((item, index) => {
-          const slideStart = slideStarts.underway(sort.slideStarts, item);
+          const slide = itemSlide(sort.slideStarts, item);
           return <KeepItem key={item} item={item}
-            className={classNames('item', slideStart.map(({again}) => again ? 'sliding-in-again' : 'sliding-in').orElse(''))}
-            style={slideStart.map(({places}) => ({'--starts-places-right': places})).orElse({})}
+            className={classNames('item', slide.className())}
+            style={slide.startingStyle()}
             onAnimationEnd={() => dispatch(dragSortChange.slid(item))}
             onDragOver={crossing.over(sort.held, sort.order)(item, index, neighborComesFirst =>
               dispatch(dragSortChange.crossed(index, neighborComesFirst)))}/>;
