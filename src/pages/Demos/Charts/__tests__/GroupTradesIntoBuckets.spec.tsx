@@ -311,8 +311,8 @@ describe('the HTML since part 1', () => {
     async () => {
       render(<TestApp at={theBucketsPage}/>);
 
-      expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, with the dot’s translate moved into '
-        + 'its style attribute.')).toBeInTheDocument();
+      expect(await groupTradesIntoBuckets.reads('The CSS: the rules from part 1, with the lines’ strokes moved to '
+        + 'shared classes and the dot’s translate moved into its style attribute.')).toBeInTheDocument();
     });
 
   test('with the candles chosen, says the CSS is part 1’s, unchanged', async () => {

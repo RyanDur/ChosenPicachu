@@ -48,8 +48,8 @@ export const DrawnByTheFeed: FC = () => {
     <BucketsListing/>
     <TradesSoFar/>
     {chosenChart.pick({
-      price: () => <p className="caption ink">The CSS: the rules from part 1, with the dot’s translate moved into its
-        style attribute.</p>,
+      price: () => <p className="caption ink">The CSS: the rules from part 1, with the lines’ strokes moved to shared
+        classes and the dot’s translate moved into its style attribute.</p>,
       candles: () => <p className="caption ink">{cssUnchanged}</p>,
       pressure: () => <p className="caption ink">{cssUnchanged}</p>,
       pie: () => <p className="caption ink">{cssUnchanged}</p>
