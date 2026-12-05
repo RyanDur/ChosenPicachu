@@ -75,53 +75,30 @@ test('a reader of Order the rows by a measure in Vanilla finds the market’s nu
     await expect(stillTables.vanilla(page).thisHour).toHaveText(market(page).thisHour);
   });
 
-test('a reader of the still table in React, its columns sized by what is in them, sees vwap move with the numbers',
-  async ({page}) => {
-    const still = stillTables.react(page);
-    await still.open('sized');
-    await expect(still.thisHour.first()).toHaveText('702');
-    const before = await still.vwapStartsAt();
+for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as const) {
+  test(`a reader of the still table in ${build}, its columns sized by what is in them, sees vwap move with the numbers`,
+    async ({page}) => {
+      const still = stillTables[world](page);
+      await still.open('sized');
+      await expect(still.thisHour.first()).toHaveText('702');
+      const before = await still.vwapStartsAt();
 
-    await still.showOtherNumbers();
+      await still.showOtherNumbers();
 
-    await expect(still.thisHour.first()).toHaveText('755');
-    expect(await still.vwapStartsAt()).not.toBe(before);
-  });
+      await expect(still.thisHour.first()).toHaveText('755');
+      expect(await still.vwapStartsAt()).not.toBe(before);
+    });
 
-test('a reader of the still table in React, its columns dealt by the style sheet, sees vwap hold still', async ({page}) => {
-  const still = stillTables.react(page);
-  await still.open('dealt');
-  await expect(still.thisHour.first()).toHaveText('702');
-  const before = await still.vwapStartsAt();
+  test(`a reader of the still table in ${build}, its columns dealt by the style sheet, sees vwap hold still`,
+    async ({page}) => {
+      const still = stillTables[world](page);
+      await still.open('dealt');
+      await expect(still.thisHour.first()).toHaveText('702');
+      const before = await still.vwapStartsAt();
 
-  await still.showOtherNumbers();
+      await still.showOtherNumbers();
 
-  await expect(still.thisHour.first()).toHaveText('755');
-  expect(await still.vwapStartsAt()).toBe(before);
-});
-
-test('a reader of the still table in Vanilla, its columns sized by what is in them, sees vwap move with the numbers',
-  async ({page}) => {
-    const still = stillTables.vanilla(page);
-    await still.open('sized');
-    await expect(still.thisHour.first()).toHaveText('702');
-    const before = await still.vwapStartsAt();
-
-    await still.showOtherNumbers();
-
-    await expect(still.thisHour.first()).toHaveText('755');
-    expect(await still.vwapStartsAt()).not.toBe(before);
-  });
-
-test('a reader of the still table in Vanilla, its columns dealt by the style sheet, sees vwap hold still',
-  async ({page}) => {
-    const still = stillTables.vanilla(page);
-    await still.open('dealt');
-    await expect(still.thisHour.first()).toHaveText('702');
-    const before = await still.vwapStartsAt();
-
-    await still.showOtherNumbers();
-
-    await expect(still.thisHour.first()).toHaveText('755');
-    expect(await still.vwapStartsAt()).toBe(before);
-  });
+      await expect(still.thisHour.first()).toHaveText('755');
+      expect(await still.vwapStartsAt()).toBe(before);
+    });
+}
