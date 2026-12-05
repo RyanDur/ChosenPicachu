@@ -5,6 +5,7 @@ import {siteFrame} from './site';
 
 type HeldOver = {
   readonly carryOnTo: (item: string) => Promise<void>;
+  readonly letGoBesideTheItems: () => Promise<void>;
   readonly letGo: () => Promise<void>;
 };
 
@@ -32,6 +33,13 @@ export const landingList = (page: Page, name: ExhibitName) => {
       carryOnTo: async (next: string): Promise<void> => {
         const middle = await middleOf(itemNamed(next));
         await page.mouse.move(middle.x, middle.y, {steps: 12});
+      },
+      letGoBesideTheItems: async (): Promise<void> => {
+        const list = await boxOf(theWindow.getByRole('list'), 'the list never stood');
+        const last = await boxOf(items.last(), 'the last item never stood');
+        const besideIt = {x: (last.x + last.width + list.x + list.width) / 2, y: last.y + last.height / 2};
+        await page.mouse.move(besideIt.x, besideIt.y, {steps: 12});
+        await page.mouse.up();
       },
       letGo: (): Promise<void> => page.mouse.up()
     };
