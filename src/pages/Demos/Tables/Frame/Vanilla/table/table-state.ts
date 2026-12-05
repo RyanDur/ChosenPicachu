@@ -27,10 +27,16 @@ const columnOfHeader = (th: Element): string => maybe(th.getAttribute('data-colu
     throw new Error(`a sortable table’s header names no column: ${th.outerHTML.slice(0, th.outerHTML.indexOf('>') + 1)}`);
   });
 
-const columnHeaderOf = (table: ParentNode, column: string): Maybe<HTMLTableCellElement> =>
-  maybe([...table.querySelectorAll<HTMLTableCellElement>('thead th')].find(header => header.dataset.column === column));
+const headers = (table: HTMLTableElement): HTMLTableCellElement[] =>
+  maybe(table.tHead)
+    .map(head => [...head.rows].flatMap(row => [...row.cells]).filter(cell => cell.tagName === 'TH'))
+    .orElse([]);
+
+const columnHeaderOf = (table: HTMLTableElement, column: string): Maybe<HTMLTableCellElement> =>
+  maybe(headers(table).find(header => header.dataset.column === column));
 
 export const mountedTable = {
   columnOfHeader,
-  columnHeaderOf
+  columnHeaderOf,
+  headers
 };
