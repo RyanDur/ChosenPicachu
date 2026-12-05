@@ -42,11 +42,11 @@ export const sortableList = (page: Page) => {
       ? {x: along(box.x, box.width, from.x, middle.x), y: middle.y}
       : {x: middle.x, y: along(box.y, box.height, from.y, middle.y)};
   };
+  const listenForTheDragEnd = (): Promise<void> => page.evaluate(() => {
+    Reflect.set(window, 'heardTheDragEnd', false);
+    document.addEventListener('dragend', () => Reflect.set(window, 'heardTheDragEnd', true), {once: true});
+  });
   const letGoUntilTheDragEnds = async (): Promise<void> => {
-    await page.evaluate(() => {
-      Reflect.set(window, 'heardTheDragEnd', false);
-      document.addEventListener('dragend', () => Reflect.set(window, 'heardTheDragEnd', true), {once: true});
-    });
     await page.mouse.up();
     await page.waitForFunction(() => Reflect.get(window, 'heardTheDragEnd') === true, undefined,
       {timeout: assertionPatience});
@@ -54,6 +54,7 @@ export const sortableList = (page: Page) => {
   const carryAcross = async (item: string, neighbor: string): Promise<void> => {
     const from = await middleOf(await pressable(gripFor(item)));
     const past = await pastTheMiddleOf(seatOf(neighbor), from);
+    await listenForTheDragEnd();
     await carryUntilTheOrderChanges(page, from, past, () => items.allInnerTexts());
   };
   return {
@@ -94,6 +95,7 @@ export const sortableList = (page: Page) => {
     carry: async (item: string, onto: string): Promise<Carried> => {
       const from = await middleOf(await pressable(gripFor(item)));
       const to = await pastTheMiddleOf(seatOf(onto), from);
+      await listenForTheDragEnd();
       await pointerCarry(page, from, to);
       // CI's WebKit log showed a move onto an element the eager list has just put under the pointer fires dragenter
       // and no dragover. The nudges go across the carry, not along it: along it, an aim that lands a pixel inside the
