@@ -26,13 +26,8 @@
         animation-name: slide-in-again;
     }
 
-    &.eager-paced :is(.sliding-in, .sliding-in-again) {
-        animation-duration: var(--eager-slide-duration);
-        animation-timing-function: ease-out;
-    }
-
-    &.lazy-paced :is(.sliding-in, .sliding-in-again) {
-        animation-duration: var(--lazy-slide-duration);
+    :is(.sliding-in, .sliding-in-again) {
+        animation-duration: var(--swap-slide-duration);
         animation-timing-function: ease-out;
     }
 }

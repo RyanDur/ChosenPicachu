@@ -22,9 +22,9 @@ export const SlideCrossed: FC = () =>
         a <TabLink to={DemoTopics.accordions}>custom property</TabLink>, a value the style sheet can read. <code className="monospaced">--starts-places-right</code> says how many places to the right of its new place the
         item starts: 1 when it starts from the right, -1 when it starts from the left. Both directions share the one
         keyframe. It reads the number with <code className="monospaced">var()</code>.</Says>
-      <Says>The list wears a class for its pace, here <code className="monospaced">eager-paced</code>, and that
-        class’s rule sets how long the slide runs from <code className="monospaced">--eager-slide-duration</code>, a
-        custom property in the site’s timing style sheet that holds 0.15s. The <code className="monospaced">&</code> stands for the rule it sits inside, here <code className="monospaced">.sortable-list</code>.</Says>
+      <Says>The list’s rule sets how long the slide runs from <code
+        className="monospaced">--swap-slide-duration</code>, a custom property in the site’s timing style sheet that
+        holds 0.15s.</Says>
       <Says>The slide has two names, <code className="monospaced">sliding-in</code> and <code className="monospaced">sliding-in-again</code>, and both run the same keyframes. A new start moves the item
         to the other name, so the browser starts the slide over even when the last one ended a moment before.</Says>
     </Words>
@@ -36,7 +36,7 @@ export const SlideCrossed: FC = () =>
       <Snippet label="CSS" lines={[
         ...carve.unit(sources.sortableListCss, '.sliding-in {'), lines.blank,
         ...carve.unit(sources.sortableListCss, '.sliding-in-again {'), lines.blank,
-        ...carve.unit(sources.sortableListCss, '&.eager-paced :is(.sliding-in, .sliding-in-again) {'), lines.blank,
+        ...carve.unit(sources.sortableListCss, ':is(.sliding-in, .sliding-in-again) {'), lines.blank,
         ...carve.unit(sources.sortableListCss, '@keyframes slide-in {'), lines.blank,
         ...carve.unit(sources.sortableListCss, '@keyframes slide-in-again {')
       ]}/>
