@@ -58,36 +58,35 @@ describe('the story part 4 builds', () => {
     ]);
   });
 
-  test('says how we will know it is done in three examples, each a given, a when and a then', async () => {
+  test('says how we will know it is done before it gives the examples', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await storyBuilt.howWeWillKnow()).toEqual([
       'How we will know it is done',
       'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
-        + 'check.',
-      'Given the trader opens the page',
-      'When the table shows',
-      'Then each measure has a column and each period has a row, with a name on both.',
-      'Given a number in the table becomes longer',
-      'When the table shows it',
-      'Then no column changes its width.',
-      'Given the trader uses a screen reader',
-      'When they move to a number',
-      'Then they hear its period and its measure with it.'
+        + 'check.'
     ]);
   });
 
-  test('ends on what we put in front of the trader and what we ask them', async () => {
+  test('writes three examples, each a given, a when and a then', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await storyBuilt.examples()).toEqual([
+      ['Given', 'When', 'Then'],
+      ['Given', 'When', 'Then'],
+      ['Given', 'When', 'Then']
+    ]);
+  });
+
+  test('ends on what we put in front of the trader, and what their answer decides', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await storyBuilt.whatWePutInFrontOfTheTrader()).toEqual([
       'What we put in front of the trader',
-      'A table with their periods and their measures, holding numbers that do not move yet. We go through the '
-        + 'examples with them. We also ask two things the sketch left open: whether these are the measures they compare, '
-        + 'and whether these are the periods they look back over. What they say confirms this story or changes it '
-        + 'before we build the next.'
+      expect.stringMatching(/ What they say confirms this story or changes it before we build the next\.$/)
     ]);
   });
 

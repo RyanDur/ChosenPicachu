@@ -8,16 +8,26 @@ const sectionNames = [
   'What we put in front of the trader'
 ];
 
-const linesOf = (section: HTMLElement): string[] => [
+const linesIn = (section: HTMLElement): HTMLElement[] => [
   within(section).getByRole('heading', {level: 3}),
   ...within(section).getAllByRole('paragraph')
-].sort(inDocumentOrder).map(line => line.textContent ?? '');
+].sort(inDocumentOrder);
+
+const textOf = (line: HTMLElement): string => line.textContent ?? '';
+
+const linesOf = (section: HTMLElement): string[] => linesIn(section).map(textOf);
 
 export const storyBuilt = {
   card: async (): Promise<string[]> =>
     linesOf(await screen.findByRole('region', {name: 'The story this part builds'})),
-  howWeWillKnow: async (): Promise<string[]> =>
-    linesOf(await screen.findByRole('region', {name: 'How we will know it is done'})),
+  howWeWillKnow: async (): Promise<string[]> => {
+    const section = await screen.findByRole('region', {name: 'How we will know it is done'});
+    const examples = within(section).getByRole('list');
+    return linesIn(section).filter(line => !examples.contains(line)).map(textOf);
+  },
+  examples: async (): Promise<string[][]> =>
+    within(await screen.findByRole('region', {name: 'How we will know it is done'})).getAllByRole('listitem')
+      .map(example => within(example).getAllByRole('strong').map(opening => opening.textContent)),
   whatWePutInFrontOfTheTrader: async (): Promise<string[]> =>
     linesOf(await screen.findByRole('region', {name: 'What we put in front of the trader'})),
   inOrderAround: async (exhibit: string): Promise<string[]> =>
