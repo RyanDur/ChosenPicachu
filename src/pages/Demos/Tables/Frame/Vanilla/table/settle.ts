@@ -13,8 +13,8 @@ type Motion = 'carried' | 'settling' | `shoved-${Toward}`;
 
 const shoveOf: {[T in Toward]: `shoved-${T}`} = {start: 'shoved-start', end: 'shoved-end', up: 'shoved-up', down: 'shoved-down'};
 const shoves = Object.values(shoveOf);
-const marks: readonly Motion[] = ['settling', ...shoves];
-const motions: readonly Motion[] = ['carried', ...marks];
+const traces: readonly Motion[] = ['settling', ...shoves];
+const motions: readonly Motion[] = ['carried', ...traces];
 
 const changeMotion = (
   cell: Element,
@@ -30,14 +30,14 @@ const changeMotion = (
 
 const undressed = (cells: readonly HTMLTableCellElement[]): void =>
   cells.forEach(cell => {
-    changeMotion(cell, {off: marks});
+    changeMotion(cell, {off: traces});
     ['--settle-x', '--settle-y', '--settle-drift-x', '--settle-drift-y'].forEach(property => cell.style.removeProperty(property));
     cell.style.removeProperty('--shoved-by');
   });
 
-const unmarked = ({table}: MountedTable): void =>
+const untraced = ({table}: MountedTable): void =>
   undressed([...table.rows].flatMap(row => [...row.cells])
-    .filter(cell => marks.some(mark => cell.classList.contains(mark))));
+    .filter(cell => traces.some(trace => cell.classList.contains(trace))));
 
 const untilSettled = (cells: readonly HTMLTableCellElement[]): void =>
   cells[0]?.addEventListener('animationend', () => undressed(cells), {once: true});
@@ -76,7 +76,7 @@ const shoveRows = ({lanes}: MountedTable, rows: readonly string[], shove: RowSho
 export const settle = {
   columnCells,
   changeMotion,
-  unmarked,
+  untraced,
   column,
   row,
   shoveColumns,

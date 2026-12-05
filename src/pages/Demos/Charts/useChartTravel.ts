@@ -31,7 +31,7 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
     dispatch(chartTravelChange.lifted(at, event.pageY));
   };
 
-  const resting = (node: Element) => not(node.getAnimations().length);
+  const resting = (place: Element) => not(place.getAnimations().length);
 
   const swap = (held: number, to: number, pointer: number) => {
     dispatch(chartTravelChange.swapped(held, to, pointer));
@@ -43,7 +43,7 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
     event.dataTransfer.dropEffect = 'move';
     const places = maybe(event.currentTarget.parentElement).map(parent => parent.children);
     const placeAt = (at: number): Maybe<Element> => places.mBind(all => maybe(all.item(at)));
-    aloft.map(held => placeAt(held).map(node => node.getBoundingClientRect()).map(bounds => {
+    aloft.map(held => placeAt(held).map(place => place.getBoundingClientRect()).map(bounds => {
       const pointer = event.pageY;
       const to = crossing.strayedTo(pointer, pointerYAtLastSeat, bounds.height / 3, held);
       if (to === held || to < 0 || to >= seats) {
