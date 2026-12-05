@@ -19,6 +19,7 @@ test('a list that makes room as we hover keeps the trade when the item is let go
 
   await list.letGoTheMomentItCrosses('A', 'B');
 
+  await expect(list.eventsSent).toContainText('dragend');
   await expect(list.items).toHaveText(['B', 'A', 'C']);
 });
 
