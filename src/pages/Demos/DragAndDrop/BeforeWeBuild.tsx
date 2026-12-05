@@ -14,6 +14,6 @@ export const BeforeWeBuild: FC = () => {
       item where it came from, or hiding it; sliding the neighbors, or not.</p>
     <p className="paragraph">The last two are dials. A dial is a control that sets how a build behaves, as the <TabLink to={DemoTopics.accordions}>accordions tab</TabLink> says. The dials sit in their own panel, and the
       exhibit changes to match them.</p>
-    <p className="paragraph">As we go, we choose each of those three behaviors and say what it costs.</p>
+    <p className="paragraph">As we go, we build each of those three behaviors and say what it costs.</p>
   </section>;
 };
