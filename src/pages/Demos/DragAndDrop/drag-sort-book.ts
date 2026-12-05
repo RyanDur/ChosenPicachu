@@ -48,7 +48,7 @@ const makingRoom: DragSortPart = {
   group: 'What we build on it',
   name: 'Making room: as we hover, or on the drop',
   says: dragSortPartListings['making-room'].description,
-  minutes: 2,
+  minutes: 3,
   address: `${tabAddress}making-room/`
 };
 
