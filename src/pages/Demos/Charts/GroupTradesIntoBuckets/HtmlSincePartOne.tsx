@@ -14,9 +14,9 @@ const drawnLine = carve.between(lineFigureSource, '<line className="drawn drawn-
 const barFace = carve.between(barSource, '<rect className="shape side-face"',
   'style={shapes.placed({x, foot, width, height})}/>');
 
-const turnedWedge = carve.elided(carve.elided(
-  carve.between(pieWedgesSource, '<g className="spin"', '`${closing}deg`}}/>'),
-  '<svg x={0}', '`${opening}deg`', '…'), '</svg>', '`${closing}deg`', '…');
+const turnedWedge = carve.elided(carve.elided(carve.elided(
+  carve.between(pieWedgesSource, '<g className="spin"', '</g>'),
+  '<svg x={0}', '`${opening}deg`', '…'), '</svg>', '`${closing}deg`', '…'), '</svg>', '</g>', '…');
 
 const LineMarkup: FC = () => <Piece>
   <PieceCode><InkedLines label="HTML" lines={drawnLine}/></PieceCode>
