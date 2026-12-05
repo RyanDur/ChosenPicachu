@@ -31,6 +31,8 @@ export const HoldTheAloft: FC = () =>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
+        ...carve.elided(carve.unit(sources.dragSort, 'const lifted'), 'pictureTaken: false', 'orderToPutBack',
+          '// … and a flag for the fade, which a later step adds'), lines.blank,
         ...carve.between(sources.dragSort, "case 'lifted':", "case 'lifted':"),
         lines.aside('// the item dispatches its lift; the reducer records which one is held')
       ]}/>
