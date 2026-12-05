@@ -39,10 +39,10 @@ test('a reader of the still table in Vanilla who asks for other numbers finds th
   await market(page).answers();
   await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
   await siteFrame(page).hydrated();
-  const {thisHour} = stillTables.vanilla(page);
+  const {thisHour, showOtherNumbers} = stillTables.vanilla(page);
   await expect(thisHour).toHaveText(market(page).thisHour);
 
-  await page.getByRole('button', {name: 'show other numbers'}).click();
+  await showOtherNumbers();
 
   await expect(thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
 });
