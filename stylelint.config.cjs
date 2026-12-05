@@ -1,5 +1,5 @@
 const {join} = require('node:path');
-const {namedBreakpointsPlugin, phoneQueryCopiesPlugin} = require('./scripts/lint/media.mjs');
+const {namedBreakpointsPlugin} = require('./scripts/lint/media.mjs');
 const {motion} = require('./scripts/lint/motion.mjs');
 const {reducedMotionOnce} = require('./scripts/lint/reduced-motion.mjs');
 const {tokenRead} = require('./scripts/lint/tokens.mjs');
@@ -81,7 +81,6 @@ module.exports = {
   plugins: [
     motion,
     namedBreakpointsPlugin,
-    phoneQueryCopiesPlugin,
     reducedMotionOnce,
     tokenRead,
     'stylelint-declaration-strict-value',
@@ -91,7 +90,6 @@ module.exports = {
   rules: {
     'chosen/compositor-motion': true,
     'chosen/named-breakpoints': [true, {own: ownBreakpoints}],
-    'chosen/phone-query': true,
     'plugin/no-unsupported-browser-features': [true, {
       browsers: supportedBrowsers,
       ignore: [...unneededWhereUnsupported, ...missingOnlyInPartsUnused]

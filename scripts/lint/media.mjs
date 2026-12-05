@@ -21,69 +21,31 @@ const queriesIn = sheetPart => (sheetPart.nodes ?? []).flatMap(child => child.ty
  */
 const spelledOut = query => query
   .toLowerCase()
-  .replace(/\)\s*and\s*\(/g, ') and (')
   .replace(/\s+/g, ' ')
   .replace(/ ?([<>]=?) ?/g, ' $1 ')
-  .replace(/ ?, ?/g, ', ')
   .replace(/\( /g, '(')
   .replace(/ \)/g, ')');
 
-const phoneQueryName = 'chosen/phone-query';
-const phoneQueryMessages = stylelint.utils.ruleMessages(phoneQueryName, {
-  /** @param {string} copy @param {string} inPhoneQuery */
-  stale: (copy, inPhoneQuery) => `"${copy}" copies the phone query by hand, and phoneQuery.ts says "${inPhoneQuery}"`,
-  unread: () => 'phoneQuery.ts holds no phoneQuery written as \'(width <= Npx), (width <= Npx) and (height <= Npx)\', or can\'t be found, so no copy can be checked'
-});
+/**
+ * Every parenthesized group in a query, at any depth, as written.
+ * @param {string} query
+ * @returns {string[]}
+ */
+const groupsIn = query => query.split('').reduce(({open, groups}, char, at) => char === '('
+  ? {open: [...open, at], groups}
+  : char === ')' && open.length > 0
+    ? {open: open.slice(0, -1), groups: [...groups, query.slice(open.at(-1), at + 1)]}
+    : {open, groups}, {open: [], groups: []}).groups;
 
-const wholeShape = /\(width <= \d+px\), \(width <= \d+px\) and \(height <= \d+px\)/g;
-const sidewaysShape = /\(width <= \d+px\) and \(height <= \d+px\)/g;
-const notAPhoneShape = /\(width > \d+px\), \(width > \d+px\) and \(height > \d+px\)/g;
-const notAPhoneRangeShape = /\(width > \d+px\), \(\d+px < width <= \d+px\) and \(height > \d+px\)/g;
-const sidewaysTabletShape = /\(\d+px < width <= \d+px\) and \(height > \d+px\)/g;
-const written = /phoneQuery = '(?<whole>\(width <= (?<upright>\d+px)\), (?<sideways>\(width <= (?<wide>\d+px)\) and \(height <= (?<low>\d+px)\)))'/;
+const sizeWord = String.raw`(?:width|height|inline-size|block-size)\b`;
+const namesASize = new RegExp(String.raw`^(?:min-|max-)?(?:device-)?${sizeWord}`);
+const comparesASize = new RegExp(String.raw`[<>=]=? ?${sizeWord}`);
 
 /**
- * @param {Record<string, string>} parts
- * @returns {{shape: RegExp, phoneQuerySays: string}[]}
+ * @param {string} group
+ * @returns {boolean}
  */
-const copiesOf = ({whole, upright, sideways, wide, low}) => [
-  {shape: wholeShape, phoneQuerySays: whole},
-  {shape: sidewaysShape, phoneQuerySays: sideways},
-  {shape: notAPhoneShape, phoneQuerySays: `(width > ${wide}), (width > ${upright}) and (height > ${low})`},
-  {shape: notAPhoneRangeShape, phoneQuerySays: `(width > ${wide}), (${upright} < width <= ${wide}) and (height > ${low})`},
-  {shape: sidewaysTabletShape, phoneQuerySays: `(${upright} < width <= ${wide}) and (height > ${low})`}
-];
-
-/**
- * @param {Record<string, string>} parts
- * @returns {(copy: string) => boolean}
- */
-const breaksAtTheWideBreakpoint = ({wide}) => copy => copy.includes(`width <= ${wide})`);
-
-/** @type {import('stylelint').Rule} */
-const phoneQueryRule = (primary, {queryIn = join(theSite, 'page', 'phoneQuery.ts')} = {}) => (root, result) => {
-  if (primary !== true) return;
-  const parts = existsSync(queryIn) ? written.exec(readFileSync(queryIn, 'utf8'))?.groups : undefined;
-  if (not(parts)) {
-    stylelint.utils.report({ruleName: phoneQueryName, result, node: root, message: phoneQueryMessages.unread()});
-    return;
-  }
-  const copies = copiesOf(parts);
-  queriesIn(root).filter(({name}) => name === 'media').forEach(media => {
-    const query = spelledOut(media.params);
-    const outsideWholeCopies = query.replace(wholeShape, '').replace(notAPhoneRangeShape, '');
-    const partial = [sidewaysShape, sidewaysTabletShape];
-    const counts = shape => copy => not(partial.includes(shape)) || breaksAtTheWideBreakpoint(parts)(copy);
-    const searched = shape => partial.includes(shape) ? outsideWholeCopies : query;
-    copies.flatMap(({shape, phoneQuerySays}) => [...searched(shape).matchAll(shape)]
-      .map(([copy]) => copy)
-      .filter(copy => copy !== phoneQuerySays && counts(shape)(copy))
-      .map(copy => phoneQueryMessages.stale(copy, phoneQuerySays)))
-      .forEach(message => stylelint.utils.report({ruleName: phoneQueryName, result, node: media, message}));
-  });
-};
-phoneQueryRule.ruleName = phoneQueryName;
-phoneQueryRule.messages = phoneQueryMessages;
+const isASizeFeature = group => namesASize.test(group.slice(1)) || comparesASize.test(group);
 
 const namedBreakpointsName = 'chosen/named-breakpoints';
 const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsName, {
@@ -95,21 +57,22 @@ const namedBreakpointsMessages = stylelint.utils.ruleMessages(namedBreakpointsNa
   gone: sheet => `${sheet} has its own breakpoints listed, and no such sheet exists; take its entry off the list`,
   /** @param {string} name */
   undefinedBreakpoint: name => `${name} is a named breakpoint this rule holds the sheets to, and spacing.css no longer defines it in whole px`,
-  /** @param {string} written */
-  unreadable: written => `${written} is written in a way this rule can't read; write the breakpoint as (width <= N) or (height <= N)`,
-  noBreakpoints: () => 'spacing.css can\'t be found, so no breakpoint can be checked'
+  /** @param {string} feature */
+  unreadable: feature => `${feature} is written in a way this rule can't read; write the breakpoint as (width <= N) or (height <= N)`,
+  noBreakpoints: () => 'spacing.css can\'t be found, so no breakpoint can be checked',
+  /** @param {string} px */
+  phoneQueryUnnamed: px => `phoneQuery.ts breaks at ${px}, which spacing.css doesn't name; name it here, so every sheet's copy is held to it`,
+  phoneQueryUnread: () => 'phoneQuery.ts can\'t be found or holds no phoneQuery string, so its breakpoints can\'t be checked'
 });
 
 const breakpointNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--room-to-stand-open',
   '--phone-held-upright', '--phone-on-its-side'];
 const namedBreakpoint = new RegExp(String.raw`(${breakpointNames.join('|')}):\s*(\d+)px`, 'g');
-const remInAMedia = /\([^)]*\d(?:\.\d+)?rem[^)]*\)/g;
-const sizeFeature = /\([^()]*(?:width|height|inline-size|block-size)[^()]*\)/g;
-const sizeByFunction = /\([^()]*(?:width|height|inline-size|block-size)[^()]*\([^()]*\)[^()]*\)/g;
 const length = String.raw`([\d.]+(?:px|rem|ch|em))`;
-const breakpoint = String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`;
-const queriedBreakpoint = new RegExp(breakpoint, 'g');
-const aReadableBreakpoint = new RegExp(String.raw`^(?:${breakpoint})$`);
+const breakpointSource = String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`;
+const queriedBreakpoint = new RegExp(breakpointSource, 'g');
+const aReadableBreakpoint = new RegExp(String.raw`^(?:${breakpointSource})$`);
+const phoneQueryDeclaration = /phoneQuery = '([^']*)'/;
 
 /**
  * @param {string} measure
@@ -118,16 +81,32 @@ const aReadableBreakpoint = new RegExp(String.raw`^(?:${breakpoint})$`);
 const asBreakpoint = measure => measure.endsWith('rem') ? `${Math.round(parseFloat(measure) * 10)}px` : measure;
 
 /**
- * A media query reads rem at the initial 16px, not the root's 10px, so its rem is refused and never counted.
+ * A media query reads rem at the initial 16px, not the root's 10px, so a media query's rem can't be read.
+ * @param {import('postcss').AtRule} query
+ * @returns {(feature: string) => boolean}
+ */
+const readableIn = ({name}) => feature => aReadableBreakpoint.test(feature) && (name !== 'media' || not(/\drem\b/.test(feature)));
+
+/**
  * @param {import('postcss').AtRule} query
  * @returns {string[]}
  */
-const breakpointsIn = ({name, params}) => [...spelledOut(params).matchAll(queriedBreakpoint)]
-  .flatMap(([, ...lengths]) => lengths.filter(found => is(found))
-    .filter(found => name !== 'media' || not(found.endsWith('rem'))).map(asBreakpoint));
+const sizeFeaturesIn = query => groupsIn(spelledOut(query.params)).filter(isASizeFeature);
+
+/**
+ * @param {import('postcss').AtRule} query
+ * @returns {string[]}
+ */
+const breakpointsIn = query => sizeFeaturesIn(query).filter(readableIn(query))
+  .flatMap(feature => [...feature.matchAll(queriedBreakpoint)])
+  .flatMap(([, ...lengths]) => lengths.filter(found => is(found)).map(asBreakpoint));
 
 /** @type {import('stylelint').Rule} */
-const namedBreakpointsRule = (primary, {breakpointsFrom = join(theSite, 'styles', 'spacing.css'), own = {}} = {}) => (root, result) => {
+const namedBreakpointsRule = (primary, {
+  breakpointsFrom = join(theSite, 'styles', 'spacing.css'),
+  phoneQueryIn = join(theSite, 'page', 'phoneQuery.ts'),
+  own = {}
+} = {}) => (root, result) => {
   if (primary !== true) return;
   if (not(existsSync(breakpointsFrom))) {
     stylelint.utils.report({
@@ -140,12 +119,8 @@ const namedBreakpointsRule = (primary, {breakpointsFrom = join(theSite, 'styles'
   const sheet = relative(theRepo, root.source?.input.file ?? '');
   const ownBreakpoints = own[sheet] ?? [];
   const queries = queriesIn(root);
-  queries.forEach(query => [
-    ...[...spelledOut(query.params).matchAll(sizeFeature)]
-      .filter(([feature]) => not(aReadableBreakpoint.test(feature))),
-    ...spelledOut(query.params).matchAll(sizeByFunction),
-    ...query.name === 'media' ? spelledOut(query.params).matchAll(remInAMedia) : []]
-    .map(([written]) => namedBreakpointsMessages.unreadable(written))
+  queries.forEach(query => sizeFeaturesIn(query).filter(feature => not(readableIn(query)(feature)))
+    .map(namedBreakpointsMessages.unreadable)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   queries.forEach(query => breakpointsIn(query)
     .filter(found => not(named.includes(found)) && not(ownBreakpoints.includes(found)))
@@ -161,6 +136,16 @@ const namedBreakpointsRule = (primary, {breakpointsFrom = join(theSite, 'styles'
       stylelint.utils.report({
         ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.gone(listed)
       }));
+    const phoneQuery = existsSync(phoneQueryIn) ? phoneQueryDeclaration.exec(readFileSync(phoneQueryIn, 'utf8'))?.[1] : undefined;
+    if (not(phoneQuery)) {
+      stylelint.utils.report({
+        ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.phoneQueryUnread()
+      });
+    }
+    [...new Set(phoneQuery?.match(/\d+px/g) ?? [])].filter(px => not(named.includes(px))).forEach(px =>
+      stylelint.utils.report({
+        ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.phoneQueryUnnamed(px)
+      }));
     breakpointNames.filter(name => not(defined.some(([, found]) => found === name))).forEach(name =>
       stylelint.utils.report({
         ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.undefinedBreakpoint(name)
@@ -170,6 +155,5 @@ const namedBreakpointsRule = (primary, {breakpointsFrom = join(theSite, 'styles'
 namedBreakpointsRule.ruleName = namedBreakpointsName;
 namedBreakpointsRule.messages = namedBreakpointsMessages;
 
-export const phoneQueryCopiesPlugin = stylelint.createPlugin(phoneQueryName, phoneQueryRule);
 export const namedBreakpointsPlugin = stylelint.createPlugin(namedBreakpointsName, namedBreakpointsRule);
 export const breakpointsHeld = {names: breakpointNames, sheet: join(theSite, 'styles', 'spacing.css')};
