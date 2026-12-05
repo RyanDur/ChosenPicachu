@@ -1,7 +1,6 @@
 .sortable-list .draggable {
     padding: var(--base-x-4);
     padding-top: var(--base);
-    opacity: 1;
     transition: opacity 50ms;
     display: flex;
     flex-direction: column;

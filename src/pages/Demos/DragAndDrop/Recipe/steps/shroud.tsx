@@ -20,10 +20,10 @@ export const FadeOrigin: FC = () => {
       <Snippet label="TS" lines={[
         ...carve.between(itemSource, 'const {held, gripped} = useDragSort();', 'const {held, gripped} = useDragSort();'), lines.blank,
         ...carve.between(itemSource, 'const fadedWhileHeld', 'const fadedWhileHeld'), lines.blank,
-        ...carve.between(itemSource, "className={classNames('draggable'", "fadedWhileHeld && 'hide', className)}")
+        ...carve.between(itemSource, "className={classNames('draggable'", "fadedWhileHeld && 'left-behind', className)}")
       ]}/>
       <Snippet label="CSS" lines={[
-        ...carve.unit(sources.hideItemCss, '.draggable.hide {'),
+        ...carve.unit(sources.fadingCss, '.left-behind {'),
         lines.aside('/* opacity, not visibility: a card hidden by visibility is out of view, and so is the drag’s source */')
       ]}/>
     </Codes>
