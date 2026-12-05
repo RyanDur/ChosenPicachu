@@ -78,7 +78,7 @@ const released = (sort: DragSort): DragSort => ({
   ...sort,
   order: sort.orderToPutBack.orElse(sort.order),
   report: wentBack(sort).or(() => sort.report),
-  slideStarts: sort.orderToPutBack.map((): SlideStarts => ({})).orElse(sort.slideStarts),
+  slideStarts: wentBack(sort).map((): SlideStarts => ({})).orElse(sort.slideStarts),
   held: nothing(),
   orderToPutBack: nothing(),
   gripped: nothing()
