@@ -6,7 +6,7 @@ const sitePath = '/ChosenPicachu/';
 // A built asset's name carries a hash of its content, and a sample's link carries the commit it was built from. Both
 // change with any commit while the page weighs the same, so both are blanked before two builds are compared.
 const contentHash = /-[\w-]{8}(\.\w+)$/;
-const builtCommit = /\/blob\/(?:[0-9a-f]{40}|main)\//g;
+const builtCommit = /RyanDur\/ChosenPicachu\/blob\/[0-9a-f]{40}\//g;
 
 /**
  * @param {string} text
@@ -15,7 +15,7 @@ const builtCommit = /\/blob\/(?:[0-9a-f]{40}|main)\//g;
  */
 const blanked = (text, assets) => assets
   .reduce((written, asset) => written.replaceAll(asset, asset.replace(contentHash, '$1')), text)
-  .replace(builtCommit, '/blob/COMMIT/');
+  .replace(builtCommit, 'RyanDur/ChosenPicachu/blob/COMMIT/');
 
 /**
  * @param {string} client

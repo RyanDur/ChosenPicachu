@@ -1,4 +1,4 @@
-import {mkdirSync, mkdtempSync, writeFileSync} from 'node:fs';
+import {mkdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pageFiles} from '../lighthouse/page-files.mjs';
@@ -24,25 +24,37 @@ describe('a page file, made comparable across builds', () => {
     expect(pageFiles.blanked('import "./users-server.js"', ['users-server.js'])).toBe('import "./users-server.js"');
   });
 
+  const site = 'https://github.com/RyanDur/ChosenPicachu/blob';
+
   test('should blank the commit a sample links to', () => {
-    expect(pageFiles.blanked(`https://github.com/o/r/blob/${sha}/src/a.ts`, [])).toBe('https://github.com/o/r/blob/COMMIT/src/a.ts');
+    expect(pageFiles.blanked(`${site}/${sha}/src/a.ts`, [])).toBe(`${site}/COMMIT/src/a.ts`);
   });
 
-  test('should blank a sample link built without a commit, which points at main', () => {
-    expect(pageFiles.blanked('https://github.com/o/r/blob/main/src/a.ts', [])).toBe('https://github.com/o/r/blob/COMMIT/src/a.ts');
+  test('should keep a link to main, which a re-pin to a commit changes', () => {
+    expect(pageFiles.blanked(`${site}/main/src/a.ts`, [])).toBe(`${site}/main/src/a.ts`);
   });
 
   test('should keep a link whose path is not a whole commit', () => {
-    expect(pageFiles.blanked('https://github.com/o/r/blob/0123abc/src/a.ts', [])).toBe('https://github.com/o/r/blob/0123abc/src/a.ts');
+    expect(pageFiles.blanked(`${site}/0123abc/src/a.ts`, [])).toBe(`${site}/0123abc/src/a.ts`);
+  });
+
+  test('should keep a commit pinned in another repository', () => {
+    expect(pageFiles.blanked(`https://github.com/RyanDur/sand/blob/${sha}/src/maybe.ts`, []))
+      .toBe(`https://github.com/RyanDur/sand/blob/${sha}/src/maybe.ts`);
   });
 });
 
 describe('the file a page fetched', () => {
-  const client = mkdtempSync(join(tmpdir(), 'page-files-'));
-  mkdirSync(join(client, 'demos', 'z index'), {recursive: true});
-  mkdirSync(join(client, 'assets'));
-  writeFileSync(join(client, 'demos', 'z index', 'index.html'), '');
-  writeFileSync(join(client, 'assets', 'tab-BVNnadoB.js'), '');
+  const client = join(tmpdir(), 'page-files-client');
+
+  beforeAll(() => {
+    mkdirSync(join(client, 'demos', 'z index'), {recursive: true});
+    mkdirSync(join(client, 'assets'), {recursive: true});
+    writeFileSync(join(client, 'demos', 'z index', 'index.html'), '');
+    writeFileSync(join(client, 'assets', 'tab-BVNnadoB.js'), '');
+  });
+
+  afterAll(() => rmSync(client, {recursive: true, force: true}));
 
   test('should be the page document when the address names a page', () => {
     expect(pageFiles.fileOf(client, 'http://localhost:4517/ChosenPicachu/demos/z%20index/'))

@@ -3,8 +3,13 @@ on:
   pull_request:
     branches:
       - main
+  # A pull request audits only the pages it changes, so main is audited whole each night: Lighthouse's action and the
+  # runner's Chrome aren't pinned, and a newer one can move a page no pull request touched
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
 concurrency:
-  group: checks-${{ github.event.pull_request.number }}
+  group: checks-${{ github.event.pull_request.number || github.event_name }}
   cancel-in-progress: true
 jobs:
   changes:
@@ -184,6 +189,11 @@ jobs:
         run: |
           every() { node --import ./scripts/node/imports-like-vite.mjs scripts/lighthouse/audited.mjs; }
           changes() {
+            if [ -z "$BASE" ]; then
+              echo "A run on main audits every page" >> "$GITHUB_STEP_SUMMARY"
+              every
+              return
+            fi
             git fetch --no-tags --depth=1 origin "$BASE" || return 1
             if git diff --name-only "$BASE" HEAD | grep -qE '^(lighthouserc\.json|e2e/pages\.ts|scripts/lighthouse/|package-lock\.json|patches/|\.nvmrc|\.github/workflows/checks\.yml)'; then
               echo "This pull request changes how pages are measured or which are, so every page is audited" >> "$GITHUB_STEP_SUMMARY"
@@ -273,7 +283,7 @@ jobs:
   review:
     needs: [changes, build_test]
     if: >-
-      !cancelled() && needs.changes.result == 'success'
+      github.event_name == 'pull_request' && !cancelled() && needs.changes.result == 'success'
       && contains(fromJSON('["success", "skipped"]'), needs.build_test.result)
     runs-on: ubuntu-26.04
     permissions:
