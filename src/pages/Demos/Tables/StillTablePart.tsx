@@ -37,6 +37,9 @@ import stillTableInItsWorldPath from './StillTableInItsWorld.tsx?path';
 import columnWidthsChoicePath from './ColumnWidthsChoice.tsx?path';
 import numbersChoicePath from './NumbersChoice.tsx?path';
 import useChosenForTheTablePath from './useChosenForTheTable.ts?path';
+import theReadersChoicesPath from './theReadersChoices.ts?path';
+import stillTableAsChosenPath from './StillTableAsChosen.tsx?path';
+import tableFramePath from './Frame/TableFrame.tsx?path';
 import stillFramePath from './Builds/StillTable/Vanilla/still-frame.ts?path';
 import tableSnapshotPath from './Builds/StillTable/table-snapshot.ts?path';
 import snapshotHookSource from './useMarketSnapshot.ts?sample';
@@ -259,10 +262,12 @@ const fetchCode = [snapshotPath, recentTradesSource.path, tradeTotalsSource.path
 const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, headerCellLookSource.path, rowHeaderLookSource.path, numberCellLookSource.path,
     snapshotHookSource.path, ...fetchCode, numberSetsPath, stillTableInItsWorldPath, columnWidthsChoicePath,
-    numbersChoicePath, useChosenForTheTablePath, stillCss.path, stillPartCssPath, surfaceCssPath],
+    numbersChoicePath, theReadersChoicesPath, stillTableAsChosenPath, useChosenForTheTablePath, stillCss.path,
+    stillPartCssPath, surfaceCssPath],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
-    marketRefusalPath, shownNumbersPath, storePath, choicesMessagePath, choicesAppliedMessagePath, readerSettingsPath,
-    ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, stillPartCssPath, surfaceCssPath]
+    marketRefusalPath, shownNumbersPath, storePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
+    readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, stillPartCssPath,
+    surfaceCssPath]
 };
 
 const TheCode: FC = () => {
