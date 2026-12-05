@@ -1,9 +1,20 @@
 import {FC} from 'react';
-import {Navigate} from 'react-router';
+import {Navigate, Path, useLocation} from 'react-router';
+import {Maybe, nothing} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {MovedAddress} from './moved-address';
+import {useSearchParamsOnceHydrated} from '@navigation/search-params';
+import {movers} from './movers';
+import {retiredChoices} from './retired-choices';
+import {useLiveChoices} from './useLiveChoices';
+import {movedAddress} from './movedAddress';
 
-export const MovesOn: FC<{to: MovedAddress}> = ({to}) => {
+export const MovesOn: FC = () => {
+  const {pathname, hash} = useLocation();
+  const params = useSearchParamsOnceHydrated();
   const hydrated = useHydrated();
-  return hydrated && to.whenMoved(place => <Navigate replace to={place}/>);
+  const moved = movers
+    .reduce((first: Maybe<Path>, mover) => first.or(() => mover.movedFrom(pathname, params, hash)), nothing())
+    .map(place => ({...place, search: retiredChoices.searchWithout(new URLSearchParams(place.search))}));
+  useLiveChoices(retiredChoices, moved.isNothing);
+  return hydrated && movedAddress(moved).whenMoved(place => <Navigate replace to={place}/>);
 };
