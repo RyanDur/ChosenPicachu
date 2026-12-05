@@ -41,8 +41,8 @@ const BarPlaces: FC = () => <Piece>
 
 const SidesCounted: FC = () => <Piece>
   <PieceCode><InkedLines label="TS" lines={carve.unit(tallySource, 'const add: ')}/></PieceCode>
-  <PieceNote when="Runs for every trade.">Counts one trade on its side. If the taker bought, the trade’s size is added
-    to bought. Otherwise it is added to sold.</PieceNote>
+  <PieceNote when="Runs for every trade.">Counts one trade on its side. If the trader who took a waiting order
+    was buying, the trade’s size is added to bought. Otherwise it is added to sold.</PieceNote>
 </Piece>;
 
 const PressureCounted: FC = () => <>
