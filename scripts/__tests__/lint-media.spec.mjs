@@ -65,6 +65,14 @@ describe('chosen/phone-query', () => {
     expect(await phoneWarnings('@media (width <= 900px) and (height <= 500px) {}')).toEqual([]);
   });
 
+  it('should leave a sideways breakpoint of its own alone when its height is phoneQuery\'s low line', async () => {
+    expect(await phoneWarnings('@media (width <= 1547px) and (height <= 600px) {}')).toEqual([]);
+  });
+
+  it('should leave a sideways breakpoint of its own alone when its width is phoneQuery\'s upright line', async () => {
+    expect(await phoneWarnings('@media (width <= 600px) and (height <= 500px) {}')).toEqual([]);
+  });
+
   it('should refuse a whole copy that shares no line with phoneQuery', async () => {
     expect(await phoneWarnings('@media (width <= 640px), (width <= 1200px) and (height <= 640px) {}')).toHaveLength(1);
   });
