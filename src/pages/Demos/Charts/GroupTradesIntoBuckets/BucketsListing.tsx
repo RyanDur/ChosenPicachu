@@ -8,8 +8,7 @@ import pieSource from '../Pie/pie-shapes.ts?sample';
 import tallySource from '../tally.ts?sample';
 import pressureSource from '../Pressure/pressure-shapes.ts?sample';
 import candleShapesSource from '../Candles/candle-shapes.ts?sample';
-import {chartKinds} from '../chart-kinds';
-import {useControls} from '../../Controls';
+import {useChosenChart} from './useChosenChart';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
 
@@ -104,7 +103,7 @@ const PieCut: FC = () => <>
 </>;
 
 export const BucketsListing: FC = () => {
-  const {builds} = useControls();
+  const chosenChart = useChosenChart();
   return <><AnnotatedListing heading="Script · what it means, and when it runs">
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'export type Candle')}/></PieceCode>
@@ -135,12 +134,12 @@ export const BucketsListing: FC = () => {
         there is a newest candle yet. If the trade belongs to that candle, the candle is replaced by the folded one. If
         not, the trade opens a new candle.</PieceNote>
     </Piece>
-    {chartKinds.match(builds, {
+    {chosenChart.drawn({
       price: () => <LinePlaces/>,
       candles: () => <CandlesScaled/>,
       pressure: () => <PressureCounted/>,
       pie: () => <PieCut/>
-    }).orNull()}
+    })}
   </AnnotatedListing>
   <WorkingCode paths={[
     candlesSource.path,

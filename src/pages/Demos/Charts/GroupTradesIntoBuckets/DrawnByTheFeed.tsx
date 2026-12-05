@@ -2,9 +2,8 @@ import {FC, PropsWithChildren} from 'react';
 import {ConnectionChoice, useFeed} from '../OpenASocket';
 import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../DrawTheChart';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartKinds} from '../chart-kinds';
 import {chartsBook} from '../charts-book';
-import {useControls} from '../../Controls';
+import {useChosenChart} from './useChosenChart';
 import {theBuckets} from './the-buckets';
 import {BucketsListing} from './BucketsListing';
 
@@ -24,7 +23,7 @@ const TradesSoFar: FC = () => {
 };
 
 export const DrawnByTheFeed: FC = () => {
-  const {builds} = useControls();
+  const chosenChart = useChosenChart();
   return <section className="exhibit-telling">
     <p className="paragraph">Now the script works out each bucket’s numbers on every trade, where <DemoLink
       to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> had them fixed. The
@@ -32,12 +31,12 @@ export const DrawnByTheFeed: FC = () => {
       slides to its new place by itself.</p>
     <ConnectionChoice/>
     <FeedDrawnCharts>
-      {chartKinds.match(builds, {
+      {chosenChart.drawn({
         price: () => <LineFigure/>,
         candles: () => <CandlesFigure/>,
         pressure: () => <PressureFigure/>,
         pie: () => <PieFigure/>
-      }).orNull()}
+      })}
     </FeedDrawnCharts>
     <BucketsListing/>
     <TradesSoFar/>
