@@ -11,12 +11,12 @@ const lastWordOfLine = /^(.*\S)( +)([^\s<>{}]+)$/;
 const firstWordOfLine = /^([^\s<>{}]+) +(\S.*)$/;
 const breakThenWord = /^[ \t]*\n\s*[\p{L}\p{N}]/u;
 const wordThenBreak = /[\p{L}\p{N}][ \t]*\n\s*$/u;
-const breakAtTheEnd = /[ \t]*(?:\r?\n[ \t]*)+$/;
+const breakAtTheEnd = /[^\S\r\n]*(?:\r?\n[^\S\r\n]*)+$/;
 const breakAtTheStart = /^[ \t]*\r?\n/;
-const proseOnTheLine = /^[ \t]*\S/;
+const proseOnTheLine = /^[ \t]*[^ \t\r\n]/;
 const spacesOnly = /^[ \t]+$/;
 const everyBreak = /[ \t]*\r?\n[ \t]*/g;
-const whitespaceOnly = /^\s*$/;
+const whitespaceOnly = /^[ \t\r\n]*$/;
 
 /** A space held in `{' '}` at a line's end, which JSX needs only because the break sits beside an element. */
 /** @type {import('eslint').Rule.RuleModule} */
@@ -43,6 +43,12 @@ const breaksBetweenWords = {
      * @returns {boolean}
      */
     const heldAtLineEnd = token => token.value === "' '" && spaceClosedAtLineEnd.test(source.text.slice(token.range[1]));
+    /**
+     * @param {number} line
+     * @returns {boolean}
+     */
+    const heldSpaceEndsLine = line => line >= 1
+      && source.ast.tokens.some(token => heldAtLineEnd(token) && token.loc.end.line === line);
     /**
      * @param {number} line
      * @returns {boolean}
@@ -91,7 +97,6 @@ const breaksBetweenWords = {
      */
     const rendersNothing = node => node.type === 'JSXText' && whitespaceOnly.test(node.value);
     /**
-     * The element, or the inline element around it, after which the sentence carries on
      * @param {any} element
      * @returns {import('@ryandur/sand').Maybe<any>}
      */
@@ -152,7 +157,8 @@ const breaksBetweenWords = {
           context.report({
             node: text,
             messageId: 'beside',
-            fix: fits(lineOnceJoined, stringsOn(lineOfTheBreak.line) || stringsOn(lineOfTheProse.line))
+            fix: not(heldSpaceEndsLine(lineOfTheBreak.line - 1))
+              && fits(lineOnceJoined, stringsOn(lineOfTheBreak.line) || stringsOn(lineOfTheProse.line))
               ? fixer => fixer.removeRange([breakStart, text.range[1]])
               : null
           });
@@ -176,6 +182,7 @@ const breaksBetweenWords = {
         const nextAt = held.range[1] + lineBreak[0].length;
         const nextLineNumber = source.getLocFromIndex(nextAt).line;
         const nextLineIndent = lineBreak[1];
+        const newline = lineBreak[0].includes('\r') ? '\r\n' : '\n';
         const proseIndent = textBeforeSpace.match(indentOfLine)[0];
         const nextLineText = source.lines[nextLineNumber - 1].trimStart();
         const lineStart = held.range[0] - textBeforeSpace.length;
@@ -191,7 +198,7 @@ const breaksBetweenWords = {
           const [, kept, , word] = wordBeforeBreak;
           moves.push({
             lines: [[kept, stringOnThisLine, textBeforeSpace.length], [`${proseIndent}${word} ${nextLineText}`, stringOnNextLine, 0]],
-            fix: fixer => fixer.replaceTextRange([lineStart + kept.length, nextAt], `\n${proseIndent}${word} `)
+            fix: fixer => fixer.replaceTextRange([lineStart + kept.length, nextAt], `${newline}${proseIndent}${word} `)
           });
         }
 
@@ -200,7 +207,7 @@ const breaksBetweenWords = {
           const [, word, rest] = wordAfterBreak;
           moves.push({
             lines: [[`${textBeforeSpace} ${word}`, stringOnThisLine, 0], [`${nextLineIndent}${rest}`, stringOnNextLine, nextLineIndent.length + nextLineText.length]],
-            fix: fixer => fixer.replaceTextRange([held.range[0], nextAt + word.length + 1], ` ${word}\n${nextLineIndent}`)
+            fix: fixer => fixer.replaceTextRange([held.range[0], nextAt + word.length + 1], ` ${word}${newline}${nextLineIndent}`)
           });
         }
 
