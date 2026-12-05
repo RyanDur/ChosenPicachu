@@ -2,10 +2,10 @@ import {FC} from 'react';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {MotionDial} from '../../../Controls';
-import {Codes, Mdn, Says, Snippet, DialStep, StepHeading, Want, Words, lines, carve} from '../../../Recipe';
+import {Codes, Mdn, Says, Snippet, DialStep, StepHeading, Want, Words, lines, carve, Sample} from '../../../Recipe';
 import {sources} from './sources';
 
-export const SlideCrossed: FC = () =>
+export const SlideCrossed: FC<{listSource: Sample}> = ({listSource}) =>
   <DialStep>
     <StepHeading title="Slide the crossed item into place"><MotionDial name="native-motion"/></StepHeading>
     <Words>
@@ -31,7 +31,9 @@ export const SlideCrossed: FC = () =>
     <Codes>
       <Snippet label="TS" lines={[
         ...carve.unit(sources.slideStarts, 'const afterCrossing'), lines.blank,
-        ...carve.unit(sources.dragSort, 'const crossed')
+        ...carve.unit(sources.dragSort, 'const crossed'), lines.blank,
+        ...carve.unit(sources.itemSlide, 'export const itemSlide'), lines.blank,
+        ...carve.between(listSource, 'const slide = itemSlide(', 'style={slide.startingPlace()}')
       ]}/>
       <Snippet label="CSS" lines={[
         ...carve.unit(sources.sortableListCss, '.sliding-in {'), lines.blank,
