@@ -4,14 +4,14 @@ import {render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {appAddress} from '@__test_support/address';
 import * as schema from 'schemawax';
-import {numberParam, renamedNames, useSearchParamsObject} from '@navigation/search-params';
+import {numberParam, renamedNames, useDecodedSearchParams} from '@navigation/search-params';
 import {RenamingAsWritten} from '@navigation/renaming';
 import {StartedAgainOnceHydrated} from '@navigation/search-params/__test_support/StartedAgainOnceHydrated';
 import {decodedParams} from '@navigation/search-params/__test_support/decodedParams';
 import {useHydrated} from '@components';
 
 const Probe: FC = () => {
-  const {page, tab} = useSearchParamsObject({page: numberParam, tab: schema.string}, {page: 1, tab: 'aic'});
+  const {page, tab} = useDecodedSearchParams({page: numberParam, tab: schema.string}, {page: 1, tab: 'aic'});
   return <output aria-label="decoded">{JSON.stringify({page, tab})}</output>;
 };
 
@@ -38,11 +38,16 @@ describe('search params are decoded, never trusted', () => {
     probeAt('?page=banana&tab=harvard');
     expect(decodedParams.read()).toEqual({page: 1, tab: 'harvard'});
   });
+
+  it('should read the first value of a param the address repeats', () => {
+    probeAt('?tab=harvard&page=3&tab=met');
+    expect(decodedParams.read()).toEqual({page: 3, tab: 'harvard'});
+  });
 });
 
 const HarvardWithoutThePage: FC = () => {
-  const {updateSearchParams} = useSearchParamsObject({page: numberParam, tab: schema.string});
-  return <button type="button" onClick={() => updateSearchParams({tab: 'harvard'}, {without: ['page']})}>Harvard</button>;
+  const {keep} = useDecodedSearchParams({page: numberParam, tab: schema.string});
+  return <button type="button" onClick={() => keep({tab: 'harvard'}, {without: ['page']})}>Harvard</button>;
 };
 
 describe('search params change in one step', () => {
@@ -58,7 +63,7 @@ describe('search params change in one step', () => {
 });
 
 const MuseumsDrawnOnceHydrated: FC<{drew: (museum: string) => void}> = ({drew}) => {
-  const {'gallery-tab': museum} = useSearchParamsObject({'gallery-tab': schema.string}, {'gallery-tab': 'aic'});
+  const {'gallery-tab': museum} = useDecodedSearchParams({'gallery-tab': schema.string}, {'gallery-tab': 'aic'});
   const hydrated = useHydrated();
   useEffect(() => {
     if (hydrated) drew(museum);
@@ -89,13 +94,13 @@ describe('an address saved with an old name', () => {
 });
 
 const ThePageDropped: FC = () => {
-  const {removeSearchParams} = useSearchParamsObject({page: numberParam});
-  return <button type="button" onClick={() => removeSearchParams(['page'])}>Drop the page</button>;
+  const {drop} = useDecodedSearchParams({page: numberParam});
+  return <button type="button" onClick={() => drop(['page'])}>Drop the page</button>;
 };
 
 const HarvardChosen: FC = () => {
-  const {updateSearchParams} = useSearchParamsObject({tab: schema.string});
-  return <button type="button" onClick={() => updateSearchParams({tab: 'harvard'})}>Harvard</button>;
+  const {keep} = useDecodedSearchParams({tab: schema.string});
+  return <button type="button" onClick={() => keep({tab: 'harvard'})}>Harvard</button>;
 };
 
 describe('search params keep every pair they are not asked to change', () => {

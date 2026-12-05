@@ -3,7 +3,7 @@ import * as schema from 'schemawax';
 import {is, not} from '@ryandur/sand';
 import {classNames, useHydrated} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {useSearchParamsObject} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
@@ -95,7 +95,7 @@ const comparedWith = {
 };
 
 export const MenuInTheTopLayer: FC = () => {
-  const {'demos-card-one-z': cardOneZ, updateSearchParams, removeSearchParams} = useSearchParamsObject({
+  const {'demos-card-one-z': cardOneZ, keep, drop} = useDecodedSearchParams({
     'demos-card-one-z': schema.literalUnion('9999')
   });
   const raised = is(cardOneZ);
@@ -151,8 +151,8 @@ export const MenuInTheTopLayer: FC = () => {
       <label className="raise-card-one reachable">
         <input type="checkbox" checked={raised} disabled={not(hydrated)}
           onChange={({currentTarget}) => currentTarget.checked
-            ? updateSearchParams({'demos-card-one-z': '9999'})
-            : removeSearchParams(['demos-card-one-z'])}/>
+            ? keep({'demos-card-one-z': '9999'})
+            : drop(['demos-card-one-z'])}/>
         <span>Curious whether a z-index changes any of this? Give card one <code
           className="monospaced">z-index: 9999</code>.</span>
       </label>

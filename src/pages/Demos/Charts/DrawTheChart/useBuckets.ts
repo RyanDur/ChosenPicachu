@@ -1,5 +1,5 @@
 import {not} from '@ryandur/sand';
-import {useSearchParamsObject} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/search-params';
 import {boundedNumberParam} from '@navigation/search-params/bounded';
 import {Drawing, handDrawn} from './hand-drawn';
 import {CandlesDrawing, handDrawnCandles} from './hand-drawn-candles';
@@ -19,7 +19,7 @@ type Buckets = {
 };
 
 export const useBuckets = (): Buckets => {
-  const {'demos-buckets': bucketsDrawn, updateSearchParams, removeSearchParams} = useSearchParamsObject(
+  const {'demos-buckets': bucketsDrawn, keep, drop} = useDecodedSearchParams(
     {'demos-buckets': boundedNumberParam(handDrawn.fewest, handDrawn.most)},
     {'demos-buckets': handDrawn.fewest});
   const allDrawn = bucketsDrawn === handDrawn.most;
@@ -31,8 +31,8 @@ export const useBuckets = (): Buckets => {
     pie: handDrawnPie.ofBuckets(bucketsDrawn),
     allDrawn,
     addTheNextBucket: () => {
-      if (not(allDrawn)) updateSearchParams({'demos-buckets': bucketsDrawn + 1});
+      if (not(allDrawn)) keep({'demos-buckets': bucketsDrawn + 1});
     },
-    startAgain: () => removeSearchParams(['demos-buckets'])
+    startAgain: () => drop(['demos-buckets'])
   };
 };

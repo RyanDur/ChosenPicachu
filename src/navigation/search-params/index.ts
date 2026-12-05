@@ -1,5 +1,6 @@
 export {numberParam} from './numberParam';
 export {useSearchParamsObject} from './useSearchParamsObject';
+export {useDecodedSearchParams} from './useDecodedSearchParams';
 export {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
 export {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 export {addressQuery} from './address-query';
