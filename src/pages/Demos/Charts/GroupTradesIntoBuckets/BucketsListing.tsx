@@ -25,8 +25,8 @@ const LinePlaces: FC = () => <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={scaling}/></PieceCode>
     <PieceNote when="Runs each time a trade arrives.">Builds the two scales once for each drawing, then runs them for
-      every point. The width, the height and the headroom come in from the drawing. The highest price lands at the
-      top and the lowest at the bottom. Across, the buckets sit in order, with room left at the right for two more.
+      every point. The width, the height and the headroom, the room at the right for two more buckets, come in from
+      the drawing. The highest price lands at the top and the lowest at the bottom. Across, the buckets sit in order.
       When every price is the same, the line runs across the middle.</PieceNote>
   </Piece>
   <Piece>
