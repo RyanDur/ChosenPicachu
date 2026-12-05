@@ -64,7 +64,7 @@ export const TheListThatTakesADrop: FC = () => {
       <p className="caption uppercase" aria-hidden="true">The items</p>
       <PillGlider label="The items" name="the-items" choices={choices} chosen={items} onChosen={choose}/>
       <ThreeItemsBehavior.Provider value={behaviors[items]}>
-        <ThreeItemsContext><ThreeItemsWindow/></ThreeItemsContext>
+        <ThreeItemsContext><ThreeItemsWindow instruction="drag one item onto another"/></ThreeItemsContext>
       </ThreeItemsBehavior.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[items]}/>

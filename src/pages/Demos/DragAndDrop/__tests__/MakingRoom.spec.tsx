@@ -8,10 +8,10 @@ import {makingRoom, theOrderChanges} from '@pages/Demos/DragAndDrop/__test_suppo
 const makingRoomAt = 'drag-and-drop/making-room';
 
 describe('the drag sort tab’s fourth part, making room, on its own page', () => {
-  test('should say in its head that it is part 4 of 4', async () => {
+  test('should say in its head that it is part 4 of 5', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
 
-    expect(await makingRoom.place()).toHaveTextContent('Drag sort · part 4 of 4');
+    expect(await makingRoom.place()).toHaveTextContent('Drag sort · part 4 of 5');
   });
 
   test('should be the current part in the parts list', async () => {
@@ -29,12 +29,12 @@ describe('the drag sort tab’s fourth part, making room, on its own page', () =
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-order-changes'));
   });
 
-  test('should lead on to the charts tab', async () => {
+  test('should lead on to the item left behind', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
 
-    await pageFoot.follow('Next tab: Charts');
+    await pageFoot.follow('Next: 5. The item left behind: keep it or hide it');
 
-    expect(appAddress.shown()).toBe(demosAt('charts'));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-item-left-behind'));
   });
 });
 
