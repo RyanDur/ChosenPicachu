@@ -24,7 +24,7 @@ const stand = (exchange = environment): Window => {
 const setOne = ['702', '371', '331', '31.45', '$97,356.80', '+$31.70'];
 
 describe('the still frame', () => {
-  test('shows a dash for every number, and says it is busy, until the market answers', async () => {
+  test('should show a dash for every number, and say it is busy, until the market answers', async () => {
     tradeHistoryKeepsQuiet();
     stand();
 
@@ -32,7 +32,7 @@ describe('the still frame', () => {
     expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
   });
 
-  test('fills its numbers from the market’s recent trades', async () => {
+  test('should fill its numbers from the market’s recent trades', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     stand();
 
@@ -40,7 +40,7 @@ describe('the still frame', () => {
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
   });
 
-  test('says under the table that the market didn’t answer when it refuses', async () => {
+  test('should say under the table that the market didn’t answer when it refuses', async () => {
     tradeHistoryRefuses();
     stand();
 
@@ -48,7 +48,7 @@ describe('the still frame', () => {
     expect(stillTable.numberAt('this hour', 'trades')).toBe('—');
   });
 
-  test('keeps its dashes and says nothing when no market is configured', () => {
+  test('should keep its dashes and say nothing when no market is configured', () => {
     stand({...environment, tradeHistory: ''});
 
     expect(stillTable.numberAt('this hour', 'trades')).toBe('—');
@@ -56,7 +56,7 @@ describe('the still frame', () => {
     expect(stillTable.lineUnder()).toHaveTextContent('');
   });
 
-  test('fills its numbers from the set the page says the reader pressed', () => {
+  test('should fill its numbers from the set the page says the reader pressed', () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
 
@@ -65,7 +65,7 @@ describe('the still frame', () => {
     expect(stillTable.numbersOf('this hour')).toEqual(setOne);
   });
 
-  test('sizes its columns by what is in them when the page says the reader chose sized', () => {
+  test('should size its columns by what is in them when the page says the reader chose sized', () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
 
@@ -74,7 +74,7 @@ describe('the still frame', () => {
     expect(stillTable.drawn()).toHaveClass('columns-sized-by-content');
   });
 
-  test('lets the style sheet deal its columns when the page says the reader changed to dealt', () => {
+  test('should let the style sheet deal its columns when the page says the reader changed to dealt', () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
     framedPage.says(framed, {widths: 'sized', numbers: 'set-1'});
@@ -84,7 +84,7 @@ describe('the still frame', () => {
     expect(stillTable.drawn()).not.toHaveClass('columns-sized-by-content');
   });
 
-  test('pays no heed to the choices from anywhere but its page', () => {
+  test('should pay no heed to the choices from anywhere but its page', () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
 
@@ -93,7 +93,7 @@ describe('the still frame', () => {
     expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
   });
 
-  test('says it is no longer busy once the page says a set, while the market is still quiet', async () => {
+  test('should say it is no longer busy once the page says a set, while the market is still quiet', async () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
 
@@ -102,7 +102,7 @@ describe('the still frame', () => {
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
   });
 
-  test('takes away the line saying the market didn’t answer once the page says a set', async () => {
+  test('should take away the line saying the market didn’t answer once the page says a set', async () => {
     tradeHistoryRefuses();
     const framed = stand();
     expect(await stillTable.refusal()).toBeInTheDocument();
@@ -112,7 +112,7 @@ describe('the still frame', () => {
     expect(stillTable.refusalShown()).not.toBeInTheDocument();
   });
 
-  test('tells its page it has applied the reader’s choices', async () => {
+  test('should tell its page it has applied the reader’s choices', async () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
     const tablesWhenHeard = framedPage.heardItApplied(framed);
@@ -123,7 +123,7 @@ describe('the still frame', () => {
       .toContainEqual(setOne));
   });
 
-  test('keeps an earlier frame’s table as it was when the page speaks to a later frame', () => {
+  test('should keep an earlier frame’s table as it was when the page speaks to a later frame', () => {
     tradeHistoryKeepsQuiet();
     stand();
     const earlierTable = stillTable.drawn();
