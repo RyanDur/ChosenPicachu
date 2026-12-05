@@ -66,3 +66,30 @@ describe('the file a page fetched', () => {
       .toBe(join(client, 'assets', 'tab-BVNnadoB.js'));
   });
 });
+
+describe('a page made comparable across builds', () => {
+  const builds = mkdtempSync(join(tmpdir(), 'page-fingerprints-'));
+  const page = 'http://localhost:4517/ChosenPicachu/assets/';
+  const built = (name, files) => {
+    const client = join(builds, name);
+    mkdirSync(join(client, 'assets'), {recursive: true});
+    Object.entries(files).forEach(([file, text]) => writeFileSync(join(client, 'assets', file), text));
+    return client;
+  };
+
+  afterAll(() => rmSync(builds, {recursive: true, force: true}));
+
+  test('should read the same when the builds differ only in content hashes and the commit', () => {
+    const head = built('head-same', {'tab-AAAAAAAA.js': `import "./part-BBBBBBBB.js"; //RyanDur/ChosenPicachu/blob/${sha}/a`, 'part-BBBBBBBB.js': 'x'});
+    const base = built('base-same', {'tab-CCCCCCCC.js': `import "./part-DDDDDDDD.js"; //RyanDur/ChosenPicachu/blob/${'f'.repeat(40)}/a`, 'part-DDDDDDDD.js': 'x'});
+    expect(pageFiles.fingerprint(head, [`${page}tab-AAAAAAAA.js`, `${page}part-BBBBBBBB.js`]))
+      .toBe(pageFiles.fingerprint(base, [`${page}tab-CCCCCCCC.js`, `${page}part-DDDDDDDD.js`]));
+  });
+
+  test('should read differently when any file the page fetched differs', () => {
+    const head = built('head-grown', {'tab-AAAAAAAA.js': 'import "./part-BBBBBBBB.js"', 'part-BBBBBBBB.js': 'xy'});
+    const base = built('base-grown', {'tab-CCCCCCCC.js': 'import "./part-DDDDDDDD.js"', 'part-DDDDDDDD.js': 'x'});
+    expect(pageFiles.fingerprint(head, [`${page}tab-AAAAAAAA.js`, `${page}part-BBBBBBBB.js`]))
+      .not.toBe(pageFiles.fingerprint(base, [`${page}tab-CCCCCCCC.js`, `${page}part-DDDDDDDD.js`]));
+  });
+});

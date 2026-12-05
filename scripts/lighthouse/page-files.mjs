@@ -1,4 +1,5 @@
-import {existsSync, statSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
 import {join} from 'node:path';
 
 const sitePath = '/ChosenPicachu/';
@@ -26,4 +27,16 @@ const fileOf = (client, address) => {
   return existsSync(path) && statSync(path).isDirectory() ? join(path, 'index.html') : path;
 };
 
-export const pageFiles = {sitePath, blanked, fileOf};
+/**
+ * @param {string} client
+ * @param {readonly string[]} addresses
+ * @returns {string}
+ */
+const fingerprint = (client, addresses) => {
+  const assets = readdirSync(join(client, 'assets'));
+  const files = addresses.map(address => fileOf(client, address)).filter(existsSync);
+  const texts = files.map(file => blanked(readFileSync(file, 'utf8'), assets)).sort();
+  return createHash('sha256').update(texts.join('\0')).digest('hex');
+};
+
+export const pageFiles = {sitePath, blanked, fileOf, fingerprint};
