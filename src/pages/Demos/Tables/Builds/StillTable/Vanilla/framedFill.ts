@@ -10,6 +10,8 @@ import {ShownNumbers, ShownNumbersAction, shownNumbers} from './shownNumbers';
 
 type Shown = Store<ShownNumbers, ShownNumbersAction>;
 
+type Stop = () => void;
+
 type Framed = {readonly framed: Window; readonly table: HTMLTableElement; readonly status: Element};
 
 const show = ({table, status}: Framed, {rows, busy, refused}: Snapshot): void => {
@@ -33,20 +35,22 @@ const hearing = (framing: Framed, shown: Shown) => (heard: MessageEvent): void =
   }
 };
 
-const stand = (framing: Framed, exchange: Exchange): void => {
+const stand = (framing: Framed, exchange: Exchange): Stop => {
   const shown = store({slice: shownNumbers.slice});
   shown.subscribe((_, current) => show(framing, shownNumbers.snapshotOf(current())));
-  framing.framed.addEventListener('message', hearing(framing, shown));
+  const listening = new AbortController();
+  framing.framed.addEventListener('message', hearing(framing, shown), {signal: listening.signal});
   marketFill.ask(exchange, {
     arrived: rows => shown.dispatch(shownNumbers.marketAnswered(rows)),
     refused: () => shown.dispatch(shownNumbers.marketRefused()),
     unasked: () => shown.dispatch(shownNumbers.noMarketToAsk())
   });
+  return () => listening.abort();
 };
 
-const into = (document: Document, exchange: Exchange): void => {
-  maybe(document.defaultView).map(framed => maybe(document.querySelector('table')).map(table =>
-    maybe(document.querySelector('output')).map(status => stand({framed, table, status}, exchange))));
-};
+const into = (document: Document, exchange: Exchange): Stop =>
+  maybe(document.defaultView).mBind(framed => maybe(document.querySelector('table')).mBind(table =>
+    maybe(document.querySelector('output')).map(status => stand({framed, table, status}, exchange))))
+    .orElse(() => undefined);
 
 export const framedFill = {into};

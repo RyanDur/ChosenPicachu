@@ -12,7 +12,7 @@ const refusal = 'The market didn’t answer. Reload to try again.';
 
 const stand = (exchange = environment): void => {
   document.body.innerHTML = stillHtml;
-  framedFill.into(document, exchange);
+  onTestFinished(framedFill.into(document, exchange));
 };
 
 const thePageSays = (choices: ReaderChoices, origin = window.origin): void => {
@@ -105,12 +105,25 @@ describe('the still frame', () => {
     tradeHistoryKeepsQuiet();
     stand();
     const numbersWhenTold: string[][] = [];
+    const listening = new AbortController();
+    onTestFinished(() => listening.abort());
     window.addEventListener('message', ({data}) => {
       if (readerChoseApplied.heard(data)) numbersWhenTold.push(stillTable.numbersOf('this hour'));
-    });
+    }, {signal: listening.signal});
 
     thePageSays({widths: 'sized', numbers: 'set-1'});
 
     await waitFor(() => expect(numbersWhenTold).toContainEqual(setOne));
+  });
+
+  test('no longer hears its page once it is stopped', () => {
+    tradeHistoryKeepsQuiet();
+    document.body.innerHTML = stillHtml;
+    const stop = framedFill.into(document, environment);
+
+    stop();
+    thePageSays({widths: 'sized', numbers: 'set-1'});
+
+    expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
   });
 });
