@@ -36,7 +36,8 @@ describe('the still frame', () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     stand();
 
-    await waitFor(() => expect(stillTable.numbersOf('this hour')).toEqual(['4', '3', '1', '0.41', '$50,001.93', '+$3.00']));
+    await waitFor(() => expect(stillTable.numbersOf('this hour'))
+      .toEqual(['4', '3', '1', '0.41', '$50,001.93', '+$3.00']));
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
   });
 
