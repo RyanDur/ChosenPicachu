@@ -32,6 +32,7 @@ import {StillExhibit} from './StillExhibit';
 import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {StillTableInItsWorld} from './StillTableInItsWorld';
 import {ColumnWidthsChoice} from './ColumnWidthsChoice';
+import {NumbersChoice} from './NumbersChoice';
 import {WhatTheColumnsDid} from './WhatTheColumnsDid';
 import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
@@ -233,7 +234,7 @@ const TheCode: FC = () => {
 export const StillTablePart: FC = () => <>
   <StoryThisPartBuilds/>
   <HowWeWillKnow/>
-  <StillExhibit>{opening}<ColumnWidthsChoice/><StillTableInItsWorld/><TheCode/>
+  <StillExhibit>{opening}<ColumnWidthsChoice/><NumbersChoice/><StillTableInItsWorld/><TheCode/>
     <WhatTheColumnsDid/></StillExhibit>
   <WhatWePutInFrontOfTheTrader>A table with their periods and their measures, holding numbers that do not move yet.
     We go through the examples with them. We also ask two things the sketch left open: whether these are the measures

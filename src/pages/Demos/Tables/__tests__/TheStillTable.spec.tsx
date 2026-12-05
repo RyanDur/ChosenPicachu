@@ -6,7 +6,7 @@ import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {stillTable} from '../Builds/__test_support/still-table';
 import {listings} from '@pages/Demos/Recipe/__test_support';
-import {storyBuilt, tablesTab, widthsChoice} from '../__test_support';
+import {numbersChoice, storyBuilt, tablesTab, widthsChoice} from '../__test_support';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -94,6 +94,50 @@ describe('the columns’ widths', () => {
 
     expect(await widthsChoice.whatTheColumnsDid())
       .toHaveTextContent('The columns hold still. The numbers change inside them.');
+  });
+});
+
+describe('the numbers', () => {
+  test('says the table shows the market’s numbers until the reader asks for others', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await numbersChoice.shown()).toBe('the market’s numbers');
+  });
+
+  test('says set 1 of 3 at the first press of “show other numbers”', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    await numbersChoice.showOtherNumbers();
+
+    await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 1 of 3'));
+  });
+
+  test('fills the table from the first set at the first press', async () => {
+    tradeHistoryAnswers(recentTradesNewestFirst);
+    render(<TestApp at={theStillTablesPage}/>);
+    await waitFor(() => expect(stillTable.numberAt('this hour', 'trades')).toBe('4'));
+
+    await numbersChoice.showOtherNumbers();
+
+    await waitFor(() => expect(stillTable.numbersOf('this hour'))
+      .toEqual(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']));
+  });
+
+  test('keeps the set pressed in the address', async () => {
+    render(<TestApp at={theStillTablesPage}/>);
+
+    await numbersChoice.showOtherNumbers();
+
+    expect(await appAddress.movedOnFrom(theStillTablesPage))
+      .toBe(demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-1'));
+  });
+
+  test('goes round from set 3 of 3 to set 1', async () => {
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-3')}/>);
+
+    await numbersChoice.showOtherNumbers();
+
+    await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 1 of 3'));
   });
 });
 
