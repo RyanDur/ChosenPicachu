@@ -1,8 +1,8 @@
 import {FC} from 'react';
-import {EagerHideAnimatedList} from './EagerHideAnimatedList';
-import {EagerHideStaticList} from './EagerHideStaticList';
-import {EagerKeepAnimatedList} from './EagerKeepAnimatedList';
-import {EagerKeepStaticList} from './EagerKeepStaticList';
+import {HideAnimatedList} from './HideAnimatedList';
+import {HideStaticList} from './HideStaticList';
+import {KeepAnimatedList} from './KeepAnimatedList';
+import {KeepStaticList} from './KeepStaticList';
 import {ListTutorials} from './Tutorials';
 import {DragSortIntroduction} from './Introduction';
 import {ThreeItemsToPutInOrder} from './ThreeItemsToPutInOrder';
@@ -18,8 +18,8 @@ import {ListControls} from './ListControls';
 import {ToMovedAddress} from './ToMovedAddress';
 
 const lists = {
-  keep: {animated: EagerKeepAnimatedList, static: EagerKeepStaticList},
-  hide: {animated: EagerHideAnimatedList, static: EagerHideStaticList}
+  keep: {animated: KeepAnimatedList, static: KeepStaticList},
+  hide: {animated: HideAnimatedList, static: HideStaticList}
 };
 
 const {listItemThatDrags} = dragSortBook;

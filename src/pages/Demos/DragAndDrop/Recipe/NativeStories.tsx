@@ -19,14 +19,14 @@ import {
 import gripSource from '../items/Grip.tsx?sample';
 import keepItemSource from '../items/KeepItem.tsx?sample';
 import hideItemSource from '../items/HideItem.tsx?sample';
-import eagerKeepAnimated from '../EagerKeepAnimatedList.tsx?sample';
-import eagerKeepStatic from '../EagerKeepStaticList.tsx?sample';
-import eagerHideAnimated from '../EagerHideAnimatedList.tsx?sample';
-import eagerHideStatic from '../EagerHideStaticList.tsx?sample';
+import keepAnimated from '../KeepAnimatedList.tsx?sample';
+import keepStatic from '../KeepStaticList.tsx?sample';
+import hideAnimated from '../HideAnimatedList.tsx?sample';
+import hideStatic from '../HideStaticList.tsx?sample';
 
 const listSources: Record<Origin, Record<Motion, Sample>> = {
-  keep: {animated: eagerKeepAnimated, static: eagerKeepStatic},
-  hide: {animated: eagerHideAnimated, static: eagerHideStatic}
+  keep: {animated: keepAnimated, static: keepStatic},
+  hide: {animated: hideAnimated, static: hideStatic}
 };
 
 const itemSources: Record<Origin, Sample> = {keep: keepItemSource, hide: hideItemSource};
