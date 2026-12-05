@@ -16,6 +16,7 @@ import surfaceSheet from '../../../styles/surface.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './BannerAtTheWindowsEdge.css';
+import '@pages/Demos/LittleButton.css';
 
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 

@@ -8,6 +8,7 @@ import {numberSets} from './Builds/StillTable';
 import {controlRowLook} from '@pages/Demos/controlRowLook';
 import {controlRowLegendLook} from '@pages/Demos/controlRowLegendLook';
 import '@pages/Demos/ControlRow.css';
+import '@pages/Demos/LittleButton.css';
 
 export const NumbersChoice: FC = () => {
   const {numbers, change} = useControls();

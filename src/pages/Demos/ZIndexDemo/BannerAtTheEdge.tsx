@@ -11,6 +11,7 @@ import sheet from './BannerAtTheEdge.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './BannerAtTheEdge.css';
+import '@pages/Demos/LittleButton.css';
 
 type Step = 'written-in-a-card' | 'moved-to-the-page' | 'a-bigger-number-arrives';
 

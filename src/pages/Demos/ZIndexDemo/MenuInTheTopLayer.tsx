@@ -14,6 +14,7 @@ import sheet from './MenuInTheTopLayer.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './MenuInTheTopLayer.css';
+import '@pages/Demos/LittleButton.css';
 
 type Place = 'left-alone' | 'top-corner' | 'bottom-middle' | 'bottom-corner';
 
