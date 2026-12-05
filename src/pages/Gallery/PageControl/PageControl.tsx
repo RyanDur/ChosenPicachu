@@ -5,6 +5,7 @@ import {useGallery} from '@pages/Gallery/Context';
 import {keptForm} from '@pages/Gallery/keptForm';
 import {pages} from '@pages/Gallery/pages';
 import {numberField} from '@pages/Gallery/numberField';
+import {limits} from '@pages/Gallery/limits';
 import './PageControl.css';
 
 const typed = (form: FormData, field: string): Maybe<number> =>
@@ -48,7 +49,7 @@ export const PageControl = () => {
       defaultValue={size}
       className="per-page control borderless focus-ringed"
       min={1}
-      max={100}
+      max={limits.mostPerPage}
       id={perPage}
       name="gallery-size"/>
     <button type="submit" className="submit-page control borderless field bold square-cornered attentive">Go

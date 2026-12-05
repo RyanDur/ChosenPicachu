@@ -8,6 +8,7 @@ import {opening} from '@pages/Gallery/opening';
 import {pages} from '@pages/Gallery/pages';
 import {numberField} from '@pages/Gallery/numberField';
 import {useOnTheGallery} from '@pages/Gallery/useOnTheGallery';
+import {limits} from '@pages/Gallery/limits';
 import {useGalleryAddress} from './useGalleryAddress';
 
 // WebKit ends a composition before the keydown of the Enter that confirms it,
@@ -123,7 +124,7 @@ const SizeRow: FC = () => {
 
   return <>
     <label className="settings-label field bold" htmlFor={fieldId}>Per page</label>
-    <input type="number" id={fieldId} min={1} max={100} required enterKeyHint="go"
+    <input type="number" id={fieldId} min={1} max={limits.mostPerPage} required enterKeyHint="go"
       className="settings-field bare card borderless" defaultValue={size}
       onKeyDown={whenEntered(sending(refusedSaysWhy))}
       onBlur={leftForThePage(sending(refusedGoesBackTo(size)))}/>
