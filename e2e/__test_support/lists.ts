@@ -72,7 +72,7 @@ export const sortableList = (page: Page) => {
       // edge of the item's letter crosses that edge on every nudge, and each crossing is a dragenter again.
       const acrossTheCarry = (nudge: number): {x: number; y: number} =>
         Math.abs(to.x - from.x) > Math.abs(to.y - from.y) ? {x: to.x, y: to.y + nudge} : {x: to.x + nudge, y: to.y};
-      await nudgeUntilADragoverIsHeard(page, list, [1, 0, 1, 0, 1, 0, 1, 0].map(acrossTheCarry));
+      await nudgeUntilADragoverIsHeard(page, list, 'within', [1, 0, 1, 0, 1, 0, 1, 0].map(acrossTheCarry));
       let at = acrossTheCarry(1);
       return {
         carryOnTo: async (next: string): Promise<void> => {
