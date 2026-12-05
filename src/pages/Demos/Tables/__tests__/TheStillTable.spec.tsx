@@ -1,5 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
+import {heldClock} from '@__test_support/heldClock';
 import {appAddress} from '@__test_support/address';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses, tradeHistoryUnreachable} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
@@ -179,6 +180,23 @@ describe('the frame in Vanilla', () => {
       await waitFor(() => expect(heard).toHaveLength(1));
 
       stillFrame.saysItApplied(frame);
+
+      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
+    });
+
+  test('shows the frame in place of the table it drew a second after it loads, though the frame never says it has applied the reader’s choices',
+    async () => {
+      heldClock.hold();
+      onTestFinished(() => {
+        vi.useRealTimers();
+      });
+      render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
+      const frame = await stillFrame.found();
+      expect(frame).toBeInTheDocument();
+      const heard = stillFrame.choicesHeardBy(frame);
+      await waitFor(() => expect(heard).toHaveLength(1));
+
+      await heldClock.moves(1000);
 
       await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
     });

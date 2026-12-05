@@ -7,7 +7,7 @@ import {TheReadersChoices} from './theReadersChoices';
 type ChosenForTheTable = {
   numbersOr: (fallback: NumbersShown) => NumbersShown;
   whenChosen: (tell: (choices: ReaderChoices) => void) => void;
-  settledWhen: (applied: boolean) => boolean;
+  settledWhen: (doneWaiting: boolean) => boolean;
 };
 
 const chosenForTheTable = (chosen: Maybe<ReaderChoices>): ChosenForTheTable => ({
@@ -15,7 +15,7 @@ const chosenForTheTable = (chosen: Maybe<ReaderChoices>): ChosenForTheTable => (
   whenChosen: tell => {
     chosen.map(tell);
   },
-  settledWhen: applied => chosen.map(() => applied).orElse(true)
+  settledWhen: doneWaiting => chosen.map(() => doneWaiting).orElse(true)
 });
 
 export const useChosenForTheTable = (): ChosenForTheTable => {

@@ -15,6 +15,8 @@ import {choicesAppliedMessage} from '../choicesAppliedMessage';
 import {useChosenForTheTable} from '../useChosenForTheTable';
 import './TableFrame.css';
 
+const millisecondsTheFrameHasToApplyTheChoices = 1000;
+
 const bodyOf = (frame: HTMLIFrameElement): Maybe<HTMLElement> =>
   maybe(frame.contentDocument).mBind(({body}) => maybe(body));
 
@@ -34,7 +36,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const {title, assembled} = useContext(TableFrameSource);
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
-  const [{frameMarkup, frame, body, height, choicesApplied}, dispatch] =
+  const [{frameMarkup, frame, body, height, waitingForTheFrame}, dispatch] =
     useReducer(tableFrame.reduce, tableFrame.initial);
 
   useEffect(() => assembled({tradeFeed, tradeHistory, tradeProduct})
@@ -48,6 +50,12 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     watcher.observe(frameBody);
     return () => watcher.disconnect();
   })).orElse(() => undefined), [frame, body]);
+
+  useEffect(() => maybe(body).map(() => {
+    const giveUp = setTimeout(() => dispatch(tableFrameChange.gaveUpWaiting()),
+      millisecondsTheFrameHasToApplyTheChoices);
+    return () => clearTimeout(giveUp);
+  }).orElse(() => undefined), [body]);
 
   const chosenForTheTable = useChosenForTheTable();
   const dispatchHeard = useFramedTableTold().dispatch;
@@ -70,7 +78,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       chosenForTheTable.whenChosen(chose => framed.postMessage(choicesMessage.telling(chose), page.origin)));
   }, [frame, body, chosenForTheTable, page]);
 
-  const stood = is(frame) && chosenForTheTable.settledWhen(choicesApplied);
+  const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
 
   return <>
     {has(frameMarkup) && <iframe className={classNames('table-frame', not(stood) && 'concealed')}
