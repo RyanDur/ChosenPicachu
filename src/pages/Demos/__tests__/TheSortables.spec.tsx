@@ -172,6 +172,19 @@ describe('the sortable list demo', () => {
     await waitFor(() => expect(sortableList.moveReport()).toHaveTextContent('A moved to 1 of 3'));
   });
 
+  test('a drag cancelled while its neighbor slides leaves the next drag free to cross', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=animated')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await sortableList.arrived();
+    sortableList.carryPast('A', 'B');
+    sortableList.cancel('A');
+
+    sortableList.carryPast('A', 'B');
+
+    await waitFor(() => expect(sortableList.seats()).toEqual(['B', 'A', 'C']));
+  });
+
   test('a drag let go in the list keeps the order the hover made', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
