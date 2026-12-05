@@ -13,6 +13,7 @@ export type DragSort = {
   readonly orderToPutBack: Maybe<readonly string[]>;
   readonly report: Maybe<Report>;
   readonly slideStarts: SlideStarts;
+  readonly slidesThisDragStarted: readonly string[];
   readonly gripped: Maybe<string>;
   readonly animated: boolean;
 };
@@ -26,6 +27,7 @@ const initial = ({items, animated}: Start): DragSort =>
     orderToPutBack: nothing(),
     report: nothing(),
     slideStarts: {},
+    slidesThisDragStarted: [],
     gripped: nothing(),
     animated
   });
@@ -52,8 +54,11 @@ const crossed = (sort: DragSort, at: number, neighborComesFirst: boolean): DragS
   return sort.held
     .map(item => neighbor === item || sliding(sort, item) || sliding(sort, neighbor)
       ? sort
-      : moved(sort, item, array.moveToIndex(at, item, sort.order),
-        slideStarts.afterCrossing(neighbor, neighborComesFirst)))
+      : {
+        ...moved(sort, item, array.moveToIndex(at, item, sort.order),
+          slideStarts.afterCrossing(neighbor, neighborComesFirst)),
+        slidesThisDragStarted: [...sort.slidesThisDragStarted, neighbor]
+      })
     .orElse(sort);
 };
 
@@ -78,7 +83,9 @@ const released = (sort: DragSort): DragSort => ({
   ...sort,
   order: sort.orderToPutBack.orElse(sort.order),
   report: wentBack(sort).or(() => sort.report),
-  slideStarts: wentBack(sort).map((): SlideStarts => ({})).orElse(sort.slideStarts),
+  slideStarts: wentBack(sort).map(() => slideStarts.stopped(sort.slideStarts, sort.slidesThisDragStarted))
+    .orElse(sort.slideStarts),
+  slidesThisDragStarted: [],
   held: nothing(),
   orderToPutBack: nothing(),
   gripped: nothing()
@@ -86,7 +93,7 @@ const released = (sort: DragSort): DragSort => ({
 
 const reduce = (sort: DragSort, change: DragSortChange): DragSort => {
   switch (change.type) {
-    case 'lifted': return {...sort, held: some(change.item), orderToPutBack: some(sort.order)};
+    case 'lifted': return {...sort, held: some(change.item), orderToPutBack: some(sort.order), slidesThisDragStarted: []};
     case 'dropped': return {...sort, orderToPutBack: nothing()};
     case 'released': return released(sort);
     case 'crossed': return crossed(sort, change.at, change.neighborComesFirst);

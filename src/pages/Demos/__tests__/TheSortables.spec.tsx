@@ -18,6 +18,15 @@ const nativeRecipe = async (): Promise<HTMLElement> => {
   return await dragSortTab.recipe();
 };
 
+const withBStillSlidingFromADrop = async (): Promise<void> => {
+  const feed = await listeningFeed();
+  render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=animated')} feed={feed}/>);
+  await feedIsSubscribed(feed);
+  await sortableList.arrived();
+  sortableList.carryPast('A', 'B');
+  sortableList.letGoInTheList('A');
+};
+
 describe('the sortable list demo', () => {
   test('should hold the sortable list in an exhibit named for its three items', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
@@ -186,13 +195,19 @@ describe('the sortable list demo', () => {
   });
 
   test('a drag canceled where it started leaves a neighbor still sliding from the last drop', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=animated')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    sortableList.carryPast('A', 'B');
-    sortableList.letGoInTheList('A');
+    await withBStillSlidingFromADrop();
     sortableList.lift('C');
+    sortableList.cancel('C');
+
+    await sortableList.moveByKey('B', '{ArrowRight}');
+
+    expect(sortableList.moveReport()).toHaveTextContent('B stays at 1 of 3');
+  });
+
+  test('a drag that goes back leaves a neighbor still sliding from the last drop', async () => {
+    await withBStillSlidingFromADrop();
+    sortableList.lift('C');
+    sortableList.carryBackPast('A');
     sortableList.cancel('C');
 
     await sortableList.moveByKey('B', '{ArrowRight}');
