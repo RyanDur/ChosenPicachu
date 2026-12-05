@@ -33,13 +33,13 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     {
       name: 'should refuse a break between an expression and a closing tag when the prose carries on after the tag',
       code: 'const said = <p>\n  in <a href="/">part {n}\n  </a> carry a volume\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part {n}</a> carry a volume\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
       name: 'should refuse a break between an element and a closing tag when the prose carries on after the tag',
       code: 'const said = <p>\n  in <a href="/">part <b>three</b>\n  </a> carry a volume\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part <b>three</b></a> carry a volume\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
@@ -153,61 +153,61 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     {
       name: 'should refuse a word right before a closing tag that sits on the next line when the prose carries on',
       code: 'const said = <p>\n  in <a href="/">part\n  </a> carry a volume\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part</a> carry a volume\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
       name: 'should refuse a closing break when the prose carries on through an expression',
       code: 'const said = <p>\n  in <a href="/">part {n}\n  </a>{m} carry\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part {n}</a>{m} carry\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
       name: 'should refuse a closing break when the prose carries on through an element',
       code: 'const said = <p>\n  in <a href="/">part {n}\n  </a><b>x</b> carry\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part {n}</a><b>x</b> carry\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
       name: 'should refuse a closing break when the prose carries on through a space and an expression',
       code: 'const said = <p>\n  in <a href="/">part {n}\n  </a> {m} carry\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part {n}</a> {m} carry\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
       name: 'should refuse a closing break when the prose carries on through a space and an element',
       code: 'const said = <p>\n  in <a href="/">part {n}\n  </a> <b>x</b> carry\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part {n}</a> <b>x</b> carry\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
       name: 'should report both a closing break and a word joined to the element before it in the same text',
       code: 'const said = <p>\n  in <a href="/">part <b>x</b>\n  word\n  </a> carry\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part <b>x</b>\n  word</a> carry\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}, {messageId: 'joined'}]
     },
     {
       name: 'should refuse a closing break in an element nested inside another when the prose carries on after the outer one',
       code: 'const said = <p>\n  in <a href="/"><b>part\n  </b>\n  </a> carry\n</p>;',
-      output: 'const said = <p>\n  in <a href="/"><b>part</b></a> carry\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}, {messageId: 'beside'}]
     },
     {
       name: 'should refuse a closing break in an element written inside an expression when the prose carries on after it',
       code: 'const said = <p>\n  in {on && <a href="/">part\n  </a>} carry\n</p>;',
-      output: 'const said = <p>\n  in {on && <a href="/">part</a>} carry\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
-      name: 'should take the carriage return with the break in a file written with CRLF',
+      name: 'should refuse a closing break in a file written with CRLF',
       code: 'const said = <p>\r\n  in <a href="/">part\r\n  </a> carry\r\n</p>;',
-      output: 'const said = <p>\r\n  in <a href="/">part</a> carry\r\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
-      name: 'should keep a space written as an entity before a closing break and join only the break',
+      name: 'should refuse a closing break that a space written as an entity comes before',
       code: 'const said = <p>\n  in <a href="/">part&#32;\n  </a> carry\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part&#32;</a> carry\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
@@ -217,9 +217,9 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       errors: [{messageId: 'beside'}]
     },
     {
-      name: 'should take a no-break space before a closing break with the break, since JSX drops it at a line end',
+      name: 'should refuse a closing break that a no-break space comes before',
       code: 'const said = <p>\n  in <a href="/">part {n}\u00a0\n  </a> carry\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part {n}</a> carry\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
@@ -243,13 +243,13 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     {
       name: 'should refuse a closing break when the sentence carries on with a no-break space',
       code: 'const said = <p>\n  in <a href="/">part\n  </a>&nbsp;carry a volume\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part</a>&nbsp;carry a volume\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
       name: 'should count a lone no-break space after the element as something that renders',
       code: 'const said = <p>\n  in <a href="/">part\n  </a>&nbsp;\n</p>;',
-      output: 'const said = <p>\n  in <a href="/">part</a>&nbsp;\n</p>;',
+      output: null,
       errors: [{messageId: 'beside'}]
     },
     {
@@ -259,15 +259,9 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
       errors: [{messageId: 'beside'}]
     },
     {
-      name: 'should leave a closing break unfixed when the line above ends in a held space that joins it too',
+      name: 'should fix only the held space when a closing break follows on the next line',
       code: `const said = <p>\n  ${'w'.repeat(50)} words{' '}\n  <i>part\n  </i> carry ${'w'.repeat(50)}\n</p>;`,
       output: `const said = <p>\n  ${'w'.repeat(50)} words <i>part\n  </i> carry ${'w'.repeat(50)}\n</p>;`,
-      errors: [{messageId: 'beside'}, {messageId: 'beside'}]
-    },
-    {
-      name: 'should leave the inner break of two nested ones when joining both would pass the line limit',
-      code: `const said = <p>\n  ${'w'.repeat(55)} <i><b>part\n  </b>\n  </i> carry ${'w'.repeat(45)}\n</p>;`,
-      output: `const said = <p>\n  ${'w'.repeat(55)} <i><b>part\n  </b></i> carry ${'w'.repeat(45)}\n</p>;`,
       errors: [{messageId: 'beside'}, {messageId: 'beside'}]
     }
   ]
