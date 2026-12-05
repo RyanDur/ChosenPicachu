@@ -7,6 +7,7 @@ import {useThreeItems} from './ThreeItemsContext';
 import {MovesBy, useThreeItemsBehavior, whatTheListDoes} from './ThreeItemsBehavior';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
+import '../fading.css';
 
 type AtTheDrop = {readonly event: DragEvent<HTMLElement>; readonly sent: EventsSent};
 

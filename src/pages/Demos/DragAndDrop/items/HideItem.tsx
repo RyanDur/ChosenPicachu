@@ -8,6 +8,7 @@ import {ItemProps} from './props';
 import {Grip} from './Grip';
 import {dropTarget} from './dropTarget';
 import '../Item.css';
+import '../fading.css';
 
 export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) => {
   const {held, pictureTaken, gripped} = useDragSort();

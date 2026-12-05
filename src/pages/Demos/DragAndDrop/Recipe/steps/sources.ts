@@ -3,7 +3,7 @@ import dragSortSource from '../../drag-sort.ts?sample';
 import slideStartsSource from '../../slide-starts.ts?sample';
 import itemSlideSource from '../../itemSlide.ts?sample';
 import dropTargetSource from '../../items/dropTarget.ts?sample';
-import fadingCss from '../../../../../styles/fading.css?sample';
+import fadingCss from '../../fading.css?sample';
 import sortableListCss from '../../sortable-list.css?sample';
 import {Sample} from '../../../Recipe';
 
