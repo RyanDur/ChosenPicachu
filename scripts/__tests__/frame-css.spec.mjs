@@ -7,6 +7,7 @@ describe('a frame’s style sheet', () => {
   });
 
   it('should write out the phone query wherever it reads (--phone)', () => {
-    expect(forTheSiteBrowsers('a.css', '@media (--phone) { .held { order: 1 } }')).not.toContain('--phone');
+    expect(forTheSiteBrowsers('a.css', '@media (--phone) { .held { order: 1 } }'))
+      .toContain('@media (width <= 600px), (width <= 1100px) and (height <= 600px) {\n  .held {\n    order: 1;');
   });
 });
