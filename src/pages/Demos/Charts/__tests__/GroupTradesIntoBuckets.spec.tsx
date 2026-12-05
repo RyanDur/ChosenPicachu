@@ -300,10 +300,11 @@ describe('the HTML since part 1', () => {
   test('says what the line’s markup wears and takes that part 1’s CSS set', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
-    expect(await groupTradesIntoBuckets.reads('The polyline is part 1’s, and both it and the dot now also wear '
-      + 'current-stroke, which takes over the stroke part 1’s .trend and .newest-close rules set. The dot’s place, '
-      + 'which part 1 set with the translate in .newest-close, now arrives in its style attribute, from numbers the '
-      + 'script works out from live trades.')).toBeInTheDocument();
+    expect(await groupTradesIntoBuckets.reads('The three shapes are part 1’s. Shared classes now carry their '
+      + 'strokes: drawn, drawn-line and dashed-drawn on the dashed line, in place of part 1’s .first-close, and '
+      + 'current-stroke on the polyline and the dot, in place of the strokes .trend and .newest-close set. The dot’s '
+      + 'place, which part 1 set with the translate in .newest-close, now arrives in its style attribute, from numbers '
+      + 'the script works out from live trades.')).toBeInTheDocument();
   });
 
   test('with the line chosen, says the CSS is part 1’s with the dot’s translate moved into its style attribute',
