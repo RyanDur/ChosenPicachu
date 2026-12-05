@@ -37,8 +37,12 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
       <PeriodMenu id={`${id}-period`} kind="candles"/>
     </header>
     <figure className="chart-stage paper-veiled-before">
-      <ChartAxes.Provider
-        value={{kind: 'candles', extent, headroomMilliseconds: 2 * bucketMilliseconds, scaleText: money.wholeDollars}}>
+      <ChartAxes.Provider value={{
+        kind: 'candles',
+        extent,
+        headroomMilliseconds: 2 * bucketMilliseconds,
+        scaleText: money.wholeDollars
+      }}>
         <Axes>
           <ShapedCandles.Provider
             value={{

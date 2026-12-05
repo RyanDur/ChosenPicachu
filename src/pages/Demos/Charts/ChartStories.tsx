@@ -212,8 +212,8 @@ const PriceStory: FC = () =>
             puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not
             a candle starts there.</Says>
           <Says>Before the first candle arrives there is nothing to label. The chart hands Axes what it labels through a
-            React context, <code className="monospaced">ChartAxes</code>, so nothing in between has to carry it. Axes
-            gets an extent: the times, the high and the low that the labels are drawn from. <code
+            React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, <code
+            className="monospaced">ChartAxes</code>. Axes gets an extent: the times, the high and the low that the labels are drawn from. <code
             className="monospaced">ofCandles</code> reads them off the candles. The first time can be missing, so the
             extent keeps them in a Maybe, as the <DemoLink
             to={maybeTaughtAt}>Open a socket part</DemoLink> explains, and its <code
