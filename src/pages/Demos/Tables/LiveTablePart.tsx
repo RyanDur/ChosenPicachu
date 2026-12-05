@@ -111,7 +111,7 @@ const storePieces = <>
       ...carve.unit(marketSliceSource, 'export const marketSlice:'), lines.blank,
       ...carve.unit(marketStoreSource, 'export const marketStore =')
     ]}/></PieceCode>
-    <PieceNote when="The slice and the store are built once, when the page’s script starts. The slice’s reduce runs on every action.">The store joins the trades with the rest of the
+    <PieceNote when="The slice is built once, when the page’s script starts, and the store when the table first appears. The slice’s reduce runs on every action.">The store joins the trades with the rest of the
       page’s state, each part kept by its own reducer, and takes the exchange as middleware, so every action passes
       through it first.</PieceNote>
   </Piece>
