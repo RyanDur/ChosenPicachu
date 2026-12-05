@@ -279,7 +279,7 @@ export const DrawTheChart: FC = () => {
             candles: () => <DrawnCandles/>,
             pressure: () => <DrawnPressure/>,
             pie: () => <DrawnPie/>
-          }).orNull()}
+          })}
         </HandDrawnCharts>
       </BuildingAChart>
       <PartFoot/>

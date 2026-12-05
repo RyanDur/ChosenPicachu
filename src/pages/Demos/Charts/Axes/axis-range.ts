@@ -1,10 +1,14 @@
 import {Maybe, maybe} from '@ryandur/sand';
 
-export type AxisExtent = {high: number; low: number; times: readonly [number, ...number[]]};
+type Bounds = {high: number; low: number; times: readonly [number, ...number[]]};
 
-const of = (times: readonly number[], high: number, low: number): Maybe<AxisExtent> => {
+export type AxisExtent = {readonly whenKnown: <Drawn>(draw: (bounds: Bounds) => Drawn) => Drawn | null};
+
+const extentOf = (bounds: Maybe<Bounds>): AxisExtent => ({whenKnown: draw => bounds.map(draw).orNull()});
+
+const of = (times: readonly number[], high: number, low: number): AxisExtent => {
   const [first, ...rest] = times;
-  return maybe(first).map(at => ({high, low, times: [at, ...rest]}));
+  return extentOf(maybe(first).map(at => ({high, low, times: [at, ...rest]})));
 };
 
 export const axisRange = {of};
