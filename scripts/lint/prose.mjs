@@ -11,7 +11,8 @@ const lastWordOfLine = /^(.*\S)( +)([^\s<>{}]+)$/;
 const firstWordOfLine = /^([^\s<>{}]+) +(\S.*)$/;
 const breakThenWord = /^[ \t]*\n\s*[\p{L}\p{N}]/u;
 const wordThenBreak = /[\p{L}\p{N}][ \t]*\n\s*$/u;
-const onlyABreak = /^\s*\n\s*$/;
+const breakAtTheEnd = /[ \t]*(?:\n[ \t]*)+$/;
+const breakAtTheStart = /^[ \t]*\n/;
 const proseOnTheLine = /^[ \t]*\S/;
 
 /** A space held in `{' '}` at a line's end, which JSX needs only because the break sits beside an element. */
@@ -73,14 +74,31 @@ const breaksBetweenWords = {
      */
     const proseCarriesOnAfter = element => maybe(element.parent?.children)
       .mBind(children => maybe(children[children.indexOf(element) + 1]))
-      .map(next => next.type === 'JSXText' && proseOnTheLine.test(next.value))
+      .map(next => next.type === 'JSXText'
+        ? proseOnTheLine.test(next.value)
+        : next.loc.start.line === element.loc.end.line)
+      .orElse(false);
+    /**
+     * @param {any} node
+     * @returns {boolean}
+     */
+    const heldSpace = node => maybe(node)
+      .map(({type, expression}) => type === 'JSXExpressionContainer'
+        && expression.type === 'Literal' && expression.value === ' ')
       .orElse(false);
     return {
       JSXText: text => {
         const siblings = text.parent.children;
         const at = siblings.indexOf(text);
-        const breaksInsideInlineProse = onlyABreak.test(text.value) && proseCarriesOnAfter(text.parent);
-        if (breaksInsideInlineProse) return context.report({node: text, messageId: 'beside'});
+        const closingBreak = text.value.match(breakAtTheEnd);
+        const breaksBeforeProseCarriesOn = at === siblings.length - 1 && has(closingBreak)
+          && text.parent.type === 'JSXElement' && proseCarriesOnAfter(text.parent)
+          && not(heldSpace(siblings[at - 1]) && breakAtTheStart.test(text.value));
+        if (breaksBeforeProseCarriesOn) return context.report({
+          node: text,
+          messageId: 'beside',
+          fix: fixer => fixer.removeRange([text.range[1] - closingBreak[0].length, text.range[1]])
+        });
         const joinedAfter = (showsWords(siblings[at - 1]) || selfClosingComponent(siblings[at - 1]))
           && breakThenWord.test(text.value);
         const joinedBefore = showsWords(siblings[at + 1]) && wordThenBreak.test(text.value);
