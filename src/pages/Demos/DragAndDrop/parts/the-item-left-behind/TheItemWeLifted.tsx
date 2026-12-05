@@ -65,7 +65,7 @@ export const TheItemWeLifted: FC = () => {
       <p className="caption uppercase" aria-hidden="true">The item we lifted</p>
       <PillGlider label="The item we lifted" name="left-behind" choices={choices} chosen={item} onChosen={choose}/>
       <ThreeItemsBehavior.Provider value={behaviors[item]}><ThreeItemsContext>
-        <ThreeItemsWindow instruction="lift an item and carry it"/>
+        <ThreeItemsWindow/>
         <Snippet label="CSS" lines={styles[item]}/>
         <Snippet label="TS" lines={scripts[item]}/>
         <WorkingCode

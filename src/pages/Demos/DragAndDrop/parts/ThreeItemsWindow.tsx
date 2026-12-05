@@ -21,7 +21,7 @@ const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, d
   return {pointerX: clientX, left, width, drawnAt};
 };
 
-export const ThreeItemsWindow: FC<{instruction: string}> = ({instruction}) => {
+export const ThreeItemsWindow: FC = () => {
   const {items: {order, sent}, dispatch} = useThreeItems();
   const behavior = useThreeItemsBehavior();
   const letInWhileMakingRoom = (event: DragEvent<HTMLElement>): void => {
@@ -31,7 +31,7 @@ export const ThreeItemsWindow: FC<{instruction: string}> = ({instruction}) => {
 
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">
-      The window · {instruction}</figcaption>
+      The window · {whatTheListDoes[behavior].instruction}</figcaption>
     <section className="little-view">
       <ol className="three-items" onDragLeave={event => {
         const {currentTarget, relatedTarget} = event;
