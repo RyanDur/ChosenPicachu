@@ -50,6 +50,7 @@ export const tablesTab = {
       .map(anchor => [computeAccessibleName(anchor), anchor.getAttribute('href')]),
   partLink,
   follow: async (name: string): Promise<void> => userEvent.click(await link(name)),
+  implementationLink: (): Promise<HTMLElement> => screen.findByRole('link', {name: 'the implementation'}),
   followPart: async (name: string): Promise<void> => userEvent.click(await partLink(name)),
   storyListed: async (name: string): Promise<HTMLElement | null> =>
     within(await screen.findByRole('list', {name: 'Build it, one story to a part'}, untilTheTablesTabRenders))
