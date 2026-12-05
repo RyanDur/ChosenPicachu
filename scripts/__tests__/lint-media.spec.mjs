@@ -25,6 +25,17 @@ const spacingWarnings = async phoneQueryFile => {
   return warnings.map(({text}) => text);
 };
 
+const spacingNamedWarnings = async spacingFile => {
+  const {results: [{warnings}]} = await stylelint.lint({
+    code: ':root {}',
+    codeFilename: join(fixtures, spacingFile),
+    config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {
+      breakpointsFrom: join(fixtures, spacingFile), phoneQueryIn: join(fixtures, 'phoneQuery.ts')
+    }]}}
+  });
+  return warnings.map(({text}) => text);
+};
+
 const lineWarnings = (code, own = []) =>
   warningsFor(code, {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing.css'), own: {'src/a.css': own}}]});
 
@@ -107,6 +118,14 @@ describe('chosen/named-breakpoints', () => {
     expect(await lineWarnings('@import url(x.css) supports(width: 1px);')).toEqual([]);
   });
 
+  it('should refuse rem in a media query written in capitals', async () => {
+    expect(await lineWarnings('@MEDIA (width <= 60rem) {}')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
+  });
+
+  it('should refuse rem in an import\'s media list', async () => {
+    expect(await lineWarnings('@import url(x.css) (width <= 60rem);')).toEqual([expect.stringContaining('a way this rule can\'t read')]);
+  });
+
   it('should read a media query written in capitals', async () => {
     expect(await lineWarnings('@MEDIA (width <= 610px) {}')).toEqual([expect.stringContaining('610px is not a named breakpoint')]);
   });
@@ -179,7 +198,8 @@ describe('chosen/named-breakpoints', () => {
       code: ':root {}',
       codeFilename: join(fixtures, 'spacing.css'),
       config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing.css'),
-        own: {'src/BasePage.css': [], 'src/gone.css': ['92ch']}}]}}
+        phoneQueryIn: join(fixtures, 'phoneQuery.ts'),
+        own: {'scripts/__tests__/fixtures/media/spacing.css': [], 'src/gone.css': ['92ch']}}]}}
     });
     expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('src/gone.css has its own breakpoints listed')]);
   });
@@ -188,7 +208,8 @@ describe('chosen/named-breakpoints', () => {
     const {results: [{warnings}]} = await stylelint.lint({
       code: ':root {}',
       codeFilename: join(fixtures, 'spacing-short.css'),
-      config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing-short.css')}]}}
+      config: {plugins: [namedBreakpointsPlugin], rules: {'chosen/named-breakpoints': [true, {breakpointsFrom: join(fixtures, 'spacing-short.css'),
+        phoneQueryIn: join(fixtures, 'phoneQuery.ts')}]}}
     });
     expect(warnings.map(({text}) => text)).toEqual([expect.stringContaining('--phone-on-its-side is a named breakpoint')]);
   });
@@ -207,6 +228,14 @@ describe('chosen/named-breakpoints', () => {
 
   it('should refuse, on spacing.css, a phoneQuery breakpoint that isn\'t whole px', async () => {
     expect(await spacingWarnings('phoneQueryInPart.ts')).toEqual([expect.stringContaining('phoneQuery.ts breaks at 600.5px')]);
+  });
+
+  it('should read, on spacing.css, a phoneQuery breakpoint written in capitals', async () => {
+    expect(await spacingWarnings('phoneQueryInCapitals.ts')).toEqual([expect.stringContaining('phoneQuery.ts breaks at 610px')]);
+  });
+
+  it('should not count, on spacing.css, a named breakpoint that is commented out or part of a longer name', async () => {
+    expect(await spacingNamedWarnings('spacing-shadowed.css')).toEqual([expect.stringContaining('--phone-on-its-side is a named breakpoint')]);
   });
 
   it('should say so, on spacing.css, when phoneQuery.ts can\'t be found', async () => {
