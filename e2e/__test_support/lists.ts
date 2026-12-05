@@ -4,6 +4,7 @@ import {pointerCarry} from './pointer-carry';
 import {fingertipMiss} from './finger';
 import {assertionPatience} from './patience';
 import {nudgeUntilADragoverIsHeard} from './dragover-heard';
+import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
 
 type Carried = {
   readonly carryOnTo: (onto: string) => Promise<void>;
@@ -41,6 +42,11 @@ export const sortableList = (page: Page) => {
       ? {x: along(box.x, box.width, from.x, middle.x), y: middle.y}
       : {x: middle.x, y: along(box.y, box.height, from.y, middle.y)};
   };
+  const carryAcross = async (item: string, neighbor: string): Promise<void> => {
+    const from = await middleOf(await pressable(gripFor(item)));
+    const past = await pastTheMiddleOf(seatOf(neighbor), from);
+    await carryUntilTheOrderChanges(page, from, past, () => items.allInnerTexts());
+  };
   return {
     items,
     seats: (): Promise<string[]> => items.allInnerTexts(),
@@ -64,16 +70,7 @@ export const sortableList = (page: Page) => {
         {force: true, sourcePosition: {x: box.width / 2 + fingertipMiss, y: box.height / 2}});
     },
     letGoTheMomentItCrosses: async (item: string, neighbor: string): Promise<void> => {
-      const from = await middleOf(await pressable(gripFor(item)));
-      const past = await pastTheMiddleOf(seatOf(neighbor), from);
-      const seatsBefore = (await items.allInnerTexts()).join();
-      await page.mouse.move(from.x, from.y);
-      await page.mouse.down();
-      const steps = 40;
-      for (let step = 1; step <= steps; step++) {
-        await page.mouse.move(from.x + (past.x - from.x) * step / steps, from.y + (past.y - from.y) * step / steps);
-        if ((await items.allInnerTexts()).join() !== seatsBefore) break;
-      }
+      await carryAcross(item, neighbor);
       await page.mouse.up();
     },
     carry: async (item: string, onto: string): Promise<Carried> => {
