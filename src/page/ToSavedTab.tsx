@@ -1,22 +1,24 @@
 import {FC} from 'react';
 import {Navigate, useHref, useLocation} from 'react-router';
+import * as schema from 'schemawax';
 import {useHydrated} from '@components';
 import {maybe} from '@ryandur/sand';
-import {addressQuery, placesKept, useSearchParamsOnceHydrated} from '@navigation/search-params';
+import {useCarriedAddress, useDecodedSearchParams} from '@navigation/search-params';
 import {usePlaceLeftIn} from './usePlaceLeftIn';
 
+const savedTabParam = {tab: schema.string};
+
 export const ToSavedTab: FC<{addressOf: (tab?: string) => string}> = ({addressOf}) => {
-  const params = useSearchParamsOnceHydrated();
+  const {tab} = useDecodedSearchParams(savedTabParam);
   const {pathname: root, hash} = useLocation();
   const tabbedPage = root.endsWith('/') ? root : `${root}/`;
   const placeLeft = usePlaceLeftIn(tabbedPage);
   const first = useHref(addressOf());
   const hydrated = useHydrated();
-  const dials = addressQuery.without(['tab'], placesKept.arrivedIn(tabbedPage, params));
-  const pathname = placeLeft.orElse(addressOf(maybe(params.get('tab')).orElse('')));
-  const savedTab = {pathname, search: addressQuery.fromParams(dials), hash};
+  const pathname = placeLeft.orElse(addressOf(maybe(tab).orElse('')));
+  const savedTab = useCarriedAddress().without(['tab']).toward(`${pathname}${hash}`);
   return <>
     <noscript><meta httpEquiv="refresh" content={`0; url=${first}`}/></noscript>
-    {hydrated && <Navigate replace to={savedTab}/>}
+    {hydrated && <Navigate replace to={savedTab.address}/>}
   </>;
 };

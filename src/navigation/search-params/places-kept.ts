@@ -1,5 +1,6 @@
 import {matchPath} from 'react-router';
 import {is, Maybe, maybe, not} from '@ryandur/sand';
+import * as schema from 'schemawax';
 import {Paths} from '../Paths';
 import {addressQuery} from './address-query';
 
@@ -26,10 +27,12 @@ const carriedOn = (shown: URLSearchParams, from: string, to: string): URLSearchP
   return new URLSearchParams([...addressQuery.without(rewritten, shown), ...places]);
 };
 
-const arrivedIn = (tabbedPage: string, shown: URLSearchParams): URLSearchParams =>
-  addressQuery.without(maybe(named.get(tabbedPage)).map(name => [name]).orElse([]), shown);
+type PlacesLeft = Readonly<Partial<Record<string, string>>>;
 
-const leftIn = (tabbedPage: string, shown: URLSearchParams): Maybe<string> =>
-  maybe(named.get(tabbedPage)).mBind(name => maybe(shown.get(name))).map(place => `${tabbedPage}${place}/`);
+const leftIn = (tabbedPage: string, left: PlacesLeft): Maybe<string> =>
+  maybe(named.get(tabbedPage)).mBind(name => maybe(left[name])).map(place => `${tabbedPage}${place}/`);
 
-export const placesKept = {carriedOn, arrivedIn, leftIn, names: [...named.values()]};
+const decoders: Readonly<Record<string, schema.Decoder<string>>> =
+  Object.fromEntries([...named.values()].map(name => [name, schema.string]));
+
+export const placesKept = {carriedOn, leftIn, decoders, names: [...named.values()]};

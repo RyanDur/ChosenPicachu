@@ -1,2 +1,2 @@
 export {landmarks, type Landmark} from './landmarks';
-export {ShownSearch, shownSearch} from './shown-search';
+export {ShownWorld, shownWorld} from './shownWorld';
