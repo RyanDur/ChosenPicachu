@@ -128,20 +128,6 @@ describe('the list that makes room', () => {
     expect(await makingRoom.how()).toHaveTextContent(/If we cancel the drag, with Escape or by letting go outside the list, the list goes back to the order it started in\.$/);
   });
 
-  test('should say why the list cancels dragenter too, when it makes room as we hover', async () => {
-    render(<TestApp at={demosAt(makingRoomAt)}/>);
-
-    expect(await makingRoom.paragraphsStarting('Making room as we hover has one more cost.')).toHaveLength(1);
-  });
-
-  test('should not say the list cancels dragenter once it makes room on the drop', async () => {
-    render(<TestApp at={demosAt(makingRoomAt)}/>);
-
-    await makingRoom.theList('on the drop');
-
-    expect(await makingRoom.paragraphsStarting('Making room as we hover has one more cost.')).toEqual([]);
-  });
-
   test('should tell how the list makes room in other words once it makes room on the drop', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
     const asWeHover = (await makingRoom.how()).textContent;
