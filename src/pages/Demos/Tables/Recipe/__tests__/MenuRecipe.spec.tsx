@@ -1,4 +1,4 @@
-import {render, screen} from '@testing-library/react';
+import {render} from '@testing-library/react';
 import {repository} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
@@ -37,17 +37,17 @@ describe('the recipe of the tutorial Order the rows by a measure', () => {
     expect((await tablesTab.linksIn('Order the rows by a measure', 'position-area'))[0]).toHaveAttribute('href', expect.stringContaining('developer.mozilla.org/en-US/docs/Web/CSS/position-area'));
   });
 
-  test('links the React reader to the builds the blocks are carved from', async () => {
+  test('should link the React reader to the builds the blocks are carved from', async () => {
     render(<TestApp at={demosAt('tables/menu')}/>);
 
-    expect(await screen.findByRole('link', {name: 'the implementation'}))
+    expect(await tablesTab.implementationLink())
       .toHaveAttribute('href', repository.directory('src/pages/Demos/Tables/Builds'));
   });
 
-  test('links the vanilla reader to the menus file the blocks are carved from', async () => {
+  test('should link the vanilla reader to the menus file the blocks are carved from', async () => {
     render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla')}/>);
 
-    expect(await screen.findByRole('link', {name: 'the implementation'}))
+    expect(await tablesTab.implementationLink())
       .toHaveAttribute('href', repository.file('src/pages/Demos/Tables/Frame/Vanilla/table/menus.ts'));
   });
 });
