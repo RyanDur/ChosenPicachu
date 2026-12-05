@@ -211,8 +211,8 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const fill =')}/></PieceCode>
-      <PieceNote when="Runs once, when the frame loads.">It sends the request and, on a failed call, shows the line
-        under the table.</PieceNote>
+      <PieceNote when="Runs once, when the frame loads.">It sends the request, then hands on the rows when they
+        arrive, or the refusal when the call fails.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };

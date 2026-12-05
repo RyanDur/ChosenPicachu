@@ -80,4 +80,23 @@ describe('the still frame', () => {
 
     expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
   });
+
+  test('says it is no longer busy once the page says a set, while the market is still quiet', async () => {
+    tradeHistoryKeepsQuiet();
+    stand();
+
+    thePageSays({widths: 'sized', numbers: 'set-1'});
+
+    expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
+  });
+
+  test('takes away the line saying the market didn’t answer once the page says a set', async () => {
+    tradeHistoryRefuses();
+    stand();
+    expect(await screen.findByText(refusal)).toBeInTheDocument();
+
+    thePageSays({widths: 'sized', numbers: 'set-1'});
+
+    expect(screen.queryByText(refusal)).not.toBeInTheDocument();
+  });
 });
