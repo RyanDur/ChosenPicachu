@@ -1,0 +1,7 @@
+.little-button {
+    padding: 0 var(--base-x-1_25);
+
+    @media (pointer: fine) {
+        min-block-size: var(--base-x-4);
+    }
+}

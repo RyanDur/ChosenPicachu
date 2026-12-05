@@ -10,6 +10,7 @@ import '@pages/Demos/ControlRow.css';
 import {feed} from './feed';
 import {useFeed} from './useFeed';
 import './ConnectionChoice.css';
+import '@pages/Demos/LittleButton.css';
 
 export const ConnectionChoice: FC = () => {
   const {connection, change} = useControls();

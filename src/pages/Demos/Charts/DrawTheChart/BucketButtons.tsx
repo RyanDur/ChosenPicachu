@@ -7,6 +7,7 @@ import {controlRowLook} from '@pages/Demos/controlRowLook';
 import {controlRowLegendLook} from '@pages/Demos/controlRowLegendLook';
 import '@pages/Demos/ControlRow.css';
 import {useBuckets} from './useBuckets';
+import '@pages/Demos/LittleButton.css';
 
 export const BucketButtons: FC<PropsWithChildren> = ({children}) => {
   const {allDrawn, addTheNextBucket, startAgain} = useBuckets();

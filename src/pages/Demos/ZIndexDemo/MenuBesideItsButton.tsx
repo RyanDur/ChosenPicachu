@@ -11,6 +11,7 @@ import sheet from './MenuBesideItsButton.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './MenuBesideItsButton.css';
+import '@pages/Demos/LittleButton.css';
 
 type Step = 'popover' | 'anchor' | 'second-placement';
 
