@@ -232,8 +232,8 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const stand =')}/></PieceCode>
-      <PieceNote when="Runs once, when the frame loads.">It keeps the market’s answer and the reader’s choice in one
-        store, and shows the table again whenever either changes.</PieceNote>
+      <PieceNote when="Runs once, when the frame loads.">It keeps the market’s answer and the reader’s choice of
+        numbers in one store, and shows the table again whenever either changes.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const obey =')}/></PieceCode>
