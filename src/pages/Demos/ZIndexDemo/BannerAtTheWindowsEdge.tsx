@@ -356,7 +356,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
         list.</ResultLine>}
       {maybe(goes).mBind(() => maybe(room)).map(timing =>
         <ResultLine key={timing} label="Its room:">each item is a grid of three tracks, the banner’s room between two
-          half gaps. Open, they are half a gap, 1fr and half a gap; closed, they are 0px, 0fr and 0px. The p is what
+          half gaps. Open, they are half a gap, 1fr and half a gap; closed, they are 0, 0fr and 0. The p is what
           the track opens and closes, so the card’s look sits on a span inside it; a track can’t close past its item’s
           own padding and border. The p also wears clipped-at-its-shadow, a clip-path that cuts off whatever its
           closing track leaves outside the p, except the shadow’s own reach, so a closing banner’s words never spill
