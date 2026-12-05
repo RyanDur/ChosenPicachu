@@ -148,7 +148,7 @@ const namedBreakpointsRule = (primary, {
   const spacing = readFileSync(breakpointsFrom, 'utf8').replace(comments, '');
   const defined = [...spacing.matchAll(namedBreakpoint)];
   const customMedia = [...spacing.matchAll(customMediaDefinition)]
-    .map(([, name, query]) => ({name, queries: queriesOfList(query.trim())}));
+    .map(([, name, query]) => ({name, writtenAs: queriesOfList(query.trim())}));
   const named = defined.map(([, , px]) => `${px}px`);
   const sheet = relative(theRepo, root.source?.input.file ?? '');
   const ownBreakpoints = own[sheet] ?? [];
@@ -172,7 +172,7 @@ const namedBreakpointsRule = (primary, {
     .map(namedBreakpointsMessages.undefinedCustomMedia)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   mediaQueries.forEach(query => customMedia
-    .filter(({queries}) => queries.every(one => queriesOfList(mediaListOf(query)).includes(one)))
+    .filter(({writtenAs}) => writtenAs.every(one => queriesOfList(mediaListOf(query)).includes(one)))
     .map(({name}) => namedBreakpointsMessages.writtenOut(name))
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   const broken = queries.flatMap(breakpointsIn);
