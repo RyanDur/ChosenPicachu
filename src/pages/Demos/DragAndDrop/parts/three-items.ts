@@ -7,6 +7,7 @@ export type ThreeItems = {
   readonly order: readonly string[];
   readonly orderAtStart?: readonly string[];
   readonly sent: EventsSent;
+  readonly pictureTaken: boolean;
   readonly readDuringTheDrag?: string;
 };
 
@@ -16,6 +17,7 @@ type PointerAndRead = {readonly pointerOverNeighbor?: PointerOverNeighbor; reado
 
 export type Happened =
   | {readonly type: 'started'; readonly on: string}
+  | {readonly type: 'pictureTaken'}
   | {readonly type: 'over'; readonly on: string; readonly learned: PointerAndRead}
   | {readonly type: 'leftTheList'}
   | {readonly type: 'dropped'; readonly on: string; readonly carried: Maybe<string>}
@@ -33,6 +35,8 @@ const markup: Line[] = markupOpenedBy('<ol>');
 
 const started = (on: string): Happened => ({type: 'started', on});
 
+const pictureTaken: Happened = {type: 'pictureTaken'};
+
 const over = (on: string, learned: PointerAndRead = {}): Happened => ({type: 'over', on, learned});
 
 const leftTheList: Happened = {type: 'leftTheList'};
@@ -41,7 +45,7 @@ const dropped = (on: string, carried: Maybe<string>): Happened => ({type: 'dropp
 
 const ended: Happened = {type: 'ended'};
 
-const untouched: ThreeItems = {order: letters, sent: eventsSent.none};
+const untouched: ThreeItems = {order: letters, sent: eventsSent.none, pictureTaken: false};
 
 const moved = (order: readonly string[], lifted: string, onto: string): readonly string[] => {
   const without = order.filter(letter => letter !== lifted);
@@ -72,13 +76,18 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
   const {sent} = items;
   switch (happened.type) {
     case 'started':
-      return {order: items.order, orderAtStart: items.order, sent: eventsSent.startedOn(happened.on)};
+      return {
+        order: items.order, orderAtStart: items.order, sent: eventsSent.startedOn(happened.on), pictureTaken: false
+      };
+    case 'pictureTaken':
+      return {...items, pictureTaken: eventsSent.anItemIsHeld(sent)};
     case 'over':
       return {
         order: orderUnder(items, happened.on, happened.learned.pointerOverNeighbor),
         orderAtStart: items.orderAtStart,
         readDuringTheDrag: happened.learned.readDuringTheDrag,
-        sent: eventsSent.overOn(sent, happened.on)
+        sent: eventsSent.overOn(sent, happened.on),
+        pictureTaken: items.pictureTaken
       };
     case 'leftTheList':
       return {...items, sent: eventsSent.leftTheList(sent)};
@@ -89,10 +98,15 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => {
         sent: eventsSent.droppedOn(sent, happened.on)
       };
     case 'ended':
-      return {order: orderAtTheEnd(items), readDuringTheDrag: items.readDuringTheDrag, sent: eventsSent.ended(sent)};
+      return {
+        order: orderAtTheEnd(items),
+        readDuringTheDrag: items.readDuringTheDrag,
+        sent: eventsSent.ended(sent),
+        pictureTaken: false
+      };
   }
 };
 
 export const threeItems = {
-  letters, markup, markupOpenedBy, untouched, next, started, over, leftTheList, dropped, ended
+  letters, markup, markupOpenedBy, untouched, next, started, pictureTaken, over, leftTheList, dropped, ended
 };

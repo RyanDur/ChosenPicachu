@@ -10,10 +10,10 @@ import {dropTarget} from './dropTarget';
 import '../Item.css';
 
 export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) => {
-  const {held, gripped} = useDragSort();
+  const {held, pictureTaken, gripped} = useDragSort();
   const dispatch = useDragSortDispatch();
   const grippedHere = gripped.map(pressed => pressed === item).orElse(false);
-  const fadedWhileHeld = held.map(lifted => lifted === item).orElse(false);
+  const fadedWhileHeld = pictureTaken && held.map(lifted => lifted === item).orElse(false);
 
   return <li {...li}
     className={classNames('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised',
@@ -22,6 +22,7 @@ export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
       if (event.target === event.currentTarget) {
         event.dataTransfer.effectAllowed = 'move';
         dispatch(dragSortChange.lifted(item));
+        requestAnimationFrame(() => dispatch(dragSortChange.pictureTaken()));
       }
     }}
     onDragOver={event => {
