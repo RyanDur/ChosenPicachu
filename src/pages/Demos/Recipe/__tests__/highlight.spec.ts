@@ -1,4 +1,5 @@
 import {highlight, Kind} from '../highlight';
+import {scan} from '../type-script-scan';
 
 // language=TypeScript
 const columnAlias = 'export type Column<C> = {readonly name: string; readonly width?: number; readonly data: C};';
@@ -445,6 +446,19 @@ describe('the code voice', () => {
 
   it('ends a string at a lone backslash that ends the sample', () => {
     expect(kinds('TS', "const s = 'a\\")["'a\\"]).toBe('string');
+  });
+
+  it('should keep a string going onto the line after a backslash that ends its line', () => {
+    const [, continued] = highlight.tokensOf('TS', ["const s = 'a\\", "const b';"]);
+    expect(continued.find(({text}) => text.includes('const'))?.kind).toBe('string');
+  });
+
+  it('should end a regular expression at a backslash that ends its line, and reads the line after it as code', () => {
+    expect(constOnTheLineAfter('const re = /a\\')).toBe('keyword');
+  });
+
+  it('should keep a lone backslash that ends the sample inside its regular expression', () => {
+    expect(scan.typeScript('const re = /a\\').isCode.slice(-3)).toEqual([false, false, false]);
   });
 
   it('ends a regular expression\'s class left open at the end of its line, and reads the line after it as code', () => {
