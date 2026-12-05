@@ -21,10 +21,10 @@ import marketStoreSource from '../Market/marketStore.ts?sample';
 import heldTradesSource from '../Market/held-trades.ts?sample';
 import marketReadsSource from '../Market/marketReads.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
-import cellsSource from '../Market/cells.ts?sample';
-import countsSource from '../Market/counts.ts?sample';
-import recentTradesSource from '../Market/recent-trades.ts?sample';
-import liveTradesSource from '../Market/live-trades.ts?sample';
+import cellsPath from '../Market/cells.ts?path';
+import countsPath from '../Market/counts.ts?path';
+import recentTradesPath from '../Market/recent-trades.ts?path';
+import liveTradesPath from '../Market/live-trades.ts?path';
 import marketReadPath from '../Market/Trading/useMarketRead.ts?path';
 import marketRefusalPath from './Builds/market-refusal.ts?path';
 import marketTroublePath from './Builds/market-trouble.ts?path';
@@ -201,15 +201,16 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   </Piece>
 </AnnotatedListing>;
 
-const marketCode = [marketActionsSource, exchangeSource, liveTradesSource, recentTradesSource, marketSliceSource,
-  marketStoreSource, heldTradesSource, marketReadsSource, tradeTotalsSource, cellsSource, countsSource];
+const marketCode = [marketActionsSource.path, exchangeSource.path, liveTradesPath, recentTradesPath,
+  marketSliceSource.path, marketStoreSource.path, heldTradesSource.path, marketReadsSource.path, tradeTotalsSource.path,
+  cellsPath, countsPath];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [inItsWorldPath, liveTableSource.path, tradePathComponentPath, tradePathStepLookPath, tradePathNameLookPath,
     tradePathSaysLookPath, tradePathSaidPath, headerCellLookPath, rowHeaderLookPath, numberCellLookPath,
     directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveSnapshotSource.path, marketReadPath,
-    stillSnapshotPath, ...marketCode.map(({path}) => path), stillCssPath, tradePathCssPath, surfaceCss.path],
-  vanilla: [liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode.map(({path}) => path),
+    stillSnapshotPath, ...marketCode, stillCssPath, tradePathCssPath, surfaceCss.path],
+  vanilla: [liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
     marketRefusalPath, marketTroublePath, tradePathSaidPath, stillCssPath, tradePathCssPath, liveTableCssPath,
     surfaceCss.path]
 };
