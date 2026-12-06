@@ -1,12 +1,12 @@
 import {FC} from 'react';
 import {maybe} from '@ryandur/sand';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {tableTold} from './table-told';
 import {useTableTold} from './useTableTold';
 import {toldLabelLook} from './toldLabelLook';
 import './TableTold.css';
 
-const termLook = classNames('told-term', toldLabelLook);
+const termLook = classes.of('told-term', toldLabelLook);
 
 const ArrangementHeld: FC = () =>
   <><dt className={termLook}>The arrangement the store holds:</dt> <dd className="told-value">{

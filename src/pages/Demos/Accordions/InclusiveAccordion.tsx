@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {AccordionProps} from './accordion-props';
 import './Accordions.css';
 import './OldWayMotion.css';
@@ -7,7 +7,7 @@ import './OldWayMotion.css';
 export const InclusiveAccordion: FC<AccordionProps> = ({
   className,
   folds
-}) => <section className={classNames('inclusive-accordion', className)}>
+}) => <section className={classes.of('inclusive-accordion', className)}>
   <fieldset>
     <legend className="off-screen">folds</legend>
     <ul className="accordion">

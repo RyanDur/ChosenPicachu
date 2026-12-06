@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useContext, useState} from 'react';
 import {maybe, Maybe} from '@ryandur/sand';
-import {classNames, PropsWithClassName} from '@components';
+import {classes, PropsWithClassName} from '@components';
 import {Loading} from '@components/Loading';
 import {CarriedLink} from '@navigation/carried-link';
 import {GalleryLinks} from '@pages/Gallery/Links';
@@ -45,7 +45,7 @@ export const Image: FC<ImageProps> = (
       src={noImage}/> : maybe(piece.picture).either(({src, srcSet}) =>
       <>
         <Framed link={link} linkName={piece.title}>
-          <img className={classNames('image', className, arrival === 'arriving' && 'arriving')}
+          <img className={classes.of('image', className, arrival === 'arriving' && 'arriving')}
             referrerPolicy="no-referrer"
             onError={() => arrived('missing')}
             onLoad={() => arrived('shown')}

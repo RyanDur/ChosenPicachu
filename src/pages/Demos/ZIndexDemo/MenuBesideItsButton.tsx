@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
@@ -93,12 +93,12 @@ export const MenuBesideItsButton: FC = () => {
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">{windowCaption}</p>
         <section className="little-view">
-          <section className={classNames('little-page tab-stops focus-ringed', anchored && 'anchored', flips && 'flips')}
+          <section className={classes.of('little-page tab-stops focus-ringed', anchored && 'anchored', flips && 'flips')}
             aria-label="The little page" tabIndex={0}>
             {textsAbove.map(text => <TextOnThePage key={text}/>)}
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" id={sortById} popoverTarget={listId}
-                className={classNames('sort-by', badgedLittleButtonLook)}>Sort by</DemoButton>
+                className={classes.of('sort-by', badgedLittleButtonLook)}>Sort by</DemoButton>
               <p className="paragraph">Card one</p>
               <ul id={listId} popover="auto" aria-labelledby={sortById}
                 className="sort-list plan-mint hairline-outline rounded-corners lifted">

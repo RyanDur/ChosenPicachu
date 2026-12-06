@@ -81,7 +81,7 @@ export const WhyThePopoverWins: FC = () => <>
       <p className="paragraph">The site’s own banner sets no z-index. It is a popover, so the browser shows it in the
         top layer, above every stacking context on the page. No z-index on the page is compared with it.</p>
       <Snippet label="HTML"
-        lines={carve.between(bannersSource, '<section id="banners"', "className={classNames('banners unfilled top center'")}/>
+        lines={carve.between(bannersSource, '<section id="banners"', "className={classes.of('banners unfilled top center'")}/>
     </li>
   </ol>
 </>;

@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {handDrawn} from './hand-drawn';
 import {useChartDrawings} from './useChartDrawings';
 import '../../LittleWindow.css';
@@ -12,7 +12,7 @@ export const LineFigure: FC = () => {
       · {handDrawn.width} across, {handDrawn.height} down</figcaption>
     <section className="little-view">
       <p className="caption monospaced">highest close: {highest}</p>
-      <svg className={classNames('hand-drawn-line', 'side-ink', side)}
+      <svg className={classes.of('hand-drawn-line', 'side-ink', side)}
         viewBox={`0 0 ${handDrawn.width} ${handDrawn.height}`} preserveAspectRatio="none" aria-hidden="true">
         <line className="drawn drawn-line dashed-drawn" x1={0} x2={handDrawn.width} y1={first.y} y2={first.y}/>
         <polyline className="trend current-stroke" fill="none" points={handDrawn.pointsText(points)}/>

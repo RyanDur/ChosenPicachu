@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useId} from 'react';
 import {FancyInput, FancySelect} from '../../FancyFormElements';
-import {classNames, PropsWithClassName} from '@components';
+import {classes, PropsWithClassName} from '@components';
 import {stateAbbreviations} from './states';
 import {AddressName} from '../draftActions';
 import {useAddressDraft} from '../useAddressDraft';
@@ -24,7 +24,7 @@ export const AddressFields: FC<PropsWithChildren<AddressFieldsAttributes>> = (
   const {address, followsHome, edit} = useAddressDraft(name);
   const readOnly = useOpened().mode === 'viewing';
   const required = name === 'home' && not(readOnly);
-  return <fieldset name={name} className={classNames('address', 'shrinkable', className)} disabled={followsHome}
+  return <fieldset name={name} className={classes.of('address', 'shrinkable', className)} disabled={followsHome}
     aria-labelledby={legendId}>
     <legend className="address-title sub-title bold"><span id={legendId}>{legend}</span>{children}</legend>
     <FancyInput className="street"

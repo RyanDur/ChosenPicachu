@@ -1,5 +1,5 @@
 import {ComponentProps, FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {HeaderEvents, tableContexts} from './tableContexts';
 import {useTableRead} from './useTableRead';
 import {tableReads} from './model';
@@ -9,6 +9,6 @@ export const Headers: FC<ComponentProps<'tr'> & HeaderEvents> = ({onColumnMoved,
   const order = useTableRead(tableReads.order);
 
   return <tableContexts.Header.Provider value={{onColumnMoved, onSorted}}>
-    <tr {...tr} className={classNames('row', className)}>{placed(children, order, 'column')}</tr>
+    <tr {...tr} className={classes.of('row', className)}>{placed(children, order, 'column')}</tr>
   </tableContexts.Header.Provider>;
 };

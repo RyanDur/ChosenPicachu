@@ -5,7 +5,7 @@ import './index.css';
 import './BasePage.css';
 import {environment} from '@transport';
 import {centeredMainLook, closedListings, Frame, Header, PageError, PageRenaming, usePushedLast} from '@page';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {SiteProviders} from './SiteProviders';
 
 const base = import.meta.env.BASE_URL;
@@ -23,7 +23,7 @@ export const Layout: FC<PropsWithChildren> = ({children}) => {
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
       <script src={`${base}env.js`}/>
     </head>
-    <body id="root" className={classNames('backdrop', pushedLast && 'pushed-last')}>
+    <body id="root" className={classes.of('backdrop', pushedLast && 'pushed-last')}>
       <SiteProviders environment={environment}>{children}</SiteProviders>
       <noscript className="frame-note">
         <p>

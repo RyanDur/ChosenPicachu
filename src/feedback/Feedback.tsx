@@ -12,7 +12,7 @@ import {github} from './github';
 import {feedbackChange} from './feedbackChange';
 import type {Sending} from './feedbackDraft';
 import {drafting} from './drafting';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {Modal, ModalOpener} from '@components/Modal';
 import './Feedback.css';
 
@@ -100,7 +100,7 @@ export const Feedback: FC = () => {
   };
 
   return <>
-    <p className={classNames('feedback-item', 'field', not(hydrated) && 'gap-filled')}>
+    <p className={classes.of('feedback-item', 'field', not(hydrated) && 'gap-filled')}>
       <ModalOpener className="feedback-open path rail-aside bold attentive field borderless reachable"
         inert={not(hydrated)} modal={hydrated ? feedbackDialogId : undefined} onClick={opening}>Feedback</ModalOpener>
       <output className="feedback-sent caption"><SentNoteLink/></output>
@@ -126,7 +126,7 @@ export const Feedback: FC = () => {
         </label>
         <fieldset className="feedback-actions field">
           <legend className="feedback-actions-name off-screen">Send or cancel</legend>
-          <output className={classNames('feedback-status', 'paragraph', refusal(draft.sending) && 'alarm-ink')}><NoteStatus/></output>
+          <output className={classes.of('feedback-status', 'paragraph', refusal(draft.sending) && 'alarm-ink')}><NoteStatus/></output>
           <button type="button" className="feedback-cancel path sub-title bold attentive field hairline-outline ink reachable" commandfor={feedbackDialogId} command="close">{draft.sentNote.state === 'none' ? 'Cancel' : 'Close'}</button>
           <button type="submit" className="feedback-send path sub-title bold attentive inverse-filled borderless reachable" disabled={draft.sending.state === 'sending'}>Send</button>
         </fieldset>

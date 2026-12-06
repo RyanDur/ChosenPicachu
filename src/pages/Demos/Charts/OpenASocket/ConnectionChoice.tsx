@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
-import {classNames, useHydrated} from '@components';
+import {classes, useHydrated} from '@components';
 import {LegendDrawn, PillGlider} from '@components/PillGlider';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {useControls} from '../../Controls';
@@ -16,7 +16,7 @@ export const ConnectionChoice: FC = () => {
   const {connection, change} = useControls();
   const [, dispatch] = useFeed();
   const waiting = not(useHydrated());
-  return <fieldset className={classNames('connection-choice', controlRowLook)}>
+  return <fieldset className={classes.of('connection-choice', controlRowLook)}>
     <legend className="off-screen">the socket</legend>
     <LegendDrawn.Provider value={true}>
       <PillGlider label="The connection"

@@ -1,5 +1,5 @@
 import {Entry, Item, itemLinkLook, Menu} from '@components/Menu';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {FC, MouseEvent} from 'react';
 import {maybe} from '@ryandur/sand';
 import {User} from '../profile';
@@ -26,11 +26,11 @@ export const UserMenu: FC<UserMenuAttributes> = ({user, name, onRemoved}) => {
     <Menu id={id} tabIndex={-1} popover="auto" className="card rounded-corners lifted" aria-label={`Actions for ${name}, chosen`}>
       <Entry>
         <CarriedLink to={openings.at(user.id, 'view')}
-          onClick={dismissed} className={classNames(itemLinkLook, 'sub-title')}>View</CarriedLink>
+          onClick={dismissed} className={classes.of(itemLinkLook, 'sub-title')}>View</CarriedLink>
       </Entry>
       <Entry>
         <CarriedLink to={openings.at(user.id, 'edit')}
-          onClick={dismissed} className={classNames(itemLinkLook, 'sub-title')}>Edit</CarriedLink>
+          onClick={dismissed} className={classes.of(itemLinkLook, 'sub-title')}>Edit</CarriedLink>
       </Entry>
       <Entry>
         <Item className="sub-title"
@@ -39,7 +39,7 @@ export const UserMenu: FC<UserMenuAttributes> = ({user, name, onRemoved}) => {
       </Entry>
       <Entry>
         <CarriedLink to={openings.copying(user.id)} leaving={addingLeaves}
-          onClick={dismissed} className={classNames(itemLinkLook, 'sub-title')}>Clone</CarriedLink>
+          onClick={dismissed} className={classes.of(itemLinkLook, 'sub-title')}>Clone</CarriedLink>
       </Entry>
     </Menu>
   </>;

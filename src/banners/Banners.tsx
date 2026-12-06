@@ -1,5 +1,5 @@
 import {FC, TransitionEvent} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {useBanners} from './useBanners';
 import {useBannerDispatch} from './useBannerDispatch';
 import {Banner, bannerChange} from './bannerChange';
@@ -24,11 +24,11 @@ export const Banners: FC = () => {
 
   return has(banners) &&
     <section id="banners" role="alert" popover="manual" ref={raisedOverThePage}
-      className={classNames('banners unfilled top center', `from-${enter}`, `stack-${stack}`)}>
+      className={classes.of('banners unfilled top center', `from-${enter}`, `stack-${stack}`)}>
       <ul className="troubles">
         {banners.map(banner =>
           <li key={banner.id} onTransitionEnd={left(banner)}
-            className={classNames('trouble', banner.leaving && 'leaving')}>
+            className={classes.of('trouble', banner.leaving && 'leaving')}>
             <p className="news-item">
               <span className="news field rounded-corners floating hairline-outline alarm-ink">
                 {banner.message}

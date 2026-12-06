@@ -1,12 +1,12 @@
 import {FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {AccordionProps} from './accordion-props';
 import './Accordions.css';
 
 export const ExclusiveToggleAccordion: FC<AccordionProps> = ({
   className,
   folds
-}) => <section className={classNames('exclusive-toggle-accordion', className)}>
+}) => <section className={classes.of('exclusive-toggle-accordion', className)}>
   <ul className="new-accordion">
     {folds.map(({heading, story}) =>
       <li key={heading}>

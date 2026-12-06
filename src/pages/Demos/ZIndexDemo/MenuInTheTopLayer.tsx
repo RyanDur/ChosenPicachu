@@ -1,7 +1,7 @@
 import {FC, ReactNode, useId} from 'react';
 import * as schema from 'schemawax';
 import {is, not} from '@ryandur/sand';
-import {classNames, useHydrated} from '@components';
+import {classes, useHydrated} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
@@ -33,7 +33,7 @@ const markup = (place: Place): Line[] => [
     lines.plain('  <button popovertarget="sort">'),
     lines.plain('    Sort by'),
     lines.plain('  </button>'),
-    lines.plain(`  <ul id="sort" class="${classNames('sort-list', place !== 'left-alone' && place)}" popover>…</ul>`)
+    lines.plain(`  <ul id="sort" class="${classes.of('sort-list', place !== 'left-alone' && place)}" popover>…</ul>`)
   ]),
   lines.plain('</section>'),
   lines.plain('<section class="card two">…</section>')
@@ -102,7 +102,7 @@ export const MenuInTheTopLayer: FC = () => {
   const raised = is(cardOneZ);
   const {step: place, choose} = useExhibitStep('demos-list-at', places, 'left-alone');
   const {verdict, howItGotThere, whereWeMeetIt, rules} = placed[place];
-  const listLook = classNames('sort-list plan-mint hairline-outline rounded-corners lifted', place !== 'left-alone' && place);
+  const listLook = classes.of('sort-list plan-mint hairline-outline rounded-corners lifted', place !== 'left-alone' && place);
   const hydrated = useHydrated();
   const sortById = useId();
   const listId = useId();
@@ -127,7 +127,7 @@ export const MenuInTheTopLayer: FC = () => {
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
         <section className="little-view">
-          <section className={classNames('little-page tab-stops focus-ringed', raised && 'card-one-raised')}
+          <section className={classes.of('little-page tab-stops focus-ringed', raised && 'card-one-raised')}
             aria-label="The little page" tabIndex={0}>
             <TextOnThePage/>
             <section className="one little-card words-and-button wrapping-row plan-blue hairline-outline rounded-corners">

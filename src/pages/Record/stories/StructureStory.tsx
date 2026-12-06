@@ -1,11 +1,11 @@
 import {FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 
 export const StructureStory: FC = () =>
   <>
     <figure className={quotationLook}>
-      <blockquote><p className={classNames(quoteLook, 'paragraph')}>
+      <blockquote><p className={classes.of(quoteLook, 'paragraph')}>
         It is not a programming language, but rather a language that identifies the meaning, purpose, and structure of
         text within a document.
       </p></blockquote>

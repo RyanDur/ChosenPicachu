@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {Kind, Label} from './highlight';
 import {excerpts} from './excerpts';
 import {Line} from './sample';
@@ -33,7 +33,7 @@ export const InkedLines: FC<Props> = ({label, lines}) => {
   return <>{lines.map(({dim = false, marked = false, noteNumbers = []}, at) => {
     const {indent} = indented[at];
     const Holder = marked ? 'mark' : 'span';
-    return <Holder className={classNames('line', dim && inkOf.comment, marked && 'code-marked-filled inverse-ink')}
+    return <Holder className={classes.of('line', dim && inkOf.comment, marked && 'code-marked-filled inverse-ink')}
       key={at}>
       {has(indent) && <span className="indent">{indent}</span>}
       {marked ? indented[at].code : inked[at].map(({text: piece, kind}, part) =>

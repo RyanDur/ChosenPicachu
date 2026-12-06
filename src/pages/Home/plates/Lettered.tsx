@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
-import {classNames, PropsWithClassName} from '@components';
+import {classes, PropsWithClassName} from '@components';
 
 type Lettering = PropsWithChildren<PropsWithClassName<{
   x: number;
@@ -10,4 +10,4 @@ type Lettering = PropsWithChildren<PropsWithClassName<{
 }>>;
 
 export const Lettered: FC<Lettering> = ({children, className, ...placed}) =>
-  <text className={classNames('monospaced', className)} {...placed} lengthAdjust="spacingAndGlyphs">{children}</text>;
+  <text className={classes.of('monospaced', className)} {...placed} lengthAdjust="spacingAndGlyphs">{children}</text>;

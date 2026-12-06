@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, TransitionEvent, useLayoutEffect, useReducer, useRef} from 'react';
 import {maybe} from '@ryandur/sand';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {useOpenFolds} from './useOpenFolds';
 
 type Motion = {kind: 'resting'} | {kind: 'pinned'; height: number} | {kind: 'moving'; height: number};
@@ -78,7 +78,7 @@ export const MeasuredPanel: FC<PropsWithChildren<{namedBy: string}>> = ({namedBy
   };
 
   return <section ref={panel} aria-labelledby={namedBy}
-    className={classNames('info-measured', motion.kind !== 'resting' && 'sized', motion.kind === 'pinned' && 'unmoving')}
+    className={classes.of('info-measured', motion.kind !== 'resting' && 'sized', motion.kind === 'pinned' && 'unmoving')}
     style={motion.kind === 'resting' ? undefined : {'--measured-height': `${motion.height}px`}}
     onTransitionEnd={settled}>
     {children}

@@ -1,7 +1,7 @@
 import {FC, SubmitEvent, useContext, useId} from 'react';
 import {has} from '@ryandur/sand';
 import {GalleryLinks} from '@pages/Gallery/Links';
-import {classNames, PropsWithClassName} from '@components';
+import {classes, PropsWithClassName} from '@components';
 import {useGallery} from '@pages/Gallery/Context';
 import {useSuggestions} from './useSuggestions';
 import {keptForm} from '@pages/Gallery/keptForm';
@@ -38,7 +38,7 @@ export const Search: FC<PropsWithClassName> = ({className}) => {
     if (has(search)) without(['gallery-search', 'gallery-page'], {state: keptForm.across('search', formKey)});
   };
 
-  return <search className={classNames('search', 'backdrop', className)}>
+  return <search className={classes.of('search', 'backdrop', className)}>
     <form key={formKey} className="search-form" onSubmit={submitted}>
       <label className="query-label field next-approached ellipsis bold" htmlFor={query}>Search</label>
       <input type="search" name="gallery-search" autoComplete="off" list={options} id={query} required

@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useContext, useEffect, useReducer} from 'react';
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {useEnvironment} from '@environment';
 import {usePageMessages} from '@page';
 import {bannerChange, useBannerDispatch} from '@banners';
@@ -81,7 +81,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
 
   return <>
-    {has(frameMarkup) && <iframe className={classNames('table-frame', not(stood) && 'concealed')}
+    {has(frameMarkup) && <iframe className={classes.of('table-frame', not(stood) && 'concealed')}
       title={title}
       style={has(height) ? {'--stage-block-size': `${height}px`} : undefined}
       onLoad={({currentTarget}) => bodyOf(currentTarget).map(frameBody => {

@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
@@ -19,7 +19,7 @@ export const LetsBuildThisFeature: FC = () => <>
     raises one, and the Raise a banner button by the recipe raises the real one so you can watch it work.</p>
   <BannerAtTheWindowsEdge/>
   <figure className={quotationLook}>
-    <blockquote><p className={classNames(quoteLook, 'paragraph')}>
+    <blockquote><p className={classes.of(quoteLook, 'paragraph')}>
       When something breaks, tell me. Do not make me guess why the chart went quiet,
       and do not hide the note under the thing that broke.
     </p></blockquote>

@@ -16,7 +16,7 @@ tester.run('class-defined', classes.rules['class-defined'], {
   valid: [
     {name: 'should accept a class a sheet reads', code: '<p className="muted-ink"/>', filename: fancyField},
     {name: 'should accept a template whose prefix opens a class', code: 'const p = <p className={`stack-${side}`}/>;', filename: banners},
-    {name: 'should read a comparison as no class', code: "const p = <p className={classNames(state === 'refused' && 'muted-ink')}/>;", filename: fancyField},
+    {name: 'should read a comparison as no class', code: "const p = <p className={classes.of(state === 'refused' && 'muted-ink')}/>;", filename: fancyField},
     {name: 'should accept a class a classList call adds', code: "cell.classList.add('muted-ink');", filename: fancyField},
     {name: 'should accept a class an html class attribute wears', code: "__htmlClass('fancy muted-ink');", filename: fancyField},
     {name: 'should accept a class a sheet in a folder above reads', code: '<header className="chart-header"/>', filename: candle},
@@ -28,13 +28,13 @@ tester.run('class-defined', classes.rules['class-defined'], {
     {name: 'should refuse a class only another component\'s sheet reads', code: '<p className="fancy"/>', filename: banners, errors: [unread('fancy')]},
     {name: 'should refuse a template prefix no class starts with', code: 'const p = <p className={`nowhere-${side}`}/>;', filename: fancyField, errors: [{messageId: 'unopened', data: {prefix: 'nowhere-'}}]},
     {name: 'should read both sides of a ternary', code: "const p = <p className={on ? 'no-such-word' : 'nor-this'}/>;", filename: fancyField, errors: [unread('no-such-word'), unread('nor-this')]},
-    {name: 'should read the right side of &&', code: "const p = <p className={classNames('muted-ink', on && 'no-such-word')}/>;", filename: fancyField, errors: [unread('no-such-word')]},
+    {name: 'should read the right side of &&', code: "const p = <p className={classes.of('muted-ink', on && 'no-such-word')}/>;", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read the classes a className function returns', code: "const p = <NavLink className={() => 'no-such-word'}/>;", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read what a classList call adds', code: "cell.classList.toggle('no-such-word', on);", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read what an html class attribute wears', code: "__htmlClass('muted-ink no-such-word');", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read what a look constant holds', code: "const cardLook = 'muted-ink no-such-word';", filename: fancyField, errors: [unread('no-such-word')]},
-    {name: 'should read a look constant built by classNames', code: "const cardLook = classNames('muted-ink', on && 'no-such-word');", filename: fancyField, errors: [unread('no-such-word')]},
-    {name: 'should read both sides of || and ??', code: "const p = <p className={classNames('no-such-word' || 'nor-this', 'nor-that' ?? 'nor-these')}/>;", filename: fancyField, errors: [unread('no-such-word'), unread('nor-this'), unread('nor-that'), unread('nor-these')]}
+    {name: 'should read a look constant built by classes.of', code: "const cardLook = classes.of('muted-ink', on && 'no-such-word');", filename: fancyField, errors: [unread('no-such-word')]},
+    {name: 'should read both sides of || and ??', code: "const p = <p className={classes.of('no-such-word' || 'nor-this', 'nor-that' ?? 'nor-these')}/>;", filename: fancyField, errors: [unread('no-such-word'), unread('nor-this'), unread('nor-that'), unread('nor-these')]}
   ]
 });
 
@@ -42,14 +42,14 @@ tester.run('own-class-first', classes.rules['own-class-first'], {
   valid: [
     {name: 'should accept an own class first', code: '<p className="fancy muted-ink"/>', filename: fancyField},
     {name: 'should accept an element that wears only shared words', code: '<p className="muted-ink bold"/>', filename: fancyField},
-    {name: 'should not judge the order of a classNames call that opens with a condition', code: "const p = <p className={classNames(on && 'muted-ink', 'fancy')}/>;", filename: fancyField},
-    {name: 'should accept an own class before a look constant', code: "const p = <p className={classNames('fancy', cardLook)}/>;", filename: fancyField},
-    {name: 'should not judge a classNames call that opens with a look constant, whose first word it cannot see', code: "const p = <p className={classNames(cardLook, 'fancy')}/>;", filename: fancyField}
+    {name: 'should not judge the order of a classes.of call that opens with a condition', code: "const p = <p className={classes.of(on && 'muted-ink', 'fancy')}/>;", filename: fancyField},
+    {name: 'should accept an own class before a look constant', code: "const p = <p className={classes.of('fancy', cardLook)}/>;", filename: fancyField},
+    {name: 'should not judge a classes.of call that opens with a look constant, whose first word it cannot see', code: "const p = <p className={classes.of(cardLook, 'fancy')}/>;", filename: fancyField}
   ],
   invalid: [
     {name: 'should refuse an own class behind a shared word', code: '<p className="muted-ink fancy"/>', filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
     {name: 'should refuse it in a className function too', code: "const p = <NavLink className={() => 'muted-ink fancy'}/>;", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
-    {name: 'should refuse it in a classNames call too', code: "const p = <p className={classNames('muted-ink', 'fancy')}/>;", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
+    {name: 'should refuse it in a classes.of call too', code: "const p = <p className={classes.of('muted-ink', 'fancy')}/>;", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
     {name: 'should refuse it in a look constant too', code: "const cardLook = 'muted-ink fancy';", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]},
     {name: 'should refuse it in an html class attribute too', code: "__htmlClass('muted-ink fancy');", filename: fancyField, errors: [{messageId: 'behind', data: {name: 'fancy'}}]}
   ]

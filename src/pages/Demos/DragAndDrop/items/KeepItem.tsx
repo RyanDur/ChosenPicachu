@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {dragSort} from '../drag-sort';
 import {dragSortChange} from '../drag-sort-change';
 import {useDragSort} from '../useDragSort';
@@ -15,7 +15,7 @@ export const KeepItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
   const grippedHere = gripped.map(pressed => pressed === item).orElse(false);
 
   return <li {...li}
-    className={classNames('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised', className)}
+    className={classes.of('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised', className)}
     onDragStart={event => {
       if (event.target === event.currentTarget) {
         event.dataTransfer.effectAllowed = 'move';

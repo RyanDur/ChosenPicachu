@@ -1,5 +1,5 @@
 import {FC, useReducer} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {dragSort} from './drag-sort';
 import {dragSortChange} from './drag-sort-change';
 import {dragSorting} from './drag-sorting';
@@ -29,7 +29,7 @@ export const HideAnimatedList: FC<Props> = ({list}) => {
         sort.order.map((item, index) => {
           const slide = itemSlide(sort.slideStarts, item);
           return <HideItem key={item} item={item}
-            className={classNames('item', slide.className())}
+            className={classes.of('item', slide.className())}
             style={slide.startingPlace()}
             onAnimationEnd={() => dispatch(dragSortChange.slid(item))}
             onDragOver={crossing.over(sort.held, sort.order)(item, index, neighborComesFirst =>

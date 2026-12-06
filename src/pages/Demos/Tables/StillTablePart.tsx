@@ -50,7 +50,7 @@ import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {stillExhibitName} from './stillExhibitName';
 import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {StillTableAsChosen} from './StillTableAsChosen';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {controlRowLook} from '@pages/Demos/controlRowLook';
 import '@pages/Demos/ControlRow.css';
 import {ColumnWidthsChoice} from './ColumnWidthsChoice';
@@ -286,7 +286,7 @@ export const StillTablePart: FC = () => <>
   <StoryThisPartBuilds/>
   <HowWeWillKnow/>
   <Exhibit name={stillExhibitName}>{opening}
-    <fieldset className={classNames('still-table-choices', controlRowLook)}>
+    <fieldset className={classes.of('still-table-choices', controlRowLook)}>
       <legend className="off-screen">the table’s choices</legend>
       <ColumnWidthsChoice/>
       <NumbersChoice/>

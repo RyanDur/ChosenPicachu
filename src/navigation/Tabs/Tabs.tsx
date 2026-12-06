@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
-import {classNames, PropsWithClassName} from '@components';
+import {classes, PropsWithClassName} from '@components';
 import {CarriedLink} from '@navigation/carried-link';
 import './Tabs.css';
 
@@ -18,7 +18,7 @@ type Props = PropsWithChildren<PropsWithClassName<{
 }>>;
 
 export const Tabs: FC<Props> = ({tabs, id, label, current, 'aria-current': ariaCurrent = 'page', className, children}) =>
-  <nav aria-label={label} id={id} className={classNames('tabs backdrop backdrop-above contained swipe-scrolled', className)}>
+  <nav aria-label={label} id={id} className={classes.of('tabs backdrop backdrop-above contained swipe-scrolled', className)}>
     <ul className="tab-list">{tabs.map(({param, display, to}) =>
       <li className="tab tab-path bold field attentive backdrop-underlined" key={param}>
         <CarriedLink to={to} preventScrollReset

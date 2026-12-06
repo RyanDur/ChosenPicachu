@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {classNames, PropsWithClassName} from '@components';
+import {classes, PropsWithClassName} from '@components';
 import {Edge} from './Edge';
 import {Plate} from './Plate';
 import {Lettered} from './Lettered';
@@ -9,7 +9,7 @@ export const PresentationPlate: FC<PropsWithClassName> = ({className}) =>
   <Plate className={className}>
     <Edge className="drawn-line drawn"/>
     {thePage.regions.map(({name, tint, footprint}) =>
-      <rect key={name} className={classNames('drawn-line drawn', tint)} x={footprint.u} y={footprint.v} width={footprint.across}
+      <rect key={name} className={classes.of('drawn-line drawn', tint)} x={footprint.u} y={footprint.v} width={footprint.across}
         height={footprint.down}/>)}
     {thePage.regions.map(({name, namedFlatAt}) =>
       <Lettered key={name} className="ink-filled" x={namedFlatAt.u} y={namedFlatAt.v} fontSize={thePage.letterSize}

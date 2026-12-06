@@ -1,7 +1,7 @@
 import {has} from '@ryandur/sand';
 import {Explainer} from '@components/Explainer';
 import {FC, PropsWithChildren, useId} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {liveTrades, marketReads} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
 import {pieShapes} from './pie-shapes';
@@ -28,7 +28,7 @@ export const Pie: FC<PropsWithChildren> = ({children}) => {
       <ShapedPie.Provider value={{cut}}><PieWedges/></ShapedPie.Provider>
       <ul className="legend caption">
         {cut.map((wedge, seat) =>
-          <li key={wedge.side} className={classNames(sideOf[wedge.side], 'side-ink')}>
+          <li key={wedge.side} className={classes.of(sideOf[wedge.side], 'side-ink')}>
             <data value={wedge.share}>{`${percents[seat]}% ${wedge.side}`}</data>
           </li>)}
       </ul>

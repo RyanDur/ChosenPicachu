@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
 import {TheList} from './TheList';
@@ -84,9 +84,9 @@ export const AContextInsideAContext: FC = () => {
       </section>
       <section className="beside">
         <p className="caption uppercase" id={drawingName}>What the browser draws</p>
-        <section className={classNames('nesting-drawing muted-dashed-outline rounded-corners',
+        <section className={classes.of('nesting-drawing muted-dashed-outline rounded-corners',
           isolating && 'isolating')} aria-labelledby={drawingName}>
-          <section className={classNames('card-a nested-card shorter card rounded-corners plan-blue',
+          <section className={classes.of('card-a nested-card shorter card rounded-corners plan-blue',
             isolating ? 'ink-dashed-outline' : 'hairline-edged')}>
             {isolating ? 'Card A · a context of its own' : 'Card A'}
             {step === 'the-list-inside' && <TheList/>}

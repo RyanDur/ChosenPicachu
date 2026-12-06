@@ -48,6 +48,9 @@ const opens = (near, prefix) => [...near].some(name => name.startsWith(prefix));
 
 const htmlClass = '__htmlClass';
 
+const joinsClasses = callee => callee.type === 'MemberExpression' && callee.object.type === 'Identifier'
+  && callee.object.name === 'classes' && callee.property.name === 'of';
+
 const wornClasses = (node, wear) => {
   if (not(node)) return;
   switch (node.type) {
@@ -71,7 +74,7 @@ const wornClasses = (node, wear) => {
       wornClasses(node.alternate, wear);
       return;
     case 'CallExpression':
-      if (node.callee.type === 'Identifier' && node.callee.name === 'classNames') node.arguments.forEach(argument => wornClasses(argument, wear));
+      if (joinsClasses(node.callee)) node.arguments.forEach(argument => wornClasses(argument, wear));
       return;
     case 'ArrayExpression':
       node.elements.forEach(element => wornClasses(element, wear));
@@ -88,7 +91,7 @@ const firstWorn = node => {
   if (not(node)) return [];
   if (node.type === 'ArrowFunctionExpression') return firstWorn(node.body);
   if (node.type === 'Literal' && typeof node.value === 'string') return node.value.split(/\s+/).filter(Boolean);
-  if (node.type === 'CallExpression' && node.callee.name === 'classNames') {
+  if (node.type === 'CallExpression' && joinsClasses(node.callee)) {
     const statics = node.arguments.filter(argument => argument.type === 'Literal' && typeof argument.value === 'string');
     const [first] = node.arguments;
     return is(first) && first.type === 'Literal' ? statics.flatMap(argument => argument.value.split(/\s+/)) : [];

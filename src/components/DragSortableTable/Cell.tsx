@@ -1,5 +1,5 @@
 import {ComponentProps, FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {useTableRead} from './useTableRead';
 import {tableReads, looks} from './model';
 import './motion.css';
@@ -19,7 +19,7 @@ export const Cell: FC<ComponentProps<'td'> & {column: string; row: string}> = ({
   const shove = columnShove ?? rowShove;
 
   return <td {...td}
-    className={classNames('cell', className, ...looks.cellNeeds, ...looks.motionStates(columnCarried || rowCarried, from, shove))}
+    className={classes.of('cell', className, ...looks.cellNeeds, ...looks.motionStates(columnCarried || rowCarried, from, shove))}
     style={looks.placement({seat, drift, settlingFrom: from, shove})}>
     {children}
   </td>;

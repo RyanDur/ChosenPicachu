@@ -1,6 +1,6 @@
 import {DragEvent, KeyboardEvent, useReducer} from 'react';
 import {Maybe, maybe, not} from '@ryandur/sand';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {crossing} from '../DragAndDrop';
 import {chartTravel} from './chart-travel';
 import {chartTravelChange} from './chart-travel-change';
@@ -20,7 +20,7 @@ export const useChartTravel = ({seats, onSeated, onRemoved}: Travel) => {
 
   const disarm = () => dispatch(chartTravelChange.disarmed());
 
-  const dress = (at: number) => classNames('chart-place', 'focal-ringed',
+  const dress = (at: number) => classes.of('chart-place', 'focal-ringed',
     aloft.map(held => held === at).orElse(false) && 'hide',
     pushed[at] && 'chart-pushed',
     pushed[at] === 'up' && 'upward',

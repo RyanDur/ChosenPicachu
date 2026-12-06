@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useContext, useId} from 'react';
 import {not} from '@ryandur/sand';
-import {classNames, useHydrated} from '@components';
+import {classes, useHydrated} from '@components';
 import {LegendDrawn} from '@components/PillGlider';
 import {ChartDial, useControls} from './Controls';
 import {OffersAChart} from './OffersAChart';
@@ -17,7 +17,7 @@ export const PageWithParts: FC<PropsWithChildren> = ({children}) => {
   const offersAChart = useContext(OffersAChart);
   const showOrHide = (): void => change({parts: shown ? 'hidden' : 'shown'});
   return <>
-    <header className={classNames('parts-head', not(shown) && 'parts-away field',
+    <header className={classes.of('parts-head', not(shown) && 'parts-away field',
       not(shown) && offersAChart && 'ink-underline')}>
       <PartsCount/>
       {offersAChart && not(shown) && <ChartDial/>}

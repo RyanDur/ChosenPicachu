@@ -1,4 +1,4 @@
-import {classNames, PropsWithClassName} from '@components';
+import {classes, PropsWithClassName} from '@components';
 import {FC, ChangeEvent} from 'react';
 import {Consumer} from '@ryandur/sand';
 import './Fancy.css';
@@ -16,7 +16,7 @@ export const FancyTextarea: FC<FancyTextareaProps> = (
     readOnly,
     className
   }) =>
-  <label className={classNames(
+  <label className={classes.of(
     'fancy',
     'soft-cornered',
     className

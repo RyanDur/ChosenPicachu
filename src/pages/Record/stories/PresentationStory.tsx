@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {practiceAddress} from '@pages/Practice';
 import {CarriedLink} from '@navigation/carried-link';
@@ -7,7 +7,7 @@ import {CarriedLink} from '@navigation/carried-link';
 export const PresentationStory: FC = () =>
   <>
     <figure className={quotationLook}>
-      <blockquote><p className={classNames(quoteLook, 'paragraph')}>
+      <blockquote><p className={classes.of(quoteLook, 'paragraph')}>
         The separation of HTML from CSS makes it easier to maintain sites, share style sheets across pages, and tailor
         pages to different environments.
       </p></blockquote>

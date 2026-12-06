@@ -26,7 +26,7 @@ export const FadeOrigin: FC = () => {
         ...carve.between(itemSource, 'const {held, gripped} = useDragSort();', 'const {held, gripped} = useDragSort();'),
         ...carve.between(itemSource, 'const paints = usePagePaints();', 'const paints = usePagePaints();'), lines.blank,
         ...carve.between(itemSource, 'const fadedWhileHeld', 'const fadedWhileHeld'), lines.blank,
-        ...carve.between(itemSource, "className={classNames('draggable'", "fadedWhileHeld && 'left-behind', className)}"),
+        ...carve.between(itemSource, "className={classes.of('draggable'", "fadedWhileHeld && 'left-behind', className)}"),
         lines.blank,
         ...carve.between(itemSource, 'onDragStart={event => {', '    }}'), lines.blank,
         ...carve.unit(sources.dragSort, 'const lifted'), lines.blank,

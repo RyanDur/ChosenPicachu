@@ -1,5 +1,5 @@
 import {FC, Fragment, useId} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
@@ -29,7 +29,7 @@ export const StartWithTheNeed: FC = () => {
       <p className="paragraph">We asked a trader how they follow the market through a day. This is part of what they
         said.</p>
       <figure className={quotationLook}>
-        <blockquote><p className={classNames(quoteLook, 'paragraph')}>I watch the market all day. By the time I refresh
+        <blockquote><p className={classes.of(quoteLook, 'paragraph')}>I watch the market all day. By the time I refresh
           the page, the numbers are old. I’m always comparing the same few things, buys against sells, and they are
           never next to each other. What matters most to me changes through the day, and I want it on top without
           hunting for it. Some of the prices are cut off, so I can’t read them to the cent. And when I change
