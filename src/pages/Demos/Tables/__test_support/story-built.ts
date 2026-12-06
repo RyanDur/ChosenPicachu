@@ -39,10 +39,18 @@ export const storyBuilt = {
   examples: async (): Promise<string[][]> =>
     within(await screen.findByRole('region', {name: 'How we will know it is done'})).getAllByRole('listitem')
       .map(example => within(example).getAllByRole('paragraph').map(textOf)),
+  lastInThePart: async (part: string): Promise<string> => {
+    const [last] = within(await screen.findByRole('region', {name: part})).getAllByRole('region')
+      .sort(inDocumentOrder).reverse();
+    return computeAccessibleName(last);
+  },
   whatWePutInFrontOfTheTrader: async (): Promise<string[]> =>
     linesOf(await screen.findByRole('region', {name: 'What we put in front of the trader'})),
   inOrderAround: async (exhibit: string, story: string): Promise<string[]> =>
-    [await screen.findByRole('region', {name: exhibit}), ...[story, ...sectionNames].map(name => screen.getByRole('region', {name}))]
+    [
+      await screen.findByRole('region', {name: exhibit}),
+      ...[story, ...sectionNames].map(name => screen.getByRole('region', {name}))
+    ]
       .sort(inDocumentOrder)
       .map(region => computeAccessibleName(region))
 };
