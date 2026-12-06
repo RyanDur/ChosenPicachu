@@ -3,22 +3,17 @@ import {bannerChange, useBannerDispatch} from '@banners';
 import {useEnvironment} from '@environment';
 import {usePagePaints} from '@page';
 import {trouble} from '@transport';
+import {unions} from '@components/unions';
 import {exchange, FeedTrouble} from '../exchange';
 import {marketActions} from '../marketActions';
 import {MarketStore, marketStore} from '../marketStore';
 
-const said = (feedTrouble: FeedTrouble): string => {
-  switch (feedTrouble.type) {
-    case 'handshakeRefused':
-      return 'the live feed refused the handshake';
-    case 'hungUp':
-      return 'the live feed hung up mid-stream';
-    case 'historyRefused':
-      return trouble.with('the trade history')(feedTrouble.cause);
-    case 'candlesRefused':
-      return trouble.with('the candle history')(feedTrouble.cause);
-  }
-};
+const said = (feedTrouble: FeedTrouble): string => unions.caseOf(feedTrouble, 'type', {
+  handshakeRefused: (): string => 'the live feed refused the handshake',
+  hungUp: (): string => 'the live feed hung up mid-stream',
+  historyRefused: ({cause}): string => trouble.with('the trade history')(cause),
+  candlesRefused: ({cause}): string => trouble.with('the candle history')(cause)
+});
 
 export const useExchange = (): MarketStore => {
   const environment = useEnvironment();

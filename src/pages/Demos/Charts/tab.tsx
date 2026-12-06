@@ -1,4 +1,5 @@
 import {FC, ReactElement} from 'react';
+import {matchOn, some} from '@ryandur/sand';
 import {PageWithParts} from '../PageWithParts';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {ChartsIntroduction} from './Introduction';
@@ -15,28 +16,23 @@ import {chartKinds} from './chart-kinds';
 import {chartsBook} from './charts-book';
 import {useShownPart} from './useShownPart';
 
+const matchPart = matchOn([
+  chartsBook.drawTheChart, chartsBook.openASocket, chartsBook.joinThePast, chartsBook.groupTradesIntoBuckets,
+  chartsBook.theWorkspace
+]);
+
 export const Room: FC = () =>
-  useShownPart().either(
-    (part): ReactElement => {
-      if (chartKinds.is(part)) return <ChartPage kind={part}/>;
-      switch (part) {
-        case chartsBook.drawTheChart:
-          return <DrawTheChart/>;
-        case chartsBook.openASocket:
-          return <OpenASocket/>;
-        case chartsBook.joinThePast:
-          return <JoinThePast/>;
-        case chartsBook.groupTradesIntoBuckets:
-          return <GroupTradesIntoBuckets/>;
-        case chartsBook.theWorkspace:
-          return <TheWorkspace/>;
-      }
-    },
-    () => <PageWithParts>
-      <ChartsIntroduction/>
-      <Exhibit name={deskExhibit.name}>
-        <ChartDesk/>
-        <LeftOutLine/>
-        <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
-      </Exhibit>
-    </PageWithParts>);
+  useShownPart().mBind(part => chartKinds.is(part) ? some(<ChartPage kind={part}/>) : matchPart(part, {
+    [chartsBook.drawTheChart]: (): ReactElement => <DrawTheChart/>,
+    [chartsBook.openASocket]: (): ReactElement => <OpenASocket/>,
+    [chartsBook.joinThePast]: (): ReactElement => <JoinThePast/>,
+    [chartsBook.groupTradesIntoBuckets]: (): ReactElement => <GroupTradesIntoBuckets/>,
+    [chartsBook.theWorkspace]: (): ReactElement => <TheWorkspace/>
+  })).orElse(<PageWithParts>
+    <ChartsIntroduction/>
+    <Exhibit name={deskExhibit.name}>
+      <ChartDesk/>
+      <LeftOutLine/>
+      <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
+    </Exhibit>
+  </PageWithParts>);

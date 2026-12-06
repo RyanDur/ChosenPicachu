@@ -1,5 +1,6 @@
 import {Maybe, has, maybe, nothing, some, streaming} from '@ryandur/sand';
 import {store} from '@components/store';
+import {unions} from '@components/unions';
 import type {Paints} from '@page';
 import {HTTPError} from '@transport';
 import {coinbase, Trade} from './coinbase';
@@ -55,16 +56,11 @@ const cleared = (): Holding => ({type: 'cleared'});
 
 const nothingHeld: Held = {trades: [], frame: nothing()};
 
-const holding = (state: Held, action: Holding): Held => {
-  switch (action.type) {
-    case 'tradeHeld':
-      return {...state, trades: [...state.trades, action.trade]};
-    case 'paintAsked':
-      return {...state, frame: some(action.frame)};
-    case 'cleared':
-      return nothingHeld;
-  }
-};
+const holding = (state: Held, action: Holding): Held => unions.caseOf(action, 'type', {
+  tradeHeld: ({trade}): Held => ({...state, trades: [...state.trades, trade]}),
+  paintAsked: ({frame}): Held => ({...state, frame: some(frame)}),
+  cleared: (): Held => nothingHeld
+});
 
 // A socket can deliver several trades between two paints, and a hidden tab doesn't paint at all.
 const batchedPerFrame = (paints: Paints, dispatch: Dispatch): FrameBatch => {
@@ -186,36 +182,27 @@ const released = (): Opening => ({type: 'released'});
 
 const noFeeds: OpenFeeds = {closers: [], asked: new Map()};
 
-const opening = (state: OpenFeeds, action: Opening): OpenFeeds => {
-  switch (action.type) {
-    case 'feedsOpened':
-      return {...state, closers: action.closers};
-    case 'candlesAskedFor':
-      return {...state, asked: new Map([...state.asked, [action.period, action.close]])};
-    case 'released':
-      return noFeeds;
-  }
-};
+const opening = (state: OpenFeeds, action: Opening): OpenFeeds => unions.caseOf(action, 'type', {
+  feedsOpened: ({closers}): OpenFeeds => ({...state, closers}),
+  candlesAskedFor: ({period, close}): OpenFeeds => ({...state, asked: new Map([...state.asked, [period, close]])}),
+  released: (): OpenFeeds => noFeeds
+});
 
 export const exchange = (environment: Exchange, paints: Paints, onTrouble: Trouble): MarketMiddleware => api => {
   const market = configured(environment);
   const feeds = store<OpenFeeds, Opening>({slice: {initial: noFeeds, reduce: opening}});
   return next => action => {
     next(action);
-    switch (action.type) {
-      case 'feedRequested':
-        feeds.dispatch(feedsOpened(opened(market, paints, api.dispatch, onTrouble)));
-        break;
-      case 'feedReleased':
+    unions.someCaseOf(action, 'type', {
+      feedRequested: (): void => feeds.dispatch(feedsOpened(opened(market, paints, api.dispatch, onTrouble))),
+      feedReleased: (): void => {
         [...feeds.state.closers, ...feeds.state.asked.values()].forEach(close => close());
         feeds.dispatch(released());
-        break;
-      case 'candlesAsked':
-        maybe(feeds.state.asked.get(action.period)).map(close => close());
-        feeds.dispatch(candlesAskedFor(action.period, candlesFor(market, action.period, api.dispatch, onTrouble)));
-        break;
-      default:
-        break;
-    }
+      },
+      candlesAsked: ({period}): void => {
+        maybe(feeds.state.asked.get(period)).map(close => close());
+        feeds.dispatch(candlesAskedFor(period, candlesFor(market, period, api.dispatch, onTrouble)));
+      }
+    });
   };
 };

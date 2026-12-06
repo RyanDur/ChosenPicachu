@@ -235,25 +235,13 @@ const owedSwitches = [
   'src/components/DragSortableTable/model/report.ts',
   'src/feedback/Feedback.tsx',
   'src/pages/Demos/Accordions/MeasuredPanel.tsx',
-  'src/pages/Demos/Accordions/Plain/plain-fold.ts',
-  'src/pages/Demos/Charts/OpenASocket/feed.ts',
-  'src/pages/Demos/Charts/chart-caption.ts',
-  'src/pages/Demos/Charts/chart-travel.ts',
   'src/pages/Demos/Charts/desk.ts',
-  'src/pages/Demos/Charts/omissions.ts',
-  'src/pages/Demos/Charts/tab.tsx',
-  'src/pages/Demos/Market/Trading/useExchange.ts',
-  'src/pages/Demos/Market/exchange.ts',
   'src/pages/Demos/Market/marketSlice.ts',
-  'src/pages/Demos/PartFoot.tsx',
   'src/pages/Demos/Tables/Builds/StillTable/Vanilla/shownNumbers.ts',
   'src/pages/Demos/Tables/Frame/frame-heard.ts',
   'src/pages/Demos/Tables/Frame/table-frame.ts',
-  'src/pages/Demos/ZIndexDemo/edgeBanners.ts',
-  'src/pages/Demos/ZIndexDemo/second-position.ts',
   'src/pages/Gallery/Search/useSuggestions.ts',
-  'src/pages/Gallery/museums/reply.ts',
-  'src/pages/Record/calendar/moments.ts'
+  'src/pages/Gallery/museums/reply.ts'
 ];
 
 const oldWayExhibits = [

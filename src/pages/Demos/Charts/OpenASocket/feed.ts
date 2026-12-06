@@ -1,4 +1,5 @@
 import {Maybe, maybe, nothing} from '@ryandur/sand';
+import {unions} from '@components/unions';
 import {Connection} from '../../ReaderSettings';
 import {MadeUpMessage, madeUpFeed} from './made-up-feed';
 
@@ -43,19 +44,14 @@ const messageArrived = (): FeedAction => ({type: 'messageArrived'});
 const messageBrought = (connection: Connection): FeedAction => ({type: 'messageBrought', connection});
 const connectionChanged = (connection: Connection): FeedAction => ({type: 'connectionChanged', connection});
 
-const reduce = (feed: Feed, action: FeedAction): Feed => {
-  switch (action.type) {
-    case 'messageArrived':
-      return arrival(feed);
-    case 'messageBrought':
-      return announcing(arrival(feed), action.connection);
-    case 'connectionChanged':
-      return feed.announced.either(
-        lastAnnounced => lastAnnounced.connection === action.connection ? feed : announcing(feed, action.connection),
-        () => heardSilently(feed, action.connection)
-      );
-  }
-};
+const reduce = (feed: Feed, action: FeedAction): Feed => unions.caseOf(action, 'type', {
+  messageArrived: (): Feed => arrival(feed),
+  messageBrought: ({connection}): Feed => announcing(arrival(feed), connection),
+  connectionChanged: ({connection}): Feed => feed.announced.either(
+    lastAnnounced => lastAnnounced.connection === connection ? feed : announcing(feed, connection),
+    () => heardSilently(feed, connection)
+  )
+});
 
 const said = ({arrived, kept}: Counts, connection: Connection): string =>
   `${arrived} messages so far: ${kept} kept as trades, ${arrived - kept} dropped.` +
