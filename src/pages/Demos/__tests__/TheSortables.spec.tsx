@@ -1,13 +1,13 @@
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {itemHeadedBy} from '@__test_support/headed-item';
+import {itemHeadedBy} from '@__test_support/headedItem';
 import {demoPage, demosAt, demoTabs, feedIsSubscribed} from '@pages/Demos/__test_support';
 import {render, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {appAddress} from '@__test_support/address';
 import {listeningFeed} from '@pages/Demos/__test_support/feed';
 import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
-import {headingsOver} from '@__test_support/headings-over';
+import {headingsOver} from '@__test_support/headingsOver';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 import {dragSortTab, listControls, sortableList} from '@pages/Demos/DragAndDrop/__test_support';
 

@@ -1,5 +1,5 @@
 import {TestApp} from '@__test_support/TestApp';
-import {readerZone} from '@__test_support/reader-zone';
+import {readerZone} from '@__test_support/readerZone';
 import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
 import {render, waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';

@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt, partsFold, partsIndex} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {outOfReadingOrder} from '@__test_support/reading-order';
-import {headingsOver} from '@__test_support/headings-over';
+import {headingsOver} from '@__test_support/headingsOver';
 
 const sortMenu = 'tables/menu';
 const theSlices = 'tables/the-slices';

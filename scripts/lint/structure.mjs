@@ -182,12 +182,45 @@ const byFeature = ruleWith('a directory names a feature, never a kind of file', 
     .forEach(part => report(node, `${part} names a kind of file; files group by feature or bounded context`))
 }));
 
+const exemptNames = new Set(['index', 'route', 'tab', 'root', 'routes', 'entry']);
+
+/**
+ * @param {any} node
+ * @return {string[]}
+ */
+const valueNamesExportedBy = node => {
+  if (node.exportKind === 'type' || not(has(node.declaration))) return [];
+  if (node.declaration.type === 'VariableDeclaration') return node.declaration.declarations.map(({id}) => id.name);
+  return node.declaration.type === 'FunctionDeclaration' ? [node.declaration.id.name] : [];
+};
+
+const fileNameCase = ruleWith('a component file is PascalCase, every other module camelCase, and no file name has a dash', (file, report) => {
+  const [name] = file.split('/').at(-1).split('.');
+  if (exemptNames.has(name) || routeModules.has(file)) return {};
+  if (isTestPlace(file)) return {
+    Program: node => {
+      if (not(/^[A-Za-z][A-Za-z0-9]*$/.test(name))) report(node, `${name} takes its subject's case, PascalCase or camelCase, with no dash (AGENTS.md, Code style)`);
+    }
+  };
+  let component = false;
+  return {
+    ExportNamedDeclaration: node => {
+      if (file.endsWith('.tsx') && valueNamesExportedBy(node).some(exported => /^[A-Z]/.test(exported))) component = true;
+    },
+    'Program:exit': node => {
+      if (component && not(/^[A-Z][A-Za-z0-9]*$/.test(name))) report(node, `${name} exports a component, so its file is PascalCase (AGENTS.md, Code style)`);
+      if (not(component) && not(/^[a-z][A-Za-z0-9]*$/.test(name))) report(node, `${name} is a module, not a component, so its file is camelCase (AGENTS.md, Code style)`);
+    }
+  };
+});
+
 export const structure = {
   rules: {
     'one-export': oneExport,
     'has-index': everyDirectoryHasAnIndex,
     'through-index': throughIndex,
     'index-top-level': indexTopLevel,
-    'by-feature': byFeature
+    'by-feature': byFeature,
+    'file-name-case': fileNameCase
   }
 };

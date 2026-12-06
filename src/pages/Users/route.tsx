@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {centeredMainLook, Header, PageError} from '@page';
 import {UsersPage} from './UsersPage';
-import {usersListing} from './users-listing';
+import {usersListing} from './usersListing';
 
 const header = <Header pageName="Users" listed={usersListing}/>;
 

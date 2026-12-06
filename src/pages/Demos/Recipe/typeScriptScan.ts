@@ -1,5 +1,5 @@
 import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
-import {typeScriptWords} from './type-script-words';
+import {typeScriptWords} from './typeScriptWords';
 
 export type Run = {
   start: number;

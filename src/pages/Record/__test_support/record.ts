@@ -1,7 +1,7 @@
 import {is, maybe, not} from '@ryandur/sand';
 import {isInaccessible, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {itemHeadedBy} from '@__test_support/headed-item';
+import {itemHeadedBy} from '@__test_support/headedItem';
 import {paragraphOpening} from '@__test_support/paragraph';
 
 const research = (): HTMLElement => screen.getByRole('region', {name: 'The research'});

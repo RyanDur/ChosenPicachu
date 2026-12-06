@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {chartPageAt, demoPage, demoTabs, feedIsSubscribed, partsIndex} from '@pages/Demos/__test_support';
 import {listeningFeed} from '@pages/Demos/__test_support/feed';
 import {outOfReadingOrder} from '@__test_support/reading-order';
-import {headingsOver} from '@__test_support/headings-over';
+import {headingsOver} from '@__test_support/headingsOver';
 import {chartsDesk} from '@pages/Demos/Charts/__test_support';
 import {site} from '@pages/__test_support';
 

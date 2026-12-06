@@ -1,4 +1,4 @@
-export {needHeading} from './need-heading';
-export {designHeading} from './design-heading';
-export {storiesHeading} from './stories-heading';
+export {needHeading} from './needHeading';
+export {designHeading} from './designHeading';
+export {storiesHeading} from './storiesHeading';
 export {stations} from './stations';

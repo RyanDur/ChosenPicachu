@@ -1,6 +1,6 @@
 import {format} from 'date-fns';
 import {millisecondsInHour, millisecondsInMinute} from 'date-fns/constants';
-import {readerZone} from '@__test_support/reader-zone';
+import {readerZone} from '@__test_support/readerZone';
 import {Period} from '../../Market';
 import {periodDisplay} from '../period-display';
 

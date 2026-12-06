@@ -7,7 +7,7 @@ import {usersSelectors} from '../usersSelectors';
 import {useUsersDispatch} from '../useUsersDispatch';
 import {useUsersSelector} from '../useUsersSelector';
 import cancelIcon from '../../../assets/icons/cancel.svg?url';
-import './friends-list.css';
+import './friendsList.css';
 
 const toldFor = (user: User, users: readonly User[], report: Maybe<Membership>): string =>
   report

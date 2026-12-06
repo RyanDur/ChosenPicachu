@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
 import {useControls} from './useControls';
-import {dialChoices} from './dial-choices';
+import {dialChoices} from './dialChoices';
 
 export const OriginDial: FC<{name: string}> = ({name}) => {
   const {origin, change} = useControls();

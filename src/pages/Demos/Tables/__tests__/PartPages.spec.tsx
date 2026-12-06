@@ -6,7 +6,7 @@ import {chartPageAt, demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/_
 import {aggregations, tablesTab, tableStories} from '@pages/Demos/Tables/__test_support';
 import {stillTable} from '@pages/Demos/Tables/Builds/__test_support/still-table';
 import {explanation, listings, recipeFolds} from '@pages/Demos/Recipe/__test_support';
-import {headingsOver} from '@__test_support/headings-over';
+import {headingsOver} from '@__test_support/headingsOver';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 
 const theNeed = 'Start with the need';

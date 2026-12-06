@@ -56,3 +56,22 @@ tester.run('by-feature', structure.rules['by-feature'], {
   valid: [{name: 'should accept a directory named for a feature', code: 'export const x = 1;', filename: withIndex}],
   invalid: [{name: 'should refuse a directory named for a kind of file', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/utils/Probe.ts'), errors: 1}]
 });
+
+tester.run('file-name-case', structure.rules['file-name-case'], {
+  valid: [
+    {name: 'should accept a module in a camelCase file', code: 'export const pageFocus = {};', filename: inTheCheckout('src/page/pageFocus.ts')},
+    {name: 'should accept a component in a PascalCase file', code: 'export const Header: FC = () => null;', filename: inTheCheckout('src/page/Header.tsx')},
+    {name: 'should accept a hook in a camelCase .tsx file', code: 'export const useShown = () => null;', filename: inTheCheckout('src/page/useShown.tsx')},
+    {name: 'should accept a type-only module in a camelCase file', code: 'export type Ellipse = {x: number};', filename: inTheCheckout('src/pages/Home/plates/ellipse.ts')},
+    {name: 'should accept a route module, whose name the framework sets', code: 'export const Room: FC = () => null;', filename: inTheCheckout('src/pages/Home/route.tsx')},
+    {name: 'should accept an index', code: "export {x} from './x';", filename: inTheCheckout('src/banners/index.ts')},
+    {name: 'should accept a spec in its subject\'s PascalCase', code: "test('x', () => {});", filename: inTheCheckout('src/page/__tests__/Header.spec.tsx')}
+  ],
+  invalid: [
+    {name: 'should refuse a module in a dashed file', code: 'export const homeListing = {};', filename: inTheCheckout('src/pages/Home/home-listing.ts'), errors: 1},
+    {name: 'should refuse a module in a PascalCase file', code: 'export const PageFocus = {};', filename: inTheCheckout('src/page/PageFocus.ts'), errors: 1},
+    {name: 'should refuse an enum in a PascalCase file', code: 'export enum Paths {home = \'/\'}', filename: inTheCheckout('src/navigation/Paths.ts'), errors: 1},
+    {name: 'should refuse a component in a camelCase file', code: 'export const HoldTheAloft: FC = () => null;', filename: inTheCheckout('src/pages/Demos/aloft.tsx'), errors: 1},
+    {name: 'should refuse a dashed spec', code: "test('x', () => {});", filename: inTheCheckout('src/pages/Users/__tests__/row-menu.spec.tsx'), errors: 1}
+  ]
+});

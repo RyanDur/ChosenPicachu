@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {centeredMainLook, Header, mainLook, PageError} from '@page';
-import {gamesListing} from './games-listing';
+import {gamesListing} from './gamesListing';
 import {GamesPage} from './GamesPage';
 
 const header = <Header pageName="Play Games" listed={gamesListing}/>;

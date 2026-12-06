@@ -18,5 +18,5 @@
     "e2e/**/*.ts",
     "playwright.config.cjs", "playwright.smoke.config.cjs", "playwright.looks.config.cjs", "playwright.media.config.cjs", "vite.config.cjs",
     "src/pages/Users/usersServer.ts", "src/pages/Practice/drawings/practiceDrawings.ts", "scripts/frame-css.cjs", "scripts/customMedia.mjs",
-    "src/pages/**/*-listing.ts", "src/pages/**/*-listings.ts"]
+    "src/pages/**/*-listing.ts", "src/pages/**/*-listings.ts", "src/pages/**/*?Listing.ts", "src/pages/**/*?Listings.ts"]
 }
