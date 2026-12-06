@@ -21,7 +21,7 @@ export const MovesOn: FC = () => {
   const asksARetiredName = retiredChoices.names.some(name => not(maybe(written[name]).isNothing));
   const settling = hydrated && moved.isNothing && asksARetiredName;
   useEffect(() => {
-    if (settling) asked.without(retiredChoices.names, {replace: true});
+    if (settling) asked.correctedWithout(retiredChoices.names);
   }, [settling, asked]);
   return hydrated && movedAddress(moved).whenMoved(address => <Navigate replace to={address}/>);
 };
