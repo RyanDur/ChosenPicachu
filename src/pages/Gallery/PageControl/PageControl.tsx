@@ -14,7 +14,7 @@ const numberIn = (field: HTMLInputElement): Maybe<number> =>
   maybe(field.valueAsNumber, number => not(Number.isNaN(number)));
 
 export const PageControl = () => {
-  const {pagination, 'gallery-page': page, 'gallery-size': size, updateSearchParams} = useGallery();
+  const {pagination, 'gallery-page': page, 'gallery-size': size, keep} = useGallery();
   const goTo = useId();
   const perPage = useId();
   const formKey = keptForm.useKey('pages');
@@ -29,7 +29,7 @@ export const PageControl = () => {
     const pageSent = pages.withinTheEnd(pageField.mBind(numberIn).orElse(page), sizeChosen, pagination);
     pageField.map(field => numberField.shows(field, pageSent));
     sizeField.map(field => numberField.shows(field, sizeChosen));
-    updateSearchParams({'gallery-page': pageSent, 'gallery-size': sizeChosen},
+    keep({'gallery-page': pageSent, 'gallery-size': sizeChosen},
       {preventScrollReset: false, state: keptForm.across('pages', formKey)});
   };
 

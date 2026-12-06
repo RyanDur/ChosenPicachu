@@ -33,7 +33,7 @@ const shownFor = (known: Doors, museum?: Source): Shown => {
 
 export const ArtGalleryPage: FC = () => {
   const known = useKnownDoors();
-  const {'gallery-tab': museum, updateSearchParams, searchFromShown} = useGallery();
+  const {'gallery-tab': museum, keep, addressWith} = useGallery();
   const {pathname} = useLocation();
   const hydrated = useHydrated();
 
@@ -42,12 +42,15 @@ export const ArtGalleryPage: FC = () => {
   const movingTo = shown.shown === 'movingToAnOpenMuseum' ? shown.museum : undefined;
 
   useEffect(() => {
-    if (hydrated && has(movingTo)) updateSearchParams({'gallery-tab': movingTo}, {replace: true});
-  }, [hydrated, movingTo, updateSearchParams]);
+    if (hydrated && has(movingTo)) keep({'gallery-tab': movingTo}, {replace: true});
+  }, [hydrated, movingTo, keep]);
 
   return <>
     {notEmpty(open) && <Tabs label="museums" className="museum-tabs" current={museum}
-      tabs={open.map(door => ({...door, to: `${pathname}${searchFromShown({'gallery-tab': door.param, 'gallery-page': door.param === museum ? undefined : opening.page})}`}))}/>}
+      tabs={open.map(door => ({...door, to: addressWith({
+        'gallery-tab': door.param,
+        'gallery-page': door.param === museum ? undefined : opening.page
+      }, pathname)}))}/>}
     {{
       wall: <ArtGallery/>,
       noMuseumOpen: <StandIn src={missingWall} alt="no museum is open"/>,

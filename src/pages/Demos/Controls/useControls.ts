@@ -1,4 +1,4 @@
-import {useSearchParamsObject} from '@navigation/search-params';
+import {useDecodedSearchParams} from '@navigation/search-params';
 import {Placement, unplaced} from '@banners';
 import {
   Address, ChartKind, Connection, FoldMotion, FoldType, Motion, Origin, ParentPosition, PartsShown, Past,
@@ -89,6 +89,6 @@ const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
 });
 
 export const useControls = (): Controls => {
-  const {updateSearchParams, ...address} = useSearchParamsObject(readerSettings.decoders, defaults);
-  return {...settingsFrom(address), change: next => updateSearchParams(addressFrom(next))};
+  const {keep, ...address} = useDecodedSearchParams(readerSettings.decoders, defaults);
+  return {...settingsFrom(address), change: next => keep(addressFrom(next))};
 };

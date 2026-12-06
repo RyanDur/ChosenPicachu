@@ -1,6 +1,6 @@
-export {useSearchParamsObject} from './useSearchParamsObject';
 export {useDecodedSearchParams, type SearchParamDecoders} from './useDecodedSearchParams';
 export {addressQuery} from './address-query';
+export {keepingThePlace} from './keeping-the-place';
 export {choicesAsWritten} from './choicesAsWritten';
 export {decodedChoices, type DecodedChoices} from './decodedChoices';
 export {useCarriedAddress} from './useCarriedAddress';
