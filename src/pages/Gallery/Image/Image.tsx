@@ -6,7 +6,8 @@ import {CarriedLink} from '@navigation/carried-link';
 import {GalleryLinks} from '@pages/Gallery/Links';
 import noImage from '../../../assets/icons/missing-art.svg?url';
 import './Image.css';
-import {StandIn} from '@pages/Gallery/StandIn';
+import {standInLook} from '@pages/Gallery/standInLook';
+import '@pages/Gallery/StandIn.css';
 import {Art} from '@pages/Gallery/museums';
 
 type Arrival = 'arriving' | 'shown' | 'missing';
@@ -35,8 +36,8 @@ export const Image: FC<ImageProps> = (
   const {gallery} = useContext(GalleryLinks);
 
   return arrival === 'missing' ?
-    <StandIn alt={`${piece.title} would not load`}
-      className="image"
+    <img alt={`${piece.title} would not load`}
+      className={classes.of(standInLook, 'image')}
       src={noImage}/> : thePiece(piece).whenPictured(({src, srcSet}) => {
       const picture = <img className={classes.of('image', className, arrival === 'arriving' && 'arriving')}
         referrerPolicy="no-referrer"
@@ -56,7 +57,7 @@ export const Image: FC<ImageProps> = (
         {arrival === 'arriving' && <Loading/>}
       </>;
     }, () =>
-      <StandIn alt={`${piece.title} has nothing to show`}
-        className="image"
+      <img alt={`${piece.title} has nothing to show`}
+        className={classes.of(standInLook, 'image')}
         src={noImage}/>);
 };

@@ -8,7 +8,8 @@ import {trouble} from '@transport';
 import {art as artResource, museumReply} from '@pages/Gallery/museums';
 import noImageGallery from '../../../assets/icons/missing-wall.svg?url';
 import './Gallery.css';
-import {StandIn} from '@pages/Gallery/StandIn';
+import {standInLook} from '@pages/Gallery/standInLook';
+import '@pages/Gallery/StandIn.css';
 
 export const ArtGallery: FC = () => {
   const {
@@ -33,7 +34,7 @@ export const ArtGallery: FC = () => {
     </ul>
     {museumReply.awaited(wall) && <Loading label="loading gallery"/>}
     {wall.reply === 'answered' && empty(wall.answer.pieces) &&
-        <StandIn src={noImageGallery} alt="the museum answered with nothing"/>}
-    {wall.reply === 'refused' && <StandIn src={noImageGallery} alt="the museum refused to answer"/>}
+        <img className={standInLook} src={noImageGallery} alt="the museum answered with nothing"/>}
+    {wall.reply === 'refused' && <img className={standInLook} src={noImageGallery} alt="the museum refused to answer"/>}
   </>;
 };

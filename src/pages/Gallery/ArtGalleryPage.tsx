@@ -8,7 +8,8 @@ import {ArtGallery} from '@pages/Gallery/Art';
 import {Source} from '@pages/Gallery/source';
 import {museums} from '@pages/Gallery/museums';
 import missingWall from '../../assets/icons/missing-wall.svg?url';
-import {StandIn} from '@pages/Gallery/StandIn';
+import {standInLook} from '@pages/Gallery/standInLook';
+import '@pages/Gallery/StandIn.css';
 import {opening} from '@pages/Gallery/opening';
 import {useGallery, useKnownDoors} from '@pages/Gallery/Context';
 import {Doors, doors} from '@pages/Gallery/doors';
@@ -53,7 +54,7 @@ export const ArtGalleryPage: FC = () => {
       }, pathname)}))}/>}
     {{
       wall: <ArtGallery/>,
-      noMuseumOpen: <StandIn src={missingWall} alt="no museum is open"/>,
+      noMuseumOpen: <img className={standInLook} src={missingWall} alt="no museum is open"/>,
       movingToAnOpenMuseum: <Loading label="loading gallery"/>,
       loading: <Loading label="loading gallery"/>
     }[shown.shown]}
