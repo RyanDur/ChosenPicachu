@@ -18,4 +18,16 @@ describe('the edge banners', () => {
 
     expect(openNews(saved(banners))).toEqual(['Sent.', 'Saved.', 'Copied.']);
   });
+
+  test('should open the first news in a banner carried in', () => {
+    const carried = edgeBanners.reduce(edgeBanners.initial, edgeBannerChange.carried());
+
+    expect(openNews(carried)).toEqual(['Saved.']);
+  });
+
+  test('should take every banner down once the banners are emptied', () => {
+    const emptied = edgeBanners.reduce(saved(saved(edgeBanners.initial)), edgeBannerChange.emptied());
+
+    expect(emptied).toEqual([]);
+  });
 });
