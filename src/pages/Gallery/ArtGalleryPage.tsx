@@ -1,7 +1,7 @@
-import {FC, useEffect} from 'react';
+import {FC, ReactElement, useEffect} from 'react';
 import {useLocation} from 'react-router';
 import {useHydrated} from '@components';
-import {has, maybe, not, notEmpty} from '@ryandur/sand';
+import {has, matchOn, maybe, not, notEmpty} from '@ryandur/sand';
 import {Tabs} from '@navigation/Tabs';
 import {Loading} from '@components/Loading';
 import {ArtGallery} from '@pages/Gallery/Art';
@@ -32,6 +32,12 @@ const shownFor = (known: Doors, museum?: Source): Shown => {
     .orElse<Shown>({shown: 'noMuseumOpen'});
 };
 
+const matchShown = matchOn<Shown['shown']>(['wall', 'noMuseumOpen', 'movingToAnOpenMuseum', 'loading']);
+
+const theWall = ({shown}: Shown) => ({
+  drawn: (cases: Record<Shown['shown'], () => ReactElement>): ReactElement | null => matchShown(shown, cases).orNull()
+});
+
 export const ArtGalleryPage: FC = () => {
   const known = useKnownDoors();
   const {'gallery-tab': museum, keep, addressWith} = useGallery();
@@ -52,11 +58,11 @@ export const ArtGalleryPage: FC = () => {
         'gallery-tab': door.param,
         'gallery-page': door.param === museum ? undefined : opening.page
       }, pathname)}))}/>}
-    {{
-      wall: <ArtGallery/>,
-      noMuseumOpen: <img className={standInLook} src={missingWall} alt="no museum is open"/>,
-      movingToAnOpenMuseum: <Loading label="loading gallery"/>,
-      loading: <Loading label="loading gallery"/>
-    }[shown.shown]}
+    {theWall(shown).drawn({
+      wall: (): ReactElement => <ArtGallery/>,
+      noMuseumOpen: (): ReactElement => <img className={standInLook} src={missingWall} alt="no museum is open"/>,
+      movingToAnOpenMuseum: (): ReactElement => <Loading label="loading gallery"/>,
+      loading: (): ReactElement => <Loading label="loading gallery"/>
+    })}
   </>;
 };
