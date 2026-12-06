@@ -13,6 +13,14 @@ const constOnTheLineAfter = (line: string): Kind | undefined =>
   highlight.tokensOf('TS', [line, 'const a = 1;'])[1].find(({text}) => text === 'const')?.kind;
 
 describe('the code voice', () => {
+  it('reads a member named like a keyword as a call', () => {
+    expect(kinds('TS', 'x.of(a);').of).toBe('call');
+  });
+
+  it('reads a bare of in a loop as a keyword', () => {
+    expect(kinds('TS', 'for (const a of b) go(a);').of).toBe('keyword');
+  });
+
   it('reads a JSX comment in a TS line as a comment', () => {
     expect(kinds('TS', '<p>{/* note */}</p>')['{/* note */}']).toBe('comment');
   });
