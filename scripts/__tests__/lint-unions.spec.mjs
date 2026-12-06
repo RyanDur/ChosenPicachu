@@ -97,6 +97,21 @@ tester.run('declared-answers', unions.rules['declared-answers'], {
       errors: [{messageId: 'undeclared'}]
     },
     {
+      name: 'should refuse a case of what a renamed matchOn built whose answer is inferred',
+      code: 'import {matchOn as match} from \'@ryandur/sand\';\nconst matchSide = match(sides);\nconst at = matchSide(side, {left: () => 1});',
+      errors: [{messageId: 'undeclared'}]
+    },
+    {
+      name: 'should refuse a case of what matchOn built, read from its module, whose answer is inferred',
+      code: 'const at = sand.matchOn(sides)(side, {left: () => 1});',
+      errors: [{messageId: 'undeclared'}]
+    },
+    {
+      name: 'should refuse a case of a renamed unions whose answer is inferred',
+      code: 'import {unions as union} from \'@components/unions\';\nconst at = union.caseOf(move, \'type\', {up: () => 1});',
+      errors: [{messageId: 'undeclared'}]
+    },
+    {
       name: 'should refuse a case of matchOn called at once whose answer is inferred',
       code: 'const at = matchOn(sides)(side, {left: () => 1});',
       errors: [{messageId: 'undeclared'}]

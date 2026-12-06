@@ -40,23 +40,40 @@ const definitionsOf = (context, name) => variableNamed(context.sourceCode.getSco
     .filter(is))
   .orElse([]);
 
-const isMatchOn = node => node.type === 'CallExpression' && node.callee.type === 'Identifier' &&
-  node.callee.name === 'matchOn';
+/**
+ * Whether a name reads what a module exports under the given name, however the import renamed it.
+ * @param {import('eslint').Rule.RuleContext} context
+ * @param {import('estree').Identifier} name
+ * @param {string} exported
+ */
+const importedAs = (context, name, exported) => variableNamed(context.sourceCode.getScope(name), name.name)
+  .map(variable => variable.defs.some(({type, node}) => type === 'ImportBinding' &&
+    node.type === 'ImportSpecifier' && maybe(node.imported.name).orElse(node.imported.value) === exported))
+  .orElse(false);
 
-const isUnionsCase = callee => callee.type === 'MemberExpression' && callee.object.type === 'Identifier' &&
-  callee.object.name === 'unions' && callee.property.type === 'Identifier' &&
-  ['caseOf', 'someCaseOf'].includes(callee.property.name);
+const named = (context, node, name) => node.type === 'Identifier' &&
+  (node.name === name || importedAs(context, node, name));
+
+const propertyNamed = (node, name) => node.type === 'MemberExpression' && not(node.computed) &&
+  node.property.type === 'Identifier' && node.property.name === name;
+
+const isMatchOn = (context, node) => node.type === 'CallExpression' &&
+  (named(context, node.callee, 'matchOn') || propertyNamed(node.callee, 'matchOn'));
+
+const isUnionsCase = (context, callee) => (propertyNamed(callee, 'caseOf') || propertyNamed(callee, 'someCaseOf')) &&
+  named(context, callee.object, 'unions');
 
 /**
  * The cases a call chooses among: the third argument to unions.caseOf or unions.someCaseOf, and the second to what
- * matchOn built, called at once or by the name it was given.
+ * matchOn built in this file, called at once or by the name it was given. A matcher built in another file and imported
+ * is not seen here.
  * @param {import('eslint').Rule.RuleContext} context
  * @param {import('estree').CallExpression} call
  */
 const casesOf = (context, {callee, arguments: given}) => {
-  if (isUnionsCase(callee)) return maybe(given[2]);
-  const matched = isMatchOn(callee) ||
-    (callee.type === 'Identifier' && definitionsOf(context, callee).some(isMatchOn));
+  if (isUnionsCase(context, callee)) return maybe(given[2]);
+  const matched = isMatchOn(context, callee) ||
+    (callee.type === 'Identifier' && definitionsOf(context, callee).some(made => isMatchOn(context, made)));
   return matched ? maybe(given[1]) : maybe();
 };
 
