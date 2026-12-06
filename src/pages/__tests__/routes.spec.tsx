@@ -10,12 +10,11 @@ import {chartPageAt, demosAt, demoTabs} from '@pages/Demos/__test_support';
 import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
 import {appAddress} from '@__test_support/address';
 import {homePage} from '@pages/Home/__test_support/home';
-import {recordPage} from '@pages/Record/__test_support/record';
-import userEvent from '@testing-library/user-event';
 import {setupAICAllArtResponse} from '@pages/Gallery/__test_support';
 import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {ErrorBoundary as DemosLayoutBoundary, Room as DemosLayout} from '@pages/Demos/route';
 import {ErrorBoundary as PracticeBoundary} from '@pages/Practice/route';
+import {Room as DemosSavedTab} from '@pages/Demos/SavedTab/route';
 
 describe('page error boundaries', () => {
   test('a crashing page shows the closed room inside the site, even with no boundary of its own', async () => {
@@ -489,11 +488,13 @@ describe('the rail opens each section where the reader left it', () => {
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
   });
 
-  test('should open Practice on the tab the reader left, after the Record’s footer opens the Demos', async () => {
-    render(<TestApp at={practiceAt('behavior')}/>);
-    await site.followRail('Record');
-    await site.arrivedAt('Record');
-    await userEvent.click(recordPage.signpost('The Demos'));
+  test('should open Practice on the tab the reader left, after a link opens the Demos on their saved tab', async () => {
+    render(
+      <TestApp at={`${Paths.demos}?practice-place=behavior`}>
+        <Route path={Paths.demos} Component={DemosSavedTab}/>
+        <Route path={demosAt('accordions')} element={<p>accordions</p>}/>
+      </TestApp>
+    );
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('accordions')));
 
     await site.followRail('Practice');
