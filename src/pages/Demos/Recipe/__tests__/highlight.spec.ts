@@ -37,6 +37,22 @@ describe('the code voice', () => {
     expect(kinds('TS', 'a?.of(b);').of).toBe('call');
   });
 
+  it('reads an object key spelled like a keyword after a brace as no keyword', () => {
+    expect(kinds('TS', "go({type: 'moved'});").type).toBeUndefined();
+  });
+
+  it('reads an object key spelled like a keyword after a comma as no keyword', () => {
+    expect(kinds('TS', 'go({to: 1, default: 2});').default).toBeUndefined();
+  });
+
+  it('reads a keyword after a brace with no colon after it as a keyword', () => {
+    expect(kinds('TS', 'const f = () => {return 1;};').return).toBe('keyword');
+  });
+
+  it('reads default in a switch as a keyword', () => {
+    expect(highlight.tokensOf('TS', ['switch (a) {', '  default: go();', '}'])[1].find(({text}) => text === 'default')?.kind).toBe('keyword');
+  });
+
   it('reads a JSX comment in a TS line as a comment', () => {
     expect(kinds('TS', '<p>{/* note */}</p>')['{/* note */}']).toBe('comment');
   });
