@@ -21,7 +21,6 @@ export const PageControl = () => {
   const perPage = useId();
   const formKey = keptForm.useKey('pages');
 
-  const firstPage = 1;
   const pageShown = pages.shown(page, pagination);
 
   const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
@@ -41,8 +40,8 @@ export const PageControl = () => {
     <input type="number"
       id={goTo}
       defaultValue={pageShown}
-      min={firstPage}
-      max={limits.highestPage}
+      min={limits.firstPage}
+      max={limits.largestExactPage}
       name="gallery-page"
       className="go-to control borderless focus-ringed"/>
     <label className="per-page-label control-label field next-approached bold" htmlFor={perPage}>Per page</label>
