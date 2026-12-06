@@ -43,7 +43,7 @@ const tokensMatching = (line: string, tokenPatterns: ReadonlyArray<TokenPattern>
   tokensFrom(line, matchesOf(line, tokenPatterns, [], () => true));
 
 const typeScriptPatterns: ReadonlyArray<TokenPattern> = [
-  {pattern: new RegExp(`(?<![.$\\w])(?:${typeScriptWords.colored.join('|')})\\b`, 'g'), kind: 'keyword'},
+  {pattern: new RegExp(`(?<![\\w$])(?<!(?:^|[^.])\\.)(?:${typeScriptWords.colored.join('|')})\\b`, 'g'), kind: 'keyword'},
   {pattern: /(?<=:[ \t]*)(?:readonly\s+)?[A-Z]\w*(?=[[<,;)=\s|]|$)/g, kind: 'type'},
   {pattern: /(?<=\b(?:type|extends|new)[ \t]+)[A-Z]\w*/g, kind: 'type'},
   {pattern: /(?<=<)[A-Z]\w*(?=[,>])|(?<=, )[A-Z]\w*(?=>)/g, kind: 'type'},
