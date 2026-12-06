@@ -113,7 +113,7 @@ describe('the item we lifted', () => {
       .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
   });
 
-  test('should keep the lifted item in its place while it fades', async () => {
+  test('should keep the order when the lifted item crosses no neighbor', async () => {
     render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
 
     await theItemLeftBehind.carryPast('A');
@@ -121,7 +121,7 @@ describe('the item we lifted', () => {
     expect(await theItemLeftBehind.order()).toEqual(['A', 'B', 'C']);
   });
 
-  test('should make room as we hover while the item fades', async () => {
+  test('should make room as we hover', async () => {
     render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
 
     await theItemLeftBehind.carryPast('A', 'B');
