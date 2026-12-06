@@ -1,6 +1,6 @@
 import {useCallback} from 'react';
 import {NavigateOptions, useLocation, useNavigate} from 'react-router';
-import {maybe, not} from '@ryandur/sand';
+import {has, maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
@@ -21,6 +21,9 @@ const keptAndSet = (kept: [string, string][], chosen: Choices): URLSearchParams 
 
 export type SearchParamDecoders<T> = {[K in keyof T]: schema.Decoder<T[K]>};
 
+const givenIn = (chosen: Choices): Choices =>
+  Object.fromEntries(Object.entries(chosen).filter(([, value]) => has(value)));
+
 const decodedFrom = <T>(decoders: SearchParamDecoders<T>, shown: URLSearchParams): Partial<T> => {
   const decoderByName = new Map(Object.entries<schema.Decoder<unknown>>(decoders));
   const accepted = Object.fromEntries(Object.entries(addressQuery.firstOfEach(shown))
@@ -38,6 +41,8 @@ export type DecodedSearchParams<T, D> = Given<T, D> & {
   keep: (chosen: Partial<T>, options?: KeepOptions) => void;
   without: (names: readonly string[], options?: NavigateOptions) => void;
   correctedWithout: (names: readonly string[]) => void;
+  addressWith: (chosen: Partial<T>, pathname: string) => string;
+  addressWithout: (names: readonly string[], pathname: string) => string;
 };
 
 export function useDecodedSearchParams<T extends DecodedValues>(
@@ -68,6 +73,9 @@ export function useDecodedSearchParams<T extends DecodedValues>(
     keep: (chosen, {without: dropped = [], ...options} = {}) =>
       goTo(keptAndSet([...addressQuery.without(dropped, searchParams)], chosen), options),
     without: (names, options) => goTo(addressQuery.without(names, searchParams), options),
-    correctedWithout
+    correctedWithout,
+    addressWith: (chosen, pathname) =>
+      `${pathname}${addressQuery.fromChoices({...addressQuery.firstOfEach(shown), ...givenIn(chosen)})}`,
+    addressWithout: (names, pathname) => `${pathname}${addressQuery.fromParams(addressQuery.without(names, shown))}`
   };
 }

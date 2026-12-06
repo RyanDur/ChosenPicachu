@@ -11,7 +11,7 @@ type Props = {
 };
 
 export const GalleryNav: FC<Props> = ({id}) => {
-  const {pagination, 'gallery-page': page, searchFromShown} = useGallery();
+  const {pagination, 'gallery-page': page, addressWith} = useGallery();
   const location = useLocation();
   const path = location.pathname;
   const currentPage = page;
@@ -24,10 +24,10 @@ export const GalleryNav: FC<Props> = ({id}) => {
 
   return <nav className="pagination backdrop field-before field-after" aria-label="pagination" id={id}>
     {hasPrevPage && <>
-      <CarriedLink to={`${path}${searchFromShown({'gallery-page': limits.firstPage})}`}
+      <CarriedLink to={addressWith({'gallery-page': limits.firstPage}, path)}
         className="page first field attentive bold">
         <span className="off-screen-on-a-phone">first page</span>
-      </CarriedLink> <CarriedLink to={`${path}${searchFromShown({'gallery-page': prevPage})}`}
+      </CarriedLink> <CarriedLink to={addressWith({'gallery-page': prevPage}, path)}
         className="page prev field attentive bold">
         <span className="off-screen-on-a-phone">previous page</span>
       </CarriedLink> </>}
@@ -36,10 +36,10 @@ export const GalleryNav: FC<Props> = ({id}) => {
         Page {currentPage.toLocaleString()} of {totalPages.toLocaleString()}
       </output>).orNull()}
     {hasNextPage && <>
-      {' '}<CarriedLink to={`${path}${searchFromShown({'gallery-page': nextPage})}`}
+      {' '}<CarriedLink to={addressWith({'gallery-page': nextPage}, path)}
         className="page next field attentive bold">
         <span className="off-screen-on-a-phone">next page</span>
-      </CarriedLink> <CarriedLink to={`${path}${searchFromShown({'gallery-page': lastPage})}`}
+      </CarriedLink> <CarriedLink to={addressWith({'gallery-page': lastPage}, path)}
         className="page last field attentive bold">
         <span className="off-screen-on-a-phone">last page</span>
       </CarriedLink>
