@@ -556,6 +556,30 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(page).toHaveURL(/[?&]gallery-size=45(&|$)/);
   });
 
+  test('goes to a page typed in exponent form', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('gallery/?gallery-tab=vam');
+    await siteFrame(page).hydrated();
+    await gallery.pageNumber.fill('1e2');
+
+    await gallery.go.click();
+
+    await expect(page).toHaveURL(/[?&]gallery-page=100(&|$)/);
+  });
+
+  test('sends a number per page typed in exponent form', async ({page}) => {
+    const gallery = galleryPage(page);
+    await gallery.answerEveryWallFromTheRecording();
+    await page.goto('gallery/?gallery-tab=vam');
+    await siteFrame(page).hydrated();
+    await gallery.pageSize.fill('1e1');
+
+    await gallery.go.click();
+
+    await expect(page).toHaveURL(/[?&]gallery-size=10(&|$)/);
+  });
+
   test('goes to a page that exists at the number per page sent with it', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.answerEveryWallFromTheRecording();

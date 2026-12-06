@@ -1,6 +1,5 @@
 import {SubmitEvent, useId} from 'react';
-import {Maybe, maybe} from '@ryandur/sand';
-import {numberParam} from '@navigation/search-params';
+import {Maybe, maybe, not} from '@ryandur/sand';
 import {useGallery} from '@pages/Gallery/Context';
 import {keptForm} from '@pages/Gallery/keptForm';
 import {pages} from '@pages/Gallery/pages';
@@ -8,8 +7,8 @@ import {numberField} from '@pages/Gallery/numberField';
 import {limits} from '@pages/Gallery/limits';
 import './PageControl.css';
 
-const typed = (form: FormData, field: string): Maybe<number> =>
-  maybe(form.get(field)).mBind(value => maybe(numberParam.decode(value)));
+const numberIn = (field: Element | RadioNodeList | null): Maybe<number> =>
+  field instanceof HTMLInputElement ? maybe(field.valueAsNumber, number => not(Number.isNaN(number))) : maybe<number>();
 
 const showingWhatWasSent = (field: Element | RadioNodeList | null, sent: number): void => {
   if (field instanceof HTMLInputElement) numberField.shows(field, sent);
@@ -26,9 +25,8 @@ export const PageControl = () => {
   const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const {elements} = event.currentTarget;
-    const typedIn = new FormData(event.currentTarget);
-    const sizeChosen = typed(typedIn, 'gallery-size').orElse(size);
-    const pageSent = pages.withinTheEnd(typed(typedIn, 'gallery-page').orElse(page), sizeChosen, pagination);
+    const sizeChosen = numberIn(elements.namedItem('gallery-size')).orElse(size);
+    const pageSent = pages.withinTheEnd(numberIn(elements.namedItem('gallery-page')).orElse(page), sizeChosen, pagination);
     showingWhatWasSent(elements.namedItem('gallery-page'), pageSent);
     showingWhatWasSent(elements.namedItem('gallery-size'), sizeChosen);
     updateSearchParams({'gallery-page': pageSent, 'gallery-size': sizeChosen},

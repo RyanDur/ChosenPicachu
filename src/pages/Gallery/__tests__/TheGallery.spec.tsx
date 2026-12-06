@@ -256,6 +256,13 @@ describe('The gallery.', () => {
     expect(await galleryPage.currentMuseum('The Art Institute of Chicago')).toBeVisible();
   });
 
+  test('should open the first page for a page number past the largest a field can hold exactly', async () => {
+    setupAICAllArtResponse(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=9007199254740993`}/>);
+
+    expect(await galleryWall.framesAppear()).toHaveLength(aicArtResponse.data.length);
+  });
+
   test('a museum chosen from the museum tabs opens on its first page', async () => {
     setupHarvardAllArtResponse(harvardArtResponse);
     heldVAMPictures();

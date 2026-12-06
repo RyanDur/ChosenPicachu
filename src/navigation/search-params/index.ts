@@ -1,4 +1,3 @@
-export {numberParam} from './numberParam';
 export {useSearchParamsObject} from './useSearchParamsObject';
 export {useDecodedSearchParams, type SearchParamDecoders} from './useDecodedSearchParams';
 export {addressQuery} from './address-query';
