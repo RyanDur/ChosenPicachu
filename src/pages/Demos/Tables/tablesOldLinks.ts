@@ -51,9 +51,9 @@ const pageForNamedStory = (asked: Asked, pathname: string, hash: string): Maybe<
   maybe(asked.namedStories.find(story => tellers.has(story)))
     .mBind(first => empty(hash) ? pageTelling(first) : maybe(pathname));
 
-const fromTheTab = (pathname: string, retired: DecodedChoices, hash: string): Maybe<Path> => {
+const fromTheTab = (pathname: string, decoded: DecodedChoices, hash: string): Maybe<Path> => {
   if (pathname !== tableParts.tabAddress) return nothing();
-  const asked = retiredChoices.askedIn(retired);
+  const asked = retiredChoices.askedIn(decoded);
   const keepingTheFragment = arrivingAt(fragmentOnItsPage(hash));
   return pageForFragment(hash).map(keepingTheFragment)
     .or(() => pageForNamedTutorial(asked, hash))
@@ -70,7 +70,7 @@ const toItsOwnAddress = (pathname: string, hash: string): Maybe<Path> => {
 };
 
 export const tablesOldLinks: Mover = {
-  movedFrom: (pathname, asked, hash) =>
-    fromTheTab(pathname, asked, hash).or(() => toItsOwnAddress(pathname, hash)),
+  movedFrom: (pathname, decoded, hash) =>
+    fromTheTab(pathname, decoded, hash).or(() => toItsOwnAddress(pathname, hash)),
   retired: retiredChoices
 };

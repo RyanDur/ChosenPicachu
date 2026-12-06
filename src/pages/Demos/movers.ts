@@ -6,7 +6,7 @@ import {dragSortOldLinks} from './DragAndDrop';
 import {tablesOldLinks} from './Tables';
 
 export type Mover = {
-  readonly movedFrom: (pathname: string, asked: DecodedChoices, hash: string) => Maybe<Path>;
+  readonly movedFrom: (pathname: string, decoded: DecodedChoices, hash: string) => Maybe<Path>;
   readonly retired: Retiring;
 };
 
