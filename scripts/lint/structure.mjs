@@ -183,7 +183,11 @@ const byFeature = ruleWith('a directory names a feature, never a kind of file', 
 }));
 
 const framework = /^src\/(pages\/.+\/(route|tab)\.tsx|root\.tsx|routes\.ts|entry\.[^/]+)$/;
-const sharedSheets = new Set(['chart-card.css']);
+const sharedSheets = new Set([
+  'src/pages/Demos/Charts/chart-card.css',
+  'src/pages/Demos/DragAndDrop/sortable-list.css',
+  'src/pages/Demos/Tables/Builds/still-table.css'
+]);
 
 /** @param {string} file */
 const isTestCode = file => isTestPlace(file) || file.startsWith('e2e/');
@@ -200,9 +204,16 @@ const valueNamesExportedBy = node => {
   return node.declaration.type === 'FunctionDeclaration' ? [node.declaration.id.name] : [];
 };
 
-/** @param {string} source */
-const dashedSheet = source => maybe(source.split('?')[0].match(/^\.{1,2}\/(?:.*\/)?([^/]*-[^/]*\.css)$/))
-  .map(([, sheet]) => sheet).orElse('');
+/**
+ * @param {string} source
+ * @param {string} file
+ * @return {string}
+ */
+const dashedSheet = (source, file) => {
+  const path = source.split('?')[0];
+  if (not(path.startsWith('.')) || not(/^[^/]*-[^/]*\.css$/.test(path.split('/').at(-1)))) return '';
+  return join(dirname(file), path).split(sep).join('/');
+};
 
 const fileNameCase = {
   meta: {
@@ -219,8 +230,8 @@ const fileNameCase = {
     const report = (node, why) => context.report({node, messageId: 'broken', data: {why}});
     /** @param {any} node */
     const sheetImport = node => {
-      const sheet = dashedSheet(node.source.value);
-      if (has(sheet) && not(sharedSheets.has(sheet))) report(node, `${sheet} has a dash; a component's style sheet takes its component's name (AGENTS.md, Code style)`);
+      const sheet = dashedSheet(node.source.value, file);
+      if (has(sheet) && not(sharedSheets.has(sheet))) report(node, `${sheet} has a dash; a component's style sheet takes its component's name, and a sheet several components share is listed in sharedSheets (AGENTS.md, Code style)`);
     };
     if (isTestCode(file)) return {
       ImportDeclaration: sheetImport,
