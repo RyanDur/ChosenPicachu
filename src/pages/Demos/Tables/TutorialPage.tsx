@@ -7,7 +7,17 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {Aggregations} from './Aggregations';
 import {Tutorial, tableTutorials} from './tutorial-pages';
-import {ColumnListings, ColumnOpening, MenuRecipe, ResizeRecipe, RowOpening, RowRecipe} from './Recipe';
+import {
+  ColumnListings,
+  ColumnOpening,
+  HowWeWillKnow,
+  MenuRecipe,
+  ResizeRecipe,
+  RowOpening,
+  RowRecipe,
+  StoryThisPartBuilds,
+  WhatWePutInFrontOfTheTrader
+} from './Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {tableParts} from './part-pages';
 import {tablesBook} from './tables-book';
@@ -80,17 +90,26 @@ export const TutorialPage: FC = () =>
     const TutorialRecipe = recipes[tutorial];
     const Opening = openings[tutorial];
     const Table = tables[tutorial];
-    const place = `${demoTab.names[DemoTopics.tables]} · part ${tableTutorials.ordinalOf(tutorial)} of ${tablesBook.inTheBook}`;
-    const part = {heading: tableTutorials.nameOf(tutorial), headingId: `${tutorial}-heading`, place, ...tablesBookNeighbors.of(tutorial)};
+    const ordinal = tableTutorials.ordinalOf(tutorial);
+    const place = `${demoTab.names[DemoTopics.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
+    const part = {
+      heading: tableTutorials.nameOf(tutorial),
+      headingId: `${tutorial}-heading`,
+      place,
+      ...tablesBookNeighbors.of(tutorial)
+    };
     return <ThePart value={part}><PartSection>
       <PartItself>
         <PartOpening><p className="paragraph">{introductions[tutorial]}</p></PartOpening>
+        <StoryThisPartBuilds/>
+        <HowWeWillKnow/>
         <section className="part-demo">
           <Table/>
           <WorldDial/>
           <Opening/>
           <TutorialRecipe/>
         </section>
+        <WhatWePutInFrontOfTheTrader/>
         <PartFoot/>
       </PartItself>
     </PartSection></ThePart>;
