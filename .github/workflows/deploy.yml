@@ -103,6 +103,22 @@ jobs:
             exit 1
           fi
           site=$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id') || unread "run $run's site"
+          # a run on a head an earlier run already built and passed (a draft marked ready) builds nothing itself, so the
+          # site is the newest earlier run's on the same head whose every job but the review and ready passed
+          if [ -z "$site" ]; then
+            for id in $(read_gh run list -R "$GITHUB_REPOSITORY" --workflow checks.yml --commit "$head" --event pull_request \
+              --status completed --limit 10 --json databaseId -q '.[].databaseId') ; do
+              [ "$id" = "$run" ] && continue
+              passed=$(read_gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
+                -q '[.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped")') || continue
+              [ "$passed" = true ] || continue
+              site=$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id') || continue
+              if [ -n "$site" ]; then
+                run=$id
+                break
+              fi
+            done
+          fi
           if [ -z "$site" ]; then
             echo "::error::$source changed documents alone, so its checks built no site, or the site has expired; the site live now is the last one deployed"
             exit 1

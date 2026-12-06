@@ -1,6 +1,7 @@
 name: Checks
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - main
   # A pull request audits only the pages it changes, so main is audited whole each night: Lighthouse's action and the
@@ -17,9 +18,34 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      actions: read
     outputs:
       site: ${{ steps.changes.outputs.site }}
+      passed: ${{ steps.passed.outputs.run }}
     steps:
+      # a pull request marked ready, or reopened, carries a head its draft run may already have built and passed; that
+      # run's build, journeys and Lighthouse stand for this one, so only the review runs, and deploy takes that run's site
+      - name: Find an earlier run that passed on this head
+        id: passed
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          run=
+          # passed: every job but the review and ready ended in success or skipped (a draft's ready fails on purpose)
+          for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow checks.yml --commit "$HEAD" --event pull_request \
+            --status completed --limit 10 --json databaseId -q '.[].databaseId' || true); do
+            passed=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
+              -q '[.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped")' || true)
+            if [ "$passed" = true ]; then
+              run=$id
+              break
+            fi
+          done
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          [ -n "$run" ] && echo "Run $run already built and passed $HEAD, so only the review runs here" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
       - name: Decide whether the pull request changes the site
         id: changes
         env:
@@ -39,7 +65,7 @@ jobs:
 
   build_test:
     needs: changes
-    if: needs.changes.outputs.site == 'true'
+    if: needs.changes.outputs.site == 'true' && needs.changes.outputs.passed == ''
     runs-on: ubuntu-26.04
     env:
       VITE_APP_API_AIC: ${{ vars.VITE_APP_API_AIC }}
@@ -286,7 +312,8 @@ jobs:
   review:
     needs: [changes, build_test]
     if: >-
-      github.event_name == 'pull_request' && !cancelled() && needs.changes.result == 'success'
+      github.event_name == 'pull_request' && !github.event.pull_request.draft
+      && !cancelled() && needs.changes.result == 'success'
       && contains(fromJSON('["success", "skipped"]'), needs.build_test.result)
     runs-on: ubuntu-26.04
     permissions:
@@ -359,8 +386,13 @@ jobs:
       - name: Every check passed
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
+          DRAFT: ${{ github.event.pull_request.draft }}
         run: |
           echo "$RESULTS"
+          if [ "$DRAFT" = true ]; then
+            echo "A draft is not reviewed, so it is not ready; mark it ready with gh pr ready"
+            exit 1
+          fi
           if grep -qE 'failure|cancelled' <<< "$RESULTS"; then
             exit 1
           fi
