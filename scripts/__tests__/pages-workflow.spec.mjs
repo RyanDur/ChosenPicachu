@@ -12,14 +12,14 @@ import {parse} from 'yaml';
 const workflow = name => parse(readFileSync(`.github/workflows/${name}`, 'utf8'));
 const siteSettings = env => Object.fromEntries(Object.entries(env).filter(([name]) => name.startsWith('VITE_')));
 
-test('the Pages report builds the site with the settings build builds it with', () => {
+test('the Pages report builds the site with the settings the build job builds it with', () => {
   const build = workflow('checks.yml').jobs.build;
   const built = {...build.env, ...build.steps.find(({name}) => name === 'Build').env};
 
   expect(siteSettings(workflow('pages.yml').jobs.pages.env)).toEqual(siteSettings(built));
 });
 
-test('the audit builds the base with the settings build builds the head with', () => {
+test('the audit builds the base with the settings the build job builds the head with', () => {
   const build = workflow('checks.yml').jobs.build;
   const built = {...build.env, ...build.steps.find(({name}) => name === 'Build').env};
 
