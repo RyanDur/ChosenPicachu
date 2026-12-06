@@ -68,6 +68,7 @@ tester.run('file-name-case', structure.rules['file-name-case'], {
     {name: 'should accept a spec in its subject\'s PascalCase', code: "test('x', () => {});", filename: inTheCheckout('src/page/__tests__/Header.spec.tsx')},
     {name: 'should accept a component exported by name in a PascalCase file', code: 'const Header: FC = () => null; export {Header};', filename: inTheCheckout('src/page/Header.tsx')},
     {name: 'should accept a sheet several components share, named for its look', code: "import '../chart-card.css'; export const Pie: FC = () => null;", filename: inTheCheckout('src/pages/Demos/Charts/Pie/Pie.tsx')},
+    {name: 'should accept a listed shared sheet imported through an alias', code: "import '@pages/Demos/Charts/chart-card.css'; export const Probe: FC = () => null;", filename: inTheCheckout('src/pages/Home/Probe.tsx')},
     {name: 'should accept a listed shared sheet read as a sample', code: "import sortableListCss from '../../sortable-list.css?sample'; export const sources = {sortableListCss};", filename: inTheCheckout('src/pages/Demos/DragAndDrop/Recipe/steps/sources.ts')},
     {name: 'should accept a journey in camelCase', code: "test('x', () => {});", filename: inTheCheckout('e2e/dragSort.e2e.ts')},
     {name: 'should accept a script in camelCase', code: 'export const customMedia = {};', filename: inTheCheckout('scripts/customMedia.mjs')}
@@ -81,8 +82,10 @@ tester.run('file-name-case', structure.rules['file-name-case'], {
     {name: 'should refuse a component exported by name in a camelCase file', code: 'const Header: FC = () => null; export {Header};', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
     {name: 'should check a tab.tsx outside the pages the router opens', code: 'export const Tab: FC = () => null;', filename: inTheCheckout('src/components/Menu/tab.tsx'), errors: 1},
     {name: 'should refuse a component that imports a dashed sheet of its own', code: "import './probe-card.css'; export const ProbeCard: FC = () => null;", filename: inTheCheckout('src/pages/Home/ProbeCard.tsx'), errors: 1},
+    {name: 'should refuse a dashed sheet imported through an alias', code: "import probeCss from '@pages/Home/probe-card.css?frame'; export const probe = {probeCss};", filename: inTheCheckout('src/pages/Home/probe.ts'), errors: 1},
     {name: 'should refuse a dashed sheet that shares a listed sheet\'s name in another directory', code: "import './chart-card.css'; export const Probe: FC = () => null;", filename: inTheCheckout('src/pages/Home/Probe.tsx'), errors: 1},
     {name: 'should refuse a dashed journey', code: "test('x', () => {});", filename: inTheCheckout('e2e/drag-sort.e2e.ts'), errors: 1},
-    {name: 'should refuse a dashed script', code: 'export const pageLoading = {};', filename: inTheCheckout('scripts/page-loading.mjs'), errors: 1}
+    {name: 'should refuse a dashed script', code: 'export const pageLoading = {};', filename: inTheCheckout('scripts/page-loading.mjs'), errors: 1},
+    {name: 'should refuse a dashed CommonJS script', code: 'module.exports = {frameCss: {}};', filename: inTheCheckout('scripts/frame-css.cjs'), errors: 1}
   ]
 });

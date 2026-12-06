@@ -211,8 +211,10 @@ const valueNamesExportedBy = node => {
  */
 const dashedSheet = (source, file) => {
   const path = source.split('?')[0];
-  if (not(path.startsWith('.')) || not(/^[^/]*-[^/]*\.css$/.test(path.split('/').at(-1)))) return '';
-  return join(dirname(file), path).split(sep).join('/');
+  if (not(/^[^/]*-[^/]*\.css$/.test(path.split('/').at(-1)))) return '';
+  const prefix = Object.keys(aliases).find(alias => path.startsWith(`${alias}/`));
+  if (has(prefix)) return join(aliases[prefix], path.slice(prefix.length)).split(sep).join('/');
+  return path.startsWith('.') ? join(dirname(file), path).split(sep).join('/') : '';
 };
 
 const fileNameCase = {

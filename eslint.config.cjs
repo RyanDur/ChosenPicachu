@@ -118,6 +118,7 @@ const owedFileNames = [
   'scripts/__tests__/recorded-address.spec.mjs',
   'scripts/__tests__/repository-links.spec.mjs',
   'scripts/__tests__/review-ask.spec.mjs',
+  'scripts/frame-css.cjs',
   'scripts/lighthouse/page-files.mjs',
   'scripts/lighthouse/recorded-address.mjs',
   'scripts/lighthouse/stage-environment.mjs',
@@ -761,7 +762,7 @@ module.exports = [
     }
   },
   {
-    files: ['src/**/*.{ts,tsx}', 'e2e/**/*.ts', 'scripts/**/*.mjs'],
+    files: ['src/**/*.{ts,tsx}', 'e2e/**/*.ts', 'scripts/**/*.{js,mjs,cjs}'],
     ignores: ['**/*.d.ts', ...owedFileNames],
     plugins: {structure},
     rules: {'structure/file-name-case': 'error'}
