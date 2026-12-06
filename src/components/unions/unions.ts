@@ -26,7 +26,7 @@ export const unions: Unions = {
   someCaseOf: <Union extends TaggedBy<Key>, Key extends PropertyKey, Answer>(
     tagged: Union, key: Key, cases: SomeCases<Union, Key, Answer>
   ): Maybe<Answer> => {
-    const answering: Case<Union, Key, Union[Key], Answer> | undefined = cases[tagged[key]];
-    return maybe(answering).map(answer => answer(tagged));
+    const chosenCase: Case<Union, Key, Union[Key], Answer> | undefined = cases[tagged[key]];
+    return maybe(chosenCase).map(chosen => chosen(tagged));
   }
 };
