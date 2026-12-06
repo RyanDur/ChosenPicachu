@@ -42,8 +42,11 @@ const tokensFrom = (text: string, found: readonly Found[]): readonly Token[] => 
 const tokensMatching = (line: string, tokenPatterns: ReadonlyArray<TokenPattern>): readonly Token[] =>
   tokensFrom(line, matchesOf(line, tokenPatterns, [], () => true));
 
+const keywords = typeScriptWords.colored.join('|');
+
 const typeScriptPatterns: ReadonlyArray<TokenPattern> = [
-  {pattern: new RegExp(`(?<![\\w$])(?<!(?:^|[^.])\\.)(?:${typeScriptWords.colored.join('|')})\\b`, 'g'), kind: 'keyword'},
+  {pattern: new RegExp(`(?<![\\w$])(?<!(?:^|[^.])\\.)(?!(?<=[{,][ \\t]*)(?:${keywords})[ \\t]*:)(?:${keywords})\\b`, 'g'),
+    kind: 'keyword'},
   {pattern: /(?<=:[ \t]*)(?:readonly\s+)?[A-Z]\w*(?=[[<,;)=\s|]|$)/g, kind: 'type'},
   {pattern: /(?<=\b(?:type|extends|new)[ \t]+)[A-Z]\w*/g, kind: 'type'},
   {pattern: /(?<=<)[A-Z]\w*(?=[,>])|(?<=, )[A-Z]\w*(?=>)/g, kind: 'type'},
