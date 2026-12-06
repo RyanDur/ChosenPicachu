@@ -119,6 +119,20 @@ describe('the live table on its part', () => {
       await waitFor(() => expect(tableStep).toHaveTextContent('20 of 30 cells written'));
     });
 
+  test('should keep the number the trader is reading in its row and column when a trade arrives that does not count toward it',
+    async () => {
+      const feed = await theLivePartStreaming();
+      broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
+      await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'buys'))).toBe('1'));
+      const [rowsBefore, columnsBefore] = [stillTable.rowNames(), stillTable.columnNames()];
+
+      broadcast(feed, [tradeFrame(50002, now + 1, '0.3', 'sold')]);
+
+      await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'sells'))).toBe('1'));
+      expect([stillTable.rowNames(), stillTable.columnNames()]).toEqual([rowsBefore, columnsBefore]);
+      expect(ticked.numberIn(stillTable.numberAt('this minute', 'buys'))).toBe('1');
+    });
+
   test('should link to the charts part that opens the socket', async () => {
     render(<TestApp at={theLivePart}/>);
 
@@ -201,7 +215,7 @@ describe('the story part 5 builds', () => {
       [
         'Given the trader is reading a number',
         'When a trade arrives that does not count toward it',
-        'Then that number keeps its value and its place.'
+        'Then that number stays in its place.'
       ]
     ]);
   });
