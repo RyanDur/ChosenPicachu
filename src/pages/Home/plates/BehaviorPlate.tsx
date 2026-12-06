@@ -1,6 +1,7 @@
 import {FC, Fragment, useId} from 'react';
-import {PropsWithClassName} from '@components';
-import {Edge} from './Edge';
+import {classes, PropsWithClassName} from '@components';
+import {edgeBox} from './edgeBox';
+import {edgeLook} from './edgeLook';
 import {Plate} from './Plate';
 import {Lettered} from './Lettered';
 import {motions} from './motions';
@@ -18,7 +19,7 @@ const readsRightward = ({u}: Spot): boolean => u < thePage.plate.across / 2;
 export const BehaviorPlate: FC<PropsWithClassName> = ({className}) => {
   const turnHead = useId();
   return <Plate className={className}>
-    <Edge className="drawn-line drawn"/>
+    <rect className={classes.of(edgeLook, 'drawn-line drawn')} {...edgeBox}/>
     <TurnHead id={turnHead} markerWidth={turnHeadWidth}/>
     {thePage.events.map(({word, call, spark, motion}) => {
       const rightward = readsRightward(spark);

@@ -1,13 +1,14 @@
 import {FC} from 'react';
 import {classes, PropsWithClassName} from '@components';
-import {Edge} from './Edge';
+import {edgeBox} from './edgeBox';
+import {edgeLook} from './edgeLook';
 import {Plate} from './Plate';
 import {Lettered} from './Lettered';
 import {thePage} from './thePage';
 
 export const PresentationPlate: FC<PropsWithClassName> = ({className}) =>
   <Plate className={className}>
-    <Edge className="drawn-line drawn"/>
+    <rect className={classes.of(edgeLook, 'drawn-line drawn')} {...edgeBox}/>
     {thePage.regions.map(({name, tint, footprint}) =>
       <rect key={name} className={classes.of('drawn-line drawn', tint)} x={footprint.u} y={footprint.v} width={footprint.across}
         height={footprint.down}/>)}
