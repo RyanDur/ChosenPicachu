@@ -58,7 +58,7 @@ export const tableStories = {
       {
         context: 'the trader is reading a number the new trade did not change',
         action: 'the trade arrives',
-        outcome: 'that number is left as it is, in the same place.'
+        outcome: 'that number keeps its value and its place.'
       }
     ]
   },
