@@ -11,4 +11,11 @@ describe('a carried link', () => {
     expect(await screen.findByRole('link', {name: 'the grip'}))
       .toHaveAttribute('href', `${onTheMenuPart}?demos-world=vanilla#the-grip`);
   });
+
+  test('should keep the Practice tab the reader left on a link from the Record to the Demos', async () => {
+    render(<TestApp at={`${Paths.record}?practice-place=behavior`}><CarriedLink to={Paths.demos}>The Demos</CarriedLink></TestApp>);
+
+    expect(await screen.findByRole('link', {name: 'The Demos'}))
+      .toHaveAttribute('href', `${Paths.demos}?practice-place=behavior`);
+  });
 });
