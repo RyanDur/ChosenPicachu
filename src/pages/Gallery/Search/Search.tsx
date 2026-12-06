@@ -1,9 +1,7 @@
 import {FC, SubmitEvent, useContext, useId} from 'react';
-import {useNavigate} from 'react-router';
 import {has} from '@ryandur/sand';
 import {GalleryLinks} from '@pages/Gallery/Links';
 import {classNames, PropsWithClassName} from '@components';
-import {keepingThePlace} from '@navigation/search-params';
 import {useGallery} from '@pages/Gallery/Context';
 import {useSuggestions} from './useSuggestions';
 import {keptForm} from '@pages/Gallery/keptForm';
@@ -19,9 +17,8 @@ const wordsIn = (form: HTMLFormElement): string => {
 };
 
 export const Search: FC<PropsWithClassName> = ({className}) => {
-  const navigate = useNavigate();
   const {gallery} = useContext(GalleryLinks);
-  const {'gallery-tab': museum, 'gallery-search': search, without, addressWith} = useGallery();
+  const {'gallery-tab': museum, 'gallery-search': search, keep, without} = useGallery();
   const {suggestions, typed, cleared} = useSuggestions(museum);
   const query = useId();
   const options = useId();
@@ -32,8 +29,8 @@ export const Search: FC<PropsWithClassName> = ({className}) => {
     event.preventDefault();
     const words = wordsIn(event.currentTarget);
     if (words === search && onTheGallery) return;
-    void navigate(addressWith({'gallery-search': words, 'gallery-page': opening.page}, gallery),
-      {...keepingThePlace, state: keptForm.across('search', formKey)});
+    keep({'gallery-search': words, 'gallery-page': opening.page},
+      {at: gallery, state: keptForm.across('search', formKey)});
   };
 
   const reset = () => {

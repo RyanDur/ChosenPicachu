@@ -5,9 +5,14 @@ import {Pagination} from '@pages/Gallery/museums';
 // a museum may serve fewer works than it counts (the V&A stops near 10,000)
 const reachable = ({total, limit, totalPages}: Pagination): number => Math.min(total, totalPages * limit);
 
+const last = (pagination: Maybe<Pagination>): Maybe<number> =>
+  pagination.mBind(({totalPages}) => totalPages > 0 ? some(totalPages) : nothing());
+
 export const pages = {
-  last: (pagination: Maybe<Pagination>): Maybe<number> =>
-    pagination.mBind(({totalPages}) => totalPages > 0 ? some(totalPages) : nothing()),
+  last,
+  counted: (pagination: Maybe<Pagination>) => ({
+    whenCounted: <T>(shown: (totalPages: number) => T): T | null => last(pagination).map(shown).orNull()
+  }),
   shown: (page: number, pagination: Maybe<Pagination>): number =>
     pagination.map(({totalPages}) => Math.min(page, Math.max(totalPages, limits.firstPage))).orElse(page),
   withinTheEnd: (page: number, size: number, pagination: Maybe<Pagination>): number =>
