@@ -83,3 +83,19 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
       expect(await still.vwapStartsAt()).toBe(before);
     });
 }
+
+test('a reader of the still table in Vanilla who changes its columns from sized to dealt sees vwap hold still',
+  async ({page}) => {
+    const still = stillTables.vanilla(page);
+    await still.open('sized');
+    await expect(still.thisHour.first()).toHaveText('702');
+
+    await still.chooseWidths('dealt');
+    await still.showOtherNumbers();
+    await expect(still.thisHour.first()).toHaveText('755');
+    const before = await still.vwapStartsAt();
+    await still.showOtherNumbers();
+
+    await expect(still.thisHour.first()).toHaveText('790');
+    expect(await still.vwapStartsAt()).toBe(before);
+  });

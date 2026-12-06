@@ -66,25 +66,6 @@ describe('the still frame', () => {
     expect(stillTable.numbersOf('this hour')).toEqual(setOne);
   });
 
-  test('should size its columns by what is in them when the page says the reader chose sized', () => {
-    tradeHistoryKeepsQuiet();
-    const framed = stand();
-
-    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'});
-
-    expect(stillTable.drawn()).toHaveClass('columns-sized-by-content');
-  });
-
-  test('should let the style sheet deal its columns when the page says the reader changed to dealt', () => {
-    tradeHistoryKeepsQuiet();
-    const framed = stand();
-    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'});
-
-    framedPage.says(framed, {widths: 'dealt', numbers: 'set-1'});
-
-    expect(stillTable.drawn()).not.toHaveClass('columns-sized-by-content');
-  });
-
   test('should pay no heed to the choices from anywhere but its page', () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();

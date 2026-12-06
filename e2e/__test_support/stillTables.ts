@@ -4,6 +4,8 @@ import {market} from './market';
 import {siteFrame} from './site';
 
 type Widths = 'sized' | 'dealt';
+
+const widthsWords: Record<Widths, string> = {sized: 'sized by what is in them', dealt: 'dealt by the style sheet'};
 type Parts = {page: Page; world: string; holder: Page | FrameLocator; shown: Locator};
 
 const frameTitle = 'the still table, in vanilla';
@@ -35,7 +37,8 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
     refusal: holder.getByText('The market didn’t answer. Reload to try again.'),
     open,
     vwapStartsAt,
-    showOtherNumbers: (): Promise<void> => page.getByRole('button', {name: 'show other numbers'}).click()
+    showOtherNumbers: (): Promise<void> => page.getByRole('button', {name: 'show other numbers'}).click(),
+    chooseWidths: (widths: Widths): Promise<void> => page.getByText(widthsWords[widths], {exact: true}).click()
   };
 };
 
