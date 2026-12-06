@@ -20,8 +20,9 @@ export const MovesOn: FC = () => {
     .map(place => carried.toward(place).address);
   const asksARetiredName = retiredChoices.names.some(name => not(maybe(written[name]).isNothing));
   const settling = hydrated && moved.isNothing && asksARetiredName;
+  const {correctedWithout} = asked;
   useEffect(() => {
-    if (settling) asked.correctedWithout(retiredChoices.names);
-  }, [settling, asked]);
+    if (settling) correctedWithout(retiredChoices.names);
+  }, [settling, correctedWithout]);
   return hydrated && movedAddress(moved).whenMoved(address => <Navigate replace to={address}/>);
 };

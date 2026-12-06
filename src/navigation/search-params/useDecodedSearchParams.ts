@@ -1,3 +1,4 @@
+import {useCallback} from 'react';
 import {NavigateOptions, useLocation, useNavigate} from 'react-router';
 import {maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
@@ -54,8 +55,12 @@ export function useDecodedSearchParams<T extends DecodedValues>(
   const navigate = useNavigate();
   const shown = useSearchParamsOnceHydrated();
   const {hash} = useLocation();
-  const goTo = (search: URLSearchParams, options?: NavigateOptions, hash?: string) =>
-    void navigate({search: addressQuery.fromParams(search), hash}, {...keepingThePlace, ...options});
+  const goTo = (search: URLSearchParams, options?: NavigateOptions) =>
+    void navigate({search: addressQuery.fromParams(search)}, {...keepingThePlace, ...options});
+  const correctedWithout = useCallback((names: readonly string[]) => void navigate(
+    {search: addressQuery.fromParams(addressQuery.without(names, searchParams)), hash},
+    {...keepingThePlace, replace: true}
+  ), [searchParams, hash, navigate]);
 
   return {
     ...defaults,
@@ -63,6 +68,6 @@ export function useDecodedSearchParams<T extends DecodedValues>(
     keep: (chosen, {without: dropped = [], ...options} = {}) =>
       goTo(keptAndSet([...addressQuery.without(dropped, searchParams)], chosen), options),
     without: (names, options) => goTo(addressQuery.without(names, searchParams), options),
-    correctedWithout: names => goTo(addressQuery.without(names, searchParams), {replace: true}, hash)
+    correctedWithout
   };
 }
