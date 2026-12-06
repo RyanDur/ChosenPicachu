@@ -36,6 +36,7 @@ type Given<T, D> = Partial<T> & Required<Pick<T, keyof D & keyof T>>;
 export type DecodedSearchParams<T, D> = Given<T, D> & {
   keep: (chosen: Partial<T>, options?: KeepOptions) => void;
   without: (names: readonly string[], options?: NavigateOptions) => void;
+  correctedWithout: (names: readonly string[]) => void;
 };
 
 export function useDecodedSearchParams<T extends DecodedValues>(
@@ -53,16 +54,15 @@ export function useDecodedSearchParams<T extends DecodedValues>(
   const navigate = useNavigate();
   const shown = useSearchParamsOnceHydrated();
   const {hash} = useLocation();
-  const goTo = (search: URLSearchParams, options: NavigateOptions = {}) => void navigate(
-    {search: addressQuery.fromParams(search), hash: options.replace === true ? hash : ''},
-    {...keepingThePlace, ...options}
-  );
+  const goTo = (search: URLSearchParams, options?: NavigateOptions, hash?: string) =>
+    void navigate({search: addressQuery.fromParams(search), hash}, {...keepingThePlace, ...options});
 
   return {
     ...defaults,
     ...decodedFrom(decoders, shown),
     keep: (chosen, {without: dropped = [], ...options} = {}) =>
       goTo(keptAndSet([...addressQuery.without(dropped, searchParams)], chosen), options),
-    without: (names, options) => goTo(addressQuery.without(names, searchParams), options)
+    without: (names, options) => goTo(addressQuery.without(names, searchParams), options),
+    correctedWithout: names => goTo(addressQuery.without(names, searchParams), {replace: true}, hash)
   };
 }
