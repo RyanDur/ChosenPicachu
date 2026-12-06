@@ -46,6 +46,16 @@ describe('The page controls', () => {
       expect(pageControl.pageField()).toBeInvalid();
     });
 
+    test('should refuse a page past the highest a field can hold exactly', async () => {
+      setupAICEveryPage(aicArtResponse);
+      render(<TestApp at={Paths.artGallery}/>);
+      await galleryWall.framesAppear();
+
+      await pageControl.typePage('9007199254740993');
+
+      expect(pageControl.pageField()).toBeInvalid();
+    });
+
     test('a page typed and then rubbed out leaves the page where the URL has it', async () => {
       setupAICEveryPage(aicArtResponse);
       render(<TestApp at={`${Paths.artGallery}?gallery-page=4`}/>);

@@ -47,6 +47,9 @@ export const galleryPage = {
     await userEvent.clear(field);
     await userEvent.type(field, `${size}{Enter}`);
   },
+  pageInSettings: (): HTMLElement => gallerySettingsPopover().getByRole('spinbutton', {name: 'Page', hidden: true}),
+  typePageInSettings: (page: string): Promise<void> =>
+    userEvent.type(gallerySettingsPopover().getByRole('spinbutton', {name: 'Page', hidden: true}), page),
   chooseMuseum: (name: string): Promise<void> =>
     userEvent.selectOptions(screen.getByRole('combobox', {name: 'Museum', hidden: true}), name),
   museumsOffered: (): string[] =>

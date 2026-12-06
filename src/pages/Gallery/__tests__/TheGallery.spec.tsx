@@ -332,6 +332,16 @@ describe('The gallery.', () => {
     expect(galleryPage.museumChosen()).toBe('The Victoria and Albert Museum');
   });
 
+  test('should refuse a page in the gallery settings past the highest a field can hold exactly, before the museum answers', async () => {
+    heldAICAllArtResponse(aicArtResponse);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
+    await waitFor(() => expect(galleryPage.museumsOffered()).toContain('The Art Institute of Chicago'));
+
+    await galleryPage.typePageInSettings('9007199254740993');
+
+    expect(galleryPage.pageInSettings()).toBeInvalid();
+  });
+
   test('a museum whose pictures are refused is not offered in the gallery settings', async () => {
     setupAICAllArtResponse(aicArtResponse);
     refuseAICPictures();
