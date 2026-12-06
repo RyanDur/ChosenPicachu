@@ -15,12 +15,11 @@ export const FadeOrigin: FC = () => {
         held from the list’s state and wears the class while it is the held one. The CSS behind the class is
         an <Mdn path="Web/CSS/opacity">opacity</Mdn> of nearly nothing: the node stays in the page, the drag keeps its
         source, and the reader sees one card moving with the pointer.</Says>
-      <Says>The item fades only after the browser has taken its picture. The browser takes the picture once our
-        dragstart handler returns, and React would have drawn the faded item by then. So the handler records the lift
-        at once, and waits one frame with <code className="monospaced">paints.requestAnimationFrame</code> before it fades
-        the item. <code className="monospaced">paints</code> is the page’s frame clock, which the site hands to any
-        component that asks through <code className="monospaced">usePagePaints</code>, so a test can run the frames
-        itself. Without that wait, the picture under the pointer would fade too.</Says>
+      <Says>The item fades only after the browser has taken the drag image. The browser takes it once our dragstart
+        handler returns, and by then React would already have drawn the faded item. So the handler records the lift at
+        once, and waits one frame, with <code className="monospaced">paints.requestAnimationFrame</code>, before it fades
+        the item. <code className="monospaced">paints</code> is the page’s frame clock. Without that wait, the drag
+        image under the pointer would fade too.</Says>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
