@@ -1,1 +1,1 @@
-export {Loading} from './Loading';
+export {loadingLook} from './loadingLook';

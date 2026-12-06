@@ -255,7 +255,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
   } = useDecodedSearchParams(theSettings);
   const [banners, dispatch] = useReducer(edgeBanners.reduce, edgeBanners.initial);
   if (not(has(goes)) && has(banners)) dispatch(edgeBannerChange.emptied());
-  const theBanner = theBannerChosen({lands, from, goes, room}, banners);
+  const chosen = theBannerChosen({lands, from, goes, room}, banners);
   const bannerId = useId();
   const hydrated = useHydrated();
 
@@ -276,7 +276,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               ? without(['demos-banner-lands'])
               : keep({'demos-banner-lands': chosen}),
             () => maybe(lands).map(() => without(['demos-banner-lands'])))}/>)}
-        <output className="lands-name caption">{theBanner.landingOr('')}</output>
+        <output className="lands-name caption">{chosen.landingOr('')}</output>
       </fieldset>
       <fieldset className="choices borderless">
         <legend className="choices-label caption uppercase">It comes from the</legend>
@@ -305,7 +305,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 })}
                 className={badgedLittleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
-              {theBanner.whenListed(travel => <ul id={bannerId} popover="manual"
+              {chosen.whenListed(travel => <ul id={bannerId} popover="manual"
                 className={classes.of(listClasses({lands, from, room}, travel), 'unfilled')}>
                 {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
                   className={classes.of(itemClasses(from), not(banner.open) && 'closed')}>
@@ -338,10 +338,10 @@ export const BannerAtTheWindowsEdge: FC = () => {
         <Snippet label="CSS" lines={theRules({lands, from, goes, room})}/>
       </section>
       <Verdict aria-label="what the banner did">The banner
-        opens {theBanner.landingOr('in the middle')} of the window{has(from) &&
-        <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.{theBanner.whenStacked(travel =>
+        opens {chosen.landingOr('in the middle')} of the window{has(from) &&
+        <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.{chosen.whenStacked(travel =>
         ` Each Save adds a banner ${placedBeside(travel)} the ones already up, until all four are.`)}
-      {theBanner.whenSlidingIntoItsRoom(timing =>
+      {chosen.whenSlidingIntoItsRoom(timing =>
         <span className="when-motion-allowed"> {roomOpens[timing]}</span>)}</Verdict>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
         until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
@@ -365,7 +365,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
         The style sheet hides it with display: none, and allow-discrete makes that wait until any slide has
         ended. Once no item is open, :has() hides the empty panel as well, so a screen reader meets no empty
         list.</ResultLine>}
-      {theBanner.whenItsRoomOpens(timing =>
+      {chosen.whenItsRoomOpens(timing =>
         <ResultLine label="Its room:">each item is a grid of three tracks, the banner’s room between two
           half gaps. Open, they are half a gap, 1fr and half a gap; closed, they are 0, 0fr and 0. The p is what
           the track opens and closes, so the card’s look sits on a span inside it; a track can’t close past its item’s

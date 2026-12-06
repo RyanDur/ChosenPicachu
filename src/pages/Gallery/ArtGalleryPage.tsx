@@ -1,15 +1,14 @@
 import {FC, ReactElement, useEffect} from 'react';
 import {useLocation} from 'react-router';
 import {useHydrated} from '@components';
-import {has, matchOn, maybe, not, notEmpty} from '@ryandur/sand';
+import {has, maybe, not, notEmpty} from '@ryandur/sand';
 import {Tabs} from '@navigation/Tabs';
-import {Loading} from '@components/Loading';
+import {loadingLook} from '@components/Loading';
 import {ArtGallery} from '@pages/Gallery/Art';
 import {Source} from '@pages/Gallery/source';
 import {museums} from '@pages/Gallery/museums';
 import missingWall from '../../assets/icons/missing-wall.svg?url';
 import {standInLook} from '@pages/Gallery/standInLook';
-import '@pages/Gallery/StandIn.css';
 import {opening} from '@pages/Gallery/opening';
 import {useGallery, useKnownDoors} from '@pages/Gallery/Context';
 import {Doors, doors} from '@pages/Gallery/doors';
@@ -32,10 +31,8 @@ const shownFor = (known: Doors, museum?: Source): Shown => {
     .orElse<Shown>({shown: 'noMuseumOpen'});
 };
 
-const matchShown = matchOn<Shown['shown']>(['wall', 'noMuseumOpen', 'movingToAnOpenMuseum', 'loading']);
-
 const theWall = ({shown}: Shown) => ({
-  drawn: (cases: Record<Shown['shown'], () => ReactElement>): ReactElement | null => matchShown(shown, cases).orNull()
+  drawn: (cases: Record<Shown['shown'], () => ReactElement>): ReactElement => cases[shown]()
 });
 
 export const ArtGalleryPage: FC = () => {
@@ -61,8 +58,8 @@ export const ArtGalleryPage: FC = () => {
     {theWall(shown).drawn({
       wall: (): ReactElement => <ArtGallery/>,
       noMuseumOpen: (): ReactElement => <img className={standInLook} src={missingWall} alt="no museum is open"/>,
-      movingToAnOpenMuseum: (): ReactElement => <Loading label="loading gallery"/>,
-      loading: (): ReactElement => <Loading label="loading gallery"/>
+      movingToAnOpenMuseum: (): ReactElement => <progress className={loadingLook} aria-label="loading gallery"/>,
+      loading: (): ReactElement => <progress className={loadingLook} aria-label="loading gallery"/>
     })}
   </>;
 };
