@@ -39,6 +39,14 @@ tester.run('declared-answers', unions.rules['declared-answers'], {
       code: 'const one = (): number => 1;\nconst at = unions.caseOf(move, \'type\', {up: one});'
     },
     {
+      name: 'should accept a case named by a const whose type declares its answer',
+      code: 'const up: (move: Up) => number = ({by}) => by;\nconst at = unions.caseOf(move, \'type\', {up});'
+    },
+    {
+      name: 'should accept a case named by a const whose named type declares its answer',
+      code: 'const up: Climb = ({by}) => by;\nconst at = unions.caseOf(move, \'type\', {up});'
+    },
+    {
       name: 'should accept a case named by a function that declares its answer',
       code: 'function one(): number { return 1; }\nconst at = unions.caseOf(move, \'type\', {up: one});'
     },
@@ -69,6 +77,11 @@ tester.run('declared-answers', unions.rules['declared-answers'], {
     {
       name: 'should refuse a case named by a const whose answer is inferred',
       code: 'const one = () => 1;\nconst at = unions.caseOf(move, \'type\', {up: one});',
+      errors: [{messageId: 'undeclared'}]
+    },
+    {
+      name: 'should refuse a case named by a const whose type is not a function\'s',
+      code: 'const up: unknown = () => 1;\nconst at = unions.caseOf(move, \'type\', {up});',
       errors: [{messageId: 'undeclared'}]
     },
     {
