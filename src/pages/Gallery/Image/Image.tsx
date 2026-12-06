@@ -1,5 +1,5 @@
-import {FC, PropsWithChildren, useContext, useState} from 'react';
-import {maybe, Maybe} from '@ryandur/sand';
+import {FC, ReactElement, useContext, useState} from 'react';
+import {maybe} from '@ryandur/sand';
 import {classes, PropsWithClassName} from '@components';
 import {Loading} from '@components/Loading';
 import {CarriedLink} from '@navigation/carried-link';
@@ -18,14 +18,10 @@ type ImageProps = PropsWithClassName<{
   lazy?: boolean;
 }>;
 
-const Framed: FC<PropsWithChildren<{link: Maybe<string>; linkName: string}>> = ({
-  link,
-  linkName,
-  children
-}) => link.either(
-  to => <CarriedLink to={to} aria-label={linkName} className="scrim looking-glassed liftable">{children}</CarriedLink>,
-  () => <>{children}</>
-);
+const thePiece = ({picture}: Art) => ({
+  whenPictured: (drawn: (picture: NonNullable<Art['picture']>) => ReactElement, missing: () => ReactElement): ReactElement =>
+    maybe(picture).either(drawn, missing)
+});
 
 export const Image: FC<ImageProps> = (
   {
@@ -37,27 +33,29 @@ export const Image: FC<ImageProps> = (
   }) => {
   const [arrival, arrived] = useState<Arrival>('arriving');
   const {gallery} = useContext(GalleryLinks);
-  const link = maybe(linkEnabled ? `${gallery}${piece.id}` : undefined);
 
   return arrival === 'missing' ?
     <StandIn alt={`${piece.title} would not load`}
       className="image"
-      src={noImage}/> : maybe(piece.picture).either(({src, srcSet}) =>
-      <>
-        <Framed link={link} linkName={piece.title}>
-          <img className={classes.of('image', className, arrival === 'arriving' && 'arriving')}
-            referrerPolicy="no-referrer"
-            onError={() => arrived('missing')}
-            onLoad={() => arrived('shown')}
-            fetchPriority={priority ? 'high' : 'auto'}
-            loading={lazy ? 'lazy' : undefined}
-            srcSet={srcSet}
-            sizes="(max-width: 600px) 85vw, (max-width: 1100px) 45vw, 33vw"
-            alt={piece.altText} title={piece.title}
-            src={src}/>
-        </Framed>
+      src={noImage}/> : thePiece(piece).whenPictured(({src, srcSet}) => {
+      const picture = <img className={classes.of('image', className, arrival === 'arriving' && 'arriving')}
+        referrerPolicy="no-referrer"
+        onError={() => arrived('missing')}
+        onLoad={() => arrived('shown')}
+        fetchPriority={priority ? 'high' : 'auto'}
+        loading={lazy ? 'lazy' : undefined}
+        srcSet={srcSet}
+        sizes="(max-width: 600px) 85vw, (max-width: 1100px) 45vw, 33vw"
+        alt={piece.altText} title={piece.title}
+        src={src}/>;
+      return <>
+        {linkEnabled
+          ? <CarriedLink to={`${gallery}${piece.id}`} aria-label={piece.title}
+            className="scrim looking-glassed liftable">{picture}</CarriedLink>
+          : picture}
         {arrival === 'arriving' && <Loading/>}
-      </>, () =>
+      </>;
+    }, () =>
       <StandIn alt={`${piece.title} has nothing to show`}
         className="image"
         src={noImage}/>);
