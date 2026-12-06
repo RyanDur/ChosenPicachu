@@ -23,6 +23,11 @@ const measured = ({left, widths}: GrabMeasure): string =>
   `the table starts ${Math.round(left)}px from the left, and its columns are ${
     widths.map(width => Math.round(width)).join(', ')}px wide. Nothing has been measured since.`;
 
+const said = (told: TableTold) => ({
+  measuredOr: (nothingYet: string): string => maybe(told.measured).map(measured).orElse(nothingYet),
+  reportOr: (nothingYet: string): string => maybe(told.report).orElse(nothingYet)
+});
+
 const isNumber = (value: unknown): value is number => typeof value === 'number';
 const isString = (value: unknown): value is string => typeof value === 'string';
 const isObject = (value: unknown): value is object => typeof value === 'object' && is(value);
@@ -49,4 +54,4 @@ const heard = (data: unknown): Maybe<TableTold> =>
 
 const telling = (told: TableTold): Told => ({type: 'tableTold', told});
 
-export const tableTold = {of, measured, heard, telling};
+export const tableTold = {of, measured, said, heard, telling};
