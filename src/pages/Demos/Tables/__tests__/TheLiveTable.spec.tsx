@@ -199,8 +199,8 @@ describe('the story part 5 builds', () => {
         'Then they can see whether it went up or down.'
       ],
       [
-        'Given the trader is reading a number the new trade did not change',
-        'When the trade arrives',
+        'Given the trader is reading a number',
+        'When a trade arrives that does not count toward it',
         'Then that number keeps its value and its place.'
       ]
     ]);
