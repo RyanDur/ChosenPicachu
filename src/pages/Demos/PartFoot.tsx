@@ -1,7 +1,8 @@
-import {FC} from 'react';
+import {FC, ReactNode} from 'react';
 import {DemoTopics} from './demo-topics';
 import {demoTab} from './demo-tab';
 import {CarriedLink} from '@navigation/carried-link';
+import {unions} from '@components/unions';
 import {useThePart} from './useThePart';
 import './PartFoot.css';
 
@@ -9,33 +10,23 @@ export type Beside = {kind: 'part'; title: string; address: string} | {kind: 'ta
 export type Behind = Beside | {kind: 'first-part'};
 export type Onward = Beside | {kind: 'last-part-said'};
 
-const PreviousSide: FC = () => {
-  const behind = useThePart().previous;
-  switch (behind.kind) {
-    case 'part':
-      return <CarriedLink className="reachable signpost" rel="prev" to={behind.address}>{`Previous: ${behind.title}`}</CarriedLink>;
-    case 'tab':
-      return <CarriedLink className="reachable signpost" rel="prev" to={demoTab.address(behind.topic)}>
-        {`Previous tab: ${demoTab.names[behind.topic]}`}
-      </CarriedLink>;
-    case 'first-part':
-      return null;
-  }
-};
+const PreviousSide: FC = () => unions.caseOf(useThePart().previous, 'kind', {
+  'part': ({address, title}): ReactNode =>
+    <CarriedLink className="reachable signpost" rel="prev" to={address}>{`Previous: ${title}`}</CarriedLink>,
+  'tab': ({topic}): ReactNode => <CarriedLink className="reachable signpost" rel="prev" to={demoTab.address(topic)}>
+    {`Previous tab: ${demoTab.names[topic]}`}
+  </CarriedLink>,
+  'first-part': (): ReactNode => null
+});
 
-const NextSide: FC = () => {
-  const onward = useThePart().next;
-  switch (onward.kind) {
-    case 'part':
-      return <CarriedLink className="onward reachable signpost" rel="next" to={onward.address}>{`Next: ${onward.title}`}</CarriedLink>;
-    case 'tab':
-      return <CarriedLink className="onward reachable signpost" rel="next" to={demoTab.address(onward.topic)}>
-        {`Next tab: ${demoTab.names[onward.topic]}`}
-      </CarriedLink>;
-    case 'last-part-said':
-      return <p className="onward">This is the last part.</p>;
-  }
-};
+const NextSide: FC = () => unions.caseOf(useThePart().next, 'kind', {
+  'part': ({address, title}): ReactNode =>
+    <CarriedLink className="onward reachable signpost" rel="next" to={address}>{`Next: ${title}`}</CarriedLink>,
+  'tab': ({topic}): ReactNode => <CarriedLink className="onward reachable signpost" rel="next" to={demoTab.address(topic)}>
+    {`Next tab: ${demoTab.names[topic]}`}
+  </CarriedLink>,
+  'last-part-said': (): ReactNode => <p className="onward">This is the last part.</p>
+});
 
 export const PartFoot: FC = () =>
   <nav className="part-foot silver-rule-above" aria-label="Parts, in order">

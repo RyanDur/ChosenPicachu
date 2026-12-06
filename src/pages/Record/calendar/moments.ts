@@ -1,4 +1,5 @@
 import {maybe} from '@ryandur/sand';
+import {unions} from '@components/unions';
 
 const inOrder = [
   'need',
@@ -63,16 +64,11 @@ const inMonth = <const Year extends string>(
 
 const twoDigits = (part: number): string => String(part).padStart(2, '0');
 
-const isoDateOf = (date: MomentDate): string => {
-  switch (date.kind) {
-    case 'year':
-      return date.year;
-    case 'month':
-      return `${date.year}-${twoDigits(date.month)}`;
-    case 'day':
-      return `${date.year}-${twoDigits(date.month)}-${twoDigits(date.day)}`;
-  }
-};
+const isoDateOf = (date: MomentDate): string => unions.caseOf(date, 'kind', {
+  year: ({year}): string => year,
+  month: ({year, month}): string => `${year}-${twoDigits(month)}`,
+  day: ({year, month, day}): string => `${year}-${twoDigits(month)}-${twoDigits(day)}`
+});
 
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
