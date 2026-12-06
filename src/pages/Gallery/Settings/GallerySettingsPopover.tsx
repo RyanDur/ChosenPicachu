@@ -141,8 +141,8 @@ const PageRow: FC = () => {
 
   return <>
     <label className="settings-label field bold" htmlFor={fieldId}>Page</label>
-    <input type="number" id={fieldId} name="gallery-page" min={1}
-      max={pages.last(pagination).orElse(limits.highestPage)}
+    <input type="number" id={fieldId} name="gallery-page" min={limits.firstPage}
+      max={pages.last(pagination).orElse(limits.largestExactPage)}
       required enterKeyHint="go" className="settings-field bare card borderless" defaultValue={shown}
       onKeyDown={whenEntered(sendingNumber(page, goTo)(refusedSaysWhy))}
       onBlur={leftForThePage(sendingNumber(shown, goTo)(refusedGoesBackTo(shown)))}/>
