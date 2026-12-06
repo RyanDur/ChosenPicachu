@@ -9,6 +9,9 @@ const gallerySettingsPopover = () =>
       throw new Error('no gallery settings popover on the page');
     });
 
+const pageInSettings = (): HTMLElement =>
+  gallerySettingsPopover().getByRole('spinbutton', {name: 'Page', hidden: true});
+
 export const galleryPage = {
   headerShows: (title: string): Promise<HTMLElement> => within(screen.getByRole('banner')).findByText(title),
   museumsAppear: (): Promise<HTMLElement> => screen.findByRole('navigation', {name: 'museums'}),
@@ -47,9 +50,11 @@ export const galleryPage = {
     await userEvent.clear(field);
     await userEvent.type(field, `${size}{Enter}`);
   },
-  pageInSettings: (): HTMLElement => gallerySettingsPopover().getByRole('spinbutton', {name: 'Page', hidden: true}),
-  typePageInSettings: (page: string): Promise<void> =>
-    userEvent.type(gallerySettingsPopover().getByRole('spinbutton', {name: 'Page', hidden: true}), page),
+  pageInSettings,
+  typePageInSettings: async (page: string): Promise<void> => {
+    await userEvent.clear(pageInSettings());
+    await userEvent.type(pageInSettings(), page);
+  },
   chooseMuseum: (name: string): Promise<void> =>
     userEvent.selectOptions(screen.getByRole('combobox', {name: 'Museum', hidden: true}), name),
   museumsOffered: (): string[] =>
