@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {tableTold} from './table-told';
 import {useTableTold} from './useTableTold';
@@ -14,11 +13,11 @@ const ArrangementHeld: FC = () =>
 
 const MeasuredAtTheGrab: FC = () =>
   <><dt className={termLook}>Measured at the grab:</dt> <dd className="told-value">{
-    maybe(useTableTold().measured).map(tableTold.measured).orElse('nothing yet. Press a header.')}</dd></>;
+    tableTold.said(useTableTold()).measuredOr('nothing yet. Press a header.')}</dd></>;
 
 const MoveReported: FC = () =>
   <><dt className={termLook}>The move report, which a screen reader announces:</dt> <dd
-    className="told-value">{maybe(useTableTold().report).orElse('nothing yet')}</dd></>;
+    className="told-value">{tableTold.said(useTableTold()).reportOr('nothing yet')}</dd></>;
 
 export const TableTold: FC = () =>
   <dl className="told-pairs paragraph">

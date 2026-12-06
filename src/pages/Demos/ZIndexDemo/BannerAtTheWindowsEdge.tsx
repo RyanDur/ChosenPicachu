@@ -1,4 +1,4 @@
-import {FC, MouseEvent, PropsWithChildren, useId, useReducer} from 'react';
+import {FC, MouseEvent, PropsWithChildren, ReactElement, useId, useReducer} from 'react';
 import * as schema from 'schemawax';
 import {has, maybe, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
@@ -236,6 +236,17 @@ const theRules = ({lands, from, goes, room}: Settings): Line[] => [
   ...maybe(goes).mBind(travel => maybe(room).map(theRoom(travel, from))).orElse([])
 ];
 
+const theBannerChosen = ({lands, from, goes, room}: Settings, banners: readonly EdgeBanner[]) => ({
+  landingOr: (unchosen: string): string => maybe(lands).map(landing => landingNames[landing]).orElse(unchosen),
+  whenListed: (asAList: (travel: Travel) => ReactElement, alone: () => ReactElement): ReactElement =>
+    maybe(goes).and(maybe(banners[0])).map(([travel]) => travel).either(asAList, alone),
+  whenStacked: (said: (travel: Travel) => string): string => maybe(goes).map(said).orElse(''),
+  whenSlidingIntoItsRoom: (show: (timing: Timing) => ReactElement): ReactElement | null =>
+    maybe(from).mBind(() => maybe(goes)).mBind(() => maybe(room)).map(show).orNull(),
+  whenItsRoomOpens: (show: (timing: Timing) => ReactElement): ReactElement | null =>
+    maybe(goes).mBind(() => maybe(room)).map(show).orNull()
+});
+
 export const BannerAtTheWindowsEdge: FC = () => {
   const {
     'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, 'demos-banner-room': room,
@@ -244,8 +255,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
   } = useDecodedSearchParams(theSettings);
   const [banners, dispatch] = useReducer(edgeBanners.reduce, edgeBanners.initial);
   if (not(has(goes)) && has(banners)) dispatch(edgeBannerChange.emptied());
-  const listed = maybe(goes).and(maybe(banners[0])).map(([travel]) => travel);
-  const landingName = maybe(lands).map(landing => landingNames[landing]);
+  const theBanner = theBannerChosen({lands, from, goes, room}, banners);
   const bannerId = useId();
   const hydrated = useHydrated();
 
@@ -266,7 +276,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
               ? without(['demos-banner-lands'])
               : keep({'demos-banner-lands': chosen}),
             () => maybe(lands).map(() => without(['demos-banner-lands'])))}/>)}
-        <output className="lands-name caption">{landingName.orElse('')}</output>
+        <output className="lands-name caption">{theBanner.landingOr('')}</output>
       </fieldset>
       <fieldset className="choices borderless">
         <legend className="choices-label caption uppercase">It comes from the</legend>
@@ -295,7 +305,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 })}
                 className={badgedLittleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
-              {listed.either(travel => <ul id={bannerId} popover="manual"
+              {theBanner.whenListed(travel => <ul id={bannerId} popover="manual"
                 className={classes.of(listClasses({lands, from, room}, travel), 'unfilled')}>
                 {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
                   className={classes.of(itemClasses(from), not(banner.open) && 'closed')}>
@@ -328,11 +338,11 @@ export const BannerAtTheWindowsEdge: FC = () => {
         <Snippet label="CSS" lines={theRules({lands, from, goes, room})}/>
       </section>
       <Verdict aria-label="what the banner did">The banner
-        opens {landingName.orElse('in the middle')} of the window{has(from) &&
-        <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.{maybe(goes)
-        .map(travel => ` Each Save adds a banner ${placedBeside(travel)} the ones already up, until all four are.`).orElse('')}
-      {maybe(from).mBind(() => maybe(goes)).mBind(() => maybe(room)).map(timing =>
-        <span key={timing} className="when-motion-allowed"> {roomOpens[timing]}</span>).orElse(null)}</Verdict>
+        opens {theBanner.landingOr('in the middle')} of the window{has(from) &&
+        <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press ×.{theBanner.whenStacked(travel =>
+        ` Each Save adds a banner ${placedBeside(travel)} the ones already up, until all four are.`)}
+      {theBanner.whenSlidingIntoItsRoom(timing =>
+        <span className="when-motion-allowed"> {roomOpens[timing]}</span>)}</Verdict>
       <p className="paragraph"><code className="monospaced">popover="manual"</code> makes a popover that stays open
         until we close it. A plain popover closes when we click outside it or press Escape, which suits a menu. A banner
         has to wait for its reader.</p>
@@ -345,9 +355,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
       {has(from) && <ResultLine label="Where it comes from:">a closed banner is not drawn at all, so it has no place to slide from.
         translate gives it one outside the window: 100vh is the window’s height and 100vw is its width.
         @starting-style says where an arriving banner starts, since it has no earlier style to start
-        from. {maybe(goes).either(() => 'The panel stays in the top layer and never slides. Each item slides in and '
-          + 'out on its own.', () => 'Leaving, it would drop out of the top layer at once, so transition-property holds '
-          + 'display and overlay, with allow-discrete, until the slide out ends, where the browser supports overlay.')}
+        from. {has(goes) ? 'The panel stays in the top layer and never slides. Each item slides in and '
+          + 'out on its own.' : 'Leaving, it would drop out of the top layer at once, so transition-property holds '
+          + 'display and overlay, with allow-discrete, until the slide out ends, where the browser supports overlay.'}
       </ResultLine>}
       {has(goes) && <ResultLine label="More than one:">the popover becomes a panel, and each banner is an item in its
         list. Save’s popovertarget shows the panel, and script opens an item. When we press ×, script gives that
@@ -355,23 +365,23 @@ export const BannerAtTheWindowsEdge: FC = () => {
         The style sheet hides it with display: none, and allow-discrete makes that wait until any slide has
         ended. Once no item is open, :has() hides the empty panel as well, so a screen reader meets no empty
         list.</ResultLine>}
-      {maybe(goes).mBind(() => maybe(room)).map(timing =>
-        <ResultLine key={timing} label="Its room:">each item is a grid of three tracks, the banner’s room between two
+      {theBanner.whenItsRoomOpens(timing =>
+        <ResultLine label="Its room:">each item is a grid of three tracks, the banner’s room between two
           half gaps. Open, they are half a gap, 1fr and half a gap; closed, they are 0, 0fr and 0. The p is what
           the track opens and closes, so the card’s look sits on a span inside it; a track can’t close past its item’s
           own padding and border. The p also wears clipped-at-its-shadow, a clip-path that cuts off whatever its
           closing track leaves outside the p, except the shadow’s own reach, so a closing banner’s words never spill
           over its neighbors.{has(from) && ' The track and the translate are two properties in one transition, so ' +
           `each can have its own delay. ${roomWaits[timing]}`}
-        </ResultLine>).orElse(null)}
+        </ResultLine>)}
       {(has(from) || (has(goes) && has(room))) &&
         <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set
           the durations{has(goes) && has(room) && ' and the delays'} to 0s, and the banner opens in place.</ResultLine>}
       <ResultLine label="For a screen reader:">showing a popover announces nothing, so the site’s banner panel is also
         an alert, and a screen reader reads out the news it holds.</ResultLine>
-      <ResultLine label="Tab order:">the little page, Save, then {maybe(goes).either(
-        () => 'the × of each open banner', () => 'the banner’s × while it is open')}, then Open. The {maybe(goes).either(
-        () => 'banners sit after their', () => 'banner sits after its')} button in the code.</ResultLine>
+      <ResultLine label="Tab order:">the little page, Save, then {has(goes)
+        ? 'the × of each open banner' : 'the banner’s × while it is open'}, then Open. The {has(goes)
+        ? 'banners sit after their' : 'banner sits after its'} button in the code.</ResultLine>
       <ResultLine label="Compared with:">nothing. The top layer is above every stacking context on the page.</ResultLine>
     </figure>
     <ExhibitFoot>
