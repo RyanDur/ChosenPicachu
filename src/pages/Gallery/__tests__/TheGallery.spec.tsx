@@ -256,7 +256,7 @@ describe('The gallery.', () => {
     expect(await galleryPage.currentMuseum('The Art Institute of Chicago')).toBeVisible();
   });
 
-  test('should open the first page for a page number past the largest a field can hold exactly', async () => {
+  test('should open the first page for an address whose page number is past the largest exact page', async () => {
     setupAICAllArtResponse(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=9007199254740993`}/>);
 
