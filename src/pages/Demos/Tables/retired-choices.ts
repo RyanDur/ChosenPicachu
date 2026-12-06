@@ -1,6 +1,6 @@
 import * as schema from 'schemawax';
 import {Maybe, maybe} from '@ryandur/sand';
-import type {ChoicesAsWritten} from '@navigation/search-params';
+import type {DecodedChoices} from '@navigation/search-params';
 import {retiring} from '../retiring';
 import {livingStories} from './living-stories';
 
@@ -15,7 +15,7 @@ export type Asked = {
 
 const listed = (value?: string): string[] => maybe(value).orElse('').split(',');
 
-const askedIn = (asked: ChoicesAsWritten): Asked => ({
+const askedIn = (asked: DecodedChoices): Asked => ({
   tutorial: maybe(asked[tutorial]),
   openedStories: listed(asked[openedStories]),
   namedStories: listed(asked[livingStories.param])

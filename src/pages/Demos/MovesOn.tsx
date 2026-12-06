@@ -2,7 +2,7 @@ import {FC, useEffect} from 'react';
 import {createPath, Navigate, useLocation} from 'react-router';
 import {Maybe, maybe, not, nothing} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {choicesAsWritten, useCarriedAddress, useDecodedSearchParams} from '@navigation/search-params';
+import {choicesAsWritten, decodedChoices, useCarriedAddress, useDecodedSearchParams} from '@navigation/search-params';
 import {movers} from './movers';
 import {retiredChoices} from './retired-choices';
 import {movedAddress} from './movedAddress';
@@ -10,7 +10,7 @@ import {movedAddress} from './movedAddress';
 export const MovesOn: FC = () => {
   const {pathname, hash} = useLocation();
   const asked = useDecodedSearchParams(retiredChoices.decoders);
-  const retired = choicesAsWritten.pickedFrom(retiredChoices.names, asked);
+  const retired = decodedChoices.pickedFrom(retiredChoices.names, asked);
   const written = useDecodedSearchParams(choicesAsWritten.decodersOf(retiredChoices.names));
   const carried = useCarriedAddress().without(retiredChoices.names);
   const hydrated = useHydrated();
