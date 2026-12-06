@@ -86,12 +86,12 @@ describe('the columns’ widths', () => {
         + 'Choose “dealt by the style sheet” and press the button again.');
   });
 
-  test('should show, sized by what is in them, one piece of CSS whose note says it is not the site’s '
-    + 'code', async () => {
-    render(<TestApp at={theStillTablesPage}/>);
+  test('should show, sized by what is in them, one piece of CSS whose note says it is not the site’s code',
+    async () => {
+      render(<TestApp at={theStillTablesPage}/>);
 
-    expect(notesOpening(await theCssOf())).toEqual(['This is not the site’s code']);
-  });
+      expect(notesOpening(await theCssOf())).toEqual(['This is not the site’s code']);
+    });
 
   test('should show, dealt by the style sheet, the site’s own CSS', async () => {
     render(<TestApp at={theStillTablesPage}/>);
@@ -215,27 +215,27 @@ describe('the frame in Vanilla', () => {
       await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
     });
 
-  test('should show the frame in place of the table it drew a second after it loads, though the frame never says it '
-    + 'has applied the reader’s choices', async () => {
-    await aFrameToldTheChoicesOnAHeldClock();
+  test('should show the frame in place of the table it drew a second after it loads, though the frame never says it has applied the reader’s choices',
+    async () => {
+      await aFrameToldTheChoicesOnAHeldClock();
 
-    await heldClock.moves(1000);
+      await heldClock.moves(1000);
 
-    await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
-  });
+      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
+    });
 
-  test('should show the frame in place of the table it drew a second after its document is built again, though the '
-    + 'frame never says it has applied the reader’s choices', async () => {
-    const {frame, heard} = await aFrameToldTheChoicesOnAHeldClock();
-    await heldClock.moves(1000);
-    await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
-    stillFrame.rebuilt(frame);
-    await waitFor(() => expect(heard).toHaveLength(2));
+  test('should show the frame in place of the table it drew a second after its document is built again, though the frame never says it has applied the reader’s choices',
+    async () => {
+      const {frame, heard} = await aFrameToldTheChoicesOnAHeldClock();
+      await heldClock.moves(1000);
+      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
+      stillFrame.rebuilt(frame);
+      await waitFor(() => expect(heard).toHaveLength(2));
 
-    await heldClock.moves(1000);
+      await heldClock.moves(1000);
 
-    await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
-  });
+      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
+    });
 
   test('should tell its frame the reader’s choices again when the frame’s document is built again', async () => {
     const {frame, heard} = await aFrameToldTheChoices();
@@ -336,16 +336,16 @@ describe('the story part 4 builds', () => {
     expect(await storyBuilt.lastInThePart('Read the market in a table')).toBe('What we put in front of the trader');
   });
 
-  test('should put the story and its examples before the table, and what we put in front of the trader after '
-    + 'it', async () => {
-    tradeHistoryKeepsQuiet();
-    render(<TestApp at={theStillTablesPage}/>);
+  test('should put the story and its examples before the table, and what we put in front of the trader after it',
+    async () => {
+      tradeHistoryKeepsQuiet();
+      render(<TestApp at={theStillTablesPage}/>);
 
-    expect(await storyBuilt.inOrderAround('The table, standing still', theStory)).toEqual([
-      theStory,
-      'How we will know it is done',
-      'The table, standing still',
-      'What we put in front of the trader'
-    ]);
-  });
+      expect(await storyBuilt.inOrderAround('The table, standing still', theStory)).toEqual([
+        theStory,
+        'How we will know it is done',
+        'The table, standing still',
+        'What we put in front of the trader'
+      ]);
+    });
 });
