@@ -297,7 +297,7 @@ export const StillTablePart: FC = () => <>
       their numbers or dealt by the style sheet, and numbers from the exchange or a made-up set.</ExhibitFoot>
   </Exhibit>
   <WhatWePutInFrontOfTheTrader>A table with their periods and their measures, holding numbers that do not move yet.
-    We go through the examples with them. We also ask two things the sketch left open: whether these are the measures
-    they compare, and whether these are the periods they look back over. What they say confirms this story or changes
-    it before we build the next.</WhatWePutInFrontOfTheTrader>
+    We go through the examples with them. We also ask two things the sketch chose for them: whether these are the
+    measures they compare, and whether these are the periods they look back over. What they say confirms this story or
+    changes it before we build the next.</WhatWePutInFrontOfTheTrader>
 </>;
