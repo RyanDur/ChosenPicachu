@@ -1,6 +1,6 @@
 import {Address, NewUser, User} from '../profile';
 import {maybe} from '@ryandur/sand';
-import {unions} from '@components';
+import {unions} from '@components/unions';
 import {AddressName, DraftAction} from './draftActions';
 
 type Without<T, K extends keyof T> = T extends unknown ? Omit<T, K> : never;
