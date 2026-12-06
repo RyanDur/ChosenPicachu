@@ -1,3 +1,4 @@
+import {unions} from '@components';
 import {UsersAPI} from './usersApi';
 import {HTTPError} from '@transport';
 import {profile} from './profile';
@@ -6,48 +7,44 @@ import {usersActions} from './usersActions';
 import {usersSelectors} from './usersSelectors';
 
 export const syncing = (usersApi: UsersAPI, refused: (error: HTTPError) => void): UsersListener =>
-  (previous, current, dispatch, action) => {
-    switch (action.type) {
-      case 'opened':
-        usersApi.getAll()
+  (previous, current, dispatch, action) => unions.someCaseOf(action, 'type', {
+    opened: (): void => {
+      usersApi.getAll()
+        .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
+        .onFailure(() => dispatch(usersActions.rosterRefused()))
+        .onFailure(refused);
+    },
+    userAdded: ({user}): void => {
+      if (usersSelectors.addWaits(previous)) return;
+      dispatch(usersActions.userAddSent());
+      usersApi.add(user)
+        .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
+        .onSuccess(() => dispatch(usersActions.userAddConfirmed()))
+        .onFailure(() => dispatch(usersActions.userAddRefused()))
+        .onFailure(refused);
+    },
+    userUpdated: ({edit}): void => {
+      usersSelectors.withId(edit.id)(current()).map(known => usersApi.update({...known, ...edit})
+        .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
+        .onSuccess(() => dispatch(usersActions.changeSaved()))
+        .onFailure(refused));
+    },
+    userRemoved: ({user}): void => {
+      usersApi.delete(user)
+        .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
+        .onSuccess(() => dispatch(usersActions.changeSaved()))
+        .onFailure(refused);
+    },
+    friendAdded: ({userId, friendId}): void => {
+      usersSelectors.withId(userId)(current())
+        .map(known => usersApi.update(profile.befriended(known, friendId))
           .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
-          .onFailure(() => dispatch(usersActions.rosterRefused()))
-          .onFailure(refused);
-        return;
-      case 'userAdded':
-        if (usersSelectors.addWaits(previous)) return;
-        dispatch(usersActions.userAddSent());
-        usersApi.add(action.user)
-          .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
-          .onSuccess(() => dispatch(usersActions.userAddConfirmed()))
-          .onFailure(() => dispatch(usersActions.userAddRefused()))
-          .onFailure(refused);
-        return;
-      case 'userUpdated':
-        usersSelectors.withId(action.edit.id)(current()).map(known => usersApi.update({...known, ...action.edit})
-          .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
-          .onSuccess(() => dispatch(usersActions.changeSaved()))
           .onFailure(refused));
-        return;
-      case 'userRemoved':
-        usersApi.delete(action.user)
+    },
+    friendRemoved: ({userId, friendId}): void => {
+      usersSelectors.withId(userId)(current())
+        .map(known => usersApi.update(profile.unfriended(known, friendId))
           .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
-          .onSuccess(() => dispatch(usersActions.changeSaved()))
-          .onFailure(refused);
-        return;
-      case 'friendAdded':
-        usersSelectors.withId(action.userId)(current())
-          .map(known => usersApi.update(profile.befriended(known, action.friendId))
-            .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
-            .onFailure(refused));
-        return;
-      case 'friendRemoved':
-        usersSelectors.withId(action.userId)(current())
-          .map(known => usersApi.update(profile.unfriended(known, action.friendId))
-            .onSuccess(arrived => dispatch(usersActions.usersArrived(arrived)))
-            .onFailure(refused));
-        return;
-      default:
-        return;
+          .onFailure(refused));
     }
-  };
+  });

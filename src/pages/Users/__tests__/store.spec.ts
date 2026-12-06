@@ -63,6 +63,15 @@ describe('the users store', () => {
     expect(usersSelectors.addWaits(store.state)).toBe(true);
   });
 
+  it('should hold adds again when the users server is lost after the roster was refused', () => {
+    const store = usersStore();
+    store.dispatch(usersActions.rosterRefused());
+
+    store.dispatch(usersActions.serverUnreachable());
+
+    expect(usersSelectors.addWaits(store.state)).toBe(true);
+  });
+
   it('a server reached after it was unreachable leaves the roster waiting, not unreachable', () => {
     const store = usersStore();
     store.dispatch(usersActions.serverUnreachable());

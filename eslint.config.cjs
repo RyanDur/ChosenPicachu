@@ -12,6 +12,7 @@ const {components} = require('./scripts/lint/components.mjs');
 const {prose} = require('./scripts/lint/prose.mjs');
 const {elements} = require('./scripts/lint/elements.mjs');
 const {tests} = require('./scripts/lint/tests.mjs');
+const {unions} = require('./scripts/lint/unions.mjs');
 
 const lookInAJourney = 'a journey tests what a reader does and meets, and a computed style is a look, which is the designer’s measurement (AGENTS.md); e2e/looks reads looks';
 const readByLocators = 'a journey reads the page through locators and web-first assertions, as Playwright’s best practices ask; what only the browser draws is the lead’s hand check (AGENTS.md)';
@@ -227,6 +228,36 @@ const linksRestricted = {
   message: 'a link keeps the reader\'s address: use CarriedLink or CarriedNavLink from @navigation/carried-link'
 };
 
+const owedSwitches = [
+  'src/banners/bannerNews.ts',
+  'src/components/DragSortableTable/model/arrangement.ts',
+  'src/components/DragSortableTable/model/reducer.ts',
+  'src/components/DragSortableTable/model/report.ts',
+  'src/feedback/Feedback.tsx',
+  'src/pages/Demos/Accordions/MeasuredPanel.tsx',
+  'src/pages/Demos/Accordions/Plain/plain-fold.ts',
+  'src/pages/Demos/Charts/OpenASocket/feed.ts',
+  'src/pages/Demos/Charts/chart-caption.ts',
+  'src/pages/Demos/Charts/chart-travel.ts',
+  'src/pages/Demos/Charts/desk.ts',
+  'src/pages/Demos/Charts/omissions.ts',
+  'src/pages/Demos/Charts/tab.tsx',
+  'src/pages/Demos/DragAndDrop/drag-sort.ts',
+  'src/pages/Demos/DragAndDrop/parts/three-items.ts',
+  'src/pages/Demos/Market/Trading/useExchange.ts',
+  'src/pages/Demos/Market/exchange.ts',
+  'src/pages/Demos/Market/marketSlice.ts',
+  'src/pages/Demos/PartFoot.tsx',
+  'src/pages/Demos/Tables/Builds/StillTable/Vanilla/shownNumbers.ts',
+  'src/pages/Demos/Tables/Frame/frame-heard.ts',
+  'src/pages/Demos/Tables/Frame/table-frame.ts',
+  'src/pages/Demos/ZIndexDemo/edgeBanners.ts',
+  'src/pages/Demos/ZIndexDemo/second-position.ts',
+  'src/pages/Gallery/Search/useSuggestions.ts',
+  'src/pages/Gallery/museums/reply.ts',
+  'src/pages/Record/calendar/moments.ts'
+];
+
 const oldWayExhibits = [
   'src/pages/Demos/Accordions/ExclusiveAccordion.tsx', 'src/pages/Demos/Accordions/InclusiveAccordion.tsx'
 ];
@@ -432,6 +463,17 @@ module.exports = [
     ignores: oldWayExhibits,
     plugins: {elements},
     rules: {'elements/no-div': 'error', 'elements/step-opens-with-its-heading': 'error'}
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    plugins: {unions},
+    rules: {'unions/declared-answers': 'error'}
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: owedSwitches,
+    plugins: {unions},
+    rules: {'unions/no-switch': 'error'}
   },
   {
     files: ['src/**/*.{ts,tsx}'],

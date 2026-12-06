@@ -1,4 +1,5 @@
 import type {Slice} from '@components/store';
+import {unions} from '@components';
 import {Arrangement, arrangements} from '@components/DragSortableTable/model';
 import {User} from './profile';
 import {UsersAction} from './usersActions';
@@ -23,46 +24,28 @@ const ids = (users: readonly User[]): readonly string[] => users.map(({id}) => i
 const roster = (users: readonly User[], action: UsersAction): readonly User[] =>
   action.type === 'usersArrived' ? action.users : users;
 
-const reporting = (reports: FriendsReports, action: UsersAction): FriendsReports => {
-  switch (action.type) {
-    case 'friendAdded':
-      return {...reports, [action.userId]: {change: 'added', friendId: action.friendId}};
-    case 'friendRemoved':
-      return {...reports, [action.userId]: {change: 'removed', friendId: action.friendId}};
-    default:
-      return reports;
-  }
-};
+const reporting = (reports: FriendsReports, action: UsersAction): FriendsReports =>
+  unions.someCaseOf(action, 'type', {
+    friendAdded: ({userId, friendId}): FriendsReports => ({...reports, [userId]: {change: 'added', friendId}}),
+    friendRemoved: ({userId, friendId}): FriendsReports => ({...reports, [userId]: {change: 'removed', friendId}})
+  }).orElse(reports);
 
 const confirming = (count: number, action: UsersAction): number =>
   action.type === 'userAddConfirmed' ? count + 1 : count;
 
-const awaitingAdd = (inFlight: boolean, action: UsersAction): boolean => {
-  switch (action.type) {
-    case 'userAddSent':
-      return true;
-    case 'userAddConfirmed':
-    case 'userAddRefused':
-      return false;
-    default:
-      return inFlight;
-  }
-};
+const awaitingAdd = (inFlight: boolean, action: UsersAction): boolean => unions.someCaseOf(action, 'type', {
+  userAddSent: (): boolean => true,
+  userAddConfirmed: (): boolean => false,
+  userAddRefused: (): boolean => false
+}).orElse(inFlight);
 
-const requesting = (request: RosterRequest, action: UsersAction): RosterRequest => {
-  switch (action.type) {
-    case 'opened':
-      return 'waiting';
-    case 'usersArrived':
-      return 'arrived';
-    case 'rosterRefused':
-      return 'refused';
-    case 'serverUnreachable':
-      return 'unreachable';
-    default:
-      return request;
-  }
-};
+const requesting = (request: RosterRequest, action: UsersAction): RosterRequest =>
+  unions.someCaseOf(action, 'type', {
+    opened: (): RosterRequest => 'waiting',
+    usersArrived: (): RosterRequest => 'arrived',
+    rosterRefused: (): RosterRequest => 'refused',
+    serverUnreachable: (): RosterRequest => 'unreachable'
+  }).orElse(request);
 
 const seating = (arrangement: Arrangement, action: UsersAction): Arrangement =>
   arrangements.reducer(arrangement, action.type === 'usersArrived' ? arrangements.arrived(ids(action.users)) : action);
