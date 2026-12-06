@@ -65,13 +65,22 @@ tester.run('file-name-case', structure.rules['file-name-case'], {
     {name: 'should accept a type-only module in a camelCase file', code: 'export type Ellipse = {x: number};', filename: inTheCheckout('src/pages/Home/plates/ellipse.ts')},
     {name: 'should accept a route module, whose name the framework sets', code: 'export const Room: FC = () => null;', filename: inTheCheckout('src/pages/Home/route.tsx')},
     {name: 'should accept an index', code: "export {x} from './x';", filename: inTheCheckout('src/banners/index.ts')},
-    {name: 'should accept a spec in its subject\'s PascalCase', code: "test('x', () => {});", filename: inTheCheckout('src/page/__tests__/Header.spec.tsx')}
+    {name: 'should accept a spec in its subject\'s PascalCase', code: "test('x', () => {});", filename: inTheCheckout('src/page/__tests__/Header.spec.tsx')},
+    {name: 'should accept a component exported by name in a PascalCase file', code: 'const Header: FC = () => null; export {Header};', filename: inTheCheckout('src/page/Header.tsx')},
+    {name: 'should accept a sheet several components share, named for its look', code: "import '../chart-card.css'; export const Pie: FC = () => null;", filename: inTheCheckout('src/pages/Demos/Charts/Pie/Pie.tsx')},
+    {name: 'should accept a journey in camelCase', code: "test('x', () => {});", filename: inTheCheckout('e2e/dragSort.e2e.ts')},
+    {name: 'should accept a script in camelCase', code: 'export const customMedia = {};', filename: inTheCheckout('scripts/customMedia.mjs')}
   ],
   invalid: [
     {name: 'should refuse a module in a dashed file', code: 'export const homeListing = {};', filename: inTheCheckout('src/pages/Home/home-listing.ts'), errors: 1},
     {name: 'should refuse a module in a PascalCase file', code: 'export const PageFocus = {};', filename: inTheCheckout('src/page/PageFocus.ts'), errors: 1},
     {name: 'should refuse an enum in a PascalCase file', code: 'export enum Paths {home = \'/\'}', filename: inTheCheckout('src/navigation/Paths.ts'), errors: 1},
     {name: 'should refuse a component in a camelCase file', code: 'export const HoldTheAloft: FC = () => null;', filename: inTheCheckout('src/pages/Demos/aloft.tsx'), errors: 1},
-    {name: 'should refuse a dashed spec', code: "test('x', () => {});", filename: inTheCheckout('src/pages/Users/__tests__/row-menu.spec.tsx'), errors: 1}
+    {name: 'should refuse a dashed spec', code: "test('x', () => {});", filename: inTheCheckout('src/pages/Users/__tests__/row-menu.spec.tsx'), errors: 1},
+    {name: 'should refuse a component exported by name in a camelCase file', code: 'const Header: FC = () => null; export {Header};', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
+    {name: 'should check a tab.tsx outside the pages the router opens', code: 'export const Tab: FC = () => null;', filename: inTheCheckout('src/components/Menu/tab.tsx'), errors: 1},
+    {name: 'should refuse a component that imports a dashed sheet', code: "import './sortable-list.css'; export const KeepStaticList: FC = () => null;", filename: inTheCheckout('src/pages/Demos/DragAndDrop/KeepStaticList.tsx'), errors: 1},
+    {name: 'should refuse a dashed journey', code: "test('x', () => {});", filename: inTheCheckout('e2e/drag-sort.e2e.ts'), errors: 1},
+    {name: 'should refuse a dashed script', code: 'export const pageLoading = {};', filename: inTheCheckout('scripts/page-loading.mjs'), errors: 1}
   ]
 });

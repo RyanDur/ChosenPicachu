@@ -182,37 +182,65 @@ const byFeature = ruleWith('a directory names a feature, never a kind of file', 
     .forEach(part => report(node, `${part} names a kind of file; files group by feature or bounded context`))
 }));
 
-const exemptNames = new Set(['index', 'route', 'tab', 'root', 'routes', 'entry']);
+const framework = /^src\/(pages\/.+\/(route|tab)\.tsx|root\.tsx|routes\.ts|entry\.[^/]+)$/;
+const sharedSheets = new Set(['chart-card.css']);
+
+/** @param {string} file */
+const isTestCode = file => isTestPlace(file) || file.startsWith('e2e/');
 
 /**
  * @param {any} node
  * @return {string[]}
  */
 const valueNamesExportedBy = node => {
-  if (node.exportKind === 'type' || not(has(node.declaration))) return [];
+  if (node.exportKind === 'type') return [];
+  if (not(has(node.declaration))) return node.specifiers
+    .filter(specifier => specifier.exportKind !== 'type').map(specifier => specifier.exported.name);
   if (node.declaration.type === 'VariableDeclaration') return node.declaration.declarations.map(({id}) => id.name);
   return node.declaration.type === 'FunctionDeclaration' ? [node.declaration.id.name] : [];
 };
 
-const fileNameCase = ruleWith('a component file is PascalCase, every other module camelCase, and no file name has a dash', (file, report) => {
-  const [name] = file.split('/').at(-1).split('.');
-  if (exemptNames.has(name) || routeModules.has(file)) return {};
-  if (isTestPlace(file)) return {
-    Program: node => {
-      if (not(/^[A-Za-z][A-Za-z0-9]*$/.test(name))) report(node, `${name} takes its subject's case, PascalCase or camelCase, with no dash (AGENTS.md, Code style)`);
-    }
-  };
-  let component = false;
-  return {
-    ExportNamedDeclaration: node => {
-      if (file.endsWith('.tsx') && valueNamesExportedBy(node).some(exported => /^[A-Z]/.test(exported))) component = true;
-    },
-    'Program:exit': node => {
-      if (component && not(/^[A-Z][A-Za-z0-9]*$/.test(name))) report(node, `${name} exports a component, so its file is PascalCase (AGENTS.md, Code style)`);
-      if (not(component) && not(/^[a-z][A-Za-z0-9]*$/.test(name))) report(node, `${name} is a module, not a component, so its file is camelCase (AGENTS.md, Code style)`);
-    }
-  };
-});
+/** @param {string} source */
+const dashedSheet = source => maybe(source.split('?')[0].match(/^\.{1,2}\/(?:.*\/)?([^/]*-[^/]*\.css)$/))
+  .map(([, sheet]) => sheet).orElse('');
+
+const fileNameCase = {
+  meta: {
+    type: 'problem',
+    docs: {description: 'a component file is PascalCase, every other module camelCase, and no file name or sheet it imports has a dash'},
+    schema: [],
+    messages: {broken: '{{why}}'}
+  },
+  create: context => {
+    const file = fromRoot(context.filename);
+    const [name] = file.split('/').at(-1).split('.');
+    if (file.endsWith('.d.ts') || framework.test(file) || isIndex(file)) return {};
+    /** @param {object} node @param {string} why */
+    const report = (node, why) => context.report({node, messageId: 'broken', data: {why}});
+    /** @param {any} node */
+    const sheetImport = node => {
+      const sheet = dashedSheet(node.source.value);
+      if (has(sheet) && not(sharedSheets.has(sheet))) report(node, `${sheet} has a dash; a component's style sheet takes its component's name (AGENTS.md, Code style)`);
+    };
+    if (isTestCode(file)) return {
+      ImportDeclaration: sheetImport,
+      Program: node => {
+        if (not(/^[A-Za-z][A-Za-z0-9]*$/.test(name))) report(node, `${name} takes its subject's case, PascalCase or camelCase, with no dash (AGENTS.md, Code style)`);
+      }
+    };
+    let component = false;
+    return {
+      ImportDeclaration: sheetImport,
+      ExportNamedDeclaration: node => {
+        if (file.endsWith('.tsx') && valueNamesExportedBy(node).some(exported => /^[A-Z]/.test(exported))) component = true;
+      },
+      'Program:exit': node => {
+        if (component && not(/^[A-Z][A-Za-z0-9]*$/.test(name))) report(node, `${name} exports a component, so its file is PascalCase (AGENTS.md, Code style)`);
+        if (not(component) && not(/^[a-z][A-Za-z0-9]*$/.test(name))) report(node, `${name} is a module, not a component, so its file is camelCase (AGENTS.md, Code style)`);
+      }
+    };
+  }
+};
 
 export const structure = {
   rules: {
