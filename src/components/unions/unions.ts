@@ -27,6 +27,6 @@ export const unions: Unions = {
     tagged: Union, key: Key, cases: SomeCases<Union, Key, Answer>
   ): Maybe<Answer> => {
     const chosenCase: Case<Union, Key, Union[Key], Answer> | undefined = cases[tagged[key]];
-    return maybe(chosenCase).map(chosen => chosen(tagged));
+    return maybe(chosenCase).mBind(chosen => maybe(chosen(tagged)));
   }
 };

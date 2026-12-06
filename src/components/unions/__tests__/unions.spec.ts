@@ -11,6 +11,9 @@ const climbed = (move: Move): number => unions.caseOf(move, 'type', {
 const climbedOnlyUp = (move: Move): number =>
   unions.someCaseOf(move, 'type', {up: ({by}): number => by}).orElse(0);
 
+const landing = (move: Move): string | undefined =>
+  unions.someCaseOf(move, 'type', {up: (): string | undefined => undefined}).orElse('the ground');
+
 describe('choosing a union’s case', () => {
   test('should answer with the case its tag names, given what that case carries', () => {
     expect(climbed({type: 'down', by: 2})).toBe(-2);
@@ -22,5 +25,9 @@ describe('choosing a union’s case', () => {
 
   test('should answer with nothing when no case is written for its tag', () => {
     expect(climbedOnlyUp({type: 'rest'})).toBe(0);
+  });
+
+  test('should answer with the fallback when the case written for its tag answers nothing', () => {
+    expect(landing({type: 'up', by: 2})).toBe('the ground');
   });
 });
