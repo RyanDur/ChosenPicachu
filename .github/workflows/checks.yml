@@ -37,7 +37,7 @@ jobs:
           # only this pull request's own runs on this head count, never another pull request's or a fork's, whose
           # build had none of the secrets; a read that fails counts as nothing found, so this run builds
           if ! ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$HEAD&event=pull_request&status=completed&per_page=20" \
-            -q ".workflow_runs[] | select(.path == \".github/workflows/checks.yml\" and .head_repository.full_name == \"$GITHUB_REPOSITORY\" and .head_branch == \"$BRANCH\") | .id"); then
+            -q ".workflow_runs[] | select(.path == \".github/workflows/checks.yml\" and .head_repository.full_name == env.GITHUB_REPOSITORY and .head_branch == env.BRANCH) | .id"); then
             ids=
           fi
           for id in $ids; do
@@ -126,8 +126,7 @@ jobs:
     if: needs.changes.outputs.site == 'true' && needs.changes.outputs.passed == ''
     runs-on: ubuntu-26.04
     steps:
-      # the pull request's own head is built, never GitHub's temporary merge commit, which is gone after the merge while
-      # the head stays, so the samples' links to it keep working
+      # the pull request's own head is checked, the tree the build job builds
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}
@@ -156,19 +155,8 @@ jobs:
       matrix:
         shard: [1, 2, 3]
     name: test (${{ matrix.shard }}/3)
-    env:
-      VITE_APP_API_AIC: ${{ vars.VITE_APP_API_AIC }}
-      VITE_APP_HARVARD_API: ${{ vars.VITE_APP_HARVARD_API }}
-      VITE_APP_HARVARD_API_KEY: ${{ secrets.VITE_APP_HARVARD_API_KEY }}
-      VITE_APP_VAM_API: ${{ vars.VITE_APP_VAM_API }}
-      VITE_APP_AIC_PICTURES: https://www.artic.edu/iiif/2
-      VITE_APP_VAM_PICTURES: https://framemark.vam.ac.uk/collections
-      VITE_APP_CLEVELAND_API: https://openaccess-api.clevelandart.org/api/artworks
-      VITE_APP_USERS_API: /api/users
-      VITE_APP_FEEDBACK_TOKEN: ${{ secrets.CHOSEN_PICACHU_FEEDBACK }}
     steps:
-      # the pull request's own head is built, never GitHub's temporary merge commit, which is gone after the merge while
-      # the head stays, so the samples' links to it keep working
+      # the pull request's own head is checked, the tree the build job builds
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}

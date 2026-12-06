@@ -64,6 +64,8 @@ jobs:
           head=$(read_gh api "repos/$GITHUB_REPOSITORY/pulls/$pull" -q .head.sha) || unread "#$pull"
           # a merged pull request's runs list no pull requests once its branch is gone, so its runs are found by branch
           branch=$(read_gh api "repos/$GITHUB_REPOSITORY/pulls/$pull" -q .head.ref) || unread "#$pull's branch"
+          # jq reads the branch from the environment, as data, since a branch name may hold a quote
+          export branch
           theirs=$(read_gh api "repos/$GITHUB_REPOSITORY/commits/$head" -q .commit.tree.sha) || unread "$head's tree"
           ours=$(read_gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" -q .commit.tree.sha) || unread "$GITHUB_SHA's tree"
           if [ -z "$theirs" ] || [ "$theirs" != "$ours" ]; then
@@ -111,7 +113,7 @@ jobs:
             # only this pull request's own runs, by its branch in this repository, never another's or a fork's, whose
             # build had none of the secrets
             ids=$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$head&event=pull_request&status=completed&per_page=20" \
-              -q ".workflow_runs[] | select(.path == \".github/workflows/checks.yml\" and .head_repository.full_name == \"$GITHUB_REPOSITORY\" and .head_branch == \"$branch\") | .id") \
+              -q ".workflow_runs[] | select(.path == \".github/workflows/checks.yml\" and .head_repository.full_name == env.GITHUB_REPOSITORY and .head_branch == env.branch) | .id") \
               || unread "$head's earlier checks runs"
             for id in $ids; do
               [ "$id" = "$run" ] && continue
