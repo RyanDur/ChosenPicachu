@@ -39,7 +39,9 @@ jobs:
             --status completed --limit 10 --json databaseId -q '.[].databaseId' || true); do
             passed=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
               -q 'any(.jobs[]; .name == "build_test" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))' || true)
-            if [ "$passed" = true ]; then
+            # its site must still be there for deploy to take, or this run builds again
+            site=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id' || true)
+            if [ "$passed" = true ] && [ -n "$site" ]; then
               run=$id
               break
             fi
