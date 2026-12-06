@@ -107,8 +107,6 @@ jobs:
     needs: [answer, reply]
     if: needs.answer.outputs.verdict == 'Agreed'
     runs-on: ubuntu-26.04
-    outputs:
-      agreed: ${{ steps.resolved.outputs.at }}
     permissions:
       # GitHub's resolveReviewThread refuses a token without contents: write ("Resource not accessible by integration").
       contents: write
@@ -124,7 +122,6 @@ jobs:
           sparse-checkout: scripts/review
           persist-credentials: false
       - name: Resolve the thread the reviewer agrees on
-        id: resolved
         shell: bash
         run: |
           thread=$(scripts/review/threads.sh "$PULL" \
@@ -134,7 +131,6 @@ jobs:
             exit 1
           fi
           gh api graphql -f id="$thread" -f query='mutation($id: ID!) { resolveReviewThread(input: {threadId: $id}) { thread { isResolved } } }' > /dev/null
-          echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
   rerun:
     needs: resolve
@@ -147,7 +143,6 @@ jobs:
       pull-requests: read
     env:
       PULL: ${{ github.event.pull_request.number || inputs.pull }}
-      AGREED: ${{ needs.resolve.outputs.agreed }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
     steps:
@@ -179,22 +174,14 @@ jobs:
             echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | "\(.status) \(.conclusion) \(.startedAt)"][0] // "none none none")') || exit 1
-          read -r runStatus reviewStatus reviewConclusion reviewStarted <<< "$review"
+          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | .status][0] // "none")') || exit 1
+          read -r runStatus reviewStatus <<< "$review"
           case "$runStatus $reviewStatus" in
             completed\ *) ;;
             *\ none|*\ requested|*\ waiting|*\ pending|*\ queued)
-              echo "The review of run $run has not started, so it reads the agreement made at $AGREED" >> "$GITHUB_STEP_SUMMARY"
+              echo "The review of run $run has not started, so it reads the resolved thread itself" >> "$GITHUB_STEP_SUMMARY"
               exit 0;;
           esac
-          case "$reviewStatus $reviewConclusion" in
-            'in_progress '*|'completed success') readsIt=true;;
-            *) readsIt=false;;
-          esac
-          if [ "$readsIt" = true ] && [ -n "$AGREED" ] && [[ "$reviewStarted" > "$AGREED" ]]; then
-            echo "The review of run $run started at $reviewStarted, after the agreement at $AGREED, so it reads it" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
           asked=''
           for try in $(seq 20); do
             rm -f "$RUNNER_TEMP/rerun.err"
