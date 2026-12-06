@@ -1,4 +1,4 @@
-import {recordListing} from './record-listing';
+import {recordListing} from './recordListing';
 import type {Listing} from '@page';
 import {spelled} from './moments';
 

@@ -5,13 +5,13 @@ import {chartPartListings} from '../src/pages/Demos/Charts/chart-part-listings';
 import {demoTabListings} from '../src/pages/Demos/demo-tab-listings';
 import {dragSortPartListings} from '../src/pages/Demos/DragAndDrop/drag-sort-part-listings';
 import {galleryListing} from '../src/pages/Gallery/gallery-listing';
-import {gamesListing} from '../src/pages/Games/games-listing';
-import {homeListing} from '../src/pages/Home/home-listing';
-import {practiceTabListings} from '../src/pages/Practice/practice-tab-listings';
-import {recordListing} from '../src/pages/Record/record-listing';
+import {gamesListing} from '../src/pages/Games/gamesListing';
+import {homeListing} from '../src/pages/Home/homeListing';
+import {practiceTabListings} from '../src/pages/Practice/practiceTabListings';
+import {recordListing} from '../src/pages/Record/recordListing';
 import {tablePartListings} from '../src/pages/Demos/Tables/table-part-listings';
 import {tableTutorialListings} from '../src/pages/Demos/Tables/table-tutorial-listings';
-import {usersListing} from '../src/pages/Users/users-listing';
+import {usersListing} from '../src/pages/Users/usersListing';
 import {zIndexPartListings} from '../src/pages/Demos/ZIndexDemo/part-pages/z-index-part-listings';
 
 const headOf = (html: string) => ({

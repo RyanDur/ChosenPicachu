@@ -7,7 +7,7 @@ import {contextInside, stackingPile, zIndexTab} from '@pages/Demos/ZIndexDemo/__
 import {site} from '@pages/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
 import {outOfReadingOrder} from '@__test_support/reading-order';
-import {headingsOver} from '@__test_support/headings-over';
+import {headingsOver} from '@__test_support/headingsOver';
 
 const thirdOnTop = 'z-index/why-third-is-on-top';
 

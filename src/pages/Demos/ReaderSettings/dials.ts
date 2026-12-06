@@ -1,4 +1,4 @@
-import type {World} from './reader-settings';
+import type {World} from './readerSettings';
 
 const world = <Drawn>(chosen: World, cases: Record<World, () => Drawn>): Drawn => cases[chosen]();
 

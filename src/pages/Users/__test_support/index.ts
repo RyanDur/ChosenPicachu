@@ -17,6 +17,6 @@ export {
   usersUnreachable
 } from './users';
 export {usersTable} from './table';
-export {rowMenu} from './row-menu';
+export {rowMenu} from './rowMenu';
 export {usersPage} from './page';
 export {lentLater, lentToThePage, noWorkersOnThePage, workersContainer} from './workers';

@@ -1,2 +1,2 @@
-export {addingLeaves} from './adding-leaves';
-export {usersListing} from './users-listing';
+export {addingLeaves} from './addingLeaves';
+export {usersListing} from './usersListing';

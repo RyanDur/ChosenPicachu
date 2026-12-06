@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Header, mainLook, PageError} from '@page';
-import {homeListing} from './home-listing';
+import {homeListing} from './homeListing';
 import {HomePage} from './HomePage';
 
 const header = <Header pageName="The three languages" listed={homeListing}/>;

@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useId} from 'react';
 import {designHeading} from '@pages/Demos/headings';
-import {designWords} from './design-words';
+import {designWords} from './designWords';
 
 type DesignProps = PropsWithChildren<{
   answers: string;

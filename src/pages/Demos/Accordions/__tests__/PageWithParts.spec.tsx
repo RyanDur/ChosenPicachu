@@ -4,7 +4,7 @@ import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/tab';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
 import {outOfReadingOrder} from '@__test_support/reading-order';
-import {headingsOver} from '@__test_support/headings-over';
+import {headingsOver} from '@__test_support/headingsOver';
 
 const maxHeightGuess = 'accordions/the-max-height-guess';
 const chosen = '?demos-fold-type=inclusive&demos-fold-motion=drawer';

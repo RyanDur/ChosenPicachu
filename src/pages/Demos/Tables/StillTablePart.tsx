@@ -31,7 +31,7 @@ import choicesMessagePath from './choicesMessage.ts?path';
 import choicesAppliedMessagePath from './choicesAppliedMessage.ts?path';
 import storePath from '@components/store/store.ts?path';
 import marketRefusalPath from './Builds/market-refusal.ts?path';
-import readerSettingsPath from '../ReaderSettings/reader-settings.ts?path';
+import readerSettingsPath from '../ReaderSettings/readerSettings.ts?path';
 import stillPartCssPath from './StillTablePart.css?path';
 import stillTableInItsWorldPath from './StillTableInItsWorld.tsx?path';
 import columnWidthsChoicePath from './ColumnWidthsChoice.tsx?path';

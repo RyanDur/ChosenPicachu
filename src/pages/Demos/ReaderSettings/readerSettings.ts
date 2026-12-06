@@ -1,6 +1,6 @@
 import * as schema from 'schemawax';
 import type {Entrance, Stack} from '@banners';
-import {inOrder} from './in-order';
+import {inOrder} from './inOrder';
 
 export type Origin = 'keep' | 'hide';
 export type Motion = 'animated' | 'static';

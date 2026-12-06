@@ -1,5 +1,5 @@
 import {TestApp} from '@__test_support/TestApp';
-import {itemHeadedBy} from '@__test_support/headed-item';
+import {itemHeadedBy} from '@__test_support/headedItem';
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {outOfReadingOrder} from '@__test_support/reading-order';
