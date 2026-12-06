@@ -17,6 +17,8 @@ tester.run('class-defined', classes.rules['class-defined'], {
     {name: 'should accept a class a sheet reads', code: '<p className="muted-ink"/>', filename: fancyField},
     {name: 'should accept a template whose prefix opens a class', code: 'const p = <p className={`stack-${side}`}/>;', filename: banners},
     {name: 'should read a comparison as no class', code: "const p = <p className={classes.of(state === 'refused' && 'muted-ink')}/>;", filename: fancyField},
+    {name: 'should not read an of call on another module as classes', code: "const p = <p className={other.of('no-such-word')}/>;", filename: fancyField},
+    {name: 'should not read another member of classes as its list', code: "const p = <p className={classes.joined('no-such-word')}/>;", filename: fancyField},
     {name: 'should accept a class a classList call adds', code: "cell.classList.add('muted-ink');", filename: fancyField},
     {name: 'should accept a class an html class attribute wears', code: "__htmlClass('fancy muted-ink');", filename: fancyField},
     {name: 'should accept a class a sheet in a folder above reads', code: '<header className="chart-header"/>', filename: candle},
