@@ -1,5 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
@@ -81,7 +81,7 @@ export const PartPage: FC<{readonly part: ZIndexPart}> = ({part}) => {
     <PartSection>
       <PartItself>
         <PartOpening>{partWritings[part].introduction}</PartOpening>
-        <section className={classNames('part-demo', partWears[part])}>{partWritings[part].exhibitAndRuns}</section>
+        <section className={classes.of('part-demo', partWears[part])}>{partWritings[part].exhibitAndRuns}</section>
         <PartFoot/>
       </PartItself>
     </PartSection>

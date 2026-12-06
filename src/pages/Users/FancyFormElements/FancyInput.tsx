@@ -1,5 +1,5 @@
 import {FC, ChangeEvent, PropsWithChildren} from 'react';
-import {classNames, PropsWithClassName} from '@components';
+import {classes, PropsWithClassName} from '@components';
 import {format} from 'date-fns';
 import './Fancy.css';
 
@@ -29,13 +29,13 @@ export const FancyInput: FC<PropsWithChildren<FancyInputProps>> = (
     pattern,
     value = ''
   }
-) => <label className={classNames(
+) => <label className={classes.of(
   'fancy',
   'soft-cornered',
   className
 )}>
-  <span className={classNames('fancy-title', 'ellipsis', 'bold', 'card-banded', required && 'alarm-starred', labelClass)}>{children}</span>
-  <input className={classNames('fancy-text', 'writable', 'soft-cornered', 'lifted', 'raisable', inputClass)}
+  <span className={classes.of('fancy-title', 'ellipsis', 'bold', 'card-banded', required && 'alarm-starred', labelClass)}>{children}</span>
+  <input className={classes.of('fancy-text', 'writable', 'soft-cornered', 'lifted', 'raisable', inputClass)}
     pattern={pattern}
     placeholder={type === 'date' ? undefined : ' '}
     readOnly={readOnly}

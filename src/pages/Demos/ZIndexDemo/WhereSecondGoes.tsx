@@ -1,6 +1,6 @@
 import {FC, ReactNode} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet} from '../Recipe';
@@ -167,11 +167,11 @@ export const WhereSecondGoes: FC = () => {
           <section className="little-page focus-ringed" aria-label="The little page" tabIndex={0}>
             {measuredFrom === 'little-page' && <span className={measuringDotLook} aria-hidden="true"/>}
             <p className="page-top little-box muted-dashed-outline rounded-corners caption">the top of the page</p>
-            <section className={classNames('parent little-parent plan-sand muted-dashed-outline rounded-corners',
+            <section className={classes.of('parent little-parent plan-sand muted-dashed-outline rounded-corners',
               measuredFrom === 'parent' && 'positioned alarm-ringed')}>
               {measuredFrom === 'parent' && <span className={measuringDotLook} aria-hidden="true"/>}
               <p className="little-box plan-blue hairline-outline rounded-corners">First</p>
-              <p className={classNames('second little-box plan-mint hairline-outline rounded-corners',
+              <p className={classes.of('second little-box plan-mint hairline-outline rounded-corners',
                 chosenPosition)}>
                 Second
                 {measuredFrom === 'own-place' &&

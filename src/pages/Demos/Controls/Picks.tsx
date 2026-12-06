@@ -1,5 +1,5 @@
 import {not} from '@ryandur/sand';
-import {classNames, PropsWithClassName, useHydrated} from '@components';
+import {classes, PropsWithClassName, useHydrated} from '@components';
 import {Choice} from '@components/PillGlider';
 import './Picks.css';
 
@@ -20,10 +20,10 @@ export const Picks = <T extends string>({
   typeScale = 'sub-title'
 }: Props<T>) => {
   const hydrated = useHydrated();
-  return <fieldset className={classNames('picks', 'borderless', 'veiled-rule-below', className)}>
+  return <fieldset className={classes.of('picks', 'borderless', 'veiled-rule-below', className)}>
     <legend className="off-screen">{label}</legend>
     {choices.map(({words, value}) =>
-      <label key={value} className={classNames('pick', typeScale, 'choice-underlined', 'focus-ringed')}>
+      <label key={value} className={classes.of('pick', typeScale, 'choice-underlined', 'focus-ringed')}>
         {words}
         <input type="radio"
           className="off-screen"

@@ -1,6 +1,6 @@
 import {FC, Fragment, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {carve, exhibitSteps, Line, lines, Snippet} from '../Recipe';
 import {inOrder, RaisedCard} from '../ReaderSettings';
 import {Card, CardLines} from './pile-lines';
@@ -84,7 +84,7 @@ export const ThePile: FC = () => {
       {flowing(step)
         ? <section className="beside">
           <p className="caption uppercase" id={drawingName}>What the browser draws</p>
-          <section className={classNames('flow-drawing', step === 'inline' && 'along-a-line lines-for-padded-boxes')}
+          <section className={classes.of('flow-drawing', step === 'inline' && 'along-a-line lines-for-padded-boxes')}
             aria-labelledby={drawingName}>
             {step === 'block'
               ? cardLines.map(card => <p key={card} className="card hairline-edged rounded-corners">{names[card]}</p>)
@@ -101,7 +101,7 @@ export const ThePile: FC = () => {
         : <section className="beside">
           <p className="caption uppercase" id={drawingName}>What the browser draws · one stacking context</p>
           <section className="pile-drawing" aria-labelledby={drawingName}>
-            {cardLines.map(card => <p key={card} className={classNames(
+            {cardLines.map(card => <p key={card} className={classes.of(
               'piled card hairline-edged rounded-corners floating', raised === card && 'raised')}>
               {names[card]}</p>)}
           </section>

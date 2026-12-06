@@ -1,6 +1,6 @@
 import {FC, ReactNode, useReducer} from 'react';
 import {FancyDateInput, FancyInput, FancyTextarea} from '../FancyFormElements';
-import {classNames, PropsWithClassName, useHydrated} from '@components';
+import {classes, PropsWithClassName, useHydrated} from '@components';
 import {unions} from '@components/unions';
 import {User} from '../profile';
 import {draftActions} from './draftActions';
@@ -65,7 +65,7 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
   if (drafts.sentAddConfirmed(draft, confirmedAdds)) reset();
 
   return <draftContexts.State.Provider value={{draft, dispatch}}><form aria-labelledby="form-title"
-    className={classNames('user-information', className)}
+    className={classes.of('user-information', className)}
     onSubmit={event => {
       event.preventDefault();
 

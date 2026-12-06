@@ -1,4 +1,4 @@
-import {classNames, useHydrated} from '@components';
+import {classes, useHydrated} from '@components';
 import {not} from '@ryandur/sand';
 import {useContext} from 'react';
 import {LegendDrawn} from './LegendDrawn';
@@ -22,8 +22,8 @@ export const PillGlider = <T extends string>({label, name, choices, chosen, onCh
   const hydrated = useHydrated();
   const legendDrawn = useContext(LegendDrawn);
   return <fieldset key={String(hydrated)}
-    className={classNames('pill-glider rounded-corners ringed hover-veiled choice-filled-before', wraps && 'wraps')}>
-    <legend className={classNames('pill-glider-legend caption uppercase', not(legendDrawn) && 'off-screen')}>
+    className={classes.of('pill-glider rounded-corners ringed hover-veiled choice-filled-before', wraps && 'wraps')}>
+    <legend className={classes.of('pill-glider-legend caption uppercase', not(legendDrawn) && 'off-screen')}>
       {label}
     </legend>
     {choices.map(({words, value}) =>

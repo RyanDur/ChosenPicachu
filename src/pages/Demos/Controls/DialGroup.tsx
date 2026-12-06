@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useEffect, useRef, useState} from 'react';
 import {maybe, not} from '@ryandur/sand';
-import {classNames} from '@components';
+import {classes} from '@components';
 
 const fitsBeside = (row: Element): boolean => {
   const gap = parseFloat(getComputedStyle(row).columnGap);
@@ -23,5 +23,5 @@ export const DialGroup: FC<PropsWithChildren> = ({children}) => {
     return () => watcher.disconnect();
   }, []);
 
-  return <ul ref={group} className={classNames('dial-group', stacked && 'stacked')}>{children}</ul>;
+  return <ul ref={group} className={classes.of('dial-group', stacked && 'stacked')}>{children}</ul>;
 };

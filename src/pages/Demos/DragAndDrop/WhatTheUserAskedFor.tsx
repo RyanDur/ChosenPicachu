@@ -1,5 +1,5 @@
 import {FC, Fragment, useId} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {ClueOverview} from '../Recipe';
 import './WhatTheUserAskedFor.css';
@@ -17,7 +17,7 @@ export const WhatTheUserAskedFor: FC = () => {
     <h2 id={headingId} className="caption uppercase">What the user asked for</h2>
     <ClueOverview/>
     <figure className={quotationLook}>
-      <blockquote><p className={classNames(quoteLook, 'paragraph')}>These priorities are mine, and the order is mine.
+      <blockquote><p className={classes.of(quoteLook, 'paragraph')}>These priorities are mine, and the order is mine.
         When something belongs above something else, I want to pick it up and put it there, and see it stay where I
         dropped it.</p></blockquote>
       <figcaption className={attributionLook}>a user</figcaption>

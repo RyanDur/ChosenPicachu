@@ -1,11 +1,11 @@
 import {FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 
 export const BehaviorStory: FC = () =>
   <>
     <figure className={quotationLook}>
-      <blockquote><p className={classNames(quoteLook, 'paragraph')}>
+      <blockquote><p className={classes.of(quoteLook, 'paragraph')}>
         With a scripting language like JS that could touch elements of the page, change their properties, and respond to
         events, we envisioned a much livelier Web consisting of pages that acted more like applications.
       </p></blockquote>

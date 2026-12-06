@@ -1,5 +1,5 @@
 import {FC, useId} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {useControls} from '../../Controls';
 import {useFeed} from '../OpenASocket';
 import {thePast} from './the-past';
@@ -21,7 +21,7 @@ export const TheMinutes: FC = () => {
           {' '}{minuteWords[kind]}
         </>;
         return <li key={`${kind} ${candle.openedAt}`}
-          className={classNames('past-minute caption rounded-corners', minuteLook[kind])}>
+          className={classes.of('past-minute caption rounded-corners', minuteLook[kind])}>
           {kind === 'dropped' ? <s className="past-minute-words">{words}</s> : words}
         </li>;
       })}

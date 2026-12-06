@@ -1,5 +1,5 @@
 import {FC, useReducer} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {AccordionProps} from './accordion-props';
 import {MeasuredPanel} from './MeasuredPanel';
 import {foldChange} from './fold-change';
@@ -16,7 +16,7 @@ export const ExclusiveMeasuredAccordion: FC<AccordionProps> = ({
 }) => {
   const [open, dispatch] = useReducer(openFolds.oneAtATime, []);
   return <OpenFolds.Provider value={open}>
-    <section className={classNames('exclusive-accordion', className)}>
+    <section className={classes.of('exclusive-accordion', className)}>
       <fieldset>
         <legend className="off-screen">folds</legend>
         <ul className="accordion">

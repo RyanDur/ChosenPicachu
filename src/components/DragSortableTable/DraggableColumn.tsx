@@ -1,6 +1,6 @@
 import {ComponentProps, FC} from 'react';
 import {maybe} from '@ryandur/sand';
-import {classNames, useHydrated} from '@components';
+import {classes, useHydrated} from '@components';
 import {useHeaderEvents} from './useHeaderEvents';
 import {useTableDispatch} from './useTableDispatch';
 import {useTableRead} from './useTableRead';
@@ -51,7 +51,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   };
 
   return <th {...th}
-    className={classNames(
+    className={classes.of(
       className, ...looks.headerCell, ...looks.headerNeeds(movable, width),
       ...looks.motionStates(carried, settlingFrom, shoved))}
     scope="col"

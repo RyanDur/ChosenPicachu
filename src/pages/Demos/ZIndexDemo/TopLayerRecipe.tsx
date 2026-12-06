@@ -79,7 +79,7 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
         <Snippet label="TS" lines={[
           ...carve.unit(providerSource, 'export const BannerProvider'), lines.blank,
           ...carve.unit(bannersSource, 'const raisedOverThePage'), lines.blank,
-          ...carve.between(bannersSource, 'return has(banners)', "className={classNames('banners unfilled top center'")
+          ...carve.between(bannersSource, 'return has(banners)', "className={classes.of('banners unfilled top center'")
         ]}/>
       </Codes>
     </Step>
@@ -103,7 +103,7 @@ export const TopLayerRecipe: FC = () => <Story titleId={topLayerStoryTitleId}
       </Words>
       <Codes>
         <Snippet label="HTML"
-          lines={carve.between(bannersSource, '<section id="banners"', "className={classNames('banners unfilled top center'")}/>
+          lines={carve.between(bannersSource, '<section id="banners"', "className={classes.of('banners unfilled top center'")}/>
         <Snippet label="CSS" lines={[
           lines.plain('/* part of the browser’s own rule for a popover */'),
           lines.plain('[popover] {'),

@@ -1,5 +1,5 @@
 import {ComponentProps, FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {useTableRead} from './useTableRead';
 import {looks, shares, tableReads} from './model';
 import './Header.css';
@@ -10,7 +10,7 @@ export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, cla
   const width = useTableRead(tableReads.widthOfColumn(column));
 
   return <th {...th}
-    className={classNames(className, ...looks.headerCell, ...looks.headerNeeds(false, width))}
+    className={classes.of(className, ...looks.headerCell, ...looks.headerNeeds(false, width))}
     scope="col"
     aria-label={data.label}
     aria-sort={sorted}

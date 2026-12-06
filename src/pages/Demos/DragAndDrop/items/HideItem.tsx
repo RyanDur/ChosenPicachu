@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {usePagePaints} from '@page';
 import {dragSort} from '../drag-sort';
 import {dragSortChange} from '../drag-sort-change';
@@ -19,7 +19,7 @@ export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) =>
   const fadedWhileHeld = held.map(lifted => lifted.pictureTaken && lifted.item === item).orElse(false);
 
   return <li {...li}
-    className={classNames('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised',
+    className={classes.of('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised',
       fadedWhileHeld && 'left-behind', className)}
     onDragStart={event => {
       if (event.target === event.currentTarget) {

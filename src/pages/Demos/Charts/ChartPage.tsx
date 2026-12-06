@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
@@ -95,7 +95,7 @@ export const ChartPage: FC<{readonly kind: ChartKind}> = ({kind}) => {
           if you want more.
         </p>
         <figure className={quotationLook}>
-          <blockquote><p className={classNames(quoteLook, 'paragraph')}>{quote}</p></blockquote>
+          <blockquote><p className={classes.of(quoteLook, 'paragraph')}>{quote}</p></blockquote>
           <figcaption className={attributionLook}>a trader</figcaption>
         </figure>
         <p className="paragraph pretty-wrapped">

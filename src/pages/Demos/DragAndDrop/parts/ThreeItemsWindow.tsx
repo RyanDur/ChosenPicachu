@@ -1,5 +1,5 @@
 import {DragEvent, FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {usePagePaints} from '@page';
 import {Maybe, not, nothing, some} from '@ryandur/sand';
 import {EventsSent, eventsSent} from './events-sent';
@@ -49,7 +49,7 @@ export const ThreeItemsWindow: FC = () => {
         }
       }}>
         {order.map((letter, drawnAt) =>
-          <li className={classNames('little-box plan-blue hairline-outline rounded-corners',
+          <li className={classes.of('little-box plan-blue hairline-outline rounded-corners',
             whatTheListDoes[behavior].marksTheQuarters && 'quarter-marked',
             whatTheListDoes[behavior].fadesTheLifted && isLeftBehind(letter) && 'left-behind')}
           key={letter} draggable

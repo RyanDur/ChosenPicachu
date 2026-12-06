@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {attributionLook, quotationLook, quoteLook} from '@components/Quotation';
 import {Timeline} from './Timeline';
 import {Stories} from './stories';
@@ -11,7 +11,7 @@ import './Record.css';
 export const RecordPage: FC = () =>
   <article className="record-page">
     <figure className={quotationLook}>
-      <blockquote><p className={classNames(quoteLook, 'sub-title')}>
+      <blockquote><p className={classes.of(quoteLook, 'sub-title')}>
         HyperText is a way to link and access information of various kinds as a web of nodes in which the user can
         browse at will.
       </p></blockquote>

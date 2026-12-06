@@ -1,5 +1,5 @@
 import {ComponentProps, FC} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 
 export const Entry: FC<ComponentProps<'li'>> = ({className, ...li}) =>
-  <li {...li} className={classNames('entry', className)}/>;
+  <li {...li} className={classes.of('entry', className)}/>;

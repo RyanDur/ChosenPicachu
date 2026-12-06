@@ -1,6 +1,6 @@
 import {ComponentProps, FC} from 'react';
 import {maybe} from '@ryandur/sand';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {useBodyEvents} from './useBodyEvents';
 import {useTableDispatch} from './useTableDispatch';
 import {useTableRead} from './useTableRead';
@@ -48,7 +48,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
 
   return <th {...th} scope="row" aria-label={label}
     onAnimationEnd={() => dispatch(tableActions.settled({axis: 'row', held: row}))}
-    className={classNames(
+    className={classes.of(
       className, ...looks.rowHeaderCell, ...looks.cellNeeds,
       ...looks.motionStates(columnCarried || carried, settlingFrom, shoved))}
     style={looks.placement({seat, drift, settlingFrom, shove: shoved})}>

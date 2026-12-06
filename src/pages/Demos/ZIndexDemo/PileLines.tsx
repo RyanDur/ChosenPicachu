@@ -1,6 +1,6 @@
 import {FC, MouseEvent} from 'react';
 import {maybe, not} from '@ryandur/sand';
-import {classNames, useHydrated} from '@components';
+import {classes, useHydrated} from '@components';
 import {InkedLines, writtenForThisPage} from '../Recipe';
 import {Card, Way} from './pile-lines';
 import {pileCode} from './pile-code';
@@ -33,11 +33,11 @@ export const PileLines: FC = () => {
         {cardLines.map((card, at) => <li key={card} className="line-to-move">
           {/* Safari's plain Tab skips a button with no tabindex written. */}
           <button type="button" tabIndex={0} disabled={not(hydrated)} aria-label={`Move the ${pileCode.names[card]} line up`}
-            className={classNames('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled',
+            className={classes.of('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled',
               at === 0 && 'at-an-end')}
             onClick={moves(card, at, 'up')}>↑</button>
           <button type="button" tabIndex={0} disabled={not(hydrated)} aria-label={`Move the ${pileCode.names[card]} line down`}
-            className={classNames('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled',
+            className={classes.of('arrow code-paper-filled code-ink focus-ringed hairline-outline rounded-corners reachable smoked-while-disabled',
               at === last && 'at-an-end')}
             onClick={moves(card, at, 'down')}>↓</button>
           <code className="code-beside-the-arrows monospaced"><InkedLines label="HTML" lines={[pileCode.lineOf(step, raised, card)]}/></code>

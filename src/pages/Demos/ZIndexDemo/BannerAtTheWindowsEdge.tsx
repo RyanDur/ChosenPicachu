@@ -1,7 +1,7 @@
 import {FC, MouseEvent, PropsWithChildren, useId, useReducer} from 'react';
 import * as schema from 'schemawax';
 import {has, maybe, not} from '@ryandur/sand';
-import {classNames, useHydrated} from '@components';
+import {classes, useHydrated} from '@components';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
@@ -128,17 +128,17 @@ const Choice: FC<PropsWithChildren<ChoiceProps>> = ({name, value, children}) => 
 
 type Settings = {lands?: Landing; from?: Side; goes?: Travel; room?: Timing};
 
-const placedClasses = (lands?: Landing): string => classNames('saved', has(lands) && `lands-${lands}`);
+const placedClasses = (lands?: Landing): string => classes.of('saved', has(lands) && `lands-${lands}`);
 
 const bannerClasses = ({lands, from}: Settings): string =>
-  classNames(placedClasses(lands), has(from) && `slides from-${from}`);
+  classes.of(placedClasses(lands), has(from) && `slides from-${from}`);
 
 const listClasses = ({lands, from, room}: Settings, travel: Travel): string =>
-  classNames(placedClasses(lands), has(from) && `from-${from}`, `goes-${travel}`, has(room) && `room-${room}`);
+  classes.of(placedClasses(lands), has(from) && `from-${from}`, `goes-${travel}`, has(room) && `room-${room}`);
 
-const itemClasses = (from?: Side): string => classNames('banner-item', has(from) && 'sliding-item');
+const itemClasses = (from?: Side): string => classes.of('banner-item', has(from) && 'sliding-item');
 
-const foldClasses = (room?: Timing): string => classNames('banner-fold', has(room) && 'clipped-at-its-shadow');
+const foldClasses = (room?: Timing): string => classes.of('banner-fold', has(room) && 'clipped-at-its-shadow');
 
 const theBanner = (settings: Settings): Line[] => {
   const opening = lines.plain(`<p id="saved" class="${bannerClasses(settings)}" popover="manual">`);
@@ -159,7 +159,7 @@ const theList = (settings: Settings, travel: Travel): Line[] => lines.marked([
     lines.plain('  </li>')
   ], [
     lines.plain(`  <li class="${itemClasses(settings.from)}">…</li>`),
-    lines.plain(`  <li class="${classNames(itemClasses(settings.from), 'closed')}" inert>…</li>`)
+    lines.plain(`  <li class="${classes.of(itemClasses(settings.from), 'closed')}" inert>…</li>`)
   ]),
   lines.plain('</ul>')
 ]);
@@ -296,9 +296,9 @@ export const BannerAtTheWindowsEdge: FC = () => {
                 className={badgedLittleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               {listed.either(travel => <ul id={bannerId} popover="manual"
-                className={classNames(listClasses({lands, from, room}, travel), 'unfilled')}>
+                className={classes.of(listClasses({lands, from, room}, travel), 'unfilled')}>
                 {banners.map(banner => <li key={banner.arrival} inert={not(banner.open)}
-                  className={classNames(itemClasses(from), not(banner.open) && 'closed')}>
+                  className={classes.of(itemClasses(from), not(banner.open) && 'closed')}>
                   <p className={foldClasses(room)}>
                     <span className={bannerLook}>
                       <span>{banner.news}</span>
@@ -310,7 +310,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                     </span>
                   </p>
                 </li>)}
-              </ul>, () => <p id={bannerId} popover="manual" className={classNames(bannerClasses({lands, from}), bannerLook)}>
+              </ul>, () => <p id={bannerId} popover="manual" className={classes.of(bannerClasses({lands, from}), bannerLook)}>
                 <span>Saved.</span>
                 <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="hide" aria-label="dismiss Saved."
                   className={badgedLittleButtonLook}>×</DemoButton>

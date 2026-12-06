@@ -2,7 +2,7 @@ import {Explainer} from '@components/Explainer';
 import {FC, PropsWithChildren, useId} from 'react';
 import {maybe, notEmpty} from '@ryandur/sand';
 import {Loading} from '@components/Loading';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {marketReads, money, periodHistory} from '../../Market';
 import {useMarketRead} from '../../Market/Trading';
 import {chartCaption} from '../chart-caption';
@@ -34,7 +34,7 @@ export const PriceChart: FC<PropsWithChildren<Props>> = ({id: given, children}) 
   const points = sparkline.points(series, CHART_WIDTH, CHART_HEIGHT, 2 * bucketMilliseconds);
   const extent = axisExtent.ofCandles(candles);
   const trendPoints = points.map(point => `${point.x},${point.y}`).join(' ');
-  return <section aria-labelledby={headingId} className={classNames('price-chart chart padded', headline.sideClass)}>
+  return <section aria-labelledby={headingId} className={classes.of('price-chart chart padded', headline.sideClass)}>
     <ChartHeading id={headingId}>{chartKinds.names.price}</ChartHeading>
     <header className="chart-header">
       {children}

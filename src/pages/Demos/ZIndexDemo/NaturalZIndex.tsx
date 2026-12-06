@@ -1,7 +1,7 @@
 import {FC, useState} from 'react';
 import {not} from '@ryandur/sand';
 import {PillGlider} from '@components/PillGlider';
-import {classNames, useHydrated} from '@components';
+import {classes, useHydrated} from '@components';
 import {inOrder, RaisedCard} from '../ReaderSettings';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {useRaisedCard} from './useRaisedCard';
@@ -15,7 +15,7 @@ export const NaturalZIndex: FC = () => {
   const [isCollapsed, updateCollapsed] = useState(true);
   const hydrated = useHydrated();
   const togglePile = () => updateCollapsed(not(isCollapsed));
-  const pileCardClasses = (card: RaisedCard) => classNames('pile-card card rounded-corners floating', isCollapsed && 'closed', raised === card && 'raised');
+  const pileCardClasses = (card: RaisedCard) => classes.of('pile-card card rounded-corners floating', isCollapsed && 'closed', raised === card && 'raised');
 
   return <Exhibit name="The pile">
     <figure className="natural-z-index field">

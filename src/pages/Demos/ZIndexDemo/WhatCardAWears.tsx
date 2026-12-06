@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
 import {useControls} from '../Controls';
@@ -93,7 +93,7 @@ export const WhatCardAWears: FC = () => {
       <section className="beside">
         <p className="caption uppercase" id={drawingName}>What the browser draws</p>
         <section className="nesting-drawing muted-dashed-outline rounded-corners" aria-labelledby={drawingName}>
-          <section className={classNames('card-a nested-card shorter card rounded-corners plan-blue', wornAs,
+          <section className={classes.of('card-a nested-card shorter card rounded-corners plan-blue', wornAs,
             formsAContext ? 'ink-dashed-outline' : 'hairline-edged')}>
             {formsAContext ? 'Card A · a context' : 'Card A · no context'}
             <TheList/>

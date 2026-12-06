@@ -1,7 +1,7 @@
 import {ComponentProps, FC, ReactNode, useCallback, useId, useRef} from 'react';
 import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {Line, lines, Mdn, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
@@ -136,7 +136,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
               <header className="words-and-button wrapping-row">
                 <p className="paragraph">Card one</p>
                 <DemoButton type="button" {...opens[way]}
-                  className={classNames('page-button', badgedLittleButtonLook)}>Delete card</DemoButton>
+                  className={classes.of('page-button', badgedLittleButtonLook)}>Delete card</DemoButton>
               </header>
               <dialog key={way} ref={holdsTheDialog} id={dialogId} aria-labelledby={questionId}
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
@@ -149,7 +149,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
             </section>
             <section className="words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
-              <DemoButton type="button" className={classNames('page-button', badgedLittleButtonLook)}>Open</DemoButton>
+              <DemoButton type="button" className={classes.of('page-button', badgedLittleButtonLook)}>Open</DemoButton>
             </section>
           </section>
         </section>

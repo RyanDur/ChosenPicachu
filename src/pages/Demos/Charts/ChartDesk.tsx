@@ -6,7 +6,7 @@ import {CarriedLink} from '@navigation/carried-link';
 import {chartKinds} from './chart-kinds';
 import {chartsBook} from './charts-book';
 import {feedStatus} from './feed-status';
-import {classNames, useHydrated} from '@components';
+import {classes, useHydrated} from '@components';
 import {marketReads} from '../Market';
 import {useMarketRead} from '../Market/Trading';
 import {useDesk} from './useDesk';
@@ -53,7 +53,7 @@ export const ChartDesk: FC = () => {
   return <>
     <header className="desk-controls veiled-rule-below">
       <p className="paragraph bold ink">{`Bitcoin, live: every ${tradeProduct} trade on Coinbase`}</p>
-      <output className={classNames('status', 'muted-ink', 'tracked', feedStatus.lamp[status])} aria-label="feed">{feedStatus.words[status]}</output>
+      <output className={classes.of('status', 'muted-ink', 'tracked', feedStatus.lamp[status])} aria-label="feed">{feedStatus.words[status]}</output>
       <output className="off-screen" aria-label="desk report">{report}</output>
       {has(absentKinds) &&
           <>
@@ -78,7 +78,7 @@ export const ChartDesk: FC = () => {
     <ol className="chart-list reorderable" aria-label="charts">{seats.map(({kind}, at) => {
       const dismissal = plural && <Dismissal onRemoved={pressed => removed(at, pressed)}/>;
       return <li key={kind}
-        className={classNames('card rounded-corners lifted', dress(at))}
+        className={classes.of('card rounded-corners lifted', dress(at))}
         onAnimationEnd={settled}
         draggable={isArmed(at)}
         onDragStart={lift(at)}

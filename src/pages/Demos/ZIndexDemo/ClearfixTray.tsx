@@ -2,7 +2,7 @@ import {FC, ReactNode, useId} from 'react';
 import * as schema from 'schemawax';
 import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, exhibitSteps, Line, lines, Snippet} from '../Recipe';
 import {Verdict} from '../Exhibit';
@@ -98,7 +98,7 @@ export const ClearfixTray: FC = () => {
           </section>
           <section className="little-window card hairline-outline rounded-corners">
             <p className="little-bar caption uppercase field hairline-rule-below" id={pageLabelId}>The page</p>
-            <section className={classNames('lost-height', parentLooks)} aria-labelledby={pageLabelId}>
+            <section className={classes.of('lost-height', parentLooks)} aria-labelledby={pageLabelId}>
               <section className="parent the-parent plan-sand ink-dashed-outline rounded-corners">
                 <p className="kid little-box plan-blue hairline-outline rounded-corners">First</p>
                 <p className="kid little-box plan-blue hairline-outline rounded-corners">Second</p>

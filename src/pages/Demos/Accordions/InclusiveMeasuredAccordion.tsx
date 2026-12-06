@@ -1,5 +1,5 @@
 import {ChangeEvent, FC, useReducer} from 'react';
-import {classNames} from '@components';
+import {classes} from '@components';
 import {AccordionProps} from './accordion-props';
 import {MeasuredPanel} from './MeasuredPanel';
 import {Closed, foldChange, Opened} from './fold-change';
@@ -19,7 +19,7 @@ export const InclusiveMeasuredAccordion: FC<AccordionProps> = ({
 }) => {
   const [open, dispatch] = useReducer(openFolds.together, []);
   return <OpenFolds.Provider value={open}>
-    <section className={classNames('inclusive-accordion', className)}>
+    <section className={classes.of('inclusive-accordion', className)}>
       <fieldset>
         <legend className="off-screen">folds</legend>
         <ul className="accordion">
