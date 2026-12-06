@@ -42,6 +42,7 @@ export const PageControl = () => {
       id={goTo}
       defaultValue={pageShown}
       min={firstPage}
+      max={limits.highestPage}
       name="gallery-page"
       className="go-to control borderless focus-ringed"/>
     <label className="per-page-label control-label field next-approached bold" htmlFor={perPage}>Per page</label>
