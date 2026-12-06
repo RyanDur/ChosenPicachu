@@ -2,7 +2,12 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {heldClock} from '@__test_support/heldClock';
 import {appAddress} from '@__test_support/address';
-import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses, tradeHistoryUnreachable} from '@__test_support/server';
+import {
+  tradeHistoryAnswers,
+  tradeHistoryKeepsQuiet,
+  tradeHistoryRefuses,
+  tradeHistoryUnreachable
+} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {stillTable} from '../Builds/__test_support/still-table';
@@ -15,7 +20,7 @@ const theCssOf = async (): Promise<HTMLElement> => listings.headed(await tablesT
 const notesOpening = (listing: HTMLElement): string[] => listings.steps(listing).map(([note]) => note);
 
 describe('the still table on its part', () => {
-  test('shows a dash for every number, and says it is busy, until the market answers', async () => {
+  test('should show a dash for every number, and says it is busy, until the market answers', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
@@ -25,7 +30,7 @@ describe('the still table on its part', () => {
     expect(stillTable.numberAt('this hour', 'trades')).toBe('—');
   });
 
-  test('fills its numbers from the market’s recent trades', async () => {
+  test('should fill its numbers from the market’s recent trades', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     render(<TestApp at={theStillTablesPage}/>);
 
@@ -34,7 +39,7 @@ describe('the still table on its part', () => {
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
   });
 
-  test('says under the table that the market didn’t answer when it refuses', async () => {
+  test('should say under the table that the market didn’t answer when it refuses', async () => {
     tradeHistoryRefuses();
     render(<TestApp at={theStillTablesPage}/>);
 
@@ -42,7 +47,7 @@ describe('the still table on its part', () => {
     expect(stillTable.numberAt('this hour', 'trades')).toBe('—');
   });
 
-  test('says under the table that the market didn’t answer when it can’t be reached', async () => {
+  test('should say under the table that the market didn’t answer when it can’t be reached', async () => {
     tradeHistoryUnreachable();
     render(<TestApp at={theStillTablesPage}/>);
 
@@ -51,13 +56,13 @@ describe('the still table on its part', () => {
 });
 
 describe('the columns’ widths', () => {
-  test('opens on the columns sized by what is in them', async () => {
+  test('should open on the columns sized by what is in them', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await widthsChoice.chosen()).toHaveAccessibleName('sized by what is in them');
   });
 
-  test('keeps the reader’s choice of the widths in the address', async () => {
+  test('should keep the reader’s choice of the widths in the address', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     await widthsChoice.choose('dealt by the style sheet');
@@ -66,14 +71,14 @@ describe('the columns’ widths', () => {
       .toBe(demosAt('tables/the-still-table', '?demos-world=react&demos-widths=dealt'));
   });
 
-  test('says, sized by what is in them, that the columns are as wide as their numbers and move', async () => {
+  test('should say, sized by what is in them, that the columns are as wide as their numbers and move', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await widthsChoice.whatTheColumnsDid())
       .toHaveTextContent('The columns are as wide as their numbers, and each new set of numbers moves them.');
   });
 
-  test('tells, sized by what is in them, where a trader would find the vwap column and what to try', async () => {
+  test('should tell, sized by what is in them, where a trader would find the vwap column and what to try', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await widthsChoice.lineStarting(/^A trader reading the vwap column/))
@@ -81,13 +86,14 @@ describe('the columns’ widths', () => {
         + 'Choose “dealt by the style sheet” and press the button again.');
   });
 
-  test('shows, sized by what is in them, one piece of CSS whose note says it is not the site’s code', async () => {
+  test('should show, sized by what is in them, one piece of CSS whose note says it is not the site’s '
+    + 'code', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(notesOpening(await theCssOf())).toEqual(['This is not the site’s code']);
   });
 
-  test('shows, dealt by the style sheet, the site’s own CSS', async () => {
+  test('should show, dealt by the style sheet, the site’s own CSS', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     await widthsChoice.choose('dealt by the style sheet');
@@ -95,7 +101,7 @@ describe('the columns’ widths', () => {
     expect(notesOpening(await theCssOf())).not.toContain('This is not the site’s code');
   });
 
-  test('says, dealt by the style sheet, that the columns hold still', async () => {
+  test('should say, dealt by the style sheet, that the columns hold still', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     await widthsChoice.choose('dealt by the style sheet');
@@ -104,7 +110,7 @@ describe('the columns’ widths', () => {
       .toHaveTextContent('The columns hold still. The numbers change inside them.');
   });
 
-  test('tells, dealt by the style sheet, that a long number is cut short until a later part', async () => {
+  test('should tell, dealt by the style sheet, that a long number is cut short until a later part', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     await widthsChoice.choose('dealt by the style sheet');
@@ -116,13 +122,13 @@ describe('the columns’ widths', () => {
 });
 
 describe('the numbers', () => {
-  test('says the table shows the market’s numbers until the reader asks for others', async () => {
+  test('should say the table shows the market’s numbers until the reader asks for others', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await numbersChoice.shown()).toBe('the market’s numbers');
   });
 
-  test('says set 1 of 3 at the first press of “show other numbers”', async () => {
+  test('should say set 1 of 3 at the first press of “show other numbers”', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     await numbersChoice.showOtherNumbers();
@@ -130,7 +136,7 @@ describe('the numbers', () => {
     await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 1 of 3'));
   });
 
-  test('fills the table from the first set at the first press', async () => {
+  test('should fill the table from the first set at the first press', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
     render(<TestApp at={theStillTablesPage}/>);
     await waitFor(() => expect(stillTable.numberAt('this hour', 'trades')).toBe('4'));
@@ -141,7 +147,7 @@ describe('the numbers', () => {
       .toEqual(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']));
   });
 
-  test('keeps the set pressed in the address', async () => {
+  test('should keep the set pressed in the address', async () => {
     render(<TestApp at={theStillTablesPage}/>);
 
     await numbersChoice.showOtherNumbers();
@@ -150,7 +156,7 @@ describe('the numbers', () => {
       .toBe(demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-1'));
   });
 
-  test('moves on from set 1 of 3 to set 2', async () => {
+  test('should move on from set 1 of 3 to set 2', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-1')}/>);
 
     await numbersChoice.showOtherNumbers();
@@ -158,7 +164,7 @@ describe('the numbers', () => {
     await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 2 of 3'));
   });
 
-  test('moves on from set 2 of 3 to set 3', async () => {
+  test('should move on from set 2 of 3 to set 3', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-2')}/>);
 
     await numbersChoice.showOtherNumbers();
@@ -166,7 +172,7 @@ describe('the numbers', () => {
     await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 3 of 3'));
   });
 
-  test('goes round from set 3 of 3 to set 1', async () => {
+  test('should go round from set 3 of 3 to set 1', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-3')}/>);
 
     await numbersChoice.showOtherNumbers();
@@ -193,14 +199,14 @@ describe('the frame in Vanilla', () => {
     return aFrameToldTheChoices();
   };
 
-  test('keeps the table it drew in place of the frame until the frame says it has applied the reader’s choices',
+  test('should keep the table it drew in place of the frame until the frame says it has applied the reader’s choices',
     async () => {
       await aFrameToldTheChoices();
 
       expect(stillTable.inThePage()).toBeInTheDocument();
     });
 
-  test('shows the frame in place of the table it drew once the frame says it has applied the reader’s choices',
+  test('should show the frame in place of the table it drew once the frame says it has applied the reader’s choices',
     async () => {
       const {frame} = await aFrameToldTheChoices();
 
@@ -209,29 +215,29 @@ describe('the frame in Vanilla', () => {
       await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
     });
 
-  test('shows the frame in place of the table it drew a second after it loads, though the frame never says it has applied the reader’s choices',
-    async () => {
-      await aFrameToldTheChoicesOnAHeldClock();
+  test('should show the frame in place of the table it drew a second after it loads, though the frame never says it '
+    + 'has applied the reader’s choices', async () => {
+    await aFrameToldTheChoicesOnAHeldClock();
 
-      await heldClock.moves(1000);
+    await heldClock.moves(1000);
 
-      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
-    });
+    await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
+  });
 
-  test('shows the frame in place of the table it drew a second after its document is built again, though the frame never says it has applied the reader’s choices',
-    async () => {
-      const {frame, heard} = await aFrameToldTheChoicesOnAHeldClock();
-      await heldClock.moves(1000);
-      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
-      stillFrame.rebuilt(frame);
-      await waitFor(() => expect(heard).toHaveLength(2));
+  test('should show the frame in place of the table it drew a second after its document is built again, though the '
+    + 'frame never says it has applied the reader’s choices', async () => {
+    const {frame, heard} = await aFrameToldTheChoicesOnAHeldClock();
+    await heldClock.moves(1000);
+    await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
+    stillFrame.rebuilt(frame);
+    await waitFor(() => expect(heard).toHaveLength(2));
 
-      await heldClock.moves(1000);
+    await heldClock.moves(1000);
 
-      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
-    });
+    await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
+  });
 
-  test('tells its frame the reader’s choices again when the frame’s document is built again', async () => {
+  test('should tell its frame the reader’s choices again when the frame’s document is built again', async () => {
     const {frame, heard} = await aFrameToldTheChoices();
 
     stillFrame.rebuilt(frame);
@@ -246,14 +252,14 @@ describe('the frame in Vanilla', () => {
 describe('the story part 4 builds', () => {
   const theStory = 'The trader can read the market in a table';
 
-  test('opens the part on the story, before anything else under the part’s head', async () => {
+  test('should open the part on the story, before anything else under the part’s head', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await storyBuilt.firstUnderThePartHead('Read the market in a table')).toBe(theStory);
   });
 
-  test('names the card by the story as its heading, with the trader’s words', async () => {
+  test('should name the card by the story as its heading, with the trader’s words', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
@@ -265,7 +271,7 @@ describe('the story part 4 builds', () => {
     ]);
   });
 
-  test('says how we will know it is done before it gives the examples', async () => {
+  test('should say how we will know it is done before it gives the examples', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
@@ -277,16 +283,17 @@ describe('the story part 4 builds', () => {
     ]);
   });
 
-  test('links its examples to the z-index part that teaches a story’s confirmation', async () => {
+  test('should link its examples to the z-index part that teaches a story’s confirmation', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
     await storyBuilt.followFromTheExamples('examples');
 
-    expect(await appAddress.movedOnFrom(theStillTablesPage)).toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
+    expect(await appAddress.movedOnFrom(theStillTablesPage))
+      .toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
   });
 
-  test('writes three examples, each a given, a when and a then', async () => {
+  test('should write three examples, each a given, a when and a then', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
@@ -297,7 +304,7 @@ describe('the story part 4 builds', () => {
     ]);
   });
 
-  test('ends on what we put in front of the trader, and what their answer decides', async () => {
+  test('should end on what we put in front of the trader, and what their answer decides', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
@@ -307,7 +314,8 @@ describe('the story part 4 builds', () => {
     ]);
   });
 
-  test('puts the story and its examples before the table, and what we put in front of the trader after it', async () => {
+  test('should put the story and its examples before the table, and what we put in front of the trader after '
+    + 'it', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
