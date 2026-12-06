@@ -69,10 +69,10 @@ describe('the table tutorials, each on its own page', () => {
     expect(await tablesTab.minutesOf('Order the rows by a measure')).toHaveTextContent(/^7 min$/);
   });
 
-  test('should give the tutorial Move a column its minutes on the tables tab, as 6 min', async () => {
+  test('should give the tutorial Move a column its minutes on the tables tab, as 7 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab.minutesOf('Move a column')).toHaveTextContent(/^6 min$/);
+    expect(await tablesTab.minutesOf('Move a column')).toHaveTextContent(/^7 min$/);
   });
 
   test('should give the tutorial Move a row its minutes on the tables tab, as 3 min', async () => {

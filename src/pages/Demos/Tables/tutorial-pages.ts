@@ -38,7 +38,7 @@ const named: Record<Tutorial, string> = {
   resize: 'Widen a column'
 };
 
-const minutes: Record<Tutorial, number> = {column: 6, row: 3, menu: 7, resize: 7};
+const minutes: Record<Tutorial, number> = {column: 7, row: 3, menu: 7, resize: 7};
 
 const stories: Record<ToldInAStory, string> = {
   row: 'sort-row-story',
