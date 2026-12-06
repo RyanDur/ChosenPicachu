@@ -12,16 +12,16 @@ import {parse} from 'yaml';
 const workflow = name => parse(readFileSync(`.github/workflows/${name}`, 'utf8'));
 const siteSettings = env => Object.fromEntries(Object.entries(env).filter(([name]) => name.startsWith('VITE_')));
 
-test('the Pages report builds the site with the settings build_test builds it with', () => {
-  const buildTest = workflow('checks.yml').jobs.build_test;
-  const built = {...buildTest.env, ...buildTest.steps.find(({name}) => name === 'Build').env};
+test('the Pages report builds the site with the settings build builds it with', () => {
+  const build = workflow('checks.yml').jobs.build;
+  const built = {...build.env, ...build.steps.find(({name}) => name === 'Build').env};
 
   expect(siteSettings(workflow('pages.yml').jobs.pages.env)).toEqual(siteSettings(built));
 });
 
-test('the audit builds the base with the settings build_test builds the head with', () => {
-  const buildTest = workflow('checks.yml').jobs.build_test;
-  const built = {...buildTest.env, ...buildTest.steps.find(({name}) => name === 'Build').env};
+test('the audit builds the base with the settings build builds the head with', () => {
+  const build = workflow('checks.yml').jobs.build;
+  const built = {...build.env, ...build.steps.find(({name}) => name === 'Build').env};
 
   expect(siteSettings(workflow('checks.yml').jobs.audited.env)).toEqual(siteSettings(built));
 });
