@@ -5,12 +5,12 @@ import {useHydrated} from '@components';
 import {maybe} from '@ryandur/sand';
 import {useCarriedAddress, useDecodedSearchParams} from '@navigation/search-params';
 import {usePlaceLeftIn} from './usePlaceLeftIn';
-import {SavedTabAddress} from './SavedTabAddress';
+import {TabAddresses} from './TabAddresses';
 
 const savedTabParam = {tab: schema.string};
 
 export const ToSavedTab: FC = () => {
-  const addressOf = useContext(SavedTabAddress);
+  const addressOf = useContext(TabAddresses);
   const {tab} = useDecodedSearchParams(savedTabParam);
   const {pathname: root, hash} = useLocation();
   const tabbedPage = root.endsWith('/') ? root : `${root}/`;

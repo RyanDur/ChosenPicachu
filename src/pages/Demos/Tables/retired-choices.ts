@@ -15,10 +15,10 @@ export type Asked = {
 
 const listed = (value?: string): string[] => maybe(value).orElse('').split(',');
 
-const askedIn = (asked: DecodedChoices): Asked => ({
-  tutorial: maybe(asked[tutorial]),
-  openedStories: listed(asked[openedStories]),
-  namedStories: listed(asked[livingStories.param])
+const askedIn = (decoded: DecodedChoices): Asked => ({
+  tutorial: maybe(decoded[tutorial]),
+  openedStories: listed(decoded[openedStories]),
+  namedStories: listed(decoded[livingStories.param])
 });
 
 export const retiredChoices = {askedIn, ...retiring({

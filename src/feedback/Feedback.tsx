@@ -71,7 +71,7 @@ export const Feedback: FC = () => {
   }
 
   // the discussions on GitHub are titled with each museum's address from before its name became gallery-tab
-  const pageThread = maybe(onTheGallery ? museum : undefined).map(shown => `${threadPath}?tab=${shown}`).orElse(pathname);
+  const pageThread = maybe(onTheGallery ? museum : undefined).map(museumShown => `${threadPath}?tab=${museumShown}`).orElse(pathname);
 
   const opening = (event: MouseEvent<HTMLButtonElement>) => {
     event.currentTarget.focus();

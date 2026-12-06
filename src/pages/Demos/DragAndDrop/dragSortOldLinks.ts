@@ -22,7 +22,8 @@ const makingRoomOnTheDrop: Path = {
 };
 
 export const dragSortOldLinks: Mover = {
-  movedFrom: (pathname, asked) =>
-    pathname === dragSortBook.listItemThatDrags.address && asked[key] === lazy ? some(makingRoomOnTheDrop) : nothing(),
+  movedFrom: (pathname, decoded) => pathname === dragSortBook.listItemThatDrags.address && decoded[key] === lazy
+    ? some(makingRoomOnTheDrop)
+    : nothing(),
   retired: retiring({[key]: retiredPace})
 };
