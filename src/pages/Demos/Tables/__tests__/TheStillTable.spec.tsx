@@ -20,7 +20,7 @@ const theCssOf = async (): Promise<HTMLElement> => listings.headed(await tablesT
 const notesOpening = (listing: HTMLElement): string[] => listings.steps(listing).map(([note]) => note);
 
 describe('the still table on its part', () => {
-  test('should show a dash for every number, and says it is busy, until the market answers', async () => {
+  test('should show a dash for every number, and say it is busy, until the market answers', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 

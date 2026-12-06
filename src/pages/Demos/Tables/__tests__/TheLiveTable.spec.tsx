@@ -187,7 +187,7 @@ describe('the story part 5 builds', () => {
       .toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
   });
 
-  test('should write five examples, each a given, a when and a then, in the board’s words', async () => {
+  test('should write five examples, each a given, a when and a then', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
