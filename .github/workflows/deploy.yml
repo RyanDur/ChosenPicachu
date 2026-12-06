@@ -106,13 +106,18 @@ jobs:
           # a run on a head an earlier run already built and passed (a draft marked ready) builds nothing itself, so the
           # site is the newest earlier run's on the same head whose every job but the review and ready passed
           if [ -z "$site" ]; then
-            for id in $(read_gh run list -R "$GITHUB_REPOSITORY" --workflow checks.yml --commit "$head" --event pull_request \
-              --status completed --limit 10 --json databaseId -q '.[].databaseId') ; do
+            # only this pull request's own runs, never another's or a fork's, whose build had none of the secrets
+            ids=$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$head&event=pull_request&status=completed&per_page=20" \
+              -q ".workflow_runs[] | select(.path == \".github/workflows/checks.yml\" and .head_repository.full_name == \"$GITHUB_REPOSITORY\" and any(.pull_requests[]; .number == $pull)) | .id") \
+              || unread "$head's earlier checks runs"
+            for id in $ids; do
               [ "$id" = "$run" ] && continue
               passed=$(read_gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
-                -q 'any(.jobs[]; .name == "build" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))') || continue
+                -q 'any(.jobs[]; .name == "build" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))') \
+                || unread "run $id's jobs"
               [ "$passed" = true ] || continue
-              site=$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id') || continue
+              site=$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id') \
+                || unread "run $id's site"
               if [ -n "$site" ]; then
                 run=$id
                 break
