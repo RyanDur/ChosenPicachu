@@ -179,16 +179,19 @@ jobs:
             echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          # a review job that starts after the thread is resolved reads the agreement itself
-          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | "\(.status) \(.startedAt)"][0] // "none none")') || exit 1
-          read -r runStatus reviewStatus reviewStarted <<< "$review"
+          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | "\(.status) \(.conclusion) \(.startedAt)"][0] // "none none none")') || exit 1
+          read -r runStatus reviewStatus reviewConclusion reviewStarted <<< "$review"
           case "$runStatus $reviewStatus" in
             completed\ *) ;;
             *\ none|*\ requested|*\ waiting|*\ pending|*\ queued)
               echo "The review of run $run has not started, so it reads the agreement made at $AGREED" >> "$GITHUB_STEP_SUMMARY"
               exit 0;;
           esac
-          if [ "$reviewStatus" != none ] && [ -n "$AGREED" ] && [[ "$reviewStarted" > "$AGREED" ]]; then
+          case "$reviewStatus $reviewConclusion" in
+            'in_progress '*|'completed success') readsIt=true;;
+            *) readsIt=false;;
+          esac
+          if [ "$readsIt" = true ] && [ -n "$AGREED" ] && [[ "$reviewStarted" > "$AGREED" ]]; then
             echo "The review of run $run started at $reviewStarted, after the agreement at $AGREED, so it reads it" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
