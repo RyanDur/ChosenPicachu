@@ -49,7 +49,7 @@ const opens = (near, prefix) => [...near].some(name => name.startsWith(prefix));
 const htmlClass = '__htmlClass';
 
 const joinsClasses = callee => callee.type === 'MemberExpression' && callee.object.type === 'Identifier'
-  && callee.object.name === 'classes' && callee.property.name === 'of';
+  && callee.object.name === 'classes' && not(callee.computed) && callee.property.name === 'of';
 
 const wornClasses = (node, wear) => {
   if (not(node)) return;

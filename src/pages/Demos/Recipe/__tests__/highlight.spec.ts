@@ -25,6 +25,18 @@ describe('the code voice', () => {
     expect(kinds('TS', 'const s = [...new Set(a)];').new).toBe('keyword');
   });
 
+  it('reads a member named like a keyword at the start of a sample as a call', () => {
+    expect(kinds('TS', '.of(a);').of).toBe('call');
+  });
+
+  it('reads no keyword inside a name that starts with a dollar sign', () => {
+    expect(kinds('TS', 'go($of);').of).toBeUndefined();
+  });
+
+  it('reads a member named like a keyword after optional chaining as a call', () => {
+    expect(kinds('TS', 'a?.of(b);').of).toBe('call');
+  });
+
   it('reads a JSX comment in a TS line as a comment', () => {
     expect(kinds('TS', '<p>{/* note */}</p>')['{/* note */}']).toBe('comment');
   });
