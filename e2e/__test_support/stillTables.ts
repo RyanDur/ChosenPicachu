@@ -2,6 +2,7 @@ import {type FrameLocator, type Locator, type Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {market} from './market';
 import {siteFrame} from './site';
+import {pillSwitch} from './pills';
 
 type Widths = 'sized' | 'dealt';
 
@@ -38,7 +39,8 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
     open,
     vwapStartsAt,
     showOtherNumbers: (): Promise<void> => page.getByRole('button', {name: 'show other numbers'}).click(),
-    chooseWidths: (widths: Widths): Promise<void> => page.getByText(widthsWords[widths], {exact: true}).click()
+    chooseWidths: (widths: Widths): Promise<void> =>
+      pillSwitch(page, 'The columns’ widths').choose(widthsWords[widths])
   };
 };
 
