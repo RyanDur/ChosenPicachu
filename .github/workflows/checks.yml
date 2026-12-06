@@ -126,7 +126,7 @@ jobs:
     if: needs.changes.outputs.site == 'true' && needs.changes.outputs.passed == ''
     runs-on: ubuntu-26.04
     steps:
-      # the pull request's own head is checked, the tree the build job builds
+      # GitHub checks out its temporary merge commit by default, so the head is asked for, the tree the build job builds
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}
@@ -156,7 +156,7 @@ jobs:
         shard: [1, 2, 3]
     name: test (${{ matrix.shard }}/3)
     steps:
-      # the pull request's own head is checked, the tree the build job builds
+      # GitHub checks out its temporary merge commit by default, so the head is asked for, the tree the build job builds
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}
