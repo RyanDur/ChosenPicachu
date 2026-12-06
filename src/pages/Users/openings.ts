@@ -9,7 +9,9 @@ export type Opened =
   | {readonly mode: 'viewing'; readonly user: User}
   | {readonly mode: 'editing'; readonly user: User};
 
-export type Mode = 'view' | 'edit';
+const modes = ['view', 'edit'] as const;
+
+export type Mode = typeof modes[number];
 
 type Openings = {
   modeInAddress: schema.Decoder<Mode>;
@@ -18,9 +20,7 @@ type Openings = {
   copying: (id: string) => string;
 };
 
-const modes: Mode[] = ['view', 'edit'];
-
-const matchMode = matchOn(modes);
+const matchMode = matchOn([...modes]);
 
 export const openings: Openings = {
   modeInAddress: schema.literalUnion(...modes),
