@@ -1,7 +1,7 @@
 type Classes = {
-  of: (...looks: (string | boolean | undefined)[]) => string;
+  of: (...wanted: (string | boolean | undefined)[]) => string;
 };
 
 export const classes: Classes = {
-  of: (...looks) => looks.filter(look => typeof look === 'string' && look !== '').join(' ').trim()
+  of: (...wanted) => wanted.filter(className => typeof className === 'string' && className !== '').join(' ').trim()
 };
