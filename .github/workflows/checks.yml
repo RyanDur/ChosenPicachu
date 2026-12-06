@@ -33,12 +33,12 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           run=
-          # passed: it built and tested (build_test succeeded), and every job but the review and ready ended in success or
-          # skipped (a draft's ready fails on purpose); a run cancelled before its jobs started has no build_test, so never counts
+          # passed: it built (build succeeded), and every job but the review and ready ended in success or
+          # skipped (a draft's ready fails on purpose); a run cancelled before its jobs started has no build, so never counts
           for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow checks.yml --commit "$HEAD" --event pull_request \
             --status completed --limit 10 --json databaseId -q '.[].databaseId' || true); do
             passed=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
-              -q 'any(.jobs[]; .name == "build_test" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))' || true)
+              -q 'any(.jobs[]; .name == "build" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))' || true)
             # its site must still be there for deploy to take, or this run builds again
             site=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id' || true)
             if [ "$passed" = true ] && [ -n "$site" ]; then
@@ -66,7 +66,7 @@ jobs:
           fi
           echo "site=$site" >> "$GITHUB_OUTPUT"
 
-  build_test:
+  build:
     needs: changes
     if: needs.changes.outputs.site == 'true' && needs.changes.outputs.passed == ''
     runs-on: ubuntu-26.04
@@ -102,21 +102,80 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Lint
-        run: |
-          npm run lint
-          npm run lint:css
-          npm run lint:style
-      - name: Test
-        run: npm test
       - name: Upload
         uses: actions/upload-artifact@v6
         with:
           name: site
           path: ./build/client
 
+  # the lints and the unit tests need no built site, so they run beside the build and the jobs that use it,
+  # and the journeys, the audits and the review start as soon as the site is built
+  lint:
+    needs: changes
+    if: needs.changes.outputs.site == 'true' && needs.changes.outputs.passed == ''
+    runs-on: ubuntu-26.04
+    steps:
+      # the pull request's own head is built, never GitHub's temporary merge commit, which is gone after the merge while
+      # the head stays, so the samples' links to it keep working
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+          registry-url: 'https://npm.pkg.github.com'
+      - name: Install
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm ci
+      - name: Lint
+        run: |
+          npm run lint
+          npm run lint:css
+          npm run lint:style
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.site == 'true' && needs.changes.outputs.passed == ''
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    name: test (${{ matrix.shard }}/3)
+    env:
+      VITE_APP_API_AIC: ${{ vars.VITE_APP_API_AIC }}
+      VITE_APP_HARVARD_API: ${{ vars.VITE_APP_HARVARD_API }}
+      VITE_APP_HARVARD_API_KEY: ${{ secrets.VITE_APP_HARVARD_API_KEY }}
+      VITE_APP_VAM_API: ${{ vars.VITE_APP_VAM_API }}
+      VITE_APP_AIC_PICTURES: https://www.artic.edu/iiif/2
+      VITE_APP_VAM_PICTURES: https://framemark.vam.ac.uk/collections
+      VITE_APP_CLEVELAND_API: https://openaccess-api.clevelandart.org/api/artworks
+      VITE_APP_USERS_API: /api/users
+      VITE_APP_FEEDBACK_TOKEN: ${{ secrets.CHOSEN_PICACHU_FEEDBACK }}
+    steps:
+      # the pull request's own head is built, never GitHub's temporary merge commit, which is gone after the merge while
+      # the head stays, so the samples' links to it keep working
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+          registry-url: 'https://npm.pkg.github.com'
+      - name: Install
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm ci
+      - name: Test
+        run: npx vitest run --shard=${{ matrix.shard }}/3
+
   journeys:
-    needs: build_test
+    needs: build
     runs-on: ubuntu-24.04
     # Playwright's image has the browsers and their system libraries in it, so no job installs from the runner's apt
     # mirror, which hung on one shard a run through 2026-10-07; its tag follows @playwright/test in package.json
@@ -173,7 +232,7 @@ jobs:
           if-no-files-found: error
 
   audited:
-    needs: build_test
+    needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     container:
@@ -313,11 +372,11 @@ jobs:
         run: node --import ./scripts/node/imports-like-vite.mjs scripts/lighthouse/summary.mjs lighthouse-reports >> "$GITHUB_STEP_SUMMARY"
 
   review:
-    needs: [changes, build_test]
+    needs: [changes, build]
     if: >-
       github.event_name == 'pull_request' && !github.event.pull_request.draft
       && !cancelled() && needs.changes.result == 'success'
-      && contains(fromJSON('["success", "skipped"]'), needs.build_test.result)
+      && contains(fromJSON('["success", "skipped"]'), needs.build.result)
     runs-on: ubuntu-26.04
     permissions:
       contents: read
@@ -382,7 +441,7 @@ jobs:
         run: printf '%s' "$REVIEW_FINDINGS" | node scripts/review/report.mjs >> "$GITHUB_STEP_SUMMARY"
 
   ready:
-    needs: [changes, build_test, journeys, audited, lighthouse, lighthouse_scores, review]
+    needs: [changes, build, lint, test, journeys, audited, lighthouse, lighthouse_scores, review]
     if: always()
     runs-on: ubuntu-26.04
     steps:

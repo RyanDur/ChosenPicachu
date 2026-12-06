@@ -110,7 +110,7 @@ jobs:
               --status completed --limit 10 --json databaseId -q '.[].databaseId') ; do
               [ "$id" = "$run" ] && continue
               passed=$(read_gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
-                -q 'any(.jobs[]; .name == "build_test" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))') || continue
+                -q 'any(.jobs[]; .name == "build" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))') || continue
               [ "$passed" = true ] || continue
               site=$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id') || continue
               if [ -n "$site" ]; then
