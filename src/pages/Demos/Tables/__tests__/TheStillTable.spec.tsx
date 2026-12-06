@@ -293,14 +293,26 @@ describe('the story part 4 builds', () => {
       .toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
   });
 
-  test('should write three examples, each a given, a when and a then', async () => {
+  test('should write three examples, each a given, a when and a then, in the board’s words', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
     expect(await storyBuilt.examples()).toEqual([
-      ['Given', 'When', 'Then'],
-      ['Given', 'When', 'Then'],
-      ['Given', 'When', 'Then']
+      [
+        'Given the trader opens the page',
+        'When the table shows',
+        'Then each measure has a column and each period has a row, with a name on both.'
+      ],
+      [
+        'Given a number in the table becomes longer',
+        'When the table shows it',
+        'Then no column changes its width.'
+      ],
+      [
+        'Given the trader uses a screen reader',
+        'When they move to a number',
+        'Then they hear its period and its measure with it.'
+      ]
     ]);
   });
 
@@ -310,7 +322,10 @@ describe('the story part 4 builds', () => {
 
     expect(await storyBuilt.whatWePutInFrontOfTheTrader()).toEqual([
       'What we put in front of the trader',
-      expect.stringMatching(/ What they say confirms this story or changes it before we build the next\.$/)
+      'A table with their periods and their measures, holding numbers that do not move yet. We go through the '
+        + 'examples with them. We also ask two things the sketch left open: whether these are the measures they '
+        + 'compare, and whether these are the periods they look back over. What they say confirms this story or '
+        + 'changes it before we build the next.'
     ]);
   });
 

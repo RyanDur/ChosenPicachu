@@ -173,16 +173,36 @@ describe('the story part 5 builds', () => {
       .toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
   });
 
-  test('should write five examples, each a given, a when and a then', async () => {
+  test('should write five examples, each a given, a when and a then, in the board’s words', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
     expect(await storyBuilt.examples()).toEqual([
-      ['Given', 'When', 'Then'],
-      ['Given', 'When', 'Then'],
-      ['Given', 'When', 'Then'],
-      ['Given', 'When', 'Then'],
-      ['Given', 'When', 'Then']
+      [
+        'Given the trader opens the page part-way through a session',
+        'When the table shows',
+        'Then it holds the recent past, not zeros.'
+      ],
+      [
+        'Given the page is open',
+        'When a trade arrives',
+        'Then every lookback that trade falls in shows new totals, with no refresh.'
+      ],
+      [
+        'Given a trade is more than a minute older than the newest one',
+        'When the table shows',
+        'Then “this minute” does not count it.'
+      ],
+      [
+        'Given a trade changed a number',
+        'When the trader looks at it',
+        'Then they can see whether it went up or down.'
+      ],
+      [
+        'Given the trader is reading a number the new trade did not change',
+        'When the trade arrives',
+        'Then that number keeps its value and its place.'
+      ]
     ]);
   });
 
@@ -192,7 +212,9 @@ describe('the story part 5 builds', () => {
 
     expect(await storyBuilt.whatWePutInFrontOfTheTrader()).toEqual([
       'What we put in front of the trader',
-      expect.stringMatching(/ What they say confirms this story or changes it before we build the next\.$/)
+      'The same table, now moving. We go through the five examples with them. We also ask something the sketch '
+        + 'left open: what it is like when a number changes while they are reading it. What they say confirms this '
+        + 'story or changes it before we build the next.'
     ]);
   });
 
