@@ -57,18 +57,6 @@ const named = (context, node, name) => node.type === 'Identifier' &&
 const propertyNamed = (node, name) => node.type === 'MemberExpression' && not(node.computed) &&
   node.property.type === 'Identifier' && node.property.name === name;
 
-const functionTypes = ['TSFunctionType', 'TSTypeReference'];
-
-/**
- * Whether a const's own type, a function's type or a named one, gives the function it holds its answer's type.
- * @param {import('eslint').Rule.RuleContext} context
- * @param {import('estree').Identifier} name
- */
-const typedAsAFunction = (context, name) => variableNamed(context.sourceCode.getScope(name), name.name)
-  .map(variable => variable.defs.some(({type, node}) => type === 'Variable' &&
-    maybe(node.id.typeAnnotation).map(({typeAnnotation}) => functionTypes.includes(typeAnnotation.type)).orElse(false)))
-  .orElse(false);
-
 const isMatchOn = (context, node) => node.type === 'CallExpression' &&
   (named(context, node.callee, 'matchOn') || propertyNamed(node.callee, 'matchOn'));
 
@@ -101,8 +89,7 @@ const declaredAnswers = {
   },
   create(context) {
     const declared = property => property.type === 'Property' && (declaresItsAnswer(property.value) ||
-      (property.value.type === 'Identifier' && (definitionsOf(context, property.value).some(declaresItsAnswer) ||
-        typedAsAFunction(context, property.value))));
+      (property.value.type === 'Identifier' && definitionsOf(context, property.value).some(declaresItsAnswer)));
     const checked = cases => cases.type === 'ObjectExpression'
       ? cases.properties.filter(property => not(declared(property)))
         .forEach(property => context.report({node: property, messageId: 'undeclared'}))
