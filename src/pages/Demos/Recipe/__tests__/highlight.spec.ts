@@ -21,6 +21,10 @@ describe('the code voice', () => {
     expect(kinds('TS', 'for (const a of b) go(a);').of).toBe('keyword');
   });
 
+  it('reads a keyword after a spread as a keyword', () => {
+    expect(kinds('TS', 'const s = [...new Set(a)];').new).toBe('keyword');
+  });
+
   it('reads a JSX comment in a TS line as a comment', () => {
     expect(kinds('TS', '<p>{/* note */}</p>')['{/* note */}']).toBe('comment');
   });
