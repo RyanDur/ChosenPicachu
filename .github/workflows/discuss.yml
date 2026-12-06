@@ -179,7 +179,7 @@ jobs:
           case "$runStatus $reviewStatus" in
             completed\ *) ;;
             *\ none|*\ requested|*\ waiting|*\ pending|*\ queued)
-              echo "The review of run $run has not started, so it reads the resolved thread itself" >> "$GITHUB_STEP_SUMMARY"
+              echo "Run $run lists no review job yet, or one not started, so the review reads the resolved thread itself when it runs" >> "$GITHUB_STEP_SUMMARY"
               exit 0;;
           esac
           asked=''
