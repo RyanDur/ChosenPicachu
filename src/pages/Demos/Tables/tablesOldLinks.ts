@@ -1,7 +1,7 @@
 import {Path} from 'react-router';
 import {empty, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import type {Mover} from '../movers';
-import type {ChoicesAsWritten} from '@navigation/search-params';
+import type {DecodedChoices} from '@navigation/search-params';
 import {stations} from '../headings';
 import {Asked, retiredChoices} from './retired-choices';
 import {tableTutorials, Tutorial} from './tutorial-pages';
@@ -51,7 +51,7 @@ const pageForNamedStory = (asked: Asked, pathname: string, hash: string): Maybe<
   maybe(asked.namedStories.find(story => tellers.has(story)))
     .mBind(first => empty(hash) ? pageTelling(first) : maybe(pathname));
 
-const fromTheTab = (pathname: string, retired: ChoicesAsWritten, hash: string): Maybe<Path> => {
+const fromTheTab = (pathname: string, retired: DecodedChoices, hash: string): Maybe<Path> => {
   if (pathname !== tableParts.tabAddress) return nothing();
   const asked = retiredChoices.askedIn(retired);
   const keepingTheFragment = arrivingAt(fragmentOnItsPage(hash));

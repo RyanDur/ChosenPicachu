@@ -2,7 +2,8 @@ import {matchPath} from 'react-router';
 import {is, Maybe, maybe, not} from '@ryandur/sand';
 import {Paths} from '../Paths';
 import {addressQuery} from './address-query';
-import {choicesAsWritten, ChoicesAsWritten} from './choicesAsWritten';
+import {choicesAsWritten} from './choicesAsWritten';
+import type {DecodedChoices} from './decodedChoices';
 
 const named = new Map<string, string>([
   [Paths.demos, 'demos-place'],
@@ -27,7 +28,7 @@ const carriedOn = (shown: URLSearchParams, from: string, to: string): URLSearchP
   return new URLSearchParams([...addressQuery.without(rewritten, shown), ...places]);
 };
 
-const leftIn = (tabbedPage: string, left: ChoicesAsWritten): Maybe<string> =>
+const leftIn = (tabbedPage: string, left: DecodedChoices): Maybe<string> =>
   maybe(named.get(tabbedPage)).mBind(name => maybe(left[name])).map(place => `${tabbedPage}${place}/`);
 
 const names = [...named.values()];
