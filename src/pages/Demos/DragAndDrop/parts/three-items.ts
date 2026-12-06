@@ -1,4 +1,5 @@
 import {Maybe, maybe} from '@ryandur/sand';
+import {unions} from '@components/unions';
 import {Line, lines} from '@pages/Demos/Recipe';
 import {EventsSent, eventsSent} from './events-sent';
 import {crossing, PointerInBox} from '../crossing';
@@ -72,40 +73,27 @@ const orderUnder = (
       : order))
     .orElse(order);
 
-const next = (items: ThreeItems, happened: Happened): ThreeItems => {
-  const {sent} = items;
-  switch (happened.type) {
-    case 'started':
-      return {
-        order: items.order, orderAtStart: items.order, sent: eventsSent.startedOn(happened.on), pictureTaken: false
-      };
-    case 'pictureTaken':
-      return {...items, pictureTaken: eventsSent.anItemIsHeld(sent)};
-    case 'over':
-      return {
-        order: orderUnder(items, happened.on, happened.learned.pointerOverNeighbor),
-        orderAtStart: items.orderAtStart,
-        readDuringTheDrag: happened.learned.readDuringTheDrag,
-        sent: eventsSent.overOn(sent, happened.on),
-        pictureTaken: items.pictureTaken
-      };
-    case 'leftTheList':
-      return {...items, sent: eventsSent.leftTheList(sent)};
-    case 'dropped':
-      return {
-        ...items,
-        order: orderAfter(items, happened.on, happened.carried),
-        sent: eventsSent.droppedOn(sent, happened.on)
-      };
-    case 'ended':
-      return {
-        order: orderAtTheEnd(items),
-        readDuringTheDrag: items.readDuringTheDrag,
-        sent: eventsSent.ended(sent),
-        pictureTaken: false
-      };
-  }
-};
+const next = (items: ThreeItems, happened: Happened): ThreeItems => unions.caseOf(happened, 'type', {
+  started: ({on}): ThreeItems =>
+    ({order: items.order, orderAtStart: items.order, sent: eventsSent.startedOn(on), pictureTaken: false}),
+  pictureTaken: (): ThreeItems => ({...items, pictureTaken: eventsSent.anItemIsHeld(items.sent)}),
+  over: ({on, learned}): ThreeItems => ({
+    order: orderUnder(items, on, learned.pointerOverNeighbor),
+    orderAtStart: items.orderAtStart,
+    readDuringTheDrag: learned.readDuringTheDrag,
+    sent: eventsSent.overOn(items.sent, on),
+    pictureTaken: items.pictureTaken
+  }),
+  leftTheList: (): ThreeItems => ({...items, sent: eventsSent.leftTheList(items.sent)}),
+  dropped: ({on, carried}): ThreeItems =>
+    ({...items, order: orderAfter(items, on, carried), sent: eventsSent.droppedOn(items.sent, on)}),
+  ended: (): ThreeItems => ({
+    order: orderAtTheEnd(items),
+    readDuringTheDrag: items.readDuringTheDrag,
+    sent: eventsSent.ended(items.sent),
+    pictureTaken: false
+  })
+});
 
 export const threeItems = {
   letters, markup, markupOpenedBy, untouched, next, started, pictureTaken, over, leftTheList, dropped, ended

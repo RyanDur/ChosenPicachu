@@ -242,8 +242,6 @@ const owedSwitches = [
   'src/pages/Demos/Charts/desk.ts',
   'src/pages/Demos/Charts/omissions.ts',
   'src/pages/Demos/Charts/tab.tsx',
-  'src/pages/Demos/DragAndDrop/drag-sort.ts',
-  'src/pages/Demos/DragAndDrop/parts/three-items.ts',
   'src/pages/Demos/Market/Trading/useExchange.ts',
   'src/pages/Demos/Market/exchange.ts',
   'src/pages/Demos/Market/marketSlice.ts',

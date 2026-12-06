@@ -1,5 +1,6 @@
 import {Maybe, not, nothing, some} from '@ryandur/sand';
 import {array} from '@components';
+import {unions} from '@components/unions';
 import {DragSortChange} from './drag-sort-change';
 import {Places, SlideStarts, slideStarts} from './slide-starts';
 
@@ -102,19 +103,17 @@ const released = (sort: DragSort): DragSort => ({
   gripped: nothing()
 });
 
-const reduce = (sort: DragSort, change: DragSortChange): DragSort => {
-  switch (change.type) {
-    case 'lifted': return lifted(sort, change.item);
-    case 'pictureTaken': return {...sort, pictureTaken: not(sort.held.isNothing)};
-    case 'dropped': return {...sort, orderToPutBack: nothing()};
-    case 'released': return released(sort);
-    case 'crossed': return crossed(sort, change.at, change.neighborComesFirst);
-    case 'stepped': return stepped(sort, change.item, change.step);
-    case 'slid': return {...sort, slideStarts: slideStarts.ended(sort.slideStarts, change.item)};
-    case 'gripped': return {...sort, gripped: some(change.item)};
-    case 'letGo': return {...sort, gripped: nothing()};
-  }
-};
+const reduce = (sort: DragSort, change: DragSortChange): DragSort => unions.caseOf(change, 'type', {
+  lifted: ({item}): DragSort => lifted(sort, item),
+  pictureTaken: (): DragSort => ({...sort, pictureTaken: not(sort.held.isNothing)}),
+  dropped: (): DragSort => ({...sort, orderToPutBack: nothing()}),
+  released: (): DragSort => released(sort),
+  crossed: ({at, neighborComesFirst}): DragSort => crossed(sort, at, neighborComesFirst),
+  stepped: ({item, step}): DragSort => stepped(sort, item, step),
+  slid: ({item}): DragSort => ({...sort, slideStarts: slideStarts.ended(sort.slideStarts, item)}),
+  gripped: ({item}): DragSort => ({...sort, gripped: some(item)}),
+  letGo: (): DragSort => ({...sort, gripped: nothing()})
+});
 
 const accepts = (held: Maybe<string>): boolean => not(held.isNothing);
 

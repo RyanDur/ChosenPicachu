@@ -54,7 +54,7 @@ export const AcceptTheDrop: FC = () => {
         ...carve.unit(sources.dragSort, 'const accepts'), lines.blank,
         ...carve.between(itemSource, 'onDragOver={event => {', '    }}'), lines.blank,
         ...carve.unit(sources.dropTarget, 'const acceptsTheHeld'), lines.blank,
-        ...carve.between(sources.dragSort, "case 'dropped':", "case 'released':")
+        ...carve.between(sources.dragSort, 'dropped: (): DragSort', 'released: (): DragSort')
       ]}/>
     </Codes>
   </Step>;
