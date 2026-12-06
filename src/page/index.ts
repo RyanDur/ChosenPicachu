@@ -13,6 +13,7 @@ export {phoneQuery} from './phoneQuery';
 export {popovers} from './popovers';
 export {PushedLast} from './PushedLast';
 export {PageRenaming} from './PageRenaming';
+export {SavedTabAddress} from './SavedTabAddress';
 export {ToSavedTab} from './ToSavedTab';
 export {typedValues} from './typedValues';
 export {usePageFocus} from './usePageFocus';

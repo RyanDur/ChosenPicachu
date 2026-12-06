@@ -1,5 +1,8 @@
 import {FC} from 'react';
-import {ToSavedTab} from '@page';
+import {SavedTabAddress, ToSavedTab} from '@page';
 import {demoTab} from '../demo-tab';
 
-export const Room: FC = () => <ToSavedTab addressOf={tab => demoTab.address(demoTab.topicOf(tab))}/>;
+const demoTabAddress = (tab: string): string => demoTab.address(demoTab.topicOf(tab));
+
+export const Room: FC = () =>
+  <SavedTabAddress.Provider value={demoTabAddress}><ToSavedTab/></SavedTabAddress.Provider>;
