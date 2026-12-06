@@ -316,7 +316,7 @@ describe('the story part 4 builds', () => {
     ]);
   });
 
-  test('should end on what we put in front of the trader, and what their answer decides', async () => {
+  test('should say what we put in front of the trader, and what their answer decides', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 
@@ -327,6 +327,13 @@ describe('the story part 4 builds', () => {
         + 'compare, and whether these are the periods they look back over. What they say confirms this story or '
         + 'changes it before we build the next.'
     ]);
+  });
+
+  test('should end the part on what we put in front of the trader', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theStillTablesPage}/>);
+
+    expect(await storyBuilt.lastInThePart('Read the market in a table')).toBe('What we put in front of the trader');
   });
 
   test('should put the story and its examples before the table, and what we put in front of the trader after '
