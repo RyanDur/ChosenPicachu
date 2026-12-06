@@ -33,10 +33,12 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           run=
+          # passed: every job but the review and ready ended in success or skipped (a draft's ready fails on purpose)
           for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow checks.yml --commit "$HEAD" --event pull_request \
             --status completed --limit 10 --json databaseId -q '.[].databaseId' || true); do
-            ready=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs -q '[.jobs[] | select(.name == "ready") | .conclusion][0] // ""' || true)
-            if [ "$ready" = success ]; then
+            passed=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
+              -q '[.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped")' || true)
+            if [ "$passed" = true ]; then
               run=$id
               break
             fi
@@ -384,8 +386,13 @@ jobs:
       - name: Every check passed
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
+          DRAFT: ${{ github.event.pull_request.draft }}
         run: |
           echo "$RESULTS"
+          if [ "$DRAFT" = true ]; then
+            echo "A draft is not reviewed, so it is not ready; mark it ready with gh pr ready"
+            exit 1
+          fi
           if grep -qE 'failure|cancelled' <<< "$RESULTS"; then
             exit 1
           fi
