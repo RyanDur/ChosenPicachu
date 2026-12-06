@@ -1,0 +1,9 @@
+.exhibit:has([value="sized"]:checked) .fancy-table,
+.still-table .fancy-table.columns-sized-by-content {
+  table-layout: auto;
+  min-width: auto;
+
+  .header-cell {
+    width: auto;
+  }
+}

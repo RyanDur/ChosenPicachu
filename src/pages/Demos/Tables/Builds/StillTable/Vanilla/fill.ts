@@ -1,8 +1,6 @@
-import {has, Maybe, maybe} from '@ryandur/sand';
+import {has, maybe} from '@ryandur/sand';
 import {cells, Exchange, Measures} from '../../../../Market';
 import {marketSnapshot} from '../snapshot';
-
-import {marketRefusal} from '../..';
 
 const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
   [...table.tBodies[0].rows].forEach((row, at) =>
@@ -10,26 +8,16 @@ const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
       cell.textContent = rows[at][cells.numberNames[column]].display;
     }));
 
-const tableIn = (document: Document): Maybe<HTMLTableElement> =>
-  maybe(document.querySelector('table'));
+type Told = {
+  arrived: (rows: readonly Measures[]) => void;
+  refused: () => void;
+  unasked: () => void;
+};
 
-const fill = (table: HTMLTableElement, status: Element, {tradeHistory, tradeProduct}: Exchange): void => {
-  const answered = (): void => table.setAttribute('aria-busy', 'false');
+const ask = ({tradeHistory, tradeProduct}: Exchange, told: Told): void => {
   maybe(tradeHistory, has).either(
-    base => marketSnapshot.taken(base, tradeProduct)
-      .onSuccess(rows => {
-        write(table, rows);
-        answered();
-      })
-      .onFailure(() => {
-        status.textContent = marketRefusal;
-        answered();
-      }),
-    answered);
+    base => marketSnapshot.taken(base, tradeProduct).onSuccess(told.arrived).onFailure(told.refused),
+    told.unasked);
 };
 
-const into = (document: Document, exchange: Exchange): void => {
-  tableIn(document).map(table => maybe(document.querySelector('output')).map(status => fill(table, status, exchange)));
-};
-
-export const marketFill = {into};
+export const marketFill = {write, ask};

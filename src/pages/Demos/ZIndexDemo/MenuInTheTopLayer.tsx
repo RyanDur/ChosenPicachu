@@ -7,13 +7,14 @@ import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
-import {littleButtonLook} from './littleButtonLook';
+import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuInTheTopLayer.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './MenuInTheTopLayer.css';
+import '@pages/Demos/LittleButton.css';
 
 type Place = 'left-alone' | 'top-corner' | 'bottom-middle' | 'bottom-corner';
 
@@ -131,19 +132,19 @@ export const MenuInTheTopLayer: FC = () => {
             <TextOnThePage/>
             <section className="one little-card words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <button type="button" tabIndex={0} id={sortById} popoverTarget={listId}
-                className={littleButtonLook}>Sort by</button>
+                className={badgedLittleButtonLook}>Sort by</button>
               <p className="paragraph">Card one</p>
               <ul id={listId} popover="auto" aria-labelledby={sortById} className={listLook}>
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
                   <button type="button" tabIndex={0} popoverTarget={listId} popoverTargetAction="hide"
-                    className={littleButtonLook}>{choice}</button>
+                    className={badgedLittleButtonLook}>{choice}</button>
                 </li>)}
               </ul>
             </section>
             <section className="two little-card words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
               <button type="button" tabIndex={0}
-                className={littleButtonLook}>Open</button>
+                className={badgedLittleButtonLook}>Open</button>
             </section>
           </section>
         </section>

@@ -478,7 +478,16 @@ describe('the tables tab’s parts, each on its own page', () => {
       ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
       ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
       ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
+      ['StillTable/numberSets.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberSets.ts'],
+      ['Tables/StillTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableInItsWorld.tsx'],
+      ['Builds/market-refusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-refusal.ts'],
+      ['Tables/ColumnWidthsChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/ColumnWidthsChoice.tsx'],
+      ['Tables/NumbersChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/NumbersChoice.tsx'],
+      ['Tables/theReadersChoices.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/theReadersChoices.ts'],
+      ['Tables/StillTableAsChosen.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableAsChosen.tsx'],
+      ['Tables/useChosenForTheTable.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useChosenForTheTable.ts'],
       ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
+      ['Tables/StillTablePart.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTablePart.css'],
       ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
     ]);
   });
@@ -489,12 +498,29 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(listings.workingCode(await tablesTab.region(standingStill))).toEqual([
       ['Vanilla/still-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still-table.html'],
       ['Vanilla/still.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still.main.ts'],
+      ['Vanilla/still-frame.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still-frame.ts'],
       ['Vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/fill.ts'],
+      ['Vanilla/framedFill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/framedFill.ts'],
+      ['Builds/market-refusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-refusal.ts'],
+      ['Vanilla/shownNumbers.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/shownNumbers.ts'],
+      ['components/store/store.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/store/store.ts'],
+      ['Tables/ColumnWidthsChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/ColumnWidthsChoice.tsx'],
+      ['Tables/NumbersChoice.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/NumbersChoice.tsx'],
+      ['Tables/theReadersChoices.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/theReadersChoices.ts'],
+      ['Tables/StillTableAsChosen.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableAsChosen.tsx'],
+      ['Tables/useChosenForTheTable.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useChosenForTheTable.ts'],
+      ['Frame/TableFrame.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/TableFrame.tsx'],
+      ['Tables/choicesMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/choicesMessage.ts'],
+      ['Tables/choicesAppliedMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/choicesAppliedMessage.ts'],
+      ['ReaderSettings/reader-settings.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/ReaderSettings/reader-settings.ts'],
       ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
       ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
       ['Market/trade-totals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/trade-totals.ts'],
       ['Market/cells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/cells.ts'],
+      ['StillTable/numberSets.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberSets.ts'],
+      ['StillTable/table-snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/table-snapshot.ts'],
       ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
+      ['Tables/StillTablePart.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTablePart.css'],
       ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
     ]);
   });

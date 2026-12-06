@@ -6,11 +6,11 @@ import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
 import {Mdn, WorkingCode} from '../../Recipe';
-import candlesSource from '../../Market/candles.ts?sample';
-import historySource from '../../Market/coinbase-history.ts?sample';
-import exchangeSource from '../../Market/exchange.ts?sample';
-import httpSource from '@transport/http.ts?sample';
-import decodedSource from '@transport/decoded.ts?sample';
+import candlesPath from '../../Market/candles.ts?path';
+import historyPath from '../../Market/coinbase-history.ts?path';
+import exchangePath from '../../Market/exchange.ts?path';
+import httpPath from '@transport/http.ts?path';
+import decodedPath from '@transport/decoded.ts?path';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {candleDefinedAt} from '../candle-defined';
 import {chartsBook} from '../charts-book';
@@ -49,11 +49,11 @@ const ThePastJoined: FC = () =>
     <TheMinutes/>
     <PastListing/>
     <WorkingCode paths={[
-      candlesSource.path,
-      historySource.path,
-      exchangeSource.path,
-      httpSource.path,
-      decodedSource.path
+      candlesPath,
+      historyPath,
+      exchangePath,
+      httpPath,
+      decodedPath
     ]}/>
     <PastResult/>
   </section>;

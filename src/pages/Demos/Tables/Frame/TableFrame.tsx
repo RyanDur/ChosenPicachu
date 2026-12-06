@@ -10,7 +10,12 @@ import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import {useFramedTableTold} from './useFramedTableTold';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
+import {choicesMessage} from '../choicesMessage';
+import {choicesAppliedMessage} from '../choicesAppliedMessage';
+import {useChosenForTheTable} from '../useChosenForTheTable';
 import './TableFrame.css';
+
+const millisecondsTheFrameHasToApplyTheChoices = 1000;
 
 const bodyOf = (frame: HTMLIFrameElement): Maybe<HTMLElement> =>
   maybe(frame.contentDocument).mBind(({body}) => maybe(body));
@@ -31,7 +36,8 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const {title, assembled} = useContext(TableFrameSource);
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
-  const [{frameMarkup, frame, body, height}, dispatch] = useReducer(tableFrame.reduce, tableFrame.initial);
+  const [{frameMarkup, frame, body, height, waitingForTheFrame}, dispatch] =
+    useReducer(tableFrame.reduce, tableFrame.initial);
 
   useEffect(() => assembled({tradeFeed, tradeHistory, tradeProduct})
     .onSuccess(frameMarkup => dispatch(tableFrameChange.assembled(frameMarkup)))
@@ -45,19 +51,34 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     return () => watcher.disconnect();
   })).orElse(() => undefined), [frame, body]);
 
+  useEffect(() => maybe(body).map(() => {
+    const giveUp = setTimeout(() => dispatch(tableFrameChange.gaveUpWaiting()),
+      millisecondsTheFrameHasToApplyTheChoices);
+    return () => clearTimeout(giveUp);
+  }).orElse(() => undefined), [body]);
+
+  const chosenForTheTable = useChosenForTheTable();
   const dispatchHeard = useFramedTableTold().dispatch;
   const page = usePageMessages();
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
         tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
+        if (choicesAppliedMessage.heard(data)) {
+          dispatch(tableFrameChange.choicesApplied());
+        }
       }
     };
     page.addEventListener('message', hearing);
     return () => page.removeEventListener('message', hearing);
   }).orElse(() => undefined), [frame, dispatchHeard, page]);
 
-  const stood = is(frame);
+  useEffect(() => {
+    maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
+      chosenForTheTable.whenChosen(chose => framed.postMessage(choicesMessage.telling(chose), page.origin)));
+  }, [frame, body, chosenForTheTable, page]);
+
+  const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
 
   return <>
     {has(frameMarkup) && <iframe className={classNames('table-frame', not(stood) && 'concealed')}

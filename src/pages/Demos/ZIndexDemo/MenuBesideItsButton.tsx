@@ -4,13 +4,14 @@ import {classNames} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
-import {littleButtonLook} from './littleButtonLook';
+import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import sheet from './MenuBesideItsButton.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './MenuBesideItsButton.css';
+import '@pages/Demos/LittleButton.css';
 
 type Step = 'popover' | 'anchor' | 'second-placement';
 
@@ -96,12 +97,14 @@ export const MenuBesideItsButton: FC = () => {
             aria-label="The little page" tabIndex={0}>
             {textsAbove.map(text => <TextOnThePage key={text}/>)}
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
-              <DemoButton type="button" id={sortById} popoverTarget={listId} className={classNames('sort-by', littleButtonLook)}>Sort by</DemoButton>
+              <DemoButton type="button" id={sortById} popoverTarget={listId}
+                className={classNames('sort-by', badgedLittleButtonLook)}>Sort by</DemoButton>
               <p className="paragraph">Card one</p>
               <ul id={listId} popover="auto" aria-labelledby={sortById}
                 className="sort-list plan-mint hairline-outline rounded-corners lifted">
                 {['Newest', 'Oldest'].map(choice => <li key={choice}>
-                  <DemoButton type="button" popoverTarget={listId} popoverTargetAction="hide" className={littleButtonLook}>{choice}</DemoButton>
+                  <DemoButton type="button" popoverTarget={listId} popoverTargetAction="hide"
+                    className={badgedLittleButtonLook}>{choice}</DemoButton>
                 </li>)}
               </ul>
             </section>

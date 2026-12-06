@@ -6,7 +6,7 @@ import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {littleButtonLook} from './littleButtonLook';
+import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
 import {EdgeBanner, edgeBanners, Travel} from './edgeBanners';
@@ -16,6 +16,7 @@ import surfaceSheet from '../../../styles/surface.css?sample';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './BannerAtTheWindowsEdge.css';
+import '@pages/Demos/LittleButton.css';
 
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 
@@ -292,7 +293,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                   if (singleBannerOpen(event, banners)) dispatch(edgeBannerChange.carried());
                   dispatch(edgeBannerChange.openedNext(travel));
                 })}
-                className={littleButtonLook}>Save</DemoButton>
+                className={badgedLittleButtonLook}>Save</DemoButton>
               <p className="paragraph">Card one</p>
               {listed.either(travel => <ul id={bannerId} popover="manual"
                 className={classNames(listClasses({lands, from, room}, travel), 'unfilled')}>
@@ -301,7 +302,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
                   <p className={foldClasses(room)}>
                     <span className={bannerLook}>
                       <span>{banner.news}</span>
-                      <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={littleButtonLook}
+                      <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className={badgedLittleButtonLook}
                         onClick={event => {
                           focusAfterClosing(event, banners, banner);
                           dispatch(edgeBannerChange.closed(banner));
@@ -312,12 +313,12 @@ export const BannerAtTheWindowsEdge: FC = () => {
               </ul>, () => <p id={bannerId} popover="manual" className={classNames(bannerClasses({lands, from}), bannerLook)}>
                 <span>Saved.</span>
                 <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="hide" aria-label="dismiss Saved."
-                  className={littleButtonLook}>×</DemoButton>
+                  className={badgedLittleButtonLook}>×</DemoButton>
               </p>)}
             </section>
             <section className="words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
-              <DemoButton type="button" className={littleButtonLook}>Open</DemoButton>
+              <DemoButton type="button" className={badgedLittleButtonLook}>Open</DemoButton>
             </section>
           </section>
         </section>

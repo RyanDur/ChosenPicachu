@@ -5,15 +5,18 @@ export type TableFrameState = {
   readonly frame?: HTMLIFrameElement;
   readonly body?: HTMLElement;
   readonly height?: number;
+  readonly waitingForTheFrame: boolean;
 };
 
-const initial: TableFrameState = {};
+const initial: TableFrameState = {waitingForTheFrame: true};
 
 const reduce = (state: TableFrameState, change: TableFrameChange): TableFrameState => {
   switch (change.type) {
     case 'assembled': return {...state, frameMarkup: change.frameMarkup};
-    case 'loaded': return {...state, frame: change.frame, body: change.body};
+    case 'loaded': return {...state, frame: change.frame, body: change.body, waitingForTheFrame: true};
     case 'grown': return {...state, height: change.height};
+    case 'choicesApplied': return {...state, waitingForTheFrame: false};
+    case 'gaveUpWaiting': return {...state, waitingForTheFrame: false};
   }
 };
 

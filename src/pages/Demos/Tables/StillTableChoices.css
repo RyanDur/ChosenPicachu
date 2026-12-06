@@ -1,0 +1,5 @@
+.still-table-choices {
+  align-items: end;
+  gap: var(--base-x-2) var(--base-x-3);
+  margin-block-start: var(--room-for-a-drawn-legend);
+}

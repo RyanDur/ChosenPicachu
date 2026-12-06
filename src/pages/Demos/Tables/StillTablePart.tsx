@@ -20,20 +20,47 @@ import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
 import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';
 import stillHtml from './Builds/StillTable/Vanilla/still-table.html?sample';
 import stillCss from './Builds/still-table.css?sample';
-import surfaceCss from '../../../styles/surface.css?sample';
-import snapshotSource from './Builds/StillTable/snapshot.ts?sample';
+import surfaceCssPath from '../../../styles/surface.css?path';
+import snapshotPath from './Builds/StillTable/snapshot.ts?path';
 import fillSource from './Builds/StillTable/Vanilla/fill.ts?sample';
-import stillScriptSource from './Builds/StillTable/Vanilla/still.main.ts?sample';
+import stillScriptPath from './Builds/StillTable/Vanilla/still.main.ts?path';
+import framedFillSource from './Builds/StillTable/Vanilla/framedFill.ts?sample';
+import shownNumbersPath from './Builds/StillTable/Vanilla/shownNumbers.ts?path';
+import numberSetsPath from './Builds/StillTable/numberSets.ts?path';
+import choicesMessagePath from './choicesMessage.ts?path';
+import choicesAppliedMessagePath from './choicesAppliedMessage.ts?path';
+import storePath from '@components/store/store.ts?path';
+import marketRefusalPath from './Builds/market-refusal.ts?path';
+import readerSettingsPath from '../ReaderSettings/reader-settings.ts?path';
+import stillPartCssPath from './StillTablePart.css?path';
+import stillTableInItsWorldPath from './StillTableInItsWorld.tsx?path';
+import columnWidthsChoicePath from './ColumnWidthsChoice.tsx?path';
+import numbersChoicePath from './NumbersChoice.tsx?path';
+import useChosenForTheTablePath from './useChosenForTheTable.ts?path';
+import theReadersChoicesPath from './theReadersChoices.ts?path';
+import stillTableAsChosenPath from './StillTableAsChosen.tsx?path';
+import tableFramePath from './Frame/TableFrame.tsx?path';
+import stillFramePath from './Builds/StillTable/Vanilla/still-frame.ts?path';
+import tableSnapshotPath from './Builds/StillTable/table-snapshot.ts?path';
 import snapshotHookSource from './useMarketSnapshot.ts?sample';
 import recentTradesSource from '../Market/recent-trades.ts?sample';
 import tradeTotalsSource from '../Market/trade-totals.ts?sample';
-import cellsSource from '../Market/cells.ts?sample';
-import {StillExhibit} from './StillExhibit';
+import cellsPath from '../Market/cells.ts?path';
+import {Exhibit, ExhibitFoot} from '../Exhibit';
+import {stillExhibitName} from './stillExhibitName';
 import {HowWeWillKnow, StoryThisPartBuilds, WhatWePutInFrontOfTheTrader} from './Recipe';
-import {StillTableInItsWorld} from './StillTableInItsWorld';
+import {StillTableAsChosen} from './StillTableAsChosen';
+import {classNames} from '@components';
+import {controlRowLook} from '@pages/Demos/controlRowLook';
+import '@pages/Demos/ControlRow.css';
+import {ColumnWidthsChoice} from './ColumnWidthsChoice';
+import {NumbersChoice} from './NumbersChoice';
+import './StillTableChoices.css';
+import {WhatTheColumnsDid} from './WhatTheColumnsDid';
 import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
 import {tableTutorials} from './tutorial-pages';
+import './StillTablePart.css';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 
@@ -49,7 +76,8 @@ const opening = <>
     down its column, or along its row. From that alone a screen reader can say which lookback and which measure a number
     belongs to, as its reader moves from cell to cell. We write no script for it.</p>
   <p className="paragraph">One choice is ours: how the columns get their widths. Left alone, the browser sizes each
-    column from what is in it, so a longer number widens its column and moves the ones beside it.</p>
+    column from what is in it, so a longer number widens its column and moves the ones beside it. The control below
+    shows both ways.</p>
   <p className="paragraph">Try it with the screen reader your computer already has. On a Mac, Command-F5 starts
     VoiceOver and stops it again. On Windows, Control-Windows-Enter starts Narrator. Move through the table’s cells,
     and each number is read with its lookback and its measure. <a
@@ -74,8 +102,9 @@ const markupPieces: Record<World, ReactNode> = {
         part="why-the-popover-wins"/>. It writes the table with the browser’s own elements: a th for each header, a th to start each row, and a td for each number. <code className="monospaced">scope="col"</code> says
         a header names every cell under it, and <code className="monospaced">scope="row"</code> every cell beside it,
         so a screen reader says each number with its lookback and its measure. The rows come from the market, filled
-        once by the script below, and <code className="monospaced">aria-busy</code> tells a screen reader the numbers
-        are still on their way. The section around the table takes <code className="monospaced">tabindex="0"</code>,
+        by the script below, and <code className="monospaced">aria-busy</code> tells a screen reader the numbers
+        are still on their way. “Show other numbers” swaps in one of three made-up sets. The section around the table
+        takes <code className="monospaced">tabindex="0"</code>,
         so a keyboard can reach it and scroll a table wider than the page.</PieceNote>
     </Piece>
     <Piece>
@@ -97,7 +126,8 @@ const markupPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(stillHtml, '<section aria-label', '<caption')}/>
       </PieceCode>
-      <PieceNote when="Never changes.">The table, inside a section the style sheet sizes it by. <ClassGloss/> A screen reader says
+      <PieceNote when={'Its class follows the widths choice, and its aria-busy says whether numbers are still on their '
+        + 'way.'}>The table, inside a section the style sheet sizes it by. <ClassGloss/> A screen reader says
         the caption when its reader enters the table, and the class <code className="monospaced">off-screen</code> keeps
         it out of sight. <code className="monospaced">tabindex="0"</code> lets a keyboard reach the section, to scroll a
         table wider than the page. <code className="monospaced">aria-busy</code> tells a screen reader the numbers
@@ -118,16 +148,27 @@ const markupPieces: Record<World, ReactNode> = {
         lines.aside(`  ${eachMeasureInHtml}`), lines.plain('</tr>'),
         lines.aside('<!-- … one row for each lookback -->'), lines.plain('</tbody>')
       ]}/></PieceCode>
-      <PieceNote when={`Filled once, when the page loads. Part ${livePart} keeps it current.`}>The
+      <PieceNote when={'Filled when the page loads, and again at each press of “show other numbers”. '
+        + `Part ${livePart} keeps it current.`}>The
         body: one row for each lookback. Each row starts with a header cell of its own. <code
-        className="monospaced">scope="row"</code> says it names every cell beside it, so the lookback is said with each
+          className="monospaced">scope="row"</code> says it names every cell beside it, so the lookback is said with each
         number in the row. <code className="monospaced">hover-approached</code> tints the row under the
         pointer.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
 
-const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
+const sizedStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
+  <Piece>
+    <PieceCode><InkedLines label="CSS"
+      lines={['.still-table {', '  .fancy-table {', '    width: 100%;', '  }', '}'].map(lines.plain)}/></PieceCode>
+    <PieceNote when="Never changes.">This is not the site’s code. It is what we would have without the layout rule and
+      the widths: the browser sizes each column from what is in it, and each new set of numbers moves the
+      columns.</PieceNote>
+  </Piece>
+</AnnotatedListing>;
+
+const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(stillCss, '.still-table {', 'min-width: 75.3rem;'),
@@ -189,30 +230,53 @@ const scriptPieces: Record<World, ReactNode> = {
     {fetchPieces}
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const write =')}/></PieceCode>
-      <PieceNote when="Runs once, when the answer arrives.">Each row’s cells take their numbers as text.</PieceNote>
+      <PieceNote when="Runs whenever the table is shown.">Each row’s cells take their numbers as text.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const fill =')}/></PieceCode>
-      <PieceNote when="Runs once, when the frame loads.">It sends the request and, on a failed call, shows the line
-        under the table.</PieceNote>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const ask =')}/></PieceCode>
+      <PieceNote when="Runs once, when the frame loads.">It sends the request, then hands on the rows when they
+        arrive, or the refusal when the call fails.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const show =')}/></PieceCode>
+      <PieceNote when={'Runs when the market answers or refuses, when the page first sends the reader’s choices, and '
+        + 'again at each change of widths and each press of “show other numbers”.'}>The one place that writes the table: the rows, <code className="monospaced">aria-busy</code> and the line under it,
+        all from the numbers being shown.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const stand =')}/></PieceCode>
+      <PieceNote when="Runs once, when the frame loads.">It keeps the market’s answer and the reader’s choice of
+        numbers in one store, and shows the table again whenever either changes.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(framedFillSource, 'const obey =')}/></PieceCode>
+      <PieceNote when="Runs when the page first sends the reader’s choices, and again at each change.">It acts on the
+        page’s message: it puts the sizing class on the table or takes it off, hands the chosen numbers to the store,
+        then tells the page it has done so, so the page can show the table.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
 
-const fetchCode = [snapshotSource, recentTradesSource, tradeTotalsSource, cellsSource];
+const fetchCode = [snapshotPath, recentTradesSource.path, tradeTotalsSource.path, cellsPath];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [stillTableSource, headerCellLookSource, rowHeaderLookSource, numberCellLookSource, snapshotHookSource,
-    ...fetchCode, stillCss, surfaceCss].map(({path}) => path),
-  vanilla: [stillHtml, stillScriptSource, fillSource, ...fetchCode, stillCss, surfaceCss].map(({path}) => path)
+  react: [stillTableSource.path, headerCellLookSource.path, rowHeaderLookSource.path, numberCellLookSource.path,
+    snapshotHookSource.path, ...fetchCode, numberSetsPath, stillTableInItsWorldPath, marketRefusalPath,
+    columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath, stillTableAsChosenPath, useChosenForTheTablePath,
+    stillCss.path, stillPartCssPath, surfaceCssPath],
+  vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
+    marketRefusalPath, shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
+    stillTableAsChosenPath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
+    readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, stillPartCssPath,
+    surfaceCssPath]
 };
 
 const TheCode: FC = () => {
-  const {world} = useControls();
+  const {world, widths} = useControls();
   return <>
     <WorldDial/>
     {markupPieces[world]}
-    {stylePieces}
+    {widths === 'dealt' ? dealtStylePieces : sizedStylePieces}
     {scriptPieces[world]}
     <WorkingCode paths={workingCode[world]}/>
   </>;
@@ -221,7 +285,17 @@ const TheCode: FC = () => {
 export const StillTablePart: FC = () => <>
   <StoryThisPartBuilds/>
   <HowWeWillKnow/>
-  <StillExhibit>{opening}<StillTableInItsWorld/><TheCode/></StillExhibit>
+  <Exhibit name={stillExhibitName}>{opening}
+    <fieldset className={classNames('still-table-choices', controlRowLook)}>
+      <legend className="off-screen">the table’s choices</legend>
+      <ColumnWidthsChoice/>
+      <NumbersChoice/>
+    </fieldset>
+    <StillTableAsChosen/><TheCode/>
+    <WhatTheColumnsDid/>
+    <ExhibitFoot><strong className="bold">{`${stillExhibitName}.`}</strong> Headers on both axes, columns sized by
+      their numbers or dealt by the style sheet, and numbers from the exchange or a made-up set.</ExhibitFoot>
+  </Exhibit>
   <WhatWePutInFrontOfTheTrader>A table with their periods and their measures, holding numbers that do not move yet.
     We go through the examples with them. We also ask two things the sketch left open: whether these are the measures
     they compare, and whether these are the periods they look back over. What they say confirms this story or changes

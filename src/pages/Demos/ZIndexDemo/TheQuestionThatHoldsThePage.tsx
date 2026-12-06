@@ -5,13 +5,14 @@ import {classNames} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {Line, lines, Mdn, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
-import {littleButtonLook} from './littleButtonLook';
+import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {PartTermLink} from './PartTermLink';
 import {zIndexParts} from './part-pages';
 import {TextOnThePage} from './TextOnThePage';
 import './ZIndexDemo.css';
 import '../LittleWindow.css';
 import './TheQuestionThatHoldsThePage.css';
+import '@pages/Demos/LittleButton.css';
 
 type Way = 'modal' | 'show';
 
@@ -135,20 +136,20 @@ export const TheQuestionThatHoldsThePage: FC = () => {
               <header className="words-and-button wrapping-row">
                 <p className="paragraph">Card one</p>
                 <DemoButton type="button" {...opens[way]}
-                  className={classNames('page-button', littleButtonLook)}>Delete card</DemoButton>
+                  className={classNames('page-button', badgedLittleButtonLook)}>Delete card</DemoButton>
               </header>
               <dialog key={way} ref={holdsTheDialog} id={dialogId} aria-labelledby={questionId}
                 className="question veiled plan-mint hairline-outline rounded-corners lifted">
                 <p id={questionId} className="paragraph">Delete this card?</p>
                 <form method="dialog" className="answers">
-                  <DemoButton type="submit" className={littleButtonLook}>Cancel</DemoButton>
-                  <DemoButton type="submit" className={littleButtonLook}>Delete</DemoButton>
+                  <DemoButton type="submit" className={badgedLittleButtonLook}>Cancel</DemoButton>
+                  <DemoButton type="submit" className={badgedLittleButtonLook}>Delete</DemoButton>
                 </form>
               </dialog>
             </section>
             <section className="words-and-button wrapping-row plan-rose hairline-outline rounded-corners">
               <p className="paragraph">Card two</p>
-              <DemoButton type="button" className={classNames('page-button', littleButtonLook)}>Open</DemoButton>
+              <DemoButton type="button" className={classNames('page-button', badgedLittleButtonLook)}>Open</DemoButton>
             </section>
           </section>
         </section>
