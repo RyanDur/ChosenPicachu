@@ -32,7 +32,7 @@ export const FadeOrigin: FC = () => {
         lines.blank,
         ...carve.between(itemSource, 'onDragStart={event => {', '    }}'), lines.blank,
         ...carve.unit(sources.dragSort, 'const lifted'), lines.blank,
-        ...carve.between(sources.dragSort, "case 'pictureTaken':", "case 'pictureTaken':")
+        ...carve.between(sources.dragSort, 'pictureTaken: (): DragSort', 'pictureTaken: (): DragSort')
       ]}/>
       <Snippet label="CSS" lines={[
         ...carve.unit(sources.fadingCss, '.left-behind {'),

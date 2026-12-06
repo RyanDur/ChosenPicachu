@@ -39,7 +39,7 @@ export const HoldTheAloft: FC = () =>
       <Snippet label="TS" lines={[
         ...carve.elided(carve.unit(sources.dragSort, 'const lifted'), 'pictureTaken: false', 'orderToPutBack',
           theFadeFlag[useControls().origin]), lines.blank,
-        ...carve.between(sources.dragSort, "case 'lifted':", "case 'lifted':"),
+        ...carve.between(sources.dragSort, 'lifted: ({item}): DragSort', 'lifted: ({item}): DragSort'),
         lines.aside('// the item dispatches its lift; the reducer records which one is held')
       ]}/>
     </Codes>
