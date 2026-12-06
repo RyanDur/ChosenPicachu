@@ -31,13 +31,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-          PULL: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.head_ref }}
         run: |
           run=
           # only this pull request's own runs on this head count, never another pull request's or a fork's, whose
           # build had none of the secrets; a read that fails counts as nothing found, so this run builds
           if ! ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$HEAD&event=pull_request&status=completed&per_page=20" \
-            -q ".workflow_runs[] | select(.path == \".github/workflows/checks.yml\" and .head_repository.full_name == \"$GITHUB_REPOSITORY\" and any(.pull_requests[]; .number == $PULL)) | .id"); then
+            -q ".workflow_runs[] | select(.path == \".github/workflows/checks.yml\" and .head_repository.full_name == \"$GITHUB_REPOSITORY\" and .head_branch == \"$BRANCH\") | .id"); then
             ids=
           fi
           for id in $ids; do
