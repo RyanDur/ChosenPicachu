@@ -15,13 +15,14 @@ describe('the table tutorials, each on its own page', () => {
     expect(await aggregations.framedBy('A column the trader can move')).toBeInTheDocument();
   });
 
-  test('should show the tutorial Order the rows by a measure the table standing still, until that tutorial builds its own', async () => {
-    render(<TestApp at={demosAt('tables/menu')}/>);
+  test('should show the tutorial Order the rows by a measure the table standing still, until that tutorial builds its own',
+    async () => {
+      render(<TestApp at={demosAt('tables/menu')}/>);
 
-    expect(await tablesTab.stillTableFramedBy('The table, standing still')).toBeInTheDocument();
-  });
+      expect(await tablesTab.stillTableFramedBy('The table, standing still')).toBeInTheDocument();
+    });
 
-  test('shows the market’s numbers in the still table of Order the rows by a measure, whatever set the address carries',
+  test('should show the market’s numbers in the still table of Order the rows by a measure, whatever set the address carries',
     async () => {
       tradeHistoryAnswers(recentTradesNewestFirst);
       render(<TestApp at={demosAt('tables/menu', '?demos-world=react&demos-numbers=set-2')}/>);
@@ -35,7 +36,7 @@ describe('the table tutorials, each on its own page', () => {
     expect(await aggregations.framedBy('A column the trader can widen')).toBeInTheDocument();
   });
 
-  test('following a tutorial from the tables tab opens that tutorial’s page', async () => {
+  test('following a tutorial from the tables tab should open that tutorial’s page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.followPart('Order the rows by a measure');
@@ -44,7 +45,7 @@ describe('the table tutorials, each on its own page', () => {
     expect(await tablesTab.recipe('Order the rows by a measure')).toBeVisible();
   });
 
-  test('the tutorial Move a column’s page shows its script listing', async () => {
+  test('the tutorial Move a column’s page should show its script listing', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
     await tablesTab.place();
@@ -52,7 +53,7 @@ describe('the table tutorials, each on its own page', () => {
     expect(tablesTab.columnScriptShown()).toBeVisible();
   });
 
-  test('the tables tab shows none of the tutorials it lists', async () => {
+  test('the tables tab should show none of the tutorials it lists', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     await tablesTab.partLink('Move a column');
@@ -81,7 +82,7 @@ describe('the table tutorials, each on its own page', () => {
     expect(await tablesTab.minutesOf('Move a row')).toHaveTextContent(/^3 min$/);
   });
 
-  test('a tutorial’s page shows the live table, then only that tutorial', async () => {
+  test('a tutorial’s page should show the live table, then only that tutorial', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
     expect(await tablesTab.recipe('Widen a column')).toBeVisible();
@@ -91,22 +92,23 @@ describe('the table tutorials, each on its own page', () => {
     expect(tablesTab.titleShown('Slice the design into stories')).not.toBeInTheDocument();
   });
 
-  test('a tutorial’s page says its place in the book', async () => {
+  test('a tutorial’s page should say its place in the book', async () => {
     render(<TestApp at={demosAt('tables/menu')}/>);
 
     expect(await tablesTab.place()).toHaveTextContent('Tables · part 8 of 9');
   });
 
-  test('the first tutorial’s page leads back to the part Watch the market live and on to the next tutorial, with the build carried', async () => {
-    render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
+  test('the first tutorial’s page should lead back to the part Watch the market live and on to the next tutorial, with the build carried',
+    async () => {
+      render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
 
-    expect(await pageFoot.leadsOn()).toEqual([
-      ['Previous: 5. Watch the market live', demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')],
-      ['Next: 7. Move a row', demosAt('tables/row', '?demos-world=vanilla')]
-    ]);
-  });
+      expect(await pageFoot.leadsOn()).toEqual([
+        ['Previous: 5. Watch the market live', demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')],
+        ['Next: 7. Move a row', demosAt('tables/row', '?demos-world=vanilla')]
+      ]);
+    });
 
-  test('a tutorial’s page leads back to the tutorial before it and on to the one after it', async () => {
+  test('a tutorial’s page should lead back to the tutorial before it and on to the one after it', async () => {
     render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
@@ -115,7 +117,7 @@ describe('the table tutorials, each on its own page', () => {
     ]);
   });
 
-  test('the last tutorial’s page leads back and nowhere on, since tables is the last tab', async () => {
+  test('the last tutorial’s page should lead back and nowhere on, since tables is the last tab', async () => {
     render(<TestApp at={demosAt('tables/resize', '?demos-world=vanilla')}/>);
 
     expect(await pageFoot.leadsOn()).toEqual([
@@ -123,16 +125,17 @@ describe('the table tutorials, each on its own page', () => {
     ]);
   });
 
-  test('a tutorial’s page links to the part Watch the market live, where it starts, with the build carried and both stories open', async () => {
-    const from = demosAt('tables/menu', '?demos-world=vanilla');
-    render(<TestApp at={from}/>);
+  test('a tutorial’s page should link to the part Watch the market live, where it starts, with the build carried and both stories open',
+    async () => {
+      const from = demosAt('tables/menu', '?demos-world=vanilla');
+      render(<TestApp at={from}/>);
 
-    await tablesTab.follow('Watch the market live');
+      await tablesTab.follow('Watch the market live');
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'));
-  });
+      expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'));
+    });
 
-  test('the build chosen on the tables tab carries into the tutorial it opens', async () => {
+  test('the build chosen on the tables tab should carry into the tutorial it opens', async () => {
     render(<TestApp at={demosAt('tables', '?demos-world=vanilla')}/>);
 
     await tablesTab.followPart('Widen a column');
@@ -140,7 +143,7 @@ describe('the table tutorials, each on its own page', () => {
     expect(await appAddress.movedOnFrom(demosAt('tables', '?demos-world=vanilla'))).toBe(demosAt('tables/resize', '?demos-world=vanilla'));
   });
 
-  test('a tutorial’s page has its own build dial', async () => {
+  test('a tutorial’s page should have its own build dial', async () => {
     render(<TestApp at={demosAt('tables/menu')}/>);
 
     await tablesTab.pick('Vanilla');
@@ -148,25 +151,25 @@ describe('the table tutorials, each on its own page', () => {
     expect(await appAddress.movedOnFrom(demosAt('tables/menu'))).toBe(demosAt('tables/menu', '?demos-world=vanilla'));
   });
 
-  test('the tutorial Move a column says it is the third story, built all the way through', async () => {
+  test('the tutorial Move a column should say it is the third story, built all the way through', async () => {
     render(<TestApp at={demosAt('tables/column')}/>);
 
     expect(await demoPage.findSays('The third story, built all the way through.')).toBeVisible();
   });
 
-  test('the tutorial Move a row says it is the fourth story, built all the way through', async () => {
+  test('the tutorial Move a row should say it is the fourth story, built all the way through', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
     expect(await demoPage.findSays('The fourth story, built all the way through.')).toBeVisible();
   });
 
-  test('the tutorial Move a row says every row can move, the first and the last included', async () => {
+  test('the tutorial Move a row should say every row can move, the first and the last included', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
     expect(await demoPage.findSays(/Every row can move, the first and the last included/)).toBeVisible();
   });
 
-  test('the tutorial Move a row points back to Move a column for the drag', async () => {
+  test('the tutorial Move a row should point back to Move a column for the drag', async () => {
     const from = demosAt('tables/row', '?demos-world=vanilla');
     render(<TestApp at={from}/>);
 
@@ -175,7 +178,7 @@ describe('the table tutorials, each on its own page', () => {
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('tables/column', '?demos-world=vanilla'));
   });
 
-  test('an address naming no tutorial says there is no room there', async () => {
+  test('an address naming no tutorial should say there is no room there', async () => {
     render(<TestApp at={demosAt('tables/scroll')}/>);
 
     expect(await site.roomSays('There is no room at this address.')).toBeVisible();
@@ -224,14 +227,15 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/resize', '?demos-world=vanilla&note=a%26b&col=a&col=b'));
   });
 
-  test('a link saved to the retired sort address carries the reader’s desk on to Move a column, with the desk’s commas plain', async () => {
-    const old = demosAt('tables/sort', '?charts=candles,price');
-    render(<TestApp at={old}/>);
+  test('a link saved to the retired sort address should carry the reader’s desk on to Move a column, with the desk’s commas plain',
+    async () => {
+      const old = demosAt('tables/sort', '?charts=candles,price');
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column', '?demos-charts=candles,price'));
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column', '?demos-charts=candles,price'));
+    });
 
-  test('a link saved to the retired sort address carries everything else the address holds', async () => {
+  test('a link saved to the retired sort address should carry everything else the address holds', async () => {
     const old = demosAt('tables/sort', '?world=vanilla&gallery-tab=harvard&gallery-page=2');
     render(<TestApp at={old}/>);
 
@@ -254,47 +258,53 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(appAddress.fragment()).toBe('');
   });
 
-  test('a link saved to an old tutorial address that names a story lands on the tutorial’s page without the story', async () => {
-    const old = demosAt('tables', '?tut=sort&sort=column');
-    render(<TestApp at={old}/>);
+  test('a link saved to an old tutorial address that names a story should land on the tutorial’s page without the story',
+    async () => {
+      const old = demosAt('tables', '?tut=sort&sort=column');
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+    });
 
-  test('a link saved to the old tutorial address with the row story open lands on the tutorial that tells it', async () => {
-    const old = demosAt('tables', '?tut=sort&sort=row');
-    render(<TestApp at={old}/>);
+  test('a link saved to the old tutorial address with the row story open should land on the tutorial that tells it',
+    async () => {
+      const old = demosAt('tables', '?tut=sort&sort=row');
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/row'));
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/row'));
+    });
 
-  test('a link saved to the old tutorial address with both stories open lands on the first it names', async () => {
-    const old = demosAt('tables', '?tut=sort&sort=column,row');
-    render(<TestApp at={old}/>);
+  test('a link saved to the old tutorial address with both stories open should land on the first it names',
+    async () => {
+      const old = demosAt('tables', '?tut=sort&sort=column,row');
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+    });
 
-  test('a link saved to the old tutorial address with a story it never told open before the row story lands on the tutorial that tells the row story', async () => {
-    const old = demosAt('tables', '?tut=sort&sort=foo,row');
-    render(<TestApp at={old}/>);
+  test('a link saved to the old tutorial address with a story it never told open before the row story should land on the tutorial that tells the row story',
+    async () => {
+      const old = demosAt('tables', '?tut=sort&sort=foo,row');
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/row'));
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/row'));
+    });
 
-  test('a link saved to the old tutorial address at a story it never told lands on the tutorial Move a column', async () => {
-    const old = demosAt('tables', '?tut=sort#resize-widen-story');
-    render(<TestApp at={old}/>);
+  test('a link saved to the old tutorial address at a story it never told should land on the tutorial Move a column',
+    async () => {
+      const old = demosAt('tables', '?tut=sort#resize-widen-story');
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+    });
 
-  test('a link saved to the old tutorial address naming no story lands on the tutorial Move a column', async () => {
-    const old = demosAt('tables', '?tut=sort');
-    render(<TestApp at={old}/>);
+  test('a link saved to the old tutorial address naming no story should land on the tutorial Move a column',
+    async () => {
+      const old = demosAt('tables', '?tut=sort');
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+    });
 
   test('should open the tutorial it names when it also names a story, and carry neither on', async () => {
     const old = demosAt('tables', '?tut=menu&living=still');
@@ -303,31 +313,34 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu'));
   });
 
-  test('a link saved to the old tutorial address at the row story lands on the tutorial that tells it, at the story', async () => {
-    const old = demosAt('tables', '?tut=sort#sort-row-story');
-    render(<TestApp at={old}/>);
+  test('a link saved to the old tutorial address at the row story should land on the tutorial that tells it, at the story',
+    async () => {
+      const old = demosAt('tables', '?tut=sort#sort-row-story');
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/row'));
-    expect(appAddress.fragment()).toBe('#sort-row-story');
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/row'));
+      expect(appAddress.fragment()).toBe('#sort-row-story');
+    });
 
-  test('a link saved to the old tutorial address at the column story lands on Move a column, at its top', async () => {
-    const old = demosAt('tables', '?tut=sort#sort-column-story');
-    render(<TestApp at={old}/>);
+  test('a link saved to the old tutorial address at the column story should land on Move a column, at its top',
+    async () => {
+      const old = demosAt('tables', '?tut=sort#sort-column-story');
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
-    expect(appAddress.fragment()).toBe('');
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+      expect(appAddress.fragment()).toBe('');
+    });
 
-  test('a link saved at the column story with the row story open lands on Move a column, at its top', async () => {
-    const old = demosAt('tables', '?tut=sort&sort=row#sort-column-story');
-    render(<TestApp at={old}/>);
+  test('a link saved at the column story with the row story open should land on Move a column, at its top',
+    async () => {
+      const old = demosAt('tables', '?tut=sort&sort=row#sort-column-story');
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
-    expect(appAddress.fragment()).toBe('');
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+      expect(appAddress.fragment()).toBe('');
+    });
 
-  test('a link saved to Move a column’s own page at the column story lands at its top', async () => {
+  test('a link saved to Move a column’s own page at the column story should land at its top', async () => {
     const old = `${demosAt('tables/column')}#sort-column-story`;
     render(<TestApp at={old}/>);
 
@@ -335,13 +348,14 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(appAddress.fragment()).toBe('');
   });
 
-  test('a link saved to the retired sort address at the column story lands on Move a column, at its top', async () => {
-    const old = `${demosAt('tables/sort')}#sort-column-story`;
-    render(<TestApp at={old}/>);
+  test('a link saved to the retired sort address at the column story should land on Move a column, at its top',
+    async () => {
+      const old = `${demosAt('tables/sort')}#sort-column-story`;
+      render(<TestApp at={old}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
-    expect(appAddress.fragment()).toBe('');
-  });
+      expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
+      expect(appAddress.fragment()).toBe('');
+    });
 
   test('should stay on the tables tab and its list when it names no tutorial, and leave the name behind', async () => {
     const old = demosAt('tables', '?tut=scroll&world=vanilla');
@@ -351,12 +365,13 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables', '?demos-world=vanilla'));
   });
 
-  test('a tutorial page reached by an address that still names a tutorial stays, and leaves the name behind', async () => {
-    const saved = demosAt('tables/resize', '?world=vanilla&tut=menu');
-    render(<TestApp at={saved}/>);
+  test('a tutorial page reached by an address that still names a tutorial should stay, and leave the name behind',
+    async () => {
+      const saved = demosAt('tables/resize', '?world=vanilla&tut=menu');
+      render(<TestApp at={saved}/>);
 
-    expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/resize', '?demos-world=vanilla'));
-  });
+      expect(await appAddress.movedOnFrom(saved)).toBe(demosAt('tables/resize', '?demos-world=vanilla'));
+    });
 
   test('should stay on the tables tab when the name it gives is one every object has, not a tutorial', async () => {
     const old = demosAt('tables', '?tut=constructor');
