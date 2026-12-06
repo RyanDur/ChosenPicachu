@@ -1,4 +1,5 @@
-import {NavigateOptions, useNavigate} from 'react-router';
+import {useCallback} from 'react';
+import {NavigateOptions, useLocation, useNavigate} from 'react-router';
 import {maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
@@ -36,6 +37,7 @@ type Given<T, D> = Partial<T> & Required<Pick<T, keyof D & keyof T>>;
 export type DecodedSearchParams<T, D> = Given<T, D> & {
   keep: (chosen: Partial<T>, options?: KeepOptions) => void;
   without: (names: readonly string[], options?: NavigateOptions) => void;
+  correctedWithout: (names: readonly string[]) => void;
 };
 
 export function useDecodedSearchParams<T extends DecodedValues>(
@@ -52,14 +54,20 @@ export function useDecodedSearchParams<T extends DecodedValues>(
   const searchParams = useSearchParamsWithNewNames();
   const navigate = useNavigate();
   const shown = useSearchParamsOnceHydrated();
+  const {hash} = useLocation();
   const goTo = (search: URLSearchParams, options?: NavigateOptions) =>
     void navigate({search: addressQuery.fromParams(search)}, {...keepingThePlace, ...options});
+  const correctedWithout = useCallback((names: readonly string[]) => void navigate(
+    {search: addressQuery.fromParams(addressQuery.without(names, searchParams)), hash},
+    {...keepingThePlace, replace: true}
+  ), [searchParams, hash, navigate]);
 
   return {
     ...defaults,
     ...decodedFrom(decoders, shown),
     keep: (chosen, {without: dropped = [], ...options} = {}) =>
       goTo(keptAndSet([...addressQuery.without(dropped, searchParams)], chosen), options),
-    without: (names, options) => goTo(addressQuery.without(names, searchParams), options)
+    without: (names, options) => goTo(addressQuery.without(names, searchParams), options),
+    correctedWithout
   };
 }

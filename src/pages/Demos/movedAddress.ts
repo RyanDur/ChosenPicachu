@@ -1,11 +1,10 @@
 import {ReactElement} from 'react';
-import {Path} from 'react-router';
 import {Maybe} from '@ryandur/sand';
 
 export type MovedAddress = {
-  readonly whenMoved: (show: (place: Path) => ReactElement) => ReactElement | null;
+  readonly whenMoved: (show: (address: string) => ReactElement) => ReactElement | null;
 };
 
-export const movedAddress = (place: Maybe<Path>): MovedAddress => ({
-  whenMoved: show => place.map(show).orNull()
+export const movedAddress = (address: Maybe<string>): MovedAddress => ({
+  whenMoved: show => address.map(show).orNull()
 });

@@ -1,6 +1,8 @@
 import {FC} from 'react';
-import {ToSavedTab} from '@page';
+import {SavedTabAddress, ToSavedTab} from '@page';
 import {practiceAddress} from '@pages/Practice';
 
+const practiceTabAddress = (tab: string): string => practiceAddress.of(practiceAddress.concernForSavedTab(tab));
+
 export const Room: FC = () =>
-  <ToSavedTab addressOf={tab => practiceAddress.of(practiceAddress.concernForSavedTab(tab))}/>;
+  <SavedTabAddress.Provider value={practiceTabAddress}><ToSavedTab/></SavedTabAddress.Provider>;
