@@ -33,11 +33,12 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           run=
-          # passed: every job but the review and ready ended in success or skipped (a draft's ready fails on purpose)
+          # passed: it built and tested (build_test succeeded), and every job but the review and ready ended in success or
+          # skipped (a draft's ready fails on purpose); a run cancelled before its jobs started has no build_test, so never counts
           for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow checks.yml --commit "$HEAD" --event pull_request \
             --status completed --limit 10 --json databaseId -q '.[].databaseId' || true); do
             passed=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
-              -q '[.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped")' || true)
+              -q 'any(.jobs[]; .name == "build_test" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))' || true)
             if [ "$passed" = true ]; then
               run=$id
               break
