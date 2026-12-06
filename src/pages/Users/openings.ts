@@ -1,6 +1,6 @@
 import {createSearchParams} from 'react-router';
 import * as schema from 'schemawax';
-import {Maybe} from '@ryandur/sand';
+import {matchOn, Maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {User} from './profile';
 
@@ -18,16 +18,17 @@ type Openings = {
   copying: (id: string) => string;
 };
 
+const modes: Mode[] = ['view', 'edit'];
+
+const matchMode = matchOn(modes);
+
 export const openings: Openings = {
-  modeInAddress: schema.literalUnion('view', 'edit'),
+  modeInAddress: schema.literalUnion(...modes),
   of: (chosen, mode) => chosen
-    .map((user): Opened => {
-      switch (mode) {
-        case 'view': return {mode: 'viewing', user};
-        case 'edit': return {mode: 'editing', user};
-        default: return {mode: 'adding', copying: user};
-      }
-    })
+    .map((user): Opened => matchMode(mode, {
+      view: (): Opened => ({mode: 'viewing', user}),
+      edit: (): Opened => ({mode: 'editing', user})
+    }).orElse({mode: 'adding', copying: user}))
     .orElse({mode: 'adding'}),
   at: (id, mode) => `${Paths.users}?${createSearchParams({id, mode})}`,
   copying: id => `${Paths.users}?${createSearchParams({id})}`

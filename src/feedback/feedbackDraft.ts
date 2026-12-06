@@ -1,4 +1,5 @@
 import {HTTPError} from '@transport';
+import {unions} from '@components';
 import {FeedbackChange} from './feedbackChange';
 import {github} from './github';
 
@@ -26,43 +27,29 @@ const aboutPage = (draft: Draft, key: string): boolean => draft.key === key;
 const unsent = (now: string, sent: string): string => now === sent ? '' : now;
 const unsentWords = ({sending, words, reach}: Draft): Pick<Draft, 'words' | 'reach'> =>
   sending.state === 'sending' ? {words: unsent(words, sending.words), reach: unsent(reach, sending.reach)} : {words, reach};
-const sendingOnOpening = ({sending}: Draft): Sending => {
-  switch (sending.state) {
-    case 'sending':
-      return sending;
-    case 'refused':
-      return {state: 'refusedBefore', why: sending.why};
-  }
-  return {state: 'writing'};
-};
+const sendingOnOpening = ({sending}: Draft): Sending => unions.someCaseOf(sending, 'state', {
+  sending: (stillSending): Sending => stillSending,
+  refused: ({why}): Sending => ({state: 'refusedBefore', why})
+}).orElse({state: 'writing'});
 const readOnOpening = ({sentNote}: Draft): SentNote => sentNote.state === 'unread' ? {state: 'read', url: sentNote.url} : {state: 'none'};
 
-const reduce = (draft: Draft, action: FeedbackChange): Draft => {
-  switch (action.type) {
-    case 'opened':
-      return {
-        ...draft,
-        key: action.key,
-        thread: github.discussions,
-        sending: sendingOnOpening(draft),
-        sentNote: readOnOpening(draft)
-      };
-    case 'threadFound':
-      return aboutPage(draft, action.key) ? {...draft, thread: action.url} : draft;
-    case 'threadUnknown':
-      return aboutPage(draft, action.key) ? {...draft, thread: github.discussions} : draft;
-    case 'wordsEdited':
-      return {...draft, words: action.words};
-    case 'reachEdited':
-      return {...draft, reach: action.reach};
-    case 'noteSubmitted':
-      return {...draft, sentNote: {state: 'none'}, sending: {state: 'sending', words: draft.words, reach: draft.reach}};
-    case 'noteSent':
-      return {...draft, ...unsentWords(draft), sentNote: {state: 'unread', url: action.url}, sending: {state: 'writing'}};
-    case 'noteRefused':
-      return {...draft, sending: {state: 'refused', why: action.why}};
-  }
-  return draft;
-};
+const reduce = (draft: Draft, action: FeedbackChange): Draft => unions.caseOf(action, 'type', {
+  opened: ({key}): Draft => ({
+    ...draft,
+    key,
+    thread: github.discussions,
+    sending: sendingOnOpening(draft),
+    sentNote: readOnOpening(draft)
+  }),
+  threadFound: ({key, url}): Draft => aboutPage(draft, key) ? {...draft, thread: url} : draft,
+  threadUnknown: ({key}): Draft => aboutPage(draft, key) ? {...draft, thread: github.discussions} : draft,
+  wordsEdited: ({words}): Draft => ({...draft, words}),
+  reachEdited: ({reach}): Draft => ({...draft, reach}),
+  noteSubmitted: (): Draft =>
+    ({...draft, sentNote: {state: 'none'}, sending: {state: 'sending', words: draft.words, reach: draft.reach}}),
+  noteSent: ({url}): Draft =>
+    ({...draft, ...unsentWords(draft), sentNote: {state: 'unread', url}, sending: {state: 'writing'}}),
+  noteRefused: ({why}): Draft => ({...draft, sending: {state: 'refused', why}})
+});
 
 export const feedbackDraft = {initial: draftAt, reduce};

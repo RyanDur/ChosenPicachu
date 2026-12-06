@@ -1,6 +1,6 @@
-import {FC, useReducer} from 'react';
+import {FC, ReactNode, useReducer} from 'react';
 import {FancyDateInput, FancyInput, FancyTextarea} from '../FancyFormElements';
-import {classNames, PropsWithClassName, useHydrated} from '@components';
+import {classNames, PropsWithClassName, unions, useHydrated} from '@components';
 import {User} from '../profile';
 import {draftActions} from './draftActions';
 import {AddressFields} from './AddressFields';
@@ -23,22 +23,20 @@ const FormButtons: FC = () => {
   const hydrated = useHydrated();
   const addWaits = useUsersSelector(usersSelectors.addWaits);
   const resetButton = <button type="reset" className="reset button secondary" disabled={not(hydrated)}>Reset</button>;
-  switch (open.mode) {
-    case 'adding':
-      return <>
-        {resetButton}
-        <button type="submit" className="submit button primary" disabled={not(hydrated)}
-          aria-disabled={addWaits}>Add</button>
-      </>;
-    case 'viewing':
-      return <CarriedLink to={openings.at(open.user.id, 'edit')} className="edit button secondary">Edit</CarriedLink>;
-    case 'editing':
-      return <>
-        {resetButton}
-        <CarriedLink to={openings.at(open.user.id, 'view')} className="cancel button secondary">Cancel</CarriedLink>
-        <button type="submit" className="submit button primary" disabled={not(hydrated)}>Update</button>
-      </>;
-  }
+  return unions.caseOf(open, 'mode', {
+    adding: (): ReactNode => <>
+      {resetButton}
+      <button type="submit" className="submit button primary" disabled={not(hydrated)}
+        aria-disabled={addWaits}>Add</button>
+    </>,
+    viewing: ({user}): ReactNode =>
+      <CarriedLink to={openings.at(user.id, 'edit')} className="edit button secondary">Edit</CarriedLink>,
+    editing: ({user}): ReactNode => <>
+      {resetButton}
+      <CarriedLink to={openings.at(user.id, 'view')} className="cancel button secondary">Cancel</CarriedLink>
+      <button type="submit" className="submit button primary" disabled={not(hydrated)}>Update</button>
+    </>
+  });
 };
 
 const shown = (open: Opened): Maybe<User> => open.mode === 'adding' ? maybe(open.copying) : some(open.user);

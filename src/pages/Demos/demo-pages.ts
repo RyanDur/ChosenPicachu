@@ -28,15 +28,15 @@ const matchTopic = matchOn(Object.values(DemoTopics));
 const topicIn = (pathname: string): Maybe<DemoTopics> => tabIn(pathname).mBind(demoTab.topicAt);
 
 const shownAt = (pathname: string): Maybe<Demo> => topicIn(pathname).mBind(topic => matchTopic(topic, {
-  [DemoTopics.accordions]: () => accordionParts.shownAt(pathname).map(part =>
+  [DemoTopics.accordions]: (): Maybe<Demo> => accordionParts.shownAt(pathname).map(part =>
     demoWithin(DemoTopics.accordions, accordionParts.told(part).name, accordionPartListings[part])),
-  [DemoTopics.zIndex]: () => zIndexParts.shownAt(pathname).map(part =>
+  [DemoTopics.zIndex]: (): Maybe<Demo> => zIndexParts.shownAt(pathname).map(part =>
     demoWithin(DemoTopics.zIndex, zIndexParts.told(part).name, zIndexPartListings[part])),
-  [DemoTopics.dragAndDrop]: () => dragSortBook.shownAt(pathname).map(page =>
+  [DemoTopics.dragAndDrop]: (): Maybe<Demo> => dragSortBook.shownAt(pathname).map(page =>
     demoWithin(DemoTopics.dragAndDrop, dragSortBook.pages[page].name, dragSortPartListings[page])),
-  [DemoTopics.charts]: () => chartsBook.shownAt(pathname).map(part =>
+  [DemoTopics.charts]: (): Maybe<Demo> => chartsBook.shownAt(pathname).map(part =>
     demoWithin(DemoTopics.charts, chartsBook.names[part], chartPartListings[part])),
-  [DemoTopics.tables]: () => tableTutorials.at(pathname)
+  [DemoTopics.tables]: (): Maybe<Demo> => tableTutorials.at(pathname)
     .map(tutorial => demoWithin(DemoTopics.tables, tableTutorials.nameOf(tutorial), tableTutorialListings[tutorial]))
     .or(() => tableParts.shownAt(pathname)
       .map(part => demoWithin(DemoTopics.tables, tableParts.told(part).name, tablePartListings[part])))
