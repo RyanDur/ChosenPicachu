@@ -1,13 +1,12 @@
 import {FC, ReactElement, useContext, useState} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes, PropsWithClassName} from '@components';
-import {Loading} from '@components/Loading';
+import {loadingLook} from '@components/Loading';
 import {CarriedLink} from '@navigation/carried-link';
 import {GalleryLinks} from '@pages/Gallery/Links';
 import noImage from '../../../assets/icons/missing-art.svg?url';
 import './Image.css';
 import {standInLook} from '@pages/Gallery/standInLook';
-import '@pages/Gallery/StandIn.css';
 import {Art} from '@pages/Gallery/museums';
 
 type Arrival = 'arriving' | 'shown' | 'missing';
@@ -54,7 +53,7 @@ export const Image: FC<ImageProps> = (
           ? <CarriedLink to={`${gallery}${piece.id}`} aria-label={piece.title}
             className="scrim looking-glassed liftable">{picture}</CarriedLink>
           : picture}
-        {arrival === 'arriving' && <Loading/>}
+        {arrival === 'arriving' && <progress className={loadingLook} aria-label="loading"/>}
       </>;
     }, () =>
       <img alt={`${piece.title} has nothing to show`}

@@ -2,8 +2,8 @@ import {FC, Fragment, useId} from 'react';
 import {classes, PropsWithClassName} from '@components';
 import {edgeBox} from './edgeBox';
 import {edgeLook} from './edgeLook';
-import {Plate} from './Plate';
-import {Lettered} from './Lettered';
+import {plateLook} from './plateLook';
+import {plateFrame} from './plateFrame';
 import {motions} from './motions';
 import {TurnHead} from './TurnHead';
 import {Spot, thePage} from './thePage';
@@ -18,7 +18,7 @@ const readsRightward = ({u}: Spot): boolean => u < thePage.plate.across / 2;
 
 export const BehaviorPlate: FC<PropsWithClassName> = ({className}) => {
   const turnHead = useId();
-  return <Plate className={className}>
+  return <svg className={classes.of(plateLook, className)} {...plateFrame}>
     <rect className={classes.of(edgeLook, 'drawn-line drawn')} {...edgeBox}/>
     <TurnHead id={turnHead} markerWidth={turnHeadWidth}/>
     {thePage.events.map(({word, call, spark, motion}) => {
@@ -30,11 +30,13 @@ export const BehaviorPlate: FC<PropsWithClassName> = ({className}) => {
       return <Fragment key={word}>
         <Moving cx={spark.u} cy={spark.v} rx={sparkRadius} ry={sparkRadius} markerEnd={`url(#${turnHead})`}/>
         <circle className="markup-attribute-filled" cx={spark.u} cy={spark.v} r={sparkRadius}/>
-        <Lettered className="markup-attribute-filled" x={wordsAcross} y={nameLine} fontSize={eventNameSize}
-          textLength={thePage.widthOf(word, eventNameSize)} textAnchor={anchor}>{word}</Lettered>
-        <Lettered className="ink-filled" x={wordsAcross} y={nameLine + lineUnder} fontSize={thePage.letterSize}
-          textLength={thePage.widthOf(call, thePage.letterSize)} textAnchor={anchor}>{call}</Lettered>
+        <text className="monospaced markup-attribute-filled" lengthAdjust="spacingAndGlyphs"
+          x={wordsAcross} y={nameLine} fontSize={eventNameSize}
+          textLength={thePage.widthOf(word, eventNameSize)} textAnchor={anchor}>{word}</text>
+        <text className="monospaced ink-filled" lengthAdjust="spacingAndGlyphs"
+          x={wordsAcross} y={nameLine + lineUnder} fontSize={thePage.letterSize}
+          textLength={thePage.widthOf(call, thePage.letterSize)} textAnchor={anchor}>{call}</text>
       </Fragment>;
     })}
-  </Plate>;
+  </svg>;
 };
