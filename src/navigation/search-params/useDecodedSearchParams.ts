@@ -31,7 +31,11 @@ const decodedFrom = <T>(decoders: SearchParamDecoders<T>, shown: URLSearchParams
   return schema.object({optional: decoders}).forceDecode(accepted);
 };
 
-type KeepOptions = NavigateOptions & {
+type MoveOptions = NavigateOptions & {
+  at?: string;
+};
+
+type KeepOptions = MoveOptions & {
   without?: readonly string[];
 };
 
@@ -39,7 +43,7 @@ type Given<T, D> = Partial<T> & Required<Pick<T, keyof D & keyof T>>;
 
 export type DecodedSearchParams<T, D> = Given<T, D> & {
   keep: (chosen: Partial<T>, options?: KeepOptions) => void;
-  without: (names: readonly string[], options?: NavigateOptions) => void;
+  without: (names: readonly string[], options?: MoveOptions) => void;
   correctedWithout: (names: readonly string[]) => void;
   addressWith: (chosen: Partial<T>, pathname: string) => string;
   addressWithout: (names: readonly string[], pathname: string) => string;
@@ -60,8 +64,8 @@ export function useDecodedSearchParams<T extends DecodedValues>(
   const navigate = useNavigate();
   const shown = useSearchParamsOnceHydrated();
   const {hash} = useLocation();
-  const goTo = (search: URLSearchParams, options?: NavigateOptions) =>
-    void navigate({search: addressQuery.fromParams(search)}, {...keepingThePlace, ...options});
+  const goTo = (search: URLSearchParams, {at, ...options}: MoveOptions = {}) =>
+    void navigate({pathname: at, search: addressQuery.fromParams(search)}, {...keepingThePlace, ...options});
   const correctedWithout = useCallback((names: readonly string[]) => void navigate(
     {search: addressQuery.fromParams(addressQuery.without(names, searchParams)), hash},
     {...keepingThePlace, replace: true}

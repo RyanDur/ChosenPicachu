@@ -1,18 +1,14 @@
 import {useContext} from 'react';
-import {NavigateOptions, useNavigate} from 'react-router';
-import {keepingThePlace} from '@navigation/search-params';
+import {NavigateOptions} from 'react-router';
 import {useGallery} from '@pages/Gallery/Context';
 import {GalleryLinks} from '@pages/Gallery/Links';
 
 export const useGalleryAddress = () => {
-  const navigate = useNavigate();
   const {gallery} = useContext(GalleryLinks);
-  const {addressWith, addressWithout} = useGallery();
-  const goTo = (address: string, options?: NavigateOptions) => void navigate(address, {...keepingThePlace, ...options});
+  const {keep, without} = useGallery();
 
   return {
-    update: (chosen: Parameters<typeof addressWith>[0], options?: NavigateOptions) =>
-      goTo(addressWith(chosen, gallery), options),
-    remove: (names: string[], options?: NavigateOptions) => goTo(addressWithout(names, gallery), options)
+    update: (chosen: Parameters<typeof keep>[0], options?: NavigateOptions) => keep(chosen, {...options, at: gallery}),
+    remove: (names: string[], options?: NavigateOptions) => without(names, {...options, at: gallery})
   };
 };

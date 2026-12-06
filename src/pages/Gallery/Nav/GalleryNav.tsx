@@ -31,10 +31,10 @@ export const GalleryNav: FC<Props> = ({id}) => {
         className="page prev field attentive bold">
         <span className="off-screen-on-a-phone">previous page</span>
       </CarriedLink> </>}
-    {pages.last(pagination).map(totalPages =>
-      <output className="info field" key="count">
+    {pages.counted(pagination).whenCounted(totalPages =>
+      <output className="info field">
         Page {currentPage.toLocaleString()} of {totalPages.toLocaleString()}
-      </output>).orNull()}
+      </output>)}
     {hasNextPage && <>
       {' '}<CarriedLink to={addressWith({'gallery-page': nextPage}, path)}
         className="page next field attentive bold">

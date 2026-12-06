@@ -6,7 +6,6 @@ import {appAddress} from '@__test_support/address';
 import * as schema from 'schemawax';
 import {renamedNames, useDecodedSearchParams} from '@navigation/search-params';
 import {numberParam} from '../numberParam';
-import {useNavigate} from 'react-router';
 import {CarriedLink} from '@navigation/carried-link';
 import {RenamingAsWritten} from '@navigation/renaming';
 import {StartedAgainOnceHydrated} from '@navigation/search-params/__test_support/StartedAgainOnceHydrated';
@@ -191,17 +190,15 @@ const NextPage: FC = () => {
 };
 
 const SameTab: FC = () => {
-  const {addressWith} = useDecodedSearchParams({page: numberParam, tab: schema.string});
-  const navigate = useNavigate();
-  return <button type="button" onClick={() => void navigate(addressWith({tab: 'met', page: undefined}, '/met'))}>
+  const {keep} = useDecodedSearchParams({page: numberParam, tab: schema.string});
+  return <button type="button" onClick={() => keep({tab: 'met', page: undefined}, {at: '/met'})}>
     The Met
   </button>;
 };
 
 const NoSearch: FC = () => {
-  const {addressWithout} = useDecodedSearchParams({search: schema.string});
-  const navigate = useNavigate();
-  return <button type="button" onClick={() => void navigate(addressWithout(['search'], '/elsewhere'))}>Clear</button>;
+  const {without} = useDecodedSearchParams({search: schema.string});
+  return <button type="button" onClick={() => without(['search'], {at: '/elsewhere'})}>Clear</button>;
 };
 
 describe('a link built from the shown address', () => {
@@ -211,15 +208,17 @@ describe('a link built from the shown address', () => {
     await userEvent.click(await screen.findByRole('link', {name: 'Next'}));
     expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard&page=2$/);
   });
+});
 
-  it('should keep the shown value of a name it is given no value for', async () => {
+describe('a move to another path', () => {
+  it('should keep the value of a name it is given no value for', async () => {
     render(<TestApp at="/?tab=harvard&page=3"><SameTab/></TestApp>);
 
     await userEvent.click(await screen.findByRole('button', {name: 'The Met'}));
     expect(appAddress.shown()).toBe('/met?tab=met&page=3');
   });
 
-  it('should leave out the names it is asked to, at the path it is given', async () => {
+  it('should leave out the names it is asked to', async () => {
     render(<TestApp at="/?search=cats&tab=aic"><NoSearch/></TestApp>);
 
     await userEvent.click(await screen.findByRole('button', {name: 'Clear'}));
