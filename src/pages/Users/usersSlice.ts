@@ -1,5 +1,5 @@
 import type {Slice} from '@components/store';
-import {unions} from '@components';
+import {unions} from '@components/unions';
 import {Arrangement, arrangements} from '@components/DragSortableTable/model';
 import {User} from './profile';
 import {UsersAction} from './usersActions';

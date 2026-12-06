@@ -1,5 +1,5 @@
 import {HTTPError} from '@transport';
-import {unions} from '@components';
+import {unions} from '@components/unions';
 import {FeedbackChange} from './feedbackChange';
 import {github} from './github';
 

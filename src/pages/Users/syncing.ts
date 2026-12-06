@@ -1,4 +1,4 @@
-import {unions} from '@components';
+import {unions} from '@components/unions';
 import {UsersAPI} from './usersApi';
 import {HTTPError} from '@transport';
 import {profile} from './profile';

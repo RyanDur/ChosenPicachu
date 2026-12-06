@@ -1,6 +1,7 @@
 import {FC, ReactNode, useReducer} from 'react';
 import {FancyDateInput, FancyInput, FancyTextarea} from '../FancyFormElements';
-import {classNames, PropsWithClassName, unions, useHydrated} from '@components';
+import {classNames, PropsWithClassName, useHydrated} from '@components';
+import {unions} from '@components/unions';
 import {User} from '../profile';
 import {draftActions} from './draftActions';
 import {AddressFields} from './AddressFields';

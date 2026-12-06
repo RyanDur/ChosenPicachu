@@ -5,7 +5,7 @@ const noSwitch = {
   meta: {
     type: 'problem',
     messages: {
-      switched: 'choose with unions.caseOf from @components over a union\'s tag, or with sand\'s matchOn over a ' +
+      switched: 'choose with unions.caseOf from @components/unions over a union\'s tag, or with sand\'s matchOn over a ' +
         'plain value, each case declaring its answer\'s type (Ryan, 2026-12-05)'
     }
   },
