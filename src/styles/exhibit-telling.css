@@ -1,0 +1,4 @@
+.exhibit-telling {
+  display: grid;
+  row-gap: var(--base-x-2);
+}
