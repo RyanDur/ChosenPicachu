@@ -151,6 +151,28 @@ describe('the story part 5 builds', () => {
     ]);
   });
 
+  test('should say how we will know it is done before it gives the examples', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theLivePart}/>);
+
+    expect(await storyBuilt.howWeWillKnow()).toEqual([
+      'How we will know it is done',
+      'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
+        + 'check.',
+      'the examples'
+    ]);
+  });
+
+  test('should link its examples to the z-index part that teaches a story’s confirmation', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theLivePart}/>);
+
+    await storyBuilt.followFromTheExamples('examples');
+
+    expect(await appAddress.movedOnFrom(theLivePart))
+      .toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
+  });
+
   test('should write five examples, each a given, a when and a then', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theLivePart}/>);
