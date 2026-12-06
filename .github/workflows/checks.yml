@@ -31,16 +31,27 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HEAD: ${{ github.event.pull_request.head.sha }}
+          PULL: ${{ github.event.pull_request.number }}
         run: |
           run=
-          # passed: it built (build succeeded), and every job but the review and ready ended in success or
-          # skipped (a draft's ready fails on purpose); a run cancelled before its jobs started has no build, so never counts
-          for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow checks.yml --commit "$HEAD" --event pull_request \
-            --status completed --limit 10 --json databaseId -q '.[].databaseId' || true); do
-            passed=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
-              -q 'any(.jobs[]; .name == "build" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))' || true)
-            # its site must still be there for deploy to take, or this run builds again
-            site=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id' || true)
+          # only this pull request's own runs on this head count, never another pull request's or a fork's, whose
+          # build had none of the secrets; a read that fails counts as nothing found, so this run builds
+          if ! ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$HEAD&event=pull_request&status=completed&per_page=20" \
+            -q ".workflow_runs[] | select(.path == \".github/workflows/checks.yml\" and .head_repository.full_name == \"$GITHUB_REPOSITORY\" and any(.pull_requests[]; .number == $PULL)) | .id"); then
+            ids=
+          fi
+          for id in $ids; do
+            # passed: it built (build succeeded), and every job but the review and ready ended in success or skipped (a
+            # draft's ready fails on purpose); a run cancelled before its jobs started has no build, so never counts
+            if ! passed=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
+              -q 'any(.jobs[]; .name == "build" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))'); then
+              continue
+            fi
+            # its site must still be there for deploy to take, or this run builds again; gh prints a failed call's error
+            # body to stdout, so only a read that succeeds is kept
+            if ! site=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id'); then
+              continue
+            fi
             if [ "$passed" = true ] && [ -n "$site" ]; then
               run=$id
               break
