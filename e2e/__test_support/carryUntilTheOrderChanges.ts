@@ -7,5 +7,7 @@ export const carryUntilTheOrderChanges = async (
 ): Promise<void> => {
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
-  await stepUntilTheOrderChanges(page, from, to, order);
+  if (!await stepUntilTheOrderChanges(page, from, to, order)) {
+    throw new Error(`the order never changed: still ${(await order()).join()} after carrying across`);
+  }
 };

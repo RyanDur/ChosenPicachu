@@ -45,7 +45,9 @@ export const landingList = (page: Page, name: ExhibitName) => {
         await page.mouse.move(middle.x, middle.y, {steps: 12});
         pointer = middle;
       },
-      carryBack: (): Promise<void> => stepUntilTheOrderChanges(page, pointer, from, () => items.allInnerTexts()),
+      carryBack: async (): Promise<void> => {
+        await stepUntilTheOrderChanges(page, pointer, from, () => items.allInnerTexts());
+      },
       letGoBesideTheItems: async (): Promise<void> => {
         const theList = theWindow.getByRole('list');
         const list = await boxOf(theList, 'the list never stood');
