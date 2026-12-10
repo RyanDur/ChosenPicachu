@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {market, pillSwitch, siteFrame, stillTables, stoppedClock} from './__test_support';
+import {frameReload, market, pillSwitch, siteFrame, stillTables, stoppedClock} from './__test_support';
 
 test('a reader of the still table in React finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
@@ -26,6 +26,22 @@ test('a reader of the still table in Vanilla meets the frame once it has applied
   await siteFrame(page).hydrated();
   const vanilla = stillTables.vanilla(page);
 
+  await expect(vanilla.shown).toBeVisible();
+  await expect(vanilla.drawnInThePage).toHaveCount(0);
+});
+
+test('a reader of the still table in Vanilla who reloads the frame finds their choices applied again, with no wait to run out', async ({page}) => {
+  await stoppedClock(page).showing(new Date('2026-12-10T12:00:00Z'));
+  await market(page).answers();
+  await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
+  await siteFrame(page).hydrated();
+  const vanilla = stillTables.vanilla(page);
+  await vanilla.showOtherNumbers();
+  await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
+
+  await frameReload(vanilla.shown).reload();
+
+  await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
   await expect(vanilla.shown).toBeVisible();
   await expect(vanilla.drawnInThePage).toHaveCount(0);
 });
