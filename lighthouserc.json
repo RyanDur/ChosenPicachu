@@ -356,6 +356,35 @@
           }
         },
         {
+          "matchingUrlPattern": "/ChosenPicachu/demos/drag\\-and\\-drop/the\\-same\\-moves\\-from\\-the\\-keyboard/$",
+          "assertions": {
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "resource-summary:document:size": [
+              "error",
+              {
+                "maxNumericValue": 5120
+              }
+            ],
+            "resource-summary:stylesheet:size": [
+              "error",
+              {
+                "maxNumericValue": 25088
+              }
+            ],
+            "resource-summary:script:size": [
+              "error",
+              {
+                "maxNumericValue": 152064
+              }
+            ]
+          }
+        },
+        {
           "matchingUrlPattern": "/ChosenPicachu/gallery/\\?gallery-tab=vam$",
           "assertions": {
             "categories:accessibility": [
