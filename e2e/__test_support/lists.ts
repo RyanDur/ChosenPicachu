@@ -7,6 +7,13 @@ import {assertionPatience} from './patience';
 import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
 
+export const atRest = (holder: Locator): Promise<boolean> => holder.evaluate(element => {
+  const places = (): string =>
+    [...element.children].map(child => JSON.stringify(child.getBoundingClientRect())).join();
+  const before = places();
+  return new Promise(answer => requestAnimationFrame(() => answer(places() === before)));
+});
+
 type Carried = {
   readonly carryOnTo: (onto: string) => Promise<void>;
   readonly drop: () => Promise<void>;
@@ -65,12 +72,7 @@ export const sortableList = (page: Page) => {
     item: seatOf,
     grip: gripNamed,
     moveReport: page.getByRole('status', {name: 'move report'}),
-    atRest: (): Promise<boolean> => list.evaluate(holder => {
-      const places = (): string =>
-        [...holder.children].map(seat => JSON.stringify(seat.getBoundingClientRect())).join();
-      const before = places();
-      return new Promise(answer => requestAnimationFrame(() => answer(places() === before)));
-    }),
+    atRest: (): Promise<boolean> => atRest(list),
     stepByKey: async (item: string, key: 'ArrowLeft' | 'ArrowRight'): Promise<void> => {
       await (await pressable(gripFor(item))).focus();
       await page.keyboard.press(key);
