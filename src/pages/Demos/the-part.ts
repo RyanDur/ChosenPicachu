@@ -1,11 +1,11 @@
 import {createContext} from 'react';
-import type {Behind, Onward} from './PartFoot';
+import type {Beside, Onward} from './PartFoot';
 
 export type Part = {
   readonly heading: string;
   readonly headingId: string;
   readonly place: string;
-  readonly previous: Behind;
+  readonly previous: Beside;
   readonly next: Onward;
 };
 

@@ -4,7 +4,7 @@ import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
-import {Behind, Beside, Onward, PartFoot} from '@pages/Demos/PartFoot';
+import {Beside, Onward, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
 import {demoTab, DemoTopics} from '@pages/Demos';
 import {ZIndexPart, zIndexParts} from './part-pages';
@@ -67,13 +67,13 @@ const partWritings: Record<ZIndexPart, PartWriting> = {
 
 const partWears: Partial<Record<ZIndexPart, string>> = {'lets-build-this-feature': 'tutorials'};
 
-const behindTheFirstPart: Behind = bookEnds.behind(DemoTopics.zIndex);
+const behindTheFirstPart: Beside = bookEnds.behind(DemoTopics.zIndex);
 const onwardFromTheLastPart: Onward = bookEnds.onward(DemoTopics.zIndex);
 
 export const PartPage: FC<{readonly part: ZIndexPart}> = ({part}) => {
   const besidePart = (beside: ZIndexPart): Beside =>
     ({kind: 'part', title: zIndexParts.numbered(beside), address: zIndexParts.addressOf(beside)});
-  const behind = zIndexParts.previousOf(part).map((beside): Behind => besidePart(beside)).orElse(behindTheFirstPart);
+  const behind = zIndexParts.previousOf(part).map(besidePart).orElse(behindTheFirstPart);
   const onward = zIndexParts.nextOf(part).map((beside): Onward => besidePart(beside)).orElse(onwardFromTheLastPart);
   const {name, ordinal} = zIndexParts.told(part);
   const place = `${demoTab.names[DemoTopics.zIndex]} · part ${ordinal} of ${zIndexParts.inTheBook}`;

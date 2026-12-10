@@ -7,7 +7,6 @@ import {useThePart} from './useThePart';
 import './PartFoot.css';
 
 export type Beside = {kind: 'part'; title: string; address: string} | {kind: 'tab'; topic: DemoTopics};
-export type Behind = Beside | {kind: 'first-part'};
 export type Onward = Beside | {kind: 'last-part-said'};
 
 const PreviousSide: FC = () => unions.caseOf(useThePart().previous, 'kind', {
@@ -15,8 +14,7 @@ const PreviousSide: FC = () => unions.caseOf(useThePart().previous, 'kind', {
     <CarriedLink className="reachable signpost" rel="prev" to={address}>{`Previous: ${title}`}</CarriedLink>,
   'tab': ({topic}): ReactNode => <CarriedLink className="reachable signpost" rel="prev" to={demoTab.address(topic)}>
     {`Previous tab: ${demoTab.names[topic]}`}
-  </CarriedLink>,
-  'first-part': (): ReactNode => null
+  </CarriedLink>
 });
 
 const NextSide: FC = () => unions.caseOf(useThePart().next, 'kind', {
