@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, ReactElement} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
@@ -86,8 +86,17 @@ const openings: Record<Tutorial, FC> = {
   resize: StartsWhereTheStoreWasBuilt
 };
 
+type TutorialOnThePage = {
+  whenShown: (show: (tutorial: Tutorial) => ReactElement) => ReactElement | null;
+};
+
+const useTutorialOnThePage = (): TutorialOnThePage => {
+  const tutorial = useShownTutorial();
+  return {whenShown: show => tutorial.map(show).orNull()};
+};
+
 export const TutorialPage: FC = () =>
-  useShownTutorial().either(tutorial => {
+  useTutorialOnThePage().whenShown(tutorial => {
     const TutorialRecipe = recipes[tutorial];
     const Opening = openings[tutorial];
     const Table = tables[tutorial];
@@ -114,4 +123,4 @@ export const TutorialPage: FC = () =>
         <PartFoot/>
       </PartItself>
     </PartSection></ThePart>;
-  }, () => null);
+  });
