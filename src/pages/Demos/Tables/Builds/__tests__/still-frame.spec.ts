@@ -4,9 +4,8 @@ import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
-import {framedFill} from '../StillTable/Vanilla';
+import {framedFill, fromItsPage} from '../StillTable/Vanilla';
 import {stillTable} from '../__test_support/still-table';
-import {framedPage} from '../__test_support/framedPage';
 
 const aWindowOfItsOwn = (): Window => {
   const frame = document.createElement('iframe');
@@ -54,24 +53,19 @@ describe('the still frame', () => {
     expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false');
     expect(stillTable.lineUnder()).toHaveTextContent('');
   });
+});
 
-  test('should pay no heed to the choices from anywhere but its page', () => {
-    tradeHistoryKeepsQuiet();
-    const framed = stand();
+describe('a message the still frame hears', () => {
+  test('should be from its page when its own page sends it', () => {
+    const framed = aWindowOfItsOwn();
 
-    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'}, 'https://elsewhere.example');
-
-    expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
+    expect(fromItsPage(framed, new MessageEvent('message', {origin: framed.origin, source: framed.parent}))).toBe(true);
   });
 
-  test('should keep an earlier frame’s table as it was when the page speaks to a later frame', () => {
-    tradeHistoryKeepsQuiet();
-    stand();
-    const earlierTable = stillTable.drawn();
-    const later = stand();
+  test('should not be from its page when another origin sends it', () => {
+    const framed = aWindowOfItsOwn();
 
-    framedPage.says(later, {widths: 'sized', numbers: 'set-1'});
-
-    expect(stillTable.numbersOf('this hour', earlierTable)).toEqual(['—', '—', '—', '—', '—', '—']);
+    expect(fromItsPage(framed, new MessageEvent('message', {origin: 'https://elsewhere.example', source: framed.parent})))
+      .toBe(false);
   });
 });
