@@ -32,8 +32,6 @@ export const recordPage = {
     words.filter(word => not(isInaccessible(within(story(name)).getByText(word)))),
   storyEpigraph: (name: string): HTMLElement => within(epigraphOf(name)).getByRole('blockquote'),
   storyEpigraphSource: (name: string): HTMLElement => within(epigraphOf(name)).getByRole('link'),
-  concertLink: (name: string): HTMLElement =>
-    within(screen.getByRole('region', {name: 'The concert'})).getByRole('link', {name}),
   storyParagraphs: (name: string): HTMLElement[] => within(story(name)).getAllByRole('paragraph')
     .filter(paragraph => not(epigraphOf(name).contains(paragraph))),
   storyQuotations: (name: string, quoted: string): HTMLElement[] => within(story(name)).getAllByRole('link', {name: quoted}),
