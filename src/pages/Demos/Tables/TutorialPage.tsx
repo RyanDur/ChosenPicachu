@@ -1,4 +1,4 @@
-import {FC, ReactElement} from 'react';
+import {FC} from 'react';
 import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
@@ -21,7 +21,7 @@ import {
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {tableParts} from './part-pages';
 import {tablesBook} from './tables-book';
-import {useShownTutorial} from './useShownTutorial';
+import {useTutorialOnThePage} from './useTutorialOnThePage';
 import {WorldDial} from './WorldDial';
 import {tablesBookNeighbors} from './parts-beside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
@@ -84,15 +84,6 @@ const openings: Record<Tutorial, FC> = {
   row: RowOpening,
   menu: StartsWhereTheStoreWasBuilt,
   resize: StartsWhereTheStoreWasBuilt
-};
-
-type TutorialOnThePage = {
-  whenShown: (show: (tutorial: Tutorial) => ReactElement) => ReactElement | null;
-};
-
-const useTutorialOnThePage = (): TutorialOnThePage => {
-  const tutorial = useShownTutorial();
-  return {whenShown: show => tutorial.map(show).orNull()};
 };
 
 export const TutorialPage: FC = () =>
