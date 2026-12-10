@@ -43,7 +43,7 @@ export const TheGripThatTakesTheKeys: FC = () =>
     <figure className="drag-exhibit code-beside-window field">
       <p className="paragraph">A drag needs a pointer. A person on a keyboard or a screen reader needs another way to
         move an item.</p>
-      <p className="paragraph">Each item gets a grip, a small handle in its corner. A grip that is a button is announced
+      <p className="paragraph">Each item gets a grip, a small handle at its top. A grip that is a button is announced
         by a screen reader and pressed by the keys, with no code of ours. Safari's plain Tab passes over buttons, so the
         grip asks for its tab stop. The one thing we write is what an arrow key does while the grip has focus.</p>
       <figure className="little-window card hairline-outline rounded-corners">
