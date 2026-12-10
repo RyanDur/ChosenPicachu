@@ -5,8 +5,8 @@ import {Codes, Mdn, Says, Snippet, Step, StepHeading, Want, Words, lines, carve}
 import {sources} from './sources';
 
 const theFadeFlag: Record<Origin, string> = {
-  hide: '// … and a flag for the fade, which a later step adds',
-  keep: '// … and a flag only the hide list’s fade reads'
+  hide: '// pictureTaken is for the fade, which a later step adds',
+  keep: '// pictureTaken is read only by the hide list’s fade'
 };
 
 export const HoldTheAloft: FC = () =>
@@ -37,8 +37,7 @@ export const HoldTheAloft: FC = () =>
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
-        ...carve.elided(carve.unit(sources.dragSort, 'const lifted'), 'pictureTaken: false', 'orderToPutBack',
-          theFadeFlag[useControls().origin]), lines.blank,
+        ...carve.unit(sources.dragSort, 'const lifted'), lines.aside(theFadeFlag[useControls().origin]), lines.blank,
         ...carve.between(sources.dragSort, 'lifted: ({item}): DragSort', 'lifted: ({item}): DragSort'),
         lines.aside('// the item dispatches its lift; the reducer records which one is held')
       ]}/>

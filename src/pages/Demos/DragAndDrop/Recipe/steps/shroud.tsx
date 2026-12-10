@@ -23,8 +23,7 @@ export const FadeOrigin: FC = () => {
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
-        ...carve.between(itemSource, 'const {held, pictureTaken, gripped} = useDragSort();',
-          'const {held, pictureTaken, gripped} = useDragSort();'),
+        ...carve.between(itemSource, 'const {held, gripped} = useDragSort();', 'const {held, gripped} = useDragSort();'),
         ...carve.between(itemSource, 'const paints = usePagePaints();', 'const paints = usePagePaints();'), lines.blank,
         ...carve.between(itemSource, 'const fadedWhileHeld', 'const fadedWhileHeld'), lines.blank,
         ...carve.between(itemSource, "className={classNames('draggable'", "fadedWhileHeld && 'left-behind', className)}"),
