@@ -12,7 +12,6 @@ import frameTable from '../Frame/table.html?sample';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
 import arrangedViewSource from '@pages/Demos/Market/arrangedView.ts?sample';
 import frameMenus from '../Frame/Vanilla/table/menus.ts?sample';
-import frameColumns from '../Frame/Vanilla/table/columns.ts?sample';
 import {eagerBuild} from './eagerBuild';
 import {sources, TheImplementation} from './steps';
 import baseCss from '@components/DragSortableTable/Table.css?sample';
@@ -314,20 +313,11 @@ const RankSteps: FC = () => {
             where ranking the column means something.</Says>
         </Words>
         <Reveal>
-          {dials.world(world, {
-            react: () => <Says>The toggle and the menu each stop the <code className="monospaced">pointerdown</code>, so the header
-              never gets your press. The toggle sits itself at the header’s end edge. And not every column offers a
-              menu: a menu exists only where the page writes one inside the header, and
-              a <Mdn path="Web/CSS/:has"><code className="monospaced">:has()</code></Mdn> rule on the cell, which
-              matches an element by what it contains, pads for the toggle when one is there.</Says>,
-            vanilla: () => <Says>The toggle and the menu each stop the <code className="monospaced">pointerdown</code>, so the header
-              never gets your press. The toggle sits itself at the header’s end edge. And not every column offers a
-              menu: menus exist only where the markup writes them,
-              a <Mdn path="Web/CSS/:has"><code className="monospaced">:has()</code></Mdn> rule on the cell, which
-              matches an element by what it contains, pads for the toggle when one is there,
-              and <code className="monospaced">reconcile</code> reads the sortable set off the table’s markup each time
-              it writes the cells.</Says>
-          })}
+          <Says>The toggle and the menu each stop the <code className="monospaced">pointerdown</code>, so the header
+            never gets your press. The toggle sits itself at the header’s end edge. And not every column offers a
+            menu. Menus exist only where the markup writes them, and
+            a <Mdn path="Web/CSS/:has"><code className="monospaced">:has()</code></Mdn> rule on the cell, which
+            matches an element by what it contains, pads for the toggle when one is there.</Says>
           <Says>The toggle’s look is shared
             classes. <code className="monospaced">borderless</code> and <code className="monospaced">unfilled</code> take off the
             browser’s button chrome, <code className="monospaced">muted-ink</code> grays its glyph,
@@ -346,16 +336,11 @@ const RankSteps: FC = () => {
                 lines.aside('// on the toggle and on the menu both')
               ]}/>
             })}
-            {dials.world(world, {
-              react: () => <Snippet label="HTML" lines={[
-                ...carve.between(tableSource, '<Column column="lookback"', '</Column>'),
-                ...carve.between(tableSource, '<DraggableColumn column="trades"', '</DraggableColumn>'), lines.blank,
-                ...carve.unit(baseCss, '    &:has(.menu-toggle) {')
-              ]}/>,
-              vanilla: () => <Snippet label="TS" lines={[
-                ...carve.unit(frameColumns, 'const sortable = ')
-              ]}/>
-            })}
+            {world === 'react' && <Snippet label="HTML" lines={[
+              ...carve.between(tableSource, '<Column column="lookback"', '</Column>'),
+              ...carve.between(tableSource, '<DraggableColumn column="trades"', '</DraggableColumn>'), lines.blank,
+              ...carve.unit(baseCss, '    &:has(.menu-toggle) {')
+            ]}/>}
             <Snippet label="CSS" lines={[
               ...carve.unit(headerCss, '.sortable .header-cell .menu-toggle {'), lines.blank,
               ...carve.unit(sources.surfaceCss, '.borderless {'), lines.blank,

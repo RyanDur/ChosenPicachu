@@ -1,4 +1,4 @@
-import {is, maybe} from '@ryandur/sand';
+import {maybe} from '@ryandur/sand';
 import {survey} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './table-state';
 import {orders} from './orders';
@@ -6,9 +6,6 @@ import {keepingFocus} from './focus';
 import {dressWidths} from './resize';
 
 const shown = (table: HTMLTableElement): string[] => mountedTable.columnHeaders(table).map(mountedTable.columnOfHeader);
-
-const sortable = (table: HTMLTableElement): string[] =>
-  shown(table).filter(column => is(table.querySelector(`#sort-${column}`)));
 
 const makeMovableHeadersGrabbable = (table: HTMLTableElement): void => {
   const all = mountedTable.columnHeaders(table);
@@ -47,7 +44,6 @@ const arrange = (context: Pick<MountedTable, 'table' | 'store' | 'order'>): void
 
 export const frameColumns = {
   shown,
-  sortable,
   makeMovableHeadersGrabbable,
   arrange
 };
