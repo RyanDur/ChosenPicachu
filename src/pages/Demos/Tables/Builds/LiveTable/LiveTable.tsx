@@ -2,10 +2,11 @@ import {FC} from 'react';
 import {DirectionWord} from '../../DirectionWord';
 import {headerCellLook, numberCellLook, rowHeaderLook, useTableSnapshot} from '../StillTable';
 import '../still-table.css';
+import '../../ticking.css';
 
 export const LiveTable: FC = () => {
   const {rows, busy} = useTableSnapshot();
-  return <section aria-label="the live table" className="still-table focus-ringed" tabIndex={0}>
+  return <section aria-label="the live table" className="still-table ticking focus-ringed" tabIndex={0}>
     <table className="fancy-table" aria-busy={busy}>
       <caption className="off-screen">Totals by lookback</caption>
       <thead>

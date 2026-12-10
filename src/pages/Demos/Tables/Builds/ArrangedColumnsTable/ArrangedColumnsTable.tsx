@@ -5,12 +5,13 @@ import {cells, marketReads} from '../../../Market';
 import {useMarketDispatch, useMarketRead} from '../../../Market/Trading';
 import {DirectionWord} from '../../DirectionWord';
 import '../still-table.css';
+import '../../ticking.css';
 
 export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const dispatch = useMarketDispatch();
   const rows = useMarketRead(marketReads.rowsInLookbackOrder);
   const sortable = useDragSortable(useMarketRead(marketReads.columnsAsMoved), cells.seated(rows));
-  return <section aria-label="live aggregations" className="still-table padded contained focus-ringed" tabIndex={0}>
+  return <section aria-label="live aggregations" className="still-table ticking padded contained focus-ringed" tabIndex={0}>
     <DragSortable value={sortable}>
       <table id="live-aggregations" className={sortable.className}>
         <caption className="off-screen">Live totals by lookback</caption>

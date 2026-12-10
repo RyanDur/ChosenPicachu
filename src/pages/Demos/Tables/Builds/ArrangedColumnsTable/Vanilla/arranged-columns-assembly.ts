@@ -4,6 +4,7 @@ import sortableCss from '@components/DragSortableTable/sortable.css?frame';
 import motionCss from '@components/DragSortableTable/motion.css?frame';
 import {Exchange} from '@pages/Demos/Market';
 import stillCss from '../../still-table.css?frame';
+import tickingCss from '../../../ticking.css?frame';
 import arrangedColumnsJs from './arranged-columns.main.ts?frame';
 import arrangedColumnsHtml from './arranged-columns-table.html?raw';
 import {Sheet, siteSheets} from '../../../../Stage';
@@ -16,7 +17,8 @@ const sheets: readonly Sheet[] = [
   {name: 'Header.css', css: headerCss},
   {name: 'sortable.css', css: sortableCss},
   {name: 'motion.css', css: motionCss},
-  {name: 'still-table.css', css: stillCss}
+  {name: 'still-table.css', css: stillCss},
+  {name: 'ticking.css', css: tickingCss}
 ];
 
 export const arrangedColumnsAssembly = {

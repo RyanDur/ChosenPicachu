@@ -7,6 +7,7 @@ import {marketReads} from '../../Market';
 import {useMarketDispatch, useMarketRead} from '../../Market/Trading';
 import {arrangements} from '@components/DragSortableTable/model';
 import '../Aggregations.css';
+import '../ticking.css';
 import {dials} from '../../ReaderSettings';
 
 const LiveTable: FC<PropsWithChildren> = ({children}) => {
@@ -25,7 +26,7 @@ export const Aggregations: FC<PropsWithChildren> = ({children}) => {
   const {world} = useControls();
   useEffect(() => liveFrame.prefetch(), []);
 
-  return <section aria-label="live aggregations" className="aggregations padded contained">
+  return <section aria-label="live aggregations" className="aggregations ticking padded contained">
     {dials.world(world, {
       react: () => <LiveTable>{children}</LiveTable>,
       vanilla: () => <HearsTheFrame>
