@@ -6,7 +6,7 @@ import {choicesAppliedMessage} from '../../../choicesAppliedMessage';
 import {marketRefusal} from '../..';
 import {Snapshot} from '../table-snapshot';
 import {marketFill} from './fill';
-import {fromItsPage} from './fromItsPage';
+import {framedMessages} from './framedMessages';
 import {ShownNumbers, ShownNumbersAction, shownNumbers} from './shownNumbers';
 
 type Shown = Store<ShownNumbers, ShownNumbersAction>;
@@ -26,7 +26,7 @@ const obey = ({framed, table}: Framed, shown: Shown, {widths, numbers}: ReaderCh
 };
 
 const hearing = (framing: Framed, shown: Shown) => (heard: MessageEvent): void => {
-  if (fromItsPage(framing.framed, heard)) {
+  if (framedMessages.fromItsPage(framing.framed, heard)) {
     choicesMessage.heard(heard.data).map(choices => obey(framing, shown, choices));
   }
 };
