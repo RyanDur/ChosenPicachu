@@ -15,7 +15,6 @@ import {
   SlideCrossed,
   StraightToOrder
 } from './steps';
-import gripSource from '../items/Grip.tsx?sample';
 
 export const NativeStories: FC = () => {
   const {origin} = useControls();
@@ -36,6 +35,6 @@ export const NativeStories: FC = () => {
         <RoadEnd/>
       </Steps>
     </Story>
-    <StraightToOrder gripSource={gripSource}/>
+    <StraightToOrder/>
   </>;
 };
