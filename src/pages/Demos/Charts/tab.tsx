@@ -15,15 +15,14 @@ import {chartsBook} from './charts-book';
 import {useShownPart} from './useShownPart';
 
 export const Room: FC = () => useShownPart().whenShown({
-  [chartsBook.drawTheChart]: (): ReactElement => <DrawTheChart/>,
-  [chartsBook.openASocket]: (): ReactElement => <OpenASocket/>,
-  [chartsBook.joinThePast]: (): ReactElement => <JoinThePast/>,
-  [chartsBook.groupTradesIntoBuckets]: (): ReactElement => <GroupTradesIntoBuckets/>,
-  price: (): ReactElement => <ChartPage kind="price"/>,
-  candles: (): ReactElement => <ChartPage kind="candles"/>,
-  pressure: (): ReactElement => <ChartPage kind="pressure"/>,
-  pie: (): ReactElement => <ChartPage kind="pie"/>,
-  [chartsBook.theWorkspace]: (): ReactElement => <TheWorkspace/>
+  chart: (kind): ReactElement => <ChartPage kind={kind}/>,
+  tutorials: {
+    [chartsBook.drawTheChart]: (): ReactElement => <DrawTheChart/>,
+    [chartsBook.openASocket]: (): ReactElement => <OpenASocket/>,
+    [chartsBook.joinThePast]: (): ReactElement => <JoinThePast/>,
+    [chartsBook.groupTradesIntoBuckets]: (): ReactElement => <GroupTradesIntoBuckets/>,
+    [chartsBook.theWorkspace]: (): ReactElement => <TheWorkspace/>
+  }
 }, <PageWithParts>
   <ChartsIntroduction/>
   <Exhibit name={deskExhibit.name}>
