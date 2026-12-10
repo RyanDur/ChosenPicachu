@@ -1,6 +1,7 @@
 import {FC, useId} from 'react';
 import {kickerLook} from './kickerLook';
 import {useStoryThisPartBuilds} from './useStoryThisPartBuilds';
+import '../../Tutorials.css';
 
 export const WhatWePutInFrontOfTheTrader: FC = () => {
   const headingId = useId();

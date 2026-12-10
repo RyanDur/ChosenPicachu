@@ -2,6 +2,7 @@ import {FC, useId} from 'react';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {kickerLook} from './kickerLook';
 import {useStoryThisPartBuilds} from './useStoryThisPartBuilds';
+import '../../Tutorials.css';
 import './TablesStories.css';
 
 export const HowWeWillKnow: FC = () => {
