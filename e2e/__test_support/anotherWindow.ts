@@ -2,8 +2,6 @@ import type {Locator, Page} from '@playwright/test';
 
 type Told = {readonly widths: 'sized' | 'dealt'; readonly numbers: 'market' | 'set-1' | 'set-2' | 'set-3'};
 
-// A message from another window of the page's origin is one no reader can send by hand, so the page opens a window
-// that posts it into the frame, then waits until the frame has heard it
 export const anotherWindow = (page: Page) => ({
   tells: async (frame: Locator, chose: Told): Promise<void> => {
     const title = await frame.getAttribute('title');
