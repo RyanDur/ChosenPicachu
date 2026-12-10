@@ -238,19 +238,23 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   </Piece>
 </AnnotatedListing>;
 
-const underTheRow = (header: readonly Line[]): Line[] => header.map(line => ({...line, text: `    ${line.text}`}));
+const oneLevelIn = (nested: readonly Line[]): Line[] => nested.map(line => ({...line, text: `    ${line.text}`}));
 
 const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
   <Piece>
     <PieceCode><InkedLines label="HTML" lines={[
-      ...carve.between(frameHtml, '<table class="sortable', '<table class="sortable'),
-      lines.aside('  <!-- … the caption, and the head down to this row -->'),
-      ...underTheRow([
-        ...carve.between(frameHtml, '<th scope="col" class="trades', 'data-column="trades"'),
-        lines.plain('</th>')
+      ...carve.between(frameHtml, '<section aria-label', '<section aria-label'),
+      ...oneLevelIn([
+        ...carve.between(frameHtml, '<table class="sortable', '<table class="sortable'),
+        lines.aside('  <!-- … the caption, and the head down to this row -->'),
+        ...oneLevelIn([
+          ...carve.between(frameHtml, '<th scope="col" class="trades', 'data-column="trades"'),
+          lines.plain('</th>')
+        ]),
+        lines.aside('  <!-- … the rest of the table -->'), lines.plain('</table>'),
+        ...carve.between(frameHtml, '<output class="off-screen"', '<output class="off-screen"')
       ]),
-      lines.aside('  <!-- … the rest of the table -->'), lines.plain('</table>'), lines.blank,
-      ...carve.between(frameHtml, '<output class="off-screen"', '<output class="off-screen"')
+      lines.plain('</section>')
     ]}/></PieceCode>
     <PieceNote when="Never changes.">What this story adds to the HTML of part {tableParts.told('the-still-table')
       .ordinal}. The table gets <code className="monospaced">sortable</code>, and <code
@@ -260,10 +264,10 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       className="monospaced">data-column</code>, the name the script knows the column by, and <code
       className="monospaced">focus-ringed</code>, so it shows when it has the keyboard’s focus. The script gives each
       header that can move the class <code className="monospaced">grabbable</code> and a tabindex. The table’s <code
-      className="monospaced">apportioned</code> keeps each cell inside its column: a long number ends in an ellipsis,
-      and a header wraps instead of spilling out. The output element
-      after the table holds the move report, and its <code className="monospaced">for</code> says which table it
-      reports on.</PieceNote>
+      className="monospaced">apportioned</code> lets a header wrap inside its column instead of spilling out, and the
+      section’s <code className="monospaced">ticking</code> gives each row room for the tick words in forced colors.
+      The output element after the table holds the move report, and its <code className="monospaced">for</code> says
+      which table it reports on.</PieceNote>
   </Piece>
 </AnnotatedListing>;
 
