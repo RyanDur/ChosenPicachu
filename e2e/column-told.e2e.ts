@@ -14,8 +14,8 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
 
   test('tells what the frame’s table measured at the grab, in whole pixels', async ({page}) => {
     const table = await tableWorlds.opened(page, tableWorlds.columnPart);
-    const frame = await boxOf(page.getByTitle('the living table, in vanilla'));
-    const shown = await boxOf(tableWorlds.card(page).vanillaTable);
+    const frame = await boxOf(tableWorlds.columnCard(page).frame);
+    const shown = await boxOf(tableWorlds.columnCard(page).vanillaTable);
     const widths = await Promise.all(columns.map(async name =>
       Math.round((await boxOf(table.columnHeader(name))).width)));
 
@@ -46,7 +46,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
 
     await pillSwitch(page, 'world').choose('Vanilla');
 
-    await expect(tableWorlds.card(page).vanillaTable).toBeVisible();
+    await expect(tableWorlds.columnCard(page).vanillaTable).toBeVisible();
     await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
       'lookback, trades, buys, sells, volume, vwap, change');
   });

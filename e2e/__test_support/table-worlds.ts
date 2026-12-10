@@ -5,16 +5,21 @@ import {siteFrame} from './site';
 
 export type Stage = {name: string; at: string; holder: (page: Page) => Locator | FrameLocator};
 
-const tablesCard = (page: Page) => {
+const cardAround = (page: Page, frameTitle: string) => {
   const card = page.getByRole('region', {name: 'live aggregations'});
-  const vanillaFrame = card.getByTitle('the living table, in vanilla').contentFrame();
+  const vanillaFrame = card.getByTitle(frameTitle).contentFrame();
   return {
     card,
+    frame: card.getByTitle(frameTitle),
     vanillaFrame,
     ownTables: card.getByRole('table'),
     vanillaTable: vanillaFrame.getByRole('table')
   };
 };
+
+const tablesCard = (page: Page) => cardAround(page, 'the living table, in vanilla');
+
+const columnCard = (page: Page) => cardAround(page, 'the table whose columns move, in vanilla');
 
 const stages: readonly Stage[] = [
   {name: 'react', at: '/ChosenPicachu/demos/tables/resize/?demos-world=react', holder: page => tablesCard(page).card},
@@ -24,7 +29,7 @@ const stages: readonly Stage[] = [
 const columnPart: Stage = {
   name: 'vanilla',
   at: '/ChosenPicachu/demos/tables/column/?demos-world=vanilla',
-  holder: page => tablesCard(page).vanillaFrame
+  holder: page => columnCard(page).vanillaFrame
 };
 
 const columnPartInReact: Stage = {
@@ -53,6 +58,7 @@ export const tableWorlds = {
   stages,
   stagesWith,
   card: tablesCard,
+  columnCard,
   opened,
   columnPart,
   columnPartInReact,
