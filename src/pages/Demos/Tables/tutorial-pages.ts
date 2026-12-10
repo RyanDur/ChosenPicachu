@@ -6,7 +6,7 @@ import {PartPlace, TablePart, tableParts} from './part-pages';
 
 export type Tutorial = keyof typeof tableTutorialListings;
 
-export type ToldInAStory = Exclude<Tutorial, 'column'>;
+type ToldInAStory = Exclude<Tutorial, 'column'>;
 
 type TableTutorials = {
   all: () => readonly Tutorial[];
@@ -16,7 +16,7 @@ type TableTutorials = {
   addressOf: (tutorial: Tutorial) => string;
   ordinalOf: (tutorial: Tutorial) => number;
   placeOf: (tutorial: Tutorial) => PartPlace;
-  storyIdOf: (tutorial: ToldInAStory) => string;
+  storyIdOf: (tutorial: Tutorial) => Maybe<string>;
   fragmentKept: (hash: string) => string;
   at: (pathname: string) => Maybe<Tutorial>;
   movedTo: (pathname: string, hash: string) => Maybe<Tutorial>;
@@ -50,7 +50,9 @@ const retired = new Map<string, readonly Tutorial[]>([['sort', ['column', 'row']
 
 const storiesTold: Partial<Record<Tutorial, string>> = stories;
 
-const fragmentOf = (tutorial: Tutorial): Maybe<string> => maybe(storiesTold[tutorial]).map(id => `#${id}`);
+const storyIdOf = (tutorial: Tutorial): Maybe<string> => maybe(storiesTold[tutorial]);
+
+const fragmentOf = (tutorial: Tutorial): Maybe<string> => storyIdOf(tutorial).map(id => `#${id}`);
 
 const retiredStories = new Map<string, Tutorial>([['#sort-column-story', 'column']]);
 
@@ -93,7 +95,7 @@ export const tableTutorials: TableTutorials = {
     title: tableParts.numbered(ordinalOf(tutorial), named[tutorial]),
     to: addressOf(tutorial)
   }),
-  storyIdOf: tutorial => stories[tutorial],
+  storyIdOf,
   fragmentKept,
   // the server never sees a fragment, so the page a path shows is chosen without one,
   // and only the move after hydration reads it

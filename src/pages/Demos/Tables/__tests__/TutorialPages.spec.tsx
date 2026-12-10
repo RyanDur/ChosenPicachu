@@ -359,7 +359,7 @@ describe('a link saved to an old tables tutorial address', () => {
       render(<TestApp at={old}/>);
 
       expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/row'));
-      expect(appAddress.fragment()).toBe('#sort-row-story');
+      expect(await storyBuilt.sectionAt(appAddress.fragment())).toBe('The trader can move a row');
     });
 
   test('a link saved to the old tutorial address at the column story should land on Move a column, at its top',
