@@ -260,6 +260,25 @@ describe('the three items', () => {
     expect(slideStarts.underway(starts, 'B').orNull()).toBeNull();
   });
 
+  it('slide every item a drop moved from its old place, two places for an item that moved two', () => {
+    const {slideStarts: starts} = afterSliding(threeItems.started('A'), threeItems.dropped('C', some('A')));
+
+    expect(['B', 'C', 'A'].map(item => slideStarts.underway(starts, item).map(({places}) => places).orNull()))
+      .toEqual([1, 1, -2]);
+  });
+
+  it('slide nothing a drop moved when the list jumps', () => {
+    const {slideStarts: starts} = after(threeItems.started('A'), threeItems.dropped('C', some('A')));
+
+    expect(['A', 'B', 'C'].map(item => slideStarts.underway(starts, item).orNull())).toEqual([null, null, null]);
+  });
+
+  it('slide nothing when a drop moves nothing', () => {
+    const {slideStarts: starts} = afterSliding(threeItems.started('A'), threeItems.dropped('C', nothing()));
+
+    expect(['A', 'B', 'C'].map(item => slideStarts.underway(starts, item).orNull())).toEqual([null, null, null]);
+  });
+
   it('keep the slides a drag started when it ends on a drop', () => {
     const {slideStarts: starts} = afterSliding(
       threeItems.started('A'),

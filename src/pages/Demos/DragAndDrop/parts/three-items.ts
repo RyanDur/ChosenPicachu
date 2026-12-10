@@ -116,8 +116,17 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => unions.caseO
   pictureTaken: (): ThreeItems => ({...items, sent: eventsSent.pictureTaken(items.sent)}),
   over: ({on, learned}): ThreeItems => overNeighbor(items, on, learned),
   leftTheList: (): ThreeItems => ({...items, sent: eventsSent.leftTheList(items.sent)}),
-  dropped: ({on, carried}): ThreeItems =>
-    ({...items, order: orderAfter(items, on, carried), sent: eventsSent.droppedOn(items.sent, on)}),
+  dropped: ({on, carried}): ThreeItems => {
+    const order = orderAfter(items, on, carried);
+    return {
+      ...items,
+      order,
+      sent: eventsSent.droppedOn(items.sent, on),
+      slideStarts: items.slidesTheMoved
+        ? slideStarts.begun(items.slideStarts, slideStarts.afterTheDrop(items.order, order))
+        : items.slideStarts
+    };
+  },
   ended: (): ThreeItems => ({
     order: orderAtTheEnd(items),
     readDuringTheDrag: items.readDuringTheDrag,
