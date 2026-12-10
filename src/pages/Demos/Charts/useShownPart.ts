@@ -4,11 +4,11 @@ import {Maybe} from '@ryandur/sand';
 import {ChartPart, chartsBook} from './charts-book';
 
 type ShownPart = {
-  whenShown: (pageOf: (part: ChartPart) => Maybe<ReactElement>, introduction: ReactElement) => ReactElement;
+  whenShown: (pages: Record<ChartPart, () => ReactElement>, pageWithParts: ReactElement) => ReactElement;
 };
 
 const shown = (part: Maybe<ChartPart>): ShownPart => ({
-  whenShown: (pageOf, introduction) => part.mBind(pageOf).orElse(introduction)
+  whenShown: (pages, pageWithParts) => part.map(shownPart => pages[shownPart]()).orElse(pageWithParts)
 });
 
 export const useShownPart = (): ShownPart => shown(chartsBook.shownAt(useLocation().pathname));
