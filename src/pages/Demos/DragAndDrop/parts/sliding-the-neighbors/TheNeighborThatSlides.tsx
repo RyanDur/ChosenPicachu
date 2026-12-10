@@ -124,8 +124,7 @@ export const TheNeighborThatSlides: FC = () => {
           pointer reads as the item itself.</ResultLine>
         {howItMoves === 'slides' && <ResultLine label="For a reader who asks for less motion:">the site’s reset
           shortens every animation to almost nothing, so the item takes its new place at once.</ResultLine>}
-        <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events. Part 7 gives the
-          keyboard the same moves.</ResultLine>
+        <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
     <ExhibitFoot>
