@@ -37,7 +37,7 @@
   }
 }
 
-.sortable .header-cell {
+.fancy-table.sortable .header-cell {
   @media (pointer: coarse) {
     --lifting-row: var(--base-x-9);
 
