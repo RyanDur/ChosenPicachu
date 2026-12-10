@@ -169,8 +169,8 @@ describe('the table tutorials, each on its own page', () => {
   test('the tutorial Move a row should say every row can move, the first and the last included', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await demoPage.findSays(
-      /Two things differ from a column\. Every row can move, the first and the last included/)).toBeVisible();
+    expect(await storyBuilt.saidOutsideTheExamples(/Every row can move, the first and the last included/))
+      .toHaveLength(1);
   });
 
   test('the tutorial Move a row should open on its story card, with the trader’s words', async () => {
