@@ -237,6 +237,16 @@ describe('the story part 4 builds', () => {
     ]);
   });
 
+  test('a press on the story card’s story should leave the card unfocused, since no saved link lands there', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={theStillTablesPage}/>);
+    const card = await storyBuilt.cardOf(theStory);
+
+    await storyBuilt.pressTheStoryOn(card);
+
+    expect(card).not.toHaveFocus();
+  });
+
   test('should say how we will know it is done before it gives the examples', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);

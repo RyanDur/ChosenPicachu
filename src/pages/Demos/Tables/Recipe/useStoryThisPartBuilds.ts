@@ -8,11 +8,13 @@ import {Example, TableStory, tableStories} from './table-stories';
 const storyAt = (page: string): Maybe<TableStory> =>
   maybe(Object.entries(tableStories).find(([name]) => name === page)).map(([, story]) => story);
 
+type StoryCardLanding = {id: string; tabIndex?: -1};
+
 type StoryThisPartBuilds = {
   drawn: (draw: (story: TableStory) => ReactNode) => ReactNode;
   examplesDrawn: (draw: (examples: readonly Example[]) => ReactNode) => ReactNode;
   shownToTheTraderDrawn: (draw: (shown: string) => ReactNode) => ReactNode;
-  linkedIdOr: (madeHere: string) => string;
+  landingOr: (madeHere: string) => StoryCardLanding;
 };
 
 export const useStoryThisPartBuilds = (): StoryThisPartBuilds => {
@@ -22,6 +24,8 @@ export const useStoryThisPartBuilds = (): StoryThisPartBuilds => {
     drawn: draw => story.map(draw).orNull(),
     examplesDrawn: draw => story.mBind(({examples}) => maybe(examples)).map(draw).orNull(),
     shownToTheTraderDrawn: draw => story.mBind(({shownToTheTrader}) => maybe(shownToTheTrader)).map(draw).orNull(),
-    linkedIdOr: madeHere => tutorial.mBind(tableTutorials.storyIdOf).orElse(madeHere)
+    landingOr: madeHere => tutorial.mBind(tableTutorials.storyIdOf)
+      .map((id): StoryCardLanding => ({id, tabIndex: -1}))
+      .orElse({id: madeHere})
   };
 };
