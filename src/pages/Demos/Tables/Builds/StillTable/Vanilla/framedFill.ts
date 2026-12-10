@@ -6,7 +6,6 @@ import {choicesAppliedMessage} from '../../../choicesAppliedMessage';
 import {marketRefusal} from '../..';
 import {Snapshot} from '../table-snapshot';
 import {marketFill} from './fill';
-import {framedMessages} from './framedMessages';
 import {ShownNumbers, ShownNumbersAction, shownNumbers} from './shownNumbers';
 
 type Shown = Store<ShownNumbers, ShownNumbersAction>;
@@ -19,6 +18,9 @@ const show = ({table, status}: Framed, {rows, busy, refused}: Snapshot): void =>
   status.textContent = refused ? marketRefusal : '';
 };
 
+const fromItsPage = ({framed}: Framed, {source, origin}: MessageEvent): boolean =>
+  source === framed.parent && origin === framed.origin;
+
 const obey = ({framed, table}: Framed, shown: Shown, {widths, numbers}: ReaderChoices): void => {
   table.classList.toggle('columns-sized-by-content', widths === 'sized');
   shown.dispatch(shownNumbers.readerChose(numbers));
@@ -26,7 +28,7 @@ const obey = ({framed, table}: Framed, shown: Shown, {widths, numbers}: ReaderCh
 };
 
 const hearing = (framing: Framed, shown: Shown) => (heard: MessageEvent): void => {
-  if (framedMessages.fromItsPage(framing.framed, heard)) {
+  if (fromItsPage(framing, heard)) {
     choicesMessage.heard(heard.data).map(choices => obey(framing, shown, choices));
   }
 };

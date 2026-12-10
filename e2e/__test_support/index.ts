@@ -17,6 +17,7 @@ export {clickWhereItIs, documentScrollY, twoFramesLater} from './scrolling';
 export {siteFrame} from './site';
 export {hydration} from './hydration';
 export {frameReload} from './frameReload';
+export {anotherWindow} from './anotherWindow';
 export {whichCardIsOnTop} from './asking';
 export {feedbackOn, github} from './feedback';
 export {tablesDemo} from './tables';

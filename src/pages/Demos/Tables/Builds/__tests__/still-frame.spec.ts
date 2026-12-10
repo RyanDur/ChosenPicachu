@@ -4,7 +4,7 @@ import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
-import {framedFill, framedMessages} from '../StillTable/Vanilla';
+import {framedFill} from '../StillTable/Vanilla';
 import {stillTable} from '../__test_support/still-table';
 
 const aWindowOfItsOwn = (): Window => {
@@ -52,28 +52,5 @@ describe('the still frame', () => {
     expect(stillTable.numberAt('this hour', 'trades')).toBe('—');
     expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false');
     expect(stillTable.lineUnder()).toHaveTextContent('');
-  });
-});
-
-describe('a message the still frame hears', () => {
-  test('should be from its page when its own page sends it', () => {
-    const framed = aWindowOfItsOwn();
-
-    expect(framedMessages.fromItsPage(framed, new MessageEvent('message', {origin: framed.origin, source: framed.parent}))).toBe(true);
-  });
-
-  test('should not be from its page when another origin sends it', () => {
-    const framed = aWindowOfItsOwn();
-
-    expect(framedMessages.fromItsPage(framed, new MessageEvent('message', {origin: 'https://elsewhere.example', source: framed.parent})))
-      .toBe(false);
-  });
-
-  test('should not be from its page when another window of the same origin sends it', () => {
-    const framed = aWindowOfItsOwn();
-    const anotherWindow = aWindowOfItsOwn();
-
-    expect(framedMessages.fromItsPage(framed, new MessageEvent('message', {origin: framed.origin, source: anotherWindow})))
-      .toBe(false);
   });
 });

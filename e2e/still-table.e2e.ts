@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {frameReload, market, pillSwitch, siteFrame, stillTables, stoppedClock} from './__test_support';
+import {anotherWindow, frameReload, market, pillSwitch, siteFrame, stillTables, stoppedClock} from './__test_support';
 
 test('a reader of the still table in React finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
@@ -28,6 +28,16 @@ test('a reader of the still table in Vanilla meets the frame once it has applied
 
   await expect(vanilla.shown).toBeVisible();
   await expect(vanilla.drawnInThePage).toHaveCount(0);
+});
+
+test('a reader of the still table in Vanilla keeps the numbers they chose when another window tells the frame other choices', async ({page}) => {
+  const vanilla = stillTables.vanilla(page);
+  await vanilla.open('dealt');
+  await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
+
+  await anotherWindow(page).tells(vanilla.shown, {widths: 'dealt', numbers: 'set-2'});
+
+  await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
 });
 
 test('a reader of the still table in Vanilla who reloads the frame finds their choices applied again, with no wait to run out', async ({page}) => {
