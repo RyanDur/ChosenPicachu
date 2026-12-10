@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {landingList} from './__test_support';
+import {landingList, pillSwitch} from './__test_support';
 
 const makingRoom = 'demos/drag-and-drop/making-room/';
 
@@ -65,6 +65,32 @@ test('a list that makes room on the drop takes the new order once, at the releas
 
   await expect(list.eventsSent).toHaveText(/drop on C → dragend$/);
   await expect(list.items).toHaveText(['B', 'C', 'A']);
+});
+
+test('a list that makes room on the drop starts fresh, its order and its events, when the reader switches to as we hover', async ({page}) => {
+  await page.goto(`${makingRoom}?demos-makes-room=drop`);
+  const list = landingList(page, 'The list that makes room');
+  await (await list.holdOver('A', 'C')).letGo();
+  await expect(list.items).toHaveText(['B', 'C', 'A']);
+
+  await pillSwitch(page, 'The list makes room').choose('as we hover');
+
+  await expect(list.items).toHaveText(['A', 'B', 'C']);
+  await expect(list.eventsSent).toHaveText(/^Events the browser sent\s*none yet$/);
+});
+
+test('a list that makes room on the drop starts fresh when the reader switches away and back', async ({page}) => {
+  await page.goto(`${makingRoom}?demos-makes-room=drop`);
+  const list = landingList(page, 'The list that makes room');
+  const choice = pillSwitch(page, 'The list makes room');
+  await (await list.holdOver('A', 'C')).letGo();
+  await expect(list.items).toHaveText(['B', 'C', 'A']);
+  await choice.choose('as we hover');
+
+  await choice.choose('on the drop');
+
+  await expect(list.items).toHaveText(['A', 'B', 'C']);
+  await expect(list.eventsSent).toHaveText(/^Events the browser sent\s*none yet$/);
 });
 
 const whatDragoverRead = {

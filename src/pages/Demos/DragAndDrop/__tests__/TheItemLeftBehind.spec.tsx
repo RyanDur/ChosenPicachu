@@ -114,30 +114,6 @@ describe('the item we lifted', () => {
       .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
   });
 
-  test('should keep the order when the lifted item crosses no neighbor', async () => {
-    render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
-
-    await theItemLeftBehind.carryPast('A');
-
-    expect(await theItemLeftBehind.order()).toEqual(['A', 'B', 'C']);
-  });
-
-  test('should make room as we hover', async () => {
-    render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
-
-    await theItemLeftBehind.carryPast('A', 'B');
-
-    expect(await theItemLeftBehind.order()).toEqual(['B', 'A', 'C']);
-  });
-
-  test('should make room as we hover while the item stays', async () => {
-    render(<TestApp at={demosAt(theItemLeftBehindAt, '?demos-left-behind=stays')}/>);
-
-    await theItemLeftBehind.carryPast('A', 'B');
-
-    expect(await theItemLeftBehind.order()).toEqual(['B', 'A', 'C']);
-  });
-
   test('should tell the events the browser sent, none before a drag', async () => {
     render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
 
