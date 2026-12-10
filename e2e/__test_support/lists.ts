@@ -6,6 +6,7 @@ import {fingertipMiss} from './finger';
 import {assertionPatience} from './patience';
 import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
+import type {Point} from './point';
 
 type Carried = {
   readonly carryOnTo: (onto: string) => Promise<void>;
@@ -28,14 +29,14 @@ export const sortableList = (page: Page) => {
     await grip.waitFor({timeout: assertionPatience});
     return grip;
   };
-  const middleOf = async (target: Locator): Promise<{x: number; y: number}> => {
+  const middleOf = async (target: Locator): Promise<Point> => {
     await list.scrollIntoViewIfNeeded();
     const box = await boxOf(target, 'the list never stood');
     return {x: box.x + box.width / 2, y: box.y + box.height / 2};
   };
   // the middle of a seat is where the list decides whether a carried item has passed it, and engines round it either
   // way
-  const pastTheMiddleOf = async (target: Locator, from: {x: number; y: number}): Promise<{x: number; y: number}> => {
+  const pastTheMiddleOf = async (target: Locator, from: Point): Promise<Point> => {
     const middle = await middleOf(target);
     const box = await boxOf(target, 'the list never stood');
     const along = (start: number, size: number, coming: number, center: number): number =>
@@ -102,7 +103,7 @@ export const sortableList = (page: Page) => {
       // CI's WebKit log showed a move onto an element the eager list has just put under the pointer fires dragenter
       // and no dragover. The nudges go across the carry, not along it: along it, an aim that lands a pixel inside the
       // edge of the item's letter crosses that edge on every nudge, and each crossing is a dragenter again.
-      const acrossTheCarry = (nudge: number): {x: number; y: number} =>
+      const acrossTheCarry = (nudge: number): Point =>
         Math.abs(to.x - from.x) > Math.abs(to.y - from.y) ? {x: to.x, y: to.y + nudge} : {x: to.x + nudge, y: to.y};
       await nudgeUntilADragoverIsHeard(page, list, 'within', [1, 0, 1, 0, 1, 0, 1, 0].map(acrossTheCarry));
       let pointer = acrossTheCarry(1);

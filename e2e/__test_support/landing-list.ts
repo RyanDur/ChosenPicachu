@@ -6,6 +6,7 @@ import {siteFrame} from './site';
 import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
 import {stepUntilTheOrderChanges} from './stepUntilTheOrderChanges';
+import type {Point} from './point';
 
 type HeldOver = {
   readonly carryOnTo: (item: string) => Promise<void>;
@@ -27,7 +28,7 @@ export const landingList = (page: Page, name: ExhibitName) => {
   const items = theWindow.getByRole('listitem');
   const itemNamed = (name: string): Locator => items.filter({hasText: new RegExp(`^${name}$`)});
   const eventsSent = theWindow.getByRole('paragraph').filter({hasText: /^Events the browser sent/});
-  const middleOf = async (item: Locator): Promise<{x: number; y: number}> => {
+  const middleOf = async (item: Locator): Promise<Point> => {
     const box = await boxOf(item, 'the item never stood');
     return {x: box.x + box.width / 2, y: box.y + box.height / 2};
   };

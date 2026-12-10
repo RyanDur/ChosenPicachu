@@ -1,8 +1,7 @@
 import type {FrameLocator, Locator, Page} from '@playwright/test';
 import {siteFrame} from './site';
 import {type Box, boxOf} from './box';
-
-type Point = {x: number; y: number};
+import type {Point} from './point';
 
 const centerOf = ({x, y, width, height}: Box): Point => ({x: x + width / 2, y: y + height / 2});
 
