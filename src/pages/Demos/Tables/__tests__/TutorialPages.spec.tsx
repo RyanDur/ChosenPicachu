@@ -15,14 +15,14 @@ describe('the table tutorials, each on its own page', () => {
     expect(await aggregations.framedBy('A column the trader can move')).toBeInTheDocument();
   });
 
-  test('should show Order the rows by a measure the table standing still, until that tutorial builds its own',
+  test('should show the tutorial Order the rows by a measure the table standing still, until that tutorial builds its own',
     async () => {
       render(<TestApp at={demosAt('tables/menu')}/>);
 
       expect(await tablesTab.stillTableFramedBy('The table, standing still')).toBeInTheDocument();
     });
 
-  test('should show the market’s numbers in Order the rows by a measure’s still table, whatever the set',
+  test('should show the market’s numbers in the still table of Order the rows by a measure, whatever set the address carries',
     async () => {
       tradeHistoryAnswers(recentTradesNewestFirst);
       render(<TestApp at={demosAt('tables/menu', '?demos-world=react&demos-numbers=set-2')}/>);
@@ -99,7 +99,7 @@ describe('the table tutorials, each on its own page', () => {
     expect(await tablesTab.place()).toHaveTextContent('Tables · part 8 of 9');
   });
 
-  test('the first tutorial’s page should lead back to Watch the market live and on to the next tutorial, build carried',
+  test('the first tutorial’s page should lead back to the part Watch the market live and on to the next tutorial, with the build carried',
     async () => {
       render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
 
@@ -126,7 +126,7 @@ describe('the table tutorials, each on its own page', () => {
     ]);
   });
 
-  test('a tutorial’s page should link to Watch the market live, where it starts, build carried and both stories open',
+  test('a tutorial’s page should link to the part Watch the market live, where it starts, with the build carried and both stories open',
     async () => {
       const from = demosAt('tables/menu', '?demos-world=vanilla');
       render(<TestApp at={from}/>);
@@ -330,7 +330,7 @@ describe('a link saved to an old tables tutorial address', () => {
       .toBe(demosAt('tables/resize', '?demos-world=vanilla&note=a%26b&col=a&col=b'));
   });
 
-  test('a link saved to the retired sort address should carry the desk on to Move a column, its commas plain',
+  test('a link saved to the retired sort address should carry the reader’s desk on to Move a column, with the desk’s commas plain',
     async () => {
       const old = demosAt('tables/sort', '?charts=candles,price');
       render(<TestApp at={old}/>);
@@ -362,7 +362,7 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(appAddress.fragment()).toBe('');
   });
 
-  test('a link saved to an old tutorial address that names a story should land on the tutorial without the story',
+  test('a link saved to an old tutorial address that names a story should land on the tutorial’s page without the story',
     async () => {
       const old = demosAt('tables', '?tut=sort&sort=column');
       render(<TestApp at={old}/>);
@@ -386,7 +386,7 @@ describe('a link saved to an old tables tutorial address', () => {
       expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/column'));
     });
 
-  test('a link to the old tutorial address with an untold story open before the row story should land on Move a row',
+  test('a link saved to the old tutorial address with a story it never told open before the row story should land on the tutorial that tells the row story',
     async () => {
       const old = demosAt('tables', '?tut=sort&sort=foo,row');
       render(<TestApp at={old}/>);
@@ -417,7 +417,7 @@ describe('a link saved to an old tables tutorial address', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu'));
   });
 
-  test('a link saved to the old tutorial address at the row story should land on Move a row, at the story',
+  test('a link saved to the old tutorial address at the row story should land on the tutorial that tells it, at the story',
     async () => {
       const old = demosAt('tables', '?tut=sort#sort-row-story');
       render(<TestApp at={old}/>);

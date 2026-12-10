@@ -178,7 +178,7 @@ describe('the stories the table is sliced into', () => {
       expect.stringMatching(/^Stories 4 and 5 answer the same need: what matters most on top\. /));
   });
 
-  test('after the cards, the slices’ page should say how each story ends, against the trader’s wish not to wait',
+  test('after the cards, the slices’ page should say how each story ends, checked against the trader’s wish not to wait',
     async () => {
       render(<TestApp at={theSlicesPage}/>);
 
