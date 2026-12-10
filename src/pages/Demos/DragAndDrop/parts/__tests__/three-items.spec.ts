@@ -230,4 +230,22 @@ describe('the three items', () => {
     expect(order).toEqual(['A', 'C', 'B']);
   });
 
+  it('drop the slides a drag started when it ends without a drop and the order goes back', () => {
+    const {slideStarts: starts} = afterSliding(
+      threeItems.started('A'),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.ended);
+
+    expect(slideStarts.underway(starts, 'B').orNull()).toBeNull();
+  });
+
+  it('keep the slides a drag started when it ends on a drop', () => {
+    const {slideStarts: starts} = afterSliding(
+      threeItems.started('A'),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.dropped('A', nothing()),
+      threeItems.ended);
+
+    expect(slideStarts.underway(starts, 'B').map(({places}) => places).orNull()).toBe(1);
+  });
 });
