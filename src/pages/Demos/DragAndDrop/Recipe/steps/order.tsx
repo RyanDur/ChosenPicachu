@@ -1,7 +1,8 @@
 import {FC} from 'react';
-import {Codes, Says, Snippet, Step, StepHeading, Steps, Story, Tell, Want, Words, carve, Sample, lines} from '../../../Recipe';
+import {Codes, Says, Snippet, Step, StepHeading, Steps, Story, Tell, Want, Words, carve, lines} from '../../../Recipe';
+import {sources} from './sources';
 
-export const StraightToOrder: FC<{gripSource: Sample}> = ({gripSource}) =>
+export const StraightToOrder: FC = () =>
   <Story titleId="native-keyboard-story"
     can="The user can arrange the list from the keyboard"
     soThat="the keys go straight to the order">
@@ -20,8 +21,8 @@ export const StraightToOrder: FC<{gripSource: Sample}> = ({gripSource}) =>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
-            ...carve.unit(gripSource, 'const steps'), lines.blank,
-            ...carve.unit(gripSource, 'onKeyDown={event =>')
+            ...carve.unit(sources.grip, 'const steps'), lines.blank,
+            ...carve.unit(sources.grip, 'onKeyDown={event =>')
           ]}/>
         </Codes>
       </Step>
