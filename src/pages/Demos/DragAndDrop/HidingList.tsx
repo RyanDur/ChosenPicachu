@@ -12,7 +12,7 @@ type Props = {
   list: Set<string>;
 };
 
-export const HideAnimatedList: FC<Props> = ({list}) => {
+export const HidingList: FC<Props> = ({list}) => {
   const [sort, dispatch] = useReducer(dragSort.reduce, {items: list}, dragSort.initial);
 
   return <dragSorting.Provider value={[sort, dispatch]}>

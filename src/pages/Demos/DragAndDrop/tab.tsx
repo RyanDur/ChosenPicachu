@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import {HideAnimatedList} from './HideAnimatedList';
-import {KeepAnimatedList} from './KeepAnimatedList';
+import {HidingList} from './HidingList';
+import {KeepingList} from './KeepingList';
 import {ListTutorials} from './Tutorials';
 import {DragSortIntroduction} from './Introduction';
 import {ThreeItemsToPutInOrder} from './ThreeItemsToPutInOrder';
@@ -14,7 +14,7 @@ import {ExhibitRank} from '../Exhibit';
 import {useControls} from '../Controls';
 import {ListControls} from './ListControls';
 
-const lists = {keep: KeepAnimatedList, hide: HideAnimatedList};
+const lists = {keep: KeepingList, hide: HidingList};
 
 const {listItemThatDrags} = dragSortBook;
 const part = {
