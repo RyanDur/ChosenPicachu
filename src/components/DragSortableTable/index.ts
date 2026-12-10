@@ -1,6 +1,7 @@
 export {Column} from './Column';
 export {DraggableColumn} from './DraggableColumn';
 export {RowHeader} from './RowHeader';
+export {PlainRowHeader} from './PlainRowHeader';
 export {Cell} from './Cell';
 export {Headers} from './Headers';
 export {Row} from './Row';

@@ -79,6 +79,7 @@ export const aggregations = {
     maybe(within(card()).getAllByRole('definition')[
       within(card()).getAllByRole('term').findIndex(({textContent}) => textContent === label)])
       .map(({textContent}) => textContent).orElse(''),
+  buttons: (): string[] => within(card()).queryAllByRole('button', {hidden: true}).map(button => computeAccessibleName(button)),
   sort: async (measure: string, direction: 'ascending' | 'descending'): Promise<void> =>
     userEvent.click(within(within(card()).getByLabelText(`sort ${measure} by`)).getByRole('button', {name: direction, hidden: true}))
 };
