@@ -9,10 +9,8 @@
     padding: var(--base-x-2);
   }
 
-  .two-choices {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--base-x-4) var(--base-x-2);
+  &.two-choices > .pill-glider {
+    grid-column: auto;
     margin-block-start: var(--room-for-a-drawn-legend);
   }
 

@@ -134,7 +134,7 @@ export const TheNeighborThatSlides: FC = () => {
   const {verdict, how} = told[room][howItMoves];
 
   return <Exhibit name="The neighbor that slides">
-    <figure className="drag-exhibit code-beside-window field">
+    <figure className="drag-exhibit code-beside-window field two-choices">
       <p className="paragraph">When the order changes, every item that moved is in its new place on the next frame. A
         jump is hard to follow, so we let it slide.</p>
       <p className="paragraph">A keyframe animation does the slide. An <code className="monospaced">@keyframes</code> rule
@@ -143,12 +143,12 @@ export const TheNeighborThatSlides: FC = () => {
         belongs.</p>
       <p className="paragraph">Where it starts is a number of places away, such as 1, -1 or -2, kept in a custom
         property, a value the style sheet can read. <code className="monospaced">--base</code> is the gap between two items.</p>
-      <section className="two-choices"><LegendDrawn.Provider value={true}>
+      <LegendDrawn.Provider value={true}>
         <PillGlider label="The list makes room" name="makes-room" choices={makingRoomChoices} chosen={room}
           onChosen={chooseRoom}/>
         <PillGlider label="An item that changes place" name="changes-place" choices={choices} chosen={howItMoves}
           onChosen={choose}/>
-      </LegendDrawn.Provider></section>
+      </LegendDrawn.Provider>
       <ThreeItemsBehavior.Provider value={behaviors[room][howItMoves]}><ThreeItemsContext>
         <ThreeItemsWindow/>
         <Snippet label="CSS" lines={styles[howItMoves]}/>
