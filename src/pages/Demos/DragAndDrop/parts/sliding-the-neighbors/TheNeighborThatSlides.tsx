@@ -82,7 +82,7 @@ const scripts: Record<ChangesPlace, Line[]> = {
     lines.plain('  move(lifted, item.textContent);'),
     ...lines.marked([
       lines.plain('  const from = neighborComesFirst ? -1 : 1;'),
-      lines.plain('  item.style.setProperty(\'--starts-places-right\', from);'),
+      lines.plain('  item.style.setProperty(\'--starts-places-right\', String(from));'),
       lines.plain('  item.classList.add(\'sliding-in\');')
     ]),
     lines.plain('}'),
