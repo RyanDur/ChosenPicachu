@@ -1,5 +1,6 @@
 import type {Page} from '@playwright/test';
 import type {Point} from './point';
+import {assertionPatience} from './patience';
 
 type StepsTaken = {
   readonly orderChanged: boolean;
@@ -17,6 +18,11 @@ export const stepUntilTheOrderChanges = async (
     const stoppedAt = {x: from.x + (to.x - from.x) * step / steps, y: from.y + (to.y - from.y) * step / steps};
     await page.mouse.move(stoppedAt.x, stoppedAt.y);
     if ((await order()).join() !== orderBefore) return {orderChanged: true, orderBefore, stoppedAt};
+  }
+  // a dragover's trade is drawn after the event, so the last step's trade can land after its read
+  const giveUpAt = Date.now() + assertionPatience;
+  while (Date.now() < giveUpAt) {
+    if ((await order()).join() !== orderBefore) return {orderChanged: true, orderBefore, stoppedAt: to};
   }
   return {orderChanged: false, orderBefore, stoppedAt: to};
 };
