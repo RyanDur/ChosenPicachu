@@ -1,8 +1,13 @@
 import {nothing, some} from '@ryandur/sand';
 import {Happened, threeItems} from '../three-items';
 import {eventsSent} from '../events-sent';
+import {slideStarts} from '../../slide-starts';
 
-const after = (...happenings: Happened[]) => happenings.reduce(threeItems.next, threeItems.untouched);
+const after = (...happenings: Happened[]) =>
+  happenings.reduce((items, happened) => threeItems.next(items, happened, false), threeItems.untouched);
+
+const afterSliding = (...happenings: Happened[]) =>
+  happenings.reduce((items, happened) => threeItems.next(items, happened, true), threeItems.untouched);
 
 const box = {left: 100, width: 80};
 
@@ -174,5 +179,38 @@ describe('the three items', () => {
     const {sent} = after(threeItems.started('A'), threeItems.pictureTaken, threeItems.started('B'));
 
     expect(eventsSent.itemPictured(sent).orNull()).toBeNull();
+  });
+
+  it('slide the crossed neighbor from the place the item left, when the list slides', () => {
+    const {slideStarts: starts} =
+      afterSliding(threeItems.started('A'), threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}));
+
+    expect(slideStarts.underway(starts, 'B').map(({places}) => places).orNull()).toBe(1);
+  });
+
+  it('slide nothing when the list jumps', () => {
+    const {slideStarts: starts} =
+      after(threeItems.started('A'), threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}));
+
+    expect(slideStarts.underway(starts, 'B').orNull()).toBeNull();
+  });
+
+  it('trade nothing over a neighbor still sliding', () => {
+    const {order} = afterSliding(
+      threeItems.started('A'),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(159, 0)}));
+
+    expect(order).toEqual(['B', 'A', 'C']);
+  });
+
+  it('trade again over a neighbor once its slide has ended', () => {
+    const {order} = afterSliding(
+      threeItems.started('A'),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.slid('B'),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(159, 0)}));
+
+    expect(order).toEqual(['A', 'B', 'C']);
   });
 });
