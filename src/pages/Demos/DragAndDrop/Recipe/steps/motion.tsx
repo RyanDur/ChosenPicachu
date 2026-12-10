@@ -25,7 +25,7 @@ export const SlideCrossed: FC = () => {
         a <TabLink to={DemoTopics.accordions}>custom property</TabLink>, a value the style sheet can read. <code className="monospaced">--starts-places-right</code> says how many places to the right of its new place the
         item starts: 1 when it starts from the right, -1 when it starts from the left. Both directions share the one
         keyframe. It reads the number with <code className="monospaced">var()</code>.</Says>
-      <Says>The list’s rule sets how long the slide runs from <code
+      <Says>The slide’s rule sets how long it runs from <code
         className="monospaced">--swap-slide-duration</code>, a custom property in the site’s timing style sheet that
         holds 0.15s.</Says>
       <Says>The slide has two names, <code className="monospaced">sliding-in</code> and <code className="monospaced">sliding-in-again</code>, and both run the same keyframes. A new start moves the item
