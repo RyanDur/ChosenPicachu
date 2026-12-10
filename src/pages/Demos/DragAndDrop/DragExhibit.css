@@ -12,7 +12,8 @@
   .two-choices {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--base-x-2);
+    gap: calc(var(--room-for-a-drawn-legend) + var(--base)) var(--base-x-2);
+    margin-block-start: var(--room-for-a-drawn-legend);
   }
 
   .events-sent {
