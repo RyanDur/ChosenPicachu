@@ -1,6 +1,6 @@
 import {Children, FC, isValidElement, PropsWithChildren, ReactNode} from 'react';
 import {Steps} from './Steps';
-import {StepsInTheFold} from './StepsInTheFold';
+import {StepsCounted} from './StepsCounted';
 
 const stepsIn = (children: ReactNode): number =>
   Children.toArray(children).reduce<number>((count, child) => {
@@ -12,11 +12,5 @@ const stepsIn = (children: ReactNode): number =>
     return count;
   }, 0);
 
-type Folded = PropsWithChildren<{titleId: string; open?: boolean}>;
-
-export const FoldedSteps: FC<Folded> = ({titleId, open, children}) =>
-  <li tabIndex={-1}>
-    <details className="arc" open={open} aria-labelledby={titleId}>
-      <StepsInTheFold value={stepsIn(children)}>{children}</StepsInTheFold>
-    </details>
-  </li>;
+export const CountedSteps: FC<PropsWithChildren> = ({children}) =>
+  <StepsCounted value={stepsIn(children)}>{children}</StepsCounted>;

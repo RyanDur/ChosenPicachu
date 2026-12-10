@@ -170,7 +170,7 @@ const gestureCodes: Record<World, ReactNode> = {
 
 const WidenSteps: FC = () => {
   const {world} = useControls();
-  return <StepsOneAtATime tutorial="resize">
+  return <StepsOneAtATime>
     <Tell>The ledger is the table’s record of each column’s share of the width.</Tell>
     <TheImplementation/>
     <Tell>I could resize with absolute pixel widths, but one drag would break the
