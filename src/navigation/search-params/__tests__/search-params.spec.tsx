@@ -189,16 +189,21 @@ const NextPage: FC = () => {
   return <CarriedLink to={addressWith({page: 2}, '/')}>Next</CarriedLink>;
 };
 
+const SameTabLink: FC = () => {
+  const {addressWith} = useDecodedSearchParams({page: numberParam, tab: schema.string});
+  return <CarriedLink to={addressWith({tab: 'met', page: undefined}, '/')}>The Met</CarriedLink>;
+};
+
 const SameTab: FC = () => {
   const {keep} = useDecodedSearchParams({page: numberParam, tab: schema.string});
-  return <button type="button" onClick={() => keep({tab: 'met', page: undefined}, {at: '/met'})}>
+  return <button type="button" onClick={() => keep({tab: 'met', page: undefined}, {to: '/met'})}>
     The Met
   </button>;
 };
 
 const NoSearch: FC = () => {
   const {without} = useDecodedSearchParams({search: schema.string});
-  return <button type="button" onClick={() => without(['search'], {at: '/elsewhere'})}>Clear</button>;
+  return <button type="button" onClick={() => without(['search'], {to: '/elsewhere'})}>Clear</button>;
 };
 
 describe('a link built from the shown address', () => {
@@ -207,6 +212,13 @@ describe('a link built from the shown address', () => {
 
     await userEvent.click(await screen.findByRole('link', {name: 'Next'}));
     expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard&page=2$/);
+  });
+
+  it('should keep the value of a name it is given no value for', async () => {
+    render(<TestApp at="/?tab=harvard&page=3"><SameTabLink/></TestApp>);
+
+    await userEvent.click(await screen.findByRole('link', {name: 'The Met'}));
+    expect(appAddress.search()).toHaveTextContent(/^\?tab=met&page=3$/);
   });
 });
 

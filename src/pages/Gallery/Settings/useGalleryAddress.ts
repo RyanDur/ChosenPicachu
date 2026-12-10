@@ -8,7 +8,7 @@ export const useGalleryAddress = () => {
   const {keep, without} = useGallery();
 
   return {
-    update: (chosen: Parameters<typeof keep>[0], options?: NavigateOptions) => keep(chosen, {...options, at: gallery}),
-    remove: (names: string[], options?: NavigateOptions) => without(names, {...options, at: gallery})
+    choose: (chosen: Parameters<typeof keep>[0], options?: NavigateOptions) => keep(chosen, {...options, to: gallery}),
+    leaveOut: (names: string[], options?: NavigateOptions) => without(names, {...options, to: gallery})
   };
 };

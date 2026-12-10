@@ -51,7 +51,7 @@ const MuseumRow: FC = () => {
   const choice = useId();
   const chosen = ({currentTarget}: ChangeEvent<HTMLSelectElement>) =>
     maybe(sourceParam.decode(currentTarget.value)).map(picked => {
-      address.update({'gallery-tab': picked, 'gallery-page': opening.page});
+      address.choose({'gallery-tab': picked, 'gallery-page': opening.page});
       pageFieldShows(opening.page)(currentTarget);
     });
   return <>
@@ -75,8 +75,8 @@ const SearchRow: FC = () => {
   const options = useId();
 
   const sent = (input: HTMLInputElement) => {
-    if (input.value === '') address.remove(['gallery-search', 'gallery-page']);
-    else address.update({'gallery-search': input.value, 'gallery-page': opening.page});
+    if (input.value === '') address.leaveOut(['gallery-search', 'gallery-page']);
+    else address.choose({'gallery-search': input.value, 'gallery-page': opening.page});
     pageFieldShows(opening.page)(input);
   };
 
@@ -118,7 +118,7 @@ const SizeRow: FC = () => {
   const fieldId = useId();
   const sending = sendingNumber(size, (perPage, input) => {
     const pageSent = pages.withinTheEnd(page, perPage, pagination);
-    address.update({'gallery-size': perPage, 'gallery-page': pageSent}, scrolledToTheTop);
+    address.choose({'gallery-size': perPage, 'gallery-page': pageSent}, scrolledToTheTop);
     pageFieldShows(pageSent)(input);
   });
 
@@ -137,7 +137,7 @@ const PageRow: FC = () => {
   const address = useGalleryAddress();
   const fieldId = useId();
   const shown = pages.shown(page, pagination);
-  const goTo = (to: number) => address.update({'gallery-page': to}, scrolledToTheTop);
+  const goTo = (to: number) => address.choose({'gallery-page': to}, scrolledToTheTop);
 
   return <>
     <label className="settings-label field bold" htmlFor={fieldId}>Page</label>

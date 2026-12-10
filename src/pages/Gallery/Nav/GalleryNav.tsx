@@ -31,7 +31,7 @@ export const GalleryNav: FC<Props> = ({id}) => {
         className="page prev field attentive bold">
         <span className="off-screen-on-a-phone">previous page</span>
       </CarriedLink> </>}
-    {pages.counted(pagination).whenCounted(totalPages =>
+    {pages.counted(pagination).when(totalPages =>
       <output className="info field">
         Page {currentPage.toLocaleString()} of {totalPages.toLocaleString()}
       </output>)}

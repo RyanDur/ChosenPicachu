@@ -11,7 +11,7 @@ const last = (pagination: Maybe<Pagination>): Maybe<number> =>
 export const pages = {
   last,
   counted: (pagination: Maybe<Pagination>) => ({
-    whenCounted: <T>(shown: (totalPages: number) => T): T | null => last(pagination).map(shown).orNull()
+    when: <T>(shown: (totalPages: number) => T): T | null => last(pagination).map(shown).orNull()
   }),
   shown: (page: number, pagination: Maybe<Pagination>): number =>
     pagination.map(({totalPages}) => Math.min(page, Math.max(totalPages, limits.firstPage))).orElse(page),
