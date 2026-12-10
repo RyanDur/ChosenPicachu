@@ -104,7 +104,7 @@ describe('the measured height, on its own page', () => {
 
   test('should show, with exclusive chosen, what the closed fold "How this page builds it" holds once its bar is pressed', async () => {
     render(<TestApp at={demosAt(measuredHeight, '?demos-fold-type=exclusive')}/>);
-    const fold = recipeFolds.story(await explanation.part('The measured height'), 'How this page builds it');
+    const fold = recipeFolds.fold(await explanation.part('The measured height'), 'How this page builds it');
     const depth = explanation.runsIn(fold)[0];
     expect(depth).not.toBeVisible();
 

@@ -39,7 +39,7 @@ describe('the top layer', () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
     const tutorial = await zIndexTab.findFeatureStories();
 
-    const many = recipeFolds.story(tutorial, 'The user can have multiple banners');
+    const many = recipeFolds.fold(tutorial, 'The user can have multiple banners');
     expect(many).toHaveTextContent('the stack grows downward, so the track is a row.');
 
     await zIndexTab.choose(tutorial, 'stack', 'Left');
@@ -95,7 +95,7 @@ describe('the banner tutorial’s walked-through story', () => {
 
     expect(outOfReadingOrder([
       await zIndexTab.findBannerExhibit(),
-      recipeFolds.story(tutorial, 'The user sees the news over the page')
+      recipeFolds.fold(tutorial, 'The user sees the news over the page')
     ])).toEqual([]);
   });
 });
@@ -105,7 +105,7 @@ describe('the banner tutorial’s first story', () => {
 
   test('should link the first story up to Why 9999 still loses, Why a fixed banner still loses and What else forms a stacking context', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
-    const news = recipeFolds.story(await zIndexTab.findFeatureStories(), story);
+    const news = recipeFolds.fold(await zIndexTab.findFeatureStories(), story);
 
     expect(explanation.linkNamed(news, 'Why 9999 still loses')).toHaveAttribute('href', demosAt('z-index/why-9999-still-loses'));
     expect(explanation.linkNamed(news, 'Why a fixed banner still loses')).toHaveAttribute('href', demosAt('z-index/why-a-fixed-banner-still-loses'));

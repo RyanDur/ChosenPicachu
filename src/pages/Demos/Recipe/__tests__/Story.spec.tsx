@@ -4,7 +4,7 @@ import {render, waitFor} from '@testing-library/react';
 import {Step, StepHeading, Steps, Stories, Story} from '@pages/Demos/Recipe';
 import {recipeFolds} from '@pages/Demos/Recipe/__test_support';
 
-const card = (title: string): HTMLElement => recipeFolds.story(document.body, title);
+const card = (title: string): HTMLElement => recipeFolds.fold(document.body, title);
 
 describe('a story card', () => {
   test('counts the steps its build lists', () => {
