@@ -157,6 +157,12 @@ export const pages: readonly SitePage[] = [
   {name: 'making room', path: 'demos/drag-and-drop/making-room/', ready: 'main', budgeted: true},
   {name: 'the item left behind', path: 'demos/drag-and-drop/the-item-left-behind/', ready: 'main', budgeted: true},
   {name: 'sliding the neighbors', path: 'demos/drag-and-drop/sliding-the-neighbors/', ready: 'main', budgeted: true},
+  {
+    name: 'the same moves from the keyboard',
+    path: 'demos/drag-and-drop/the-same-moves-from-the-keyboard/',
+    ready: 'main',
+    budgeted: true
+  },
   {name: 'users', path: 'users/', ready: 'table', budgeted: true},
   {
     name: 'gallery',

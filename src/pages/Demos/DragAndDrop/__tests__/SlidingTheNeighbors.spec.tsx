@@ -8,10 +8,10 @@ import {slidingTheNeighbors} from '@pages/Demos/DragAndDrop/__test_support';
 const slidingTheNeighborsAt = 'drag-and-drop/sliding-the-neighbors';
 
 describe('the drag sort tab’s sixth part, sliding the neighbors, on its own page', () => {
-  test('should say in its head that it is part 6 of 6', async () => {
+  test('should say in its head that it is part 6 of 7', async () => {
     render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
 
-    expect(await slidingTheNeighbors.place()).toHaveTextContent('Drag sort · part 6 of 6');
+    expect(await slidingTheNeighbors.place()).toHaveTextContent('Drag sort · part 6 of 7');
   });
 
   test('should be the current part in the parts list', async () => {
@@ -28,12 +28,12 @@ describe('the drag sort tab’s sixth part, sliding the neighbors, on its own pa
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-item-left-behind'));
   });
 
-  test('should lead on to the charts tab', async () => {
+  test('should lead on to the same moves from the keyboard', async () => {
     render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
 
-    await pageFoot.follow('Next tab: Charts');
+    await pageFoot.follow('Next: 7. The same moves from the keyboard');
 
-    expect(appAddress.shown()).toBe(demosAt('charts'));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
   });
 });
 
