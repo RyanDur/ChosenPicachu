@@ -1,5 +1,6 @@
 import {Exchange} from '../../../../Market';
 import stillCss from '../../still-table.css?frame';
+import tickingCss from '../../../ticking.css?frame';
 import tradePathCss from '../../../Recipe/TradePath.css?frame';
 import liveHtml from './live-table.html?raw';
 import liveTableCss from './live-table.css?frame';
@@ -9,7 +10,7 @@ import {frameScaffold} from '../../../Frame';
 import {liveTableFrame} from './live-table-frame';
 
 const sheets: readonly Sheet[] = [
-  ...siteSheets, {name: 'still-table.css', css: stillCss}, {name: 'TradePath.css', css: tradePathCss},
+  ...siteSheets, {name: 'still-table.css', css: stillCss}, {name: 'ticking.css', css: tickingCss}, {name: 'TradePath.css', css: tradePathCss},
   {name: 'live-table.css', css: liveTableCss}
 ];
 

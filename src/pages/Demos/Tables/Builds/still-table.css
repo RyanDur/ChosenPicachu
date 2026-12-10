@@ -47,16 +47,3 @@
     }
   }
 }
-
-@media (forced-colors: active) {
-  .still-table:has([data-ticked]) {
-    .body .cell {
-      height: calc(2lh + 2 * var(--base-x-1_25));
-    }
-
-    [data-ticked] > .off-screen {
-      position: static;
-      display: block;
-    }
-  }
-}
