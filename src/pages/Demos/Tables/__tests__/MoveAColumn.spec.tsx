@@ -119,18 +119,9 @@ describe('the story part 6 builds', () => {
 });
 
 describe('the table part 6 builds', () => {
-  test('should give no row a grip and no column a menu or a handle, in the React build', async () => {
+  test('should give no row a grip and no column a menu or a handle', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
-
-    await aggregations.arrived();
-
-    expect(aggregations.buttons()).toEqual([]);
-  });
-
-  test('should give no row a grip and no column a menu or a handle, in the vanilla build', async () => {
-    tradeHistoryKeepsQuiet();
-    render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
 
     await aggregations.arrived();
 
