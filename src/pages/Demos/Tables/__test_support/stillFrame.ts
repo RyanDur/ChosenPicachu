@@ -12,6 +12,7 @@ const choicesHeardBy = (frame: HTMLIFrameElement): ReaderChoices[] => {
   return heard;
 };
 
+// stands in for Firefox's This Frame > Reload Frame, which a reader can choose and no journey can reach.
 // jsdom builds a frame's document again only on a navigation, and gives the frame a new window for it, so the
 // choices told to the new document are heard there
 const rebuilt = (frame: HTMLIFrameElement): ReaderChoices[] => {
