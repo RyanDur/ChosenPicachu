@@ -41,13 +41,13 @@ const makingRoomOnTheDrop = (decoded: DecodedChoices): Path => ({
   hash: ''
 });
 
-const staticChosen = (decoded: DecodedChoices): Maybe<Path> =>
+const jumpingThereIfStatic = (decoded: DecodedChoices): Maybe<Path> =>
   staticWasChosen(decoded) ? some(jumpingThere) : nothing();
 
 export const dragSortOldLinks: Mover = {
   movedFrom: (pathname, decoded) => {
     if (pathname !== dragSortBook.listItemThatDrags.address) return nothing();
-    return decoded[key] === lazy ? some(makingRoomOnTheDrop(decoded)) : staticChosen(decoded);
+    return decoded[key] === lazy ? some(makingRoomOnTheDrop(decoded)) : jumpingThereIfStatic(decoded);
   },
   retired: retiring({[key]: retiredPace, [motionKey]: retiredMotion})
 };
