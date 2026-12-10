@@ -1,24 +1,17 @@
 import {DragEvent, FC} from 'react';
 import {classes} from '@components';
 import {usePagePaints} from '@page';
-import {Maybe, not, nothing, some} from '@ryandur/sand';
-import {EventsSent, eventsSent} from './events-sent';
+import {not, nothing} from '@ryandur/sand';
+import {eventsSent} from './events-sent';
 import {threeItems} from './three-items';
 import {useThreeItems} from './ThreeItemsContext';
-import {MovesBy, useThreeItemsBehavior, whatTheListDoes} from './ThreeItemsBehavior';
+import {useThreeItemsBehavior, whatTheListDoes} from './ThreeItemsBehavior';
 import {itemSlide} from '../itemSlide';
+import {carriedAtTheDrop} from './carriedAtTheDrop';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
 import '../fading.css';
 import '../sortable-list.css';
-
-type AtTheDrop = {readonly event: DragEvent<HTMLElement>; readonly sent: EventsSent};
-
-const carried: Record<MovesBy, (atTheDrop: AtTheDrop) => Maybe<string>> = {
-  nothing: () => nothing(),
-  'the payload': ({event}) => some(event.dataTransfer.getData('text/plain')),
-  'the held item': ({sent}) => eventsSent.itemHeld(sent)
-};
 
 const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
   const {left, width} = currentTarget.getBoundingClientRect();
@@ -81,7 +74,8 @@ export const ThreeItemsWindow: FC = () => {
           }}
           onDrop={event => {
             event.preventDefault();
-            dispatch(threeItems.dropped(letter, carried[whatTheListDoes[behavior].movesBy]({event, sent})));
+            dispatch(threeItems.dropped(letter,
+              carriedAtTheDrop(behavior, {payload: () => event.dataTransfer.getData('text/plain'), sent})));
           }}
           onDragEnd={() => dispatch(threeItems.ended)}>{letter}</li>;
         })}
