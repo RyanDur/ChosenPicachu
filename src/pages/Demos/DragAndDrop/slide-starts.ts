@@ -30,7 +30,7 @@ const passedOnTheWay = (order: readonly string[], held: string, neighbor: string
 };
 
 const slidingInTheWay = (starts: SlideStarts, order: readonly string[], held: string, neighbor: string): boolean =>
-  passedOnTheWay(order, held, neighbor).some(item => not(underway(starts, item).isNothing));
+  [held, ...passedOnTheWay(order, held, neighbor)].some(item => not(underway(starts, item).isNothing));
 
 const ended = (starts: SlideStarts, item: string): SlideStarts =>
   maybe(starts[item]).map(slide => ({...starts, [item]: {...slide, running: false}})).orElse(starts);

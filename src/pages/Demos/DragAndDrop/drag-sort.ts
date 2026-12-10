@@ -55,8 +55,7 @@ const sliding = (sort: DragSort, item: string): boolean => not(slideStarts.under
 const crossed = (sort: DragSort, at: number, neighborComesFirst: boolean): DragSort => {
   const neighbor = sort.order[at];
   return sort.held
-    .map(({item}) => neighbor === item || sliding(sort, item)
-    || slideStarts.slidingInTheWay(sort.slideStarts, sort.order, item, neighbor)
+    .map(({item}) => neighbor === item || slideStarts.slidingInTheWay(sort.slideStarts, sort.order, item, neighbor)
       ? sort
       : {
         ...moved(sort, item, array.moveToIndex(at, item, sort.order),
