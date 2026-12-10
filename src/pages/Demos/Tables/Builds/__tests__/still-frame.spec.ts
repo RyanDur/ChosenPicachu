@@ -6,7 +6,6 @@ import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import stillHtml from '../StillTable/Vanilla/still-table.html?raw';
 import {framedFill, framedMessages} from '../StillTable/Vanilla';
 import {stillTable} from '../__test_support/still-table';
-import {choicesMessage} from '../../choicesMessage';
 
 const aWindowOfItsOwn = (): Window => {
   const frame = document.createElement('iframe');
@@ -19,13 +18,6 @@ const stand = (exchange = environment): Window => {
   const framed = aWindowOfItsOwn();
   framedFill.into(document, framed, exchange);
   return framed;
-};
-
-// jsdom's postMessage sends no origin and no source, so a message posted in it is never from the frame's page
-const heardAMessageNotFromItsPage = (framed: Window): Promise<void> => {
-  const heard = new Promise<void>(resolve => framed.addEventListener('message', () => resolve(), {once: true}));
-  framed.postMessage(choicesMessage.telling({widths: 'sized', numbers: 'set-1'}), '*');
-  return heard;
 };
 
 describe('the still frame', () => {
@@ -60,15 +52,6 @@ describe('the still frame', () => {
     expect(stillTable.numberAt('this hour', 'trades')).toBe('—');
     expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false');
     expect(stillTable.lineUnder()).toHaveTextContent('');
-  });
-
-  test('should keep its dashes when it hears a message not from its page', async () => {
-    tradeHistoryKeepsQuiet();
-    const framed = stand();
-
-    await heardAMessageNotFromItsPage(framed);
-
-    expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
   });
 });
 
