@@ -1,4 +1,4 @@
-import {Maybe, maybe, nothing, some} from '@ryandur/sand';
+import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Line, lines} from '@pages/Demos/Recipe';
 import {EventsSent, eventsSent} from './events-sent';
@@ -76,7 +76,7 @@ const heldTradingWith = (
   maybe(pointerOverNeighbor).mBind(where => eventsSent.itemHeld(sent)
     .mBind(held => held !== neighbor
     && drawnWhereItIs(order, neighbor, where)
-    && slideStarts.underway(starts, neighbor).isNothing
+    && not(slideStarts.slidingInTheWay(starts, order, held, neighbor))
     && crossing.pastAQuarter(comesFirst(order, neighbor, held), where)
       ? some(held)
       : nothing()));

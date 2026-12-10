@@ -23,6 +23,15 @@ const begun = (starts: SlideStarts, places: Places): SlideStarts => ({
 const underway = (starts: SlideStarts, item: string): Maybe<Slide> =>
   maybe(starts[item]).mBind(slide => slide.running ? some(slide) : nothing());
 
+const passedOnTheWay = (order: readonly string[], held: string, neighbor: string): readonly string[] => {
+  const heldAt = order.indexOf(held);
+  const neighborAt = order.indexOf(neighbor);
+  return heldAt < neighborAt ? order.slice(heldAt + 1, neighborAt + 1) : order.slice(neighborAt, heldAt);
+};
+
+const slidingInTheWay = (starts: SlideStarts, order: readonly string[], held: string, neighbor: string): boolean =>
+  passedOnTheWay(order, held, neighbor).some(item => not(underway(starts, item).isNothing));
+
 const ended = (starts: SlideStarts, item: string): SlideStarts =>
   maybe(starts[item]).map(slide => ({...starts, [item]: {...slide, running: false}})).orElse(starts);
 
@@ -31,6 +40,7 @@ const stopped = (starts: SlideStarts, items: readonly string[]): SlideStarts =>
 
 type SlideStartsModule = {
   underway: (starts: SlideStarts, item: string) => Maybe<Slide>;
+  slidingInTheWay: (starts: SlideStarts, order: readonly string[], held: string, neighbor: string) => boolean;
   afterCrossing: (item: string, neighborComesFirst: boolean) => Places;
   afterKeyboardStep: (order: readonly string[], walker: string, step: 1 | -1) => Places;
   begun: (starts: SlideStarts, places: Places) => SlideStarts;
@@ -38,4 +48,5 @@ type SlideStartsModule = {
   stopped: (starts: SlideStarts, items: readonly string[]) => SlideStarts;
 };
 
-export const slideStarts: SlideStartsModule = {underway, afterCrossing, afterKeyboardStep, begun, ended, stopped};
+export const slideStarts: SlideStartsModule =
+  {underway, slidingInTheWay, afterCrossing, afterKeyboardStep, begun, ended, stopped};
