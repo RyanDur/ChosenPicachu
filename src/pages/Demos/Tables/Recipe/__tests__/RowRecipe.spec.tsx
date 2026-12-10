@@ -6,7 +6,7 @@ import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {RowRecipe} from '../RowRecipe';
 
 const part = 'Move a row';
-const rowStory = 'The trader can move a row';
+const theSteps = 'The steps, one at a time';
 
 describe('the recipe of the tutorial Move a row', () => {
   test('should link the drag sort tab where it explains the row grip', async () => {
@@ -17,11 +17,11 @@ describe('the recipe of the tutorial Move a row', () => {
     ]);
   });
 
-  test('should open the recipe with its story closed, and no story about columns', async () => {
+  test('should open the recipe with its steps closed, and no story about columns', async () => {
     render(<TestApp at="/"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
-    expect(recipeFolds.story(recipe, rowStory)).not.toHaveAttribute('open');
+    expect(recipeFolds.story(recipe, theSteps)).not.toHaveAttribute('open');
     expect(recipeFolds.queryStory(recipe, 'The trader can move a column')).not.toBeInTheDocument();
   });
 
@@ -29,7 +29,7 @@ describe('the recipe of the tutorial Move a row', () => {
     render(<TestApp at="/"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
-    await recipeFolds.press(recipe, rowStory);
+    await recipeFolds.press(recipe, theSteps);
 
     expect(recipeFolds.stepTitled(recipe, 'Turn the carry vertical')).toBeInTheDocument();
   });
@@ -38,7 +38,7 @@ describe('the recipe of the tutorial Move a row', () => {
     render(<TestApp at="/?demos-track=keyboard"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
-    await recipeFolds.press(recipe, rowStory);
+    await recipeFolds.press(recipe, theSteps);
 
     expect(recipeFolds.stepTitled(recipe, 'Turn the arrows vertical')).toBeInTheDocument();
     expect(recipeFolds.queryStepTitled(recipe, 'Turn the carry vertical')).not.toBeInTheDocument();
@@ -47,7 +47,7 @@ describe('the recipe of the tutorial Move a row', () => {
   test('the row build in plain HTML shows the build the table runs', async () => {
     render(<TestApp at="/?demos-world=vanilla&demos-pace=lazy"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
-    await recipeFolds.press(recipe, rowStory);
+    await recipeFolds.press(recipe, theSteps);
 
     const vertical = await recipeFolds.revealed(recipeFolds.stepHeaded(recipe, 'Turn the carry vertical'));
 

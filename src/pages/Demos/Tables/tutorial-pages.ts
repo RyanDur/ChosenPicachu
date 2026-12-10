@@ -6,7 +6,7 @@ import {PartPlace, TablePart, tableParts} from './part-pages';
 
 export type Tutorial = keyof typeof tableTutorialListings;
 
-type ToldInAStory = Exclude<Tutorial, 'column'>;
+export type ToldInAStory = Exclude<Tutorial, 'column'>;
 
 type TableTutorials = {
   all: () => readonly Tutorial[];
