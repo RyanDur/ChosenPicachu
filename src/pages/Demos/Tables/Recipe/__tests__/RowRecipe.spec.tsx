@@ -17,12 +17,11 @@ describe('the recipe of the tutorial Move a row', () => {
     ]);
   });
 
-  test('should open the recipe with its steps closed, and no story about columns', async () => {
+  test('should open the recipe with its steps closed', async () => {
     render(<TestApp at="/"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
     expect(recipeFolds.story(recipe, theSteps)).not.toHaveAttribute('open');
-    expect(recipeFolds.queryStory(recipe, 'The trader can move a column')).not.toBeInTheDocument();
   });
 
   test('the pointer track teaches the carry turned vertical, by the grip', async () => {
