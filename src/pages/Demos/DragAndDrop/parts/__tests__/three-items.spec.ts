@@ -195,6 +195,13 @@ describe('the three items', () => {
     expect(slideStarts.underway(starts, 'B').orNull()).toBeNull();
   });
 
+  it('slide nothing when the held item is over itself', () => {
+    const {slideStarts: starts} =
+      afterSliding(threeItems.started('A'), threeItems.over('A', {pointerOverNeighbor: pointerAt(121, 0)}));
+
+    expect(slideStarts.underway(starts, 'A').orNull()).toBeNull();
+  });
+
   it('trade nothing over a neighbor still sliding', () => {
     const {order} = afterSliding(
       threeItems.started('A'),
