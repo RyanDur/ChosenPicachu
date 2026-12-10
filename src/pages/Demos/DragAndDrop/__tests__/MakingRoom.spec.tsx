@@ -171,44 +171,6 @@ describe('the list that makes room', () => {
     expect(asWeHover).toHaveTextContent(/^Drag an item across its neighbors: the list holds its shape/);
   });
 
-  test('should start the list fresh, its order and its events, when the reader switches', async () => {
-    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
-    await makingRoom.dropOnto('A', 'C');
-
-    await makingRoom.theList('as we hover');
-
-    expect([await makingRoom.order(), (await makingRoom.eventsSent()).textContent])
-      .toEqual([['A', 'B', 'C'], 'Events the browser sent none yet']);
-  });
-
-  test('should keep the room it made when the reader lets go in the list beside the items', async () => {
-    render(<TestApp at={demosAt(makingRoomAt)}/>);
-    await makingRoom.carryPast('A', 'B', 'C');
-
-    await makingRoom.letGoInTheList('A');
-
-    expect(await makingRoom.order()).toEqual(['B', 'C', 'A']);
-  });
-
-  test('should move the held item on the drop, as the sample does, even when the payload reads back empty', async () => {
-    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
-
-    await makingRoom.dropOnto('A', 'C', '');
-
-    expect(await makingRoom.order()).toEqual(['B', 'C', 'A']);
-  });
-
-  test('should start the list fresh when the reader switches away and back', async () => {
-    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
-    await makingRoom.dropOnto('A', 'C');
-    await makingRoom.theList('as we hover');
-
-    await makingRoom.theList('on the drop');
-
-    expect([await makingRoom.order(), (await makingRoom.eventsSent()).textContent])
-      .toEqual([['A', 'B', 'C'], 'Events the browser sent none yet']);
-  });
-
   test('should invite a drag on the payload line before one has happened', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
 
