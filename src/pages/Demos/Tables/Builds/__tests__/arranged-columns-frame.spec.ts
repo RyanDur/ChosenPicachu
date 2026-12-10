@@ -1,11 +1,13 @@
-import {screen, within} from '@testing-library/react';
+import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {environment} from '@transport';
+import {feedIsSubscribed} from '@pages/Demos/__test_support';
+import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import arrangedColumnsHtml from '../ArrangedColumnsTable/Vanilla/arranged-columns-table.html?raw';
 import {boot} from '../ArrangedColumnsTable/Vanilla/boot';
 
-const stand = (): void => {
-  window.__environment = {...environment, tradeFeed: ''};
+const stand = (feedUrl = ''): void => {
+  window.__environment = {...environment, tradeFeed: feedUrl};
   document.body.innerHTML = arrangedColumnsHtml;
   boot(document);
 };
@@ -13,6 +15,8 @@ const stand = (): void => {
 const table = (): HTMLElement => screen.getByRole('table', {name: 'Live totals by lookback'});
 const columnOrder = (): (string | null)[] =>
   within(table()).getAllByRole('columnheader').map(header => header.getAttribute('aria-label'));
+const cell = (lookback: string, column: string): HTMLElement =>
+  within(within(table()).getByRole('row', {name: new RegExp(`^${lookback}`)})).getAllByRole('cell')[columnOrder().indexOf(column) - 1];
 const moveColumnByKey = async (column: string, key: string): Promise<void> => {
   within(table()).getByRole('columnheader', {name: column}).focus();
   await userEvent.keyboard(key);
@@ -48,5 +52,16 @@ describe('the arranged columns frame', () => {
     await moveColumnByKey('trades', '{ArrowLeft}');
 
     expect(columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+  });
+
+  test('should fold each trade into the lookbacks', async () => {
+    const feed = await listeningFeed();
+    stand(feed.url);
+    await feedIsSubscribed(feed);
+
+    broadcast(feed, [tradeFrame(100), tradeFrame(101, 1700000000000 - 120000)]);
+
+    await waitFor(() => expect(cell('session', 'trades')).toHaveTextContent('2'));
+    expect(cell('this minute', 'trades')).toHaveTextContent('1');
   });
 });

@@ -1,6 +1,6 @@
 import {maybe, not} from '@ryandur/sand';
 import {grip} from '@components/DragSortableTable/model';
-import {cells, Measure} from '@pages/Demos/Market';
+import {cells, Measures} from '@pages/Demos/Market';
 import {numberCell} from './number-cell';
 import {MountedTable} from './table-state';
 import {orders} from './orders';
@@ -13,15 +13,13 @@ const named = (lane: HTMLTableRowElement): string =>
 const lanes = (body: HTMLTableSectionElement): ReadonlyMap<string, HTMLTableRowElement> =>
   new Map([...body.rows].map(lane => [named(lane), lane]));
 
+const writeNumbers = (lane: HTMLTableRowElement, row: Measures, order: readonly string[]): void =>
+  cells.numberNames.forEach(name =>
+    maybe(lane.cells.item(order.indexOf(name))).map(cell => numberCell.write(cell, row[name])));
+
 const writeCells = ({table, lanes, rows}: Pick<MountedTable, 'table' | 'lanes' | 'rows'>): void => {
   const order = frameColumns.shown(table);
-  rows().forEach(row =>
-    maybe(lanes.get(row.lookback.display)).map(lane =>
-      frameColumns.sortable(table).forEach(measure => {
-        const cell = lane.cells[order.indexOf(measure)];
-        const shown: Measure = cells.isMeasure(measure) ? row[measure] : {display: ''};
-        numberCell.write(cell, shown);
-      })));
+  rows().forEach(row => maybe(lanes.get(row.lookback.display)).map(lane => writeNumbers(lane, row, order)));
 };
 
 const reseat = ({body, lanes, standing}: Pick<MountedTable, 'body' | 'lanes' | 'standing'>): void => {
