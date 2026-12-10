@@ -118,12 +118,24 @@ const handMadeEvents = ['@testing-library/react', '@testing-library/dom'].map(na
     'and an event only the browser sends is a journey\'s.'
 }));
 const specImports = {'no-restricted-imports': ['error', {paths: [typeTests, ...handMadeEvents]}]};
-
 const markup = {'no-restricted-syntax': ['error', comparedToUndefined, bareInlineCode, inlineAction, childrenInProps]};
 const modulesOnly = {
   presence: {'no-restricted-syntax': [...presence['no-restricted-syntax'], aClass]},
   markup: {'no-restricted-syntax': [...markup['no-restricted-syntax'], aClass]}
 };
+const handMadeDispatch = {
+  selector: ':matches(CallExpression[callee.property.name="dispatchEvent"], CallExpression[callee.name="dispatchEvent"]) ' +
+    '> NewExpression',
+  message: 'No hand-made event (scripts/review/tests.md): an event only the browser sends is a journey\'s.'
+};
+// No browser can be made to hand a page's control to its service worker late, except WebKit, by holding the worker
+// script, and that journey waits on Ryan's ruling. So this stand-in container sends its own controllerchange.
+const lateController = 'src/pages/Users/__test_support/workers.ts';
+const specSyntax = {
+  presence: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], handMadeDispatch]},
+  markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], handMadeDispatch]}
+};
+
 const aBarePromise = {
   selector: ':matches(AwaitExpression, NewExpression[callee.name="Promise"], CallExpression[callee.property.name="then"], ' +
     ':function[async=true])',
@@ -351,6 +363,15 @@ module.exports = [
     files: ['src/**/__tests__/**/*.{ts,tsx}', 'src/**/__test_support/**/*.{ts,tsx}'],
     plugins: {'testing-library': testingLibrary},
     rules: {...specs, ...specImports}
+  },
+  {
+    files: ['src/**/__tests__/**/*.ts', 'src/**/__test_support/**/*.ts'],
+    ignores: [lateController],
+    rules: specSyntax.presence
+  },
+  {
+    files: ['src/**/__tests__/**/*.tsx', 'src/**/__test_support/**/*.tsx'],
+    rules: specSyntax.markup
   },
   {
     files: ['src/**/__test_support/**/*.{ts,tsx}'],
