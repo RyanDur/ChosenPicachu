@@ -52,16 +52,20 @@ const stayed = (sort: DragSort, item: string): DragSort =>
 
 const sliding = (sort: DragSort, item: string): boolean => not(slideStarts.underway(sort.slideStarts, item).isNothing);
 
+const tradedPast = (sort: DragSort, item: string, at: number): DragSort => {
+  const places = slideStarts.afterCrossing(sort.order, item, sort.order[at]);
+  return {
+    ...moved(sort, item, array.moveToIndex(at, item, sort.order), places),
+    slidesThisDragStarted: [...sort.slidesThisDragStarted, ...Object.keys(places)]
+  };
+};
+
 const crossed = (sort: DragSort, at: number): DragSort => {
   const neighbor = sort.order[at];
   return sort.held
     .map(({item}) => neighbor === item || slideStarts.slidingInTheWay(sort.slideStarts, sort.order, item, neighbor)
       ? sort
-      : {
-        ...moved(sort, item, array.moveToIndex(at, item, sort.order),
-          slideStarts.afterCrossing(sort.order, item, neighbor)),
-        slidesThisDragStarted: [...sort.slidesThisDragStarted, neighbor]
-      })
+      : tradedPast(sort, item, at))
     .orElse(sort);
 };
 

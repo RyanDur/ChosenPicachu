@@ -12,8 +12,10 @@ const passedOnTheWay = (order: readonly string[], held: string, neighbor: string
   return heldAt < neighborAt ? order.slice(heldAt + 1, neighborAt + 1) : order.slice(neighborAt, heldAt);
 };
 
-const afterCrossing = (order: readonly string[], held: string, neighbor: string): Places =>
-  ({[neighbor]: order.indexOf(neighbor) < order.indexOf(held) ? -1 : 1});
+const afterCrossing = (order: readonly string[], held: string, neighbor: string): Places => {
+  const startsFrom = order.indexOf(neighbor) < order.indexOf(held) ? -1 : 1;
+  return Object.fromEntries(passedOnTheWay(order, held, neighbor).map(item => [item, startsFrom]));
+};
 
 const afterKeyboardStep = (order: readonly string[], walker: string, step: 1 | -1): Places => {
   const neighbor = order[order.indexOf(walker) + step];
