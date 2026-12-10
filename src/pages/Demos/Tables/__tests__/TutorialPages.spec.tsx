@@ -83,6 +83,12 @@ describe('the table tutorials, each on its own page', () => {
     expect(await tablesTab.minutesOf('Move a row')).toHaveTextContent(/^4 min$/);
   });
 
+  test('should give the tutorial Widen a column its minutes on the tables tab, as 10 min', async () => {
+    render(<TestApp at={demosAt('tables')}/>);
+
+    expect(await tablesTab.minutesOf('Widen a column')).toHaveTextContent(/^10 min$/);
+  });
+
   test('a tutorial’s page should show the live table, then only that tutorial', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
