@@ -27,6 +27,7 @@ import {tablesBookNeighbors} from './parts-beside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {StillTableAbove} from './StillTableAbove';
 import {TableTold} from './TableTold';
+import '../Tutorials.css';
 
 const recipes: Record<Tutorial, FC> = {
   column: ColumnListings,
