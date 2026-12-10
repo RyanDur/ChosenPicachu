@@ -6,6 +6,7 @@ import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {Aggregations} from './Aggregations';
+import {ArrangedColumnsTableInItsWorld} from './ArrangedColumnsTableInItsWorld';
 import {Tutorial, tableTutorials} from './tutorial-pages';
 import {
   ColumnListings,
@@ -49,7 +50,7 @@ const movedName = 'A column the trader can move';
 
 const MovedTable: FC = () =>
   <Exhibit name={movedName}>
-    <Aggregations><TableTold/></Aggregations>
+    <ArrangedColumnsTableInItsWorld><TableTold/></ArrangedColumnsTableInItsWorld>
     <ExhibitFoot><strong className="bold">{`${movedName}.`}</strong> Drag a header between the first and the last, or
       focus one and press an arrow key.</ExhibitFoot>
   </Exhibit>;

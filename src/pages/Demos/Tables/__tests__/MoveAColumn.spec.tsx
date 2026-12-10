@@ -1,9 +1,10 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
 import {demosAt} from '@pages/Demos/__test_support';
-import {storyBuilt} from '../__test_support';
+import {listeningFeed, broadcast, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {aggregations, storyBuilt} from '../__test_support';
 
 const moveAColumn = demosAt('tables/column', '?demos-world=react');
 
@@ -115,4 +116,67 @@ describe('the story part 6 builds', () => {
         'What we put in front of the trader'
       ]);
     });
+});
+
+describe('the table part 6 builds', () => {
+  test('should give no row a grip and no column a menu or a handle, in the React build', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn}/>);
+
+    await aggregations.arrived();
+
+    expect(aggregations.buttons()).toEqual([]);
+  });
+
+  test('should give no row a grip and no column a menu or a handle, in the vanilla build', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
+
+    await aggregations.arrived();
+
+    expect(aggregations.buttons()).toEqual([]);
+  });
+
+  test('should move a column one place to the right on the right arrow, and keep the focus on its header', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn}/>);
+    await aggregations.arrived();
+
+    await aggregations.moveColumnByKey('buys', '{ArrowRight}');
+
+    expect(aggregations.columns()).toEqual(['lookback', 'trades', 'sells', 'buys', 'volume', 'vwap', 'change']);
+    expect(aggregations.header('buys')).toHaveFocus();
+  });
+
+  test('should keep the first column first when the column beside it is moved toward it', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn}/>);
+    await aggregations.arrived();
+
+    await aggregations.moveColumnByKey('trades', '{ArrowLeft}');
+
+    expect(aggregations.columns()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+  });
+
+  test('should keep the last column last when the column beside it is moved toward it', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn}/>);
+    await aggregations.arrived();
+
+    await aggregations.moveColumnByKey('vwap', '{ArrowRight}');
+
+    expect(aggregations.columns()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+  });
+
+  test('should say which way a trade moved a number', async () => {
+    const now = 1700000000000;
+    const feed = await listeningFeed();
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn} feed={feed}/>);
+    await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now));
+
+    broadcast(feed, [tradeFrame(50002, now + 1000)]);
+
+    await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toBe('2 up'));
+  });
 });
