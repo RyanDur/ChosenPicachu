@@ -41,7 +41,6 @@ import bootSource from '../Builds/ArrangedColumnsTable/Vanilla/boot.ts?sample';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 const sortMenuPart = tableTutorials.ordinalOf('menu');
-const resizePart = tableTutorials.ordinalOf('resize');
 const rowPart = tableTutorials.ordinalOf('row');
 
 const sharedPieces = <>
@@ -258,7 +257,8 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       className="monospaced">data-column</code>, the name the script knows the column by, and <code
       className="monospaced">focus-ringed</code>, so it shows when it has the keyboard’s focus. The script gives each
       header that can move the class <code className="monospaced">grabbable</code> and a tabindex. The table’s <code
-      className="monospaced">apportioned</code> comes in part {resizePart}. The output element
+      className="monospaced">apportioned</code> keeps each cell inside its column: a long number ends in an ellipsis,
+      and a header wraps instead of spilling out. The output element
       after the table holds the move report, and its <code className="monospaced">for</code> says which table it
       reports on.</PieceNote>
   </Piece>
