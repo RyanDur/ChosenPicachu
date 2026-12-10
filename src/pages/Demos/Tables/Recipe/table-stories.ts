@@ -214,7 +214,7 @@ export const tableStories = {
       }
     ],
     shownToTheTrader: 'The finished table, at the trader’s own desk. We go through the five examples with them, and '
-      + 'then the six stories in order. Last we go back to the first thing they told us, and ask whether they can now '
-      + 'read every price to the cent. What they say confirms the feature, or becomes the next story.'
+      + 'then the six stories in order. Last we go back to what they told us about the prices, and ask whether they '
+      + 'can now read every price to the cent. What they say confirms the feature, or becomes the next story.'
   }
 } satisfies Record<string, TableStory>;
