@@ -57,7 +57,7 @@ export const Candles: FC<PropsWithChildren<Props>> = ({id: given, children}) => 
           </ShapedCandles.Provider>
         </Axes>
       </ChartAxes.Provider>
-      {periodHistory.stillComing(fetchedPast) && <progress className={classes.of(loadingLook, 'chart-loading')} aria-label="loading"/>}
+      {periodHistory.stillComing(fetchedPast) && <progress className={classes.of('chart-loading', loadingLook)} aria-label="loading"/>}
       <figcaption className="chart-caption caption">{chartCaption.of(fetchedPast, candles.length, period)}</figcaption>
     </figure>
     <Explainer>
