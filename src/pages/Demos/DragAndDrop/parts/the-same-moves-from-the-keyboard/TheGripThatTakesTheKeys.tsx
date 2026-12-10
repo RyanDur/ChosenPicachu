@@ -3,6 +3,9 @@ import {lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {HidingList} from '../../HidingList';
 import {letterLook, MoveReport} from '../../items';
+import gripPath from '../../items/Grip.tsx?path';
+import moveReportPath from '../../items/MoveReport.tsx?path';
+import useMoveReportPath from '../../items/useMoveReport.ts?path';
 import '@pages/Demos/LittleWindow.css';
 import '../../DragExhibit.css';
 
@@ -35,9 +38,7 @@ const script = lines.marked([
   lines.plain('};')
 ]);
 
-const theCodeBehind: string[] =
-  ['src/pages/Demos/DragAndDrop/items/Grip.tsx', 'src/pages/Demos/DragAndDrop/items/MoveReport.tsx',
-    'src/pages/Demos/DragAndDrop/items/useMoveReport.ts'];
+const theCodeBehind = [gripPath, moveReportPath, useMoveReportPath];
 
 export const TheGripThatTakesTheKeys: FC = () => {
   const heard = useId();
