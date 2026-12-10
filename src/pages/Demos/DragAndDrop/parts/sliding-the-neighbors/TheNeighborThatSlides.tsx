@@ -135,14 +135,14 @@ export const TheNeighborThatSlides: FC = () => {
 
   return <Exhibit name="The neighbor that slides">
     <figure className="drag-exhibit code-beside-window field">
-      <p className="paragraph">When two items trade places, the crossed one is in its new place on the next frame. A
+      <p className="paragraph">When the order changes, every item that moved is in its new place on the next frame. A
         jump is hard to follow, so we let it slide.</p>
       <p className="paragraph">A keyframe animation does the slide. An <code className="monospaced">@keyframes</code> rule
         names the states an element passes through, and the browser draws the frames between them. Ours names only
-        the state the item starts in, one place away, so the browser draws it there and slides it to where it now
+        the state the item starts in, where it was, so the browser draws it there and slides it to where it now
         belongs.</p>
-      <p className="paragraph">Where it starts is a number of places, such as 1 or -1, kept in a custom property, a
-        value the style sheet can read. <code className="monospaced">--base</code> is the gap between two items.</p>
+      <p className="paragraph">Where it starts is a number of places away, such as 1, -1 or -2, kept in a custom
+        property, a value the style sheet can read. <code className="monospaced">--base</code> is the gap between two items.</p>
       <section className="two-choices"><LegendDrawn.Provider value={true}>
         <PillGlider label="The list makes room" name="makes-room" choices={makingRoomChoices} chosen={room}
           onChosen={chooseRoom}/>
