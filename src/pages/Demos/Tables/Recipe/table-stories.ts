@@ -105,7 +105,7 @@ export const tableStories = {
         outcome: 'it stays, so the table keeps its edges.'
       }
     ],
-    shownToTheTrader: 'The live table, with columns they can move. We go through the five examples with them. We '
+    shownToTheTrader: 'The live table, with columns they can move. We go through the examples with them. We '
       + 'also ask something the sketch left open: whether their arrangement should still be there the next time '
       + 'they open the page. What they say confirms this story or changes it before we build the next.'
   },
