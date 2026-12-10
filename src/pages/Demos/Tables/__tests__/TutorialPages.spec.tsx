@@ -203,6 +203,12 @@ describe('the table tutorials, each on its own page', () => {
     ]);
   });
 
+  test('the tutorial Move a row should give a reader moving by headings its story right after its name', async () => {
+    render(<TestApp at={demosAt('tables/row')}/>);
+
+    expect(await storyBuilt.firstHeadingsOf('Move a row')).toEqual(['Move a row', 'The trader can move a row']);
+  });
+
   test('the tutorial Move a row should say its story only once', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 

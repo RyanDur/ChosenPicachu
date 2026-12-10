@@ -11,7 +11,7 @@ export const StoryThisPartBuilds: FC = () => {
   return storyThisPartBuilds.drawn(({can, soThat, said}) => <section className="story-card card rounded-corners lifted" aria-labelledby={storyCardName}
     tabIndex={-1}>
     <p className={kickerLook}>The story this part builds</p>
-    <p id={storyCardName} className="large-body bold">{can}</p>
+    <h3 id={storyCardName} className="large-body bold">{can}</h3>
     <p className="paragraph">{storyLines.soThat} {soThat}.</p>
     <p className="paragraph"><span className={traderSaidLook}>{storyLines.traderSaid}</span> <em
       className="italic">“{said}”</em></p>
