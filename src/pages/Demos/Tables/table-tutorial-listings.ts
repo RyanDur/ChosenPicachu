@@ -9,7 +9,8 @@ export const tableTutorialListings = {
   },
   menu: {
     title: 'Order the rows by a measure · Tables · Chosen Picachu',
-    description: 'The trader can order the rows by any measure, largest or smallest first, and go back to their own order.'
+    description: 'The trader can order the rows by any measure, largest or smallest first, '
+      + 'and go back to their own order.'
   },
   resize: {
     title: 'Widen a column · Tables · Chosen Picachu',
