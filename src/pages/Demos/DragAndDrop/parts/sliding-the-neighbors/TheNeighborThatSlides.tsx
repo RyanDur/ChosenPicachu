@@ -5,7 +5,8 @@ import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
-import {MakingRoom, makingRoomSetting} from '../making-room';
+import {MakingRoom, makingRoomChoices, makingRoomSetting} from '../making-room';
+import {Told} from '../told';
 import {ChangesPlace, changesPlaceSetting} from './changesPlaceSetting';
 
 const behaviors: Record<MakingRoom, Record<ChangesPlace, ThreeItemsBehavior>> = {
@@ -22,13 +23,9 @@ const behaviors: Record<MakingRoom, Record<ChangesPlace, ThreeItemsBehavior>> = 
 const sameAsBefore = 'The order changes and the list is redrawn. Nothing competes with the browser’s drag, and some ' +
   'readers ask for exactly this.';
 
-type Told = {readonly verdict: string; readonly how: string};
-
 const changesPlaceWords: Record<ChangesPlace, string> = {jumps: 'jumps there', slides: 'slides there'};
 
-const makesRoomWords: Record<MakingRoom, string> = {hover: 'as we hover', drop: 'on the drop'};
-
-const told: Record<MakingRoom, Record<ChangesPlace, Told>> = {
+const told: Record<MakingRoom, Record<ChangesPlace, Pick<Told, 'verdict' | 'how'>>> = {
   drop: {
     jumps: {verdict: 'Drop an item on another: the new order is there on the next frame.', how: sameAsBefore},
     slides: {
@@ -53,9 +50,6 @@ const told: Record<MakingRoom, Record<ChangesPlace, Told>> = {
 
 const choices: Choice<ChangesPlace>[] =
   changesPlaceSetting.choices.map(howItMoves => ({words: changesPlaceWords[howItMoves], value: howItMoves}));
-
-const makesRoomChoices: Choice<MakingRoom>[] =
-  (['hover', 'drop'] as const).map(room => ({words: makesRoomWords[room], value: room}));
 
 const theFade: Line[] = [lines.plain('.left-behind {'), lines.plain('  opacity: 0.1%;'), lines.plain('}')];
 
@@ -129,7 +123,7 @@ const scripts: Record<MakingRoom, Record<ChangesPlace, Line[]>> = {
 
 const useChangesPlace = () => useExhibitStep(changesPlaceSetting.key, choices, 'slides');
 
-const useMakingRoom = () => useExhibitStep(makingRoomSetting.key, makesRoomChoices, 'hover');
+const useMakingRoom = () => useExhibitStep(makingRoomSetting.key, makingRoomChoices, 'hover');
 
 const theCodeBehind: string[] =
   ['src/pages/Demos/DragAndDrop/sortable-list.css', 'src/pages/Demos/DragAndDrop/slide-starts.ts'];
@@ -150,7 +144,7 @@ export const TheNeighborThatSlides: FC = () => {
       <p className="paragraph">Where it starts is a number of places, such as 1 or -1, kept in a custom property, a
         value the style sheet can read. <code className="monospaced">--base</code> is the gap between two items.</p>
       <section className="two-choices"><LegendDrawn.Provider value={true}>
-        <PillGlider label="The list makes room" name="makes-room" choices={makesRoomChoices} chosen={room}
+        <PillGlider label="The list makes room" name="makes-room" choices={makingRoomChoices} chosen={room}
           onChosen={chooseRoom}/>
         <PillGlider label="An item that changes place" name="changes-place" choices={choices} chosen={howItMoves}
           onChosen={choose}/>

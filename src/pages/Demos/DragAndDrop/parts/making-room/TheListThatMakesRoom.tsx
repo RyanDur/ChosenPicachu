@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Choice, PillGlider} from '@components/PillGlider';
+import {PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
@@ -11,20 +11,19 @@ import {threeItems} from '../three-items';
 import {Told} from '../told';
 import {payloadDuringTheDrag} from './payload-during-the-drag';
 import {MakingRoom, makingRoomSetting} from './makingRoomSetting';
+import {makingRoomChoices} from './makingRoomChoices';
 
 const behaviors: Record<MakingRoom, ThreeItemsBehavior> = {
   drop: 'moves on the drop, reading during the drag',
   hover: 'makes room as we hover'
 };
 
-const told: Record<MakingRoom, Told> = {
+const told: Record<MakingRoom, Pick<Told, 'verdict' | 'how'>> = {
   drop: {
-    words: 'on the drop',
     verdict: 'Drag an item across its neighbors: the list holds its shape, and takes the new order on the drop.',
     how: 'The order waits for the drop. The drop names the item it landed on, and the order changes once.'
   },
   hover: {
-    words: 'as we hover',
     verdict: 'Drag an item across a neighbor: the two trade places once the pointer is a quarter of the way in, and ' +
       'the order is settled before we let go.',
     how: 'The orange lines mark a quarter in from each edge of an item’s box. A trade at the first touch would flip the ' +
@@ -33,8 +32,6 @@ const told: Record<MakingRoom, Told> = {
       'outside the list, the list goes back to the order it started in.'
   }
 };
-
-const choices: Choice<MakingRoom>[] = makingRoomSetting.choices.map(room => ({words: told[room].words, value: room}));
 
 const theRow: Line[] = [lines.plain('.row { display: flex; gap: 8px; }')];
 
@@ -152,7 +149,7 @@ const scripts: Record<MakingRoom, Line[]> = {
   ]
 };
 
-const useMakingRoom = () => useExhibitStep(makingRoomSetting.key, choices, 'hover');
+const useMakingRoom = () => useExhibitStep(makingRoomSetting.key, makingRoomChoices, 'hover');
 
 const ThePayloadDuringTheDrag: FC = () => {
   const {items} = useThreeItems();
@@ -178,7 +175,7 @@ export const TheListThatMakesRoom: FC = () => {
         to={`${dragSortBook.theOrderChanges.address}?demos-the-drop=moves`} heading="when-we-can-read-it">part
           3</DemoLink> gives. So we keep the lifted item’s name in our own script as well.</p>
       <p className="caption uppercase" aria-hidden="true">The list makes room</p>
-      <PillGlider label="The list makes room" name="makes-room" choices={choices} chosen={room} onChosen={choose}/>
+      <PillGlider label="The list makes room" name="makes-room" choices={makingRoomChoices} chosen={room} onChosen={choose}/>
       <ThreeItemsBehavior.Provider value={behaviors[room]}><ThreeItemsContext>
         <ThreeItemsWindow/>
         <Snippet label="HTML" lines={threeItems.markupOpenedBy('<ol class="row">')}/>
