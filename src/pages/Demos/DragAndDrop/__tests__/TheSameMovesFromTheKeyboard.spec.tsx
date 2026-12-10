@@ -35,9 +35,30 @@ describe('the drag sort tab’s seventh part, the same moves from the keyboard, 
 
     expect(appAddress.shown()).toBe(demosAt('charts'));
   });
+
+  test('should close the exhibit by saying a grip the pointer can hold and the keys can reach', async () => {
+    render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
+
+    expect(await theSameMovesFromTheKeyboard.foot()).toHaveTextContent(
+      /^The grip that takes the keys\. A grip the pointer can hold and the keys can reach\.$/);
+  });
 });
 
 describe('the grip that takes the keys', () => {
+  test('should tell the reader in the window to tab to a grip, then press an arrow', async () => {
+    render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
+
+    expect(await theSameMovesFromTheKeyboard.windowCalled('The window · tab to a grip, then press ← or →'))
+      .toBeVisible();
+  });
+
+  test('should say an arrow moves the item one place, and the focus goes with it', async () => {
+    render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
+
+    expect(await theSameMovesFromTheKeyboard.verdict()).toHaveTextContent(
+      /^Tab to a grip and press the left or right arrow: the item moves one place, and focus goes with it\.$/);
+  });
+
   test('should move A one place on when its grip has the focus and the right arrow is pressed', async () => {
     render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
 
@@ -75,6 +96,15 @@ describe('the grip that takes the keys', () => {
 
     expect(await theSameMovesFromTheKeyboard.seats()).toEqual(['A', 'B', 'C']);
     expect(await theSameMovesFromTheKeyboard.heard()).toHaveTextContent(/^C stays at 3 of 3$/);
+  });
+
+  test('should keep the first item where it is on the left arrow, and say it stays', async () => {
+    render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
+
+    await theSameMovesFromTheKeyboard.press('A', '{ArrowLeft}');
+
+    expect(await theSameMovesFromTheKeyboard.seats()).toEqual(['A', 'B', 'C']);
+    expect(await theSameMovesFromTheKeyboard.heard()).toHaveTextContent(/^A stays at 1 of 3$/);
   });
 
   test('should link its working code to the grip and the move report, on GitHub', async () => {
