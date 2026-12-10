@@ -6,11 +6,11 @@ import {dragSortable} from '../../../Frame/Vanilla';
 const fed = (table: HTMLTableElement): void => {
   const page = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
   const reconcile = dragSortable(table, {
-    columns: () => marketReads.columns(page.state),
-    rows: () => marketReads.rows(page.state)
+    columns: () => marketReads.columnsAsMoved(page.state),
+    rows: () => marketReads.rowsInLookbackOrder(page.state)
   });
   table.addEventListener('column-moved', ({detail: {column, to}}) => page.dispatch(arrangements.columnMoved(column, to)));
-  page.subscribe(previous => reconcile(marketReads.columns(previous)));
+  page.subscribe(previous => reconcile(marketReads.columnsAsMoved(previous)));
   reconcile([]);
   page.dispatch(marketActions.feedRequested());
 };
