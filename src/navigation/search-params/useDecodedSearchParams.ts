@@ -32,7 +32,7 @@ const decodedFrom = <T>(decoders: SearchParamDecoders<T>, shown: URLSearchParams
 };
 
 type MoveOptions = NavigateOptions & {
-  at?: string;
+  to?: string;
 };
 
 type KeepOptions = MoveOptions & {
@@ -46,7 +46,6 @@ export type DecodedSearchParams<T, D> = Given<T, D> & {
   without: (names: readonly string[], options?: MoveOptions) => void;
   correctedWithout: (names: readonly string[]) => void;
   addressWith: (chosen: Partial<T>, pathname: string) => string;
-  addressWithout: (names: readonly string[], pathname: string) => string;
 };
 
 export function useDecodedSearchParams<T extends DecodedValues>(
@@ -64,8 +63,13 @@ export function useDecodedSearchParams<T extends DecodedValues>(
   const navigate = useNavigate();
   const shown = useSearchParamsOnceHydrated();
   const {hash} = useLocation();
-  const goTo = (search: URLSearchParams, {at, ...options}: MoveOptions = {}) =>
-    void navigate({pathname: at, search: addressQuery.fromParams(search)}, {...keepingThePlace, ...options});
+  const goTo = useCallback((search: URLSearchParams, {to, ...options}: MoveOptions = {}) =>
+    void navigate({pathname: to, search: addressQuery.fromParams(search)}, {...keepingThePlace, ...options}),
+  [navigate]);
+  const keep = useCallback((chosen: Partial<T>, {without: dropped = [], ...options}: KeepOptions = {}) =>
+    goTo(keptAndSet([...addressQuery.without(dropped, searchParams)], chosen), options), [goTo, searchParams]);
+  const without = useCallback((names: readonly string[], options?: MoveOptions) =>
+    goTo(addressQuery.without(names, searchParams), options), [goTo, searchParams]);
   const correctedWithout = useCallback((names: readonly string[]) => void navigate(
     {search: addressQuery.fromParams(addressQuery.without(names, searchParams)), hash},
     {...keepingThePlace, replace: true}
@@ -74,12 +78,10 @@ export function useDecodedSearchParams<T extends DecodedValues>(
   return {
     ...defaults,
     ...decodedFrom(decoders, shown),
-    keep: (chosen, {without: dropped = [], ...options} = {}) =>
-      goTo(keptAndSet([...addressQuery.without(dropped, searchParams)], chosen), options),
-    without: (names, options) => goTo(addressQuery.without(names, searchParams), options),
+    keep,
+    without,
     correctedWithout,
     addressWith: (chosen, pathname) =>
-      `${pathname}${addressQuery.fromChoices({...addressQuery.firstOfEach(shown), ...givenIn(chosen)})}`,
-    addressWithout: (names, pathname) => `${pathname}${addressQuery.fromParams(addressQuery.without(names, shown))}`
+      `${pathname}${addressQuery.fromChoices({...addressQuery.firstOfEach(shown), ...givenIn(chosen)})}`
   };
 }

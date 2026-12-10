@@ -30,7 +30,7 @@ export const Search: FC<PropsWithClassName> = ({className}) => {
     const words = wordsIn(event.currentTarget);
     if (words === search && onTheGallery) return;
     keep({'gallery-search': words, 'gallery-page': opening.page},
-      {at: gallery, state: keptForm.across('search', formKey)});
+      {to: gallery, state: keptForm.across('search', formKey)});
   };
 
   const reset = () => {
