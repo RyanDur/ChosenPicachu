@@ -73,6 +73,7 @@ export const arrangements = {
   of,
   movedTo,
   standingOf,
+  unsorted,
   sortEnded,
   reducer
 };

@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
-import {demosAt} from '@pages/Demos/__test_support';
+import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {listeningFeed, broadcast, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {aggregations, storyBuilt} from '../__test_support';
 
@@ -119,6 +119,24 @@ describe('the story part 6 builds', () => {
 });
 
 describe('the table part 6 builds', () => {
+  test('should show its rows in lookback order with no column sorted, after the reader sorts the finished table',
+    async () => {
+      const now = 1700000000000;
+      const feed = await listeningFeed();
+      tradeHistoryKeepsQuiet();
+      render(<TestApp at={demosAt('tables/resize', '?demos-world=react')} feed={feed}/>);
+      await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now - 120000));
+      broadcast(feed, [tradeFrame(50002, now)]);
+      await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toMatch(/^1/));
+      await aggregations.sort('trades', 'descending');
+
+      await demoPage.followFirst('Move a column');
+      await aggregations.arrived();
+
+      expect(aggregations.lookbacks()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session']);
+      expect(aggregations.header('trades')).not.toHaveAttribute('aria-sort');
+    });
+
   test('should give no row a grip and no column a menu or a handle', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
