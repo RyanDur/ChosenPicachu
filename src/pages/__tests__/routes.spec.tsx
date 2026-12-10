@@ -487,11 +487,13 @@ describe('the rail opens each section where the reader left it', () => {
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
   });
 
-  test('should keep the Practice tab the reader left in the address when the Demos open on their saved tab', async () => {
+  test('should open Practice on the tab the reader left, after the Demos open on their saved tab', async () => {
     render(<TestApp at={`${Paths.demos}?practice-place=behavior`}/>);
-
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(new RegExp(`^${demosAt('accordions')}$`)));
-    expect(appAddress.search()).toHaveTextContent(/[?&]practice-place=behavior(&|$)/);
+
+    await site.followRail('Practice');
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
   });
 
   test('should open the Demos on the part a link left, at their address typed without its slash', async () => {

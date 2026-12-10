@@ -10,41 +10,62 @@ import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice'
 import {appAddress} from '@__test_support/address';
 import {Route} from 'react-router';
 import {RecordFooter} from '@pages/Record/RecordFooter';
+import {demosAt} from '@pages/Demos/__test_support';
+import {carriedLink} from '@navigation/carried-link/__test_support/carriedLink';
 
 describe('the concert', () => {
   test('the concert’s link to the 1996 moment keeps the reader’s choices', async () => {
     render(<TestApp at={`${Paths.record}?demos-world=vanilla`}/>);
     await recordPage.arrived();
 
-    expect(recordPage.concertLink('the 1996 moment'))
-      .toHaveAttribute('href', `${Paths.record}?demos-world=vanilla#the-pages-need-to-look-the-same`);
+    await recordPage.followConcertLink('the 1996 moment');
+
+    await waitFor(() => expect(appAddress.fragment()).toBe('#the-pages-need-to-look-the-same'));
+    expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.record}$`));
+    expect(appAddress.search()).toHaveTextContent(/^\?demos-world=vanilla$/);
   });
 });
 
 describe('the Record’s footer', () => {
-  test('sends the reader on to the Practice and the Demos with their choices', async () => {
-    render(<TestApp at={`${Paths.record}?demos-world=vanilla`}/>);
-    await recordPage.arrived();
+  const footerAt = (search: string): void => {
+    render(
+      <TestApp at={`${Paths.record}${search}`}>
+        <Route path={Paths.record} Component={RecordFooter}/>
+        <Route path={Paths.practice} element={<p>the Practice page</p>}/>
+        <Route path={Paths.demos} element={<p>the Demos</p>}/>
+        <Route path={demosAt('accordions')} element={<p>the accordions</p>}/>
+      </TestApp>
+    );
+  };
 
-    expect(recordPage.footerLinks()).toEqual([
-      `${Paths.practice}?demos-world=vanilla`,
-      `${Paths.demos}?demos-world=vanilla`,
-      `${Paths.demos}accordions/?demos-world=vanilla`
-    ]);
+  test('should open the Practice page from its signpost with the reader’s choices', async () => {
+    footerAt('?demos-world=vanilla');
+
+    await carriedLink.follow('the Practice page');
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.practice}$`)));
+    expect(appAddress.search()).toHaveTextContent(/^\?demos-world=vanilla$/);
+    expect(appAddress.fragment()).toBe('');
   });
 
   test('should open the Demos from its signpost with the Practice tab the reader left still in the address', async () => {
-    render(
-      <TestApp at={`${Paths.record}?practice-place=behavior`}>
-        <Route path={Paths.record} Component={RecordFooter}/>
-        <Route path={Paths.demos} element={<p>the Demos</p>}/>
-      </TestApp>
-    );
+    footerAt('?practice-place=behavior');
 
-    await recordPage.followSignpost('The Demos');
+    await carriedLink.follow('The Demos');
 
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.demos}$`)));
-    expect(appAddress.search()).toHaveTextContent(/[?&]practice-place=behavior(&|$)/);
+    expect(appAddress.search()).toHaveTextContent(/^\?practice-place=behavior$/);
+    expect(appAddress.fragment()).toBe('');
+  });
+
+  test('should open the accordions from their signpost with the reader’s choices', async () => {
+    footerAt('?demos-world=vanilla');
+
+    await carriedLink.follow('the accordions');
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(new RegExp(`^${demosAt('accordions')}$`)));
+    expect(appAddress.search()).toHaveTextContent(/^\?demos-world=vanilla$/);
+    expect(appAddress.fragment()).toBe('');
   });
 });
 
@@ -607,14 +628,6 @@ describe('the record', () => {
 
   test('should link the pixel-exact rendering to the CSS1 test suite’s test5526c', () => {
     expect(recordPage.momentLink('The browsers need to agree', '“All 100%-conformant CSS1 agents should be able to render the document elements above this paragraph indistinguishably (to the pixel) from this reference rendering”')).toHaveAttribute('href', 'https://www.w3.org/Style/CSS/Test/CSS1/current/test5526c.htm');
-  });
-
-  test('should send the reader on from the bridge to the Practice page', () => {
-    expect(recordPage.signpost('the Practice page')).toHaveAttribute('href', Paths.practice);
-  });
-
-  test('should send the reader on from the bridge to the accordions', () => {
-    expect(recordPage.signpost('the accordions')).toHaveAttribute('href', `${Paths.demos}accordions/`);
   });
 
   test('should tell the concert after the timeline closes and before the Record’s footer', () => {

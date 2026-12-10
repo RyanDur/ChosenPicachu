@@ -11,8 +11,11 @@ describe('a carried link', () => {
     const onTheMenuPart = `${Paths.demos}tables/menu/`;
     render(<TestApp at={`${onTheMenuPart}?demos-world=vanilla`}><CarriedLink to="#the-grip">the grip</CarriedLink></TestApp>);
 
-    expect(await carriedLink.named('the grip'))
-      .toHaveAttribute('href', `${onTheMenuPart}?demos-world=vanilla#the-grip`);
+    await carriedLink.follow('the grip');
+
+    await waitFor(() => expect(appAddress.fragment()).toBe('#the-grip'));
+    expect(appAddress.path()).toHaveTextContent(new RegExp(`^${onTheMenuPart}$`));
+    expect(appAddress.search()).toHaveTextContent(/^\?demos-world=vanilla$/);
   });
 
   test('should keep another section’s place on a link to a different page', async () => {

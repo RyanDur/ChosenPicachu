@@ -32,10 +32,6 @@ export const recordPage = {
     words.filter(word => not(isInaccessible(within(story(name)).getByText(word)))),
   storyEpigraph: (name: string): HTMLElement => within(epigraphOf(name)).getByRole('blockquote'),
   storyEpigraphSource: (name: string): HTMLElement => within(epigraphOf(name)).getByRole('link'),
-  footerLinks: (): (string | null)[] =>
-    [screen.getByText(/^The Record ends here/), screen.getByText(/^run from simple to expert/)]
-      .flatMap(paragraph => within(paragraph).getAllByRole('link'))
-      .map(link => link.getAttribute('href')),
   concertLink: (name: string): HTMLElement =>
     within(screen.getByRole('region', {name: 'The concert'})).getByRole('link', {name}),
   storyParagraphs: (name: string): HTMLElement[] => within(story(name)).getAllByRole('paragraph')
@@ -51,8 +47,6 @@ export const recordPage = {
     userEvent.click(within(concert()).getByRole('link', {name})),
   signpost: (name: string | RegExp): HTMLElement => screen.getByRole('link', {name}),
   signposts: (name: string): HTMLElement[] => screen.getAllByRole('link', {name}),
-  followSignpost: async (name: string | RegExp): Promise<void> =>
-    userEvent.click(await screen.findByRole('link', {name})),
   timelineHeading: (): HTMLElement => screen.getByRole('heading', {level: 2, name: 'How the web got its languages'}),
   timelineDates: (): string[] => within(timeline()).getAllByRole('time').map(date => date.textContent),
   timelineTitles: (): string[] => within(timeline()).getAllByRole('heading', {level: 3}).map(title => title.textContent),
