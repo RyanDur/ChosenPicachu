@@ -3,7 +3,7 @@ import {PartSection} from '@pages/Demos/PartSection';
 import {PartItself} from '@pages/Demos/PartItself';
 import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
-import {Beside, Onward, PartFoot} from '@pages/Demos/PartFoot';
+import {Beside, PartFoot} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
 import {places} from '@navigation/search-params';
 import {demoTab, DemoTopics} from '@pages/Demos';
@@ -54,14 +54,12 @@ const partContents: Record<AccordionPart, PartContents> = {
   }
 };
 
-const onwardFromTheLastPart: Onward = bookEnds.onward(DemoTopics.accordions);
-
 export const PartPage: FC<{readonly part: AccordionPart}> = ({part}) => {
   const besidePart = (beside: BookPart): Beside =>
     ({kind: 'part', title: accordionParts.numbered(beside), address: places.address(accordionParts.whereIs(beside))});
   const {name, ordinal} = accordionParts.told(part);
   const behind = bookEnds.behind(DemoTopics.accordions, accordionParts.previousOf(part).map(besidePart));
-  const onward = accordionParts.nextOf(part).map((beside): Onward => besidePart(beside)).orElse(onwardFromTheLastPart);
+  const onward = bookEnds.onward(DemoTopics.accordions, accordionParts.nextOf(part).map(besidePart));
   const place = `${demoTab.names[DemoTopics.accordions]} · part ${ordinal} of ${accordionParts.inTheBook}`;
   const {introduction, exhibitAndRuns, offersTheFoldDials} = partContents[part];
   return <ThePart value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>

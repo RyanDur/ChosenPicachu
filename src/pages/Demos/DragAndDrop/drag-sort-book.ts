@@ -2,7 +2,7 @@ import {Maybe, maybe} from '@ryandur/sand';
 import {dragSortPartListings} from './drag-sort-part-listings';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
-import {Behind, Beside, Onward} from '@pages/Demos/PartFoot';
+import {Ahead, Behind, Beside} from '@pages/Demos/PartFoot';
 import {bookEnds} from '@pages/Demos/book-ends';
 
 export type DragSortPage = keyof typeof dragSortPartListings;
@@ -80,8 +80,7 @@ const besidePart = (part: DragSortPart, step: number): Maybe<Beside> =>
 
 const previousOf = (part: DragSortPart): Behind => bookEnds.behind(DemoTopics.dragAndDrop, besidePart(part, -1));
 
-const nextOf = (part: DragSortPart): Onward =>
-  besidePart(part, 1).map((beside): Onward => beside).orElse(bookEnds.onward(DemoTopics.dragAndDrop));
+const nextOf = (part: DragSortPart): Ahead => bookEnds.onward(DemoTopics.dragAndDrop, besidePart(part, 1));
 
 const placeOf = (part: DragSortPart): string =>
   `${demoTab.names[DemoTopics.dragAndDrop]} · part ${ordinalOf(part)} of ${all.length}`;

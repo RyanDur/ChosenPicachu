@@ -7,7 +7,7 @@ import {chartKinds} from './chart-kinds';
 
 type ChartPages = {
   chart: (kind: ChartKind) => ReactElement;
-  tutorials: Record<Exclude<ChartPart, ChartKind>, () => ReactElement>;
+  tutorials: Record<Exclude<ChartPart, ChartKind>, ReactElement>;
 };
 
 type ShownPart = {
@@ -16,7 +16,7 @@ type ShownPart = {
 
 const shown = (part: Maybe<ChartPart>): ShownPart => ({
   whenShown: ({chart, tutorials}, pageWithParts) => part
-    .map(shownPart => chartKinds.is(shownPart) ? chart(shownPart) : tutorials[shownPart]())
+    .map(shownPart => chartKinds.is(shownPart) ? chart(shownPart) : tutorials[shownPart])
     .orElse(pageWithParts)
 });
 
