@@ -9,11 +9,13 @@ const moveReport = ({item, landedAt, outcome}: Report, count: number): string =>
 
 type Props = {
   className: string;
+  id?: string;
+  'aria-label'?: string;
 };
 
-export const MoveReport: FC<PropsWithChildren<Props>> = ({className, children}) => {
+export const MoveReport: FC<PropsWithChildren<Props>> = ({children, ...output}) => {
   const {report, order} = useDragSort();
-  return <output className={className} aria-label="move report">{
+  return <output {...output}>{
     report.map(said => moveReport(said, order.length)).orElse(children)
   }</output>;
 };

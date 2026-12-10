@@ -24,7 +24,7 @@ export const theSameMovesFromTheKeyboard = {
   windowCalled: async (bar: string): Promise<HTMLElement> => within(await theExhibit()).getByRole('figure', {name: bar}),
   seats: async (): Promise<string[]> =>
     within(await theExhibit()).getAllByRole('listitem').map(({textContent}) => textContent ?? ''),
-  heard: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: 'move report'}),
+  heard: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: 'What a screen reader hears'}),
   press: async (item: string, key: '{ArrowLeft}' | '{ArrowRight}'): Promise<void> => {
     (await grip(item)).focus();
     await userEvent.keyboard(key);
