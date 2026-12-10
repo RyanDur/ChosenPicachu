@@ -72,7 +72,7 @@ test('a reader of the still table in Vanilla whose market refuses no longer sees
 });
 
 test('a reader of the still table in Vanilla whose market is still quiet is told it is no longer busy once they ask for other numbers', async ({page}) => {
-  await market(page).keepsQuiet();
+  await market(page).keepsItsHistoryQuiet();
   await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
   await siteFrame(page).hydrated();
   const {table, thisHour, showOtherNumbers} = stillTables.vanilla(page);
