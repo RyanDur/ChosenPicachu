@@ -14,7 +14,7 @@ import './Piece.css';
 import {standInLook} from '@pages/Gallery/standInLook';
 
 const theArtist = ({artistInfo}: Art) => ({
-  namedOr: (unknown: string): string => maybe(artistInfo).orElse(unknown)
+  namedOr: (unnamed: string): string => maybe(artistInfo).orElse(unnamed)
 });
 
 export const ArtPiece = () => {

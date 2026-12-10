@@ -19,7 +19,7 @@ type ImageProps = PropsWithClassName<{
 }>;
 
 const thePiece = ({picture}: Art) => ({
-  whenPictured: (drawn: (picture: NonNullable<Art['picture']>) => ReactElement, missing: () => ReactElement): ReactElement =>
+  whenPictured: (drawn: (artImage: NonNullable<Art['picture']>) => ReactElement, missing: () => ReactElement): ReactElement =>
     maybe(picture).either(drawn, missing)
 });
 
@@ -36,9 +36,9 @@ export const Image: FC<ImageProps> = (
 
   return arrival === 'missing' ?
     <img alt={`${piece.title} would not load`}
-      className={classes.of(standInLook, 'image')}
+      className={classes.of('image', standInLook)}
       src={noImage}/> : thePiece(piece).whenPictured(({src, srcSet}) => {
-      const picture = <img className={classes.of('image', className, arrival === 'arriving' && 'arriving')}
+      const artImage = <img className={classes.of('image', className, arrival === 'arriving' && 'arriving')}
         referrerPolicy="no-referrer"
         onError={() => arrived('missing')}
         onLoad={() => arrived('shown')}
@@ -51,12 +51,12 @@ export const Image: FC<ImageProps> = (
       return <>
         {linkEnabled
           ? <CarriedLink to={`${gallery}${piece.id}`} aria-label={piece.title}
-            className="scrim looking-glassed liftable">{picture}</CarriedLink>
-          : picture}
+            className="scrim looking-glassed liftable">{artImage}</CarriedLink>
+          : artImage}
         {arrival === 'arriving' && <progress className={loadingLook} aria-label="loading"/>}
       </>;
     }, () =>
       <img alt={`${piece.title} has nothing to show`}
-        className={classes.of(standInLook, 'image')}
+        className={classes.of('image', standInLook)}
         src={noImage}/>);
 };
