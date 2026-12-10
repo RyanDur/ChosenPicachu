@@ -208,16 +208,12 @@ describe('the neighbor that slides', () => {
     expect(await slidingTheNeighbors.resultLine('For a reader who asks for less motion:')).not.toBeInTheDocument();
   });
 
-  test('should say what the keyboard does when the neighbor slides', async () => {
+  test('should lead from its keyboard line on to part 7, the same moves from the keyboard', async () => {
     render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
 
-    expect(await slidingTheNeighbors.resultLine('From the keyboard:')).toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
-  });
+    await slidingTheNeighbors.follow('Part 7 gives the keyboard the same moves.');
 
-  test('should say what the keyboard does when the neighbor jumps', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-changes-place=jumps')}/>);
-
-    expect(await slidingTheNeighbors.resultLine('From the keyboard:')).toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
   });
 
   test('should tell the events the browser sent, none before a drag', async () => {

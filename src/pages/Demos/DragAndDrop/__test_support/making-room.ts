@@ -1,6 +1,6 @@
 import {dragExhibit} from './drag-exhibit';
 
-type Result = 'The payload during the drag:' | 'From the keyboard:';
+type Result = 'The payload during the drag:';
 
 const {choose, ...exhibit} = dragExhibit<'on the drop' | 'as we hover', Result>({
   part: 'Making room: as we hover, or on the drop',

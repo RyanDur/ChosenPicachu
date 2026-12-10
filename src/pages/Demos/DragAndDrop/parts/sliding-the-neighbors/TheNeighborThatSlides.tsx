@@ -8,6 +8,7 @@ import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {MakingRoom, makingRoomChoices, useMakingRoom} from '../making-room';
 import {Told} from '../told';
 import {ChangesPlace, changesPlaceSetting} from './changesPlaceSetting';
+import {FromTheKeyboard} from '../FromTheKeyboard';
 
 const behaviors: Record<MakingRoom, Record<ChangesPlace, ThreeItemsBehavior>> = {
   hover: {
@@ -160,7 +161,7 @@ export const TheNeighborThatSlides: FC = () => {
           pointer reads as the item itself.</ResultLine>
         {howItMoves === 'slides' && <ResultLine label="For a reader who asks for less motion:">the site’s reset
           shortens every animation to almost nothing, so the item takes its new place at once.</ResultLine>}
-        <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
+        <FromTheKeyboard/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
     <ExhibitFoot>
