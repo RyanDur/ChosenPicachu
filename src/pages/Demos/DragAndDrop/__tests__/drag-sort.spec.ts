@@ -4,7 +4,7 @@ import {dragSortChange} from '../drag-sort-change';
 import {slideStarts} from '../slide-starts';
 
 describe('a release', () => {
-  const resting = dragSort.initial({items: ['A', 'B', 'C'], animated: false});
+  const resting = dragSort.initial({items: ['A', 'B', 'C']});
 
   it('is not a move on its own', () => {
     const lifted = dragSort.reduce(resting, dragSortChange.lifted('A'));
@@ -14,7 +14,7 @@ describe('a release', () => {
 });
 
 describe('a drag that ends with no drop', () => {
-  const resting = dragSort.initial({items: ['A', 'B', 'C'], animated: true});
+  const resting = dragSort.initial({items: ['A', 'B', 'C']});
   const withBStillSlidingFromADrop = [
     dragSortChange.lifted('A'), dragSortChange.crossed(1), dragSortChange.dropped(), dragSortChange.released()
   ].reduce(dragSort.reduce, resting);
@@ -47,7 +47,7 @@ describe('a drag that ends with no drop', () => {
 });
 
 describe('a drop', () => {
-  const resting = dragSort.initial({items: ['A', 'B', 'C'], animated: true});
+  const resting = dragSort.initial({items: ['A', 'B', 'C']});
 
   it('is accepted while one of the list’s own items is held', () => {
     const lifted = dragSort.reduce(resting, dragSortChange.lifted('A'));
@@ -61,7 +61,7 @@ describe('a drop', () => {
 });
 
 describe('a keyboard step', () => {
-  const resting = dragSort.initial({items: ['A', 'B', 'C'], animated: true});
+  const resting = dragSort.initial({items: ['A', 'B', 'C']});
 
   it('an item stepped past the end of the list stays where it is', () => {
     expect(dragSort.reduce(resting, dragSortChange.stepped('C', 1)).order).toEqual(['A', 'B', 'C']);
@@ -91,7 +91,7 @@ describe('a keyboard step', () => {
 });
 
 describe('a crossing', () => {
-  const resting = dragSort.initial({items: ['A', 'B', 'C'], animated: true});
+  const resting = dragSort.initial({items: ['A', 'B', 'C']});
 
   it('a crossing over an item still sliding is ignored', () => {
     const lifted = dragSort.reduce(resting, dragSortChange.lifted('A'));
@@ -131,7 +131,7 @@ describe('a crossing', () => {
   });
 
   describe('with D sliding from a step, and a carried A crossing B', () => {
-    const steppedPast = dragSort.reduce(dragSort.initial({items: ['A', 'B', 'C', 'D'], animated: true}),
+    const steppedPast = dragSort.reduce(dragSort.initial({items: ['A', 'B', 'C', 'D']}),
       dragSortChange.stepped('C', 1));
     const pastB = dragSort.reduce(dragSort.reduce(steppedPast, dragSortChange.lifted('A')), dragSortChange.crossed(1));
 
@@ -148,7 +148,7 @@ describe('a crossing', () => {
 });
 
 describe('the item left behind', () => {
-  const resting = dragSort.initial({items: ['A', 'B', 'C'], animated: false});
+  const resting = dragSort.initial({items: ['A', 'B', 'C']});
 
   it('should leave the lifted item faded once the picture is taken', () => {
     const pictured = [dragSortChange.lifted('A'), dragSortChange.pictureTaken()].reduce(dragSort.reduce, resting);
