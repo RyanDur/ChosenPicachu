@@ -36,7 +36,7 @@ export const Room: FC = () => {
       <BeforeWeBuild/>
       <ListControls/>
       <ThreeItemsToPutInOrder>
-        <List list={new Set(['A', 'B', 'C'])}><MoveReport className="off-screen"/></List>
+        <List list={new Set(['A', 'B', 'C'])}><MoveReport className="off-screen" aria-label="move report"/></List>
       </ThreeItemsToPutInOrder>
       <ListTutorials/>
     </ExhibitRank.Provider>

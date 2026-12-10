@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, useId} from 'react';
 import {lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {HidingList} from '../../HidingList';
@@ -38,8 +38,10 @@ const script = lines.marked([
 const theCodeBehind: string[] =
   ['src/pages/Demos/DragAndDrop/items/Grip.tsx', 'src/pages/Demos/DragAndDrop/items/MoveReport.tsx'];
 
-export const TheGripThatTakesTheKeys: FC = () =>
-  <Exhibit name="The grip that takes the keys">
+export const TheGripThatTakesTheKeys: FC = () => {
+  const heard = useId();
+
+  return <Exhibit name="The grip that takes the keys">
     <figure className="drag-exhibit code-beside-window field">
       <p className="paragraph">A drag needs a pointer. A person on a keyboard or a screen reader needs another way to
         move an item.</p>
@@ -52,8 +54,8 @@ export const TheGripThatTakesTheKeys: FC = () =>
         <section className="little-view">
           <letterLook.Provider value="display-figure-sized-to-its-item">
             <HidingList list={new Set(['A', 'B', 'C'])}>
-              <p className="events-sent paragraph"><span className="caption uppercase">What a screen reader
-                hears</span> <MoveReport className="monospaced">nothing yet</MoveReport></p>
+              <p className="events-sent paragraph"><label className="caption uppercase" htmlFor={heard}>What a screen
+                reader hears</label> <MoveReport className="monospaced" id={heard}>nothing yet</MoveReport></p>
             </HidingList>
           </letterLook.Provider>
         </section>
@@ -74,3 +76,4 @@ export const TheGripThatTakesTheKeys: FC = () =>
       <strong className="bold">The grip that takes the keys.</strong> A grip the pointer can hold and the keys can reach.
     </ExhibitFoot>
   </Exhibit>;
+};

@@ -11,5 +11,5 @@ test('on the keyboard part, an item pressed on its letter, off its grip, and pul
   await expect.poll(list.atRest).toBe(true);
 
   await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
-  await expect(list.moveReport).toHaveText('nothing yet');
+  await expect(page.getByRole('status', {name: 'What a screen reader hears', exact: true})).toHaveText('nothing yet');
 });
