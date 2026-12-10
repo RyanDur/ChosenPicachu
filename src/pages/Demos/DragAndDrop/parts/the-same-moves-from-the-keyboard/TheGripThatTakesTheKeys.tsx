@@ -52,7 +52,7 @@ export const TheGripThatTakesTheKeys: FC = () =>
         <section className="little-view">
           <HidingList list={new Set(['A', 'B', 'C'])}>
             <p className="events-sent paragraph"><span className="caption uppercase">What a screen reader
-              hears</span> <MoveReport className="monospaced" wordsBeforeAMove="nothing yet"/></p>
+              hears</span> <MoveReport className="monospaced">nothing yet</MoveReport></p>
           </HidingList>
         </section>
       </figure>

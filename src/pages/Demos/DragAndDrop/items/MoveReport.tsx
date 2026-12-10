@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, PropsWithChildren} from 'react';
 import {Outcome, Report} from '../drag-sort';
 import {useDragSort} from '../useDragSort';
 
@@ -9,12 +9,11 @@ const moveReport = ({item, landedAt, outcome}: Report, count: number): string =>
 
 type Props = {
   className: string;
-  wordsBeforeAMove?: string;
 };
 
-export const MoveReport: FC<Props> = ({className, wordsBeforeAMove = ''}) => {
+export const MoveReport: FC<PropsWithChildren<Props>> = ({className, children}) => {
   const {report, order} = useDragSort();
   return <output className={className} aria-label="move report">{
-    report.map(said => moveReport(said, order.length)).orElse(wordsBeforeAMove)
+    report.map(said => moveReport(said, order.length)).orElse(children)
   }</output>;
 };
