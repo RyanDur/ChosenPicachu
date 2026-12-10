@@ -18,7 +18,7 @@ const MarketArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
 };
 
 export const ArrangedColumnsTableInItsWorld: FC<PropsWithChildren> = ({children}) =>
-  <section aria-label="live aggregations" className="arranged-columns padded contained">
+  <section aria-label="live aggregations" className="arranged-columns padded contained focus-ringed" tabIndex={0}>
     {dials.world(useControls().world, {
       react: () => <MarketArrangedColumnsTable>{children}</MarketArrangedColumnsTable>,
       vanilla: () => <TableFrameSource value={arrangedColumnsFrame}>
