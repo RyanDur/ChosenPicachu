@@ -4,7 +4,7 @@ import {
   addressTrail, documentScrollY, hydration, pressTab, siteFrame, tablesDemo, twoFramesLater
 } from './__test_support';
 
-test('a link saved to the old Development address lands on its Practice tab, and Back returns to where it was',
+test('a link saved to the old Development address lands on its Practice tab, and Back returns to where it was followed from',
   async ({page}) => {
     await page.goto('');
     await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
@@ -19,7 +19,7 @@ test('a link saved to the old Development address lands on its Practice tab, and
     await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
   });
 
-test('a link saved to an old demos tab lands on that tab\'s own address, its dials under their new names at once',
+test('a link saved to an old demos tab lands on that tab\'s own address, its dials kept under their new names from the start',
   async ({page}) => {
     const trail = addressTrail(page);
     await page.goto('demos/?tab=tables&world=vanilla');
@@ -29,7 +29,7 @@ test('a link saved to an old demos tab lands on that tab\'s own address, its dia
     expect(trail.searchesAt('/demos/tables/')).toEqual(['?demos-world=vanilla']);
   });
 
-test('a link with an old name and a setting the demos dropped settles on the new name, and the old never comes back',
+test('a link saved with an old name and a setting the demos no longer offer settles with the new name, and the old name never comes back',
   async ({page}) => {
     const trail = addressTrail(page);
     const saved = '?style=static&demos-side=bottom';
@@ -42,7 +42,7 @@ test('a link with an old name and a setting the demos dropped settles on the new
     expect(after.filter(search => /[?&]style=/.test(search))).toEqual([]);
   });
 
-test('a link saved to an old tables tutorial address lands on that tutorial, and Back returns to where it was',
+test('a link saved to an old tables tutorial address lands on that tutorial, and Back returns to where it was followed from',
   async ({page}) => {
     await page.goto('');
     await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
@@ -57,7 +57,7 @@ test('a link saved to an old tables tutorial address lands on that tutorial, and
     await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
   });
 
-test('a link with the drag sort tab\'s retired lazy pace lands on Making room, on the drop, and Back returns',
+test('a link saved with the drag sort tab\'s retired lazy pace lands on Making room, on the drop, and Back returns to where it was followed from',
   async ({page}) => {
     await page.goto('');
     await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
@@ -72,7 +72,7 @@ test('a link with the drag sort tab\'s retired lazy pace lands on Making room, o
     await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
   });
 
-test('a link saved to the Drag sort part\'s address lands on Move a column, its build under its new name at once',
+test('a link saved to the Drag sort part\'s address lands on Move a column, its build kept under its new name from the start',
   async ({page}) => {
     const trail = addressTrail(page);
     await page.goto('demos/tables/sort/?world=vanilla');
@@ -112,7 +112,7 @@ test('Back from the story\'s page after a saved story link returns to the page t
     await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
   });
 
-test('a link to an old tables story with the drag sort tab\'s retired pace lands on that story\'s part in one move',
+test('a link saved to an old tables story with the drag sort tab\'s retired pace lands on the part that story is built in, in one move',
   async ({page}) => {
     const trail = addressTrail(page);
     const saved = '?demos-pace=lazy';
@@ -142,7 +142,7 @@ const scrolledBeforeItsScriptRuns = async (page: Page, address: string): Promise
   return {scrolledTo: await documentScrollY(page), release: script.release};
 };
 
-test('a reader who scrolls a tables part opened with a retired choice keeps their place once the choice is dropped',
+test('a reader who scrolls a tables part opened from a link with a retired choice keeps their place once the choice is dropped',
   async ({page}) => {
     const {scrolledTo, release} = await scrolledBeforeItsScriptRuns(page, 'demos/tables/the-still-table/?sort=menu');
 
@@ -154,7 +154,7 @@ test('a reader who scrolls a tables part opened with a retired choice keeps thei
     expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
   });
 
-test('a reader who scrolls drag sort part 1, opened with the retired eager pace, keeps their place once it is dropped',
+test('a reader who scrolls part 1 of the drag sort tab, opened from a link with the retired eager pace, keeps their place once the pace is dropped',
   async ({page}) => {
     const {scrolledTo, release} = await scrolledBeforeItsScriptRuns(page, 'demos/drag-and-drop/?demos-pace=eager');
 
