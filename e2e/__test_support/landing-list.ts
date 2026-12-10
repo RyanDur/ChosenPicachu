@@ -7,6 +7,7 @@ import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
 import {stepUntilTheOrderChanges} from './stepUntilTheOrderChanges';
 import type {Point} from './point';
+import {middleOf} from './middleOf';
 
 type HeldOver = {
   readonly carryOnTo: (item: string) => Promise<void>;
@@ -28,22 +29,19 @@ export const landingList = (page: Page, name: ExhibitName) => {
   const items = theWindow.getByRole('listitem');
   const itemNamed = (name: string): Locator => items.filter({hasText: new RegExp(`^${name}$`)});
   const eventsSent = theWindow.getByRole('paragraph').filter({hasText: /^Events the browser sent/});
-  const middleOf = async (item: Locator): Promise<Point> => {
-    const box = await boxOf(item, 'the item never stood');
-    return {x: box.x + box.width / 2, y: box.y + box.height / 2};
-  };
+  const middleOfItem = async (item: Locator): Promise<Point> => middleOf(await boxOf(item, 'the item never stood'));
 
   const holdAcross = async (item: string, onto: string): Promise<HeldOver> => {
     // the pre-render draws the window for the default choice, and hydration redraws it for the address's choice
     await siteFrame(page).hydrated();
     await theWindow.scrollIntoViewIfNeeded();
-    const from = await middleOf(itemNamed(item));
-    const to = await middleOf(itemNamed(onto));
+    const from = await middleOfItem(itemNamed(item));
+    const to = await middleOfItem(itemNamed(onto));
     await pointerCarry(page, from, to);
     let pointer = to;
     return {
       carryOnTo: async (next: string): Promise<void> => {
-        const middle = await middleOf(itemNamed(next));
+        const middle = await middleOfItem(itemNamed(next));
         await page.mouse.move(middle.x, middle.y, {steps: 12});
         pointer = middle;
       },
@@ -71,8 +69,8 @@ export const landingList = (page: Page, name: ExhibitName) => {
     letGoTheMomentItCrosses: async (item: string, onto: string): Promise<void> => {
       await siteFrame(page).hydrated();
       await theWindow.scrollIntoViewIfNeeded();
-      const from = await middleOf(itemNamed(item));
-      await carryUntilTheOrderChanges(page, from, await middleOf(itemNamed(onto)), () => items.allInnerTexts());
+      const from = await middleOfItem(itemNamed(item));
+      await carryUntilTheOrderChanges(page, from, await middleOfItem(itemNamed(onto)), () => items.allInnerTexts());
       await page.mouse.up();
     },
     eventsSent,

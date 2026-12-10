@@ -7,6 +7,7 @@ import {assertionPatience} from './patience';
 import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
 import type {Point} from './point';
+import {middleOf} from './middleOf';
 
 type Carried = {
   readonly carryOnTo: (onto: string) => Promise<void>;
@@ -29,15 +30,14 @@ export const sortableList = (page: Page) => {
     await grip.waitFor({timeout: assertionPatience});
     return grip;
   };
-  const middleOf = async (target: Locator): Promise<Point> => {
+  const middleInView = async (target: Locator): Promise<Point> => {
     await list.scrollIntoViewIfNeeded();
-    const box = await boxOf(target, 'the list never stood');
-    return {x: box.x + box.width / 2, y: box.y + box.height / 2};
+    return middleOf(await boxOf(target, 'the list never stood'));
   };
   // the middle of a seat is where the list decides whether a carried item has passed it, and engines round it either
   // way
   const pastTheMiddleOf = async (target: Locator, from: Point): Promise<Point> => {
-    const middle = await middleOf(target);
+    const middle = await middleInView(target);
     const box = await boxOf(target, 'the list never stood');
     const along = (start: number, size: number, coming: number, center: number): number =>
       start + size * (coming < center ? 0.8 : 0.2);
@@ -55,7 +55,7 @@ export const sortableList = (page: Page) => {
       {timeout: assertionPatience});
   };
   const carryAcross = async (item: string, neighbor: string): Promise<void> => {
-    const from = await middleOf(await pressable(gripFor(item)));
+    const from = await middleInView(await pressable(gripFor(item)));
     const past = await pastTheMiddleOf(seatOf(neighbor), from);
     await listenForTheDragEnd();
     await carryUntilTheOrderChanges(page, from, past, () => items.allInnerTexts());
@@ -96,7 +96,7 @@ export const sortableList = (page: Page) => {
       await letGoUntilTheDragEnds();
     },
     carry: async (item: string, onto: string): Promise<Carried> => {
-      const from = await middleOf(await pressable(gripFor(item)));
+      const from = await middleInView(await pressable(gripFor(item)));
       const to = await pastTheMiddleOf(seatOf(onto), from);
       await listenForTheDragEnd();
       await pointerCarry(page, from, to);
@@ -127,7 +127,7 @@ export const sortableList = (page: Page) => {
     },
     fingerOnTheGrip: async (item: string): Promise<Pressed> => {
       const devtools = await page.context().newCDPSession(page);
-      const pressed = await middleOf(await pressable(gripFor(item)));
+      const pressed = await middleInView(await pressable(gripFor(item)));
       await devtools.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [pressed]});
       return {
         takenOverByTheBrowser: async (): Promise<void> => {
