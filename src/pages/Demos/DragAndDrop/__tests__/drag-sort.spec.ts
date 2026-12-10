@@ -16,14 +16,14 @@ describe('a release', () => {
 describe('a drag that ends with no drop', () => {
   const resting = dragSort.initial({items: ['A', 'B', 'C'], animated: true});
   const withBStillSlidingFromADrop = [
-    dragSortChange.lifted('A'), dragSortChange.crossed(1, false), dragSortChange.dropped(), dragSortChange.released()
+    dragSortChange.lifted('A'), dragSortChange.crossed(1), dragSortChange.dropped(), dragSortChange.released()
   ].reduce(dragSort.reduce, resting);
 
   it('should leave the next drag free to cross the neighbor it set sliding', () => {
-    const canceledPastB = [dragSortChange.lifted('A'), dragSortChange.crossed(1, false), dragSortChange.released()]
+    const canceledPastB = [dragSortChange.lifted('A'), dragSortChange.crossed(1), dragSortChange.released()]
       .reduce(dragSort.reduce, resting);
 
-    const crossedAgain = [dragSortChange.lifted('A'), dragSortChange.crossed(1, false)]
+    const crossedAgain = [dragSortChange.lifted('A'), dragSortChange.crossed(1)]
       .reduce(dragSort.reduce, canceledPastB);
 
     expect(crossedAgain.order).toEqual(['B', 'A', 'C']);
@@ -38,7 +38,7 @@ describe('a drag that ends with no drop', () => {
   });
 
   it('should leave a neighbor still sliding from the last drop, when it goes back', () => {
-    const canceledPastA = [dragSortChange.lifted('C'), dragSortChange.crossed(1, true), dragSortChange.released()]
+    const canceledPastA = [dragSortChange.lifted('C'), dragSortChange.crossed(1), dragSortChange.released()]
       .reduce(dragSort.reduce, withBStillSlidingFromADrop);
 
     expect(dragSort.reduce(canceledPastA, dragSortChange.stepped('B', 1)).report.orNull())
