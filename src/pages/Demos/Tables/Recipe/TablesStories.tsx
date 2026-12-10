@@ -58,7 +58,7 @@ export const TablesStories: FC = () => {
       feature first.</p>
     <section className="whole-story" aria-labelledby={storyId}>
       <h3 id={storyId} className={kickerLook}>The story</h3>
-      <p className="sub-title">The trader can watch the live market over the lookbacks they arrange, so that what they
+      <p className="sub-title">The trader can watch the live market over periods they arrange, so that what they
         compare sits side by side, and what matters most sits on top.</p>
     </section>
     <p className="paragraph">That is too much to build and show the trader in one go, so we slice it into six smaller

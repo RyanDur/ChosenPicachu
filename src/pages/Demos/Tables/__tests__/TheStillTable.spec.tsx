@@ -232,7 +232,7 @@ describe('the story part 4 builds', () => {
     expect(await storyBuilt.card(theStory)).toEqual([
       'The story this part builds',
       'The trader can read the market in a table',
-      'so that the measures they compare for each lookback, the period they look back over, are in one place.',
+      'so that the measures they compare, for each period they look back over, are in one place.',
       'The trader said: “always comparing the same few things”'
     ]);
   });

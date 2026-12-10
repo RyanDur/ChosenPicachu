@@ -15,7 +15,7 @@ describe('the stories the table is sliced into', () => {
 
       expect(tableStories.cards()).toEqual([
         ['Story 1', 'The trader can read the market in a table',
-          'so that the measures they compare for each lookback, the period they look back over, are in one place.',
+          'so that the measures they compare, for each period they look back over, are in one place.',
           'The trader said: “always comparing the same few things”', 'Part 4 builds this story'],
         ['Story 2', 'The trader can watch the market live, one lookback beside another',
           'so that the numbers stay current without a single refresh.',
@@ -57,7 +57,7 @@ describe('the stories the table is sliced into', () => {
     await tablesTab.place();
 
     expect(tableStories.paragraphsOf(1)).toEqual(['Story 1',
-      'so that the measures they compare for each lookback, the period they look back over, are in one place.',
+      'so that the measures they compare, for each period they look back over, are in one place.',
       'The trader said: “always comparing the same few things”']);
   });
 
@@ -129,7 +129,7 @@ describe('the stories the table is sliced into', () => {
 
     await tablesTab.place();
 
-    expect(tableStories.wholeStory()).toHaveTextContent('The trader can watch the live market over the lookbacks they '
+    expect(tableStories.wholeStory()).toHaveTextContent('The trader can watch the live market over periods they '
       + 'arrange, so that what they compare sits side by side, and what matters most sits on top.');
     expect(tableStories.wholeStoryAndCardsInOrder()).toEqual(['The story', 'the stories']);
   });
