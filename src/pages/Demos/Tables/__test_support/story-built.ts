@@ -20,8 +20,9 @@ const linesOf = (section: HTMLElement): string[] => linesIn(section).map(textOf)
 
 export const storyBuilt = {
   cardOf: (story: string): Promise<HTMLElement> => screen.findByRole('region', {name: story}),
-  card: async (story: string): Promise<string[]> =>
-    within(await screen.findByRole('region', {name: story})).getAllByRole('paragraph').map(textOf),
+  card: async (story: string): Promise<string[]> => linesOf(await screen.findByRole('region', {name: story})),
+  firstHeadingsOf: async (part: string): Promise<string[]> =>
+    within(await screen.findByRole('region', {name: part})).getAllByRole('heading').slice(0, 2).map(textOf),
   timesSaid: async (words: string): Promise<number> => (await screen.findAllByText(words)).length,
   firstUnderThePartHead: async (part: string): Promise<string> => {
     const thePart = await screen.findByRole('region', {name: part});
