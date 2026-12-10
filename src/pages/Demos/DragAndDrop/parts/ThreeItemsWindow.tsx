@@ -50,12 +50,13 @@ export const ThreeItemsWindow: FC = () => {
           dispatch(threeItems.dropped('the list', nothing()));
         }
       }}>
-        {order.map((letter, drawnAt) =>
-          <li className={classes.of('little-box plan-blue hairline-outline rounded-corners',
+        {order.map((letter, drawnAt) => {
+          const slide = itemSlide(slideStarts, letter);
+          return <li className={classes.of('little-box plan-blue hairline-outline rounded-corners',
             whatTheListDoes[behavior].marksTheQuarters && 'quarter-marked',
             whatTheListDoes[behavior].fadesTheLifted && isLeftBehind(letter) && 'left-behind',
-            itemSlide(slideStarts, letter).className())}
-          style={itemSlide(slideStarts, letter).startingPlace()}
+            slide.className())}
+          style={slide.startingPlace()}
           onAnimationEnd={() => dispatch(threeItems.slid(letter))}
           key={letter} draggable
           onDragStart={event => {
@@ -82,7 +83,8 @@ export const ThreeItemsWindow: FC = () => {
             event.preventDefault();
             dispatch(threeItems.dropped(letter, carried[whatTheListDoes[behavior].movesBy]({event, sent})));
           }}
-          onDragEnd={() => dispatch(threeItems.ended)}>{letter}</li>)}
+          onDragEnd={() => dispatch(threeItems.ended)}>{letter}</li>;
+        })}
       </ol>
       <p className="events-sent paragraph"><span className="caption uppercase">Events the browser sent</span> <span
         className="monospaced">{eventsSent.toldOf(sent)}</span></p>
