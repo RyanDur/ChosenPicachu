@@ -1,4 +1,5 @@
 import type {Page} from '@playwright/test';
+import {not} from '@ryandur/sand';
 import {stepUntilTheOrderChanges} from './stepUntilTheOrderChanges';
 import type {Point} from './point';
 
@@ -7,7 +8,7 @@ export const carryUntilTheOrderChanges = async (
 ): Promise<void> => {
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
-  if (!await stepUntilTheOrderChanges(page, from, to, order)) {
+  if (not(await stepUntilTheOrderChanges(page, from, to, order))) {
     throw new Error(`the order never changed: still ${(await order()).join()} after carrying across`);
   }
 };
