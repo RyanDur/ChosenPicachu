@@ -86,15 +86,6 @@ export const sortableList = (page: Page) => {
       await carryAcross(item, neighbor);
       await letGoUntilTheDragEnds();
     },
-    letGoInTheGapTheMomentItCrosses: async (item: string, neighbor: string): Promise<void> => {
-      await carryAcross(item, neighbor);
-      const first = await boxOf(items.first(), 'the first seat never stood');
-      const second = await boxOf(items.nth(1), 'the second seat never stood');
-      const gap = {x: (first.x + first.width + second.x) / 2, y: first.y + first.height / 2};
-      await nudgeUntilADragoverIsHeard(page, list, 'at itself',
-        [0, 1, 0, 1, 0, 1, 0, 1].map(nudge => ({x: gap.x, y: gap.y + nudge})));
-      await letGoUntilTheDragEnds();
-    },
     carry: async (item: string, onto: string): Promise<Carried> => {
       const from = await middleInView(await pressable(gripFor(item)));
       const to = await pastTheMiddleOf(seatOf(onto), from);
