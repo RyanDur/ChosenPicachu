@@ -4,10 +4,11 @@ import {pointerCarry} from './pointer-carry';
 import {siteFrame} from './site';
 import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
+import {stepUntilTheOrderChanges} from './stepUntilTheOrderChanges';
 
 type HeldOver = {
   readonly carryOnTo: (item: string) => Promise<void>;
-  readonly isOver: (item: string) => Promise<boolean>;
+  readonly carryBack: () => Promise<void>;
   readonly letGoBesideTheItems: () => Promise<void>;
   readonly letGo: () => Promise<void>;
 };
@@ -42,10 +43,7 @@ export const landingList = (page: Page, name: ExhibitName) => {
         const middle = await middleOf(itemNamed(next));
         await page.mouse.move(middle.x, middle.y, {steps: 12});
       },
-      isOver: async (item: string): Promise<boolean> => {
-        const box = await boxOf(itemNamed(item), 'the item never stood');
-        return to.x >= box.x && to.x <= box.x + box.width && to.y >= box.y && to.y <= box.y + box.height;
-      },
+      carryBack: (): Promise<void> => stepUntilTheOrderChanges(page, to, from, () => items.allInnerTexts()),
       letGoBesideTheItems: async (): Promise<void> => {
         const theList = theWindow.getByRole('list');
         const list = await boxOf(theList, 'the list never stood');
