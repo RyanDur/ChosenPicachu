@@ -112,14 +112,13 @@ export const sortableList = (page: Page) => {
           at = there;
         },
         drop: letGoUntilTheDragEnds,
-        // straight up or down out of the list, so the pointer crosses no other seat, to whichever side of the window
-        // has more room
         letGoAwayFromTheList: async (): Promise<void> => {
           const box = await boxOf(list, 'the list never stood');
-          const windowHeight = page.viewportSize()?.height ?? box.y + box.height;
-          const roomBelow = windowHeight - (box.y + box.height);
-          const away = roomBelow > box.y ? box.y + box.height + roomBelow / 2 : box.y / 2;
-          await page.mouse.move(at.x, away, {steps: 12});
+          const listBottom = box.y + box.height;
+          const roomAbove = box.y;
+          const roomBelow = (page.viewportSize()?.height ?? listBottom) - listBottom;
+          const middleOfTheWiderRoom = roomBelow > roomAbove ? listBottom + roomBelow / 2 : roomAbove / 2;
+          await page.mouse.move(at.x, middleOfTheWiderRoom, {steps: 12});
           await letGoUntilTheDragEnds();
         }
       };
