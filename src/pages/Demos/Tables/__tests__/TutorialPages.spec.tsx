@@ -301,6 +301,57 @@ describe('the table tutorials, each on its own page', () => {
     ]);
   });
 
+  test('the tutorial Widen a column should write five examples, each a given, a when and a then, in the board’s words',
+    async () => {
+      render(<TestApp at={demosAt('tables/resize')}/>);
+
+      expect(await storyBuilt.examples()).toEqual([
+        [
+          'Given a price is too long for its column and is cut short',
+          'When the trader drags the handle at the end of the column’s header',
+          'Then the column widens until the whole price shows, to the cent.'
+        ],
+        [
+          'Given the trader is widening a column',
+          'When the column grows',
+          'Then the column beside it narrows by the same amount, and the table stays the width it was.'
+        ],
+        [
+          'Given a column is as narrow as the buttons in its header',
+          'When the trader keeps narrowing it',
+          'Then it stays at that width.'
+        ],
+        [
+          'Given the trader uses a keyboard',
+          'When they focus a column’s handle and press the right or left arrow',
+          'Then the column widens or narrows by two hundredths of the table’s width.'
+        ],
+        [
+          'Given the trader has resized a column',
+          'When they let go of the handle',
+          'Then a screen reader says the new width, such as “vwap resized to 19%”.'
+        ]
+      ]);
+    });
+
+  test('the tutorial Widen a column should say what we put in front of the trader, and what their answer decides',
+    async () => {
+      render(<TestApp at={demosAt('tables/resize')}/>);
+
+      expect(await storyBuilt.whatWePutInFrontOfTheTrader()).toEqual([
+        'What we put in front of the trader',
+        'The finished table, at the trader’s own desk. We go through the five examples with them, and then the six '
+          + 'stories in order. Last we go back to the first thing they told us, and ask whether they can now read every '
+          + 'price to the cent. What they say confirms the feature, or becomes the next story.'
+      ]);
+    });
+
+  test('the tutorial Widen a column should end the part on what we put in front of the trader', async () => {
+    render(<TestApp at={demosAt('tables/resize')}/>);
+
+    expect(await storyBuilt.lastInThePart('Widen a column')).toBe('What we put in front of the trader');
+  });
+
   test('the tutorial Widen a column should open on its story card, with the trader’s words', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
