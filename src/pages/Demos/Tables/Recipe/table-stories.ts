@@ -198,7 +198,7 @@ export const tableStories = {
         outcome: 'the column beside it narrows by the same amount, and the table stays the width it was.'
       },
       {
-        context: 'a column is as narrow as the buttons in its header',
+        context: 'a column is as narrow as it can go, with the buttons in its header still whole',
         action: 'the trader keeps narrowing it',
         outcome: 'it stays at that width.'
       },

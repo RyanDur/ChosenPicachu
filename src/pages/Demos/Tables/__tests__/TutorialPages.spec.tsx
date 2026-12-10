@@ -323,7 +323,7 @@ describe('the table tutorials, each on its own page', () => {
           'Then the column beside it narrows by the same amount, and the table stays the width it was.'
         ],
         [
-          'Given a column is as narrow as the buttons in its header',
+          'Given a column is as narrow as it can go, with the buttons in its header still whole',
           'When the trader keeps narrowing it',
           'Then it stays at that width.'
         ],
