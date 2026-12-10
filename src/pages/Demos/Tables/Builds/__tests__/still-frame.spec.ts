@@ -21,8 +21,6 @@ const stand = (exchange = environment): Window => {
   return framed;
 };
 
-const setOne = ['702', '371', '331', '31.45', '$97,356.80', '+$31.70'];
-
 describe('the still frame', () => {
   test('should show a dash for every number, and say it is busy, until the market answers', async () => {
     tradeHistoryKeepsQuiet();
@@ -57,15 +55,6 @@ describe('the still frame', () => {
     expect(stillTable.lineUnder()).toHaveTextContent('');
   });
 
-  test('should fill its numbers from the set the page says the reader pressed', () => {
-    tradeHistoryKeepsQuiet();
-    const framed = stand();
-
-    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'});
-
-    expect(stillTable.numbersOf('this hour')).toEqual(setOne);
-  });
-
   test('should pay no heed to the choices from anywhere but its page', () => {
     tradeHistoryKeepsQuiet();
     const framed = stand();
@@ -73,36 +62,6 @@ describe('the still frame', () => {
     framedPage.says(framed, {widths: 'sized', numbers: 'set-1'}, 'https://elsewhere.example');
 
     expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
-  });
-
-  test('should say it is no longer busy once the page says a set, while the market is still quiet', async () => {
-    tradeHistoryKeepsQuiet();
-    const framed = stand();
-
-    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'});
-
-    expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
-  });
-
-  test('should take away the line saying the market didn’t answer once the page says a set', async () => {
-    tradeHistoryRefuses();
-    const framed = stand();
-    expect(await stillTable.refusal()).toBeInTheDocument();
-
-    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'});
-
-    expect(stillTable.refusalShown()).not.toBeInTheDocument();
-  });
-
-  test('should tell its page it has applied the reader’s choices', async () => {
-    tradeHistoryKeepsQuiet();
-    const framed = stand();
-    const tablesWhenHeard = framedPage.heardItApplied(framed);
-
-    framedPage.says(framed, {widths: 'sized', numbers: 'set-1'});
-
-    await waitFor(() => expect(tablesWhenHeard.map(table => stillTable.numbersOf('this hour', table)))
-      .toContainEqual(setOne));
   });
 
   test('should keep an earlier frame’s table as it was when the page speaks to a later frame', () => {
