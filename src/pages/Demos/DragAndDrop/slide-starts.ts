@@ -17,6 +17,11 @@ const afterCrossing = (order: readonly string[], held: string, neighbor: string)
   return Object.fromEntries(passedOnTheWay(order, held, neighbor).map(item => [item, startsFrom]));
 };
 
+const afterTheDrop = (before: readonly string[], after: readonly string[]): Places =>
+  Object.fromEntries(after
+    .map(item => [item, before.indexOf(item) - after.indexOf(item)] as const)
+    .filter(([, from]) => from !== 0));
+
 const afterKeyboardStep = (order: readonly string[], walker: string, step: 1 | -1): Places => {
   const neighbor = order[order.indexOf(walker) + step];
   return {[walker]: -step, [neighbor]: step};
@@ -44,6 +49,7 @@ type SlideStartsModule = {
   underway: (starts: SlideStarts, item: string) => Maybe<Slide>;
   slidingInTheWay: (starts: SlideStarts, order: readonly string[], held: string, neighbor: string) => boolean;
   afterCrossing: (order: readonly string[], held: string, neighbor: string) => Places;
+  afterTheDrop: (before: readonly string[], after: readonly string[]) => Places;
   afterKeyboardStep: (order: readonly string[], walker: string, step: 1 | -1) => Places;
   begun: (starts: SlideStarts, places: Places) => SlideStarts;
   ended: (starts: SlideStarts, item: string) => SlideStarts;
@@ -51,4 +57,4 @@ type SlideStartsModule = {
 };
 
 export const slideStarts: SlideStartsModule =
-  {underway, slidingInTheWay, afterCrossing, afterKeyboardStep, begun, ended, stopped};
+  {underway, slidingInTheWay, afterCrossing, afterTheDrop, afterKeyboardStep, begun, ended, stopped};
