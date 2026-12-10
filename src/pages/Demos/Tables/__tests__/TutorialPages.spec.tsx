@@ -166,7 +166,8 @@ describe('the table tutorials, each on its own page', () => {
   test('the tutorial Move a row should say every row can move, the first and the last included', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await demoPage.findSays(/Every row can move, the first and the last included/)).toBeVisible();
+    expect(await demoPage.findSays(
+      /Two things differ from a column\. Every row can move, the first and the last included/)).toBeVisible();
   });
 
   test('the tutorial Move a row should open on its story card, with the trader’s words', async () => {
@@ -175,9 +176,60 @@ describe('the table tutorials, each on its own page', () => {
     expect(await storyBuilt.card('The trader can move a row')).toEqual([
       'The story this part builds',
       'The trader can move a row',
-      'so that the lookbacks they watch closest sit on top.',
+      'so that the periods they watch closest sit on top.',
       'The trader said: “on top without hunting for it”'
     ]);
+  });
+
+  test('the tutorial Move a row should write five examples, each a given, a when and a then, in the board’s words',
+    async () => {
+      render(<TestApp at={demosAt('tables/row')}/>);
+
+      expect(await storyBuilt.examples()).toEqual([
+        [
+          'Given the trader presses the grip at the start of a row',
+          'When they drag it past the row above or below',
+          'Then the two rows change places.'
+        ],
+        [
+          'Given a row at the bottom of the table',
+          'When the trader drags it to the top',
+          'Then it becomes the first row. Every row can move, the first and the last included.'
+        ],
+        [
+          'Given the trader has moved a row',
+          'When trades keep arriving',
+          'Then the numbers keep changing and the row stays where the trader put it.'
+        ],
+        [
+          'Given the trader uses a keyboard',
+          'When they focus a row’s grip and press the up or down arrow',
+          'Then the row moves one place that way, and the grip keeps the focus.'
+        ],
+        [
+          'Given a row has moved',
+          'When the move ends',
+          'Then a screen reader says where it landed, such as “session moved to 1 of 5”.'
+        ]
+      ]);
+    });
+
+  test('the tutorial Move a row should say what we put in front of the trader, and what their answer decides',
+    async () => {
+      render(<TestApp at={demosAt('tables/row')}/>);
+
+      expect(await storyBuilt.whatWePutInFrontOfTheTrader()).toEqual([
+        'What we put in front of the trader',
+        'The live table, with rows they can move by the grip. We go through the five examples with them, and we '
+          + 'watch whether they find the grip without being told. We also ask whether the periods they put on top '
+          + 'stay the same through the day. What they say confirms this story or changes it before we build the next.'
+      ]);
+    });
+
+  test('the tutorial Move a row should end the part on what we put in front of the trader', async () => {
+    render(<TestApp at={demosAt('tables/row')}/>);
+
+    expect(await storyBuilt.lastInThePart('Move a row')).toBe('What we put in front of the trader');
   });
 
   test('the tutorial Order the rows by a measure should open on its story card, with the trader’s words', async () => {
