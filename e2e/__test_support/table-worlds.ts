@@ -19,7 +19,10 @@ const cardAround = (page: Page, frameTitle: string) => {
 
 const tablesCard = (page: Page) => cardAround(page, 'the living table, in vanilla');
 
-const columnCard = (page: Page) => cardAround(page, 'the table whose columns move, in vanilla');
+const columnFrame = (page: Page) => {
+  const frame = page.getByTitle('the table whose columns move, in vanilla');
+  return {frame, vanillaFrame: frame.contentFrame(), vanillaTable: frame.contentFrame().getByRole('table')};
+};
 
 const stages: readonly Stage[] = [
   {name: 'react', at: '/ChosenPicachu/demos/tables/resize/?demos-world=react', holder: page => tablesCard(page).card},
@@ -29,7 +32,7 @@ const stages: readonly Stage[] = [
 const columnPart: Stage = {
   name: 'vanilla',
   at: '/ChosenPicachu/demos/tables/column/?demos-world=vanilla',
-  holder: page => columnCard(page).vanillaFrame
+  holder: page => columnFrame(page).vanillaFrame
 };
 
 const columnPartInReact: Stage = {
@@ -58,7 +61,7 @@ export const tableWorlds = {
   stages,
   stagesWith,
   card: tablesCard,
-  columnCard,
+  columnFrame,
   opened,
   columnPart,
   columnPartInReact,
