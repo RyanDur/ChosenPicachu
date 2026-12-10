@@ -106,11 +106,18 @@ const aClass = {
   selector: ':matches(ClassDeclaration, ClassExpression)',
   message: 'Write a module, an object of behaviors, never a class.'
 };
-const typeTests = {'no-restricted-imports': ['error', {paths: [{
+const typeTests = {
   name: 'vitest',
   importNames: ['expectTypeOf', 'assertType'],
   message: 'A spec pins what a reader does or meets; the types are tsc\'s to hold.'
-}]}]};
+};
+const handMadeEvents = ['@testing-library/react', '@testing-library/dom'].map(name => ({
+  name,
+  importNames: ['fireEvent', 'createEvent'],
+  message: 'No fireEvent (scripts/review/tests.md): a press, a drag or a key goes through userEvent in the page object, ' +
+    'and an event only the browser sends is a journey\'s.'
+}));
+const specImports = {'no-restricted-imports': ['error', {paths: [typeTests, ...handMadeEvents]}]};
 
 const markup = {'no-restricted-syntax': ['error', comparedToUndefined, bareInlineCode, inlineAction, childrenInProps]};
 const modulesOnly = {
@@ -343,7 +350,7 @@ module.exports = [
   {
     files: ['src/**/__tests__/**/*.{ts,tsx}', 'src/**/__test_support/**/*.{ts,tsx}'],
     plugins: {'testing-library': testingLibrary},
-    rules: {...specs, ...typeTests}
+    rules: {...specs, ...specImports}
   },
   {
     files: ['src/**/__test_support/**/*.{ts,tsx}'],
