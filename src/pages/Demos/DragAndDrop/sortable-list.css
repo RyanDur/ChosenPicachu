@@ -17,19 +17,19 @@
     @media (width <= 600px) {
         overflow-x: auto;
     }
+}
 
-    .sliding-in {
-        animation-name: slide-in;
-    }
+.sliding-in {
+    animation-name: slide-in;
+}
 
-    .sliding-in-again {
-        animation-name: slide-in-again;
-    }
+.sliding-in-again {
+    animation-name: slide-in-again;
+}
 
-    :is(.sliding-in, .sliding-in-again) {
-        animation-duration: var(--swap-slide-duration);
-        animation-timing-function: ease-out;
-    }
+:is(.sliding-in, .sliding-in-again) {
+    animation-duration: var(--swap-slide-duration);
+    animation-timing-function: ease-out;
 }
 
 @keyframes slide-in {
