@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
-import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
+import {aggregations, storyBuilt, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {site} from '@pages/__test_support';
 import {tradeHistoryAnswers} from '@__test_support/server';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
@@ -167,6 +167,12 @@ describe('the table tutorials, each on its own page', () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
     expect(await demoPage.findSays(/Every row can move, the first and the last included/)).toBeVisible();
+  });
+
+  test('the tutorial Move a row should say its story as a heading only once', async () => {
+    render(<TestApp at={demosAt('tables/row')}/>);
+
+    expect(await storyBuilt.headingsSaying('The trader can move a row')).toBe(1);
   });
 
   test('the tutorial Move a row should point back to Move a column for the drag', async () => {
