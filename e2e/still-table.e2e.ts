@@ -22,10 +22,15 @@ test('a reader of the still table in Vanilla finds the market’s numbers in its
 test('a reader of the still table in Vanilla meets the frame once it has applied their choices, with no wait to run out', async ({page}) => {
   await stoppedClock(page).showing(new Date('2026-12-10T12:00:00Z'));
   await market(page).answers();
+  const vanilla = stillTables.vanilla(page);
+  const assembly = await vanilla.assemblyHeld();
   await page.goto('demos/tables/the-still-table/?demos-world=vanilla&demos-numbers=set-2');
   await siteFrame(page).hydrated();
-  const vanilla = stillTables.vanilla(page);
+  await expect(vanilla.drawnInThePage).toBeVisible();
 
+  assembly.letGo();
+
+  await expect(vanilla.thisHour).toHaveText(['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20']);
   await expect(vanilla.shown).toBeVisible();
   await expect(vanilla.drawnInThePage).toHaveCount(0);
 });

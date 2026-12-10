@@ -10,6 +10,8 @@ const widthsWords: Record<Widths, string> = {sized: 'sized by what is in them', 
 type Parts = {page: Page; world: string; holder: Page | FrameLocator; shown: Locator};
 
 const frameTitle = 'the still table, in vanilla';
+// the frame's document is assembled from a script the page fetches when it first needs the frame
+const assembly = /\/still-frame-[^/]*\.js$/;
 const tableIn = (holder: Page | FrameLocator): Locator => holder.getByRole('table', {name: 'Totals by lookback'});
 
 const stillTableOf = ({page, world, holder, shown}: Parts) => {
@@ -49,6 +51,14 @@ export const stillTables = {
   vanilla: (page: Page) => ({
     ...stillTableOf({page, world: 'vanilla', holder: page.getByTitle(frameTitle).contentFrame(),
       shown: page.getByTitle(frameTitle)}),
-    drawnInThePage: tableIn(page)
+    drawnInThePage: tableIn(page),
+    assemblyHeld: async (): Promise<{letGo: () => void}> => {
+      const held = Promise.withResolvers<void>();
+      await page.route(assembly, async route => {
+        await held.promise;
+        await route.continue();
+      });
+      return {letGo: () => held.resolve()};
+    }
   })
 };
