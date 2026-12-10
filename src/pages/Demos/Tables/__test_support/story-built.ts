@@ -22,13 +22,6 @@ export const storyBuilt = {
   cardOf: (story: string): Promise<HTMLElement> => screen.findByRole('region', {name: story}),
   card: async (story: string): Promise<string[]> =>
     within(await screen.findByRole('region', {name: story})).getAllByRole('paragraph').map(textOf),
-  sectionAt: async (fragment: string): Promise<string> => {
-    await screen.findByRole('region', {name: /^build it yourself: /});
-    return maybe(document.getElementById(fragment.slice(1)))
-      .mBind(target => maybe(target.closest('section')))
-      .map(section => computeAccessibleName(section))
-      .orElse('nothing at the fragment');
-  },
   timesSaid: async (words: string): Promise<number> => (await screen.findAllByText(words)).length,
   firstUnderThePartHead: async (part: string): Promise<string> => {
     const thePart = await screen.findByRole('region', {name: part});
