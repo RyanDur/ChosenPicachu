@@ -15,7 +15,9 @@ const fed = (table: HTMLTableElement): void => {
   page.dispatch(marketActions.feedRequested());
 };
 
-export const boot = (document: Document): void =>
-  [...document.querySelectorAll('table[data-drag-sortable]')]
-    .filter(table => table instanceof HTMLTableElement)
-    .forEach(fed);
+export const arrangedColumnsBoot = {
+  into: (document: Document): void =>
+    [...document.querySelectorAll('table[data-drag-sortable]')]
+      .filter(table => table instanceof HTMLTableElement)
+      .forEach(fed)
+};

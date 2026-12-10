@@ -1,3 +1,3 @@
-import {boot} from './boot';
+import {arrangedColumnsBoot} from './boot';
 
-boot(document);
+arrangedColumnsBoot.into(document);
