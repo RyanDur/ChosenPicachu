@@ -38,8 +38,6 @@ type DateWithMonth<Year extends string = string> =
   | {readonly kind: 'month'; readonly year: Year; readonly month: Month}
   | {readonly kind: 'day'; readonly year: Year; readonly month: Month; readonly day: number};
 
-type MomentDate = YearDate | DateWithMonth;
-
 export type YearHeading<Year extends string = string> = {date: YearDate<Year>; title: string; id: string};
 
 export type MonthHeading<Year extends string = string> = {date: DateWithMonth<Year>; title: string; id: string};
@@ -64,8 +62,7 @@ const inMonth = <const Year extends string>(
 
 const twoDigits = (part: number): string => String(part).padStart(2, '0');
 
-const isoDateOf = (date: MomentDate): string => unions.caseOf(date, 'kind', {
-  year: ({year}): string => year,
+const isoDateOf = (date: DateWithMonth): string => unions.caseOf(date, 'kind', {
   month: ({year, month}): string => `${year}-${twoDigits(month)}`,
   day: ({year, month, day}): string => `${year}-${twoDigits(month)}-${twoDigits(day)}`
 });
