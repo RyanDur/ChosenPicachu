@@ -7,8 +7,7 @@ type Switched = {readonly type: 'switched'; readonly to: ThreeItemsBehavior};
 
 export type ItemsChange = Happened | Switched;
 
-const fresh = (under: ThreeItemsBehavior): ItemsUnder =>
-  ({under, items: threeItems.untouched(whatTheListDoes[under].slidesTheCrossed)});
+const fresh = (under: ThreeItemsBehavior): ItemsUnder => ({under, items: threeItems.untouched(whatTheListDoes[under])});
 
 const switched = (to: ThreeItemsBehavior): Switched => ({type: 'switched', to});
 
