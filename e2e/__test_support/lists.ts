@@ -105,12 +105,12 @@ export const sortableList = (page: Page) => {
       const acrossTheCarry = (nudge: number): {x: number; y: number} =>
         Math.abs(to.x - from.x) > Math.abs(to.y - from.y) ? {x: to.x, y: to.y + nudge} : {x: to.x + nudge, y: to.y};
       await nudgeUntilADragoverIsHeard(page, list, 'within', [1, 0, 1, 0, 1, 0, 1, 0].map(acrossTheCarry));
-      let at = acrossTheCarry(1);
+      let pointer = acrossTheCarry(1);
       return {
         carryOnTo: async (next: string): Promise<void> => {
-          const there = await pastTheMiddleOf(seatOf(next), at);
+          const there = await pastTheMiddleOf(seatOf(next), pointer);
           await page.mouse.move(there.x, there.y, {steps: 12});
-          at = there;
+          pointer = there;
         },
         drop: letGoUntilTheDragEnds,
         letGoAwayFromTheList: async (): Promise<void> => {
@@ -119,15 +119,15 @@ export const sortableList = (page: Page) => {
           const roomAbove = box.y;
           const roomBelow = maybe(page.viewportSize()).map(({height}) => height).orElse(listBottom) - listBottom;
           const middleOfTheWiderRoom = roomBelow > roomAbove ? listBottom + roomBelow / 2 : roomAbove / 2;
-          await page.mouse.move(at.x, middleOfTheWiderRoom, {steps: 12});
+          await page.mouse.move(pointer.x, middleOfTheWiderRoom, {steps: 12});
           await letGoUntilTheDragEnds();
         }
       };
     },
     fingerOnTheGrip: async (item: string): Promise<Pressed> => {
       const devtools = await page.context().newCDPSession(page);
-      const at = await middleOf(await pressable(gripFor(item)));
-      await devtools.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [at]});
+      const pressed = await middleOf(await pressable(gripFor(item)));
+      await devtools.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [pressed]});
       return {
         takenOverByTheBrowser: async (): Promise<void> => {
           await devtools.send('Input.dispatchTouchEvent', {type: 'touchCancel', touchPoints: []});

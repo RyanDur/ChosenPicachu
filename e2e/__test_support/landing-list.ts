@@ -38,14 +38,14 @@ export const landingList = (page: Page, name: ExhibitName) => {
     const from = await middleOf(itemNamed(item));
     const to = await middleOf(itemNamed(onto));
     await pointerCarry(page, from, to);
-    let at = to;
+    let pointer = to;
     return {
       carryOnTo: async (next: string): Promise<void> => {
         const middle = await middleOf(itemNamed(next));
         await page.mouse.move(middle.x, middle.y, {steps: 12});
-        at = middle;
+        pointer = middle;
       },
-      carryBack: (): Promise<void> => stepUntilTheOrderChanges(page, at, from, () => items.allInnerTexts()),
+      carryBack: (): Promise<void> => stepUntilTheOrderChanges(page, pointer, from, () => items.allInnerTexts()),
       letGoBesideTheItems: async (): Promise<void> => {
         const theList = theWindow.getByRole('list');
         const list = await boxOf(theList, 'the list never stood');
