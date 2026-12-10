@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {repository} from '@navigation';
 import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {theSameMovesFromTheKeyboard} from '@pages/Demos/DragAndDrop/__test_support';
+import {sortableList, theSameMovesFromTheKeyboard} from '@pages/Demos/DragAndDrop/__test_support';
 
 const fromTheKeyboardAt = 'drag-and-drop/the-same-moves-from-the-keyboard';
 
@@ -115,5 +115,33 @@ describe('the grip that takes the keys', () => {
       ['DragAndDrop/items/MoveReport.tsx', repository.file('src/pages/Demos/DragAndDrop/items/MoveReport.tsx')],
       ['DragAndDrop/items/useMoveReport.ts', repository.file('src/pages/Demos/DragAndDrop/items/useMoveReport.ts')]
     ]);
+  });
+
+  test('should say an item stays where it is when an arrow is pressed again while it still slides', async () => {
+    render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
+    await theSameMovesFromTheKeyboard.press('A', '{ArrowRight}');
+
+    await theSameMovesFromTheKeyboard.press('A', '{ArrowRight}');
+
+    expect(await theSameMovesFromTheKeyboard.heard()).toHaveTextContent(/^A stays at 2 of 3$/);
+  });
+
+  test('should ready an item to be dragged when a finger presses its grip', async () => {
+    render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
+    const first = sortableList.itemsIn(await sortableList.arrived())[0];
+    expect(first).toHaveAttribute('draggable', 'false');
+
+    await sortableList.fingerDown('A');
+
+    expect(first).toHaveAttribute('draggable', 'true');
+  });
+
+  test('should leave an item at rest when a finger presses its grip and lifts without a drag', async () => {
+    render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
+    const first = sortableList.itemsIn(await sortableList.arrived())[0];
+
+    await sortableList.fingerTap('A');
+
+    expect(first).toHaveAttribute('draggable', 'false');
   });
 });
