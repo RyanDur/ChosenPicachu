@@ -20,6 +20,8 @@ const linesOf = (section: HTMLElement): string[] => linesIn(section).map(textOf)
 
 export const storyBuilt = {
   cardOf: (story: string): Promise<HTMLElement> => screen.findByRole('region', {name: story}),
+  pressTheStoryOn: async (card: HTMLElement): Promise<void> =>
+    userEvent.click(within(card).getByRole('heading', {level: 3})),
   card: async (story: string): Promise<string[]> => linesOf(await screen.findByRole('region', {name: story})),
   firstHeadingsOf: async (part: string): Promise<string[]> =>
     within(await screen.findByRole('region', {name: part})).getAllByRole('heading').slice(0, 2).map(textOf),
