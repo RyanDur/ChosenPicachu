@@ -19,7 +19,8 @@ const readByLocators = 'a journey reads the page through locators and web-first 
 const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
   .map(property => ({property, message: lookInAJourney}));
 const readsWithAReason = [
-  'e2e/__test_support/dragover-heard.ts', 'e2e/__test_support/hydration.ts', 'e2e/__test_support/lists.ts',
+  'e2e/__test_support/dragover-heard.ts', 'e2e/__test_support/frameReload.ts', 'e2e/__test_support/hydration.ts',
+  'e2e/__test_support/lists.ts',
   'e2e/__test_support/scrolling.ts',
   'e2e/__test_support/whole-on-top.ts'
 ];
@@ -123,18 +124,19 @@ const modulesOnly = {
   presence: {'no-restricted-syntax': [...presence['no-restricted-syntax'], aClass]},
   markup: {'no-restricted-syntax': [...markup['no-restricted-syntax'], aClass]}
 };
-const handMadeDispatch = {
-  selector: ':matches(MemberExpression[property.name="dispatchEvent"], MemberExpression[property.value="dispatchEvent"], ' +
-    'CallExpression[callee.name="dispatchEvent"])',
-  message: 'No hand-made event (scripts/review/tests.md): an event only the browser sends is a journey\'s.'
-};
+// A stand-in that defines the method a page calls, such as a worker's postMessage, sends nothing; every other mention
+// of the name does
+const handMade = name => ({
+  selector: `:matches(Identifier[name="${name}"], Literal[value="${name}"]):not(ObjectExpression > Property > .key)`,
+  message: `No ${name} (scripts/review/tests.md): an event only the browser sends is a journey's.`
+});
 // No browser can be made to hand a page's control to its service worker late, except WebKit, by holding the worker
 // script, and that journey waits on Ryan's ruling. So this stand-in container sends its own controllerchange.
 const lateController = 'src/pages/Users/__test_support/workers.ts';
-const specSyntax = {
-  presence: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], handMadeDispatch]},
-  markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], handMadeDispatch]}
-};
+const specSyntax = sends => ({
+  presence: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], ...sends.map(handMade)]},
+  markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], ...sends.map(handMade)]}
+});
 
 const aBarePromise = {
   selector: ':matches(AwaitExpression, NewExpression[callee.name="Promise"], CallExpression[callee.property.name="then"], ' +
@@ -367,11 +369,15 @@ module.exports = [
   {
     files: ['src/**/__tests__/**/*.ts', 'src/**/__test_support/**/*.ts'],
     ignores: [lateController],
-    rules: specSyntax.presence
+    rules: specSyntax(['dispatchEvent', 'postMessage']).presence
   },
   {
     files: ['src/**/__tests__/**/*.tsx', 'src/**/__test_support/**/*.tsx'],
-    rules: specSyntax.markup
+    rules: specSyntax(['dispatchEvent', 'postMessage']).markup
+  },
+  {
+    files: [lateController],
+    rules: specSyntax(['postMessage']).presence
   },
   {
     files: ['src/**/__test_support/**/*.{ts,tsx}'],
