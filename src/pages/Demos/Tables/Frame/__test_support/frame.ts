@@ -28,15 +28,18 @@ const press = async (...keys: string[]): Promise<void> => {
   }
 };
 
+const standAs = (html: string, booted: (document: Document) => void, {feed}: Stage = {}): void => {
+  window.__environment = {...environment, tradeFeed: has(feed) ? feed.url : ''};
+  document.body.innerHTML = html;
+  booted(document);
+};
+
 export const vanillaFrame = {
   arrive: (): void => {
     document.body.innerHTML = tableHtml;
   },
-  stand: ({feed}: Stage = {}): void => {
-    window.__environment = {...environment, tradeFeed: has(feed) ? feed.url : ''};
-    document.body.innerHTML = tableHtml;
-    boot(document);
-  },
+  stand: (stage: Stage = {}): void => standAs(tableHtml, boot, stage),
+  standAs,
   standWithAHeaderUnnamed: (column: string): void => {
     window.__environment = {...environment, tradeFeed: ''};
     document.body.innerHTML = tableHtml;
