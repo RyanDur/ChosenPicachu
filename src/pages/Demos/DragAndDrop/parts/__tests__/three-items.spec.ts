@@ -220,4 +220,14 @@ describe('the three items', () => {
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
+
+  it('never trade past an item still sliding', () => {
+    const {order} = afterSliding(
+      threeItems.started('B'),
+      threeItems.over('C', {pointerOverNeighbor: pointerAt(121, 2)}),
+      threeItems.over('A', {pointerOverNeighbor: pointerAt(159, 0)}));
+
+    expect(order).toEqual(['A', 'C', 'B']);
+  });
+
 });
