@@ -50,6 +50,7 @@ import numberCellLookPath from './Builds/StillTable/numberCellLook.ts?path';
 import directionWordPath from './DirectionWord.tsx?path';
 import liveScriptPath from './Builds/LiveTable/Vanilla/live.main.ts?path';
 import stillCssPath from './Builds/still-table.css?path';
+import tickingCssPath from './ticking.css?path';
 import surfaceCss from '../../../styles/surface.css?sample';
 import {HowWeWillKnow, StoreRecipe, StoryThisPartBuilds, Term, WhatWePutInFrontOfTheTrader} from './Recipe';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
@@ -209,10 +210,10 @@ const workingCode: Record<World, readonly string[]> = {
   react: [inItsWorldPath, liveTableSource.path, tradePathComponentPath, tradePathStepLookPath, tradePathNameLookPath,
     tradePathSaysLookPath, tradePathSaidPath, headerCellLookPath, rowHeaderLookPath, numberCellLookPath,
     directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveSnapshotSource.path, marketReadPath,
-    stillSnapshotPath, ...marketCode, stillCssPath, tradePathCssPath, surfaceCss.path],
+    stillSnapshotPath, ...marketCode, stillCssPath, tickingCssPath, tradePathCssPath, surfaceCss.path],
   vanilla: [liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
-    marketRefusalPath, marketTroublePath, tradePathSaidPath, stillCssPath, tradePathCssPath, liveTableCssPath,
-    surfaceCss.path]
+    marketRefusalPath, marketTroublePath, tradePathSaidPath, stillCssPath, tickingCssPath, tradePathCssPath,
+    liveTableCssPath, surfaceCss.path]
 };
 
 const TheCode: FC = () => {
