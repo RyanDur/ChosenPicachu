@@ -101,7 +101,7 @@ describe('the sortable list demo', () => {
     await sortableList.arrived();
     expect(sortableList.seats()).toEqual(['A', 'B', 'C']);
     expect(listControls.option('Hide')).toBeChecked();
-    expect(demoPage.says('<HideAnimatedList/>')).toBeVisible();
+    expect(demoPage.says('<HidingList/>')).toBeVisible();
   });
 
   test('the dials travel in the url', async () => {
@@ -112,7 +112,7 @@ describe('the sortable list demo', () => {
     await feedIsSubscribed(feed);
     await sortableList.arrived();
     expect(listControls.option('Keep')).toBeChecked();
-    expect(demoPage.says('<KeepAnimatedList/>')).toBeVisible();
+    expect(demoPage.says('<KeepingList/>')).toBeVisible();
   });
 
   test('an arrow key walks an item past its neighbor', async () => {

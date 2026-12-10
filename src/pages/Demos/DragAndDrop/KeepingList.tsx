@@ -12,7 +12,7 @@ type Props = {
   list: Set<string>;
 };
 
-export const KeepAnimatedList: FC<Props> = ({list}) => {
+export const KeepingList: FC<Props> = ({list}) => {
   const [sort, dispatch] = useReducer(dragSort.reduce, {items: list}, dragSort.initial);
 
   return <dragSorting.Provider value={[sort, dispatch]}>

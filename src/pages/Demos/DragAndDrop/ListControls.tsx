@@ -1,11 +1,12 @@
 import {FC} from 'react';
-import {ControlDials, Copy, useControls} from '../Controls';
-import {capitalized} from '../capitalized';
+import {ControlDials, Copy, Origin, useControls} from '../Controls';
 import './ListControls.css';
+
+const listNames: Record<Origin, string> = {keep: '<KeepingList/>', hide: '<HidingList/>'};
 
 const copy: Copy = {
   kind: 'list',
-  readout: origin => `<${capitalized(origin)}AnimatedList/>`,
+  readout: origin => listNames[origin],
   origin: {
     keep: 'The item you lifted stays put beneath the platform’s drag image, so there are two of it for the length of the drag.',
     hide: 'The item you lifted fades almost away where it was; the drag image under the pointer reads as the real thing.'
