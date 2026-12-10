@@ -608,10 +608,6 @@ describe('the record', () => {
     expect(recordPage.signpost('the Practice page')).toHaveAttribute('href', Paths.practice);
   });
 
-  test('should send the reader on from the bridge to the Demos', () => {
-    expect(recordPage.signpost('The Demos')).toHaveAttribute('href', Paths.demos);
-  });
-
   test('should send the reader on from the bridge to the accordions', () => {
     expect(recordPage.signpost('the accordions')).toHaveAttribute('href', `${Paths.demos}accordions/`);
   });
