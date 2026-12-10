@@ -10,7 +10,7 @@ const markup = [
   lines.plain('<ol>'),
   lines.plain('  <li>'),
   ...lines.marked([
-    lines.plain('    <button aria-label="grip for A">'),
+    lines.plain('    <button tabindex="0" aria-label="grip for A">'),
     lines.plain('      ≡'),
     lines.plain('    </button>')
   ]),
@@ -43,9 +43,9 @@ export const TheGripThatTakesTheKeys: FC = () =>
     <figure className="drag-exhibit code-beside-window field">
       <p className="paragraph">A drag needs a pointer. A person on a keyboard or a screen reader needs another way to
         move an item.</p>
-      <p className="paragraph">Each item gets a grip, a small handle in its corner. If the grip is a button, the Tab key
-        stops on it and a screen reader announces it, with no code of ours. We write one thing: what an arrow key does
-        while the grip has focus.</p>
+      <p className="paragraph">Each item gets a grip, a small handle in its corner. A grip that is a button is announced
+        by a screen reader and pressed by the keys, with no code of ours. Safari's plain Tab passes over buttons, so the
+        grip asks for its tab stop. The one thing we write is what an arrow key does while the grip has focus.</p>
       <figure className="little-window card hairline-outline rounded-corners">
         <figcaption className="little-bar caption uppercase field hairline-rule-below">
           The window · tab to a grip, then press ← or →</figcaption>
