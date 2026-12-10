@@ -1,4 +1,4 @@
-const choices = ['drop', 'hover'] as const;
+const choices = ['hover', 'drop'] as const;
 
 export type MakingRoom = typeof choices[number];
 
