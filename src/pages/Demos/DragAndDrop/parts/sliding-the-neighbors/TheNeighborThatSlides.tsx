@@ -154,8 +154,8 @@ export const TheNeighborThatSlides: FC = () => {
         <Snippet label="CSS" lines={styles[howItMoves]}/>
         <Snippet label="TS" lines={scripts[room][howItMoves]}/>
         <WorkingCode paths={theCodeBehind}/>
-        <Verdict aria-label="what the crossed neighbor does">{verdict}</Verdict>
-        <output aria-label="how the crossed neighbor moves" className="paragraph">{how}</output>
+        <Verdict aria-label="what the moved items do">{verdict}</Verdict>
+        <output aria-label="how the moved items move" className="paragraph">{how}</output>
         <ResultLine label="The item we lifted:">it fades where it was, as in the part before, so the picture under the
           pointer reads as the item itself.</ResultLine>
         {howItMoves === 'slides' && <ResultLine label="For a reader who asks for less motion:">the site’s reset
