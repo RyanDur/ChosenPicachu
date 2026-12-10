@@ -1,7 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
 import {FC, useEffect} from 'react';
-import {render, screen, waitFor} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import * as schema from 'schemawax';
 import {renamedNames, useDecodedSearchParams} from '@navigation/search-params';
@@ -56,7 +55,7 @@ describe('search params change in one step', () => {
   it('sets one param and drops another in a single move, so one Back returns to the address before it', async () => {
     render(<TestApp cameFrom="/" at="/?page=3&tab=aic"><HarvardWithoutThePage/></TestApp>);
 
-    await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
+    await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard$/);
 
     await appAddress.back();
@@ -109,49 +108,49 @@ describe('search params keep every pair they are not asked to change', () => {
   it('keeps each value of a repeated param when another param is dropped', async () => {
     render(<TestApp at="/?a=1&a=2&page=3"><ThePageDropped/></TestApp>);
 
-    await userEvent.click(screen.getByRole('button', {name: 'Drop the page'}));
+    await decodedParams.presses('Drop the page');
     expect(appAddress.search()).toHaveTextContent(/^\?a=1&a=2$/);
   });
 
   it('keeps a param with an empty value when another param is dropped', async () => {
     render(<TestApp at="/?search=&page=3"><ThePageDropped/></TestApp>);
 
-    await userEvent.click(screen.getByRole('button', {name: 'Drop the page'}));
+    await decodedParams.presses('Drop the page');
     expect(appAddress.search()).toHaveTextContent(/^\?search=$/);
   });
 
   it('keeps each value of a repeated param when another param is set', async () => {
     render(<TestApp at="/?a=1&a=2&tab=aic"><HarvardChosen/></TestApp>);
 
-    await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
+    await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?a=1&a=2&tab=harvard$/);
   });
 
   it('sets a param the address already has in its own place', async () => {
     render(<TestApp at="/?tab=aic&page=3"><HarvardChosen/></TestApp>);
 
-    await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
+    await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard&page=3$/);
   });
 
   it('sets a param the address repeats once, in the place of its first value', async () => {
     render(<TestApp at="/?tab=aic&page=3&tab=met"><HarvardChosen/></TestApp>);
 
-    await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
+    await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard&page=3$/);
   });
 
   it('adds a param the address lacks after the rest', async () => {
     render(<TestApp at="/?page=3"><HarvardChosen/></TestApp>);
 
-    await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
+    await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?page=3&tab=harvard$/);
   });
 
   it('keeps a param with an empty value when another param is set', async () => {
     render(<TestApp at="/?search=&tab=aic"><HarvardChosen/></TestApp>);
 
-    await userEvent.click(screen.getByRole('button', {name: 'Harvard'}));
+    await decodedParams.presses('Harvard');
     expect(appAddress.search()).toHaveTextContent(/^\?search=&tab=harvard$/);
   });
 });
@@ -170,7 +169,7 @@ describe('the fragment of an address whose choices change', () => {
   it('should go when a choice replaces the address', async () => {
     render(<TestApp at="/?page=3#part-two"><ThePageReplaced/></TestApp>);
 
-    await userEvent.click(screen.getByRole('button', {name: 'Replace the address'}));
+    await decodedParams.presses('Replace the address');
     expect(appAddress.search()).toBeEmptyDOMElement();
     expect(appAddress.fragment()).toBe('');
   });
@@ -178,7 +177,7 @@ describe('the fragment of an address whose choices change', () => {
   it('should stay when the address is corrected in place', async () => {
     render(<TestApp at="/?page=3#part-two"><ThePageCorrected/></TestApp>);
 
-    await userEvent.click(screen.getByRole('button', {name: 'Correct the address'}));
+    await decodedParams.presses('Correct the address');
     expect(appAddress.search()).toBeEmptyDOMElement();
     expect(appAddress.fragment()).toBe('#part-two');
   });
@@ -205,7 +204,7 @@ describe('a link built from the shown address', () => {
   it('should carry the first value of a name the address repeats, the one the page shows', async () => {
     render(<TestApp at="/?tab=harvard&page=1&tab=met"><NextPage/></TestApp>);
 
-    await userEvent.click(await screen.findByRole('link', {name: 'Next'}));
+    await decodedParams.follows('Next');
     expect(appAddress.search()).toHaveTextContent(/^\?tab=harvard&page=2$/);
   });
 });
@@ -214,14 +213,14 @@ describe('a move to another path', () => {
   it('should keep the value of a name it is given no value for', async () => {
     render(<TestApp at="/?tab=harvard&page=3"><TheMetElsewhereKeepingThePage/></TestApp>);
 
-    await userEvent.click(await screen.findByRole('button', {name: 'The Met'}));
+    await decodedParams.presses('The Met');
     expect(appAddress.shown()).toBe('/met?tab=met&page=3');
   });
 
   it('should leave out the names it is asked to', async () => {
     render(<TestApp at="/?search=cats&tab=aic"><NoSearch/></TestApp>);
 
-    await userEvent.click(await screen.findByRole('button', {name: 'Clear'}));
+    await decodedParams.presses('Clear');
     expect(appAddress.shown()).toBe('/elsewhere?tab=aic');
   });
 });
