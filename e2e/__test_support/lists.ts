@@ -89,6 +89,9 @@ export const sortableList = (page: Page) => {
       await page.mouse.move(from.x, from.y);
       await page.mouse.down();
       await page.mouse.move(to.x, to.y, {steps: 12});
+      // WebKit drops nothing without a dragover at the target, so the pointer nudges there as a carry does, and a
+      // lift that did start would be heard by the list before the let go.
+      for (const nudge of [1, 0, 1, 0]) await page.mouse.move(to.x, to.y + nudge);
       await page.mouse.up();
     },
     letGoTheMomentItCrosses: async (item: string, neighbor: string): Promise<void> => {
