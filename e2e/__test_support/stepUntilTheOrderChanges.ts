@@ -1,6 +1,5 @@
 import type {Page} from '@playwright/test';
-
-type Point = {x: number; y: number};
+import type {Point} from './point';
 
 const steps = 40;
 

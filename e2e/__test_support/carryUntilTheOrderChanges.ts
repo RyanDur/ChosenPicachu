@@ -1,7 +1,6 @@
 import type {Page} from '@playwright/test';
 import {stepUntilTheOrderChanges} from './stepUntilTheOrderChanges';
-
-type Point = {x: number; y: number};
+import type {Point} from './point';
 
 export const carryUntilTheOrderChanges = async (
   page: Page, from: Point, to: Point, order: () => Promise<string[]>
