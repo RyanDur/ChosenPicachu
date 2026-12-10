@@ -9,11 +9,12 @@ const moveReport = ({item, landedAt, outcome}: Report, count: number): string =>
 
 type Props = {
   className: string;
+  wordsBeforeAMove?: string;
 };
 
-export const MoveReport: FC<Props> = ({className}) => {
+export const MoveReport: FC<Props> = ({className, wordsBeforeAMove = ''}) => {
   const {report, order} = useDragSort();
   return <output className={className} aria-label="move report">{
-    report.map(said => moveReport(said, order.length)).orElse('')
+    report.map(said => moveReport(said, order.length)).orElse(wordsBeforeAMove)
   }</output>;
 };

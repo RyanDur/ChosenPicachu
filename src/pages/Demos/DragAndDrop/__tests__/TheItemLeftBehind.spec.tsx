@@ -8,10 +8,10 @@ import {theItemLeftBehind} from '@pages/Demos/DragAndDrop/__test_support';
 const theItemLeftBehindAt = 'drag-and-drop/the-item-left-behind';
 
 describe('the drag sort tab’s fifth part, the item left behind, on its own page', () => {
-  test('should say in its head that it is part 5 of 6', async () => {
+  test('should say in its head that it is part 5 of 7', async () => {
     render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
 
-    expect(await theItemLeftBehind.place()).toHaveTextContent('Drag sort · part 5 of 6');
+    expect(await theItemLeftBehind.place()).toHaveTextContent('Drag sort · part 5 of 7');
   });
 
   test('should be the current part in the parts list', async () => {

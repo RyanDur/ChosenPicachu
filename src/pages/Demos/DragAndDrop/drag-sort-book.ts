@@ -7,7 +7,7 @@ import {bookEnds} from '@pages/Demos/book-ends';
 
 export type DragSortPage = keyof typeof dragSortPartListings;
 
-export type DragSortGroup = 'What the browser already does' | 'What we build on it';
+export type DragSortGroup = 'What the browser already does' | 'What we build on it' | 'The keyboard';
 
 export type DragSortPart = {
   readonly group: DragSortGroup;
@@ -68,15 +68,26 @@ const slidingTheNeighbors: DragSortPart = {
   address: `${tabAddress}sliding-the-neighbors/`
 };
 
-const all: readonly DragSortPart[] =
-  [listItemThatDrags, whereItMayLand, theOrderChanges, makingRoom, theItemLeftBehind, slidingTheNeighbors];
+const theSameMovesFromTheKeyboard: DragSortPart = {
+  group: 'The keyboard',
+  name: 'The same moves from the keyboard',
+  says: dragSortPartListings['the-same-moves-from-the-keyboard'].description,
+  minutes: 2,
+  address: `${tabAddress}the-same-moves-from-the-keyboard/`
+};
+
+const all: readonly DragSortPart[] = [
+  listItemThatDrags, whereItMayLand, theOrderChanges, makingRoom, theItemLeftBehind, slidingTheNeighbors,
+  theSameMovesFromTheKeyboard
+];
 
 const pages: Record<DragSortPage, DragSortPart> = {
   'where-it-may-land': whereItMayLand,
   'the-order-changes': theOrderChanges,
   'making-room': makingRoom,
   'the-item-left-behind': theItemLeftBehind,
-  'sliding-the-neighbors': slidingTheNeighbors
+  'sliding-the-neighbors': slidingTheNeighbors,
+  'the-same-moves-from-the-keyboard': theSameMovesFromTheKeyboard
 };
 
 const isPage = (name: string): name is DragSortPage => Object.keys(pages).includes(name);
@@ -99,5 +110,5 @@ const shownAt = (pathname: string): Maybe<DragSortPage> =>
 
 export const dragSortBook = {
   listItemThatDrags, whereItMayLand, theOrderChanges, makingRoom, theItemLeftBehind, slidingTheNeighbors,
-  all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
+  theSameMovesFromTheKeyboard, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
 };

@@ -6,10 +6,10 @@ import {demoPage, demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_suppo
 import {listItemThatDrags} from '@pages/Demos/DragAndDrop/__test_support';
 
 describe('the drag sort tab’s first part, a list item that drags', () => {
-  test('should say in its head that it is part 1 of 6', async () => {
+  test('should say in its head that it is part 1 of 7', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await listItemThatDrags.place()).toHaveTextContent('Drag sort · part 1 of 6');
+    expect(await listItemThatDrags.place()).toHaveTextContent('Drag sort · part 1 of 7');
   });
 
   test('should be listed under what the browser already does', async () => {
@@ -30,6 +30,12 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
       ]);
   });
 
+  test('should list the same moves from the keyboard under the keyboard', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    expect(await listItemThatDrags.partsIn('The keyboard')).toEqual(['The same moves from the keyboard']);
+  });
+
   test('should open at the top of its page, with the reader’s dials kept, when followed from the parts listed',
     async () => {
       render(<TestApp at={`${demosAt('drag-and-drop', '?demos-origin=keep')}#the-item-that-lifts`}/>);
@@ -46,10 +52,10 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
     expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('A list item that drags');
   });
 
-  test('should say on its tab that its six parts take about seventeen minutes', async () => {
+  test('should say on its tab that its seven parts take about nineteen minutes', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await demoPage.findSays('Six parts, about 17 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Seven parts, about 19 minutes.')).toBeInTheDocument();
   });
 
   test('should lead back to the z-index tab', async () => {

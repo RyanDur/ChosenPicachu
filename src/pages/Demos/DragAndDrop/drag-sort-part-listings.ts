@@ -18,5 +18,9 @@ export const dragSortPartListings = {
   'sliding-the-neighbors': {
     title: 'Sliding the neighbors · Drag sort · Chosen Picachu',
     description: 'When two items trade places, the list is redrawn in one frame. This part lets the crossed item slide to its new place.'
+  },
+  'the-same-moves-from-the-keyboard': {
+    title: 'The same moves from the keyboard · Drag sort · Chosen Picachu',
+    description: 'Not everyone sorts a list with a pointer. This part gives the list to a person at a keyboard, and the element we choose does most of the work.'
   }
 };
