@@ -3,7 +3,7 @@ import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {vanillaFrame} from '../../Frame/__test_support';
 import arrangedColumnsHtml from '../ArrangedColumnsTable/Vanilla/arranged-columns-table.html?raw';
-import {boot} from '../ArrangedColumnsTable/Vanilla/boot';
+import {arrangedColumnsBoot} from '../ArrangedColumnsTable/Vanilla/boot';
 
 describe('the arranged columns frame', () => {
   afterEach(() => {
@@ -12,13 +12,13 @@ describe('the arranged columns frame', () => {
   });
 
   test('should give no row a grip and no column a menu or a handle', () => {
-    vanillaFrame.standAs(arrangedColumnsHtml, boot);
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
 
     expect(within(vanillaFrame.table()).queryAllByRole('button', {hidden: true})).toEqual([]);
   });
 
   test('should move a column one place to the right on the right arrow, and keep the focus on its header', async () => {
-    vanillaFrame.standAs(arrangedColumnsHtml, boot);
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
 
     await vanillaFrame.moveColumnByKey('buys', '{ArrowRight}');
 
@@ -27,7 +27,7 @@ describe('the arranged columns frame', () => {
   });
 
   test('should say where a moved column landed', async () => {
-    vanillaFrame.standAs(arrangedColumnsHtml, boot);
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
 
     await vanillaFrame.moveColumnByKey('buys', '{ArrowRight}');
 
@@ -35,7 +35,7 @@ describe('the arranged columns frame', () => {
   });
 
   test('should keep the first column first when the column beside it is moved toward it', async () => {
-    vanillaFrame.standAs(arrangedColumnsHtml, boot);
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
 
     await vanillaFrame.moveColumnByKey('trades', '{ArrowLeft}');
 
@@ -44,7 +44,7 @@ describe('the arranged columns frame', () => {
 
   test('should fold each trade into the lookbacks', async () => {
     const feed = await listeningFeed();
-    vanillaFrame.standAs(arrangedColumnsHtml, boot, {feed});
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into, {feed});
     await feedIsSubscribed(feed);
 
     broadcast(feed, [tradeFrame(100), tradeFrame(101, 1700000000000 - 120000)]);
