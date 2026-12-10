@@ -315,7 +315,7 @@ describe('the table tutorials, each on its own page', () => {
         [
           'Given a price is too long for its column and is cut short',
           'When the trader drags the handle at the end of the column’s header',
-          'Then the column widens until the whole price shows, to the cent.'
+          'Then the column widens as they drag, and they can widen it until the whole price shows, to the cent.'
         ],
         [
           'Given the trader is widening a column',
