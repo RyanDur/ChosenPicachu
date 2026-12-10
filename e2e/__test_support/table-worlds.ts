@@ -5,23 +5,20 @@ import {siteFrame} from './site';
 
 export type Stage = {name: string; at: string; holder: (page: Page) => Locator | FrameLocator};
 
-const cardAround = (page: Page, frameTitle: string) => {
+const tablesCard = (page: Page) => {
   const card = page.getByRole('region', {name: 'live aggregations'});
-  const vanillaFrame = card.getByTitle(frameTitle).contentFrame();
+  const vanillaFrame = card.getByTitle('the living table, in vanilla').contentFrame();
   return {
     card,
-    frame: card.getByTitle(frameTitle),
     vanillaFrame,
     ownTables: card.getByRole('table'),
     vanillaTable: vanillaFrame.getByRole('table')
   };
 };
 
-const tablesCard = (page: Page) => cardAround(page, 'the living table, in vanilla');
-
 const columnFrame = (page: Page) => {
-  const frame = page.getByTitle('the table whose columns move, in vanilla');
-  return {frame, vanillaFrame: frame.contentFrame(), vanillaTable: frame.contentFrame().getByRole('table')};
+  const vanillaFrame = page.getByTitle('the table whose columns move, in vanilla').contentFrame();
+  return {vanillaFrame, vanillaTable: vanillaFrame.getByRole('table')};
 };
 
 const stages: readonly Stage[] = [
