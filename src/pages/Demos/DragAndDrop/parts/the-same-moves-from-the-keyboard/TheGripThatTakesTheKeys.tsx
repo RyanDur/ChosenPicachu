@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {HidingList} from '../../HidingList';
-import {MoveReport} from '../../items';
+import {letterLook, MoveReport} from '../../items';
 import '@pages/Demos/LittleWindow.css';
 import '../../DragExhibit.css';
 
@@ -50,10 +50,12 @@ export const TheGripThatTakesTheKeys: FC = () =>
         <figcaption className="little-bar caption uppercase field hairline-rule-below">
           The window · tab to a grip, then press ← or →</figcaption>
         <section className="little-view">
-          <HidingList list={new Set(['A', 'B', 'C'])}>
-            <p className="events-sent paragraph"><span className="caption uppercase">What a screen reader
-              hears</span> <MoveReport className="monospaced">nothing yet</MoveReport></p>
-          </HidingList>
+          <letterLook.Provider value="display-figure-sized-to-its-item">
+            <HidingList list={new Set(['A', 'B', 'C'])}>
+              <p className="events-sent paragraph"><span className="caption uppercase">What a screen reader
+                hears</span> <MoveReport className="monospaced">nothing yet</MoveReport></p>
+            </HidingList>
+          </letterLook.Provider>
         </section>
       </figure>
       <Snippet label="HTML" lines={markup}/>

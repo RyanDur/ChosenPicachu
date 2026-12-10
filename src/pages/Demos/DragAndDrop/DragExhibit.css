@@ -23,10 +23,6 @@
       padding-inline: var(--base);
       container-type: inline-size;
     }
-
-    .value {
-      --figure-size: 50cqi;
-    }
   }
 
   .events-sent {
