@@ -43,7 +43,7 @@ describe('the Record’s footer', () => {
 
     await recordPage.followSignpost('The Demos');
 
-    await waitFor(() => expect(appAddress.path()).toHaveTextContent(Paths.demos));
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.demos}$`)));
     expect(appAddress.search()).toHaveTextContent(/[?&]practice-place=behavior(&|$)/);
   });
 });
