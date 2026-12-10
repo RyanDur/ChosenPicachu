@@ -12,7 +12,7 @@ type StoryThisPartBuilds = {
   drawn: (draw: (story: TableStory) => ReactNode) => ReactNode;
   examplesDrawn: (draw: (examples: readonly Example[]) => ReactNode) => ReactNode;
   shownToTheTraderDrawn: (draw: (shown: string) => ReactNode) => ReactNode;
-  idOr: (madeHere: string) => string;
+  linkedIdOr: (madeHere: string) => string;
 };
 
 export const useStoryThisPartBuilds = (): StoryThisPartBuilds => {
@@ -22,6 +22,6 @@ export const useStoryThisPartBuilds = (): StoryThisPartBuilds => {
     drawn: draw => story.map(draw).orNull(),
     examplesDrawn: draw => story.mBind(({examples}) => maybe(examples)).map(draw).orNull(),
     shownToTheTraderDrawn: draw => story.mBind(({shownToTheTrader}) => maybe(shownToTheTrader)).map(draw).orNull(),
-    idOr: madeHere => tutorial.mBind(tableTutorials.storyIdOf).orElse(madeHere)
+    linkedIdOr: madeHere => tutorial.mBind(tableTutorials.storyIdOf).orElse(madeHere)
   };
 };
