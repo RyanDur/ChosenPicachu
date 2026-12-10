@@ -125,10 +125,9 @@ const modulesOnly = {
   presence: {'no-restricted-syntax': [...presence['no-restricted-syntax'], aClass]},
   markup: {'no-restricted-syntax': [...markup['no-restricted-syntax'], aClass]}
 };
-// A stand-in that defines the method a page calls, such as a worker's postMessage, sends nothing; every other mention
-// of the name does
+const aStandInsMethod = 'ObjectExpression > Property > .key';
 const handMade = name => ({
-  selector: `:matches(Identifier[name="${name}"], Literal[value="${name}"]):not(ObjectExpression > Property > .key)`,
+  selector: `:matches(Identifier[name="${name}"], Literal[value="${name}"]):not(${aStandInsMethod})`,
   message: `No ${name} (scripts/review/tests.md): an event only the browser sends is a journey's.`
 });
 // No browser can be made to hand a page's control to its service worker late, except WebKit, by holding the worker
