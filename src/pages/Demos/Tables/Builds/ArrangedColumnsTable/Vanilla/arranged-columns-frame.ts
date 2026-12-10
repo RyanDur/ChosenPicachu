@@ -6,6 +6,6 @@ const assembled = (environment: Exchange): Result.Async<string, unknown> =>
     .map(({arrangedColumnsAssembly}) => arrangedColumnsAssembly.document(environment));
 
 export const arrangedColumnsFrame = {
-  title: 'the living table, in vanilla',
+  title: 'the table whose columns move, in vanilla',
   assembled
 };
