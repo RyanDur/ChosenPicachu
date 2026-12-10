@@ -144,7 +144,7 @@ describe('the live table on its part', () => {
 });
 
 describe('the story part 5 builds', () => {
-  const theStory = 'The trader can watch the market live, one lookback beside another';
+  const theStory = 'The trader can watch the market live, one period beside another';
 
   test('should open the part on the story, before anything else under the part’s head', async () => {
     tradeHistoryKeepsQuiet();

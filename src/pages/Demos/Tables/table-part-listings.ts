@@ -17,6 +17,6 @@ export const tablePartListings = {
   },
   'the-live-table-and-the-store': {
     title: 'Watch the market live · Tables · Chosen Picachu',
-    description: 'The trader watches the market live, one lookback beside another, from a store both builds share.'
+    description: 'The trader watches the market live, one period beside another, from a store both builds share.'
   }
 };

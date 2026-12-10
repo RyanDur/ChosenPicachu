@@ -40,7 +40,7 @@ export const tableStories = {
       + 'story or changes it before we build the next.'
   },
   'the-live-table-and-the-store': {
-    can: 'The trader can watch the market live, one lookback beside another',
+    can: 'The trader can watch the market live, one period beside another',
     soThat: 'the numbers stay current without a single refresh',
     said: 'the numbers are old',
     examples: [
