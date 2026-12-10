@@ -107,12 +107,13 @@ describe('the grip that takes the keys', () => {
     expect(await theSameMovesFromTheKeyboard.heard()).toHaveTextContent(/^A stays at 1 of 3$/);
   });
 
-  test('should link its working code to the grip and the move report, on GitHub', async () => {
+  test('should link its working code to the grip, the move report and the hook that tells the move, on GitHub', async () => {
     render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
 
     expect(await theSameMovesFromTheKeyboard.workingCode()).toEqual([
       ['DragAndDrop/items/Grip.tsx', repository.file('src/pages/Demos/DragAndDrop/items/Grip.tsx')],
-      ['DragAndDrop/items/MoveReport.tsx', repository.file('src/pages/Demos/DragAndDrop/items/MoveReport.tsx')]
+      ['DragAndDrop/items/MoveReport.tsx', repository.file('src/pages/Demos/DragAndDrop/items/MoveReport.tsx')],
+      ['DragAndDrop/items/useMoveReport.ts', repository.file('src/pages/Demos/DragAndDrop/items/useMoveReport.ts')]
     ]);
   });
 });
