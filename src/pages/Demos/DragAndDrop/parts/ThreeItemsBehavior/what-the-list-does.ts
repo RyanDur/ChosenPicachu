@@ -17,6 +17,8 @@ const dropOntoAnother = 'drag one item onto another';
 
 const liftAndCarry = 'lift an item and carry it';
 
+const acrossItsNeighbor = 'drag an item across its neighbor';
+
 const stillAndPlain =
   {
     makesRoom: false,
@@ -27,7 +29,8 @@ const stillAndPlain =
     instruction: dropOntoAnother
   };
 
-const makingRoom = {accepts: true, movesBy: 'nothing', makesRoom: true, readsOnDragOver: true, slidesTheCrossed: false} as const;
+const makingRoom =
+  {accepts: true, movesBy: 'nothing', makesRoom: true, readsOnDragOver: true, slidesTheCrossed: false} as const;
 
 export const whatTheListDoes: Record<ThreeItemsBehavior, WhatTheListDoes> = {
   'refuses the drop': {...stillAndPlain, accepts: false, movesBy: 'nothing'},
@@ -44,5 +47,14 @@ export const whatTheListDoes: Record<ThreeItemsBehavior, WhatTheListDoes> = {
   'makes room as we hover, leaving the lifted item as it is':
     {...makingRoom, marksTheQuarters: false, fadesTheLifted: false, instruction: liftAndCarry},
   'makes room as we hover, fading the lifted item':
-    {...makingRoom, marksTheQuarters: false, fadesTheLifted: true, instruction: liftAndCarry}
+    {...makingRoom, marksTheQuarters: false, fadesTheLifted: true, instruction: liftAndCarry},
+  'makes room as we hover, the crossed neighbor sliding': {
+    ...makingRoom,
+    marksTheQuarters: false,
+    fadesTheLifted: true,
+    slidesTheCrossed: true,
+    instruction: acrossItsNeighbor
+  },
+  'makes room as we hover, the crossed neighbor jumping':
+    {...makingRoom, marksTheQuarters: false, fadesTheLifted: true, instruction: acrossItsNeighbor}
 };

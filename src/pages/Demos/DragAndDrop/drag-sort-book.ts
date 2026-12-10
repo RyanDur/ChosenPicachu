@@ -60,14 +60,23 @@ const theItemLeftBehind: DragSortPart = {
   address: `${tabAddress}the-item-left-behind/`
 };
 
+const slidingTheNeighbors: DragSortPart = {
+  group: 'What we build on it',
+  name: 'Sliding the neighbors',
+  says: dragSortPartListings['sliding-the-neighbors'].description,
+  minutes: 2,
+  address: `${tabAddress}sliding-the-neighbors/`
+};
+
 const all: readonly DragSortPart[] =
-  [listItemThatDrags, whereItMayLand, theOrderChanges, makingRoom, theItemLeftBehind];
+  [listItemThatDrags, whereItMayLand, theOrderChanges, makingRoom, theItemLeftBehind, slidingTheNeighbors];
 
 const pages: Record<DragSortPage, DragSortPart> = {
   'where-it-may-land': whereItMayLand,
   'the-order-changes': theOrderChanges,
   'making-room': makingRoom,
-  'the-item-left-behind': theItemLeftBehind
+  'the-item-left-behind': theItemLeftBehind,
+  'sliding-the-neighbors': slidingTheNeighbors
 };
 
 const isPage = (name: string): name is DragSortPage => Object.keys(pages).includes(name);
@@ -89,6 +98,6 @@ const shownAt = (pathname: string): Maybe<DragSortPage> =>
   maybe(Object.keys(pages).filter(isPage).find(page => pages[page].address === pathname));
 
 export const dragSortBook = {
-  listItemThatDrags, whereItMayLand, theOrderChanges, makingRoom, theItemLeftBehind,
+  listItemThatDrags, whereItMayLand, theOrderChanges, makingRoom, theItemLeftBehind, slidingTheNeighbors,
   all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
 };

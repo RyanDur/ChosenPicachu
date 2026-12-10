@@ -8,10 +8,10 @@ import {theItemLeftBehind} from '@pages/Demos/DragAndDrop/__test_support';
 const theItemLeftBehindAt = 'drag-and-drop/the-item-left-behind';
 
 describe('the drag sort tab’s fifth part, the item left behind, on its own page', () => {
-  test('should say in its head that it is part 5 of 5', async () => {
+  test('should say in its head that it is part 5 of 6', async () => {
     render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
 
-    expect(await theItemLeftBehind.place()).toHaveTextContent('Drag sort · part 5 of 5');
+    expect(await theItemLeftBehind.place()).toHaveTextContent('Drag sort · part 5 of 6');
   });
 
   test('should be the current part in the parts list', async () => {
@@ -29,12 +29,12 @@ describe('the drag sort tab’s fifth part, the item left behind, on its own pag
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/making-room'));
   });
 
-  test('should lead on to the charts tab', async () => {
+  test('should lead on to sliding the neighbors', async () => {
     render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
 
-    await pageFoot.follow('Next tab: Charts');
+    await pageFoot.follow('Next: 6. Sliding the neighbors');
 
-    expect(appAddress.shown()).toBe(demosAt('charts'));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/sliding-the-neighbors'));
   });
 });
 

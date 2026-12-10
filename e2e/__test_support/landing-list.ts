@@ -15,7 +15,8 @@ type ExhibitName =
   | 'The list that takes a drop'
   | 'The drop that moves an item'
   | 'The list that makes room'
-  | 'The item we lifted';
+  | 'The item we lifted'
+  | 'The neighbor that slides';
 
 export const landingList = (page: Page, name: ExhibitName) => {
   const exhibit = page.getByRole('region', {name});
