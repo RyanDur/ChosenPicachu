@@ -10,7 +10,7 @@ test('a keyboard reader who follows a story\'s station link carries on inside th
 
   await pressTab(page);
 
-  await expect(courseStations(page).dialsLink).toBeFocused();
+  await expect(courseStations(page).dialLink).toBeFocused();
 });
 
 test('an address that names a station takes the keyboard to that station', async ({page}) => {
