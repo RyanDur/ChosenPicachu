@@ -3,7 +3,6 @@ import type {Entrance, Stack} from '@banners';
 import {inOrder} from './in-order';
 
 export type Origin = 'keep' | 'hide';
-export type Motion = 'animated' | 'static';
 export type World = 'react' | 'vanilla';
 export type Track = 'pointer' | 'keyboard';
 export type FoldType = 'inclusive' | 'exclusive';
@@ -21,7 +20,6 @@ export type ChartKind = typeof inOrder.chartKinds[number];
 
 export type Address = {
   'demos-origin': Origin;
-  'demos-motion': Motion;
   'demos-world': World;
   'demos-track': Track;
   'demos-fold-type': FoldType;
@@ -41,7 +39,6 @@ export type Address = {
 
 const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-origin': schema.literalUnion('keep', 'hide'),
-  'demos-motion': schema.literalUnion('animated', 'static'),
   'demos-world': schema.literalUnion('react', 'vanilla'),
   'demos-track': schema.literalUnion('pointer', 'keyboard'),
   'demos-fold-type': schema.literalUnion('inclusive', 'exclusive'),

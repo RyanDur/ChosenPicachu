@@ -1,5 +1,5 @@
 export type {Copy} from './copy';
-export type {Motion, Origin} from './useControls';
+export type {Origin} from './useControls';
 export {ControlDials} from './ControlDials';
 export {useControls} from './useControls';
 export {DialGroup} from './DialGroup';
@@ -7,7 +7,6 @@ export {DialRow} from './DialRow';
 export {Reading} from './Reading';
 export {TrackDial} from './TrackDial';
 export {OriginDial} from './OriginDial';
-export {MotionDial} from './MotionDial';
 export {EntranceDial} from './EntranceDial';
 export {StackDial} from './StackDial';
 export {ChartDial} from './ChartDial';

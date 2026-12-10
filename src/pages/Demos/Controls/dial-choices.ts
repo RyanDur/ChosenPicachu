@@ -12,9 +12,5 @@ export const dialChoices = {
     {words: 'Keep', value: 'keep'},
     {words: 'Hide', value: 'hide'}
   ],
-  motion: [
-    {words: 'Animate', value: 'animated'},
-    {words: 'Static', value: 'static'}
-  ],
   builds: inOrder.chartKinds.map(value => ({words: chartWords[value], value}))
 } as const;
