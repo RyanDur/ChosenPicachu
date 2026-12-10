@@ -4,10 +4,10 @@ import {eventsSent} from '../events-sent';
 import {slideStarts} from '../../slide-starts';
 
 const after = (...happenings: Happened[]) =>
-  happenings.reduce((items, happened) => threeItems.next(items, happened, false), threeItems.untouched);
+  happenings.reduce(threeItems.next, threeItems.untouched(false));
 
 const afterSliding = (...happenings: Happened[]) =>
-  happenings.reduce((items, happened) => threeItems.next(items, happened, true), threeItems.untouched);
+  happenings.reduce(threeItems.next, threeItems.untouched(true));
 
 const box = {left: 100, width: 80};
 

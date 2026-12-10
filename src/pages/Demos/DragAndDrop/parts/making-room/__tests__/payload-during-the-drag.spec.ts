@@ -2,8 +2,7 @@ import {Happened, threeItems} from '../../three-items';
 import {payloadDuringTheDrag} from '../payload-during-the-drag';
 
 const toldAfter = (...happenings: Happened[]) =>
-  payloadDuringTheDrag.told(
-    happenings.reduce((items, happened) => threeItems.next(items, happened, false), threeItems.untouched));
+  payloadDuringTheDrag.told(happenings.reduce(threeItems.next, threeItems.untouched(false)));
 
 describe('the payload during the drag', () => {
   it('invites a drag before one has happened', () => {
