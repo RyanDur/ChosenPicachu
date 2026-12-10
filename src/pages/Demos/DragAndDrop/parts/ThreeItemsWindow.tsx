@@ -24,14 +24,14 @@ const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, d
 };
 
 export const ThreeItemsWindow: FC = () => {
-  const {items: {order, sent, pictureTaken}, dispatch} = useThreeItems();
+  const {items: {order, sent}, dispatch} = useThreeItems();
   const behavior = useThreeItemsBehavior();
   const paints = usePagePaints();
   const letInWhileMakingRoom = (event: DragEvent<HTMLElement>): void => {
     if (whatTheListDoes[behavior].makesRoom) event.preventDefault();
   };
   const fadedWhileHeld = (letter: string): boolean =>
-    pictureTaken && eventsSent.itemHeld(sent).map(held => held === letter).orElse(false);
+    eventsSent.itemPictured(sent).map(pictured => pictured === letter).orElse(false);
 
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption className="little-bar caption uppercase field hairline-rule-below">
