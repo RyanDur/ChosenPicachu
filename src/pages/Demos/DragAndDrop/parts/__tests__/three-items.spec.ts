@@ -230,6 +230,18 @@ describe('the three items', () => {
     expect(order).toEqual(['A', 'C', 'B']);
   });
 
+  it('trade nothing while the held item itself is still sliding', () => {
+    const {order} = afterSliding(
+      threeItems.started('A'),
+      threeItems.over('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.dropped('A', nothing()),
+      threeItems.ended,
+      threeItems.started('B'),
+      threeItems.over('A', {pointerOverNeighbor: pointerAt(121, 1)}));
+
+    expect(order).toEqual(['B', 'A', 'C']);
+  });
+
   it('drop the slides a drag started when it ends without a drop and the order goes back', () => {
     const {slideStarts: starts} = afterSliding(
       threeItems.started('A'),
