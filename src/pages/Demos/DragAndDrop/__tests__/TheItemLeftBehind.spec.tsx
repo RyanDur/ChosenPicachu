@@ -1,6 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
+import {repository} from '@navigation';
 import {demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {theItemLeftBehind} from '@pages/Demos/DragAndDrop/__test_support';
 
@@ -153,5 +154,22 @@ describe('the item we lifted', () => {
     render(<TestApp at={demosAt(theItemLeftBehindAt, '?demos-left-behind=stays')}/>);
 
     expect(await theItemLeftBehind.marksInTheScript()).toEqual([]);
+  });
+
+  test('should link its working code to the item that fades and the class it wears, on GitHub, when the item fades', async () => {
+    render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
+
+    expect(await theItemLeftBehind.workingCode()).toEqual([
+      ['DragAndDrop/items/HideItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/HideItem.tsx')],
+      ['DragAndDrop/fading.css', repository.file('src/pages/Demos/DragAndDrop/fading.css')]
+    ]);
+  });
+
+  test('should link its working code to the item that stays as it is, on GitHub, when the item stays', async () => {
+    render(<TestApp at={demosAt(theItemLeftBehindAt, '?demos-left-behind=stays')}/>);
+
+    expect(await theItemLeftBehind.workingCode()).toEqual([
+      ['DragAndDrop/items/KeepItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/KeepItem.tsx')]
+    ]);
   });
 });

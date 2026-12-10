@@ -59,6 +59,11 @@ const scripts: Record<LeftBehind, Line[]> = {
 
 const useLeftBehind = () => useExhibitStep('demos-left-behind', choices, 'fades');
 
+const theCodeBehind: Record<LeftBehind, string[]> = {
+  stays: ['src/pages/Demos/DragAndDrop/items/KeepItem.tsx'],
+  fades: ['src/pages/Demos/DragAndDrop/items/HideItem.tsx', 'src/pages/Demos/DragAndDrop/fading.css']
+};
+
 export const TheItemWeLifted: FC = () => {
   const {step: whatItDoes, choose} = useLeftBehind();
   const {verdict, how} = told[whatItDoes];
@@ -76,8 +81,7 @@ export const TheItemWeLifted: FC = () => {
         <ThreeItemsWindow/>
         <Snippet label="CSS" lines={styles[whatItDoes]}/>
         <Snippet label="TS" lines={scripts[whatItDoes]}/>
-        <WorkingCode
-          paths={['src/pages/Demos/DragAndDrop/items/HideItem.tsx', 'src/pages/Demos/DragAndDrop/fading.css']}/>
+        <WorkingCode paths={theCodeBehind[whatItDoes]}/>
         <Verdict aria-label="what the lifted item does">{verdict}</Verdict>
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
         {whatItDoes === 'fades' && <ResultLine label="Why it fades and does not go:">the item stays in the page and
