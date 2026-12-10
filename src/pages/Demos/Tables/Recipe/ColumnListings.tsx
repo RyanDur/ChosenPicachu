@@ -30,12 +30,14 @@ import headersSource from '@components/DragSortableTable/Headers.tsx?sample';
 import placingSource from '@components/DragSortableTable/placing.ts?sample';
 import sortableCss from '@components/DragSortableTable/sortable.css?sample';
 import marketReadsSource from '../../Market/marketReads.ts?sample';
-import aggregationsSource from '../Aggregations/Aggregations.tsx?sample';
+import arrangedColumnsTableSource from '../Builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
+import inItsWorldSource from '../ArrangedColumnsTableInItsWorld.tsx?sample';
+import plainRowHeaderSource from '@components/DragSortableTable/PlainRowHeader.tsx?sample';
 import frameColumnsSource from '../Frame/Vanilla/table/columns.ts?sample';
-import frameHtml from '../Frame/table.html?sample';
+import frameHtml from '../Builds/ArrangedColumnsTable/Vanilla/arranged-columns-table.html?sample';
 import eagerSource from '../Frame/Vanilla/Eager.ts?sample';
 import carryPath from '../Frame/Vanilla/table/carry.ts?path';
-import bootSource from '../Frame/Vanilla/boot.ts?sample';
+import bootSource from '../Builds/ArrangedColumnsTable/Vanilla/boot.ts?sample';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 const sortMenuPart = tableTutorials.ordinalOf('menu');
@@ -140,7 +142,7 @@ const scriptPieces: Record<World, ReactNode> = {
         of the anchors, and the column and the one it passes both slide into their new seats.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={carve.between(aggregationsSource, 'onColumnMoved={({column, to})',
+      <PieceCode><InkedLines label="HTML" lines={carve.between(arrangedColumnsTableSource, 'onColumnMoved={({column, to})',
         'onColumnMoved={({column, to})')}/></PieceCode>
       <PieceNote when="Runs each time a column changes places.">The page’s answer. When the table says a column moved,
         the page dispatches the action above to its own store, the one that holds the trades.</PieceNote>
@@ -243,7 +245,6 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       lines.aside('  <!-- … the caption, and the head down to this row -->'),
       ...underTheRow([
         ...carve.between(frameHtml, '<th scope="col" class="trades', 'data-column="trades"'),
-        lines.aside(`    <!-- … the sort button and its menu, from part ${sortMenuPart}, and the resize handle, from part ${resizePart} -->`),
         lines.plain('</th>')
       ]),
       lines.aside('  <!-- … the rest of the table -->'), lines.plain('</table>'), lines.blank,
@@ -266,7 +267,8 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
 const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource, travelSource, arrowsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, draggableColumnSource, aggregationsSource, rowSource, headersSource,
+  react: [...sharedCode, draggableColumnSource, arrangedColumnsTableSource, inItsWorldSource, plainRowHeaderSource,
+    rowSource, headersSource,
     placingSource, reportSource, sortableCss]
     .map(({path}) => path),
   vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path,

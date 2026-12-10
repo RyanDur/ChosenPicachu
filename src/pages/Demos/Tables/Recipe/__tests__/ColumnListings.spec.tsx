@@ -63,7 +63,9 @@ describe('the code of the part Move a column', () => {
       ['DragSortableTable/model/travel.ts', `${onGitHub}/components/DragSortableTable/model/travel.ts`],
       ['DragSortableTable/model/arrows.ts', `${onGitHub}/components/DragSortableTable/model/arrows.ts`],
       ['DragSortableTable/DraggableColumn.tsx', `${onGitHub}/components/DragSortableTable/DraggableColumn.tsx`],
-      ['Aggregations/Aggregations.tsx', `${onGitHub}/pages/Demos/Tables/Aggregations/Aggregations.tsx`],
+      ['ArrangedColumnsTable/ArrangedColumnsTable.tsx', `${onGitHub}/pages/Demos/Tables/Builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx`],
+      ['Tables/ArrangedColumnsTableInItsWorld.tsx', `${onGitHub}/pages/Demos/Tables/ArrangedColumnsTableInItsWorld.tsx`],
+      ['DragSortableTable/PlainRowHeader.tsx', `${onGitHub}/components/DragSortableTable/PlainRowHeader.tsx`],
       ['DragSortableTable/Row.tsx', `${onGitHub}/components/DragSortableTable/Row.tsx`],
       ['DragSortableTable/Headers.tsx', `${onGitHub}/components/DragSortableTable/Headers.tsx`],
       ['DragSortableTable/placing.ts', `${onGitHub}/components/DragSortableTable/placing.ts`],
@@ -86,11 +88,11 @@ describe('the code of the part Move a column', () => {
       ['DragSortableTable/model/arrows.ts', `${onGitHub}/components/DragSortableTable/model/arrows.ts`],
       ['Vanilla/Eager.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/Eager.ts`],
       ['Vanilla/table/carry.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/carry.ts`],
-      ['Vanilla/boot.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/boot.ts`],
+      ['Vanilla/boot.ts', `${onGitHub}/pages/Demos/Tables/Builds/ArrangedColumnsTable/Vanilla/boot.ts`],
       ['Vanilla/table/columns.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/columns.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/sortable.css', `${onGitHub}/components/DragSortableTable/sortable.css`],
-      ['Frame/table.html', `${onGitHub}/pages/Demos/Tables/Frame/table.html`]
+      ['Vanilla/arranged-columns-table.html', `${onGitHub}/pages/Demos/Tables/Builds/ArrangedColumnsTable/Vanilla/arranged-columns-table.html`]
     ]);
   });
 });
