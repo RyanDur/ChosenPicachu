@@ -1,6 +1,6 @@
 import {dragExhibit} from './drag-exhibit';
 
-type Result = 'Why it fades and does not go:' | 'From the keyboard:';
+type Result = 'Why it fades and does not go:';
 
 const {choose, ...exhibit} = dragExhibit<'stays' | 'fades', Result>({
   part: 'The item left behind: keep it or hide it',

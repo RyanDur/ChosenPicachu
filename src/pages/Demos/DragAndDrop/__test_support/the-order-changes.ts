@@ -1,6 +1,6 @@
 import {dragExhibit} from './drag-exhibit';
 
-const {choose, ...exhibit} = dragExhibit<'is ignored' | 'moves the item', 'When we can read it:' | 'From the keyboard:'>({
+const {choose, ...exhibit} = dragExhibit<'is ignored' | 'moves the item', 'When we can read it:'>({
   part: 'The order changes',
   exhibit: 'The drop that moves an item',
   verdict: 'what the drop does',

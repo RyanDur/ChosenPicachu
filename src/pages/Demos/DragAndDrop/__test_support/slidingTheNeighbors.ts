@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import {dragExhibit} from './drag-exhibit';
 
-type Result = 'The item we lifted:' | 'For a reader who asks for less motion:' | 'From the keyboard:';
+type Result = 'The item we lifted:' | 'For a reader who asks for less motion:';
 
 type Choice = 'as we hover' | 'on the drop' | 'jumps there' | 'slides there';
 

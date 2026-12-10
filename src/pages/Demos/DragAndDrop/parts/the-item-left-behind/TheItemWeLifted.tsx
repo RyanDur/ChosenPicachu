@@ -6,6 +6,7 @@ import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {Told} from '../told';
+import {FromTheKeyboard} from '../FromTheKeyboard';
 
 const leftBehind = ['stays', 'fades'] as const;
 
@@ -86,7 +87,7 @@ export const TheItemWeLifted: FC = () => {
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
         {whatItDoes === 'fades' && <ResultLine label="Why it fades and does not go:">the item stays in the page and
           keeps its place, because some browsers end a drag when the item it started from disappears.</ResultLine>}
-        <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
+        <FromTheKeyboard/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
     <ExhibitFoot>

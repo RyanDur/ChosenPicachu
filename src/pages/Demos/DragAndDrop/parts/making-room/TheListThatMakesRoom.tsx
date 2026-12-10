@@ -13,6 +13,7 @@ import {payloadDuringTheDrag} from './payload-during-the-drag';
 import {MakingRoom} from './makingRoomSetting';
 import {makingRoomChoices} from './makingRoomChoices';
 import {useMakingRoom} from './useMakingRoom';
+import {FromTheKeyboard} from '../FromTheKeyboard';
 
 const behaviors: Record<MakingRoom, ThreeItemsBehavior> = {
   drop: 'moves on the drop, reading during the drag',
@@ -190,7 +191,7 @@ export const TheListThatMakesRoom: FC = () => {
           className="monospaced">dragenter</code> as well as <code className="monospaced">dragover</code>, or the
           browser can hand the drop to the page around it, so the list cancels both.</p>}
         <ThePayloadDuringTheDrag/>
-        <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
+        <FromTheKeyboard/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
     <ExhibitFoot>

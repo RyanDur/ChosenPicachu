@@ -118,22 +118,12 @@ describe('the drop that moves an item', () => {
     expect(appAddress.fragment()).toBe('#step-held-in-state');
   });
 
-  test('should say what the keyboard does when the drop moves the item', async () => {
+  test('should lead from its keyboard line on to part 7, the same moves from the keyboard', async () => {
     render(<TestApp at={demosAt(theOrderChangesAt)}/>);
 
-    await theOrderChanges.verdict();
+    await theOrderChanges.follow('Part 7 gives the keyboard the same moves.');
 
-    expect(await theOrderChanges.resultLine('From the keyboard:'))
-      .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
-  });
-
-  test('should say what the keyboard does when the drop is ignored', async () => {
-    render(<TestApp at={demosAt(theOrderChangesAt, '?demos-the-drop=ignored')}/>);
-
-    await theOrderChanges.verdict();
-
-    expect(await theOrderChanges.resultLine('From the keyboard:'))
-      .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
   });
 
   test('should say no events have been sent before a drag', async () => {

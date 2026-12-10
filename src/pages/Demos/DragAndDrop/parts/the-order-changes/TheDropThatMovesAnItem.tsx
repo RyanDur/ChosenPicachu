@@ -9,6 +9,7 @@ import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
+import {FromTheKeyboard} from '../FromTheKeyboard';
 
 const theDrop = ['ignored', 'moves'] as const;
 
@@ -117,7 +118,7 @@ export const TheDropThatMovesAnItem: FC = () => {
         className="monospaced">dragleave</code> when it goes off, can see what kinds of data it holds but not the
         data, so a page the pointer passes over cannot read data that was never dropped on it. Chromium and Safari
         keep that seal; Firefox lets the page’s own handlers read it. The site’s own list keeps which item is held in state instead, for the reason <TabLink to={DemoTopics.dragAndDrop} heading="step-held-in-state">step 2</TabLink> gives.</ResultLine>}
-      <ResultLine label="From the keyboard:">nothing yet. Drag and drop has no keyboard events.</ResultLine>
+      <FromTheKeyboard/>
     </figure>
     <ExhibitFoot>
       <strong className="bold">The drop that moves an item.</strong> A drop that is ignored, then a drop that moves

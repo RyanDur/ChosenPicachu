@@ -100,18 +100,12 @@ describe('the item we lifted', () => {
     expect(await theItemLeftBehind.resultLine('Why it fades and does not go:')).not.toBeInTheDocument();
   });
 
-  test('should say what the keyboard does when the item fades', async () => {
+  test('should lead from its keyboard line on to part 7, the same moves from the keyboard', async () => {
     render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
 
-    expect(await theItemLeftBehind.resultLine('From the keyboard:'))
-      .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
-  });
+    await theItemLeftBehind.follow('Part 7 gives the keyboard the same moves.');
 
-  test('should say what the keyboard does when the item stays', async () => {
-    render(<TestApp at={demosAt(theItemLeftBehindAt, '?demos-left-behind=stays')}/>);
-
-    expect(await theItemLeftBehind.resultLine('From the keyboard:'))
-      .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
   });
 
   test('should tell the events the browser sent, none before a drag', async () => {

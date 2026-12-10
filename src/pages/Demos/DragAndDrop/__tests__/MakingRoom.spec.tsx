@@ -194,22 +194,12 @@ describe('the list that makes room', () => {
       .toHaveTextContent(/^The payload during the drag: drag an item, and this line says what dragover could read\.$/);
   });
 
-  test('should say what the keyboard does when the list makes room as we hover', async () => {
+  test('should lead from its keyboard line on to part 7, the same moves from the keyboard', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
 
-    await makingRoom.verdict();
+    await makingRoom.follow('Part 7 gives the keyboard the same moves.');
 
-    expect(await makingRoom.resultLine('From the keyboard:'))
-      .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
-  });
-
-  test('should say what the keyboard does when the list makes room on the drop', async () => {
-    render(<TestApp at={demosAt(makingRoomAt, '?demos-makes-room=drop')}/>);
-
-    await makingRoom.verdict();
-
-    expect(await makingRoom.resultLine('From the keyboard:'))
-      .toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
   });
 
   test('should say no events have been sent before a drag', async () => {
