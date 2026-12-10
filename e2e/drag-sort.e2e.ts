@@ -57,6 +57,32 @@ test('a list keeps the order it made for a carried item let go in the gap the mo
   await expect(list.moveReport).toHaveText('A moved to 2 of 3');
 });
 
+test('a drag let go away from the list puts the item back where it started, and says so', async ({page}) => {
+  await page.goto('demos/drag-and-drop/?demos-motion=static');
+  const list = sortableList(page);
+  const carried = await list.carry('A', 'C');
+  await expect.poll(list.seats).toEqual(['B', 'C', 'A']);
+
+  await carried.letGoAwayFromTheList();
+
+  await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
+  await expect(list.moveReport).toHaveText('A went back to 1 of 3');
+});
+
+test('a drag carried back to where it started and let go away from the list does not say the item went back', async ({page}) => {
+  await page.goto('demos/drag-and-drop/?demos-motion=static');
+  const list = sortableList(page);
+  const carried = await list.carry('A', 'B');
+  await expect(list.moveReport).toHaveText('A moved to 2 of 3');
+  await carried.carryOnTo('B');
+  await expect(list.moveReport).toHaveText('A moved to 1 of 3');
+
+  await carried.letGoAwayFromTheList();
+
+  await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
+  await expect(list.moveReport).toHaveText('A moved to 1 of 3');
+});
+
 test('a dragged item says where it landed', async ({page}) => {
   await page.goto('demos/drag-and-drop/');
   const list = sortableList(page);
