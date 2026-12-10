@@ -145,6 +145,7 @@ describe('the tables parts panel', () => {
   test('should leave a part’s table’s exhibit under the part’s own title, not under the parts', async () => {
     render(<TestApp at={demosAt(theStillTable)}/>);
 
-    expect(headingsOver.ranked(await aggregations.findExhibitTitle('The table, standing still'))).toBe('Read the market in a table');
+    expect(headingsOver.ranked(await aggregations.findExhibitTitle('The table, standing still')))
+      .toBe('Read the market in a table');
   });
 });
