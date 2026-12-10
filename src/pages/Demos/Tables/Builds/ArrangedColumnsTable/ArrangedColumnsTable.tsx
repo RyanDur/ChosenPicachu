@@ -1,21 +1,19 @@
 import {FC, PropsWithChildren} from 'react';
-import {Cell, Column, DraggableColumn, DragSortable, HeaderEvents, Headers, PlainRowHeader, Row, useDragSortable} from '@components/DragSortableTable';
-import {TableColumn, tableReports, tableReads} from '@components/DragSortableTable/model';
-import {Measured, Measures, cells} from '../../../Market';
+import {Cell, Column, DraggableColumn, DragSortable, Headers, PlainRowHeader, Row, useDragSortable} from '@components/DragSortableTable';
+import {arrangements, tableReports, tableReads} from '@components/DragSortableTable/model';
+import {cells, marketReads} from '../../../Market';
+import {useMarketDispatch, useMarketRead} from '../../../Market/Trading';
 import {DirectionWord} from '../../DirectionWord';
 
-type Props = PropsWithChildren<Pick<HeaderEvents, 'onColumnMoved'> & {
-  columns: readonly TableColumn<Measured>[];
-  rows: readonly Measures[];
-}>;
-
-export const ArrangedColumnsTable: FC<Props> = ({columns, rows, onColumnMoved, children}) => {
-  const sortable = useDragSortable(columns, cells.seated(rows));
+export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
+  const dispatch = useMarketDispatch();
+  const rows = useMarketRead(marketReads.rows);
+  const sortable = useDragSortable(useMarketRead(marketReads.columns), cells.seated(rows));
   return <DragSortable value={sortable}>
     <table id="live-aggregations" className={sortable.className}>
       <caption className="off-screen">Live totals by lookback</caption>
       <thead>
-        <Headers onColumnMoved={onColumnMoved}>
+        <Headers onColumnMoved={({column, to}) => dispatch(arrangements.columnMoved(column, to))}>
           <Column column="lookback" className="lookback">lookback</Column>
           <DraggableColumn column="trades" className="trades">trades</DraggableColumn>
           <DraggableColumn column="buys" className="buys">buys</DraggableColumn>
