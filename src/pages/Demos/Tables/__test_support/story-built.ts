@@ -13,6 +13,9 @@ const linesIn = (section: HTMLElement): HTMLElement[] => [
 
 const textOf = (line: HTMLElement): string => line.textContent;
 
+const lastDescendantOf = (element: Element): Element =>
+  maybe(element.lastElementChild).map(lastDescendantOf).orElse(element);
+
 const linesOf = (section: HTMLElement): string[] => linesIn(section).map(textOf);
 
 export const storyBuilt = {
@@ -40,14 +43,13 @@ export const storyBuilt = {
     within(await screen.findByRole('region', {name: 'How we will know it is done'})).getAllByRole('listitem')
       .map(example => within(example).getAllByRole('paragraph').map(textOf)),
   lastInThePart: async (part: string): Promise<string> => {
-    const thePart = await screen.findByRole('region', {name: part});
-    const [last] = [
-      ...within(thePart).getAllByRole('region'),
-      ...within(thePart).getAllByRole('paragraph'),
-      ...within(thePart).getAllByRole('list'),
-      ...within(thePart).getAllByRole('heading')
-    ].sort(inDocumentOrder).reverse();
-    return maybe(last.closest('section')).map(section => computeAccessibleName(section)).orElse('');
+    const partFoot = within(await screen.findByRole('region', {name: part}))
+      .getByRole('navigation', {name: 'Parts, in order'});
+    return maybe(partFoot.previousElementSibling)
+      .map(lastDescendantOf)
+      .mBind(last => maybe(last.closest('section')))
+      .map(section => computeAccessibleName(section))
+      .orElse('nothing before the part’s foot');
   },
   whatWePutInFrontOfTheTrader: async (): Promise<string[]> =>
     linesOf(await screen.findByRole('region', {name: 'What we put in front of the trader'})),
