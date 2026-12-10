@@ -7,7 +7,7 @@
     border-collapse: separate;
     border-spacing: 0;
     width: 100%;
-    min-width: 75.3rem;
+    min-width: 60.6rem;
   }
 
   .cell {
@@ -33,13 +33,13 @@
     white-space: nowrap;
   }
 
-  .lookback { width: 20.3%; }
-  .trades { width: 13.25%; }
-  .buys { width: 11.83%; }
-  .sells { width: 11.59%; }
-  .volume { width: 14.19%; }
-  .vwap { width: 14.66%; }
-  .change { width: 14.18%; }
+  .lookback { width: 21.23%; }
+  .trades { width: 10.07%; }
+  .buys { width: 10.07%; }
+  .sells { width: 10.07%; }
+  .volume { width: 13.01%; }
+  .vwap { width: 18.16%; }
+  .change { width: 17.4%; }
 
   @media (width <= 600px) {
     .cell {

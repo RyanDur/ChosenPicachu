@@ -3,7 +3,7 @@ import headerCss from '@components/DragSortableTable/Header.css?frame';
 import sortableCss from '@components/DragSortableTable/sortable.css?frame';
 import motionCss from '@components/DragSortableTable/motion.css?frame';
 import {Exchange} from '@pages/Demos/Market';
-import aggregationsCss from '../../../Aggregations.css?frame';
+import arrangedColumnsCss from '../../../ArrangedColumnsTableInItsWorld.css?frame';
 import arrangedColumnsJs from './arranged-columns.main.ts?frame';
 import arrangedColumnsHtml from './arranged-columns-table.html?raw';
 import {Sheet, siteSheets} from '../../../../Stage';
@@ -16,7 +16,7 @@ const sheets: readonly Sheet[] = [
   {name: 'Header.css', css: headerCss},
   {name: 'sortable.css', css: sortableCss},
   {name: 'motion.css', css: motionCss},
-  {name: 'Aggregations.css', css: aggregationsCss}
+  {name: 'ArrangedColumnsTableInItsWorld.css', css: arrangedColumnsCss}
 ];
 
 export const arrangedColumnsAssembly = {

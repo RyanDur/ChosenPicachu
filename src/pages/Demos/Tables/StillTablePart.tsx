@@ -171,7 +171,7 @@ const sizedStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
 const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
-      ...carve.between(stillCss, '.still-table {', 'min-width: 75.3rem;'),
+      ...carve.between(stillCss, '.still-table {', 'min-width: 60.6rem;'),
       lines.plain('  }'), lines.aside('  /* … the cells and the widths, below */'), lines.plain('}')
     ]}/></PieceCode>
     <PieceNote when="Never changes."><code className="monospaced">table-layout: fixed</code> tells the browser to take
