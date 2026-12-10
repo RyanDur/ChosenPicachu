@@ -14,7 +14,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
 
   test('tells what the frame’s table measured at the grab, in whole pixels', async ({page}) => {
     const table = await tableWorlds.opened(page, tableWorlds.columnPart);
-    const frame = await boxOf(tableWorlds.columnFrame(page).frame);
+    const frameStart = await boxOf(tableWorlds.columnFrame(page).vanillaFrame.getByRole('region', {name: 'live aggregations'}));
     const shown = await boxOf(tableWorlds.columnFrame(page).vanillaTable);
     const widths = await Promise.all(columns.map(async name =>
       Math.round((await boxOf(table.columnHeader(name))).width)));
@@ -22,7 +22,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
     await table.holdColumn('trades');
 
     await expect(tableWorlds.toldLine(page, 'Measured at the grab:')).toHaveText(
-      `the table starts ${Math.round(shown.x - frame.x)}px from the left, and its columns are ${widths.join(', ')}px wide. Nothing has been measured since.`);
+      `the table starts ${Math.round(shown.x - frameStart.x)}px from the left, and its columns are ${widths.join(', ')}px wide. Nothing has been measured since.`);
   });
 
   test('tells the arrangement the store holds and the move report once a header is carried past its neighbor', async ({page}) => {
