@@ -74,7 +74,8 @@ const heldTradingWith = (
   {order, sent, slideStarts: starts}: ThreeItems, neighbor: string, pointerOverNeighbor?: PointerOverNeighbor
 ): Maybe<string> =>
   maybe(pointerOverNeighbor).mBind(where => eventsSent.itemHeld(sent)
-    .mBind(held => drawnWhereItIs(order, neighbor, where)
+    .mBind(held => held !== neighbor
+    && drawnWhereItIs(order, neighbor, where)
     && slideStarts.underway(starts, neighbor).isNothing
     && crossing.pastAQuarter(comesFirst(order, neighbor, held), where)
       ? some(held)
