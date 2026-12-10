@@ -91,11 +91,11 @@ const scripts: Record<MakingRoom, Record<ChangesPlace, Line[]>> = {
     slides: [
       lines.plain('move(lifted, item.textContent);'),
       ...lines.marked([
-        lines.plain('moved.forEach(item => {'),
-        lines.plain('  const from = item.was - item.now;'),
-        lines.plain('  item.style.setProperty(\'--starts-places-right\', String(from));'),
-        lines.plain('  item.classList.add(\'sliding-in\');'),
-        lines.plain('  item.onanimationend = () => item.classList.remove(\'sliding-in\');'),
+        lines.plain('moved.forEach(({element, was, now}) => {'),
+        lines.plain('  const from = was - now;'),
+        lines.plain('  element.style.setProperty(\'--starts-places-right\', String(from));'),
+        lines.plain('  element.classList.add(\'sliding-in\');'),
+        lines.plain('  element.onanimationend = () => element.classList.remove(\'sliding-in\');'),
         lines.plain('});')
       ])
     ]
