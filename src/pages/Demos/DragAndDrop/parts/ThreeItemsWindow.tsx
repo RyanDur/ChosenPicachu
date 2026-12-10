@@ -30,7 +30,7 @@ export const ThreeItemsWindow: FC = () => {
   const letInWhileMakingRoom = (event: DragEvent<HTMLElement>): void => {
     if (whatTheListDoes[behavior].makesRoom) event.preventDefault();
   };
-  const fadedWhileHeld = (letter: string): boolean =>
+  const isLeftBehind = (letter: string): boolean =>
     eventsSent.itemPictured(sent).map(pictured => pictured === letter).orElse(false);
 
   return <figure className="little-window card hairline-outline rounded-corners">
@@ -51,7 +51,7 @@ export const ThreeItemsWindow: FC = () => {
         {order.map((letter, drawnAt) =>
           <li className={classNames('little-box plan-blue hairline-outline rounded-corners',
             whatTheListDoes[behavior].marksTheQuarters && 'quarter-marked',
-            whatTheListDoes[behavior].fadesTheLifted && fadedWhileHeld(letter) && 'left-behind')}
+            whatTheListDoes[behavior].fadesTheLifted && isLeftBehind(letter) && 'left-behind')}
           key={letter} draggable
           onDragStart={event => {
             event.dataTransfer.effectAllowed = 'move';
