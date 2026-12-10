@@ -19,3 +19,11 @@
 .story-example {
   padding: var(--base) var(--base-x-1_5);
 }
+
+.build-steps .steps-fold {
+  flex: 1;
+  display: grid;
+  gap: var(--base);
+  align-content: start;
+  padding: var(--base-x-2);
+}
