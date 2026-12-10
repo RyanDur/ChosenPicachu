@@ -274,7 +274,7 @@ describe('the three items', () => {
 describe('a list that moves the item on the drop, reading during the drag', () => {
   it('should move the item it holds, even when the payload names another', () => {
     const lifted = after(threeItems.started('A'), threeItems.over('C'));
-    const carried = atTheDrop.carried('moves on the drop, reading during the drag', {payload: () => 'B', sent: lifted.sent});
+    const carried = atTheDrop.carried('moves on the drop, reading during the drag', {readPayload: () => 'B', sent: lifted.sent});
 
     expect(threeItems.next(lifted, threeItems.dropped('C', carried)).order).toEqual(['B', 'C', 'A']);
   });
