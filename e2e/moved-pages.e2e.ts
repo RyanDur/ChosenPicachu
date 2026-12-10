@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {addressTrail, documentScrollY, hydration, siteFrame, tablesDemo, twoFramesLater} from './__test_support';
+import {addressTrail, documentScrollY, hydration, pressTab, siteFrame, tablesDemo, twoFramesLater} from './__test_support';
 
 test('a link saved to the old Development address lands on its Practice tab, and Back returns to where it was followed from', async ({page}) => {
   await page.goto('');
@@ -79,6 +79,15 @@ test('a link saved to the Drag sort part\'s row story lands on Move a row, at th
 
   await expect(tablesDemo(page).tutorials.title('Move a row')).toBeVisible();
   await expect(page).toHaveURL(/\/demos\/tables\/row\/#sort-row-story$/);
+});
+
+test('a keyboard reader who follows a link saved to the row story is one Tab from the table under the story', async ({page}) => {
+  await page.goto('demos/tables/sort/#sort-row-story');
+  await expect(page.getByRole('region', {name: 'The trader can move a row', exact: true})).toBeFocused();
+
+  await pressTab(page);
+
+  await expect(page.getByRole('region', {name: 'the still table', exact: true})).toBeFocused();
 });
 
 test('Back from the story\'s page after a saved story link returns to the page the link was followed from', async ({page}) => {

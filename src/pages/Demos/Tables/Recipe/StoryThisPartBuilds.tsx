@@ -8,7 +8,8 @@ import './TablesStories.css';
 export const StoryThisPartBuilds: FC = () => {
   const storyThisPartBuilds = useStoryThisPartBuilds();
   const storyCardName = storyThisPartBuilds.idOr(useId());
-  return storyThisPartBuilds.drawn(({can, soThat, said}) => <section className="story-card card rounded-corners lifted" aria-labelledby={storyCardName}>
+  return storyThisPartBuilds.drawn(({can, soThat, said}) => <section className="story-card card rounded-corners lifted" aria-labelledby={storyCardName}
+    tabIndex={-1}>
     <p className={kickerLook}>The story this part builds</p>
     <p id={storyCardName} className="large-body bold">{can}</p>
     <p className="paragraph">{storyLines.soThat} {soThat}.</p>

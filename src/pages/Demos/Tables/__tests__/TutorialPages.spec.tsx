@@ -362,6 +362,16 @@ describe('a link saved to an old tables tutorial address', () => {
       expect(await storyBuilt.sectionAt(appAddress.fragment())).toBe('The trader can move a row');
     });
 
+  test('a link saved to the old tutorial address at the row story should take the keyboard to the row story’s card',
+    async () => {
+      const old = demosAt('tables', '?tut=sort#sort-row-story');
+      render(<TestApp at={old}/>);
+      await appAddress.movedOnFrom(old);
+      const card = await storyBuilt.cardOf('The trader can move a row');
+
+      await waitFor(() => expect(card).toHaveFocus());
+    });
+
   test('a link saved to the old tutorial address at the column story should land on Move a column, at its top',
     async () => {
       const old = demosAt('tables', '?tut=sort#sort-column-story');

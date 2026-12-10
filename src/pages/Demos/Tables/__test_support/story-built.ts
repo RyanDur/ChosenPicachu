@@ -19,6 +19,7 @@ const lastDescendantOf = (element: Element): Element =>
 const linesOf = (section: HTMLElement): string[] => linesIn(section).map(textOf);
 
 export const storyBuilt = {
+  cardOf: (story: string): Promise<HTMLElement> => screen.findByRole('region', {name: story}),
   card: async (story: string): Promise<string[]> =>
     within(await screen.findByRole('region', {name: story})).getAllByRole('paragraph').map(textOf),
   sectionAt: async (fragment: string): Promise<string> => {
