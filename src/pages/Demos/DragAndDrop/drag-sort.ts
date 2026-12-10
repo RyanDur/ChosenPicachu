@@ -70,7 +70,7 @@ const crossed = (sort: DragSort, at: number): DragSort => {
 const stepped = (sort: DragSort, item: string, step: 1 | -1): DragSort => {
   const from = sort.order.indexOf(item);
   const to = Math.min(Math.max(from + step, 0), sort.order.length - 1);
-  if (to === from) return sort;
+  if (to === from) return stayed(sort, item);
   return sliding(sort, item) || sliding(sort, sort.order[to])
     ? stayed(sort, item)
     : moved(sort, item, array.moveToIndex(to, item, sort.order), slideStarts.afterKeyboardStep(sort.order, item, step));

@@ -139,6 +139,18 @@ describe('the sortable list demo', () => {
     expect(sortableList.moveReport()).toHaveTextContent('A moved to 2 of 3');
   });
 
+  test('an arrow that would walk the last item past the end says it stays', async () => {
+    const feed = await listeningFeed();
+
+    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
+
+    await feedIsSubscribed(feed);
+    await sortableList.arrived();
+    await sortableList.moveByKey('C', '{ArrowRight}');
+
+    expect(sortableList.moveReport()).toHaveTextContent('C stays at 3 of 3');
+  });
+
   test('should open the recipe with both stories listed', async () => {
     const recipe = await nativeRecipe();
 
