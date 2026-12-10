@@ -67,13 +67,12 @@ const partWritings: Record<ZIndexPart, PartWriting> = {
 
 const partWears: Partial<Record<ZIndexPart, string>> = {'lets-build-this-feature': 'tutorials'};
 
-const behindTheFirstPart: Beside = bookEnds.behind(DemoTopics.zIndex);
 const onwardFromTheLastPart: Onward = bookEnds.onward(DemoTopics.zIndex);
 
 export const PartPage: FC<{readonly part: ZIndexPart}> = ({part}) => {
   const besidePart = (beside: ZIndexPart): Beside =>
     ({kind: 'part', title: zIndexParts.numbered(beside), address: zIndexParts.addressOf(beside)});
-  const behind = zIndexParts.previousOf(part).map(besidePart).orElse(behindTheFirstPart);
+  const behind = bookEnds.behind(DemoTopics.zIndex, zIndexParts.previousOf(part).map(besidePart));
   const onward = zIndexParts.nextOf(part).map((beside): Onward => besidePart(beside)).orElse(onwardFromTheLastPart);
   const {name, ordinal} = zIndexParts.told(part);
   const place = `${demoTab.names[DemoTopics.zIndex]} · part ${ordinal} of ${zIndexParts.inTheBook}`;

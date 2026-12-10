@@ -8,14 +8,15 @@ import './PartFoot.css';
 
 export type Beside = {kind: 'part'; title: string; address: string} | {kind: 'tab'; topic: DemoTopics};
 export type Onward = Beside | {kind: 'last-part-said'};
+export type Behind = {whenThere: (show: (beside: Beside) => ReactNode) => ReactNode};
 
-const PreviousSide: FC = () => unions.caseOf(useThePart().previous, 'kind', {
+const PreviousSide: FC = () => useThePart().previous.whenThere(beside => unions.caseOf(beside, 'kind', {
   'part': ({address, title}): ReactNode =>
     <CarriedLink className="reachable signpost" rel="prev" to={address}>{`Previous: ${title}`}</CarriedLink>,
   'tab': ({topic}): ReactNode => <CarriedLink className="reachable signpost" rel="prev" to={demoTab.address(topic)}>
     {`Previous tab: ${demoTab.names[topic]}`}
   </CarriedLink>
-});
+}));
 
 const NextSide: FC = () => unions.caseOf(useThePart().next, 'kind', {
   'part': ({address, title}): ReactNode =>
