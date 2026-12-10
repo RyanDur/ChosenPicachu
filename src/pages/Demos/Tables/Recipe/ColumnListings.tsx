@@ -31,8 +31,8 @@ import placingSource from '@components/DragSortableTable/placing.ts?sample';
 import sortableCss from '@components/DragSortableTable/sortable.css?sample';
 import marketReadsSource from '../../Market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../Builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
-import inItsWorldSource from '../ArrangedColumnsTableInItsWorld.tsx?sample';
-import plainRowHeaderSource from '@components/DragSortableTable/PlainRowHeader.tsx?sample';
+import inItsWorldPath from '../ArrangedColumnsTableInItsWorld.tsx?path';
+import plainRowHeaderPath from '@components/DragSortableTable/PlainRowHeader.tsx?path';
 import frameColumnsSource from '../Frame/Vanilla/table/columns.ts?sample';
 import frameHtml from '../Builds/ArrangedColumnsTable/Vanilla/arranged-columns-table.html?sample';
 import eagerSource from '../Frame/Vanilla/Eager.ts?sample';
@@ -267,10 +267,9 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
 const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource, travelSource, arrowsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, draggableColumnSource, arrangedColumnsTableSource, inItsWorldSource, plainRowHeaderSource,
-    rowSource, headersSource,
-    placingSource, reportSource, sortableCss]
-    .map(({path}) => path),
+  react: [...[...sharedCode, draggableColumnSource, arrangedColumnsTableSource].map(({path}) => path),
+    inItsWorldPath, plainRowHeaderPath,
+    ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path)],
   vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path,
     frameColumnsSource.path, reportSource.path, sortableCss.path, frameHtml.path]
 };
