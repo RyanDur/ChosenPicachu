@@ -31,7 +31,9 @@ const told: Record<MakingRoom, Record<ChangesPlace, Pick<Told, 'verdict' | 'how'
     slides: {
       verdict: 'Drop an item on another: every item whose place changed slides there together.',
       how: 'The list takes its new order at once. Each item that moved takes the class and its own number: its old ' +
-        'place minus its new one. An item that moved two places left starts two places to the right.'
+        'place minus its new one. An item that moved two places left starts two places to the right. A drop made ' +
+        'while a slide still runs jumps. The site’s own list switches between two class names so it slides again, ' +
+        'as this tab’s slide step shows.'
     }
   },
   hover: {
