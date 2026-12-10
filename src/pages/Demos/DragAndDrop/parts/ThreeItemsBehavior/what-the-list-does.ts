@@ -9,6 +9,7 @@ type WhatTheListDoes = {
   readonly marksTheQuarters: boolean;
   readonly readsOnDragOver: boolean;
   readonly fadesTheLifted: boolean;
+  readonly slidesTheCrossed: boolean;
   readonly instruction: string;
 };
 
@@ -22,10 +23,11 @@ const stillAndPlain =
     marksTheQuarters: false,
     readsOnDragOver: false,
     fadesTheLifted: false,
+    slidesTheCrossed: false,
     instruction: dropOntoAnother
   };
 
-const makingRoom = {accepts: true, movesBy: 'nothing', makesRoom: true, readsOnDragOver: true} as const;
+const makingRoom = {accepts: true, movesBy: 'nothing', makesRoom: true, readsOnDragOver: true, slidesTheCrossed: false} as const;
 
 export const whatTheListDoes: Record<ThreeItemsBehavior, WhatTheListDoes> = {
   'refuses the drop': {...stillAndPlain, accepts: false, movesBy: 'nothing'},

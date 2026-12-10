@@ -1,14 +1,16 @@
-import {Maybe, maybe} from '@ryandur/sand';
+import {Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Line, lines} from '@pages/Demos/Recipe';
 import {EventsSent, eventsSent} from './events-sent';
 import {crossing, PointerInBox} from '../crossing';
+import {SlideStarts, slideStarts} from '../slide-starts';
 
 export type ThreeItems = {
   readonly order: readonly string[];
   readonly orderAtStart?: readonly string[];
   readonly sent: EventsSent;
   readonly readDuringTheDrag?: string;
+  readonly slideStarts: SlideStarts;
 };
 
 type PointerOverNeighbor = PointerInBox & {readonly drawnAt: number};
@@ -21,7 +23,8 @@ export type Happened =
   | {readonly type: 'over'; readonly on: string; readonly learned: PointerAndRead}
   | {readonly type: 'leftTheList'}
   | {readonly type: 'dropped'; readonly on: string; readonly carried: Maybe<string>}
-  | {readonly type: 'ended'};
+  | {readonly type: 'ended'}
+  | {readonly type: 'slid'; readonly on: string};
 
 const letters: readonly string[] = ['A', 'B', 'C'];
 
@@ -45,7 +48,9 @@ const dropped = (on: string, carried: Maybe<string>): Happened => ({type: 'dropp
 
 const ended: Happened = {type: 'ended'};
 
-const untouched: ThreeItems = {order: letters, sent: eventsSent.none};
+const slid = (on: string): Happened => ({type: 'slid', on});
+
+const untouched: ThreeItems = {order: letters, sent: eventsSent.none, slideStarts: {}};
 
 const moved = (order: readonly string[], lifted: string, onto: string): readonly string[] => {
   const without = order.filter(letter => letter !== lifted);
@@ -62,35 +67,57 @@ const orderAtTheEnd = ({order, orderAtStart, sent}: ThreeItems): readonly string
 const drawnWhereItIs = (order: readonly string[], neighbor: string, {drawnAt}: PointerOverNeighbor): boolean =>
   order.indexOf(neighbor) === drawnAt;
 
-const orderUnder = (
-  {order, sent}: ThreeItems, neighbor: string, pointerOverNeighbor?: PointerOverNeighbor
-): readonly string[] =>
-  maybe(pointerOverNeighbor).mBind(where => eventsSent.itemHeld(sent)
-    .map(held => drawnWhereItIs(order, neighbor, where)
-    && crossing.pastAQuarter(order.indexOf(neighbor) < order.indexOf(held), where)
-      ? moved(order, held, neighbor)
-      : order))
-    .orElse(order);
+const comesFirst = (order: readonly string[], neighbor: string, held: string): boolean =>
+  order.indexOf(neighbor) < order.indexOf(held);
 
-const next = (items: ThreeItems, happened: Happened): ThreeItems => unions.caseOf(happened, 'type', {
-  started: ({on}): ThreeItems => ({order: items.order, orderAtStart: items.order, sent: eventsSent.startedOn(on)}),
-  pictureTaken: (): ThreeItems => ({...items, sent: eventsSent.pictureTaken(items.sent)}),
-  over: ({on, learned}): ThreeItems => ({
-    order: orderUnder(items, on, learned.pointerOverNeighbor),
+const heldTradingWith = (
+  {order, sent, slideStarts: starts}: ThreeItems, neighbor: string, pointerOverNeighbor?: PointerOverNeighbor
+): Maybe<string> =>
+  maybe(pointerOverNeighbor).mBind(where => eventsSent.itemHeld(sent)
+    .mBind(held => drawnWhereItIs(order, neighbor, where)
+    && slideStarts.underway(starts, neighbor).isNothing
+    && crossing.pastAQuarter(comesFirst(order, neighbor, held), where)
+      ? some(held)
+      : nothing()));
+
+const slidesAfterTrading = (items: ThreeItems, neighbor: string, held: string, slides: boolean): SlideStarts =>
+  slides
+    ? slideStarts.begun(items.slideStarts,
+      slideStarts.afterCrossing(neighbor, comesFirst(items.order, neighbor, held)))
+    : items.slideStarts;
+
+const overNeighbor = (items: ThreeItems, neighbor: string, learned: PointerAndRead, slides: boolean): ThreeItems => {
+  const trader = heldTradingWith(items, neighbor, learned.pointerOverNeighbor);
+  return {
+    order: trader.map(held => moved(items.order, held, neighbor)).orElse(items.order),
     orderAtStart: items.orderAtStart,
     readDuringTheDrag: learned.readDuringTheDrag,
-    sent: eventsSent.overOn(items.sent, on)
+    sent: eventsSent.overOn(items.sent, neighbor),
+    slideStarts: trader.map(held => slidesAfterTrading(items, neighbor, held, slides)).orElse(items.slideStarts)
+  };
+};
+
+const next = (items: ThreeItems, happened: Happened, slides: boolean): ThreeItems => unions.caseOf(happened, 'type', {
+  started: ({on}): ThreeItems => ({
+    order: items.order,
+    orderAtStart: items.order,
+    sent: eventsSent.startedOn(on),
+    slideStarts: items.slideStarts
   }),
+  pictureTaken: (): ThreeItems => ({...items, sent: eventsSent.pictureTaken(items.sent)}),
+  over: ({on, learned}): ThreeItems => overNeighbor(items, on, learned, slides),
   leftTheList: (): ThreeItems => ({...items, sent: eventsSent.leftTheList(items.sent)}),
   dropped: ({on, carried}): ThreeItems =>
     ({...items, order: orderAfter(items, on, carried), sent: eventsSent.droppedOn(items.sent, on)}),
   ended: (): ThreeItems => ({
     order: orderAtTheEnd(items),
     readDuringTheDrag: items.readDuringTheDrag,
-    sent: eventsSent.ended(items.sent)
-  })
+    sent: eventsSent.ended(items.sent),
+    slideStarts: items.slideStarts
+  }),
+  slid: ({on}): ThreeItems => ({...items, slideStarts: slideStarts.ended(items.slideStarts, on)})
 });
 
 export const threeItems = {
-  letters, markup, markupOpenedBy, untouched, next, started, pictureTaken, over, leftTheList, dropped, ended
+  letters, markup, markupOpenedBy, untouched, next, started, pictureTaken, over, leftTheList, dropped, ended, slid
 };
