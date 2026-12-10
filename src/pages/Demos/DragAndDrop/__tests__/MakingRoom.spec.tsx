@@ -76,6 +76,14 @@ describe('a link saved with the drag sort tab’s retired pace dial', () => {
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-origin=keep&demos-makes-room=drop'));
   });
 
+  test('should carry a static motion the link also chose on to part 6’s choice, so the item jumps there', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-motion=static');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from))
+      .toBe(demosAt(makingRoomAt, '?demos-makes-room=drop&demos-changes-place=jumps'));
+  });
+
   test('should follow the first pace a link chose, when it chose two', async () => {
     const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-pace=eager');
     render(<TestApp at={from}/>);
