@@ -155,16 +155,4 @@
     align-content: start;
     padding: var(--base-x-2);
   }
-
-  .story .can {
-    margin: 0;
-  }
-
-  .story .step-tally {
-    margin: 0;
-  }
-
-  .story .so-that {
-    margin: 0;
-  }
 }
