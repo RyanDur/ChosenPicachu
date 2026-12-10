@@ -48,37 +48,19 @@ describe('the sortable list demo', () => {
     expect(first).toHaveAttribute('draggable', 'false');
   });
 
-  test('the tab holds its origin and motion dials in a panel named dials, and no pace dial', async () => {
+  test('the tab holds its origin dial in a panel named dials, and no pace or motion dial', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
     await listControls.panel();
 
-    expect(listControls.dialNames()).toEqual(['origin', 'motion']);
-  });
-
-  test('should read the motion dial, animated, in plain words', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=animated')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-
-    expect(listControls.reading('motion')).toHaveTextContent('When one item passes another, the crossed item slides to its new place.');
-  });
-
-  test('should read the motion dial, static, in plain words', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-
-    expect(listControls.reading('motion')).toHaveTextContent('Reorders apply in a single frame; items cut to their new places.');
+    expect(listControls.dialNames()).toEqual(['origin']);
   });
 
   test('a step taken while the item still slides says it stays where it is', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=animated')} feed={feed}/>);
+    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await sortableList.arrived();
     await sortableList.moveByKey('A', '{ArrowRight}');
@@ -110,7 +92,7 @@ describe('the sortable list demo', () => {
     expect(recipeFolds.fold(await dragSortTab.recipe(), 'The user can arrange the list by hand')).toHaveAttribute('open');
   });
 
-  test('the list starts hiding and animated, and says so', async () => {
+  test('the list starts hiding, and says so', async () => {
     const feed = await listeningFeed();
 
     render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
@@ -119,35 +101,30 @@ describe('the sortable list demo', () => {
     await sortableList.arrived();
     expect(sortableList.seats()).toEqual(['A', 'B', 'C']);
     expect(listControls.option('Hide')).toBeChecked();
-    expect(listControls.option('Animate')).toBeChecked();
     expect(demoPage.says('<HideAnimatedList/>')).toBeVisible();
   });
 
   test('the dials travel in the url', async () => {
     const feed = await listeningFeed();
 
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-origin=keep&demos-motion=static')} feed={feed}/>);
+    render(<TestApp at={demosAt('drag-and-drop', '?demos-origin=keep')} feed={feed}/>);
 
     await feedIsSubscribed(feed);
     await sortableList.arrived();
     expect(listControls.option('Keep')).toBeChecked();
-    expect(listControls.option('Static')).toBeChecked();
-    expect(demoPage.says('<KeepStaticList/>')).toBeVisible();
+    expect(demoPage.says('<KeepAnimatedList/>')).toBeVisible();
   });
 
-  test('an arrow key walks an item past its neighbor, and back', async () => {
+  test('an arrow key walks an item past its neighbor', async () => {
     const feed = await listeningFeed();
 
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
+    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
 
     await feedIsSubscribed(feed);
     await sortableList.arrived();
     await sortableList.moveByKey('A', '{ArrowRight}');
 
     expect(sortableList.seats()).toEqual(['B', 'A', 'C']);
-
-    await sortableList.moveByKey('A', '{ArrowLeft}');
-    expect(sortableList.seats()).toEqual(['A', 'B', 'C']);
   });
 
   test('an arrow walk says the move', async () => {
@@ -212,34 +189,36 @@ describe('the sortable list demo', () => {
       .toHaveAttribute('href', '/demos/tables/column/');
   });
 
-  const byHandStoryDialedKeepStatic = async (): Promise<HTMLElement> => {
+  const byHandStoryDialedKeep = async (): Promise<HTMLElement> => {
     const recipe = await nativeRecipe();
     await dragSortTab.press(recipe, /The user can arrange the list by hand/);
     await dragSortTab.chooseIn(recipe, 'Keep');
-    await dragSortTab.chooseIn(recipe, 'Static');
     return recipe;
   };
 
-  test('the recipe teaches whatever the dials are set to', async () => {
-    const recipe = await byHandStoryDialedKeepStatic();
+  test('the recipe teaches whatever the dial is set to', async () => {
+    const recipe = await byHandStoryDialedKeep();
 
     expect(recipeFolds.stepTitled(recipe, 'Leave the lifted card where it was')).toBeInTheDocument();
-    expect(recipeFolds.stepTitled(recipe, 'Start the static list with motion off')).toBeInTheDocument();
     expect(recipeFolds.queryStepTitled(recipe, 'Fade the lifted card almost away')).not.toBeInTheDocument();
-    expect(recipeFolds.queryStepTitled(recipe, 'Slide the crossed item into place')).not.toBeInTheDocument();
+  });
+
+  test('the recipe teaches the slide whatever the dial is set to', async () => {
+    const recipe = await byHandStoryDialedKeep();
+
+    expect(recipeFolds.stepTitled(recipe, 'Slide the crossed item into place')).toBeInTheDocument();
   });
 
   test('a dial turned in the recipe keeps the by-hand story open', async () => {
-    const recipe = await byHandStoryDialedKeepStatic();
+    const recipe = await byHandStoryDialedKeep();
 
     expect(recipeFolds.fold(recipe, 'The user can arrange the list by hand')).toHaveAttribute('open');
   });
 
   test("turning a dial in the recipe turns the list's own controls", async () => {
-    await byHandStoryDialedKeepStatic();
+    await byHandStoryDialedKeep();
 
     expect(listControls.option('Keep')).toBeChecked();
-    expect(listControls.option('Static')).toBeChecked();
   });
 });
 
@@ -371,7 +350,7 @@ describe('the links to other tabs', () => {
       ['accordions tab', `${Paths.demos}accordions/`],
       ['z-index tab', `${Paths.demos}z-index/`],
       ['accordions tab', `${Paths.demos}accordions/`],
-      ['dials', `${Paths.demos}accordions/`],
+      ['dial', `${Paths.demos}accordions/`],
       ['custom property', `${Paths.demos}accordions/`]
     ]);
   });

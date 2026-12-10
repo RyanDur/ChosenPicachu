@@ -9,5 +9,4 @@ export {CommitCrossing} from './commit';
 export {FadeOrigin} from './shroud';
 export {KeepStanding} from './stand';
 export {SlideCrossed} from './motion';
-export {DirectState} from './direct';
 export {ListGuarantees} from './guarantees';

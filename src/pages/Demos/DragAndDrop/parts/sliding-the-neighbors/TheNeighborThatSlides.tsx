@@ -6,10 +6,7 @@ import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {MakingRoom, makingRoomSetting} from '../making-room';
-
-const changesPlace = ['jumps', 'slides'] as const;
-
-type ChangesPlace = typeof changesPlace[number];
+import {ChangesPlace, changesPlaceSetting} from './changesPlaceSetting';
 
 const behaviors: Record<MakingRoom, Record<ChangesPlace, ThreeItemsBehavior>> = {
   hover: {
@@ -55,7 +52,7 @@ const told: Record<MakingRoom, Record<ChangesPlace, Told>> = {
 };
 
 const choices: Choice<ChangesPlace>[] =
-  changesPlace.map(howItMoves => ({words: changesPlaceWords[howItMoves], value: howItMoves}));
+  changesPlaceSetting.choices.map(howItMoves => ({words: changesPlaceWords[howItMoves], value: howItMoves}));
 
 const makesRoomChoices: Choice<MakingRoom>[] =
   (['hover', 'drop'] as const).map(room => ({words: makesRoomWords[room], value: room}));
@@ -129,7 +126,7 @@ const scripts: Record<MakingRoom, Record<ChangesPlace, Line[]>> = {
   }
 };
 
-const useChangesPlace = () => useExhibitStep('demos-changes-place', choices, 'slides');
+const useChangesPlace = () => useExhibitStep(changesPlaceSetting.key, choices, 'slides');
 
 const useMakingRoom = () => useExhibitStep(makingRoomSetting.key, makesRoomChoices, 'hover');
 

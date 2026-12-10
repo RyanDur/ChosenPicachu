@@ -5,18 +5,13 @@ import {DialRow} from './DialRow';
 import {Reading} from './Reading';
 import {useControls} from './useControls';
 import {OriginDial} from './OriginDial';
-import {MotionDial} from './MotionDial';
 
 export const ControlDials: FC<{copy: Copy}> = ({copy}) => {
-  const {origin, motion} = useControls();
+  const {origin} = useControls();
   return <DialGroup>
     <DialRow label="origin">
       <OriginDial name={`${copy.kind}-origin`}/>
       <Reading>{copy.origin[origin]}</Reading>
-    </DialRow>
-    <DialRow label="motion">
-      <MotionDial name={`${copy.kind}-motion`}/>
-      <Reading>{copy.motion[motion]}</Reading>
     </DialRow>
   </DialGroup>;
 };

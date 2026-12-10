@@ -27,13 +27,12 @@ describe('a link saved with the old name of a reader setting', () => {
     await readsAs(/^\?demos-origin=hide$/);
   });
 
-  test('opens with the motion it saved, and the motion dial writes the new name', async () => {
-    render(<TestApp at={demosAt(dragSort, '?motion=static')}/>);
+  test('opens part 6 on the motion it saved, now that the motion is part 6’s choice', async () => {
+    const from = demosAt(dragSort, '?motion=static');
+    render(<TestApp at={from}/>);
 
-    await readsAs(/^\?demos-motion=static$/);
-    expect(await dials.choice('motion', 'Static')).toBeChecked();
-    await dials.choose('motion', 'Animate');
-    await readsAs(/^\?demos-motion=animated$/);
+    expect(await appAddress.movedOnFrom(from))
+      .toBe(demosAt('drag-and-drop/sliding-the-neighbors', '?demos-changes-place=jumps'));
   });
 
   test('opens in the world it saved, and the world dial writes the new name', async () => {

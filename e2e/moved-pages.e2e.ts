@@ -72,6 +72,14 @@ test('a link saved with the drag sort tab\'s retired lazy pace lands on Making r
     await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
   });
 
+test('a link saved with the drag sort tab\'s retired static motion lands on Sliding the neighbors, the item jumping there',
+  async ({page}) => {
+    await page.goto('demos/drag-and-drop/?motion=static');
+
+    await expect(page).toHaveURL(/\/demos\/drag-and-drop\/sliding-the-neighbors\/\?demos-changes-place=jumps$/);
+    await expect(page.getByRole('radio', {name: 'jumps there'})).toBeChecked();
+  });
+
 test('a link saved to the Drag sort part\'s address lands on Move a column, its build kept under its new name from the start',
   async ({page}) => {
     const trail = addressTrail(page);

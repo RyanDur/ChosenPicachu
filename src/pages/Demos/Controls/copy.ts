@@ -1,8 +1,7 @@
-import {Motion, Origin} from '../ReaderSettings';
+import {Origin} from '../ReaderSettings';
 
 export type Copy = {
   kind: 'list';
-  readout: (origin: Origin, motion: Motion) => string;
+  readout: (origin: Origin) => string;
   origin: Record<Origin, string>;
-  motion: Record<Motion, string>;
 };

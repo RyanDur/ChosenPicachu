@@ -12,8 +12,8 @@ test('a list takes the new order the moment the carried item crosses a neighbor'
   await carried.drop();
 });
 
-test('an arrow key walks an item in an animated list past its neighbor, and back', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?demos-motion=animated');
+test('an arrow key walks an item past its neighbor, and back', async ({page}) => {
+  await page.goto('demos/drag-and-drop/');
   const list = sortableList(page);
 
   await list.stepByKey('A', 'ArrowRight');
@@ -48,7 +48,7 @@ test('a list keeps the order it made for a carried item let go the moment it cro
 });
 
 test('a list keeps the order it made for a carried item let go in the gap the moment it crosses', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?demos-motion=static');
+  await page.goto('demos/drag-and-drop/');
   const list = sortableList(page);
 
   await list.letGoInTheGapTheMomentItCrosses('A', 'B');
@@ -58,7 +58,7 @@ test('a list keeps the order it made for a carried item let go in the gap the mo
 });
 
 test('a drag let go away from the list puts the item back where it started, and says so', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?demos-motion=static');
+  await page.goto('demos/drag-and-drop/');
   const list = sortableList(page);
   const carried = await list.carry('A', 'C');
   await expect.poll(list.seats).toEqual(['B', 'C', 'A']);
@@ -70,7 +70,7 @@ test('a drag let go away from the list puts the item back where it started, and 
 });
 
 test('a drag carried back to where it started and let go away from the list does not say the item went back', async ({page}) => {
-  await page.goto('demos/drag-and-drop/?demos-motion=static');
+  await page.goto('demos/drag-and-drop/');
   const list = sortableList(page);
   const carried = await list.carry('A', 'B');
   await expect(list.moveReport).toHaveText('A moved to 2 of 3');

@@ -1,8 +1,6 @@
 import {FC} from 'react';
 import {HideAnimatedList} from './HideAnimatedList';
-import {HideStaticList} from './HideStaticList';
 import {KeepAnimatedList} from './KeepAnimatedList';
-import {KeepStaticList} from './KeepStaticList';
 import {ListTutorials} from './Tutorials';
 import {DragSortIntroduction} from './Introduction';
 import {ThreeItemsToPutInOrder} from './ThreeItemsToPutInOrder';
@@ -16,10 +14,7 @@ import {ExhibitRank} from '../Exhibit';
 import {useControls} from '../Controls';
 import {ListControls} from './ListControls';
 
-const lists = {
-  keep: {animated: KeepAnimatedList, static: KeepStaticList},
-  hide: {animated: HideAnimatedList, static: HideStaticList}
-};
+const lists = {keep: KeepAnimatedList, hide: HideAnimatedList};
 
 const {listItemThatDrags} = dragSortBook;
 const part = {
@@ -31,8 +26,7 @@ const part = {
 };
 
 export const Room: FC = () => {
-  const {origin, motion} = useControls();
-  const List = lists[origin][motion];
+  const List = lists[useControls().origin];
 
   return <ThePart value={part}><PartSection>
     <DragSortIntroduction/>

@@ -5,7 +5,6 @@ import {
   AcceptTheDrop,
   ArmTheDrag,
   CommitCrossing,
-  DirectState,
   FadeOrigin,
   HoldTheAloft,
   InnerHalf,
@@ -19,7 +18,7 @@ import {
 import gripSource from '../items/Grip.tsx?sample';
 
 export const NativeStories: FC = () => {
-  const {origin, motion} = useControls();
+  const {origin} = useControls();
   return <>
     <Story titleId="native-sort-story"
       can="The user can arrange the list by hand"
@@ -33,7 +32,7 @@ export const NativeStories: FC = () => {
         <InnerHalf/>
         <CommitCrossing/>
         {origin === 'keep' ? <KeepStanding/> : <FadeOrigin/>}
-        {motion === 'static' ? <DirectState/> : <SlideCrossed/>}
+        <SlideCrossed/>
         <RoadEnd/>
       </Steps>
     </Story>
