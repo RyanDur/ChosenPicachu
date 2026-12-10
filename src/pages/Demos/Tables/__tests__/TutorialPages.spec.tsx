@@ -76,10 +76,10 @@ describe('the table tutorials, each on its own page', () => {
     expect(await tablesTab.minutesOf('Move a column')).toHaveTextContent(/^7 min$/);
   });
 
-  test('should give the tutorial Move a row its minutes on the tables tab, as 3 min', async () => {
+  test('should give the tutorial Move a row its minutes on the tables tab, as 4 min', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab.minutesOf('Move a row')).toHaveTextContent(/^3 min$/);
+    expect(await tablesTab.minutesOf('Move a row')).toHaveTextContent(/^4 min$/);
   });
 
   test('a tutorial’s page should show the live table, then only that tutorial', async () => {
