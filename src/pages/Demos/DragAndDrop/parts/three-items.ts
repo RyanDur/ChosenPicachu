@@ -85,21 +85,18 @@ const heldTradingWith = (
       ? some(held)
       : nothing()));
 
-const slidesAfterTrading = (items: ThreeItems, neighbor: string, held: string, slides: boolean): SlideStarts =>
-  slides
-    ? slideStarts.begun(items.slideStarts, slideStarts.afterCrossing(items.order, held, neighbor))
-    : items.slideStarts;
-
 const overNeighbor = (items: ThreeItems, neighbor: string, learned: PointerAndRead, slides: boolean): ThreeItems => {
   const trader = heldTradingWith(items, neighbor, learned.pointerOverNeighbor);
+  const places = trader.map(held => slideStarts.afterCrossing(items.order, held, neighbor));
   return {
     order: trader.map(held => moved(items.order, held, neighbor)).orElse(items.order),
     orderAtStart: items.orderAtStart,
     readDuringTheDrag: learned.readDuringTheDrag,
     sent: eventsSent.overOn(items.sent, neighbor),
-    slideStarts: trader.map(held => slidesAfterTrading(items, neighbor, held, slides)).orElse(items.slideStarts),
-    slidesThisDragStarted:
-      trader.map(() => [...items.slidesThisDragStarted, neighbor]).orElse(items.slidesThisDragStarted)
+    slideStarts: places.map(passed => slides ? slideStarts.begun(items.slideStarts, passed) : items.slideStarts)
+      .orElse(items.slideStarts),
+    slidesThisDragStarted: places.map(passed => [...items.slidesThisDragStarted, ...Object.keys(passed)])
+      .orElse(items.slidesThisDragStarted)
   };
 };
 

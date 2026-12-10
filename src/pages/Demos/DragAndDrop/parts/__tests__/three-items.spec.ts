@@ -230,6 +230,14 @@ describe('the three items', () => {
     expect(order).toEqual(['A', 'C', 'B']);
   });
 
+  it('slide every item the held one is flicked past', () => {
+    const {slideStarts: starts} =
+      afterSliding(threeItems.started('A'), threeItems.over('C', {pointerOverNeighbor: pointerAt(121, 2)}));
+
+    expect(['B', 'C'].map(item => slideStarts.underway(starts, item).map(({places}) => places).orNull()))
+      .toEqual([1, 1]);
+  });
+
   it('trade nothing while the held item itself is still sliding', () => {
     const {order} = afterSliding(
       threeItems.started('A'),
