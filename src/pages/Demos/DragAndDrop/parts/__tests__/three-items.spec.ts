@@ -157,16 +157,22 @@ describe('the three items', () => {
   });
 
   it('should leave the lifted item faded once the picture is taken', () => {
-    const {sent, pictureTaken} = after(threeItems.started('A'), threeItems.pictureTaken);
+    const {sent} = after(threeItems.started('A'), threeItems.pictureTaken);
 
-    expect({held: eventsSent.itemHeld(sent).orNull(), pictureTaken}).toEqual({held: 'A', pictureTaken: true});
+    expect(eventsSent.itemPictured(sent).orNull()).toBe('A');
   });
 
   it('should fade nothing when the picture comes after the drop', () => {
-    const {pictureTaken} = after(
+    const {sent} = after(
       threeItems.started('A'), threeItems.over('C'), threeItems.dropped('C', some('A')), threeItems.ended,
       threeItems.pictureTaken);
 
-    expect(pictureTaken).toBe(false);
+    expect(eventsSent.itemPictured(sent).orNull()).toBeNull();
+  });
+
+  it('should fade nothing on a new lift until its picture is taken, even after a drag that never ended', () => {
+    const {sent} = after(threeItems.started('A'), threeItems.pictureTaken, threeItems.started('B'));
+
+    expect(eventsSent.itemPictured(sent).orNull()).toBeNull();
   });
 });

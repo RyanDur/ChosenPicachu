@@ -8,7 +8,6 @@ export type ThreeItems = {
   readonly order: readonly string[];
   readonly orderAtStart?: readonly string[];
   readonly sent: EventsSent;
-  readonly pictureTaken: boolean;
   readonly readDuringTheDrag?: string;
 };
 
@@ -46,7 +45,7 @@ const dropped = (on: string, carried: Maybe<string>): Happened => ({type: 'dropp
 
 const ended: Happened = {type: 'ended'};
 
-const untouched: ThreeItems = {order: letters, sent: eventsSent.none, pictureTaken: false};
+const untouched: ThreeItems = {order: letters, sent: eventsSent.none};
 
 const moved = (order: readonly string[], lifted: string, onto: string): readonly string[] => {
   const without = order.filter(letter => letter !== lifted);
@@ -74,15 +73,13 @@ const orderUnder = (
     .orElse(order);
 
 const next = (items: ThreeItems, happened: Happened): ThreeItems => unions.caseOf(happened, 'type', {
-  started: ({on}): ThreeItems =>
-    ({order: items.order, orderAtStart: items.order, sent: eventsSent.startedOn(on), pictureTaken: false}),
-  pictureTaken: (): ThreeItems => ({...items, pictureTaken: eventsSent.anItemIsHeld(items.sent)}),
+  started: ({on}): ThreeItems => ({order: items.order, orderAtStart: items.order, sent: eventsSent.startedOn(on)}),
+  pictureTaken: (): ThreeItems => ({...items, sent: eventsSent.pictureTaken(items.sent)}),
   over: ({on, learned}): ThreeItems => ({
     order: orderUnder(items, on, learned.pointerOverNeighbor),
     orderAtStart: items.orderAtStart,
     readDuringTheDrag: learned.readDuringTheDrag,
-    sent: eventsSent.overOn(items.sent, on),
-    pictureTaken: items.pictureTaken
+    sent: eventsSent.overOn(items.sent, on)
   }),
   leftTheList: (): ThreeItems => ({...items, sent: eventsSent.leftTheList(items.sent)}),
   dropped: ({on, carried}): ThreeItems =>
@@ -90,8 +87,7 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => unions.caseO
   ended: (): ThreeItems => ({
     order: orderAtTheEnd(items),
     readDuringTheDrag: items.readDuringTheDrag,
-    sent: eventsSent.ended(items.sent),
-    pictureTaken: false
+    sent: eventsSent.ended(items.sent)
   })
 });
 
