@@ -21,7 +21,8 @@ const grip = async (item: string): Promise<HTMLElement> =>
 export const theSameMovesFromTheKeyboard = {
   ...exhibit,
   grip,
-  windowCalled: async (bar: string): Promise<HTMLElement> => within(await theExhibit()).getByRole('figure', {name: bar}),
+  figureCaptioned: async (caption: string): Promise<HTMLElement> =>
+    within(await theExhibit()).getByRole('figure', {name: caption}),
   seats: async (): Promise<string[]> =>
     within(await theExhibit()).getAllByRole('listitem').map(({textContent}) => textContent ?? ''),
   heard: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: 'What a screen reader hears'}),
