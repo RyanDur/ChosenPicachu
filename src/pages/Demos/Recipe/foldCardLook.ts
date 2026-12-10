@@ -1,1 +1,1 @@
-export const foldCardLook = 'story card rounded-corners lifted';
+export const foldCardLook = 'card rounded-corners lifted';
