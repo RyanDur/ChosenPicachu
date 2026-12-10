@@ -1,4 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
+import {maybe} from '@ryandur/sand';
 import {boxOf} from './box';
 import {pointerCarry} from './pointer-carry';
 import {fingertipMiss} from './finger';
@@ -116,7 +117,7 @@ export const sortableList = (page: Page) => {
           const box = await boxOf(list, 'the list never stood');
           const listBottom = box.y + box.height;
           const roomAbove = box.y;
-          const roomBelow = (page.viewportSize()?.height ?? listBottom) - listBottom;
+          const roomBelow = maybe(page.viewportSize()).map(({height}) => height).orElse(listBottom) - listBottom;
           const middleOfTheWiderRoom = roomBelow > roomAbove ? listBottom + roomBelow / 2 : roomAbove / 2;
           await page.mouse.move(at.x, middleOfTheWiderRoom, {steps: 12});
           await letGoUntilTheDragEnds();
