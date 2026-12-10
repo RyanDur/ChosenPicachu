@@ -4,7 +4,8 @@ import {siteFrame} from './site';
 export const tablesDemo = (page: Page) => ({
   tutorials: {
     title: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
-    firstStory: page.getByRole('region', {name: /^build it yourself: /}).getByRole('group').first()
+    theSteps: page.getByRole('region', {name: /^build it yourself: /})
+      .getByRole('group', {name: 'The steps, one at a time', exact: true})
   },
   partLink: (name: string): Locator =>
     page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name, exact: true}),

@@ -30,6 +30,6 @@ test.describe('a reader with script turned off', () => {
 
     await expect(page).toHaveURL(/demos\/tables\/resize\/$/);
     await expect(tutorials.title('Widen a column')).toBeVisible();
-    await expect(tutorials.firstStory).toBeVisible();
+    await expect(tutorials.theSteps).toBeVisible();
   });
 });
