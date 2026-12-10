@@ -37,3 +37,14 @@ test('for a reader who asks for less motion, carrying the held item back across 
 
   await expect(list.items).toHaveText(['A', 'B', 'C']);
 });
+
+test('a list that takes its order on the drop puts every moved item in its new place at once for a reader who asks for less motion', async ({page}) => {
+  await page.goto(`${slidingTheNeighbors}?demos-makes-room=drop`);
+  const list = landingList(page, 'The neighbor that slides');
+
+  const held = await list.holdOver('A', 'C');
+  await expect(list.items).toHaveText(['A', 'B', 'C']);
+  await held.letGo();
+
+  await expect(list.items).toHaveText(['B', 'C', 'A']);
+});
