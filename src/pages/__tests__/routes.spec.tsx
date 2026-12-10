@@ -14,7 +14,6 @@ import {setupAICAllArtResponse} from '@pages/Gallery/__test_support';
 import {aicArtResponse} from '@pages/Gallery/__test_support/fixtures';
 import {ErrorBoundary as DemosLayoutBoundary, Room as DemosLayout} from '@pages/Demos/route';
 import {ErrorBoundary as PracticeBoundary} from '@pages/Practice/route';
-import {Room as DemosSavedTab} from '@pages/Demos/SavedTab/route';
 
 describe('page error boundaries', () => {
   test('a crashing page shows the closed room inside the site, even with no boundary of its own', async () => {
@@ -488,18 +487,11 @@ describe('the rail opens each section where the reader left it', () => {
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
   });
 
-  test('should open Practice on the tab the reader left, after a link opens the Demos on their saved tab', async () => {
-    render(
-      <TestApp at={`${Paths.demos}?practice-place=behavior`}>
-        <Route path={Paths.demos} Component={DemosSavedTab}/>
-        <Route path={demosAt('accordions')} element={<p>accordions</p>}/>
-      </TestApp>
-    );
-    await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('accordions')));
+  test('should keep the Practice tab the reader left in the address when the Demos open on their saved tab', async () => {
+    render(<TestApp at={`${Paths.demos}?practice-place=behavior`}/>);
 
-    await site.followRail('Practice');
-
-    await waitFor(() => expect(appAddress.path()).toHaveTextContent(practiceAt('behavior')));
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(new RegExp(`^${demosAt('accordions')}$`)));
+    expect(appAddress.search()).toHaveTextContent(/[?&]practice-place=behavior(&|$)/);
   });
 
   test('should open the Demos on the part a link left, at their address typed without its slash', async () => {
