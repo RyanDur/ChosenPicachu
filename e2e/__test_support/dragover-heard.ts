@@ -1,6 +1,5 @@
 import {expect, type Locator, type Page} from '@playwright/test';
-
-type Point = {x: number; y: number};
+import type {Point} from './point';
 
 type Heard = 'within' | 'at itself';
 
