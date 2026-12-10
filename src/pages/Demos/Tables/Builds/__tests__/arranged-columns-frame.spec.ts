@@ -42,6 +42,14 @@ describe('the arranged columns frame', () => {
     expect(vanillaFrame.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
   });
 
+  test('should keep the last column last when the column beside it is moved toward it', async () => {
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
+
+    await vanillaFrame.moveColumnByKey('vwap', '{ArrowRight}');
+
+    expect(vanillaFrame.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+  });
+
   test('should fold each trade into the lookbacks', async () => {
     const feed = await listeningFeed();
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into, {feed});
