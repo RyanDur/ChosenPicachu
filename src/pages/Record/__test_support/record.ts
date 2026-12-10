@@ -52,7 +52,7 @@ export const recordPage = {
   signpost: (name: string | RegExp): HTMLElement => screen.getByRole('link', {name}),
   signposts: (name: string): HTMLElement[] => screen.getAllByRole('link', {name}),
   followSignpost: async (name: string | RegExp): Promise<void> =>
-    userEvent.click(screen.getByRole('link', {name})),
+    userEvent.click(await screen.findByRole('link', {name})),
   timelineHeading: (): HTMLElement => screen.getByRole('heading', {level: 2, name: 'How the web got its languages'}),
   timelineDates: (): string[] => within(timeline()).getAllByRole('time').map(date => date.textContent),
   timelineTitles: (): string[] => within(timeline()).getAllByRole('heading', {level: 3}).map(title => title.textContent),
