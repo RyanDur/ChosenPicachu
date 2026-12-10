@@ -5,7 +5,7 @@ export const tableTutorialListings = {
   },
   row: {
     title: 'Move a row · Tables · Chosen Picachu',
-    description: 'The trader can move a row so that the lookbacks they watch closest sit on top.'
+    description: 'The trader can move a row so that the periods they watch closest sit on top.'
   },
   menu: {
     title: 'Order the rows by a measure · Tables · Chosen Picachu',

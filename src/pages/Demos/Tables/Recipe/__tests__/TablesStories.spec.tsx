@@ -23,7 +23,7 @@ describe('the stories the table is sliced into', () => {
         'so that the measures they compare sit beside each other.',
         'The trader said: “never next to each other”', 'Part 6 builds this story'],
       ['Story 4', 'The trader can move a row',
-        'so that the lookbacks they watch closest sit on top.',
+        'so that the periods they watch closest sit on top.',
         'The trader said: “on top without hunting for it”', 'Part 7 builds this story'],
       ['Story 5', 'The trader can order the rows by any measure, largest or smallest first, and go back to their own order',
         'so that what matters most right now rises to the top.',
