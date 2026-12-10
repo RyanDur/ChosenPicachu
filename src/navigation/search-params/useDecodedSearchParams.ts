@@ -1,6 +1,6 @@
 import {useCallback} from 'react';
 import {NavigateOptions, useLocation, useNavigate} from 'react-router';
-import {has, maybe, not} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
 import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
@@ -20,9 +20,6 @@ const keptAndSet = (kept: [string, string][], chosen: Choices): URLSearchParams 
 };
 
 export type SearchParamDecoders<T> = {[K in keyof T]: schema.Decoder<T[K]>};
-
-const givenIn = (chosen: Choices): Choices =>
-  Object.fromEntries(Object.entries(chosen).filter(([, value]) => has(value)));
 
 const decodedFrom = <T>(decoders: SearchParamDecoders<T>, shown: URLSearchParams): Partial<T> => {
   const decoderByName = new Map(Object.entries<schema.Decoder<unknown>>(decoders));
@@ -82,6 +79,6 @@ export function useDecodedSearchParams<T extends DecodedValues>(
     without,
     correctedWithout,
     addressWith: (chosen, pathname) =>
-      `${pathname}${addressQuery.fromChoices({...addressQuery.firstOfEach(shown), ...givenIn(chosen)})}`
+      `${pathname}${addressQuery.fromChoices({...addressQuery.firstOfEach(shown), ...chosen})}`
   };
 }
