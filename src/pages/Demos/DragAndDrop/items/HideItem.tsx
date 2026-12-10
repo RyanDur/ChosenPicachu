@@ -12,11 +12,11 @@ import '../Item.css';
 import '../fading.css';
 
 export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) => {
-  const {held, pictureTaken, gripped} = useDragSort();
+  const {held, gripped} = useDragSort();
   const dispatch = useDragSortDispatch();
   const paints = usePagePaints();
   const grippedHere = gripped.map(pressed => pressed === item).orElse(false);
-  const fadedWhileHeld = pictureTaken && held.map(lifted => lifted === item).orElse(false);
+  const fadedWhileHeld = held.map(lifted => lifted.pictureTaken && lifted.item === item).orElse(false);
 
   return <li {...li}
     className={classNames('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised',

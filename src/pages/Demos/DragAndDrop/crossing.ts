@@ -1,5 +1,6 @@
 import {DragEvent} from 'react';
 import {Maybe} from '@ryandur/sand';
+import {Held} from './drag-sort';
 
 type Struck = (neighborComesFirst: boolean) => void;
 
@@ -20,10 +21,10 @@ const strayedTo = (pageY: number, startY: number, strayDistance: number, at: num
     : strayed(pageY, startY, strayDistance, true) ? at - 1
       : at;
 
-const over = (held: Maybe<string>, order: readonly string[]) =>
+const over = (held: Maybe<Held>, order: readonly string[]) =>
   (item: string, index: number, struck: Struck) =>
     (event: DragEvent<HTMLElement>): void => {
-      held.map(lifted => {
+      held.map(({item: lifted}) => {
         if (lifted === item) {
           return;
         }
@@ -38,7 +39,7 @@ const over = (held: Maybe<string>, order: readonly string[]) =>
 type Crossing = {
   pastAQuarter: (neighborComesFirst: boolean, pointer: PointerInBox) => boolean;
   strayedTo: (pageY: number, startY: number, strayDistance: number, at: number) => number;
-  over: (held: Maybe<string>, order: readonly string[]) =>
+  over: (held: Maybe<Held>, order: readonly string[]) =>
   (item: string, index: number, struck: Struck) => (event: DragEvent<HTMLElement>) => void;
 };
 
