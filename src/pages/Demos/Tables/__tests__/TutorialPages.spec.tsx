@@ -169,10 +169,44 @@ describe('the table tutorials, each on its own page', () => {
     expect(await demoPage.findSays(/Every row can move, the first and the last included/)).toBeVisible();
   });
 
-  test('the tutorial Move a row should say its story as a heading only once', async () => {
+  test('the tutorial Move a row should open on its story card, with the trader’s words', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await storyBuilt.headingsSaying('The trader can move a row')).toBe(1);
+    expect(await storyBuilt.card('The trader can move a row')).toEqual([
+      'The story this part builds',
+      'The trader can move a row',
+      'so that the lookbacks they watch closest sit on top.',
+      'The trader said: “on top without hunting for it”'
+    ]);
+  });
+
+  test('the tutorial Order the rows by a measure should open on its story card, with the trader’s words', async () => {
+    const theStory = 'The trader can order the rows by any measure, largest or smallest first, and go back to their own order';
+    render(<TestApp at={demosAt('tables/menu')}/>);
+
+    expect(await storyBuilt.card(theStory)).toEqual([
+      'The story this part builds',
+      theStory,
+      'so that what matters most right now rises to the top.',
+      'The trader said: “changes through the day”'
+    ]);
+  });
+
+  test('the tutorial Widen a column should open on its story card, with the trader’s words', async () => {
+    render(<TestApp at={demosAt('tables/resize')}/>);
+
+    expect(await storyBuilt.card('The trader can widen a column')).toEqual([
+      'The story this part builds',
+      'The trader can widen a column',
+      'so that they can read every price to the cent.',
+      'The trader said: “can’t read them to the cent”'
+    ]);
+  });
+
+  test('the tutorial Move a row should say its story only once', async () => {
+    render(<TestApp at={demosAt('tables/row')}/>);
+
+    expect(await storyBuilt.timesSaid('The trader can move a row')).toBe(1);
   });
 
   test('the tutorial Move a row should point back to Move a column for the drag', async () => {

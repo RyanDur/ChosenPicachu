@@ -1,5 +1,5 @@
 import {FC, ReactNode} from 'react';
-import {Codes, Mdn, Reveal, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../../Recipe';
+import {Codes, Mdn, Reveal, Says, Snippet, Step, StepHeading, Steps, Tell, Want, Words, lines, carve} from '../../Recipe';
 import {useControls} from '../../Controls';
 import type {World} from '../../ReaderSettings';
 import {Term} from './Term';
@@ -20,7 +20,7 @@ import {WhatTheDomIs} from './WhatTheDomIs';
 import '../../Recipe/Recipe.css';
 import {tableTutorials} from '../tutorial-pages';
 import {buildRegion} from './build-region';
-import {tableStories} from './table-stories';
+import {StepsOneAtATime} from './StepsOneAtATime';
 
 const ledgerCodes: Record<World, ReactNode> = {
   react: <Codes>
@@ -168,10 +168,9 @@ const gestureCodes: Record<World, ReactNode> = {
   </Codes>
 };
 
-const WidenStory: FC = () => {
+const WidenSteps: FC = () => {
   const {world} = useControls();
-  return <Story titleId={tableTutorials.storyIdOf('resize')}
-    can={tableStories.resize.can} soThat={tableStories.resize.soThat}>
+  return <StepsOneAtATime tutorial="resize">
     <Tell>The ledger is the table’s record of each column’s share of the width.</Tell>
     <TheImplementation/>
     <Tell>I could resize with absolute pixel widths, but one drag would break the
@@ -335,9 +334,9 @@ const WidenStory: FC = () => {
         </Reveal>
       </Step>
     </Steps>
-  </Story>;
+  </StepsOneAtATime>;
 };
 
 export const ResizeRecipe: FC = () => <section aria-label={buildRegion.named(tableTutorials.nameOf('resize'))} className="build-steps">
-  <Stories><WidenStory/></Stories>
+  <WidenSteps/>
 </section>;

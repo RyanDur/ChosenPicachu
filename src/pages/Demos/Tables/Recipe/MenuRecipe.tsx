@@ -3,7 +3,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {maybeTaughtAt} from '@pages/Demos/Charts';
 import {FC} from 'react';
 import {useControls} from '../../Controls';
-import {Codes, Mdn, Reveal, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../../Recipe';
+import {Codes, Mdn, Reveal, Says, Snippet, Step, StepHeading, Steps, Tell, Want, Words, lines, carve} from '../../Recipe';
 import {Term} from './Term';
 import menuCss from '@components/Menu/Menu.css?sample';
 import headerCss from '@components/DragSortableTable/Header.css?sample';
@@ -19,7 +19,7 @@ import baseCss from '@components/DragSortableTable/Table.css?sample';
 import '../../Recipe/Recipe.css';
 import {tableTutorials} from '../tutorial-pages';
 import {buildRegion} from './build-region';
-import {tableStories} from './table-stories';
+import {StepsOneAtATime} from './StepsOneAtATime';
 import {dials} from '../../ReaderSettings';
 
 const SortedDirectly: FC = () => {
@@ -68,12 +68,11 @@ const SortedDirectly: FC = () => {
   </Step>;
 };
 
-const RankStory: FC = () => {
+const RankSteps: FC = () => {
   const {world} = useControls();
   const {headerSource, tableSource, rowSource, buildSource} = eagerBuild;
   const menuSource = sources.menu;
-  return <Story titleId={tableTutorials.storyIdOf('menu')}
-    can={tableStories.menu.can} soThat={tableStories.menu.soThat}>
+  return <StepsOneAtATime tutorial="menu">
     <TheImplementation/>
     <Tell>I could build the popup from divs, but then I would have to build focus, dismissal and
       stacking myself. So the chooser uses the platform’s popover, the one the menu is built on in the z-index
@@ -369,9 +368,9 @@ const RankStory: FC = () => {
         </Reveal>
       </Step>
     </Steps>
-  </Story>;
+  </StepsOneAtATime>;
 };
 
 export const MenuRecipe: FC = () => <section aria-label={buildRegion.named(tableTutorials.nameOf('menu'))} className="build-steps">
-  <Stories><RankStory/></Stories>
+  <RankSteps/>
 </section>;

@@ -15,12 +15,12 @@ const aTapOnTheLivePartShowsTheDefinition = async (page: Page, term: string): Pr
   await aTapShows(await terms(page).definedOnThePart(theLiveExhibit, term));
 };
 
-const aTapInAStoryOpenedByATapShowsTheDefinition =
-  async (page: Page, tab: string, story: string, term: string): Promise<void> => {
+const aTapInAFoldOpenedByATapShowsTheDefinition =
+  async (page: Page, tab: string, fold: string, term: string): Promise<void> => {
     await page.goto(`demos/${tab}/`);
     await siteFrame(page).hydrated();
-    await page.getByRole('heading', {name: story, exact: true}).tap();
-    await aTapShows(await terms(page).defined(story, term));
+    await page.getByRole('heading', {name: fold, exact: true}).tap();
+    await aTapShows(await terms(page).defined(fold, term));
   };
 
 test.describe('tapping a term', {tag: '@iPhone'}, () => {
@@ -28,11 +28,14 @@ test.describe('tapping a term', {tag: '@iPhone'}, () => {
 
   test('a tap on middleware shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'middleware'));
 
-  test('a tap on survey, in a story opened by a tap, shows its definition', ({page}) => aTapInAStoryOpenedByATapShowsTheDefinition(page, 'tables/row', 'The trader can move a row', 'survey'));
+  test('a tap on survey, in the steps opened by a tap, shows its definition', ({page}) =>
+    aTapInAFoldOpenedByATapShowsTheDefinition(page, 'tables/row', 'The steps, one at a time', 'survey'));
 
   test('a tap on reducer shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'reducer'));
 
-  test('a tap on crossing, in a story opened by a tap, shows its definition', ({page}) => aTapInAStoryOpenedByATapShowsTheDefinition(page, 'drag-and-drop', 'The user can arrange the list by hand', 'crossing'));
+  test('a tap on crossing, in a story opened by a tap, shows its definition', ({page}) =>
+    aTapInAFoldOpenedByATapShowsTheDefinition(
+      page, 'drag-and-drop', 'The user can arrange the list by hand', 'crossing'));
 });
 
 test.describe('with a definition open', {tag: '@iPhone'}, () => {

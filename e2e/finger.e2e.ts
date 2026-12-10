@@ -89,7 +89,7 @@ const opensTheGallerySettings = async (page: Page): Promise<void> => {
 
 const opensEveryHowIBuiltItFold = async (page: Page): Promise<void> => {
   await page.goto('demos/tables/resize/');
-  const reveals = await tablesDemo(page).howIBuiltItInTheFirstStoryOpened();
+  const reveals = await tablesDemo(page).howIBuiltItInTheStepsOpened();
   await expect(reveals.first()).toBeVisible();
 
   expect(await foldsAFingerLeavesShut(page, await reveals.all())).toEqual([]);
@@ -131,7 +131,8 @@ test.describe('a reader on a phone, upright or sideways', {tag: ['@iPhone', '@ph
 
   test('opens the gallery settings from a finger that lands just off their tile', ({page}) => opensTheGallerySettings(page));
 
-  test('opens every how I built it fold in the story on the part Widen a column, opened by a tap, from a finger that lands just off its bar', ({page}) => opensEveryHowIBuiltItFold(page));
+  test('opens every how I built it fold in the steps on the part Widen a column, opened by a tap, from a finger that lands just off its bar',
+    ({page}) => opensEveryHowIBuiltItFold(page));
 
   test('closes basalt, open at load in the accordion in HTML alone, from a finger that lands just off its name', ({page}) => closesBasaltFromAFingerOnItsName(page));
 
