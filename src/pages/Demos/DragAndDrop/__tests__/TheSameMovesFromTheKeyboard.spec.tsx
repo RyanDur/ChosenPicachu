@@ -48,7 +48,7 @@ describe('the grip that takes the keys', () => {
   test('should tell the reader in the window to tab to a grip, then press an arrow', async () => {
     render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
 
-    expect(await theSameMovesFromTheKeyboard.windowCalled('The window · tab to a grip, then press ← or →'))
+    expect(await theSameMovesFromTheKeyboard.figureCaptioned('The window · tab to a grip, then press ← or →'))
       .toBeVisible();
   });
 
