@@ -1,17 +1,22 @@
-import {FC, PropsWithChildren} from 'react';
-import {FoldBar, FoldedSteps, StepTally, Stories, useRanks} from '../../Recipe';
-import {ToldInAStory, tableTutorials} from '../tutorial-pages';
+import {FC, PropsWithChildren, useId} from 'react';
+import {CountedSteps, foldBarLook, foldCardLook, foldLook, StepTally, Stories, useRanks} from '../../Recipe';
 
-export const StepsOneAtATime: FC<PropsWithChildren<{tutorial: ToldInAStory}>> = ({tutorial, children}) => {
+export const StepsOneAtATime: FC<PropsWithChildren> = ({children}) => {
   const {story: Title} = useRanks();
-  const titleId = tableTutorials.storyIdOf(tutorial);
+  const titleId = useId();
   return <Stories>
-    <FoldedSteps titleId={titleId}>
-      <FoldBar>
-        <Title className="paragraph bold" id={titleId}>The steps, one at a time</Title>
-        <StepTally/>
-      </FoldBar>
-      {children}
-    </FoldedSteps>
+    <li tabIndex={-1}>
+      <details className={foldLook} aria-labelledby={titleId}>
+        <CountedSteps>
+          <summary className={foldBarLook}>
+            <hgroup className={foldCardLook}>
+              <Title className="paragraph bold" id={titleId}>The steps, one at a time</Title>
+              <StepTally/>
+            </hgroup>
+          </summary>
+          {children}
+        </CountedSteps>
+      </details>
+    </li>
   </Stories>;
 };

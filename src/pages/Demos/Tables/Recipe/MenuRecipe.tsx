@@ -72,7 +72,7 @@ const RankSteps: FC = () => {
   const {world} = useControls();
   const {headerSource, tableSource, rowSource, buildSource} = eagerBuild;
   const menuSource = sources.menu;
-  return <StepsOneAtATime tutorial="menu">
+  return <StepsOneAtATime>
     <TheImplementation/>
     <Tell>I could build the popup from divs, but then I would have to build focus, dismissal and
       stacking myself. So the chooser uses the platform’s popover, the one the menu is built on in the z-index

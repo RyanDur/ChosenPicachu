@@ -14,7 +14,7 @@ export const RowRecipe: FC = () => {
   const {track} = useControls();
   return <section aria-label={buildRegion.named(tableTutorials.nameOf('row'))} className="build-steps">
     <TrackDial/>
-    <StepsOneAtATime tutorial="row">
+    <StepsOneAtATime>
       {track === 'pointer'
         ? <>
           <TurnedVertical/>
