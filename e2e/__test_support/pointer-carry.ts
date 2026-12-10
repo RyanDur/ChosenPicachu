@@ -1,6 +1,5 @@
 import type {Page} from '@playwright/test';
-
-type Point = {x: number; y: number};
+import type {Point} from './point';
 
 export const pointerCarry = async (page: Page, from: Point, to: Point): Promise<void> => {
   await page.mouse.move(from.x, from.y);
