@@ -8,7 +8,8 @@ import {homePage} from '@pages/Home/__test_support/home';
 import {maybe, not} from '@ryandur/sand';
 import {practiceAt, practicePage} from '@pages/Practice/__test_support/practice';
 import {appAddress} from '@__test_support/address';
-import {demosAt} from '@pages/Demos/__test_support';
+import {Route} from 'react-router';
+import {RecordFooter} from '@pages/Record/RecordFooter';
 
 describe('the concert', () => {
   test('the concert’s link to the 1996 moment keeps the reader’s choices', async () => {
@@ -33,12 +34,16 @@ describe('the Record’s footer', () => {
   });
 
   test('should open the Demos from its signpost with the Practice tab the reader left still in the address', async () => {
-    render(<TestApp at={`${Paths.record}?practice-place=behavior`}/>);
-    await recordPage.arrived();
+    render(
+      <TestApp at={`${Paths.record}?practice-place=behavior`}>
+        <Route path={Paths.record} Component={RecordFooter}/>
+        <Route path={Paths.demos} element={<p>the Demos</p>}/>
+      </TestApp>
+    );
 
     await recordPage.followSignpost('The Demos');
 
-    await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('accordions')));
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(Paths.demos));
     expect(appAddress.search()).toHaveTextContent(/[?&]practice-place=behavior(&|$)/);
   });
 });
