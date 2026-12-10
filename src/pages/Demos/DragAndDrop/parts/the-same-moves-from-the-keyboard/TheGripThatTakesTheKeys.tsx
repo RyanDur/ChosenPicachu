@@ -36,7 +36,8 @@ const script = lines.marked([
 ]);
 
 const theCodeBehind: string[] =
-  ['src/pages/Demos/DragAndDrop/items/Grip.tsx', 'src/pages/Demos/DragAndDrop/items/MoveReport.tsx'];
+  ['src/pages/Demos/DragAndDrop/items/Grip.tsx', 'src/pages/Demos/DragAndDrop/items/MoveReport.tsx',
+    'src/pages/Demos/DragAndDrop/items/useMoveReport.ts'];
 
 export const TheGripThatTakesTheKeys: FC = () => {
   const heard = useId();
