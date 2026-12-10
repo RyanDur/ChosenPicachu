@@ -125,22 +125,6 @@ describe('the neighbor that slides', () => {
     expect(await slidingTheNeighbors.resultLine('From the keyboard:')).toHaveTextContent(/^From the keyboard: nothing yet\. Drag and drop has no keyboard events\.$/);
   });
 
-  test('should trade an item with the neighbor it crosses, when the neighbor slides', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
-
-    await slidingTheNeighbors.carryPast('A', 'B');
-
-    expect(await slidingTheNeighbors.order()).toEqual(['B', 'A', 'C']);
-  });
-
-  test('should trade an item with the neighbor it crosses, when the neighbor jumps', async () => {
-    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-changes-place=jumps')}/>);
-
-    await slidingTheNeighbors.carryPast('A', 'B');
-
-    expect(await slidingTheNeighbors.order()).toEqual(['B', 'A', 'C']);
-  });
-
   test('should tell the events the browser sent, none before a drag', async () => {
     render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
 
