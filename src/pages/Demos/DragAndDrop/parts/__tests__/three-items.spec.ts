@@ -5,10 +5,10 @@ import {slideStarts} from '../../slide-starts';
 import {atTheDrop} from '../atTheDrop';
 
 const after = (...happenings: Happened[]) =>
-  happenings.reduce(threeItems.next, threeItems.untouched({slidesTheCrossed: false}));
+  happenings.reduce(threeItems.next, threeItems.untouched({slidesTheMoved: false}));
 
 const afterSliding = (...happenings: Happened[]) =>
-  happenings.reduce(threeItems.next, threeItems.untouched({slidesTheCrossed: true}));
+  happenings.reduce(threeItems.next, threeItems.untouched({slidesTheMoved: true}));
 
 const box = {left: 100, width: 80};
 
