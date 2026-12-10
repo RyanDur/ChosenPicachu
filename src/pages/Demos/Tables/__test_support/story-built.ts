@@ -45,6 +45,10 @@ export const storyBuilt = {
   },
   followFromTheExamples: async (link: string): Promise<void> => userEvent.click(within(
     await screen.findByRole('region', {name: 'How we will know it is done'})).getByRole('link', {name: link})),
+  saidOutsideTheExamples: async (words: RegExp): Promise<HTMLElement[]> => {
+    const examples = await screen.findByRole('region', {name: 'How we will know it is done'});
+    return screen.getAllByText(words).filter(said => not(examples.contains(said)));
+  },
   examples: async (): Promise<string[][]> =>
     within(await screen.findByRole('region', {name: 'How we will know it is done'})).getAllByRole('listitem')
       .map(example => within(example).getAllByRole('paragraph').map(textOf)),
