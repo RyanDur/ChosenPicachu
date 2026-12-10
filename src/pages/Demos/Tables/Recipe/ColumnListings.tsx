@@ -37,6 +37,8 @@ import frameColumnsSource from '../Frame/Vanilla/table/columns.ts?sample';
 import frameHtml from '../Builds/ArrangedColumnsTable/Vanilla/arranged-columns-table.html?sample';
 import eagerSource from '../Frame/Vanilla/Eager.ts?sample';
 import carryPath from '../Frame/Vanilla/table/carry.ts?path';
+import stillCssPath from '../Builds/still-table.css?path';
+import tickingCssPath from '../ticking.css?path';
 import bootSource from '../Builds/ArrangedColumnsTable/Vanilla/boot.ts?sample';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
@@ -270,9 +272,10 @@ const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySour
 const workingCode: Record<World, readonly string[]> = {
   react: [...[...sharedCode, draggableColumnSource, arrangedColumnsTableSource].map(({path}) => path),
     inItsWorldPath, plainRowHeaderPath,
-    ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path)],
+    ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
+    stillCssPath, tickingCssPath],
   vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path,
-    frameColumnsSource.path, reportSource.path, sortableCss.path, frameHtml.path]
+    frameColumnsSource.path, reportSource.path, sortableCss.path, stillCssPath, tickingCssPath, frameHtml.path]
 };
 
 export const ColumnListings: FC = () => {
