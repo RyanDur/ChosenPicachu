@@ -37,8 +37,10 @@ export const SlideCrossed: FC = () => {
     </Words>
     <Codes>
       <Snippet label="TS" lines={[
-        ...carve.unit(sources.slideStarts, 'const afterCrossing'), lines.blank,
         ...carve.unit(sources.dragSort, 'const crossed'), lines.blank,
+        ...carve.unit(sources.dragSort, 'const tradedPast'), lines.blank,
+        ...carve.unit(sources.slideStarts, 'const afterCrossing'), lines.blank,
+        ...carve.unit(sources.slideStarts, 'const passedOnTheWay'), lines.blank,
         ...carve.unit(sources.slideStarts, 'const stopped'), lines.blank,
         ...carve.between(sources.dragSort, 'slideStarts: wentBack(sort)', 'slidesThisDragStarted: [],'), lines.blank,
         ...carve.unit(sources.itemSlide, 'export const itemSlide'), lines.blank,

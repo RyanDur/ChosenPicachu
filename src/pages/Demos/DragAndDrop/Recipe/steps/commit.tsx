@@ -24,6 +24,8 @@ export const CommitCrossing: FC = () => {
         ...carve.between(listSource, 'onDragOver={crossing.over(sort.held, sort.order)(item, index, () =>',
           'dispatch(dragSortChange.crossed(index)))}'), lines.blank,
         ...carve.unit(sources.dragSort, 'const crossed'), lines.blank,
+        ...carve.unit(sources.slideStarts, 'const slidingInTheWay'), lines.blank,
+        ...carve.unit(sources.slideStarts, 'const passedOnTheWay'), lines.blank,
         ...carve.elided(carve.unit(sources.dragSort, 'const released'), 'slideStarts: wentBack', 'held: nothing()',
           '// … and stops the slides this drag started, which only the animated list has')
       ]}/>
