@@ -30,7 +30,7 @@ test('a list whose crossed neighbor jumps keeps the trade it made as we hover on
   await expect(list.items).toHaveText(['B', 'A', 'C']);
 });
 
-test('once the crossed neighbor has slid into place, carrying the item back trades again', async ({page}) => {
+test('carrying the held item back across the neighbor it traded with trades again', async ({page}) => {
   const {list, held} = await tradedAsWeHover(page, slidingTheNeighbors);
 
   await held.carryBack();
