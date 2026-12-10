@@ -1,5 +1,4 @@
 import {FC, ReactElement} from 'react';
-import {matchOn} from '@ryandur/sand';
 import {PageWithParts} from '../PageWithParts';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {ChartsIntroduction} from './Introduction';
@@ -15,9 +14,7 @@ import {TheWorkspace} from './TheWorkspace';
 import {chartsBook} from './charts-book';
 import {useShownPart} from './useShownPart';
 
-const matchPart = matchOn([...chartsBook.all]);
-
-export const Room: FC = () => useShownPart().whenShown(part => matchPart(part, {
+export const Room: FC = () => useShownPart().whenShown({
   [chartsBook.drawTheChart]: (): ReactElement => <DrawTheChart/>,
   [chartsBook.openASocket]: (): ReactElement => <OpenASocket/>,
   [chartsBook.joinThePast]: (): ReactElement => <JoinThePast/>,
@@ -27,7 +24,7 @@ export const Room: FC = () => useShownPart().whenShown(part => matchPart(part, {
   pressure: (): ReactElement => <ChartPage kind="pressure"/>,
   pie: (): ReactElement => <ChartPage kind="pie"/>,
   [chartsBook.theWorkspace]: (): ReactElement => <TheWorkspace/>
-}), <PageWithParts>
+}, <PageWithParts>
   <ChartsIntroduction/>
   <Exhibit name={deskExhibit.name}>
     <ChartDesk/>
