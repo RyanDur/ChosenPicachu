@@ -8,7 +8,8 @@ test('on the keyboard part, an item pressed on its letter, off its grip, and pul
   await expect(list.grip('A')).toBeEnabled();
 
   await list.pressOnItsLetterAndPullOnto('A', 'C');
+  await expect.poll(list.atRest).toBe(true);
 
+  await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
   await expect(list.moveReport).toHaveText('nothing yet');
-  expect(await list.seats()).toEqual(['A', 'B', 'C']);
 });
