@@ -7,7 +7,7 @@ import {dials} from '../ReaderSettings';
 import {ArrangedColumnsTable} from './Builds/ArrangedColumnsTable';
 import {arrangedColumnsFrame} from './Builds/ArrangedColumnsTable/Vanilla';
 import {AfterTheFrame, HearsTheFrame, TableFrame, TableFrameSource} from './Frame';
-import './Aggregations.css';
+import './ArrangedColumnsTableInItsWorld.css';
 
 const MarketArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const dispatch = useMarketDispatch();
@@ -18,7 +18,7 @@ const MarketArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
 };
 
 export const ArrangedColumnsTableInItsWorld: FC<PropsWithChildren> = ({children}) =>
-  <section aria-label="live aggregations" className="aggregations padded contained">
+  <section aria-label="live aggregations" className="arranged-columns padded contained">
     {dials.world(useControls().world, {
       react: () => <MarketArrangedColumnsTable>{children}</MarketArrangedColumnsTable>,
       vanilla: () => <TableFrameSource value={arrangedColumnsFrame}>
