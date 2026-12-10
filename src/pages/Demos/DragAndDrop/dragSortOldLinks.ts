@@ -30,19 +30,24 @@ const jumpingThere: Path = {
 
 const onTheDrop: MakingRoom = 'drop';
 
-const makingRoomOnTheDrop: Path = {
+const staticWasChosen = (decoded: DecodedChoices): boolean => decoded[motionKey] === staticMotion;
+
+const makingRoomOnTheDrop = (decoded: DecodedChoices): Path => ({
   pathname: dragSortBook.makingRoom.address,
-  search: addressQuery.fromChoices({[makingRoomSetting.key]: onTheDrop}),
+  search: addressQuery.fromChoices({
+    [makingRoomSetting.key]: onTheDrop,
+    [changesPlaceSetting.key]: staticWasChosen(decoded) ? jumps : undefined
+  }),
   hash: ''
-};
+});
 
 const staticChosen = (decoded: DecodedChoices): Maybe<Path> =>
-  decoded[motionKey] === staticMotion ? some(jumpingThere) : nothing();
+  staticWasChosen(decoded) ? some(jumpingThere) : nothing();
 
 export const dragSortOldLinks: Mover = {
   movedFrom: (pathname, decoded) => {
     if (pathname !== dragSortBook.listItemThatDrags.address) return nothing();
-    return decoded[key] === lazy ? some(makingRoomOnTheDrop) : staticChosen(decoded);
+    return decoded[key] === lazy ? some(makingRoomOnTheDrop(decoded)) : staticChosen(decoded);
   },
   retired: retiring({[key]: retiredPace, [motionKey]: retiredMotion})
 };
