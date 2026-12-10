@@ -17,7 +17,7 @@ describe('the stories the table is sliced into', () => {
         ['Story 1', 'The trader can read the market in a table',
           'so that the measures they compare, for each period they look back over, are in one place.',
           'The trader said: “always comparing the same few things”', 'Part 4 builds this story'],
-        ['Story 2', 'The trader can watch the market live, one lookback beside another',
+        ['Story 2', 'The trader can watch the market live, one period beside another',
           'so that the numbers stay current without a single refresh.',
           'The trader said: “the numbers are old”', 'Part 5 builds this story'],
         ['Story 3', 'The trader can move a column',
@@ -43,7 +43,7 @@ describe('the stories the table is sliced into', () => {
 
     expect(tableStories.headings()).toEqual([
       'The trader can read the market in a table',
-      'The trader can watch the market live, one lookback beside another',
+      'The trader can watch the market live, one period beside another',
       'The trader can move a column',
       'The trader can move a row',
       'The trader can order the rows by any measure, largest or smallest first, and go back to their own order',
