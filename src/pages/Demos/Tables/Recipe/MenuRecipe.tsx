@@ -336,12 +336,17 @@ const RankSteps: FC = () => {
                 lines.aside('// on the toggle and on the menu both')
               ]}/>
             })}
-            {world === 'react' && <Snippet label="HTML" lines={[
-              ...carve.between(tableSource, '<Column column="lookback"', '</Column>'),
-              ...carve.between(tableSource, '<DraggableColumn column="trades"', '</DraggableColumn>'), lines.blank,
-              ...carve.unit(baseCss, '    &:has(.menu-toggle) {')
-            ]}/>}
+            {dials.world(world, {
+              react: () => <Snippet label="HTML" lines={[
+                ...carve.between(tableSource, '<Column column="lookback"', '</Column>'),
+                ...carve.between(tableSource, '<DraggableColumn column="trades"', '</DraggableColumn>')
+              ]}/>,
+              vanilla: () => <Snippet label="HTML" lines={[
+                ...carve.between(frameTable, '<th scope="col" class="trades header-cell cell', 'aria-label="sort trades"></button>')
+              ]}/>
+            })}
             <Snippet label="CSS" lines={[
+              ...carve.unit(baseCss, '    &:has(.menu-toggle) {'), lines.blank,
               ...carve.unit(headerCss, '.sortable .header-cell .menu-toggle {'), lines.blank,
               ...carve.unit(sources.surfaceCss, '.borderless {'), lines.blank,
               ...carve.unit(sources.surfaceCss, '.unfilled {'), lines.blank,
