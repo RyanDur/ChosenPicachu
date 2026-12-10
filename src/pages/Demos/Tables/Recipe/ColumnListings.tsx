@@ -67,11 +67,12 @@ const sharedPieces = <>
       store as part {livePart}, and arrangement is its third piece.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.between(marketReadsSource, 'columns: ({arrangement})',
-      'columns: ({arrangement})')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={carve.between(marketReadsSource, 'columnsAsMoved: ({arrangement})',
+      'rowsInLookbackOrder: ({trades})')}/></PieceCode>
     <PieceNote when="Runs each time the state changes.">The read. The table asks the store for its columns and gets
       them in the trader’s order. A new set of numbers asks the same question and gets the same order, so it cannot put
-      a column back.</PieceNote>
+      a column back. This table has no control that sorts or moves a row, so its reads leave both out: the columns
+      keep only their moves, and the rows come in lookback order.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
