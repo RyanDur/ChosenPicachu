@@ -1,4 +1,5 @@
 import {expect, type Locator, type Page} from '@playwright/test';
+import {not} from '@ryandur/sand';
 import {boxOf} from './box';
 import {pointerCarry} from './pointer-carry';
 import {siteFrame} from './site';
@@ -46,7 +47,10 @@ export const landingList = (page: Page, name: ExhibitName) => {
         pointer = middle;
       },
       carryBack: async (): Promise<void> => {
-        await stepUntilTheOrderChanges(page, pointer, from, () => items.allInnerTexts());
+        const {orderChanged, orderBefore, stoppedAt} =
+          await stepUntilTheOrderChanges(page, pointer, from, () => items.allInnerTexts());
+        pointer = stoppedAt;
+        if (not(orderChanged)) throw new Error(`the carry back never traded: still ${orderBefore}`);
       },
       letGoBesideTheItems: async (): Promise<void> => {
         const theList = theWindow.getByRole('list');
