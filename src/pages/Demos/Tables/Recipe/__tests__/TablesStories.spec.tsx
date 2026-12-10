@@ -178,16 +178,14 @@ describe('the stories the table is sliced into', () => {
       expect.stringMatching(/^Stories 4 and 5 answer the same need: what matters most on top\. /));
   });
 
-  test('after the cards, the slices’ page should say how each story ends, checked against the trader’s wish not to wait',
+  test('after the cards, the slices’ page should say how each story ends',
     async () => {
       render(<TestApp at={theSlicesPage}/>);
 
       await tablesTab.place();
 
-      expect(tableStories.paragraphs()).toContainEqual(expect.stringMatching(new RegExp(
-        '^Each story ends the same way\\. '
-        + 'We put the table in front of the trader, and what they say confirms the story or changes the next one\\. '
-        + '.*“when I change something, I don’t want to wait for it\\.”$')));
+      expect(tableStories.paragraphs()).toContainEqual('Each story ends the same way. We put the table in front of the '
+        + 'trader, and what they say confirms the story or changes the next one.');
     });
 
   test('the slices’ page should offer the exercise last, after the cards', async () => {
