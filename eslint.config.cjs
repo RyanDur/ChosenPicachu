@@ -111,20 +111,21 @@ const typeTests = {
   importNames: ['expectTypeOf', 'assertType'],
   message: 'A spec pins what a reader does or meets; the types are tsc\'s to hold.'
 };
-const handMadeEvents = ['@testing-library/react', '@testing-library/dom'].map(name => ({
-  name,
+const handMadeEvents = {
+  regex: '^@testing-library/(react|dom)(/.*)?$',
   importNames: ['fireEvent', 'createEvent'],
   message: 'No fireEvent (scripts/review/tests.md): a press, a drag or a key goes through userEvent in the page object, ' +
     'and an event only the browser sends is a journey\'s.'
-}));
-const specImports = {'no-restricted-imports': ['error', {paths: [typeTests, ...handMadeEvents]}]};
+};
+const specImports = {'no-restricted-imports': ['error', {paths: [typeTests], patterns: [handMadeEvents]}]};
 const markup = {'no-restricted-syntax': ['error', comparedToUndefined, bareInlineCode, inlineAction, childrenInProps]};
 const modulesOnly = {
   presence: {'no-restricted-syntax': [...presence['no-restricted-syntax'], aClass]},
   markup: {'no-restricted-syntax': [...markup['no-restricted-syntax'], aClass]}
 };
 const handMadeDispatch = {
-  selector: ':matches(CallExpression[callee.property.name="dispatchEvent"], CallExpression[callee.name="dispatchEvent"])',
+  selector: ':matches(MemberExpression[property.name="dispatchEvent"], MemberExpression[property.value="dispatchEvent"], ' +
+    'CallExpression[callee.name="dispatchEvent"])',
   message: 'No hand-made event (scripts/review/tests.md): an event only the browser sends is a journey\'s.'
 };
 // No browser can be made to hand a page's control to its service worker late, except WebKit, by holding the worker
