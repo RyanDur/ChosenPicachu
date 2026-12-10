@@ -1,6 +1,6 @@
 import {Path} from 'react-router';
 import * as schema from 'schemawax';
-import {Maybe, maybe, nothing, some} from '@ryandur/sand';
+import {Maybe, nothing, some} from '@ryandur/sand';
 import {addressQuery, DecodedChoices} from '@navigation/search-params';
 import {retiring} from '../retiring';
 import type {Mover} from '../movers';
@@ -18,13 +18,15 @@ const lazy: schema.Output<typeof retiredPace> = 'lazy';
 
 const retiredMotion = schema.literalUnion('animated', 'static');
 
-const changesPlaceFor: Record<schema.Output<typeof retiredMotion>, ChangesPlace> = {animated: 'slides', static: 'jumps'};
+const staticMotion: schema.Output<typeof retiredMotion> = 'static';
 
-const slidingTheNeighbors = (motion: schema.Output<typeof retiredMotion>): Path => ({
+const jumps: ChangesPlace = 'jumps';
+
+const jumpingThere: Path = {
   pathname: dragSortBook.slidingTheNeighbors.address,
-  search: addressQuery.fromChoices({[changesPlaceSetting.key]: changesPlaceFor[motion]}),
+  search: addressQuery.fromChoices({[changesPlaceSetting.key]: jumps}),
   hash: ''
-});
+};
 
 const onTheDrop: MakingRoom = 'drop';
 
@@ -34,13 +36,13 @@ const makingRoomOnTheDrop: Path = {
   hash: ''
 };
 
-const motionChosen = (decoded: DecodedChoices): Maybe<Path> =>
-  maybe(decoded[motionKey]).mBind(motion => maybe(retiredMotion.decode(motion))).map(slidingTheNeighbors);
+const staticChosen = (decoded: DecodedChoices): Maybe<Path> =>
+  decoded[motionKey] === staticMotion ? some(jumpingThere) : nothing();
 
 export const dragSortOldLinks: Mover = {
   movedFrom: (pathname, decoded) => {
     if (pathname !== dragSortBook.listItemThatDrags.address) return nothing();
-    return decoded[key] === lazy ? some(makingRoomOnTheDrop) : motionChosen(decoded);
+    return decoded[key] === lazy ? some(makingRoomOnTheDrop) : staticChosen(decoded);
   },
   retired: retiring({[key]: retiredPace, [motionKey]: retiredMotion})
 };
