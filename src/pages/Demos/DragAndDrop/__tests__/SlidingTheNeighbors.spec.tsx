@@ -38,11 +38,11 @@ describe('the drag sort tab’s sixth part, sliding the neighbors, on its own pa
 });
 
 describe('a link that chose the tab’s motion dial, which has moved to this part', () => {
-  test('should open on this part with the item sliding there, when it chose an animated list', async () => {
-    const from = demosAt('drag-and-drop', '?demos-motion=animated');
+  test('should leave a link that chose an animated list on part 1, which still animates, its other dials kept and only the motion dropped', async () => {
+    const from = demosAt('drag-and-drop', '?demos-motion=animated&demos-origin=hide');
     render(<TestApp at={from}/>);
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(slidingTheNeighborsAt, '?demos-changes-place=slides'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-origin=hide'));
   });
 
   test('should open on this part with the item jumping there, when it chose a static list', async () => {
