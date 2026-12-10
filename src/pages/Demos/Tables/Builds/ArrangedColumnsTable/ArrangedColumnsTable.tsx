@@ -29,7 +29,7 @@ export const ArrangedColumnsTable: FC<Props> = ({columns, rows, onColumnMoved, c
         {rows.map(row => {
           const lookback = row.lookback.key;
           return <Row key={lookback}>
-            <PlainRowHeader column="lookback" label={row.lookback.display}/>
+            <PlainRowHeader column="lookback">{row.lookback.display}</PlainRowHeader>
             <Cell column="trades" row={lookback} data-ticked={row.trades.ticked}>
               {row.trades.display}<DirectionWord>{row.trades.ticked}</DirectionWord>
             </Cell>
