@@ -18,12 +18,11 @@ export type DragSort = {
   readonly slideStarts: SlideStarts;
   readonly slidesThisDragStarted: readonly string[];
   readonly gripped: Maybe<string>;
-  readonly animated: boolean;
 };
 
-type Start = {readonly items: Iterable<string>; readonly animated: boolean};
+type Start = {readonly items: Iterable<string>};
 
-const initial = ({items, animated}: Start): DragSort =>
+const initial = ({items}: Start): DragSort =>
   ({
     order: [...items],
     held: nothing(),
@@ -31,8 +30,7 @@ const initial = ({items, animated}: Start): DragSort =>
     report: nothing(),
     slideStarts: {},
     slidesThisDragStarted: [],
-    gripped: nothing(),
-    animated
+    gripped: nothing()
   });
 
 const moved = (
@@ -44,7 +42,7 @@ const moved = (
   ...sort,
   order,
   report: some<Report>({item, landedAt: order.indexOf(item), outcome: 'moved'}),
-  slideStarts: sort.animated ? slideStarts.begun(sort.slideStarts, starts) : {}
+  slideStarts: slideStarts.begun(sort.slideStarts, starts)
 });
 
 const stayed = (sort: DragSort, item: string): DragSort =>

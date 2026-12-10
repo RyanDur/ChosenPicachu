@@ -13,7 +13,7 @@ type Props = {
 };
 
 export const HideAnimatedList: FC<Props> = ({list}) => {
-  const [sort, dispatch] = useReducer(dragSort.reduce, {items: list, animated: true}, dragSort.initial);
+  const [sort, dispatch] = useReducer(dragSort.reduce, {items: list}, dragSort.initial);
 
   return <dragSorting.Provider value={[sort, dispatch]}>
     <ol aria-label="sortable list"
