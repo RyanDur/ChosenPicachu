@@ -33,10 +33,10 @@ test.describe('a finger that lands just off a pill\'s middle', {tag: ['@iPhone',
     expect(await pillsAFingerCannotChoose(page, 'origin')).toEqual([]);
   });
 
-  test('every motion pill on the drag sort tab is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/drag-and-drop/');
+  test('every pill that says how an item changes place, on the drag sort tab’s part 6, is chosen by a finger that lands just off its middle', async ({page}) => {
+    await page.goto('demos/drag-and-drop/sliding-the-neighbors/');
 
-    expect(await pillsAFingerCannotChoose(page, 'motion')).toEqual([]);
+    expect(await pillsAFingerCannotChoose(page, 'An item that changes place')).toEqual([]);
   });
 
   test('every card raised pill on the z-index demo is chosen by a finger that lands just off its middle', async ({page}) => {
