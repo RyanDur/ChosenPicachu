@@ -10,6 +10,7 @@ export const recipeFolds = {
     () => {
       throw new Error('no list item holds the fold');
     }),
+  stepList: (fold: HTMLElement): HTMLElement => within(fold).getByRole('list', {name: 'the steps'}),
   steps: (fold: HTMLElement): HTMLElement[] => within(within(fold).getByRole('list', {name: 'the steps'})).getAllByRole('listitem'),
   stepHeaded: (root: HTMLElement, title: string): HTMLElement => {
     const headed = within(root).getAllByRole('listitem').filter(item => is(within(item).queryByRole('heading', {name: title})));
