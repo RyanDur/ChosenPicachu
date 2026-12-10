@@ -6,9 +6,11 @@ import {EventsSent, eventsSent} from './events-sent';
 import {threeItems} from './three-items';
 import {useThreeItems} from './ThreeItemsContext';
 import {MovesBy, useThreeItemsBehavior, whatTheListDoes} from './ThreeItemsBehavior';
+import {itemSlide} from '../itemSlide';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
 import '../fading.css';
+import '../sortable-list.css';
 
 type AtTheDrop = {readonly event: DragEvent<HTMLElement>; readonly sent: EventsSent};
 
@@ -24,7 +26,7 @@ const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, d
 };
 
 export const ThreeItemsWindow: FC = () => {
-  const {items: {order, sent}, dispatch} = useThreeItems();
+  const {items: {order, sent, slideStarts}, dispatch} = useThreeItems();
   const behavior = useThreeItemsBehavior();
   const paints = usePagePaints();
   const letInWhileMakingRoom = (event: DragEvent<HTMLElement>): void => {
@@ -51,7 +53,10 @@ export const ThreeItemsWindow: FC = () => {
         {order.map((letter, drawnAt) =>
           <li className={classes.of('little-box plan-blue hairline-outline rounded-corners',
             whatTheListDoes[behavior].marksTheQuarters && 'quarter-marked',
-            whatTheListDoes[behavior].fadesTheLifted && isLeftBehind(letter) && 'left-behind')}
+            whatTheListDoes[behavior].fadesTheLifted && isLeftBehind(letter) && 'left-behind',
+            itemSlide(slideStarts, letter).className())}
+          style={itemSlide(slideStarts, letter).startingPlace()}
+          onAnimationEnd={() => dispatch(threeItems.slid(letter))}
           key={letter} draggable
           onDragStart={event => {
             event.dataTransfer.effectAllowed = 'move';

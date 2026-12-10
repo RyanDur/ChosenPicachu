@@ -8,10 +8,10 @@ import {makingRoom, theOrderChanges} from '@pages/Demos/DragAndDrop/__test_suppo
 const makingRoomAt = 'drag-and-drop/making-room';
 
 describe('the drag sort tab’s fourth part, making room, on its own page', () => {
-  test('should say in its head that it is part 4 of 5', async () => {
+  test('should say in its head that it is part 4 of 6', async () => {
     render(<TestApp at={demosAt(makingRoomAt)}/>);
 
-    expect(await makingRoom.place()).toHaveTextContent('Drag sort · part 4 of 5');
+    expect(await makingRoom.place()).toHaveTextContent('Drag sort · part 4 of 6');
   });
 
   test('should be the current part in the parts list', async () => {

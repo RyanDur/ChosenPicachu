@@ -14,5 +14,9 @@ export const dragSortPartListings = {
   'the-item-left-behind': {
     title: 'The item left behind: keep it or hide it · Drag sort · Chosen Picachu',
     description: 'While an item is in the air, the list still shows it where it was. This part decides what that item looks like for the length of the drag.'
+  },
+  'sliding-the-neighbors': {
+    title: 'Sliding the neighbors · Drag sort · Chosen Picachu',
+    description: 'When two items trade places, the list is redrawn in one frame. This part lets the crossed item slide to its new place.'
   }
 };
