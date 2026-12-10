@@ -19,7 +19,8 @@ export const stepUntilTheOrderChanges = async (
     await page.mouse.move(stoppedAt.x, stoppedAt.y);
     if ((await order()).join() !== orderBefore) return {orderChanged: true, orderBefore, stoppedAt};
   }
-  // a dragover's trade is drawn after the event, so the last step's trade can land after its read
+  // a dragover's trade is drawn after the event, so any step's trade can land after its read; the next step sees it,
+  // but after the last step only this wait can
   const giveUpAt = Date.now() + assertionPatience;
   while (Date.now() < giveUpAt) {
     if ((await order()).join() !== orderBefore) return {orderChanged: true, orderBefore, stoppedAt: to};
