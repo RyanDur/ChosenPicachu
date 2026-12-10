@@ -7,9 +7,13 @@ const told: Record<Outcome, string> = {moved: 'moved to', stayed: 'stays at', 'w
 const moveReport = ({item, landedAt, outcome}: Report, count: number): string =>
   `${item} ${told[outcome]} ${landedAt + 1} of ${count}`;
 
-export const MoveReport: FC = () => {
+type Props = {
+  className: string;
+};
+
+export const MoveReport: FC<Props> = ({className}) => {
   const {report, order} = useDragSort();
-  return <output className="off-screen" aria-label="move report">{
+  return <output className={className} aria-label="move report">{
     report.map(said => moveReport(said, order.length)).orElse('')
   }</output>;
 };

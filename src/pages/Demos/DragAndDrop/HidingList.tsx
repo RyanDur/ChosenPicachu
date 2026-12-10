@@ -1,18 +1,18 @@
-import {FC, useReducer} from 'react';
+import {FC, PropsWithChildren, useReducer} from 'react';
 import {classes} from '@components';
 import {dragSort} from './drag-sort';
 import {dragSortChange} from './drag-sort-change';
 import {dragSorting} from './drag-sorting';
 import {crossing} from './crossing';
 import {itemSlide} from './itemSlide';
-import {dropTarget, HideItem, MoveReport} from './items';
+import {dropTarget, HideItem} from './items';
 import './sortable-list.css';
 
 type Props = {
   list: Set<string>;
 };
 
-export const HidingList: FC<Props> = ({list}) => {
+export const HidingList: FC<PropsWithChildren<Props>> = ({list, children}) => {
   const [sort, dispatch] = useReducer(dragSort.reduce, {items: list}, dragSort.initial);
 
   return <dragSorting.Provider value={[sort, dispatch]}>
@@ -36,6 +36,6 @@ export const HidingList: FC<Props> = ({list}) => {
               dispatch(dragSortChange.crossed(index)))}/>;
         })
       }</ol>
-    <MoveReport/>
+    {children}
   </dragSorting.Provider>;
 };

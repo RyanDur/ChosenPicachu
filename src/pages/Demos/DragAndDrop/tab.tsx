@@ -13,6 +13,7 @@ import {PartFoot} from '../PartFoot';
 import {ExhibitRank} from '../Exhibit';
 import {useControls} from '../Controls';
 import {ListControls} from './ListControls';
+import {MoveReport} from './items';
 
 const lists = {keep: KeepingList, hide: HidingList};
 
@@ -35,7 +36,7 @@ export const Room: FC = () => {
       <BeforeWeBuild/>
       <ListControls/>
       <ThreeItemsToPutInOrder>
-        <List list={new Set(['A', 'B', 'C'])}/>
+        <List list={new Set(['A', 'B', 'C'])}><MoveReport className="off-screen"/></List>
       </ThreeItemsToPutInOrder>
       <ListTutorials/>
     </ExhibitRank.Provider>
