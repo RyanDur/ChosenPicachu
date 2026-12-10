@@ -7,8 +7,8 @@ import {DirectionWord} from '../../DirectionWord';
 
 export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const dispatch = useMarketDispatch();
-  const rows = useMarketRead(marketReads.rows);
-  const sortable = useDragSortable(useMarketRead(marketReads.columns), cells.seated(rows));
+  const rows = useMarketRead(marketReads.rowsInLookbackOrder);
+  const sortable = useDragSortable(useMarketRead(marketReads.columnsAsMoved), cells.seated(rows));
   return <DragSortable value={sortable}>
     <table id="live-aggregations" className={sortable.className}>
       <caption className="off-screen">Live totals by lookback</caption>

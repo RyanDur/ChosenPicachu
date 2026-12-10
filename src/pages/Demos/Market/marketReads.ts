@@ -1,5 +1,5 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import {TableColumn} from '@components/DragSortableTable/model';
+import {TableColumn, arrangements} from '@components/DragSortableTable/model';
 import {Trade} from './coinbase';
 import {LiveTradesState} from './live-trades';
 import {Period} from './Period';
@@ -18,6 +18,8 @@ const writtenIn = (was: Measures, now: Measures): number =>
 type MarketReads = {
   columns: (state: MarketState) => readonly TableColumn<Measured>[];
   rows: (state: MarketState) => readonly Measures[];
+  columnsAsMoved: (state: MarketState) => readonly TableColumn<Measured>[];
+  rowsInLookbackOrder: (state: MarketState) => readonly Measures[];
   lookbackRows: (state: MarketState) => readonly Measures[];
   liveTrades: (state: MarketState) => readonly Trade[];
   feedStatus: (state: MarketState) => LiveTradesState['status'];
@@ -31,6 +33,8 @@ type MarketReads = {
 export const marketReads: MarketReads = {
   columns: ({arrangement}) => arrangedView.columnsOf(arrangement),
   rows: ({arrangement, trades}) => arrangedView.rowsOf(arrangement, heldTrades.markedAgainstLastShown(trades)),
+  columnsAsMoved: ({arrangement}) => arrangedView.columnsOf(arrangements.unsorted(arrangement)),
+  rowsInLookbackOrder: ({trades}) => heldTrades.markedAgainstLastShown(trades),
   lookbackRows: ({trades}) => heldTrades.markedAgainstWhatTheLiveTableShowed(trades),
   liveTrades: ({trades}) => trades.trades,
   feedStatus: ({trades}) => trades.status,
