@@ -129,7 +129,7 @@ export const TheNeighborThatSlides: FC = () => {
     </figure>
     <ExhibitFoot>
       <strong className="bold">The neighbor that slides.</strong> A change of order that lands in one frame, or one the
-      eye can follow, as we hover or on the drop.
+      eye can follow, as we hover.
     </ExhibitFoot>
   </Exhibit>;
 };
