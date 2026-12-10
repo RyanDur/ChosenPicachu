@@ -4,7 +4,7 @@ import {pointerCarry} from './pointer-carry';
 import {siteFrame} from './site';
 import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
-import {twoFramesLater} from './scrolling';
+import {atRest} from './lists';
 
 type HeldOver = {
   readonly carryOnTo: (item: string) => Promise<void>;
@@ -39,8 +39,7 @@ export const landingList = (page: Page, name: ExhibitName) => {
     await pointerCarry(page, from, to);
     return {
       carryOnTo: async (next: string): Promise<void> => {
-        // an item the last crossing set sliding is still drawn in its old place until the browser draws a frame
-        await twoFramesLater(page);
+        await expect.poll(() => atRest(theWindow.getByRole('list'))).toBe(true);
         const middle = await middleOf(itemNamed(next));
         await page.mouse.move(middle.x, middle.y, {steps: 12});
       },
