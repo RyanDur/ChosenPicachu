@@ -1,19 +1,18 @@
-import {matchOn} from '@ryandur/sand';
+import {unions} from '@components/unions';
 import {inOrder, ParentPosition, Position} from '../ReaderSettings';
 
 const all = inOrder.positions;
 
 export type MeasuredFrom = 'nowhere' | 'own-place' | 'parent' | 'little-page' | 'view' | 'scroll-edge';
 
-const matchPosition = matchOn([...all]);
-
-const measuredFrom = (position: Position, parentPosition: ParentPosition): MeasuredFrom => matchPosition(position, {
-  static: (): MeasuredFrom => 'nowhere',
-  relative: (): MeasuredFrom => 'own-place',
-  absolute: (): MeasuredFrom => parentPosition === 'positioned' ? 'parent' : 'little-page',
-  fixed: (): MeasuredFrom => 'view',
-  sticky: (): MeasuredFrom => 'scroll-edge'
-}).orElse('nowhere');
+const measuredFrom = (position: Position, parentPosition: ParentPosition): MeasuredFrom =>
+  unions.caseOf({position}, 'position', {
+    static: (): MeasuredFrom => 'nowhere',
+    relative: (): MeasuredFrom => 'own-place',
+    absolute: (): MeasuredFrom => parentPosition === 'positioned' ? 'parent' : 'little-page',
+    fixed: (): MeasuredFrom => 'view',
+    sticky: (): MeasuredFrom => 'scroll-edge'
+  });
 
 type SecondPosition = {
   all: readonly Position[];
