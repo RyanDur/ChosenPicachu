@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {anotherWindow, frameReload, market, pillSwitch, siteFrame, stillTables, stoppedClock} from './__test_support';
+import {anotherWindow, frameOf, market, pillSwitch, siteFrame, stillTables, stoppedClock} from './__test_support';
 
 test('a reader of the still table in React finds the market’s numbers in its cells', async ({page}) => {
   await market(page).answers();
@@ -54,7 +54,7 @@ test('a reader of the still table in Vanilla who reloads the frame finds their c
   await vanilla.showOtherNumbers();
   await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
 
-  await frameReload(vanilla.shown).reload();
+  await frameOf(vanilla.shown).reload();
 
   await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
   await expect(vanilla.shown).toBeVisible();
