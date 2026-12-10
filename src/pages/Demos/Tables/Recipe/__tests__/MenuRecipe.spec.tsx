@@ -3,14 +3,23 @@ import {repository} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
+import {recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {MenuRecipe} from '../MenuRecipe';
 
 describe('the recipe of the tutorial Order the rows by a measure', () => {
-  test('should fold the menu’s steps under the steps, one at a time', async () => {
+  test('should open the menu’s steps fold closed', async () => {
     render(<TestApp at="/"><MenuRecipe/></TestApp>);
+    const recipe = await tablesTab.recipe('Order the rows by a measure');
 
-    expect(await demoPage.findTitle('The steps, one at a time')).toBeInTheDocument();
+    expect(recipeFolds.fold(recipe, 'The steps, one at a time')).not.toHaveAttribute('open');
+  });
+
+  test('should hold the menu’s steps inside the fold The steps, one at a time', async () => {
+    render(<TestApp at="/"><MenuRecipe/></TestApp>);
+    const recipe = await tablesTab.recipe('Order the rows by a measure');
+
+    expect(recipeFolds.stepList(recipeFolds.fold(recipe, 'The steps, one at a time'))).toBeInTheDocument();
   });
 
   test('should cite the z-index part on the popover where the popover comes back, and again where a component does', async () => {

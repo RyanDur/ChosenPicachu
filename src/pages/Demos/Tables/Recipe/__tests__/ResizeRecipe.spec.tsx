@@ -1,7 +1,8 @@
 import {render} from '@testing-library/react';
 import {repository} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
-import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demosAt} from '@pages/Demos/__test_support';
+import {recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {ResizeRecipe} from '../ResizeRecipe';
 
@@ -12,10 +13,18 @@ describe('the recipe of the tutorial Widen a column', () => {
     expect(await tablesTab.linkIn('Widen a column', ':has()')).toHaveAttribute('href', 'https://developer.mozilla.org/en-US/docs/Web/CSS/:has');
   });
 
-  test('should fold the resize steps under the steps, one at a time', async () => {
+  test('should open the resize steps fold closed', async () => {
     render(<TestApp at="/"><ResizeRecipe/></TestApp>);
+    const recipe = await tablesTab.recipe('Widen a column');
 
-    expect(await demoPage.findTitle('The steps, one at a time')).toBeInTheDocument();
+    expect(recipeFolds.fold(recipe, 'The steps, one at a time')).not.toHaveAttribute('open');
+  });
+
+  test('should hold the resize steps inside the fold The steps, one at a time', async () => {
+    render(<TestApp at="/"><ResizeRecipe/></TestApp>);
+    const recipe = await tablesTab.recipe('Widen a column');
+
+    expect(recipeFolds.stepList(recipeFolds.fold(recipe, 'The steps, one at a time'))).toBeInTheDocument();
   });
 
   test('should link capturing the pointer to setPointerCapture on MDN', async () => {
