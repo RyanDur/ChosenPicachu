@@ -32,8 +32,7 @@ const stillAndPlain =
 const makingRoom =
   {accepts: true, movesBy: 'nothing', makesRoom: true, readsOnDragOver: true, slidesTheMoved: false} as const;
 
-const movingOnTheDrop =
-  {...stillAndPlain, accepts: true, movesBy: 'the held item', fadesTheLifted: true, instruction: acrossItsNeighbor} as const;
+const movingOnTheDrop = {...stillAndPlain, accepts: true, movesBy: 'the held item', fadesTheLifted: true} as const;
 
 export const whatTheListDoes: Record<ThreeItemsBehavior, WhatTheListDoes> = {
   'refuses the drop': {...stillAndPlain, accepts: false, movesBy: 'nothing'},
