@@ -118,6 +118,13 @@ describe('the drop that moves an item', () => {
     expect(appAddress.fragment()).toBe('#step-held-in-state');
   });
 
+  test('should say the keyboard has nothing yet, and that part 7 gives it the same moves', async () => {
+    render(<TestApp at={demosAt(theOrderChangesAt)}/>);
+
+    expect(await theOrderChanges.resultLine('From the keyboard:')).toHaveTextContent(
+      /^From the keyboard: nothing yet\. Drag and drop has no keyboard events\. Part 7 gives the keyboard the same moves\.$/);
+  });
+
   test('should lead from its keyboard line on to part 7, the same moves from the keyboard', async () => {
     render(<TestApp at={demosAt(theOrderChangesAt)}/>);
 
