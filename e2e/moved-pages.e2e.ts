@@ -1,78 +1,86 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {addressTrail, documentScrollY, hydration, pressTab, siteFrame, tablesDemo, twoFramesLater} from './__test_support';
+import {
+  addressTrail, documentScrollY, hydration, pressTab, siteFrame, tablesDemo, twoFramesLater
+} from './__test_support';
 
-test('a link saved to the old Development address lands on its Practice tab, and Back returns to where it was followed from', async ({page}) => {
-  await page.goto('');
-  await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+test('a link saved to the old Development address lands on its Practice tab, and Back returns to where it was',
+  async ({page}) => {
+    await page.goto('');
+    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
 
-  await page.goto('development/?tab=presentation');
+    await page.goto('development/?tab=presentation');
 
-  await expect(page.getByRole('heading', {level: 1, name: 'Practice Presentation'})).toBeVisible();
-  await expect(page).toHaveURL(/\/practice\/presentation\/$/);
+    await expect(page.getByRole('heading', {level: 1, name: 'Practice Presentation'})).toBeVisible();
+    await expect(page).toHaveURL(/\/practice\/presentation\/$/);
 
-  await page.goBack();
+    await page.goBack();
 
-  await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
-});
+    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+  });
 
-test('a link saved to an old demos tab lands on that tab\'s own address, its dials kept under their new names from the start', async ({page}) => {
-  const trail = addressTrail(page);
-  await page.goto('demos/?tab=tables&world=vanilla');
+test('a link saved to an old demos tab lands on that tab\'s own address, its dials under their new names at once',
+  async ({page}) => {
+    const trail = addressTrail(page);
+    await page.goto('demos/?tab=tables&world=vanilla');
 
-  await expect(page.getByRole('heading', {level: 1, name: 'Demos Tables'})).toBeVisible();
-  await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
-  expect(trail.searchesAt('/demos/tables/')).toEqual(['?demos-world=vanilla']);
-});
+    await expect(page.getByRole('heading', {level: 1, name: 'Demos Tables'})).toBeVisible();
+    await expect(page).toHaveURL(/\/demos\/tables\/\?demos-world=vanilla$/);
+    expect(trail.searchesAt('/demos/tables/')).toEqual(['?demos-world=vanilla']);
+  });
 
-test('a link saved with an old name and a setting the demos no longer offer settles with the new name, and the old name never comes back', async ({page}) => {
-  const trail = addressTrail(page);
-  const saved = '?style=static&demos-side=bottom';
-  await page.goto(`demos/accordions/${saved}`);
+test('a link with an old name and a setting the demos dropped settles on the new name, and the old never comes back',
+  async ({page}) => {
+    const trail = addressTrail(page);
+    const saved = '?style=static&demos-side=bottom';
+    await page.goto(`demos/accordions/${saved}`);
 
-  await expect(page).toHaveURL(/\/demos\/accordions\/\?demos-fold-motion=static$/);
-  await siteFrame(page).hydrated();
-  const [opened, ...after] = trail.searchesAt('/demos/accordions/');
-  expect(opened).toBe(saved);
-  expect(after.filter(search => /[?&]style=/.test(search))).toEqual([]);
-});
+    await expect(page).toHaveURL(/\/demos\/accordions\/\?demos-fold-motion=static$/);
+    await siteFrame(page).hydrated();
+    const [opened, ...after] = trail.searchesAt('/demos/accordions/');
+    expect(opened).toBe(saved);
+    expect(after.filter(search => /[?&]style=/.test(search))).toEqual([]);
+  });
 
-test('a link saved to an old tables tutorial address lands on that tutorial, and Back returns to where it was followed from', async ({page}) => {
-  await page.goto('');
-  await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+test('a link saved to an old tables tutorial address lands on that tutorial, and Back returns to where it was',
+  async ({page}) => {
+    await page.goto('');
+    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
 
-  await page.goto('demos/tables/?tut=menu&world=vanilla');
+    await page.goto('demos/tables/?tut=menu&world=vanilla');
 
-  await expect(tablesDemo(page).tutorials.title('Order the rows by a measure')).toBeVisible();
-  await expect(page).toHaveURL(/\/demos\/tables\/menu\/\?demos-world=vanilla$/);
+    await expect(tablesDemo(page).tutorials.title('Order the rows by a measure')).toBeVisible();
+    await expect(page).toHaveURL(/\/demos\/tables\/menu\/\?demos-world=vanilla$/);
 
-  await page.goBack();
+    await page.goBack();
 
-  await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
-});
+    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+  });
 
-test('a link saved with the drag sort tab\'s retired lazy pace lands on Making room, on the drop, and Back returns to where it was followed from', async ({page}) => {
-  await page.goto('');
-  await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+test('a link with the drag sort tab\'s retired lazy pace lands on Making room, on the drop, and Back returns',
+  async ({page}) => {
+    await page.goto('');
+    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
 
-  await page.goto('demos/drag-and-drop/?demos-pace=lazy');
+    await page.goto('demos/drag-and-drop/?demos-pace=lazy');
 
-  await expect(page).toHaveURL(/\/demos\/drag-and-drop\/making-room\/\?demos-makes-room=drop$/);
-  await expect(page.getByRole('radio', {name: 'on the drop'})).toBeChecked();
+    await expect(page).toHaveURL(/\/demos\/drag-and-drop\/making-room\/\?demos-makes-room=drop$/);
+    await expect(page.getByRole('radio', {name: 'on the drop'})).toBeChecked();
 
-  await page.goBack();
+    await page.goBack();
 
-  await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
-});
+    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+  });
 
-test('a link saved to the Drag sort part\'s address lands on Move a column, its build kept under its new name from the start', async ({page}) => {
-  const trail = addressTrail(page);
-  await page.goto('demos/tables/sort/?world=vanilla');
+test('a link saved to the Drag sort part\'s address lands on Move a column, its build under its new name at once',
+  async ({page}) => {
+    const trail = addressTrail(page);
+    await page.goto('demos/tables/sort/?world=vanilla');
 
-  await expect(tablesDemo(page).tutorials.title('Move a column')).toBeVisible();
-  await expect(page).toHaveURL(/\/demos\/tables\/column\/\?demos-world=vanilla$/);
-  expect(trail.searchesAt('/demos/tables/column/')).toEqual(['?demos-world=vanilla']);
-});
+    await expect(tablesDemo(page).tutorials.title('Move a column')).toBeVisible();
+    await expect(page).toHaveURL(/\/demos\/tables\/column\/\?demos-world=vanilla$/);
+    expect(trail.searchesAt('/demos/tables/column/')).toEqual(['?demos-world=vanilla']);
+  });
 
 test('a link saved to the Drag sort part\'s row story lands on Move a row, at the story', async ({page}) => {
   await page.goto('demos/tables/sort/#sort-row-story');
@@ -81,42 +89,47 @@ test('a link saved to the Drag sort part\'s row story lands on Move a row, at th
   await expect(page).toHaveURL(/\/demos\/tables\/row\/#sort-row-story$/);
 });
 
-test('a keyboard reader who follows a link saved to the row story is one Tab from the table under the story', async ({page}) => {
-  await page.goto('demos/tables/sort/#sort-row-story');
-  await expect(page.getByRole('region', {name: 'The trader can move a row', exact: true})).toBeFocused();
+test('a keyboard reader who follows a link saved to the row story is one Tab from how we will know it is done',
+  async ({page}) => {
+    await page.goto('demos/tables/sort/#sort-row-story');
+    await expect(page.getByRole('region', {name: 'The trader can move a row', exact: true})).toBeFocused();
 
-  await pressTab(page);
+    await pressTab(page);
 
-  await expect(page.getByRole('region', {name: 'the still table', exact: true})).toBeFocused();
-});
+    await expect(page.getByRole('region', {name: 'How we will know it is done', exact: true})
+      .getByRole('link', {name: 'examples', exact: true})).toBeFocused();
+  });
 
-test('Back from the story\'s page after a saved story link returns to the page the link was followed from', async ({page}) => {
-  await page.goto('');
-  await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
-  await page.goto('demos/tables/?living=store');
-  await expect(page).toHaveURL(/\/demos\/tables\/the-live-table-and-the-store\/$/);
+test('Back from the story\'s page after a saved story link returns to the page the link was followed from',
+  async ({page}) => {
+    await page.goto('');
+    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+    await page.goto('demos/tables/?living=store');
+    await expect(page).toHaveURL(/\/demos\/tables\/the-live-table-and-the-store\/$/);
 
-  await page.goBack();
+    await page.goBack();
 
-  await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
-});
+    await expect(page.getByRole('heading', {level: 1, name: 'The three languages'})).toBeVisible();
+  });
 
-test('a link saved to an old tables story with the drag sort tab\'s retired pace lands on the part that story is built in, in one move', async ({page}) => {
-  const trail = addressTrail(page);
-  const saved = '?demos-pace=lazy';
-  await page.goto(`demos/tables/${saved}#living-still-story`);
+test('a link to an old tables story with the drag sort tab\'s retired pace lands on that story\'s part in one move',
+  async ({page}) => {
+    const trail = addressTrail(page);
+    const saved = '?demos-pace=lazy';
+    await page.goto(`demos/tables/${saved}#living-still-story`);
 
-  await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
-  await siteFrame(page).hydrated();
-  expect(trail.searchesAt('/demos/tables/')).toEqual([saved]);
-});
+    await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
+    await siteFrame(page).hydrated();
+    expect(trail.searchesAt('/demos/tables/')).toEqual([saved]);
+  });
 
-test('a link saved to one story while the address named another lands on the part that story is built in', async ({page}) => {
-  await page.goto('demos/tables/?living=flow#living-still-story');
+test('a link saved to one story while the address named another lands on the part that story is built in',
+  async ({page}) => {
+    await page.goto('demos/tables/?living=flow#living-still-story');
 
-  await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
-  await expect(page.getByRole('heading', {level: 2, name: 'Read the market in a table'})).toBeVisible();
-});
+    await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
+    await expect(page.getByRole('heading', {level: 2, name: 'Read the market in a table'})).toBeVisible();
+  });
 
 type ScrolledBeforeItsScript = {readonly scrolledTo: number; readonly release: () => Promise<boolean>};
 
@@ -129,27 +142,29 @@ const scrolledBeforeItsScriptRuns = async (page: Page, address: string): Promise
   return {scrolledTo: await documentScrollY(page), release: script.release};
 };
 
-test('a reader who scrolls a tables part opened from a link with a retired choice keeps their place once the choice is dropped', async ({page}) => {
-  const {scrolledTo, release} = await scrolledBeforeItsScriptRuns(page, 'demos/tables/the-still-table/?sort=menu');
+test('a reader who scrolls a tables part opened with a retired choice keeps their place once the choice is dropped',
+  async ({page}) => {
+    const {scrolledTo, release} = await scrolledBeforeItsScriptRuns(page, 'demos/tables/the-still-table/?sort=menu');
 
-  await release();
+    await release();
 
-  await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
-  await siteFrame(page).hydrated();
-  await twoFramesLater(page);
-  expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
-});
+    await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
+    await siteFrame(page).hydrated();
+    await twoFramesLater(page);
+    expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
+  });
 
-test('a reader who scrolls part 1 of the drag sort tab, opened from a link with the retired eager pace, keeps their place once the pace is dropped', async ({page}) => {
-  const {scrolledTo, release} = await scrolledBeforeItsScriptRuns(page, 'demos/drag-and-drop/?demos-pace=eager');
+test('a reader who scrolls drag sort part 1, opened with the retired eager pace, keeps their place once it is dropped',
+  async ({page}) => {
+    const {scrolledTo, release} = await scrolledBeforeItsScriptRuns(page, 'demos/drag-and-drop/?demos-pace=eager');
 
-  await release();
+    await release();
 
-  await expect(page).toHaveURL(/\/demos\/drag-and-drop\/$/);
-  await siteFrame(page).hydrated();
-  await twoFramesLater(page);
-  expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
-});
+    await expect(page).toHaveURL(/\/demos\/drag-and-drop\/$/);
+    await siteFrame(page).hydrated();
+    await twoFramesLater(page);
+    expect(await documentScrollY(page)).toBeGreaterThanOrEqual(scrolledTo);
+  });
 
 test.describe('a reader with script turned off', () => {
   test.use({javaScriptEnabled: false});
@@ -169,14 +184,15 @@ test.describe('a reader with script turned off', () => {
     await expect(tablesDemo(page).tutorials.title('Move a column')).toBeVisible();
   });
 
-  test('follows a link saved to a story on the tables tab to the tables tab and its link to the story\'s page', async ({page}) => {
-    const {tutorials, partLink} = tablesDemo(page);
+  test('follows a link saved to a story on the tables tab to the tables tab and its link to the story\'s page',
+    async ({page}) => {
+      const {tutorials, partLink} = tablesDemo(page);
 
-    await page.goto('demos/tables/?living=still');
+      await page.goto('demos/tables/?living=still');
 
-    await expect(partLink('Read the market in a table')).toBeVisible();
-    await expect(tutorials.title('Read the market in a table')).toHaveCount(0);
-  });
+      await expect(partLink('Read the market in a table')).toBeVisible();
+      await expect(tutorials.title('Read the market in a table')).toHaveCount(0);
+    });
 });
 
 test('an address with no page answers that it is not found, and says there is no such room', async ({page}) => {
