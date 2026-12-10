@@ -19,7 +19,8 @@ const readByLocators = 'a journey reads the page through locators and web-first 
 const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
   .map(property => ({property, message: lookInAJourney}));
 const readsWithAReason = [
-  'e2e/__test_support/dragover-heard.ts', 'e2e/__test_support/frameReload.ts', 'e2e/__test_support/hydration.ts',
+  'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/dragover-heard.ts', 'e2e/__test_support/frameReload.ts',
+  'e2e/__test_support/hydration.ts',
   'e2e/__test_support/lists.ts',
   'e2e/__test_support/scrolling.ts',
   'e2e/__test_support/whole-on-top.ts'
