@@ -7,8 +7,8 @@ import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {MenuRecipe} from '../MenuRecipe';
 
 describe('the recipe of the tutorial Order the rows by a measure', () => {
-  test('should stand the menu’s steps in the html world', async () => {
-    render(<TestApp at="/?demos-world=vanilla"><MenuRecipe/></TestApp>);
+  test('should fold the menu’s steps under the steps, one at a time', async () => {
+    render(<TestApp at="/"><MenuRecipe/></TestApp>);
 
     expect(await demoPage.findTitle('The steps, one at a time')).toBeInTheDocument();
   });

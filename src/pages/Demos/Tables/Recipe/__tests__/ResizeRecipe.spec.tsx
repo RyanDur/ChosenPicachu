@@ -12,8 +12,8 @@ describe('the recipe of the tutorial Widen a column', () => {
     expect(await tablesTab.linkIn('Widen a column', ':has()')).toHaveAttribute('href', 'https://developer.mozilla.org/en-US/docs/Web/CSS/:has');
   });
 
-  test('should stand the resize steps in the html world', async () => {
-    render(<TestApp at="/?demos-world=vanilla"><ResizeRecipe/></TestApp>);
+  test('should fold the resize steps under the steps, one at a time', async () => {
+    render(<TestApp at="/"><ResizeRecipe/></TestApp>);
 
     expect(await demoPage.findTitle('The steps, one at a time')).toBeInTheDocument();
   });
