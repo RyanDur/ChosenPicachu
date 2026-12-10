@@ -7,7 +7,7 @@ import {threeItems} from './three-items';
 import {useThreeItems} from './ThreeItemsContext';
 import {useThreeItemsBehavior, whatTheListDoes} from './ThreeItemsBehavior';
 import {itemSlide} from '../itemSlide';
-import {carriedAtTheDrop} from './carriedAtTheDrop';
+import {atTheDrop} from './atTheDrop';
 import '@pages/Demos/LittleWindow.css';
 import '../DragExhibit.css';
 import '../fading.css';
@@ -75,7 +75,7 @@ export const ThreeItemsWindow: FC = () => {
           onDrop={event => {
             event.preventDefault();
             dispatch(threeItems.dropped(letter,
-              carriedAtTheDrop(behavior, {payload: () => event.dataTransfer.getData('text/plain'), sent})));
+              atTheDrop.carried(behavior, {payload: () => event.dataTransfer.getData('text/plain'), sent})));
           }}
           onDragEnd={() => dispatch(threeItems.ended)}>{letter}</li>;
         })}

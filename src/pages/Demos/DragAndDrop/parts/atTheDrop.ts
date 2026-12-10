@@ -4,11 +4,13 @@ import {MovesBy, ThreeItemsBehavior, whatTheListDoes} from './ThreeItemsBehavior
 
 export type AtTheDrop = {readonly payload: () => string; readonly sent: EventsSent};
 
-const carriedBy: Record<MovesBy, (atTheDrop: AtTheDrop) => Maybe<string>> = {
+const carriedBy: Record<MovesBy, (dropped: AtTheDrop) => Maybe<string>> = {
   nothing: () => nothing(),
   'the payload': ({payload}) => some(payload()),
   'the held item': ({sent}) => eventsSent.itemHeld(sent)
 };
 
-export const carriedAtTheDrop = (behavior: ThreeItemsBehavior, atTheDrop: AtTheDrop): Maybe<string> =>
-  carriedBy[whatTheListDoes[behavior].movesBy](atTheDrop);
+const carried = (behavior: ThreeItemsBehavior, dropped: AtTheDrop): Maybe<string> =>
+  carriedBy[whatTheListDoes[behavior].movesBy](dropped);
+
+export const atTheDrop = {carried};
