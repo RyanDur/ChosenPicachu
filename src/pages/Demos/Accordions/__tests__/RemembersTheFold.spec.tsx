@@ -181,7 +181,7 @@ describe('how the known height works', () => {
 
   test('should show, with exclusive chosen, what the closed fold holds once its bar is pressed', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=exclusive')}/>);
-    const fold = recipeFolds.story(await explanation.part(title), knownHeightWorks);
+    const fold = recipeFolds.fold(await explanation.part(title), knownHeightWorks);
     const depth = explanation.runsIn(fold)[0];
     expect(depth).not.toBeVisible();
 
@@ -193,7 +193,7 @@ describe('how the known height works', () => {
   test('should show the bar’s own rule linked to its file, and its shared look apart from it, linked to the site’s surface style sheet on GitHub', async () => {
     render(<TestApp at={demosAt(remembers)}/>);
 
-    const folded = recipeFolds.story(await explanation.part(title), knownHeightWorks);
+    const folded = recipeFolds.fold(await explanation.part(title), knownHeightWorks);
 
     expect(explanation.sampleFilesBeside(folded, /The bar wears the dark look/)).toEqual([
       ['Accordions/Accordions.css on GitHub'],
@@ -204,7 +204,7 @@ describe('how the known height works', () => {
   test('should show, with inclusive chosen, the build’s source beside the fold’s run linked to its file', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=inclusive')}/>);
 
-    const folded = recipeFolds.story(await explanation.part(title), knownHeightWorks);
+    const folded = recipeFolds.fold(await explanation.part(title), knownHeightWorks);
 
     expect(explanation.sampleFilesBeside(folded, threeParts)).toEqual([['Accordions/InclusiveAccordion.tsx on GitHub']]);
   });
@@ -212,7 +212,7 @@ describe('how the known height works', () => {
   test('should show, with exclusive chosen, the build’s source beside the fold’s run linked to its file', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=exclusive')}/>);
 
-    const folded = recipeFolds.story(await explanation.part(title), knownHeightWorks);
+    const folded = recipeFolds.fold(await explanation.part(title), knownHeightWorks);
 
     expect(explanation.sampleFilesBeside(folded, threeParts)).toEqual([['Accordions/ExclusiveAccordion.tsx on GitHub']]);
   });

@@ -107,7 +107,7 @@ describe('the sortable list demo', () => {
 
     await demoTabs.open('Drag sort');
 
-    expect(recipeFolds.story(await dragSortTab.recipe(), 'The user can arrange the list by hand')).toHaveAttribute('open');
+    expect(recipeFolds.fold(await dragSortTab.recipe(), 'The user can arrange the list by hand')).toHaveAttribute('open');
   });
 
   test('the list starts hiding and animated, and says so', async () => {
@@ -167,8 +167,8 @@ describe('the sortable list demo', () => {
 
     expect(recipe).toBeVisible();
     expect(demoPage.title('let’s build this feature')).toBeVisible();
-    expect(recipeFolds.story(recipe, 'The user can arrange the list by hand')).toBeInTheDocument();
-    expect(recipeFolds.story(recipe, 'The user can arrange the list from the keyboard')).toBeInTheDocument();
+    expect(recipeFolds.fold(recipe, 'The user can arrange the list by hand')).toBeInTheDocument();
+    expect(recipeFolds.fold(recipe, 'The user can arrange the list from the keyboard')).toBeInTheDocument();
   });
 
   test('should hold what a design cannot tell us as a section of its own, its questions under its title', async () => {
@@ -206,8 +206,8 @@ describe('the sortable list demo', () => {
 
     await dragSortTab.press(recipe, /The user can arrange the list by hand/);
 
-    expect(recipeFolds.story(recipe, 'The user can arrange the list by hand')).toHaveAttribute('open');
-    const steps = recipeFolds.steps(recipeFolds.story(recipe, 'The user can arrange the list by hand'));
+    expect(recipeFolds.fold(recipe, 'The user can arrange the list by hand')).toHaveAttribute('open');
+    const steps = recipeFolds.steps(recipeFolds.fold(recipe, 'The user can arrange the list by hand'));
     expect(explanation.linkNamed(steps[steps.length - 1], /Tables demo/))
       .toHaveAttribute('href', '/demos/tables/column/');
   });
@@ -232,7 +232,7 @@ describe('the sortable list demo', () => {
   test('a dial turned in the recipe keeps the by-hand story open', async () => {
     const recipe = await byHandStoryDialedKeepStatic();
 
-    expect(recipeFolds.story(recipe, 'The user can arrange the list by hand')).toHaveAttribute('open');
+    expect(recipeFolds.fold(recipe, 'The user can arrange the list by hand')).toHaveAttribute('open');
   });
 
   test("turning a dial in the recipe turns the list's own controls", async () => {

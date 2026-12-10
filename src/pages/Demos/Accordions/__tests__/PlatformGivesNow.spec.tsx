@@ -171,7 +171,7 @@ describe('what the platform gives now, on its own page', () => {
 
   test('should show, with exclusive chosen, what the closed fold "How details works" holds once its bar is pressed', async () => {
     render(<TestApp at={demosAt(platformWay, '?demos-fold-type=exclusive')}/>);
-    const fold = recipeFolds.story(await explanation.part(title), 'How details works');
+    const fold = recipeFolds.fold(await explanation.part(title), 'How details works');
     const depth = explanation.runsIn(fold)[0];
     expect(depth).not.toBeVisible();
 

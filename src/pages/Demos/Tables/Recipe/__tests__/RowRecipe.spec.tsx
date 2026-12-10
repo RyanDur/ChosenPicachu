@@ -21,7 +21,7 @@ describe('the recipe of the tutorial Move a row', () => {
     render(<TestApp at="/"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
-    expect(recipeFolds.story(recipe, theSteps)).not.toHaveAttribute('open');
+    expect(recipeFolds.fold(recipe, theSteps)).not.toHaveAttribute('open');
   });
 
   test('the pointer track teaches the carry turned vertical, by the grip', async () => {

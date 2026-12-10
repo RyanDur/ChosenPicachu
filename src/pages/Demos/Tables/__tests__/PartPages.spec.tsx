@@ -746,7 +746,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(recipeFolds.story(demoPage.part(theLiveTable), theStoreStory)).toHaveAttribute('open');
+    expect(recipeFolds.fold(demoPage.part(theLiveTable), theStoreStory)).toHaveAttribute('open');
   });
 
   test('the part Watch the market live should show the live table before the table’s own store story', async () => {
@@ -757,7 +757,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     const live = demoPage.part(theLiveTable);
     expect(outOfReadingOrder([
       stillTable.regionIn(live),
-      recipeFolds.story(live, theStoreStory)
+      recipeFolds.fold(live, theStoreStory)
     ])).toEqual([]);
   });
 
@@ -832,7 +832,7 @@ describe('a link saved to a story when it was on the tables tab', () => {
 
     expect(await appAddress.movedOnFrom(old)).toBe(theLiveTablesPage);
     await tablesTab.place();
-    const store = recipeFolds.story(demoPage.part(theLiveTable), theStoreStory);
+    const store = recipeFolds.fold(demoPage.part(theLiveTable), theStoreStory);
     await waitFor(() => expect(recipeFolds.itemOf(store)).toHaveFocus());
     expect(appAddress.fragment()).toBe('#living-store-story');
   });

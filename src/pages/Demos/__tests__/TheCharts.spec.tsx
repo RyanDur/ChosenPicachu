@@ -386,7 +386,7 @@ describe('a list of charts', () => {
       const feed = await listeningFeed();
       render(<TestApp at={chartPageAt('price')} feed={feed}/>);
       await chartsDesk.findTitle('Price line tutorial', 2);
-      return recipeFolds.story(document.body, 'The trader can watch the price move, live');
+      return recipeFolds.fold(document.body, 'The trader can watch the price move, live');
     };
 
     test('should send the reader to part 1, where a candle is defined', async () => {
@@ -461,7 +461,7 @@ describe('a list of charts', () => {
       const feed = await listeningFeed();
       render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
       await chartsDesk.findTitle('Candles tutorial', 2);
-      return recipeFolds.story(document.body, 'The trader can read the same trades as candles');
+      return recipeFolds.fold(document.body, 'The trader can read the same trades as candles');
     };
 
     test('should send the reader to part 1, where a candle is defined', async () => {
@@ -489,7 +489,7 @@ describe('a list of charts', () => {
       const feed = await listeningFeed();
       render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
       await chartsDesk.findTitle('Pressure tutorial', 2);
-      return recipeFolds.story(document.body, 'The trader can see who is driving the move');
+      return recipeFolds.fold(document.body, 'The trader can see who is driving the move');
     };
 
     test('should head each step with what happens', async () => {
@@ -516,7 +516,7 @@ describe('a list of charts', () => {
       const feed = await listeningFeed();
       render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
       await chartsDesk.findTitle('Pie tutorial', 2);
-      return recipeFolds.story(document.body, 'The trader can see who owns the session');
+      return recipeFolds.fold(document.body, 'The trader can see who owns the session');
     };
 
     test('should head each step with what happens', async () => {
@@ -548,7 +548,7 @@ describe('a list of charts', () => {
     await chartsDesk.findChart('Price line');
 
     expect(chartsDesk.titleIn(chartsDesk.page('Price line tutorial'), 'let’s build this feature', 3)).toBeVisible();
-    expect(recipeFolds.story(chartsDesk.recipe('price line'), 'The trader can watch the price move, live')).toBeInTheDocument();
+    expect(recipeFolds.fold(chartsDesk.recipe('price line'), 'The trader can watch the price move, live')).toBeInTheDocument();
   });
 
   test('should open the pressure story from the pressure walkthrough', async () => {

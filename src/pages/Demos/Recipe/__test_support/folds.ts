@@ -3,14 +3,14 @@ import userEvent from '@testing-library/user-event';
 import {is, maybe, not} from '@ryandur/sand';
 
 export const recipeFolds = {
-  story: (root: HTMLElement, title: string): HTMLElement => within(root).getByRole('group', {name: title}),
-  itemOf: (story: HTMLElement): HTMLElement => maybe(within(document.body).getAllByRole('listitem').find(item =>
-    item.contains(story) && not(within(item).queryAllByRole('listitem').some(inner => inner.contains(story))))).either(
+  fold: (root: HTMLElement, title: string): HTMLElement => within(root).getByRole('group', {name: title}),
+  itemOf: (fold: HTMLElement): HTMLElement => maybe(within(document.body).getAllByRole('listitem').find(item =>
+    item.contains(fold) && not(within(item).queryAllByRole('listitem').some(inner => inner.contains(fold))))).either(
     item => item,
     () => {
-      throw new Error('no list item holds the story');
+      throw new Error('no list item holds the fold');
     }),
-  steps: (story: HTMLElement): HTMLElement[] => within(within(story).getByRole('list', {name: 'the steps'})).getAllByRole('listitem'),
+  steps: (fold: HTMLElement): HTMLElement[] => within(within(fold).getByRole('list', {name: 'the steps'})).getAllByRole('listitem'),
   stepHeaded: (root: HTMLElement, title: string): HTMLElement => {
     const headed = within(root).getAllByRole('listitem').filter(item => is(within(item).queryByRole('heading', {name: title})));
     return maybe(headed.find(item => not(headed.some(inner => inner !== item && item.contains(inner))))).either(
@@ -21,14 +21,14 @@ export const recipeFolds = {
   },
   stepTitled: (root: HTMLElement, title: string): HTMLElement => within(root).getByRole('heading', {name: title}),
   queryStepTitled: (root: HTMLElement, title: string): HTMLElement | null => within(root).queryByRole('heading', {name: title}),
-  tally: (story: HTMLElement): HTMLElement => within(story).getByText(/^\d+ steps?$/),
-  queryTally: (story: HTMLElement): HTMLElement | null => within(story).queryByText(/^\d+ steps?$/),
-  stepTitles: (story: HTMLElement): string[] => within(within(story).getByRole('list', {name: 'the steps'})).getAllByRole('listitem')
+  tally: (fold: HTMLElement): HTMLElement => within(fold).getByText(/^\d+ steps?$/),
+  queryTally: (fold: HTMLElement): HTMLElement | null => within(fold).queryByText(/^\d+ steps?$/),
+  stepTitles: (fold: HTMLElement): string[] => within(within(fold).getByRole('list', {name: 'the steps'})).getAllByRole('listitem')
     .map(step => within(step).getAllByRole('heading')[0].textContent),
   press: async (root: HTMLElement, title: string): Promise<HTMLElement> => {
-    const story = within(root).getByRole('group', {name: title});
-    await userEvent.click(within(story).getByRole('heading', {name: title}));
-    return story;
+    const fold = within(root).getByRole('group', {name: title});
+    await userEvent.click(within(fold).getByRole('heading', {name: title}));
+    return fold;
   },
   reveals: (root: HTMLElement): HTMLElement[] => within(root).getAllByRole('group', {name: 'how I built it'}),
   revealed: async (step: HTMLElement): Promise<HTMLElement> => {
