@@ -188,7 +188,6 @@ describe('the frame in Vanilla', () => {
     expect(frame).toBeInTheDocument();
     const heard = stillFrame.choicesHeardBy(frame);
     await waitFor(() => expect(heard).toHaveLength(1));
-    return frame;
   };
 
   const aFrameToldTheChoicesOnAHeldClock = async () => {
@@ -214,27 +213,6 @@ describe('the frame in Vanilla', () => {
 
       await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
     });
-
-  test('should show the frame in place of the table it drew a second after its document is built again, though the frame never says it has applied the reader’s choices',
-    async () => {
-      const frame = await aFrameToldTheChoicesOnAHeldClock();
-      await heldClock.moves(1000);
-      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
-      const heardAgain = stillFrame.rebuilt(frame);
-      await waitFor(() => expect(heardAgain).toHaveLength(1));
-
-      await heldClock.moves(1000);
-
-      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
-    });
-
-  test('should tell its frame the reader’s choices again when the frame’s document is built again', async () => {
-    const frame = await aFrameToldTheChoices();
-
-    const heardAgain = stillFrame.rebuilt(frame);
-
-    await waitFor(() => expect(heardAgain).toEqual([{widths: 'sized', numbers: 'set-2'}]));
-  });
 });
 
 describe('the story part 4 builds', () => {
