@@ -62,37 +62,37 @@ describe('a crossing', () => {
 
   it('a crossing over an item still sliding is ignored', () => {
     const lifted = dragSort.reduce(resting, dragSortChange.lifted('A'));
-    const crossed = dragSort.reduce(lifted, dragSortChange.crossed(1, false));
+    const crossed = dragSort.reduce(lifted, dragSortChange.crossed(1));
 
-    expect(dragSort.reduce(crossed, dragSortChange.crossed(0, true)).order).toEqual(['B', 'A', 'C']);
+    expect(dragSort.reduce(crossed, dragSortChange.crossed(0)).order).toEqual(['B', 'A', 'C']);
   });
 
   it('a carried item never trades past an item still sliding', () => {
     const lifted = dragSort.reduce(resting, dragSortChange.lifted('B'));
-    const pastC = dragSort.reduce(lifted, dragSortChange.crossed(2, false));
+    const pastC = dragSort.reduce(lifted, dragSortChange.crossed(2));
 
-    expect(dragSort.reduce(pastC, dragSortChange.crossed(0, true)).order).toEqual(['A', 'C', 'B']);
+    expect(dragSort.reduce(pastC, dragSortChange.crossed(0)).order).toEqual(['A', 'C', 'B']);
   });
 
   it('a carried item still sliding ignores a crossing', () => {
-    const pastB = dragSort.reduce(dragSort.reduce(resting, dragSortChange.lifted('A')), dragSortChange.crossed(1, false));
+    const pastB = dragSort.reduce(dragSort.reduce(resting, dragSortChange.lifted('A')), dragSortChange.crossed(1));
     const droppedPastB = dragSort.reduce(dragSort.reduce(pastB, dragSortChange.dropped()), dragSortChange.released());
     const liftedWhileSliding = dragSort.reduce(droppedPastB, dragSortChange.lifted('B'));
 
-    expect(dragSort.reduce(liftedWhileSliding, dragSortChange.crossed(1, false)).order).toEqual(['B', 'A', 'C']);
+    expect(dragSort.reduce(liftedWhileSliding, dragSortChange.crossed(1)).order).toEqual(['B', 'A', 'C']);
   });
 
   it('a crossing reported again after the carried item took that seat does not stop the carry', () => {
-    const pastB = dragSort.reduce(dragSort.reduce(resting, dragSortChange.lifted('A')), dragSortChange.crossed(1, false));
-    const reportedAgain = dragSort.reduce(pastB, dragSortChange.crossed(1, false));
+    const pastB = dragSort.reduce(dragSort.reduce(resting, dragSortChange.lifted('A')), dragSortChange.crossed(1));
+    const reportedAgain = dragSort.reduce(pastB, dragSortChange.crossed(1));
 
-    expect(dragSort.reduce(reportedAgain, dragSortChange.crossed(2, false)).order).toEqual(['B', 'C', 'A']);
+    expect(dragSort.reduce(reportedAgain, dragSortChange.crossed(2)).order).toEqual(['B', 'C', 'A']);
   });
 
   describe('with D sliding from a step, and a carried A crossing B', () => {
     const steppedPast = dragSort.reduce(dragSort.initial({items: ['A', 'B', 'C', 'D'], animated: true}),
       dragSortChange.stepped('C', 1));
-    const pastB = dragSort.reduce(dragSort.reduce(steppedPast, dragSortChange.lifted('A')), dragSortChange.crossed(1, false));
+    const pastB = dragSort.reduce(dragSort.reduce(steppedPast, dragSortChange.lifted('A')), dragSortChange.crossed(1));
 
     it('the crossing leaves D sliding, so a step of D is ignored', () => {
       expect(dragSort.reduce(pastB, dragSortChange.stepped('D', -1)).order).toEqual(['B', 'A', 'D', 'C']);

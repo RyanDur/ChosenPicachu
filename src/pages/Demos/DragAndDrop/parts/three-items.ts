@@ -87,8 +87,7 @@ const heldTradingWith = (
 
 const slidesAfterTrading = (items: ThreeItems, neighbor: string, held: string, slides: boolean): SlideStarts =>
   slides
-    ? slideStarts.begun(items.slideStarts,
-      slideStarts.afterCrossing(neighbor, comesFirst(items.order, neighbor, held)))
+    ? slideStarts.begun(items.slideStarts, slideStarts.afterCrossing(items.order, held, neighbor))
     : items.slideStarts;
 
 const overNeighbor = (items: ThreeItems, neighbor: string, learned: PointerAndRead, slides: boolean): ThreeItems => {
