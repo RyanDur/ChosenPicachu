@@ -157,6 +157,16 @@ describe('the table part 6 builds', () => {
     expect(aggregations.header('buys')).toHaveFocus();
   });
 
+  test('should say where a moved column landed', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn}/>);
+    await aggregations.arrived();
+
+    await aggregations.moveColumnByKey('buys', '{ArrowRight}');
+
+    expect(aggregations.moveReport()).toHaveTextContent('buys moved to column 4 of 7');
+  });
+
   test('should keep the first column first when the column beside it is moved toward it', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={moveAColumn}/>);
