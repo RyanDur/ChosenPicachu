@@ -5,7 +5,7 @@ import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
-import {MakingRoom, makingRoomChoices, makingRoomSetting} from '../making-room';
+import {MakingRoom, makingRoomChoices, useMakingRoom} from '../making-room';
 import {Told} from '../told';
 import {ChangesPlace, changesPlaceSetting} from './changesPlaceSetting';
 
@@ -124,8 +124,6 @@ const scripts: Record<MakingRoom, Record<ChangesPlace, Line[]>> = {
 };
 
 const useChangesPlace = () => useExhibitStep(changesPlaceSetting.key, choices, 'slides');
-
-const useMakingRoom = () => useExhibitStep(makingRoomSetting.key, makingRoomChoices, 'hover');
 
 const theCodeBehind: string[] =
   ['src/pages/Demos/DragAndDrop/sortable-list.css', 'src/pages/Demos/DragAndDrop/slide-starts.ts'];

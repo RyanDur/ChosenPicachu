@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
+import {Line, lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext, useThreeItems} from '../ThreeItemsContext';
@@ -10,8 +10,9 @@ import {dragSortBook} from '../../drag-sort-book';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
 import {payloadDuringTheDrag} from './payload-during-the-drag';
-import {MakingRoom, makingRoomSetting} from './makingRoomSetting';
+import {MakingRoom} from './makingRoomSetting';
 import {makingRoomChoices} from './makingRoomChoices';
+import {useMakingRoom} from './useMakingRoom';
 
 const behaviors: Record<MakingRoom, ThreeItemsBehavior> = {
   drop: 'moves on the drop, reading during the drag',
@@ -148,8 +149,6 @@ const scripts: Record<MakingRoom, Line[]> = {
     ...theHoverEnds, ...theDropOpens, ...theDropEnds, ...theDrawing, ...lines.marked(theListTakesTheDrop)
   ]
 };
-
-const useMakingRoom = () => useExhibitStep(makingRoomSetting.key, makingRoomChoices, 'hover');
 
 const ThePayloadDuringTheDrag: FC = () => {
   const {items} = useThreeItems();
