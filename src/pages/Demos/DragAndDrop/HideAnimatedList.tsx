@@ -32,8 +32,8 @@ export const HideAnimatedList: FC<Props> = ({list}) => {
             className={classes.of('item', slide.className())}
             style={slide.startingPlace()}
             onAnimationEnd={() => dispatch(dragSortChange.slid(item))}
-            onDragOver={crossing.over(sort.held, sort.order)(item, index, neighborComesFirst =>
-              dispatch(dragSortChange.crossed(index, neighborComesFirst)))}/>;
+            onDragOver={crossing.over(sort.held, sort.order)(item, index, () =>
+              dispatch(dragSortChange.crossed(index)))}/>;
         })
       }</ol>
     <MoveReport/>

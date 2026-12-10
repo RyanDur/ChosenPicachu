@@ -6,8 +6,14 @@ export type Slide = {readonly places: number; readonly again: boolean; readonly 
 
 export type SlideStarts = Readonly<Record<string, Slide>>;
 
-const afterCrossing = (item: string, neighborComesFirst: boolean): Places =>
-  ({[item]: neighborComesFirst ? -1 : 1});
+const passedOnTheWay = (order: readonly string[], held: string, neighbor: string): readonly string[] => {
+  const heldAt = order.indexOf(held);
+  const neighborAt = order.indexOf(neighbor);
+  return heldAt < neighborAt ? order.slice(heldAt + 1, neighborAt + 1) : order.slice(neighborAt, heldAt);
+};
+
+const afterCrossing = (order: readonly string[], held: string, neighbor: string): Places =>
+  ({[neighbor]: order.indexOf(neighbor) < order.indexOf(held) ? -1 : 1});
 
 const afterKeyboardStep = (order: readonly string[], walker: string, step: 1 | -1): Places => {
   const neighbor = order[order.indexOf(walker) + step];
@@ -23,12 +29,6 @@ const begun = (starts: SlideStarts, places: Places): SlideStarts => ({
 const underway = (starts: SlideStarts, item: string): Maybe<Slide> =>
   maybe(starts[item]).mBind(slide => slide.running ? some(slide) : nothing());
 
-const passedOnTheWay = (order: readonly string[], held: string, neighbor: string): readonly string[] => {
-  const heldAt = order.indexOf(held);
-  const neighborAt = order.indexOf(neighbor);
-  return heldAt < neighborAt ? order.slice(heldAt + 1, neighborAt + 1) : order.slice(neighborAt, heldAt);
-};
-
 const slidingInTheWay = (starts: SlideStarts, order: readonly string[], held: string, neighbor: string): boolean =>
   [held, ...passedOnTheWay(order, held, neighbor)].some(item => not(underway(starts, item).isNothing));
 
@@ -41,7 +41,7 @@ const stopped = (starts: SlideStarts, items: readonly string[]): SlideStarts =>
 type SlideStartsModule = {
   underway: (starts: SlideStarts, item: string) => Maybe<Slide>;
   slidingInTheWay: (starts: SlideStarts, order: readonly string[], held: string, neighbor: string) => boolean;
-  afterCrossing: (item: string, neighborComesFirst: boolean) => Places;
+  afterCrossing: (order: readonly string[], held: string, neighbor: string) => Places;
   afterKeyboardStep: (order: readonly string[], walker: string, step: 1 | -1) => Places;
   begun: (starts: SlideStarts, places: Places) => SlideStarts;
   ended: (starts: SlideStarts, item: string) => SlideStarts;

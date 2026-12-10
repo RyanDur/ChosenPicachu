@@ -52,14 +52,14 @@ const stayed = (sort: DragSort, item: string): DragSort =>
 
 const sliding = (sort: DragSort, item: string): boolean => not(slideStarts.underway(sort.slideStarts, item).isNothing);
 
-const crossed = (sort: DragSort, at: number, neighborComesFirst: boolean): DragSort => {
+const crossed = (sort: DragSort, at: number): DragSort => {
   const neighbor = sort.order[at];
   return sort.held
     .map(({item}) => neighbor === item || slideStarts.slidingInTheWay(sort.slideStarts, sort.order, item, neighbor)
       ? sort
       : {
         ...moved(sort, item, array.moveToIndex(at, item, sort.order),
-          slideStarts.afterCrossing(neighbor, neighborComesFirst)),
+          slideStarts.afterCrossing(sort.order, item, neighbor)),
         slidesThisDragStarted: [...sort.slidesThisDragStarted, neighbor]
       })
     .orElse(sort);
@@ -106,7 +106,7 @@ const reduce = (sort: DragSort, change: DragSortChange): DragSort => unions.case
   pictureTaken: (): DragSort => ({...sort, held: sort.held.map(held => ({...held, pictureTaken: true}))}),
   dropped: (): DragSort => ({...sort, orderToPutBack: nothing()}),
   released: (): DragSort => released(sort),
-  crossed: ({at, neighborComesFirst}): DragSort => crossed(sort, at, neighborComesFirst),
+  crossed: ({at}): DragSort => crossed(sort, at),
   stepped: ({item, step}): DragSort => stepped(sort, item, step),
   slid: ({item}): DragSort => ({...sort, slideStarts: slideStarts.ended(sort.slideStarts, item)}),
   gripped: ({item}): DragSort => ({...sort, gripped: some(item)}),

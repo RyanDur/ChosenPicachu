@@ -27,8 +27,8 @@ export const HideStaticList: FC<Props> = ({list}) => {
         sort.order.map((item, index) =>
           <HideItem key={item} item={item}
             className="item"
-            onDragOver={crossing.over(sort.held, sort.order)(item, index, neighborComesFirst =>
-              dispatch(dragSortChange.crossed(index, neighborComesFirst)))}/>)
+            onDragOver={crossing.over(sort.held, sort.order)(item, index, () =>
+              dispatch(dragSortChange.crossed(index)))}/>)
       }</ol>
     <MoveReport/>
   </dragSorting.Provider>;

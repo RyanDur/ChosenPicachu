@@ -2,7 +2,7 @@ import {DragEvent} from 'react';
 import {Maybe} from '@ryandur/sand';
 import {Held} from './drag-sort';
 
-type Struck = (neighborComesFirst: boolean) => void;
+type Struck = () => void;
 
 export type PointerInBox = {readonly pointerX: number; readonly left: number; readonly width: number};
 
@@ -31,7 +31,7 @@ const over = (held: Maybe<Held>, order: readonly string[]) =>
         const neighborComesFirst = index < order.indexOf(lifted);
         const {left, width} = event.currentTarget.getBoundingClientRect();
         if (pastAQuarter(neighborComesFirst, {pointerX: event.clientX, left, width})) {
-          struck(neighborComesFirst);
+          struck();
         }
       });
     };
