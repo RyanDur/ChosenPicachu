@@ -12,7 +12,7 @@ export type ThreeItems = {
   readonly readDuringTheDrag?: string;
   readonly slideStarts: SlideStarts;
   readonly slidesThisDragStarted: readonly string[];
-  readonly slides: boolean;
+  readonly slidesTheCrossed: boolean;
 };
 
 type PointerOverNeighbor = PointerInBox & {readonly drawnAt: number};
@@ -52,8 +52,8 @@ const ended: Happened = {type: 'ended'};
 
 const slid = (on: string): Happened => ({type: 'slid', on});
 
-const untouched = (slides: boolean): ThreeItems =>
-  ({order: letters, sent: eventsSent.none, slideStarts: {}, slidesThisDragStarted: [], slides});
+const untouched = ({slidesTheCrossed}: {readonly slidesTheCrossed: boolean}): ThreeItems =>
+  ({order: letters, sent: eventsSent.none, slideStarts: {}, slidesThisDragStarted: [], slidesTheCrossed});
 
 const moved = (order: readonly string[], lifted: string, onto: string): readonly string[] => {
   const without = order.filter(letter => letter !== lifted);
@@ -95,11 +95,12 @@ const overNeighbor = (items: ThreeItems, neighbor: string, learned: PointerAndRe
     orderAtStart: items.orderAtStart,
     readDuringTheDrag: learned.readDuringTheDrag,
     sent: eventsSent.overOn(items.sent, neighbor),
-    slideStarts: places.map(passed => items.slides ? slideStarts.begun(items.slideStarts, passed) : items.slideStarts)
+    slideStarts: places
+      .map(passed => items.slidesTheCrossed ? slideStarts.begun(items.slideStarts, passed) : items.slideStarts)
       .orElse(items.slideStarts),
     slidesThisDragStarted: places.map(passed => [...items.slidesThisDragStarted, ...Object.keys(passed)])
       .orElse(items.slidesThisDragStarted),
-    slides: items.slides
+    slidesTheCrossed: items.slidesTheCrossed
   };
 };
 
@@ -110,7 +111,7 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => unions.caseO
     sent: eventsSent.startedOn(on),
     slideStarts: items.slideStarts,
     slidesThisDragStarted: [],
-    slides: items.slides
+    slidesTheCrossed: items.slidesTheCrossed
   }),
   pictureTaken: (): ThreeItems => ({...items, sent: eventsSent.pictureTaken(items.sent)}),
   over: ({on, learned}): ThreeItems => overNeighbor(items, on, learned),
@@ -123,7 +124,7 @@ const next = (items: ThreeItems, happened: Happened): ThreeItems => unions.caseO
     sent: eventsSent.ended(items.sent),
     slideStarts: slidesAtTheEnd(items),
     slidesThisDragStarted: [],
-    slides: items.slides
+    slidesTheCrossed: items.slidesTheCrossed
   }),
   slid: ({on}): ThreeItems => ({...items, slideStarts: slideStarts.ended(items.slideStarts, on)})
 });
