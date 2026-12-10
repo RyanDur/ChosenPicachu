@@ -30,7 +30,7 @@ const told: Record<ChangesPlace, Told> = {
     verdict: 'Drag an item across a neighbor: the neighbor slides into the place we left.',
     how: 'The trade itself still happens at once. The crossed item takes the class, starts one place away from where ' +
       'it now sits, and the browser draws the 0.15 seconds between. A sliding item starts under the pointer, so we ' +
-      'ignore crossings over it until its slide has ended.'
+      'ignore crossings over it or past it until its slide has ended.'
   }
 };
 
