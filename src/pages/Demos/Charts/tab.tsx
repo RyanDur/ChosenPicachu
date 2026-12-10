@@ -17,11 +17,11 @@ import {useShownPart} from './useShownPart';
 export const Room: FC = () => useShownPart().whenShown({
   chart: (kind): ReactElement => <ChartPage kind={kind}/>,
   tutorials: {
-    [chartsBook.drawTheChart]: (): ReactElement => <DrawTheChart/>,
-    [chartsBook.openASocket]: (): ReactElement => <OpenASocket/>,
-    [chartsBook.joinThePast]: (): ReactElement => <JoinThePast/>,
-    [chartsBook.groupTradesIntoBuckets]: (): ReactElement => <GroupTradesIntoBuckets/>,
-    [chartsBook.theWorkspace]: (): ReactElement => <TheWorkspace/>
+    [chartsBook.drawTheChart]: <DrawTheChart/>,
+    [chartsBook.openASocket]: <OpenASocket/>,
+    [chartsBook.joinThePast]: <JoinThePast/>,
+    [chartsBook.groupTradesIntoBuckets]: <GroupTradesIntoBuckets/>,
+    [chartsBook.theWorkspace]: <TheWorkspace/>
   }
 }, <PageWithParts>
   <ChartsIntroduction/>
