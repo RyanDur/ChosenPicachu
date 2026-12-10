@@ -225,7 +225,7 @@ describe('the story part 4 builds', () => {
     expect(await storyBuilt.firstUnderThePartHead('Read the market in a table')).toBe(theStory);
   });
 
-  test('should name the card by the story as its heading, with the trader’s words', async () => {
+  test('should name the card by the story, with the trader’s words', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={theStillTablesPage}/>);
 

@@ -8,10 +8,8 @@ import './TablesStories.css';
 export const StoryThisPartBuilds: FC = () => {
   const storyCardName = useId();
   return useStoryThisPartBuilds().drawn(({can, soThat, said}) => <section className="story-card card rounded-corners lifted" aria-labelledby={storyCardName}>
-    <hgroup className="story-title">
-      <p className={kickerLook}>The story this part builds</p>
-      <h3 id={storyCardName} className="large-body bold">{can}</h3>
-    </hgroup>
+    <p className={kickerLook}>The story this part builds</p>
+    <p id={storyCardName} className="large-body bold">{can}</p>
     <p className="paragraph">{storyLines.soThat} {soThat}.</p>
     <p className="paragraph"><span className={traderSaidLook}>{storyLines.traderSaid}</span> <em
       className="italic">“{said}”</em></p>
