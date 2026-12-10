@@ -101,6 +101,7 @@ const scripts: Record<MakingRoom, Record<ChangesPlace, Line[]>> = {
         lines.plain('  const from = item.was - item.now;'),
         lines.plain('  item.style.setProperty(\'--starts-places-right\', String(from));'),
         lines.plain('  item.classList.add(\'sliding-in\');'),
+        lines.plain('  item.onanimationend = () => item.classList.remove(\'sliding-in\');'),
         lines.plain('});')
       ])
     ]
