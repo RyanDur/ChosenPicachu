@@ -15,7 +15,7 @@ export type TableStory = {
 export const tableStories = {
   'the-still-table': {
     can: 'The trader can read the market in a table',
-    soThat: 'the measures they compare for each lookback, the period they look back over, are in one place',
+    soThat: 'the measures they compare, for each period they look back over, are in one place',
     said: 'always comparing the same few things',
     examples: [
       {
