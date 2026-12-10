@@ -16,7 +16,9 @@ export const anotherWindow = (page: Page) => ({
         .filter(child => child.frameElement?.getAttribute('title') === title);
       if (framed.length !== 1) throw new Error(`no one frame titled ${title}`);
       await Promise.all(framed.map(child => new Promise<void>(heard => {
-        child.addEventListener('message', () => heard(), {once: true});
+        child.addEventListener('message', ({source}) => {
+          if (source === window) heard();
+        });
         child.postMessage({type: 'readerChose', chose}, '*');
       })));
     }, {title, chose});
