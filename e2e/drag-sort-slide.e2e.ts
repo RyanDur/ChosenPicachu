@@ -21,6 +21,15 @@ test('a list that slides its crossed neighbor, the slide ending at once for a re
   await expect(list.items).toHaveText(['B', 'A', 'C']);
 });
 
+test('a list keeps the order it made for a carried item let go in the gap the moment it crosses', async ({page}) => {
+  const {list, held} = await tradedAsWeHover(page, `${slidingTheNeighbors}?demos-changes-place=jumps`);
+
+  await held.letGoInTheGap();
+
+  await expect(list.eventsSent).toContainText('dragend');
+  await expect(list.items).toHaveText(['B', 'A', 'C']);
+});
+
 test('a list whose crossed neighbor jumps keeps the trade it made as we hover once the item is let go', async ({page}) => {
   const {list, held} = await tradedAsWeHover(page, `${slidingTheNeighbors}?demos-changes-place=jumps`);
 

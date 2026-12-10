@@ -13,6 +13,7 @@ type HeldOver = {
   readonly carryOnTo: (item: string) => Promise<void>;
   readonly carryBack: () => Promise<void>;
   readonly letGoBesideTheItems: () => Promise<void>;
+  readonly letGoInTheGap: () => Promise<void>;
   readonly letGo: () => Promise<void>;
 };
 
@@ -59,6 +60,14 @@ export const landingList = (page: Page, name: ExhibitName) => {
         await page.mouse.move(inThePadding.x, inThePadding.y, {steps: 12});
         await nudgeUntilADragoverIsHeard(page, theList, 'at itself',
           [1, 0, 1, 0, 1, 0, 1, 0].map(nudge => ({x: inThePadding.x, y: inThePadding.y + nudge})));
+        await page.mouse.up();
+      },
+      letGoInTheGap: async (): Promise<void> => {
+        const first = await boxOf(items.first(), 'the first item never stood');
+        const second = await boxOf(items.nth(1), 'the second item never stood');
+        const gap = {x: (first.x + first.width + second.x) / 2, y: first.y + first.height / 2};
+        await nudgeUntilADragoverIsHeard(page, theWindow.getByRole('list'), 'at itself',
+          [0, 1, 0, 1, 0, 1, 0, 1].map(nudge => ({x: gap.x, y: gap.y + nudge})));
         await page.mouse.up();
       },
       letGo: (): Promise<void> => page.mouse.up()
