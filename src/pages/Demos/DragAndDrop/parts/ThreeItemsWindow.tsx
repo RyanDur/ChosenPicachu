@@ -75,7 +75,7 @@ export const ThreeItemsWindow: FC = () => {
           onDrop={event => {
             event.preventDefault();
             dispatch(threeItems.dropped(letter,
-              atTheDrop.carried(behavior, {payload: () => event.dataTransfer.getData('text/plain'), sent})));
+              atTheDrop.carried(behavior, {readPayload: () => event.dataTransfer.getData('text/plain'), sent})));
           }}
           onDragEnd={() => dispatch(threeItems.ended)}>{letter}</li>;
         })}

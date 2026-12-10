@@ -2,11 +2,11 @@ import {Maybe, nothing, some} from '@ryandur/sand';
 import {EventsSent, eventsSent} from './events-sent';
 import {MovesBy, ThreeItemsBehavior, whatTheListDoes} from './ThreeItemsBehavior';
 
-export type AtTheDrop = {readonly payload: () => string; readonly sent: EventsSent};
+export type AtTheDrop = {readonly readPayload: () => string; readonly sent: EventsSent};
 
 const carriedBy: Record<MovesBy, (dropped: AtTheDrop) => Maybe<string>> = {
   nothing: () => nothing(),
-  'the payload': ({payload}) => some(payload()),
+  'the payload': ({readPayload}) => some(readPayload()),
   'the held item': ({sent}) => eventsSent.itemHeld(sent)
 };
 
