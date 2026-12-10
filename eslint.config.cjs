@@ -124,8 +124,7 @@ const modulesOnly = {
   markup: {'no-restricted-syntax': [...markup['no-restricted-syntax'], aClass]}
 };
 const handMadeDispatch = {
-  selector: ':matches(CallExpression[callee.property.name="dispatchEvent"], CallExpression[callee.name="dispatchEvent"]) ' +
-    '> NewExpression',
+  selector: ':matches(CallExpression[callee.property.name="dispatchEvent"], CallExpression[callee.name="dispatchEvent"])',
   message: 'No hand-made event (scripts/review/tests.md): an event only the browser sends is a journey\'s.'
 };
 // No browser can be made to hand a page's control to its service worker late, except WebKit, by holding the worker
