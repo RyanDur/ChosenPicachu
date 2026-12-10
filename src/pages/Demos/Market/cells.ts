@@ -28,8 +28,6 @@ const priceChange = (traded?: Traded): Measure =>
 const averaged = (traded?: Traded): Measure =>
   has(traded) ? {display: money.dollarsAndCents(traded.vwap), value: traded.vwap} : dash;
 
-const isMeasure = (name: string): name is MeasureName => measureNames.some(known => known === name);
-
 export type LookbackMeasure = Measure & {key: Lookback};
 
 export type Measures = Readonly<{lookback: LookbackMeasure} & Record<NumberName, Measure>>;
@@ -87,11 +85,10 @@ const waiting: readonly Measures[] = tradeTotals.lookbacks.map(({lookback, name}
 type Cells = {
   measures: readonly {name: MeasureName; data: Measured}[];
   numberNames: readonly NumberName[];
-  isMeasure: (name: string) => name is MeasureName;
   seated: (rows: readonly Measures[]) => readonly Seated[];
   from: (aggregate: LookbackTotals) => Measures;
   markedAgainst: (was: Measures, now: Measures) => Measures;
   waiting: readonly Measures[];
 };
 
-export const cells: Cells = {measures, numberNames, isMeasure, seated, from, markedAgainst, waiting};
+export const cells: Cells = {measures, numberNames, seated, from, markedAgainst, waiting};
