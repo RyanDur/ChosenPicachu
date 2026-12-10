@@ -18,15 +18,6 @@ const nativeRecipe = async (): Promise<HTMLElement> => {
   return await dragSortTab.recipe();
 };
 
-const withBStillSlidingFromADrop = async (): Promise<void> => {
-  const feed = await listeningFeed();
-  render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=animated')} feed={feed}/>);
-  await feedIsSubscribed(feed);
-  await sortableList.arrived();
-  sortableList.carryPast('A', 'B');
-  sortableList.letGoInTheList('A');
-};
-
 describe('the sortable list demo', () => {
   test('should hold the sortable list in an exhibit named for its three items', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
@@ -142,89 +133,6 @@ describe('the sortable list demo', () => {
     expect(listControls.option('Keep')).toBeChecked();
     expect(listControls.option('Static')).toBeChecked();
     expect(demoPage.says('<KeepStaticList/>')).toBeVisible();
-  });
-
-  test('a drag the reader cancels puts the list back in the order it started in', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    sortableList.carryPast('A', 'B');
-
-    sortableList.cancel('A');
-
-    await waitFor(() => expect(sortableList.seats()).toEqual(['A', 'B', 'C']));
-  });
-
-  test('a drag the reader cancels says the item went back to where it started', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    sortableList.carryPast('A', 'B');
-
-    sortableList.cancel('A');
-
-    await waitFor(() => expect(sortableList.moveReport()).toHaveTextContent('A went back to 1 of 3'));
-  });
-
-  test('a drag carried back to where it started and canceled does not say the item went back', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    sortableList.carryPast('A', 'B');
-    sortableList.carryBackPast('B');
-
-    sortableList.cancel('A');
-
-    await waitFor(() => expect(sortableList.moveReport()).toHaveTextContent('A moved to 1 of 3'));
-  });
-
-  test('a drag canceled while its neighbor slides leaves the next drag free to cross', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=animated')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    sortableList.carryPast('A', 'B');
-    sortableList.cancel('A');
-
-    sortableList.carryPast('A', 'B');
-
-    await waitFor(() => expect(sortableList.seats()).toEqual(['B', 'A', 'C']));
-  });
-
-  test('a drag canceled where it started leaves a neighbor still sliding from the last drop', async () => {
-    await withBStillSlidingFromADrop();
-    sortableList.lift('C');
-    sortableList.cancel('C');
-
-    await sortableList.moveByKey('B', '{ArrowRight}');
-
-    expect(sortableList.moveReport()).toHaveTextContent('B stays at 1 of 3');
-  });
-
-  test('a drag that goes back leaves a neighbor still sliding from the last drop', async () => {
-    await withBStillSlidingFromADrop();
-    sortableList.lift('C');
-    sortableList.carryBackPast('A');
-    sortableList.cancel('C');
-
-    await sortableList.moveByKey('B', '{ArrowRight}');
-
-    expect(sortableList.moveReport()).toHaveTextContent('B stays at 1 of 3');
-  });
-
-  test('a drag let go in the list keeps the order the hover made', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-motion=static')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    sortableList.carryPast('A', 'B');
-
-    sortableList.letGoInTheList('A');
-
-    await waitFor(() => expect(sortableList.seats()).toEqual(['B', 'A', 'C']));
   });
 
   test('an arrow key walks an item past its neighbor, and back', async () => {

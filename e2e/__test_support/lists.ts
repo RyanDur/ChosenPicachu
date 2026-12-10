@@ -9,6 +9,7 @@ import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
 type Carried = {
   readonly carryOnTo: (onto: string) => Promise<void>;
   readonly drop: () => Promise<void>;
+  readonly letGoAwayFromTheList: () => Promise<void>;
 };
 
 type Pressed = {
@@ -110,7 +111,17 @@ export const sortableList = (page: Page) => {
           await page.mouse.move(there.x, there.y, {steps: 12});
           at = there;
         },
-        drop: letGoUntilTheDragEnds
+        drop: letGoUntilTheDragEnds,
+        // straight up or down out of the list, so the pointer crosses no other seat, to whichever side of the window
+        // has more room
+        letGoAwayFromTheList: async (): Promise<void> => {
+          const box = await boxOf(list, 'the list never stood');
+          const windowHeight = page.viewportSize()?.height ?? box.y + box.height;
+          const roomBelow = windowHeight - (box.y + box.height);
+          const away = roomBelow > box.y ? box.y + box.height + roomBelow / 2 : box.y / 2;
+          await page.mouse.move(at.x, away, {steps: 12});
+          await letGoUntilTheDragEnds();
+        }
       };
     },
     fingerOnTheGrip: async (item: string): Promise<Pressed> => {
