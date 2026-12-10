@@ -10,8 +10,8 @@ type Group = 'The list makes room' | 'An item that changes place';
 const {choose, chosen: _oneGroupOnly, ...exhibit} = dragExhibit<Choice, Result>({
   part: 'Sliding the neighbors',
   exhibit: 'The neighbor that slides',
-  verdict: 'what the crossed neighbor does',
-  how: 'how the crossed neighbor moves'
+  verdict: 'what the moved items do',
+  how: 'how the moved items move'
 });
 
 const chosenIn = async (group: Group): Promise<HTMLElement> =>
