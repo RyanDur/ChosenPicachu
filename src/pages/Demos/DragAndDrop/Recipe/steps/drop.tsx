@@ -30,8 +30,9 @@ export const AcceptTheDrop: FC = () => {
         whereItMayLand.name}</cite></DemoLink>, shows the one call that accepts a drop: the dragover handler
         calls <Mdn path="Web/API/Event/preventDefault">preventDefault</Mdn>. Here the handler calls it only while one of
         the list’s own items is held. <code className="monospaced">held</code> is the item of this list the reader is
-        holding, or nothing, and <code className="monospaced">accepts</code> says yes only when there is one. A link, a
-        file or an item from another list leaves <code className="monospaced">held</code> empty, so the browser
+        holding, with whether its drag image is taken yet, or nothing,
+        and <code className="monospaced">accepts</code> says yes only when there is one. A link, a file or an item from
+        another list leaves <code className="monospaced">held</code> empty, so the browser
         refuses it, as it refuses a drop on a list item by default.</Says>
       <Says>The list cancels <code className="monospaced">dragenter</code> as well
         as <code className="monospaced">dragover</code>. A drop target has to cancel both, or when the list moves an item
