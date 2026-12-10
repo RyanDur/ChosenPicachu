@@ -47,13 +47,13 @@ describe('the neighbor that slides', () => {
   test('should open with the item sliding there', async () => {
     render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
 
-    expect(await slidingTheNeighbors.chosen()).toHaveAccessibleName('slides there');
+    expect(await slidingTheNeighbors.chosenIn('An item that changes place')).toHaveAccessibleName('slides there');
   });
 
   test('should keep the item jumping there in the address, so a copied link opens the same way', async () => {
     render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
 
-    await slidingTheNeighbors.anItemThatChangesPlace('jumps there');
+    await slidingTheNeighbors.choose('jumps there');
 
     expect(appAddress.search()).toHaveTextContent('?demos-changes-place=jumps');
   });
@@ -61,7 +61,78 @@ describe('the neighbor that slides', () => {
   test('should open with the item jumping there from a link that chose it', async () => {
     render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-changes-place=jumps')}/>);
 
-    expect(await slidingTheNeighbors.chosen()).toHaveAccessibleName('jumps there');
+    expect(await slidingTheNeighbors.chosenIn('An item that changes place')).toHaveAccessibleName('jumps there');
+  });
+
+  test('should open with the list making room as we hover', async () => {
+    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+
+    expect(await slidingTheNeighbors.chosenIn('The list makes room')).toHaveAccessibleName('as we hover');
+  });
+
+  test('should keep the list making room on the drop in the address, so a copied link opens the same way', async () => {
+    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+
+    await slidingTheNeighbors.choose('on the drop');
+
+    expect(appAddress.search()).toHaveTextContent('?demos-makes-room=drop');
+  });
+
+  test('should open with the list making room on the drop when the reader chose it in an earlier part', async () => {
+    render(<TestApp at={demosAt('drag-and-drop/the-item-left-behind', '?demos-makes-room=drop')}/>);
+
+    await pageFoot.follow('Next: 6. Sliding the neighbors');
+
+    expect(await slidingTheNeighbors.chosenIn('The list makes room')).toHaveAccessibleName('on the drop');
+  });
+
+  test('should say every item whose place changed slides there together, when the list slides on the drop', async () => {
+    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop')}/>);
+
+    expect(await slidingTheNeighbors.verdict())
+      .toHaveTextContent(/^Drop an item on another: every item whose place changed slides there together\.$/);
+  });
+
+  test('should say the new order is there on the next frame, when the list jumps on the drop', async () => {
+    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop&demos-changes-place=jumps')}/>);
+
+    expect(await slidingTheNeighbors.verdict())
+      .toHaveTextContent(/^Drop an item on another: the new order is there on the next frame\.$/);
+  });
+
+  test('should tell how the items move in other words once the list slides on the drop', async () => {
+    render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
+    const asWeHover = (await slidingTheNeighbors.how()).textContent;
+
+    await slidingTheNeighbors.choose('on the drop');
+
+    expect((await slidingTheNeighbors.how()).textContent).not.toBe(asWeHover);
+  });
+
+  test('should say what a reader who asks for less motion sees, when the list slides on the drop', async () => {
+    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop')}/>);
+
+    expect(await slidingTheNeighbors.resultLine('For a reader who asks for less motion:')).toBeInTheDocument();
+  });
+
+  test('should say nothing of less motion, when the list jumps on the drop', async () => {
+    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop&demos-changes-place=jumps')}/>);
+
+    await slidingTheNeighbors.verdict();
+
+    expect(await slidingTheNeighbors.resultLine('For a reader who asks for less motion:')).not.toBeInTheDocument();
+  });
+
+  test('should mark what sliding on the drop adds to the script', async () => {
+    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop')}/>);
+
+    expect(await slidingTheNeighbors.marksInTheScript()).not.toEqual([]);
+  });
+
+  test('should mark nothing in the script when the list jumps on the drop', async () => {
+    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop&demos-changes-place=jumps')}/>);
+
+    expect(await slidingTheNeighbors.marksInTheScript()).toEqual([]);
   });
 
   test('should say the neighbor slides into the place we left, when it slides', async () => {
@@ -82,7 +153,7 @@ describe('the neighbor that slides', () => {
     render(<TestApp at={demosAt(slidingTheNeighborsAt)}/>);
     const sliding = (await slidingTheNeighbors.how()).textContent;
 
-    await slidingTheNeighbors.anItemThatChangesPlace('jumps there');
+    await slidingTheNeighbors.choose('jumps there');
 
     expect((await slidingTheNeighbors.how()).textContent).not.toBe(sliding);
   });

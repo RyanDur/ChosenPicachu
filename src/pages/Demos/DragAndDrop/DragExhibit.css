@@ -9,6 +9,12 @@
     padding: var(--base-x-2);
   }
 
+  .two-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--base-x-2);
+  }
+
   .events-sent {
     display: grid;
     row-gap: calc(var(--base) / 2);

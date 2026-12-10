@@ -32,6 +32,9 @@ const stillAndPlain =
 const makingRoom =
   {accepts: true, movesBy: 'nothing', makesRoom: true, readsOnDragOver: true, slidesTheMoved: false} as const;
 
+const movingOnTheDrop =
+  {...stillAndPlain, accepts: true, movesBy: 'the held item', fadesTheLifted: true, instruction: acrossItsNeighbor} as const;
+
 export const whatTheListDoes: Record<ThreeItemsBehavior, WhatTheListDoes> = {
   'refuses the drop': {...stillAndPlain, accepts: false, movesBy: 'nothing'},
   'takes the drop': {...stillAndPlain, accepts: true, movesBy: 'nothing'},
@@ -56,5 +59,9 @@ export const whatTheListDoes: Record<ThreeItemsBehavior, WhatTheListDoes> = {
     instruction: acrossItsNeighbor
   },
   'makes room as we hover, the crossed neighbor jumping':
-    {...makingRoom, marksTheQuarters: false, fadesTheLifted: true, instruction: acrossItsNeighbor}
+    {...makingRoom, marksTheQuarters: false, fadesTheLifted: true, instruction: acrossItsNeighbor},
+  'moves on the drop, every moved item sliding':
+    {...movingOnTheDrop, slidesTheMoved: true},
+  'moves on the drop, every moved item jumping':
+    {...movingOnTheDrop, slidesTheMoved: false}
 };
