@@ -153,7 +153,8 @@
 }
 
 .display-figure {
-  font-size: var(--base-x-10);
+  --figure-size: var(--base-x-10);
+  font-size: var(--figure-size);
 }
 
 .glyph-icon {
