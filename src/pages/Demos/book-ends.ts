@@ -8,9 +8,11 @@ const behind = (topic: DemoTopics, partBefore: Maybe<Beside>): Behind => {
   return {whenThere: show => before.map(show).orElse(null)};
 };
 
+const lastPartSaid: Onward = {kind: 'last-part-said'};
+
 const onward = (topic: DemoTopics, partAfter: Maybe<Beside>): Ahead => {
   const after = partAfter.or(() => demoTab.next(topic).map((next): Beside => ({kind: 'tab', topic: next})))
-    .map((beside): Onward => beside).orElse({kind: 'last-part-said'});
+    .map((beside): Onward => beside).orElse(lastPartSaid);
   return {whenThere: show => show(after)};
 };
 
