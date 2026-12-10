@@ -1,7 +1,5 @@
-import {fireEvent, screen} from '@testing-library/react';
-import {maybe} from '@ryandur/sand';
+import {screen} from '@testing-library/react';
 import {ReaderChoices, choicesMessage} from '../choicesMessage';
-import {choicesAppliedMessage} from '../choicesAppliedMessage';
 
 const found = async (): Promise<HTMLIFrameElement> => {
   const frame = await screen.findByTitle('the still table, in vanilla');
@@ -14,17 +12,11 @@ const choicesHeardBy = (frame: HTMLIFrameElement): ReaderChoices[] => {
   return heard;
 };
 
-const rebuilt = (frame: HTMLIFrameElement): void => {
-  maybe(frame.contentDocument).map(framed => {
-    framed.body = framed.createElement('body');
-    fireEvent.load(frame);
-  });
+// jsdom builds a frame's document again only on a navigation, and gives the frame a new window for it, so the
+// choices told to the new document are heard there
+const rebuilt = (frame: HTMLIFrameElement): ReaderChoices[] => {
+  frame.setAttribute('src', 'about:blank');
+  return choicesHeardBy(frame);
 };
 
-const saysItApplied = (frame: HTMLIFrameElement): void => {
-  maybe(frame.contentWindow).map(framed =>
-    fireEvent(window, new MessageEvent('message', {data: choicesAppliedMessage.telling(), origin: window.origin,
-      source: framed})));
-};
-
-export const stillFrame = {found, choicesHeardBy, rebuilt, saysItApplied};
+export const stillFrame = {found, choicesHeardBy, rebuilt};

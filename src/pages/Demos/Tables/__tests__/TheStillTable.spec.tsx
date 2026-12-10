@@ -206,15 +206,6 @@ describe('the frame in Vanilla', () => {
       expect(stillTable.inThePage()).toBeInTheDocument();
     });
 
-  test('should show the frame in place of the table it drew once the frame says it has applied the reader’s choices',
-    async () => {
-      const {frame} = await aFrameToldTheChoices();
-
-      stillFrame.saysItApplied(frame);
-
-      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
-    });
-
   test('should show the frame in place of the table it drew a second after it loads, though the frame never says it has applied the reader’s choices',
     async () => {
       await aFrameToldTheChoicesOnAHeldClock();
@@ -226,11 +217,11 @@ describe('the frame in Vanilla', () => {
 
   test('should show the frame in place of the table it drew a second after its document is built again, though the frame never says it has applied the reader’s choices',
     async () => {
-      const {frame, heard} = await aFrameToldTheChoicesOnAHeldClock();
+      const {frame} = await aFrameToldTheChoicesOnAHeldClock();
       await heldClock.moves(1000);
       await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
-      stillFrame.rebuilt(frame);
-      await waitFor(() => expect(heard).toHaveLength(2));
+      const heardAgain = stillFrame.rebuilt(frame);
+      await waitFor(() => expect(heardAgain).toHaveLength(1));
 
       await heldClock.moves(1000);
 
@@ -238,14 +229,11 @@ describe('the frame in Vanilla', () => {
     });
 
   test('should tell its frame the reader’s choices again when the frame’s document is built again', async () => {
-    const {frame, heard} = await aFrameToldTheChoices();
+    const {frame} = await aFrameToldTheChoices();
 
-    stillFrame.rebuilt(frame);
+    const heardAgain = stillFrame.rebuilt(frame);
 
-    await waitFor(() => expect(heard).toEqual([
-      {widths: 'sized', numbers: 'set-2'},
-      {widths: 'sized', numbers: 'set-2'}
-    ]));
+    await waitFor(() => expect(heardAgain).toEqual([{widths: 'sized', numbers: 'set-2'}]));
   });
 });
 

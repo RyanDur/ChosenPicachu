@@ -46,6 +46,9 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
 
 export const stillTables = {
   react: (page: Page) => stillTableOf({page, world: 'react', holder: page, shown: tableIn(page)}),
-  vanilla: (page: Page) => stillTableOf({page, world: 'vanilla', holder: page.getByTitle(frameTitle).contentFrame(),
-    shown: page.getByTitle(frameTitle)})
+  vanilla: (page: Page) => ({
+    ...stillTableOf({page, world: 'vanilla', holder: page.getByTitle(frameTitle).contentFrame(),
+      shown: page.getByTitle(frameTitle)}),
+    drawnInThePage: tableIn(page)
+  })
 };
