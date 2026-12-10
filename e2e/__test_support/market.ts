@@ -16,6 +16,9 @@ export const market = (page: Page) => ({
   keepsItsFeedQuiet: async (): Promise<void> => {
     await page.routeWebSocket(/ws-feed/, () => undefined);
   },
+  keepsQuiet: async (): Promise<void> => {
+    await page.route(history, () => undefined);
+  },
   refuses: async (): Promise<void> => {
     await page.route(history, route => route.fulfill({status: 500, json: []}));
   },

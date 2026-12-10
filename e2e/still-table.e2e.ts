@@ -58,6 +58,32 @@ test('a reader of the still table in Vanilla who asks for other numbers finds th
   await expect(thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
 });
 
+test('a reader of the still table in Vanilla whose market refuses no longer sees the line saying so once they ask for other numbers', async ({page}) => {
+  await market(page).refuses();
+  await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
+  await siteFrame(page).hydrated();
+  const {refusal, thisHour, showOtherNumbers} = stillTables.vanilla(page);
+  await expect(refusal).toBeVisible();
+
+  await showOtherNumbers();
+
+  await expect(thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
+  await expect(refusal).toBeHidden();
+});
+
+test('a reader of the still table in Vanilla whose market is still quiet is told it is no longer busy once they ask for other numbers', async ({page}) => {
+  await market(page).keepsQuiet();
+  await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
+  await siteFrame(page).hydrated();
+  const {table, thisHour, showOtherNumbers} = stillTables.vanilla(page);
+  await expect(table).toHaveAttribute('aria-busy', 'true');
+
+  await showOtherNumbers();
+
+  await expect(thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
+  await expect(table).toHaveAttribute('aria-busy', 'false');
+});
+
 test('a reader of Order the rows by a measure in Vanilla finds the market’s numbers, whatever set the address carries',
   async ({page}) => {
     await market(page).answers();
