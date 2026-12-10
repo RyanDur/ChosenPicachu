@@ -8,7 +8,7 @@ export const StepsOneAtATime: FC<PropsWithChildren> = ({children}) => {
     <CountedSteps>
       <summary className={foldBarLook}>
         <hgroup className={foldCardLook}>
-          <Title className="paragraph bold" id={titleId}>The steps, one at a time</Title>
+          <Title className="paragraph bold pretty-wrapped" id={titleId}>The steps, one at a time</Title>
           <StepTally/>
         </hgroup>
       </summary>

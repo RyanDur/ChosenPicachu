@@ -15,7 +15,7 @@ export const Story: FC<Told> = ({titleId, can, soThat, children, open}) => {
       <CountedSteps>
         <summary className={foldBarLook}>
           <hgroup className={foldCardLook}>
-            <Can className="can paragraph bold" id={titleId}>{can}</Can>
+            <Can className="can paragraph bold pretty-wrapped" id={titleId}>{can}</Can>
             <p className="so-that paragraph italic muted-ink">so that {soThat}</p>
             <StepTally/>
           </hgroup>
