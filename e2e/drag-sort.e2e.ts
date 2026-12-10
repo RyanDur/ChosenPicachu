@@ -47,6 +47,19 @@ test('a list keeps the order it made for a carried item let go the moment it cro
   await expect(list.moveReport).toHaveText('A moved to 2 of 3');
 });
 
+test('a list keeps the order it made for a carried item let go in the gap between two items, and says where it landed', async ({page}) => {
+  await page.goto('demos/drag-and-drop/');
+  const list = sortableList(page);
+  const carried = await list.carry('A', 'B');
+  await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
+  await expect.poll(list.atRest).toBe(true);
+
+  await carried.letGoInTheGap();
+
+  await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
+  await expect(list.moveReport).toHaveText('A moved to 2 of 3');
+});
+
 test('a drag let go away from the list puts the item back where it started, and says so', async ({page}) => {
   await page.goto('demos/drag-and-drop/');
   const list = sortableList(page);

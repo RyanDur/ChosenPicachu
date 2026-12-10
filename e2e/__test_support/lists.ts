@@ -12,6 +12,7 @@ import {middleOf} from './middleOf';
 type Carried = {
   readonly carryOnTo: (onto: string) => Promise<void>;
   readonly drop: () => Promise<void>;
+  readonly letGoInTheGap: () => Promise<void>;
   readonly letGoAwayFromTheList: () => Promise<void>;
 };
 
@@ -105,6 +106,15 @@ export const sortableList = (page: Page) => {
           pointer = there;
         },
         drop: letGoUntilTheDragEnds,
+        letGoInTheGap: async (): Promise<void> => {
+          const first = await boxOf(items.first(), 'the first item never stood');
+          const second = await boxOf(items.nth(1), 'the second item never stood');
+          const gap = {x: (first.x + first.width + second.x) / 2, y: first.y + first.height / 2};
+          await page.mouse.move(gap.x, gap.y, {steps: 12});
+          await nudgeUntilADragoverIsHeard(page, list, 'at itself',
+            [0, 1, 0, 1, 0, 1, 0, 1].map(nudge => ({x: gap.x, y: gap.y + nudge})));
+          await letGoUntilTheDragEnds();
+        },
         letGoAwayFromTheList: async (): Promise<void> => {
           const box = await boxOf(list, 'the list never stood');
           const listBottom = box.y + box.height;
