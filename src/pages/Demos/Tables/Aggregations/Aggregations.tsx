@@ -15,12 +15,12 @@ import {dials} from '../../ReaderSettings';
 
 const LiveTable: FC<PropsWithChildren> = ({children}) => {
   const dispatch = useMarketDispatch();
-  const kept = useColumnsKept();
+  const orderKept = useColumnsKept();
   const columns = useMarketRead(marketReads.columns);
   const rows = useMarketRead(marketReads.rows);
   return <TheEagerTableHandlers value={{
-    onColumnMoved: kept.moved,
-    onColumnLanded: kept.landed,
+    onColumnMoved: orderKept.moved,
+    onColumnLanded: orderKept.landed,
     onSorted: ({column, direction}) => dispatch(arrangements.sorted(column, direction)),
     onRowMoved: ({row, to, standing}) => dispatch(arrangements.rowMoved(row, to, standing))
   }}>

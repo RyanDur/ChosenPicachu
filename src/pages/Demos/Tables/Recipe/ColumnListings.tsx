@@ -158,11 +158,11 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(arrangedColumnsTableSource,
-        '<Headers onColumnMoved={columns.moved} onColumnLanded={columns.landed}>',
-        '<Headers onColumnMoved={columns.moved} onColumnLanded={columns.landed}>')}/></PieceCode>
+        '<Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>',
+        '<Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>')}/></PieceCode>
       <PieceNote when="Runs each time a column changes places.">The page’s answer. When the table says a column moved,
-        the page passes the move to <code className="monospaced">columns.moved</code>. When the move lands, on the drop
-        or on the key, it passes the new order to <code className="monospaced">columns.landed</code>.</PieceNote>
+        the page passes the move to <code className="monospaced">orderKept.moved</code>. When the move lands, on the drop
+        or on the key, it passes the new order to <code className="monospaced">orderKept.landed</code>.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(columnsKeptSource, 'export const useColumnsKept')}/></PieceCode>

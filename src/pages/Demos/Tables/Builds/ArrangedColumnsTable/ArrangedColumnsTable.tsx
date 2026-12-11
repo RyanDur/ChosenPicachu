@@ -10,7 +10,7 @@ import '../still-table.css';
 import '../../ticking.css';
 
 export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
-  const columns = useColumnsKept();
+  const orderKept = useColumnsKept();
   const rows = useMarketRead(marketReads.rowsInLookbackOrder);
   const sortable = useDragSortable(useMarketRead(marketReads.columnsAsMoved), cells.seated(rows));
   return <section aria-label="live aggregations" className="still-table ticking contained focus-ringed" tabIndex={0}>
@@ -18,7 +18,7 @@ export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
       <table id="live-aggregations" className={sortable.className}>
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
-          <Headers onColumnMoved={columns.moved} onColumnLanded={columns.landed}>
+          <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>
             <Column column="lookback" className="lookback">lookback</Column>
             <DraggableColumn column="trades" className="trades">trades</DraggableColumn>
             <DraggableColumn column="buys" className="buys">buys</DraggableColumn>
