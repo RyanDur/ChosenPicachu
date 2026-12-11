@@ -220,6 +220,9 @@ const carriedTo = (drag: ColumnDrag, to: Destination): ColumnDrag =>
 const carried = (state: TableState, column: string, to: Destination): TableState =>
   dragOfColumn(state, column).map(drag => ({...state, drag: carriedTo(drag, to)})).orElse(state);
 
+const placeInHand = (state: TableState, column: string): Maybe<number> =>
+  dragOfColumn(state, column).map(drag => drag.orderInHand.indexOf(column));
+
 const landing = (drag: ColumnDrag): Maybe<readonly string[]> =>
   arrangements.reordered(orderAtLift(drag), drag.orderInHand) ? some(drag.orderInHand) : nothing();
 
@@ -270,6 +273,7 @@ export const tableState = {
   drift,
   orderAtLift,
   dragOfColumn,
+  placeInHand,
   carried,
   landing,
   ground,

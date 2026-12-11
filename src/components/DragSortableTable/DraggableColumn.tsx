@@ -45,7 +45,6 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const seat = useTableRead(tableReads.seatOfColumn(column));
   const drift = useTableRead(tableReads.driftOfColumn(column));
   const settling = useTableRead(tableReads.settlingOfColumnIn(column, order));
-  const count = useTableRead(tableReads.columnCount);
   const travels = useTableRead(tableReads.columnTravels(column));
   const movable = useHydrated() && travels;
 
@@ -61,9 +60,9 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     }
   };
   const beside = (neighbor: string, bounds: Survey): void => {
-    const to = survey.interior(order.indexOf(neighbor), count);
     dispatch(tableActions.columnMovedBeside(column, neighbor, bounds.columnWidths, order));
-    maybe(onColumnMoved).map(tellMoved => tellMoved({column, to}));
+    tableState.placeInHand(tableNow(), column)
+      .map(to => maybe(onColumnMoved).map(tellMoved => tellMoved({column, to})));
   };
 
   const lift = (grab: Grab): void => dispatch(tableActions.lifted({axis: 'column', held: column}, grab));

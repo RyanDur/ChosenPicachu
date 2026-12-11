@@ -215,6 +215,17 @@ describe('a held column', () => {
     expect(landingOf(crossed)).toEqual([]);
   });
 
+  test('tells the page each crossing at its place in hand, so the page shows the order it would land on', () => {
+    const crossingBuys = tableActions.columnMovedBeside('trades', 'buys', widths, order);
+    const once = tableReducer(heldTrades, crossingBuys);
+    const twice = tableReducer(once, crossingBuys);
+    const thrice = tableReducer(twice, crossingBuys);
+    const page = [once, twice, thrice].reduce<readonly string[]>((shown, crossed) =>
+      tableState.placeInHand(crossed, 'trades').map(to => arrangements.movedTo(shown, 'trades', to)).orElse(shown), order);
+
+    expect(page).toEqual(tableState.dragOfColumn(thrice, 'trades').map(drag => drag.orderInHand).orElse([]));
+  });
+
   test('lands nowhere when it was only pressed', () => {
     expect(landingOf(heldTrades)).toEqual([]);
   });
