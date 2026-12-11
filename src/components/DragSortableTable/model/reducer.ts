@@ -68,7 +68,7 @@ const columnWalked = (state: TableState, walk: ColumnWalk): TableState => {
   const {name, to, widths, order} = walk;
   const from = order.indexOf(name);
   const told = to === from ? state : {...state, report: {about: 'column' as const, name, landedAt: to, outOf: order.length}};
-  const shoved = columnsShoved(tableState.carried(told, name, () => to), walk);
+  const shoved = columnsShoved(told, walk);
   const over = survey.distanceCrossed(order, widths, from, to);
   return tableState.unsettle(shoved, {axis: 'column', held: name}, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
 };

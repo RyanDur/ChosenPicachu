@@ -200,12 +200,6 @@ describe('a held column', () => {
     expect(landingOf(crossed)).toEqual(['lookback', 'buys', 'sells', 'trades', 'change']);
   });
 
-  test('lands on the order a walk made while it was held', () => {
-    const walked = tableReducer(heldTrades, tableActions.columnWalkedTo('trades', 3, widths, order));
-
-    expect(landingOf(walked)).toEqual(['lookback', 'buys', 'sells', 'trades', 'change']);
-  });
-
   test('lands nowhere when its crossings bring it back to where it was grabbed', () => {
     const crossed = [
       tableActions.columnMovedBeside('trades', 'buys', widths, order),
