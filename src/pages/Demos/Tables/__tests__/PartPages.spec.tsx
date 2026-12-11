@@ -132,6 +132,15 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titles(theNeed)).toHaveLength(1);
   });
 
+  test('the need’s page should link the grip and its arrow keys to the drag sort tab’s keyboard part', async () => {
+    render(<TestApp at={theNeedsPage}/>);
+
+    await tablesTab.place();
+
+    expect(demoPage.linksToPageIn(tablesTab.buildsOn(), demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
+      .toEqual([['drag sort tab', demosAt('drag-and-drop/the-same-moves-from-the-keyboard')]]);
+  });
+
   test('the need’s page should link each tab it builds on to that tab', async () => {
     render(<TestApp at={theNeedsPage}/>);
 
@@ -139,7 +148,6 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(demoPage.linksToTabsIn(tablesTab.buildsOn())).toEqual([
       ['charts tab', demosAt('charts')],
-      ['drag sort tab', demosAt('drag-and-drop')],
       ['z-index tab', demosAt('z-index')],
       ['accordions tab', demosAt('accordions')]
     ]);

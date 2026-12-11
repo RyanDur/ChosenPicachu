@@ -7,6 +7,9 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {maybeTaughtAt} from '@pages/Demos/Charts';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import './StartWithTheNeed.css';
+import {dragSortBook} from '@pages/Demos/DragAndDrop';
+
+const keyboardPart = dragSortBook.theSameMovesFromTheKeyboard.address;
 
 const headingLook = 'caption uppercase';
 
@@ -50,8 +53,8 @@ export const StartWithTheNeed: FC = () => {
       <p className="paragraph">Most of what this table needs is already built, so this tab points to it and does not go
         through it again. The live feed and the trades are from the <TabLink to={DemoTopics.charts}>charts
           tab</TabLink>, and Maybe from its <DemoLink to={maybeTaughtAt}>Open a socket part</DemoLink>.
-        The drag is from the <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink>. The popover,
-        the top layer, and React with its component, state and event are from
+        The grip and its arrow keys are from the <DemoLink to={keyboardPart}>drag sort tab</DemoLink>. The
+        popover, the top layer, and React with its component, state and event are from
         the <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink>. So is reading what someone said for what it
         asks, from the z-index part <ZIndexPartLink part="lets-build-this-feature"/>, where each phrase becomes a clue
         that commits the build to an element. Here each phrase becomes a need, which names no element yet. A class

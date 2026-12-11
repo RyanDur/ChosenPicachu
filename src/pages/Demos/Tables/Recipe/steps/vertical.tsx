@@ -1,11 +1,13 @@
-import {TabLink} from '@pages/Demos/TabLink';
-import {DemoTopics} from '@pages/Demos';
 import {FC} from 'react';
 import {carve, Codes, lines, Reveal, Sample, Says, Snippet, Step, StepHeading, Want, Words} from '../../../Recipe';
 import {useControls} from '../../../Controls';
 import {Term} from '../Term';
 import {sources} from './sources';
 import {dials} from '../../../ReaderSettings';
+import {dragSortBook} from '@pages/Demos/DragAndDrop';
+import {DemoLink} from '@pages/Demos/DemoLink';
+
+const keyboardPart = dragSortBook.theSameMovesFromTheKeyboard.address;
 
 export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({rowSource, buildSource}) => {
   const {world} = useControls();
@@ -19,7 +21,7 @@ export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({row
     </Words>
     <Reveal>
       <Says>Rows reuse the machinery the columns built, with three substitutions. The grip is a
-        real button, like the <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink>’s grip, so the pointer
+        real button, like the <DemoLink to={keyboardPart}>drag sort tab</DemoLink>’s grip, so the pointer
         has a target and the keyboard will later get one for free. The survey learns row heights at lift, measured
         once like everything else. And rowUnder reports which seat sits under the pointer, columnUnder turned
         vertical. Both start from laidFrom, which lays the seats end to end from a first edge, so each seat knows
