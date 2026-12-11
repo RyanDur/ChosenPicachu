@@ -286,6 +286,13 @@ describe('the open a socket part', () => {
     expect(await openASocket.heldTrades()).toBeInTheDocument();
   });
 
+  test('shows the code that holds the trades and hands them to the store, from the files it comes from', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.heldTradesSampleFiles())
+      .toEqual(['Market/live-trades.ts on GitHub', 'Market/marketSlice.ts on GitHub']);
+  });
+
   test('sends the reader to the Tables tab’s live table, which the same store feeds', async () => {
     render(<TestApp at={theSocketPage}/>);
 

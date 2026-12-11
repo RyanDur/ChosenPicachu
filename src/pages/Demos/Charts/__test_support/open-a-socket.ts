@@ -55,5 +55,7 @@ export const openASocket = {
   followInHeldTrades: async (link: string): Promise<void> =>
     userEvent.click(within(await theHeldTrades()).getByRole('link', {name: link})),
   heldTrades: theHeldTrades,
+  heldTradesSampleFiles: async (): Promise<string[]> =>
+    within(await theHeldTrades()).getAllByRole('link', {name: /on GitHub$/}).map(link => link.textContent),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit())
 };
