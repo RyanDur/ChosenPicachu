@@ -71,7 +71,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
         tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
-        columnsMovedMessage.heard(data).map(columns => keepLanding(columnOrder.read(columns)));
+        columnsMovedMessage.heard(data).map(columns => keepLanding(columnOrder.readKnown(columns)));
         if (choicesAppliedMessage.heard(data)) {
           dispatch(tableFrameChange.choicesApplied());
         }
