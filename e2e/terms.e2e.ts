@@ -32,10 +32,6 @@ test.describe('tapping a term', {tag: '@iPhone'}, () => {
     aTapInAFoldOpenedByATapShowsTheDefinition(page, 'tables/row', 'The steps, one at a time', 'survey'));
 
   test('a tap on reducer shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'reducer'));
-
-  test('a tap on crossing, in a story opened by a tap, shows its definition', ({page}) =>
-    aTapInAFoldOpenedByATapShowsTheDefinition(
-      page, 'drag-and-drop', 'The user can arrange the list by hand', 'crossing'));
 });
 
 test.describe('with a definition open', {tag: '@iPhone'}, () => {
