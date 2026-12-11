@@ -43,22 +43,22 @@ describe('the charts parts list', () => {
       await chartsDesk.findChartList()])).toEqual([]);
   });
 
-  test('should say on its tab that the nine parts take about 45 minutes', async () => {
+  test('should say on its tab that the nine parts take about 47 minutes', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(await demoPage.findSays('Nine parts, about 45 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Nine parts, about 47 minutes.')).toBeInTheDocument();
   });
 
-  test('should give the price line its minutes, as 8 min', async () => {
+  test('should give the price line its minutes, as 9 min', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
     const entry = partsIndex.entryOf(await partsIndex.find(), 'Price line');
 
-    expect(explanation.saying(entry, '8 min')).toBeInTheDocument();
+    expect(explanation.saying(entry, '9 min')).toBeInTheDocument();
   });
 
   test('should say under candles what its part is about', async () => {
