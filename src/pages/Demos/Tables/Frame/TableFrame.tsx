@@ -65,12 +65,12 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const chosenForTheTable = useChosenForTheTable();
   const dispatchHeard = useFramedTableTold().dispatch;
   const page = usePage();
-  const {keepLanding} = useColumnOrder();
+  const {keepFramedLanding} = useColumnOrder();
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
         tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
-        columnsMovedMessage.heard(data).map(columns => keepLanding(columnOrder.readKnown(columns)));
+        columnsMovedMessage.heard(data).map(columns => keepFramedLanding(columnOrder.readKnown(columns)));
         if (choicesAppliedMessage.heard(data)) {
           dispatch(tableFrameChange.choicesApplied());
         }
@@ -78,7 +78,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     };
     page.addEventListener('message', hearing);
     return () => page.removeEventListener('message', hearing);
-  }).orElse(() => undefined), [frame, dispatchHeard, page, keepLanding]);
+  }).orElse(() => undefined), [frame, dispatchHeard, page, keepFramedLanding]);
 
   const tellTheFrame = useCallback((told: Chose | ColumnsChosen): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
