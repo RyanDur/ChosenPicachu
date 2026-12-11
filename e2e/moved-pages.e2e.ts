@@ -139,6 +139,39 @@ test('a link saved to one story while the address named another lands on the par
     await expect(page.getByRole('heading', {level: 2, name: 'Read the market in a table'})).toBeVisible();
   });
 
+test('a link saved with the drag sort tab\'s retired origin lands on The item left behind, the item kept as the link saved it',
+  async ({page}) => {
+    await page.goto('demos/drag-and-drop/?demos-origin=keep');
+
+    await expect(page).toHaveURL(/\/demos\/drag-and-drop\/the-item-left-behind\/\?demos-left-behind=stays$/);
+    await expect(page.getByRole('radio', {name: 'stays'})).toBeChecked();
+  });
+
+test('a link saved to the drag sort tab\'s retired keyboard story lands on The same moves from the keyboard',
+  async ({page}) => {
+    await page.goto('demos/drag-and-drop/#native-keyboard-story');
+
+    await expect(page).toHaveURL(/\/demos\/drag-and-drop\/the-same-moves-from-the-keyboard\/$/);
+    await expect(page.getByRole('heading', {level: 2, name: 'The same moves from the keyboard'})).toBeVisible();
+  });
+
+test('a link saved to the drag sort tab\'s retired held-in-state step lands on Making room', async ({page}) => {
+  await page.goto('demos/drag-and-drop/#step-held-in-state');
+
+  await expect(page).toHaveURL(/\/demos\/drag-and-drop\/making-room\/$/);
+  await expect(page.getByRole('heading', {level: 2, name: 'Making room: as we hover, or on the drop'})).toBeVisible();
+});
+
+test('a link saved to a retired station of the drag sort tab lands at the top of part 1, the fragment dropped',
+  async ({page}) => {
+    await page.goto('demos/drag-and-drop/#station-2');
+
+    await expect(page).toHaveURL(/\/demos\/drag-and-drop\/$/);
+    await siteFrame(page).hydrated();
+    await twoFramesLater(page);
+    expect(await documentScrollY(page)).toBe(0);
+  });
+
 type ScrolledBeforeItsScript = {readonly scrolledTo: number; readonly release: () => Promise<boolean>};
 
 const scrolledBeforeItsScriptRuns = async (page: Page, address: string): Promise<ScrolledBeforeItsScript> => {
