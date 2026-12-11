@@ -1,6 +1,6 @@
 import {Path} from 'react-router';
 import * as schema from 'schemawax';
-import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {matchOn, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {addressQuery, DecodedChoices} from '@navigation/search-params';
 import {retiring} from '../retiring';
 import type {Mover} from '../movers';
@@ -21,9 +21,11 @@ const retiredMotion = schema.literalUnion('animated', 'static');
 
 const originKey = 'demos-origin';
 
-const retiredOrigin = schema.literalUnion('keep', 'hide');
+const origins = ['keep', 'hide'] as const;
 
-const leftBehindFor: Record<schema.Output<typeof retiredOrigin>, LeftBehind> = {keep: 'stays', hide: 'fades'};
+const retiredOrigin = schema.literalUnion(...origins);
+
+const matchOrigin = matchOn([...origins]);
 
 const atTheTop = (pathname: string): Path => ({pathname, search: '', hash: ''});
 
@@ -63,13 +65,17 @@ const makingRoomIfLazy = (decoded: DecodedChoices): Maybe<Path> =>
 const jumpingThereIfStatic = (decoded: DecodedChoices): Maybe<Path> =>
   staticWasChosen(decoded) ? some(jumpingThere) : nothing();
 
+const theItemLeftBehind = (leftBehind: LeftBehind): Path => ({
+  pathname: dragSortBook.theItemLeftBehind.address,
+  search: addressQuery.fromChoices({[leftBehindSetting.key]: leftBehind}),
+  hash: ''
+});
+
 const itemLeftBehindAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
-  maybe(Object.entries(leftBehindFor).find(([origin]) => origin === decoded[originKey]))
-    .map(([, leftBehind]): Path => ({
-      pathname: dragSortBook.theItemLeftBehind.address,
-      search: addressQuery.fromChoices({[leftBehindSetting.key]: leftBehind}),
-      hash: ''
-    }));
+  maybe(retiredOrigin.decode(decoded[originKey])).mBind(origin => matchOrigin(origin, {
+    keep: (): Path => theItemLeftBehind('stays'),
+    hide: (): Path => theItemLeftBehind('fades')
+  }));
 
 const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(atTheTop);
 
