@@ -154,4 +154,11 @@ describe('a link to the drag sort tab’s retired keyboard story', () => {
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt(fromTheKeyboardAt));
     expect(appAddress.fragment()).toBe('');
   });
+
+  test('should open part 7 even when the link also carries the item kept or hidden', async () => {
+    const from = demosAt('drag-and-drop', '?demos-origin=keep');
+    render(<TestApp at={`${from}#native-keyboard-story`}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(fromTheKeyboardAt));
+  });
 });

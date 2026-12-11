@@ -262,4 +262,11 @@ describe('a link to the drag sort tab’s retired step on the item held in state
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt));
     expect(appAddress.fragment()).toBe('');
   });
+
+  test('should open part 4 as it opens, even when the link also carries the lazy pace', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=lazy');
+    render(<TestApp at={`${from}#step-held-in-state`}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt));
+  });
 });
