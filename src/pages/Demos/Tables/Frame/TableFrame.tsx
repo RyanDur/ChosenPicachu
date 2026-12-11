@@ -38,6 +38,8 @@ const measured = (frame: HTMLIFrameElement, body: HTMLElement, dispatch: (change
 };
 
 export const TableFrame: FC<PropsWithChildren> = ({children}) => {
+  const chosenForTheTable = useChosenForTheTable();
+  const dispatchHeard = useFramedTableTold().dispatch;
   const {title, assembled, movesColumns} = useContext(TableFrameSource);
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
@@ -57,13 +59,13 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   })).orElse(() => undefined), [frame, body]);
 
   useEffect(() => maybe(body).map(() => {
-    const giveUp = setTimeout(() => dispatch(tableFrameChange.gaveUpWaiting()),
-      millisecondsTheFrameHasToApplyTheChoices);
+    const giveUp = setTimeout(() => {
+      dispatch(tableFrameChange.gaveUpWaiting());
+      dispatchHeard(frameHeardChange.stood());
+    }, millisecondsTheFrameHasToApplyTheChoices);
     return () => clearTimeout(giveUp);
-  }).orElse(() => undefined), [body]);
+  }).orElse(() => undefined), [body, dispatchHeard]);
 
-  const chosenForTheTable = useChosenForTheTable();
-  const dispatchHeard = useFramedTableTold().dispatch;
   const page = usePage();
   const {keepFramedLanding} = useColumnOrder();
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
@@ -73,6 +75,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
         columnsMovedMessage.heard(data).map(columns => keepFramedLanding(columnOrder.readKnown(columns)));
         if (choicesAppliedMessage.heard(data)) {
           dispatch(tableFrameChange.choicesApplied());
+          dispatchHeard(frameHeardChange.stood());
         }
       }
     };
@@ -103,7 +106,9 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       style={has(height) ? {'--stage-block-size': `${height}px`} : undefined}
       onLoad={({currentTarget}) => bodyOf(currentTarget).map(frameBody => {
         dispatch(tableFrameChange.loaded(currentTarget, frameBody));
-        dispatchHeard(frameHeardChange.stood());
+        if (chosenForTheTable.settledWhen(false)) {
+          dispatchHeard(frameHeardChange.stood());
+        }
         measured(currentTarget, frameBody, dispatch);
       })}
       srcDoc={frameMarkup}/>}
