@@ -60,17 +60,23 @@ const scripts: Record<LeftBehind, Line[]> = {
 
 const useLeftBehind = () => useExhibitStep(leftBehindSetting.key, choices, 'fades');
 
-type CodeBehind = {
-  whenThere: (shown: (paths: readonly string[]) => ReactNode) => ReactNode;
+type Shown<Answer> = {
+  whenThere: (shown: (answer: Answer) => ReactNode) => ReactNode;
 };
 
-const theCodeBehind: Record<LeftBehind, Maybe<readonly string[]>> = {
+const shownFor = <Answer,>(answers: Record<LeftBehind, Maybe<Answer>>) => (whatItDoes: LeftBehind): Shown<Answer> => ({
+  whenThere: shown => answers[whatItDoes].map(shown).orElse(null)
+});
+
+const codeBehind = shownFor<readonly string[]>({
   stays: nothing(),
   fades: some([hideItemPath, fadingPath])
-};
+});
 
-const codeBehind = (whatItDoes: LeftBehind): CodeBehind => ({
-  whenThere: shown => theCodeBehind[whatItDoes].map(shown).orElse(null)
+const whyItFades = shownFor<string>({
+  stays: nothing(),
+  fades: some('the item stays in the page and keeps its place, because some browsers end a drag when the item it ' +
+    'started from disappears.')
 });
 
 export const TheItemWeLifted: FC = () => {
@@ -93,8 +99,7 @@ export const TheItemWeLifted: FC = () => {
         {codeBehind(whatItDoes).whenThere(paths => <WorkingCode paths={paths}/>)}
         <Verdict aria-label="what the lifted item does">{verdict}</Verdict>
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
-        {whatItDoes === 'fades' && <ResultLine label="Why it fades and does not go:">the item stays in the page and
-          keeps its place, because some browsers end a drag when the item it started from disappears.</ResultLine>}
+        {whyItFades(whatItDoes).whenThere(why => <ResultLine label="Why it fades and does not go:">{why}</ResultLine>)}
         <FromTheKeyboard/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
