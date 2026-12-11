@@ -11,7 +11,7 @@ export type TableTold = {
 
 type Told = {readonly type: 'tableTold'; readonly told: TableTold};
 
-const measureOf = ({left, columnWidths}: Survey): GrabMeasure => ({left, widths: Object.values(columnWidths)});
+const measureOf = ({inset, columnWidths}: Survey): GrabMeasure => ({left: inset, widths: Object.values(columnWidths)});
 
 const of = (arrangement: readonly string[], {drag, report}: TableState): TableTold => ({
   arrangement,

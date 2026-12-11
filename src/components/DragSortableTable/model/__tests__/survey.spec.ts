@@ -5,7 +5,7 @@ describe('the pointer vocabulary', () => {
   const order = ['lookback', 'trades', 'buys', 'change'];
   const across = (columnWidths: Record<string, number>) => {
     const width = Object.values(columnWidths).reduce((sum, each) => sum + each, 0);
-    return survey.columnUnder(order, {left: 0, top: 0, width, height: 100, columnWidths});
+    return survey.columnUnder(order, {left: 0, inset: 0, top: 0, width, height: 100, columnWidths});
   };
 
   it('switches with an even neighbor only once the pointer is a quarter into it', () => {
@@ -24,7 +24,7 @@ describe('the pointer vocabulary', () => {
 
   it('finds the row under the pointer when a row had no height measured at the lift', () => {
     const under = survey.rowUnder(['day', 'week', 'month'], {
-      left: 0, top: 0, width: 400, height: 100, columnWidths: {}, rowHeights: {day: 50, month: 50}
+      left: 0, inset: 0, top: 0, width: 400, height: 100, columnWidths: {}, rowHeights: {day: 50, month: 50}
     });
 
     expect(under(200, 90, 'day').orNull()).toBe('month');

@@ -7,15 +7,15 @@ const heldSince = (columnWidths: Record<string, number>) => ({
   ...tableState.resting,
   drag: {
     axis: 'column' as const, held: 'trades',
-    survey: {left: 31.6, top: 0, width: 600, height: 200, columnWidths, rowHeights: {}},
+    survey: {left: 213.2, inset: 24.4, top: 0, width: 600, height: 200, columnWidths, rowHeights: {}},
     box: {x: 0, y: 0, width: 80}, origin: {x: 0, y: 0}, drift: {x: 0, y: 0}, orderInHand: arrangement
   }
 });
 
 describe('what the table tells the page', () => {
-  test('holds the widths measured at the grab in the order the columns had then', () => {
+  test('holds the widths measured at the grab in the order the columns had then, and the table’s inset from its section', () => {
     expect(tableTold.of(arrangement, heldSince({lookback: 120.4, buys: 79.5, trades: 80.2})).measured)
-      .toEqual({left: 31.6, widths: [120.4, 79.5, 80.2]});
+      .toEqual({left: 24.4, widths: [120.4, 79.5, 80.2]});
   });
 
   test('holds no measure while no header is held', () => {
