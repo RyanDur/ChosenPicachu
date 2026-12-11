@@ -39,6 +39,8 @@ import columnOrderHookPath from '../useColumnOrder.ts?path';
 import landedEntryPath from '../landedEntry.ts?path';
 import readerArrivedPath from '../useReaderArrived.ts?path';
 import chosenColumnsPath from '../chosenColumns.ts?path';
+import choicesMessagePath from '../choicesMessage.ts?path';
+import choicesAppliedPath from '../choicesAppliedMessage.ts?path';
 import columnsMovedPath from '../columnsMovedMessage.ts?path';
 import tableFramePath from '../Frame/TableFrame.tsx?path';
 import readersChoicesPath from '../useReadersChoices.ts?path';
@@ -328,8 +330,9 @@ const workingCode: Record<World, readonly string[]> = {
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
     stillCssPath, tickingCssPath],
   vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
-    chosenColumnsPath, columnsMovedPath, tableFramePath, columnOrderHookPath, landedEntryPath, readerArrivedPath,
-    orderTraversedSource.path, readersChoicesPath, columnOrderPath, frameColumnsSource.path,
+    chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, inItsWorldPath, tableFramePath,
+    columnOrderHookPath, landedEntryPath, readerArrivedPath, orderTraversedSource.path, readersChoicesPath,
+    columnOrderPath, frameColumnsSource.path,
     reportSource.path, sortableCss.path, stillCssPath, tickingCssPath, frameHtml.path]
 };
 
