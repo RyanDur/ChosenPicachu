@@ -47,7 +47,18 @@ const rowsShoved = (state: TableState, {row, heights, standing, to}: RowPassage)
     {toward: to > from ? 'up' : 'down', by: maybe(heights[row]).orElse(0)});
 };
 
+const neighborAfter = (arranged: readonly string[], name: string, neighbor: string): boolean =>
+  arranged.indexOf(neighbor) > arranged.indexOf(name);
+
+const crossedAlready = (state: TableState, {name, neighbor, order}: ColumnBeside): boolean =>
+  tableState.dragOfColumn(state, name)
+    .map(({orderInHand}) => neighborAfter(orderInHand, name, neighbor) !== neighborAfter(order, name, neighbor))
+    .orElse(false);
+
 const columnBeside = (state: TableState, beside: ColumnBeside): TableState => {
+  if (crossedAlready(state, beside)) {
+    return state;
+  }
   const {name, neighbor, order} = beside;
   const carried = tableState.carried(state, name, inHand => survey.interior(inHand.indexOf(neighbor), inHand.length));
   return columnsShoved(carried, {...beside, to: survey.interior(order.indexOf(neighbor), order.length)});

@@ -215,15 +215,18 @@ describe('a held column', () => {
     expect(landingOf(crossed)).toEqual([]);
   });
 
-  test('tells the page each crossing at its place in hand, so the page shows the order it would land on', () => {
+  test('moves its order in hand once when a crossing is told twice against the order the page last showed', () => {
     const crossingBuys = tableActions.columnMovedBeside('trades', 'buys', widths, order);
-    const once = tableReducer(heldTrades, crossingBuys);
-    const twice = tableReducer(once, crossingBuys);
-    const thrice = tableReducer(twice, crossingBuys);
-    const page = [once, twice, thrice].reduce<readonly string[]>((shown, crossed) =>
-      tableState.placeInHand(crossed, 'trades').map(to => arrangements.movedTo(shown, 'trades', to)).orElse(shown), order);
+    const twice = [crossingBuys, crossingBuys].reduce(tableReducer, heldTrades);
 
-    expect(page).toEqual(tableState.dragOfColumn(thrice, 'trades').map(drag => drag.orderInHand).orElse([]));
+    expect(landingOf(twice)).toEqual(['lookback', 'buys', 'trades', 'sells', 'change']);
+  });
+
+  test('tells the page each crossing at its place in hand, so the page shows the order it would land on', () => {
+    const crossed = tableReducer(heldTrades, tableActions.columnMovedBeside('trades', 'buys', widths, order));
+    const page = tableState.placeInHand(crossed, 'trades').map(to => arrangements.movedTo(order, 'trades', to)).orElse(order);
+
+    expect(page).toEqual(tableState.dragOfColumn(crossed, 'trades').map(drag => drag.orderInHand).orElse([]));
   });
 
   test('lands nowhere when it was only pressed', () => {
