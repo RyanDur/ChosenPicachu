@@ -1,3 +1,3 @@
 export {EagerTable} from './EagerTable';
-export {TheEagerTableContents} from './theEagerTableContents';
+export {TheEagerTableDealt} from './theEagerTableDealt';
 export {TheEagerTableHandlers} from './theEagerTableHandlers';

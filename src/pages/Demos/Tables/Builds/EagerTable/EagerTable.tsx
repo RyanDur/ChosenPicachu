@@ -4,14 +4,14 @@ import {cells} from '../../../Market';
 import {DirectionWord} from '../../DirectionWord';
 import {tableReports, tableReads} from '@components/DragSortableTable/model';
 import {TheEagerTableHandlers} from './theEagerTableHandlers';
-import {TheEagerTableContents} from './theEagerTableContents';
+import {TheEagerTableDealt} from './theEagerTableDealt';
 
 type Props = PropsWithChildren<{
   caption: string;
 }>;
 
 export const EagerTable: FC<Props> = ({caption, children}) => {
-  const {columns, rows} = useContext(TheEagerTableContents);
+  const {columns, rows} = useContext(TheEagerTableDealt);
   const {onColumnMoved, onColumnLanded, onSorted, onRowMoved} = useContext(TheEagerTableHandlers);
   const sortable = useDragSortable(columns, cells.seated(rows));
   return <DragSortable value={sortable}>
