@@ -5,13 +5,17 @@ import {carve, lines, Mdn, Snippet} from '../../Recipe';
 import periodSource from '@pages/Demos/Market/periods.ts?sample';
 import periodMenuSource from '../PeriodMenu.tsx?sample';
 import {periodChoiceHeadingId} from '../periodChoiceHeadingId';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {chartsBook} from '../charts-book';
 
 export const PeriodChoice: FC = () => <section aria-labelledby={periodChoiceHeadingId} className="exhibit-telling">
   <h3 id={periodChoiceHeadingId} className="sub-title bold">Let the trader choose the period</h3>
   <p className="paragraph">A trader watching the last few minutes and one reading the whole week are asking different
     questions. The trader picks the period, and everything on the chart follows it.</p>
-  <p className="paragraph">The period menu sits on the chart. It is a <Mdn path="Web/API/Popover_API">popover</Mdn>, the
-    kind of menu taught in the z-index part <PartLink part="why-the-popover-wins"/>.</p>
+  <p className="paragraph">The period menu sits on the <DemoLink to={chartsBook.address('price')}>price line</DemoLink> and
+    the <DemoLink to={chartsBook.address('candles')}>candle chart</DemoLink>, later in the book. It is a <Mdn
+    path="Web/API/Popover_API">popover</Mdn>, the kind of menu taught in the z-index part <PartLink
+    part="why-the-popover-wins"/>.</p>
   <p className="paragraph">Each period has a length of time, a bucket length for a candle, and its own spacing for the
     marks on the time axis. The chart keeps the candles that opened within the period’s length of the newest one, so it
     holds at most the length divided by the bucket. The hour has candles of a minute, at most 60 of them, marked every
@@ -20,7 +24,7 @@ export const PeriodChoice: FC = () => <section aria-labelledby={periodChoiceHead
   <p className="paragraph">Choosing a period fetches the past again at that period’s candle size.</p>
   <p className="paragraph">When a reader first arrives, the page is already drawn, made when the site was built, and its
     script hasn’t run yet. The browser could open the menu then, since a popover needs no script, but choosing a period
-    needs the script, so until then the button is disabled. <code className="monospaced">useHydrated()</code> answers
+    needs the script, so until then the menu’s button is disabled. <code className="monospaced">useHydrated()</code> answers
     false until the page’s script first runs, and true from then on.</p>
   <p className="paragraph">The choice is written into the address, in its <code
     className="monospaced">demos-charts</code> value, so a link opens the chart at the same period. <code
