@@ -26,6 +26,7 @@ import arrowsSource from '@components/DragSortableTable/model/arrows.ts?sample';
 import tableStatePath from '@components/DragSortableTable/model/table-state.ts?path';
 import reducerPath from '@components/DragSortableTable/model/reducer.ts?path';
 import tableNowPath from '@components/DragSortableTable/useTableNow.ts?path';
+import dragSortablePath from '@components/DragSortableTable/useDragSortable.ts?path';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import rowSource from '@components/DragSortableTable/Row.tsx?sample';
@@ -161,8 +162,7 @@ const scriptPieces: Record<World, ReactNode> = {
         and an arrow key walks it one place. Its keydown claims only the left and right arrows, with preventDefault, so
         the page does not scroll and every other key keeps its use. An anchored column does not walk, a walk stops short
         of the anchors, and the column and the one it passes both slide into their new seats. A key walk or a release
-        hands the new order to <code className="monospaced">onColumnLanded</code>, but only when it differs from the
-        order the move began with. While the pointer holds a column, the arrow keys move no column, so only one gesture
+        hands the new order to <code className="monospaced">onColumnLanded</code>, but only when it differs from the order the move began with. If the page’s order changes while the column is held, as on a Back, the table lets the column go and the release hands nothing. While the pointer holds a column, the arrow keys move no column, so only one gesture
         changes the order at a time.</PieceNote>
     </Piece>
     <Piece>
@@ -246,12 +246,10 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(eagerSource, 'const drop = (')
       ]}/></PieceCode>
       <PieceNote when="Runs each time a column changes places, and once more when the pointer is let go.">When a
-        neighbor gives way. <code className="monospaced">columnBeside</code> works out the place beside the
-        neighbor. <code className="monospaced">columnShoving</code> sends a <code
+        neighbor gives way. <code className="monospaced">columnBeside</code> works out the place beside the neighbor and records the crossing in the table’s own store, which moves the order in hand. <code className="monospaced">columnShoving</code> sends a <code
         className="monospaced">column-moved</code> event from the table, then shoves the columns it passed, so they
         slide. When the pointer is let go, or a key walk ends, the table raises <code
-        className="monospaced">column-landed</code>, but only when the order differs from the one the move began
-        with. While the pointer holds a column, the arrow keys move no column, so only one gesture changes the order at
+        className="monospaced">column-landed</code>, but only when the order differs from the one the move began with. If the page’s order changes while the column is held, the table lets it go and raises nothing. While the pointer holds a column, the arrow keys move no column, so only one gesture changes the order at
         a time.</PieceNote>
     </Piece>
     <Piece>
@@ -329,9 +327,9 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
 const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource, travelSource, arrowsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...[...sharedCode, draggableColumnSource].map(({path}) => path), tableNowPath, tableStatePath, reducerPath,
-    arrangedColumnsTableSource.path, inItsWorldPath, columnsKeptSource.path, columnOrderHookPath, columnOrderPath,
-    landedEntryPath, readerArrivedPath, orderTraversedSource.path,
+  react: [...[...sharedCode, draggableColumnSource].map(({path}) => path), tableNowPath, dragSortablePath,
+    tableStatePath, reducerPath, arrangedColumnsTableSource.path, inItsWorldPath, columnsKeptSource.path,
+    columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath, orderTraversedSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
     stillCssPath, tickingCssPath],
   vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
