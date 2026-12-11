@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useContext, useEffect, useReducer} from 'react';
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useEnvironment} from '@environment';
-import {usePageMessages} from '@page';
+import {usePage} from '@page';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {tableFrame} from './table-frame';
 import {TableFrameSource} from './table-frame-source';
@@ -63,7 +63,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
 
   const chosenForTheTable = useChosenForTheTable();
   const dispatchHeard = useFramedTableTold().dispatch;
-  const page = usePageMessages();
+  const page = usePage();
   const {keepLanding} = useColumnOrder();
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
