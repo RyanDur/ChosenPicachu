@@ -33,6 +33,7 @@ import marketReadsSource from '../../Market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../Builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
 import columnsKeptSource from '../useColumnsKept.ts?sample';
 import inItsWorldPath from '../ArrangedColumnsTableInItsWorld.tsx?path';
+import columnOrderPath from '../columnOrder.ts?path';
 import frameColumnsSource from '../Frame/Vanilla/table/columns.ts?sample';
 import framedColumnsSource from '../Frame/Vanilla/framedColumns.ts?sample';
 import frameHtml from '../Builds/ArrangedColumnsTable/Vanilla/arranged-columns-table.html?sample';
@@ -293,11 +294,12 @@ const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySour
 
 const workingCode: Record<World, readonly string[]> = {
   react: [...[...sharedCode, draggableColumnSource, arrangedColumnsTableSource].map(({path}) => path),
-    inItsWorldPath,
+    inItsWorldPath, columnsKeptSource.path, columnOrderPath,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
     stillCssPath, tickingCssPath],
   vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
-    frameColumnsSource.path, reportSource.path, sortableCss.path, stillCssPath, tickingCssPath, frameHtml.path]
+    columnOrderPath, frameColumnsSource.path, reportSource.path, sortableCss.path, stillCssPath, tickingCssPath,
+    frameHtml.path]
 };
 
 export const ColumnListings: FC = () => {
