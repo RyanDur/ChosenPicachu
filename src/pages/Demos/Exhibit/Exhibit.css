@@ -2,10 +2,6 @@
     display: grid;
     justify-self: stretch;
 
-    & > :not(.button) {
-        padding: var(--base-x-2) var(--base-x-3);
-    }
-
     & > .button {
         justify-self: start;
         margin: 0 var(--base-x-3) var(--base-x-2);
@@ -28,4 +24,8 @@
             }
         }
     }
+}
+
+.exhibit > :not(.button, .table-frame), .exhibit-part {
+    padding: var(--base-x-2) var(--base-x-3);
 }

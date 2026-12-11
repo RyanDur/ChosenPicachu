@@ -127,7 +127,9 @@ const markupPieces: Record<World, ReactNode> = {
       <PieceCode><InkedLines label="HTML" lines={carve.between(stillHtml, '<section aria-label', '<caption')}/>
       </PieceCode>
       <PieceNote when={'Its class follows the widths choice, and its aria-busy says whether numbers are still on their '
-        + 'way.'}>The table, inside a section the style sheet sizes it by. <ClassGloss/> A screen reader says
+        + 'way.'}>The table, inside a section the style sheet sizes it by. <ClassGloss/> <code
+          className="monospaced">exhibit-part</code> gives the section the padding every part of an exhibit gets, so the
+        table sits where the React build’s does. A screen reader says
         the caption when its reader enters the table, and the class <code className="monospaced">off-screen</code> keeps
         it out of sight. <code className="monospaced">tabindex="0"</code> lets a keyboard reach the section, to scroll a
         table wider than the page. <code className="monospaced">aria-busy</code> tells a screen reader the numbers
