@@ -38,10 +38,23 @@ const columnPartInReact: Stage = {
   holder: page => tablesCard(page).card
 };
 
-const toldTerms = ['The arrangement the store holds:', 'Measured at the grab:', 'The move report, which a screen reader announces:'];
+const menuPart: readonly Stage[] = [
+  {name: 'react', at: '/ChosenPicachu/demos/tables/menu/?demos-world=react', holder: page => tablesCard(page).card},
+  {name: 'vanilla', at: '/ChosenPicachu/demos/tables/menu/?demos-world=vanilla', holder: page => tablesCard(page).vanillaFrame}
+];
 
-const toldLine = (page: Page, label: string): Locator =>
-  page.getByRole('region', {name: 'A column the trader can move'}).getByRole('definition').nth(toldTerms.indexOf(label));
+const columnToldTerms = ['The arrangement the store holds:', 'Measured at the grab:', 'The move report, which a screen reader announces:'];
+
+const rowsToldTerms = ['The arrangement the store holds:', 'The order the read hands the table:', 'Measured at the grab:',
+  'The move report, which a screen reader announces:'];
+
+const toldLineIn = (page: Page, exhibit: string, terms: readonly string[], label: string): Locator =>
+  page.getByRole('region', {name: exhibit}).getByRole('definition').nth(terms.indexOf(label));
+
+const toldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A column the trader can move', columnToldTerms, label);
+
+const rowsToldLine = (page: Page, label: string): Locator =>
+  toldLineIn(page, 'A table that keeps its rows in order', rowsToldTerms, label);
 
 const stagesWith = (dials: string): readonly Stage[] =>
   stages.map(stage => ({...stage, name: `${stage.name}, ${dials}`, at: `${stage.at}&${dials}`}));
@@ -62,5 +75,7 @@ export const tableWorlds = {
   opened,
   columnPart,
   columnPartInReact,
-  toldLine
+  menuPart,
+  toldLine,
+  rowsToldLine
 };
