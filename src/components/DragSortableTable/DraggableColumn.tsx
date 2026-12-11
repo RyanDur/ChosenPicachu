@@ -3,7 +3,7 @@ import {maybe} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {useHeaderEvents} from './useHeaderEvents';
 import {useTableDispatch} from './useTableDispatch';
-import {useTableHeld} from './useTableHeld';
+import {useTableNow} from './useTableNow';
 import {useTableRead} from './useTableRead';
 import {
   arrangements,
@@ -32,7 +32,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   ...th
 }) => {
   const dispatch = useTableDispatch();
-  const held = useTableHeld();
+  const tableNow = useTableNow();
   const {onColumnMoved, onColumnLanded} = useHeaderEvents();
   const order = useTableRead(tableReads.order);
   const standing = useTableRead(tableReads.standing);
@@ -72,7 +72,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     travel.eager(survey.columnUnder(order, held.survey), column, neighbor => beside(neighbor, held.survey))(moving);
   };
   const release = (): void => {
-    maybe(held().drag).mBind(tableState.landing).map(landed);
+    maybe(tableNow().drag).mBind(tableState.landing).map(landed);
     settling.map(settled => dispatch(tableActions.dropped({axis: 'column', held: column}, settled, {name: column, order})));
   };
 
