@@ -12,10 +12,10 @@ const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
 
 export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingId} className="exhibit-telling">
   <h3 id={heldTradesHeadingId} className="sub-title bold">Hold the trades, and hand them to the store in batches</h3>
-  <p className="paragraph">The trades that pass the checks reach the store, the one place the page keeps the
-    market’s state, in batches: one on the next frame the browser draws after trades arrive, one
-    as soon as {capWritten} trades are held, which in practice happens only while the tab is hidden and draws nothing,
-    and one with whatever is left when the feed closes.</p>
+  <p className="paragraph">The trades that pass the checks wait in <code className="monospaced">batch</code> and go
+    to the store, the one the charts and the live table read, in batches. One goes on the next frame the browser draws
+    after trades arrive. One goes as soon as {capWritten} trades are held, which in practice happens only while the
+    tab is hidden and draws nothing. The last goes with whatever is left when the feed closes.</p>
   <p className="paragraph">In the code below, <code className="monospaced">cap</code> keeps the newest {capWritten} trades
     for the charts to draw, the number the result above keeps. The same store also holds every trade of the last hour,
     and the last delivery, how many trades it held and the newest of them, for <DemoLink to={liveTableAt}>the Tables

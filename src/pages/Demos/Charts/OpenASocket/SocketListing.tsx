@@ -40,8 +40,8 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
       className="monospaced">map</code> for one that returns a plain value. <code
       className="monospaced">orElse</code> gives back what the Maybe holds, or the value you pass it when it holds
       nothing. Receive doesn’t need it, since a message that held nothing is simply not kept. Only a trade is held for
-      the page, which <DemoLink to={chartsBook.address(chartsBook.openASocket)}
-      heading={heldTradesHeadingId}>the section below</DemoLink> explains.</PieceNote>
+      the page, as explained below in <DemoLink to={chartsBook.address(chartsBook.openASocket)}
+      heading={heldTradesHeadingId}>how the trades are held and handed to the store</DemoLink>.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS"
