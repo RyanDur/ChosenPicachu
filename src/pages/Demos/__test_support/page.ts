@@ -55,7 +55,6 @@ export const demoPage = {
   part: (name: string): HTMLElement => screen.getByRole('region', {name}),
   findExhibit: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTabMounts),
   kindHeardIn: (exhibit: HTMLElement, kind: string): boolean => not(isInaccessible(within(exhibit).getByText(kind))),
-  title: (name: string): HTMLElement => screen.getByRole('heading', {name}),
   findTitle: (name: string): Promise<HTMLElement> => screen.findByRole('heading', {name}, untilTheTabMounts),
   partTitle: (name: string): HTMLElement => screen.getByRole('heading', {name, level: 2}),
   linkIn: (holder: HTMLElement, name: string): HTMLElement => within(holder).getByRole('link', {name}),
