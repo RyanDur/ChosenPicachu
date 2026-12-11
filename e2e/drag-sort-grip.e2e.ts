@@ -35,6 +35,7 @@ test('on the keyboard part, the list keeps following a carried item back across 
   const carried = await list.carry('A', 'C');
   await expect(list.heard).toHaveText('A moved to 3 of 3');
 
+  await expect.poll(list.atRest).toBe(true);
   await carried.carryOnTo('C');
 
   await expect(list.heard).toHaveText('A moved to 2 of 3');
@@ -81,6 +82,7 @@ test('on the keyboard part, a drag carried back to where it started and let go a
   const list = sortableList(page);
   const carried = await list.carry('A', 'B');
   await expect(list.heard).toHaveText('A moved to 2 of 3');
+  await expect.poll(list.atRest).toBe(true);
   await carried.carryOnTo('B');
   await expect(list.heard).toHaveText('A moved to 1 of 3');
 

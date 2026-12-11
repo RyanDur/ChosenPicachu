@@ -31,6 +31,7 @@ test('a list keeps following a carried item back across a neighbor, so the drag 
   const carried = await list.carry('A', 'C');
   await expect(list.moveReport).toHaveText('A moved to 3 of 3');
 
+  await expect.poll(list.atRest).toBe(true);
   await carried.carryOnTo('C');
 
   await expect(list.moveReport).toHaveText('A moved to 2 of 3');
@@ -77,6 +78,7 @@ test('a drag carried back to where it started and let go away from the list does
   const list = sortableList(page);
   const carried = await list.carry('A', 'B');
   await expect(list.moveReport).toHaveText('A moved to 2 of 3');
+  await expect.poll(list.atRest).toBe(true);
   await carried.carryOnTo('B');
   await expect(list.moveReport).toHaveText('A moved to 1 of 3');
 
