@@ -5,7 +5,7 @@ import {measuresFor} from '../../Aggregations/__test_support';
 import {Column, DragSortable, useDragSortable} from '@components/DragSortableTable';
 import {arrangements} from '@components/DragSortableTable/model';
 import {arrangedView} from '@pages/Demos/Market';
-import {EagerTable, TheEagerTableHandlers} from '../EagerTable';
+import {EagerTable, TheEagerTableContents, TheEagerTableHandlers} from '../EagerTable';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {liveTable} from '../__test_support/table';
 
@@ -28,8 +28,12 @@ const Page: FC<{rows: readonly Measures[]}> = ({rows}) => {
     onSorted: ({column, direction}) => dispatch(arrangements.sorted(column, direction)),
     onRowMoved: ({row, to, standing: shownStanding}) => dispatch(arrangements.rowMoved(row, to, shownStanding))
   }}>
-    <EagerTable caption="live aggregations" columns={arrangedView.columnsOf(arranged)}
-      rows={arrangedView.rowsOf(arranged, rows)}/>
+    <TheEagerTableContents value={{
+      columns: arrangedView.columnsOf(arranged),
+      rows: arrangedView.rowsOf(arranged, rows)
+    }}>
+      <EagerTable caption="live aggregations"/>
+    </TheEagerTableContents>
   </TheEagerTableHandlers>;
 };
 

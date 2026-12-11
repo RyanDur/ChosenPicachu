@@ -4,7 +4,7 @@ import {coinbase} from '@pages/Demos/Market/coinbase';
 import {cells, marketActions, marketReads, marketStore} from '@pages/Demos/Market';
 import {broadcast, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
-import {EagerTable} from '../../Builds/EagerTable';
+import {EagerTable, TheEagerTableContents} from '../../Builds/EagerTable';
 import {tableShape, vanillaFrame} from '../__test_support';
 
 describe('the two worlds deal the same table', () => {
@@ -15,7 +15,9 @@ describe('the two worlds deal the same table', () => {
 
   it('the frame markup stands exactly as the react table renders', () => {
     const rows = tradeTotals.perLookback([]).map(cells.from);
-    const {unmount} = render(<EagerTable caption="live aggregations" columns={cells.measures} rows={rows}/>);
+    const {unmount} = render(<TheEagerTableContents value={{columns: cells.measures, rows}}>
+      <EagerTable caption="live aggregations"/>
+    </TheEagerTableContents>);
     const react = tableShape.read(document.body);
     unmount();
 
@@ -31,7 +33,10 @@ describe('the two worlds deal the same table', () => {
     const store = marketStore();
     [first, second].forEach(frame =>
       coinbase.decodeTrade(frame).map(trade => store.dispatch(marketActions.tradesArrived([trade]))));
-    const {unmount} = render(<EagerTable caption="live aggregations" columns={cells.measures} rows={marketReads.rows(store.state)}/>);
+    const shown = {columns: cells.measures, rows: marketReads.rows(store.state)};
+    const {unmount} = render(<TheEagerTableContents value={shown}>
+      <EagerTable caption="live aggregations"/>
+    </TheEagerTableContents>);
     const react = tableShape.read(document.body);
     unmount();
 

@@ -1,17 +1,17 @@
 import {FC, PropsWithChildren, useContext} from 'react';
 import {Body, Cell, Column, DraggableColumn, DragSortable, Headers, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
-import {Measured, Measures, cells} from '../../../Market';
+import {cells} from '../../../Market';
 import {DirectionWord} from '../../DirectionWord';
-import {TableColumn, tableReports, tableReads} from '@components/DragSortableTable/model';
+import {tableReports, tableReads} from '@components/DragSortableTable/model';
 import {TheEagerTableHandlers} from './theEagerTableHandlers';
+import {TheEagerTableContents} from './theEagerTableContents';
 
 type Props = PropsWithChildren<{
   caption: string;
-  columns: readonly TableColumn<Measured>[];
-  rows: readonly Measures[];
 }>;
 
-export const EagerTable: FC<Props> = ({caption, columns, rows, children}) => {
+export const EagerTable: FC<Props> = ({caption, children}) => {
+  const {columns, rows} = useContext(TheEagerTableContents);
   const {onColumnMoved, onColumnLanded, onSorted, onRowMoved} = useContext(TheEagerTableHandlers);
   const sortable = useDragSortable(columns, cells.seated(rows));
   return <DragSortable value={sortable}>
