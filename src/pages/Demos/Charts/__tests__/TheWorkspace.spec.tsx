@@ -41,13 +41,6 @@ describe('the workspace part', () => {
     expect(demoPage.linksToTabsIn(await theWorkspacePart.find())).toContainEqual(['Z-index tab', demosAt('z-index')]);
   });
 
-  test('should link the drag sort tab’s part on making room, whose items move by their grip', async () => {
-    render(<TestApp at={chartPageAt('the-workspace')}/>);
-
-    expect(demoPage.linksToPageIn(await theWorkspacePart.find(), demosAt('drag-and-drop/making-room')))
-      .toEqual([['Drag sort tab', demosAt('drag-and-drop/making-room')]]);
-  });
-
   test('should link the drag sort tab’s part that moves its items by the arrow keys', async () => {
     render(<TestApp at={chartPageAt('the-workspace')}/>);
 

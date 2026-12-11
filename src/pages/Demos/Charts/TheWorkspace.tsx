@@ -40,11 +40,11 @@ export const TheWorkspace: FC = () => {
             puts the charts they want to compare, in the order they want to read them.</p>
           <p className="paragraph">We build it from parts the earlier tabs have already built, so this part does not go
             through them again. The + button opens a menu, and we built one in
-            the <TabLink to={DemoTopics.zIndex}>Z-index tab</TabLink>. Each chart moves by its grip, as the items in
-            the <DemoLink to={dragSortBook.makingRoom.address}>Drag sort tab</DemoLink> do. A chart swaps by its own
-            rule, though: once the pointer has moved a third of the held chart’s height from a mark, and the mark
-            moves to the pointer after each swap. Charts differ in height, so a quarter of the way into a neighbor
-            would swap a tall chart straight back under a still pointer. The arrow keys move it too, as that tab’s
+            the <TabLink to={DemoTopics.zIndex}>Z-index tab</TabLink>. Each chart moves by its grip, as the items on
+            the drag sort tab do. A chart swaps by its own rule, though: once the pointer has moved a third of the
+            held chart’s height from a mark, and the mark moves to the pointer after each swap. Charts differ in
+            height, so a quarter of the way into a neighbor would swap a tall chart straight back under a still
+            pointer. The arrow keys move it too, as that tab’s
             part “<DemoLink to={keyboardPart}>The same moves from the keyboard</DemoLink>” teaches, and a screen
             reader hears where it went, as it does there.</p>
           <p className="paragraph">Delete or Backspace removes the chart in focus, unless it is the only one on the
