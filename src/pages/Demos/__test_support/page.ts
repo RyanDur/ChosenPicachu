@@ -59,6 +59,7 @@ export const demoPage = {
   partTitle: (name: string): HTMLElement => screen.getByRole('heading', {name, level: 2}),
   linkIn: (holder: HTMLElement, name: string): HTMLElement => within(holder).getByRole('link', {name}),
   linksNamedIn: (holder: HTMLElement, name: string): HTMLElement[] => within(holder).queryAllByRole('link', {name}),
+  followIn: async (holder: HTMLElement, name: string): Promise<void> => userEvent.click(within(holder).getByRole('link', {name})),
   followFirst: async (name: string): Promise<void> => userEvent.click(within(screen.getByRole('main')).getAllByRole('link', {name})[0]),
   says: (told: string | RegExp): HTMLElement => screen.getByText(told),
   findSays: (told: string | RegExp): Promise<HTMLElement> => screen.findByText(told, {}, untilTheTabMounts),
