@@ -1,5 +1,4 @@
 import {Exchange} from '../../../../Market';
-import exhibitCss from '../../../../Exhibit/Exhibit.css?frame';
 import stillCss from '../../still-table.css?frame';
 import partCss from '../../../StillTablePart.css?frame';
 import stillHtml from './still-table.html?raw';
@@ -9,8 +8,7 @@ import {frameScaffold} from '../../../Frame';
 import {stillTableFrame} from './still-table-frame';
 
 const sheets: readonly Sheet[] = [
-  ...siteSheets, {name: 'Exhibit.css', css: exhibitCss}, {name: 'still-table.css', css: stillCss},
-  {name: 'StillTablePart.css', css: partCss}
+  ...siteSheets, {name: 'still-table.css', css: stillCss}, {name: 'StillTablePart.css', css: partCss}
 ];
 
 export const stillFrame = {

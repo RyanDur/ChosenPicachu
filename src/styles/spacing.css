@@ -38,6 +38,8 @@
   --base-x-60: 48rem;
   --base-x-172_5: 138rem;
 
+  --edge-room: var(--base-x-2) var(--base-x-3);
+
   --hairline: 1px;
   --hairline-x-2: 2px;
   --hairline-x-3: 3px;

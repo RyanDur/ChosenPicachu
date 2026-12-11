@@ -584,6 +584,14 @@
 
 .paper-veiled-before::before { background: var(--paper-veil); }
 
+.edge-room {
+  padding: var(--edge-room);
+
+  &:empty {
+    padding: 0;
+  }
+}
+
 .padded {
   padding: var(--base-x-4);
 
