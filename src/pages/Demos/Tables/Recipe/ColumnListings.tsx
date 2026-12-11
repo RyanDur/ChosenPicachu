@@ -32,12 +32,12 @@ import sortableCss from '@components/DragSortableTable/sortable.css?sample';
 import marketReadsSource from '../../Market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../Builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
 import columnsKeptSource from '../useColumnsKept.ts?sample';
+import orderTraversedSource from '../useOrderTraversed.ts?sample';
 import inItsWorldPath from '../ArrangedColumnsTableInItsWorld.tsx?path';
 import columnOrderPath from '../columnOrder.ts?path';
 import columnOrderHookPath from '../useColumnOrder.ts?path';
 import landedEntryPath from '../landedEntry.ts?path';
 import readerArrivedPath from '../useReaderArrived.ts?path';
-import orderTraversedPath from '../useOrderTraversed.ts?path';
 import chosenColumnsPath from '../chosenColumns.ts?path';
 import columnsMovedPath from '../columnsMovedMessage.ts?path';
 import tableFramePath from '../Frame/TableFrame.tsx?path';
@@ -167,11 +167,21 @@ const scriptPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(columnsKeptSource, 'export const useColumnsKept')}/></PieceCode>
       <PieceNote when={'moved runs each time a column changes places, and landed when a move ends somewhere new. '
-        + 'The effect runs each time the address changes.'}>The page hands each move to its store, the same one that
-        holds the trades. When a move lands, it writes the new order into the address and marks the entry as its own,
-        so a copied link opens with the same order and a whole drag is one step back. Whenever the reader arrives at an
-        address, by a link, by switching builds, or by Back or Forward, the store takes the order from it. Only the
-        page’s own writes are skipped, so a write still on its way can’t undo a quicker move.</PieceNote>
+        + 'The effect runs each time the address changes, and the listener each time the reader goes Back or Forward.'}>
+        The page hands each move to its store, the same one that holds the trades. When a move lands, it writes the new
+        order into the address and marks the entry as its own, so a copied link opens with the same order and a whole
+        drag is one step back. Whenever the reader arrives at an address, by a link, by switching builds, or by Back or
+        Forward, the store takes the order from it. Only the page’s own writes are skipped, so a write still on its way
+        can’t undo a quicker move. If the reader presses Back before React has drawn the landing, the address reads the
+        same before and after, and the effect never runs. So the page also listens for the browser’s own Back and
+        Forward and takes the order from the entry the reader lands on.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(orderTraversedSource, 'export const useOrderTraversed')}/>
+      </PieceCode>
+      <PieceNote when="Runs each time the reader goes Back or Forward.">The browser’s Back and Forward. <code
+        className="monospaced">popstate</code> fires on every traversal, even one React never draws, so the page reads
+        the order from the entry it lands on.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -309,12 +319,12 @@ const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySour
 const workingCode: Record<World, readonly string[]> = {
   react: [...[...sharedCode, draggableColumnSource, arrangedColumnsTableSource].map(({path}) => path),
     inItsWorldPath, columnsKeptSource.path, columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath,
-    orderTraversedPath,
+    orderTraversedSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
     stillCssPath, tickingCssPath],
   vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, columnsMovedPath, tableFramePath, columnOrderHookPath, landedEntryPath, readerArrivedPath,
-    orderTraversedPath, readersChoicesPath, columnOrderPath, frameColumnsSource.path,
+    orderTraversedSource.path, readersChoicesPath, columnOrderPath, frameColumnsSource.path,
     reportSource.path, sortableCss.path, stillCssPath, tickingCssPath, frameHtml.path]
 };
 
