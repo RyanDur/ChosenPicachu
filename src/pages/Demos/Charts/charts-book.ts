@@ -50,7 +50,7 @@ const told: Record<ChartPart, Told> = {
   [theWorkspace]: {
     says: 'The trader reads several charts of the same trades together, because each one answers a different '
       + 'question, and comes back to find them as they left them.',
-    minutes: 5
+    minutes: 7
   }
 };
 
