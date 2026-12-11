@@ -87,6 +87,33 @@ test.describe('the part Move a column keeps the reader’s order in the address'
         await expect.poll(() => table.columnOrder())
           .toEqual(['lookback', 'buys', 'sells', 'trades', 'volume', 'vwap', 'change']);
       });
+
+    test(`takes a move and its quick undo back one at a time in the ${world} world`, async ({page}) => {
+      const table = await tableWorlds.opened(page, part);
+
+      await table.moveColumnByKey('trades', 'ArrowRight');
+      await page.keyboard.press('ArrowLeft');
+      await expect.poll(() => table.columnOrder())
+        .toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+      await expect(page).toHaveURL(/[?&]demos-columns=trades,buys,sells,volume,vwap(&|$)/);
+
+      await page.goBack();
+
+      await expect.poll(() => table.columnOrder())
+        .toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+    });
+
+    test(`writes nothing for a drag that ends where it started in the ${world} world`, async ({page}) => {
+      const table = await tableWorlds.opened(page, part);
+      const hold = await table.holdColumn('trades');
+      await hold.drop();
+      await table.moveColumnByKey('trades', 'ArrowRight');
+      await expect(page).toHaveURL(/[?&]demos-columns=buys,trades,sells,volume,vwap(&|$)/);
+
+      await page.goBack();
+
+      await expect(page).not.toHaveURL(/[?&]demos-columns=/);
+    });
   }
 
   test('carries a moved order along the parts to the table that widens its columns', async ({page}) => {

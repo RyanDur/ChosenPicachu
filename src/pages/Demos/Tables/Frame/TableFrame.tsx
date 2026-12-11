@@ -64,13 +64,12 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const chosenForTheTable = useChosenForTheTable();
   const dispatchHeard = useFramedTableTold().dispatch;
   const page = usePageMessages();
-  const {[columnOrder.name]: written, keep} = useDecodedSearchParams({[columnOrder.name]: columnOrder.decoder});
+  const {keep} = useDecodedSearchParams({[columnOrder.name]: columnOrder.decoder});
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
         tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
-        columnsMovedMessage.heard(data).map(columns =>
-          keep({[columnOrder.name]: columns}, {replace: columnOrder.alreadyWritten(columns, written)}));
+        columnsMovedMessage.heard(data).map(columns => keep({[columnOrder.name]: columns}));
         if (choicesAppliedMessage.heard(data)) {
           dispatch(tableFrameChange.choicesApplied());
         }
@@ -78,7 +77,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     };
     page.addEventListener('message', hearing);
     return () => page.removeEventListener('message', hearing);
-  }).orElse(() => undefined), [frame, dispatchHeard, page, keep, written]);
+  }).orElse(() => undefined), [frame, dispatchHeard, page, keep]);
 
   const cameFromOutside = useNavigationType() === NavigationType.Pop;
   const tellsTheOrder = waitingForTheFrame || cameFromOutside;

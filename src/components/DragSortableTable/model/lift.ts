@@ -14,6 +14,7 @@ export type Grab = {
   survey: Survey;
   box: Flight;
   at: Drift;
+  orderAtGrab: readonly string[];
 };
 
 type GrabEvent = {
@@ -48,7 +49,8 @@ const column = (
       grabbed({
         survey: survey.of(table, columns, standing()),
         box: {x: box.x, y: box.y, width: box.width},
-        at: {x: event.clientX, y: event.clientY}
+        at: {x: event.clientX, y: event.clientY},
+        orderAtGrab: columns
       }));
   }
 };
@@ -65,11 +67,13 @@ const row = (
       .map(row => row.getBoundingClientRect())
       .map(({x, y, width}) => ({x, y, width}))
       .orElse(grounded);
+    const columns = order();
     maybe(grip.closest('table')).map(table =>
       grabbed({
-        survey: survey.of(table, order(), standing()),
+        survey: survey.of(table, columns, standing()),
         box,
-        at: {x: event.clientX, y: event.clientY}
+        at: {x: event.clientX, y: event.clientY},
+        orderAtGrab: columns
       }));
   }
 };

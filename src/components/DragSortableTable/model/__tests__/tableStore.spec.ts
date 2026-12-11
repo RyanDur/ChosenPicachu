@@ -169,7 +169,8 @@ describe('a lift', () => {
     const grab = {
       survey: {left: 0, top: 0, width: 320, height: 200, columnWidths: widths, rowHeights: {}},
       box: {x: 100, y: 0, width: 80},
-      at: {x: 140, y: 10}
+      at: {x: 140, y: 10},
+      orderAtGrab: order
     };
 
     const lifted = tableReducer(walked, tableActions.lifted({axis: 'column', held: 'price'}, grab));
