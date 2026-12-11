@@ -146,8 +146,8 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
         ...carve.unit(arrowsSource, 'const column: Arrows')
       ]}/></PieceCode>
-      <PieceNote when="Runs on pointerdown, on each move while held and each arrow key, and once more when the move ends.">
-        The header that can move, <code
+      <PieceNote when={'Runs on pointerdown, on each move while held and each arrow key, '
+        + 'and once more when the move ends.'}>The header that can move, <code
           className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above and records the drag. While
         the header is held, each move of the pointer records how far it has drifted, then asks the survey which column
         is under it. When a neighbor gives way, <code className="monospaced">beside</code> records the move and tells
@@ -182,8 +182,8 @@ const scriptPieces: Record<World, ReactNode> = {
         Forward and takes the order from the entry the reader lands on.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(orderTraversedSource, 'export const useOrderTraversed')}/>
-      </PieceCode>
+      <PieceCode><InkedLines label="TS"
+        lines={carve.unit(orderTraversedSource, 'export const useOrderTraversed')}/></PieceCode>
       <PieceNote when="Runs each time the reader goes Back or Forward.">The browser’s Back and Forward. <code
         className="monospaced">popstate</code> fires on every traversal, even one React never draws, so the page reads
         the order from the entry it lands on.</PieceNote>
