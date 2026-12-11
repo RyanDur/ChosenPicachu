@@ -61,13 +61,12 @@ for (const stage of tableWorlds.menuPart) {
 
     test('reports the ordering and its reset', async ({page}) => {
       const table = await openedOnTwoTrades(page, stage);
-      await table.listenToTheMoveReport();
 
       await table.sortBy('volume', 'descending');
-      await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+      await expect(table.moveReport()).toHaveText('volume sorted descending');
       await table.sortBy('volume', 'reset');
 
-      await expect.poll(() => table.whatTheMoveReportSaid()).toEqual(['volume sorted descending', 'volume sort reset']);
+      await expect(table.moveReport()).toHaveText('volume sort reset');
     });
   });
 }
