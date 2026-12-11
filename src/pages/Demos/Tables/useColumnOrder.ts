@@ -9,5 +9,7 @@ export const useColumnOrder = () => {
   const order = useMemo(() => columnOrder.seatedFrom(maybe(written)), [written]);
   const keepLanding = useCallback((landing: readonly string[]) =>
     keep({[columnOrder.name]: columnOrder.writtenFrom(landing)}, {state: landedEntry.stamp}), [keep]);
-  return {order, keepLanding};
+  const keepFramedLanding = useCallback((landing: readonly string[]) =>
+    keep({[columnOrder.name]: columnOrder.writtenFrom(landing)}), [keep]);
+  return {order, keepLanding, keepFramedLanding};
 };
