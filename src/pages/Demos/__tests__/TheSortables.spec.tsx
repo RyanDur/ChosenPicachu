@@ -1,278 +1,12 @@
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {itemHeadedBy} from '@__test_support/headed-item';
-import {demoPage, demosAt, demoTabs, feedIsSubscribed} from '@pages/Demos/__test_support';
-import {render, waitFor} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import {appAddress} from '@__test_support/address';
-import {listeningFeed} from '@pages/Demos/__test_support/feed';
-import {explanation, recipeFolds} from '@pages/Demos/Recipe/__test_support';
-import {headingsOver} from '@__test_support/headings-over';
+import {demoPage, demosAt, demoTabs} from '@pages/Demos/__test_support';
+import {render} from '@testing-library/react';
 import {outOfReadingOrder} from '@__test_support/reading-order';
-import {dragSortTab, listControls, sortableList} from '@pages/Demos/DragAndDrop/__test_support';
-
-const nativeRecipe = async (): Promise<HTMLElement> => {
-  const feed = await listeningFeed();
-  render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
-  await feedIsSubscribed(feed);
-  return await dragSortTab.recipe();
-};
-
-describe('the sortable list demo', () => {
-  test('should hold the sortable list in an exhibit named for its three items', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    expect(sortableList.heldBy(await dragSortTab.exhibit())).toBeInTheDocument();
-  });
-
-  test('a finger pressed on a grip readies its item to be dragged', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const first = sortableList.itemsIn(await sortableList.arrived())[0];
-    expect(first).toHaveAttribute('draggable', 'false');
-
-    await sortableList.fingerDown('A');
-
-    expect(first).toHaveAttribute('draggable', 'true');
-  });
-
-  test('a finger pressed and lifted without a drag leaves a kept item at rest', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-origin=keep')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const first = sortableList.itemsIn(await sortableList.arrived())[0];
-
-    await sortableList.fingerTap('A');
-
-    expect(first).toHaveAttribute('draggable', 'false');
-  });
-
-  test('the tab holds its origin dial in a panel named dials, and no pace or motion dial', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    await listControls.panel();
-
-    expect(listControls.dialNames()).toEqual(['origin']);
-  });
-
-  test('a step taken while the item still slides says it stays where it is', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    await sortableList.moveByKey('A', '{ArrowRight}');
-
-    await sortableList.moveByKey('A', '{ArrowRight}');
-
-    expect(sortableList.moveReport()).toHaveTextContent('A stays at 2 of 3');
-  });
-
-  test('a finger pressed and lifted without a drag leaves its item at rest', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const first = sortableList.itemsIn(await sortableList.arrived())[0];
-
-    await sortableList.fingerTap('A');
-
-    expect(first).toHaveAttribute('draggable', 'false');
-  });
-
-  test('pressing the tab the reader is on leaves its open stories open', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await dragSortTab.press(await dragSortTab.recipe(), /The user can arrange the list by hand/);
-
-    await demoTabs.open('Drag sort');
-
-    expect(recipeFolds.fold(await dragSortTab.recipe(), 'The user can arrange the list by hand')).toHaveAttribute('open');
-  });
-
-  test('the list starts hiding, and says so', async () => {
-    const feed = await listeningFeed();
-
-    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
-
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    expect(sortableList.seats()).toEqual(['A', 'B', 'C']);
-    expect(listControls.option('Hide')).toBeChecked();
-    expect(demoPage.says('<HidingList/>')).toBeVisible();
-  });
-
-  test('the dials travel in the url', async () => {
-    const feed = await listeningFeed();
-
-    render(<TestApp at={demosAt('drag-and-drop', '?demos-origin=keep')} feed={feed}/>);
-
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    expect(listControls.option('Keep')).toBeChecked();
-    expect(demoPage.says('<KeepingList/>')).toBeVisible();
-  });
-
-  test('an arrow key walks an item past its neighbor', async () => {
-    const feed = await listeningFeed();
-
-    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
-
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    await sortableList.moveByKey('A', '{ArrowRight}');
-
-    expect(sortableList.seats()).toEqual(['B', 'A', 'C']);
-  });
-
-  test('an arrow walk says the move', async () => {
-    const feed = await listeningFeed();
-
-    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
-
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    await sortableList.moveByKey('A', '{ArrowRight}');
-
-    expect(sortableList.moveReport()).toHaveTextContent('A moved to 2 of 3');
-  });
-
-  test('an arrow that would walk the last item past the end says it stays', async () => {
-    const feed = await listeningFeed();
-
-    render(<TestApp at={demosAt('drag-and-drop')} feed={feed}/>);
-
-    await feedIsSubscribed(feed);
-    await sortableList.arrived();
-    await sortableList.moveByKey('C', '{ArrowRight}');
-
-    expect(sortableList.moveReport()).toHaveTextContent('C stays at 3 of 3');
-  });
-
-  test('should open the recipe with both stories listed', async () => {
-    const recipe = await nativeRecipe();
-
-    expect(recipe).toBeVisible();
-    expect(demoPage.title('let’s build this feature')).toBeVisible();
-    expect(recipeFolds.fold(recipe, 'The user can arrange the list by hand')).toBeInTheDocument();
-    expect(recipeFolds.fold(recipe, 'The user can arrange the list from the keyboard')).toBeInTheDocument();
-  });
-
-  test('should hold what a design cannot tell us as a section of its own, its questions under its title', async () => {
-    await nativeRecipe();
-
-    const [firstQuestion] = explanation.runsIn(await explanation.part('what a design cannot tell us'));
-
-    expect(headingsOver.nearest(firstQuestion)).toBe('what a design cannot tell us');
-  });
-
-  test('should head the stations from design to layers, linking the user story and dataTransfer', async () => {
-    const recipe = await nativeRecipe();
-
-    expect(demoPage.title('Sketch a design from the need')).toBeVisible();
-    expect(await explanation.part('what a design cannot tell us')).toBeVisible();
-    expect(demoPage.title('The user can keep the list in the order they mean')).toBeVisible();
-    expect(demoPage.signpost('user story'))
-      .toHaveAttribute('href', expect.stringContaining('initialcapacity.io/insights/user-story'));
-    expect(demoPage.title('Add features, in the order they were asked for')).toBeVisible();
-    expect(explanation.linkNamed(recipe, 'dataTransfer'))
-      .toHaveAttribute('href', expect.stringContaining('developer.mozilla.org/en-US/docs/Web/API/DataTransfer'));
-  });
-
-  test('the slices point at their station', async () => {
-    await nativeRecipe();
-
-    expect(demoPage.title('Slice the design into stories')).toBeVisible();
-    expect(demoPage.smallerStoryLinks())
-      .toEqual(['#station-3', '#station-3']);
-    expect(demoPage.smallerStoryLinksLandingNowhere()).toEqual([]);
-  });
-
-  test('opening the by-hand story points at the tables demo', async () => {
-    const recipe = await nativeRecipe();
-
-    await dragSortTab.press(recipe, /The user can arrange the list by hand/);
-
-    expect(recipeFolds.fold(recipe, 'The user can arrange the list by hand')).toHaveAttribute('open');
-    const steps = recipeFolds.steps(recipeFolds.fold(recipe, 'The user can arrange the list by hand'));
-    expect(explanation.linkNamed(steps[steps.length - 1], /Tables demo/))
-      .toHaveAttribute('href', '/demos/tables/column/');
-  });
-
-  const byHandStoryDialedKeep = async (): Promise<HTMLElement> => {
-    const recipe = await nativeRecipe();
-    await dragSortTab.press(recipe, /The user can arrange the list by hand/);
-    await dragSortTab.chooseIn(recipe, 'Keep');
-    return recipe;
-  };
-
-  test('the recipe teaches whatever the dial is set to', async () => {
-    const recipe = await byHandStoryDialedKeep();
-
-    expect(recipeFolds.stepTitled(recipe, 'Leave the lifted card where it was')).toBeInTheDocument();
-    expect(recipeFolds.queryStepTitled(recipe, 'Fade the lifted card almost away')).not.toBeInTheDocument();
-  });
-
-  test('the recipe teaches the slide whatever the dial is set to', async () => {
-    const recipe = await byHandStoryDialedKeep();
-
-    expect(recipeFolds.stepTitled(recipe, 'Slide the crossed item into place')).toBeInTheDocument();
-  });
-
-  test('a dial turned in the recipe keeps the by-hand story open', async () => {
-    const recipe = await byHandStoryDialedKeep();
-
-    expect(recipeFolds.fold(recipe, 'The user can arrange the list by hand')).toHaveAttribute('open');
-  });
-
-  test("turning a dial in the recipe turns the list's own controls", async () => {
-    await byHandStoryDialedKeep();
-
-    expect(listControls.option('Keep')).toBeChecked();
-  });
-});
-
-describe('arriving at a station', () => {
-  test('should take the keyboard to the station the address names', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={`${demosAt('drag-and-drop')}#station-3`} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    await demoPage.findTitle('Add features, in the order they were asked for');
-
-    await waitFor(() => expect(itemHeadedBy('the stations', 'Add features, in the order they were asked for')).toHaveFocus());
-  });
-});
-
-describe('the native drag sort tutorial’s steps', () => {
-  test('should send the reader to where it may land for the call that accepts a drop', async () => {
-    const story = await recipeFolds.press(await nativeRecipe(), 'The user can arrange the list by hand');
-
-    await userEvent.click(explanation.linkNamed(recipeFolds.steps(story)[2], 'Part 2, Where it may land'));
-
-    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/where-it-may-land'));
-  });
-
-  test('should head the by-hand story’s steps in order', async () => {
-    const story = await recipeFolds.press(await nativeRecipe(), 'The user can arrange the list by hand');
-
-    expect(recipeFolds.stepTitles(story)).toEqual([
-      'Arm the drag from its grip',
-      'Keep which item is held in state, not in the drag’s payload',
-      'Accept a drop only from the list’s own items',
-      'A swap counts once the pointer is a quarter of the way into a neighbor',
-      'Reorder at the crossing',
-      'Fade the lifted card almost away',
-      'Slide the crossed item into place',
-      'What drag and drop cannot give you'
-    ]);
-  });
-});
+import {dragSortTab} from '@pages/Demos/DragAndDrop/__test_support';
 
 describe('the drag sort tab’s introduction', () => {
-  test('should open with the board’s three paragraphs, then what the user asked for, then what comes before the build, before the exhibit', async () => {
+  test('should open with three paragraphs, then what the user asked for, before part 1’s exhibit', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     const asked = await dragSortTab.whatTheUserAskedFor();
@@ -282,14 +16,7 @@ describe('the drag sort tab’s introduction', () => {
       /^We build that list here on the browser’s own drag\./
     ]);
 
-    expect(outOfReadingOrder([...opening, asked, await dragSortTab.beforeWeBuild(), await dragSortTab.exhibit()]))
-      .toEqual([]);
-  });
-
-  test('should head Three items to put in order at the tab’s own rank', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    expect(await dragSortTab.threeItemsHeading()).toBeInTheDocument();
+    expect(outOfReadingOrder([...opening, asked, await dragSortTab.theItemThatLifts()])).toEqual([]);
   });
 
   test('should attribute what the user asked for to a user', async () => {
@@ -318,13 +45,15 @@ describe('the drag sort tab’s introduction', () => {
   });
 
   test('should tell what the user asked for once on the whole tab', async () => {
-    await nativeRecipe();
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+    await dragSortTab.whatTheUserAskedFor();
 
     expect(dragSortTab.quotes()).toHaveLength(1);
   });
 
   test('should name each clue once on the whole tab', async () => {
-    await nativeRecipe();
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+    await dragSortTab.whatTheUserAskedFor();
 
     expect([
       '“the order is mine”',
@@ -345,50 +74,24 @@ describe('the drag sort tab’s introduction', () => {
 });
 
 describe('the links to other tabs', () => {
-  test('should link the custom property in the slide step to the accordions tab', async () => {
-    const story = await recipeFolds.press(await nativeRecipe(), 'The user can arrange the list by hand');
-
-    const slideStep = recipeFolds.stepHeaded(story, 'Slide the crossed item into place');
-
-    expect(explanation.linkNamed(slideStep, 'custom property')).toHaveAttribute('href', `${Paths.demos}accordions/`);
-  });
-
-  test('should link each tab it names, and each term a tab teaches, to that tab', async () => {
+  test('should link each tab it names to that tab', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     const tab = await demoTabs.arrivedOn('Drag sort');
 
     expect(demoPage.linksToTabsIn(tab)).toEqual([
       ['accordions tab', `${Paths.demos}accordions/`],
-      ['z-index tab', `${Paths.demos}z-index/`],
-      ['accordions tab', `${Paths.demos}accordions/`],
-      ['dial', `${Paths.demos}accordions/`],
-      ['custom property', `${Paths.demos}accordions/`]
+      ['z-index tab', `${Paths.demos}z-index/`]
     ]);
   });
 
-  test('should link each term and each cite of Let’s build this feature to its page', async () => {
+  test('should link its cite of Let’s build this feature to its page', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     const tab = await demoTabs.arrivedOn('Drag sort');
 
     expect(demoPage.linksToPageIn(tab, `${Paths.demos}z-index/lets-build-this-feature/`)).toEqual([
-      ['Let’s build this feature', `${Paths.demos}z-index/lets-build-this-feature/`],
-      ['Let’s build this feature', `${Paths.demos}z-index/lets-build-this-feature/`],
-      ['reducer', `${Paths.demos}z-index/lets-build-this-feature/`],
-      ['context', `${Paths.demos}z-index/lets-build-this-feature/`],
-      ['dispatch', `${Paths.demos}z-index/lets-build-this-feature/`]
-    ]);
-  });
-
-  test('should link each term and each cite of Why the popover wins to its page', async () => {
-    render(<TestApp at={demosAt('drag-and-drop')}/>);
-
-    const tab = await demoTabs.arrivedOn('Drag sort');
-
-    expect(demoPage.linksToPageIn(tab, `${Paths.demos}z-index/why-the-popover-wins/`)).toEqual([
-      ['Why the popover wins', `${Paths.demos}z-index/why-the-popover-wins/`],
-      ['State', `${Paths.demos}z-index/why-the-popover-wins/`]
+      ['Let’s build this feature', `${Paths.demos}z-index/lets-build-this-feature/`]
     ]);
   });
 });

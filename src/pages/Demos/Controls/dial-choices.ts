@@ -8,9 +8,5 @@ const chartWords: Record<ChartKind, string> = {
 };
 
 export const dialChoices = {
-  origin: [
-    {words: 'Keep', value: 'keep'},
-    {words: 'Hide', value: 'hide'}
-  ],
   builds: inOrder.chartKinds.map(value => ({words: chartWords[value], value}))
 } as const;
