@@ -266,8 +266,9 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       header that can move the class <code className="monospaced">grabbable</code> and a tabindex. The table’s <code
       className="monospaced">apportioned</code> lets a header wrap inside its column instead of spilling out, and the
       section’s <code className="monospaced">ticking</code> gives each row room for the tick words in forced colors.
-      The output element after the table holds the move report, and its <code className="monospaced">for</code> says
-      which table it reports on.</PieceNote>
+      The section’s <code className="monospaced">contained</code> keeps a sideways scroll that reaches the table’s edge
+      from moving the page. The output element after the table holds the move report, and its <code
+      className="monospaced">for</code> says which table it reports on.</PieceNote>
   </Piece>
 </AnnotatedListing>;
 
