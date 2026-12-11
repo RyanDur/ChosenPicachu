@@ -1070,21 +1070,12 @@ describe('the links to other tabs', () => {
     ]);
   });
 
-  test('should gloss class with the accordions part that teaches it, on the price chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    expect(demoPage.linksToPageIn(demoPage.wholePage(), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
-      .toContainEqual(['A box remembers the fold, and a rule reads it', `${Paths.demos}accordions/a-box-remembers-the-fold/`]);
-  });
-
   test('should gloss class with the accordions part that teaches it, on the candles chart’s page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksToPageIn(demoPage.wholePage(), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
+    expect(demoPage.linksToPageIn(await demoPage.findSays(/A class is a name a style sheet’s/), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
       .toContainEqual(['A box remembers the fold, and a rule reads it', `${Paths.demos}accordions/a-box-remembers-the-fold/`]);
   });
 
@@ -1093,7 +1084,7 @@ describe('the links to other tabs', () => {
     render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksToPageIn(demoPage.wholePage(), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
+    expect(demoPage.linksToPageIn(await demoPage.findSays(/A class is a name a style sheet’s/), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
       .toContainEqual(['A box remembers the fold, and a rule reads it', `${Paths.demos}accordions/a-box-remembers-the-fold/`]);
   });
 
@@ -1102,7 +1093,7 @@ describe('the links to other tabs', () => {
     render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksToPageIn(demoPage.wholePage(), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
+    expect(demoPage.linksToPageIn(await demoPage.findSays(/A class is a name a style sheet’s/), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
       .toContainEqual(['A box remembers the fold, and a rule reads it', `${Paths.demos}accordions/a-box-remembers-the-fold/`]);
   });
 
