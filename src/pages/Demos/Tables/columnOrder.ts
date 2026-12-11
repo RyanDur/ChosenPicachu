@@ -13,7 +13,7 @@ const namesEachMovableOnce = (names: readonly string[]): boolean =>
   names.length === movable.length && movable.every(name => names.includes(name));
 
 const decoder: schema.Decoder<string> = schema.string.andThen(written => {
-  if (!namesEachMovableOnce(namesIn(written))) {
+  if (not(namesEachMovableOnce(namesIn(written)))) {
     throw new schema.DecoderError(`The address names each of ${movable.join(', ')} once, not ${written}`);
   }
   return written;
@@ -21,11 +21,11 @@ const decoder: schema.Decoder<string> = schema.string.andThen(written => {
 
 const name = 'demos-columns';
 
-const columnsFrom = (written?: string): readonly string[] =>
+const read = (written?: string): readonly string[] =>
   maybe(written).map(namesIn).map(names => [columns[0], ...names, columns[columns.length - 1]]).orElse(columns);
 
 const writtenFrom = (arranged: readonly string[]): string => arranged.filter(column => movable.includes(column)).join(',');
 
-const alreadyWritten = (landing: string, written?: string): boolean => landing === writtenFrom(columnsFrom(written));
+const alreadyWritten = (landing: string, written?: string): boolean => landing === writtenFrom(read(written));
 
-export const columnOrder = {name, decoder, columnsFrom, writtenFrom, alreadyWritten};
+export const columnOrder = {name, decoder, read, writtenFrom, alreadyWritten};

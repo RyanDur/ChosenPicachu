@@ -13,12 +13,12 @@ export const useColumnsKept = () => {
   const [arrivedWith] = useState(written);
   const cameFromOutside = useNavigationType() === NavigationType.Pop;
 
-  useEffect(() => dispatch(arrangements.columnsArranged(columnOrder.columnsFrom(arrivedWith))),
+  useEffect(() => dispatch(arrangements.columnsArranged(columnOrder.read(arrivedWith))),
     [dispatch, arrivedWith]);
 
   useEffect(() => {
     if (cameFromOutside) {
-      dispatch(arrangements.columnsArranged(columnOrder.columnsFrom(written)));
+      dispatch(arrangements.columnsArranged(columnOrder.read(written)));
     }
   }, [dispatch, written, cameFromOutside]);
 
