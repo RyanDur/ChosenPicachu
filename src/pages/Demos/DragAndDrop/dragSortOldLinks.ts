@@ -1,6 +1,6 @@
 import {Path} from 'react-router';
 import * as schema from 'schemawax';
-import {matchOn, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {addressQuery, DecodedChoices} from '@navigation/search-params';
 import {designHeading, stations, storiesHeading} from '@pages/Demos/headings';
 import {retiring} from '../retiring';
@@ -22,11 +22,9 @@ const retiredMotion = schema.literalUnion('animated', 'static');
 
 const originKey = 'demos-origin';
 
-const origins = ['keep', 'hide'] as const;
+const retiredOrigin = schema.literalUnion('keep', 'hide');
 
-const retiredOrigin = schema.literalUnion(...origins);
-
-const matchOrigin = matchOn([...origins]);
+const leftBehindFor: Record<schema.Output<typeof retiredOrigin>, LeftBehind> = {keep: 'stays', hide: 'fades'};
 
 const atTheTop = (pathname: string): Path => ({pathname, search: '', hash: ''});
 
@@ -78,10 +76,7 @@ const theItemLeftBehind = (leftBehind: LeftBehind): Path => ({
 });
 
 const itemLeftBehindAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
-  maybe(retiredOrigin.decode(decoded[originKey])).mBind(origin => matchOrigin(origin, {
-    keep: (): Path => theItemLeftBehind('stays'),
-    hide: (): Path => theItemLeftBehind('fades')
-  }));
+  maybe(retiredOrigin.decode(decoded[originKey])).map(origin => theItemLeftBehind(leftBehindFor[origin]));
 
 const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(atTheTop);
 
