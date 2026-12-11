@@ -12,7 +12,6 @@ test.describe('the part Move a column keeps the reader’s order in the address'
     });
 
     await columnHeaders.inOrder(tableWorlds.columnPartInReact.holder(page),
-
       ['lookback', 'vwap', 'trades', 'buys', 'sells', 'volume', 'change']);
   });
 
@@ -23,7 +22,6 @@ test.describe('the part Move a column keeps the reader’s order in the address'
     });
 
     await columnHeaders.inOrder(tableWorlds.columnPart.holder(page),
-
       ['lookback', 'vwap', 'trades', 'buys', 'sells', 'volume', 'change']);
   });
 
@@ -69,7 +67,6 @@ test.describe('the part Move a column keeps the reader’s order in the address'
       await page.goBack();
 
       await columnHeaders.inOrder(part.holder(page),
-
         ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
     });
 
@@ -82,14 +79,12 @@ test.describe('the part Move a column keeps the reader’s order in the address'
         await page.keyboard.press('ArrowRight');
 
         await columnHeaders.inOrder(part.holder(page),
-
           ['lookback', 'buys', 'sells', 'volume', 'trades', 'vwap', 'change']);
         await expect(page).toHaveURL(/[?&]demos-columns=buys,sells,volume,trades,vwap(&|$)/);
 
         await page.goBack();
 
         await columnHeaders.inOrder(part.holder(page),
-
           ['lookback', 'buys', 'sells', 'trades', 'volume', 'vwap', 'change']);
       });
 
@@ -105,7 +100,6 @@ test.describe('the part Move a column keeps the reader’s order in the address'
       await page.goBack();
 
       await columnHeaders.inOrder(part.holder(page),
-
         ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
     });
 
@@ -142,7 +136,6 @@ test.describe('the part Move a column keeps the reader’s order in the address'
     await siteFrame(page).hydrated();
 
     await columnHeaders.inOrder(tableWorlds.card(page).card,
-
       ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
   });
 });
