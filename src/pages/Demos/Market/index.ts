@@ -2,6 +2,7 @@ export type {Exchange} from './exchange';
 export {exchange} from './exchange';
 export {marketActions} from './marketActions';
 export {marketReads} from './marketReads';
+export type {MarketStore} from './marketStore';
 export {marketStore} from './marketStore';
 export {arrangedView} from './arrangedView';
 export type {Measure, Measured, Measures, Tick} from './cells';

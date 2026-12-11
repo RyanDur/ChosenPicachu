@@ -1,0 +1,16 @@
+import * as schema from 'schemawax';
+import {maybe, Maybe} from '@ryandur/sand';
+import {columnOrder} from './columnOrder';
+
+type ColumnsChosen = {readonly type: 'readerChose'; readonly chose: {readonly columns: string}};
+
+const message: schema.Decoder<ColumnsChosen> = schema.object({
+  required: {
+    type: schema.literal('readerChose'),
+    chose: schema.object({required: {columns: columnOrder.decoder}})
+  }
+});
+
+const heard = (posted: unknown): Maybe<string> => maybe(message.decode(posted)).map(({chose}) => chose.columns);
+
+export const chosenColumns = {heard};

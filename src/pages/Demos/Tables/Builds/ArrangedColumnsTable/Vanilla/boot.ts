@@ -1,7 +1,7 @@
 import {unconfigured} from '@transport';
 import {arrangements} from '@components/DragSortableTable/model';
 import {exchange, marketActions, marketReads, marketStore} from '@pages/Demos/Market';
-import {dragSortable} from '../../../Frame/Vanilla';
+import {dragSortable, framedColumns} from '../../../Frame/Vanilla';
 
 const fed = (table: HTMLTableElement): void => {
   const page = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
@@ -13,6 +13,7 @@ const fed = (table: HTMLTableElement): void => {
   page.subscribe(previous => reconcile(marketReads.columnsAsMoved(previous)));
   reconcile([]);
   page.dispatch(marketActions.feedRequested());
+  framedColumns.sharedWithThePage(window, table, page);
 };
 
 export const arrangedColumnsBoot = {
