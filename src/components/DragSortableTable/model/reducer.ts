@@ -3,7 +3,7 @@ import {Reducer, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {Foreign, TableAction, tableActions} from './actions';
 import {Landing, tableReports} from './report';
-import {survey} from './survey';
+import {PixelSizes, survey} from './survey';
 import {
   Carry,
   TableState,
@@ -18,35 +18,59 @@ const landed = (state: TableState, carry: Carry, landing: Landing): TableState =
     .map(report => ({...state, report}))
     .orElse(state);
 
-type ColumnMove = Extract<TableAction, {type: 'columnMovedBeside' | 'columnWalkedTo'}>;
-type RowMove = Extract<TableAction, {type: 'rowMovedBeside' | 'rowWalkedTo'}>;
-
-const columnMoved = (state: TableState, action: ColumnMove): TableState => {
-  const {order} = action;
-  const from = order.indexOf(action.name);
-  const to = action.type === 'columnWalkedTo' ? action.to : survey.interior(order.indexOf(action.neighbor), order.length);
-  const told = action.type !== 'columnWalkedTo' || to === from ? state : {...state, report: {about: 'column' as const, name: action.name, landedAt: to, outOf: order.length}};
-  const carried = tableState.carried(told, action.name, inHand =>
-    action.type === 'columnWalkedTo' ? action.to : survey.interior(inHand.indexOf(action.neighbor), inHand.length));
-  const shoved = tableState.shoveColumns(carried, survey.displacedBetween(order, from, to), {toward: to > from ? 'start' : 'end', by: maybe(action.widths[action.name]).orElse(0)});
-  if (action.type !== 'columnWalkedTo') {
-    return shoved;
-  }
-  const over = survey.distanceCrossed(order, action.widths, from, to);
-  return tableState.unsettle(shoved, {axis: 'column', held: action.name}, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
+type ColumnBeside = Extract<TableAction, {type: 'columnMovedBeside'}>;
+type ColumnWalk = Extract<TableAction, {type: 'columnWalkedTo'}>;
+type RowBeside = Extract<TableAction, {type: 'rowMovedBeside'}>;
+type RowWalk = Extract<TableAction, {type: 'rowWalkedTo'}>;
+type ColumnPassage = {
+  readonly name: string;
+  readonly widths: PixelSizes;
+  readonly order: readonly string[];
+  readonly to: number;
+};
+type RowPassage = {
+  readonly row: string;
+  readonly heights: PixelSizes;
+  readonly standing: readonly string[];
+  readonly to: number;
 };
 
-const rowMoved = (state: TableState, action: RowMove): TableState => {
-  const {standing} = action;
-  const from = standing.indexOf(action.row);
-  const to = action.type === 'rowWalkedTo' ? action.to : standing.indexOf(action.neighbor);
-  const told = action.type !== 'rowWalkedTo' || to === from ? state : {...state, report: {about: 'row' as const, name: action.label, landedAt: to, outOf: standing.length}};
-  const shoved = tableState.shoveRows(told, survey.displacedBetween(standing, from, to), {toward: to > from ? 'up' : 'down', by: maybe(action.heights[action.row]).orElse(0)});
-  if (action.type !== 'rowWalkedTo') {
-    return shoved;
-  }
-  const over = survey.distanceCrossed(standing, action.heights, from, to);
-  return tableState.unsettle(shoved, {axis: 'row', held: action.row}, tableState.settlingFromSeat({x: 0, y: to > from ? -over : over}));
+const columnsShoved = (state: TableState, {name, widths, order, to}: ColumnPassage): TableState => {
+  const from = order.indexOf(name);
+  return tableState.shoveColumns(state, survey.displacedBetween(order, from, to),
+    {toward: to > from ? 'start' : 'end', by: maybe(widths[name]).orElse(0)});
+};
+
+const rowsShoved = (state: TableState, {row, heights, standing, to}: RowPassage): TableState => {
+  const from = standing.indexOf(row);
+  return tableState.shoveRows(state, survey.displacedBetween(standing, from, to),
+    {toward: to > from ? 'up' : 'down', by: maybe(heights[row]).orElse(0)});
+};
+
+const columnBeside = (state: TableState, beside: ColumnBeside): TableState => {
+  const {name, neighbor, order} = beside;
+  const carried = tableState.carried(state, name, inHand => survey.interior(inHand.indexOf(neighbor), inHand.length));
+  return columnsShoved(carried, {...beside, to: survey.interior(order.indexOf(neighbor), order.length)});
+};
+
+const columnWalked = (state: TableState, walk: ColumnWalk): TableState => {
+  const {name, to, widths, order} = walk;
+  const from = order.indexOf(name);
+  const told = to === from ? state : {...state, report: {about: 'column' as const, name, landedAt: to, outOf: order.length}};
+  const shoved = columnsShoved(tableState.carried(told, name, () => to), walk);
+  const over = survey.distanceCrossed(order, widths, from, to);
+  return tableState.unsettle(shoved, {axis: 'column', held: name}, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
+};
+
+const rowBeside = (state: TableState, beside: RowBeside): TableState =>
+  rowsShoved(state, {...beside, to: beside.standing.indexOf(beside.neighbor)});
+
+const rowWalked = (state: TableState, walk: RowWalk): TableState => {
+  const {row, label, to, heights, standing} = walk;
+  const from = standing.indexOf(row);
+  const told = to === from ? state : {...state, report: {about: 'row' as const, name: label, landedAt: to, outOf: standing.length}};
+  const over = survey.distanceCrossed(standing, heights, from, to);
+  return tableState.unsettle(rowsShoved(told, walk), {axis: 'row', held: row}, tableState.settlingFromSeat({x: 0, y: to > from ? -over : over}));
 };
 
 const motion = (state: TableState, action: TableAction): TableState => unions.someCaseOf(action, 'type', {
@@ -55,10 +79,10 @@ const motion = (state: TableState, action: TableAction): TableState => unions.so
   settled: ({carry}): TableState => tableState.settle(state, carry),
   shovedColumns: ({names, shove}): TableState => tableState.shoveColumns(state, names, shove),
   shovedRows: ({keys, shove}): TableState => tableState.shoveRows(state, keys, shove),
-  columnMovedBeside: (moved): TableState => columnMoved(state, moved),
-  columnWalkedTo: (walked): TableState => columnMoved(state, walked),
-  rowMovedBeside: (moved): TableState => rowMoved(state, moved),
-  rowWalkedTo: (walked): TableState => rowMoved(state, walked)
+  columnMovedBeside: (beside): TableState => columnBeside(state, beside),
+  columnWalkedTo: (walk): TableState => columnWalked(state, walk),
+  rowMovedBeside: (beside): TableState => rowBeside(state, beside),
+  rowWalkedTo: (walk): TableState => rowWalked(state, walk)
 }).orElse(state);
 
 const dragging = (state: TableState, action: TableAction): TableState => {
