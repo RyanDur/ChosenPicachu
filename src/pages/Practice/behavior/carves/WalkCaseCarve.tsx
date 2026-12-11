@@ -4,6 +4,7 @@ import {Snippet, carve, lines} from '@pages/Demos/Recipe';
 
 export const WalkCaseCarve: FC = () =>
   <Snippet label="TS" lines={[
-    ...carve.between(reducerSource, 'columnMovedBeside: (moved)', 'columnWalkedTo: (walked)'), lines.blank,
-    ...carve.between(reducerSource, 'const columnMoved = (state', "const to = action.type === 'columnWalkedTo'")
+    ...carve.unit(reducerSource, 'const columnsShoved = (state'), lines.blank,
+    ...carve.unit(reducerSource, 'const columnBeside = (state'), lines.blank,
+    ...carve.between(reducerSource, 'const columnWalked = (state', 'const shoved = columnsShoved(')
   ]}/>;

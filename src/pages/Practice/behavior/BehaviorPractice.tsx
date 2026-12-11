@@ -194,8 +194,8 @@ export const BehaviorPractice: FC = () =>
     <p className="paragraph">On the tables demo, an arrow key walks a column or a row: each press moves it one place.
       The table names each walk for what happened:</p>
     <WalksCarve/>
-    <p className="paragraph">A walk and a drag that passes a neighbor go through one function of the reducer, so a key
-      and a pointer move the other columns by the same rule:</p>
+    <p className="paragraph">A walk and a drag that passes a neighbor shove the other columns through one helper, so a
+      key and a pointer move them by the same rule:</p>
     <WalkCaseCarve/>
     <p className="paragraph">The focus stays on the column or row being walked, so the next key press reaches it
       again. WCAG 2.4.3 asks that focus
