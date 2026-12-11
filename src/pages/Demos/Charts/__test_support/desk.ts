@@ -84,8 +84,6 @@ export const chartsDesk = {
   fingerOn,
   keys,
   open: async (chart: string): Promise<void> => userEvent.click(doorway(chart)),
-  followInStory: async (story: HTMLElement, link: string): Promise<void> =>
-    userEvent.click(within(story).getByRole('link', {name: link})),
   followInStorySaying: async (story: HTMLElement, says: RegExp, link: string): Promise<void> =>
     userEvent.click(within(within(story).getByText(says)).getByRole('link', {name: link})),
   removeFirst: async (): Promise<void> => userEvent.click(screen.getAllByRole('button', {name: 'remove chart'})[0]),
