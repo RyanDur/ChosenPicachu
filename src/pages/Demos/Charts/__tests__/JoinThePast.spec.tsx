@@ -342,7 +342,7 @@ describe('the join the past part', () => {
     expect(await appAddress.movedOnFrom(thePastPage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
   });
 
-  test('shows the code that holds the periods, and the menu that chooses one', async () => {
+  test('shows two code samples in the period section', async () => {
     render(<TestApp at={thePastPage}/>);
 
     expect(await joinThePast.periodChoiceSamples()).toHaveLength(2);
