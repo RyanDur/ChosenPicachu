@@ -9,21 +9,21 @@ const keyOfLookbackNamed = (rows: readonly Measures[]) => (name: string): string
   maybe(rows.find(({lookback}) => lookback.display === name)).map(({lookback}) => lookback.key).orElse(name);
 
 const fed = (table: HTMLTableElement): void => {
-  const page = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
+  const market = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
   const reconcile = dragSortable(table, {
-    columns: () => marketReads.columns(page.state),
-    rows: () => marketReads.rows(page.state)
+    columns: () => marketReads.columns(market.state),
+    rows: () => marketReads.rows(market.state)
   });
-  table.addEventListener('column-moved', ({detail: {column, to}}) => page.dispatch(arrangements.columnMoved(column, to)));
+  table.addEventListener('column-moved', ({detail: {column, to}}) => market.dispatch(arrangements.columnMoved(column, to)));
   table.addEventListener('row-moved', ({detail: {row, to, standing}}) => {
-    const keyOf = keyOfLookbackNamed(marketReads.rows(page.state));
-    page.dispatch(arrangements.rowMoved(keyOf(row), to, standing.map(keyOf)));
+    const keyOf = keyOfLookbackNamed(marketReads.rows(market.state));
+    market.dispatch(arrangements.rowMoved(keyOf(row), to, standing.map(keyOf)));
   });
-  table.addEventListener('sorted', ({detail: {column, direction}}) => page.dispatch(arrangements.sorted(column, direction)));
-  page.subscribe(previous => reconcile(marketReads.columns(previous)));
+  table.addEventListener('sorted', ({detail: {column, direction}}) => market.dispatch(arrangements.sorted(column, direction)));
+  market.subscribe(previous => reconcile(marketReads.columns(previous)));
   reconcile([]);
-  page.dispatch(marketActions.feedRequested());
-  framedColumns.sharedWithThePage(window, table, page);
+  market.dispatch(marketActions.feedRequested());
+  framedColumns.sharedWithThePage(window, table, market);
 };
 
 const feed = (document: Document): void =>

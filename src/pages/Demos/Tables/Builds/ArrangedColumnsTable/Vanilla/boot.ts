@@ -4,16 +4,16 @@ import {exchange, marketActions, marketReads, marketStore} from '@pages/Demos/Ma
 import {dragSortable, framedColumns} from '../../../Frame/Vanilla';
 
 const fed = (table: HTMLTableElement): void => {
-  const page = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
+  const market = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
   const reconcile = dragSortable(table, {
-    columns: () => marketReads.columnsAsMoved(page.state),
-    rows: () => marketReads.rowsInLookbackOrder(page.state)
+    columns: () => marketReads.columnsAsMoved(market.state),
+    rows: () => marketReads.rowsInLookbackOrder(market.state)
   });
-  table.addEventListener('column-moved', ({detail: {column, to}}) => page.dispatch(arrangements.columnMoved(column, to)));
-  page.subscribe(previous => reconcile(marketReads.columnsAsMoved(previous)));
+  table.addEventListener('column-moved', ({detail: {column, to}}) => market.dispatch(arrangements.columnMoved(column, to)));
+  market.subscribe(previous => reconcile(marketReads.columnsAsMoved(previous)));
   reconcile([]);
-  page.dispatch(marketActions.feedRequested());
-  framedColumns.sharedWithThePage(window, table, page);
+  market.dispatch(marketActions.feedRequested());
+  framedColumns.sharedWithThePage(window, table, market);
 };
 
 export const arrangedColumnsBoot = {
