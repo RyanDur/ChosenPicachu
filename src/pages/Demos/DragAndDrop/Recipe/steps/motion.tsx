@@ -42,6 +42,7 @@ export const SlideCrossed: FC = () => {
         ...carve.unit(sources.slideStarts, 'const passedOnTheWay'), lines.blank,
         ...carve.unit(sources.slideStarts, 'const stopped'), lines.blank,
         ...carve.between(sources.dragSort, 'slideStarts: wentBack(sort)', 'slidesThisDragStarted: [],'), lines.blank,
+        ...carve.unit(sources.slideClasses, 'export const slideClasses'), lines.blank,
         ...carve.unit(sources.itemSlide, 'export const itemSlide'), lines.blank,
         ...carve.between(listSource, 'const slide = itemSlide(', 'style={slide.startingPlace()}')
       ]}/>
