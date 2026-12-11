@@ -6,7 +6,7 @@ import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
 import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
 import exchangeSource from '@pages/Demos/Market/exchange.ts?sample';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
-import {capWritten} from './capWritten';
+import {capWritten} from '@pages/Demos/Market';
 
 const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
 

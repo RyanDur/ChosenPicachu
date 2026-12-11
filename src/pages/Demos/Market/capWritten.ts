@@ -1,3 +1,3 @@
-import {liveTrades} from '@pages/Demos/Market';
+import {liveTrades} from './live-trades';
 
 export const capWritten = liveTrades.cap.toLocaleString('en-US');

@@ -3,7 +3,7 @@ import {useControls} from '../../Controls';
 import {ResultLine} from '../../Exhibit';
 import {feed} from './feed';
 import {useFeed} from './useFeed';
-import {capWritten} from './capWritten';
+import {capWritten} from '@pages/Demos/Market';
 
 export const FeedResult: FC = () => {
   const {connection} = useControls();
