@@ -271,10 +271,10 @@ describe('the open a socket part', () => {
     expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
   });
 
-  test('sends the reader to the section below, which explains how a trade is held for the page', async () => {
+  test('sends the reader to the section that explains how a trade is held for the page', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.follow('the section below');
+    await openASocket.follow('how the trades are held and handed to the store');
 
     expect(appAddress.fragment()).toBe('#hold-the-trades-in-batches');
     expect(await openASocket.heldTrades()).toBeVisible();
