@@ -50,4 +50,18 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
     await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
       'lookback, buys, trades, sells, volume, vwap, change');
   });
+
+  test('tells the order the reader left in the vanilla world once the React table stands', async ({page}) => {
+    const vanillaTable = await tableWorlds.opened(page, tableWorlds.columnPart);
+    const hold = await vanillaTable.holdColumn('trades');
+    await hold.carryTo(vanillaTable.columnHeader('buys'));
+    await hold.drop();
+    await expect(page).toHaveURL(/[?&]demos-columns=buys,trades,sells,volume,vwap(&|$)/);
+
+    await pillSwitch(page, 'world').choose('React');
+
+    await expect(page.getByRole('region', {name: 'live aggregations'}).getByRole('table')).toBeVisible();
+    await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
+      'lookback, buys, trades, sells, volume, vwap, change');
+  });
 });

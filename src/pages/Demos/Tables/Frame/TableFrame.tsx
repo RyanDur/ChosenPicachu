@@ -1,4 +1,5 @@
 import {FC, PropsWithChildren, useContext, useEffect, useReducer} from 'react';
+import {NavigationType, useNavigationType} from 'react-router';
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useEnvironment} from '@environment';
@@ -79,10 +80,13 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     return () => page.removeEventListener('message', hearing);
   }).orElse(() => undefined), [frame, dispatchHeard, page, keep, written]);
 
+  const cameFromOutside = useNavigationType() === NavigationType.Pop;
+  const tellsTheOrder = waitingForTheFrame || cameFromOutside;
   useEffect(() => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
-      chosenForTheTable.whenChosen(chose => framed.postMessage(choicesMessage.telling(chose), page.origin)));
-  }, [frame, body, chosenForTheTable, page]);
+      chosenForTheTable.whenChosen(({widths, numbers, columns}) => framed.postMessage(
+        choicesMessage.telling(tellsTheOrder ? {widths, numbers, columns} : {widths, numbers}), page.origin)));
+  }, [frame, body, chosenForTheTable, page, tellsTheOrder]);
 
   const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
 
