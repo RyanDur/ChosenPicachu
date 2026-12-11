@@ -78,7 +78,7 @@ const drop = (context: MountedTable): void => {
     hand.dispatch(tableActions.dropped(drag, from, {name: drag.held, order: drag.axis === 'column' ? order() : standing()}));
     if (drag.axis === 'column') {
       settle.column(context, drag.held, from);
-      if (arrangements.reordered(drag.orderAtGrab, order())) {
+      if (arrangements.reordered(tableState.orderAtLift(drag), order())) {
         tell(context.table, 'column-landed', {column: drag.held, order: order()});
       }
     } else {
