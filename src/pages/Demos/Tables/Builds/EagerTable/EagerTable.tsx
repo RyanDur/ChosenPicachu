@@ -11,14 +11,14 @@ type Props = PropsWithChildren<HeaderEvents & BodyEvents & {
 }>;
 
 export const EagerTable: FC<Props> = ({
-  caption, columns, rows, onColumnMoved, onSorted, onRowMoved, children
+  caption, columns, rows, onColumnMoved, onColumnLanded, onSorted, onRowMoved, children
 }) => {
   const sortable = useDragSortable(columns, cells.seated(rows));
   return <DragSortable value={sortable}>
     <table id="live-aggregations" className={sortable.className}>
       <caption className="off-screen">{caption}</caption>
       <thead>
-        <Headers onColumnMoved={onColumnMoved} onSorted={onSorted}>
+        <Headers onColumnMoved={onColumnMoved} onColumnLanded={onColumnLanded} onSorted={onSorted}>
           <Column column="lookback" className="lookback">lookback
             <ResizeHandle column="lookback"/>
           </Column>

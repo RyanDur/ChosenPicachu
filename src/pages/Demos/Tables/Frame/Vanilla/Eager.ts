@@ -1,5 +1,5 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
-import {arrows, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting} from '@components/DragSortableTable/model';
+import {arrangements, arrows, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting} from '@components/DragSortableTable/model';
 import {
   dressWidths,
   Given,
@@ -32,6 +32,7 @@ const columnTo = (context: MountedTable, name: string, to: number, widths: Pixel
   columnShoving(context, name, to, widths);
   context.store.dispatch(tableActions.columnWalkedTo(name, to, widths, current));
   settle.column(context, name, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
+  tell(context.table, 'column-landed', {column: name, order: arrangements.movedTo(current, name, to)});
 };
 
 const columnBeside = (context: MountedTable, name: string, neighbor: string): void => {
@@ -74,6 +75,7 @@ const drop = (context: MountedTable): void => {
     hand.dispatch(tableActions.dropped(drag, from, {name: drag.held, order: drag.axis === 'column' ? order() : standing()}));
     if (drag.axis === 'column') {
       settle.column(context, drag.held, from);
+      tell(context.table, 'column-landed', {column: drag.held, order: order()});
     } else {
       settle.row(context, drag.held, from);
     }

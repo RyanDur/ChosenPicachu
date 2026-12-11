@@ -4,7 +4,22 @@ import {classes, useHydrated} from '@components';
 import {useHeaderEvents} from './useHeaderEvents';
 import {useTableDispatch} from './useTableDispatch';
 import {useTableRead} from './useTableRead';
-import {arrows, ColumnDrag, Grab, lifting, looks, Moving, PixelSizes, shares, Survey, survey, tableActions, tableReads, travel} from './model';
+import {
+  arrangements,
+  arrows,
+  ColumnDrag,
+  Grab,
+  lifting,
+  looks,
+  Moving,
+  PixelSizes,
+  shares,
+  Survey,
+  survey,
+  tableActions,
+  tableReads,
+  travel
+} from './model';
 import './Header.css';
 import './motion.css';
 
@@ -15,7 +30,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   ...th
 }) => {
   const dispatch = useTableDispatch();
-  const {onColumnMoved} = useHeaderEvents();
+  const {onColumnMoved, onColumnLanded} = useHeaderEvents();
   const order = useTableRead(tableReads.order);
   const standing = useTableRead(tableReads.standing);
   const {sorted, data} = useTableRead(tableReads.columnNamed(column))
@@ -31,9 +46,13 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const travels = useTableRead(tableReads.columnTravels(column));
   const movable = useHydrated() && travels;
 
+  const landedIn = (landing: readonly string[]): void => {
+    maybe(onColumnLanded).map(tellLanded => tellLanded({column, order: landing}));
+  };
   const walkedTo = (to: number, widths: PixelSizes): void => {
     dispatch(tableActions.columnWalkedTo(column, to, widths, order));
     maybe(onColumnMoved).map(tellMoved => tellMoved({column, to}));
+    landedIn(arrangements.movedTo(order, column, to));
   };
   const beside = (neighbor: string, bounds: Survey): void => {
     const to = survey.interior(order.indexOf(neighbor), count);
@@ -48,6 +67,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   };
   const release = (): void => {
     settling.map(settled => dispatch(tableActions.dropped({axis: 'column', held: column}, settled, {name: column, order})));
+    landedIn(order);
   };
 
   return <th {...th}
