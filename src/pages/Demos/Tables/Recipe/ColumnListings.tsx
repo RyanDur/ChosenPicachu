@@ -151,9 +151,9 @@ const scriptPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.between(rowSource, 'const order = useTableRead', 'const order = useTableRead'), lines.blank,
-        ...carve.between(rowSource, 'return <tr', 'return <tr'), lines.blank,
+        ...carve.between(rowSource, 'return <tr', '</tr>;'), lines.blank,
         ...carve.between(headersSource, '<tr {...tr}', '<tr {...tr}'), lines.blank,
-        ...carve.unit(placingSource, 'export const placed = ')
+        ...carve.unit(placingSource, 'const placed = ')
       ]}/></PieceCode>
       <PieceNote when="Runs for each row, each time the order changes.">Puts the cells in order, header row
         included. Each <code className="monospaced">Row</code>, and <code className="monospaced">Headers</code> in the
