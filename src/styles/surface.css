@@ -265,15 +265,6 @@
 
 .trim-rail-along::after { background: var(--trim); }
 
-.shadow-rail-along::after { background: var(--shadow); }
-
-.void-badge-before::before {
-  border-radius: 50%;
-  background: var(--void);
-  color: var(--ink-inverse);
-  font-weight: 600;
-}
-
 .badge-before::before {
   border-radius: 50%;
   font-weight: 600;

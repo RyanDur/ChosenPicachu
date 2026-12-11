@@ -1,7 +1,3 @@
-:root:has(.story-ordinal:hover, .story-ordinal:focus) {
-  scroll-behavior: smooth;
-}
-
 .exhibit-telling {
   display: grid;
   row-gap: var(--base-x-2);
@@ -17,77 +13,10 @@
     justify-self: stretch;
   }
 
-  .spine {
-    margin: 0;
-    padding: 0;
-    justify-self: stretch;
-    display: grid;
-    counter-reset: station;
-  }
-
-  .station {
-    scroll-margin-block-start: var(--base-x-2);
-    counter-increment: station;
-    position: relative;
-    display: grid;
-    grid-template-columns: var(--base-x-5) minmax(0, 1fr);
-    column-gap: var(--base-x-2);
-    row-gap: var(--base-x-2_5);
-    padding-block: var(--base-x-2_5);
-  }
-
-  .station::before {
-    content: counter(station);
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: center;
-    display: grid;
-    place-items: center;
-    width: var(--base-x-4);
-    height: var(--base-x-4);
-    z-index: 1;
-  }
-
-  .station::after {
-    content: '';
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: calc((var(--base-x-5) - var(--hairline-x-2)) / 2);
-    width: var(--hairline-x-2);
-  }
-
-  .station:first-child::after {
-    inset-block-start: var(--base-x-2_5);
-  }
-
-  .station:last-child::after {
-    inset-block-end: auto;
-    height: calc(var(--base-x-2_5) + var(--base-x-4));
-  }
-
-  .station > * {
-    grid-column: 2;
-  }
-
   .verdict {
     margin: 0;
   }
 
-  .phase {
-    justify-self: stretch;
-    padding: var(--base-x-3);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--base-x-2_5);
-    justify-items: start;
-  }
-
-  .phase-title {
-    margin: 0;
-    text-wrap: balance;
-  }
-
-  .phase .story.arriving,
   .story.walked-through {
     justify-self: stretch;
     margin: 0;
@@ -161,30 +90,10 @@
     }
   }
 
-  .design-still {
-    margin: 0;
-    justify-self: stretch;
-    padding: var(--base-x-2_5);
-    display: grid;
-    gap: var(--base-x-2);
-  }
-
-  .design-sketch {
-    display: grid;
-    gap: var(--base);
-  }
-
-  @media (width <= 600px) {
-    .design-still {
-      padding: var(--base);
-    }
-  }
-
   .design-list {
     padding-inline-start: var(--base-x-2_5);
   }
 
-  .smaller-stories,
   .confirmation {
     margin: 0;
     padding-inline-start: var(--base-x-2_5);
@@ -192,37 +101,10 @@
     gap: var(--base-x-0_5);
   }
 
-  .story-ordinal {
-    margin-inline-start: var(--base);
-  }
-
-  .design-item {
-    display: flex;
-    align-items: center;
-    gap: var(--base);
-    padding: var(--base);
-  }
-
-  .design-line {
-    flex: 1;
-    height: var(--base-x-1_5);
-  }
-
   .unanswered {
     justify-self: stretch;
     padding: var(--base-x-2_5);
     display: grid;
     gap: var(--base-x-1_5);
-  }
-
-  .unanswered-title {
-    margin: 0;
-  }
-
-  .unanswered-list {
-    margin: 0;
-    padding-inline-start: var(--base-x-2_5);
-    display: grid;
-    gap: var(--base);
   }
 }
