@@ -13,6 +13,7 @@ export {Period} from './Period';
 export {periods} from './periods';
 export type {LiveTradesState} from './live-trades';
 export {liveTrades} from './live-trades';
+export {capWritten} from './capWritten';
 export type {PeriodHistory} from './period-history';
 export {periodHistory} from './period-history';
 export {money} from './money';
