@@ -1,19 +1,21 @@
 import {FC} from 'react';
 import {tableParts} from '@pages/Demos/Tables';
 import {DemoLink} from '@pages/Demos/DemoLink';
+import {liveTrades} from '@pages/Demos/Market';
 import {carve, lines, Snippet} from '../../Recipe';
 import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
 import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
 import {heldTradesHeadingId} from './heldTradesHeading';
 
 const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
+const capWritten = liveTrades.cap.toLocaleString('en-US');
 
 export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingId} className="exhibit-telling">
   <h3 id={heldTradesHeadingId} className="sub-title bold">Hold the trades, and hand them to the store in batches</h3>
   <p className="paragraph">The trades that pass the checks reach the store, the one place the page keeps the
-    market’s state, in batches: one on the next frame after trades arrive, one every 1,500 trades while the tab is
-    hidden and draws nothing, and one with whatever is left when the feed closes.</p>
-  <p className="paragraph">In the code below, <code className="monospaced">cap</code> keeps the newest 1,500 trades
+    market’s state, in batches: one on the next frame after trades arrive, one every {capWritten} trades while the
+    tab is hidden and draws nothing, and one with whatever is left when the feed closes.</p>
+  <p className="paragraph">In the code below, <code className="monospaced">cap</code> keeps the newest {capWritten} trades
     for the charts to draw, the number the result above keeps. The same store also holds every trade of the last hour,
     and the last delivery, how many trades it held and the newest of them, for <DemoLink to={liveTableAt}>the Tables
       tab’s live table</DemoLink>.</p>
