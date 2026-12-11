@@ -10,7 +10,8 @@ import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import {useFramedTableTold} from './useFramedTableTold';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
-import {choicesMessage, ReaderChoices} from '../choicesMessage';
+import {choicesMessage} from '../choicesMessage';
+import {chosenColumns} from '../chosenColumns';
 import {choicesAppliedMessage} from '../choicesAppliedMessage';
 import {useChosenForTheTable} from '../useChosenForTheTable';
 import {columnOrder} from '../columnOrder';
@@ -82,16 +83,16 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
 
   const arrived = useReaderArrived();
   const tellsTheOrder = waitingForTheFrame || arrived;
-  const tellTheFrame = useCallback((choices: ReaderChoices): void => {
+  const tellTheFrame = useCallback((told: object): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
-      framed.postMessage(choicesMessage.telling(choices), page.origin));
+      framed.postMessage(told, page.origin));
   }, [frame, body, page]);
   useEffect(() => {
     chosenForTheTable.whenChosen(({widths, numbers, columns}) =>
-      tellTheFrame(tellsTheOrder ? {widths, numbers, columns} : {widths, numbers}));
+      tellTheFrame(choicesMessage.telling(tellsTheOrder ? {widths, numbers, columns} : {widths, numbers})));
   }, [chosenForTheTable, tellTheFrame, tellsTheOrder]);
-  useOrderTraversed(useCallback(traversed => chosenForTheTable.whenChosen(({widths, numbers}) =>
-    tellTheFrame({widths, numbers, columns: columnOrder.writtenFrom(traversed)})), [chosenForTheTable, tellTheFrame]));
+  useOrderTraversed(useCallback(traversed =>
+    tellTheFrame(chosenColumns.telling(columnOrder.writtenFrom(traversed))), [tellTheFrame]));
 
   const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
 

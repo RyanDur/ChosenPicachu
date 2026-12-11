@@ -13,4 +13,6 @@ const message: schema.Decoder<ColumnsChosen> = schema.object({
 
 const heard = (posted: unknown): Maybe<string> => maybe(message.decode(posted)).map(({chose}) => chose.columns);
 
-export const chosenColumns = {heard};
+const telling = (columns: string): ColumnsChosen => ({type: 'readerChose', chose: {columns}});
+
+export const chosenColumns = {heard, telling};
