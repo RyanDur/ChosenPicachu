@@ -4,12 +4,12 @@ import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {carve, lines, Mdn, Snippet} from '../../Recipe';
 import periodSource from '@pages/Demos/Market/periods.ts?sample';
 import periodMenuSource from '../PeriodMenu.tsx?sample';
-import {periodChoiceHeadingId} from '../periodChoiceHeadingId';
+import {periodsToldHeadingId} from '../periodsToldHeadingId';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
 
-export const PeriodChoice: FC = () => <section aria-labelledby={periodChoiceHeadingId} className="exhibit-telling">
-  <h3 id={periodChoiceHeadingId} className="sub-title bold">Let the trader choose the period</h3>
+export const PeriodsTold: FC = () => <section aria-labelledby={periodsToldHeadingId} className="exhibit-telling">
+  <h3 id={periodsToldHeadingId} className="sub-title bold">What each period asks the exchange for</h3>
   <p className="paragraph">A trader watching the last few minutes and one reading the whole week are asking different
     questions. The trader picks the period, and everything on the chart follows it.</p>
   <p className="paragraph">The period menu sits on the <DemoLink to={chartsBook.address('price')}>price line</DemoLink> and

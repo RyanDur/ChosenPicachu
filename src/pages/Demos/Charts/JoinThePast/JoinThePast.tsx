@@ -22,8 +22,8 @@ import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
 import {PastListing} from './PastListing';
 import {thePast} from './the-past';
-import {PeriodChoice} from './PeriodChoice';
-import {periodChoiceHeadingId} from '../periodChoiceHeadingId';
+import {PeriodsTold} from './PeriodsTold';
+import {periodsToldHeadingId} from '../periodsToldHeadingId';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
 import './JoinThePast.css';
@@ -37,7 +37,7 @@ const ThePastJoined: FC = () =>
     <p className="paragraph">The exchange also answers plain requests over <Mdn
       path="Web/API/Fetch_API">HTTP</Mdn>. Trades are grouped into equal buckets of time, and each bucket becomes one <DemoLink
       to={candleDefinedAt}>candle</DemoLink>, its open, high, low and close. The chart shows one period, the last hour,
-      day or week, <DemoLink to={chartsBook.address(chartsBook.joinThePast)} heading={periodChoiceHeadingId}>as the
+      day or week, <DemoLink to={chartsBook.address(chartsBook.joinThePast)} heading={periodsToldHeadingId}>as the
         trader chooses</DemoLink>. We ask the exchange for the chosen period’s recent
       candles when the page’s script starts and each time the reader chooses a period, and check them as <DemoLink
       to={chartsBook.address(socketPart)}>part {chartsBook.ordinalOf(socketPart)}</DemoLink> checks the live
@@ -78,7 +78,7 @@ export const JoinThePast: FC = () =>
             <PastFoot/>
           </Exhibit>
           <FeedAnnounced/>
-          <PeriodChoice/>
+          <PeriodsTold/>
         </FeedProvider></section>
         <PartFoot/>
       </PartItself>

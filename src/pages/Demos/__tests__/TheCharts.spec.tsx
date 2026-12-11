@@ -415,8 +415,8 @@ describe('a list of charts', () => {
 
       await chartsDesk.followInStory(story, 'the period the trader chooses');
 
-      expect(await joinThePast.periodChoice()).toBeVisible();
-      expect(appAddress.fragment()).toBe('#let-the-trader-choose-the-period');
+      expect(await joinThePast.periodsTold()).toBeVisible();
+      expect(appAddress.fragment()).toBe('#what-each-period-asks-for');
     });
 
     test('should send the reader, where Axes reads the period from the address, to part 3’s period section', async () => {
@@ -425,8 +425,8 @@ describe('a list of charts', () => {
 
       await chartsDesk.followInStory(story, 'part 3 shows');
 
-      expect(await joinThePast.periodChoice()).toBeVisible();
-      expect(appAddress.fragment()).toBe('#let-the-trader-choose-the-period');
+      expect(await joinThePast.periodsTold()).toBeVisible();
+      expect(appAddress.fragment()).toBe('#what-each-period-asks-for');
     });
 
     test('should send the reader to part 4 for grouping the live trades into candles', async () => {
@@ -500,8 +500,8 @@ describe('a list of charts', () => {
 
       await chartsDesk.followInStory(story, 'part 3 shows');
 
-      expect(await joinThePast.periodChoice()).toBeVisible();
-      expect(appAddress.fragment()).toBe('#let-the-trader-choose-the-period');
+      expect(await joinThePast.periodsTold()).toBeVisible();
+      expect(appAddress.fragment()).toBe('#what-each-period-asks-for');
     });
 
     test('should head each step with what happens', async () => {
