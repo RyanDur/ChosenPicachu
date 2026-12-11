@@ -452,7 +452,8 @@ describe('a list of charts', () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      await chartsDesk.followInStory(story, 'A box remembers the fold, and a rule reads it');
+      await chartsDesk.followInStorySaying(story, /is the combinator that picks the siblings that come later/,
+        'A box remembers the fold, and a rule reads it');
 
       expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
     });
@@ -1068,6 +1069,15 @@ describe('the links to other tabs', () => {
       ['accordions tab', `${Paths.demos}accordions/`],
       ['accordions tab', `${Paths.demos}accordions/`]
     ]);
+  });
+
+  test('should gloss class with the accordions part that teaches it, on the price chart’s page', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+
+    expect(demoPage.linksToPageIn(await demoPage.findSays(/A class is a name a style sheet’s/), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
+      .toContainEqual(['A box remembers the fold, and a rule reads it', `${Paths.demos}accordions/a-box-remembers-the-fold/`]);
   });
 
   test('should gloss class with the accordions part that teaches it, on the candles chart’s page', async () => {
