@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {DragSortIntroduction} from './Introduction';
 import {ListItemThatDrags} from './ListItemThatDrags';
 import {dragSortBook} from './drag-sort-book';
+import {listItemThatDragsHeadingId} from './listItemThatDragsHeading';
 import {ThePart} from '../the-part';
 import {PartSection} from '../PartSection';
 import {PartFoot} from '../PartFoot';
@@ -9,7 +10,7 @@ import {PartFoot} from '../PartFoot';
 const {listItemThatDrags} = dragSortBook;
 const part = {
   heading: listItemThatDrags.name,
-  headingId: 'a-list-item-that-drags-heading',
+  headingId: listItemThatDragsHeadingId,
   place: dragSortBook.placeOf(listItemThatDrags),
   previous: dragSortBook.previousOf(listItemThatDrags),
   next: dragSortBook.nextOf(listItemThatDrags)

@@ -38,7 +38,7 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
 
   test('should open at the top of its page, with the reader’s dials kept, when followed from the parts listed',
     async () => {
-      render(<TestApp at={`${demosAt('drag-and-drop', '?demos-parts=hidden')}#the-item-that-lifts`}/>);
+      render(<TestApp at={`${demosAt('drag-and-drop', '?demos-parts=hidden')}#a-list-item-that-drags-heading`}/>);
 
       await listItemThatDrags.openPart('What the browser already does', 'A list item that drags');
 
@@ -223,28 +223,28 @@ describe('a link to a place on the drag sort tab’s first page that retired', (
   });
 });
 
-describe('a saved link to part 1’s own exhibit that carries a retired dial', () => {
-  test('should stay on part 1 at the exhibit when it carries the item kept or hidden', async () => {
+describe('a saved link to part 1’s own heading that carries a retired dial', () => {
+  test('should stay on part 1 at its heading when it carries the item kept or hidden', async () => {
     const from = demosAt('drag-and-drop', '?demos-origin=keep');
-    render(<TestApp at={`${from}#the-item-that-lifts`}/>);
+    render(<TestApp at={`${from}#a-list-item-that-drags-heading`}/>);
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop'));
-    expect(appAddress.fragment()).toBe('#the-item-that-lifts');
+    expect(appAddress.fragment()).toBe('#a-list-item-that-drags-heading');
   });
 
-  test('should stay on part 1 at the exhibit when it carries the lazy pace', async () => {
+  test('should stay on part 1 at its heading when it carries the lazy pace', async () => {
     const from = demosAt('drag-and-drop', '?demos-pace=lazy');
-    render(<TestApp at={`${from}#the-item-that-lifts`}/>);
+    render(<TestApp at={`${from}#a-list-item-that-drags-heading`}/>);
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop'));
-    expect(appAddress.fragment()).toBe('#the-item-that-lifts');
+    expect(appAddress.fragment()).toBe('#a-list-item-that-drags-heading');
   });
 
-  test('should stay on part 1 at the exhibit when it carries the static motion', async () => {
+  test('should stay on part 1 at its heading when it carries the static motion', async () => {
     const from = demosAt('drag-and-drop', '?demos-motion=static');
-    render(<TestApp at={`${from}#the-item-that-lifts`}/>);
+    render(<TestApp at={`${from}#a-list-item-that-drags-heading`}/>);
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop'));
-    expect(appAddress.fragment()).toBe('#the-item-that-lifts');
+    expect(appAddress.fragment()).toBe('#a-list-item-that-drags-heading');
   });
 });

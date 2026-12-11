@@ -1,11 +1,12 @@
 import {Path} from 'react-router';
 import * as schema from 'schemawax';
-import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {addressQuery, DecodedChoices} from '@navigation/search-params';
 import {designHeading, stations, storiesHeading} from '@pages/Demos/headings';
 import {retiring} from '../retiring';
 import type {Mover} from '../movers';
 import {dragSortBook} from './drag-sort-book';
+import {listItemThatDragsHeadingId} from './listItemThatDragsHeading';
 import {MakingRoom, makingRoomSetting} from './parts/making-room';
 import {ChangesPlace, changesPlaceSetting} from './parts/sliding-the-neighbors';
 import {LeftBehind, leftBehindSetting} from './parts/the-item-left-behind';
@@ -80,8 +81,7 @@ const itemLeftBehindAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
 
 const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(atTheTop);
 
-const namesAPlaceStillHere = (hash: string): boolean =>
-  has(hash) && not(partsThatTookThem.has(hash)) && not(placesAtTheTop.includes(hash));
+const namesAPlaceStillHere = (hash: string): boolean => hash === `#${listItemThatDragsHeadingId}`;
 
 const whereTheDialsLead = (decoded: DecodedChoices): Maybe<Path> =>
   makingRoomIfLazy(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => itemLeftBehindAsSaved(decoded));
