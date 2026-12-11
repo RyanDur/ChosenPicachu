@@ -39,10 +39,10 @@ describe('the drag sort tab’s sixth part, sliding the neighbors, on its own pa
 
 describe('a link that chose the tab’s motion dial, which has moved to this part', () => {
   test('should leave a link that chose an animated list on part 1, which still animates, its other dials kept and only the motion dropped', async () => {
-    const from = demosAt('drag-and-drop', '?demos-motion=animated&demos-origin=hide');
+    const from = demosAt('drag-and-drop', '?demos-motion=animated&demos-parts=hidden');
     render(<TestApp at={from}/>);
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-origin=hide'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-parts=hidden'));
   });
 
   test('should open on this part with the item jumping there, when it chose a static list', async () => {
@@ -53,11 +53,11 @@ describe('a link that chose the tab’s motion dial, which has moved to this par
   });
 
   test('should keep the live dials of a link that chose the motion, dropping only the motion', async () => {
-    const from = demosAt('drag-and-drop', '?demos-origin=keep&demos-motion=static');
+    const from = demosAt('drag-and-drop', '?demos-parts=hidden&demos-motion=static');
     render(<TestApp at={from}/>);
 
     expect(await appAddress.movedOnFrom(from))
-      .toBe(demosAt(slidingTheNeighborsAt, '?demos-origin=keep&demos-changes-place=jumps'));
+      .toBe(demosAt(slidingTheNeighborsAt, '?demos-parts=hidden&demos-changes-place=jumps'));
   });
 });
 
