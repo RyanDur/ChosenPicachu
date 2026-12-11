@@ -4,7 +4,7 @@ import exchangeSource from '../../Market/exchange.ts?sample';
 import coinbaseSource from '../../Market/coinbase.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
-import {heldTradesHeadingId} from './heldTradesHeading';
+import {heldTradesHeadingId} from './heldTradesHeadingId';
 
 const heldForThePage = '// … held for the page, which the section below explains';
 const handedToTheStore = '// … hands the trades still held to the store, which the section below explains';
