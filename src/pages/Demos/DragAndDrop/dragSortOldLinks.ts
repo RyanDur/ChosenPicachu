@@ -73,16 +73,25 @@ const itemLeftBehindAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
 
 const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(atTheTop);
 
+const namesAPlaceStillHere = (hash: string): boolean =>
+  hash !== '' && !partsThatTookThem.has(hash) && !placesAtTheTop.includes(hash);
+
+const whereTheDialsLead = (decoded: DecodedChoices): Maybe<Path> =>
+  makingRoomIfLazy(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => itemLeftBehindAsSaved(decoded));
+
+const keptByTheDialsThere = (part: Path, decoded: DecodedChoices): Path =>
+  whereTheDialsLead(decoded).map(byTheDials => byTheDials.pathname === part.pathname ? byTheDials : part).orElse(part);
+
 const topOfTheTabFor = (hash: string): Maybe<Path> =>
   placesAtTheTop.includes(hash) ? some(atTheTop(dragSortBook.listItemThatDrags.address)) : nothing();
 
 export const dragSortOldLinks: Mover = {
   movedFrom: (pathname, decoded, hash) => {
     if (pathname !== dragSortBook.listItemThatDrags.address) return nothing();
+    if (namesAPlaceStillHere(hash)) return nothing();
     return partThatTookIt(hash)
-      .or(() => makingRoomIfLazy(decoded))
-      .or(() => jumpingThereIfStatic(decoded))
-      .or(() => itemLeftBehindAsSaved(decoded))
+      .map(part => keptByTheDialsThere(part, decoded))
+      .or(() => whereTheDialsLead(decoded))
       .or(() => topOfTheTabFor(hash));
   },
   retired: retiring({[key]: retiredPace, [motionKey]: retiredMotion, [originKey]: retiredOrigin})
