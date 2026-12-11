@@ -1,6 +1,6 @@
 import {Explainer} from '@components/Explainer';
 import {FC, PropsWithChildren, useEffect} from 'react';
-import {EagerTable, TheEagerTableContents, TheEagerTableHandlers} from '../Builds/EagerTable';
+import {EagerTable, TheEagerTableDealt, TheEagerTableHandlers} from '../Builds/EagerTable';
 import {useControls} from '../../Controls';
 import {AfterTheFrame, HearsTheFrame, liveFrame, TableFrame} from '../Frame';
 import {marketReads} from '../../Market';
@@ -24,9 +24,9 @@ const LiveTable: FC<PropsWithChildren> = ({children}) => {
     onSorted: ({column, direction}) => dispatch(arrangements.sorted(column, direction)),
     onRowMoved: ({row, to, standing}) => dispatch(arrangements.rowMoved(row, to, standing))
   }}>
-    <TheEagerTableContents value={{columns, rows}}>
+    <TheEagerTableDealt value={{columns, rows}}>
       <EagerTable caption="Live totals by lookback">{children}</EagerTable>
-    </TheEagerTableContents>
+    </TheEagerTableDealt>
   </TheEagerTableHandlers>;
 };
 
