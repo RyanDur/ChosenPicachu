@@ -4,7 +4,7 @@ import {Direction, TableAction, TableState, TableView, tableState} from './model
 
 export type TableContext = TableView & {
   readonly dispatch: Dispatch<TableAction>;
-  readonly held: () => TableState;
+  readonly now: () => TableState;
 };
 
 export type ColumnMoved = {readonly column: string; readonly to: number};
@@ -24,7 +24,7 @@ export type BodyEvents = {
 
 export const tableContexts = {
   State: createContext<TableContext>({
-    state: tableState.resting, columns: [], rows: [], dispatch: () => undefined, held: () => tableState.resting
+    state: tableState.resting, columns: [], rows: [], dispatch: () => undefined, now: () => tableState.resting
   }),
   Header: createContext<HeaderEvents>({}),
   Body: createContext<BodyEvents>({})
