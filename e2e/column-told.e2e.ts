@@ -1,6 +1,7 @@
-import {expect} from '@playwright/test';
+import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {boxOf, pillSwitch, tableWorlds} from './__test_support';
+import type {Stage} from './__test_support/table-worlds';
 
 const columns = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
 
@@ -63,5 +64,23 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
     await expect(page.getByRole('region', {name: 'live aggregations'}).getByRole('table')).toBeVisible();
     await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
       'lookback, buys, trades, sells, volume, vwap, change');
+  });
+});
+
+test.describe('the part Move a column in both worlds', {tag: '@desktop'}, () => {
+  const startsAt = async (page: Page, stage: Stage): Promise<string> => {
+    const table = await tableWorlds.opened(page, stage);
+    await table.holdColumn('trades');
+    const said = tableWorlds.toldLine(page, 'Measured at the grab:');
+    await expect(said).toHaveText(/^the table starts \d+px from the left/);
+    return (await said.textContent())?.match(/starts (\d+)px/)?.[1] ?? '';
+  };
+
+  test('tells the same distance from the left at the same grab', async ({page}) => {
+    const inReact = await startsAt(page, tableWorlds.columnPartInReact);
+
+    const inVanilla = await startsAt(page, tableWorlds.columnPart);
+
+    expect(inVanilla).toBe(inReact);
   });
 });
