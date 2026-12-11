@@ -7,5 +7,5 @@ export const useRowsTold = (): RowsTold => {
   const {world} = useControls();
   const {heard} = useFramedTableTold();
   const told = useMarketRead(rowsTold.of);
-  return world === 'vanilla' ? frameHeard.rowsIn(heard).orElse(told) : told;
+  return world === 'vanilla' && frameHeard.hasStood(heard) ? frameHeard.rowsIn(heard).orElse(told) : told;
 };
