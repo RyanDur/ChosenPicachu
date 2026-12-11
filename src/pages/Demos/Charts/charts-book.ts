@@ -36,7 +36,7 @@ const told: Record<ChartPart, Told> = {
   [openASocket]: {
     says: 'A live chart starts with a connection to the exchange, and nothing it sends is trusted until it has been '
       + 'checked.',
-    minutes: 4
+    minutes: 5
   },
   [joinThePast]: {
     says: 'The trader arrives mid-session. The left of the chart happened before they came.',
