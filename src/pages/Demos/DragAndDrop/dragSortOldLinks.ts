@@ -2,6 +2,7 @@ import {Path} from 'react-router';
 import * as schema from 'schemawax';
 import {matchOn, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {addressQuery, DecodedChoices} from '@navigation/search-params';
+import {designHeading, stations, storiesHeading} from '@pages/Demos/headings';
 import {retiring} from '../retiring';
 import type {Mover} from '../movers';
 import {dragSortBook} from './drag-sort-book';
@@ -34,7 +35,12 @@ const partsThatTookThem = new Map<string, string>([
   ['#step-held-in-state', dragSortBook.makingRoom.address]
 ]);
 
-const placesAtTheTop = ['#station-1', '#station-2', '#station-3', '#native-sort-story', '#phase-design', '#phase-stories'];
+const placesAtTheTop = [
+  ...[1, 2, 3].map(station => `#${stations.idOf(station)}`),
+  '#native-sort-story',
+  `#${designHeading.id}`,
+  `#${storiesHeading.id}`
+];
 
 const staticMotion: schema.Output<typeof retiredMotion> = 'static';
 
