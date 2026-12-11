@@ -30,6 +30,8 @@ export const dragExhibit = <Choice extends string, Result extends string>({part,
     marksInTheScript: async (): Promise<HTMLElement[]> =>
       exhibitSamples.marksIn(exhibitSamples.script(await theExhibit())),
     workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
+    workingCodeNote: async (): Promise<HTMLElement | null> =>
+      within(await theExhibit()).queryByText(/^The working code on the site:/),
     follow: async (name: string): Promise<void> =>
       userEvent.click(within(await theExhibit()).getByRole('link', {name})),
     foot: (): Promise<HTMLElement> => paragraphStarting(`${exhibit}.`)

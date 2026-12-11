@@ -135,11 +135,9 @@ describe('the item we lifted', () => {
     ]);
   });
 
-  test('should link its working code to the item that stays as it is, on GitHub, when the item stays', async () => {
+  test('should show no working code when the item stays, since its sample is written for this page', async () => {
     render(<TestApp at={demosAt(theItemLeftBehindAt, '?demos-left-behind=stays')}/>);
 
-    expect(await theItemLeftBehind.workingCode()).toEqual([
-      ['DragAndDrop/items/KeepItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/KeepItem.tsx')]
-    ]);
+    expect(await theItemLeftBehind.workingCodeNote()).not.toBeInTheDocument();
   });
 });

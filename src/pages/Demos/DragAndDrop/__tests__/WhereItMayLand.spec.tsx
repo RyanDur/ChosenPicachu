@@ -127,11 +127,12 @@ describe('the list that takes a drop', () => {
     expect(await whereItMayLand.marksInTheScript()).toEqual([]);
   });
 
-  test('should link its working code to the kept item on GitHub', async () => {
+  test('should link its working code to the drop target and the list that takes the drop, on GitHub', async () => {
     render(<TestApp at={demosAt(whereItMayLandAt)}/>);
 
     expect(await whereItMayLand.workingCode()).toEqual([
-      ['DragAndDrop/items/KeepItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/KeepItem.tsx')]
+      ['DragAndDrop/items/dropTarget.ts', repository.file('src/pages/Demos/DragAndDrop/items/dropTarget.ts')],
+      ['DragAndDrop/HidingList.tsx', repository.file('src/pages/Demos/DragAndDrop/HidingList.tsx')]
     ]);
   });
 
