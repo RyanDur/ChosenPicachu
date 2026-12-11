@@ -8,6 +8,9 @@ const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Open a socket'});
 
+const theHeldTrades = (): Promise<HTMLElement> =>
+  screen.findByRole('region', {name: 'Hold the trades, and hand them to the store in batches'});
+
 const theFeed = async (): Promise<HTMLElement> =>
   within(await theExhibit()).getByRole('list', {name: 'A made-up feed · the newest message is at the top'});
 
@@ -49,5 +52,8 @@ export const openASocket = {
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
+  followInHeldTrades: async (link: string): Promise<void> =>
+    userEvent.click(within(await theHeldTrades()).getByRole('link', {name: link})),
+  heldTrades: theHeldTrades,
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit())
 };

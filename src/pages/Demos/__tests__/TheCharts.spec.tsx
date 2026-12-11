@@ -378,7 +378,7 @@ describe('a list of charts', () => {
     expect(await chartsDesk.findTitle('Price line tutorial', 2)).toBeInTheDocument();
     expect(chartsDesk.title('let’s build this feature', 3)).toBeInTheDocument();
     expect(chartsDesk.title('The trader can watch the price move, live', 4)).toBeInTheDocument();
-    expect(chartsDesk.title('Hold the trades, and hand them to the store in batches', 5)).toBeInTheDocument();
+    expect(chartsDesk.title('Fetch the recent past, and join it to the live trades', 5)).toBeInTheDocument();
   });
 
   describe('the price line’s story', () => {
@@ -419,16 +419,6 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets'));
     });
 
-    test('should send the reader to part 2 for the socket and its checks', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await chartsDesk.followInStory(story, 'Part 2');
-
-      expect(await demoPage.findTitle('Open a socket')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
-    });
-
     test('should send the reader, where the story glosses class, to the accordions part that teaches it', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
@@ -449,7 +439,6 @@ describe('a list of charts', () => {
 
     test('should head each step with what happens', async () => {
       expect(recipeFolds.stepTitles(await priceStory())).toEqual([
-        'Hold the trades, and hand them to the store in batches',
         'Fetch the recent past, and join it to the live trades',
         'Group the live trades into candles',
         'Let the trader choose the period',

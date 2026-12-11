@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {openASocket} from '@pages/Demos/Charts/__test_support';
 
@@ -271,13 +271,27 @@ describe('the open a socket part', () => {
     expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
   });
 
-  test('sends the reader on to part 5, which explains how a trade is held for the page', async () => {
+  test('sends the reader to the section below, which explains how a trade is held for the page', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    await openASocket.follow('part 5');
+    await openASocket.follow('the section below');
 
-    expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
-    expect(appAddress.shown()).toBe(chartPageAt('price'));
+    expect(appAddress.shown()).toBe(theSocketPage);
+    expect(appAddress.fragment()).toBe('#hold-the-trades-in-batches');
+  });
+
+  test('tells how the trades reach the store as a part of the page, by its heading', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.heldTrades()).toBeInTheDocument();
+  });
+
+  test('sends the reader to the Tables tab’s live table, which the same store feeds', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.followInHeldTrades('the Tables tab’s live table');
+
+    expect(await appAddress.movedOnFrom(theSocketPage)).toBe(demosAt('tables/the-live-table-and-the-store'));
   });
 
   test('sends the reader back to part 1, which first names a WebSocket', async () => {
