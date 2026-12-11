@@ -62,7 +62,7 @@ const sharedPieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(arrangementSource, 'const movedTo = '), lines.blank,
-      ...carve.between(arrangementSource, 'case \'columnMoved\':', 'case \'columnMoved\':')
+      ...carve.between(arrangementSource, 'columnMoved: ({column', 'columnMoved: ({column')
     ]}/></PieceCode>
     <PieceNote when="Runs each time a column changes places.">The reducer’s answer to that action. It hands back a new
       arrangement with the column at its new place, and leaves the rows and the trades as they were. This is the same

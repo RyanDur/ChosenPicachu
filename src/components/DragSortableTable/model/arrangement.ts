@@ -1,5 +1,6 @@
 import {has, Maybe, not} from '@ryandur/sand';
 import {array} from '@components/arrays';
+import {unions} from '@components/unions';
 import {Direction, SortKey, sorting} from './sorting';
 import {Sort} from './table-state';
 
@@ -53,18 +54,16 @@ const arrangementActions: Record<ArrangementAction['type'], true> = {
 const isArrangementAction = (action: {readonly type: string}): action is ArrangementAction =>
   action.type in arrangementActions;
 
-const answering = (arrangement: Arrangement, action: ArrangementAction): Arrangement => {
-  switch (action.type) {
-    case 'columnMoved': return {...arrangement, columns: movedTo(arrangement.columns, action.column, action.to)};
-    case 'rowMoved': return {...sortEnded(arrangement, action.standing), rows: movedTo(action.standing, action.row, action.to)};
-    case 'sorted': return action.direction
-      .map((direction): Arrangement => ({...arrangement, sort: {column: action.column, direction}}))
-      .orElse(unsorted(arrangement));
-    case 'columnsArranged': return {...arrangement, columns: action.columns};
-    case 'arrived': return {...arrangement, rows: seatingOf(arrangement.rows, action.keys)};
-    default: return arrangement;
-  }
-};
+const answering = (arrangement: Arrangement, action: ArrangementAction): Arrangement => unions.caseOf(action, 'type', {
+  columnMoved: ({column, to}): Arrangement => ({...arrangement, columns: movedTo(arrangement.columns, column, to)}),
+  rowMoved: ({row, to, standing}): Arrangement =>
+    ({...sortEnded(arrangement, standing), rows: movedTo(standing, row, to)}),
+  sorted: ({column, direction}): Arrangement => direction
+    .map((chosen): Arrangement => ({...arrangement, sort: {column, direction: chosen}}))
+    .orElse(unsorted(arrangement)),
+  columnsArranged: ({columns}): Arrangement => ({...arrangement, columns}),
+  arrived: ({keys}): Arrangement => ({...arrangement, rows: seatingOf(arrangement.rows, keys)})
+});
 
 const reducer = (arrangement: Arrangement, action: {readonly type: string}): Arrangement =>
   isArrangementAction(action) ? answering(arrangement, action) : arrangement;

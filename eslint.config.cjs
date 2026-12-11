@@ -252,7 +252,6 @@ const linksRestricted = {
 
 const owedSwitches = [
   'src/banners/bannerNews.ts',
-  'src/components/DragSortableTable/model/arrangement.ts',
   'src/components/DragSortableTable/model/reducer.ts',
   'src/components/DragSortableTable/model/report.ts',
   'src/feedback/Feedback.tsx',
