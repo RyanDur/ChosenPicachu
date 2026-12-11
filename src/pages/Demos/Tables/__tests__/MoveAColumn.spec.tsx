@@ -187,6 +187,58 @@ describe('the table part 6 builds', () => {
     expect(aggregations.columns()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
   });
 
+  test('should open a copied link with the order of the columns it holds', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={`${moveAColumn}&demos-columns=vwap,trades,buys,sells,volume`}/>);
+    await aggregations.arrived();
+
+    await waitFor(() =>
+      expect(aggregations.columns()).toEqual(['lookback', 'vwap', 'trades', 'buys', 'sells', 'volume', 'change']));
+  });
+
+  test('should open in the default order when the link’s order names a column twice', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={`${moveAColumn}&demos-columns=vwap,vwap,buys,sells,volume`}/>);
+    await aggregations.arrived();
+
+    expect(aggregations.columns()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+  });
+
+  test('should keep a move in the address, so a copied link opens with the same order', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn}/>);
+    await aggregations.arrived();
+
+    await aggregations.moveColumnByKey('buys', '{ArrowRight}');
+
+    expect(await appAddress.movedOnFrom(moveAColumn))
+      .toBe(`${moveAColumn}&demos-columns=trades,sells,buys,volume,vwap`);
+  });
+
+  test('should keep the moved order once the address holds it', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn}/>);
+    await aggregations.arrived();
+
+    await aggregations.moveColumnByKey('buys', '{ArrowRight}');
+    await appAddress.movedOnFrom(moveAColumn);
+
+    expect(aggregations.columns()).toEqual(['lookback', 'trades', 'sells', 'buys', 'volume', 'vwap', 'change']);
+  });
+
+  test('should put the columns back as they were when the reader goes back past a move', async () => {
+    tradeHistoryKeepsQuiet();
+    render(<TestApp at={moveAColumn} cameFrom={demosAt('tables', '?demos-world=react')}/>);
+    await aggregations.arrived();
+    await aggregations.moveColumnByKey('buys', '{ArrowRight}');
+    await appAddress.movedOnFrom(moveAColumn);
+
+    await appAddress.back();
+
+    await waitFor(() =>
+      expect(aggregations.columns()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']));
+  });
+
   test('should say which way a trade moved a number', async () => {
     const now = 1700000000000;
     const feed = await listeningFeed();

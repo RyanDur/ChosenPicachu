@@ -6,16 +6,18 @@ import {AfterTheFrame, HearsTheFrame, liveFrame, TableFrame} from '../Frame';
 import {marketReads} from '../../Market';
 import {useMarketDispatch, useMarketRead} from '../../Market/Trading';
 import {arrangements} from '@components/DragSortableTable/model';
+import {useColumnsKept} from '../useColumnsKept';
 import '../Aggregations.css';
 import '../ticking.css';
 import {dials} from '../../ReaderSettings';
 
 const LiveTable: FC<PropsWithChildren> = ({children}) => {
   const dispatch = useMarketDispatch();
+  const kept = useColumnsKept();
   const columns = useMarketRead(marketReads.columns);
   const rows = useMarketRead(marketReads.rows);
   return <EagerTable caption="Live totals by lookback" columns={columns} rows={rows}
-    onColumnMoved={({column, to}) => dispatch(arrangements.columnMoved(column, to))}
+    onColumnMoved={kept.moved}
     onSorted={({column, direction}) => dispatch(arrangements.sorted(column, direction))}
     onRowMoved={({row, to, standing}) => dispatch(arrangements.rowMoved(row, to, standing))}>
     {children}

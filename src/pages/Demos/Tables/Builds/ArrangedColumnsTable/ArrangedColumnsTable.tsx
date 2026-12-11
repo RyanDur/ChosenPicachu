@@ -1,15 +1,16 @@
 import {FC, PropsWithChildren} from 'react';
 import {Cell, Column, DraggableColumn, DragSortable, Headers, Row, useDragSortable} from '@components/DragSortableTable';
-import {arrangements, tableReports, tableReads} from '@components/DragSortableTable/model';
+import {tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '../../../Market';
-import {useMarketDispatch, useMarketRead} from '../../../Market/Trading';
+import {useMarketRead} from '../../../Market/Trading';
 import {DirectionWord} from '../../DirectionWord';
+import {useColumnsKept} from '../../useColumnsKept';
 import {rowHeaderLook} from '../StillTable';
 import '../still-table.css';
 import '../../ticking.css';
 
 export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
-  const dispatch = useMarketDispatch();
+  const columns = useColumnsKept();
   const rows = useMarketRead(marketReads.rowsInLookbackOrder);
   const sortable = useDragSortable(useMarketRead(marketReads.columnsAsMoved), cells.seated(rows));
   return <section aria-label="live aggregations" className="still-table ticking contained focus-ringed" tabIndex={0}>
@@ -17,7 +18,7 @@ export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
       <table id="live-aggregations" className={sortable.className}>
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
-          <Headers onColumnMoved={({column, to}) => dispatch(arrangements.columnMoved(column, to))}>
+          <Headers onColumnMoved={columns.moved}>
             <Column column="lookback" className="lookback">lookback</Column>
             <DraggableColumn column="trades" className="trades">trades</DraggableColumn>
             <DraggableColumn column="buys" className="buys">buys</DraggableColumn>
