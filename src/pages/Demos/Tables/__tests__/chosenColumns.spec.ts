@@ -13,4 +13,13 @@ describe('the column order a frame hears in the reader’s choices', () => {
 
     expect(chosenColumns.heard(told).orElse('nothing heard')).toBe('nothing heard');
   });
+
+  test('should be the order told alone, as on Back or Forward', () => {
+    expect(chosenColumns.heard(chosenColumns.telling('vwap,trades,buys,sells,volume')).orElse('nothing heard'))
+      .toBe('vwap,trades,buys,sells,volume');
+  });
+
+  test('should tell no widths or numbers when told alone, so the frame keeps its own until the page draws', () => {
+    expect(choicesMessage.heard(chosenColumns.telling('vwap,trades,buys,sells,volume')).isNothing).toBe(true);
+  });
 });
