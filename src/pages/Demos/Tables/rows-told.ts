@@ -18,6 +18,16 @@ const of = (state: MarketState): RowsTold => ({
   ...maybe(state.arrangement.sort).map(orderedBy => ({orderedBy})).orElse({})
 });
 
+const namesAlike = (some: readonly string[], others: readonly string[]): boolean =>
+  some.length === others.length && some.every((name, index) => name === others[index]);
+
+const orderedAlike = (some?: OrderedBy, others?: OrderedBy): boolean =>
+  some?.column === others?.column && some?.direction === others?.direction;
+
+const alike = (some: RowsTold, others: RowsTold): boolean =>
+  namesAlike(some.held, others.held) && namesAlike(some.handed, others.handed)
+  && orderedAlike(some.orderedBy, others.orderedBy);
+
 const orderOf = ({column, direction}: OrderedBy): string => `${column}, ${direction}`;
 
 const held = (columns: readonly string[]) => ({held: rows, orderedBy}: RowsTold): string =>
@@ -26,4 +36,4 @@ const held = (columns: readonly string[]) => ({held: rows, orderedBy}: RowsTold)
 
 const handed = (told: RowsTold): string => `${told.handed.join(', ')}.`;
 
-export const rowsTold = {of, held, handed};
+export const rowsTold = {of, alike, held, handed};
