@@ -50,6 +50,7 @@ const remembersTheFold = 'a-box-remembers-the-fold';
 const remembersTheFoldTitle = accordionParts.told(remembersTheFold).name;
 const remembersTheFoldAt = accordionParts.addressOf(remembersTheFold);
 const pastPart = chartsBook.joinThePast;
+const socketPart = chartsBook.openASocket;
 const bucketsPart = chartsBook.groupTradesIntoBuckets;
 
 const PriceStory: FC = () =>
@@ -62,8 +63,9 @@ const PriceStory: FC = () =>
     <Tell>Trades arrive faster than anyone can read, so they are grouped into equal buckets of time. Each bucket becomes
       one candle, its open, high, low and close, as <DemoLink to={candleDefinedAt}>part {chartsBook
       .ordinalOf(chartsBook.drawTheChart)}</DemoLink> defines it.</Tell>
-    <Tell>The past is fetched as candles and fills the left of the line. The live feed fills the right. The two are
-      joined in time order.</Tell>
+    <Tell>The past is fetched as candles and fills the left of the line. The live feed, which <DemoLink
+      to={chartsBook.address(socketPart)}>part {chartsBook.ordinalOf(socketPart)}</DemoLink> opens, fills the right.
+      The two are joined in time order.</Tell>
     <Tell>The page stores the trades and the fetched candles. React is the library this site’s script is written in, as
       taught in the z-index part <PartLink part="why-the-popover-wins"/>. Every time it redraws the chart, the candles
       made from live trades, the joined series and the points are worked out again. None of them is stored.</Tell>

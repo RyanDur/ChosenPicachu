@@ -419,6 +419,15 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets'));
     });
 
+    test('should send the reader to part 2, which opens the live feed', async () => {
+      const story = await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
+
+      await chartsDesk.followInStory(story, 'part 2');
+
+      expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('open-a-socket'));
+    });
+
     test('should send the reader, where the story glosses class, to the accordions part that teaches it', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
