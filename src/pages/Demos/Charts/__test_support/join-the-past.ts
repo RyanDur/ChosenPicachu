@@ -9,7 +9,7 @@ const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Join the past to the present'});
 
 const thePeriodsTold = (): Promise<HTMLElement> =>
-  screen.findByRole('region', {name: 'What each period asks the exchange for'});
+  screen.findByRole('region', {name: 'Each period asks for its own candle size'});
 
 export const joinThePast = {
   place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Charts · part /),

@@ -409,14 +409,14 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('join-the-past'));
     });
 
-    test('should send the reader to part 3, where what each period asks for is told', async () => {
+    test('should send the reader to part 3, where each period’s candle size is told', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
       await demoPage.followIn(story, 'the period the trader chooses');
 
       expect(await joinThePast.periodsTold()).toBeVisible();
-      expect(appAddress.fragment()).toBe('#what-each-period-asks-for');
+      expect(appAddress.fragment()).toBe('#each-periods-candle-size');
     });
 
     test('should send the reader to part 4 for grouping the live trades into candles', async () => {

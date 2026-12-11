@@ -1,1 +1,1 @@
-export const periodsToldHeadingId = 'what-each-period-asks-for';
+export const periodsToldHeadingId = 'each-periods-candle-size';
