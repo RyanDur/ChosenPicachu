@@ -13,7 +13,7 @@ export {popovers} from './popovers';
 export {PushedLast} from './PushedLast';
 export {PageRenaming} from './PageRenaming';
 export {TabAddresses} from './TabAddresses';
-export {ThePage, type Page} from './ThePage';
+export {ThePage} from './ThePage';
 export {ToSavedTab} from './ToSavedTab';
 export {typedValues} from './typedValues';
 export {usePage} from './usePage';
