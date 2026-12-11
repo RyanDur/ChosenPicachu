@@ -10,7 +10,7 @@ const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
 
 export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingId} className="exhibit-telling">
   <h3 id={heldTradesHeadingId} className="sub-title bold">Hold the trades, and hand them to the store in batches</h3>
-  <p className="paragraph">This part opens the socket and keeps only the messages that decode.</p>
+  <p className="paragraph">The trades that pass the checks don’t go to the store one at a time.</p>
   <p className="paragraph">The trades reach the store in batches: one each time the browser paints, one every 1,500
     trades while the tab is hidden, and one with whatever is left when the feed closes. The same store holds the last
     hour for <DemoLink to={liveTableAt}>the Tables tab’s live table</DemoLink>. The store also keeps the last
