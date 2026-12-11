@@ -25,15 +25,10 @@ const millisecondsTheFrameHasToApplyTheChoices = 1000;
 const bodyOf = (frame: HTMLIFrameElement): Maybe<HTMLElement> =>
   maybe(frame.contentDocument).mBind(({body}) => maybe(body));
 
-const blockPaddingOf = (frame: HTMLIFrameElement): number => {
-  const {paddingBlockStart, paddingBlockEnd} = getComputedStyle(frame);
-  return parseFloat(paddingBlockStart) + parseFloat(paddingBlockEnd);
-};
-
-const measured = (frame: HTMLIFrameElement, body: HTMLElement, dispatch: (change: TableFrameChange) => void): void => {
+const measured = (body: HTMLElement, dispatch: (change: TableFrameChange) => void): void => {
   const bodyHeight = Math.ceil(body.getBoundingClientRect().height);
   if (bodyHeight > 0) {
-    dispatch(tableFrameChange.grown(bodyHeight + blockPaddingOf(frame)));
+    dispatch(tableFrameChange.grown(bodyHeight));
   }
 };
 
@@ -52,7 +47,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     .cancel, [assembled, tradeFeed, tradeHistory, tradeProduct, dispatchBanner]);
 
   useEffect(() => maybe(frame).mBind(watched => maybe(body).map(frameBody => {
-    const watcher = new ResizeObserver(() => measured(watched, frameBody, dispatch));
+    const watcher = new ResizeObserver(() => measured(frameBody, dispatch));
     watcher.observe(watched);
     watcher.observe(frameBody);
     return () => watcher.disconnect();
@@ -109,7 +104,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
         if (chosenForTheTable.settledWhen(false)) {
           dispatchHeard(frameHeardChange.stood());
         }
-        measured(currentTarget, frameBody, dispatch);
+        measured(frameBody, dispatch);
       })}
       srcDoc={frameMarkup}/>}
     {not(stood) && children}
