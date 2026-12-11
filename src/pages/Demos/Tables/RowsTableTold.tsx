@@ -21,6 +21,6 @@ export const RowsTableTold: FC = () =>
   <dl className="told-pairs paragraph">
     <ArrangementWithRowsHeld/>
     <RowsHanded/>
-    <MeasuredAtTheGrab pressed="a grip or a header"/>
+    <MeasuredAtTheGrab>nothing yet. Press a grip or a header.</MeasuredAtTheGrab>
     <MoveReported/>
   </dl>;

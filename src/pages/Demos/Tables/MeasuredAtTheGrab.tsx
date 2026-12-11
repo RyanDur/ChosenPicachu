@@ -1,8 +1,8 @@
-import {FC} from 'react';
+import {FC, PropsWithChildren} from 'react';
 import {tableTold} from './table-told';
 import {useTableTold} from './useTableTold';
 import {toldTermLook} from './toldTermLook';
 
-export const MeasuredAtTheGrab: FC<{pressed: string}> = ({pressed}) =>
+export const MeasuredAtTheGrab: FC<PropsWithChildren> = ({children}) =>
   <><dt className={toldTermLook}>Measured at the grab:</dt> <dd className="told-value">{
-    tableTold.said(useTableTold()).measuredOr(`nothing yet. Press ${pressed}.`)}</dd></>;
+    tableTold.said(useTableTold()).measuredOr(children)}</dd></>;
