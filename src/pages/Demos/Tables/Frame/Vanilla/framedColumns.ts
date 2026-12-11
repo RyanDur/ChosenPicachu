@@ -4,9 +4,7 @@ import {choicesAppliedMessage} from '../../choicesAppliedMessage';
 import {chosenColumns} from '../../chosenColumns';
 import {columnOrder} from '../../columnOrder';
 import {columnsMovedMessage} from '../../columnsMovedMessage';
-
-const fromItsPage = (framed: Window, {source, origin}: MessageEvent): boolean =>
-  source === framed.parent && origin === framed.origin;
+import {fromItsPage} from './fromItsPage';
 
 const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
   framed.addEventListener('message', heard => {
