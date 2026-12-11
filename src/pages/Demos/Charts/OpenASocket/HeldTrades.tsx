@@ -11,11 +11,12 @@ const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
 export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingId} className="exhibit-telling">
   <h3 id={heldTradesHeadingId} className="sub-title bold">Hold the trades, and hand them to the store in batches</h3>
   <p className="paragraph">The trades that pass the checks reach the store, the one place the page keeps the
-    market’s state, in batches: one each time the browser paints, one every 1,500 trades while the tab is hidden, and
-    one with whatever is left when the feed closes.</p>
-  <p className="paragraph">The <code className="monospaced">cap</code> in the code below is that limit of 1,500
-    trades. The same store holds the last hour for <DemoLink to={liveTableAt}>the Tables tab’s live table</DemoLink>,
-    and it keeps the last delivery.</p>
+    market’s state, in batches: one each time the browser draws a new frame, one every 1,500 trades while the tab is
+    hidden and draws nothing, and one with whatever is left when the feed closes.</p>
+  <p className="paragraph">In the code below, <code className="monospaced">cap</code> trims the store to the newest
+    1,500 trades, the number the result above keeps. The same store holds the last hour and the last delivery, how
+    many trades it held and the newest of them, for <DemoLink to={liveTableAt}>the Tables tab’s live
+      table</DemoLink>.</p>
   <Snippet label="TS" lines={[
     ...carve.unit(liveTradesSource, 'export const liveTrades'), lines.blank,
     ...carve.between(marketSliceSource, "case 'tradesArrived'", '[...trades.streamed, ...action.trades]);')
