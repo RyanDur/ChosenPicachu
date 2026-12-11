@@ -1,5 +1,4 @@
 import {FC, PropsWithChildren, useContext, useEffect, useReducer} from 'react';
-import {NavigationType, useNavigationType} from 'react-router';
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useEnvironment} from '@environment';
@@ -17,6 +16,8 @@ import {choicesAppliedMessage} from '../choicesAppliedMessage';
 import {useChosenForTheTable} from '../useChosenForTheTable';
 import {columnOrder} from '../columnOrder';
 import {columnsMovedMessage} from '../columnsMovedMessage';
+import {landedEntry} from '../landedEntry';
+import {useReaderArrived} from '../useReaderArrived';
 import './TableFrame.css';
 
 const millisecondsTheFrameHasToApplyTheChoices = 1000;
@@ -69,7 +70,8 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
         tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
-        columnsMovedMessage.heard(data).map(columns => keep({[columnOrder.name]: columns}));
+        columnsMovedMessage.heard(data).map(columns =>
+          keep({[columnOrder.name]: columns}, {state: landedEntry.mark}));
         if (choicesAppliedMessage.heard(data)) {
           dispatch(tableFrameChange.choicesApplied());
         }
@@ -79,8 +81,8 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     return () => page.removeEventListener('message', hearing);
   }).orElse(() => undefined), [frame, dispatchHeard, page, keep]);
 
-  const cameFromOutside = useNavigationType() === NavigationType.Pop;
-  const tellsTheOrder = waitingForTheFrame || cameFromOutside;
+  const arrived = useReaderArrived();
+  const tellsTheOrder = waitingForTheFrame || arrived;
   useEffect(() => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
       chosenForTheTable.whenChosen(({widths, numbers, columns}) => framed.postMessage(
