@@ -28,6 +28,7 @@ import {tablesBookNeighbors} from './parts-beside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {StillTableAbove} from './StillTableAbove';
 import {TableTold} from './TableTold';
+import {RowsTableTold} from './RowsTableTold';
 import '../Tutorials.css';
 
 const recipes: Record<Tutorial, FC> = {
@@ -66,7 +67,7 @@ const orderedName = 'A table that keeps its rows in order';
 
 const OrderedTable: FC = () =>
   <Exhibit name={orderedName}>
-    <Aggregations><TableTold rows/></Aggregations>
+    <Aggregations><RowsTableTold/></Aggregations>
     <ExhibitFoot><strong className="bold">{`${orderedName}.`}</strong> The ordering is one fact in the store, and reset
       gives the trader’s order back.</ExhibitFoot>
   </Exhibit>;
