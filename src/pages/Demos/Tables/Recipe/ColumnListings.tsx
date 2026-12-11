@@ -155,11 +155,12 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(columnsKeptSource, 'export const useColumnsKept')}/></PieceCode>
-      <PieceNote when={'moved runs each time a column changes places, and landed when the move ends. The effect runs '
-        + 'when the order in the address changes.'}>The page hands each move to its store, the same one that holds the
-        trades. When a move lands, it writes the new order into the address, so a copied link opens with the same order
-        and a whole drag is one step back. When the address changes, by Back or by a link, the store takes the order
-        from it. The effect watches only the address, so the store’s own moves never send it back.</PieceNote>
+      <PieceNote when={'moved runs each time a column changes places, and landed when the move ends. The first '
+        + 'effect runs when the page opens, the second when the reader goes Back or Forward.'}>The page hands each move
+        to its store, the same one that holds the trades. When a move lands, it writes the new order into the address,
+        so a copied link opens with the same order and a whole drag is one step back. The store takes the order from
+        the address when the page opens, and again when the reader comes back by Back or Forward. The page’s own writes
+        never reach the store, so a quick move can’t be undone by an older write.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[

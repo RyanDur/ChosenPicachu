@@ -69,6 +69,24 @@ test.describe('the part Move a column keeps the reader’s order in the address'
       await expect.poll(() => table.columnOrder())
         .toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
     });
+
+    test(`ends three quick key moves on the last, and Back takes the last one back, in the ${world} world`,
+      async ({page}) => {
+        const table = await tableWorlds.opened(page, part);
+
+        await table.moveColumnByKey('trades', 'ArrowRight');
+        await page.keyboard.press('ArrowRight');
+        await page.keyboard.press('ArrowRight');
+
+        await expect.poll(() => table.columnOrder())
+          .toEqual(['lookback', 'buys', 'sells', 'volume', 'trades', 'vwap', 'change']);
+        await expect(page).toHaveURL(/[?&]demos-columns=buys,sells,volume,trades,vwap(&|$)/);
+
+        await page.goBack();
+
+        await expect.poll(() => table.columnOrder())
+          .toEqual(['lookback', 'buys', 'sells', 'trades', 'volume', 'vwap', 'change']);
+      });
   }
 
   test('carries a moved order along the parts to the table that widens its columns', async ({page}) => {
