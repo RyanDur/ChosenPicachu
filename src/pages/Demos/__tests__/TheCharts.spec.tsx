@@ -432,7 +432,7 @@ describe('a list of charts', () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      await chartsDesk.followInStoryAt(story, 'A box remembers the fold, and a rule reads it', 0);
+      await chartsDesk.followInStory(story, 'A box remembers the fold, and a rule reads it');
 
       expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
     });
@@ -441,7 +441,7 @@ describe('a list of charts', () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      await chartsDesk.followInStoryAt(story, 'A box remembers the fold, and a rule reads it', 1);
+      await chartsDesk.followInStory(story, 'A box remembers the fold, and a rule reads it');
 
       expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
     });
@@ -450,7 +450,6 @@ describe('a list of charts', () => {
       expect(recipeFolds.stepTitles(await priceStory())).toEqual([
         'Fetch the recent past, and join it to the live trades',
         'Group the live trades into candles',
-        'Let the trader choose the period',
         'Turn each candle into a point on the line',
         'Label the prices and the time'
       ]);
@@ -1107,12 +1106,12 @@ describe('the links to other tabs', () => {
     ]);
   });
 
-  test('should cite Why the popover wins three times, on the price chart’s page', async () => {
+  test('should cite Why the popover wins once, on the price chart’s page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(3);
+    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(1);
   });
 
   test('takes the reader from a cite of Why the popover wins to that part, on the price chart’s page', async () => {

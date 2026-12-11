@@ -302,6 +302,18 @@ describe('the listing of the fetch and the join', () => {
 });
 
 describe('the join the past part', () => {
+  test('tells how the trader chooses the period as a part of the page, by its heading', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect(await joinThePast.periodChoice()).toBeVisible();
+  });
+
+  test('shows the code that holds the periods, and the menu that chooses one', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect(await joinThePast.periodChoiceSamples()).toHaveLength(2);
+  });
+
   test('sends the reader to part 1, where a candle is defined', async () => {
     render(<TestApp at={thePastPage}/>);
 
