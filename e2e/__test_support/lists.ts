@@ -69,7 +69,6 @@ export const sortableList = (page: Page) => {
     seats: (): Promise<string[]> => items.allInnerTexts(),
     item: seatOf,
     grip: gripNamed,
-    moveReport: page.getByRole('status', {name: 'move report'}),
     heard: page.getByRole('status', {name: 'What a screen reader hears', exact: true}),
     atRest: (): Promise<boolean> => list.evaluate((holder, sliding) => !holder.matches(sliding), holdsASlidingItem),
     stepByKey: async (item: string, key: 'ArrowLeft' | 'ArrowRight'): Promise<void> => {
