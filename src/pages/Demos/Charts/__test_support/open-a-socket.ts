@@ -56,7 +56,5 @@ export const openASocket = {
     userEvent.click(within(await theHeldTrades()).getByRole('link', {name: link})),
   heldTrades: theHeldTrades,
   heldTradesSamples: async (): Promise<HTMLElement[]> => explanation.samplesIn(await theHeldTrades()),
-  heldTradesTerm: async (word: string): Promise<HTMLElement> =>
-    within(await theHeldTrades()).getByRole('button', {name: word}),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit())
 };

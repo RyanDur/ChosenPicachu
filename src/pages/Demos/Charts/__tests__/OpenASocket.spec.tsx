@@ -286,28 +286,26 @@ describe('the open a socket part', () => {
     expect(await openASocket.heldTradesSamples()).toHaveLength(1);
   });
 
-  test('defines the store where the reader first meets it in the section’s words', async () => {
+  test('sends the reader to the Tables part that teaches the store', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    expect(await openASocket.heldTradesTerm('store')).toBeVisible();
+    await openASocket.followInHeldTrades('store');
+
+    expect(await appAddress.movedOnFrom(theSocketPage)).toBe(demosAt('tables/the-live-table-and-the-store'));
   });
 
-  test('defines the action the store is sent, where the section’s words first name it', async () => {
+  test('sends the reader to the Tables part that teaches the action', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    expect(await openASocket.heldTradesTerm('action')).toBeVisible();
+    await openASocket.followInHeldTrades('action');
+
+    expect(await appAddress.movedOnFrom(theSocketPage)).toBe(demosAt('tables/the-live-table-and-the-store'));
   });
 
-  test('defines the reducer that works out the store’s new state, where the section’s words first name it', async () => {
+  test('sends the reader to the Tables part that teaches the reducer', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    expect(await openASocket.heldTradesTerm('reducer')).toBeVisible();
-  });
-
-  test('sends the reader to the Tables tab’s live table, which the same store feeds', async () => {
-    render(<TestApp at={theSocketPage}/>);
-
-    await openASocket.followInHeldTrades('the Tables tab’s live table');
+    await openASocket.followInHeldTrades('reducer');
 
     expect(await appAddress.movedOnFrom(theSocketPage)).toBe(demosAt('tables/the-live-table-and-the-store'));
   });
