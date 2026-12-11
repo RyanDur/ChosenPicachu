@@ -866,7 +866,7 @@ describe('the charts tab’s introduction', () => {
     expect(await demoTabs.assumedLinks('Charts')).toEqual([
       ['accordions tab', `${Paths.demos}accordions/`],
       ['z-index tab', `${Paths.demos}z-index/`],
-      ['drag sort tab', `${Paths.demos}drag-and-drop/`]
+      ['drag sort tab', `${Paths.demos}drag-and-drop/the-same-moves-from-the-keyboard/`]
     ]);
   });
 });
@@ -1001,8 +1001,7 @@ describe('the links to other tabs', () => {
 
     expect(demoPage.linksToTabsIn(tab)).toEqual([
       ['accordions tab', `${Paths.demos}accordions/`],
-      ['z-index tab', `${Paths.demos}z-index/`],
-      ['drag sort tab', `${Paths.demos}drag-and-drop/`]
+      ['z-index tab', `${Paths.demos}z-index/`]
     ]);
   });
 

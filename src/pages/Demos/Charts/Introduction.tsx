@@ -1,6 +1,10 @@
 import {TabLink} from '@pages/Demos/TabLink';
 import {FC} from 'react';
 import {DemoTopics} from '@pages/Demos';
+import {dragSortBook} from '@pages/Demos/DragAndDrop';
+import {DemoLink} from '@pages/Demos/DemoLink';
+
+const keyboardPart = dragSortBook.theSameMovesFromTheKeyboard.address;
 
 export const ChartsIntroduction: FC = () =>
   <header className="tab-introduction">
@@ -9,7 +13,7 @@ export const ChartsIntroduction: FC = () =>
     <p className="paragraph">This tab assumes what three earlier tabs teach.
       The <TabLink to={DemoTopics.accordions}>accordions tab</TabLink> defines a class.
       The <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink> explains a popover, a component and its state.
-      The <TabLink to={DemoTopics.dragAndDrop}>drag sort tab</TabLink> moves an item by its grip and by the arrow keys.
+      The <DemoLink to={keyboardPart}>drag sort tab</DemoLink> moves an item by its grip and by the arrow keys.
       The rest is new here.</p>
     <p className="paragraph">Drawing is the easy part. The hard parts are in the data. Trades arrive faster than anyone
       can read them. The past has to be fetched and joined to what is arriving now. And two charts of the same trades

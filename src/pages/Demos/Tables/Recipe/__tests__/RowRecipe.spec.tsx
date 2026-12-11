@@ -9,11 +9,11 @@ const part = 'Move a row';
 const theSteps = 'The steps, one at a time';
 
 describe('the recipe of the tutorial Move a row', () => {
-  test('should link the drag sort tab where it explains the row grip', async () => {
+  test('should link the drag sort tab’s keyboard part where it explains the row grip', async () => {
     render(<TestApp at="/"><RowRecipe/></TestApp>);
 
-    expect(demoPage.linksToTabsIn(await tablesTab.recipe(part))).toEqual([
-      ['drag sort tab', demosAt('drag-and-drop')]
+    expect(demoPage.linksToPageIn(await tablesTab.recipe(part), demosAt('drag-and-drop/the-same-moves-from-the-keyboard'))).toEqual([
+      ['drag sort tab', demosAt('drag-and-drop/the-same-moves-from-the-keyboard')]
     ]);
   });
 

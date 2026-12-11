@@ -22,6 +22,10 @@ import {DeskListing} from './DeskListing';
 import {WorkingCode} from '../Recipe';
 import '../Tutorials.css';
 import './TheWorkspace.css';
+import {dragSortBook} from '@pages/Demos/DragAndDrop';
+import {DemoLink} from '@pages/Demos/DemoLink';
+
+const keyboardPart = dragSortBook.theSameMovesFromTheKeyboard.address;
 
 export const TheWorkspace: FC = () => {
   const deskLink = useDeskLink().whole;
@@ -37,12 +41,12 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">We build it from parts the earlier tabs have already built, so this part does not go
             through them again. The + button opens a menu, and we built one in
             the <TabLink to={DemoTopics.zIndex}>Z-index tab</TabLink>. Each chart moves by its grip, as the items in
-            the <TabLink to={DemoTopics.dragAndDrop}>Drag sort tab</TabLink> do. A chart swaps by its own rule, though:
-            once the pointer has moved a third of the held chart’s height from a mark, and the mark moves to the
-            pointer after each swap. Charts differ in height, so a quarter of the way into a neighbor would swap a
-            tall chart straight back under a still pointer. The arrow keys move it too, as that
-            tab’s story “The user can arrange the list from the keyboard” teaches, and a screen reader hears where it
-            went, as it does on those lists.</p>
+            the <DemoLink to={dragSortBook.makingRoom.address}>Drag sort tab</DemoLink> do. A chart swaps by its own
+            rule, though: once the pointer has moved a third of the held chart’s height from a mark, and the mark
+            moves to the pointer after each swap. Charts differ in height, so a quarter of the way into a neighbor
+            would swap a tall chart straight back under a still pointer. The arrow keys move it too, as that tab’s
+            part “<DemoLink to={keyboardPart}>The same moves from the keyboard</DemoLink>” teaches, and a screen
+            reader hears where it went, as it does there.</p>
           <p className="paragraph">Delete or Backspace removes the chart in focus, unless it is the only one on the
             desk, and focus moves to the next chart, or to the one before it when there is no next.</p>
           <p className="paragraph">What is new is where the page keeps the layout. A page has to keep
