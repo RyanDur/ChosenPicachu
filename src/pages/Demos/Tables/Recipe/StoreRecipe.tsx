@@ -69,7 +69,7 @@ const OneState: FC = () => {
         ]}/>
         {world === 'vanilla' && <Snippet label="TS" lines={[
           ...carve.unit(buildSource, 'export const dragSortable = '), lines.blank,
-          ...carve.between(bootSource, 'const page = marketStore(', 'page.dispatch(marketActions.feedRequested());')
+          ...carve.between(bootSource, 'const market = marketStore(', 'market.dispatch(marketActions.feedRequested());')
         ]}/>}
       </Codes>
     </Reveal>
@@ -215,7 +215,7 @@ const WhoSubscribes: FC = () => {
           ]}/>,
           vanilla: () => <Snippet label="TS" lines={[
             ...carve.between(buildSource, 'hand.subscribe(', 'hand.subscribe('), lines.blank,
-            ...carve.between(bootSource, "table.addEventListener('column-moved'", 'page.subscribe(previous =>')
+            ...carve.between(bootSource, "table.addEventListener('column-moved'", 'market.subscribe(previous =>')
           ]}/>
         })}
       </Codes>
