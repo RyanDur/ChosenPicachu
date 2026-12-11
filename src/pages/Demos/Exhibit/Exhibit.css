@@ -26,6 +26,6 @@
     }
 }
 
-.exhibit > :not(.button) {
+.exhibit > :not(.button, .full-bleed) {
     padding: var(--edge-room);
 }

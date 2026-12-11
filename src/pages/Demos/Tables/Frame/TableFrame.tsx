@@ -96,7 +96,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
 
   return <>
-    {has(frameMarkup) && <iframe className={classes.of('table-frame', not(stood) && 'concealed')}
+    {has(frameMarkup) && <iframe className={classes.of('table-frame full-bleed', not(stood) && 'concealed')}
       title={title}
       style={has(height) ? {'--stage-block-size': `${height}px`} : undefined}
       onLoad={({currentTarget}) => bodyOf(currentTarget).map(frameBody => {
