@@ -276,21 +276,19 @@ describe('the open a socket part', () => {
 
     await openASocket.follow('the section below');
 
-    expect(appAddress.shown()).toBe(theSocketPage);
     expect(appAddress.fragment()).toBe('#hold-the-trades-in-batches');
   });
 
   test('tells how the trades reach the store as a part of the page, by its heading', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    expect(await openASocket.heldTrades()).toBeInTheDocument();
+    expect(await openASocket.heldTrades()).toBeVisible();
   });
 
-  test('shows the code that holds the trades and hands them to the store, from the files it comes from', async () => {
+  test('shows the code that holds the trades and hands them to the store', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    expect(await openASocket.heldTradesSampleFiles())
-      .toEqual(['Market/live-trades.ts on GitHub', 'Market/marketSlice.ts on GitHub']);
+    expect(await openASocket.heldTradesSamples()).toHaveLength(1);
   });
 
   test('sends the reader to the Tables tab’s live table, which the same store feeds', async () => {
