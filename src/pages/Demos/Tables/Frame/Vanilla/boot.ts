@@ -22,7 +22,8 @@ const fed = (table: HTMLTableElement): void => {
     market.dispatch(arrangements.rowMoved(keyOf(row), to, standing.map(keyOf)));
   });
   table.addEventListener('sorted', ({detail: {column, direction}}) => market.dispatch(arrangements.sorted(column, direction)));
-  const tellTheRows = (): void => window.parent.postMessage(rowsToldMessage.telling(rowsTold.of(market.state)), window.origin);
+  const tellTheRows = (): void =>
+    window.parent.postMessage(rowsToldMessage.telling(rowsTold.of(market.state)), window.origin);
   market.subscribe(previous => {
     reconcile(marketReads.columns(previous));
     tellTheRows();
