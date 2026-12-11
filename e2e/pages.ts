@@ -145,13 +145,7 @@ export const pages: readonly SitePage[] = [
   {name: 'row tutorial', path: 'demos/tables/row/', ready: 'main', loaded: page => demosPage(page).recipeStory, budgeted: true},
   {name: 'menu tutorial', path: 'demos/tables/menu/', ready: 'main', loaded: page => demosPage(page).recipeStory, budgeted: true},
   {name: 'resize tutorial', path: 'demos/tables/resize/', ready: 'main', loaded: page => demosPage(page).recipeStory, budgeted: true},
-  {
-    name: 'drag sort',
-    path: 'demos/drag-and-drop/',
-    ready: 'main',
-    loaded: page => page.getByRole('list', {name: 'sortable list'}).getByRole('listitem').first(),
-    budgeted: true
-  },
+  {name: 'drag sort', path: 'demos/drag-and-drop/', ready: 'main', budgeted: true},
   {name: 'where it may land', path: 'demos/drag-and-drop/where-it-may-land/', ready: 'main', budgeted: true},
   {name: 'the order changes', path: 'demos/drag-and-drop/the-order-changes/', ready: 'main', budgeted: true},
   {name: 'making room', path: 'demos/drag-and-drop/making-room/', ready: 'main', budgeted: true},

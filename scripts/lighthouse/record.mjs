@@ -64,7 +64,7 @@ const candlesOf = granularity => page.waitForResponse(response => {
 const minuteCandles = candlesOf(60);
 await page.goto(`${site}demos/charts/candles/`);
 await minuteCandles;
-for (const [period, granularity] of [['day', 3600], ['week', 21600]]) {
+for (const {period, granularity} of [{period: 'day', granularity: 3600}, {period: 'week', granularity: 21600}]) {
   const periodCandles = candlesOf(granularity);
   await page.getByRole('button', {name: /^candle period/}).click();
   await page.getByRole('button', {name: period, exact: true}).click();
@@ -78,7 +78,7 @@ await page.goto(`${site}demos/tables/resize/`);
 await page.waitForSelector('table th', {timeout: 30_000});
 await page.waitForTimeout(6000);
 
-await page.goto(`${site}demos/drag-and-drop/`);
+await page.goto(`${site}demos/drag-and-drop/the-same-moves-from-the-keyboard/`);
 await page.waitForSelector('.sortable-list .draggable', {timeout: 30_000});
 await page.waitForTimeout(2000);
 await bodiesStored();
