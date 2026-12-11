@@ -14,13 +14,13 @@ export type ArrangementAction =
   | {readonly type: 'columnMoved'; readonly column: string; readonly to: number}
   | {readonly type: 'rowMoved'; readonly row: string; readonly to: number; readonly standing: readonly string[]}
   | {readonly type: 'sorted'; readonly column: string; readonly direction: Maybe<Direction>}
-  | {readonly type: 'columnsArranged'; readonly columns: readonly string[]}
+  | {readonly type: 'columnsGiven'; readonly columns: readonly string[]}
   | {readonly type: 'arrived'; readonly keys: readonly string[]};
 
 const columnMoved = (column: string, to: number): ArrangementAction => ({type: 'columnMoved', column, to});
 const rowMoved = (row: string, to: number, standing: readonly string[]): ArrangementAction => ({type: 'rowMoved', row, to, standing});
 const sorted = (column: string, direction: Maybe<Direction>): ArrangementAction => ({type: 'sorted', column, direction});
-const columnsArranged = (columns: readonly string[]): ArrangementAction => ({type: 'columnsArranged', columns});
+const columnsGiven = (columns: readonly string[]): ArrangementAction => ({type: 'columnsGiven', columns});
 const arrived = (keys: readonly string[]): ArrangementAction => ({type: 'arrived', keys});
 
 const of = (columns: readonly string[], rows: readonly string[] = []): Arrangement =>
@@ -49,7 +49,7 @@ const arrangementActions: Record<ArrangementAction['type'], true> = {
   columnMoved: true,
   rowMoved: true,
   sorted: true,
-  columnsArranged: true,
+  columnsGiven: true,
   arrived: true
 };
 
@@ -63,7 +63,7 @@ const answering = (arrangement: Arrangement, action: ArrangementAction): Arrange
   sorted: ({column, direction}): Arrangement => direction
     .map((chosen): Arrangement => ({...arrangement, sort: {column, direction: chosen}}))
     .orElse(unsorted(arrangement)),
-  columnsArranged: ({columns}): Arrangement => ({...arrangement, columns}),
+  columnsGiven: ({columns}): Arrangement => ({...arrangement, columns}),
   arrived: ({keys}): Arrangement => ({...arrangement, rows: seatingOf(arrangement.rows, keys)})
 });
 
@@ -74,7 +74,7 @@ export const arrangements = {
   columnMoved,
   rowMoved,
   sorted,
-  columnsArranged,
+  columnsGiven,
   arrived,
   of,
   movedTo,

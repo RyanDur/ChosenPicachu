@@ -3,7 +3,7 @@ import {Body, Cell, Column, DraggableColumn, DragSortable, Headers, ResizeHandle
 import {Measured, Measures, cells} from '../../../Market';
 import {DirectionWord} from '../../DirectionWord';
 import {TableColumn, tableReports, tableReads} from '@components/DragSortableTable/model';
-import {TheEagerTableEvents} from './theEagerTableEvents';
+import {TheEagerTableHandlers} from './theEagerTableHandlers';
 
 type Props = PropsWithChildren<{
   caption: string;
@@ -12,7 +12,7 @@ type Props = PropsWithChildren<{
 }>;
 
 export const EagerTable: FC<Props> = ({caption, columns, rows, children}) => {
-  const {onColumnMoved, onColumnLanded, onSorted, onRowMoved} = useContext(TheEagerTableEvents);
+  const {onColumnMoved, onColumnLanded, onSorted, onRowMoved} = useContext(TheEagerTableHandlers);
   const sortable = useDragSortable(columns, cells.seated(rows));
   return <DragSortable value={sortable}>
     <table id="live-aggregations" className={sortable.className}>

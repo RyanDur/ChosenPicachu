@@ -1,2 +1,2 @@
 export {EagerTable} from './EagerTable';
-export {TheEagerTableEvents} from './theEagerTableEvents';
+export {TheEagerTableHandlers} from './theEagerTableHandlers';
