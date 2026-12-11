@@ -10,6 +10,7 @@ export {galleryPage} from './gallery';
 export {piecePage} from './piece';
 export {dragSortTable, type FingerPress, type Hold} from './drag-sort';
 export {tableWorlds, type Stage} from './table-worlds';
+export {columnHeaders} from './column-headers';
 export {usersPage, type Person} from './users';
 export {violationsOf} from './axe';
 export {devices} from './devices';
