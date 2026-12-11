@@ -5,7 +5,7 @@ import {liveTrades} from '@pages/Demos/Market';
 import {carve, lines, Snippet} from '../../Recipe';
 import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
 import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
-import {heldTradesHeadingId} from './heldTradesHeading';
+import {heldTradesHeadingId} from './heldTradesHeadingId';
 
 const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
 const capWritten = liveTrades.cap.toLocaleString('en-US');
