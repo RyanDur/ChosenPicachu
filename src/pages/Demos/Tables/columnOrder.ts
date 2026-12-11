@@ -1,11 +1,11 @@
 import * as schema from 'schemawax';
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {survey} from '@components/DragSortableTable/model';
 import {cells} from '../Market';
 
 const columns = cells.measures.map(({name}) => name);
 
-const movable: readonly string[] = columns.filter((_, position) => !survey.anchored(position, columns.length));
+const movable: readonly string[] = columns.filter((_, position) => not(survey.anchored(position, columns.length)));
 
 const namesIn = (written: string): string[] => written.split(',');
 
