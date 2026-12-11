@@ -91,8 +91,9 @@ const ActionsAreData: FC = () =>
       <Says>The page’s state has three parts, the trades, the candles and the arrangement, and its slice’s
         reduce hands each part to its own reducer, which sees only that part.</Says>
       <Says>The arrangement’s reducer handles what a drag and the menu decided: a column moved to a position, a row
-        moved in the standing it was shown, a sort chosen or cleared, keys that arrived. A moved row ends the sort
-        first, so the ranked order becomes the real one and the move lands in it.</Says>
+        moved in the standing it was shown, a sort chosen or cleared, keys that arrived, and an order given whole, from
+        the address. A moved row ends the sort first, so the ranked order becomes the real one and the move lands in
+        it.</Says>
       <Says>The table’s reducer is four small reducers combined, one per concern: motion, widths, dragging and
         sorting. Each is a short switch that handles the actions it cares about and returns the state untouched
         for the rest.</Says>
