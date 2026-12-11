@@ -277,6 +277,7 @@ describe('the open a socket part', () => {
     await openASocket.follow('the section below');
 
     expect(appAddress.fragment()).toBe('#hold-the-trades-in-batches');
+    expect(await openASocket.heldTrades()).toBeVisible();
   });
 
   test('tells how the trades reach the store as a part of the page, by its heading', async () => {
