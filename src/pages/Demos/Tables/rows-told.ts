@@ -1,0 +1,29 @@
+import {maybe} from '@ryandur/sand';
+import {Arrangement} from '@components/DragSortableTable/model';
+import {MarketState, marketReads, Measures} from '../Market';
+
+type OrderedBy = NonNullable<Arrangement['sort']>;
+
+export type RowsTold = {
+  readonly held: readonly string[];
+  readonly handed: readonly string[];
+  readonly orderedBy?: OrderedBy;
+};
+
+const namesOf = (rows: readonly Measures[]): readonly string[] => rows.map(({lookback}) => lookback.display);
+
+const of = (state: MarketState): RowsTold => ({
+  held: namesOf(marketReads.rowsAsMoved(state)),
+  handed: namesOf(marketReads.rows(state)),
+  ...maybe(state.arrangement.sort).map(orderedBy => ({orderedBy})).orElse({})
+});
+
+const orderOf = ({column, direction}: OrderedBy): string => `${column}, ${direction}`;
+
+const held = (columns: readonly string[]) => ({held: rows, orderedBy}: RowsTold): string =>
+  `columns: ${columns.join(', ')}. Rows: ${rows.join(', ')}. Ordered by: ${
+    maybe(orderedBy).map(orderOf).orElse('no measure')}.`;
+
+const handed = (told: RowsTold): string => `${told.handed.join(', ')}.`;
+
+export const rowsTold = {of, held, handed};

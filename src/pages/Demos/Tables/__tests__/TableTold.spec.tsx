@@ -101,3 +101,47 @@ describe('what the table tells under it on the part Move a column', () => {
     expect(aggregations.told(reportLine)).toBe('nothing yet');
   });
 });
+
+const handedLine = 'The order the read hands the table:';
+
+const theOrderedPart = async (world = 'react'): Promise<void> => {
+  render(<TestApp at={demosAt('tables/menu', `?demos-world=${world}`)}/>);
+  await aggregations.framedBy('A table that keeps its rows in order');
+};
+
+const rowsHeldIn = (line: string): string => line.replace(/^.*Rows: (.*)\. Ordered by: .*$/, '$1');
+
+describe('what the table tells under it on the part Order the rows by a measure', () => {
+  test('before any choice, holds the columns and the trader’s rows, ordered by no measure', async () => {
+    await theOrderedPart();
+
+    expect(aggregations.told(arrangementLine)).toMatch(
+      /^columns: lookback, trades, buys, sells, volume, vwap, change\. Rows: .+\. Ordered by: no measure\.$/);
+  });
+
+  test('before any choice, hands the table the trader’s rows', async () => {
+    await theOrderedPart();
+
+    expect(aggregations.told(handedLine)).toBe(`${rowsHeldIn(aggregations.told(arrangementLine))}.`);
+  });
+
+  test('once a measure orders the rows, holds that measure and its direction', async () => {
+    await theOrderedPart();
+
+    await aggregations.sort('volume', 'descending');
+
+    expect(aggregations.told(arrangementLine)).toMatch(/Ordered by: volume, descending\.$/);
+  });
+
+  test('before any press, asks for a grip or a header', async () => {
+    await theOrderedPart();
+
+    expect(aggregations.told(measuredLine)).toBe('nothing yet. Press a grip or a header.');
+  });
+
+  test('in the vanilla world, holds the trader’s rows before the frame tells', async () => {
+    await theOrderedPart('vanilla');
+
+    expect(aggregations.told(arrangementLine)).toMatch(/\. Rows: .+\. Ordered by: no measure\.$/);
+  });
+});

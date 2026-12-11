@@ -15,17 +15,23 @@ describe('the table tutorials, each on its own page', () => {
     expect(await aggregations.framedBy('A column the trader can move')).toBeInTheDocument();
   });
 
-  test('should show the tutorial Order the rows by a measure the table standing still, until that tutorial builds its own',
+  test('should frame the live table on the tutorial Order the rows by a measure as a table that keeps its rows in order',
     async () => {
       render(<TestApp at={demosAt('tables/menu')}/>);
 
-      expect(await tablesTab.stillTableFramedBy('The table, standing still')).toBeInTheDocument();
+      expect(await aggregations.framedBy('A table that keeps its rows in order')).toBeInTheDocument();
     });
 
-  test('should show the market’s numbers in the still table of Order the rows by a measure, whatever set the address carries',
+  test('should show the tutorial Move a row the table standing still, until that tutorial builds its own', async () => {
+    render(<TestApp at={demosAt('tables/row')}/>);
+
+    expect(await tablesTab.stillTableFramedBy('The table, standing still')).toBeInTheDocument();
+  });
+
+  test('should show the market’s numbers in the still table of Move a row, whatever set the address carries',
     async () => {
       tradeHistoryAnswers(recentTradesNewestFirst);
-      render(<TestApp at={demosAt('tables/menu', '?demos-world=react&demos-numbers=set-2')}/>);
+      render(<TestApp at={demosAt('tables/row', '?demos-world=react&demos-numbers=set-2')}/>);
 
       await waitFor(() => expect(stillTable.numbersOf('this hour'))
         .toEqual(['4', '3', '1', '0.41', '$50,001.93', '+$3.00']));

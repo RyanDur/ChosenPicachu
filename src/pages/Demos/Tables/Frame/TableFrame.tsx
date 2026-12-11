@@ -10,6 +10,7 @@ import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import {useFramedTableTold} from './useFramedTableTold';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
+import {rowsToldMessage} from '../rowsToldMessage';
 import {choicesMessage, Chose} from '../choicesMessage';
 import {chosenColumns, ColumnsChosen} from '../chosenColumns';
 import {choicesAppliedMessage} from '../choicesAppliedMessage';
@@ -67,6 +68,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
         tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
+        rowsToldMessage.heard(data).map(told => dispatchHeard(frameHeardChange.rowsTold(told)));
         columnsMovedMessage.heard(data).map(columns => keepFramedLanding(columnOrder.readKnown(columns)));
         if (choicesAppliedMessage.heard(data)) {
           dispatch(tableFrameChange.choicesApplied());

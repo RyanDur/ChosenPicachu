@@ -137,7 +137,7 @@ describe('the tables parts panel', () => {
 
     const index = await partsIndex.find();
     const [title] = tablesTab.titles('Order the rows by a measure', 2);
-    const table = await tablesTab.stillTable();
+    const table = await aggregations.framedBy('A table that keeps its rows in order');
 
     expect(outOfReadingOrder([index, title, table])).toEqual([]);
   });

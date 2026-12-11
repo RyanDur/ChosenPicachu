@@ -62,10 +62,19 @@ const WidenedTable: FC = () =>
       widens by taking from its neighbor.</ExhibitFoot>
   </Exhibit>;
 
+const orderedName = 'A table that keeps its rows in order';
+
+const OrderedTable: FC = () =>
+  <Exhibit name={orderedName}>
+    <Aggregations><TableTold rows/></Aggregations>
+    <ExhibitFoot><strong className="bold">{`${orderedName}.`}</strong> The ordering is one fact in the store, and reset
+      gives the trader’s order back.</ExhibitFoot>
+  </Exhibit>;
+
 const tables: Record<Tutorial, FC> = {
   column: MovedTable,
   row: StillTableAbove,
-  menu: StillTableAbove,
+  menu: OrderedTable,
   resize: WidenedTable
 };
 
