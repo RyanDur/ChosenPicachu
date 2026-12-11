@@ -1071,40 +1071,44 @@ describe('the links to other tabs', () => {
     ]);
   });
 
-  test('should gloss class with the accordions part that teaches it, on the price chart’s page', async () => {
+  test('should send the reader, where the price chart’s page glosses class, to the accordions part that teaches it', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksToPageIn(await demoPage.findSays(/A class is a name a style sheet’s/), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
-      .toContainEqual(['A box remembers the fold, and a rule reads it', `${Paths.demos}accordions/a-box-remembers-the-fold/`]);
+    await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
   });
 
-  test('should gloss class with the accordions part that teaches it, on the candles chart’s page', async () => {
+  test('should send the reader, where the candles chart’s page glosses class, to the accordions part that teaches it', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksToPageIn(await demoPage.findSays(/A class is a name a style sheet’s/), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
-      .toContainEqual(['A box remembers the fold, and a rule reads it', `${Paths.demos}accordions/a-box-remembers-the-fold/`]);
+    await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('candles'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
   });
 
-  test('should gloss class with the accordions part that teaches it, on the pressure chart’s page', async () => {
+  test('should send the reader, where the pressure chart’s page glosses class, to the accordions part that teaches it', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksToPageIn(await demoPage.findSays(/A class is a name a style sheet’s/), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
-      .toContainEqual(['A box remembers the fold, and a rule reads it', `${Paths.demos}accordions/a-box-remembers-the-fold/`]);
+    await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('pressure'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
   });
 
-  test('should gloss class with the accordions part that teaches it, on the pie chart’s page', async () => {
+  test('should send the reader, where the pie chart’s page glosses class, to the accordions part that teaches it', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksToPageIn(await demoPage.findSays(/A class is a name a style sheet’s/), `${Paths.demos}accordions/a-box-remembers-the-fold/`))
-      .toContainEqual(['A box remembers the fold, and a rule reads it', `${Paths.demos}accordions/a-box-remembers-the-fold/`]);
+    await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('pie'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
   });
 
   test('should cite the z-index part that teaches a user story, on a chart’s page', async () => {
