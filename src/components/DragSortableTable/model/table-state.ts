@@ -45,6 +45,7 @@ type Flying = {
   readonly box: Flight;
   readonly origin: Drift;
   readonly drift: Drift;
+  readonly orderAtGrab: readonly string[];
 };
 
 export type Drag = Flying & Carry;
@@ -189,7 +190,7 @@ const shoveRows = (state: TableState, keys: readonly string[], shove: RowShove):
   ({...state, rowTraces: keys.reduce((traces, key) => traced(traces, key, {shoved: shove}), state.rowTraces)});
 
 const flying = (grab: Grab): Flying =>
-  ({survey: grab.survey, box: grab.box, origin: grab.at, drift: travel.still});
+  ({survey: grab.survey, box: grab.box, origin: grab.at, drift: travel.still, orderAtGrab: grab.orderAtGrab});
 
 const dragOf = (carry: Carry, grab: Grab): Drag =>
   ({...carry, ...flying(grab)});

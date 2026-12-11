@@ -32,6 +32,8 @@ const seatingOf = (standing: readonly string[], arrival: readonly string[]): rea
 const movedTo = (list: readonly string[], item: string, to: number): readonly string[] =>
   list.includes(item) ? array.moveToIndex(to, item, list) : list;
 
+const reordered = (before: readonly string[], after: readonly string[]): boolean => before.join() !== after.join();
+
 const standingOf = (
   {rows, sort}: Arrangement,
   sortKeyOf: (row: string, column: string) => Maybe<SortKey>
@@ -76,6 +78,7 @@ export const arrangements = {
   arrived,
   of,
   movedTo,
+  reordered,
   standingOf,
   unsorted,
   sortEnded,

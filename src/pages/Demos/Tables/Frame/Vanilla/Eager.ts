@@ -32,7 +32,10 @@ const columnTo = (context: MountedTable, name: string, to: number, widths: Pixel
   columnShoving(context, name, to, widths);
   context.store.dispatch(tableActions.columnWalkedTo(name, to, widths, current));
   settle.column(context, name, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
-  tell(context.table, 'column-landed', {column: name, order: arrangements.movedTo(current, name, to)});
+  const landing = arrangements.movedTo(current, name, to);
+  if (arrangements.reordered(current, landing)) {
+    tell(context.table, 'column-landed', {column: name, order: landing});
+  }
 };
 
 const columnBeside = (context: MountedTable, name: string, neighbor: string): void => {
@@ -75,7 +78,9 @@ const drop = (context: MountedTable): void => {
     hand.dispatch(tableActions.dropped(drag, from, {name: drag.held, order: drag.axis === 'column' ? order() : standing()}));
     if (drag.axis === 'column') {
       settle.column(context, drag.held, from);
-      tell(context.table, 'column-landed', {column: drag.held, order: order()});
+      if (arrangements.reordered(drag.orderAtGrab, order())) {
+        tell(context.table, 'column-landed', {column: drag.held, order: order()});
+      }
     } else {
       settle.row(context, drag.held, from);
     }

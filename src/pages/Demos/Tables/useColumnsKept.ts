@@ -24,9 +24,6 @@ export const useColumnsKept = () => {
 
   return {
     moved: ({column, to}: ColumnMoved) => dispatch(arrangements.columnMoved(column, to)),
-    landed: ({order}: ColumnLanded) => {
-      const landing = columnOrder.writtenFrom(order);
-      keep({[columnOrder.name]: landing}, {replace: columnOrder.alreadyWritten(landing, written)});
-    }
+    landed: ({order}: ColumnLanded) => keep({[columnOrder.name]: columnOrder.writtenFrom(order)})
   };
 };
