@@ -3,7 +3,6 @@ import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useEnvironment} from '@environment';
 import {usePageMessages} from '@page';
-import {useDecodedSearchParams} from '@navigation/search-params';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {tableFrame} from './table-frame';
 import {TableFrameSource} from './table-frame-source';
@@ -16,7 +15,7 @@ import {choicesAppliedMessage} from '../choicesAppliedMessage';
 import {useChosenForTheTable} from '../useChosenForTheTable';
 import {columnOrder} from '../columnOrder';
 import {columnsMovedMessage} from '../columnsMovedMessage';
-import {landedEntry} from '../landedEntry';
+import {useColumnOrder} from '../useColumnOrder';
 import {useReaderArrived} from '../useReaderArrived';
 import './TableFrame.css';
 
@@ -65,13 +64,12 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const chosenForTheTable = useChosenForTheTable();
   const dispatchHeard = useFramedTableTold().dispatch;
   const page = usePageMessages();
-  const {keep} = useDecodedSearchParams({[columnOrder.name]: columnOrder.decoder});
+  const {keepLanding} = useColumnOrder();
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
         tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
-        columnsMovedMessage.heard(data).map(columns =>
-          keep({[columnOrder.name]: columns}, {state: landedEntry.stamp}));
+        columnsMovedMessage.heard(data).map(columns => keepLanding(columnOrder.read(columns)));
         if (choicesAppliedMessage.heard(data)) {
           dispatch(tableFrameChange.choicesApplied());
         }
@@ -79,7 +77,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     };
     page.addEventListener('message', hearing);
     return () => page.removeEventListener('message', hearing);
-  }).orElse(() => undefined), [frame, dispatchHeard, page, keep]);
+  }).orElse(() => undefined), [frame, dispatchHeard, page, keepLanding]);
 
   const arrived = useReaderArrived();
   const tellsTheOrder = waitingForTheFrame || arrived;
