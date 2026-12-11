@@ -5,7 +5,7 @@ import {measuresFor} from '../../Aggregations/__test_support';
 import {Column, DragSortable, useDragSortable} from '@components/DragSortableTable';
 import {arrangements} from '@components/DragSortableTable/model';
 import {arrangedView} from '@pages/Demos/Market';
-import {EagerTable} from '../EagerTable';
+import {EagerTable, TheEagerTableEvents} from '../EagerTable';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {liveTable} from '../__test_support/table';
 
@@ -23,10 +23,14 @@ const Page: FC<{rows: readonly Measures[]}> = ({rows}) => {
     arrangements.of(cells.measures.map(({name}) => name), rows.map(lookbackOf)));
   const arranged = arrangements.reducer(arrangement, arrangements.arrived(rows.map(lookbackOf)));
 
-  return <EagerTable caption="live aggregations" columns={arrangedView.columnsOf(arranged)} rows={arrangedView.rowsOf(arranged, rows)}
-    onColumnMoved={({column, to}) => dispatch(arrangements.columnMoved(column, to))}
-    onSorted={({column, direction}) => dispatch(arrangements.sorted(column, direction))}
-    onRowMoved={({row, to, standing: shownStanding}) => dispatch(arrangements.rowMoved(row, to, shownStanding))}/>;
+  return <TheEagerTableEvents value={{
+    onColumnMoved: ({column, to}) => dispatch(arrangements.columnMoved(column, to)),
+    onSorted: ({column, direction}) => dispatch(arrangements.sorted(column, direction)),
+    onRowMoved: ({row, to, standing: shownStanding}) => dispatch(arrangements.rowMoved(row, to, shownStanding))
+  }}>
+    <EagerTable caption="live aggregations" columns={arrangedView.columnsOf(arranged)}
+      rows={arrangedView.rowsOf(arranged, rows)}/>
+  </TheEagerTableEvents>;
 };
 
 const seat = (rows: readonly Measures[] = startingRows) => render(<Page rows={rows}/>);

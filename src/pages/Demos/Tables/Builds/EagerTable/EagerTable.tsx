@@ -1,18 +1,18 @@
-import {FC, PropsWithChildren} from 'react';
-import {Body, BodyEvents, Cell, Column, DraggableColumn, DragSortable, HeaderEvents, Headers, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
+import {FC, PropsWithChildren, useContext} from 'react';
+import {Body, Cell, Column, DraggableColumn, DragSortable, Headers, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
 import {Measured, Measures, cells} from '../../../Market';
 import {DirectionWord} from '../../DirectionWord';
 import {TableColumn, tableReports, tableReads} from '@components/DragSortableTable/model';
+import {TheEagerTableEvents} from './theEagerTableEvents';
 
-type Props = PropsWithChildren<HeaderEvents & BodyEvents & {
+type Props = PropsWithChildren<{
   caption: string;
   columns: readonly TableColumn<Measured>[];
   rows: readonly Measures[];
 }>;
 
-export const EagerTable: FC<Props> = ({
-  caption, columns, rows, onColumnMoved, onColumnLanded, onSorted, onRowMoved, children
-}) => {
+export const EagerTable: FC<Props> = ({caption, columns, rows, children}) => {
+  const {onColumnMoved, onColumnLanded, onSorted, onRowMoved} = useContext(TheEagerTableEvents);
   const sortable = useDragSortable(columns, cells.seated(rows));
   return <DragSortable value={sortable}>
     <table id="live-aggregations" className={sortable.className}>
