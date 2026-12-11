@@ -10,6 +10,7 @@ import {chartsBook} from './charts-book';
 import {chartKinds} from './chart-kinds';
 import {maybeTaughtAt} from './maybe-taught';
 import {candleDefinedAt} from './candle-defined';
+import {capWritten} from '@pages/Demos/Market';
 import {Codes, Mdn, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import candleShapesSource from './Candles/candle-shapes.ts?sample';
 import candleSeriesSource from '@pages/Demos/Market/candles.ts?sample';
@@ -379,7 +380,7 @@ const PressureStory: FC = () =>
       came and took it, and Coinbase marks each trade with the side of the one that was waiting. A trade marked sell is
       one a buyer took. The chart sums each minute into the size buyers took and the size sellers took.</Tell>
     <Tell>The fetched past is candles, and a candle doesn’t say who took a trade. So the chart counts only the trades
-      that arrive while the page is open, and it draws the newest 1,500 of those.</Tell>
+      that arrive while the page is open, and it draws the newest {capWritten} of those.</Tell>
     <Steps>
       <Step>
         <StepHeading title="Sum each minute by who took the trade"/>
@@ -464,7 +465,7 @@ const PressureStory: FC = () =>
             and draws.</Says>
           <Says>The chart gives Axes a function for its labels through <code
             className="monospaced">ChartAxes</code>, so the scale reads in bitcoin instead of dollars. The caption says
-            how many minutes are on show, up to the last 1,500 trades.</Says>
+            how many minutes are on show, up to the last {capWritten} trades.</Says>
         </Words>
         <Codes>
           <Snippet label="HTML" lines={[
@@ -495,8 +496,8 @@ const PressureStory: FC = () =>
 const PieStory: FC = () =>
   <Story titleId="graph-pie-story"
     can={chartKinds.pieNeed.can} soThat={chartKinds.pieNeed.soThat}>
-    <Tell>The pie sums up to the last 1,500 trades as a whole: one wedge for the size buyers took and one for the size
-      sellers took.</Tell>
+    <Tell>The pie sums up to the last {capWritten} trades as a whole: one wedge for the size buyers took and one for
+      the size sellers took.</Tell>
     <Tell>It counts only the trades that arrive while the page is open. The fetched past is candles, and a candle
       doesn’t say who took a trade.</Tell>
     <Tell>The circle has to move as the split changes, and move smoothly. So I make each wedge from two half discs that
@@ -579,7 +580,7 @@ const PieStory: FC = () =>
           <Want>A circle without numbers is only an impression. The trader wants the split in figures.</Want>
           <Says>The legend prints each share as a whole percentage, in its wedge’s color. It rounds every share but
             the last, and the last is what is left of 100, so the figures always add up to 100. The caption says what
-            the pie is: the size traded on each side, up to the last 1,500 trades.</Says>
+            the pie is: the size traded on each side, up to the last {capWritten} trades.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[

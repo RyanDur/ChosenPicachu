@@ -11,6 +11,7 @@ import {
   listingHeadings
 } from '../Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
+import {capWritten} from '@pages/Demos/Market';
 import {chartsBook} from '@pages/Demos/Charts';
 import {useControls} from '../Controls';
 import type {World} from '../ReaderSettings';
@@ -86,13 +87,13 @@ const storePieces = <>
       lines.blank,
       ...carve.between(marketActionsSource, '  tradesArrived: trades =>', 'trades})')
     ]}/></PieceCode>
-    <PieceNote when="Runs once for each delivery: before a paint, when 1,500 trades are held between paints, or when the feed closes with trades still held.">An action says
+    <PieceNote when={`Runs once for each delivery: before a paint, when ${capWritten} trades are held between paints, or when the feed closes with trades still held.`}>An action says
       what happened: these trades arrived. The socket can bring several trades between two paints, so they travel
       together, in one action.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(exchangeSource, 'const deliver =')}/></PieceCode>
-    <PieceNote when="Runs before each paint that follows a trade, when 1,500 trades are held between paints, as in a hidden tab, and when the feed closes with trades still held.">The exchange is <Term
+    <PieceNote when={`Runs before each paint that follows a trade, when ${capWritten} trades are held between paints, as in a hidden tab, and when the feed closes with trades still held.`}>The exchange is <Term
       word="middleware">middleware</Term>. It holds each trade that passes its checks in a small store
       of its own, <code className="monospaced">batch</code>. Before the next paint it reads what the batch holds,
       empties it with <code className="monospaced">cleared()</code>, and hands the trades to the market’s store as
