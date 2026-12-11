@@ -75,7 +75,8 @@ const PriceStory: FC = () =>
           <Want>A trader who opens the chart mid-session should see the session so far, not a line that starts the
             moment they arrived.</Want>
           <Says><DemoLink to={chartsBook.address(pastPart)}>Part {chartsBook.ordinalOf(pastPart)}</DemoLink> shows how
-            we ask the exchange for the recent candles and join them to the live ones.</Says>
+            we ask the exchange for the recent candles and join them to the live ones, at the period the trader
+            chooses.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
