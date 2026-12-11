@@ -1,9 +1,10 @@
 import {FC, PropsWithChildren} from 'react';
-import {Cell, Column, DraggableColumn, DragSortable, Headers, PlainRowHeader, Row, useDragSortable} from '@components/DragSortableTable';
+import {Cell, Column, DraggableColumn, DragSortable, Headers, Row, useDragSortable} from '@components/DragSortableTable';
 import {arrangements, tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '../../../Market';
 import {useMarketDispatch, useMarketRead} from '../../../Market/Trading';
 import {DirectionWord} from '../../DirectionWord';
+import {rowHeaderLook} from '../StillTable';
 import '../still-table.css';
 import '../../ticking.css';
 
@@ -30,7 +31,7 @@ export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
           {rows.map(row => {
             const lookback = row.lookback.key;
             return <Row key={lookback}>
-              <PlainRowHeader column="lookback">{row.lookback.display}</PlainRowHeader>
+              <th scope="row" data-column="lookback" className={rowHeaderLook}>{row.lookback.display}</th>
               <Cell column="trades" row={lookback} data-ticked={row.trades.ticked}>
                 {row.trades.display}<DirectionWord>{row.trades.ticked}</DirectionWord>
               </Cell>
