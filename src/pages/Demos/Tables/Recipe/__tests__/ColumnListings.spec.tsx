@@ -105,7 +105,6 @@ describe('the code of the part Move a column', () => {
       ['Frame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/Frame/TableFrame.tsx`],
       ['Tables/useColumnOrder.ts', `${onGitHub}/pages/Demos/Tables/useColumnOrder.ts`],
       ['Tables/landedEntry.ts', `${onGitHub}/pages/Demos/Tables/landedEntry.ts`],
-      ['Tables/useReaderArrived.ts', `${onGitHub}/pages/Demos/Tables/useReaderArrived.ts`],
       ['Tables/useOrderTraversed.ts', `${onGitHub}/pages/Demos/Tables/useOrderTraversed.ts`],
       ['Tables/useReadersChoices.ts', `${onGitHub}/pages/Demos/Tables/useReadersChoices.ts`],
       ['Tables/columnOrder.ts', `${onGitHub}/pages/Demos/Tables/columnOrder.ts`],

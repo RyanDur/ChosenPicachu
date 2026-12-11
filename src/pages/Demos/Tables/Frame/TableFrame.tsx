@@ -17,7 +17,6 @@ import {useChosenForTheTable} from '../useChosenForTheTable';
 import {columnOrder} from '../columnOrder';
 import {columnsMovedMessage} from '../columnsMovedMessage';
 import {useColumnOrder} from '../useColumnOrder';
-import {useReaderArrived} from '../useReaderArrived';
 import {useOrderTraversed} from '../useOrderTraversed';
 import './TableFrame.css';
 
@@ -81,16 +80,14 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     return () => page.removeEventListener('message', hearing);
   }).orElse(() => undefined), [frame, dispatchHeard, page, keepLanding]);
 
-  const arrived = useReaderArrived();
-  const tellsTheOrder = waitingForTheFrame || arrived;
   const tellTheFrame = useCallback((told: Chose | ColumnsChosen): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
       framed.postMessage(told, page.origin));
   }, [frame, body, page]);
   useEffect(() => {
     chosenForTheTable.whenChosen(({widths, numbers, columns}) =>
-      tellTheFrame(choicesMessage.telling(tellsTheOrder ? {widths, numbers, columns} : {widths, numbers})));
-  }, [chosenForTheTable, tellTheFrame, tellsTheOrder]);
+      tellTheFrame(choicesMessage.telling(waitingForTheFrame ? {widths, numbers, columns} : {widths, numbers})));
+  }, [chosenForTheTable, tellTheFrame, waitingForTheFrame]);
   useOrderTraversed(useCallback(traversed => {
     if (movesColumns) {
       tellTheFrame(chosenColumns.telling(columnOrder.writtenFrom(traversed)));
