@@ -1066,6 +1066,7 @@ describe('the links to other tabs', () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await feedIsSubscribed(feed);
+    await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
     await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
 
@@ -1076,6 +1077,7 @@ describe('the links to other tabs', () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
     await feedIsSubscribed(feed);
+    await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
 
     await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
 
@@ -1086,6 +1088,7 @@ describe('the links to other tabs', () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
     await feedIsSubscribed(feed);
+    await recipeFolds.press(document.body, 'The trader can see who is driving the move');
 
     await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
 
@@ -1096,6 +1099,7 @@ describe('the links to other tabs', () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
     await feedIsSubscribed(feed);
+    await recipeFolds.press(document.body, 'The trader can see who owns the session');
 
     await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
 
