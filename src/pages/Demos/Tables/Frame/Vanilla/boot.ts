@@ -4,6 +4,8 @@ import {arrangements} from '@components/DragSortableTable/model';
 import {exchange, marketActions, marketReads, marketStore, Measures} from '@pages/Demos/Market';
 import {dragSortable} from './Eager';
 import {framedColumns} from './framedColumns';
+import {rowsTold} from '../../rows-told';
+import {rowsToldMessage} from '../../rowsToldMessage';
 
 const keyOfLookbackNamed = (rows: readonly Measures[]) => (name: string): string =>
   maybe(rows.find(({lookback}) => lookback.display === name)).map(({lookback}) => lookback.key).orElse(name);
@@ -20,10 +22,15 @@ const fed = (table: HTMLTableElement): void => {
     market.dispatch(arrangements.rowMoved(keyOf(row), to, standing.map(keyOf)));
   });
   table.addEventListener('sorted', ({detail: {column, direction}}) => market.dispatch(arrangements.sorted(column, direction)));
-  market.subscribe(previous => reconcile(marketReads.columns(previous)));
+  const tellTheRows = (): void => window.parent.postMessage(rowsToldMessage.telling(rowsTold.of(market.state)), window.origin);
+  market.subscribe(previous => {
+    reconcile(marketReads.columns(previous));
+    tellTheRows();
+  });
   reconcile([]);
   market.dispatch(marketActions.feedRequested());
   framedColumns.sharedWithThePage(window, table, market);
+  tellTheRows();
 };
 
 const feed = (document: Document): void =>

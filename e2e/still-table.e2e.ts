@@ -115,10 +115,10 @@ test('a reader of the still table in Vanilla whose market is still quiet is told
   await expect(table).toHaveAttribute('aria-busy', 'false');
 });
 
-test('a reader of Order the rows by a measure in Vanilla finds the market’s numbers, whatever set the address carries',
+test('a reader of Move a row in Vanilla finds the market’s numbers, whatever set the address carries',
   async ({page}) => {
     await market(page).answers();
-    await page.goto('demos/tables/menu/?demos-world=vanilla&demos-numbers=set-2');
+    await page.goto('demos/tables/row/?demos-world=vanilla&demos-numbers=set-2');
     await siteFrame(page).hydrated();
 
     await expect(stillTables.vanilla(page).thisHour).toHaveText(market(page).thisHour);

@@ -19,6 +19,7 @@ type MarketReads = {
   columns: (state: MarketState) => readonly TableColumn<Measured>[];
   rows: (state: MarketState) => readonly Measures[];
   columnsAsMoved: (state: MarketState) => readonly TableColumn<Measured>[];
+  rowsAsMoved: (state: MarketState) => readonly Measures[];
   rowsInLookbackOrder: (state: MarketState) => readonly Measures[];
   lookbackRows: (state: MarketState) => readonly Measures[];
   liveTrades: (state: MarketState) => readonly Trade[];
@@ -34,6 +35,8 @@ export const marketReads: MarketReads = {
   columns: ({arrangement}) => arrangedView.columnsOf(arrangement),
   rows: ({arrangement, trades}) => arrangedView.rowsOf(arrangement, heldTrades.markedAgainstLastShown(trades)),
   columnsAsMoved: ({arrangement}) => arrangedView.columnsOf(arrangements.unsorted(arrangement)),
+  rowsAsMoved: ({arrangement, trades}) =>
+    arrangedView.rowsOf(arrangements.unsorted(arrangement), heldTrades.markedAgainstLastShown(trades)),
   rowsInLookbackOrder: ({trades}) => heldTrades.markedAgainstLastShown(trades),
   lookbackRows: ({trades}) => heldTrades.markedAgainstWhatTheLiveTableShowed(trades),
   liveTrades: ({trades}) => trades.trades,
