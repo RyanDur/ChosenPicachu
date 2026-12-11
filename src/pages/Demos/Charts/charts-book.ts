@@ -40,7 +40,7 @@ const told: Record<ChartPart, Told> = {
   },
   [joinThePast]: {
     says: 'The trader arrives mid-session. The left of the chart happened before they came.',
-    minutes: 7
+    minutes: 6
   },
   [groupTradesIntoBuckets]: {
     says: 'Raw trades arrive too fast to draw. A chart needs one set of numbers for each bucket of time.',
