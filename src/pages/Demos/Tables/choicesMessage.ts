@@ -5,7 +5,7 @@ import {columnOrder} from './columnOrder';
 
 export type ReaderChoices = {readonly widths: Widths; readonly numbers: NumbersShown; readonly columns?: string};
 
-type Chose = {readonly type: 'readerChose'; readonly chose: ReaderChoices};
+export type Chose = {readonly type: 'readerChose'; readonly chose: ReaderChoices};
 
 const message: schema.Decoder<Chose> = schema.object({
   required: {
