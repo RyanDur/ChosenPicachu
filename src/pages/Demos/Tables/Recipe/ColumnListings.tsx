@@ -23,6 +23,9 @@ import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 import travelSource from '@components/DragSortableTable/model/travel.ts?sample';
 import arrowsSource from '@components/DragSortableTable/model/arrows.ts?sample';
+import tableStatePath from '@components/DragSortableTable/model/table-state.ts?path';
+import reducerPath from '@components/DragSortableTable/model/reducer.ts?path';
+import tableNowPath from '@components/DragSortableTable/useTableNow.ts?path';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import rowSource from '@components/DragSortableTable/Row.tsx?sample';
@@ -326,9 +329,9 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
 const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource, travelSource, arrowsSource];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...[...sharedCode, draggableColumnSource, arrangedColumnsTableSource].map(({path}) => path),
-    inItsWorldPath, columnsKeptSource.path, columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath,
-    orderTraversedSource.path,
+  react: [...[...sharedCode, draggableColumnSource].map(({path}) => path), tableNowPath, tableStatePath, reducerPath,
+    arrangedColumnsTableSource.path, inItsWorldPath, columnsKeptSource.path, columnOrderHookPath, columnOrderPath,
+    landedEntryPath, readerArrivedPath, orderTraversedSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
     stillCssPath, tickingCssPath],
   vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
