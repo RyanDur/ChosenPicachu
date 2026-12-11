@@ -26,15 +26,17 @@ const columnShoving = (context: MountedTable, name: string, to: number, widths: 
 };
 
 const columnTo = (context: MountedTable, name: string, to: number, widths: PixelSizes): void => {
-  const current = context.order();
-  const from = current.indexOf(name);
-  const over = survey.distanceCrossed(current, widths, from, to);
-  columnShoving(context, name, to, widths);
-  context.store.dispatch(tableActions.columnWalkedTo(name, to, widths, current));
-  settle.column(context, name, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
-  const landing = arrangements.movedTo(current, name, to);
-  if (arrangements.reordered(current, landing)) {
-    tell(context.table, 'column-landed', {column: name, order: landing});
+  if (tableState.dragOfColumn(context.store.state, name).isNothing) {
+    const current = context.order();
+    const from = current.indexOf(name);
+    const over = survey.distanceCrossed(current, widths, from, to);
+    columnShoving(context, name, to, widths);
+    context.store.dispatch(tableActions.columnWalkedTo(name, to, widths, current));
+    settle.column(context, name, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
+    const landing = arrangements.movedTo(current, name, to);
+    if (arrangements.reordered(current, landing)) {
+      tell(context.table, 'column-landed', {column: name, order: landing});
+    }
   }
 };
 

@@ -52,11 +52,13 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     maybe(onColumnLanded).map(tellLanded => tellLanded({column, order: landing}));
   };
   const walkedTo = (to: number, widths: PixelSizes): void => {
-    dispatch(tableActions.columnWalkedTo(column, to, widths, order));
-    maybe(onColumnMoved).map(tellMoved => tellMoved({column, to}));
-    const landing = arrangements.movedTo(order, column, to);
-    if (arrangements.reordered(order, landing)) {
-      landed(landing);
+    if (tableState.dragOfColumn(tableNow(), column).isNothing) {
+      dispatch(tableActions.columnWalkedTo(column, to, widths, order));
+      maybe(onColumnMoved).map(tellMoved => tellMoved({column, to}));
+      const landing = arrangements.movedTo(order, column, to);
+      if (arrangements.reordered(order, landing)) {
+        landed(landing);
+      }
     }
   };
   const beside = (neighbor: string, bounds: Survey): void => {
