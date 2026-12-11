@@ -1,7 +1,7 @@
 import {is, maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {Survey, TableState, tableReports} from '@components/DragSortableTable/model';
 
-export type GrabMeasure = {readonly left: number; readonly widths: readonly number[]};
+export type GrabMeasure = {readonly widths: readonly number[]};
 
 export type TableTold = {
   readonly arrangement: readonly string[];
@@ -11,7 +11,7 @@ export type TableTold = {
 
 type Told = {readonly type: 'tableTold'; readonly told: TableTold};
 
-const measureOf = ({inset, columnWidths}: Survey): GrabMeasure => ({left: inset, widths: Object.values(columnWidths)});
+const measureOf = ({columnWidths}: Survey): GrabMeasure => ({widths: Object.values(columnWidths)});
 
 const of = (arrangement: readonly string[], {drag, report}: TableState): TableTold => ({
   arrangement,
@@ -19,9 +19,8 @@ const of = (arrangement: readonly string[], {drag, report}: TableState): TableTo
   ...maybe(report).map(said => ({report: tableReports.move(said)})).orElse({})
 });
 
-const measured = ({left, widths}: GrabMeasure): string =>
-  `the table starts ${Math.round(left)}px from the left, and its columns are ${
-    widths.map(width => Math.round(width)).join(', ')}px wide. Nothing has been measured since.`;
+const measured = ({widths}: GrabMeasure): string =>
+  `its columns are ${widths.map(width => Math.round(width)).join(', ')}px wide. Nothing has been measured since.`;
 
 const said = (told: TableTold) => ({
   measuredOr: (nothingYet: string): string => maybe(told.measured).map(measured).orElse(nothingYet),
@@ -33,9 +32,8 @@ const isString = (value: unknown): value is string => typeof value === 'string';
 const isObject = (value: unknown): value is object => typeof value === 'object' && is(value);
 
 const measureIn = (value: unknown): Maybe<GrabMeasure> =>
-  isObject(value) && 'left' in value && isNumber(value.left)
-  && 'widths' in value && Array.isArray(value.widths) && value.widths.every(isNumber)
-    ? some({left: value.left, widths: value.widths.filter(isNumber)})
+  isObject(value) && 'widths' in value && Array.isArray(value.widths) && value.widths.every(isNumber)
+    ? some({widths: value.widths.filter(isNumber)})
     : nothing();
 
 const toldIn = (value: object): Maybe<TableTold> =>

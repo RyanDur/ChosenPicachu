@@ -35,7 +35,7 @@ describe('what the table tells under it on the part Move a column', () => {
 
     await aggregations.handOn('trades').press();
 
-    expect(aggregations.told(measuredLine)).toMatch(/^the table starts /);
+    expect(aggregations.told(measuredLine)).toMatch(/^its columns are /);
   });
 
   test('in the vanilla world, tells the report of a move on the table that stands in for the frame', async () => {
@@ -63,7 +63,7 @@ describe('what the table tells under it on the part Move a column', () => {
 
     await aggregations.handOn('trades').press();
 
-    expect(aggregations.told(measuredLine)).toMatch(/^the table starts /);
+    expect(aggregations.told(measuredLine)).toMatch(/^its columns are /);
   });
 
   test('once the header is let go, has nothing measured again', async () => {

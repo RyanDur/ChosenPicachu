@@ -4,7 +4,6 @@ export type PixelSizes = Readonly<Record<string, number>>;
 
 type Bounds = {
   left: number;
-  inset: number;
   top: number;
   width: number;
   height: number;
@@ -15,15 +14,11 @@ export type Survey = Bounds & {
   rowHeights: PixelSizes;
 };
 
-const insetOf = (surface: HTMLTableElement, left: number): number =>
-  maybe(surface.closest('section')).map(section => left - section.getBoundingClientRect().left).orElse(left);
-
 const bounded = (surface: HTMLTableElement, order: readonly string[]): Bounds => {
   const bounds = surface.getBoundingClientRect();
   const headers = maybe(surface.tHead).mBind(head => maybe(head.rows[0])).map(row => [...row.cells]).orElse([]);
   return {
-    left: bounds.left, inset: insetOf(surface, bounds.left),
-    top: bounds.top, width: bounds.width, height: bounds.height,
+    left: bounds.left, top: bounds.top, width: bounds.width, height: bounds.height,
     columnWidths: order.reduce((widths, column, at) => ({
       ...widths,
       [column]: maybe(headers[at]).map(header => header.getBoundingClientRect().width).orElse(0)

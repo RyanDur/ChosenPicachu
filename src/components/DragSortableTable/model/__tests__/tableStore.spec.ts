@@ -167,7 +167,7 @@ describe('a lift', () => {
     const widths = {trades: 100, volume: 80, price: 80, lookback: 60};
     const walked = tableReducer(tableState.resting, tableActions.columnWalkedTo('volume', 2, widths, order));
     const grab = {
-      survey: {left: 0, inset: 0, top: 0, width: 320, height: 200, columnWidths: widths, rowHeights: {}},
+      survey: {left: 0, top: 0, width: 320, height: 200, columnWidths: widths, rowHeights: {}},
       box: {x: 100, y: 0, width: 80},
       at: {x: 140, y: 10}
     };
@@ -183,7 +183,7 @@ describe('a held column', () => {
   const order = ['lookback', 'trades', 'buys', 'sells', 'change'];
   const widths = {lookback: 60, trades: 80, buys: 80, sells: 80, change: 60};
   const grab = {
-    survey: {left: 0, inset: 0, top: 0, width: 360, height: 200, columnWidths: widths, rowHeights: {}},
+    survey: {left: 0, top: 0, width: 360, height: 200, columnWidths: widths, rowHeights: {}},
     box: {x: 60, y: 0, width: 80},
     at: {x: 100, y: 10}
   };
