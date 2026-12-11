@@ -26,7 +26,9 @@ const fed = (table: HTMLTableElement): void => {
     window.parent.postMessage(rowsToldMessage.telling(rowsTold.of(market.state)), window.origin);
   market.subscribe(previous => {
     reconcile(marketReads.columns(previous));
-    tellTheRows();
+    if (!rowsTold.alike(rowsTold.of(previous), rowsTold.of(market.state))) {
+      tellTheRows();
+    }
   });
   reconcile([]);
   market.dispatch(marketActions.feedRequested());

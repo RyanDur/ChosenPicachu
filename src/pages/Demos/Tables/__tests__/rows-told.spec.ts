@@ -19,4 +19,24 @@ describe('what the frame tells the page about its rows', () => {
   test('words the order the read hands the table', () => {
     expect(rowsTold.handed(ordered)).toBe('this hour, this minute.');
   });
+
+  test('tells two tellings alike when they hold, hand and order the rows the same', () => {
+    expect(rowsTold.alike(ordered, {...ordered, handed: ['this hour', 'this minute']})).toBe(true);
+  });
+
+  test('tells two tellings apart when the rows held differ', () => {
+    expect(rowsTold.alike(unordered, {...unordered, held: ['this hour', 'this minute']})).toBe(false);
+  });
+
+  test('tells two tellings apart when the rows handed differ', () => {
+    expect(rowsTold.alike(unordered, {...unordered, handed: ['this hour', 'this minute']})).toBe(false);
+  });
+
+  test('tells two tellings apart when a measure orders only one', () => {
+    expect(rowsTold.alike(unordered, {...unordered, orderedBy: {column: 'volume', direction: 'descending'}})).toBe(false);
+  });
+
+  test('tells two tellings apart when the measure ordering them runs the other way', () => {
+    expect(rowsTold.alike(ordered, {...ordered, orderedBy: {column: 'volume', direction: 'ascending'}})).toBe(false);
+  });
 });
