@@ -72,7 +72,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     travel.eager(survey.columnUnder(order, held.survey), column, neighbor => beside(neighbor, held.survey))(moving);
   };
   const release = (): void => {
-    maybe(tableNow().drag).mBind(tableState.landing).map(landed);
+    tableState.dragOfColumn(tableNow(), column).mBind(tableState.landing).map(landed);
     settling.map(settled => dispatch(tableActions.dropped({axis: 'column', held: column}, settled, {name: column, order})));
   };
 

@@ -46,10 +46,11 @@ type Flying = {
   readonly box: Flight;
   readonly origin: Drift;
   readonly drift: Drift;
-  readonly orderInHand: readonly string[];
 };
 
-export type Drag = Flying & Carry;
+export type Drag =
+  | Flying & {readonly axis: 'column'; readonly held: string; readonly orderInHand: readonly string[]}
+  | Flying & {readonly axis: 'row'; readonly held: string};
 
 export type ColumnDrag = Extract<Drag, {axis: 'column'}>;
 export type RowDrag = Extract<Drag, {axis: 'row'}>;
@@ -193,13 +194,12 @@ const shoveRows = (state: TableState, keys: readonly string[], shove: RowShove):
 const surveyedOrder = (axis: Carry['axis'], {columnWidths, rowHeights}: Survey): readonly string[] =>
   Object.keys(axis === 'column' ? columnWidths : rowHeights);
 
-const flying = (axis: Carry['axis'], grab: Grab): Flying => ({
-  survey: grab.survey, box: grab.box, origin: grab.at, drift: travel.still,
-  orderInHand: surveyedOrder(axis, grab.survey)
-});
+const flying = (grab: Grab): Flying => ({survey: grab.survey, box: grab.box, origin: grab.at, drift: travel.still});
 
 const dragOf = (carry: Carry, grab: Grab): Drag =>
-  ({...carry, ...flying(carry.axis, grab)});
+  carry.axis === 'column'
+    ? {...carry, ...flying(grab), orderInHand: surveyedOrder(carry.axis, grab.survey)}
+    : {...carry, ...flying(grab)};
 
 const lift = (state: TableState, carry: Carry, grab: Grab): TableState =>
   ({...untraced(state), drag: dragOf(carry, grab), report: undefined});
@@ -211,15 +211,16 @@ const orderAtLift = (drag: Drag): readonly string[] => surveyedOrder(drag.axis, 
 
 type Destination = (orderInHand: readonly string[]) => number;
 
-const carriedTo = (drag: Drag, to: Destination): Drag =>
+const dragOfColumn = (state: TableState, name: string): Maybe<ColumnDrag> =>
+  maybe(state.drag).mBind(drag => drag.axis === 'column' && drag.held === name ? some(drag) : nothing());
+
+const carriedTo = (drag: ColumnDrag, to: Destination): ColumnDrag =>
   ({...drag, orderInHand: arrangements.movedTo(drag.orderInHand, drag.held, to(drag.orderInHand))});
 
-const carried = (state: TableState, {axis, held}: Carry, to: Destination): TableState =>
-  has(state.drag) && state.drag.axis === axis && state.drag.held === held
-    ? {...state, drag: carriedTo(state.drag, to)}
-    : state;
+const carried = (state: TableState, column: string, to: Destination): TableState =>
+  dragOfColumn(state, column).map(drag => ({...state, drag: carriedTo(drag, to)})).orElse(state);
 
-const landing = (drag: Drag): Maybe<readonly string[]> =>
+const landing = (drag: ColumnDrag): Maybe<readonly string[]> =>
   arrangements.reordered(orderAtLift(drag), drag.orderInHand) ? some(drag.orderInHand) : nothing();
 
 const ground = ({drag: _drag, ...state}: TableState): TableState => state;
@@ -268,6 +269,7 @@ export const tableState = {
   lift,
   drift,
   orderAtLift,
+  dragOfColumn,
   carried,
   landing,
   ground,

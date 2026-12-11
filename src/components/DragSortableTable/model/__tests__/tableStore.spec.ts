@@ -189,7 +189,7 @@ describe('a held column', () => {
   };
   const heldTrades = tableReducer(tableState.resting, tableActions.lifted({axis: 'column', held: 'trades'}, grab));
   const landingOf = (state: typeof tableState.resting): readonly string[] =>
-    maybe(state.drag).mBind(tableState.landing).orElse([]);
+    tableState.dragOfColumn(state, 'trades').mBind(tableState.landing).orElse([]);
 
   test('lands on the order its crossings made, though each crossing told the order the page last showed', () => {
     const crossed = [
@@ -217,25 +217,6 @@ describe('a held column', () => {
 
   test('lands nowhere when it was only pressed', () => {
     expect(landingOf(heldTrades)).toEqual([]);
-  });
-});
-
-describe('a held row', () => {
-  const standing = ['a', 'b', 'c'];
-  const heights = {a: 40, b: 40, c: 40};
-  const grab = {
-    survey: {left: 0, top: 0, width: 300, height: 120, columnWidths: {}, rowHeights: heights},
-    box: {x: 0, y: 0, width: 300},
-    at: {x: 10, y: 20}
-  };
-
-  test('lands on the standing its crossings made, though each crossing told the standing the page last showed', () => {
-    const crossed = [
-      tableActions.rowMovedBeside({row: 'a', label: 'A'}, 'b', heights, standing),
-      tableActions.rowMovedBeside({row: 'a', label: 'A'}, 'c', heights, standing)
-    ].reduce(tableReducer, tableReducer(tableState.resting, tableActions.lifted({axis: 'row', held: 'a'}, grab)));
-
-    expect(maybe(crossed.drag).mBind(tableState.landing).orElse([])).toEqual(['b', 'c', 'a']);
   });
 });
 

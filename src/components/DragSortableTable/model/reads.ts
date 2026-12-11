@@ -37,8 +37,7 @@ const columnTravels = (name: string) => (view: TableView): boolean =>
 
 const neighborOfColumn = (name: string) => (view: TableView): string => shares.neighborOf(order(view), name);
 
-const columnDrag = (name: string) => ({state}: TableView): Maybe<ColumnDrag> =>
-  maybe(state.drag).mBind(drag => drag.axis === 'column' && drag.held === name ? some(drag) : nothing());
+const columnDrag = (name: string) => ({state}: TableView): Maybe<ColumnDrag> => tableState.dragOfColumn(state, name);
 
 const rowDrag = (key: string) => ({state}: TableView): Maybe<RowDrag> =>
   maybe(state.drag).mBind(drag => drag.axis === 'row' && drag.held === key ? some(drag) : nothing());
