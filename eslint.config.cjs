@@ -259,7 +259,6 @@ const owedSwitches = [
   'src/pages/Demos/Charts/desk.ts',
   'src/pages/Demos/Market/marketSlice.ts',
   'src/pages/Demos/Tables/Builds/StillTable/Vanilla/shownNumbers.ts',
-  'src/pages/Demos/Tables/Frame/frame-heard.ts',
   'src/pages/Demos/Tables/Frame/table-frame.ts',
   'src/pages/Gallery/Search/useSuggestions.ts',
   'src/pages/Gallery/museums/reply.ts'

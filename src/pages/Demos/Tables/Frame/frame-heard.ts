@@ -1,4 +1,5 @@
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {unions} from '@components/unions';
 import {TableTold} from '../table-told';
 import {RowsTold} from '../rows-told';
 import {FrameHeardChange} from './frame-heard-change';
@@ -15,18 +16,10 @@ export type FrameHeard = {
 
 const initial: FrameHeard = {table: {kind: 'standingIn'}};
 
-const tableHeard = (table: TableHeard, change: FrameHeardChange): TableHeard => {
-  switch (change.type) {
-    case 'stood': return table.kind === 'standingIn' ? {kind: 'stood'} : table;
-    case 'told': return {kind: 'told', told: change.told};
-    case 'rowsTold': return table;
-  }
-};
-
-const reduce = (heard: FrameHeard, change: FrameHeardChange): FrameHeard => ({
-  ...heard,
-  table: tableHeard(heard.table, change),
-  ...change.type === 'rowsTold' ? {rows: change.told} : {}
+const reduce = (heard: FrameHeard, change: FrameHeardChange): FrameHeard => unions.caseOf(change, 'type', {
+  stood: (): FrameHeard => heard.table.kind === 'standingIn' ? {...heard, table: {kind: 'stood'}} : heard,
+  told: ({told}): FrameHeard => ({...heard, table: {kind: 'told', told}}),
+  rowsTold: ({told}): FrameHeard => ({...heard, rows: told})
 });
 
 const hasStood = ({table}: FrameHeard): boolean => table.kind !== 'standingIn';
