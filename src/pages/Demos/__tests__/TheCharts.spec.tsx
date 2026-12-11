@@ -10,7 +10,7 @@ import {
   tradeFrame,
   tradeFrameWith
 } from '@pages/Demos/__test_support/feed';
-import {chartsDesk} from '@pages/Demos/Charts/__test_support';
+import {chartsDesk, joinThePast} from '@pages/Demos/Charts/__test_support';
 import {recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {format} from 'date-fns';
 import {tradeHistoryRefuses} from '@__test_support/server';
@@ -480,6 +480,16 @@ describe('a list of charts', () => {
 
       expect(await demoPage.findSays(/^A candle is one mark that carries four numbers for a bucket of time/)).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
+    });
+
+    test('should send the reader to part 3, where the period menu is built', async () => {
+      const story = await candlesStory();
+      await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
+
+      await chartsDesk.followInStory(story, 'part 3 builds');
+
+      expect(await joinThePast.periodChoice()).toBeVisible();
+      expect(appAddress.fragment()).toBe('#let-the-trader-choose-the-period');
     });
 
     test('should head each step with what happens', async () => {

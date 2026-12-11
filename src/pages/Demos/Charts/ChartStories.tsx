@@ -10,6 +10,7 @@ import {chartsBook} from './charts-book';
 import {chartKinds} from './chart-kinds';
 import {maybeTaughtAt} from './maybe-taught';
 import {candleDefinedAt} from './candle-defined';
+import {periodChoiceHeadingId} from './periodChoiceHeadingId';
 import {capWritten} from '@pages/Demos/Market';
 import {Codes, Mdn, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import candleShapesSource from './Candles/candle-shapes.ts?sample';
@@ -201,8 +202,10 @@ const CandlesStory: FC = () =>
             with <code className="monospaced">bucketTrades</code> and joins the fetched past with <code className="monospaced">mergeLive</code>, the same two functions the price line
             uses.</Says>
           <Says>The price line takes one price from each candle, its close. This chart draws all of it.</Says>
-          <Says>The period menu is on this chart too, the same <Mdn path="Web/API/Popover_API">popover</Mdn> as on the
-            price line: the kind of menu taught in the z-index part <PartLink part="why-the-popover-wins"/>.</Says>
+          <Says>The period menu is on this chart too, the same <Mdn path="Web/API/Popover_API">popover</Mdn> that <DemoLink
+            to={chartsBook.address(pastPart)}
+            heading={periodChoiceHeadingId}>part {chartsBook.ordinalOf(pastPart)} builds</DemoLink>:
+            the kind of menu taught in the z-index part <PartLink part="why-the-popover-wins"/>.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
