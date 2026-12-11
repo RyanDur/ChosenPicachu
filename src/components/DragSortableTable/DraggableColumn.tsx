@@ -18,6 +18,7 @@ import {
   survey,
   tableActions,
   tableReads,
+  tableState,
   travel
 } from './model';
 import './Header.css';
@@ -69,7 +70,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   };
   const release = (): void => {
     settling.map(settled => dispatch(tableActions.dropped({axis: 'column', held: column}, settled, {name: column, order})));
-    drag.map(({orderAtGrab}) => landedIn(orderAtGrab, order));
+    drag.map(held => landedIn(tableState.orderAtLift(held), order));
   };
 
   return <th {...th}
