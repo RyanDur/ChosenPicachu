@@ -1,10 +1,8 @@
-import {expect, Locator, Page} from '@playwright/test';
+import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {hydration, sortableList} from './__test_support';
 
 const keyboardPart = 'demos/drag-and-drop/the-same-moves-from-the-keyboard/';
-
-const heard = (page: Page): Locator => page.getByRole('status', {name: 'What a screen reader hears', exact: true});
 
 test('on the keyboard part, an item pressed on its letter, off its grip, and pulled across its neighbors stays where it was', async ({page}) => {
   await page.goto(keyboardPart);
@@ -15,7 +13,7 @@ test('on the keyboard part, an item pressed on its letter, off its grip, and pul
   await expect.poll(list.atRest).toBe(true);
 
   await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
-  await expect(heard(page)).toHaveText('nothing yet');
+  await expect(list.heard).toHaveText('nothing yet');
 });
 
 test('on the keyboard part, an arrow key walks an item past its neighbor, and back', async ({page}) => {
@@ -35,11 +33,11 @@ test('on the keyboard part, the list keeps following a carried item back across 
   await page.goto(keyboardPart);
   const list = sortableList(page);
   const carried = await list.carry('A', 'C');
-  await expect(heard(page)).toHaveText('A moved to 3 of 3');
+  await expect(list.heard).toHaveText('A moved to 3 of 3');
 
   await carried.carryOnTo('C');
 
-  await expect(heard(page)).toHaveText('A moved to 2 of 3');
+  await expect(list.heard).toHaveText('A moved to 2 of 3');
   await carried.drop();
 });
 
@@ -50,7 +48,7 @@ test('on the keyboard part, the list keeps the order it made for a carried item 
   await list.letGoTheMomentItCrosses('A', 'B');
 
   await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
-  await expect(heard(page)).toHaveText('A moved to 2 of 3');
+  await expect(list.heard).toHaveText('A moved to 2 of 3');
 });
 
 test('on the keyboard part, the list keeps the order it made for a carried item let go in the gap between two items, and says where it landed', async ({page}) => {
@@ -63,7 +61,7 @@ test('on the keyboard part, the list keeps the order it made for a carried item 
   await carried.letGoInTheGap();
 
   await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
-  await expect(heard(page)).toHaveText('A moved to 2 of 3');
+  await expect(list.heard).toHaveText('A moved to 2 of 3');
 });
 
 test('on the keyboard part, a drag let go away from the list puts the item back where it started, and says so', async ({page}) => {
@@ -75,21 +73,21 @@ test('on the keyboard part, a drag let go away from the list puts the item back 
   await carried.letGoAwayFromTheList();
 
   await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
-  await expect(heard(page)).toHaveText('A went back to 1 of 3');
+  await expect(list.heard).toHaveText('A went back to 1 of 3');
 });
 
 test('on the keyboard part, a drag carried back to where it started and let go away from the list does not say the item went back', async ({page}) => {
   await page.goto(keyboardPart);
   const list = sortableList(page);
   const carried = await list.carry('A', 'B');
-  await expect(heard(page)).toHaveText('A moved to 2 of 3');
+  await expect(list.heard).toHaveText('A moved to 2 of 3');
   await carried.carryOnTo('B');
-  await expect(heard(page)).toHaveText('A moved to 1 of 3');
+  await expect(list.heard).toHaveText('A moved to 1 of 3');
 
   await carried.letGoAwayFromTheList();
 
   await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
-  await expect(heard(page)).toHaveText('A moved to 1 of 3');
+  await expect(list.heard).toHaveText('A moved to 1 of 3');
 });
 
 test('on the keyboard part, a dragged item says where it landed', async ({page}) => {
@@ -99,7 +97,7 @@ test('on the keyboard part, a dragged item says where it landed', async ({page})
   await (await list.carry('A', 'C')).drop();
 
   await expect.poll(list.seats).toEqual(['B', 'C', 'A']);
-  await expect(heard(page)).toHaveText('A moved to 3 of 3');
+  await expect(list.heard).toHaveText('A moved to 3 of 3');
 });
 
 test('on the keyboard part, a finger pressed on a grip and taken over by the browser leaves its item at rest', {tag: '@iPhone'}, async ({page, browserName}) => {
