@@ -9,7 +9,9 @@ const named = (prop: string) => (child: ReactNode): child is Placeable =>
 
 const keyed = (cell: ReactElement, key: Key): ReactElement => cloneElement(cell, {key});
 
-export const placed = (children: ReactNode, order: readonly string[], prop: string): ReactElement[] => {
+const placed = (children: ReactNode, order: readonly string[], prop: string): ReactElement[] => {
   const cells = Children.toArray(children).filter(named(prop));
   return order.flatMap(name => cells.filter(cell => nameIn(cell, prop) === name).map(cell => keyed(cell, name)));
 };
+
+export const placing = {placed};
