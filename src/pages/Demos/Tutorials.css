@@ -100,11 +100,4 @@
     display: grid;
     gap: var(--base-x-0_5);
   }
-
-  .unanswered {
-    justify-self: stretch;
-    padding: var(--base-x-2_5);
-    display: grid;
-    gap: var(--base-x-1_5);
-  }
 }
