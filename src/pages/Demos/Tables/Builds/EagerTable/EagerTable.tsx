@@ -1,18 +1,18 @@
-import {FC, PropsWithChildren, useContext} from 'react';
+import {FC, PropsWithChildren} from 'react';
 import {Body, Cell, Column, DraggableColumn, DragSortable, Headers, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
 import {cells} from '../../../Market';
 import {DirectionWord} from '../../DirectionWord';
 import {tableReports, tableReads} from '@components/DragSortableTable/model';
-import {TheEagerTableHandlers} from './theEagerTableHandlers';
-import {TheEagerTableDealt} from './theEagerTableDealt';
+import {useEagerTableHandlers} from './useEagerTableHandlers';
+import {useEagerTableDealt} from './useEagerTableDealt';
 
 type Props = PropsWithChildren<{
   caption: string;
 }>;
 
 export const EagerTable: FC<Props> = ({caption, children}) => {
-  const {columns, rows} = useContext(TheEagerTableDealt);
-  const {onColumnMoved, onColumnLanded, onSorted, onRowMoved} = useContext(TheEagerTableHandlers);
+  const {columns, rows} = useEagerTableDealt();
+  const {onColumnMoved, onColumnLanded, onSorted, onRowMoved} = useEagerTableHandlers();
   const sortable = useDragSortable(columns, cells.seated(rows));
   return <DragSortable value={sortable}>
     <table id="live-aggregations" className={sortable.className}>
