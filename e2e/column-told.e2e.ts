@@ -1,7 +1,6 @@
-import {expect, Page} from '@playwright/test';
+import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, pillSwitch, tableWorlds} from './__test_support';
-import type {Stage} from './__test_support/table-worlds';
+import {boxOf, pillSwitch, tableWorlds, type Stage} from './__test_support';
 
 const columns = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
 
@@ -15,15 +14,13 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
 
   test('tells what the frame’s table measured at the grab, in whole pixels', async ({page}) => {
     const table = await tableWorlds.opened(page, tableWorlds.columnPart);
-    const frameStart = await boxOf(tableWorlds.columnFrame(page).vanillaFrame.getByRole('region', {name: 'live aggregations'}));
-    const shown = await boxOf(tableWorlds.columnFrame(page).vanillaTable);
     const widths = await Promise.all(columns.map(async name =>
       Math.round((await boxOf(table.columnHeader(name))).width)));
 
     await table.holdColumn('trades');
 
     await expect(tableWorlds.toldLine(page, 'Measured at the grab:')).toHaveText(
-      `the table starts ${Math.round(shown.x - frameStart.x)}px from the left, and its columns are ${widths.join(', ')}px wide. Nothing has been measured since.`);
+      `its columns are ${widths.join(', ')}px wide. Nothing has been measured since.`);
   });
 
   test('tells the arrangement the store holds and the move report once a header is carried past its neighbor', async ({page}) => {
@@ -68,18 +65,20 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
 });
 
 test.describe('the part Move a column in both worlds', {tag: '@desktop'}, () => {
-  const startsAt = async (page: Page, stage: Stage): Promise<string> => {
+  const measuredAtTheGrab = async (page: Page, stage: Stage): Promise<string> => {
     const table = await tableWorlds.opened(page, stage);
-    await table.holdColumn('trades');
+    const hold = await table.holdColumn('trades');
     const said = tableWorlds.toldLine(page, 'Measured at the grab:');
-    await expect(said).toHaveText(/^the table starts \d+px from the left/);
-    return (await said.textContent())?.match(/starts (\d+)px/)?.[1] ?? '';
+    await expect(said).not.toHaveText(/^nothing yet/);
+    const line = await said.textContent() ?? '';
+    await hold.drop();
+    return line;
   };
 
-  test('tells the same distance from the left at the same grab', async ({page}) => {
-    const inReact = await startsAt(page, tableWorlds.columnPartInReact);
+  test('tells the same measure at the same grab', async ({page}) => {
+    const inReact = await measuredAtTheGrab(page, tableWorlds.columnPartInReact);
 
-    const inVanilla = await startsAt(page, tableWorlds.columnPart);
+    const inVanilla = await measuredAtTheGrab(page, tableWorlds.columnPart);
 
     expect(inVanilla).toBe(inReact);
   });
