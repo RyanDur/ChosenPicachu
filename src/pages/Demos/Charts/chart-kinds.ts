@@ -23,12 +23,12 @@ type Told = {
 };
 
 const told: Record<ChartKind, Told> = {
-  price: {says: 'A line shows whether the market is climbing, stalling or rolling over, without a digit to read.', minutes: 8},
+  price: {says: 'A line shows whether the market is climbing, stalling or rolling over, without a digit to read.', minutes: 9},
   candles: {
     says: 'Each bucket of time answers for itself: where it opened and closed, how far it reached, and how much conviction was underneath.',
     minutes: 7
   },
-  pressure: {says: 'Bars show whether buyers drove the price there or the sellers stepped away.', minutes: 5},
+  pressure: {says: 'Bars show whether buyers drove the price there or the sellers stepped away.', minutes: 6},
   pie: {says: 'One circle at the session’s end shows who owned it.', minutes: 5}
 };
 
