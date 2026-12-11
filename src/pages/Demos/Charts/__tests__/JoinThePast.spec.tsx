@@ -308,6 +308,15 @@ describe('the join the past part', () => {
     expect(await joinThePast.periodChoice()).toBeVisible();
   });
 
+  test('sends the reader from the period the trader chooses to the section that tells how', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.follow('as the trader chooses');
+
+    expect(appAddress.fragment()).toBe('#let-the-trader-choose-the-period');
+    expect(await joinThePast.periodChoice()).toBeVisible();
+  });
+
   test('shows the code that holds the periods, and the menu that chooses one', async () => {
     render(<TestApp at={thePastPage}/>);
 
