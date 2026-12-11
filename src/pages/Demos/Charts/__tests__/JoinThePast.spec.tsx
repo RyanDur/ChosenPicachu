@@ -302,18 +302,18 @@ describe('the listing of the fetch and the join', () => {
 });
 
 describe('the join the past part', () => {
-  test('tells what each period asks the exchange for as a part of the page, by its heading', async () => {
+  test('tells each period’s candle size as a part of the page, by its heading', async () => {
     render(<TestApp at={thePastPage}/>);
 
     expect(await joinThePast.periodsTold()).toBeVisible();
   });
 
-  test('sends the reader from the last hour, day or week to what each period asks for', async () => {
+  test('sends the reader from the last hour, day or week to each period’s candle size', async () => {
     render(<TestApp at={thePastPage}/>);
 
     await joinThePast.follow('the last hour, day or week');
 
-    expect(appAddress.fragment()).toBe('#what-each-period-asks-for');
+    expect(appAddress.fragment()).toBe('#each-periods-candle-size');
   });
 
   test('shows the code that holds the periods', async () => {
