@@ -9,5 +9,6 @@ export const liveFrame = {
   prefetch: (): void => {
     asyncResult(import('./assemble'));
   },
-  assembled
+  assembled,
+  movesColumns: true
 };

@@ -6,5 +6,6 @@ const assembled = (environment: Exchange): Result.Async<string, unknown> =>
 
 export const liveTableFrame = {
   title: 'the live table, in vanilla',
-  assembled
+  assembled,
+  movesColumns: false
 };

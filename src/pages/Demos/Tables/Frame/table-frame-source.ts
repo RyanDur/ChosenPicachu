@@ -6,6 +6,7 @@ import {liveFrame} from './live-frame';
 export type FrameSource = {
   title: string;
   assembled: (environment: Exchange) => Result.Async<string, unknown>;
+  movesColumns: boolean;
 };
 
 export const TableFrameSource = createContext<FrameSource>(liveFrame);

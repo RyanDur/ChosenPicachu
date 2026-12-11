@@ -2,7 +2,7 @@ import * as schema from 'schemawax';
 import {maybe, Maybe} from '@ryandur/sand';
 import {columnOrder} from './columnOrder';
 
-type ColumnsChosen = {readonly type: 'readerChose'; readonly chose: {readonly columns: string}};
+export type ColumnsChosen = {readonly type: 'readerChose'; readonly chose: {readonly columns: string}};
 
 const message: schema.Decoder<ColumnsChosen> = schema.object({
   required: {

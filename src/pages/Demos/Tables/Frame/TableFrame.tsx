@@ -10,8 +10,8 @@ import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import {useFramedTableTold} from './useFramedTableTold';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
-import {choicesMessage} from '../choicesMessage';
-import {chosenColumns} from '../chosenColumns';
+import {choicesMessage, Chose} from '../choicesMessage';
+import {chosenColumns, ColumnsChosen} from '../chosenColumns';
 import {choicesAppliedMessage} from '../choicesAppliedMessage';
 import {useChosenForTheTable} from '../useChosenForTheTable';
 import {columnOrder} from '../columnOrder';
@@ -39,7 +39,7 @@ const measured = (frame: HTMLIFrameElement, body: HTMLElement, dispatch: (change
 };
 
 export const TableFrame: FC<PropsWithChildren> = ({children}) => {
-  const {title, assembled} = useContext(TableFrameSource);
+  const {title, assembled, movesColumns} = useContext(TableFrameSource);
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
   const [{frameMarkup, frame, body, height, waitingForTheFrame}, dispatch] =
@@ -83,7 +83,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
 
   const arrived = useReaderArrived();
   const tellsTheOrder = waitingForTheFrame || arrived;
-  const tellTheFrame = useCallback((told: object): void => {
+  const tellTheFrame = useCallback((told: Chose | ColumnsChosen): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
       framed.postMessage(told, page.origin));
   }, [frame, body, page]);
@@ -91,8 +91,11 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     chosenForTheTable.whenChosen(({widths, numbers, columns}) =>
       tellTheFrame(choicesMessage.telling(tellsTheOrder ? {widths, numbers, columns} : {widths, numbers})));
   }, [chosenForTheTable, tellTheFrame, tellsTheOrder]);
-  useOrderTraversed(useCallback(traversed =>
-    tellTheFrame(chosenColumns.telling(columnOrder.writtenFrom(traversed))), [tellTheFrame]));
+  useOrderTraversed(useCallback(traversed => {
+    if (movesColumns) {
+      tellTheFrame(chosenColumns.telling(columnOrder.writtenFrom(traversed)));
+    }
+  }, [tellTheFrame, movesColumns]));
 
   const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
 
