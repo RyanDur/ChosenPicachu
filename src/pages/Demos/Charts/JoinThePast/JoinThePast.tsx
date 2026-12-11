@@ -23,7 +23,7 @@ import {PastResult} from './PastResult';
 import {PastListing} from './PastListing';
 import {thePast} from './the-past';
 import {PeriodChoice} from './PeriodChoice';
-import {periodChoiceHeadingId} from './periodChoiceHeadingId';
+import {periodChoiceHeadingId} from '../periodChoiceHeadingId';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
 import './JoinThePast.css';

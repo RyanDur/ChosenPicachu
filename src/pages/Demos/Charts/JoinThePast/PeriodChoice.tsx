@@ -4,7 +4,7 @@ import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {carve, lines, Mdn, Snippet} from '../../Recipe';
 import periodSource from '@pages/Demos/Market/periods.ts?sample';
 import periodMenuSource from '../PeriodMenu.tsx?sample';
-import {periodChoiceHeadingId} from './periodChoiceHeadingId';
+import {periodChoiceHeadingId} from '../periodChoiceHeadingId';
 
 export const PeriodChoice: FC = () => <section aria-labelledby={periodChoiceHeadingId} className="exhibit-telling">
   <h3 id={periodChoiceHeadingId} className="sub-title bold">Let the trader choose the period</h3>
