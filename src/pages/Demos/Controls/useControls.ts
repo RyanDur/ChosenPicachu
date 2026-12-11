@@ -1,13 +1,11 @@
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {Placement, unplaced} from '@banners';
 import {
-  Address, ChartKind, Connection, FoldMotion, FoldType, Origin, ParentPosition, PartsShown, Past,
+  Address, ChartKind, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
   Position, readerSettings, Track, Widths, NumbersShown, World, Worn
 } from '../ReaderSettings';
 
-export type {Origin};
 export type Settings = Placement & {
-  origin: Origin;
   world: World;
   track: Track;
   foldType: FoldType;
@@ -26,7 +24,6 @@ export type Settings = Placement & {
 export type Controls = Settings & {change: (next: Partial<Settings>) => void};
 
 const defaults: Address = {
-  'demos-origin': 'hide',
   'demos-world': 'react',
   'demos-track': 'pointer',
   'demos-fold-type': 'exclusive',
@@ -45,7 +42,6 @@ const defaults: Address = {
 };
 
 const settingsFrom = (address: Address): Settings => ({
-  origin: address['demos-origin'],
   world: address['demos-world'],
   track: address['demos-track'],
   foldType: address['demos-fold-type'],
@@ -66,7 +62,6 @@ const settingsFrom = (address: Address): Settings => ({
 type EveryNameOf<T> = {[K in keyof T]: T[K] | undefined};
 
 const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
-  'demos-origin': settings.origin,
   'demos-world': settings.world,
   'demos-track': settings.track,
   'demos-fold-type': settings.foldType,

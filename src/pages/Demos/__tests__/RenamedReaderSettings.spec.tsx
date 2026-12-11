@@ -18,15 +18,6 @@ describe('a link saved with the old name of a reader setting', () => {
     await waitFor(() => expect(appAddress.shown()).toBe(demosAt('drag-and-drop/making-room', '?demos-makes-room=drop')));
   });
 
-  test('opens with the origin it saved, and the origin dial writes the new name', async () => {
-    render(<TestApp at={demosAt(dragSort, '?origin=keep')}/>);
-
-    await readsAs(/^\?demos-origin=keep$/);
-    expect(await dials.choice('origin', 'Keep')).toBeChecked();
-    await dials.choose('origin', 'Hide');
-    await readsAs(/^\?demos-origin=hide$/);
-  });
-
   test('opens part 6 on the motion it saved, now that the motion is part 6’s choice', async () => {
     const from = demosAt(dragSort, '?motion=static');
     render(<TestApp at={from}/>);

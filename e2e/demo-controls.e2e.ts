@@ -5,7 +5,7 @@ import {chartsPage, fingerTap, galleryPage, siteFrame, sortableList, usersPage} 
 test.describe('a reader on a phone or an upright tablet', {tag: ['@iPhone', '@iPadUpright']}, () => {
   test('lifts a list item from a press just beside its grip and moves it to a new seat', async ({page}) => {
     const list = sortableList(page);
-    await page.goto('demos/drag-and-drop/');
+    await page.goto('demos/drag-and-drop/the-same-moves-from-the-keyboard/');
     await expect(list.items.first()).toBeVisible();
     const first = await list.items.first().textContent();
 
