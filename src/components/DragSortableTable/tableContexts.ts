@@ -1,9 +1,10 @@
 import {Dispatch, createContext} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {Direction, TableAction, TableView, tableState} from './model';
+import {Direction, TableAction, TableState, TableView, tableState} from './model';
 
 export type TableContext = TableView & {
   readonly dispatch: Dispatch<TableAction>;
+  readonly held: () => TableState;
 };
 
 export type ColumnMoved = {readonly column: string; readonly to: number};
@@ -22,7 +23,9 @@ export type BodyEvents = {
 };
 
 export const tableContexts = {
-  State: createContext<TableContext>({state: tableState.resting, columns: [], rows: [], dispatch: () => undefined}),
+  State: createContext<TableContext>({
+    state: tableState.resting, columns: [], rows: [], dispatch: () => undefined, held: () => tableState.resting
+  }),
   Header: createContext<HeaderEvents>({}),
   Body: createContext<BodyEvents>({})
 };

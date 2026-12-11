@@ -5,6 +5,7 @@ import {Direction, SortKey} from './sorting';
 import {Drift, Moving, travel} from './travel';
 import {Flight, Grab} from './lift';
 import {Survey, survey} from './survey';
+import {arrangements} from './arrangement';
 
 export type ColumnShove = {
   readonly toward: 'start' | 'end';
@@ -45,6 +46,7 @@ type Flying = {
   readonly box: Flight;
   readonly origin: Drift;
   readonly drift: Drift;
+  readonly orderInHand: readonly string[];
 };
 
 export type Drag = Flying & Carry;
@@ -188,11 +190,16 @@ const shoveColumns = (state: TableState, names: readonly string[], shove: Column
 const shoveRows = (state: TableState, keys: readonly string[], shove: RowShove): TableState =>
   ({...state, rowTraces: keys.reduce((traces, key) => traced(traces, key, {shoved: shove}), state.rowTraces)});
 
-const flying = (grab: Grab): Flying =>
-  ({survey: grab.survey, box: grab.box, origin: grab.at, drift: travel.still});
+const surveyedOrder = (axis: Carry['axis'], {columnWidths, rowHeights}: Survey): readonly string[] =>
+  Object.keys(axis === 'column' ? columnWidths : rowHeights);
+
+const flying = (axis: Carry['axis'], grab: Grab): Flying => ({
+  survey: grab.survey, box: grab.box, origin: grab.at, drift: travel.still,
+  orderInHand: surveyedOrder(axis, grab.survey)
+});
 
 const dragOf = (carry: Carry, grab: Grab): Drag =>
-  ({...carry, ...flying(grab)});
+  ({...carry, ...flying(carry.axis, grab)});
 
 const lift = (state: TableState, carry: Carry, grab: Grab): TableState =>
   ({...untraced(state), drag: dragOf(carry, grab), report: undefined});
@@ -200,8 +207,20 @@ const lift = (state: TableState, carry: Carry, grab: Grab): TableState =>
 const drift = (state: TableState, moving: Moving): TableState =>
   has(state.drag) ? {...state, drag: {...state.drag, drift: travel.drifted(moving, state.drag.origin)}} : state;
 
-const orderAtLift = (drag: Drag): readonly string[] =>
-  Object.keys(drag.axis === 'column' ? drag.survey.columnWidths : drag.survey.rowHeights);
+const orderAtLift = (drag: Drag): readonly string[] => surveyedOrder(drag.axis, drag.survey);
+
+type Destination = (orderInHand: readonly string[]) => number;
+
+const carriedTo = (drag: Drag, to: Destination): Drag =>
+  ({...drag, orderInHand: arrangements.movedTo(drag.orderInHand, drag.held, to(drag.orderInHand))});
+
+const carried = (state: TableState, {axis, held}: Carry, to: Destination): TableState =>
+  has(state.drag) && state.drag.axis === axis && state.drag.held === held
+    ? {...state, drag: carriedTo(state.drag, to)}
+    : state;
+
+const landing = (drag: Drag): Maybe<readonly string[]> =>
+  arrangements.reordered(orderAtLift(drag), drag.orderInHand) ? some(drag.orderInHand) : nothing();
 
 const ground = ({drag: _drag, ...state}: TableState): TableState => state;
 
@@ -249,6 +268,8 @@ export const tableState = {
   lift,
   drift,
   orderAtLift,
+  carried,
+  landing,
   ground,
   seatOffset,
   settlingAt

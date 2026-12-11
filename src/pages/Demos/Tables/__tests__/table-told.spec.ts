@@ -8,7 +8,7 @@ const heldSince = (columnWidths: Record<string, number>) => ({
   drag: {
     axis: 'column' as const, held: 'trades',
     survey: {left: 31.6, top: 0, width: 600, height: 200, columnWidths, rowHeights: {}},
-    box: {x: 0, y: 0, width: 80}, origin: {x: 0, y: 0}, drift: {x: 0, y: 0}
+    box: {x: 0, y: 0, width: 80}, origin: {x: 0, y: 0}, drift: {x: 0, y: 0}, orderInHand: arrangement
   }
 });
 

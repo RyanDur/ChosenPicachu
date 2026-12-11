@@ -3,6 +3,7 @@ import {maybe} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {useHeaderEvents} from './useHeaderEvents';
 import {useTableDispatch} from './useTableDispatch';
+import {useTableHeld} from './useTableHeld';
 import {useTableRead} from './useTableRead';
 import {
   arrangements,
@@ -31,6 +32,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   ...th
 }) => {
   const dispatch = useTableDispatch();
+  const held = useTableHeld();
   const {onColumnMoved, onColumnLanded} = useHeaderEvents();
   const order = useTableRead(tableReads.order);
   const standing = useTableRead(tableReads.standing);
@@ -47,15 +49,16 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const travels = useTableRead(tableReads.columnTravels(column));
   const movable = useHydrated() && travels;
 
-  const landedIn = (started: readonly string[], landing: readonly string[]): void => {
-    if (arrangements.reordered(started, landing)) {
-      maybe(onColumnLanded).map(tellLanded => tellLanded({column, order: landing}));
-    }
+  const landed = (landing: readonly string[]): void => {
+    maybe(onColumnLanded).map(tellLanded => tellLanded({column, order: landing}));
   };
   const walkedTo = (to: number, widths: PixelSizes): void => {
     dispatch(tableActions.columnWalkedTo(column, to, widths, order));
     maybe(onColumnMoved).map(tellMoved => tellMoved({column, to}));
-    landedIn(order, arrangements.movedTo(order, column, to));
+    const landing = arrangements.movedTo(order, column, to);
+    if (arrangements.reordered(order, landing)) {
+      landed(landing);
+    }
   };
   const beside = (neighbor: string, bounds: Survey): void => {
     const to = survey.interior(order.indexOf(neighbor), count);
@@ -69,8 +72,8 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     travel.eager(survey.columnUnder(order, held.survey), column, neighbor => beside(neighbor, held.survey))(moving);
   };
   const release = (): void => {
+    maybe(held().drag).mBind(tableState.landing).map(landed);
     settling.map(settled => dispatch(tableActions.dropped({axis: 'column', held: column}, settled, {name: column, order})));
-    drag.map(held => landedIn(tableState.orderAtLift(held), order));
   };
 
   return <th {...th}

@@ -179,6 +179,66 @@ describe('a lift', () => {
   });
 });
 
+describe('a held column', () => {
+  const order = ['lookback', 'trades', 'buys', 'sells', 'change'];
+  const widths = {lookback: 60, trades: 80, buys: 80, sells: 80, change: 60};
+  const grab = {
+    survey: {left: 0, top: 0, width: 360, height: 200, columnWidths: widths, rowHeights: {}},
+    box: {x: 60, y: 0, width: 80},
+    at: {x: 100, y: 10}
+  };
+  const heldTrades = tableReducer(tableState.resting, tableActions.lifted({axis: 'column', held: 'trades'}, grab));
+  const landingOf = (state: typeof tableState.resting): readonly string[] =>
+    maybe(state.drag).mBind(tableState.landing).orElse([]);
+
+  test('lands on the order its crossings made, though each crossing told the order the page last showed', () => {
+    const crossed = [
+      tableActions.columnMovedBeside('trades', 'buys', widths, order),
+      tableActions.columnMovedBeside('trades', 'sells', widths, order)
+    ].reduce(tableReducer, heldTrades);
+
+    expect(landingOf(crossed)).toEqual(['lookback', 'buys', 'sells', 'trades', 'change']);
+  });
+
+  test('lands on the order a walk made while it was held', () => {
+    const walked = tableReducer(heldTrades, tableActions.columnWalkedTo('trades', 3, widths, order));
+
+    expect(landingOf(walked)).toEqual(['lookback', 'buys', 'sells', 'trades', 'change']);
+  });
+
+  test('lands nowhere when its crossings bring it back to where it was grabbed', () => {
+    const crossed = [
+      tableActions.columnMovedBeside('trades', 'buys', widths, order),
+      tableActions.columnMovedBeside('trades', 'lookback', widths, order)
+    ].reduce(tableReducer, heldTrades);
+
+    expect(landingOf(crossed)).toEqual([]);
+  });
+
+  test('lands nowhere when it was only pressed', () => {
+    expect(landingOf(heldTrades)).toEqual([]);
+  });
+});
+
+describe('a held row', () => {
+  const standing = ['a', 'b', 'c'];
+  const heights = {a: 40, b: 40, c: 40};
+  const grab = {
+    survey: {left: 0, top: 0, width: 300, height: 120, columnWidths: {}, rowHeights: heights},
+    box: {x: 0, y: 0, width: 300},
+    at: {x: 10, y: 20}
+  };
+
+  test('lands on the standing its crossings made, though each crossing told the standing the page last showed', () => {
+    const crossed = [
+      tableActions.rowMovedBeside({row: 'a', label: 'A'}, 'b', heights, standing),
+      tableActions.rowMovedBeside({row: 'a', label: 'A'}, 'c', heights, standing)
+    ].reduce(tableReducer, tableReducer(tableState.resting, tableActions.lifted({axis: 'row', held: 'a'}, grab)));
+
+    expect(maybe(crossed.drag).mBind(tableState.landing).orElse([])).toEqual(['b', 'c', 'a']);
+  });
+});
+
 describe('a sizing', () => {
   const after = (...actions: Parameters<typeof tableReducer>[1][]) => actions.reduce(tableReducer, tableState.resting);
 
