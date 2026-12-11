@@ -3,7 +3,7 @@ import {maybe, Maybe} from '@ryandur/sand';
 import {NumbersShown, readerSettings, Widths} from '../ReaderSettings';
 import {columnOrder} from './columnOrder';
 
-export type ReaderChoices = {readonly widths: Widths; readonly numbers: NumbersShown; readonly columns: string};
+export type ReaderChoices = {readonly widths: Widths; readonly numbers: NumbersShown; readonly columns?: string};
 
 type Chose = {readonly type: 'readerChose'; readonly chose: ReaderChoices};
 
@@ -13,9 +13,9 @@ const message: schema.Decoder<Chose> = schema.object({
     chose: schema.object({
       required: {
         widths: readerSettings.decoders['demos-widths'],
-        numbers: readerSettings.decoders['demos-numbers'],
-        columns: columnOrder.decoder
-      }
+        numbers: readerSettings.decoders['demos-numbers']
+      },
+      optional: {columns: columnOrder.decoder}
     })
   }
 });
