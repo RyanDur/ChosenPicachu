@@ -333,7 +333,7 @@ const workingCode: Record<World, readonly string[]> = {
     stillCssPath, tickingCssPath],
   vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, inItsWorldPath, tableFramePath,
-    columnOrderHookPath, landedEntryPath, readerArrivedPath, orderTraversedSource.path, readersChoicesPath,
+    columnOrderHookPath, landedEntryPath, orderTraversedSource.path, readersChoicesPath,
     columnOrderPath, frameColumnsSource.path,
     reportSource.path, sortableCss.path, stillCssPath, tickingCssPath, frameHtml.path]
 };
