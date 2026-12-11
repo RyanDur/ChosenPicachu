@@ -86,6 +86,8 @@ export const chartsDesk = {
   open: async (chart: string): Promise<void> => userEvent.click(doorway(chart)),
   followInStory: async (story: HTMLElement, link: string): Promise<void> =>
     userEvent.click(within(story).getByRole('link', {name: link})),
+  followInStoryAt: async (story: HTMLElement, link: string, place: number): Promise<void> =>
+    userEvent.click(within(story).getAllByRole('link', {name: link})[place]),
   removeFirst: async (): Promise<void> => userEvent.click(screen.getAllByRole('button', {name: 'remove chart'})[0]),
   removeOnOffer: (): HTMLElement | null => screen.queryByRole('button', {name: 'remove chart'}),
   gripOnOffer: (): HTMLElement | null => screen.queryByRole('button', {name: 'move chart', hidden: true}),
