@@ -27,16 +27,12 @@ const leftBehindFor: Record<schema.Output<typeof retiredOrigin>, LeftBehind> = {
 
 const atTheTop = (pathname: string): Path => ({pathname, search: '', hash: ''});
 
-const placesThatMoved = new Map<string, string>([
-  ['#station-1', dragSortBook.listItemThatDrags.address],
-  ['#station-2', dragSortBook.listItemThatDrags.address],
-  ['#station-3', dragSortBook.listItemThatDrags.address],
-  ['#native-sort-story', dragSortBook.listItemThatDrags.address],
-  ['#phase-design', dragSortBook.listItemThatDrags.address],
-  ['#phase-stories', dragSortBook.listItemThatDrags.address],
+const partsThatTookThem = new Map<string, string>([
   ['#native-keyboard-story', dragSortBook.theSameMovesFromTheKeyboard.address],
   ['#step-held-in-state', dragSortBook.makingRoom.address]
 ]);
+
+const placesAtTheTop = ['#station-1', '#station-2', '#station-3', '#native-sort-story', '#phase-design', '#phase-stories'];
 
 const staticMotion: schema.Output<typeof retiredMotion> = 'static';
 
@@ -61,6 +57,9 @@ const makingRoomOnTheDrop = (decoded: DecodedChoices): Path => ({
   hash: ''
 });
 
+const makingRoomIfLazy = (decoded: DecodedChoices): Maybe<Path> =>
+  decoded[key] === lazy ? some(makingRoomOnTheDrop(decoded)) : nothing();
+
 const jumpingThereIfStatic = (decoded: DecodedChoices): Maybe<Path> =>
   staticWasChosen(decoded) ? some(jumpingThere) : nothing();
 
@@ -72,13 +71,19 @@ const itemLeftBehindAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
       hash: ''
     }));
 
-const placeThatTookIt = (hash: string): Maybe<Path> => maybe(placesThatMoved.get(hash)).map(atTheTop);
+const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(atTheTop);
+
+const topOfTheTabFor = (hash: string): Maybe<Path> =>
+  placesAtTheTop.includes(hash) ? some(atTheTop(dragSortBook.listItemThatDrags.address)) : nothing();
 
 export const dragSortOldLinks: Mover = {
   movedFrom: (pathname, decoded, hash) => {
     if (pathname !== dragSortBook.listItemThatDrags.address) return nothing();
-    if (decoded[key] === lazy) return some(makingRoomOnTheDrop(decoded));
-    return jumpingThereIfStatic(decoded).or(() => itemLeftBehindAsSaved(decoded)).or(() => placeThatTookIt(hash));
+    return partThatTookIt(hash)
+      .or(() => makingRoomIfLazy(decoded))
+      .or(() => jumpingThereIfStatic(decoded))
+      .or(() => itemLeftBehindAsSaved(decoded))
+      .or(() => topOfTheTabFor(hash));
   },
   retired: retiring({[key]: retiredPace, [motionKey]: retiredMotion, [originKey]: retiredOrigin})
 };
