@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useCallback, useContext, useEffect, useReducer} from 'react';
+import {FC, PropsWithChildren, useCallback, useContext, useEffect, useEffectEvent, useReducer} from 'react';
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useEnvironment} from '@environment';
@@ -84,10 +84,11 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
       framed.postMessage(told, page.origin));
   }, [frame, body, page]);
+  const owedTheOrder = useEffectEvent((): boolean => waitingForTheFrame);
   useEffect(() => {
     chosenForTheTable.whenChosen(({widths, numbers, columns}) =>
-      tellTheFrame(choicesMessage.telling(waitingForTheFrame ? {widths, numbers, columns} : {widths, numbers})));
-  }, [chosenForTheTable, tellTheFrame, waitingForTheFrame]);
+      tellTheFrame(choicesMessage.telling(owedTheOrder() ? {widths, numbers, columns} : {widths, numbers})));
+  }, [chosenForTheTable, tellTheFrame]);
   useOrderTraversed(useCallback(traversed => {
     if (movesColumns) {
       tellTheFrame(chosenColumns.telling(columnOrder.writtenFrom(traversed)));
