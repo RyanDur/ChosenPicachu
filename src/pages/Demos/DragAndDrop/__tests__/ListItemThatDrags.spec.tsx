@@ -222,3 +222,29 @@ describe('a link to a place on the drag sort tab’s first page that retired', (
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
   });
 });
+
+describe('a saved link to part 1’s own exhibit that carries a retired dial', () => {
+  test('should stay on part 1 at the exhibit when it carries the item kept or hidden', async () => {
+    const from = demosAt('drag-and-drop', '?demos-origin=keep');
+    render(<TestApp at={`${from}#the-item-that-lifts`}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop'));
+    expect(appAddress.fragment()).toBe('#the-item-that-lifts');
+  });
+
+  test('should stay on part 1 at the exhibit when it carries the lazy pace', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=lazy');
+    render(<TestApp at={`${from}#the-item-that-lifts`}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop'));
+    expect(appAddress.fragment()).toBe('#the-item-that-lifts');
+  });
+
+  test('should stay on part 1 at the exhibit when it carries the static motion', async () => {
+    const from = demosAt('drag-and-drop', '?demos-motion=static');
+    render(<TestApp at={`${from}#the-item-that-lifts`}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop'));
+    expect(appAddress.fragment()).toBe('#the-item-that-lifts');
+  });
+});
