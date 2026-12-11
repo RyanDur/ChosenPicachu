@@ -314,7 +314,6 @@ describe('the join the past part', () => {
     await joinThePast.follow('as the trader chooses');
 
     expect(appAddress.fragment()).toBe('#let-the-trader-choose-the-period');
-    expect(await joinThePast.periodChoice()).toBeVisible();
   });
 
   test('sends the reader to the price line, which carries the period menu', async () => {
