@@ -290,12 +290,12 @@ const RankSteps: FC = () => {
             {dials.world(world, {
               react: () => <Snippet label="TS" lines={[
                 ...carve.unit(arrangementSource, 'const sortEnded'), lines.blank,
-                ...carve.between(arrangementSource, "case 'rowMoved':", "case 'rowMoved':"), lines.blank,
+                ...carve.between(arrangementSource, 'rowMoved: ({row', 'rows: movedTo(standing'), lines.blank,
                 ...carve.unit(rowSource, 'const beside = ')
               ]}/>,
               vanilla: () => <Snippet label="TS" lines={[
                 ...carve.unit(arrangementSource, 'const sortEnded'), lines.blank,
-                ...carve.between(arrangementSource, "case 'rowMoved':", "case 'rowMoved':"), lines.blank,
+                ...carve.between(arrangementSource, 'rowMoved: ({row', 'rows: movedTo(standing'), lines.blank,
                 ...carve.unit(buildSource, 'const rowBeside = '),
                 lines.aside('// the pointer’s move and the arrow key’s nudge each carry the standing in their own action; the sort ends as the row moves')
               ]}/>
