@@ -1,9 +1,10 @@
-import {useEffect} from 'react';
+import {useCallback, useEffect} from 'react';
 import {useLocation} from 'react-router';
 import {ColumnLanded, ColumnMoved} from '@components/DragSortableTable';
 import {arrangements} from '@components/DragSortableTable/model';
 import {useMarketDispatch} from '../Market/Trading';
 import {useColumnOrder} from './useColumnOrder';
+import {useOrderTraversed} from './useOrderTraversed';
 import {useReaderArrived} from './useReaderArrived';
 
 export const useColumnsKept = () => {
@@ -18,6 +19,8 @@ export const useColumnsKept = () => {
       dispatch(arrangements.columnsGiven(order));
     }
   }, [dispatch, order, arrived, key]);
+
+  useOrderTraversed(useCallback(traversed => dispatch(arrangements.columnsGiven(traversed)), [dispatch]));
 
   return {
     moved: ({column, to}: ColumnMoved) => dispatch(arrangements.columnMoved(column, to)),

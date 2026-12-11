@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useContext, useEffect, useReducer} from 'react';
+import {FC, PropsWithChildren, useCallback, useContext, useEffect, useReducer} from 'react';
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useEnvironment} from '@environment';
@@ -10,13 +10,14 @@ import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import {useFramedTableTold} from './useFramedTableTold';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
-import {choicesMessage} from '../choicesMessage';
+import {choicesMessage, ReaderChoices} from '../choicesMessage';
 import {choicesAppliedMessage} from '../choicesAppliedMessage';
 import {useChosenForTheTable} from '../useChosenForTheTable';
 import {columnOrder} from '../columnOrder';
 import {columnsMovedMessage} from '../columnsMovedMessage';
 import {useColumnOrder} from '../useColumnOrder';
 import {useReaderArrived} from '../useReaderArrived';
+import {useOrderTraversed} from '../useOrderTraversed';
 import './TableFrame.css';
 
 const millisecondsTheFrameHasToApplyTheChoices = 1000;
@@ -81,11 +82,16 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
 
   const arrived = useReaderArrived();
   const tellsTheOrder = waitingForTheFrame || arrived;
-  useEffect(() => {
+  const tellTheFrame = useCallback((choices: ReaderChoices): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
-      chosenForTheTable.whenChosen(({widths, numbers, columns}) => framed.postMessage(
-        choicesMessage.telling(tellsTheOrder ? {widths, numbers, columns} : {widths, numbers}), page.origin)));
-  }, [frame, body, chosenForTheTable, page, tellsTheOrder]);
+      framed.postMessage(choicesMessage.telling(choices), page.origin));
+  }, [frame, body, page]);
+  useEffect(() => {
+    chosenForTheTable.whenChosen(({widths, numbers, columns}) =>
+      tellTheFrame(tellsTheOrder ? {widths, numbers, columns} : {widths, numbers}));
+  }, [chosenForTheTable, tellTheFrame, tellsTheOrder]);
+  useOrderTraversed(useCallback(traversed => chosenForTheTable.whenChosen(({widths, numbers}) =>
+    tellTheFrame({widths, numbers, columns: columnOrder.writtenFrom(traversed)})), [chosenForTheTable, tellTheFrame]));
 
   const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
 
