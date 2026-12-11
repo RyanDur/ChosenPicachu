@@ -19,6 +19,8 @@ export {Says} from './Says';
 export {Reveal} from './Reveal';
 export {Defined} from './Defined';
 export {storeDefinition} from './storeDefinition';
+export {actionDefinition} from './actionDefinition';
+export {reducerDefinition} from './reducerDefinition';
 export {ClueOverview} from './ClueOverview';
 export {designWords} from './design-words';
 export {Codes} from './Codes';

@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, ReactNode} from 'react';
-import {Defined, storeDefinition} from '@pages/Demos/Recipe';
+import {actionDefinition, Defined, reducerDefinition, storeDefinition} from '@pages/Demos/Recipe';
 
 export type Word =
   | 'survey' | 'settle' | 'seats' | 'share' | 'reconcile'
@@ -17,8 +17,8 @@ const definitions: Record<Word, ReactNode> = {
   standing: 'the rows’ order on screen: the seats as they stand, ranked by the sort while one holds',
   store: storeDefinition,
   slice: 'a reducer together with the state it starts from. A store holds one slice. When the state has several parts, the slice’s reduce hands each part to its own reducer',
-  action: 'a plain record of something that happened: a type that names it, and the facts about it. dispatch passes it to the reducer',
-  reducer: 'the function that takes the state as it was and an action, and returns the state as it now is. It never changes the old state',
+  action: actionDefinition,
+  reducer: reducerDefinition,
   read: 'a named function that takes the state and returns one answer from it. Its name says what is being asked. Redux and stores like it call this a selector.',
   middleware: 'code that sits between dispatch and the reducer. It sees every action first, passes it on or not, and can dispatch actions of its own',
   provider: 'a React component that makes one value, here the store’s state and its dispatch, available to every component inside it',
