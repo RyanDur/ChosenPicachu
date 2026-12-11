@@ -409,7 +409,7 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('join-the-past'));
     });
 
-    test('should send the reader to part 3, where the period the trader chooses is told', async () => {
+    test('should send the reader to part 3, where what each period asks for is told', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
