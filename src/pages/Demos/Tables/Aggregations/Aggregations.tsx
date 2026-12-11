@@ -1,6 +1,6 @@
 import {Explainer} from '@components/Explainer';
 import {FC, PropsWithChildren, useEffect} from 'react';
-import {EagerTable, TheEagerTableEvents} from '../Builds/EagerTable';
+import {EagerTable, TheEagerTableHandlers} from '../Builds/EagerTable';
 import {useControls} from '../../Controls';
 import {AfterTheFrame, HearsTheFrame, liveFrame, TableFrame} from '../Frame';
 import {marketReads} from '../../Market';
@@ -18,14 +18,14 @@ const LiveTable: FC<PropsWithChildren> = ({children}) => {
   const kept = useColumnsKept();
   const columns = useMarketRead(marketReads.columns);
   const rows = useMarketRead(marketReads.rows);
-  return <TheEagerTableEvents value={{
+  return <TheEagerTableHandlers value={{
     onColumnMoved: kept.moved,
     onColumnLanded: kept.landed,
     onSorted: ({column, direction}) => dispatch(arrangements.sorted(column, direction)),
     onRowMoved: ({row, to, standing}) => dispatch(arrangements.rowMoved(row, to, standing))
   }}>
     <EagerTable caption="Live totals by lookback" columns={columns} rows={rows}>{children}</EagerTable>
-  </TheEagerTableEvents>;
+  </TheEagerTableHandlers>;
 };
 
 export const Aggregations: FC<PropsWithChildren> = ({children}) => {

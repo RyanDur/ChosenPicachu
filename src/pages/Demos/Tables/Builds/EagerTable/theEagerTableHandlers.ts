@@ -1,4 +1,4 @@
 import {createContext} from 'react';
 import {BodyEvents, HeaderEvents} from '@components/DragSortableTable';
 
-export const TheEagerTableEvents = createContext<HeaderEvents & BodyEvents>({});
+export const TheEagerTableHandlers = createContext<HeaderEvents & BodyEvents>({});

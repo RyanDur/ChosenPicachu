@@ -4,5 +4,5 @@ import {landedEntry} from './landedEntry';
 
 export const useReaderArrived = (): boolean => {
   const {state} = useLocation();
-  return useNavigationType() === NavigationType.Pop || not(landedEntry.markedOn(state));
+  return useNavigationType() === NavigationType.Pop || not(landedEntry.stampedOn(state));
 };

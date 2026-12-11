@@ -149,7 +149,7 @@ describe('the arrangement', () => {
   test('an order given whole replaces the columns and leaves the rows and the sort as they were', () => {
     const byTrades = arrangements.reducer(arranged, arrangements.sorted('trades', some<Direction>('descending')));
 
-    const rearranged = arrangements.reducer(byTrades, arrangements.columnsArranged(['lookback', 'buys', 'trades']));
+    const rearranged = arrangements.reducer(byTrades, arrangements.columnsGiven(['lookback', 'buys', 'trades']));
 
     expect(rearranged).toEqual({...byTrades, columns: ['lookback', 'buys', 'trades']});
   });

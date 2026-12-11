@@ -17,13 +17,13 @@ export const useColumnsKept = () => {
 
   useEffect(() => {
     if (arrived) {
-      dispatch(arrangements.columnsArranged(columnOrder.read(written)));
+      dispatch(arrangements.columnsGiven(columnOrder.read(written)));
     }
   }, [dispatch, written, arrived, key]);
 
   return {
     moved: ({column, to}: ColumnMoved) => dispatch(arrangements.columnMoved(column, to)),
     landed: ({order}: ColumnLanded) =>
-      keep({[columnOrder.name]: columnOrder.writtenFrom(order)}, {state: landedEntry.mark})
+      keep({[columnOrder.name]: columnOrder.writtenFrom(order)}, {state: landedEntry.stamp})
   };
 };
