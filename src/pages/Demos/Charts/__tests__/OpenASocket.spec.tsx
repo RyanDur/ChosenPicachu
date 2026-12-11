@@ -280,12 +280,6 @@ describe('the open a socket part', () => {
     expect(await openASocket.heldTrades()).toBeVisible();
   });
 
-  test('tells how the trades reach the store as a part of the page, by its heading', async () => {
-    render(<TestApp at={theSocketPage}/>);
-
-    expect(await openASocket.heldTrades()).toBeVisible();
-  });
-
   test('shows the code that holds the trades and hands them to the store', async () => {
     render(<TestApp at={theSocketPage}/>);
 
