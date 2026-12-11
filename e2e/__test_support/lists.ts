@@ -8,6 +8,9 @@ import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
 import type {Point} from './point';
 import {middleOf} from './middleOf';
+import {slideClasses} from '../../src/pages/Demos/DragAndDrop/slide-classes';
+
+const holdsASlidingItem = `:has(.${slideClasses.first}, .${slideClasses.again})`;
 
 type Carried = {
   readonly carryOnTo: (onto: string) => Promise<void>;
@@ -67,7 +70,8 @@ export const sortableList = (page: Page) => {
     item: seatOf,
     grip: gripNamed,
     moveReport: page.getByRole('status', {name: 'move report'}),
-    atRest: (): Promise<boolean> => list.evaluate(holder => !holder.matches(':has(.sliding-in, .sliding-in-again)')),
+    heard: page.getByRole('status', {name: 'What a screen reader hears', exact: true}),
+    atRest: (): Promise<boolean> => list.evaluate((holder, sliding) => !holder.matches(sliding), holdsASlidingItem),
     stepByKey: async (item: string, key: 'ArrowLeft' | 'ArrowRight'): Promise<void> => {
       await (await pressable(gripFor(item))).focus();
       await page.keyboard.press(key);
