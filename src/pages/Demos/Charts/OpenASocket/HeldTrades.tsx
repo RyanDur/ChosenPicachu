@@ -10,12 +10,12 @@ const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
 
 export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingId} className="exhibit-telling">
   <h3 id={heldTradesHeadingId} className="sub-title bold">Hold the trades, and hand them to the store in batches</h3>
-  <p className="paragraph">The trades that pass the checks don’t go to the store one at a time.</p>
-  <p className="paragraph">The trades reach the store in batches: one each time the browser paints, one every 1,500
-    trades while the tab is hidden, and one with whatever is left when the feed closes. The same store holds the last
-    hour for <DemoLink to={liveTableAt}>the Tables tab’s live table</DemoLink>. The store also keeps the last
-    delivery. The React world’s path above the live table names this store’s last delivery. The vanilla frame keeps
-    its own.</p>
+  <p className="paragraph">The trades that pass the checks reach the store, the one place the page keeps the
+    market’s state, in batches: one each time the browser paints, one every 1,500 trades while the tab is hidden, and
+    one with whatever is left when the feed closes.</p>
+  <p className="paragraph">The <code className="monospaced">cap</code> in the code below is that limit of 1,500
+    trades. The same store holds the last hour for <DemoLink to={liveTableAt}>the Tables tab’s live table</DemoLink>,
+    and it keeps the last delivery.</p>
   <Snippet label="TS" lines={[
     ...carve.unit(liveTradesSource, 'export const liveTrades'), lines.blank,
     ...carve.between(marketSliceSource, "case 'tradesArrived'", '[...trades.streamed, ...action.trades]);')
