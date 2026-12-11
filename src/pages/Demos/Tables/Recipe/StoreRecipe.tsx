@@ -32,7 +32,8 @@ const OneState: FC = () => {
         it shows the trades in: the columns and the rows, each in the order they stand, and the sort while one
         holds.</Says>
       <Says>A table’s state is only what the trader does to it: what the pointer is carrying, the widths once
-        measured, and in React the traces a move leaves. Never the data, and never the order.</Says>
+        measured, and in React the traces a move leaves. Never the data, and never the order the page keeps, though
+        in React a held column carries an order in hand.</Says>
       <Says>The charts and the tables read the page’s store. Every part inside a table reads the table’s
         own.</Says>
     </Words>
@@ -99,10 +100,12 @@ const ActionsAreData: FC = () =>
       <Says>Each case passes the state and the facts to one verb of the table’s own, the way a move passes its
         neighbors a shove and the thing that moved a <Term word="settle">settle</Term>.</Says>
       <Says>The traces a move leaves are measured from the order the page showed, which is carried in the action.
-        The table keeps an order of its own only while a column is in hand, the order in hand, which says where the
-        move lands.</Says>
+        In the React build, the table also keeps an order of its own while a column is in hand, the order in hand,
+        and motion moves it at each crossing, so it says where the move lands. The vanilla build reads where a
+        dragged column lands from the order the columns stand in on the page when the pointer is let go. In both
+        builds, an arrow key lands its column at once, one place along.</Says>
       <Says>The drag is a key on the same state, absent from a table that never lifts. Dragging lifts it, follows the
-        pointer while it drifts, and drops it. Motion moves a held column’s order in hand.</Says>
+        pointer while it drifts, and drops it.</Says>
       <Says>The parts hold no state and compose no reducers: they ask the store, and they dispatch to it.</Says>
       <Says>The table is never given the trades. The page projects them into rows, a key and the value under each
         column, ranked by the sort while one holds, and passes that projection to the table’s behavior in the order it
