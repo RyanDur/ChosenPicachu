@@ -116,6 +116,18 @@ test.describe('the part Move a column keeps the reader’s order in the address'
       await expect(page).not.toHaveURL(/[?&]demos-columns=/);
     });
 
+    test(`walks no other column by key while one is held in the ${world} world`, async ({page}) => {
+      const table = await tableWorlds.opened(page, part);
+      const hold = await table.holdColumn('trades');
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('ArrowRight');
+      await hold.drop();
+      await table.moveColumnByKey('trades', 'ArrowRight');
+
+      await expect(page).toHaveURL(/[?&]demos-columns=buys,trades,sells,volume,vwap(&|$)/);
+      await columnHeaders.inOrder(part.holder(page), ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+    });
+
     test(`writes nothing for a drag that ends where it started in the ${world} world`, async ({page}) => {
       const table = await tableWorlds.opened(page, part);
       const hold = await table.holdColumn('trades');

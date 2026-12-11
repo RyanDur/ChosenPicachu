@@ -26,7 +26,7 @@ const columnShoving = (context: MountedTable, name: string, to: number, widths: 
 };
 
 const columnTo = (context: MountedTable, name: string, to: number, widths: PixelSizes): void => {
-  if (tableState.dragOfColumn(context.store.state, name).isNothing) {
+  if (maybe(context.store.state.drag).isNothing) {
     const current = context.order();
     const from = current.indexOf(name);
     const over = survey.distanceCrossed(current, widths, from, to);

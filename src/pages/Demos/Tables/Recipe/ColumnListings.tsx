@@ -159,8 +159,8 @@ const scriptPieces: Record<World, ReactNode> = {
         the page does not scroll and every other key keeps its use. An anchored column does not walk, a walk stops short
         of the anchors, and the column and the one it passes both slide into their new seats. A key walk or a release
         hands the new order to <code className="monospaced">onColumnLanded</code>, but only when it differs from the
-        order the move began with. While the pointer holds a column, an arrow key leaves it where it is, so one gesture
-        moves a column at a time.</PieceNote>
+        order the move began with. While the pointer holds a column, the arrow keys move no column, so only one gesture
+        changes the order at a time.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(arrangedColumnsTableSource,
@@ -248,8 +248,8 @@ const scriptPieces: Record<World, ReactNode> = {
         className="monospaced">column-moved</code> event from the table, then shoves the columns it passed, so they
         slide. When the pointer is let go, or a key walk ends, the table raises <code
         className="monospaced">column-landed</code>, but only when the order differs from the one the move began
-        with. While the pointer holds a column, an arrow key leaves it where it is, so one gesture moves a column at a
-        time.</PieceNote>
+        with. While the pointer holds a column, the arrow keys move no column, so only one gesture changes the order at
+        a time.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.between(bootSource, "table.addEventListener('column-moved'",

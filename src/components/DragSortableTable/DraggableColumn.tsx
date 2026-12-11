@@ -52,7 +52,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     maybe(onColumnLanded).map(tellLanded => tellLanded({column, order: landing}));
   };
   const walkedTo = (to: number, widths: PixelSizes): void => {
-    if (tableState.dragOfColumn(tableNow(), column).isNothing) {
+    if (maybe(tableNow().drag).isNothing) {
       dispatch(tableActions.columnWalkedTo(column, to, widths, order));
       maybe(onColumnMoved).map(tellMoved => tellMoved({column, to}));
       const landing = arrangements.movedTo(order, column, to);
