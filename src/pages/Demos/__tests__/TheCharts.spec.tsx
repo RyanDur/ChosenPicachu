@@ -393,7 +393,7 @@ describe('a list of charts', () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      await chartsDesk.followInStory(story, 'part 1');
+      await demoPage.followIn(story, 'part 1');
 
       expect(await demoPage.findSays(/^A candle is one mark that carries four numbers for a bucket of time/)).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
@@ -403,7 +403,7 @@ describe('a list of charts', () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      await chartsDesk.followInStory(story, 'Part 3');
+      await demoPage.followIn(story, 'Part 3');
 
       expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('join-the-past'));
@@ -413,7 +413,7 @@ describe('a list of charts', () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      await chartsDesk.followInStory(story, 'the period the trader chooses');
+      await demoPage.followIn(story, 'the period the trader chooses');
 
       expect(await joinThePast.periodsTold()).toBeVisible();
       expect(appAddress.fragment()).toBe('#what-each-period-asks-for');
@@ -423,7 +423,7 @@ describe('a list of charts', () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      await chartsDesk.followInStory(story, 'Part 4');
+      await demoPage.followIn(story, 'Part 4');
 
       expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets'));
@@ -433,7 +433,7 @@ describe('a list of charts', () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      await chartsDesk.followInStory(story, 'part 2');
+      await demoPage.followIn(story, 'part 2');
 
       expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('open-a-socket'));
     });
@@ -479,7 +479,7 @@ describe('a list of charts', () => {
       const story = await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
 
-      await chartsDesk.followInStory(story, 'candle');
+      await demoPage.followIn(story, 'candle');
 
       expect(await demoPage.findSays(/^A candle is one mark that carries four numbers for a bucket of time/)).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
@@ -489,7 +489,7 @@ describe('a list of charts', () => {
       const story = await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
 
-      await chartsDesk.followInStory(story, 'the price line');
+      await demoPage.followIn(story, 'the price line');
 
       expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('price'));
@@ -525,7 +525,7 @@ describe('a list of charts', () => {
       const story = await pressureStory();
       await recipeFolds.press(document.body, 'The trader can see who is driving the move');
 
-      await chartsDesk.followInStory(story, 'Open a socket part');
+      await demoPage.followIn(story, 'Open a socket part');
 
       expect(await demoPage.findTitle('Open a socket')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
