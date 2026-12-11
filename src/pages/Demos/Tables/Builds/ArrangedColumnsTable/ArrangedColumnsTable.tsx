@@ -18,7 +18,7 @@ export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
       <table id="live-aggregations" className={sortable.className}>
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
-          <Headers onColumnMoved={columns.moved}>
+          <Headers onColumnMoved={columns.moved} onColumnLanded={columns.landed}>
             <Column column="lookback" className="lookback">lookback</Column>
             <DraggableColumn column="trades" className="trades">trades</DraggableColumn>
             <DraggableColumn column="buys" className="buys">buys</DraggableColumn>

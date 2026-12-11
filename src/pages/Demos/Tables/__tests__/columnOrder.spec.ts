@@ -36,4 +36,12 @@ describe('the table’s columns and the order the address holds', () => {
     expect(columnOrder.writtenFrom(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']))
       .toBe('buys,trades,sells,volume,vwap');
   });
+
+  test('should say a landing is not yet written when the address holds another order', () => {
+    expect(columnOrder.alreadyWritten('buys,trades,sells,volume,vwap', 'trades,buys,sells,volume,vwap')).toBe(false);
+  });
+
+  test('should say a landing in the default order is already written when the address holds no order', () => {
+    expect(columnOrder.alreadyWritten('trades,buys,sells,volume,vwap')).toBe(true);
+  });
 });

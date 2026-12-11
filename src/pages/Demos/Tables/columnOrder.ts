@@ -26,4 +26,6 @@ const columnsFrom = (written?: string): readonly string[] =>
 
 const writtenFrom = (arranged: readonly string[]): string => arranged.filter(column => movable.includes(column)).join(',');
 
-export const columnOrder = {name, decoder, columnsFrom, writtenFrom};
+const alreadyWritten = (landing: string, written?: string): boolean => landing === writtenFrom(columnsFrom(written));
+
+export const columnOrder = {name, decoder, columnsFrom, writtenFrom, alreadyWritten};

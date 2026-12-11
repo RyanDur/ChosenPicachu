@@ -90,6 +90,7 @@ describe('the code of the part Move a column', () => {
       ['Vanilla/Eager.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/Eager.ts`],
       ['Vanilla/table/carry.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/carry.ts`],
       ['Vanilla/boot.ts', `${onGitHub}/pages/Demos/Tables/Builds/ArrangedColumnsTable/Vanilla/boot.ts`],
+      ['Vanilla/framedColumns.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/framedColumns.ts`],
       ['Vanilla/table/columns.ts', `${onGitHub}/pages/Demos/Tables/Frame/Vanilla/table/columns.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/sortable.css', `${onGitHub}/components/DragSortableTable/sortable.css`],

@@ -17,7 +17,7 @@ const sharedWithThePage = (framed: Window, table: HTMLTableElement, page: Market
       });
     }
   });
-  table.addEventListener('column-moved', () => {
+  table.addEventListener('column-landed', () => {
     const columns = columnOrder.writtenFrom(page.state.arrangement.columns);
     framed.parent.postMessage(columnsMovedMessage.telling(columns), framed.origin);
   });

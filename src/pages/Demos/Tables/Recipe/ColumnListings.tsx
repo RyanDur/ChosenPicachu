@@ -34,6 +34,7 @@ import arrangedColumnsTableSource from '../Builds/ArrangedColumnsTable/ArrangedC
 import columnsKeptSource from '../useColumnsKept.ts?sample';
 import inItsWorldPath from '../ArrangedColumnsTableInItsWorld.tsx?path';
 import frameColumnsSource from '../Frame/Vanilla/table/columns.ts?sample';
+import framedColumnsSource from '../Frame/Vanilla/framedColumns.ts?sample';
 import frameHtml from '../Builds/ArrangedColumnsTable/Vanilla/arranged-columns-table.html?sample';
 import eagerSource from '../Frame/Vanilla/Eager.ts?sample';
 import carryPath from '../Frame/Vanilla/table/carry.ts?path';
@@ -145,17 +146,19 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(arrangedColumnsTableSource,
-        '<Headers onColumnMoved={columns.moved}>', '<Headers onColumnMoved={columns.moved}>')}/></PieceCode>
+        '<Headers onColumnMoved={columns.moved} onColumnLanded={columns.landed}>',
+        '<Headers onColumnMoved={columns.moved} onColumnLanded={columns.landed}>')}/></PieceCode>
       <PieceNote when="Runs each time a column changes places.">The page’s answer. When the table says a column moved,
-        the page passes the move to <code className="monospaced">columns.moved</code>.</PieceNote>
+        the page passes the move to <code className="monospaced">columns.moved</code>. When the move lands, on the drop
+        or on the key, it passes the new order to <code className="monospaced">columns.landed</code>.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(columnsKeptSource, 'export const useColumnsKept')}/></PieceCode>
-      <PieceNote when="moved runs each time a column changes places. The effect runs when the order in the address changes.">The
-        page hands the move to its store, the same one that holds the trades, and writes the new order into the
-        address, so a copied link opens with the same order. When the address changes, by Back or by a link, the store
-        takes the order from it. The effect watches only the address. If it watched the store as well, it would put the
-        old order back in the moment between a move and the address catching up.</PieceNote>
+      <PieceNote when={'moved runs each time a column changes places, and landed when the move ends. The effect runs '
+        + 'when the order in the address changes.'}>The page hands each move to its store, the same one that holds the
+        trades. When a move lands, it writes the new order into the address, so a copied link opens with the same order
+        and a whole drag is one step back. When the address changes, by Back or by a link, the store takes the order
+        from it. The effect watches only the address, so the store’s own moves never send it back.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -228,6 +231,12 @@ const scriptPieces: Record<World, ReactNode> = {
         className="monospaced">insertBefore</code> moves a cell that is already on the page, so nothing is made or
         thrown away. A cell that is already in its place is left alone.</PieceNote>
     </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(framedColumnsSource, 'const sharedWithThePage')}/></PieceCode>
+      <PieceNote when="Runs when the page sends its choices, and each time a move lands.">The frame’s half. When the page
+        sends its choices, the frame puts the columns in the order they carry and says it’s ready. When a move lands,
+        the frame tells the page the new order, and the page writes it into the address.</PieceNote>
+    </Piece>
     {reportPiece}
   </AnnotatedListing>
 };
@@ -287,7 +296,7 @@ const workingCode: Record<World, readonly string[]> = {
     inItsWorldPath,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
     stillCssPath, tickingCssPath],
-  vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path,
+  vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
     frameColumnsSource.path, reportSource.path, sortableCss.path, stillCssPath, tickingCssPath, frameHtml.path]
 };
 
