@@ -292,6 +292,18 @@ describe('the open a socket part', () => {
     expect(await openASocket.heldTradesTerm('store')).toBeVisible();
   });
 
+  test('defines the action the store is sent, where the section’s words first name it', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.heldTradesTerm('action')).toBeVisible();
+  });
+
+  test('defines the reducer that works out the store’s new state, where the section’s words first name it', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.heldTradesTerm('reducer')).toBeVisible();
+  });
+
   test('sends the reader to the Tables tab’s live table, which the same store feeds', async () => {
     render(<TestApp at={theSocketPage}/>);
 
