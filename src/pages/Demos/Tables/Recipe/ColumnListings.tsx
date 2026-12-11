@@ -55,6 +55,7 @@ import eagerSource from '../Frame/Vanilla/Eager.ts?sample';
 import carryPath from '../Frame/Vanilla/table/carry.ts?path';
 import stillCssPath from '../Builds/still-table.css?path';
 import tickingCssPath from '../ticking.css?path';
+import surfaceCssPath from '../../../../styles/surface.css?path';
 import bootSource from '../Builds/ArrangedColumnsTable/Vanilla/boot.ts?sample';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
@@ -343,7 +344,7 @@ const workingCode: Record<World, readonly string[]> = {
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, inItsWorldPath, tableFramePath,
     columnOrderHookPath, landedEntryPath, orderTraversedSource.path, readersChoicesPath,
     columnOrderPath, frameColumnsSource.path,
-    reportSource.path, sortableCss.path, stillCssPath, tickingCssPath, frameHtml.path]
+    reportSource.path, sortableCss.path, stillCssPath, tickingCssPath, frameHtml.path, surfaceCssPath]
 };
 
 export const ColumnListings: FC = () => {

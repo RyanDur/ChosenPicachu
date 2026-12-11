@@ -26,10 +26,6 @@
     }
 }
 
-.exhibit > :not(.button, .table-frame), .exhibit-part {
-    padding: var(--base-x-2) var(--base-x-3);
-}
-
-.exhibit-part:empty {
-    padding: 0;
+.exhibit > :not(.button) {
+    padding: var(--edge-room);
 }
