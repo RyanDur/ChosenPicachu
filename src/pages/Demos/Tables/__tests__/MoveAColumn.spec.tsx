@@ -201,7 +201,10 @@ describe('the table part 6 builds', () => {
     render(<TestApp at={`${moveAColumn}&demos-columns=vwap,vwap,buys,sells,volume`}/>);
     await aggregations.arrived();
 
-    expect(aggregations.columns()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+    await aggregations.moveColumnByKey('trades', '{ArrowRight}');
+
+    await waitFor(() =>
+      expect(aggregations.columns()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']));
   });
 
   test('should keep a move in the address, so a copied link opens with the same order', async () => {
