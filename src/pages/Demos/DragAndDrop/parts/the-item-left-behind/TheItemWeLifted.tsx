@@ -9,10 +9,7 @@ import {Told} from '../told';
 import {FromTheKeyboard} from '../FromTheKeyboard';
 import hideItemPath from '../../items/HideItem.tsx?path';
 import fadingPath from '../../fading.css?path';
-
-const leftBehind = ['stays', 'fades'] as const;
-
-type LeftBehind = typeof leftBehind[number];
+import {LeftBehind, leftBehindSetting} from './leftBehindSetting';
 
 const behaviors: Record<LeftBehind, ThreeItemsBehavior> = {
   stays: 'makes room as we hover, leaving the lifted item as it is',
@@ -34,7 +31,7 @@ const told: Record<LeftBehind, Told> = {
 };
 
 const choices: Choice<LeftBehind>[] =
-  leftBehind.map(whatItDoes => ({words: told[whatItDoes].words, value: whatItDoes}));
+  leftBehindSetting.choices.map(whatItDoes => ({words: told[whatItDoes].words, value: whatItDoes}));
 
 const styles: Record<LeftBehind, Line[]> = {
   stays: [lines.plain('/* none */')],
@@ -60,7 +57,7 @@ const scripts: Record<LeftBehind, Line[]> = {
   ]
 };
 
-const useLeftBehind = () => useExhibitStep('demos-left-behind', choices, 'fades');
+const useLeftBehind = () => useExhibitStep(leftBehindSetting.key, choices, 'fades');
 
 const theCodeBehindTheFade = [hideItemPath, fadingPath];
 

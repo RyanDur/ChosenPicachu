@@ -40,26 +40,26 @@ describe('the drag sort tab’s fourth part, making room, on its own page', () =
 
 describe('a link saved with the drag sort tab’s retired pace dial', () => {
   test('should leave a link that chose the eager pace on part 1, its other dials kept and only the pace dropped', async () => {
-    const from = demosAt('drag-and-drop', '?demos-pace=eager&demos-origin=hide');
+    const from = demosAt('drag-and-drop', '?demos-pace=eager&demos-parts=hidden');
     render(<TestApp at={from}/>);
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-origin=hide'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-parts=hidden'));
   });
 
   test('should leave a link whose pace is neither eager nor lazy on part 1, with only the pace dropped', async () => {
-    const from = demosAt('drag-and-drop', '?demos-pace=fast&demos-origin=hide');
+    const from = demosAt('drag-and-drop', '?demos-pace=fast&demos-parts=hidden');
     render(<TestApp at={from}/>);
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-origin=hide'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt('drag-and-drop', '?demos-parts=hidden'));
   });
 
   test('should keep the fragment of a link that chose the eager pace', async () => {
     const from = demosAt('drag-and-drop', '?demos-pace=eager');
-    render(<TestApp at={`${from}#native-sort-story`}/>);
+    render(<TestApp at={`${from}#the-item-that-lifts`}/>);
 
     await appAddress.movedOnFrom(from);
 
-    expect(appAddress.fragment()).toBe('#native-sort-story');
+    expect(appAddress.fragment()).toBe('#the-item-that-lifts');
   });
 
   test('should open on this part making room on the drop, when it chose the lazy pace', async () => {
@@ -70,10 +70,10 @@ describe('a link saved with the drag sort tab’s retired pace dial', () => {
   });
 
   test('should keep the live dials of a link that chose the lazy pace, dropping only the pace', async () => {
-    const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-origin=keep');
+    const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-parts=hidden');
     render(<TestApp at={from}/>);
 
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-origin=keep&demos-makes-room=drop'));
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-parts=hidden&demos-makes-room=drop'));
   });
 
   test('should carry a static motion the link also chose on to part 6’s choice, so the item jumps there', async () => {
@@ -251,5 +251,15 @@ describe('the list that makes room', () => {
 
     expect(await makingRoom.foot()).toHaveTextContent(
       /^The list that makes room\. One list that takes its new order on the drop, or as the pointer crosses each neighbor\.$/);
+  });
+});
+
+describe('a link to the drag sort tab’s retired step on the item held in state', () => {
+  test('should open part 4, which shows what dragover reads', async () => {
+    const from = demosAt('drag-and-drop');
+    render(<TestApp at={`${from}#step-held-in-state`}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt));
+    expect(appAddress.fragment()).toBe('');
   });
 });

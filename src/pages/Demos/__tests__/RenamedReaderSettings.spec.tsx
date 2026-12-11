@@ -18,6 +18,14 @@ describe('a link saved with the old name of a reader setting', () => {
     await waitFor(() => expect(appAddress.shown()).toBe(demosAt('drag-and-drop/making-room', '?demos-makes-room=drop')));
   });
 
+  test('opens part 5 with the item as it saved it, now that keeping or hiding it is part 5’s choice', async () => {
+    const from = demosAt(dragSort, '?origin=keep');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from))
+      .toBe(demosAt('drag-and-drop/the-item-left-behind', '?demos-left-behind=stays'));
+  });
+
   test('opens part 6 on the motion it saved, now that the motion is part 6’s choice', async () => {
     const from = demosAt(dragSort, '?motion=static');
     render(<TestApp at={from}/>);

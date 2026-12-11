@@ -1,4 +1,4 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {appAddress} from '@__test_support/address';
@@ -38,11 +38,11 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
 
   test('should open at the top of its page, with the reader’s dials kept, when followed from the parts listed',
     async () => {
-      render(<TestApp at={`${demosAt('drag-and-drop', '?demos-origin=keep')}#the-item-that-lifts`}/>);
+      render(<TestApp at={`${demosAt('drag-and-drop', '?demos-parts=hidden')}#the-item-that-lifts`}/>);
 
       await listItemThatDrags.openPart('What the browser already does', 'A list item that drags');
 
-      expect(appAddress.shown()).toBe(demosAt('drag-and-drop', '?demos-origin=keep'));
+      expect(appAddress.shown()).toBe(demosAt('drag-and-drop', '?demos-parts=hidden'));
       expect(appAddress.fragment()).toBe('');
     });
 
@@ -168,5 +168,49 @@ describe('the item that lifts', () => {
 
     expect(await listItemThatDrags.foot()).toHaveTextContent(
       /^The item that lifts\. Three items in a list, with and without the draggable attribute\.$/);
+  });
+});
+
+describe('a link to a place on the drag sort tab’s first page that retired', () => {
+  test('should open a link to the design station, #station-1, at the top of the tab', async () => {
+    render(<TestApp at={`${demosAt('drag-and-drop')}#station-1`}/>);
+
+    await waitFor(() => expect(appAddress.fragment()).toBe(''));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
+  });
+
+  test('should open a link to the stories station, #station-2, at the top of the tab', async () => {
+    render(<TestApp at={`${demosAt('drag-and-drop')}#station-2`}/>);
+
+    await waitFor(() => expect(appAddress.fragment()).toBe(''));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
+  });
+
+  test('should open a link to the recipe station, #station-3, at the top of the tab', async () => {
+    render(<TestApp at={`${demosAt('drag-and-drop')}#station-3`}/>);
+
+    await waitFor(() => expect(appAddress.fragment()).toBe(''));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
+  });
+
+  test('should open a link to the story told by hand, #native-sort-story, at the top of the tab', async () => {
+    render(<TestApp at={`${demosAt('drag-and-drop')}#native-sort-story`}/>);
+
+    await waitFor(() => expect(appAddress.fragment()).toBe(''));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
+  });
+
+  test('should open a link to the design phase, #phase-design, at the top of the tab', async () => {
+    render(<TestApp at={`${demosAt('drag-and-drop')}#phase-design`}/>);
+
+    await waitFor(() => expect(appAddress.fragment()).toBe(''));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
+  });
+
+  test('should open a link to the stories phase, #phase-stories, at the top of the tab', async () => {
+    render(<TestApp at={`${demosAt('drag-and-drop')}#phase-stories`}/>);
+
+    await waitFor(() => expect(appAddress.fragment()).toBe(''));
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
   });
 });

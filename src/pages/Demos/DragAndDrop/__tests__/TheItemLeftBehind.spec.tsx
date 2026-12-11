@@ -141,3 +141,19 @@ describe('the item we lifted', () => {
     expect(await theItemLeftBehind.workingCodeNote()).not.toBeInTheDocument();
   });
 });
+
+describe('a link saved with the drag sort tab’s retired origin dial', () => {
+  test('should open part 5 with the item staying, when it kept the item', async () => {
+    const from = demosAt('drag-and-drop', '?demos-origin=keep');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(theItemLeftBehindAt, '?demos-left-behind=stays'));
+  });
+
+  test('should open part 5 with the item fading, when it hid the item', async () => {
+    const from = demosAt('drag-and-drop', '?demos-origin=hide');
+    render(<TestApp at={from}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(theItemLeftBehindAt, '?demos-left-behind=fades'));
+  });
+});

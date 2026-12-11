@@ -145,3 +145,13 @@ describe('the grip that takes the keys', () => {
     expect(first).toHaveAttribute('draggable', 'false');
   });
 });
+
+describe('a link to the drag sort tab’s retired keyboard story', () => {
+  test('should open part 7, which teaches the same moves from the keyboard', async () => {
+    const from = demosAt('drag-and-drop');
+    render(<TestApp at={`${from}#native-keyboard-story`}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(fromTheKeyboardAt));
+    expect(appAddress.fragment()).toBe('');
+  });
+});
