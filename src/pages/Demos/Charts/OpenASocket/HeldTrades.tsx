@@ -4,6 +4,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {carve, lines, Snippet} from '../../Recipe';
 import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
 import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
+import exchangeSource from '@pages/Demos/Market/exchange.ts?sample';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
 import {capWritten} from './capWritten';
 
@@ -21,6 +22,8 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
       tab’s live table</DemoLink>.</p>
   <Snippet label="TS" lines={[
     ...carve.unit(liveTradesSource, 'export const liveTrades'), lines.blank,
+    ...carve.unit(exchangeSource, 'hold: trade => {'), lines.blank,
+    ...carve.unit(exchangeSource, 'const deliver = '), lines.blank,
     ...carve.between(marketSliceSource, "case 'tradesArrived'", '[...trades.streamed, ...action.trades]);')
   ]}/>
 </section>;
