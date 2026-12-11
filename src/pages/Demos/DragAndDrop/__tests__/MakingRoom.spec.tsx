@@ -269,4 +269,11 @@ describe('a link to the drag sort tab’s retired step on the item held in state
 
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=drop'));
   });
+
+  test('should open part 4 on the drop when the link’s fragment names no place, with the lazy pace', async () => {
+    const from = demosAt('drag-and-drop', '?demos-pace=lazy');
+    render(<TestApp at={`${from}#statoin-3`}/>);
+
+    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(makingRoomAt, '?demos-makes-room=drop'));
+  });
 });
