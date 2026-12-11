@@ -8,8 +8,8 @@ const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Join the past to the present'});
 
-const thePeriodChoice = (): Promise<HTMLElement> =>
-  screen.findByRole('region', {name: 'Let the trader choose the period'});
+const thePeriodsTold = (): Promise<HTMLElement> =>
+  screen.findByRole('region', {name: 'What each period asks the exchange for'});
 
 export const joinThePast = {
   place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Charts · part /),
@@ -29,14 +29,14 @@ export const joinThePast = {
     within(await theExhibit()).getByRole('status', {name: 'In this drawing:'}),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
-  followInPeriodChoice: async (link: string): Promise<void> =>
-    userEvent.click(within(await thePeriodChoice()).getByRole('link', {name: link})),
+  followInPeriodsTold: async (link: string): Promise<void> =>
+    userEvent.click(within(await thePeriodsTold()).getByRole('link', {name: link})),
   choose: async (pill: 'not fetched yet' | 'fetched' | 'open' | 'closed'): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: pill})),
   bringTheNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
-  periodChoice: thePeriodChoice,
-  periodChoiceSamples: async (): Promise<HTMLElement[]> => explanation.samplesIn(await thePeriodChoice())
+  periodsTold: thePeriodsTold,
+  periodsToldSamples: async (): Promise<HTMLElement[]> => explanation.samplesIn(await thePeriodsTold())
 };

@@ -305,7 +305,7 @@ describe('the join the past part', () => {
   test('tells how the trader chooses the period as a part of the page, by its heading', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    expect(await joinThePast.periodChoice()).toBeVisible();
+    expect(await joinThePast.periodsTold()).toBeVisible();
   });
 
   test('sends the reader from the period the trader chooses to the section that tells how', async () => {
@@ -313,13 +313,13 @@ describe('the join the past part', () => {
 
     await joinThePast.follow('as the trader chooses');
 
-    expect(appAddress.fragment()).toBe('#let-the-trader-choose-the-period');
+    expect(appAddress.fragment()).toBe('#what-each-period-asks-for');
   });
 
   test('sends the reader to the price line, which carries the period menu', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    await joinThePast.followInPeriodChoice('price line');
+    await joinThePast.followInPeriodsTold('price line');
 
     expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
     expect(appAddress.shown()).toBe(chartPageAt('price'));
@@ -328,7 +328,7 @@ describe('the join the past part', () => {
   test('sends the reader to the candle chart, which carries the period menu', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    await joinThePast.followInPeriodChoice('candle chart');
+    await joinThePast.followInPeriodsTold('candle chart');
 
     expect(await demoPage.findTitle('Candles tutorial')).toBeVisible();
     expect(appAddress.shown()).toBe(chartPageAt('candles'));
@@ -337,7 +337,7 @@ describe('the join the past part', () => {
   test('sends the reader, where the section glosses class, to the accordions part that teaches it', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    await joinThePast.followInPeriodChoice('A box remembers the fold, and a rule reads it');
+    await joinThePast.followInPeriodsTold('A box remembers the fold, and a rule reads it');
 
     expect(await appAddress.movedOnFrom(thePastPage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
   });
@@ -345,7 +345,7 @@ describe('the join the past part', () => {
   test('shows two code samples in the period section', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    expect(await joinThePast.periodChoiceSamples()).toHaveLength(2);
+    expect(await joinThePast.periodsToldSamples()).toHaveLength(2);
   });
 
   test('sends the reader to part 1, where a candle is defined', async () => {

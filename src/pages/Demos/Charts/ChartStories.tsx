@@ -10,7 +10,7 @@ import {chartsBook} from './charts-book';
 import {chartKinds} from './chart-kinds';
 import {maybeTaughtAt} from './maybe-taught';
 import {candleDefinedAt} from './candle-defined';
-import {periodChoiceHeadingId} from './periodChoiceHeadingId';
+import {periodsToldHeadingId} from './periodsToldHeadingId';
 import {capWritten} from '@pages/Demos/Market';
 import {Codes, Mdn, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import candleShapesSource from './Candles/candle-shapes.ts?sample';
@@ -79,7 +79,7 @@ const PriceStory: FC = () =>
           <Says><DemoLink to={chartsBook.address(pastPart)}>Part {chartsBook.ordinalOf(pastPart)}</DemoLink> shows how
             we ask the exchange for the recent candles and join them to the live ones, at <DemoLink
             to={chartsBook.address(pastPart)}
-            heading={periodChoiceHeadingId}>the period the trader chooses</DemoLink>.</Says>
+            heading={periodsToldHeadingId}>the period the trader chooses</DemoLink>.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
@@ -150,7 +150,7 @@ const PriceStory: FC = () =>
             hours on the day chart, every two days on the week chart. Axes reads its chart’s period from the address,
             where the period menu writes it into <code className="monospaced">demos-charts</code>, as <DemoLink
             to={chartsBook.address(pastPart)}
-            heading={periodChoiceHeadingId}>part {chartsBook.ordinalOf(pastPart)} shows</DemoLink>, and puts each mark
+            heading={periodsToldHeadingId}>part {chartsBook.ordinalOf(pastPart)} shows</DemoLink>, and puts each mark
             on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not a candle
             starts there.</Says>
           <Says>The chart hands Axes what it labels through a
@@ -210,7 +210,7 @@ const CandlesStory: FC = () =>
           <Says>The price line takes one price from each candle, its close. This chart draws all of it.</Says>
           <Says>The period menu is on this chart, the same <Mdn path="Web/API/Popover_API">popover</Mdn> whose code <DemoLink
             to={chartsBook.address(pastPart)}
-            heading={periodChoiceHeadingId}>part {chartsBook.ordinalOf(pastPart)} shows</DemoLink>:
+            heading={periodsToldHeadingId}>part {chartsBook.ordinalOf(pastPart)} shows</DemoLink>:
             the kind of menu taught in the z-index part <PartLink part="why-the-popover-wins"/>.</Says>
         </Words>
         <Codes>
