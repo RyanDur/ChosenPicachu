@@ -592,6 +592,10 @@
   }
 }
 
+.full-bleed {
+  padding: 0;
+}
+
 .padded {
   padding: var(--base-x-4);
 

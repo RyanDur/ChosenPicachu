@@ -6,10 +6,6 @@
   width: 100%;
 }
 
-.exhibit > .table-frame {
-  padding: 0;
-}
-
 .table-frame.concealed {
   position: absolute;
   inset-inline: 0;
