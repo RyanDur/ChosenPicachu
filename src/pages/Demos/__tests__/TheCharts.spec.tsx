@@ -1,7 +1,8 @@
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
 import {chartPageAt, demoPage, demosAt, demoTabs, feedIsLive, feedIsSubscribed, pageFoot} from '@pages/Demos/__test_support';
-import {render, waitFor} from '@testing-library/react';
+import {render, waitFor, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {
   broadcast,
   hangUp,
@@ -429,11 +430,24 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
     });
 
-    test('should link where it glosses class and where it names the combinator to the accordions part that teaches both, leaving the chart’s story behind', async () => {
-      await priceStory();
-      const remembersTheFold = demosAt('accordions/a-box-remembers-the-fold');
+    test('should send the reader to the accordions part that teaches class, leaving the chart’s story behind', async () => {
+      const story = await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      expect(demoPage.signpostAddresses('A box remembers the fold, and a rule reads it')).toEqual([remembersTheFold, remembersTheFold]);
+      const [whereItGlossesClass] = within(story)
+        .getAllByRole('link', {name: 'A box remembers the fold, and a rule reads it'});
+
+      await userEvent.click(whereItGlossesClass);
+
+      expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
+    });
+
+    test('should link the accordions part where it glosses class and where it names the combinator', async () => {
+      const story = await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
+
+      expect(within(story).getAllByRole('link', {name: 'A box remembers the fold, and a rule reads it'}))
+        .toHaveLength(2);
     });
 
     test('should head each step with what happens', async () => {
