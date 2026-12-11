@@ -419,16 +419,6 @@ describe('a list of charts', () => {
       expect(appAddress.fragment()).toBe('#what-each-period-asks-for');
     });
 
-    test('should send the reader, where Axes reads the period from the address, to part 3’s period section', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await chartsDesk.followInStory(story, 'part 3 shows');
-
-      expect(await joinThePast.periodsTold()).toBeVisible();
-      expect(appAddress.fragment()).toBe('#what-each-period-asks-for');
-    });
-
     test('should send the reader to part 4 for grouping the live trades into candles', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
@@ -462,6 +452,7 @@ describe('a list of charts', () => {
       expect(recipeFolds.stepTitles(await priceStory())).toEqual([
         'Fetch the recent past, and join it to the live trades',
         'Group the live trades into candles',
+        'Let the trader choose the period',
         'Turn each candle into a point on the line',
         'Label the prices and the time'
       ]);
@@ -494,14 +485,14 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
     });
 
-    test('should send the reader to part 3, where the period menu’s code is shown', async () => {
+    test('should send the reader to the price line, whose story tells the period menu', async () => {
       const story = await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
 
-      await chartsDesk.followInStory(story, 'part 3 shows');
+      await chartsDesk.followInStory(story, 'the price line');
 
-      expect(await joinThePast.periodsTold()).toBeVisible();
-      expect(appAddress.fragment()).toBe('#what-each-period-asks-for');
+      expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('price'));
     });
 
     test('should head each step with what happens', async () => {
@@ -1132,12 +1123,12 @@ describe('the links to other tabs', () => {
     ]);
   });
 
-  test('should cite Why the popover wins once, on the price chart’s page', async () => {
+  test('should cite Why the popover wins twice, on the price chart’s page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(1);
+    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(2);
   });
 
   test('takes the reader from a cite of Why the popover wins to that part, on the price chart’s page', async () => {
