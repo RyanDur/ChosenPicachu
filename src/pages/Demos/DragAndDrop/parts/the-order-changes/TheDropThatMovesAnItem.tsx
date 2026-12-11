@@ -4,6 +4,8 @@ import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Re
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {dragSortBook} from '../../drag-sort-book';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
@@ -118,7 +120,10 @@ export const TheDropThatMovesAnItem: FC = () => {
         className="monospaced">dragover</code> while it is over one, and <code
         className="monospaced">dragleave</code> when it goes off, can see what kinds of data it holds but not the
         data, so a page the pointer passes over cannot read data that was never dropped on it. Chromium and Safari
-        keep that seal; Firefox lets the page’s own handlers read it. The site’s own list keeps which item is held in state instead, for the reason <TabLink to={DemoTopics.dragAndDrop} heading="step-held-in-state">step 2</TabLink> gives.</ResultLine>}
+        keep that seal; Firefox lets the page’s own handlers read it. The site’s own list keeps which item is held
+        in state instead, since a hover can’t count on reading the payload. <DemoLink
+        to={dragSortBook.makingRoom.address}>Part 4, Making room</DemoLink>, shows what <code
+        className="monospaced">dragover</code> reads in your browser.</ResultLine>}
       <FromTheKeyboard/>
     </figure>
     <ExhibitFoot>

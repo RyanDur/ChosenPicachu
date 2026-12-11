@@ -109,13 +109,12 @@ describe('the drop that moves an item', () => {
     expect(await theOrderChanges.resultLine('When we can read it:')).not.toBeInTheDocument();
   });
 
-  test('should send the reader to the step that keeps the held item in state, on the tab’s page', async () => {
+  test('should send the reader to the part that shows what dragover reads', async () => {
     render(<TestApp at={demosAt(theOrderChangesAt)}/>);
 
-    await theOrderChanges.follow('step 2');
+    await theOrderChanges.follow('Part 4, Making room');
 
-    expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
-    expect(appAddress.fragment()).toBe('#step-held-in-state');
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop/making-room'));
   });
 
   test('should say the keyboard has nothing yet, and that part 7 gives it the same moves', async () => {
