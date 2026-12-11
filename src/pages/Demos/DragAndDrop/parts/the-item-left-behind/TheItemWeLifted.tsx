@@ -1,4 +1,5 @@
-import {FC} from 'react';
+import {FC, ReactNode} from 'react';
+import {Maybe, nothing, some} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
@@ -59,7 +60,18 @@ const scripts: Record<LeftBehind, Line[]> = {
 
 const useLeftBehind = () => useExhibitStep(leftBehindSetting.key, choices, 'fades');
 
-const theCodeBehindTheFade = [hideItemPath, fadingPath];
+type CodeBehind = {
+  whenThere: (shown: (paths: readonly string[]) => ReactNode) => ReactNode;
+};
+
+const theCodeBehind: Record<LeftBehind, Maybe<readonly string[]>> = {
+  stays: nothing(),
+  fades: some([hideItemPath, fadingPath])
+};
+
+const codeBehind = (whatItDoes: LeftBehind): CodeBehind => ({
+  whenThere: shown => theCodeBehind[whatItDoes].map(shown).orElse(null)
+});
 
 export const TheItemWeLifted: FC = () => {
   const {step: whatItDoes, choose} = useLeftBehind();
@@ -78,7 +90,7 @@ export const TheItemWeLifted: FC = () => {
         <ThreeItemsWindow/>
         <Snippet label="CSS" lines={styles[whatItDoes]}/>
         <Snippet label="TS" lines={scripts[whatItDoes]}/>
-        {whatItDoes === 'fades' && <WorkingCode paths={theCodeBehindTheFade}/>}
+        {codeBehind(whatItDoes).whenThere(paths => <WorkingCode paths={paths}/>)}
         <Verdict aria-label="what the lifted item does">{verdict}</Verdict>
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
         {whatItDoes === 'fades' && <ResultLine label="Why it fades and does not go:">the item stays in the page and
