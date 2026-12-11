@@ -17,6 +17,7 @@ import candleShapesSource from './Candles/candle-shapes.ts?sample';
 import candleSeriesSource from '@pages/Demos/Market/candles.ts?sample';
 import sparklineSource from './sparkline.ts?sample';
 import priceSource from './PriceChart/PriceChart.tsx?sample';
+import periodMenuSource from './PeriodMenu.tsx?sample';
 import candlesSource from './Candles/Candles.tsx?sample';
 import candlesticksSource from './Candles/Candlesticks.tsx?sample';
 import candlesticksCss from './Candles/Candlesticks.css?sample';
@@ -106,6 +107,39 @@ const PriceStory: FC = () =>
         </Codes>
       </Step>
       <Step>
+        <StepHeading title="Let the trader choose the period"/>
+        <Words>
+          <Want>The trader picks the period on the chart, and a link the trader copies opens at the same
+            period.</Want>
+          <Says>The period menu sits on the chart. It is a <Mdn path="Web/API/Popover_API">popover</Mdn>, the kind of
+            menu taught in the z-index part <PartLink part="why-the-popover-wins"/>.</Says>
+          <Says>When a reader first arrives, the page is already drawn, made when the site was built, and its script
+            hasn’t run yet. The browser could open the menu then, since a popover needs no script, but choosing a period
+            needs the script, so until then the button is disabled. <code
+            className="monospaced">useHydrated()</code> answers false until the page’s script first runs, and true from
+            then on.</Says>
+          <Says>The choice is written into the address, in its <code className="monospaced">demos-charts</code> value,
+            so a link opens the chart at the same period. <code className="monospaced">candles:day</code> is the
+            candle chart at a day, and a chart at the hour, the default, is written as its kind alone.</Says>
+          <Says>The period menu is built from Menu, Entry and Item. Each is a component. They write a menu, an li,
+            which is one item of a list, and a button.</Says>
+          <Says><ClassGloss/> Item gives its button the site’s shared classes that set its look. Menu leaves its
+            own look to whatever draws it, so <code className="monospaced">PeriodMenu</code>, which the price and candle
+            charts share, gives Menu its look with three of the site’s shared classes, <code
+            className="monospaced">card</code>, <code className="monospaced">rounded-corners</code> and <code
+            className="monospaced">lifted</code>, as the sample shows.</Says>
+        </Words>
+        <Codes>
+          <Snippet label="TS" lines={[
+            ...carve.unit(periodMenuSource, 'const spoken'), lines.blank,
+            ...carve.between(periodMenuSource, '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();')
+          ]}/>
+          <Snippet label="HTML" lines={[
+            ...carve.between(periodMenuSource, '<button', '</Menu>')
+          ]}/>
+        </Codes>
+      </Step>
+      <Step>
         <StepHeading title="Turn each candle into a point on the line"/>
         <Words>
           <Want>The line has to stay smooth while trades keep arriving, on a slow machine too.</Want>
@@ -134,7 +168,6 @@ const PriceStory: FC = () =>
           <Says>Axes places its parts on the chart’s own grid, with a column at the side for the prices. At the side
             it labels the highest price, the lowest, and the one
             midway between them. Along the bottom it marks the time.</Says>
-          <Says><ClassGloss/></Says>
           <Says>The stage becomes a grid only when it holds price labels: <code
             className="monospaced">{'.chart-stage:has(> .y-labels)'}</code>. <Mdn path="Web/CSS/:has"><code
             className="monospaced">:has()</code></Mdn>, as the <TabLink to={DemoTopics.accordions}>accordions
@@ -147,12 +180,9 @@ const PriceStory: FC = () =>
             combinator that picks the siblings that come later, as taught in the accordions
             part <DemoLink to={remembersTheFoldAt}><cite>{remembersTheFoldTitle}</cite></DemoLink>.</Says>
           <Says>How far apart the time marks sit comes from the period: every ten minutes on the hour chart, every four
-            hours on the day chart, every two days on the week chart. Axes reads its chart’s period from the address,
-            where the period menu writes it into <code className="monospaced">demos-charts</code>, as <DemoLink
-            to={chartsBook.address(pastPart)}
-            heading={periodsToldHeadingId}>part {chartsBook.ordinalOf(pastPart)} shows</DemoLink>, and puts each mark
-            on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not a candle
-            starts there.</Says>
+            hours on the day chart, every two days on the week chart. Axes reads its chart’s period from the address and
+            puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not
+            a candle starts there.</Says>
           <Says>The chart hands Axes what it labels through a
             React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, <code
             className="monospaced">ChartAxes</code>: the extent of the candles, the room the time axis leaves after the
@@ -208,10 +238,9 @@ const CandlesStory: FC = () =>
             with <code className="monospaced">bucketTrades</code> and joins the fetched past with <code className="monospaced">mergeLive</code>, the same two functions the price line
             uses.</Says>
           <Says>The price line takes one price from each candle, its close. This chart draws all of it.</Says>
-          <Says>The period menu is on this chart, the same <Mdn path="Web/API/Popover_API">popover</Mdn> whose code <DemoLink
-            to={chartsBook.address(pastPart)}
-            heading={periodsToldHeadingId}>part {chartsBook.ordinalOf(pastPart)} shows</DemoLink>:
-            the kind of menu taught in the z-index part <PartLink part="why-the-popover-wins"/>.</Says>
+          <Says>The period menu is on this chart too, the same <Mdn path="Web/API/Popover_API">popover</Mdn> as
+            on <DemoLink to={chartsBook.address('price')}>the price line</DemoLink>: the kind of menu taught in the
+            z-index part <PartLink part="why-the-popover-wins"/>.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
