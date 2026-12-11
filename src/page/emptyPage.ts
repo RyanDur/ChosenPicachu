@@ -1,6 +1,6 @@
-import type {Messages} from './PageMessages';
+import type {Page} from './ThePage';
 
-export const heardNowhere: Messages = {
+export const emptyPage: Page = {
   addEventListener: () => undefined,
   removeEventListener: () => undefined,
   origin: ''
