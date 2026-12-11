@@ -148,15 +148,15 @@ test.describe('the part Move a column keeps the reader’s order in the address'
     await hold.drop();
     await expect(page).toHaveURL(/[?&]demos-columns=buys,trades,sells,volume,vwap(&|$)/);
 
-    await partFoot(page).links().filter({hasText: /^Next: /}).click();
+    await partFoot(page).link('Next: 7. Move a row').click();
     await expect(page).toHaveURL(/\/demos\/tables\/row\/\?.*demos-columns=buys,trades,sells,volume,vwap/);
     await siteFrame(page).hydrated();
 
-    await partFoot(page).links().filter({hasText: /^Next: /}).click();
+    await partFoot(page).link('Next: 8. Order the rows by a measure').click();
     await expect(page).toHaveURL(/\/demos\/tables\/menu\/\?.*demos-columns=buys,trades,sells,volume,vwap/);
     await siteFrame(page).hydrated();
 
-    await partFoot(page).links().filter({hasText: /^Next: /}).click();
+    await partFoot(page).link('Next: 9. Widen a column').click();
     await expect(page).toHaveURL(/\/demos\/tables\/resize\/\?.*demos-columns=buys,trades,sells,volume,vwap/);
     await siteFrame(page).hydrated();
 
