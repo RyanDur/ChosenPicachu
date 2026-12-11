@@ -21,13 +21,13 @@ const decoder: schema.Decoder<string> = schema.string.andThen(written => {
 
 const name = 'demos-columns';
 
-const arranged = (written: Maybe<string>): readonly string[] =>
+const seatedFrom = (written: Maybe<string>): readonly string[] =>
   written.map(namesIn).map(names => [columns[0], ...names, columns[columns.length - 1]]).orElse(columns);
 
-const read = (written?: string): readonly string[] => arranged(maybe(written));
+const read = (written?: string): readonly string[] => seatedFrom(maybe(written));
 
 const readFrom = (search: string): readonly string[] =>
-  arranged(maybe(new URLSearchParams(search).get(name)).mBind(written => maybe(decoder.decode(written))));
+  seatedFrom(maybe(new URLSearchParams(search).get(name)).mBind(written => maybe(decoder.decode(written))));
 
 const writtenFrom = (arranged: readonly string[]): string => arranged.filter(column => movable.includes(column)).join(',');
 
