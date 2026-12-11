@@ -57,8 +57,8 @@ export const BehaviorPractice: FC = () =>
     <p className="paragraph">The table’s reducer is small reducers combined, and it ignores any event that is not the
       table’s:</p>
     <TableReducerCarve/>
-    <p className="paragraph">The market store holds the column order in its <code className="monospaced">arrangement</code>. <code className="monospaced">marketReads.columns</code> works out the
-      columns on screen from it, so nothing stores them twice.</p>
+    <p className="paragraph">The market store holds the column order in its <code className="monospaced">arrangement</code>, and the address keeps the landed order for links and Back. <code className="monospaced">marketReads.columns</code> works out the
+      columns on screen from the store’s order, so the screen is drawn from one place.</p>
     <p className="paragraph">AngularJS, in the <MomentLink to="frameworks">2010 moment</MomentLink>, bound model and
       view both ways. I keep one direction, the <MomentLink to="oneDirection">July 2014 moment</MomentLink>’s
       answer.</p>
