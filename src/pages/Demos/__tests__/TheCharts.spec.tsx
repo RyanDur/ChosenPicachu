@@ -419,6 +419,16 @@ describe('a list of charts', () => {
       expect(appAddress.fragment()).toBe('#let-the-trader-choose-the-period');
     });
 
+    test('should send the reader, where Axes reads the period from the address, to part 3’s period section', async () => {
+      const story = await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
+
+      await chartsDesk.followInStory(story, 'part 3 shows');
+
+      expect(await joinThePast.periodChoice()).toBeVisible();
+      expect(appAddress.fragment()).toBe('#let-the-trader-choose-the-period');
+    });
+
     test('should send the reader to part 4 for grouping the live trades into candles', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');

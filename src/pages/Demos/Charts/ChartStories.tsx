@@ -66,8 +66,9 @@ const PriceStory: FC = () =>
     <Tell>The past is fetched as candles and fills the left of the line. The live feed, which <DemoLink
       to={chartsBook.address(socketPart)}>part {chartsBook.ordinalOf(socketPart)}</DemoLink> opens, fills the right.
       The two are joined in time order.</Tell>
-    <Tell>The page stores the trades and the fetched candles. React is the library this site’s script is written in, as
-      taught in the z-index part <PartLink part="why-the-popover-wins"/>. Every time it redraws the chart, the candles
+    <Tell>The page stores the trades and the fetched candles. React is the library this site’s script is written in,
+      and a component is a function that writes a piece of the page, both as taught in the z-index
+      part <PartLink part="why-the-popover-wins"/>. Every time it redraws the chart, the candles
       made from live trades, the joined series and the points are worked out again. None of them is stored.</Tell>
     <Steps>
       <Step>
@@ -145,9 +146,12 @@ const PriceStory: FC = () =>
             combinator that picks the siblings that come later, as taught in the accordions
             part <DemoLink to={remembersTheFoldAt}><cite>{remembersTheFoldTitle}</cite></DemoLink>.</Says>
           <Says>How far apart the time marks sit comes from the period: every ten minutes on the hour chart, every four
-            hours on the day chart, every two days on the week chart. Axes reads its chart’s period from the address and
-            puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not
-            a candle starts there.</Says>
+            hours on the day chart, every two days on the week chart. Axes reads its chart’s period from the address,
+            where the period menu writes it into <code className="monospaced">demos-charts</code>, as <DemoLink
+            to={chartsBook.address(pastPart)}
+            heading={periodChoiceHeadingId}>part {chartsBook.ordinalOf(pastPart)} shows</DemoLink>, and puts each mark
+            on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not a candle
+            starts there.</Says>
           <Says>The chart hands Axes what it labels through a
             React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, <code
             className="monospaced">ChartAxes</code>: the extent of the candles, the room the time axis leaves after the
