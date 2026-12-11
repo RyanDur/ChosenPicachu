@@ -22,6 +22,7 @@ import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
 import {PastListing} from './PastListing';
 import {thePast} from './the-past';
+import {PeriodChoice} from './PeriodChoice';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
 import './JoinThePast.css';
@@ -75,6 +76,7 @@ export const JoinThePast: FC = () =>
             <PastFoot/>
           </Exhibit>
           <FeedAnnounced/>
+          <PeriodChoice/>
         </FeedProvider></section>
         <PartFoot/>
       </PartItself>

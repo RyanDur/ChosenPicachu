@@ -15,9 +15,7 @@ import {Codes, Mdn, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tel
 import candleShapesSource from './Candles/candle-shapes.ts?sample';
 import candleSeriesSource from '@pages/Demos/Market/candles.ts?sample';
 import sparklineSource from './sparkline.ts?sample';
-import periodSource from '@pages/Demos/Market/periods.ts?sample';
 import priceSource from './PriceChart/PriceChart.tsx?sample';
-import periodMenuSource from './PeriodMenu.tsx?sample';
 import candlesSource from './Candles/Candles.tsx?sample';
 import candlesticksSource from './Candles/Candlesticks.tsx?sample';
 import candlesticksCss from './Candles/Candlesticks.css?sample';
@@ -100,50 +98,6 @@ const PriceStory: FC = () =>
             ...carve.unit(candleSeriesSource, 'const fold'), lines.blank,
             ...carve.unit(candleSeriesSource, 'const bucketOpening'), lines.blank,
             ...carve.unit(candleSeriesSource, 'const bucketTrades')
-          ]}/>
-        </Codes>
-      </Step>
-      <Step>
-        <StepHeading title="Let the trader choose the period"/>
-        <Words>
-          <Want>A trader watching the last few minutes and one reading the whole week are asking different questions.
-            The trader picks the period, and everything on the chart follows it.</Want>
-          <Says>The period menu sits on the chart. It is a <Mdn path="Web/API/Popover_API">popover</Mdn>, the kind of
-            menu taught in the z-index part <PartLink part="why-the-popover-wins"/>.</Says>
-          <Says>Each period has a length of time, a bucket length for a candle, and its own spacing for the marks on
-            the time axis. The chart keeps the candles that opened within the period’s length of the newest one, so it
-            holds at most the length divided by the bucket. The hour has candles of a minute, at most 60 of them,
-            marked every ten minutes. The day has candles of an hour, at most 24 of them, marked every four hours. The
-            week has candles of six hours, at most 28 of them, marked every two days.</Says>
-          <Says>Choosing a period fetches the past again at that period’s candle size.</Says>
-          <Says>When a reader first arrives, the page is already drawn, made when the site was built, and its script
-            hasn’t run yet. The browser could open the menu then, since a popover needs no script, but choosing a period
-            needs the script, so until then the button is disabled. <code className="monospaced">useHydrated()</code> answers
-            false until the page’s script first runs, and true from then on.</Says>
-          <Says>The choice is written into the address, in its <code className="monospaced">demos-charts</code> value,
-            so a link opens the chart at the same period. <code className="monospaced">candles:day</code> is the
-            candle chart at a day, and a chart at the hour, the default, is written as its kind alone.</Says>
-          <Says>The period menu is built from Menu, Entry and Item. Each is a component, a function that writes a piece
-            of the page, as taught in the z-index part <PartLink part="why-the-popover-wins"/>. They write a menu, an
-            li, which is one item of a list, and a button.</Says>
-          <Says><ClassGloss/> Item gives its button the site’s shared classes that set its look. Menu leaves its
-            own look to whatever draws it, so <code className="monospaced">PeriodMenu</code>, which the price and candle
-            charts share, gives Menu its look with three of the site’s shared
-            classes, <code className="monospaced">card</code>, <code className="monospaced">rounded-corners</code> and <code className="monospaced">lifted</code>, as the sample shows.</Says>
-        </Words>
-        <Codes>
-          <Snippet label="TS" lines={[
-            ...carve.unit(periodSource, 'const lengthsByPeriod'), lines.blank,
-            ...carve.unit(periodSource, 'type Lengths'), lines.blank,
-            ...carve.unit(periodSource, 'const perPeriod'), lines.blank,
-            ...carve.unit(periodSource, 'const bucketMilliseconds'), lines.blank,
-            ...carve.unit(periodSource, 'type Opened'), lines.blank,
-            ...carve.unit(periodSource, 'const lastOf'), lines.blank,
-            ...carve.unit(periodMenuSource, 'const spoken'), lines.blank,
-            ...carve.between(periodMenuSource, '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();')
-          ]}/>
-          <Snippet label="HTML" lines={[
-            ...carve.between(periodMenuSource, '<button', '</Menu>')
           ]}/>
         </Codes>
       </Step>
