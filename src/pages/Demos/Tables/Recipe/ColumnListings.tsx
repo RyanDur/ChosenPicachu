@@ -159,12 +159,12 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(columnsKeptSource, 'export const useColumnsKept')}/></PieceCode>
-      <PieceNote when={'moved runs each time a column changes places, and landed when the move ends. The first '
-        + 'effect runs when the page opens, the second when the reader goes Back or Forward.'}>The page hands each move
-        to its store, the same one that holds the trades. When a move lands, it writes the new order into the address,
-        so a copied link opens with the same order and a whole drag is one step back. The store takes the order from
-        the address when the page opens, and again when the reader comes back by Back or Forward. The page’s own writes
-        never reach the store, so a quick move can’t be undone by an older write.</PieceNote>
+      <PieceNote when={'moved runs each time a column changes places, and landed when a move ends somewhere new. '
+        + 'The effect runs each time the address changes.'}>The page hands each move to its store, the same one that
+        holds the trades. When a move lands, it writes the new order into the address and marks the entry as its own,
+        so a copied link opens with the same order and a whole drag is one step back. Whenever the reader arrives at an
+        address, by a link, by switching builds, or by Back or Forward, the store takes the order from it. Only the
+        page’s own writes are skipped, so a write still on its way can’t undo a quicker move.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
