@@ -196,7 +196,7 @@ describe('the table part 6 builds', () => {
       expect(aggregations.columns()).toEqual(['lookback', 'vwap', 'trades', 'buys', 'sells', 'volume', 'change']));
   });
 
-  test('should open in the default order when the link’s order names a column twice', async () => {
+  test('should refuse a doubled order and move from the default', async () => {
     tradeHistoryKeepsQuiet();
     render(<TestApp at={`${moveAColumn}&demos-columns=vwap,vwap,buys,sells,volume`}/>);
     await aggregations.arrived();
