@@ -137,6 +137,8 @@ test.describe('the part Move a column keeps the reader’s order in the address'
         await hold.carryTo(table.columnHeader('buys'));
 
         await page.goBack();
+        await columnHeaders.inOrder(part.holder(page),
+          ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
         await hold.drop();
 
         await expect(page).not.toHaveURL(/[?&]demos-columns=/);
