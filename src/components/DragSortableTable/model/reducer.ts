@@ -30,7 +30,9 @@ const motion = (state: TableState, action: TableAction): TableState => {
       const from = order.indexOf(action.name);
       const to = action.type === 'columnWalkedTo' ? action.to : survey.interior(order.indexOf(action.neighbor), order.length);
       const told = action.type !== 'columnWalkedTo' || to === from ? state : {...state, report: {about: 'column' as const, name: action.name, landedAt: to, outOf: order.length}};
-      const shoved = tableState.shoveColumns(told, survey.displacedBetween(order, from, to), {toward: to > from ? 'start' : 'end', by: maybe(action.widths[action.name]).orElse(0)});
+      const carried = tableState.carried(told, {axis: 'column', held: action.name}, inHand =>
+        action.type === 'columnWalkedTo' ? action.to : survey.interior(inHand.indexOf(action.neighbor), inHand.length));
+      const shoved = tableState.shoveColumns(carried, survey.displacedBetween(order, from, to), {toward: to > from ? 'start' : 'end', by: maybe(action.widths[action.name]).orElse(0)});
       if (action.type !== 'columnWalkedTo') {
         return shoved;
       }
@@ -43,7 +45,9 @@ const motion = (state: TableState, action: TableAction): TableState => {
       const from = standing.indexOf(action.row);
       const to = action.type === 'rowWalkedTo' ? action.to : standing.indexOf(action.neighbor);
       const told = action.type !== 'rowWalkedTo' || to === from ? state : {...state, report: {about: 'row' as const, name: action.label, landedAt: to, outOf: standing.length}};
-      const shoved = tableState.shoveRows(told, survey.displacedBetween(standing, from, to), {toward: to > from ? 'up' : 'down', by: maybe(action.heights[action.row]).orElse(0)});
+      const carried = tableState.carried(told, {axis: 'row', held: action.row}, inHand =>
+        action.type === 'rowWalkedTo' ? action.to : inHand.indexOf(action.neighbor));
+      const shoved = tableState.shoveRows(carried, survey.displacedBetween(standing, from, to), {toward: to > from ? 'up' : 'down', by: maybe(action.heights[action.row]).orElse(0)});
       if (action.type !== 'rowWalkedTo') {
         return shoved;
       }

@@ -16,5 +16,5 @@ export const useDragSortable = <C extends Labeled>(
   const [hand] = useState(() => tableStore());
   const held = () => hand.state;
   const state = useSyncExternalStore(hand.subscribe, held, held);
-  return {state, columns, rows, dispatch: hand.dispatch, className: classes.of('fancy-table', 'sortable', 'apportioned', 'hide', 'animated')};
+  return {state, columns, rows, dispatch: hand.dispatch, held, className: classes.of('fancy-table', 'sortable', 'apportioned', 'hide', 'animated')};
 };
