@@ -155,11 +155,11 @@ describe('the item that lifts', () => {
     expect(await listItemThatDrags.marksInTheHtml()).toEqual([]);
   });
 
-  test('should link its working code to the kept item on GitHub', async () => {
+  test('should link its working code to the item the site’s list drags, on GitHub', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(await listItemThatDrags.workingCode()).toEqual([
-      ['DragAndDrop/items/KeepItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/KeepItem.tsx')]
+      ['DragAndDrop/items/HideItem.tsx', repository.file('src/pages/Demos/DragAndDrop/items/HideItem.tsx')]
     ]);
   });
 

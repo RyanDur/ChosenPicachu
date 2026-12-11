@@ -9,6 +9,8 @@ import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
+import dropTargetPath from '../../items/dropTarget.ts?path';
+import hidingListPath from '../../HidingList.tsx?path';
 
 const theItems = ['refuse', 'accept'] as const;
 
@@ -68,7 +70,7 @@ export const TheListThatTakesADrop: FC = () => {
       </ThreeItemsBehavior.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[items]}/>
-      <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>
+      <WorkingCode paths={[dropTargetPath, hidingListPath]}/>
       <Verdict aria-label="what letting go does">{verdict}</Verdict>
       <output aria-label="how the browser treats the drop" className="paragraph">{how}</output>
       {items === 'accept' && <ResultLine label="The drop handler:">it calls preventDefault too. For a dropped link or

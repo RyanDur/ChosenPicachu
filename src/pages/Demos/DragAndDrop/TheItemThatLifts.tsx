@@ -4,6 +4,7 @@ import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import '../LittleWindow.css';
 import './DragExhibit.css';
+import hideItemPath from './items/HideItem.tsx?path';
 
 const kindsOfItem = ['plain', 'draggable'] as const;
 
@@ -66,7 +67,7 @@ export const TheItemThatLifts: FC = () => {
       </figure>
       <Snippet label="HTML" lines={markup(kindOfItem)}/>
       <Snippet label="TS" lines={script}/>
-      <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx']}/>
+      <WorkingCode paths={[hideItemPath]}/>
       <Verdict aria-label="what pressing and pulling does">{verdict}</Verdict>
       <output aria-label="how the browser treats the item" className="paragraph">{how}</output>
       {lifts && <>

@@ -10,6 +10,7 @@ import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {threeItems} from '../three-items';
 import {Told} from '../told';
 import {FromTheKeyboard} from '../FromTheKeyboard';
+import dragSortPath from '../../drag-sort.ts?path';
 
 const theDrop = ['ignored', 'moves'] as const;
 
@@ -108,7 +109,7 @@ export const TheDropThatMovesAnItem: FC = () => {
       </ThreeItemsBehavior.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[drop]}/>
-      <WorkingCode paths={['src/pages/Demos/DragAndDrop/items/KeepItem.tsx', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>
+      <WorkingCode paths={[dragSortPath]}/>
       <Verdict aria-label="what the drop does">{verdict}</Verdict>
       <output aria-label="how the list treats the drop" className="paragraph">{how}</output>
       {drop === 'moves' && <ResultLine id="when-we-can-read-it" label="When we can read it:">the specification seals
