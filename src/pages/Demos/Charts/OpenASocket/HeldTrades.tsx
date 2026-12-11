@@ -1,14 +1,13 @@
 import {FC} from 'react';
 import {tableParts} from '@pages/Demos/Tables';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {liveTrades} from '@pages/Demos/Market';
 import {carve, lines, Snippet} from '../../Recipe';
 import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
 import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
+import {capWritten} from './capWritten';
 
 const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
-const capWritten = liveTrades.cap.toLocaleString('en-US');
 
 export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingId} className="exhibit-telling">
   <h3 id={heldTradesHeadingId} className="sub-title bold">Hold the trades, and hand them to the store in batches</h3>
