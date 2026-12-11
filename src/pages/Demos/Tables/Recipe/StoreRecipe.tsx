@@ -100,10 +100,12 @@ const ActionsAreData: FC = () =>
       <Says>Each case passes the state and the facts to one verb of the table’s own, the way a move passes its
         neighbors a shove and the thing that moved a <Term word="settle">settle</Term>.</Says>
       <Says>The traces a move leaves are measured from the order the page showed, which is carried in the action.
-        In the React build, the table also keeps an order of its own while a column is in hand, the order in hand,
-        and motion moves it at each crossing, so it says where the move lands. The vanilla build reads where a
-        dragged column lands from the order the columns stand in on the page when the pointer is let go. In both
-        builds, an arrow key lands its column at once, one place along.</Says>
+        While a column is in hand, the table also keeps an order of its own, the order in hand, and motion moves it
+        at each crossing. If the page’s order changes in a way the drag didn’t cause, as when the reader goes Back
+        while holding a column, the table lets the column go and nothing lands. The React build reads where a dragged
+        column lands from the order in hand. The vanilla build reads it from the order the columns stand in on the
+        page when the pointer is let go. In both builds, an arrow key lands its column at once, one place
+        along.</Says>
       <Says>The drag is a key on the same state, absent from a table that never lifts. Dragging lifts it, follows the
         pointer while it drifts, and drops it.</Says>
       <Says>The parts hold no state and compose no reducers: they ask the store, and they dispatch to it.</Says>
