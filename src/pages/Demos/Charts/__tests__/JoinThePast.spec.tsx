@@ -317,6 +317,24 @@ describe('the join the past part', () => {
     expect(await joinThePast.periodChoice()).toBeVisible();
   });
 
+  test('sends the reader to the price line, which carries the period menu', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.followInPeriodChoice('price line');
+
+    expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
+    expect(appAddress.shown()).toBe(chartPageAt('price'));
+  });
+
+  test('sends the reader to the candle chart, which carries the period menu', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.followInPeriodChoice('candle chart');
+
+    expect(await demoPage.findTitle('Candles tutorial')).toBeVisible();
+    expect(appAddress.shown()).toBe(chartPageAt('candles'));
+  });
+
   test('shows the code that holds the periods, and the menu that chooses one', async () => {
     render(<TestApp at={thePastPage}/>);
 

@@ -29,6 +29,8 @@ export const joinThePast = {
     within(await theExhibit()).getByRole('status', {name: 'In this drawing:'}),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
+  followInPeriodChoice: async (link: string): Promise<void> =>
+    userEvent.click(within(await thePeriodChoice()).getByRole('link', {name: link})),
   choose: async (pill: 'not fetched yet' | 'fetched' | 'open' | 'closed'): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: pill})),
   bringTheNextMessage: async (times = 1): Promise<void> =>
