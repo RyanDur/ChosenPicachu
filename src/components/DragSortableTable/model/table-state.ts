@@ -236,6 +236,11 @@ const placeInHand = (state: TableState, column: string): Maybe<number> =>
 const landing = (drag: ColumnDrag): Maybe<readonly string[]> =>
   arrangements.reordered(orderAtLift(drag), drag.orderInHand) ? some(drag.orderInHand) : nothing();
 
+const givenUnderHand = (state: TableState, order: readonly string[]): boolean =>
+  maybe(state.drag).mBind(({held}) => dragOfColumn(state, held))
+    .map(drag => arrangements.reordered(drag.orderInHand, order))
+    .orElse(false);
+
 const ground = ({drag: _drag, ...state}: TableState): TableState => state;
 
 const seatOffset = (
@@ -286,6 +291,7 @@ export const tableState = {
   placeInHand,
   carried,
   landing,
+  givenUnderHand,
   ground,
   seatOffset,
   settlingAt

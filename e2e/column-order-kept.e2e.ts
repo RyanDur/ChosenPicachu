@@ -128,6 +128,22 @@ test.describe('the part Move a column keeps the reader’s order in the address'
       await columnHeaders.inOrder(part.holder(page), ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
     });
 
+    test(`lets Back take the order while a column is held, and the release writes nothing, in the ${world} world`,
+      async ({page}) => {
+        const table = await tableWorlds.opened(page, part);
+        await table.moveColumnByKey('vwap', 'ArrowLeft');
+        await expect(page).toHaveURL(/[?&]demos-columns=trades,buys,sells,vwap,volume(&|$)/);
+        const hold = await table.holdColumn('trades');
+        await hold.carryTo(table.columnHeader('buys'));
+
+        await page.goBack();
+        await hold.drop();
+
+        await expect(page).not.toHaveURL(/[?&]demos-columns=/);
+        await columnHeaders.inOrder(part.holder(page),
+          ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+      });
+
     test(`writes nothing for a drag that ends where it started in the ${world} world`, async ({page}) => {
       const table = await tableWorlds.opened(page, part);
       const hold = await table.holdColumn('trades');

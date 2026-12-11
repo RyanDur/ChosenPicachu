@@ -42,8 +42,9 @@ const columnTo = (context: MountedTable, name: string, to: number, widths: Pixel
 
 const columnBeside = (context: MountedTable, name: string, neighbor: string): void => {
   const current = context.order();
-  columnShoving(context, name, survey.interior(current.indexOf(neighbor), current.length),
-    maybe(context.store.state.drag).map(drag => drag.survey.columnWidths).orElse({}));
+  const widths = maybe(context.store.state.drag).map(drag => drag.survey.columnWidths).orElse({});
+  context.store.dispatch(tableActions.columnMovedBeside(name, neighbor, widths, current));
+  columnShoving(context, name, survey.interior(current.indexOf(neighbor), current.length), widths);
 };
 
 const rowShoving = (context: MountedTable, row: string, before: readonly string[], {to, heights}: Pick<RowNudge, 'to' | 'heights'>): void => {
@@ -142,6 +143,9 @@ const withVerbs = (parts: MountedTable): TableContext => {
 };
 
 const reconciled = (context: MountedTable, before: readonly TableColumn<Labeled>[]): void => {
+  if (tableState.givenUnderHand(context.store.state, context.order())) {
+    context.store.dispatch(tableActions.released());
+  }
   frameColumns.arrange(context);
   frameRows.writeCells(context);
   frameRows.reseat(context);
