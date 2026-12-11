@@ -4,10 +4,10 @@ import exchangeSource from '../../Market/exchange.ts?sample';
 import coinbaseSource from '../../Market/coinbase.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
+import {heldTradesHeadingId} from './heldTradesHeading';
 
-const priceLinePart = chartsBook.ordinalOf('price');
-const heldForThePage = `// … held for the page, which part ${priceLinePart} explains`;
-const handedToTheStore = `// … hands the trades still held to the store, which part ${priceLinePart} explains`;
+const heldForThePage = '// … held for the page, which the section below explains';
+const handedToTheStore = '// … hands the trades still held to the store, which the section below explains';
 
 export const SocketListing: FC = () => <AnnotatedListing heading="Script · what it means, and when it runs">
   <Piece>
@@ -40,7 +40,8 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
       className="monospaced">map</code> for one that returns a plain value. <code
       className="monospaced">orElse</code> gives back what the Maybe holds, or the value you pass it when it holds
       nothing. Receive doesn’t need it, since a message that held nothing is simply not kept. Only a trade is held for
-      the page, which <DemoLink to={chartsBook.address('price')}>part {priceLinePart}</DemoLink> explains.</PieceNote>
+      the page, which <DemoLink to={chartsBook.address(chartsBook.openASocket)}
+      heading={heldTradesHeadingId}>the section below</DemoLink> explains.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS"

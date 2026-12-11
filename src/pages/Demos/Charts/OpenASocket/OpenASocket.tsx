@@ -16,6 +16,7 @@ import {FeedLog} from './FeedLog';
 import {FeedResult} from './FeedResult';
 import {FeedAnnounced} from './FeedAnnounced';
 import {SocketListing} from './SocketListing';
+import {HeldTrades} from './HeldTrades';
 import exchangePath from '../../Market/exchange.ts?path';
 import coinbasePath from '../../Market/coinbase.ts?path';
 import liveTradesPath from '../../Market/live-trades.ts?path';
@@ -56,6 +57,7 @@ export const OpenASocket: FC = () =>
               three checks every message has to pass.</ExhibitFoot>
           </Exhibit>
           <FeedAnnounced/>
+          <HeldTrades/>
         </FeedProvider></section>
         <PartFoot/>
       </PartItself>

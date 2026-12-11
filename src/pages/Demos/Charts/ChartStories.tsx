@@ -3,7 +3,6 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/part-pages';
-import {tableParts} from '@pages/Demos/Tables';
 import {FC, ReactNode} from 'react';
 import {DemoTopics} from '@pages/Demos';
 import {ChartKind} from '../ReaderSettings';
@@ -39,8 +38,6 @@ import moneySource from '@pages/Demos/Market/money.ts?sample';
 import bucketPlacesSource from './bucket-places.ts?sample';
 import coinbaseSource from '@pages/Demos/Market/coinbase.ts?sample';
 import historySource from '@pages/Demos/Market/coinbase-history.ts?sample';
-import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
-import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
 import axesSource from './Axes/Axes.tsx?sample';
 import axisExtentSource from './Axes/axisExtent.ts?sample';
 import chartAxesSource from './Axes/ChartAxes.ts?sample';
@@ -52,8 +49,6 @@ import {CarriedLink} from '@navigation/carried-link';
 const remembersTheFold = 'a-box-remembers-the-fold';
 const remembersTheFoldTitle = accordionParts.told(remembersTheFold).name;
 const remembersTheFoldAt = accordionParts.addressOf(remembersTheFold);
-const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
-const socketPart = chartsBook.openASocket;
 const pastPart = chartsBook.joinThePast;
 const bucketsPart = chartsBook.groupTradesIntoBuckets;
 
@@ -73,26 +68,6 @@ const PriceStory: FC = () =>
       taught in the z-index part <PartLink part="why-the-popover-wins"/>. Every time it redraws the chart, the candles
       made from live trades, the joined series and the points are worked out again. None of them is stored.</Tell>
     <Steps>
-      <Step>
-        <StepHeading title="Hold the trades, and hand them to the store in batches"/>
-        <Words>
-          <Want><DemoLink
-            to={chartsBook.address(socketPart)}>Part {chartsBook.ordinalOf(socketPart)}</DemoLink> opens the socket
-            and keeps only the messages that decode.</Want>
-          <Says>The charts draw only the newest 1,500 trades.</Says>
-          <Says>The trades reach the store in batches: one each time the browser paints, one every 1,500 trades while
-            the tab is hidden, and one with whatever is left when the feed closes. The same store holds the last hour
-            for <DemoLink to={liveTableAt}>the Tables tab’s live table</DemoLink>. The store also keeps the last
-            delivery. The React world’s path above the live table names this store’s last delivery. The vanilla frame
-            keeps its own.</Says>
-        </Words>
-        <Codes>
-          <Snippet label="TS" lines={[
-            ...carve.unit(liveTradesSource, 'export const liveTrades'), lines.blank,
-            ...carve.between(marketSliceSource, "case 'tradesArrived'", '[...trades.streamed, ...action.trades]);')
-          ]}/>
-        </Codes>
-      </Step>
       <Step>
         <StepHeading title="Fetch the recent past, and join it to the live trades"/>
         <Words>
