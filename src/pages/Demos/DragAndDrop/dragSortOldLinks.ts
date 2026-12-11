@@ -1,6 +1,6 @@
 import {Path} from 'react-router';
 import * as schema from 'schemawax';
-import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {addressQuery, DecodedChoices} from '@navigation/search-params';
 import {retiring} from '../retiring';
 import type {Mover} from '../movers';
@@ -74,7 +74,7 @@ const itemLeftBehindAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
 const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(atTheTop);
 
 const namesAPlaceStillHere = (hash: string): boolean =>
-  hash !== '' && !partsThatTookThem.has(hash) && !placesAtTheTop.includes(hash);
+  hash !== '' && not(partsThatTookThem.has(hash)) && not(placesAtTheTop.includes(hash));
 
 const whereTheDialsLead = (decoded: DecodedChoices): Maybe<Path> =>
   makingRoomIfLazy(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => itemLeftBehindAsSaved(decoded));
