@@ -342,6 +342,7 @@ const RankSteps: FC = () => {
                 ...carve.between(tableSource, '<DraggableColumn column="trades"', '</DraggableColumn>')
               ]}/>,
               vanilla: () => <Snippet label="HTML" lines={[
+                ...carve.between(frameTable, '<th scope="col" class="lookback header-cell cell', '</th>'),
                 ...carve.between(frameTable, '<th scope="col" class="trades header-cell cell', 'aria-label="sort trades"></button>')
               ]}/>
             })}
