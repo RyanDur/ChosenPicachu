@@ -25,5 +25,5 @@ export const WhatTheTabGives: FC = () =>
       and <DemoLink to={accordionParts.addressOf('the-measured-height')}>a custom property</DemoLink>.</p>
     <p className="paragraph">Later tabs build on part {popoverPart}, <PartLink part="why-the-popover-wins"/>: React, a
       component, its state, an event, a popover, and this site’s Menu component. The charts and tables tabs use all
-      of these, and the drag sort tab uses all but the menu.</p>
+      of these, and the drag sort tab uses all but the popover and the menu.</p>
   </section>;
