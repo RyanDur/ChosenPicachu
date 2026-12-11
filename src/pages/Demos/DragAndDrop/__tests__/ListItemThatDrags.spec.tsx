@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {appAddress} from '@__test_support/address';
 import {demoPage, demosAt, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {listItemThatDrags} from '@pages/Demos/DragAndDrop/__test_support';
+import {dragSortTab, listItemThatDrags} from '@pages/Demos/DragAndDrop/__test_support';
 
 describe('the drag sort tab’s first part, a list item that drags', () => {
   test('should say in its head that it is part 1 of 7', async () => {
@@ -80,6 +80,14 @@ describe('the item that lifts', () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(await listItemThatDrags.exhibitIn()).toBeInTheDocument();
+  });
+
+  test('should send the reader to part 7 for the keys the list adds', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    expect(demoPage.linksToPageIn(await dragSortTab.theItemThatLifts(),
+      demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
+      .toEqual([['part 7', demosAt('drag-and-drop/the-same-moves-from-the-keyboard')]]);
   });
 
   test('should open with each item draggable', async () => {
