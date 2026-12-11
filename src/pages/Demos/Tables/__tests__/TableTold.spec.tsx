@@ -109,8 +109,6 @@ const theOrderedPart = async (world = 'react'): Promise<void> => {
   await aggregations.framedBy('A table that keeps its rows in order');
 };
 
-const rowsHeldIn = (line: string): string => line.replace(/^.*Rows: (.*)\. Ordered by: .*$/, '$1');
-
 describe('what the table tells under it on the part Order the rows by a measure', () => {
   test('before any choice, holds the columns and the trader’s rows, ordered by no measure', async () => {
     await theOrderedPart();
@@ -122,7 +120,7 @@ describe('what the table tells under it on the part Order the rows by a measure'
   test('before any choice, hands the table the trader’s rows', async () => {
     await theOrderedPart();
 
-    expect(aggregations.told(handedLine)).toBe(`${rowsHeldIn(aggregations.told(arrangementLine))}.`);
+    expect(aggregations.told(handedLine)).toBe('this minute, last 5 minutes, last 15 minutes, this hour, session.');
   });
 
   test('once a measure orders the rows, holds that measure and its direction', async () => {
