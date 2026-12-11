@@ -95,14 +95,14 @@ const ActionsAreData: FC = () =>
         the address. A moved row ends the sort first, so the ranked order becomes the real one and the move lands in
         it.</Says>
       <Says>The table’s reducer is four small reducers combined, one per concern: motion, widths, dragging and
-        sorting. Each is a short switch that handles the actions it cares about and returns the state untouched
-        for the rest.</Says>
+        sorting. Each answers only the actions it cares about and returns the state untouched for the rest.</Says>
       <Says>Each case passes the state and the facts to one verb of the table’s own, the way a move passes its
         neighbors a shove and the thing that moved a <Term word="settle">settle</Term>.</Says>
-      <Says>The traces a move leaves are measured from the order the page showed, which is carried in the action,
-        because the table keeps no order of its own.</Says>
-      <Says>The drag is a key on the same state, absent from a table that never lifts, and dragging is the only
-        reducer that writes it.</Says>
+      <Says>The traces a move leaves are measured from the order the page showed, which is carried in the action.
+        The table keeps an order of its own only while a column is in hand, the order in hand, which says where the
+        move lands.</Says>
+      <Says>The drag is a key on the same state, absent from a table that never lifts. Dragging lifts it, follows the
+        pointer while it drifts, and drops it. Motion moves a held column’s order in hand.</Says>
       <Says>The parts hold no state and compose no reducers: they ask the store, and they dispatch to it.</Says>
       <Says>The table is never given the trades. The page projects them into rows, a key and the value under each
         column, ranked by the sort while one holds, and passes that projection to the table’s behavior in the order it
