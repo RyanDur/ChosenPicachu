@@ -33,7 +33,7 @@ const OneState: FC = () => {
         holds.</Says>
       <Says>A table’s state is only what the trader does to it: what the pointer is carrying, the widths once
         measured, and in React the traces a move leaves. Never the data, and never the order the page keeps, though
-        in React a held column carries an order in hand.</Says>
+        a held column carries an order in hand.</Says>
       <Says>The charts and the tables read the page’s store. Every part inside a table reads the table’s
         own.</Says>
     </Words>
