@@ -198,12 +198,20 @@ const WhoSubscribes: FC = () => {
             place changed.</Says>
           <Says>The table raises what the trader did as an event, onColumnMoved, onRowMoved or onSorted, and the page
             dispatches it.</Says>
+          <Says>When a move ends somewhere new, the table also raises onColumnLanded, and the page writes the new order
+            into the address rather than dispatching it.</Says>
+          <Says><code className="monospaced">useDragSortable</code> also lets a held column go when the page’s order
+            changes under it, as on a Back, so nothing lands.</Says>
           <Says>You never touch the page’s elements yourself. You only dispatch what happened.</Says>
         </>,
         vanilla: () => <>
-          <Says>The page listens three times and subscribes once.</Says>
-          <Says>The three listeners take the events the table
+          <Says>The page subscribes once, and listens to what the table raises.</Says>
+          <Says>Three listeners take the events the table
             raises, <code className="monospaced">column-moved</code>, <code className="monospaced">row-moved</code> and <code className="monospaced">sorted</code>, each dispatched into the arrangement; the one subscription calls <code className="monospaced">reconcile</code> whenever the store changes, and <code className="monospaced">reconcile</code> moves the real cells, touching only the ones whose place changed.</Says>
+          <Says>Two more listeners carry the order across the frame’s edge. One hears the order the page outside the
+            frame gives, applies it and says it’s ready. The other hears <code
+            className="monospaced">column-landed</code> and posts the new order out, so the outer page can write it into
+            the address.</Says>
           <Says>A listener on the hand, which the code names dress, adds and removes the carried cells’ classes and
             custom properties, sets the widths, writes the move report, and tells the page what the table holds.</Says>
           <Says>The store gives every listener the state before the change and a way to read the state now. The page’s
