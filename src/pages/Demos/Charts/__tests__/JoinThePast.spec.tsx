@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {joinThePast} from '@pages/Demos/Charts/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 
@@ -333,6 +333,14 @@ describe('the join the past part', () => {
 
     expect(await demoPage.findTitle('Candles tutorial')).toBeVisible();
     expect(appAddress.shown()).toBe(chartPageAt('candles'));
+  });
+
+  test('sends the reader, where the section glosses class, to the accordions part that teaches it', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    await joinThePast.followInPeriodChoice('A box remembers the fold, and a rule reads it');
+
+    expect(await appAddress.movedOnFrom(thePastPage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
   });
 
   test('shows the code that holds the periods, and the menu that chooses one', async () => {
