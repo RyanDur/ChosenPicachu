@@ -134,6 +134,7 @@ const PriceStory: FC = () =>
           <Says>Axes places its parts on the chart’s own grid, with a column at the side for the prices. At the side
             it labels the highest price, the lowest, and the one
             midway between them. Along the bottom it marks the time.</Says>
+          <Says><ClassGloss/></Says>
           <Says>The stage becomes a grid only when it holds price labels: <code
             className="monospaced">{'.chart-stage:has(> .y-labels)'}</code>. <Mdn path="Web/CSS/:has"><code
             className="monospaced">:has()</code></Mdn>, as the <TabLink to={DemoTopics.accordions}>accordions
