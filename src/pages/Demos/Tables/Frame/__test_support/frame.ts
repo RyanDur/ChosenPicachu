@@ -19,7 +19,8 @@ const numberedGrip = (rowNumber: number): HTMLElement => screen.getByRole('butto
 const grip = (lookback: string): HTMLElement => within(row(lookback)).getByRole('button', {name: /move row/});
 const cell = (lookback: string, column: string): HTMLElement =>
   within(row(lookback)).getAllByRole('cell')[columnOrder().indexOf(column) - 1];
-const columnOrder = (): string[] => screen.getAllByRole('columnheader').map(column => column.getAttribute('aria-label') ?? '');
+const columnOrder = (): string[] =>
+  screen.getAllByRole('columnheader').map(column => column.getAttribute('aria-label') ?? '');
 const menuItem = (column: string, words: string): HTMLElement =>
   within(screen.getByLabelText(`sort ${column} by`)).getByRole('button', {name: words, hidden: true});
 const press = async (...keys: string[]): Promise<void> => {
@@ -40,18 +41,15 @@ export const vanillaFrame = {
   },
   stand: (stage: Stage = {}): void => standAs(tableHtml, boot, stage),
   standAs,
-  standWithAHeaderUnnamed: (column: string): void => {
-    window.__environment = {...environment, tradeFeed: ''};
-    document.body.innerHTML = tableHtml;
+  standWithAHeaderUnnamed: (column: string): void => standAs(tableHtml, document => {
     header(column).removeAttribute('data-column');
     boot(document);
-  },
-  standWithASortChoiceWorded: (column: string, choice: MenuChoice, words: string): void => {
-    window.__environment = {...environment, tradeFeed: ''};
-    document.body.innerHTML = tableHtml;
-    menuItem(column, choice).textContent = words;
-    boot(document);
-  },
+  }),
+  standWithASortChoiceWorded: (column: string, choice: MenuChoice, words: string): void =>
+    standAs(tableHtml, document => {
+      menuItem(column, choice).textContent = words;
+      boot(document);
+    }),
   table: (): HTMLElement => screen.getByRole('table', {name: 'Live totals by lookback'}),
   header,
   row,
