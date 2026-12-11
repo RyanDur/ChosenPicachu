@@ -4,6 +4,8 @@ import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import '../LittleWindow.css';
 import './DragExhibit.css';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {dragSortBook} from './drag-sort-book';
 import hideItemPath from './items/HideItem.tsx?path';
 
 const kindsOfItem = ['plain', 'draggable'] as const;
@@ -51,7 +53,8 @@ export const TheItemThatLifts: FC = () => {
       <p className="paragraph">An ordered list holds the items, because their position is their meaning. To let one
         be dragged we need no script. <code className="monospaced">draggable</code> is an attribute, a setting written
         on the element, and it tells the browser that the element may be lifted. A keyboard can’t lift it. The
-        browser’s drag answers only a pointer, so the list we build below adds its own keys.</p>
+        browser’s drag answers only a pointer, so the list this course builds adds its own keys, in <DemoLink
+        to={dragSortBook.theSameMovesFromTheKeyboard.address}>part 7</DemoLink>.</p>
       <p className="caption uppercase" aria-hidden="true">Each item is</p>
       <PillGlider label="Each item is" name="each-item" choices={choices} chosen={kindOfItem} onChosen={choose}/>
       <figure className="little-window card hairline-outline rounded-corners">
