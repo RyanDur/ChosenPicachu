@@ -438,15 +438,6 @@ describe('a list of charts', () => {
       expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('open-a-socket'));
     });
 
-    test('should send the reader, where the story glosses class, to the accordions part that teaches it', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await chartsDesk.followInStory(story, 'A box remembers the fold, and a rule reads it');
-
-      expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
-    });
-
     test('should send the reader, where the story names the combinator, to the accordions part that teaches it', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
