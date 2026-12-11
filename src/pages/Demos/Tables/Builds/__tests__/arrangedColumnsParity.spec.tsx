@@ -32,13 +32,14 @@ describe('the two worlds of part 6 deal the same table', () => {
     expect(tableShape.read(theRegion())).toEqual(react);
   });
 
-  test('should dress the table’s section the same way in both worlds', async () => {
+  test('should dress the table’s section the same way in both worlds, but for the exhibit-part the frame wears in '
+    + 'place of the exhibit’s padding', async () => {
     const {region, unmount} = await theReactRegion();
     const react = [...region.classList].sort();
     unmount();
 
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
 
-    expect([...theRegion().classList].sort()).toEqual(react);
+    expect([...theRegion().classList].filter(name => name !== 'exhibit-part').sort()).toEqual(react);
   });
 });

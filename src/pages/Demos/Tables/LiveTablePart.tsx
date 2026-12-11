@@ -36,7 +36,6 @@ import inItsWorldPath from './LiveTableInItsWorld.tsx?path';
 import liveTableSource from './Builds/LiveTable/LiveTable.tsx?sample';
 import liveSnapshotSource from './Builds/LiveTable/useLiveSnapshot.ts?sample';
 import liveHtmlPath from './Builds/LiveTable/Vanilla/live-table.html?path';
-import liveTableCssPath from './Builds/LiveTable/Vanilla/live-table.css?path';
 import tradePathSaidPath from './Builds/trade-path-said.ts?path';
 import tradePathCssPath from './Recipe/TradePath.css?path';
 import tradePathComponentPath from './Recipe/TradePath.tsx?path';
@@ -214,7 +213,7 @@ const workingCode: Record<World, readonly string[]> = {
     stillSnapshotPath, ...marketCode, stillCssPath, tickingCssPath, tradePathCssPath, surfaceCss.path],
   vanilla: [liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
     marketRefusalPath, marketTroublePath, tradePathSaidPath, stillCssPath, tickingCssPath, tradePathCssPath,
-    liveTableCssPath, surfaceCss.path]
+    surfaceCss.path]
 };
 
 const TheCode: FC = () => {
