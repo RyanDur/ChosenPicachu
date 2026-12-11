@@ -56,6 +56,21 @@ test.describe('the part Move a column keeps the reader’s order in the address'
     await expect(page).toHaveURL(/[?&]demos-columns=vwap,trades,buys,sells,volume(&|$)/);
   });
 
+  for (const [world, part] of [['React', tableWorlds.columnPartInReact], ['vanilla', tableWorlds.columnPart]] as const) {
+    test(`takes a drag past four columns back in one Back in the ${world} world`, async ({page}) => {
+      const table = await tableWorlds.opened(page, part);
+      await table.dragColumnPast('trades', 'vwap');
+      await expect.poll(() => table.columnOrder())
+        .toEqual(['lookback', 'buys', 'sells', 'volume', 'vwap', 'trades', 'change']);
+      await expect(page).toHaveURL(/[?&]demos-columns=buys,sells,volume,vwap,trades(&|$)/);
+
+      await page.goBack();
+
+      await expect.poll(() => table.columnOrder())
+        .toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+    });
+  }
+
   test('carries a moved order along the parts to the table that widens its columns', async ({page}) => {
     const table = await tableWorlds.opened(page, tableWorlds.columnPartInReact);
     const hold = await table.holdColumn('trades');

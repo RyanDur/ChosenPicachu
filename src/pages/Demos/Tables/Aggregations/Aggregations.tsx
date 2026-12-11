@@ -20,6 +20,7 @@ const LiveTable: FC<PropsWithChildren> = ({children}) => {
   const rows = useMarketRead(marketReads.rows);
   return <EagerTable caption="Live totals by lookback" columns={columns} rows={rows}
     onColumnMoved={kept.moved}
+    onColumnLanded={kept.landed}
     onSorted={({column, direction}) => dispatch(arrangements.sorted(column, direction))}
     onRowMoved={({row, to, standing}) => dispatch(arrangements.rowMoved(row, to, standing))}>
     {children}
