@@ -144,8 +144,9 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
         ...carve.unit(arrowsSource, 'const column: Arrows')
       ]}/></PieceCode>
-      <PieceNote when="Runs on pointerdown, on each move while held, and on an arrow key.">The header that can move, <code
-        className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above and records the drag. While
+      <PieceNote when="Runs on pointerdown, on each move while held and each arrow key, and once more when the move ends.">
+        The header that can move, <code
+          className="monospaced">DraggableColumn</code>. On pointerdown it runs the lift above and records the drag. While
         the header is held, each move of the pointer records how far it has drifted, then asks the survey which column
         is under it. When a neighbor gives way, <code className="monospaced">beside</code> records the move and tells
         the page through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small store of
@@ -154,7 +155,9 @@ const scriptPieces: Record<World, ReactNode> = {
         move, so the drag ends only when the button is up. The header takes the keyboard’s focus only when it can move,
         and an arrow key walks it one place. Its keydown claims only the left and right arrows, with preventDefault, so
         the page does not scroll and every other key keeps its use. An anchored column does not walk, a walk stops short
-        of the anchors, and the column and the one it passes both slide into their new seats.</PieceNote>
+        of the anchors, and the column and the one it passes both slide into their new seats. A key walk or a release
+        hands the new order to <code className="monospaced">onColumnLanded</code>, but only when it differs from the
+        order the move began with.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={carve.between(arrangedColumnsTableSource,
@@ -236,11 +239,13 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(eagerSource, 'const columnBeside = ('), lines.blank,
         ...carve.unit(eagerSource, 'const drop = (')
       ]}/></PieceCode>
-      <PieceNote when="Runs each time a column changes places.">When a neighbor gives way. <code
-        className="monospaced">columnBeside</code> works out the place beside the neighbor. <code
-        className="monospaced">columnShoving</code> sends a <code
+      <PieceNote when="Runs each time a column changes places, and once more when the pointer is let go.">When a
+        neighbor gives way. <code className="monospaced">columnBeside</code> works out the place beside the
+        neighbor. <code className="monospaced">columnShoving</code> sends a <code
         className="monospaced">column-moved</code> event from the table, then shoves the columns it passed, so they
-        slide.</PieceNote>
+        slide. When the pointer is let go, or a key walk ends, the table raises <code
+        className="monospaced">column-landed</code>, but only when the order differs from the one the move began
+        with.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.between(bootSource, "table.addEventListener('column-moved'",
