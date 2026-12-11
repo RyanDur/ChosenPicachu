@@ -482,11 +482,11 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
     });
 
-    test('should send the reader to part 3, where the period menu is built', async () => {
+    test('should send the reader to part 3, where the period menu’s code is shown', async () => {
       const story = await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
 
-      await chartsDesk.followInStory(story, 'part 3 builds');
+      await chartsDesk.followInStory(story, 'part 3 shows');
 
       expect(await joinThePast.periodChoice()).toBeVisible();
       expect(appAddress.fragment()).toBe('#let-the-trader-choose-the-period');
