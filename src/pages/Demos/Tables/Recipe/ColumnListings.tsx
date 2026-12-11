@@ -135,7 +135,10 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(draggableColumnSource, 'const lift = (grab'),
         ...carve.unit(draggableColumnSource, 'const moved = (held'),
-        ...carve.unit(draggableColumnSource, 'const beside = (neighbor'), lines.blank,
+        ...carve.unit(draggableColumnSource, 'const beside = (neighbor'),
+        ...carve.unit(draggableColumnSource, 'const landed = (landing'),
+        ...carve.unit(draggableColumnSource, 'const walkedTo = (to'),
+        ...carve.unit(draggableColumnSource, 'const release = ()'), lines.blank,
         ...carve.between(draggableColumnSource, 'tabIndex={movable', 'walkedTo(to, widths)) : undefined}'), lines.blank,
         ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
         ...carve.unit(arrowsSource, 'const column: Arrows')
@@ -218,7 +221,9 @@ const scriptPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(eagerSource, 'const columnShoving = ('), lines.blank,
-        ...carve.unit(eagerSource, 'const columnBeside = (')
+        ...carve.unit(eagerSource, 'const columnTo = ('), lines.blank,
+        ...carve.unit(eagerSource, 'const columnBeside = ('), lines.blank,
+        ...carve.unit(eagerSource, 'const drop = (')
       ]}/></PieceCode>
       <PieceNote when="Runs each time a column changes places.">When a neighbor gives way. <code
         className="monospaced">columnBeside</code> works out the place beside the neighbor. <code
