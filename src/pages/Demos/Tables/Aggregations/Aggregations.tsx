@@ -7,6 +7,8 @@ import {marketReads} from '../../Market';
 import {useMarketDispatch, useMarketRead} from '../../Market/Trading';
 import {arrangements} from '@components/DragSortableTable/model';
 import {useColumnsKept} from '../useColumnsKept';
+import {TheReadersChoices} from '../theReadersChoices';
+import {useReadersChoices} from '../useReadersChoices';
 import '../Aggregations.css';
 import '../ticking.css';
 import {dials} from '../../ReaderSettings';
@@ -26,15 +28,16 @@ const LiveTable: FC<PropsWithChildren> = ({children}) => {
 
 export const Aggregations: FC<PropsWithChildren> = ({children}) => {
   const {world} = useControls();
+  const choices = useReadersChoices();
   useEffect(() => liveFrame.prefetch(), []);
 
   return <section aria-label="live aggregations" className="aggregations ticking padded contained">
     {dials.world(world, {
       react: () => <LiveTable>{children}</LiveTable>,
-      vanilla: () => <HearsTheFrame>
+      vanilla: () => <TheReadersChoices value={choices}><HearsTheFrame>
         <TableFrame><LiveTable>{children}</LiveTable></TableFrame>
         <AfterTheFrame>{children}</AfterTheFrame>
-      </HearsTheFrame>
+      </HearsTheFrame></TheReadersChoices>
     })}
     <Explainer>
       The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per

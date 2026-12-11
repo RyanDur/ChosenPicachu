@@ -40,7 +40,7 @@ test('a reader of the still table in Vanilla keeps the numbers they chose when a
   await vanilla.open('dealt');
   await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
 
-  await anotherWindow(page).tells(vanilla.shown, {widths: 'dealt', numbers: 'set-2'});
+  await anotherWindow(page).tells(vanilla.shown, {widths: 'dealt', numbers: 'set-2', columns: 'trades,buys,sells,volume,vwap'});
 
   await expect(vanilla.thisHour).toHaveText(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']);
 });

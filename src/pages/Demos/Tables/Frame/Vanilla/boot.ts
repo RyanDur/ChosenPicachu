@@ -3,6 +3,7 @@ import {unconfigured} from '@transport';
 import {arrangements} from '@components/DragSortableTable/model';
 import {exchange, marketActions, marketReads, marketStore, Measures} from '@pages/Demos/Market';
 import {dragSortable} from './Eager';
+import {framedColumns} from './framedColumns';
 
 const keyOfLookbackNamed = (rows: readonly Measures[]) => (name: string): string =>
   maybe(rows.find(({lookback}) => lookback.display === name)).map(({lookback}) => lookback.key).orElse(name);
@@ -22,6 +23,7 @@ const fed = (table: HTMLTableElement): void => {
   page.subscribe(previous => reconcile(marketReads.columns(previous)));
   reconcile([]);
   page.dispatch(marketActions.feedRequested());
+  framedColumns.sharedWithThePage(window, table, page);
 };
 
 const feed = (document: Document): void =>

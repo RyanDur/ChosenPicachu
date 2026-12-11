@@ -1,0 +1,26 @@
+import {arrangements} from '@components/DragSortableTable/model';
+import {MarketStore} from '@pages/Demos/Market';
+import {choicesAppliedMessage} from '../../choicesAppliedMessage';
+import {chosenColumns} from '../../chosenColumns';
+import {columnOrder} from '../../columnOrder';
+import {columnsMovedMessage} from '../../columnsMovedMessage';
+
+const fromItsPage = (framed: Window, {source, origin}: MessageEvent): boolean =>
+  source === framed.parent && origin === framed.origin;
+
+const sharedWithThePage = (framed: Window, table: HTMLTableElement, page: MarketStore): void => {
+  framed.addEventListener('message', heard => {
+    if (fromItsPage(framed, heard)) {
+      chosenColumns.heard(heard.data).map(columns => {
+        page.dispatch(arrangements.columnsArranged(columnOrder.columnsFrom(columns)));
+        framed.parent.postMessage(choicesAppliedMessage.telling(), framed.origin);
+      });
+    }
+  });
+  table.addEventListener('column-moved', () => {
+    const columns = columnOrder.writtenFrom(page.state.arrangement.columns);
+    framed.parent.postMessage(columnsMovedMessage.telling(columns), framed.origin);
+  });
+};
+
+export const framedColumns = {sharedWithThePage};

@@ -1,6 +1,10 @@
 import type {Locator, Page} from '@playwright/test';
 
-type Told = {readonly widths: 'sized' | 'dealt'; readonly numbers: 'market' | 'set-1' | 'set-2' | 'set-3'};
+type Told = {
+  readonly widths: 'sized' | 'dealt';
+  readonly numbers: 'market' | 'set-1' | 'set-2' | 'set-3';
+  readonly columns: string;
+};
 
 export const anotherWindow = (page: Page) => ({
   tells: async (frame: Locator, chose: Told): Promise<void> => {
