@@ -24,7 +24,8 @@ const measured = ({left, widths}: GrabMeasure): string =>
     widths.map(width => Math.round(width)).join(', ')}px wide. Nothing has been measured since.`;
 
 const said = (told: TableTold) => ({
-  measuredOr: (nothingYet: string): string => maybe(told.measured).map(measured).orElse(nothingYet),
+  measuredOr: <NothingYet>(nothingYet: NothingYet): string | NothingYet =>
+    maybe(told.measured).map<string | NothingYet>(measured).orElse(nothingYet),
   reportOr: (nothingYet: string): string => maybe(told.report).orElse(nothingYet)
 });
 
