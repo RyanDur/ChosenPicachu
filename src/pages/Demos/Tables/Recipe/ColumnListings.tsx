@@ -31,6 +31,7 @@ import placingSource from '@components/DragSortableTable/placing.ts?sample';
 import sortableCss from '@components/DragSortableTable/sortable.css?sample';
 import marketReadsSource from '../../Market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../Builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
+import columnsKeptSource from '../useColumnsKept.ts?sample';
 import inItsWorldPath from '../ArrangedColumnsTableInItsWorld.tsx?path';
 import frameColumnsSource from '../Frame/Vanilla/table/columns.ts?sample';
 import frameHtml from '../Builds/ArrangedColumnsTable/Vanilla/arranged-columns-table.html?sample';
@@ -143,10 +144,18 @@ const scriptPieces: Record<World, ReactNode> = {
         of the anchors, and the column and the one it passes both slide into their new seats.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="HTML" lines={carve.between(arrangedColumnsTableSource, 'onColumnMoved={({column, to})',
-        'onColumnMoved={({column, to})')}/></PieceCode>
+      <PieceCode><InkedLines label="HTML" lines={carve.between(arrangedColumnsTableSource,
+        '<Headers onColumnMoved={columns.moved}>', '<Headers onColumnMoved={columns.moved}>')}/></PieceCode>
       <PieceNote when="Runs each time a column changes places.">The page’s answer. When the table says a column moved,
-        the page dispatches the action above to its own store, the one that holds the trades.</PieceNote>
+        the page passes the move to <code className="monospaced">columns.moved</code>.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(columnsKeptSource, 'export const useColumnsKept')}/></PieceCode>
+      <PieceNote when="moved runs each time a column changes places. The effect runs when the order in the address changes.">The
+        page hands the move to its store, the same one that holds the trades, and writes the new order into the
+        address, so a copied link opens with the same order. When the address changes, by Back or by a link, the store
+        takes the order from it. The effect watches only the address. If it watched the store as well, it would put the
+        old order back in the moment between a move and the address catching up.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
