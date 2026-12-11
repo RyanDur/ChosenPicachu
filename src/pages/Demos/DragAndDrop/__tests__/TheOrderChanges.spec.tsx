@@ -112,7 +112,7 @@ describe('the drop that moves an item', () => {
   test('should send the reader to the part that shows what dragover reads', async () => {
     render(<TestApp at={demosAt(theOrderChangesAt)}/>);
 
-    await theOrderChanges.follow('Part 4, Making room');
+    await theOrderChanges.follow('Part 4');
 
     expect(appAddress.shown()).toBe(demosAt('drag-and-drop/making-room'));
   });

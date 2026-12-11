@@ -122,8 +122,8 @@ export const TheDropThatMovesAnItem: FC = () => {
         data, so a page the pointer passes over cannot read data that was never dropped on it. Chromium and Safari
         keep that seal; Firefox lets the page’s own handlers read it. The site’s own list keeps which item is held
         in state instead, since a hover can’t count on reading the payload. <DemoLink
-        to={dragSortBook.makingRoom.address}>Part 4, Making room</DemoLink>, shows what <code
-        className="monospaced">dragover</code> reads in your browser.</ResultLine>}
+        to={dragSortBook.makingRoom.address}>Part {dragSortBook.ordinalOf(dragSortBook.makingRoom)}</DemoLink> shows
+        what <code className="monospaced">dragover</code> reads in your browser.</ResultLine>}
       <FromTheKeyboard/>
     </figure>
     <ExhibitFoot>
