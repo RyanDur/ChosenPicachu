@@ -286,6 +286,12 @@ describe('the open a socket part', () => {
     expect(await openASocket.heldTradesSamples()).toHaveLength(1);
   });
 
+  test('defines the store where the reader first meets it in the section’s words', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.heldTradesTerm('store')).toBeVisible();
+  });
+
   test('sends the reader to the Tables tab’s live table, which the same store feeds', async () => {
     render(<TestApp at={theSocketPage}/>);
 
