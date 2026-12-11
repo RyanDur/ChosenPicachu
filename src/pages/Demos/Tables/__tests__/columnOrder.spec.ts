@@ -1,3 +1,4 @@
+import {nothing} from '@ryandur/sand';
 import {columnOrder} from '../columnOrder';
 
 describe('the order of the columns that move, as the address holds it', () => {
@@ -24,12 +25,12 @@ describe('the order of the columns that move, as the address holds it', () => {
 
 describe('the table’s columns and the order the address holds', () => {
   test('should seat the reader’s order between the columns that never move', () => {
-    expect(columnOrder.read('vwap,trades,buys,sells,volume'))
+    expect(columnOrder.readKnown('vwap,trades,buys,sells,volume'))
       .toEqual(['lookback', 'vwap', 'trades', 'buys', 'sells', 'volume', 'change']);
   });
 
   test('should seat the default order when the address holds none', () => {
-    expect(columnOrder.read()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+    expect(columnOrder.seatedFrom(nothing())).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
   });
 
   test('should seat the order a search holds among its other choices', () => {

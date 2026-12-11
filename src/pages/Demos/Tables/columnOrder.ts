@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {Maybe, maybe, not} from '@ryandur/sand';
+import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {survey} from '@components/DragSortableTable/model';
 import {cells} from '../Market';
 
@@ -24,11 +24,11 @@ const name = 'demos-columns';
 const seatedFrom = (written: Maybe<string>): readonly string[] =>
   written.map(namesIn).map(names => [columns[0], ...names, columns[columns.length - 1]]).orElse(columns);
 
-const read = (written?: string): readonly string[] => seatedFrom(maybe(written));
+const readKnown = (written: string): readonly string[] => seatedFrom(some(written));
 
 const readFrom = (search: string): readonly string[] =>
   seatedFrom(maybe(new URLSearchParams(search).get(name)).mBind(written => maybe(decoder.decode(written))));
 
 const writtenFrom = (arranged: readonly string[]): string => arranged.filter(column => movable.includes(column)).join(',');
 
-export const columnOrder = {name, decoder, read, readFrom, writtenFrom};
+export const columnOrder = {name, decoder, seatedFrom, readKnown, readFrom, writtenFrom};
