@@ -7,12 +7,12 @@ const unordered = {held: ['this minute', 'this hour'], handed: ['this minute', '
 
 describe('what the frame tells the page about its rows', () => {
   test('words the arrangement with the measure ordering the rows', () => {
-    expect(rowsTold.held(columns)(ordered)).toBe(
+    expect(rowsTold.arrangementWorded(columns)(ordered)).toBe(
       'columns: lookback, volume. Rows: this minute, this hour. Ordered by: volume, descending.');
   });
 
   test('words the arrangement as ordered by no measure while none orders the rows', () => {
-    expect(rowsTold.held(columns)(unordered)).toBe(
+    expect(rowsTold.arrangementWorded(columns)(unordered)).toBe(
       'columns: lookback, volume. Rows: this minute, this hour. Ordered by: no measure.');
   });
 

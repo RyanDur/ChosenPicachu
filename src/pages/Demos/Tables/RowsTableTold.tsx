@@ -10,7 +10,7 @@ import './TableTold.css';
 const ArrangementWithRowsHeld: FC = () => {
   const {arrangement} = useTableTold();
   return <><dt className={toldTermLook}>The arrangement the store holds:</dt> <dd className="told-value">{
-    rowsTold.held(arrangement)(useRowsTold())}</dd></>;
+    rowsTold.arrangementWorded(arrangement)(useRowsTold())}</dd></>;
 };
 
 const RowsHanded: FC = () =>

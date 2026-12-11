@@ -30,10 +30,10 @@ const alike = (some: RowsTold, others: RowsTold): boolean =>
 
 const orderOf = ({column, direction}: OrderedBy): string => `${column}, ${direction}`;
 
-const held = (columns: readonly string[]) => ({held: rows, orderedBy}: RowsTold): string =>
+const arrangementWorded = (columns: readonly string[]) => ({held: rows, orderedBy}: RowsTold): string =>
   `columns: ${columns.join(', ')}. Rows: ${rows.join(', ')}. Ordered by: ${
     maybe(orderedBy).map(orderOf).orElse('no measure')}.`;
 
 const handed = (told: RowsTold): string => `${told.handed.join(', ')}.`;
 
-export const rowsTold = {of, alike, held, handed};
+export const rowsTold = {of, alike, arrangementWorded, handed};
