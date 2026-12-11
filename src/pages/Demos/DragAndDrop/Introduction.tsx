@@ -15,8 +15,7 @@ export const DragSortIntroduction: FC = () =>
       shows what it does by itself, and then uses it. By the end the list sorts by pointer and by keyboard, and we have
       one more place to look when a design asks for something like it.</p>
     <p className="paragraph">This tab assumes a class, a dial and a custom property from
-      the <TabLink to={DemoTopics.accordions}>accordions tab</TabLink>. It also assumes React and its state, events,
-      reducers, contexts and dispatch from the <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink>. The rest is new
-      here.</p>
+      the <TabLink to={DemoTopics.accordions}>accordions tab</TabLink>. It also assumes React and its state and events
+      from the <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink>. The rest is new here.</p>
     <WhatTheUserAskedFor/>
   </header>;
