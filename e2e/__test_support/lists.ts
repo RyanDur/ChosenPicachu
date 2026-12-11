@@ -8,7 +8,7 @@ import {nudgeUntilADragoverIsHeard} from './dragover-heard';
 import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
 import type {Point} from './point';
 import {middleOf} from './middleOf';
-import {slideClasses} from '../../src/pages/Demos/DragAndDrop/slide-classes';
+import {slideClasses} from '../../src/pages/Demos/DragAndDrop/slideClasses';
 
 const holdsASlidingItem = `:has(.${slideClasses.first}, .${slideClasses.again})`;
 
