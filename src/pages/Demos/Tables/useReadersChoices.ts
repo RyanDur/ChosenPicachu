@@ -8,6 +8,6 @@ import {columnOrder} from './columnOrder';
 export const useReadersChoices = (): Maybe<ReaderChoices> => {
   const {widths, numbers} = useControls();
   const {[columnOrder.name]: written} = useDecodedSearchParams({[columnOrder.name]: columnOrder.decoder});
-  const columns = columnOrder.writtenFrom(columnOrder.columnsFrom(written));
+  const columns = columnOrder.writtenFrom(columnOrder.read(written));
   return useMemo(() => some({widths, numbers, columns}), [widths, numbers, columns]);
 };

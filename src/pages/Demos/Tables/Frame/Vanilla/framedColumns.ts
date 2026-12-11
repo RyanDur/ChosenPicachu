@@ -12,7 +12,7 @@ const sharedWithThePage = (framed: Window, table: HTMLTableElement, page: Market
   framed.addEventListener('message', heard => {
     if (fromItsPage(framed, heard)) {
       chosenColumns.heard(heard.data).map(columns => {
-        page.dispatch(arrangements.columnsArranged(columnOrder.columnsFrom(columns)));
+        page.dispatch(arrangements.columnsArranged(columnOrder.read(columns)));
         framed.parent.postMessage(choicesAppliedMessage.telling(), framed.origin);
       });
     }
