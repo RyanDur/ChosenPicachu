@@ -63,8 +63,9 @@ const roomiestBesides = (column: string, floors: ColumnWidths, widths: ColumnWid
 
 const raisedToFloors = (floors: ColumnWidths) => (widths: ColumnWidths): ColumnWidths =>
   Object.keys(widths).reduce((raised, column) => {
-    const short = -roomAbove(floors, raised)(column);
-    return short > 0 ? traded(column, roomiestBesides(column, floors, raised), short, floors)(raised) : raised;
+    const room = roomAbove(floors, raised);
+    const giver = roomiestBesides(column, floors, raised);
+    return room(column) < 0 && room(giver) > 0 ? traded(column, giver, -room(column), floors)(raised) : raised;
   }, widths);
 
 const neighborOf = (apportioned: readonly string[], key: string): string => {
