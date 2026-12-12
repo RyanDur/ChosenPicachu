@@ -14,7 +14,7 @@ const pixels = (length: string): number => parseFloat(length) || 0;
 
 const controlsWidth = (header: Element): number => {
   const {borderInlineStartWidth, borderInlineEndWidth} = getComputedStyle(header);
-  return [...header.querySelectorAll('button')].reduce((sum, control) => sum + control.getBoundingClientRect().width, 0) +
+  return [...header.querySelectorAll(':scope > button')].reduce((sum, control) => sum + control.getBoundingClientRect().width, 0) +
     pixels(borderInlineStartWidth) + pixels(borderInlineEndWidth);
 };
 

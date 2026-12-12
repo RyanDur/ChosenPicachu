@@ -79,4 +79,19 @@ for (const stage of tableWorlds.stages) {
       await expect(table.resizeHandle('trades')).not.toHaveAccessibleName(flickedName);
     });
   });
+
+  test.describe(`a keyboard, in ${stage.name}`, {tag: '@desktop'}, () => {
+    test('narrows a column by a key while its sort menu is open', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
+      await table.sortToggle('trades').click();
+      const opened = await measuredName(table.resizeHandle('trades'));
+      await expect(table.sortMenu('trades')).toBeVisible();
+      const share = await table.announcedShare('trades');
+
+      await page.keyboard.press('ArrowLeft');
+
+      await expect(table.resizeHandle('trades')).not.toHaveAccessibleName(opened);
+      expect(await table.announcedShare('trades')).toBeLessThan(share);
+    });
+  });
 }
