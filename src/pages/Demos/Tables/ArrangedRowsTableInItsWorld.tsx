@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren} from 'react';
+import {FC, PropsWithChildren, useMemo} from 'react';
 import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {ArrangedRowsTable} from './Builds/ArrangedRowsTable';
@@ -11,7 +11,8 @@ import {useRowOrder} from './useRowOrder';
 
 export const ArrangedRowsTableInItsWorld: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
-  const choices = useReadersChoices().map(chose => ({...chose, rows}));
+  const readersChoices = useReadersChoices();
+  const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows})), [readersChoices, rows]);
   return dials.world(useControls().world, {
     react: () => <ArrangedRowsTable>{children}</ArrangedRowsTable>,
     vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={arrangedRowsFrame}>
