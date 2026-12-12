@@ -11,7 +11,7 @@ describe('the tables tab’s own page', () => {
     expect(await tablesTab.findTabsOpening()).toHaveTextContent(/^This tab is about how a feature gets built\./);
   });
 
-  test('should name no feature above the trader’s quote', async () => {
+  test('should name no feature in the tab’s own words above the trader’s quote', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     expect(await tablesTab.featuresNamedAboveTheQuote()).toEqual([]);
