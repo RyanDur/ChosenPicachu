@@ -94,7 +94,6 @@ export const tablesTab = {
   stillTable: (): Promise<HTMLElement> => region('the still table'),
   stillTableFramedBy: async (exhibit: string): Promise<HTMLElement> =>
     within(await region(exhibit)).getByRole('region', {name: 'the still table'}),
-  tableShown: (name: string): HTMLElement | null => screen.queryByRole('table', {name}),
   wordsQuoted: (): HTMLElement[] => within(whatTheTraderTold()).getAllByRole('term'),
   traderSaid: (): HTMLElement => within(whatTheTraderTold()).getByRole('blockquote'),
   needsStated: (): HTMLElement[] => within(whatTheTraderTold()).getAllByRole('definition'),
@@ -110,8 +109,6 @@ export const tablesTab = {
       await userEvent.click(await screen.findByRole('radio', {name}, untilTheTablesTabRenders));
     }
   },
-  columnHeader: (name: string): HTMLElement => screen.getByRole('columnheader', {name}),
-  table: (name: string): Headers => headersOf(screen.getByRole('table', {name})),
   sketchNamed: (name: string): Promise<HTMLElement> => screen.findByRole('table', {name}, untilTheTablesTabRenders),
   sketchHeaders: async (exhibit: string): Promise<Headers> => headersOf(await sketch(exhibit)),
   sketchCells: async (exhibit: string): Promise<(string | null)[]> =>

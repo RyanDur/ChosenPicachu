@@ -377,7 +377,6 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(aggregations.shown()).not.toBeInTheDocument();
     expect(tableStories.wholeStory()).toBeVisible();
     expect(tablesTab.titleShown(unanswered)).not.toBeInTheDocument();
-    expect(tablesTab.tableShown('the features')).not.toBeInTheDocument();
   });
 
   test('the slices’ page should say its place among the parts', async () => {

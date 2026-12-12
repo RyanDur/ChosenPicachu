@@ -50,8 +50,6 @@ export const assumedLinksIn = (holder: HTMLElement): (string | null)[][] =>
   within(within(holder).getByText(/^This tab assumes/)).getAllByRole('link').map(link => [link.textContent, link.getAttribute('href')]);
 
 export const demoPage = {
-  assumedPlaces: (): string[] =>
-    within(screen.getByText(/^This tab assumes/)).getAllByRole('link').map(link => link.textContent ?? ''),
   part: (name: string): HTMLElement => screen.getByRole('region', {name}),
   findExhibit: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTabMounts),
   kindHeardIn: (exhibit: HTMLElement, kind: string): boolean => not(isInaccessible(within(exhibit).getByText(kind))),
@@ -65,7 +63,6 @@ export const demoPage = {
   findSays: (told: string | RegExp): Promise<HTMLElement> => screen.findByText(told, {}, untilTheTabMounts),
   alertSaying: async (told: string): Promise<HTMLElement> => within(await screen.findByRole('alert')).findByText(told),
   signpost: (name: string): HTMLElement => screen.getByRole('link', {name}),
-  row: (name: string | RegExp): HTMLElement => screen.getByRole('rowheader', {name}),
   entriesLinking: (name: RegExp): HTMLElement[] => screen.getAllByRole('listitem')
     .filter(entry => is(within(entry).queryByRole('link', {name}))),
   wholePage: (): HTMLElement => screen.getByRole('main'),
