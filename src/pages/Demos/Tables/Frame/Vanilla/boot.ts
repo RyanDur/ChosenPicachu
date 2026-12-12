@@ -1,13 +1,10 @@
-import {maybe} from '@ryandur/sand';
 import {unconfigured} from '@transport';
 import {arrangements} from '@components/DragSortableTable/model';
-import {exchange, marketActions, marketReads, marketStore, Measures} from '@pages/Demos/Market';
+import {exchange, marketActions, marketReads, marketStore} from '@pages/Demos/Market';
 import {dragSortable} from './Eager';
 import {framedColumns} from './framedColumns';
 import {framedRows} from './framedRows';
-
-const keyOfLookbackNamed = (rows: readonly Measures[]) => (name: string): string =>
-  maybe(rows.find(({lookback}) => lookback.display === name)).map(({lookback}) => lookback.key).orElse(name);
+import {keyOfLookbackNamed} from './keyOfLookbackNamed';
 
 const fed = (table: HTMLTableElement): void => {
   const market = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
