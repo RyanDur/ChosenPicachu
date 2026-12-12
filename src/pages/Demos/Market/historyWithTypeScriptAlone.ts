@@ -1,6 +1,8 @@
 import {HTTPError, refusals} from '@transport';
 import {Candle} from './candles';
 import {coinbaseHistory, HistoryRow} from './coinbase-history';
+import type {FeedTrouble} from './exchange';
+import {MarketAction, marketActions} from './marketActions';
 import {Period} from './Period';
 import {periods} from './periods';
 
@@ -44,10 +46,33 @@ const periodCandles = (
     answered), body), rows),
   found => succeeded(coinbaseHistory.toCandles(found)));
 
+type Dispatch = (action: MarketAction) => void;
+type Trouble = (trouble: FeedTrouble) => void;
+
+type History = {base: string; product: string};
+
+const candlesFor = ({base, product}: History, period: Period, dispatch: Dispatch, onTrouble: Trouble): () => void => {
+  const stopper = new AbortController();
+  void periodCandles(base, product, coinbaseHistory.periodQuery(period, new Date()), stopper.signal).then(fetched => {
+    if (stopper.signal.aborted) {
+      return;
+    }
+    if (fetched.kind === 'succeeded') {
+      dispatch(marketActions.candlesArrived(period, fetched.value));
+    } else {
+      dispatch(marketActions.candlesRefused(period));
+      onTrouble({type: 'candlesRefused', cause: fetched.error});
+    }
+  });
+  return () => stopper.abort();
+};
+
 const mergeLive = (seed: readonly Candle[], streamed: readonly Candle[], period: Period): readonly Candle[] => {
   const first = streamed[0];
   const cut = first === undefined ? Number.POSITIVE_INFINITY : first.openedAt;
   return periods.lastOf(period, [...seed.filter(candle => candle.openedAt < cut), ...streamed]);
 };
 
-export const historyWithTypeScriptAlone = {succeeded, failed, bind, answered, body, rows, periodCandles, mergeLive};
+export const historyWithTypeScriptAlone = {
+  succeeded, failed, bind, answered, body, rows, periodCandles, candlesFor, mergeLive
+};
