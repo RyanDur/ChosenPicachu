@@ -7,6 +7,9 @@ const assembled = (environment: Exchange): Result.Async<string, unknown> =>
 
 export const orderedRowsFrame = {
   title: 'the table ordered by a measure, in vanilla',
+  prefetch: (): void => {
+    asyncResult(import('./ordered-rows-assembly'));
+  },
   assembled,
   movesColumns: true,
   movesRows: true
