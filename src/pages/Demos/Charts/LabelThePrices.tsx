@@ -34,9 +34,9 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
     part <RemembersTheFoldCited/>.</p>
   <p className="paragraph">How far apart the time marks sit comes from the period: every ten minutes on the hour
     chart, every four hours on the day chart, every two days on the week chart. <code
-    className="monospaced">Axes</code> reads its chart’s period from the address, where the period menu keeps it,
-    and puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not
-    a candle starts there.</p>
+    className="monospaced">Axes</code> reads its chart’s period from the address, where the menu that picks the hour,
+    day or week keeps it, and puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a
+    midnight, whether or not a candle starts there.</p>
   <p className="paragraph"><code className="monospaced">PriceChart</code>, the workspace’s live price line,
     hands <code className="monospaced">Axes</code> what it labels through a
     React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, <code
