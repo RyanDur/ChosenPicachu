@@ -41,7 +41,10 @@ const followTheDeskLink = async (): Promise<string> => {
 
 export const theWorkspacePart = {
   followTheDeskLink,
-  follow: async (link: string): Promise<void> => userEvent.click(within(await thePart()).getByRole('link', {name: link})),
+  followInListing: async (link: string): Promise<void> => userEvent.click(within(listings.headed(
+    await thePart(), 'Script · what it means, and when it runs')).getByRole('link', {name: link})),
+  followInTelling: async (heading: string, link: string): Promise<void> =>
+    userEvent.click(within(await screen.findByRole('region', {name: heading})).getByRole('link', {name: link})),
   find: thePart,
   opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^The trader reads several charts /),
   termFor,

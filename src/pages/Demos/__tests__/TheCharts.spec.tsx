@@ -399,6 +399,17 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
     });
 
+    test('should send the reader to the workspace’s axes, where the line’s two axes are told', async () => {
+      const story = await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
+
+      await demoPage.followIn(story, 'two axes');
+
+      expect(await demoPage.findTitle('Label the prices and the time')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
+      expect(appAddress.fragment()).toBe('#label-the-prices-and-the-time');
+    });
+
     test('should send the reader to part 3 for fetching the past and joining it to the live trades', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
@@ -438,23 +449,12 @@ describe('a list of charts', () => {
       expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('open-a-socket'));
     });
 
-    test('should send the reader, where the story names the combinator, to the accordions part that teaches it', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await chartsDesk.followInStorySaying(story, /is the combinator that picks the siblings that come later/,
-        'A box remembers the fold, and a rule reads it');
-
-      expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
-    });
-
     test('should head each step with what happens', async () => {
       expect(recipeFolds.stepTitles(await priceStory())).toEqual([
         'Fetch the recent past, and join it to the live trades',
         'Group the live trades into candles',
         'Let the trader choose the period',
-        'Turn each candle into a point on the line',
-        'Label the prices and the time'
+        'Turn each candle into a point on the line'
       ]);
     });
   });
@@ -509,8 +509,7 @@ describe('a list of charts', () => {
       expect(recipeFolds.stepTitles(await candlesStory())).toEqual([
         'Make the candles the way the price line does',
         'Draw each candle as a body, a wall and a wick',
-        'Draw the volume under each candle',
-        'Use the same axes'
+        'Draw the volume under each candle'
       ]);
     });
   });
@@ -529,6 +528,28 @@ describe('a list of charts', () => {
         'Scale both sides by the larger one',
         'Draw the bars, and label them in bitcoin'
       ]);
+    });
+
+    test('should send the reader to the workspace’s axes, where Axes is told', async () => {
+      const story = await pressureStory();
+      await recipeFolds.press(document.body, 'The trader can see who is driving the move');
+
+      await demoPage.followIn(story, 'Axes');
+
+      expect(await demoPage.findTitle('Label the prices and the time')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
+      expect(appAddress.fragment()).toBe('#label-the-prices-and-the-time');
+    });
+
+    test('should link ChartAxes to the workspace’s axes, where it is told', async () => {
+      const story = await pressureStory();
+      await recipeFolds.press(document.body, 'The trader can see who is driving the move');
+
+      await demoPage.followIn(story, 'ChartAxes');
+
+      expect(await demoPage.findTitle('Label the prices and the time')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
+      expect(appAddress.fragment()).toBe('#label-the-prices-and-the-time');
     });
 
     test('should send the reader to part 2, where a trade keeps the side of the trader who took it', async () => {
@@ -1073,7 +1094,6 @@ describe('the links to other tabs', () => {
     const page = await demoTabs.arrivedOn('Charts');
 
     expect(demoPage.linksToTabsIn(page)).toEqual([
-      ['accordions tab', `${Paths.demos}accordions/`],
       ['accordions tab', `${Paths.demos}accordions/`]
     ]);
   });

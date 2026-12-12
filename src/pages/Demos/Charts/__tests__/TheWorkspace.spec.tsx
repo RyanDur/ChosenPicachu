@@ -1,10 +1,12 @@
-import {render, waitFor} from '@testing-library/react';
+import {render, screen, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
+
+const theWorkspacePage = chartPageAt('the-workspace');
 
 describe('the workspace part', () => {
   test('should open on what the part says in the parts list', async () => {
@@ -29,7 +31,7 @@ describe('the workspace part', () => {
   test('should send the reader to the open a socket part, where Maybe is taught', async () => {
     render(<TestApp at={chartPageAt('the-workspace')}/>);
 
-    await theWorkspacePart.follow('Open a socket part');
+    await theWorkspacePart.followInListing('Open a socket part');
 
     expect(await demoPage.findTitle('Open a socket')).toBeVisible();
     expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
@@ -281,4 +283,55 @@ describe('the workspace part', () => {
       expect(await theWorkspacePart.shownCopyOutcome('link copied')).toBeUndefined();
     });
   });
+});
+
+describe('the live charts’ axes', () => {
+  test('should head the axes’ telling “Label the prices and the time”', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    expect(await demoPage.findTitle('Label the prices and the time')).toBeVisible();
+  });
+
+  test('should head the candles’ telling “Use the same axes”', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    expect(await demoPage.findTitle('Use the same axes')).toBeVisible();
+  });
+
+  test('should name the price axes’ telling as a part of the page, by its heading', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    expect(await screen.findByRole('region', {name: 'Label the prices and the time'})).toBeInTheDocument();
+  });
+
+  test('should name the candles’ telling as a part of the page, by its heading', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    expect(await screen.findByRole('region', {name: 'Use the same axes'})).toBeInTheDocument();
+  });
+
+  test('should send the reader to the Price line part, where the period menu keeps the period', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    await theWorkspacePart.followInTelling('Label the prices and the time', 'the Price line part');
+
+    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('price'));
+  });
+
+  test('should link where it names the later-siblings combinator to the accordions part that teaches it', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    await theWorkspacePart.followInTelling('Label the prices and the time', 'A box remembers the fold, and a rule reads it');
+
+    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
+  });
+
+  test('should send the reader to the open a socket part, where the Maybe the extent is kept in is taught', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    await theWorkspacePart.followInTelling('Label the prices and the time', 'Open a socket part');
+
+    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('open-a-socket'));
+  });
+
 });

@@ -19,6 +19,8 @@ import {CopyDeskLink} from './CopyDeskLink';
 import {useDeskLink} from './useDeskLink';
 import {deskExhibit} from './desk-exhibit';
 import {DeskListing} from './DeskListing';
+import {LabelThePrices} from './LabelThePrices';
+import {TheSameAxes} from './TheSameAxes';
 import {WorkingCode} from '../Recipe';
 import '../Tutorials.css';
 import './TheWorkspace.css';
@@ -79,6 +81,8 @@ export const TheWorkspace: FC = () => {
           'src/pages/Demos/Charts/ChartDesk.tsx',
           'src/pages/Demos/Charts/useChartTravel.ts'
         ]}/>
+        <LabelThePrices/>
+        <TheSameAxes/>
       </section>
       <PartFoot/>
     </PartItself>
