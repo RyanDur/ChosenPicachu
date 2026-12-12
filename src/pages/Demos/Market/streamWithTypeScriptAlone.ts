@@ -14,8 +14,8 @@ type ConnectionChange = {readonly type: 'opened'} | {readonly type: 'stopped'};
 const opened = (): ConnectionChange => ({type: 'opened'});
 const stopped = (): ConnectionChange => ({type: 'stopped'});
 
-const connectionAfter = (_connection: Connection, {type}: ConnectionChange): Connection =>
-  type === 'opened' ? 'open' : 'stopped';
+const connectionAfter = (connection: Connection, {type}: ConnectionChange): Connection =>
+  connection === 'stopped' || type === 'stopped' ? 'stopped' : 'open';
 
 type Dispatch = (action: MarketAction) => void;
 type Trouble = (trouble: FeedTrouble) => void;
