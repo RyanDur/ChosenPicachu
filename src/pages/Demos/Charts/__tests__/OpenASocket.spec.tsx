@@ -231,6 +231,34 @@ describe('the line under the list', () => {
 });
 
 describe('the table that compares the two ways', () => {
+  test('heads its columns with the way, what it gives us and what to expect from it', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.wayHeads()).toEqual(['The way', 'What it gives us', 'What to expect from it']);
+  });
+
+  test('tells what the Maybe way gives us and what to expect from it', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.wayTold('With Maybe')).toEqual([
+      'With Maybe',
+      'The checks read top to bottom as one chain. The trade stays inside the Maybe, and map is the one way to reach it.',
+      'New words to read: Maybe, attempt, map and mBind.'
+    ]);
+  });
+
+  test('tells what the TypeScript-alone way gives us and what to expect from it', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.wayTold('With TypeScript alone')).toEqual([
+      'With TypeScript alone',
+      'Only the language: a union type and an if. The compiler will not let us read the value until we have asked ' +
+      'which kind we hold.',
+      'The chain reads from the inside out, because bind is a function we call and not a method on the value. We also ' +
+      'keep which state the connection is in, opening, open or stopped, in the site’s store, and read it on every event.'
+    ]);
+  });
+
   test('is named the two ways, compared', async () => {
     render(<TestApp at={theSocketPage}/>);
 
@@ -344,5 +372,22 @@ describe('the open a socket part', () => {
       ['Market/frameBatch.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/frameBatch.ts'],
       ['Market/live-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts']
     ]);
+  });
+});
+
+describe('the words around the two ways', () => {
+  test('the paragraph names the choice and what the two ways share', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.saying('The choice “The three checks, written” below shows two ways to write in that ' +
+      'style, both in TypeScript. One uses Maybe, a type that holds a value or holds nothing. The other uses a union ' +
+      'type, a type whose value is one of a few named kinds, and one function. Both use the same decoder, the same ' +
+      'three checks and the same handling when the feed fails.')).toBeVisible();
+  });
+
+  test('the result says both ways keep and drop the same messages', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.saying('Both ways keep and drop the same messages.')).toBeVisible();
   });
 });

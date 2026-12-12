@@ -59,6 +59,13 @@ export const openASocket = {
     within(await theExhibit()).getByRole('table', {name: 'The two ways, compared'}),
   wayRow: async (way: 'With Maybe' | 'With TypeScript alone'): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('row', {name: new RegExp(`^${way} `)}),
+  wayHeads: async (): Promise<string[]> => within(await openASocket.waysCompared()).getAllByRole('columnheader')
+    .map(head => head.textContent ?? ''),
+  wayTold: async (way: 'With Maybe' | 'With TypeScript alone'): Promise<string[]> => {
+    const row = within(await openASocket.wayRow(way));
+    return [row.getByRole('rowheader'), ...row.getAllByRole('cell')].map(cell => cell.textContent ?? '');
+  },
+  saying: async (words: string): Promise<HTMLElement> => within(await thePart()).getByText(words),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
