@@ -1,4 +1,4 @@
-import {render} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {demosAt} from '@pages/Demos/__test_support';
@@ -21,6 +21,12 @@ describe('the tables tab’s own page', () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     expect(await tablesTab.everyBuildsOn()).toHaveLength(1);
+  });
+
+  test('should draw no room for an address under the tab that names no page', async () => {
+    render(<TestApp at={demosAt('tables/nowhere')}/>);
+
+    expect(await screen.findByRole('heading', {name: 'There is no room at this address.'})).toBeInTheDocument();
   });
 
   test('should take the reader from what the tab builds on to the charts tab', async () => {
