@@ -92,7 +92,7 @@ const PressureShaped: FC = () => <Piece>
 const CandlesScaled: FC = () => <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const drawn = (')}/></PieceCode>
-    <PieceNote when="Runs each time a trade arrives.">Turns each candle into its shapes in the drawing. The highest high
+    <PieceNote when="Runs each time the chart draws.">Turns each candle into its shapes in the drawing. The highest high
       lands at the top and the lowest low at the bottom. The body runs from the open to the close, and the wick from
       the high to the low. A body is never less than one unit tall, so a candle that closed where it opened still
       shows. When every price is the same, the candles sit across the middle. A candle’s look comes from the site’s
@@ -101,7 +101,7 @@ const CandlesScaled: FC = () => <>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const volumes = (')}/></PieceCode>
-    <PieceNote when="Runs each time a trade arrives.">A price move on little trading and one on heavy trading
+    <PieceNote when="Runs each time the chart draws.">A price move on little trading and one on heavy trading
       mean different things, and the strip lets the trader read both at once. Turns each candle’s volume into a bar
       in the strip below. The
       bucket with the most traded fills the strip, and every other bar is measured against it.</PieceNote>
@@ -146,7 +146,7 @@ const PressureCounted: FC = () => <>
       lines.blank,
       ...carve.unit(pressureSource, 'const drawn = (')
     ]}/></PieceCode>
-    <PieceNote when="Runs each time a trade arrives.">Turns each bucket into two bars that meet at the middle line.
+    <PieceNote when="Runs each time the chart draws.">Turns each bucket into two bars that meet at the middle line.
       What was bought rises from it and what was sold hangs below it. The heaviest side in any bucket reaches the edge,
       and every other bar is measured against it.</PieceNote>
   </Piece>
