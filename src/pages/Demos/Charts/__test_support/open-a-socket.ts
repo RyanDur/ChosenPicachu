@@ -16,10 +16,10 @@ const theFeed = async (): Promise<HTMLElement> =>
 
 const messagesIn = async (): Promise<HTMLElement[]> => within(await theFeed()).queryAllByRole('listitem');
 
-type Connection = 'open' | 'closed';
-type ChecksWritten = 'with Maybe' | 'with TypeScript alone';
+type ConnectionPill = 'open' | 'closed';
+type ChecksPill = 'with Maybe' | 'with TypeScript alone';
 
-const radioNamed = async (name: Connection | ChecksWritten): Promise<HTMLElement> =>
+const radioNamed = async (name: ConnectionPill | ChecksPill): Promise<HTMLElement> =>
   within(await theExhibit()).getByRole('radio', {name});
 
 export const openASocket = {
@@ -51,10 +51,10 @@ export const openASocket = {
   },
   bringTheNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
-  choose: async (connection: Connection): Promise<void> => userEvent.click(await radioNamed(connection)),
-  connection: (connection: Connection): Promise<HTMLElement> => radioNamed(connection),
-  chooseChecks: async (written: ChecksWritten): Promise<void> => userEvent.click(await radioNamed(written)),
-  checks: (written: ChecksWritten): Promise<HTMLElement> => radioNamed(written),
+  choose: async (connection: ConnectionPill): Promise<void> => userEvent.click(await radioNamed(connection)),
+  connection: (connection: ConnectionPill): Promise<HTMLElement> => radioNamed(connection),
+  chooseChecks: async (written: ChecksPill): Promise<void> => userEvent.click(await radioNamed(written)),
+  checks: (written: ChecksPill): Promise<HTMLElement> => radioNamed(written),
   wayRow: async (way: 'With Maybe' | 'With TypeScript alone'): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('row', {name: new RegExp(`^${way} `)}),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
