@@ -10,7 +10,7 @@ import {chartKinds} from './chart-kinds';
 import {candleDefinedAt} from './candle-defined';
 import {periodsToldHeadingId} from './periodsToldHeadingId';
 import {capWritten} from '@pages/Demos/Market';
-import {axesTaughtAt} from './axesTaught';
+import {axesHeadingId} from './axesHeadingId';
 import {Codes, Mdn, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import candleShapesSource from './Candles/candle-shapes.ts?sample';
 import candleSeriesSource from '@pages/Demos/Market/candles.ts?sample';
@@ -42,6 +42,7 @@ import '../Recipe/Recipe.css';
 import {CarriedLink} from '@navigation/carried-link';
 
 const pastPart = chartsBook.joinThePast;
+const workspaceAt = chartsBook.address(chartsBook.theWorkspace);
 const socketPart = chartsBook.openASocket;
 const bucketsPart = chartsBook.groupTradesIntoBuckets;
 
@@ -49,9 +50,9 @@ const PriceStory: FC = () =>
   <Story titleId="graph-price-story"
     can="The trader can watch the price move, live"
     soThat="the session reads at a glance">
-    <Tell>I could have reached for a chart library, but this chart is one line and <DemoLink
-      to={axesTaughtAt}>two axes</DemoLink>. So I draw the line with SVG, the browser’s own format for shapes, and its
-      points are arithmetic over the trades the page already holds.</Tell>
+    <Tell>I could have reached for a chart library, but this chart is one line and <DemoLink to={workspaceAt}
+      heading={axesHeadingId}>two axes</DemoLink>. So I draw the line with SVG, the browser’s own format for shapes,
+      and its points are arithmetic over the trades the page already holds.</Tell>
     <Tell>Trades arrive faster than anyone can read, so they are grouped into equal buckets of time. Each bucket becomes
       one candle, its open, high, low and close, as <DemoLink to={candleDefinedAt}>part {chartsBook
       .ordinalOf(chartsBook.drawTheChart)}</DemoLink> defines it.</Tell>
@@ -371,7 +372,7 @@ const PressureStory: FC = () =>
             through <code className="monospaced">ShapedPressure</code>, a
             React <PartTermLink part="lets-build-this-feature">context</PartTermLink>. PressureBars reads them there
             and draws.</Says>
-          <Says>The chart’s scale reads in bitcoin, through <DemoLink to={axesTaughtAt}><code
+          <Says>The chart’s scale reads in bitcoin, through <DemoLink to={workspaceAt} heading={axesHeadingId}><code
             className="monospaced">Axes</code></DemoLink>. The caption says how many minutes are on show, up to the
             last {capWritten} trades.</Says>
         </Words>
