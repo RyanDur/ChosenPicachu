@@ -492,16 +492,6 @@
 
 .paper-in-motion { background: var(--paper); }
 
-.choice-underlined {
-  color: var(--ink-muted);
-  border-block-end: var(--hairline-x-3) solid transparent;
-
-  &:has(:checked) {
-    color: var(--ink);
-    border-block-end-color: var(--ink-muted);
-  }
-}
-
 .choice-filled-before::before {
   border-radius: inherit;
   background: var(--field-inverse);
