@@ -277,9 +277,9 @@ export const DrawTheChart: FC = () => {
         browser already has what we need.</p>
       <p className="paragraph">The chart below draws a short list of trades we made up, grouped into buckets of time.
         A bucket’s close, or closing price, is the price of its last trade. In the later parts the numbers become
-        live: every trade of bitcoin for US dollars on Coinbase, an exchange where bitcoin is bought and sold, sent
-        to the page through a web socket, a connection that stays open so the exchange can send each trade the moment
-        it is made.</p>
+        live: every trade of bitcoin for US dollars on Coinbase, sent to the page through a web socket, a connection
+        that stays open so Coinbase, the exchange where bitcoin is bought and sold, can send each trade the moment it
+        is made.</p>
     </header>
     <PartItself>
       <BuildingAChart>
