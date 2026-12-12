@@ -1,4 +1,4 @@
-import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {TableTold} from '../table-told';
 import {RowsTold} from '../rows-told';
@@ -17,14 +17,22 @@ export type FrameHeard = {
 const initial: FrameHeard = {table: {kind: 'standingIn'}};
 
 const reduce = (heard: FrameHeard, change: FrameHeardChange): FrameHeard => unions.caseOf(change, 'type', {
-  stood: (): FrameHeard => heard.table.kind === 'standingIn' ? {...heard, table: {kind: 'stood'}} : heard,
+  stood: (): FrameHeard => unions.caseOf(heard.table, 'kind', {
+    standingIn: (): FrameHeard => ({...heard, table: {kind: 'stood'}}),
+    stood: (): FrameHeard => heard,
+    told: (): FrameHeard => heard
+  }),
   told: ({told}): FrameHeard => ({...heard, table: {kind: 'told', told}}),
   rowsTold: ({told}): FrameHeard => ({...heard, rows: told})
 });
 
-const hasStood = ({table}: FrameHeard): boolean => table.kind !== 'standingIn';
+const hasStood = ({table}: FrameHeard): boolean => unions.caseOf(table, 'kind', {
+  standingIn: (): boolean => false,
+  stood: (): boolean => true,
+  told: (): boolean => true
+});
 
-const toldIn = ({table}: FrameHeard): Maybe<TableTold> => table.kind === 'told' ? some(table.told) : nothing();
+const toldIn = ({table}: FrameHeard): Maybe<TableTold> => unions.someCaseOf(table, 'kind', {told: ({told}): TableTold => told});
 
 const rowsIn = ({rows}: FrameHeard): Maybe<RowsTold> => maybe(rows);
 
