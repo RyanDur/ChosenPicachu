@@ -72,5 +72,6 @@ const toItsOwnAddress = (pathname: string, hash: string): Maybe<Path> => {
 export const tablesOldLinks: Mover = {
   movedFrom: (pathname, decoded, hash) =>
     fromTheTab(pathname, decoded, hash).or(() => toItsOwnAddress(pathname, hash)),
+  choicesImpliedAt: () => ({}),
   retired: retiredChoices
 };

@@ -226,6 +226,13 @@ test.describe('a reader with script turned off', () => {
     await expect(page.getByRole('heading', {level: 2, name: 'Draw the chart'})).toBeVisible();
   });
 
+  test('finds the candles drawn and chosen at a link saved to the old candles page', async ({page}) => {
+    await page.goto('demos/charts/candles/');
+
+    await expect(page.getByRole('region', {name: 'A candle for each bucket'})).toBeVisible();
+    expect(await pillSwitch(page, 'The chart this tutorial builds').chosen()).toBe('candles');
+  });
+
   test('finds the first chart part at a link saved to its old address', async ({page}) => {
     const answer = await page.goto('demos/charts/draw-the-chart/');
 
