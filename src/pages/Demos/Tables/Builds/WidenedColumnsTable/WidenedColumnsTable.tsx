@@ -8,6 +8,7 @@ import {useColumnsKept} from '../../useColumnsKept';
 import {useOrderingKept} from '../../useOrderingKept';
 import {useRowsKept} from '../../useRowsKept';
 import '../still-table.css';
+import './widened-columns.css';
 import '../../ticking.css';
 
 export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
@@ -16,7 +17,7 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const rowsKept = useRowsKept();
   const rows = useMarketRead(marketReads.rows);
   const sortable = useDragSortable(useMarketRead(marketReads.columns), cells.seated(rows));
-  return <section aria-label="live aggregations" className="still-table ticking contained focus-ringed" tabIndex={0}>
+  return <section aria-label="live aggregations" className="still-table widened-columns ticking contained focus-ringed" tabIndex={0}>
     <DragSortable value={sortable}>
       <table id="live-aggregations" className={sortable.className}>
         <caption className="off-screen">Live totals by lookback</caption>

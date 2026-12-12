@@ -6,6 +6,7 @@ import rowGripCss from '@components/DragSortableTable/RowGrip.css?frame';
 import menuCss from '@components/Menu/Menu.css?frame';
 import {Exchange} from '@pages/Demos/Market';
 import stillCss from '../../still-table.css?frame';
+import widenedCss from '../widened-columns.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import widenedColumnsJs from './widened-columns.main.ts?frame';
 import widenedColumnsHtml from './widened-columns-table.html?raw';
@@ -22,6 +23,7 @@ const sheets: readonly Sheet[] = [
   {name: 'RowGrip.css', css: rowGripCss},
   {name: 'Menu.css', css: menuCss},
   {name: 'still-table.css', css: stillCss},
+  {name: 'widened-columns.css', css: widenedCss},
   {name: 'ticking.css', css: tickingCss}
 ];
 
