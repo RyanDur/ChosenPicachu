@@ -1,8 +1,9 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage} from '@pages/Demos/__test_support';
 import {joinThePast} from '@pages/Demos/Charts/__test_support';
+import {listings} from '@pages/Demos/Recipe/__test_support';
 
 const thePastPage = chartPageAt('join-the-past');
 const writtenAlone = chartPageAt('join-the-past', '?demos-request=typescript-alone');
@@ -34,5 +35,27 @@ describe('the request, written', () => {
     render(<TestApp at={writtenAlone}/>);
 
     expect(await joinThePast.request('with TypeScript alone')).toBeChecked();
+  });
+
+  test('written with TypeScript alone, lists the two tracks and the switch between them before Ask', async () => {
+    render(<TestApp at={writtenAlone}/>);
+    await joinThePast.place();
+
+    expect(listings.steps(listings.headed(demoPage.part('Join the past to the present'), 'Script · the steps, in order'))
+      .map(([step]) => step)).toEqual([
+      'The two tracks',
+      'The switch between the tracks',
+      'Ask',
+      'The chain',
+      'Check 1',
+      'Check 2',
+      'Check 3',
+      'Check 4',
+      'Name the numbers',
+      'Use it, or fail',
+      'Stop',
+      'The cut',
+      'The join'
+    ]);
   });
 });

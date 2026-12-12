@@ -2,6 +2,8 @@ import {http, HttpResponse} from 'msw';
 import {HISTORY, server} from '@__test_support/server';
 import {HTTPError} from '@transport';
 import {Candle} from '../candles';
+import {FeedTrouble} from '../exchange';
+import {MarketAction, marketActions} from '../marketActions';
 import {historyWithTypeScriptAlone} from '../historyWithTypeScriptAlone';
 import {Period} from '../Period';
 
@@ -11,6 +13,13 @@ const historyAnswers = (answer: () => Response): void => {
 };
 const fetchedFor = (signal = new AbortController().signal) =>
   historyWithTypeScriptAlone.periodCandles(HISTORY, 'BTC-USD', 'granularity=60', signal);
+const aRequestForTheHour = () => {
+  const dispatched: MarketAction[] = [];
+  const told: FeedTrouble[] = [];
+  const stop = historyWithTypeScriptAlone.candlesFor(
+    {base: HISTORY, product: 'BTC-USD'}, Period.hour, action => dispatched.push(action), trouble => told.push(trouble));
+  return {dispatched, told, stop};
+};
 const aCandle = (openedAt: number): Candle => ({openedAt, low: 1, high: 3, open: 2, close: 2.5, volume: 1});
 
 describe('the history, with TypeScript alone', () => {
@@ -74,5 +83,42 @@ describe('the history, with TypeScript alone', () => {
     const live = [aCandle(60_000), aCandle(120_000)];
 
     expect(historyWithTypeScriptAlone.mergeLive(fetched, live, Period.hour)).toEqual([fetched[0], ...live]);
+  });
+
+  test('hands the candles that arrive to the store', async () => {
+    historyAnswers(() => HttpResponse.json([[1700000000, 1, 3, 2, 2.5, 1]]));
+    const {dispatched} = aRequestForTheHour();
+
+    await vi.waitFor(() =>
+      expect(dispatched).toEqual([marketActions.candlesArrived(Period.hour, [aCandle(1700000000000)])]));
+  });
+
+  test('records refused candles in the store, and tells the reason', async () => {
+    historyAnswers(() => HttpResponse.json([], {status: 500}));
+    const {dispatched, told} = aRequestForTheHour();
+
+    await vi.waitFor(() => expect(told).toEqual([{type: 'candlesRefused', cause: HTTPError.SERVER_ERROR}]));
+    expect(dispatched).toEqual([marketActions.candlesRefused(Period.hour)]);
+  });
+
+  test('a request we stop hands nothing to the store and tells no trouble', async () => {
+    const asked: string[] = [];
+    let answer = (): void => undefined;
+    const answerHeld = new Promise<void>(resolve => {
+      answer = resolve;
+    });
+    server.use(http.get(candlesAt, async () => {
+      asked.push('asked');
+      await answerHeld;
+      return HttpResponse.json([[1700000000, 1, 3, 2, 2.5, 1]]);
+    }));
+    const {dispatched, told, stop} = aRequestForTheHour();
+    await vi.waitFor(() => expect(asked).toEqual(['asked']));
+
+    stop();
+    answer();
+
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect([...dispatched, ...told]).toEqual([]);
   });
 });
