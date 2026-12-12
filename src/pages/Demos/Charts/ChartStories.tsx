@@ -112,9 +112,8 @@ const PriceStory: FC = () =>
             candle chart at a day, and a chart at the hour, the default, is written as its kind alone.</Says>
         </Words>
         <Codes>
-          <Snippet label="TS" lines={[
-            ...carve.between(useDeskSource, 'choosePeriod: (kind', 'desk.periodChosen(kind, period, seats)}),')
-          ]}/>
+          <Snippet label="TS"
+            lines={carve.between(useDeskSource, 'choosePeriod: (kind', 'desk.periodChosen(kind, period, seats)}),')}/>
         </Codes>
       </Step>
       <Step>
