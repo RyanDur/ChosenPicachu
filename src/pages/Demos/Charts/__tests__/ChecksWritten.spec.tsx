@@ -5,7 +5,7 @@ import {chartPageAt} from '@pages/Demos/__test_support';
 import {openASocket} from '@pages/Demos/Charts/__test_support';
 
 const theSocketPage = chartPageAt('open-a-socket');
-const writtenAlone = chartPageAt('open-a-socket', '?demos-checks=typescript');
+const writtenAlone = chartPageAt('open-a-socket', '?demos-checks=typescript-alone');
 
 beforeEach(() => {
   vi.useFakeTimers({toFake: ['setInterval', 'clearInterval']});

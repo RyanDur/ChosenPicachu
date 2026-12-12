@@ -8,7 +8,7 @@ test('a reader chooses the checks written with TypeScript alone and finds them c
   await page.goto('demos/charts/open-a-socket/');
 
   await pillSwitch(page, chooser).choose('with TypeScript alone');
-  await expect(page).toHaveURL(/[?&]demos-checks=typescript(&|$)/);
+  await expect(page).toHaveURL(/[?&]demos-checks=typescript-alone(&|$)/);
   await page.reload();
   await siteFrame(page).hydrated();
 

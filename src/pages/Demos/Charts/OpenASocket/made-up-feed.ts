@@ -58,7 +58,7 @@ const checksPassedWithTypeScriptAlone = (text: string): number =>
 
 const checksPassedBy: Record<ChecksWritten, (text: string) => number> = {
   maybe: checksPassedWithMaybe,
-  typescript: checksPassedWithTypeScriptAlone
+  'typescript-alone': checksPassedWithTypeScriptAlone
 };
 
 const checksPassed = (text: string, written: ChecksWritten): number => checksPassedBy[written](text);
