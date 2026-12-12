@@ -44,7 +44,7 @@ const told: Record<ChartPart, Told> = {
   },
   [groupTradesIntoBuckets]: {
     says: 'Raw trades arrive too fast to draw. A chart needs one set of numbers for each bucket of time.',
-    minutes: 4
+    minutes: 5
   },
   ...chartKinds.told,
   [theWorkspace]: {
