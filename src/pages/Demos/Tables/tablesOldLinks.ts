@@ -20,11 +20,14 @@ const arrivingAt = (hash: string) => (pathname: string): Path => ({pathname, sea
 
 type StationPlace = Omit<Path, 'search'>;
 
+const theSlicesHeading: StationPlace =
+  {pathname: tableParts.addressOf('the-slices'), hash: `#${tableParts.headingIdOf('the-slices')}`};
+
 const stationed = new Map<string, StationPlace>([
   ...tableParts.inOrder.map((part, index): [string, StationPlace] =>
     [`#${stations.idOf(index + 1)}`, {pathname: tableParts.addressOf(part), hash: ''}]),
-  [`#${stations.idOf(tableParts.count + 1)}`,
-    {pathname: tableParts.addressOf('the-slices'), hash: `#${tableParts.headingIdOf('the-slices')}`}]
+  [`#${stations.idOf(tableParts.count + 1)}`, theSlicesHeading],
+  ['#features-asked-for', theSlicesHeading]
 ]);
 
 const pageForNamedTutorial = (asked: Asked, hash: string): Maybe<Path> => {
