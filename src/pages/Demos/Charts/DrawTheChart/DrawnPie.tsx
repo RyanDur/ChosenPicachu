@@ -121,6 +121,17 @@ const CssListing: FC = () =>
   <AnnotatedListing heading="CSS · what it means, and when we change it">
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
+        '@property --explode-x {', '  syntax: \'<length>\';', '  inherits: true;', '  initial-value: 0px;', '}',
+        '@property --explode-y {', '  syntax: \'<length>\';', '  inherits: true;', '  initial-value: 0px;', '}',
+        '@property --turn {', '  syntax: \'<angle>\';', '  inherits: true;', '  initial-value: 0deg;', '}',
+        '@property --swing {', '  syntax: \'<angle>\';', '  inherits: true;', '  initial-value: -180deg;', '}'
+      ])}/></PieceCode>
+      <PieceNote when={neverChanges}>Gives each custom property the markup sets a type and a starting value: the turn
+        and the swing are angles, and the push out from the center is two lengths. Before the markup sets them, a wedge
+        sits unturned at the center, with its half discs swung a half turn back, out of sight.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
         '.tilted-pie {',
         '  transform: scaleY(0.82);',
         '}'
