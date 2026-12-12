@@ -496,6 +496,18 @@ describe('widths a link gives', () => {
     expect(tableState.widthsOf(given).orNull()).toEqual({a: 3, b: 3, c: 94});
   });
 
+  test('raise a share under its floor with room taken from as many columns as it needs', () => {
+    const given = after(tableActions.widthsGiven({a: 2, b: 8, c: 8, d: 82}, {a: 10, b: 5, c: 5, d: 80}));
+
+    expect(tableState.widthsOf(given).orNull()).toEqual({a: 10, b: 5, c: 5, d: 80});
+  });
+
+  test('become a lone column’s share', () => {
+    const given = after(tableActions.widthsGiven({a: 100}, noFloors));
+
+    expect(tableState.widthsOf(given).orNull()).toEqual({a: 100});
+  });
+
   test('are forgotten when the link that gave them is left', () => {
     const forgotten = after(
       tableActions.widthsGiven({lookback: 13, trades: 40, buys: 47}, noFloors),

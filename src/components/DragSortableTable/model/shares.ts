@@ -54,19 +54,22 @@ const traded = (column: string, neighbor: string, delta: number, floors: ColumnW
 const roomAbove = (floors: ColumnWidths, widths: ColumnWidths) => (column: string): number =>
   widths[column] - floorOf(floors, column);
 
-const roomiestBesides = (column: string, floors: ColumnWidths, widths: ColumnWidths): string => {
+const roomiestGiverBesides = (column: string, room: (column: string) => number, widths: ColumnWidths): Maybe<string> =>
+  Object.keys(widths)
+    .filter(other => other !== column && room(other) > 0)
+    .reduce<Maybe<string>>(
+      (roomiest, other) => some(roomiest.map(found => room(other) > room(found) ? other : found).orElse(other)),
+      nothing());
+
+const raisedToFloor = (floors: ColumnWidths) => (widths: ColumnWidths, column: string): ColumnWidths => {
   const room = roomAbove(floors, widths);
-  return Object.keys(widths)
-    .filter(other => other !== column)
-    .reduce((roomiest, other) => room(other) > room(roomiest) ? other : roomiest);
+  return room(column) >= 0 ? widths : roomiestGiverBesides(column, room, widths)
+    .map(giver => raisedToFloor(floors)(traded(column, giver, -room(column), floors)(widths), column))
+    .orElse(widths);
 };
 
 const raisedToFloors = (floors: ColumnWidths) => (widths: ColumnWidths): ColumnWidths =>
-  Object.keys(widths).reduce((raised, column) => {
-    const room = roomAbove(floors, raised);
-    const giver = roomiestBesides(column, floors, raised);
-    return room(column) < 0 && room(giver) > 0 ? traded(column, giver, -room(column), floors)(raised) : raised;
-  }, widths);
+  Object.keys(widths).reduce(raisedToFloor(floors), widths);
 
 const neighborOf = (apportioned: readonly string[], key: string): string => {
   const index = apportioned.indexOf(key);
