@@ -297,6 +297,28 @@ test.describe('the part Order the rows by a measure in the vanilla world, past t
   });
 });
 
+test.describe('the part Order the rows by a measure in the react world, past the part Move a row', {tag: '@desktop'}, () => {
+  test('orders the rows by the address again after a row on Move a row is carried away and home', async ({page}) => {
+    const [react] = tableWorlds.menuPart;
+    const ordered = await openedOnTwoTrades(page, react);
+    await ordered.sortBy('volume', 'descending');
+    await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+    await partFoot(page).link('Previous: 7. Move a row').click();
+    await siteFrame(page).hydrated();
+    const [rowsMove] = tableWorlds.rowPart.filter(({name}) => name === 'react');
+    const moving = dragSortTable(page, rowsMove.holder(page));
+    const hold = await moving.holdRow(1);
+    await hold.carryTo(moving.row(/^last 15 minutes/));
+    await hold.carryHome();
+    await hold.drop();
+
+    await partFoot(page).link('Next: 8. Order the rows by a measure').click();
+
+    await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+  });
+});
+
 test.describe('the part Order the rows by a measure in the vanilla world, opened on columns the address carries',
   {tag: '@desktop'}, () => {
     test('tells the columns in the address’s order before any press', async ({page}) => {
