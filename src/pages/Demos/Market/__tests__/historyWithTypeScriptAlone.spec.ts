@@ -112,13 +112,21 @@ describe('the history, with TypeScript alone', () => {
       await answerHeld;
       return HttpResponse.json([[1700000000, 1, 3, 2, 2.5, 1]]);
     }));
+    const settled: string[] = [];
+    const noteSettled = (): void => {
+      settled.push('settled');
+    };
+    server.events.on('request:match', noteSettled);
+    onTestFinished(() => {
+      server.events.removeListener('request:match', noteSettled);
+    });
     const {dispatched, told, stop} = aRequestForTheHour();
     await vi.waitFor(() => expect(asked).toEqual(['asked']));
 
     stop();
     answer();
 
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await vi.waitFor(() => expect(settled).toEqual(['settled']));
     expect([...dispatched, ...told]).toEqual([]);
   });
 });
