@@ -1,3 +1,3 @@
-import {widenedColumnsBoot} from './boot';
+import {orderingBoot} from '../../../Frame/Vanilla/ordering';
 
-widenedColumnsBoot.into(document);
+orderingBoot.into(document);

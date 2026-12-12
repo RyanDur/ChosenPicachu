@@ -1,8 +1,12 @@
 import {unconfigured} from '@transport';
 import {arrangements} from '@components/DragSortableTable/model';
 import {exchange, marketActions, marketReads, marketStore} from '@pages/Demos/Market';
-import {dragSortable, framedColumns, framedRowOrder, framedRows, keyOfLookbackNamed} from '../../../Frame/Vanilla';
-import {framedOrdering} from '../../../Frame/Vanilla/ordering';
+import {dragSortable} from '../Eager';
+import {framedColumns} from '../framedColumns';
+import {framedRowOrder} from '../framedRowOrder';
+import {framedRows} from '../framedRows';
+import {keyOfLookbackNamed} from '../keyOfLookbackNamed';
+import {framedOrdering} from './framedOrdering';
 
 const fed = (table: HTMLTableElement): void => {
   const market = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
@@ -25,7 +29,7 @@ const fed = (table: HTMLTableElement): void => {
   framedOrdering.sharedWithThePage(window, table, market);
 };
 
-export const widenedColumnsBoot = {
+export const orderingBoot = {
   into: (document: Document): void =>
     [...document.querySelectorAll('table[data-drag-sortable]')]
       .filter(table => table instanceof HTMLTableElement)

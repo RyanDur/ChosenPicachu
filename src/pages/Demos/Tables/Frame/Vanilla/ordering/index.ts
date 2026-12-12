@@ -1,1 +1,1 @@
-export {framedOrdering} from './framedOrdering';
+export {orderingBoot} from './orderingBoot';
