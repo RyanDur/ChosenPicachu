@@ -245,10 +245,11 @@ const WidenSteps: FC = () => {
             came. When the pointer is coarse, CSS’s word for a finger on a touchscreen, the grip’s room is a fingertip
             wide, and the minimum grows with it.</Says>
           <Says>This part’s table also wears the class <code className="monospaced">widened-columns</code>, and that
-            class’s own sheet replaces those sizes. It gives every column its own share and leaves lookback the rest.
-            At a desk the table takes the exhibit’s width, so how much of a price shows depends on the screen: where
-            vwap’s 12% is narrower than a price of five digits and cents, it opens cut short, and the trader has a
-            reason to reach for the handle. Under a finger it holds the table at least 91.5rem wide.</Says>
+            class’s own sheet gives every column its own share and leaves lookback the rest. At a desk the table keeps
+            the minimum from <code className="monospaced">still-table.css</code> and otherwise takes the exhibit’s
+            width, so how much of a price shows depends on the screen: where vwap’s 12% is narrower than a price of
+            five digits and cents, it opens cut short, and the trader has a reason to reach for the handle. Under a
+            finger the class’s sheet replaces that minimum and holds the table at least 91.5rem wide.</Says>
           {ledgerCodes[world]}
         </Reveal>
       </Step>
