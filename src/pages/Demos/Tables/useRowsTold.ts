@@ -1,11 +1,12 @@
-import {useControls} from '../Controls';
+import {marketSlice} from '../Market';
 import {useMarketRead} from '../Market/Trading';
-import {frameHeard, useFramedTableTold} from './Frame';
+import {frameHeard} from './Frame';
 import {RowsTold, rowsTold} from './rows-told';
+import {useStoodFrame} from './useStoodFrame';
+
+const framesFirstRows = rowsTold.of(marketSlice.initial);
 
 export const useRowsTold = (): RowsTold => {
-  const {world} = useControls();
-  const {heard} = useFramedTableTold();
   const told = useMarketRead(rowsTold.of);
-  return world === 'vanilla' && frameHeard.hasStood(heard) ? frameHeard.rowsIn(heard).orElse(told) : told;
+  return useStoodFrame().map(heard => frameHeard.rowsIn(heard).orElse(framesFirstRows)).orElse(told);
 };
