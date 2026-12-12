@@ -10,6 +10,7 @@ export type TableContext = TableView & {
 export type ColumnMoved = {readonly column: string; readonly to: number};
 export type ColumnLanded = {readonly column: string; readonly order: readonly string[]};
 export type RowMoved = {readonly row: string; readonly to: number; readonly standing: readonly string[]};
+export type RowLanded = {readonly row: string; readonly standing: readonly string[]};
 export type Sorted = {readonly column: string; readonly direction: Maybe<Direction>};
 
 export type HeaderEvents = {
@@ -20,6 +21,7 @@ export type HeaderEvents = {
 
 export type BodyEvents = {
   readonly onRowMoved?: (moved: RowMoved) => void;
+  readonly onRowLanded?: (landed: RowLanded) => void;
 };
 
 export const tableContexts = {

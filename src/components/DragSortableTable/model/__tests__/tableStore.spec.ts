@@ -6,6 +6,7 @@ import {Direction} from '../sorting';
 import {tableReducer} from '../reducer';
 import {tableState} from '../table-state';
 import {arrangements} from '../arrangement';
+import {tableReads} from '../reads';
 
 const noFloors = {};
 
@@ -184,6 +185,27 @@ describe('a lift', () => {
 
     expect(walked.report).toBeDefined();
     expect(lifted.report).toBeUndefined();
+  });
+});
+
+describe('a held row', () => {
+  const standing = ['minute', 'hour', 'session'];
+  const rowHeights = {minute: 40, hour: 40, session: 40};
+  const lifted = tableReducer(tableState.resting, tableActions.lifted({axis: 'row', held: 'session'}, {
+    survey: {left: 0, top: 0, width: 360, height: 120, columnWidths: {}, rowHeights},
+    box: {x: 0, y: 80, width: 360},
+    at: {x: 10, y: 100}
+  }));
+  const landingOf = (shown: readonly string[]): readonly string[] =>
+    tableReads.rowDrag('session')({state: lifted, columns: [], rows: []})
+      .mBind(held => tableState.rowLanding(held, shown)).orElse([]);
+
+  test('lands on the order the page shows once it stands somewhere new', () => {
+    expect(landingOf(['session', 'minute', 'hour'])).toEqual(['session', 'minute', 'hour']);
+  });
+
+  test('lands nowhere when the page shows the order it was lifted from', () => {
+    expect(landingOf(standing)).toEqual([]);
   });
 });
 

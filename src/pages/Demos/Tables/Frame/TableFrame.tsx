@@ -13,6 +13,7 @@ import {tableTold} from '../table-told';
 import {rowsToldMessage} from '../rowsToldMessage';
 import {choicesMessage, Chose} from '../choicesMessage';
 import {chosenColumns, ColumnsChosen} from '../chosenColumns';
+import {chosenRows, RowsChosen} from '../chosenRows';
 import {choicesAppliedMessage} from '../choicesAppliedMessage';
 import {useChosenForTheTable} from '../useChosenForTheTable';
 import {columnOrder} from '../columnOrder';
@@ -22,6 +23,7 @@ import {rowOrder} from '../rowOrder';
 import {rowsMovedMessage} from '../rowsMovedMessage';
 import {useRowOrder} from '../useRowOrder';
 import {useOrderTraversed} from '../useOrderTraversed';
+import {useRowsTraversed} from '../useRowsTraversed';
 import './TableFrame.css';
 
 const millisecondsTheFrameHasToApplyTheChoices = 1000;
@@ -39,7 +41,7 @@ const measured = (body: HTMLElement, dispatch: (change: TableFrameChange) => voi
 export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const chosenForTheTable = useChosenForTheTable();
   const dispatchHeard = useFramedTableTold().dispatch;
-  const {title, assembled, movesColumns} = useContext(TableFrameSource);
+  const {title, assembled, movesColumns, movesRows} = useContext(TableFrameSource);
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
   const [{frameMarkup, frame, body, height, waitingForTheFrame}, dispatch] =
@@ -85,7 +87,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     return () => page.removeEventListener('message', hearing);
   }).orElse(() => undefined), [frame, dispatchHeard, page, keepFramedLanding, keepFramedRows]);
 
-  const tellTheFrame = useCallback((told: Chose | ColumnsChosen): void => {
+  const tellTheFrame = useCallback((told: Chose | ColumnsChosen | RowsChosen): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
       framed.postMessage(told, page.origin));
   }, [frame, body, page]);
@@ -99,6 +101,11 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       tellTheFrame(chosenColumns.telling(columnOrder.writtenFrom(traversed)));
     }
   }, [tellTheFrame, movesColumns]));
+  useRowsTraversed(useCallback(traversed => {
+    if (movesRows) {
+      tellTheFrame(chosenRows.telling(rowOrder.writtenFrom(traversed)));
+    }
+  }, [tellTheFrame, movesRows]));
 
   const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
 

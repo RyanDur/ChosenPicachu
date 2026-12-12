@@ -10,5 +10,6 @@ export const liveFrame = {
     asyncResult(import('./assemble'));
   },
   assembled,
-  movesColumns: true
+  movesColumns: true,
+  movesRows: false
 };

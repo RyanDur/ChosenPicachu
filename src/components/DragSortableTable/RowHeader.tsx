@@ -4,13 +4,13 @@ import {classes} from '@components';
 import {useBodyEvents} from './useBodyEvents';
 import {useTableDispatch} from './useTableDispatch';
 import {useTableRead} from './useTableRead';
-import {Grab, Moving, PixelSizes, arrows, RowDrag, Survey, tableActions, tableReads, survey, looks, travel, lifting} from './model';
+import {Grab, Moving, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState, survey, looks, travel, lifting} from './model';
 import {RowGrip} from './RowGrip';
 import './motion.css';
 
 export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; label: string}> = ({column, row, label, className, ...th}) => {
   const dispatch = useTableDispatch();
-  const {onRowMoved} = useBodyEvents();
+  const {onRowMoved, onRowLanded} = useBodyEvents();
   const order = useTableRead(tableReads.order);
   const columnCarried = useTableRead(tableReads.columnHeld(column));
   const carried = useTableRead(tableReads.rowHeld(row));
@@ -26,10 +26,14 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   const seat = columnSeat.or(() => rowSeat);
   const drift = columnDrift.or(() => rowDrift);
 
+  const landed = (landing: readonly string[]): void => {
+    maybe(onRowLanded).map(tellLanded => tellLanded({row, standing: landing}));
+  };
   const nudged = (to: number, heights: PixelSizes): void =>
     dispatch(tableActions.rowWalkedTo({row, label}, to, heights, standing));
   const arrived = (to: number): void => {
     maybe(onRowMoved).map(tellMoved => tellMoved({row, to, standing}));
+    landed(arrangements.movedTo(standing, row, to));
   };
   const beside = (neighbor: string, bounds: Survey): void => {
     const to = standing.indexOf(neighbor);
@@ -43,6 +47,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
     travel.eager(survey.rowUnder(standing, held.survey), row, neighbor => beside(neighbor, held.survey))(moving);
   };
   const release = (): void => {
+    drag.mBind(held => tableState.rowLanding(held, standing)).map(landed);
     settling.map(settled => dispatch(tableActions.dropped({axis: 'row', held: row}, settled, {name: label, order: standing})));
   };
 

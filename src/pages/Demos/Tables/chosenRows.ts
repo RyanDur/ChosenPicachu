@@ -2,7 +2,7 @@ import * as schema from 'schemawax';
 import {maybe, Maybe} from '@ryandur/sand';
 import {rowOrder} from './rowOrder';
 
-type RowsChosen = {readonly type: 'readerChose'; readonly chose: {readonly rows: string}};
+export type RowsChosen = {readonly type: 'readerChose'; readonly chose: {readonly rows: string}};
 
 const message: schema.Decoder<RowsChosen> = schema.object({
   required: {
@@ -13,4 +13,6 @@ const message: schema.Decoder<RowsChosen> = schema.object({
 
 const heard = (posted: unknown): Maybe<string> => maybe(message.decode(posted)).map(({chose}) => chose.rows);
 
-export const chosenRows = {heard};
+const telling = (rows: string): RowsChosen => ({type: 'readerChose', chose: {rows}});
+
+export const chosenRows = {heard, telling};

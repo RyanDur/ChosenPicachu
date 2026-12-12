@@ -98,5 +98,39 @@ for (const stage of tableWorlds.rowPart) {
       await expect.poll(() => table.rowOrder())
         .toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour']);
     });
+
+    test('takes a drag past four rows back in one Back', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      const hold = await table.holdRow(5);
+      await hold.carryTo(table.row(/^this minute/));
+      await hold.drop();
+      await expect(page).toHaveURL(/[?&]demos-rows=session,minute,five-minutes,fifteen-minutes,hour(&|$)/);
+
+      await page.goBack();
+
+      await expect.poll(() => table.rowOrder()).toEqual(tradersRows);
+    });
+
+    test('takes a key move back on Back', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      await table.moveRowByKey(5, 'ArrowUp');
+      await expect(page).toHaveURL(/[?&]demos-rows=minute,five-minutes,fifteen-minutes,session,hour(&|$)/);
+
+      await page.goBack();
+
+      await expect.poll(() => table.rowOrder()).toEqual(tradersRows);
+    });
+
+    test('writes nothing for a drag that ends where it started', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      const hold = await table.holdRow(3);
+      await hold.drop();
+      await table.moveRowByKey(3, 'ArrowUp');
+      await expect(page).toHaveURL(/[?&]demos-rows=minute,fifteen-minutes,five-minutes,hour,session(&|$)/);
+
+      await page.goBack();
+
+      await expect(page).not.toHaveURL(/[?&]demos-rows=/);
+    });
   });
 }

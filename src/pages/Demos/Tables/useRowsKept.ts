@@ -1,10 +1,11 @@
-import {useEffect} from 'react';
+import {useCallback, useEffect} from 'react';
 import {useLocation} from 'react-router';
-import {RowMoved} from '@components/DragSortableTable';
+import {RowLanded, RowMoved} from '@components/DragSortableTable';
 import {arrangements} from '@components/DragSortableTable/model';
 import {useMarketDispatch} from '../Market/Trading';
 import {useReaderArrived} from './useReaderArrived';
 import {useRowOrder} from './useRowOrder';
+import {useRowsTraversed} from './useRowsTraversed';
 
 export const useRowsKept = () => {
   const dispatch = useMarketDispatch();
@@ -19,10 +20,10 @@ export const useRowsKept = () => {
     }
   }, [dispatch, order, arrived, key]);
 
+  useRowsTraversed(useCallback(traversed => dispatch(arrangements.rowsGiven(traversed)), [dispatch]));
+
   return {
-    moved: ({row, to, standing}: RowMoved) => {
-      dispatch(arrangements.rowMoved(row, to, standing));
-      keepLanding(arrangements.movedTo(standing, row, to));
-    }
+    moved: ({row, to, standing}: RowMoved) => dispatch(arrangements.rowMoved(row, to, standing)),
+    landed: ({standing: landing}: RowLanded) => keepLanding(landing)
   };
 };
