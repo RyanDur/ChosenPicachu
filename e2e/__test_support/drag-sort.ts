@@ -38,7 +38,8 @@ const held = async (page: Page, grip: Locator, along: 'x' | 'y', pressedAt: (gri
   return {
     carryTo: async to => {
       const box = await boxOf(to);
-      await moveTo(along === 'x' ? {x: box.x + box.width * 0.8, y: home.y} : {x: home.x, y: box.y + box.height * 0.8});
+      const into = (start: number, length: number, from: number): number => start + length * (start < from ? 0.2 : 0.8);
+      await moveTo(along === 'x' ? {x: into(box.x, box.width, home.x), y: home.y} : {x: home.x, y: into(box.y, box.height, home.y)});
     },
     carryHome: () => moveTo(home),
     drop: () => page.mouse.up(),
