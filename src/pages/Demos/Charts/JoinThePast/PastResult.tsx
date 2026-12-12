@@ -2,10 +2,12 @@ import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {ResultLine} from '../../Exhibit';
 import {useFeed} from '../OpenASocket';
+import {RequestWritten} from '../../ReaderSettings';
 import {thePast} from './the-past';
 
-const fetchedSays = (arrived: number): string => {
-  const {fetchedCount, liveCount, meetAt} = thePast.joined(thePast.seeds.fetched, arrived);
+const fetchedSays = (arrived: number, requestWritten: RequestWritten): string => {
+  const {fetchedCount, liveCount, meetAt} =
+    thePast.joined(thePast.seeds[requestWritten].fetched, arrived, requestWritten);
   const fetchedCandles = fetchedCount === 1 ? '1 fetched candle' : `${fetchedCount} fetched candles`;
   return fetchedCount === 0
     ? `The fetched candles have all left the drawing. All ${thePast.shown} candles are live.`
@@ -13,14 +15,16 @@ const fetchedSays = (arrived: number): string => {
       .map(openedAt => ` They meet at ${thePast.clockTime(openedAt)}.`).orElse('')}`;
 };
 
-const notFetchedSays = (arrived: number): string =>
-  `${thePast.joined(thePast.seeds['not-fetched'], arrived).liveCount} live candles. Nothing before them has been `
+const notFetchedSays = (arrived: number, requestWritten: RequestWritten): string =>
+  `${thePast.joined(thePast.seeds[requestWritten]['not-fetched'], arrived, requestWritten).liveCount} live candles. Nothing before them has been `
   + 'fetched.';
 
 const WhatTheDrawingShows: FC = () => {
-  const pastFetched = useControls().past === 'fetched';
+  const {past, requestWritten} = useControls();
   const [{arrived}] = useFeed();
-  return <p className="paragraph bold">{pastFetched ? fetchedSays(arrived) : notFetchedSays(arrived)}</p>;
+  return <p className="paragraph bold">{past === 'fetched'
+    ? fetchedSays(arrived, requestWritten)
+    : notFetchedSays(arrived, requestWritten)}</p>;
 };
 
 export const PastResult: FC = () => {

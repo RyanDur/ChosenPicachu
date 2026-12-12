@@ -13,13 +13,13 @@ describe('the join of the past to the live trades', () => {
   test('a fetched candle older than the hour is neither drawn nor called dropped', () => {
     const olderThanTheHour = fetchedBefore(62);
 
-    expect(thePast.joined([olderThanTheHour], nineMessagesArrived).minutes.map(({candle}) => candle))
+    expect(thePast.joined([olderThanTheHour], nineMessagesArrived, 'async-result').minutes.map(({candle}) => candle))
       .not.toContain(olderThanTheHour);
   });
 
   test('counts only the fetched candles the drawing keeps', () => {
     const tenMinutesBefore = Array.from({length: 10}, (_, minute) => fetchedBefore(10 - minute));
 
-    expect(thePast.joined(tenMinutesBefore, nineMessagesArrived).fetchedCount).toBe(4);
+    expect(thePast.joined(tenMinutesBefore, nineMessagesArrived, 'async-result').fetchedCount).toBe(4);
   });
 });

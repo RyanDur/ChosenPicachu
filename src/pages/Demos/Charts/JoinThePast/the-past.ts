@@ -1,6 +1,7 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import {Candle, candles, Period, periods} from '@pages/Demos/Market';
-import {Past} from '../../ReaderSettings';
+import {unions} from '@components/unions';
+import {Candle, candles, coinbaseHistory, historyWithTypeScriptAlone, Period, periods} from '@pages/Demos/Market';
+import {Past, RequestWritten} from '../../ReaderSettings';
 import {madeUpFeed} from '../OpenASocket';
 
 export type Minute = {
@@ -20,27 +21,47 @@ const bucketMilliseconds = periods.bucketMilliseconds[thePeriod];
 const shown = 7;
 type Prices = Pick<Candle, 'open' | 'high' | 'low' | 'close'>;
 
-const fetchedCandle = (minutesFromTheOpening: number, prices: Prices): Candle =>
-  ({openedAt: madeUpFeed.opening + minutesFromTheOpening * bucketMilliseconds, ...prices, volume: 1});
+const historyRow = (minutesFromTheOpening: number, {open, high, low, close}: Prices): readonly number[] =>
+  [(madeUpFeed.opening + minutesFromTheOpening * bucketMilliseconds) / 1000, low, high, open, close, 1];
 
-const fetchedCandles: readonly Candle[] = [
-  fetchedCandle(-4, {open: 98, high: 101, low: 97, close: 100}),
-  fetchedCandle(-3, {open: 100, high: 102, low: 99, close: 99}),
-  fetchedCandle(-2, {open: 99, high: 100, low: 96, close: 97}),
-  fetchedCandle(-1, {open: 97, high: 101, low: 97, close: 100}),
-  fetchedCandle(0, {open: 100, high: 104, low: 100, close: 103}),
-  fetchedCandle(1, {open: 103, high: 105, low: 101, close: 102})
+const madeUpHistory: unknown = [
+  historyRow(1, {open: 103, high: 105, low: 101, close: 102}),
+  historyRow(0, {open: 100, high: 104, low: 100, close: 103}),
+  historyRow(-1, {open: 97, high: 101, low: 97, close: 100}),
+  historyRow(-2, {open: 99, high: 100, low: 96, close: 97}),
+  historyRow(-3, {open: 100, high: 102, low: 99, close: 99}),
+  historyRow(-4, {open: 98, high: 101, low: 97, close: 100})
 ];
+
+const readWith: Record<RequestWritten, (body: unknown) => readonly Candle[]> = {
+  'async-result': body =>
+    maybe(coinbaseHistory.HistoryRowsDecoder.decode(body)).map(coinbaseHistory.toCandles).orElse([]),
+  'typescript-alone': body => unions.caseOf(historyWithTypeScriptAlone.rows(body), 'kind', {
+    succeeded: ({value}): readonly Candle[] => coinbaseHistory.toCandles(value),
+    failed: (): readonly Candle[] => []
+  })
+};
 
 const liveCandlesFrom = (arrived: number): readonly Candle[] =>
   candles.bucketTrades(madeUpFeed.tradesAmong(arrived), bucketMilliseconds);
 
-const seeds: Record<Past, readonly Candle[]> = {'fetched': fetchedCandles, 'not-fetched': []};
+const seedsWrittenWith = (requestWritten: RequestWritten): Record<Past, readonly Candle[]> =>
+  ({'fetched': readWith[requestWritten](madeUpHistory), 'not-fetched': []});
 
-const joined = (seed: readonly Candle[], arrived: number): Joined => {
+const seeds: Record<RequestWritten, Record<Past, readonly Candle[]>> = {
+  'async-result': seedsWrittenWith('async-result'),
+  'typescript-alone': seedsWrittenWith('typescript-alone')
+};
+
+const joinWith: Record<RequestWritten, typeof candles.mergeLive> = {
+  'async-result': candles.mergeLive,
+  'typescript-alone': historyWithTypeScriptAlone.mergeLive
+};
+
+const joined = (seed: readonly Candle[], arrived: number, requestWritten: RequestWritten): Joined => {
   const liveCandles = liveCandlesFrom(arrived);
   const meetAt = maybe(liveCandles[0]).map(({openedAt}) => openedAt);
-  const kept = candles.mergeLive(seed, liveCandles, thePeriod).slice(-shown);
+  const kept = joinWith[requestWritten](seed, liveCandles, thePeriod).slice(-shown);
   const drawnAt = (openedAt: number): boolean => kept.some(candle => candle.openedAt === openedAt);
   const dropped = meetAt
     .map(firstLiveOpenedAt => seed.filter(({openedAt}) => openedAt >= firstLiveOpenedAt && drawnAt(openedAt)))

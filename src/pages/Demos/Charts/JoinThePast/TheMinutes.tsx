@@ -8,7 +8,8 @@ import {minuteWords} from './minuteWords';
 
 export const TheMinutes: FC = () => {
   const [{arrived}] = useFeed();
-  const {minutes} = thePast.joined(thePast.seeds[useControls().past], arrived);
+  const {past, requestWritten} = useControls();
+  const {minutes} = thePast.joined(thePast.seeds[requestWritten][past], arrived, requestWritten);
   const barId = useId();
   return <figure className="little-window card hairline-outline rounded-corners">
     <figcaption id={barId} className="little-bar caption uppercase field hairline-rule-below">One box for each minute ·
