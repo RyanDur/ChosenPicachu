@@ -192,7 +192,7 @@ export const DrawnPie: FC = () => {
     <WorkingCode paths={['src/pages/Demos/Charts/Pie/pie-shapes.ts', 'src/pages/Demos/Charts/Pie/PieWedges.tsx']}/>
     <Verdict>{`Bought is ${totals.bought} of the ${totals.bought + totals.sold} bitcoin traded, so its wedge is ${
       sweep(bought)} degrees of the turn.`}</Verdict>
-    <p className="paragraph">The figures over and under the drawing are whole percentages. The bought share is
+    <p className="paragraph">The percentages above and below the drawing are whole numbers. The bought share is
       rounded, and the sold share is whatever is left of 100, so the two always add up to 100.</p>
     <p className="paragraph">The first rotation runs from a half turn back, which hides the half disc, to zero, which
       shows all of it. The second runs from zero up to a half turn. Nothing here is a path worked out from sine and

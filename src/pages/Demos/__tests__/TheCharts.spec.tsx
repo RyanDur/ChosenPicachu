@@ -546,7 +546,7 @@ describe('a list of charts', () => {
 
       await demoPage.followIn(story, 'part 1');
 
-      expect(await demoPage.findSays(/^The figures over and under the drawing are whole percentages\./)).toBeVisible();
+      expect(await demoPage.findSays(/^The percentages above and below the drawing are whole numbers\./)).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=pie'));
     });
 
