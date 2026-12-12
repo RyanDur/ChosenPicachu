@@ -1,4 +1,3 @@
-import {matchOn} from '@ryandur/sand';
 import {store} from '@components/store';
 import type {Paints} from '@page';
 import {Checked, checked} from './checked';
@@ -8,11 +7,7 @@ import {FeedTrouble, Subscription} from './exchange';
 import {batchedPerFrame} from './frameBatch';
 import {MarketAction, marketActions} from './marketActions';
 
-const connections = ['opening', 'open', 'stopped'] as const;
-
-export type Connection = typeof connections[number];
-
-const matchConnection = matchOn([...connections]);
+export type Connection = 'opening' | 'open' | 'stopped';
 
 type ConnectionChange = {readonly type: 'opened'} | {readonly type: 'stopped'};
 
@@ -46,18 +41,19 @@ const streamOn = (socket: WebSocket, product: string, paints: Paints, dispatch: 
     if (checked.kind === 'passed') arriving.hold(checked.value);
   });
   socket.addEventListener('close', () => {
-    matchConnection(connection.state, {
-      opening: (): void => {
+    const closed: Record<Connection, () => void> = {
+      opening: () => {
         dispatch(marketActions.feedFailed());
         onTrouble({type: 'handshakeRefused'});
       },
-      open: (): void => {
+      open: () => {
         arriving.handOver();
         dispatch(marketActions.feedFailed());
         onTrouble({type: 'hungUp'});
       },
-      stopped: (): void => undefined
-    });
+      stopped: () => undefined
+    };
+    closed[connection.state]();
   });
   return () => {
     connection.dispatch(stopped());
