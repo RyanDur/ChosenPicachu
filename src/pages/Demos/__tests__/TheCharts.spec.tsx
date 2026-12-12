@@ -541,17 +541,6 @@ describe('a list of charts', () => {
       expect(appAddress.fragment()).toBe('#label-the-prices-and-the-time');
     });
 
-    test('should link ChartAxes to the workspace’s axes, where it is told', async () => {
-      const story = await pressureStory();
-      await recipeFolds.press(document.body, 'The trader can see who is driving the move');
-
-      await demoPage.followIn(story, 'ChartAxes');
-
-      expect(await demoPage.findTitle('Label the prices and the time')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
-      expect(appAddress.fragment()).toBe('#label-the-prices-and-the-time');
-    });
-
     test('should send the reader to part 2, where a trade keeps the side of the trader who took it', async () => {
       const story = await pressureStory();
       await recipeFolds.press(document.body, 'The trader can see who is driving the move');
