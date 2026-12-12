@@ -82,6 +82,17 @@ test.describe('the part Order the rows by a measure in the vanilla world, its fr
     await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
     await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${tradersRows}.`);
   });
+
+  test('tells a sort made in the reloaded frame', async ({page}) => {
+    const table = await openedOnTwoTrades(page, tableWorlds.menuPartInVanilla);
+    await table.sortBy('volume', 'descending');
+    await frameOf(tableWorlds.card(page).vanillaFrameShown).reload();
+    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
+
+    await table.sortBy('volume', 'descending');
+
+    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+  });
 });
 
 test.describe('the part Order the rows by a measure in the vanilla world, opened on columns the address carries',
