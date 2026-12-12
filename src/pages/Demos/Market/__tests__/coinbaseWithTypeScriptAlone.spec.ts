@@ -1,10 +1,10 @@
 import {nonTradeFrame, tradeFrame, tradeFrameWith} from '@pages/Demos/__test_support/feed';
-import {Checked} from '../checked';
+import {Track} from '../tracks';
 import {coinbase, Trade} from '../coinbase';
 import {coinbaseWithTypeScriptAlone} from '../coinbaseWithTypeScriptAlone';
 
-const keptWithTypeScriptAlone = (checked: Checked<Trade>): Trade | null =>
-  checked.kind === 'passed' ? checked.value : null;
+const keptWithTypeScriptAlone = (track: Track<Trade>): Trade | null =>
+  track.kind === 'passed' ? track.held : null;
 
 const keptByBoth = (raw: string): {withMaybe: Trade | null; withTypeScriptAlone: Trade | null} => ({
   withMaybe: coinbase.decodeTrade(raw).orNull(),
