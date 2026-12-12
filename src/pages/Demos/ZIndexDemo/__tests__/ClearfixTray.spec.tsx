@@ -9,6 +9,28 @@ const howPosition = 'z-index/how-position-places-a-box';
 const title = 'How position places a box';
 
 describe('the clearfix tray, in where Second goes', () => {
+  test('should say once, under both its listings, that they were written for the page while Second is in the flow',
+    async () => {
+      render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
+      await explanation.part(title);
+
+      expect(clearfixTray.listingsRead()).toEqual([
+        'a listing', 'Written for this page', 'a listing from the site',
+        'a listing', 'a listing', 'Written for this page'
+      ]);
+    });
+
+  test('should say its markup was written for the page, above the style sheet taken from the site, once Second floats',
+    async () => {
+      render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=float')}/>);
+      await explanation.part(title);
+
+      expect(clearfixTray.listingsRead()).toEqual([
+        'a listing', 'Written for this page', 'a listing from the site',
+        'a listing', 'Written for this page', 'a listing from the site'
+      ]);
+    });
+
   test('should mark the sample once the reader steps to float, where nothing was marked before', async () => {
     render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
     await explanation.part(title);

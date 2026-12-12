@@ -74,6 +74,18 @@ describe('a code sample', () => {
     expect(codeSample.source()).toBe('');
   });
 
+  test('should say a sample was written for the page when the exhibit asks it to', () => {
+    render(<Snippet label="CSS" lines={[lines.plain('.fold {'), lines.plain('}')]} saysWritten/>);
+
+    expect(codeSample.source()).toBe('Written for this page, not taken from the site’s code.');
+  });
+
+  test('should name only the file a sample was taken from, even when the exhibit asks it to say it was written', () => {
+    render(<Snippet label="TS" lines={carve.between(store, 'export const store', 'export const more')} saysWritten/>);
+
+    expect(codeSample.source()).toBe('Demos/store.ts on GitHub');
+  });
+
   test('should say a sample carved from the page’s exhibit was taken from it', () => {
     render(<Snippet label="TS" lines={lines.fromTheExhibit(carve.between(store, 'export const store', 'export const more'))}/>);
 

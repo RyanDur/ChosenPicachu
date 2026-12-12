@@ -7,6 +7,21 @@ import {questionThatHoldsThePage} from '@pages/Demos/ZIndexDemo/__test_support';
 const aModal = 'z-index/a-modal-with-the-dialog-element';
 
 describe('the question that holds the page, in a modal with the dialog element', () => {
+  test('should say its markup was written for the page while the reader opens the dialog with command="show-modal"',
+    async () => {
+      render(<TestApp at={demosAt(aModal)}/>);
+
+      expect(await questionThatHoldsThePage.listingsRead()).toEqual(['a listing', 'Written for this page']);
+    });
+
+  test('should say once, under its markup and its script, that both were written for the page while it opens with show()',
+    async () => {
+      render(<TestApp at={demosAt(aModal, '?demos-opens-with=show')}/>);
+
+      expect(await questionThatHoldsThePage.listingsRead())
+        .toEqual(['a listing', 'a listing', 'Written for this page']);
+    });
+
   test('a dialog saved with the old name for how it opens opens that way, and reads with the new name', async () => {
     render(<TestApp at={demosAt(aModal, '?opens-with=show')}/>);
 
