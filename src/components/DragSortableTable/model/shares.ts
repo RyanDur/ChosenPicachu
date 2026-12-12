@@ -18,11 +18,26 @@ const controlsWidth = (header: Element): number => {
     pixels(borderInlineStartWidth) + pixels(borderInlineEndWidth);
 };
 
+const paddedWidth = (header: Element): number => {
+  const {paddingInlineStart, paddingInlineEnd, borderInlineStartWidth, borderInlineEndWidth} = getComputedStyle(header);
+  return pixels(paddingInlineStart) + pixels(paddingInlineEnd) + pixels(borderInlineStartWidth) +
+    pixels(borderInlineEndWidth);
+};
+
+type HeaderRoom = {readonly controls: number; readonly padded: number};
+
+const floorShare = ({controls, padded}: HeaderRoom, total: number): number =>
+  Math.max(controls, padded) / (total || 1) * 100;
+
 const measuredFloors = (keys: readonly string[], table: HTMLTableElement): ColumnWidths => {
   const headers = [...table.querySelectorAll('thead th')];
   const total = headers.reduce((sum, header) => sum + header.getBoundingClientRect().width, 0);
-  return keys.reduce<ColumnWidths>((floors, key, at) =>
-    ({...floors, [key]: maybe(headers[at]).map(controlsWidth).orElse(0) / (total || 1) * 100}), {});
+  return keys.reduce<ColumnWidths>((floors, key, at) => ({
+    ...floors,
+    [key]: maybe(headers[at])
+      .map(header => floorShare({controls: controlsWidth(header), padded: paddedWidth(header)}, total))
+      .orElse(0)
+  }), {});
 };
 
 const floorOf = (floors: ColumnWidths, column: string): number => Math.max(SLIMMEST, maybe(floors[column]).orElse(0));
@@ -86,6 +101,7 @@ const resizeArrowLifted = (ended: () => void) =>
 export const shares = {
   measuredWidths,
   measuredFloors,
+  floorShare,
   traded,
   neighborOf,
   sought,
