@@ -60,7 +60,9 @@ const CandlesScaled: FC = () => <>
     <PieceNote when="Runs each time a trade arrives.">Turns each candle into its shapes in the drawing. The highest high
       lands at the top and the lowest low at the bottom. The body runs from the open to the close, and the wick from
       the high to the low. A body is never less than one unit tall, so a candle that closed where it opened still
-      shows. When every price is the same, the candles sit across the middle.</PieceNote>
+      shows. When every price is the same, the candles sit across the middle. A candle’s look comes from the site’s
+      shared style sheet. The chart’s own style sheet keeps only what is not a look: the chart’s size and the wick’s
+      hairline width.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const volumes = (')}/></PieceCode>
