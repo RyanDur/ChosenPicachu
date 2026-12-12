@@ -61,7 +61,9 @@
     @media (pointer: fine) {
       min-width: 74.6rem;
     }
+  }
 
+  :where(.fancy-table:has(.menu-toggle)) {
     .lookback { width: 20.51%; }
     .trades { width: 13.4%; }
     .buys { width: 11.93%; }
