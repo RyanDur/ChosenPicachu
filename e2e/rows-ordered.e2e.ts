@@ -163,6 +163,35 @@ for (const stage of tableWorlds.menuPart) {
         await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${tradersRows}.`);
       });
 
+      test('writes nothing when reset is chosen with nothing sorted', async ({page}) => {
+        await page.goto('/ChosenPicachu/demos/tables/');
+        const table = await openedOnTwoTrades(page, stage);
+        await table.sortBy('volume', 'reset');
+        await table.sortBy('trades', 'descending');
+        await expect(page).toHaveURL(/[?&]demos-ordered=trades,descending(&|$)/);
+        await page.goBack();
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
+
+        await page.goBack();
+
+        await expect(page).toHaveURL(/\/demos\/tables\/$/);
+      });
+
+      test('writes nothing when the direction showing is chosen again', async ({page}) => {
+        const table = await openedOnTwoTrades(page, stage);
+        await table.sortBy('volume', 'descending');
+        await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+        await table.sortBy('volume', 'descending');
+        await table.sortBy('trades', 'descending');
+        await expect(page).toHaveURL(/[?&]demos-ordered=trades,descending(&|$)/);
+        await page.goBack();
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+
+        await page.goBack();
+
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
+      });
+
       test('forgets the ordering when a row moves by its grip, and keeps the order that was showing', async ({page}) => {
         const table = await openedOnTwoTrades(page, stage);
         await table.sortBy('volume', 'descending');
