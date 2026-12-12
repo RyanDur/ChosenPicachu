@@ -19,6 +19,14 @@ describe('the shares vocabulary', () => {
     expect(shares.soughtTrade(grip, 240, first.carried)).toEqual({delta: 10, carried: 20});
   });
 
+  it('floors a column at its header\'s padding, where its controls sit, when that is wider than the controls', () => {
+    expect(shares.floorShare({controls: 48, padded: 66}, 800)).toBe(8.25);
+  });
+
+  it('floors a column at its controls when a finger needs more than the padding', () => {
+    expect(shares.floorShare({controls: 88, padded: 15}, 800)).toBe(11);
+  });
+
   it('speaks the resize announcement, with the share once the ledger exists', () => {
     expect(shares.resizeLabel('trades', some(24.4))).toBe('resize trades, 24%');
     expect(shares.resizeLabel('trades', nothing())).toBe('resize trades');
