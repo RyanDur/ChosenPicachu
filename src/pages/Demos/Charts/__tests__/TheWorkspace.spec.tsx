@@ -59,6 +59,14 @@ describe('the workspace part', () => {
       .toContainEqual(['state', whyThePopoverWins]);
   });
 
+  test('should send the reader from the period menu’s piece to the z-index part that teaches the popover', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    await theWorkspacePart.followInListing('Why the popover wins');
+
+    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('z-index/why-the-popover-wins'));
+  });
+
   test('should link the dials it glosses to the accordions tab, which teaches them', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
