@@ -7,7 +7,7 @@ export type Stage = {name: string; at: string; holder: (page: Page) => Locator |
 
 const tablesCard = (page: Page) => {
   const card = page.getByRole('region', {name: 'live aggregations'});
-  const vanillaFrameShown = card.getByTitle('the living table, in vanilla');
+  const vanillaFrameShown = page.getByTitle(/, in vanilla$/);
   const vanillaFrame = vanillaFrameShown.contentFrame();
   return {
     card,
