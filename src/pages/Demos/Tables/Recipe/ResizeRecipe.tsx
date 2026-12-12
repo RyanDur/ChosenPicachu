@@ -92,7 +92,7 @@ const handleSays: Record<World, ReactNode> = {
     exists its label states the <Term word="share">share</Term> too.{labelHoldsItsShare} It pins itself to the
     header’s end edge. The button is a grid container whose only item is the 8px line
     its <code className="monospaced">::after</code> paints, and padding makes it wider than the line, so the pointer
-    has room to land. Under a mouse it is 24px wide and the cell’s full height, with the line at its end. On a
+    has room to land. Under a mouse it is a 24px square at the bottom of the cell, with the line at its end. On a
     touchscreen it is a 44px square at the bottom of the cell, with the line in its middle.
     The <code className="monospaced">col-resize</code> <Mdn path="Web/CSS/cursor">cursor</Mdn> offers the gesture,
     and <Mdn path="Web/CSS/touch-action"><code className="monospaced">touch-action: none</code></Mdn> lets the pointer
@@ -105,8 +105,8 @@ const handleSays: Record<World, ReactNode> = {
       once the ledger exists <code className="monospaced">dressColumn</code> rewrites that label to state
       the <Term word="share">share</Term> too.{labelHoldsItsShare} It pins itself to the header’s end edge. The button is
       a grid container whose only item is the 8px line its <code className="monospaced">::after</code> paints, and
-      padding makes it wider than the line, so the pointer has room to land. Under a mouse it is 24px wide and the
-      cell’s full height, with the line at its end. On a touchscreen it is a 44px square at the bottom of the cell,
+      padding makes it wider than the line, so the pointer has room to land. Under a mouse it is a 24px square at the
+      bottom of the cell, with the line at its end. On a touchscreen it is a 44px square at the bottom of the cell,
       with the line in its middle. The <code className="monospaced">col-resize</code> <Mdn path="Web/CSS/cursor">cursor</Mdn> offers the
       gesture, and <Mdn path="Web/CSS/touch-action"><code className="monospaced">touch-action: none</code></Mdn> lets
       the pointer drag it on a touchscreen. The frame’s handles are enabled from the start, so the
@@ -234,9 +234,9 @@ const WidenSteps: FC = () => {
             words as wide as they were before the grip came. When the pointer is coarse, CSS’s word for a finger on a
             touchscreen, the grip’s room is a fingertip wide, and the minimum grows with it.</Says>
           <Says>This part’s table also wears the class <code className="monospaced">widened-columns</code>, whose own
-            sheet gives two columns their own shares: vwap 11% and lookback 28.39%. At a desk, today’s price needs more
-            than 11% of the table, so it opens cut short, and the trader has a reason to reach for the handle. The other
-            shares and the minimum are <code className="monospaced">still-table.css</code>’s.</Says>
+            sheet gives every column its own share and leaves lookback the rest. At a desk it also holds the table
+            between 58rem and 64rem wide, so vwap’s 12% is at most 77px, narrower than a price of five digits and cents,
+            so it opens cut short, and the trader has a reason to reach for the handle.</Says>
           {ledgerCodes[world]}
         </Reveal>
       </Step>
@@ -258,13 +258,13 @@ const WidenSteps: FC = () => {
             nothing else. Each control pins itself to the end edge, and
             a <Mdn path="Web/CSS/:has"><code className="monospaced">:has()</code></Mdn> rule on the
             cell pads for what it holds: more room when a menu is present, less when only the
-            handle is. It has a cost: the padding and the controls’ offsets are
-            numbers that must agree, and they sit in two style sheets, the table’s for the padding and the handle’s
-            width and the header’s for the sort button’s offset. Under a mouse they miss by 4px: the sort button’s box
-            reaches 4px into the line the name wraps in. The padding that would clear it broke short names mid-word in
-            a narrow column, which every reader sees, so the 4px stays.
-            The column names itself with <code className="monospaced">aria-label</code>, since the title is bare text
-            with no element to point at.</Says>
+            handle is. In this part’s table the controls take a line of their own under the name, under a mouse as
+            under a finger, so a column can open narrower than its numbers with its name whole. It has a cost: the
+            padding and the controls’ offsets are numbers that must agree, and they sit in three style sheets: the
+            table’s for the padding and the handle’s width, the header’s for the sort button’s offset, and this part’s
+            for the line under the name.
+            The column names itself with <code className="monospaced">aria-label</code>, since the cell’s own text would
+            take in its buttons’ names too.</Says>
           {edgeMarkup[world]}
         </Reveal>
       </Step>
