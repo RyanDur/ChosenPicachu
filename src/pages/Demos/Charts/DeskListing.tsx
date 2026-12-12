@@ -77,7 +77,7 @@ export const DeskListing: FC = () =>
         ...carve.between(periodMenuSource, 'const hydrated', 'const hydrated'), lines.blank,
         ...carve.between(periodMenuSource, '<button', '</Menu>')
       ]}/></PieceCode>
-      <PieceNote when="Runs when the chart is drawn, and when the reader opens the menu.">The period menu. It is a
+      <PieceNote when="Runs when the chart is drawn, and when the reader chooses a period.">The period menu. It is a
         popover, the kind of menu taught in the z-index part <PartLink part="why-the-popover-wins"/>. When a reader
         first arrives, the page is already drawn, made when the site was built, and its script hasn’t run yet.
         Choosing a period needs the script, so until then the button is disabled: <code
