@@ -23,6 +23,7 @@ describe('the workspace part', () => {
     expect(await theWorkspacePart.workingCode()).toEqual([
       ['Charts/desk.ts', repository.file('src/pages/Demos/Charts/desk.ts')],
       ['Charts/useDesk.ts', repository.file('src/pages/Demos/Charts/useDesk.ts')],
+      ['Charts/PeriodMenu.tsx', repository.file('src/pages/Demos/Charts/PeriodMenu.tsx')],
       ['Charts/ChartDesk.tsx', repository.file('src/pages/Demos/Charts/ChartDesk.tsx')],
       ['Charts/useChartTravel.ts', repository.file('src/pages/Demos/Charts/useChartTravel.ts')]
     ]);
