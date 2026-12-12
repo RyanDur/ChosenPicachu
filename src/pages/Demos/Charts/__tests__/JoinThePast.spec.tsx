@@ -360,7 +360,7 @@ describe('the join the past part', () => {
   test('is the third of the nine chart parts', async () => {
     render(<TestApp at={thePastPage}/>);
 
-    expect(await joinThePast.place()).toHaveTextContent('Charts · part 3 of 9');
+    expect(await joinThePast.place()).toHaveTextContent('Charts · part 3 of 5');
   });
 
   test('leads back to opening a socket', async () => {

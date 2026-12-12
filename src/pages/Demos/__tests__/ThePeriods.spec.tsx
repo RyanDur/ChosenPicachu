@@ -55,9 +55,9 @@ describe('the chart periods', () => {
     expect(chosen.get('end')).not.toBeNull();
   });
 
-  test('choosing the day on the candles page draws the candles chart by the hour of each day', async () => {
+  test('choosing the day on the workspace’s candles draws the candles chart by the hour of each day', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, ({request}) => HttpResponse.json(rowsSpaced(granularityAsked(request)))));
-    render(<TestApp at={chartPageAt('candles')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles')}/>);
     await chartsDesk.findOnChart('Candles', '5 candles · 1m each');
 
     await chartsDesk.choosePeriod('candle', 'day');

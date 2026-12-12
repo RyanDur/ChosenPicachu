@@ -1,7 +1,7 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  addressTrail, documentScrollY, hydration, pressTab, siteFrame, tablesDemo, twoFramesLater
+  addressTrail, documentScrollY, hydration, pillSwitch, pressTab, siteFrame, tablesDemo, twoFramesLater
 } from './__test_support';
 
 test('a link saved to the old Development address lands on its Practice tab, and Back returns to where it was followed from',
@@ -235,6 +235,26 @@ test.describe('a reader with script turned off', () => {
       await expect(tutorials.title('Read the market in a table')).toHaveCount(0);
     });
 });
+
+const anOldChartPageOpensTheFirstPart = async (page: Page, kind: string, chosen: string): Promise<void> => {
+  await page.goto(`demos/charts/${kind}/`);
+
+  await expect(page).toHaveURL(new RegExp(`/demos/charts/draw-the-chart/\\?demos-builds=${kind}$`));
+  await siteFrame(page).hydrated();
+  expect(await pillSwitch(page, 'The chart this tutorial builds').chosen()).toBe(chosen);
+};
+
+test('a link saved to the old price line page opens the first chart part with the price line chosen',
+  ({page}) => anOldChartPageOpensTheFirstPart(page, 'price', 'the price line'));
+
+test('a link saved to the old candles page opens the first chart part with candles chosen',
+  ({page}) => anOldChartPageOpensTheFirstPart(page, 'candles', 'candles'));
+
+test('a link saved to the old pressure page opens the first chart part with pressure chosen',
+  ({page}) => anOldChartPageOpensTheFirstPart(page, 'pressure', 'pressure'));
+
+test('a link saved to the old pie page opens the first chart part with the pie chosen',
+  ({page}) => anOldChartPageOpensTheFirstPart(page, 'pie', 'the pie'));
 
 test('an address with no page answers that it is not found, and says there is no such room', async ({page}) => {
   const answer = await page.goto('nowhere/');

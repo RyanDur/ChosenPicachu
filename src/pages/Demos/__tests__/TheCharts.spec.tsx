@@ -10,8 +10,7 @@ import {
   tradeFrame,
   tradeFrameWith
 } from '@pages/Demos/__test_support/feed';
-import {chartChooser, chartsDesk, joinThePast} from '@pages/Demos/Charts/__test_support';
-import {recipeFolds} from '@pages/Demos/Recipe/__test_support';
+import {chartChooser, chartsDesk} from '@pages/Demos/Charts/__test_support';
 import {format} from 'date-fns';
 import {tradeHistoryRefuses} from '@__test_support/server';
 import {blurFocusOnMoves} from '@__test_support/focus';
@@ -347,269 +346,6 @@ describe('a list of charts', () => {
     expect(await chartsDesk.findChart('Pressure')).toBeVisible();
   });
 
-  test("a chart tutorial's outline steps down from its own heading to its first step", async () => {
-    const feed = await listeningFeed();
-
-    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-
-    expect(await chartsDesk.findTitle('Price line tutorial', 2)).toBeInTheDocument();
-    expect(chartsDesk.title('let’s build this feature', 3)).toBeInTheDocument();
-    expect(chartsDesk.title('The trader can watch the price move, live', 4)).toBeInTheDocument();
-    expect(chartsDesk.title('Fetch the recent past, and join it to the live trades', 5)).toBeInTheDocument();
-  });
-
-  describe('the price line’s story', () => {
-    const priceStory = async (): Promise<HTMLElement> => {
-      const feed = await listeningFeed();
-      render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-      await chartsDesk.findTitle('Price line tutorial', 2);
-      return recipeFolds.fold(document.body, 'The trader can watch the price move, live');
-    };
-
-    test('should send the reader to part 1, where a candle is defined', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await demoPage.followIn(story, 'part 1');
-
-      expect(await demoPage.findSays(/^A candle is one mark that carries four numbers for a bucket of time/)).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
-    });
-
-    test('should send the reader to the workspace, where the period menu is told', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await demoPage.followIn(story, 'part 5');
-
-      expect(await demoPage.findTitle('The workspace')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
-    });
-
-    test('should send the reader to the workspace’s axes, where the line’s two axes are told', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await demoPage.followIn(story, 'two axes');
-
-      expect(await demoPage.findTitle('Label the prices and the time')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
-      expect(appAddress.fragment()).toBe('#label-the-prices-and-the-time');
-    });
-
-    test('should send the reader to part 3 for fetching the past and joining it to the live trades', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await demoPage.followIn(story, 'Part 3');
-
-      expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('join-the-past'));
-    });
-
-    test('should send the reader to part 3, where each period’s candle size is told', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await demoPage.followIn(story, 'the period the trader chooses');
-
-      expect(await joinThePast.periodsTold()).toBeVisible();
-      expect(appAddress.fragment()).toBe('#each-periods-candle-size');
-    });
-
-    test('should send the reader to part 4 for grouping the live trades into candles', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await demoPage.followIn(story, 'Part 4');
-
-      expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets'));
-    });
-
-    test('should send the reader to part 2, which opens the live feed', async () => {
-      const story = await priceStory();
-      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-      await demoPage.followIn(story, 'part 2');
-
-      expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('open-a-socket'));
-    });
-
-    test('should head each step with what happens', async () => {
-      expect(recipeFolds.stepTitles(await priceStory())).toEqual([
-        'Fetch the recent past, and join it to the live trades',
-        'Group the live trades into candles',
-        'Let the trader choose the period',
-        'Turn each candle into a point on the line'
-      ]);
-    });
-  });
-
-  test('should link the pressure chart’s story to part 4’s pressure, where Bar is told', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
-    await chartsDesk.findTitle('Pressure tutorial', 2);
-
-    await demoPage.followIn(await demoPage.findSays(/draws a bar and the wall behind it/), 'part 4');
-
-    expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
-    expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=pressure'));
-  });
-
-  describe('the candles’ story', () => {
-    const candlesStory = async (): Promise<HTMLElement> => {
-      const feed = await listeningFeed();
-      render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
-      await chartsDesk.findTitle('Candles tutorial', 2);
-      return recipeFolds.fold(document.body, 'The trader can read the same trades as candles');
-    };
-
-    test('should send the reader to part 4, where each candle is given its place', async () => {
-      await candlesStory();
-      await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
-
-      await demoPage.followIn(await demoPage.findSays(/gives each candle an equal place/), 'part 4');
-
-      expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=candles'));
-    });
-
-    test('should send the reader to part 4’s candles, where Bar is told', async () => {
-      await candlesStory();
-      await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
-
-      await demoPage.followIn(await demoPage.findSays(/draws the wall first, then what the chart puts inside it/), 'part 4');
-
-      expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=candles'));
-    });
-
-    test('should send the reader to the workspace’s shared axes, where the candles’ axes are told', async () => {
-      const story = await candlesStory();
-      await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
-
-      await demoPage.followIn(recipeFolds.stepHeaded(story, 'Draw each candle as a body, a wall and a wick'), 'Axes');
-
-      expect(await demoPage.findTitle('Label the prices and the time')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
-      expect(appAddress.fragment()).toBe('#use-the-same-axes');
-    });
-
-    test('should send the reader to part 1, where a candle is defined', async () => {
-      const story = await candlesStory();
-      await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
-
-      await demoPage.followIn(story, 'candle');
-
-      expect(await demoPage.findSays(/^A candle is one mark that carries four numbers for a bucket of time/)).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
-    });
-
-    test('should send the reader to the workspace, where the period menu is told', async () => {
-      const story = await candlesStory();
-      await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
-
-      await demoPage.followIn(story, 'part 5');
-
-      expect(await demoPage.findTitle('The workspace')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
-    });
-
-    test('should head each step with what happens', async () => {
-      expect(recipeFolds.stepTitles(await candlesStory())).toEqual([
-        'Make the candles the way the price line does',
-        'Draw each candle as a body, a wall and a wick',
-        'Draw the volume under each candle'
-      ]);
-    });
-  });
-
-  describe('the pressure chart’s story', () => {
-    const pressureStory = async (): Promise<HTMLElement> => {
-      const feed = await listeningFeed();
-      render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
-      await chartsDesk.findTitle('Pressure tutorial', 2);
-      return recipeFolds.fold(document.body, 'The trader can see who is driving the move');
-    };
-
-    test('should head each step with what happens', async () => {
-      expect(recipeFolds.stepTitles(await pressureStory())).toEqual([
-        'Sum each minute by who took the trade',
-        'Scale both sides by the larger one',
-        'Draw the bars, and label them in bitcoin'
-      ]);
-    });
-
-    test('should send the reader to the workspace’s axes, where Axes is told', async () => {
-      const story = await pressureStory();
-      await recipeFolds.press(document.body, 'The trader can see who is driving the move');
-
-      await demoPage.followIn(story, 'Axes');
-
-      expect(await demoPage.findTitle('Label the prices and the time')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
-      expect(appAddress.fragment()).toBe('#label-the-prices-and-the-time');
-    });
-
-    test('should send the reader to part 2, where a trade keeps the side of the trader who took it', async () => {
-      const story = await pressureStory();
-      await recipeFolds.press(document.body, 'The trader can see who is driving the move');
-
-      await demoPage.followIn(story, 'part 2');
-
-      expect(await demoPage.findTitle('Open a socket')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
-    });
-
-    test('should send the reader to part 4, where the pressure finds each trade’s minute', async () => {
-      const story = await pressureStory();
-      await recipeFolds.press(document.body, 'The trader can see who is driving the move');
-
-      await demoPage.followIn(recipeFolds.stepHeaded(story, 'Sum each minute by who took the trade'), 'part 4');
-
-      expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=pressure'));
-    });
-
-    test('should send the reader to part 4, where the pressure’s bars are scaled and stood on the line', async () => {
-      const story = await pressureStory();
-      await recipeFolds.press(document.body, 'The trader can see who is driving the move');
-
-      await demoPage.followIn(recipeFolds.stepHeaded(story, 'Scale both sides by the larger one'), 'part 4');
-
-      expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=pressure'));
-    });
-  });
-
-  describe('the pie’s story', () => {
-    const pieStory = async (): Promise<HTMLElement> => {
-      const feed = await listeningFeed();
-      render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
-      await chartsDesk.findTitle('Pie tutorial', 2);
-      return recipeFolds.fold(document.body, 'The trader can see who owns the session');
-    };
-
-    test('should send the reader to part 1, where the pie’s shares are rounded to whole percentages', async () => {
-      const story = await pieStory();
-      await recipeFolds.press(document.body, 'The trader can see who owns the session');
-
-      await demoPage.followIn(story, 'Part 1');
-
-      expect(await demoPage.findSays(/^The percentages above and below the drawing are whole numbers\./)).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=pie'));
-    });
-
-    test('should head each step with what happens', async () => {
-      expect(recipeFolds.stepTitles(await pieStory())).toEqual([
-        'Add up each side',
-        'Cut the circle with rotations only',
-        'Print each share'
-      ]);
-    });
-  });
-
   test('the pressure chart is a doorway to the first part, building the pressure', async () => {
     const feed = await listeningFeed();
 
@@ -621,17 +357,6 @@ describe('a list of charts', () => {
 
     expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
     expect(await chartChooser.chosen()).toHaveAccessibleName('pressure');
-  });
-
-  test('should open a chart’s tutorial on let’s build this feature and its story', async () => {
-    const feed = await listeningFeed();
-
-    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await chartsDesk.findChart('Price line');
-
-    expect(chartsDesk.titleIn(chartsDesk.page('Price line tutorial'), 'let’s build this feature', 3)).toBeVisible();
-    expect(recipeFolds.fold(chartsDesk.recipe('price line'), 'The trader can watch the price move, live')).toBeInTheDocument();
   });
 
   test('the charts travel in the url, one of each kind', async () => {
@@ -906,14 +631,6 @@ describe('the charts’ headings', () => {
     expect(await chartsDesk.findTitle('A desk of charts, kept in the address', 2)).toBeInTheDocument();
   });
 
-  test('should title the chart’s exhibit under its tutorial’s title on its own page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    expect(await chartsDesk.findTitle('A line through the closing prices', 3)).toBeInTheDocument();
-  });
-
   test('should say Bitcoin, live: every BTC-USD trade on Coinbase on the desk', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts', '?demos-charts=price')} feed={feed}/>);
@@ -935,67 +652,7 @@ describe('the charts tab’s introduction', () => {
   });
 });
 
-describe('a chart page’s foot', () => {
-  test('should lead back from candles to the price line, with the reader’s dials carried', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('candles', '?demos-wears=opacity')} feed={feed}/>);
-    await chartsDesk.findTitle('Candles tutorial', 2);
-
-    await pageFoot.follow('Previous: 6. Price line');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('candles', '?demos-wears=opacity'))).toBe(chartPageAt('price', '?demos-wears=opacity'));
-  });
-
-  test('should lead on from candles to pressure, with the reader’s dials carried', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('candles', '?demos-wears=opacity')} feed={feed}/>);
-    await chartsDesk.findTitle('Candles tutorial', 2);
-
-    await pageFoot.follow('Next: 8. Pressure');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('candles', '?demos-wears=opacity'))).toBe(chartPageAt('pressure', '?demos-wears=opacity'));
-  });
-
-  test('should lead back from the price line to the workspace', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-    await chartsDesk.findTitle('Price line tutorial', 2);
-
-    await pageFoot.follow('Previous: 5. The workspace');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('the-workspace'));
-  });
-
-  test('should lead on from the price line to candles', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-    await chartsDesk.findTitle('Price line tutorial', 2);
-
-    await pageFoot.follow('Next: 7. Candles');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(chartPageAt('candles'));
-  });
-
-  test('should lead back from the pie, the last part, to pressure', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
-    await chartsDesk.findTitle('Pie tutorial', 2);
-
-    await pageFoot.follow('Previous: 8. Pressure');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('pie'))).toBe(chartPageAt('pressure'));
-  });
-
-  test('should lead on from the pie, the last part, to the tables tab', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
-    await chartsDesk.findTitle('Pie tutorial', 2);
-
-    await pageFoot.follow('Next tab: Tables');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('pie'))).toBe(demosAt('tables'));
-  });
-
+describe('a chart part’s foot', () => {
   test('should lead back from the workspace to grouping trades into buckets', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
@@ -1006,14 +663,14 @@ describe('a chart page’s foot', () => {
     expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(chartPageAt('group-trades-into-buckets'));
   });
 
-  test('should lead on from the workspace to the price line', async () => {
+  test('should lead on from the workspace, the last part, to the tables tab', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
     await chartsDesk.findTitle('The workspace', 2);
 
-    await pageFoot.follow('Next: 6. Price line');
+    await pageFoot.follow('Next tab: Tables');
 
-    expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(chartPageAt('price'));
+    expect(await appAddress.movedOnFrom(chartPageAt('the-workspace'))).toBe(demosAt('tables'));
   });
 });
 
@@ -1073,138 +730,4 @@ describe('the links to other tabs', () => {
     ]);
   });
 
-  test('should link each tab it names to that tab, on the price chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const page = await demoTabs.arrivedOn('Charts');
-
-    expect(demoPage.linksToTabsIn(page)).toEqual([
-      ['accordions tab', `${Paths.demos}accordions/`]
-    ]);
-  });
-
-  test('should link each tab it names to that tab, on the candles chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const page = await demoTabs.arrivedOn('Charts');
-
-    expect(demoPage.linksToTabsIn(page)).toEqual([
-      ['accordions tab', `${Paths.demos}accordions/`],
-      ['accordions tab', `${Paths.demos}accordions/`]
-    ]);
-  });
-
-  test('should link each tab it names to that tab, on the pressure chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const page = await demoTabs.arrivedOn('Charts');
-
-    expect(demoPage.linksToTabsIn(page)).toEqual([
-      ['accordions tab', `${Paths.demos}accordions/`],
-      ['accordions tab', `${Paths.demos}accordions/`]
-    ]);
-  });
-
-  test('should send the reader, where the candles chart’s page glosses class, to the accordions part that teaches it', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
-
-    await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('candles'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
-  });
-
-  test('should send the reader, where the pressure chart’s page glosses class, to the accordions part that teaches it', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await recipeFolds.press(document.body, 'The trader can see who is driving the move');
-
-    await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('pressure'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
-  });
-
-  test('should send the reader, where the pie chart’s page glosses class, to the accordions part that teaches it', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await recipeFolds.press(document.body, 'The trader can see who owns the session');
-
-    await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('pie'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
-  });
-
-  test('should cite the z-index part that teaches a user story, on a chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    expect(demoPage.linksToPageIn(demoPage.wholePage(), `${Paths.demos}z-index/lets-build-this-feature/`))
-      .toContainEqual(['Let’s build this feature', `${Paths.demos}z-index/lets-build-this-feature/`]);
-  });
-
-  test('should link each tab it names to that tab, on the pie chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('pie')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const page = await demoTabs.arrivedOn('Charts');
-
-    expect(demoPage.linksToTabsIn(page)).toEqual([
-      ['accordions tab', `${Paths.demos}accordions/`],
-      ['accordions tab', `${Paths.demos}accordions/`]
-    ]);
-  });
-
-  test('should cite Why the popover wins once, on the price chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(1);
-  });
-
-  test('takes the reader from a cite of Why the popover wins to that part, on the price chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    await demoPage.followFirst('Why the popover wins');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(`${Paths.demos}z-index/why-the-popover-wins/`);
-  });
-
-  test('takes the reader from the candles chart’s React gloss to the z-index part that teaches it', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    await demoPage.followFirst('Why the popover wins');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('candles'))).toBe(`${Paths.demos}z-index/why-the-popover-wins/`);
-  });
-
-  test('should cite Why the popover wins once, on the pressure chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(1);
-  });
-
-  test('takes the reader from a cite of Why the popover wins to that part, on the pressure chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    await demoPage.followFirst('Why the popover wins');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('pressure'))).toBe(`${Paths.demos}z-index/why-the-popover-wins/`);
-  });
 });

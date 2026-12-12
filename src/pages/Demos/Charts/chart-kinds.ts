@@ -17,21 +17,6 @@ const periodic: readonly PeriodChartKind[] = ['price', 'candles'];
 
 const hasPeriods = (kind: ChartKind): kind is PeriodChartKind => periodic.some(candidate => candidate === kind);
 
-type Told = {
-  says: string;
-  minutes: number;
-};
-
-const told: Record<ChartKind, Told> = {
-  price: {says: 'A line shows whether the market is climbing, stalling or rolling over, without a digit to read.', minutes: 5},
-  candles: {
-    says: 'Each bucket of time answers for itself: where it opened and closed, how far it reached, and how much conviction was underneath.',
-    minutes: 7
-  },
-  pressure: {says: 'Bars show whether buyers drove the price there or the sellers stepped away.', minutes: 6},
-  pie: {says: 'One circle at the session’s end shows who owned it.', minutes: 5}
-};
-
 export type Need = {
   can: string;
   soThat: string;
@@ -57,4 +42,4 @@ const is = (kind?: string): kind is ChartKind =>
 
 const match = <Drawn>(kind: ChartKind, cases: Record<ChartKind, () => Drawn>): Drawn => cases[kind]();
 
-export const chartKinds = {all, is, hasPeriods, match, names, told, candlesNeed, pressureNeed, pieNeed};
+export const chartKinds = {all, is, hasPeriods, match, names, candlesNeed, pressureNeed, pieNeed};

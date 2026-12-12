@@ -130,10 +130,6 @@ export const pages: readonly SitePage[] = [
     ready: 'main',
     loaded: page => page.getByRole('region', {name: 'The chart, drawn by the feed'})
   },
-  {name: 'price chart tutorial', path: 'demos/charts/price/', ready: 'main', loaded: page => demosPage(page).recipeStory},
-  {name: 'candles chart tutorial', path: 'demos/charts/candles/', ready: 'main', loaded: page => demosPage(page).recipeStory},
-  {name: 'pressure chart tutorial', path: 'demos/charts/pressure/', ready: 'main', loaded: page => demosPage(page).recipeStory},
-  {name: 'pie chart tutorial', path: 'demos/charts/pie/', ready: 'main', loaded: page => demosPage(page).recipeStory},
   {name: 'workspace part', path: 'demos/charts/the-workspace/', ready: 'main', loaded: page => chartsPage(page).priceDelta},
   {
     name: 'column tutorial',
