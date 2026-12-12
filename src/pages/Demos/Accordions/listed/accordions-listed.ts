@@ -2,8 +2,8 @@ import {PartsGroup} from '../../parts-listed';
 import {BookPart, accordionParts} from '../part-pages';
 
 const entryOf = (heading: BookPart) => {
-  const {to, heading: fragment, title, says} = accordionParts.listed(heading);
-  return {to, heading: fragment, name: title, says};
+  const {to, heading: fragment, title, says, languages} = accordionParts.listed(heading);
+  return {to, heading: fragment, name: title, says, languages};
 };
 
 export const accordionsListed: readonly PartsGroup[] = [

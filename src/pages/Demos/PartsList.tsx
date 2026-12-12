@@ -4,20 +4,24 @@ import {useListedParts} from './useListedParts';
 import {PartsIndexEntry} from './PartsIndexEntry';
 import {PartsIndexGroup} from './PartsIndexGroup';
 import {PartsIndexLink} from './PartsIndexLink';
+import {PartLanguages} from './PartLanguages';
 import {PartsEntry, partsListed} from './parts-listed';
 
 const entryKey = ({to, heading}: Pick<PartsEntry, 'to' | 'heading'>): string => `${to}${maybe(heading).orElse('')}`;
 
 export const PartsList: FC = () => {
   const groups = useListedParts();
-  return groups.map(({label, entries}, at) => {
+  return <>{groups.map(({label, entries}, at) => {
     const start = partsListed.startOf(groups, at);
-    const items = entries.map(({to, heading, name, says}) => <PartsIndexEntry key={entryKey({to, heading})}>
+    const items = entries.map(({to, heading, name, says, languages}) => <PartsIndexEntry key={entryKey({to, heading})}>
       <PartsIndexLink to={to} heading={heading}>{name}</PartsIndexLink>
+      <PartLanguages languages={languages}/>
       <p className="says paragraph">{says}</p>
     </PartsIndexEntry>);
     return maybe(label).either(
       labeled => <PartsIndexGroup key={labeled} label={labeled} start={start}>{items}</PartsIndexGroup>,
       () => <ol key={start} className="parts-index-list numbered" start={start}>{items}</ol>);
-  });
+  })}
+  {partsListed.languagesMarked(groups) && <p className="caption">A filled mark means the part uses that language.</p>}
+  </>;
 };

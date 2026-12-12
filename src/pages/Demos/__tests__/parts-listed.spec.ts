@@ -1,6 +1,6 @@
 import {PartsEntry, partsListed} from '@pages/Demos/parts-listed';
 
-const anEntry = (to: string): PartsEntry => ({to, name: to, says: ''});
+const anEntry = (to: string): PartsEntry => ({to, name: to, says: '', languages: []});
 
 const entries = (count: number): readonly PartsEntry[] =>
   Array.from({length: count}, (_, at) => anEntry(`part-${at}`));

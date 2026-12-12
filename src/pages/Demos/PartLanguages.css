@@ -1,0 +1,13 @@
+.part-languages {
+  display: flex;
+  gap: var(--base-x-0_5);
+  margin-block-start: var(--base-x-0_5);
+}
+
+.part-language-unused {
+  padding: var(--base-x-0_25) var(--base-x-0_5);
+}
+
+.part-language-used {
+  padding: calc(var(--base-x-0_25) + var(--hairline-x-2)) calc(var(--base-x-0_5) + var(--hairline-x-2));
+}

@@ -2,7 +2,8 @@ import {PartsGroup, PartsEntry} from '../../parts-listed';
 import {TablePart, tableParts} from '../part-pages';
 import {tableTutorials} from '../tutorial-pages';
 
-const entryOf = (part: TablePart): PartsEntry => ({to: tableParts.addressOf(part), ...tableParts.told(part)});
+const entryOf = (part: TablePart): PartsEntry =>
+  ({to: tableParts.addressOf(part), ...tableParts.told(part), languages: []});
 
 export const tablesListed: readonly PartsGroup[] = [
   {
@@ -16,7 +17,8 @@ export const tablesListed: readonly PartsGroup[] = [
       ...tableTutorials.all().map(tutorial => ({
         to: tableTutorials.addressOf(tutorial),
         name: tableTutorials.nameOf(tutorial),
-        says: tableTutorials.saysOf(tutorial)
+        says: tableTutorials.saysOf(tutorial),
+        languages: []
       }))
     ]
   }

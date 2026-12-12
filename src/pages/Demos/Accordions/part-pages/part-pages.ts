@@ -3,6 +3,7 @@ import {accordionPartListings} from './accordion-part-listings';
 import {DemoTopics} from '@pages/Demos/demo-topics';
 import {demoTab} from '@pages/Demos/demo-tab';
 import type {Place} from '@navigation/search-params';
+import type {Language} from '@pages/Demos/language';
 
 export type AccordionPart = keyof typeof accordionPartListings;
 
@@ -26,11 +27,11 @@ const titles: Record<BookPart, string> = {
   'motion-heading': 'How a sliding fold moves'
 };
 
-type Listing = {heading: BookPart};
+type Listing = {heading: BookPart; languages: readonly Language[]};
 
 type Told = {heading: BookPart; name: string; ordinal: number; says: string};
 
-type Listed = Place & {title: string; says: string};
+type Listed = Place & {title: string; says: string; languages: readonly Language[]};
 
 type AccordionParts = {
   told: (part: AccordionPart) => Told;
@@ -46,15 +47,16 @@ type AccordionParts = {
 };
 
 const listings: Record<AccordionPart, Listing> = {
-  'a-box-remembers-the-fold': {heading: 'remembers-heading'},
-  'the-max-height-guess': {heading: 'max-height-guess-heading'},
-  'the-measured-height': {heading: 'measured-heading'},
-  'what-the-platform-gives-now': {heading: 'platform-way-heading'},
-  'how-a-sliding-fold-moves': {heading: 'motion-heading'}
+  'a-box-remembers-the-fold': {heading: 'remembers-heading', languages: ['HTML', 'CSS']},
+  'the-max-height-guess': {heading: 'max-height-guess-heading', languages: ['HTML', 'CSS']},
+  'the-measured-height': {heading: 'measured-heading', languages: ['HTML', 'CSS', 'JavaScript']},
+  'what-the-platform-gives-now': {heading: 'platform-way-heading', languages: ['HTML', 'CSS']},
+  'how-a-sliding-fold-moves': {heading: 'motion-heading', languages: ['CSS']}
 };
 
-const htmlAlone = {
-  says: 'The browser shows and hides a details element’s text and remembers whether it is open, with no CSS and no script.'
+const htmlAlone: Pick<Listed, 'says' | 'languages'> = {
+  says: 'The browser shows and hides a details element’s text and remembers whether it is open, with no CSS and no script.',
+  languages: ['HTML']
 };
 
 const tabAddress = demoTab.address(DemoTopics.accordions);
@@ -82,7 +84,7 @@ const listed = (heading: BookPart): Listed => ({
   ...whereIs(heading),
   title: titles[heading],
   ...partWith(heading).either(
-    part => ({says: accordionPartListings[part].description}),
+    part => ({says: accordionPartListings[part].description, languages: listings[part].languages}),
     () => htmlAlone)
 });
 
