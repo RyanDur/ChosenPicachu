@@ -148,6 +148,11 @@ const promiseFree = {
   markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], aBarePromise]}
 };
 const shapedByTheFramework = ['src/routes.ts', 'src/entry.server.tsx'];
+const typeScriptAloneExhibits = [
+  'src/pages/Demos/Market/tracks.ts',
+  'src/pages/Demos/Market/coinbaseWithTypeScriptAlone.ts',
+  'src/pages/Demos/Market/streamWithTypeScriptAlone.ts'
+];
 const noMutation = 'No mutation in src (AGENTS.md): build a new value, or keep state between events in a store from ' +
   '@components/store';
 const platformFields = 'textContent|value|defaultValue|checked|open|hidden|tabIndex|className|current|' +
@@ -341,6 +346,11 @@ module.exports = [
   {
     files: shapedByTheFramework.filter(file => file.endsWith('.tsx')),
     rules: mutationFree.framework.markup
+  },
+  {
+    // the TypeScript-alone exhibits show the language without sand (Ryan, 2026-12-12)
+    files: typeScriptAloneExhibits,
+    rules: {'no-restricted-syntax': mutationFree.presence['no-restricted-syntax'].filter(rule => rule !== comparedToUndefined)}
   },
   {
     files: ['src/**/*.tsx'],
