@@ -19,7 +19,7 @@ const oldChartPage = (pathname: string): Maybe<ChartKind> =>
   maybe(chartKinds.all.find(kind => pathname === oldChartPages.of(kind)));
 
 export const chartsOldLinks: Mover = {
-  movedFrom: (pathname, _decoded, hash, namesAsWritten) => pathname === oldChartPages.firstPart
+  movedFrom: (pathname, _decoded, hash, namesAsWritten) => pathname === oldChartPages.drawTheChart
     ? some({pathname: chartsBook.address(chartsBook.drawTheChart), search: '', hash})
     : oldChartPage(pathname).map(firstPart.building).or(() => deskAtTheTab(pathname, namesAsWritten)),
   choicesImpliedAt: pathname => oldChartPage(pathname).map(kind => ({'demos-builds': kind})).orElse({}),
