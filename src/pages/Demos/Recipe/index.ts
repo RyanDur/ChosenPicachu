@@ -6,7 +6,6 @@ export {foldLook} from './foldLook';
 export {foldBarLook} from './foldBarLook';
 export {foldCardLook} from './foldCardLook';
 export {StepTally} from './StepTally';
-export {useRanks} from './useRanks';
 export {Tell} from './Tell';
 export {Steps} from './Steps';
 export {Step} from './Step';
