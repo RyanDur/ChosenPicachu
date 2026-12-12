@@ -101,6 +101,16 @@ const resizeArrowLifted = (ended: () => void) =>
     }
   };
 
+const capturedIn = (table: Element, pointerId: number): boolean =>
+  [...table.querySelectorAll('.resize-handle')].some(handle => handle.hasPointerCapture(pointerId));
+
+const lostHolder = <Holder extends {readonly pointerId: number}>(
+  holder: Maybe<Holder>,
+  pointerId: number,
+  table: Element
+): Maybe<Holder> =>
+  holder.mBind(held => held.pointerId === pointerId || capturedIn(table, held.pointerId) ? nothing() : some(held));
+
 export const shares = {
   measuredWidths,
   measuredFloors,
@@ -114,5 +124,6 @@ export const shares = {
   grippedAt,
   soughtTrade,
   resizeArrows,
-  resizeArrowLifted
+  resizeArrowLifted,
+  lostHolder
 };

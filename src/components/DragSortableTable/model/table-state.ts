@@ -72,7 +72,7 @@ type Sizing =
     readonly pointerId: number; readonly carried: number;
   };
 
-type PointerSizing = Exclude<Sizing, {stage: 'keyed'}>;
+export type PointerSizing = Exclude<Sizing, {stage: 'keyed'}>;
 
 export type PointerAt = {readonly clientX: number; readonly pointerId: number};
 
@@ -150,6 +150,8 @@ const grip = (state: TableState, column: string, at: Grip, pointerId: number): T
 const gripOf = (state: TableState, column: string, pointerId: number): Maybe<PointerSizing> =>
   ownSizing(state, column).mBind(pointerSizing)
     .mBind(sizing => sizing.pointerId === pointerId ? some(sizing) : nothing());
+
+const pointerHolder = (state: TableState): Maybe<PointerSizing> => maybe(state.sizing).mBind(pointerSizing);
 
 const pointerHolds = (state: TableState, column: string): boolean =>
   ownSizing(state, column).mBind(pointerSizing).map(() => true).orElse(false);
@@ -287,6 +289,7 @@ export const tableState = {
   widthsOf,
   tradeBy,
   grip,
+  pointerHolder,
   pointerHolds,
   dragHandle,
   ungripOf,

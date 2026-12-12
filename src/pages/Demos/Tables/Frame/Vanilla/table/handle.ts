@@ -15,6 +15,8 @@ const resizing = (context: Resizing, column: string, handle: HTMLElement): void 
   handle.addEventListener('pointerdown', event => {
     event.stopPropagation();
     awaken(context);
+    shares.lostHolder(tableState.pointerHolder(context.store.state), event.pointerId, context.table)
+      .map(lost => context.store.dispatch(tableActions.handleReleased(lost.column, lost.pointerId)));
     shares.grippedAt(context.table.getBoundingClientRect().width, event.clientX)
       .map(grip => context.store.dispatch(tableActions.gripped(column, grip, event.pointerId)));
     handle.setPointerCapture(event.pointerId);
