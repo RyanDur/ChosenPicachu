@@ -1,8 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {generatePath} from 'react-router';
 import {Paths} from '@navigation';
-import {chartKinds} from './chart-kinds';
-import {ChartKind} from '../ReaderSettings';
 
 const drawTheChart = 'draw-the-chart' as const;
 const openASocket = 'open-a-socket' as const;
@@ -11,11 +9,10 @@ const groupTradesIntoBuckets = 'group-trades-into-buckets' as const;
 const theWorkspace = 'the-workspace' as const;
 
 export type ChartPart =
-  | typeof drawTheChart | typeof openASocket | typeof joinThePast | typeof groupTradesIntoBuckets | ChartKind
+  | typeof drawTheChart | typeof openASocket | typeof joinThePast | typeof groupTradesIntoBuckets
   | typeof theWorkspace;
 
-const all: readonly ChartPart[] =
-  [drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, theWorkspace, ...chartKinds.all];
+const all: readonly ChartPart[] = [drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, theWorkspace];
 
 type Told = {
   says: string;
@@ -27,7 +24,6 @@ const names: Record<ChartPart, string> = {
   [openASocket]: 'Open a socket',
   [joinThePast]: 'Join the past to the present',
   [groupTradesIntoBuckets]: 'Group trades into buckets, and let the script set the numbers',
-  ...chartKinds.names,
   [theWorkspace]: 'The workspace'
 };
 
@@ -46,7 +42,6 @@ const told: Record<ChartPart, Told> = {
     says: 'Raw trades arrive too fast to draw. A chart needs one set of numbers for each bucket of time.',
     minutes: 5
   },
-  ...chartKinds.told,
   [theWorkspace]: {
     says: 'The trader reads several charts of the same trades together, because each one answers a different '
       + 'question, and comes back to find them as they left them.',

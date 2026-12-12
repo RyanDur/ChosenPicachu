@@ -2,7 +2,6 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {renderCrashedFrame} from '@__test_support/crashedFrame';
 import {chartPageAt, demosAt, demoTabs} from '@pages/Demos/__test_support';
-import {chartPage} from '@pages/Demos/Charts/__test_support';
 import {Route} from 'react-router';
 import {Paths} from '@navigation';
 import {accordionPartListings} from '@pages/Demos/Accordions/part-pages';
@@ -200,18 +199,11 @@ describe('each page is named where a search shows it', () => {
     expect(described()).toBe(tablePartListings['the-need-and-its-clues'].description);
   });
 
-  test('should give the price line’s page its own title and description', async () => {
-    render(<TestApp at={chartPageAt('price')}/>);
+  test('should give a chart part’s page its own title and description', async () => {
+    render(<TestApp at={chartPageAt('the-workspace')}/>);
 
-    await waitFor(() => expect(document.title).toBe(chartPartListings.price.title));
-    expect(described()).toBe(chartPartListings.price.description);
-  });
-
-  test('should give the pie’s page its own title and description', async () => {
-    render(<TestApp at={chartPageAt('pie')}/>);
-
-    await waitFor(() => expect(document.title).toBe(chartPartListings.pie.title));
-    expect(described()).toBe(chartPartListings.pie.description);
+    await waitFor(() => expect(document.title).toBe(chartPartListings['the-workspace'].title));
+    expect(described()).toBe(chartPartListings['the-workspace'].description);
   });
 
   test('should give the users page its own title and description', async () => {
@@ -351,31 +343,4 @@ describe('each page is named where a search shows it', () => {
     expect(described()).toBe(demoTabListings['z-index'].description);
   });
 
-  test('should describe the price chart’s page with the story its tutorial tells', async () => {
-    render(<TestApp at={chartPageAt('price')}/>);
-
-    expect(await chartPage.storyHeading(chartPartListings.price.description)).toBeInTheDocument();
-    await waitFor(() => expect(described()).toBe(chartPartListings.price.description));
-  });
-
-  test('should describe the candles chart’s page with the story its tutorial tells', async () => {
-    render(<TestApp at={chartPageAt('candles')}/>);
-
-    expect(await chartPage.storyHeading(chartPartListings.candles.description)).toBeInTheDocument();
-    await waitFor(() => expect(described()).toBe(chartPartListings.candles.description));
-  });
-
-  test('should describe the pressure chart’s page with the story its tutorial tells', async () => {
-    render(<TestApp at={chartPageAt('pressure')}/>);
-
-    expect(await chartPage.storyHeading(chartPartListings.pressure.description)).toBeInTheDocument();
-    await waitFor(() => expect(described()).toBe(chartPartListings.pressure.description));
-  });
-
-  test('should describe the pie chart’s page with the story its tutorial tells', async () => {
-    render(<TestApp at={chartPageAt('pie')}/>);
-
-    expect(await chartPage.storyHeading(chartPartListings.pie.description)).toBeInTheDocument();
-    await waitFor(() => expect(described()).toBe(chartPartListings.pie.description));
-  });
 });

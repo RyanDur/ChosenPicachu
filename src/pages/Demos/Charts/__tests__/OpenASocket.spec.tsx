@@ -253,7 +253,7 @@ describe('the open a socket part', () => {
   test('is the second of the nine chart parts', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    expect(await openASocket.place()).toHaveTextContent('Charts · part 2 of 9');
+    expect(await openASocket.place()).toHaveTextContent('Charts · part 2 of 5');
   });
 
   test('leads back to drawing the chart', async () => {

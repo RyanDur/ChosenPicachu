@@ -1,6 +1,5 @@
 import {Paths} from '@navigation';
 import '@pages/Demos/DemosPage';
-import '@pages/Demos/Charts/ChartPage';
 
 export const demosAt = (topic: string, search = ''): string => `${Paths.demos}${topic}/${search}`;
 

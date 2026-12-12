@@ -7,13 +7,14 @@ import {DemoTopics} from '@pages/Demos';
 import {carve, lines, Mdn, Snippet} from '../Recipe';
 import {maybeTaughtAt} from './maybe-taught';
 import {pressureDefinedAt} from './pressure-defined';
-import {axesHeadingId} from './axesHeadingId';
 import priceSource from './PriceChart/PriceChart.tsx?sample';
 import axesSource from './Axes/Axes.tsx?sample';
 import axisExtentSource from './Axes/axisExtent.ts?sample';
 import chartAxesSource from './Axes/ChartAxes.ts?sample';
 import useChartAxesSource from './Axes/useChartAxes.ts?sample';
 import axesCss from './Axes/Axes.css?sample';
+
+const axesHeadingId = 'label-the-prices-and-the-time';
 
 export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId} className="exhibit-telling">
   <h3 id={axesHeadingId} className="sub-title bold">Label the prices and the time</h3>

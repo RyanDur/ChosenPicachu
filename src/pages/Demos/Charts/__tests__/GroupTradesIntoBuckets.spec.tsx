@@ -126,7 +126,7 @@ describe('the group trades into buckets part', () => {
   test('is the fourth of the nine chart parts', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
-    expect(await groupTradesIntoBuckets.place()).toHaveTextContent('Charts · part 4 of 9');
+    expect(await groupTradesIntoBuckets.place()).toHaveTextContent('Charts · part 4 of 5');
   });
 
   test('leads back to joining the past to the present', async () => {

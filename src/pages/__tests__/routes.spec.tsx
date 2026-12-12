@@ -566,8 +566,8 @@ describe('the rail says which page the reader is on', () => {
     expect(await site.currentPages()).toEqual(['Practice']);
   });
 
-  test('should announce Demos as the current page on a chart page, and no other', async () => {
-    render(<TestApp at={chartPageAt('price')}/>);
+  test('should announce Demos as the current page on a chart part, and no other', async () => {
+    render(<TestApp at={chartPageAt('the-workspace')}/>);
 
     expect(await site.currentPages()).toEqual(['Demos']);
   });

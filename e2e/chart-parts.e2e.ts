@@ -2,18 +2,18 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chartsPage, partFoot, pillSwitch, siteFrame} from './__test_support';
 
-test('a desk reader follows Pressure from the panel beside the Candles page to the Pressure page', {tag: '@desktop'}, async ({page}) => {
-  await page.goto('demos/charts/candles/');
+test('a desk reader follows Open a socket from the panel beside the first part to the Open a socket part', {tag: '@desktop'}, async ({page}) => {
+  await page.goto('demos/charts/draw-the-chart/');
   await siteFrame(page).hydrated();
 
-  await chartsPage(page).partLink('Pressure').click();
+  await chartsPage(page).partLink('Open a socket').click();
 
-  await expect(page).toHaveURL(/demos\/charts\/pressure\/$/);
-  await expect(page.getByRole('region', {name: 'Pressure tutorial'})).toBeVisible();
+  await expect(page).toHaveURL(/demos\/charts\/open-a-socket\/$/);
+  await expect(page.getByRole('region', {name: 'Open a socket'})).toBeVisible();
 });
 
-test('a desk reader goes from the Candles page to the Tables tab by its tab', {tag: '@desktop'}, async ({page}) => {
-  await page.goto('demos/charts/candles/');
+test('a desk reader goes from the first part to the Tables tab by its tab', {tag: '@desktop'}, async ({page}) => {
+  await page.goto('demos/charts/draw-the-chart/');
   await siteFrame(page).hydrated();
 
   await page.getByRole('navigation', {name: 'demos'}).getByRole('link', {name: 'Tables', exact: true}).click();
@@ -31,14 +31,14 @@ test('a reader on the first chart part’s page follows its foot back to the dra
   await expect(page).toHaveURL(/demos\/drag-and-drop\/$/);
 });
 
-test('a reader at the end of the buckets part follows its foot on to the workspace, the fifth of nine parts, and finds the desk', async ({page}) => {
+test('a reader at the end of the buckets part follows its foot on to the workspace, the fifth and last part, and finds the desk', async ({page}) => {
   await page.goto('demos/charts/group-trades-into-buckets/');
   await siteFrame(page).hydrated();
 
   await partFoot(page).link('Next: 5. The workspace').click();
 
   await expect(page).toHaveURL(/demos\/charts\/the-workspace\/$/);
-  await expect(page.getByRole('region', {name: 'The workspace'})).toContainText('Charts · part 5 of 9');
+  await expect(page.getByRole('region', {name: 'The workspace'})).toContainText('Charts · part 5 of 5');
   await expect(partFoot(page).link('Previous: 4. Group trades into buckets, and let the script set the numbers')).toBeVisible();
   await expect(page.getByRole('region', {name: 'A desk of charts, kept in the address'})).toBeVisible();
 });

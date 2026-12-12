@@ -1,11 +1,10 @@
-import {FC, ReactElement} from 'react';
+import {FC} from 'react';
 import {PageWithParts} from '../PageWithParts';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {ChartsIntroduction} from './Introduction';
 import {ChartDesk} from './ChartDesk';
 import {LeftOutLine} from './LeftOutLine';
 import {deskExhibit} from './desk-exhibit';
-import {ChartPage} from './ChartPage';
 import {DrawTheChart} from './DrawTheChart';
 import {OpenASocket} from './OpenASocket';
 import {JoinThePast} from './JoinThePast';
@@ -15,14 +14,11 @@ import {chartsBook} from './charts-book';
 import {useShownPart} from './useShownPart';
 
 export const Room: FC = () => useShownPart().whenShown({
-  chart: (kind): ReactElement => <ChartPage kind={kind}/>,
-  tutorials: {
-    [chartsBook.drawTheChart]: <DrawTheChart/>,
-    [chartsBook.openASocket]: <OpenASocket/>,
-    [chartsBook.joinThePast]: <JoinThePast/>,
-    [chartsBook.groupTradesIntoBuckets]: <GroupTradesIntoBuckets/>,
-    [chartsBook.theWorkspace]: <TheWorkspace/>
-  }
+  [chartsBook.drawTheChart]: <DrawTheChart/>,
+  [chartsBook.openASocket]: <OpenASocket/>,
+  [chartsBook.joinThePast]: <JoinThePast/>,
+  [chartsBook.groupTradesIntoBuckets]: <GroupTradesIntoBuckets/>,
+  [chartsBook.theWorkspace]: <TheWorkspace/>
 }, <PageWithParts>
   <ChartsIntroduction/>
   <Exhibit name={deskExhibit.name}>

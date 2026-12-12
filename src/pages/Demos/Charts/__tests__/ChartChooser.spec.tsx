@@ -90,7 +90,7 @@ describe('choosing the chart part 1 draws', () => {
   });
 
   test('should offer no chart on the parts after the first', async () => {
-    render(<TestApp at={chartPageAt('price')}/>);
+    render(<TestApp at={chartPageAt('open-a-socket')}/>);
 
     await partsFold.offersHideParts();
 

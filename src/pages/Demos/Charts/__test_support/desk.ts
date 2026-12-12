@@ -65,7 +65,7 @@ const keys = async (chart: string, key: string): Promise<void> => {
   await userEvent.keyboard(`{${key}}`);
 };
 
-const sizeLine = /^Nine parts, about \d+ minutes\.$/;
+const sizeLine = /^Five parts, about \d+ minutes\.$/;
 
 export const chartsDesk = {
   addMenu,
@@ -94,7 +94,6 @@ export const chartsDesk = {
   ticksOn: (name: string): string[] => within(chart(name)).getAllByRole('time').map(tick => tick.textContent),
   missingChart: (name: string): HTMLElement | null => screen.queryByRole('region', {name}),
   chartsNamed: (name: string): HTMLElement[] => screen.getAllByRole('region', {name}),
-  recipe: (subject: string): HTMLElement => screen.getByRole('region', {name: `build the ${subject} yourself`}),
   findDesk: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A desk of charts, kept in the address'}),
   saidIn: (holder: HTMLElement, told: string): HTMLElement => within(holder).getByText(told),
   opening: (): Promise<HTMLElement> => screen.findByText(/^A live chart draws numbers that are still arriving\./),
@@ -108,12 +107,8 @@ export const chartsDesk = {
     throw new Error('what the page left out sits in no line');
   },
   leftOutShown: (): HTMLElement | null => screen.queryByText('What the page left out:'),
-  regionsNamed: (name: RegExp): HTMLElement[] => screen.queryAllByRole('region', {name}),
-  page: (name: string): HTMLElement => screen.getByRole('region', {name}),
-  findPage: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}),
   findPieLegend: async (): Promise<HTMLElement> => within(await screen.findByRole('region', {name: 'Pie'})).getByRole('list'),
   pieShares: (): string[] => within(within(chart('Pie')).getByRole('list')).getAllByRole('listitem').map(share => share.textContent),
-  title: (name: string, level: number): HTMLElement => screen.getByRole('heading', {name, level}),
   findTitle: (name: string | RegExp, level?: number): Promise<HTMLElement> => screen.findByRole('heading', {name, level}),
   titleIn: (holder: HTMLElement, name: string | RegExp, level?: number): HTMLElement => within(holder).getByRole('heading', {name, level}),
   deskReport: (): HTMLElement => screen.getByRole('status', {name: 'desk report'}),
