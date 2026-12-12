@@ -3,7 +3,7 @@ import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {ArrangementAction, arrangements, Sort, sorting} from '@components/DragSortableTable/model';
 import {cells} from '../Market';
 
-const measures: readonly string[] = cells.measures.map(({name}) => name).slice(1);
+const measures: readonly string[] = cells.numberNames;
 
 const name = 'demos-ordered';
 
