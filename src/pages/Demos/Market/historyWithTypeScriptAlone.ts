@@ -31,7 +31,7 @@ const body = (response: Response): Promise<Fetched<unknown>> =>
   response.json().then(succeeded, () => failed(HTTPError.JSON_BODY_ERROR));
 
 const rows = (json: unknown): Fetched<readonly HistoryRow[]> => {
-  const found = coinbaseHistory.HistoryRowsDecoder.decode(json);
+  const found = coinbaseHistory.rowsDecoder.decode(json);
   return found === null ? failed(HTTPError.CANNOT_DECODE) : succeeded(found);
 };
 
