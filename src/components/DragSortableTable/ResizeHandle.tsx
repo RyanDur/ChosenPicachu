@@ -26,8 +26,9 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
   };
   const release = (event: PointerEvent<HTMLElement>): void =>
     dispatch(tableActions.handleReleased(column, event.pointerId));
-  const followed = (event: PointerEvent<HTMLElement>): void =>
-    dispatch(tableActions.handleDragged(column, neighbor, event.clientX, event.pointerId));
+  const followed = (event: PointerEvent<HTMLElement>): void => event.buttons === 0
+    ? release(event)
+    : dispatch(tableActions.handleDragged(column, neighbor, event.clientX, event.pointerId));
 
   return <button type="button"
     tabIndex={0}

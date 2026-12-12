@@ -21,8 +21,10 @@ const resizing = (context: Resizing, column: string, handle: HTMLElement): void 
   });
   handle.addEventListener('pointermove', event => not(tableState.pointerHolds(context.store.state, column))
     ? undefined
-    : context.store.dispatch(
-      tableActions.handleDragged(column, shares.neighborOf(context.order(), column), event.clientX, event.pointerId)));
+    : context.store.dispatch(event.buttons === 0
+      ? tableActions.handleReleased(column, event.pointerId)
+      : tableActions.handleDragged(
+        column, shares.neighborOf(context.order(), column), event.clientX, event.pointerId)));
   (['pointerup', 'pointercancel', 'lostpointercapture'] as const).forEach(landing =>
     handle.addEventListener(landing, event =>
       context.store.dispatch(tableActions.handleReleased(column, event.pointerId))));
