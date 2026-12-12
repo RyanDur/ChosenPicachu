@@ -25,12 +25,12 @@ for (const stage of tableWorlds.stages) {
   test.describe(`a finger, in ${stage.name}`, {tag: ['@iPhone', '@iPadUpright']}, () => {
     test('widens a column from a press under a coarse pointer just off its edge', async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
-      await table.pressBesideEdgeAndDrag('volume', {besideBy: fingertipMiss, by: 30});
-      const before = await table.announcedShare('volume');
+      await table.pressBesideEdgeAndDrag('vwap', {besideBy: fingertipMiss, by: 30});
+      const before = await table.announcedShare('vwap');
 
-      await table.pressBesideEdgeAndDrag('volume', {besideBy: fingertipMiss, by: 60});
+      await table.pressBesideEdgeAndDrag('vwap', {besideBy: fingertipMiss, by: 60});
 
-      await expect.poll(() => table.announcedShare('volume')).toBeGreaterThan(before);
+      await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(before);
     });
 
     test('opens the sort menu from a finger on the toggle beside the edge, and resizes nothing', async ({page}) => {

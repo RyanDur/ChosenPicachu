@@ -49,16 +49,16 @@ for (const stage of tableWorlds.stages) {
       await expect(table.sortMenu('buys')).toBeVisible();
     });
 
-    test('gives volume the share vwap gives up, from a mouse dragged where the two meet, and opens no menu', async ({page}) => {
+    test('gives vwap the share change gives up, from a mouse dragged where the two meet, and opens no menu', async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
-      await table.dragFromWhereHeadersMeet('volume', 20);
-      const [volume, vwap] = [await table.announcedShare('volume'), await table.announcedShare('vwap')];
+      await table.dragFromWhereHeadersMeet('vwap', 20);
+      const [vwap, change] = [await table.announcedShare('vwap'), await table.announcedShare('change')];
 
-      await table.dragFromWhereHeadersMeet('volume', 20);
+      await table.dragFromWhereHeadersMeet('vwap', 20);
 
-      await expect.poll(() => table.announcedShare('volume')).toBeGreaterThan(volume);
-      expect(await table.announcedShare('vwap')).toBeLessThan(vwap);
-      await expect(table.sortMenu('vwap')).toBeHidden();
+      await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(vwap);
+      expect(await table.announcedShare('change')).toBeLessThan(change);
+      await expect(table.sortMenu('change')).toBeHidden();
     });
   });
 }
