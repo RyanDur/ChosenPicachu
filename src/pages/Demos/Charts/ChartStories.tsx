@@ -40,7 +40,6 @@ import bucketPlacesSource from './bucket-places.ts?sample';
 import coinbaseSource from '@pages/Demos/Market/coinbase.ts?sample';
 import historySource from '@pages/Demos/Market/coinbase-history.ts?sample';
 import '../Recipe/Recipe.css';
-import {CarriedLink} from '@navigation/carried-link';
 
 const pastPart = chartsBook.joinThePast;
 const workspaceAt = chartsBook.address(chartsBook.theWorkspace);
@@ -352,8 +351,8 @@ const PressureStory: FC = () =>
           <Says>Each bar is drawn by <code className="monospaced">Bar</code>, the component the candles use: a function
             that writes a piece of the page, as taught in the z-index
             part <PartLink part="why-the-popover-wins"/>. <code className="monospaced">Bar</code> draws a bar and the
-            wall behind it, and <CarriedLink className="signpost" to={bucketsPressureAt}>part {chartsBook
-            .ordinalOf(bucketsPart)}</CarriedLink> tells how it paints. Each shape
+            wall behind it, and <DemoLink to={bucketsPressureAt}>part {chartsBook
+            .ordinalOf(bucketsPart)}</DemoLink> tells how it paints. Each shape
             starts as a square one unit on a side, takes its four custom properties from <code className="monospaced">shapes.placed</code>, and moves by
             the <Mdn path="Web/CSS/transform">transform</Mdn> in <code className="monospaced">shape.css</code>. I move
             things only by transform and opacity, which spare the browser a new layout on every frame. When a minute’s
