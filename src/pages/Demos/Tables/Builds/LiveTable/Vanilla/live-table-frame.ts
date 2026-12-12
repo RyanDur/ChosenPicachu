@@ -9,5 +9,6 @@ export const liveTableFrame = {
   assembled,
   movesColumns: false,
   movesRows: false,
-  ordersRows: false
+  ordersRows: false,
+  resizesColumns: false
 };
