@@ -8,9 +8,12 @@ import pieSource from '../Pie/pie-shapes.ts?sample';
 import tallySource from '../tally.ts?sample';
 import pressureSource from '../Pressure/pressure-shapes.ts?sample';
 import pressureChartSource from '../Pressure/Pressure.tsx?sample';
+import pressureBarsSource from '../Pressure/PressureBars.tsx?sample';
+import candlesChartSource from '../Candles/Candles.tsx?sample';
+import candlesticksSource from '../Candles/Candlesticks.tsx?sample';
 import candleShapesSource from '../Candles/candle-shapes.ts?sample';
 import bucketPlacesSource from '../bucket-places.ts?sample';
-import {PartLink} from '@pages/Demos/ZIndexDemo';
+import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import lineFigurePath from '../DrawTheChart/LineFigure.tsx?path';
 import barPath from '../Bar.tsx?path';
 import pieWedgesPath from '../Pie/PieWedges.tsx?path';
@@ -60,6 +63,32 @@ const BarPlaces: FC = () => <Piece>
     what the chart puts inside it, such as the candle’s wick, then the face on top.</PieceNote>
 </Piece>;
 
+const contextTaught = <PartTermLink part="lets-build-this-feature">context</PartTermLink>;
+
+const CandlesShaped: FC = () => <Piece>
+  <PieceCode><InkedLines label="TS" lines={[
+    ...carve.between(candlesChartSource, '<ShapedCandles.Provider value={{', '</ShapedCandles.Provider>'),
+    lines.blank,
+    ...carve.unit(candlesticksSource, 'const {candles, bodies')
+  ]}/></PieceCode>
+  <PieceNote when="Runs each time a trade arrives."><code className="monospaced">Candles</code> works out every shape
+    from the trades and hands them to <code className="monospaced">Candlesticks</code> through <code
+    className="monospaced">ShapedCandles</code>, a {contextTaught}. <code className="monospaced">Candlesticks</code> reads
+    them there with <code className="monospaced">useContext</code> and draws.</PieceNote>
+</Piece>;
+
+const PressureShaped: FC = () => <Piece>
+  <PieceCode><InkedLines label="TS" lines={[
+    ...carve.between(pressureChartSource, '<ShapedPressure.Provider value={{', '</ShapedPressure.Provider>'),
+    lines.blank,
+    ...carve.unit(pressureBarsSource, 'const {pressures, bars')
+  ]}/></PieceCode>
+  <PieceNote when="Runs each time a trade arrives."><code className="monospaced">Pressure</code> works out every bar
+    from the trades and hands them to <code className="monospaced">PressureBars</code> through <code
+    className="monospaced">ShapedPressure</code>, a {contextTaught}. <code className="monospaced">PressureBars</code> reads
+    them there with <code className="monospaced">useContext</code> and draws.</PieceNote>
+</Piece>;
+
 const CandlesScaled: FC = () => <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const drawn = (')}/></PieceCode>
@@ -77,6 +106,7 @@ const CandlesScaled: FC = () => <>
   </Piece>
   <BucketsPlaced/>
   <BarPlaces/>
+  <CandlesShaped/>
 </>;
 
 const SidesCounted: FC = () => <Piece>
@@ -130,6 +160,7 @@ const PressureCounted: FC = () => <>
   </Piece>
   <BucketsPlaced/>
   <BarPlaces/>
+  <PressureShaped/>
 </>;
 
 const PieCut: FC = () => <>
@@ -193,9 +224,9 @@ export const BucketsListing: FC = () => {
       <WorkingCode paths={[candlesSource.path, sparklineSource.path, handDrawnSource.path, lineFigurePath]}/>,
     candles: () =>
       <WorkingCode paths={[candlesSource.path, candleShapesSource.path, bucketPlacesSource.path, shapesSource.path,
-        barPath]}/>,
+        barPath, candlesChartSource.path, candlesticksSource.path]}/>,
     pressure: () => <WorkingCode paths={[candlesSource.path, tallySource.path, pressureSource.path,
-      pressureChartSource.path, bucketPlacesSource.path, shapesSource.path, barPath]}/>,
+      pressureChartSource.path, bucketPlacesSource.path, shapesSource.path, barPath, pressureBarsSource.path]}/>,
     pie: () => <WorkingCode paths={[candlesSource.path, tallySource.path, pieSource.path, pieWedgesPath]}/>
   })}
   </>;

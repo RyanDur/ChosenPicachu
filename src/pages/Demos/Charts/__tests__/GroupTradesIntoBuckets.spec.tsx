@@ -216,7 +216,7 @@ describe('the listing of the grouping', () => {
       render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
       await groupTradesIntoBuckets.place();
 
-      expect(theScript()).toEqual(Array(9).fill(noted));
+      expect(theScript()).toEqual(Array(10).fill(noted));
     });
 
   test('with the pressure chosen, groups the trades and places the bars, each step with a note and when it runs',
@@ -224,7 +224,7 @@ describe('the listing of the grouping', () => {
       render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
       await groupTradesIntoBuckets.place();
 
-      expect(theScript()).toEqual(Array(11).fill(noted));
+      expect(theScript()).toEqual(Array(12).fill(noted));
     });
 
   test('with the pie chosen, groups the trades and swings the half discs, each step with a note and when it runs',
@@ -350,6 +350,24 @@ describe('the bars’ places gloss component', () => {
   });
 });
 
+describe('the shapes handed to the drawing gloss context', () => {
+  test('with the candles chosen, sends the reader to the z-index part that teaches it', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+
+    await groupTradesIntoBuckets.followInTheScript('context');
+
+    expect(await demoPage.findTitle('Let’s build this feature')).toBeVisible();
+  });
+
+  test('with the pressure chosen, sends the reader to the z-index part that teaches it', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
+
+    await groupTradesIntoBuckets.followInTheScript('context');
+
+    expect(await demoPage.findTitle('Let’s build this feature')).toBeVisible();
+  });
+});
+
 describe('the working code', () => {
   const candles = ['Market/candles.ts', repository.file('src/pages/Demos/Market/candles.ts')];
   const tally = ['Charts/tally.ts', repository.file('src/pages/Demos/Charts/tally.ts')];
@@ -376,7 +394,9 @@ describe('the working code', () => {
       ['Candles/candle-shapes.ts', repository.file('src/pages/Demos/Charts/Candles/candle-shapes.ts')],
       bucketPlaces,
       shapes,
-      bar
+      bar,
+      ['Candles/Candles.tsx', repository.file('src/pages/Demos/Charts/Candles/Candles.tsx')],
+      ['Candles/Candlesticks.tsx', repository.file('src/pages/Demos/Charts/Candles/Candlesticks.tsx')]
     ]);
   });
 
@@ -390,7 +410,8 @@ describe('the working code', () => {
       ['Pressure/Pressure.tsx', repository.file('src/pages/Demos/Charts/Pressure/Pressure.tsx')],
       bucketPlaces,
       shapes,
-      bar
+      bar,
+      ['Pressure/PressureBars.tsx', repository.file('src/pages/Demos/Charts/Pressure/PressureBars.tsx')]
     ]);
   });
 
