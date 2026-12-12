@@ -83,3 +83,14 @@ test.describe('the part Order the rows by a measure in the vanilla world, its fr
     await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${tradersRows}.`);
   });
 });
+
+test.describe('the part Order the rows by a measure in the vanilla world, opened on columns the address carries',
+  {tag: '@desktop'}, () => {
+    test('tells the columns in the address’s order before any press', async ({page}) => {
+      const {at, holder} = tableWorlds.menuPartInVanilla;
+      await tableWorlds.opened(page, {at: `${at}&demos-columns=buys,trades,sells,volume,vwap`, holder});
+
+      await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(
+        /^columns: lookback, buys, trades, sells, volume, vwap, change\. /);
+    });
+  });
