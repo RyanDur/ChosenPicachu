@@ -219,6 +219,20 @@ test.describe('a reader with script turned off', () => {
     await expect(tutorials.title('Order the rows by a measure')).toHaveCount(0);
   });
 
+  test('finds the first chart part at a link saved to the old candles page', async ({page}) => {
+    const answer = await page.goto('demos/charts/candles/');
+
+    expect(answer?.status()).toBe(200);
+    await expect(page.getByRole('heading', {level: 2, name: 'Draw the chart'})).toBeVisible();
+  });
+
+  test('finds the first chart part at a link saved to its old address', async ({page}) => {
+    const answer = await page.goto('demos/charts/draw-the-chart/');
+
+    expect(answer?.status()).toBe(200);
+    await expect(page.getByRole('heading', {level: 2, name: 'Draw the chart'})).toBeVisible();
+  });
+
   test('follows a link saved to the Drag sort part\'s address to Move a column', async ({page}) => {
     await page.goto('demos/tables/sort/');
 
