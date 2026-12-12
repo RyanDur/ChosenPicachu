@@ -46,7 +46,7 @@ describe('the recipe of the tutorial Move a row', () => {
     render(<TestApp at="/"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
-    expect(within(recipe).queryByRole('radio', {name: 'By keyboard'})).not.toBeInTheDocument();
+    expect(within(recipe).queryAllByRole('radio')).toEqual([]);
   });
 
   test('the row build in plain HTML shows the build the table runs', async () => {
