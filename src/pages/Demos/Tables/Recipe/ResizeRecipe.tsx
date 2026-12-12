@@ -126,18 +126,25 @@ const captureSays: Record<World, ReactNode> = {
   react: <Says>On pointerdown the
     handle <Mdn path="Web/API/Element/setPointerCapture">captures its pointer</Mdn> and measures
     the table once: pixels per share. Each move converts the drag into shares and trades only
-    the increment since the last one, so a clamped trade never accumulates error.</Says>,
+    the increment since the last one, so a clamped trade never accumulates error. Each press is matched to its
+    pointer by the pointer’s id, so the first pointer on a handle owns the resize until it lifts: a second finger’s
+    press is turned away, and only the owner’s moves and release count.</Says>,
   vanilla: <Says>A press wakes the ledger, <Mdn path="Web/API/Element/setPointerCapture">captures
     the pointer</Mdn> and measures the table once: pixels per share. Each move converts the drag
     into shares and trades only the increment since the last one, so a clamped trade never
-    accumulates error.</Says>
+    accumulates error. Each press is matched to its pointer by the pointer’s id, so the first pointer on a handle
+    owns the resize until it lifts: a second finger’s press is turned away, and only the owner’s moves and release
+    count.</Says>
 };
 
 const GripWords: FC = () =>
   <Snippet label="TS" lines={[
     ...carve.unit(sharesSource, 'const grippedAt'), lines.blank,
     ...carve.unit(sharesSource, 'const soughtTrade'), lines.blank,
+    ...carve.unit(stateSource, 'const gripFor'), lines.blank,
+    ...carve.unit(stateSource, 'const heldByAnother'), lines.blank,
     ...carve.unit(stateSource, 'const grip ='), lines.blank,
+    ...carve.unit(stateSource, 'const gripOf'), lines.blank,
     ...carve.unit(stateSource, 'const dragHandle'),
     lines.aside('// both worlds seed the grip and fold the moves in the same store')
   ]}/>;
