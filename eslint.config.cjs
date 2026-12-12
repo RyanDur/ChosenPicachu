@@ -151,7 +151,8 @@ const shapedByTheFramework = ['src/routes.ts', 'src/entry.server.tsx'];
 const typeScriptAloneExhibits = [
   'src/pages/Demos/Market/tracks.ts',
   'src/pages/Demos/Market/coinbaseWithTypeScriptAlone.ts',
-  'src/pages/Demos/Market/streamWithTypeScriptAlone.ts'
+  'src/pages/Demos/Market/streamWithTypeScriptAlone.ts',
+  'src/pages/Demos/Market/historyWithTypeScriptAlone.ts'
 ];
 const noMutation = 'No mutation in src (AGENTS.md): build a new value, or keep state between events in a store from ' +
   '@components/store';
@@ -351,6 +352,14 @@ module.exports = [
     // the TypeScript-alone exhibits show the language without sand (Ryan, 2026-12-12)
     files: typeScriptAloneExhibits,
     rules: {'no-restricted-syntax': mutationFree.presence['no-restricted-syntax'].filter(rule => rule !== comparedToUndefined)}
+  },
+  {
+    // the TypeScript-alone history shows a promise of a union type in place of Result.Async (the board, #644)
+    files: ['src/pages/Demos/Market/historyWithTypeScriptAlone.ts'],
+    rules: {
+      'no-restricted-syntax': mutationFree.presence['no-restricted-syntax']
+        .filter(rule => rule !== comparedToUndefined && rule !== aBarePromise)
+    }
   },
   {
     files: ['src/**/*.tsx'],

@@ -15,7 +15,7 @@ const HistoryRowDecoder = schema.array(schema.unknown).andThen(row => {
   return CandleFields.forceDecode(row);
 });
 
-type HistoryRow = schema.Output<typeof HistoryRowDecoder>;
+export type HistoryRow = schema.Output<typeof HistoryRowDecoder>;
 
 const HistoryRowsDecoder = schema.array(schema.unknown).andThen(rows => {
   const readable = rows.flatMap(row => maybe(HistoryRowDecoder.decode(row)).map(built => [built]).orElse([]));
@@ -47,8 +47,10 @@ const periodCandles = (
     .map(toCandles);
 
 type CoinbaseHistory = {
+  HistoryRowsDecoder: typeof HistoryRowsDecoder;
+  toCandles: (rows: readonly HistoryRow[]) => readonly Candle[];
   periodQuery: (period: Period, now: Date) => string;
   periodCandles: (base: string, product: string, query: string) => Result.Async<readonly Candle[], HTTPError>;
 };
 
-export const coinbaseHistory: CoinbaseHistory = {periodQuery, periodCandles};
+export const coinbaseHistory: CoinbaseHistory = {HistoryRowsDecoder, toCandles, periodQuery, periodCandles};

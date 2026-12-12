@@ -1,5 +1,6 @@
 import {asyncFailure, asyncResult, asyncSuccess, Maybe, maybe, nothing, requesting, Result} from '@ryandur/sand';
 import {HTTPError} from './HTTPError';
+import {refusals} from './refusals';
 
 export type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
@@ -7,13 +8,6 @@ const answered = (status: number) => (response: Response): boolean => response.s
 const isOk = answered(200);
 const isCreated = answered(201);
 const isNoContent = answered(204);
-
-const refusals: Partial<Record<number, HTTPError>> = {
-  401: HTTPError.FORBIDDEN,
-  403: HTTPError.FORBIDDEN,
-  404: HTTPError.NOT_FOUND,
-  500: HTTPError.SERVER_ERROR
-};
 
 export const http = {
   get: <T>(endpoint: string, {cache}: {cache?: RequestCache} = {}): Result.Async<T, HTTPError> =>
