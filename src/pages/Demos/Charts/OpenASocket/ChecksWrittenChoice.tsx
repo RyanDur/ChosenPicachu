@@ -15,7 +15,7 @@ export const ChecksWrittenChoice: FC = () => {
         name="checks-written"
         choices={[
           {words: 'with Maybe', value: 'maybe'},
-          {words: 'with TypeScript alone', value: 'typescript'}
+          {words: 'with TypeScript alone', value: 'typescript-alone'}
         ]}
         chosen={checksWritten}
         onChosen={next => change({checksWritten: next})}/>
