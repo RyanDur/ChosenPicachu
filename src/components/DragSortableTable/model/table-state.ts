@@ -104,6 +104,11 @@ const measure = (state: TableState, widths: ColumnWidths, floors: ColumnWidths):
 const awaken = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
   has(state.widths) ? {...state, floors} : measure(state, widths, floors);
 
+const give = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
+  measure(state, shares.raisedToFloors(floors)(widths), floors);
+
+const forget = ({widths: _forgotten, ...state}: TableState): TableState => state;
+
 const widthsOf = ({widths}: TableState): Maybe<ColumnWidths> => maybe(widths);
 
 const trade = (state: TableState, column: string, neighbor: string, delta: number): TableState =>
@@ -294,6 +299,8 @@ export const tableState = {
   measure,
   awaken,
   widthsOf,
+  give,
+  forget,
   resized,
   tradeBy,
   grip,

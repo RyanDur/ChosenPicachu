@@ -51,6 +51,22 @@ const traded = (column: string, neighbor: string, delta: number, floors: ColumnW
     return {...previous, [column]: previous[column] + given, [neighbor]: previous[neighbor] - given};
   };
 
+const roomAbove = (floors: ColumnWidths, widths: ColumnWidths) => (column: string): number =>
+  widths[column] - floorOf(floors, column);
+
+const roomiestBesides = (column: string, floors: ColumnWidths, widths: ColumnWidths): string => {
+  const room = roomAbove(floors, widths);
+  return Object.keys(widths)
+    .filter(other => other !== column)
+    .reduce((roomiest, other) => room(other) > room(roomiest) ? other : roomiest);
+};
+
+const raisedToFloors = (floors: ColumnWidths) => (widths: ColumnWidths): ColumnWidths =>
+  Object.keys(widths).reduce((raised, column) => {
+    const short = -roomAbove(floors, raised)(column);
+    return short > 0 ? traded(column, roomiestBesides(column, floors, raised), short, floors)(raised) : raised;
+  }, widths);
+
 const neighborOf = (apportioned: readonly string[], key: string): string => {
   const index = apportioned.indexOf(key);
   return maybe(apportioned[index + 1]).orElse(apportioned[index - 1]);
@@ -116,6 +132,7 @@ export const shares = {
   measuredFloors,
   floorShare,
   traded,
+  raisedToFloors,
   neighborOf,
   sought,
   width,

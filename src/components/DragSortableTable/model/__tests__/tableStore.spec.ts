@@ -466,3 +466,35 @@ describe('a sizing', () => {
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
 });
+
+describe('widths a link gives', () => {
+  const after = (...actions: Parameters<typeof tableReducer>[1][]) => actions.reduce(tableReducer, tableState.resting);
+
+  test('become the table’s shares', () => {
+    const given = after(tableActions.widthsGiven({lookback: 13, trades: 40, buys: 47}, noFloors));
+
+    expect(tableState.widthsOf(given).orNull()).toEqual({lookback: 13, trades: 40, buys: 47});
+  });
+
+  test('raise a share under its floor to the floor, taken from the column with the most room above its own', () => {
+    const given = after(tableActions.widthsGiven(
+      {lookback: 8, trades: 40, buys: 52},
+      {lookback: 10, trades: 30, buys: 5}));
+
+    expect(tableState.widthsOf(given).orNull()).toEqual({lookback: 10, trades: 40, buys: 50});
+  });
+
+  test('raise a share under the slimmest a column may be, where no floor was measured', () => {
+    const given = after(tableActions.widthsGiven({lookback: 3, trades: 40, buys: 57}, noFloors));
+
+    expect(tableState.widthsOf(given).orNull()).toEqual({lookback: 5, trades: 40, buys: 55});
+  });
+
+  test('are forgotten when the link that gave them is left', () => {
+    const forgotten = after(
+      tableActions.widthsGiven({lookback: 13, trades: 40, buys: 47}, noFloors),
+      tableActions.widthsForgotten());
+
+    expect(tableState.widthsOf(forgotten).isNothing).toBe(true);
+  });
+});
