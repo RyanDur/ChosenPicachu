@@ -2,8 +2,9 @@
   padding: 0;
   width: var(--base-x-2);
   height: var(--base-x-2);
-  display: inline-flex;
-  align-items: center;
+  display: inline-grid;
+  grid-template: var(--base-x-2) / var(--base-x-2);
+  place-content: center;
 }
 
 @media (pointer: coarse) {
