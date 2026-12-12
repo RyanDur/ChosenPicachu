@@ -58,7 +58,7 @@ describe('the tab’s pile', () => {
       .toEqual(['a listing', 'a listing', 'Written for this page']);
   });
 
-  test('should say its markup was written for the page, above the style sheet taken from the site, once a card is raised', async () => {
+  test('should say its markup was written for the page, above the style sheet taken from the site, once the pile stops flowing', async () => {
     render(<TestApp at={demosAt('z-index', '?demos-pile=z-index')}/>);
 
     expect(listings.readingOrder(await demoPage.findExhibit('The pile')))
