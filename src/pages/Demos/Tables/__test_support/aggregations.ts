@@ -38,14 +38,18 @@ type Hand = {
   readonly letGo: () => Promise<void>;
 };
 
-const handOn = (measure: string): Hand => {
+const handOnThe = (target: HTMLElement): Hand => {
   const hand = userEvent.setup();
-  const header = within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)});
   return {
-    press: async (): Promise<void> => hand.pointer({keys: '[MouseLeft>]', target: header}),
-    letGo: async (): Promise<void> => hand.pointer({keys: '[/MouseLeft]', target: header})
+    press: async (): Promise<void> => hand.pointer({keys: '[MouseLeft>]', target}),
+    letGo: async (): Promise<void> => hand.pointer({keys: '[/MouseLeft]', target})
   };
 };
+
+const handOn = (measure: string): Hand =>
+  handOnThe(within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}));
+
+const handOnGrip = (row: number): Hand => handOnThe(within(card()).getByRole('button', {name: `move row ${row}`}));
 
 export const aggregations = {
   arrived,
@@ -76,6 +80,7 @@ export const aggregations = {
     await userEvent.keyboard(key);
   },
   handOn,
+  handOnGrip,
   told: (label: string): string =>
     maybe(within(card()).getAllByRole('definition')[
       within(card()).getAllByRole('term').findIndex(({textContent}) => textContent === label)])

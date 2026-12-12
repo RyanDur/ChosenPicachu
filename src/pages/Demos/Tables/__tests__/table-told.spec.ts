@@ -1,5 +1,5 @@
 import {tableState} from '@components/DragSortableTable/model';
-import {tableTold} from '../table-told';
+import {TableTold, tableTold} from '../table-told';
 
 const arrangement = ['lookback', 'trades', 'buys'];
 
@@ -15,7 +15,7 @@ const heldSince = (columnWidths: Record<string, number>) => ({
 describe('what the table tells the page', () => {
   test('holds the widths measured at the grab in the order the columns had then', () => {
     expect(tableTold.of(arrangement, heldSince({lookback: 120.4, buys: 79.5, trades: 80.2})).measured)
-      .toEqual({left: 31.6, widths: [120.4, 79.5, 80.2]});
+      .toEqual({held: 'column', left: 31.6, widths: [120.4, 79.5, 80.2]});
   });
 
   test('holds no measure while no header is held', () => {
@@ -43,13 +43,13 @@ describe('what the table tells the page', () => {
   });
 
   test('words what was measured in whole pixels', () => {
-    expect(tableTold.measured({left: 31.6, widths: [120.4, 79.5, 80.2]})).toBe(
+    expect(tableTold.measured({held: 'column', left: 31.6, widths: [120.4, 79.5, 80.2]})).toBe(
       'the table starts 32px from the left, and its columns are 120, 80, 80px wide. Nothing has been measured since.');
   });
 
   test('hears what it told, carried as a message', () => {
-    const told = {
-      arrangement, measured: {left: 4, widths: [120, 80, 80]}, report: 'trades moved to column 3 of 7',
+    const told: TableTold = {
+      arrangement, measured: {held: 'row', left: 4, widths: [120, 80, 80]}, report: 'trades moved to column 3 of 7',
       shares: [{column: 'lookback', share: 40}, {column: 'trades', share: 60}]
     };
 
@@ -66,6 +66,11 @@ describe('what the table tells the page', () => {
 
   test('hears a message whose shares are not columns with shares, without them', () => {
     expect(tableTold.heard({type: 'tableTold', told: {arrangement, shares: [{column: 'lookback'}]}}).orNull())
+      .toEqual({arrangement});
+  });
+
+  test('hears a message whose measure names no held axis, without it', () => {
+    expect(tableTold.heard({type: 'tableTold', told: {arrangement, measured: {left: 4, widths: [120, 80, 80]}}}).orNull())
       .toEqual({arrangement});
   });
 });
