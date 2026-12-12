@@ -351,7 +351,7 @@ const PressureStory: FC = () =>
             that writes a piece of the page, as taught in the z-index
             part <PartLink part="why-the-popover-wins"/>. <code className="monospaced">Bar</code> draws a bar and the
             wall behind it, and <CarriedLink className="signpost" to={bucketsPressureAt}>part {chartsBook
-            .ordinalOf(bucketsPart)}</CarriedLink> shows it in full. Each shape
+            .ordinalOf(bucketsPart)}</CarriedLink> tells how it paints. Each shape
             starts as a square one unit on a side, takes its four custom properties from <code className="monospaced">shapes.placed</code>, and moves by
             the <Mdn path="Web/CSS/transform">transform</Mdn> in <code className="monospaced">shape.css</code>. I move
             things only by transform and opacity, which spare the browser a new layout on every frame. When a minute’s
