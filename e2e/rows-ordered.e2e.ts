@@ -195,6 +195,21 @@ for (const stage of tableWorlds.menuPart) {
         await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
       });
 
+      test('writes nothing when a row is lifted and put down without moving', async ({page}) => {
+        const table = await openedOnTwoTrades(page, stage);
+        await table.sortBy('volume', 'descending');
+        await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+        const hold = await table.holdRow(1);
+        await hold.drop();
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+
+        await table.sortBy('trades', 'descending');
+
+        await expect(page).toHaveURL(/[?&]demos-ordered=trades,descending(&|$)/);
+        await expect(page).not.toHaveURL(/[?&]demos-rows=/);
+      });
+
       test('forgets the ordering on reset', async ({page}) => {
         const table = await openedOnTwoTrades(page, stage);
         await table.sortBy('volume', 'descending');
