@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, pieceNoteLook} from '../../Recipe';
 import tracksSource from '../../Market/tracks.ts?sample';
-import coinbaseSource from '../../Market/coinbaseWithTypeScriptAlone.ts?sample';
+import coinbaseWithTypeScriptAloneSource from '../../Market/coinbaseWithTypeScriptAlone.ts?sample';
 import streamSource from '../../Market/streamWithTypeScriptAlone.ts?sample';
 
 export const TypeScriptAloneListing: FC = () => <AnnotatedListing heading="Script · the steps, in order">
@@ -29,20 +29,20 @@ export const TypeScriptAloneListing: FC = () => <AnnotatedListing heading="Scrip
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(streamSource, "socket.addEventListener('message'"), lines.blank,
-      ...carve.unit(coinbaseSource, 'const decodeTrade')
+      ...carve.unit(coinbaseWithTypeScriptAloneSource, 'const decodeTrade')
     ]}/></PieceCode>
     <p className={pieceNoteLook}>Receive.</p>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(coinbaseSource, 'const parsed')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(coinbaseWithTypeScriptAloneSource, 'const parsed')}/></PieceCode>
     <p className={pieceNoteLook}>Check 1: is it JSON?</p>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(coinbaseSource, 'const matched')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(coinbaseWithTypeScriptAloneSource, 'const matched')}/></PieceCode>
     <p className={pieceNoteLook}>Check 2: is it a match?</p>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(coinbaseSource, 'const toTrade')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(coinbaseWithTypeScriptAloneSource, 'const toTrade')}/></PieceCode>
     <p className={pieceNoteLook}>Check 3: are its numbers real?</p>
   </Piece>
   <Piece>
