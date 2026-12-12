@@ -1,6 +1,6 @@
-import {expect, Locator} from '@playwright/test';
+import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {arrivalPatience, columnHeaders, fingertipMiss, tableWorlds} from './__test_support';
+import {arrivalPatience, columnHeaders, fingertipMiss, Stage, tableWorlds} from './__test_support';
 
 const namingAShare = /, \d+%$/;
 
@@ -19,6 +19,16 @@ const measuredName = async (handle: Locator): Promise<string> => {
   await handle.focus();
   await expect(handle).toHaveAccessibleName(namingAShare);
   return nameOf(handle);
+};
+
+const tableWithAHoldAColumnMoveTook = async (page: Page, stage: Stage) => {
+  const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
+  const hold = await table.holdHandle('trades');
+  await table.columnHeader('trades').focus();
+  await page.keyboard.press('ArrowRight');
+  await columnHeaders.inOrder(stage.holder(page), ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+  await hold.letGo();
+  return table;
 };
 
 for (const stage of tableWorlds.stages) {
@@ -94,6 +104,15 @@ for (const stage of tableWorlds.stages) {
       await table.dragEdge('trades', {by: -40, moves: 5});
 
       await expect(table.resizeHandle('trades')).not.toHaveAccessibleName(flickedName);
+    });
+
+    test('passing over a handle whose hold a column move took resizes nothing', async ({page}) => {
+      const table = await tableWithAHoldAColumnMoveTook(page, stage);
+      const before = await table.announcedShare('sells');
+
+      await table.hoverAcrossHandle('trades', 60);
+
+      await expect(table.resizeHandle('sells')).toHaveAccessibleName(`resize sells, ${before}%`);
     });
   });
 
