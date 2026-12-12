@@ -310,6 +310,48 @@ describe('a sizing', () => {
     expect(ended.report).toEqual({about: 'share', name: 'lookback', share: 15});
   });
 
+  test('hands over every share once it ends on another whole percent', () => {
+    const traded = after(
+      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
+      tableActions.tradedBy('lookback', 'trades', 2));
+
+    const ended = tableReducer(traded, tableActions.arrowLifted('lookback'));
+
+    expect(tableState.resized(traded, ended).orNull())
+      .toEqual({column: 'lookback', shares: {lookback: 15, trades: 38, buys: 47}});
+  });
+
+  test('hands over nothing when it ends on the whole percent it began at', () => {
+    const traded = after(
+      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
+      tableActions.tradedBy('lookback', 'trades', 0.4));
+
+    const ended = tableReducer(traded, tableActions.arrowLifted('lookback'));
+
+    expect(tableState.resized(traded, ended).isNothing).toBe(true);
+  });
+
+  test('hands over nothing while it is still under way', () => {
+    const traded = after(
+      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
+      tableActions.tradedBy('lookback', 'trades', 2));
+
+    const tradedAgain = tableReducer(traded, tableActions.tradedBy('lookback', 'trades', 2));
+
+    expect(tableState.resized(traded, tradedAgain).isNothing).toBe(true);
+  });
+
+  test('hands over nothing for a step after the one that ended it', () => {
+    const ended = after(
+      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
+      tableActions.tradedBy('lookback', 'trades', 2),
+      tableActions.arrowLifted('lookback'));
+
+    const leftAfter = tableReducer(ended, tableActions.handleLeft('lookback'));
+
+    expect(tableState.resized(ended, leftAfter).isNothing).toBe(true);
+  });
+
   test('a lifted arrow leaves a pointer drag of the same column under way', () => {
     const dragged = after(
       tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),

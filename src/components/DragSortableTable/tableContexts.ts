@@ -1,6 +1,6 @@
 import {Dispatch, createContext} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {Direction, TableAction, TableState, TableView, tableState} from './model';
+import {Direction, Resized, TableAction, TableState, TableView, tableState} from './model';
 
 export type TableContext = TableView & {
   readonly dispatch: Dispatch<TableAction>;
@@ -18,6 +18,7 @@ export type HeaderEvents = {
   readonly onColumnMoved?: (moved: ColumnMoved) => void;
   readonly onColumnLanded?: (landed: ColumnLanded) => void;
   readonly onSorted?: (sorted: Sorted) => void;
+  readonly onColumnResized?: (resized: Resized) => void;
 };
 
 export type BodyEvents = {

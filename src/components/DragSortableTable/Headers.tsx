@@ -9,13 +9,14 @@ export const Headers: FC<ComponentProps<'tr'> & HeaderEvents> = ({
   onColumnMoved,
   onColumnLanded,
   onSorted,
+  onColumnResized,
   className,
   children,
   ...tr
 }) => {
   const order = useTableRead(tableReads.order);
 
-  return <tableContexts.Header.Provider value={{onColumnMoved, onColumnLanded, onSorted}}>
+  return <tableContexts.Header.Provider value={{onColumnMoved, onColumnLanded, onSorted, onColumnResized}}>
     <tr {...tr} className={classes.of('row', className)}>{placing.placed(children, order, 'column')}</tr>
   </tableContexts.Header.Provider>;
 };

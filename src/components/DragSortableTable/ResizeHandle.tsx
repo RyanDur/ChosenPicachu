@@ -4,16 +4,27 @@ import {useHydrated} from '@components';
 import './Table.css';
 import {useTableDispatch} from './useTableDispatch';
 import {useTableRead} from './useTableRead';
-import {shares, tableActions, tableReads} from './model';
+import {TableAction, shares, tableActions, tableReads, tableState} from './model';
+import {useHeaderEvents} from './useHeaderEvents';
+import {useTableNow} from './useTableNow';
 
 export const ResizeHandle: FC<{column: string}> = ({column}) => {
-  const dispatch = useTableDispatch();
+  const dispatchToTable = useTableDispatch();
+  const tableNow = useTableNow();
+  const {onColumnResized} = useHeaderEvents();
   const order = useTableRead(tableReads.order);
   const neighbor = useTableRead(tableReads.neighborOfColumn(column));
   const namedShare = useTableRead(tableReads.namedShareOfColumn(column));
   const held = useTableRead(tableReads.columnGripped(column));
   const holder = useTableRead(tableReads.pointerHolder);
   const hydrated = useHydrated();
+
+  const dispatch = (action: TableAction): void => {
+    const before = tableNow();
+    dispatchToTable(action);
+    tableState.resized(before, tableNow())
+      .map(resized => maybe(onColumnResized).map(tellResized => tellResized(resized)));
+  };
 
   const awaken = (table: HTMLTableElement): void =>
     dispatch(tableActions.awoken(shares.measuredWidths(order, table), shares.measuredFloors(order, table)));
