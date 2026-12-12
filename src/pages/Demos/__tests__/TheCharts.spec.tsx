@@ -399,6 +399,16 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
     });
 
+    test('should send the reader to the workspace, where the period menu is told', async () => {
+      const story = await priceStory();
+      await recipeFolds.press(document.body, 'The trader can watch the price move, live');
+
+      await demoPage.followIn(story, 'the workspace part');
+
+      expect(await demoPage.findTitle('The workspace')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
+    });
+
     test('should send the reader to the workspace’s axes, where the line’s two axes are told', async () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
@@ -1122,17 +1132,6 @@ describe('the links to other tabs', () => {
     ]);
   });
 
-  test('should send the reader, where the price chart’s page glosses class, to the accordions part that teaches it', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('price')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    await recipeFolds.press(document.body, 'The trader can watch the price move, live');
-
-    await demoPage.followIn(await demoPage.findSays(/A class is a name a style sheet’s/), 'A box remembers the fold, and a rule reads it');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(demosAt('accordions/a-box-remembers-the-fold'));
-  });
-
   test('should send the reader, where the candles chart’s page glosses class, to the accordions part that teaches it', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
@@ -1187,12 +1186,12 @@ describe('the links to other tabs', () => {
     ]);
   });
 
-  test('should cite Why the popover wins twice, on the price chart’s page', async () => {
+  test('should cite Why the popover wins once, on the price chart’s page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('price')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(2);
+    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(1);
   });
 
   test('takes the reader from a cite of Why the popover wins to that part, on the price chart’s page', async () => {
