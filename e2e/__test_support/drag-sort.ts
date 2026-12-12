@@ -145,6 +145,25 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       }
       await devtools.send('Input.dispatchTouchEvent', {type: 'touchCancel', touchPoints: []});
     },
+    fingerOnHandle: async (
+      name: string,
+      finger: number
+    ): Promise<{carryTo: (by: number) => Promise<void>; lift: () => Promise<void>}> => {
+      const devtools = await page.context().newCDPSession(page);
+      const middle = await centerOfHandle(name);
+      const touch = async (type: 'touchStart' | 'touchMove' | 'touchEnd', x: number): Promise<void> => {
+        await devtools.send('Input.dispatchTouchEvent', {type, touchPoints: type === 'touchEnd' ? [] : [{x, y: middle.y, id: finger}]});
+      };
+      await touch('touchStart', middle.x);
+      return {
+        carryTo: async by => {
+          for (let step = 1; step <= 8; step++) {
+            await touch('touchMove', middle.x + by * step / 8);
+          }
+        },
+        lift: () => touch('touchEnd', middle.x)
+      };
+    },
     hoverAcrossHandle: async (name: string, by: number): Promise<void> => {
       const middle = await centerOfHandle(name);
       await page.mouse.move(middle.x, middle.y);
