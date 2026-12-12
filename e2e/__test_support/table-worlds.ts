@@ -51,6 +51,15 @@ const menuPart: readonly Stage[] = [
   menuPartInVanilla
 ];
 
+const rowPart: readonly Stage[] = [
+  {name: 'react', at: '/ChosenPicachu/demos/tables/row/?demos-world=react', holder: page => tablesCard(page).card},
+  {
+    name: 'vanilla',
+    at: '/ChosenPicachu/demos/tables/row/?demos-world=vanilla',
+    holder: page => page.getByTitle('the table whose rows move, in vanilla').contentFrame()
+  }
+];
+
 const columnToldTerms = ['The arrangement the store holds:', 'Measured at the grab:', 'The move report, which a screen reader announces:'];
 
 const rowsToldTerms = ['The arrangement the store holds:', 'The order the read hands the table:', 'Measured at the grab:',
@@ -96,6 +105,7 @@ export const tableWorlds = {
   columnPartInReact,
   menuPart,
   menuPartInVanilla,
+  rowPart,
   toldLine,
   rowsToldLine,
   widenedToldLine

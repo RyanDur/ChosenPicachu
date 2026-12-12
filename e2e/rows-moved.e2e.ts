@@ -1,0 +1,102 @@
+import {expect} from '@playwright/test';
+import {test} from './__test_support/journey';
+import {tableWorlds} from './__test_support';
+
+const tradersRows = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
+const sessionOnTop = ['session', 'this minute', 'last 5 minutes', 'last 15 minutes', 'this hour'];
+
+for (const stage of tableWorlds.rowPart) {
+  test.describe(`the part Move a row in the ${stage.name} world`, {tag: '@desktop'}, () => {
+    test('puts the bottom row on top when the reader drags it there by its grip', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      const hold = await table.holdRow(5);
+
+      await hold.carryTo(table.row(/^this minute/));
+      await hold.drop();
+
+      await expect.poll(() => table.rowOrder()).toEqual(sessionOnTop);
+    });
+
+    test('moves a row one place up on the up arrow and keeps the focus on its grip', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+
+      await table.moveRowByKey(5, 'ArrowUp');
+
+      await expect.poll(() => table.rowOrder())
+        .toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour']);
+      await expect(table.grip(4)).toBeFocused();
+    });
+
+    test('moves the first row one place down on the down arrow', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+
+      await table.moveRowByKey(1, 'ArrowDown');
+
+      await expect.poll(() => table.rowOrder())
+        .toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
+    });
+
+    test('names each grip for the place its row now stands in', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      const hold = await table.holdRow(5);
+
+      await hold.carryTo(table.row(/^this minute/));
+      await hold.drop();
+
+      await expect(table.row(/^session/).getByRole('button', {name: 'move row 1', exact: true})).toBeVisible();
+    });
+
+    test('keeps a moved row where the reader put it while trades keep arriving', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      await table.moveRowByKey(5, 'ArrowUp');
+      await expect.poll(() => table.rowOrder()).not.toEqual(tradersRows);
+      const tradesBefore = await table.row(/^session/).getByRole('cell').first().textContent();
+
+      await expect.poll(() => table.row(/^session/).getByRole('cell').first().textContent()).not.toBe(tradesBefore);
+
+      expect(await table.rowOrder()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour']);
+    });
+
+    test('moves a column dragged past its neighbor', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+
+      await table.dragColumnPast('trades', 'buys');
+
+      await expect.poll(() => table.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+    });
+
+    test('offers no sort menu and no resize handle', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+
+      await expect(table.row(/^lookback/).getByRole('button', {name: /^(sort|resize) /})).toHaveCount(0);
+    });
+
+    test('writes a move into the address', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+
+      await table.moveRowByKey(5, 'ArrowUp');
+
+      await expect(page).toHaveURL(/[?&]demos-rows=minute,five-minutes,fifteen-minutes,session,hour(&|$)/);
+    });
+
+    test('opens a copied link with its rows in the reader’s order', async ({page}) => {
+      const table = await tableWorlds.opened(page, {
+        ...stage,
+        at: `${stage.at}&demos-rows=session,minute,five-minutes,fifteen-minutes,hour`
+      });
+
+      await expect.poll(() => table.rowOrder()).toEqual(sessionOnTop);
+    });
+
+    test('keeps a move through a reload', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      await table.moveRowByKey(5, 'ArrowUp');
+      await expect(page).toHaveURL(/[?&]demos-rows=/);
+
+      await page.reload();
+
+      await expect.poll(() => table.rowOrder())
+        .toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour']);
+    });
+  });
+}

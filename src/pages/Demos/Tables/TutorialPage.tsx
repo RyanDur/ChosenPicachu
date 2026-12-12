@@ -7,6 +7,7 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {Aggregations} from './Aggregations';
 import {ArrangedColumnsTableInItsWorld} from './ArrangedColumnsTableInItsWorld';
+import {ArrangedRowsTableInItsWorld} from './ArrangedRowsTableInItsWorld';
 import {Tutorial, tableTutorials} from './tutorial-pages';
 import {
   ColumnListings,
@@ -26,7 +27,6 @@ import {useTutorialOnThePage} from './useTutorialOnThePage';
 import {WorldDial} from './WorldDial';
 import {tablesBookNeighbors} from './parts-beside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
-import {StillTableAbove} from './StillTableAbove';
 import {TableTold} from './TableTold';
 import {WidenedTableTold} from './WidenedTableTold';
 import {RowsTableTold} from './RowsTableTold';
@@ -57,6 +57,15 @@ const MovedTable: FC = () =>
       focus one and press an arrow key.</ExhibitFoot>
   </Exhibit>;
 
+const rowsMovedName = 'A row the trader can put on top';
+
+const RowsMovedTable: FC = () =>
+  <Exhibit name={rowsMovedName}>
+    <ArrangedRowsTableInItsWorld/>
+    <ExhibitFoot><strong className="bold">{`${rowsMovedName}.`}</strong> The rows’ order lives in the store beside the
+      columns’, and every row can move.</ExhibitFoot>
+  </Exhibit>;
+
 const WidenedTable: FC = () =>
   <Exhibit name={widenedName}>
     <Aggregations><WidenedTableTold/></Aggregations>
@@ -75,7 +84,7 @@ const OrderedTable: FC = () =>
 
 const tables: Record<Tutorial, FC> = {
   column: MovedTable,
-  row: StillTableAbove,
+  row: RowsMovedTable,
   menu: OrderedTable,
   resize: WidenedTable
 };
