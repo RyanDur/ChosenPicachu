@@ -24,30 +24,30 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
         <thead>
           <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}
             onSorted={orderingKept.sorted}>
-            <Column column="lookback" className="lookback">lookback
+            <Column column="lookback" className="lookback"><span className="ellipsis">lookback</span>
               <ResizeHandle column="lookback"/>
             </Column>
-            <DraggableColumn column="trades" className="trades">trades
+            <DraggableColumn column="trades" className="trades"><span className="ellipsis">trades</span>
               <SortMenu column="trades"/>
               <ResizeHandle column="trades"/>
             </DraggableColumn>
-            <DraggableColumn column="buys" className="buys">buys
+            <DraggableColumn column="buys" className="buys"><span className="ellipsis">buys</span>
               <SortMenu column="buys"/>
               <ResizeHandle column="buys"/>
             </DraggableColumn>
-            <DraggableColumn column="sells" className="sells">sells
+            <DraggableColumn column="sells" className="sells"><span className="ellipsis">sells</span>
               <SortMenu column="sells"/>
               <ResizeHandle column="sells"/>
             </DraggableColumn>
-            <DraggableColumn column="volume" className="volume">volume
+            <DraggableColumn column="volume" className="volume"><span className="ellipsis">volume</span>
               <SortMenu column="volume"/>
               <ResizeHandle column="volume"/>
             </DraggableColumn>
-            <DraggableColumn column="vwap" className="vwap">vwap
+            <DraggableColumn column="vwap" className="vwap"><span className="ellipsis">vwap</span>
               <SortMenu column="vwap"/>
               <ResizeHandle column="vwap"/>
             </DraggableColumn>
-            <Column column="change" className="change">change
+            <Column column="change" className="change"><span className="ellipsis">change</span>
               <SortMenu column="change"/>
               <ResizeHandle column="change"/>
             </Column>
