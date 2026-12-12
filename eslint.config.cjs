@@ -233,7 +233,8 @@ const vanilla = ['src/pages/Demos/Tables/Frame/Vanilla/**', 'src/pages/Demos/Acc
 
 const refsWithAReason = [
   'src/banners/Banners.tsx', 'src/components/Modal/Modal.tsx', 'src/pages/Demos/Accordions/MeasuredPanel.tsx',
-  'src/pages/Demos/Controls/DialGroup.tsx', 'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx'
+  'src/pages/Demos/Controls/DialGroup.tsx', 'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx',
+  'src/pages/Demos/Tables/Builds/WidenedColumnsTable/WidenedColumnsTable.tsx'
 ];
 
 const specsAndTheirSupport = ['**/__tests__/**', '**/__test_support/**'];

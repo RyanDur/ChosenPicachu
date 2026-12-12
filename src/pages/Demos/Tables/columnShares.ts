@@ -41,12 +41,14 @@ const sharesIn = (written: string): ColumnWidths => {
   return Object.fromEntries(named.map(([column, share]) => [column, share * whole / sum]));
 };
 
+const givenFrom = (written: Maybe<string>): Maybe<ColumnWidths> => written.map(sharesIn);
+
 const readFrom = (search: string): Maybe<ColumnWidths> =>
-  maybe(new URLSearchParams(search).get(name)).mBind(written => maybe(decoder.decode(written))).map(sharesIn);
+  givenFrom(maybe(new URLSearchParams(search).get(name)).mBind(written => maybe(decoder.decode(written))));
 
 const toATenth = (share: number): number => Math.round(share * 10) / 10;
 
 const writtenFrom = (shares: ColumnWidths): string =>
   columns.map(column => `${column}:${toATenth(shares[column])}`).join(',');
 
-export const columnShares = {name, decoder, readFrom, writtenFrom};
+export const columnShares = {name, decoder, givenFrom, readFrom, writtenFrom};

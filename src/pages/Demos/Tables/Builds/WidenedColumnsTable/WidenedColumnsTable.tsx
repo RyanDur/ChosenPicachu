@@ -1,12 +1,14 @@
-import {FC, PropsWithChildren} from 'react';
+import {FC, PropsWithChildren, useRef} from 'react';
+import {maybe} from '@ryandur/sand';
 import {Body, Cell, Column, DraggableColumn, DragSortable, Headers, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
-import {tableReports, tableReads} from '@components/DragSortableTable/model';
+import {shares, tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '../../../Market';
 import {useMarketRead} from '../../../Market/Trading';
 import {DirectionWord} from '../../DirectionWord';
 import {useColumnsKept} from '../../useColumnsKept';
 import {useOrderingKept} from '../../useOrderingKept';
 import {useRowsKept} from '../../useRowsKept';
+import {useSharesKept} from '../../useSharesKept';
 import '../still-table.css';
 import './widened-columns.css';
 import '../../ticking.css';
@@ -17,13 +19,17 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const rowsKept = useRowsKept();
   const rows = useMarketRead(marketReads.rows);
   const sortable = useDragSortable(useMarketRead(marketReads.columns), cells.seated(rows));
+  const measured = useRef<HTMLTableElement>(null);
+  const order = tableReads.order(sortable);
+  const sharesKept = useSharesKept(sortable.dispatch, () =>
+    maybe(measured.current).map(table => shares.measuredFloors(order, table)).orElse({}));
   return <section aria-label="live aggregations" className="still-table widened-columns ticking contained focus-ringed" tabIndex={0}>
     <DragSortable value={sortable}>
-      <table id="live-aggregations" className={sortable.className}>
+      <table ref={measured} id="live-aggregations" className={sortable.className}>
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
           <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}
-            onSorted={orderingKept.sorted}>
+            onSorted={orderingKept.sorted} onColumnResized={sharesKept.resized}>
             <Column column="lookback" className="lookback"><span className="ellipsis">lookback</span>
               <ResizeHandle column="lookback"/>
             </Column>
