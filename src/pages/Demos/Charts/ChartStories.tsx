@@ -197,6 +197,9 @@ const CandlesStory: FC = () =>
             candle an equal place, as <DemoLink
             to={`${chartsBook.address(bucketsPart)}?demos-builds=candles`}>part {chartsBook
               .ordinalOf(bucketsPart)}</DemoLink> shows.</Says>
+          <Says>The same <DemoLink to={workspaceAt} heading={axesHeadingId}><code
+            className="monospaced">Axes</code></DemoLink> labels its prices and marks its time, as on the price
+            line.</Says>
           <Says>Candles works out every shape from the trades and hands them to Candlesticks
             through <code className="monospaced">ShapedCandles</code>, a
             React <PartTermLink part="lets-build-this-feature">context</PartTermLink>. Candlesticks reads them there and
