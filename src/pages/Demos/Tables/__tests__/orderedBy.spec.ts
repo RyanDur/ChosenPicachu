@@ -22,6 +22,10 @@ describe('the measure the rows are ordered by, as the address holds it', () => {
   test('should refuse a measure without its direction', () => {
     expect(orderedBy.decoder.decode('volume')).toBeNull();
   });
+
+  test('should refuse a measure and direction with anything written after them', () => {
+    expect(orderedBy.decoder.decode('volume,descending,')).toBeNull();
+  });
 });
 
 describe('the ordering a search holds', () => {
