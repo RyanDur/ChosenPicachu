@@ -12,5 +12,5 @@ test('a reader chooses the checks written with TypeScript alone and finds them c
   await page.reload();
   await siteFrame(page).hydrated();
 
-  expect(await pillSwitch(page, chooser).chosen()).toBe('with TypeScript alone');
+  await expect(pillSwitch(page, chooser).pill('with TypeScript alone')).toBeChecked();
 });
