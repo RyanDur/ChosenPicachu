@@ -13,7 +13,7 @@ export const demoTabListings = {
   },
   charts: {
     title: 'Charts · Chosen Picachu',
-    description: 'A price line, candles, pressure and a pie built from a live trade feed, each as a story with the real code beside it.'
+    description: 'Draw a price line, candles, pressure and a pie from a live trade feed, in five parts, with no charting library.'
   },
   tables: {
     title: 'Tables · Chosen Picachu',
