@@ -134,7 +134,7 @@ test.describe('the part Order the rows by a measure in the vanilla world, its fr
     await table.sortBy('volume', 'descending');
     await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
 
-    await frameOf(tableWorlds.card(page).vanillaFrameShown).reload();
+    await frameOf(tableWorlds.menuFrame(page).vanillaFrameShown).reload();
 
     await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
     await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${tradersRows}.`);
@@ -143,7 +143,7 @@ test.describe('the part Order the rows by a measure in the vanilla world, its fr
   test('tells a sort made in the reloaded frame', async ({page}) => {
     const table = await openedOnTwoTrades(page, tableWorlds.menuPartInVanilla);
     await table.sortBy('volume', 'descending');
-    await frameOf(tableWorlds.card(page).vanillaFrameShown).reload();
+    await frameOf(tableWorlds.menuFrame(page).vanillaFrameShown).reload();
     await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
 
     await table.sortBy('volume', 'descending');
