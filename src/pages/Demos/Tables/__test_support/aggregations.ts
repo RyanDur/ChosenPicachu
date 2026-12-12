@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import {sortableTable} from '@components/DragSortableTable/__test_support';
 import {broadcast, Feed} from '@pages/Demos/__test_support/feed';
 import {feedIsSubscribed} from '@pages/Demos/__test_support/subscription';
+import {tabTo} from '@pages/Demos/__test_support/tab-to';
 import {ticked} from './ticked';
 import {untilTheTablesTabRenders} from './patience';
 
@@ -49,6 +50,9 @@ const handOnThe = (target: HTMLElement): Hand => {
 const handOn = (measure: string): Hand =>
   handOnThe(within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}));
 
+const resizeHandle = (measure: string): HTMLElement =>
+  within(card()).getByRole('button', {name: new RegExp(`^resize ${measure}`)});
+
 const handOnGrip = (row: number): Hand => handOnThe(within(card()).getByRole('button', {name: `move row ${row}`}));
 
 export const aggregations = {
@@ -78,6 +82,11 @@ export const aggregations = {
   moveColumnByKey: async (measure: string, key: string): Promise<void> => {
     within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}).focus();
     await userEvent.keyboard(key);
+  },
+  resizeHandle,
+  widenByKey: async (measure: string): Promise<void> => {
+    await tabTo(resizeHandle(measure));
+    await userEvent.keyboard('{ArrowRight}');
   },
   handOn,
   handOnGrip,
