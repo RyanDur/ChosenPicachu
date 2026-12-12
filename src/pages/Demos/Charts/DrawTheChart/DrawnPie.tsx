@@ -210,9 +210,9 @@ export const DrawnPie: FC = () => {
     <p className="paragraph">We tried other ways first. A conic gradient, a background that sweeps color around a
       point, paints the split, but a painted background has no parts: nothing to label, nothing for a test to find,
       nothing to give a class. An SVG arc carries a flag that flips when the arc passes half the circle. A flag can’t
-      move gradually, so a split that crosses half jumps. A dashed stroke on a circle can move gradually, but the
-      browser draws the stroke again on every frame. A rotation is one angle, and a transition can move it smoothly
-      without rebuilding the shape.</p>
+      move gradually, so a split that crosses half jumps. A dashed stroke on a circle can move gradually, but only by
+      changing its dash, and this site moves things only by transform and opacity. A rotation is one angle, and a
+      transition can move it smoothly without rebuilding the shape.</p>
     <p className="paragraph">The percentages above and below the drawing are whole numbers. The bought share is
       rounded, and the sold share is whatever is left of 100, so the two always add up to 100.</p>
   </section>;
