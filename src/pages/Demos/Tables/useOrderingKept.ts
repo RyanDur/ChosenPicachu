@@ -1,10 +1,11 @@
-import {useEffect, useEffectEvent} from 'react';
+import {useCallback, useEffect, useEffectEvent} from 'react';
 import {Maybe} from '@ryandur/sand';
 import {Sorted} from '@components/DragSortableTable';
 import {Sort} from '@components/DragSortableTable/model';
 import {useMarketDispatch, useMarketRead} from '../Market/Trading';
 import {orderedBy} from './orderedBy';
 import {useOrderedBy} from './useOrderedBy';
+import {useOrderingTraversed} from './useOrderingTraversed';
 
 export const useOrderingKept = () => {
   const dispatch = useMarketDispatch();
@@ -15,6 +16,7 @@ export const useOrderingKept = () => {
     orderedBy.given(chosen, showing).map(dispatch);
   });
   useEffect(() => given(ordering), [ordering]);
+  useOrderingTraversed(useCallback(traversed => given(traversed), []));
 
   return {
     sorted: ({column, direction}: Sorted): void => keepChosen(direction.map(chosen => ({column, direction: chosen})))
