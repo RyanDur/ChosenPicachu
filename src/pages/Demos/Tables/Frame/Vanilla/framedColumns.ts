@@ -4,11 +4,11 @@ import {choicesAppliedMessage} from '../../choicesAppliedMessage';
 import {chosenColumns} from '../../chosenColumns';
 import {columnOrder} from '../../columnOrder';
 import {columnsMovedMessage} from '../../columnsMovedMessage';
-import {fromItsPage} from './fromItsPage';
+import {framesPage} from './framesPage';
 
 const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
   framed.addEventListener('message', heard => {
-    if (fromItsPage(framed, heard)) {
+    if (framesPage.sent(framed, heard)) {
       chosenColumns.heard(heard.data).map(columns => {
         market.dispatch(arrangements.columnsGiven(columnOrder.readKnown(columns)));
         framed.parent.postMessage(choicesAppliedMessage.telling(), framed.origin);
