@@ -271,6 +271,18 @@ describe('a sizing', () => {
     expect(ended.report).toBeUndefined();
   });
 
+  test('says nothing when a handle dragged away from a half percent comes home', () => {
+    const home = 729.90625;
+    const ended = after(
+      tableActions.measured({lookback: 26, vwap: 12.5, change: 61.5}, noFloors),
+      tableActions.gripped('vwap', {fromX: home, pxPerShare: 6.2400001}, 1),
+      ...[1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+        .map(step => tableActions.handleDragged('vwap', 'change', home + 5 * step, 1)),
+      tableActions.handleReleased('vwap', 1));
+
+    expect(ended.report).toBeUndefined();
+  });
+
   test('says the new share when it ends on another whole percent', () => {
     const ended = after(
       tableActions.measured({lookback: 12.999544950163525, trades: 40, buys: 47.000455049836475}, noFloors),
