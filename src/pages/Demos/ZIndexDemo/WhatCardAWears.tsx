@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {Line, lines, Snippet} from '../Recipe';
+import {Line, lines, Snippet, WrittenForThePage} from '../Recipe';
 import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
 import {useControls} from '../Controls';
 import {inOrder, Worn} from '../ReaderSettings';
@@ -89,6 +89,7 @@ export const WhatCardAWears: FC = () => {
       <section className="beside">
         <Snippet label="HTML" lines={markup}/>
         <Snippet label="CSS" lines={rulesFor(worn)}/>
+        <WrittenForThePage/>
       </section>
       <section className="beside">
         <p className="caption uppercase" id={drawingName}>What the browser draws</p>

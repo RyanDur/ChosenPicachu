@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
+import {carve, Line, lines, Snippet, WrittenForThePage, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
 import {TheList} from './TheList';
 import sheet from './AContextInsideAContext.css?sample';
@@ -80,6 +80,7 @@ export const AContextInsideAContext: FC = () => {
       <p className="paragraph">{story}</p>
       <section className="beside">
         <Snippet label="HTML" lines={markup}/>
+        <WrittenForThePage/>
         <Snippet label="CSS" lines={rules}/>
       </section>
       <section className="beside">

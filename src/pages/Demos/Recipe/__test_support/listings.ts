@@ -8,6 +8,19 @@ const kindOf = (paragraph: HTMLElement): string => /^(Never runs|Runs|Written|Ch
 const numbersIn = (holder: HTMLElement): string[] =>
   within(holder).getAllByText(/^\d+$/).map(({textContent}) => textContent ?? '');
 
+const writtenForThisPage = 'Written for this page, not taken from the site’s code.';
+
+const isAListing = (figure: HTMLElement): boolean =>
+  within(figure).queryAllByRole('figure').length === 0 && within(figure).queryAllByRole('code').length > 0;
+
+const inReadingOrder = (first: HTMLElement, second: HTMLElement): number =>
+  first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+
+const readAs = (element: HTMLElement): string => {
+  if (element.textContent === writtenForThisPage) return 'Written for this page';
+  return within(element).queryByRole('link', {name: /on GitHub$/}) ? 'a listing from the site' : 'a listing';
+};
+
 export const listings = {
   headings: (holder: HTMLElement): string[] => within(holder).getAllByRole('figure')
     .map(figure => computeAccessibleName(figure))
@@ -35,5 +48,9 @@ export const listings = {
   },
   workingCode: (holder: HTMLElement): (string | null)[][] =>
     within(within(holder).getByText(/^The working code on the site:/)).getAllByRole('link')
-      .map(link => [link.textContent, link.getAttribute('href')])
+      .map(link => [link.textContent, link.getAttribute('href')]),
+  readingOrder: (holder: HTMLElement): string[] =>
+    [...within(holder).queryAllByRole('figure').filter(isAListing), ...within(holder).queryAllByText(writtenForThisPage)]
+      .sort(inReadingOrder)
+      .map(readAs)
 };

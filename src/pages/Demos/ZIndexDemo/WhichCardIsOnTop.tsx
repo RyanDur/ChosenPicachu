@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Reveal, Snippet, lines} from '../Recipe';
+import {Reveal, Snippet, WrittenForThePage, lines} from '../Recipe';
 import {CardTwoOnTop} from './CardTwoOnTop';
 import '../Runs.css';
 import './ZIndexDemo.css';
@@ -55,6 +55,7 @@ export const WhichCardIsOnTop: FC = () =>
           why?</p>
         <Snippet label="HTML" lines={cards}/>
         <Snippet label="CSS" lines={theirNumbers}/>
+        <WrittenForThePage/>
       </li>
       <li className="run">
         <Reveal summary="show the answer">

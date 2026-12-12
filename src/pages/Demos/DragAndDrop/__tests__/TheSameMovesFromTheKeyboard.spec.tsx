@@ -107,6 +107,12 @@ describe('the grip that takes the keys', () => {
     expect(await theSameMovesFromTheKeyboard.heard()).toHaveTextContent(/^A stays at 1 of 3$/);
   });
 
+  test('should say once, under both its listings, that they were written for the page', async () => {
+    render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
+
+    expect(await theSameMovesFromTheKeyboard.listingsRead()).toEqual(['a listing', 'a listing', 'Written for this page']);
+  });
+
   test('should link its working code to the grip, the move report and the hook that tells the move, on GitHub', async () => {
     render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
 

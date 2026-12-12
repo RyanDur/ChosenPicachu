@@ -3,7 +3,7 @@ import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {Line, lines, Mdn, Snippet, useExhibitStep} from '../Recipe';
+import {Line, lines, Mdn, Snippet, WrittenForThePage, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {PartTermLink} from './PartTermLink';
@@ -157,6 +157,7 @@ export const TheQuestionThatHoldsThePage: FC = () => {
       <section className="side-by-side">
         <Snippet label="HTML" lines={markup[way]}/>
         {way === 'show' && <Snippet label="TS" lines={showScript}/>}
+        <WrittenForThePage/>
       </section>
       <Verdict aria-label="what the dialog did">{verdict}</Verdict>
       <output aria-label="how the way works" className="paragraph">{whatTheWayDid}</output>

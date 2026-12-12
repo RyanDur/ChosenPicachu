@@ -6,7 +6,7 @@ import {tabHeadings} from './tab-headings';
 import {useControls} from '../Controls';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {FoldType} from '../ReaderSettings';
-import {carve, Line, lines, Mdn, Snippet} from '../Recipe';
+import {carve, Line, lines, Mdn, Snippet, WrittenForThePage} from '../Recipe';
 import {dealtFolds} from './dealt-folds';
 import {ExclusiveAccordion} from './ExclusiveAccordion';
 import {InclusiveAccordion} from './InclusiveAccordion';
@@ -86,6 +86,7 @@ export const RemembersTheFold: FC = () => {
             a press anywhere on the label press the radio. Each id includes the fold’s place in the list, so no two
             radios share one.</p>}
         <Snippet label="HTML" lines={plainFolds[foldType]}/>
+        <WrittenForThePage/>
       </li>
       <li className="run">
         <p className="paragraph">Now a rule has to match on whether the {input} is checked. A class is a name an

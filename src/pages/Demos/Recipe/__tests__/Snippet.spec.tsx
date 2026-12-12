@@ -68,10 +68,10 @@ describe('a code sample', () => {
     expect(codeSample.fileNames()).toEqual([]);
   });
 
-  test('should say a sample written for the page was written for it', () => {
+  test('should leave saying a sample was written for the page to the exhibit that holds it', () => {
     render(<Snippet label="CSS" lines={[lines.plain('.fold {'), lines.plain('}')]}/>);
 
-    expect(codeSample.source()).toBe('Written for this page, not taken from the site’s code.');
+    expect(codeSample.source()).toBe('');
   });
 
   test('should say a sample carved from the page’s exhibit was taken from it', () => {

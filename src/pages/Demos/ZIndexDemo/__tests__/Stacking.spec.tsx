@@ -2,6 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {listings} from '@pages/Demos/Recipe/__test_support';
 import {stackingPile} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const partOne = 'z-index/why-third-is-on-top';
@@ -50,6 +51,20 @@ describe('part one’s stacking pile', () => {
 });
 
 describe('the tab’s pile', () => {
+  test('should say once, under both its listings, that they were written for the page while the pile flows', async () => {
+    render(<TestApp at={demosAt('z-index')}/>);
+
+    expect(listings.readingOrder(await demoPage.findExhibit('The pile')))
+      .toEqual(['a listing', 'a listing', 'Written for this page']);
+  });
+
+  test('should say its markup was written for the page, above the style sheet taken from the site, once a card is raised', async () => {
+    render(<TestApp at={demosAt('z-index', '?demos-pile=z-index')}/>);
+
+    expect(listings.readingOrder(await demoPage.findExhibit('The pile')))
+      .toEqual(['a listing', 'Written for this page', 'a listing from the site']);
+  });
+
   test('should show its markup and its style sheet, each found by the word that heads it', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 

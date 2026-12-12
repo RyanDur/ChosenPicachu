@@ -1,7 +1,7 @@
 import {FC, MouseEvent} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
-import {InkedLines, writtenForThisPage} from '../Recipe';
+import {InkedLines} from '../Recipe';
 import {Card, Way} from './pile-lines';
 import {pileCode} from './pile-code';
 import {usePile} from './usePile';
@@ -47,6 +47,5 @@ export const PileLines: FC = () => {
         </li>)}
       </ol>
     </section>
-    <figcaption className="sources caption ink">{writtenForThisPage}</figcaption>
   </figure>;
 };

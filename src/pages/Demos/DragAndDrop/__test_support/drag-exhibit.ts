@@ -30,6 +30,7 @@ export const dragExhibit = <Choice extends string, Result extends string>({part,
     marksInTheScript: async (): Promise<HTMLElement[]> =>
       exhibitSamples.marksIn(exhibitSamples.script(await theExhibit())),
     workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
+    listingsRead: async (): Promise<string[]> => listings.readingOrder(await theExhibit()),
     workingCodeNote: async (): Promise<HTMLElement | null> =>
       within(await theExhibit()).queryByText(/^The working code on the site:/),
     follow: async (name: string): Promise<void> =>
