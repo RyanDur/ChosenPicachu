@@ -125,7 +125,7 @@ const dress = (context: MountedTable, previous: TableState, next: TableState): v
   if (previous.report !== next.report) {
     context.report(maybe(next.report));
   }
-  if (previous.report !== next.report || surveyOf(previous) !== surveyOf(next)) {
+  if (previous.report !== next.report || surveyOf(previous) !== surveyOf(next) || previous.widths !== next.widths) {
     tellThePage(context);
   }
 };
