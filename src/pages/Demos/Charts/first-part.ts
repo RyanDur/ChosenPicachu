@@ -5,8 +5,10 @@ import {chartsBook} from './charts-book';
 
 const buildsKey: keyof typeof readerSettings.decoders = 'demos-builds';
 
-export const firstPartBuilding = (kind: ChartKind): Path => ({
-  pathname: chartsBook.address(chartsBook.drawTheChart),
-  search: addressQuery.fromChoices({[buildsKey]: kind}),
-  hash: ''
-});
+export const firstPart = {
+  building: (kind: ChartKind): Path => ({
+    pathname: chartsBook.address(chartsBook.drawTheChart),
+    search: addressQuery.fromChoices({[buildsKey]: kind}),
+    hash: ''
+  })
+};

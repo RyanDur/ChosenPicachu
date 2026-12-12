@@ -1,3 +1,4 @@
-import {chartsBook} from './charts-book';
+import {createPath} from 'react-router';
+import {firstPart} from './first-part';
 
-export const candleDefinedAt = `${chartsBook.address(chartsBook.drawTheChart)}?demos-builds=candles`;
+export const candleDefinedAt = createPath(firstPart.building('candles'));

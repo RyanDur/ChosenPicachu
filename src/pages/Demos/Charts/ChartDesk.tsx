@@ -5,7 +5,7 @@ import {maybe, Maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {CarriedLink} from '@navigation/carried-link';
 import {chartKinds} from './chart-kinds';
-import {firstPartBuilding} from './first-part-building';
+import {firstPart} from './first-part';
 import {feedStatus} from './feed-status';
 import {classes, useHydrated} from '@components';
 import {marketReads} from '../Market';
@@ -86,7 +86,7 @@ export const ChartDesk: FC = () => {
         onDragOver={travel}
         onDrop={event => event.preventDefault()}
         onDragEnd={release}>
-        <CarriedLink className="doorway focal" to={createPath(firstPartBuilding(kind))} onKeyDown={keys(at)}>
+        <CarriedLink className="doorway focal" to={createPath(firstPart.building(kind))} onKeyDown={keys(at)}>
           <span className="off-screen">{`${chartKinds.names[kind]} tutorial`}</span>
         </CarriedLink>
         {plural && <Grip onPressed={() => arm(at)} onReleased={disarm}/>}
