@@ -45,7 +45,6 @@ const pastPart = chartsBook.joinThePast;
 const workspaceAt = chartsBook.address(chartsBook.theWorkspace);
 const bucketsPressureAt = `${chartsBook.address(chartsBook.groupTradesIntoBuckets)}?demos-builds=pressure`;
 const bucketsCandlesAt = `${chartsBook.address(chartsBook.groupTradesIntoBuckets)}?demos-builds=candles`;
-const workspaceName = chartsBook.names[chartsBook.theWorkspace].toLowerCase();
 const socketPart = chartsBook.openASocket;
 const bucketsPart = chartsBook.groupTradesIntoBuckets;
 
@@ -107,7 +106,7 @@ const PriceStory: FC = () =>
           <Want>The trader picks the period on the chart, and a link the trader copies opens at the same
             period.</Want>
           <Says>The trader chooses it through the period menu on the chart, as <DemoLink
-            to={workspaceAt}>{workspaceName} part</DemoLink> tells.</Says>
+            to={workspaceAt}>part {chartsBook.ordinalOf(chartsBook.theWorkspace)}</DemoLink> tells.</Says>
           <Says>The choice is written into the address, in its <code className="monospaced">demos-charts</code> value,
             so a link opens the chart at the same period. <code className="monospaced">candles:day</code> is the
             candle chart at a day, and a chart at the hour, the default, is written as its kind alone.</Says>
@@ -161,7 +160,7 @@ const CandlesStory: FC = () =>
             uses.</Says>
           <Says>The price line takes one price from each candle, its close. This chart draws all of it.</Says>
           <Says>The period menu is on this chart too, as <DemoLink
-            to={workspaceAt}>{workspaceName} part</DemoLink> tells.</Says>
+            to={workspaceAt}>part {chartsBook.ordinalOf(chartsBook.theWorkspace)}</DemoLink> tells.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
@@ -200,8 +199,8 @@ const CandlesStory: FC = () =>
             wears <code className="monospaced">sell-side</code>, shared classes that set a side’s colors. The body
             wears <code className="monospaced">side-face</code> and the wall <code className="monospaced">side-wall</code>, so the shared style sheet paints
             them, and the wick wears <code className="monospaced">drawn</code>, which gives it its charcoal stroke.</Says>
-          <Says><code className="monospaced">Bar</code> draws each shape, as the <DemoLink to={bucketsCandlesAt}>{
-            `${chartsBook.names[bucketsPart]} part`}</DemoLink> shows.</Says>
+          <Says><code className="monospaced">Bar</code> draws each shape, as <DemoLink to={bucketsCandlesAt}>part {chartsBook
+            .ordinalOf(bucketsPart)}</DemoLink> shows.</Says>
           <Says>The body and the wall each start as a square one unit on a side, and the wick as a line one unit
             tall. <code className="monospaced">shapes.placed</code> gives every shape four custom properties: where the
             shape starts across, where its foot sits, how wide it is and how tall. A custom property is a value set by
@@ -351,8 +350,8 @@ const PressureStory: FC = () =>
           <Says>Each bar is drawn by <code className="monospaced">Bar</code>, the component the candles use: a function
             that writes a piece of the page, as taught in the z-index
             part <PartLink part="why-the-popover-wins"/>. <code className="monospaced">Bar</code> draws a bar and the
-            wall behind it, and the <CarriedLink className="signpost" to={bucketsPressureAt}>{
-            `${chartsBook.names[chartsBook.groupTradesIntoBuckets]} part`}</CarriedLink> shows it in full. Each shape
+            wall behind it, and <CarriedLink className="signpost" to={bucketsPressureAt}>part {chartsBook
+            .ordinalOf(bucketsPart)}</CarriedLink> shows it in full. Each shape
             starts as a square one unit on a side, takes its four custom properties from <code className="monospaced">shapes.placed</code>, and moves by
             the <Mdn path="Web/CSS/transform">transform</Mdn> in <code className="monospaced">shape.css</code>. I move
             things only by transform and opacity, which spare the browser a new layout on every frame. When a minute’s

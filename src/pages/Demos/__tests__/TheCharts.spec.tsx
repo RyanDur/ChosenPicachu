@@ -403,7 +403,7 @@ describe('a list of charts', () => {
       const story = await priceStory();
       await recipeFolds.press(document.body, 'The trader can watch the price move, live');
 
-      await demoPage.followIn(story, 'the workspace part');
+      await demoPage.followIn(story, 'part 5');
 
       expect(await demoPage.findTitle('The workspace')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
@@ -474,8 +474,10 @@ describe('a list of charts', () => {
     render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
     await chartsDesk.findTitle('Pressure tutorial', 2);
 
-    expect(demoPage.signpost('Group trades into buckets, and let the script set the numbers part'))
-      .toHaveAttribute('href', chartPageAt('group-trades-into-buckets', '?demos-builds=pressure'));
+    await demoPage.followIn(await demoPage.findSays(/draws a bar and the wall behind it/), 'part 4');
+
+    expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
+    expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=pressure'));
   });
 
   describe('the candles’ story', () => {
@@ -487,20 +489,20 @@ describe('a list of charts', () => {
     };
 
     test('should send the reader to part 4, where each candle is given its place', async () => {
-      const story = await candlesStory();
+      await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
 
-      await demoPage.followIn(recipeFolds.stepHeaded(story, 'Draw each candle as a body, a wall and a wick'), 'part 4');
+      await demoPage.followIn(await demoPage.findSays(/gives each candle an equal place/), 'part 4');
 
       expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=candles'));
     });
 
     test('should send the reader to part 4’s candles, where Bar is told', async () => {
-      const story = await candlesStory();
+      await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
 
-      await demoPage.followIn(story, 'Group trades into buckets, and let the script set the numbers part');
+      await demoPage.followIn(await demoPage.findSays(/draws each shape/), 'part 4');
 
       expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=candles'));
@@ -531,7 +533,7 @@ describe('a list of charts', () => {
       const story = await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
 
-      await demoPage.followIn(story, 'the workspace part');
+      await demoPage.followIn(story, 'part 5');
 
       expect(await demoPage.findTitle('The workspace')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
