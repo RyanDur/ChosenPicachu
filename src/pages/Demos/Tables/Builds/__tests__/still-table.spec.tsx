@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {Lookback} from '@pages/Demos/Market';
-import {measuresFor} from '../../Aggregations/__test_support';
+import {measuresFor} from '../__test_support/measures';
 import {TableSnapshot, StillTable} from '../StillTable';
 import {stillTable} from '../__test_support/still-table';
 import stillHtml from '../StillTable/Vanilla/still-table.html?raw';

@@ -1,0 +1,1 @@
+export {WidenedColumnsTable} from './WidenedColumnsTable';
