@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {repository} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {chartChooser, groupTradesIntoBuckets} from '@pages/Demos/Charts/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 
@@ -336,6 +336,17 @@ describe('the pressure’s grouping glosses Maybe', () => {
     await groupTradesIntoBuckets.followInTheScript('part 2');
 
     expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+  });
+});
+
+describe('the bars’ places gloss component', () => {
+  test('sends the reader to the z-index part that teaches it', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
+
+    await groupTradesIntoBuckets.followInTheScript('Why the popover wins');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('group-trades-into-buckets', '?demos-builds=candles')))
+      .toBe(demosAt('z-index/why-the-popover-wins', '?demos-builds=candles'));
   });
 });
 

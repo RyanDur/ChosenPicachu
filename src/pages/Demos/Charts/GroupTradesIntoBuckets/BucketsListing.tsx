@@ -10,6 +10,7 @@ import pressureSource from '../Pressure/pressure-shapes.ts?sample';
 import pressureChartSource from '../Pressure/Pressure.tsx?sample';
 import candleShapesSource from '../Candles/candle-shapes.ts?sample';
 import bucketPlacesSource from '../bucket-places.ts?sample';
+import {PartLink} from '@pages/Demos/ZIndexDemo';
 import lineFigurePath from '../DrawTheChart/LineFigure.tsx?path';
 import barPath from '../Bar.tsx?path';
 import pieWedgesPath from '../Pie/PieWedges.tsx?path';
@@ -53,7 +54,8 @@ const BarPlaces: FC = () => <Piece>
     properties the CSS reads. In <DemoLink
     to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those four
     numbers were worked out from buckets we made up, each time we added one. Each shape is drawn by <code
-    className="monospaced">Bar</code>, a component the candles and the pressure share. It draws the wall first, then
+    className="monospaced">Bar</code>, a component, a function that writes a piece of the page, as taught in the
+    z-index part <PartLink part="why-the-popover-wins"/>, that the candles and the pressure share. It draws the wall first, then
     what the chart puts inside it, such as the candle’s wick, then the face on top.</PieceNote>
 </Piece>;
 
