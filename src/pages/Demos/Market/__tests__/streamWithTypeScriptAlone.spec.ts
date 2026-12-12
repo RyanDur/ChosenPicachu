@@ -88,4 +88,16 @@ describe('the socket, written with TypeScript alone', () => {
     expect(told).toEqual([]);
     expect(types()).not.toContain('feedFailed');
   });
+
+  test('should tell nothing when the page closes the connection before it opens', async () => {
+    server.use(coinbase.addEventListener('connection', () => undefined));
+    const stopped = aStream();
+
+    stopped.stop();
+
+    const later = aStream();
+    await vi.waitFor(() => expect(later.types()).toContain('feedOpened'));
+    expect(stopped.told).toEqual([]);
+    expect(stopped.types()).toEqual([]);
+  });
 });
