@@ -5,12 +5,7 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
-import {Mdn, WorkingCode} from '../../Recipe';
-import candlesPath from '../../Market/candles.ts?path';
-import historyPath from '../../Market/coinbase-history.ts?path';
-import exchangePath from '../../Market/exchange.ts?path';
-import httpPath from '@transport/http.ts?path';
-import decodedPath from '@transport/decoded.ts?path';
+import {Mdn} from '../../Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {candleDefinedAt} from '../candle-defined';
 import {chartsBook} from '../charts-book';
@@ -18,6 +13,7 @@ import {chartsBookPlace} from '../place-in-the-book';
 import {useControls} from '../../Controls';
 import {ConnectionChoice, FeedAnnounced, FeedProvider, MessagesAtTheStart} from '../OpenASocket';
 import {PastChoice} from './PastChoice';
+import {PastWorkingCode} from './PastWorkingCode';
 import {RequestWrittenChoice} from './RequestWrittenChoice';
 import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
@@ -54,13 +50,7 @@ const ThePastJoined: FC = () =>
     <RequestWrittenChoice/>
     <TheMinutes/>
     <PastListing/>
-    <WorkingCode paths={[
-      candlesPath,
-      historyPath,
-      exchangePath,
-      httpPath,
-      decodedPath
-    ]}/>
+    <PastWorkingCode/>
     <PastResult/>
   </section>;
 
