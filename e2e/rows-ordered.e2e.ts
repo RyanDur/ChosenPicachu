@@ -1,6 +1,6 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {frameOf, market, type Stage, tableWorlds} from './__test_support';
+import {dragSortTable, frameOf, market, partFoot, siteFrame, type Stage, tableWorlds} from './__test_support';
 
 const held = 'The arrangement the store holds:';
 const handed = 'The order the read hands the table:';
@@ -246,6 +246,25 @@ test.describe('the part Order the rows by a measure in the vanilla world, its fr
     await table.sortBy('trades', 'descending');
 
     await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: trades, descending\.$/);
+  });
+});
+
+test.describe('the part Order the rows by a measure in the vanilla world, past the part Move a row', {tag: '@desktop'}, () => {
+  test('keeps the ordering when a row on Move a row is lifted and put down without moving', async ({page}) => {
+    const ordered = await openedOnTwoTrades(page, tableWorlds.menuPartInVanilla);
+    await ordered.sortBy('volume', 'descending');
+    await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+    await partFoot(page).link('Previous: 7. Move a row').click();
+    await siteFrame(page).hydrated();
+    const [rowsMove] = tableWorlds.rowPart.filter(({name}) => name === 'vanilla');
+    const moving = dragSortTable(page, rowsMove.holder(page));
+    const hold = await moving.holdRow(1);
+    await hold.drop();
+
+    await partFoot(page).link('Next: 8. Order the rows by a measure').click();
+
+    await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
   });
 });
 
