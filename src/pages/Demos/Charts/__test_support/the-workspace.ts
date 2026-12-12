@@ -32,6 +32,9 @@ const tryLink = async (): Promise<HTMLElement> =>
 const copyButton = async (): Promise<HTMLElement> =>
   within(await thePart()).findByRole('button', {name: 'copy the link to this desk'});
 
+const scriptListing = async (): Promise<HTMLElement> =>
+  listings.headed(await thePart(), 'Script · what it means, and when it runs');
+
 const followTheDeskLink = async (): Promise<string> => {
   const link = within(await describedBy(await termFor('The link to this desk:'))).getByRole('link');
   const shown = link.textContent ?? '';
@@ -41,8 +44,8 @@ const followTheDeskLink = async (): Promise<string> => {
 
 export const theWorkspacePart = {
   followTheDeskLink,
-  followInListing: async (link: string): Promise<void> => userEvent.click(within(listings.headed(
-    await thePart(), 'Script · what it means, and when it runs')).getByRole('link', {name: link})),
+  followInListing: async (link: string): Promise<void> =>
+    userEvent.click(within(await scriptListing()).getByRole('link', {name: link})),
   followInTelling: async (heading: string, link: string): Promise<void> =>
     userEvent.click(within(await screen.findByRole('region', {name: heading})).getByRole('link', {name: link})),
   find: thePart,
@@ -53,8 +56,7 @@ export const theWorkspacePart = {
   tryLink,
   copyButton,
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePart()),
-  scriptListing: async (): Promise<HTMLElement> =>
-    listings.headed(await thePart(), 'Script · what it means, and when it runs'),
+  scriptListing,
   caption: (): Promise<HTMLElement> => saying('paragraph', /^A desk of charts, kept in the address\. Add, move and remove /),
   addButton: async (): Promise<HTMLElement> => within(await thePart()).findByRole('button', {name: 'Add a chart'}),
   copiesTheLink: async (): Promise<void> => userEvent.click(await copyButton()),
