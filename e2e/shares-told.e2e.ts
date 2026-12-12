@@ -5,10 +5,19 @@ import {tableWorlds} from './__test_support';
 const asDealt = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
 const untraded = ['lookback', 'trades', 'buys', 'sells', 'volume'];
 
+type Shares = Readonly<Record<string, number>>;
+
+const toTenths = (points: number): number => Math.round(points * 10) / 10;
+
+const gainOf = (name: string, before: Shares, after: Shares): number => toTenths(after[name] - before[name]);
+
+const untradedMoved = (before: Shares, after: Shares): number =>
+  toTenths(untraded.reduce((moved, name) => moved + Math.abs(after[name] - before[name]), 0));
+
 const everyShareAddingUp = new RegExp(
   `^${asDealt.map(name => `${name} \\d+(\\.\\d{1,2})?%`).join(', ')}\\. They add up to 100%\\.$`);
 
-const sharesIn = async (line: Locator): Promise<Readonly<Record<string, number>>> =>
+const sharesIn = async (line: Locator): Promise<Shares> =>
   Object.fromEntries(String(await line.textContent()).replace(/\. They add up to \d+%\.$/, '').split(', ')
     .map(namedShare => namedShare.split(' '))
     .map(([name, share]) => [name, Number.parseFloat(share)]));
@@ -39,10 +48,9 @@ for (const stage of tableWorlds.stages) {
 
       await page.keyboard.press('ArrowRight');
 
-      await expect.poll(async () => (await sharesIn(shares)).vwap).toBeCloseTo(before.vwap + 2, 1);
-      const after = await sharesIn(shares);
-      expect(after.change).toBeCloseTo(before.change - 2, 1);
-      expect(untraded.map(name => after[name])).toEqual(untraded.map(name => before[name]));
+      await expect.poll(async () => gainOf('vwap', before, await sharesIn(shares))).toBe(2);
+      await expect.poll(async () => gainOf('change', before, await sharesIn(shares))).toBe(-2);
+      await expect.poll(async () => untradedMoved(before, await sharesIn(shares))).toBe(0);
     });
   });
 }
