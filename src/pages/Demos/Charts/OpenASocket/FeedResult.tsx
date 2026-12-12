@@ -10,6 +10,7 @@ export const FeedResult: FC = () => {
   const [{arrived, kept}] = useFeed();
   return <>
     <p className="paragraph bold">{feed.said({arrived, kept}, connection)}</p>
+    <p className="paragraph">Both ways keep and drop the same messages.</p>
     <p className="paragraph">A message counts only if it passes all three checks. What fails never reaches the data the
       page draws from.</p>
     <ResultLine label="How many we keep:">the newest {capWritten} trades. The feed never

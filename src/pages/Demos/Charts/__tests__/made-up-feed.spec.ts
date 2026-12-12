@@ -3,7 +3,7 @@ import {madeUpFeed} from '../OpenASocket/made-up-feed';
 
 const droppedByDecodeTrade = (at: number): boolean => coinbase.decodeTrade(madeUpFeed.messageAt(at).text).isNothing;
 
-const traceAt = (at: number): string => madeUpFeed.traceOf(madeUpFeed.messageAt(at));
+const traceAt = (at: number): string => madeUpFeed.traceOf(madeUpFeed.messageAt(at), 'maybe');
 
 describe('the made-up feed’s trace, against decodeTrade', () => {
   test('a good match passes all three checks, and decodeTrade keeps it', () => {
@@ -34,19 +34,19 @@ describe('the made-up feed’s trace, against decodeTrade', () => {
   test('a message every check passes is traced to a trade, whatever fault it was written with', () => {
     const aGoodMatch = madeUpFeed.messageAt(0);
 
-    expect(madeUpFeed.traceOf({...aGoodMatch, wrong: 'notJson'}))
+    expect(madeUpFeed.traceOf({...aGoodMatch, wrong: 'notJson'}, 'maybe'))
       .toBe('parsed as JSON → has a match’s fields → its numbers are real → a trade');
   });
 
   test('a message a check stops is traced to nothing, though it was written with no fault', () => {
     const notJson = madeUpFeed.messageAt(4);
 
-    expect(madeUpFeed.traceOf({at: notJson.at, text: notJson.text})).toBe('nothing');
+    expect(madeUpFeed.traceOf({at: notJson.at, text: notJson.text}, 'maybe')).toBe('nothing');
   });
 
   test('a message every check passes is listed as a trade, whatever fault it was written with', () => {
     const aGoodMatch = madeUpFeed.messageAt(0);
 
-    expect(madeUpFeed.saidOf({...aGoodMatch, wrong: 'notJson'})).toBe('a trade');
+    expect(madeUpFeed.saidOf({...aGoodMatch, wrong: 'notJson'}, 'maybe')).toBe('a trade');
   });
 });

@@ -2,6 +2,6 @@ export {readerSettings} from './reader-settings';
 export {inOrder} from './in-order';
 export {dials} from './dials';
 export type {
-  Address, ChartKind, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
+  Address, ChartKind, ChecksWritten, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
   Position, RaisedCard, Track, Widths, NumbersShown, World, Worn
 } from './reader-settings';

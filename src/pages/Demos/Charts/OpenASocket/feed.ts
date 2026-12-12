@@ -1,6 +1,6 @@
 import {Maybe, maybe, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {Connection} from '../../ReaderSettings';
+import {ChecksWritten, Connection} from '../../ReaderSettings';
 import {MadeUpMessage, madeUpFeed} from './made-up-feed';
 
 type Counts = {
@@ -16,18 +16,20 @@ export type Feed = Counts & {
 };
 
 export type FeedAction =
-  | {type: 'messageArrived'}
-  | {type: 'messageBrought'; connection: Connection}
+  | {type: 'messageArrived'; written: ChecksWritten}
+  | {type: 'messageBrought'; connection: Connection; written: ChecksWritten}
   | {type: 'connectionChanged'; connection: Connection};
+
+type Starting = {count: number; written: ChecksWritten};
 
 const shownAtOnce = 6;
 
-const arrival = (feed: Feed): Feed => {
+const arrival = (feed: Feed, written: ChecksWritten): Feed => {
   const message = madeUpFeed.messageAt(feed.arrived);
   return {
     ...feed,
     arrived: feed.arrived + 1,
-    kept: madeUpFeed.kept(message) ? feed.kept + 1 : feed.kept,
+    kept: madeUpFeed.kept(message, written) ? feed.kept + 1 : feed.kept,
     newestFirst: [message, ...feed.newestFirst].slice(0, shownAtOnce)
   };
 };
@@ -37,16 +39,19 @@ const announcing = (feed: Feed, connection: Connection): Feed =>
 
 const heardSilently = (feed: Feed, connection: Connection): Feed => ({...feed, announced: maybe({connection})});
 
-const startingWith = (count: number): Feed => [...Array(count).keys()]
-  .reduce(arrival, {arrived: 0, kept: 0, newestFirst: [], announced: nothing()});
+const nothingArrived: Feed = {arrived: 0, kept: 0, newestFirst: [], announced: nothing()};
 
-const messageArrived = (): FeedAction => ({type: 'messageArrived'});
-const messageBrought = (connection: Connection): FeedAction => ({type: 'messageBrought', connection});
+const startingWith = ({count, written}: Starting): Feed =>
+  [...Array(count).keys()].reduce(feed => arrival(feed, written), nothingArrived);
+
+const messageArrived = (written: ChecksWritten): FeedAction => ({type: 'messageArrived', written});
+const messageBrought = (connection: Connection, written: ChecksWritten): FeedAction =>
+  ({type: 'messageBrought', connection, written});
 const connectionChanged = (connection: Connection): FeedAction => ({type: 'connectionChanged', connection});
 
 const reduce = (feed: Feed, action: FeedAction): Feed => unions.caseOf(action, 'type', {
-  messageArrived: (): Feed => arrival(feed),
-  messageBrought: ({connection}): Feed => announcing(arrival(feed), connection),
+  messageArrived: ({written}): Feed => arrival(feed, written),
+  messageBrought: ({connection, written}): Feed => announcing(arrival(feed, written), connection),
   connectionChanged: ({connection}): Feed => feed.announced.either(
     lastAnnounced => lastAnnounced.connection === connection ? feed : announcing(feed, connection),
     () => heardSilently(feed, connection)

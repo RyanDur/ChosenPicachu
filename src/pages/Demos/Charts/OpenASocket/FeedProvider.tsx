@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useEffect, useReducer} from 'react';
+import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {useControls} from '../../Controls';
@@ -7,15 +7,16 @@ import {feeding} from './feeding';
 import {useMessagesAtTheStart} from './useMessagesAtTheStart';
 
 export const FeedProvider: FC<PropsWithChildren> = ({children}) => {
-  const {connection} = useControls();
+  const {connection, checksWritten} = useControls();
   const hydrated = useHydrated();
-  const arriving = useReducer(feed.reduce, useMessagesAtTheStart(), feed.startingWith);
+  const arriving = useReducer(feed.reduce, {count: useMessagesAtTheStart(), written: checksWritten}, feed.startingWith);
   const [, dispatch] = arriving;
+  const arrived = useEffectEvent(() => dispatch(feed.messageArrived(checksWritten)));
   useEffect(() => {
     if (not(hydrated)) return undefined;
     dispatch(feed.connectionChanged(connection));
     if (connection === 'closed') return undefined;
-    const ticking = setInterval(() => dispatch(feed.messageArrived()), feed.arrivesEveryMilliseconds);
+    const ticking = setInterval(arrived, feed.arrivesEveryMilliseconds);
     return () => clearInterval(ticking);
   }, [hydrated, connection, dispatch]);
   return <feeding.Provider value={arriving}>{children}</feeding.Provider>;
