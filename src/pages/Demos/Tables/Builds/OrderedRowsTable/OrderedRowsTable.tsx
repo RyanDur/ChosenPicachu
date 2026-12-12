@@ -44,7 +44,7 @@ export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
             </Column>
           </Headers>
         </thead>
-        <Body onRowMoved={rowsKept.moved} onRowLanded={rowsKept.landed}>
+        <Body onRowMoved={rowsKept.moved} onRowLanded={rowsKept.landed} onRowCarriedHome={rowsKept.carriedHome}>
           {rows.map(row => {
             const lookback = row.lookback.key;
             return <Row key={lookback}>

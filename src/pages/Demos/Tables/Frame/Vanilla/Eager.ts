@@ -94,7 +94,10 @@ const drop = (context: MountedTable): void => {
 const rowLanded = ({store, standing, table}: MountedTable): void => {
   const {drag} = store.state;
   if (has(drag) && drag.axis === 'row') {
-    tableState.rowLanding(drag, standing()).map(landing => tell(table, 'row-landed', {row: drag.held, standing: landing}));
+    tableState.rowLanding(drag, standing()).either(
+      landing => tell(table, 'row-landed', {row: drag.held, standing: landing}),
+      () => tell(table, 'row-carried-home', {row: drag.held, standing: standing()})
+    );
   }
 };
 
