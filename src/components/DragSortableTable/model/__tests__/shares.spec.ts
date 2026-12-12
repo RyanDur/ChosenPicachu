@@ -36,22 +36,23 @@ describe('the shares vocabulary', () => {
     const capturing = (capture: number) => ({pointerId}: {pointerId: number}): boolean => pointerId === capture;
 
     it('leaves the holder whose pointer its handle still captures', () => {
-      expect(shares.lostHolder(some({column: 'vwap', pointerId: 7}), 8, capturing(7)).orNull()).toBeNull();
+      expect(shares.lostHolder(some({column: 'vwap', pointerId: 7}), capturing(7)).orNull()).toBeNull();
     });
 
     it('yields the holder whose pointer its handle no longer captures', () => {
-      expect(shares.lostHolder(some({column: 'vwap', pointerId: 7}), 8, capturing(3)).orNull())
+      expect(shares.lostHolder(some({column: 'vwap', pointerId: 7}), capturing(3)).orNull())
         .toEqual({column: 'vwap', pointerId: 7});
     });
 
-    it('leaves the hold of the pointer that presses', () => {
-      expect(shares.lostHolder(some({column: 'vwap', pointerId: 7}), 7, capturing(3)).orNull()).toBeNull();
+    it('yields the holder whose own pointer presses again after its handle lost the capture', () => {
+      expect(shares.lostHolder(some({column: 'vwap', pointerId: 7}), capturing(3)).orNull())
+        .toEqual({column: 'vwap', pointerId: 7});
     });
 
     it('yields nothing when no pointer holds a resize', () => {
       const noHolder: Maybe<{column: string; pointerId: number}> = nothing();
 
-      expect(shares.lostHolder(noHolder, 8, capturing(3)).orNull()).toBeNull();
+      expect(shares.lostHolder(noHolder, capturing(3)).orNull()).toBeNull();
     });
   });
 

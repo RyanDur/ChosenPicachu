@@ -121,12 +121,8 @@ const resizeArrowLifted = (ended: () => void) =>
 const namesHandleOf = (column: string) => (label: string): boolean =>
   label === resizeLabel(column, nothing()) || label.startsWith(`${resizeLabel(column, nothing())}, `);
 
-const lostHolder = <Holder extends {readonly pointerId: number}>(
-  holder: Maybe<Holder>,
-  pointerId: number,
-  stillCaptured: (held: Holder) => boolean
-): Maybe<Holder> =>
-  holder.mBind(held => held.pointerId === pointerId || stillCaptured(held) ? nothing() : some(held));
+const lostHolder = <Holder>(holder: Maybe<Holder>, stillCaptured: (held: Holder) => boolean): Maybe<Holder> =>
+  holder.mBind(held => stillCaptured(held) ? nothing() : some(held));
 
 export const shares = {
   measuredWidths,

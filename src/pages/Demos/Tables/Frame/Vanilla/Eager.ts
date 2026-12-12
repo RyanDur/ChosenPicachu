@@ -179,8 +179,8 @@ const wired = (context: TableContext): void => {
   table.addEventListener('shares-given', ({detail}) =>
     hand.dispatch(tableActions.widthsGiven(detail, shares.measuredFloors(order(), table))));
   table.addEventListener('shares-forgotten', () => hand.dispatch(tableActions.widthsForgotten()));
-  table.addEventListener('pointerdown', ({pointerId}) =>
-    shares.lostHolder(tableState.pointerHolder(hand.state), pointerId, captured.stillIn(table))
+  table.addEventListener('pointerdown', () =>
+    shares.lostHolder(tableState.pointerHolder(hand.state), captured.stillIn(table))
       .map(lost => hand.dispatch(tableActions.handleReleased(lost.column, lost.pointerId))), {capture: true});
   frameColumns.makeMovableHeadersGrabbable(table);
   wireParts(context);
