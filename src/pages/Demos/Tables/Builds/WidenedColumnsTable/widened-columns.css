@@ -1,0 +1,19 @@
+.still-table.widened-columns .fancy-table:has(.menu-toggle) {
+  @media (pointer: fine) {
+    min-width: 80.9rem;
+  }
+
+  @media (pointer: coarse) {
+    min-width: 91.5rem;
+  }
+}
+
+.still-table.widened-columns :where(.fancy-table:has(.menu-toggle)) {
+  .lookback { width: auto; }
+  .trades { width: 13.84%; }
+  .buys { width: 12.48%; }
+  .sells { width: 12.36%; }
+  .volume { width: 14.71%; }
+  .vwap { width: 12.98%; }
+  .change { width: 14.71%; }
+}

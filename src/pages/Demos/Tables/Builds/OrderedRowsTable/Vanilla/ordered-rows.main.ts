@@ -1,3 +1,3 @@
-import {orderedRowsBoot} from './boot';
+import {orderingBoot} from '../../../Frame/Vanilla/ordering';
 
-orderedRowsBoot.into(document);
+orderingBoot.into(document);

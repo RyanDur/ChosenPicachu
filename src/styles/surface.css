@@ -486,6 +486,8 @@
   &:enabled:hover::after { background: var(--faded-leather); }
 
   &:enabled:focus::after { background: var(--faded-mint); }
+
+  &:enabled:active::after { background: var(--faded-leather); }
 }
 
 .paper-in-motion { background: var(--paper); }

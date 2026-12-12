@@ -41,8 +41,8 @@ for (const stage of tableWorlds.stages) {
 
     test('an arrow held through its repeats says the share once, when it is let go', async ({page}) => {
       const trades = await tableWorlds.opened(page, stage);
-      await trades.focusHandle('lookback');
-      const lookback = await trades.announcedShare('lookback');
+      await trades.focusHandle('vwap');
+      const vwap = await trades.announcedShare('vwap');
       await trades.listenToTheMoveReport();
 
       await page.keyboard.down('ArrowRight');
@@ -51,7 +51,7 @@ for (const stage of tableWorlds.stages) {
       expect(await trades.whatTheMoveReportSaid()).toEqual([]);
       await page.keyboard.up('ArrowRight');
 
-      await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`lookback resized to ${lookback + 6}%`]);
+      await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`vwap resized to ${vwap + 6}%`]);
     });
 
     test('a keyboard resize ends when the handle loses focus', async ({page}) => {
@@ -113,17 +113,17 @@ for (const stage of tableWorlds.stages) {
       const trades = await tableWorlds.opened(page, stage);
       await trades.listenToTheMoveReport();
 
-      const pressed = await trades.holdHandle('lookback');
+      const pressed = await trades.holdHandle('vwap');
       await pressed.letGo();
-      const carried = await trades.holdHandle('lookback');
+      const carried = await trades.holdHandle('vwap');
       await carried.carryTo(40);
       await carried.carryHome();
       await carried.letGo();
-      await trades.focusHandle('lookback');
+      await trades.focusHandle('vwap');
       await page.keyboard.press('ArrowRight');
 
-      const share = await trades.announcedShare('lookback');
-      await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`lookback resized to ${share}%`]);
+      const share = await trades.announcedShare('vwap');
+      await expect.poll(() => trades.whatTheMoveReportSaid()).toEqual([`vwap resized to ${share}%`]);
     });
 
     test('a handle dragged while another holds focus says only its own share', async ({page}) => {
