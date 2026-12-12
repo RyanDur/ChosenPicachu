@@ -11,3 +11,8 @@
   inset-inline: 0;
   visibility: hidden;
 }
+
+/* a concealed frame takes its width from its exhibit, not the window, so what it measures on arrival holds once it stands */
+.exhibit:has(> .table-frame) {
+  position: relative;
+}
