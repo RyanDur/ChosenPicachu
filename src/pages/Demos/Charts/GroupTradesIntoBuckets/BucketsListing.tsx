@@ -7,6 +7,7 @@ import shapesSource from '../shapes.ts?sample';
 import pieSource from '../Pie/pie-shapes.ts?sample';
 import tallySource from '../tally.ts?sample';
 import pressureSource from '../Pressure/pressure-shapes.ts?sample';
+import pressureChartSource from '../Pressure/Pressure.tsx?sample';
 import candleShapesSource from '../Candles/candle-shapes.ts?sample';
 import bucketPlacesSource from '../bucket-places.ts?sample';
 import lineFigurePath from '../DrawTheChart/LineFigure.tsx?path';
@@ -89,7 +90,9 @@ const PressureCounted: FC = () => <>
       lines.blank,
       ...carve.unit(pressureSource, 'const openedBy = '),
       lines.blank,
-      ...carve.unit(pressureSource, 'const buckets = ')
+      ...carve.unit(pressureSource, 'const buckets = '),
+      lines.blank,
+      ...carve.between(pressureChartSource, 'const pressures = periods.lastOf', 'const pressures = periods.lastOf')
     ]}/></PieceCode>
     <PieceNote when="Runs each time a trade arrives.">The pressure’s own grouping. It goes through the trades in order
       as <code className="monospaced">bucketTrades</code> does, and finds each trade’s bucket with the same <code
@@ -99,7 +102,8 @@ const PressureCounted: FC = () => <>
       nothing, as <DemoLink to={maybeTaughtAt}>part {chartsBook
       .ordinalOf(chartsBook.openASocket)}</DemoLink> explains: <code className="monospaced">map</code> adds the trade
       to that bucket, and <code className="monospaced">orElse</code> opens a new one with <code
-      className="monospaced">openedBy</code>.</PieceNote>
+      className="monospaced">openedBy</code>. The chart keeps only its period’s last buckets, with <code
+      className="monospaced">periods.lastOf</code>, which at the hour is up to 60 minutes.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
