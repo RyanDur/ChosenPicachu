@@ -7,7 +7,9 @@ import {tablesOldLinks} from './Tables';
 import {chartsOldLinks} from './Charts';
 
 export type Mover = {
-  readonly movedFrom: (pathname: string, decoded: DecodedChoices, hash: string) => Maybe<Path>;
+  readonly movedFrom: (
+    pathname: string, decoded: DecodedChoices, hash: string, namesAsWritten: ReadonlySet<string>
+  ) => Maybe<Path>;
   readonly retired: Retiring;
 };
 
