@@ -61,12 +61,12 @@ const checksPassedBy: Record<ChecksWritten, (text: string) => number> = {
   'typescript-alone': checksPassedWithTypeScriptAlone
 };
 
-const checksPassed = (text: string, written: ChecksWritten): number => checksPassedBy[written](text);
+const checksPassed = (text: string, checksWritten: ChecksWritten): number => checksPassedBy[checksWritten](text);
 
 const passedWords = ['parsed as JSON', 'has a match’s fields', 'its numbers are real'];
 
-const passesEveryCheck = (text: string, written: ChecksWritten): boolean =>
-  checksPassed(text, written) === passedWords.length;
+const passesEveryCheck = (text: string, checksWritten: ChecksWritten): boolean =>
+  checksPassed(text, checksWritten) === passedWords.length;
 
 const stoppedWords: Record<WrongOnPurpose, string> = {
   notJson: 'did not parse as JSON',
@@ -82,21 +82,23 @@ const reasons: Record<WrongOnPurpose, string> = {
   priceNotANumber: 'dropped: its price is not a number'
 };
 
-const kept = ({text}: MadeUpMessage, written: ChecksWritten): boolean => passesEveryCheck(text, written);
+const kept = ({text}: MadeUpMessage, checksWritten: ChecksWritten): boolean => passesEveryCheck(text, checksWritten);
 
-const saidOf = ({text, wrong}: MadeUpMessage, written: ChecksWritten): string => passesEveryCheck(text, written)
-  ? 'a trade'
-  : maybe(wrong).map(dropped => reasons[dropped]).orElse('dropped');
+const saidOf = ({text, wrong}: MadeUpMessage, checksWritten: ChecksWritten): string =>
+  passesEveryCheck(text, checksWritten)
+    ? 'a trade'
+    : maybe(wrong).map(dropped => reasons[dropped]).orElse('dropped');
 
-const stopOf = ({text, wrong}: MadeUpMessage, written: ChecksWritten): string[] => passesEveryCheck(text, written)
-  ? ['a trade']
-  : [...maybe(wrong).map(dropped => [stoppedWords[dropped]]).orElse([]), 'nothing'];
+const stopOf = ({text, wrong}: MadeUpMessage, checksWritten: ChecksWritten): string[] =>
+  passesEveryCheck(text, checksWritten)
+    ? ['a trade']
+    : [...maybe(wrong).map(dropped => [stoppedWords[dropped]]).orElse([]), 'nothing'];
 
-const traceOf = (message: MadeUpMessage, written: ChecksWritten): string =>
-  [...passedWords.slice(0, checksPassed(message.text, written)), ...stopOf(message, written)].join(' → ');
+const traceOf = (message: MadeUpMessage, checksWritten: ChecksWritten): string =>
+  [...passedWords.slice(0, checksPassed(message.text, checksWritten)), ...stopOf(message, checksWritten)].join(' → ');
 
-const newestTraced = (newestFirst: readonly MadeUpMessage[], written: ChecksWritten): string =>
-  maybe(newestFirst[0]).map(message => traceOf(message, written)).orElse('');
+const newestTraced = (newestFirst: readonly MadeUpMessage[], checksWritten: ChecksWritten): string =>
+  maybe(newestFirst[0]).map(message => traceOf(message, checksWritten)).orElse('');
 
 const tradesAmong = (arrived: number): readonly Trade[] =>
   Array.from({length: arrived}, (_, at) => messageAt(at))
