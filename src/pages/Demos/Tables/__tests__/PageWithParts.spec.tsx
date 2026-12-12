@@ -33,7 +33,7 @@ describe('the tables parts panel', () => {
     expect(await tablesTab.size()).toBeInTheDocument();
   });
 
-  test('should give the same count in the bar over the demo when the parts are hidden', async () => {
+  test('should still count the parts when they are hidden', async () => {
     render(<TestApp at={demosAt('tables', '?demos-parts=hidden')}/>);
 
     await partsFold.offersShowParts();
