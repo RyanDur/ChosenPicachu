@@ -1,5 +1,5 @@
-import {within} from '@testing-library/react';
-import {is, not} from '@ryandur/sand';
+import {screen, within} from '@testing-library/react';
+import {has, is, not} from '@ryandur/sand';
 import {computeAccessibleName} from 'dom-accessibility-api';
 
 const kindOf = (paragraph: HTMLElement): string => /^(Never runs|Runs|Written|Changes)\b/.test(paragraph.textContent)
@@ -19,7 +19,33 @@ const inReadingOrder = (first: HTMLElement, second: HTMLElement): number =>
 
 const readAs = (element: HTMLElement): string => {
   if (element.textContent === writtenForThisPage) return 'Written for this page';
-  return is(within(element).queryByRole('link', {name: /on GitHub$/})) ? 'a listing from the site' : 'a listing';
+  return is(within(element).queryAllByRole('link', {name: /on GitHub$/}).length) ? 'a listing from the site' : 'a listing';
+};
+
+const listingsAndSentences = (holder: HTMLElement): HTMLElement[] =>
+  [...within(holder).queryAllByRole('figure').filter(isAListing), ...within(holder).queryAllByText(writtenForThisPage)];
+
+const read = (items: HTMLElement[]): string[] => [...items].sort(inReadingOrder).map(readAs);
+
+const keepsTheRule = (exhibitRead: string[]): boolean => {
+  const lastWritten = exhibitRead.lastIndexOf('a listing');
+  const said = exhibitRead.filter(item => item === 'Written for this page').length;
+  return lastWritten < 0
+    ? not(said)
+    : said === 1 && exhibitRead[lastWritten + 1] === 'Written for this page';
+};
+
+const innermost = (holders: HTMLElement[], item: HTMLElement): HTMLElement | undefined => {
+  const around = holders.filter(holder => holder.contains(item));
+  return around[around.length - 1];
+};
+
+const exhibitsBreakingTheRuleIn = (page: HTMLElement): string[][] => {
+  const holders = [page, ...within(page).queryAllByRole('region')];
+  const items = listingsAndSentences(page);
+  return holders
+    .map(holder => [computeAccessibleName(holder), ...read(items.filter(item => innermost(holders, item) === holder))])
+    .filter(([, ...exhibitRead]) => has(exhibitRead) && not(keepsTheRule(exhibitRead)));
 };
 
 export const listings = {
@@ -50,8 +76,9 @@ export const listings = {
   workingCode: (holder: HTMLElement): (string | null)[][] =>
     within(within(holder).getByText(/^The working code on the site:/)).getAllByRole('link')
       .map(link => [link.textContent, link.getAttribute('href')]),
-  readingOrder: (holder: HTMLElement): string[] =>
-    [...within(holder).queryAllByRole('figure').filter(isAListing), ...within(holder).queryAllByText(writtenForThisPage)]
-      .sort(inReadingOrder)
-      .map(readAs)
+  readingOrder: (holder: HTMLElement): string[] => read(listingsAndSentences(holder)),
+  exhibitsBreakingTheWrittenRule: async (): Promise<string[][]> => {
+    await screen.findAllByRole('code');
+    return exhibitsBreakingTheRuleIn(document.body);
+  }
 };
