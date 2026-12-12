@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chartsPage, partFoot, siteFrame} from './__test_support';
+import {chartsPage, partFoot, pillSwitch, siteFrame} from './__test_support';
 
 test('a desk reader follows Pressure from the panel beside the Candles page to the Pressure page', {tag: '@desktop'}, async ({page}) => {
   await page.goto('demos/charts/candles/');
@@ -43,14 +43,15 @@ test('a reader at the end of the buckets part follows its foot on to the workspa
   await expect(page.getByRole('region', {name: 'A desk of charts, kept in the address'})).toBeVisible();
 });
 
-test('a reader opens the candles doorway on the workspace and comes back by the feet to the desk they left', async ({page}) => {
+test('a reader opens the candles doorway on the workspace onto the first part building candles, and comes back to the desk they left', async ({page}) => {
   await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
   await siteFrame(page).hydrated();
 
   await chartsPage(page).doorway('Candles').click();
-  await expect(page).toHaveURL(/demos\/charts\/candles\/\?demos-charts=candles,price$/);
-  await partFoot(page).link('Previous: 6. Price line').click();
-  await partFoot(page).link('Previous: 5. The workspace').click();
+  await expect(page).toHaveURL(/demos\/charts\/draw-the-chart\/\?demos-charts=candles,price&demos-builds=candles$/);
+  await siteFrame(page).hydrated();
+  expect(await pillSwitch(page, 'The chart this tutorial builds').chosen()).toBe('candles');
+  await page.goBack();
 
   await expect(page).toHaveURL(/demos\/charts\/the-workspace\/\?demos-charts=candles,price$/);
   await expect(chartsPage(page).doorway('Candles')).toBeAttached();

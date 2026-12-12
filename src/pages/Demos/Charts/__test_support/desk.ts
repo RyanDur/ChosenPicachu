@@ -14,13 +14,6 @@ const doorwayName = (chart: string): string => `${chart} tutorial`;
 
 const doorway = (chart: string): HTMLElement => screen.getByRole('link', {name: doorwayName(chart)});
 
-const findDoorway = (chart: string): Promise<HTMLElement> => screen.findByRole('link', {name: doorwayName(chart)});
-
-const walkThrough = async (chart: string, recipe: string): Promise<HTMLElement> => {
-  await userEvent.click(await findDoorway(chart));
-  return screen.findByRole('region', {name: recipe});
-};
-
 const place = (chart: string): HTMLElement => {
   const seat = screen.getAllByRole('listitem')
     .find(item => is(within(item).queryByRole('link', {name: doorwayName(chart)})));
@@ -79,7 +72,6 @@ export const chartsDesk = {
   addChart,
   offered: (name: string): HTMLElement | null => within(theAddMenu()).queryByRole('button', {name, hidden: true}),
   doorway,
-  walkThrough,
   place,
   fingerOn,
   keys,
@@ -103,7 +95,6 @@ export const chartsDesk = {
   missingChart: (name: string): HTMLElement | null => screen.queryByRole('region', {name}),
   chartsNamed: (name: string): HTMLElement[] => screen.getAllByRole('region', {name}),
   recipe: (subject: string): HTMLElement => screen.getByRole('region', {name: `build the ${subject} yourself`}),
-  findRecipe: (subject: string): Promise<HTMLElement> => screen.findByRole('region', {name: `build the ${subject} yourself`}),
   findDesk: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A desk of charts, kept in the address'}),
   saidIn: (holder: HTMLElement, told: string): HTMLElement => within(holder).getByText(told),
   opening: (): Promise<HTMLElement> => screen.findByText(/^A live chart draws numbers that are still arriving\./),

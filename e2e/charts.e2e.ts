@@ -51,7 +51,9 @@ test('removing a chart leaves focus on the next chart\'s link', async ({page}) =
   await expect(charts.doorway('Candles')).toBeFocused();
 });
 
-const aPressOpensTheTutorial = async (page: Page, byTouch: boolean, kind: string, region: string): Promise<void> => {
+const aPressOpensTheFirstPartBuildingIt = async (
+  page: Page, byTouch: boolean, kind: string, region: string
+): Promise<void> => {
   await page.goto(`demos/charts/?demos-charts=${kind}`);
   await siteFrame(page).hydrated();
   const drawing = page.getByRole('region', {name: region, exact: true}).getByRole('figure');
@@ -61,17 +63,17 @@ const aPressOpensTheTutorial = async (page: Page, byTouch: boolean, kind: string
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
   await (byTouch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
 
-  await expect(page).toHaveURL(new RegExp(`/demos/charts/${kind}/\\?demos-charts=${kind}$`));
+  await expect(page).toHaveURL(new RegExp(`/demos/charts/draw-the-chart/\\?demos-charts=${kind}&demos-builds=${kind}$`));
 };
 
 test.describe('a press in the middle of a drawing', {tag: ['@iPhone', '@desktop']}, () => {
-  test('a press in the middle of the price drawing opens its tutorial', ({page, hasTouch}) => aPressOpensTheTutorial(page, hasTouch, 'price', 'Price line'));
+  test('a press in the middle of the price drawing opens the first part, building it', ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'price', 'Price line'));
 
-  test('a press in the middle of the candles drawing opens its tutorial', ({page, hasTouch}) => aPressOpensTheTutorial(page, hasTouch, 'candles', 'Candles'));
+  test('a press in the middle of the candles drawing opens the first part, building it', ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'candles', 'Candles'));
 
-  test('a press in the middle of the pressure drawing opens its tutorial', ({page, hasTouch}) => aPressOpensTheTutorial(page, hasTouch, 'pressure', 'Pressure'));
+  test('a press in the middle of the pressure drawing opens the first part, building it', ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'pressure', 'Pressure'));
 
-  test('a press in the middle of the pie drawing opens its tutorial', ({page, hasTouch}) => aPressOpensTheTutorial(page, hasTouch, 'pie', 'Pie'));
+  test('a press in the middle of the pie drawing opens the first part, building it', ({page, hasTouch}) => aPressOpensTheFirstPartBuildingIt(page, hasTouch, 'pie', 'Pie'));
 });
 
 test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, () => {

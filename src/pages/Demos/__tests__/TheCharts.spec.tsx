@@ -10,7 +10,7 @@ import {
   tradeFrame,
   tradeFrameWith
 } from '@pages/Demos/__test_support/feed';
-import {chartsDesk, joinThePast} from '@pages/Demos/Charts/__test_support';
+import {chartChooser, chartsDesk, joinThePast} from '@pages/Demos/Charts/__test_support';
 import {recipeFolds} from '@pages/Demos/Recipe/__test_support';
 import {format} from 'date-fns';
 import {tradeHistoryRefuses} from '@__test_support/server';
@@ -309,7 +309,7 @@ describe('a list of charts', () => {
     expect(chartsDesk.place('Price line')).not.toHaveAttribute('draggable', 'true');
   });
 
-  test('a chart is a doorway to its own tutorial', async () => {
+  test('a chart is a doorway to the first part, building that chart', async () => {
     const feed = await listeningFeed();
 
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
@@ -318,10 +318,11 @@ describe('a list of charts', () => {
 
     await chartsDesk.open('Price line');
 
-    expect(await chartsDesk.findRecipe('price line')).toBeVisible();
+    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await chartChooser.chosen()).toHaveAccessibleName('the price line');
   });
 
-  test('enter on a chart opens its tutorial', async () => {
+  test('enter on a chart opens the first part, building that chart', async () => {
     const feed = await listeningFeed();
 
     render(<TestApp at={demosAt('charts', '?demos-charts=candles')} feed={feed}/>);
@@ -330,32 +331,8 @@ describe('a list of charts', () => {
 
     await chartsDesk.keys('Candles', 'Enter');
 
-    expect(await chartsDesk.findRecipe('candles')).toBeVisible();
-    expect(chartsDesk.chart('Candles')).toBeVisible();
-  });
-
-  test('should open the candles story from the candles walkthrough', async () => {
-    const feed = await listeningFeed();
-
-    render(<TestApp at={demosAt('charts', '?demos-charts=candles')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const recipe = await chartsDesk.walkThrough('Candles', 'build the candles yourself');
-
-    expect(await recipeFolds.press(recipe, 'The trader can read the same trades as candles')).toHaveAttribute('open');
-  });
-
-  test('should fold an open story shut when the trader presses its summary again', async () => {
-    const feed = await listeningFeed();
-
-    render(<TestApp at={demosAt('charts', '?demos-charts=candles')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const recipe = await chartsDesk.walkThrough('Candles', 'build the candles yourself');
-    await recipeFolds.press(recipe, 'The trader can read the same trades as candles');
-
-    const story = await recipeFolds.press(recipe, 'The trader can read the same trades as candles');
-
-    expect(story).not.toHaveAttribute('open');
-    expect(demoPage.urlSearch()).not.toHaveTextContent('graph=candles');
+    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await chartChooser.chosen()).toHaveAccessibleName('candles');
   });
 
   test('the trader can add the pressure chart', async () => {
@@ -633,7 +610,7 @@ describe('a list of charts', () => {
     });
   });
 
-  test('the pressure chart is a doorway to its tutorial', async () => {
+  test('the pressure chart is a doorway to the first part, building the pressure', async () => {
     const feed = await listeningFeed();
 
     render(<TestApp at={demosAt('charts', '?demos-charts=pressure')} feed={feed}/>);
@@ -642,7 +619,8 @@ describe('a list of charts', () => {
 
     await chartsDesk.open('Pressure');
 
-    expect(await chartsDesk.findRecipe('pressure')).toBeVisible();
+    expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
+    expect(await chartChooser.chosen()).toHaveAccessibleName('pressure');
   });
 
   test('should open a chart’s tutorial on let’s build this feature and its story', async () => {
@@ -654,16 +632,6 @@ describe('a list of charts', () => {
 
     expect(chartsDesk.titleIn(chartsDesk.page('Price line tutorial'), 'let’s build this feature', 3)).toBeVisible();
     expect(recipeFolds.fold(chartsDesk.recipe('price line'), 'The trader can watch the price move, live')).toBeInTheDocument();
-  });
-
-  test('should open the pressure story from the pressure walkthrough', async () => {
-    const feed = await listeningFeed();
-
-    render(<TestApp at={demosAt('charts', '?demos-charts=pressure')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const recipe = await chartsDesk.walkThrough('Pressure', 'build the pressure yourself');
-
-    expect(await recipeFolds.press(recipe, 'The trader can see who is driving the move')).toHaveAttribute('open');
   });
 
   test('the charts travel in the url, one of each kind', async () => {
@@ -729,15 +697,6 @@ describe('a list of charts', () => {
     expect(chartsDesk.deskReport()).toHaveTextContent('Pie added');
   });
 
-  test('should open the pie story from the pie walkthrough', async () => {
-    const feed = await listeningFeed();
-
-    render(<TestApp at={demosAt('charts', '?demos-charts=pie,price')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-    const recipe = await chartsDesk.walkThrough('Pie', 'build the pie yourself');
-
-    expect(await recipeFolds.press(recipe, 'The trader can see who owns the session')).toHaveAttribute('open');
-  });
 });
 
 describe('the demos page', () => {
@@ -1059,40 +1018,44 @@ describe('a chart page’s foot', () => {
 });
 
 describe('the workspace’s doorways', () => {
-  test('should link the price line doorway to the price line page, carrying the desk', async () => {
+  test('should link the price line doorway to the first part, building the price line and carrying the desk', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts', '?demos-charts=price,candles,pressure,pie')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Price line')).toHaveAttribute('href', chartPageAt('price', '?demos-charts=price,candles,pressure,pie'));
+    expect(chartsDesk.doorway('Price line'))
+      .toHaveAttribute('href', chartPageAt('draw-the-chart', '?demos-charts=price,candles,pressure,pie&demos-builds=price'));
   });
 
-  test('should link the candles doorway to the candles page, carrying the desk', async () => {
+  test('should link the candles doorway to the first part, building the candles and carrying the desk', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts', '?demos-charts=price,candles,pressure,pie')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Candles')).toHaveAttribute('href', chartPageAt('candles', '?demos-charts=price,candles,pressure,pie'));
+    expect(chartsDesk.doorway('Candles'))
+      .toHaveAttribute('href', chartPageAt('draw-the-chart', '?demos-charts=price,candles,pressure,pie&demos-builds=candles'));
   });
 
-  test('should link the pressure doorway to the pressure page, carrying the desk', async () => {
+  test('should link the pressure doorway to the first part, building the pressure and carrying the desk', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts', '?demos-charts=price,candles,pressure,pie')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Pressure')).toHaveAttribute('href', chartPageAt('pressure', '?demos-charts=price,candles,pressure,pie'));
+    expect(chartsDesk.doorway('Pressure'))
+      .toHaveAttribute('href', chartPageAt('draw-the-chart', '?demos-charts=price,candles,pressure,pie&demos-builds=pressure'));
   });
 
-  test('should link the pie doorway to the pie page, carrying the desk', async () => {
+  test('should link the pie doorway to the first part, building the pie and carrying the desk', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts', '?demos-charts=price,candles,pressure,pie')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Pie')).toHaveAttribute('href', chartPageAt('pie', '?demos-charts=price,candles,pressure,pie'));
+    expect(chartsDesk.doorway('Pie'))
+      .toHaveAttribute('href', chartPageAt('draw-the-chart', '?demos-charts=price,candles,pressure,pie&demos-builds=pie'));
   });
 });
 
