@@ -55,15 +55,11 @@ export const TheWorkspace: FC = () => {
           <p className="paragraph">We build it from parts the earlier tabs have already built, so this part does not go
             through them again. The + button opens a menu, and we built one in
             the <TabLink to={DemoTopics.zIndex}>Z-index tab</TabLink>. The price line and the candles each carry a
-            second menu, the period menu, which picks the hour, the day or the week. Each chart moves by its grip, as
-            the items on the drag sort tab do. A chart swaps by its own rule, though: once the pointer has moved a
-            third of the held chart’s height from a mark, and the mark moves to the pointer after each swap. Charts
-            differ in height, so a quarter of the way into a neighbor would swap a tall chart straight back under a
-            still pointer. The arrow keys move it too, as that tab’s
-            part “<DemoLink to={keyboardPart}>The same moves from the keyboard</DemoLink>” teaches, and a screen
-            reader hears where it went, as it does there.</p>
-          <p className="paragraph">Delete or Backspace removes the chart in focus, unless it is the only one on the
-            desk, and focus moves to the next chart, or to the one before it when there is no next.</p>
+            second menu, the period menu, which picks the hour, the day or the week. Delete or Backspace removes the
+            chart in focus, unless it is the only one on the desk, and focus moves to the next chart, or to the one
+            before it when there is no next. Each chart moves by its grip, as the items in
+            the <TabLink to={DemoTopics.dragAndDrop}>Drag sort tab</TabLink> do. The arrow keys and the report a
+            screen reader hears are from <DemoLink to={keyboardPart}>its last part</DemoLink>.</p>
           <p className="paragraph">What is new is where the page keeps the layout. A page has to keep
             its <PartTermLink part="why-the-popover-wins">state</PartTermLink> somewhere: here, which charts are on
             the desk and in what order. We keep it in the address, after a

@@ -60,11 +60,46 @@ describe('the workspace part', () => {
     expect(demoPage.linksToTabsIn(await theWorkspacePart.find())).toContainEqual(['Z-index tab', demosAt('z-index')]);
   });
 
-  test('should link the drag sort tab’s part that moves its items by the arrow keys', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+  describe('how a chart moves', () => {
+    test('should be told by pointing to the drag sort tab and its last part', async () => {
+      render(<TestApp at={theWorkspacePage}/>);
 
-    expect(demoPage.linksToPageIn(await theWorkspacePart.find(), demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
-      .toEqual([['The same moves from the keyboard', demosAt('drag-and-drop/the-same-moves-from-the-keyboard')]]);
+      expect(await theWorkspacePart.movesTelling()).toHaveTextContent(new RegExp(
+        'Each chart moves by its grip, as the items in the Drag sort tab do\\. The arrow keys and the report a screen '
+        + 'reader hears are from its last part\\.$'));
+    });
+
+    test('should first tell what the keyboard removes, before pointing on to the drag sort tab', async () => {
+      render(<TestApp at={theWorkspacePage}/>);
+
+      expect(await theWorkspacePart.movesTelling())
+        .toHaveTextContent(/Delete or Backspace removes the chart in focus.*Each chart moves by its grip/);
+    });
+
+    test('should send the reader to the drag sort tab', async () => {
+      render(<TestApp at={theWorkspacePage}/>);
+
+      await theWorkspacePart.followInMovesTelling('Drag sort tab');
+
+      expect(await demoPage.findTitle('A list item that drags')).toBeVisible();
+      expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
+    });
+
+    test('should send the reader to the drag sort tab’s last part, which moves its items by the arrow keys', async () => {
+      render(<TestApp at={theWorkspacePage}/>);
+
+      await theWorkspacePart.followInMovesTelling('its last part');
+
+      expect(await demoPage.findTitle('The same moves from the keyboard')).toBeVisible();
+      expect(appAddress.shown()).toBe(demosAt('drag-and-drop/the-same-moves-from-the-keyboard'));
+    });
+
+    test('should leave the paragraphs after it to where the page keeps the layout', async () => {
+      render(<TestApp at={theWorkspacePage}/>);
+
+      expect(await theWorkspacePart.afterTheMovesTelling())
+        .toHaveTextContent(/^What is new is where the page keeps the layout\./);
+    });
   });
 
   test('should link the state it glosses to the z-index part that defines it', async () => {

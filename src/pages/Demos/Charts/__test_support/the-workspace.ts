@@ -35,6 +35,16 @@ const copyButton = async (): Promise<HTMLElement> =>
 const scriptListing = async (): Promise<HTMLElement> =>
   listings.headed(await thePart(), 'Script · what it means, and when it runs');
 
+const movesTelling = (): Promise<HTMLElement> => saying('paragraph', /Each chart moves by its grip/);
+
+const paragraphAfter = async (paragraph: HTMLElement): Promise<HTMLElement> => {
+  const paragraphs = within(await thePart()).getAllByRole('paragraph');
+  const place = paragraphs.indexOf(paragraph) + 1;
+  const next = paragraphs.find((_, index) => index === place);
+  if (next) return next;
+  throw new Error(`no paragraph follows ${paragraph.textContent}`);
+};
+
 const followTheDeskLink = async (): Promise<string> => {
   const link = within(await describedBy(await termFor('The link to this desk:'))).getByRole('link');
   const shown = link.textContent ?? '';
@@ -48,6 +58,10 @@ export const theWorkspacePart = {
     userEvent.click(within(await scriptListing()).getByRole('link', {name: link})),
   followInTelling: async (heading: string, link: string): Promise<void> =>
     userEvent.click(within(await screen.findByRole('region', {name: heading})).getByRole('link', {name: link})),
+  followInMovesTelling: async (link: string): Promise<void> =>
+    userEvent.click(within(await movesTelling()).getByRole('link', {name: link})),
+  movesTelling,
+  afterTheMovesTelling: async (): Promise<HTMLElement> => paragraphAfter(await movesTelling()),
   find: thePart,
   opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^The trader reads several charts /),
   termFor,
