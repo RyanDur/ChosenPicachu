@@ -12,6 +12,7 @@ import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
 import {FeedProvider} from './FeedProvider';
 import {ConnectionChoice} from './ConnectionChoice';
+import {ChecksWrittenChoice} from './ChecksWrittenChoice';
 import {FeedLog} from './FeedLog';
 import {FeedResult} from './FeedResult';
 import {FeedAnnounced} from './FeedAnnounced';
@@ -39,7 +40,11 @@ const TheFeed: FC = () =>
       checked three ways before it counts as a trade. We write the checks in a style called railway oriented
       programming. The code runs along one track while every check passes. A message that fails a check moves to a
       second track, which passes by every later step.</p>
+    <p className="paragraph">The control below shows two ways to write in that style, both in TypeScript. One uses
+      Maybe, a type that holds a value or holds nothing. The other uses a union type and one function. Both use the
+      same decoder, the same three checks and the same handling when the feed fails.</p>
     <ConnectionChoice/>
+    <ChecksWrittenChoice/>
     <FeedLog/>
     <SocketListing/>
     <WorkingCode paths={[coinbasePath, exchangePath, frameBatchPath, liveTradesPath]}/>

@@ -2,7 +2,7 @@ import {useLocation} from 'react-router';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {Placement, unplaced} from '@banners';
 import {
-  Address, ChartKind, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
+  Address, ChartKind, ChecksWritten, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
   Position, readerSettings, Track, Widths, NumbersShown, World, Worn
 } from '../ReaderSettings';
 import {movers} from '../movers';
@@ -18,6 +18,7 @@ export type Settings = Placement & {
   chosenPosition: Position;
   chosenParentPosition: ParentPosition;
   connection: Connection;
+  checksWritten: ChecksWritten;
   past: Past;
   widths: Widths;
   numbers: NumbersShown;
@@ -38,6 +39,7 @@ const defaults: Address = {
   'demos-second-position': 'static',
   'demos-parent-position': 'positioned',
   'demos-connection': 'open',
+  'demos-checks': 'maybe',
   'demos-past': 'fetched',
   'demos-widths': 'sized',
   'demos-numbers': 'market'
@@ -56,6 +58,7 @@ const settingsFrom = (address: Address): Settings => ({
   chosenPosition: address['demos-second-position'],
   chosenParentPosition: address['demos-parent-position'],
   connection: address['demos-connection'],
+  checksWritten: address['demos-checks'],
   past: address['demos-past'],
   widths: address['demos-widths'],
   numbers: address['demos-numbers']
@@ -76,6 +79,7 @@ const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
   'demos-second-position': settings.chosenPosition,
   'demos-parent-position': settings.chosenParentPosition,
   'demos-connection': settings.connection,
+  'demos-checks': settings.checksWritten,
   'demos-past': settings.past,
   'demos-widths': settings.widths,
   'demos-numbers': settings.numbers

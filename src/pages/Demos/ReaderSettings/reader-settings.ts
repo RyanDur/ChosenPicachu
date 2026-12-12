@@ -10,6 +10,7 @@ export type RaisedCard = typeof inOrder.raisedCards[number];
 export type Worn = typeof inOrder.worn[number];
 export type PartsShown = 'shown' | 'hidden';
 export type Connection = 'open' | 'closed';
+export type ChecksWritten = 'maybe' | 'typescript';
 export type Past = 'fetched' | 'not-fetched';
 export type Widths = 'sized' | 'dealt';
 export type NumbersShown = 'market' | 'set-1' | 'set-2' | 'set-3';
@@ -30,6 +31,7 @@ export type Address = {
   'demos-second-position': Position;
   'demos-parent-position': ParentPosition;
   'demos-connection': Connection;
+  'demos-checks': ChecksWritten;
   'demos-past': Past;
   'demos-widths': Widths;
   'demos-numbers': NumbersShown;
@@ -48,6 +50,7 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-second-position': schema.literalUnion(...inOrder.positions),
   'demos-parent-position': schema.literalUnion(...inOrder.parentPositions),
   'demos-connection': schema.literalUnion('open', 'closed'),
+  'demos-checks': schema.literalUnion('maybe', 'typescript'),
   'demos-past': schema.literalUnion('fetched', 'not-fetched'),
   'demos-widths': schema.literalUnion('sized', 'dealt'),
   'demos-numbers': schema.literalUnion('market', 'set-1', 'set-2', 'set-3')

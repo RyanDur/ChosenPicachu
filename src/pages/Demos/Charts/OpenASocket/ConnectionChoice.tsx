@@ -13,7 +13,7 @@ import './ConnectionChoice.css';
 import '@pages/Demos/LittleButton.css';
 
 export const ConnectionChoice: FC = () => {
-  const {connection, change} = useControls();
+  const {connection, checksWritten, change} = useControls();
   const [, dispatch] = useFeed();
   const waiting = not(useHydrated());
   return <fieldset className={classes.of('connection-choice', controlRowLook)}>
@@ -28,7 +28,7 @@ export const ConnectionChoice: FC = () => {
         chosen={connection}
         onChosen={next => change({connection: next})}/>
     </LegendDrawn.Provider>
-    <DemoButton type="button" onClick={() => dispatch(feed.messageBrought(connection))} disabled={waiting}
+    <DemoButton type="button" onClick={() => dispatch(feed.messageBrought(connection, checksWritten))} disabled={waiting}
       className={littleButtonLook}>bring the next
       message</DemoButton>
   </fieldset>;

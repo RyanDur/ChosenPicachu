@@ -29,4 +29,4 @@ const toTrade = (row: TradeRow): Track<Trade> => {
 const decodeTrade = (raw: unknown): Track<Trade> =>
   tracks.bind(tracks.bind(parsed(raw), matched), toTrade);
 
-export const coinbaseWithTypeScriptAlone = {decodeTrade};
+export const coinbaseWithTypeScriptAlone = {parsed, matched, toTrade, decodeTrade};

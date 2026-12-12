@@ -1,0 +1,63 @@
+import {render} from '@testing-library/react';
+import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
+import {chartPageAt} from '@pages/Demos/__test_support';
+import {openASocket} from '@pages/Demos/Charts/__test_support';
+
+const theSocketPage = chartPageAt('open-a-socket');
+const writtenAlone = chartPageAt('open-a-socket', '?demos-checks=typescript');
+
+beforeEach(() => {
+  vi.useFakeTimers({toFake: ['setInterval', 'clearInterval']});
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe('the three checks, written with TypeScript alone', () => {
+  test('choosing them is kept in the address', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    await openASocket.chooseChecks('with TypeScript alone');
+
+    expect(appAddress.shown()).toBe(writtenAlone);
+  });
+
+  test('chosen in the address, are shown chosen', async () => {
+    render(<TestApp at={writtenAlone}/>);
+
+    expect(await openASocket.checks('with TypeScript alone')).toBeChecked();
+  });
+
+  test('list a message wrong on purpose as dropped, with the check it failed', async () => {
+    render(<TestApp at={writtenAlone}/>);
+
+    await openASocket.bringTheNextMessage();
+
+    expect(await openASocket.dropped()).toEqual([expect.stringMatching(/dropped: it is not JSON$/)]);
+  });
+
+  test('count what was kept and what was dropped', async () => {
+    render(<TestApp at={writtenAlone}/>);
+
+    await openASocket.bringTheNextMessage(2);
+
+    expect(await openASocket.result()).toHaveTextContent(/^6 messages so far: 5 kept as trades, 1 dropped\.$/);
+  });
+
+  test('trace a good message through every check', async () => {
+    render(<TestApp at={writtenAlone}/>);
+
+    expect(await openASocket.trace()).toHaveTextContent(
+      /^the newest message: parsed as JSON → has a match’s fields → its numbers are real → a trade$/);
+  });
+
+  test('trace a message that is not a match to the check it failed', async () => {
+    render(<TestApp at={writtenAlone}/>);
+
+    await openASocket.bringTheNextMessage(6);
+
+    expect(await openASocket.trace()).toHaveTextContent(/^the newest message: parsed as JSON → is not a match → nothing$/);
+  });
+});
