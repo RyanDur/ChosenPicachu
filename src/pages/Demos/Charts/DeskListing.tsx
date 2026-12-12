@@ -104,7 +104,7 @@ export const DeskListing: FC = () =>
         then on.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.between(periodMenuSource, '<button', '</Menu>')}/></PieceCode>
+      <PieceCode><InkedLines label="HTML" lines={carve.between(periodMenuSource, '<button', '</Menu>')}/></PieceCode>
       <PieceNote when={periodMenuRuns}>The period menu is a popover, the kind of menu taught in the z-index
         part <PartLink part="why-the-popover-wins"/>. It is built from three components, functions that each write a
         piece of the page, as the same part teaches: <code className="monospaced">Menu</code> writes a menu, <code
