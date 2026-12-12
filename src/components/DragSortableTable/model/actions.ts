@@ -11,6 +11,8 @@ import {Landing} from './report';
 export type TableAction =
   | {readonly type: 'measured'; readonly widths: ColumnWidths; readonly floors: ColumnWidths}
   | {readonly type: 'awoken'; readonly widths: ColumnWidths; readonly floors: ColumnWidths}
+  | {readonly type: 'widthsGiven'; readonly widths: ColumnWidths; readonly floors: ColumnWidths}
+  | {readonly type: 'widthsForgotten'}
   | {readonly type: 'tradedBy'; readonly column: string; readonly neighbor: string; readonly delta: number}
   | {readonly type: 'gripped'; readonly column: string; readonly grip: Grip; readonly pointerId: number}
   | {readonly type: 'handleDragged'; readonly column: string; readonly neighbor: string; readonly pointerAt: PointerAt}
@@ -38,6 +40,8 @@ export type Foreign = {readonly type: string};
 const actionTypes: Record<Action['type'], true> = {
   measured: true,
   awoken: true,
+  widthsGiven: true,
+  widthsForgotten: true,
   tradedBy: true,
   gripped: true,
   handleDragged: true,
@@ -63,6 +67,8 @@ const recognizes = (action: Foreign): action is TableAction => action.type in ac
 
 const measured = (widths: ColumnWidths, floors: ColumnWidths): Action => ({type: 'measured', widths, floors});
 const awoken = (widths: ColumnWidths, floors: ColumnWidths): Action => ({type: 'awoken', widths, floors});
+const widthsGiven = (widths: ColumnWidths, floors: ColumnWidths): Action => ({type: 'widthsGiven', widths, floors});
+const widthsForgotten = (): Action => ({type: 'widthsForgotten'});
 const tradedBy = (column: string, neighbor: string, delta: number): Action => ({type: 'tradedBy', column, neighbor, delta});
 const gripped = (column: string, grip: Grip, pointerId: number): Action => ({type: 'gripped', column, grip, pointerId});
 const handleDragged = (column: string, neighbor: string, clientX: number, pointerId: number): Action =>
@@ -109,6 +115,8 @@ export const tableActions = {
   recognizes,
   measured,
   awoken,
+  widthsGiven,
+  widthsForgotten,
   tradedBy,
   gripped,
   handleDragged,

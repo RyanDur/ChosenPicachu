@@ -110,6 +110,8 @@ const widths = (state: TableState, action: TableAction): TableState => {
   switch (action.type) {
     case 'measured': return tableState.measure(state, action.widths, action.floors);
     case 'awoken': return tableState.awaken(state, action.widths, action.floors);
+    case 'widthsGiven': return tableState.give(state, action.widths, action.floors);
+    case 'widthsForgotten': return tableState.forget(state);
     case 'tradedBy': return tableState.tradeBy(state, action.column, action.neighbor, action.delta);
     case 'arrowLifted': return tableState.endKeyedSizingOf(state, action.column);
     case 'handleLeft': return tableState.endKeyedSizingOf(state, action.column);
