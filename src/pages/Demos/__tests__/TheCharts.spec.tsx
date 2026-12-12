@@ -544,7 +544,7 @@ describe('a list of charts', () => {
       const story = await pieStory();
       await recipeFolds.press(document.body, 'The trader can see who owns the session');
 
-      await demoPage.followIn(story, 'part 1');
+      await demoPage.followIn(story, 'Part 1');
 
       expect(await demoPage.findSays(/^The percentages above and below the drawing are whole numbers\./)).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=pie'));
