@@ -90,7 +90,6 @@ export const tablesTab = {
     .map(part => within(part).queryByRole('figure', {name: listingHeadings.script}))
     .orNull(),
   recipeShown: (part: string): HTMLElement | null => screen.queryByRole('region', {name: `build it yourself: ${part}`}),
-  frame: (): HTMLElement | null => screen.queryByTitle('the living table, in vanilla'),
   findRadios: (name: string): Promise<HTMLElement[]> => screen.findAllByRole('radio', {name, hidden: true}),
   pick: async (...radios: string[]): Promise<void> => {
     for (const name of radios) {

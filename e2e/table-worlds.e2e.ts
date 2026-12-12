@@ -33,7 +33,7 @@ test('the vanilla table reads to a screen reader as the react table does: its ca
 });
 
 test('the part Widen a column says the table could not be assembled when its script never arrives', async ({page}) => {
-  await page.route('**/assets/assemble-*.js', route => route.abort());
+  await page.route('**/assets/widened-columns-assembly-*.js', route => route.abort());
 
   await page.goto('demos/tables/resize/?demos-world=vanilla');
 

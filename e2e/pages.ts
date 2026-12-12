@@ -105,10 +105,10 @@ export const pages: readonly SitePage[] = [
     budgeted: true
   },
   {
-    name: 'the living table in vanilla',
+    name: 'the table whose columns resize in vanilla',
     path: 'demos/tables/resize/?demos-world=vanilla',
     ready: 'main',
-    loaded: page => page.getByTitle('the living table, in vanilla'),
+    loaded: page => page.getByTitle('the table whose columns resize, in vanilla'),
     budgeted: true
   },
   {

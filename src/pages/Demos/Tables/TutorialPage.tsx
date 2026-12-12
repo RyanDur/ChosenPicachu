@@ -5,7 +5,6 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
-import {Aggregations} from './Aggregations';
 import {ArrangedColumnsTableInItsWorld} from './ArrangedColumnsTableInItsWorld';
 import {ArrangedRowsTableInItsWorld} from './ArrangedRowsTableInItsWorld';
 import {OrderedRowsTableInItsWorld} from './OrderedRowsTableInItsWorld';
@@ -29,6 +28,7 @@ import {WorldDial} from './WorldDial';
 import {tablesBookNeighbors} from './parts-beside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {TableTold} from './TableTold';
+import {WidenedColumnsTableInItsWorld} from './WidenedColumnsTableInItsWorld';
 import {WidenedTableTold} from './WidenedTableTold';
 import {RowsTableTold} from './RowsTableTold';
 import '../Tutorials.css';
@@ -69,7 +69,7 @@ const RowsMovedTable: FC = () =>
 
 const WidenedTable: FC = () =>
   <Exhibit name={widenedName}>
-    <Aggregations><WidenedTableTold/></Aggregations>
+    <WidenedColumnsTableInItsWorld><WidenedTableTold/></WidenedColumnsTableInItsWorld>
     <ExhibitFoot><strong className="bold">{`${widenedName}.`}</strong> A width is a share of the table, and a column
       widens by taking from its neighbor.</ExhibitFoot>
   </Exhibit>;
