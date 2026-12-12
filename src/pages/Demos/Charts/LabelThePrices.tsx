@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {RemembersTheFoldCited} from '@pages/Demos/Accordions';
 import {TabLink} from '@pages/Demos/TabLink';
-import {PartTermLink} from '@pages/Demos/ZIndexDemo';
+import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {DemoTopics} from '@pages/Demos';
 import {carve, lines, Mdn, Snippet} from '../Recipe';
@@ -38,7 +38,9 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
     className="monospaced">Axes</code> reads its chart’s period from the address, where the menu that picks the hour,
     day or week keeps it, and puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a
     midnight, whether or not a candle starts there.</p>
-  <p className="paragraph"><code className="monospaced">PriceChart</code>, the workspace’s live price line,
+  <p className="paragraph">React is the library this site’s script is written in, as taught in the z-index
+    part <PartLink part="why-the-popover-wins"/>. <code className="monospaced">PriceChart</code>, the workspace’s live
+    price line,
     hands <code className="monospaced">Axes</code> what it labels through a
     React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, <code
     className="monospaced">ChartAxes</code>: the extent of the candles, the room the time axis leaves after the
