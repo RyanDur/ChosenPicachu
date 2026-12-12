@@ -1,4 +1,5 @@
 import {ws} from 'msw';
+import {not} from '@ryandur/sand';
 import {WebSocketClientConnectionProtocol as Client} from '@mswjs/interceptors/WebSocket';
 import {server} from '@__test_support/server';
 import {Paints, paintsAtOnce} from '@page';
@@ -103,7 +104,7 @@ describe('the socket, written with TypeScript alone', () => {
     await vi.waitFor(() => expect(asked).toHaveLength(1));
 
     stop();
-    asked.filter((_, at) => !canceled.includes(at + 1)).forEach(paint => paint(0));
+    asked.filter((_, at) => not(canceled.includes(at + 1))).forEach(paint => paint(0));
 
     expect(pricesHandedOver()).toEqual([]);
     expect(told).toEqual([]);
