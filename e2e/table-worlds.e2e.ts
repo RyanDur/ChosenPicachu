@@ -2,7 +2,7 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {pillSwitch, tableWorlds} from './__test_support';
 
-test('in the vanilla world, the live table arrives in the card’s own frame and the card holds no second table', async ({page}) => {
+test('in the vanilla world, the live table arrives in a frame on the page, with no react table left beside it', async ({page}) => {
   const tables = tableWorlds.card(page);
   await page.goto('demos/tables/resize/?demos-world=vanilla');
 
@@ -10,7 +10,7 @@ test('in the vanilla world, the live table arrives in the card’s own frame and
   await expect(tables.ownTables).toHaveCount(0);
 });
 
-test('the world dial swaps the stage, from the react table to the vanilla frame in the card', async ({page}) => {
+test('the world dial swaps the stage, from the react table to the vanilla frame on the page', async ({page}) => {
   const tables = tableWorlds.card(page);
   await page.goto('demos/tables/resize/');
   await expect(tables.ownTables).toBeVisible();
