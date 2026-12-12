@@ -112,7 +112,7 @@ const widths = (state: TableState, action: TableAction): TableState => {
     case 'awoken': return tableState.awaken(state, action.widths, action.floors);
     case 'tradedBy': return tableState.tradeBy(state, action.column, action.neighbor, action.delta);
     case 'arrowLifted': return tableState.endKeyedSizingOf(state, action.column);
-    case 'handleLeft': return tableState.endSizingOf(state, action.column);
+    case 'handleLeft': return tableState.endKeyedSizingOf(state, action.column);
     case 'gripped': return tableState.grip(state, action.column, action.grip, action.pointer);
     case 'handleDragged': return tableState.dragHandle(state, action.column, action.neighbor, action.at);
     case 'handleReleased': return tableState.ungripOf(state, action.column, action.pointer);

@@ -393,6 +393,16 @@ describe('a sizing', () => {
     expect(tableState.widthsOf(held).orNull()).toEqual({lookback: 13, trades: 40, buys: 47});
   });
 
+  test("a blur of the gripped handle leaves the pointer's drag under way", () => {
+    const dragged = after(
+      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
+      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
+      tableActions.handleLeft('lookback'),
+      tableActions.handleDragged('lookback', 'trades', 120, 1));
+
+    expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
+  });
+
   test("a second pointer lifting from the gripped handle leaves the first pointer's drag under way", () => {
     const dragged = after(
       tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
