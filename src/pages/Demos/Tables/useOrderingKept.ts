@@ -16,7 +16,9 @@ export const useOrderingKept = () => {
     orderedBy.given(chosen, showing).map(dispatch);
   });
   useEffect(() => given(ordering), [ordering]);
-  useOrderingTraversed(useCallback(traversed => given(traversed), []));
+  useOrderingTraversed(useCallback(traversed => {
+    orderedBy.given(traversed, showing).map(dispatch);
+  }, [dispatch, showing]));
 
   return {
     sorted: ({column, direction}: Sorted): void => keepChosen(direction.map(chosen => ({column, direction: chosen})))
