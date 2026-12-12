@@ -526,14 +526,14 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
     });
 
-    test('should send the reader to the price line, whose story tells the period menu', async () => {
+    test('should send the reader to the workspace, where the period menu is told', async () => {
       const story = await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
 
-      await demoPage.followIn(story, 'the price line');
+      await demoPage.followIn(story, 'the workspace part');
 
-      expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('price'));
+      expect(await demoPage.findTitle('The workspace')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
     });
 
     test('should head each step with what happens', async () => {
@@ -1212,24 +1212,6 @@ describe('the links to other tabs', () => {
     await demoPage.followFirst('Why the popover wins');
 
     expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(`${Paths.demos}z-index/why-the-popover-wins/`);
-  });
-
-  test('should cite Why the popover wins once, on the candles chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(1);
-  });
-
-  test('takes the reader from a cite of Why the popover wins to that part, on the candles chart’s page', async () => {
-    const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
-    await feedIsSubscribed(feed);
-
-    await demoPage.followFirst('Why the popover wins');
-
-    expect(await appAddress.movedOnFrom(chartPageAt('candles'))).toBe(`${Paths.demos}z-index/why-the-popover-wins/`);
   });
 
   test('should cite Why the popover wins once, on the pressure chart’s page', async () => {

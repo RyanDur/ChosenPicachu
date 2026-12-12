@@ -159,9 +159,8 @@ const CandlesStory: FC = () =>
             with <code className="monospaced">bucketTrades</code> and joins the fetched past with <code className="monospaced">mergeLive</code>, the same two functions the price line
             uses.</Says>
           <Says>The price line takes one price from each candle, its close. This chart draws all of it.</Says>
-          <Says>The period menu is on this chart too, the same <Mdn path="Web/API/Popover_API">popover</Mdn> as
-            on <DemoLink to={chartsBook.address('price')}>the price line</DemoLink>: the kind of menu taught in the
-            z-index part <PartLink part="why-the-popover-wins"/>.</Says>
+          <Says>The period menu is on this chart too, as <DemoLink
+            to={workspaceAt}>{workspaceName} part</DemoLink> tells.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
