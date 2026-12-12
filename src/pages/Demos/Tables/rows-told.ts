@@ -34,6 +34,6 @@ const arrangementWorded = (columns: readonly string[]) => ({held: rows, orderedB
   `columns: ${columns.join(', ')}. Rows: ${rows.join(', ')}. Ordered by: ${
     maybe(orderedBy).map(orderOf).orElse('no measure')}.`;
 
-const handed = (told: RowsTold): string => `${told.handed.join(', ')}.`;
+const handedWorded = (told: RowsTold): string => `${told.handed.join(', ')}.`;
 
-export const rowsTold = {of, alike, arrangementWorded, handed};
+export const rowsTold = {of, alike, arrangementWorded, handedWorded};

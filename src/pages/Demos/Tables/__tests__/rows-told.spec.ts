@@ -17,7 +17,7 @@ describe('what the frame tells the page about its rows', () => {
   });
 
   test('words the order the read hands the table', () => {
-    expect(rowsTold.handed(ordered)).toBe('this hour, this minute.');
+    expect(rowsTold.handedWorded(ordered)).toBe('this hour, this minute.');
   });
 
   test('tells two tellings alike when they hold, hand and order the rows the same', () => {
