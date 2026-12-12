@@ -104,7 +104,9 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       await dragTo(page, centerOf(from), from.x + from.width / 2 + by, from.y + from.height / 2);
     },
     dragEdge: async (name: string, {by, moves}: {by: number; moves: number}): Promise<void> => {
-      const middle = await centerOfHandle(name);
+      await siteFrame(page).hydrated();
+      await dragReads.centeredInView(resizeHandle(name));
+      const middle = centerOf(await boxOf(resizeHandle(name)));
       const screenWidth = page.viewportSize()?.width ?? Infinity;
       const released = Math.min(Math.max(middle.x + by, 1), screenWidth - 1);
       await page.mouse.move(middle.x, middle.y);
