@@ -9,5 +9,6 @@ export const arrangedColumnsFrame = {
   title: 'the table whose columns move, in vanilla',
   assembled,
   movesColumns: true,
-  movesRows: false
+  movesRows: false,
+  ordersRows: false
 };

@@ -1,0 +1,22 @@
+import {useEffect, useEffectEvent} from 'react';
+import {Maybe} from '@ryandur/sand';
+import {Sorted} from '@components/DragSortableTable';
+import {Sort} from '@components/DragSortableTable/model';
+import {useMarketDispatch, useMarketRead} from '../Market/Trading';
+import {orderedBy} from './orderedBy';
+import {useOrderedBy} from './useOrderedBy';
+
+export const useOrderingKept = () => {
+  const dispatch = useMarketDispatch();
+  const {ordering, keepChosen} = useOrderedBy();
+  const showing = useMarketRead(state => state.arrangement.sort);
+
+  const given = useEffectEvent((chosen: Maybe<Sort>): void => {
+    orderedBy.given(chosen, showing).map(dispatch);
+  });
+  useEffect(() => given(ordering), [ordering]);
+
+  return {
+    sorted: ({column, direction}: Sorted): void => keepChosen(direction.map(chosen => ({column, direction: chosen})))
+  };
+};

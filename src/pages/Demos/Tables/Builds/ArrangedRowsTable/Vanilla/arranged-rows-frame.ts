@@ -9,5 +9,6 @@ export const arrangedRowsFrame = {
   title: 'the table whose rows move, in vanilla',
   assembled,
   movesColumns: true,
-  movesRows: true
+  movesRows: true,
+  ordersRows: false
 };

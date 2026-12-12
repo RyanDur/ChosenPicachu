@@ -1,16 +1,17 @@
 import {FC, PropsWithChildren} from 'react';
 import {Body, Cell, Column, DraggableColumn, DragSortable, Headers, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
-import {arrangements, tableReports, tableReads} from '@components/DragSortableTable/model';
+import {tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '../../../Market';
-import {useMarketDispatch, useMarketRead} from '../../../Market/Trading';
+import {useMarketRead} from '../../../Market/Trading';
 import {DirectionWord} from '../../DirectionWord';
 import {useColumnsKept} from '../../useColumnsKept';
+import {useOrderingKept} from '../../useOrderingKept';
 import {useRowsKept} from '../../useRowsKept';
 import '../still-table.css';
 import '../../ticking.css';
 
 export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
-  const dispatch = useMarketDispatch();
+  const orderingKept = useOrderingKept();
   const orderKept = useColumnsKept();
   const rowsKept = useRowsKept();
   const rows = useMarketRead(marketReads.rows);
@@ -21,7 +22,7 @@ export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
           <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}
-            onSorted={({column, direction}) => dispatch(arrangements.sorted(column, direction))}>
+            onSorted={orderingKept.sorted}>
             <Column column="lookback" className="lookback">lookback</Column>
             <DraggableColumn column="trades" className="trades">trades
               <SortMenu column="trades"/>

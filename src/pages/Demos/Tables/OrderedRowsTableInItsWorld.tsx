@@ -5,15 +5,19 @@ import {dials} from '../ReaderSettings';
 import {OrderedRowsTable} from './Builds/OrderedRowsTable';
 import {orderedRowsFrame} from './Builds/OrderedRowsTable/Vanilla';
 import {AfterTheFrame, HearsTheFrame, TableFrame, TableFrameSource} from './Frame';
+import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
 import {TheReadersChoices} from './theReadersChoices';
 import {useReadersChoices} from './useReadersChoices';
+import {useOrderedBy} from './useOrderedBy';
 import {useRowOrder} from './useRowOrder';
 
 export const OrderedRowsTableInItsWorld: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
+  const ordered = useOrderedBy().ordering.map(orderedBy.writtenFrom).orElse(undefined);
   const readersChoices = useReadersChoices();
-  const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows})), [readersChoices, rows]);
+  const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows, ordered})),
+    [readersChoices, rows, ordered]);
   useEffect(() => orderedRowsFrame.prefetch(), []);
   return <>
     {dials.world(useControls().world, {

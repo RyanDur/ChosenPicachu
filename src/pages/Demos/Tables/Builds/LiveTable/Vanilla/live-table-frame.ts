@@ -8,5 +8,6 @@ export const liveTableFrame = {
   title: 'the live table, in vanilla',
   assembled,
   movesColumns: false,
-  movesRows: false
+  movesRows: false,
+  ordersRows: false
 };
