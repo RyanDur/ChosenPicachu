@@ -8,6 +8,7 @@ const untraded = ['lookback', 'trades', 'buys', 'sells', 'volume'];
 type Shares = Readonly<Record<string, number>>;
 
 const twoGainsShownApart = 0.02;
+const slimmestShare = 5;
 
 const toTenths = (points: number): number => Math.round(points * 10) / 10;
 
@@ -70,6 +71,20 @@ for (const stage of tableWorlds.stages) {
       await expect.poll(async () => gainOf('vwap', before, await sharesIn(shares))).toBe(2);
       await expect.poll(async () => gainOf('change', before, await sharesIn(shares))).toBe(-2);
       await expect.poll(async () => untradedMoved(before, await sharesIn(shares))).toBe(0);
+    });
+
+    test('hold a column at its floor as the reader keeps narrowing it', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
+      await table.narrowByKeys('buys', 40);
+      await expect(shares).toHaveText(everyShareAddingUp);
+      await expect.poll(async () => (await sharesIn(shares)).buys).toBeGreaterThanOrEqual(slimmestShare);
+      const atFloor = await sharesIn(shares);
+
+      await page.keyboard.press('ArrowLeft');
+      await page.keyboard.press('ArrowRight');
+
+      await expect.poll(async () => gainOf('buys', atFloor, await sharesIn(shares))).toBe(2);
     });
   });
 }
