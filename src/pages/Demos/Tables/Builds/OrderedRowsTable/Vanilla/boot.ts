@@ -2,7 +2,7 @@ import {unconfigured} from '@transport';
 import {arrangements} from '@components/DragSortableTable/model';
 import {exchange, marketActions, marketReads, marketStore} from '@pages/Demos/Market';
 import {dragSortable, framedColumns, framedRowOrder, framedRows, keyOfLookbackNamed} from '../../../Frame/Vanilla';
-import {framedOrdering} from './framedOrdering';
+import {framedOrdering} from '../../../Frame/Vanilla/ordering';
 
 const fed = (table: HTMLTableElement): void => {
   const market = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
