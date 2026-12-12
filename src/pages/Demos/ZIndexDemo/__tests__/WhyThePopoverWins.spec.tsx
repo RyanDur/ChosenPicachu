@@ -1,4 +1,6 @@
 import {render} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
@@ -29,22 +31,22 @@ describe('why the popover wins, on its own page', () => {
     expect(await menuInTheTopLayer.find()).toBeInTheDocument();
   });
 
-  test('should link the run on Menu, Entry and Item to the Charts tab, whose period menu is built from them', async () => {
+  test('should send the reader from the run on Menu, Entry and Item to the Charts tab’s workspace, whose period menu is built from them', async () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
-
     const part = await explanation.part(title);
-    const run = explanation.runTelling(part, /built from three components: Menu, Entry and Item/);
 
-    expect(explanation.linkNamed(run, 'Charts tab')).toHaveAttribute('href', demosAt('charts'));
+    await userEvent.click(explanation.linkNamed(explanation.runTelling(part, /built from three components: Menu, Entry and Item/), 'Charts tab’s workspace'));
+
+    expect(await appAddress.movedOnFrom(demosAt(popoverWins))).toBe(demosAt('charts/the-workspace'));
   });
 
-  test('should link the run on the menu’s placement to the Charts tab, whose period menu is placed that way', async () => {
+  test('should send the reader from the run on the menu’s placement to the Charts tab’s workspace, whose period menu is placed that way', async () => {
     render(<TestApp at={demosAt(popoverWins)}/>);
-
     const part = await explanation.part(title);
-    const run = explanation.runTelling(part, /The site’s Menu component places a menu/);
 
-    expect(explanation.linkNamed(run, 'Charts tab')).toHaveAttribute('href', demosAt('charts'));
+    await userEvent.click(explanation.linkNamed(explanation.runTelling(part, /The site’s Menu component places a menu/), 'Charts tab’s workspace'));
+
+    expect(await appAddress.movedOnFrom(demosAt(popoverWins))).toBe(demosAt('charts/the-workspace'));
   });
 
   test('should link rule, at its first use, to part one’s page with the raised card carried', async () => {
