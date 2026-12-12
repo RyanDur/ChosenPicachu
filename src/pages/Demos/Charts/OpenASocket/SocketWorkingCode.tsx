@@ -12,8 +12,8 @@ import streamWithTypeScriptAlonePath from '../../Market/streamWithTypeScriptAlon
 
 const pathsWritten: Record<ChecksWritten, readonly string[]> = {
   maybe: [coinbasePath, exchangePath, frameBatchPath, liveTradesPath],
-  'typescript-alone': [coinbaseWithTypeScriptAlonePath, tracksPath, streamWithTypeScriptAlonePath, frameBatchPath,
-    liveTradesPath]
+  'typescript-alone': [coinbasePath, coinbaseWithTypeScriptAlonePath, exchangePath, frameBatchPath, liveTradesPath,
+    streamWithTypeScriptAlonePath, tracksPath]
 };
 
 export const SocketWorkingCode: FC = () => <WorkingCode paths={pathsWritten[useControls().checksWritten]}/>;
