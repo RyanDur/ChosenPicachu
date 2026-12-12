@@ -23,12 +23,24 @@ export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
           <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}
             onSorted={({column, direction}) => dispatch(arrangements.sorted(column, direction))}>
             <Column column="lookback" className="lookback">lookback</Column>
-            <DraggableColumn column="trades" className="trades">trades<SortMenu column="trades"/></DraggableColumn>
-            <DraggableColumn column="buys" className="buys">buys<SortMenu column="buys"/></DraggableColumn>
-            <DraggableColumn column="sells" className="sells">sells<SortMenu column="sells"/></DraggableColumn>
-            <DraggableColumn column="volume" className="volume">volume<SortMenu column="volume"/></DraggableColumn>
-            <DraggableColumn column="vwap" className="vwap">vwap<SortMenu column="vwap"/></DraggableColumn>
-            <Column column="change" className="change">change<SortMenu column="change"/></Column>
+            <DraggableColumn column="trades" className="trades">trades
+              <SortMenu column="trades"/>
+            </DraggableColumn>
+            <DraggableColumn column="buys" className="buys">buys
+              <SortMenu column="buys"/>
+            </DraggableColumn>
+            <DraggableColumn column="sells" className="sells">sells
+              <SortMenu column="sells"/>
+            </DraggableColumn>
+            <DraggableColumn column="volume" className="volume">volume
+              <SortMenu column="volume"/>
+            </DraggableColumn>
+            <DraggableColumn column="vwap" className="vwap">vwap
+              <SortMenu column="vwap"/>
+            </DraggableColumn>
+            <Column column="change" className="change">change
+              <SortMenu column="change"/>
+            </Column>
           </Headers>
         </thead>
         <Body onRowMoved={rowsKept.moved} onRowLanded={rowsKept.landed}>
