@@ -42,8 +42,8 @@ const LinePlaces: FC = () => <>
 const BucketsPlaced: FC = () => <Piece>
   <PieceCode><InkedLines label="TS" lines={carve.unit(bucketPlacesSource, 'const of = (')}/></PieceCode>
   <PieceNote when="Runs each time a trade arrives.">Gives every bucket an equal place across the drawing, with one
-    empty place after the newest. A candle’s body or a pressure bar is 60% of its place wide and sits in the middle of
-    it, so neighbors never touch.</PieceNote>
+    empty place after the newest. Every candle body, volume bar and pressure bar is 60% of its place wide and sits in
+    the middle of it, so neighbors never touch.</PieceNote>
 </Piece>;
 
 const BarPlaces: FC = () => <Piece>
