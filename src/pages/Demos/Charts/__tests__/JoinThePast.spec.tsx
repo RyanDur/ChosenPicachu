@@ -316,13 +316,13 @@ describe('the join the past part', () => {
     expect(appAddress.fragment()).toBe('#each-periods-candle-size');
   });
 
-  test('sends the reader from where the trader picks the period to the price line, whose story has the menu', async () => {
+  test('sends the reader from where the trader picks the period to the workspace, which tells the menu', async () => {
     render(<TestApp at={thePastPage}/>);
 
     await demoPage.followIn(await joinThePast.periodsTold(), 'picks the period');
 
-    expect(await demoPage.findTitle('Price line tutorial')).toBeInTheDocument();
-    expect(appAddress.shown()).toBe(chartPageAt('price'));
+    expect(await demoPage.findTitle('The workspace')).toBeInTheDocument();
+    expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
   });
 
   test('shows the code that holds the periods', async () => {
