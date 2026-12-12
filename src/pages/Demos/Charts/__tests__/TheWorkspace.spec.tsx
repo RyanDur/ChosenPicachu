@@ -67,6 +67,14 @@ describe('the workspace part', () => {
     expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('z-index/why-the-popover-wins'));
   });
 
+  test('should send the reader, where the period menu’s piece glosses class, to the accordions part that teaches it', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    await theWorkspacePart.followInListing('A box remembers the fold, and a rule reads it');
+
+    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
+  });
+
   test('should link the dials it glosses to the accordions tab, which teaches them', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 

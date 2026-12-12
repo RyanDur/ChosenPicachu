@@ -6,6 +6,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {maybeTaughtAt} from './maybe-taught';
 import periodMenuSource from './PeriodMenu.tsx?sample';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
+import {ClassGloss} from '@pages/Demos/Accordions';
 
 const runsOnEveryDraw = 'Runs each time the page is drawn.';
 const runsOnEveryChange = 'Run when the reader adds, removes or moves a chart, or chooses its period.';
@@ -84,7 +85,7 @@ export const DeskListing: FC = () =>
         className="monospaced">useHydrated()</code> answers false until the page’s script first runs, and true from
         then on. The menu is built from <code className="monospaced">Menu</code>, <code
         className="monospaced">Entry</code> and <code className="monospaced">Item</code>, components that write a
-        menu, an li and a button. <code className="monospaced">Menu</code> leaves its own look to whatever draws it,
+        menu, an li and a button. <ClassGloss/> <code className="monospaced">Menu</code> leaves its own look to whatever draws it,
         so <code className="monospaced">PeriodMenu</code> gives it three of the site’s shared classes, <code
         className="monospaced">card</code>, <code className="monospaced">rounded-corners</code> and <code
         className="monospaced">lifted</code>.</PieceNote>
