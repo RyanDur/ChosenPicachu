@@ -18,6 +18,7 @@ import {chartsBookPlace} from '../place-in-the-book';
 import {useControls} from '../../Controls';
 import {ConnectionChoice, FeedAnnounced, FeedProvider, MessagesAtTheStart} from '../OpenASocket';
 import {PastChoice} from './PastChoice';
+import {RequestWrittenChoice} from './RequestWrittenChoice';
 import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
 import {PastListing} from './PastListing';
@@ -50,6 +51,7 @@ const ThePastJoined: FC = () =>
       part {chartsBook.ordinalOf(socketPart)}, and here the second track carries the reason.</p>
     <ConnectionChoice/>
     <PastChoice/>
+    <RequestWrittenChoice/>
     <TheMinutes/>
     <PastListing/>
     <WorkingCode paths={[
