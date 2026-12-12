@@ -224,7 +224,7 @@ describe('the listing of the grouping', () => {
       render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
       await groupTradesIntoBuckets.place();
 
-      expect(theScript()).toEqual(Array(9).fill(noted));
+      expect(theScript()).toEqual(Array(10).fill(noted));
     });
 
   test('with the pie chosen, groups the trades and swings the half discs, each step with a note and when it runs',
