@@ -1,8 +1,7 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
-import {arrangements, arrows, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting, shares} from '@components/DragSortableTable/model';
+import {arrangements, arrows, captured, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting, shares} from '@components/DragSortableTable/model';
 import {
   columnWidths,
-  captured,
   Given,
   MountedTable,
   Reconcile,

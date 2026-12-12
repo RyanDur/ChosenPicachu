@@ -50,18 +50,4 @@ describe('the shares vocabulary', () => {
       expect(shares.lostHolder(noHolder, capturing(3)).orNull()).toBeNull();
     });
   });
-
-  describe('the handle a label names', () => {
-    it('names the column’s handle before any share', () => {
-      expect(shares.namesHandleOf('trades')('resize trades')).toBe(true);
-    });
-
-    it('names the column’s handle with its share', () => {
-      expect(shares.namesHandleOf('trades')('resize trades, 24%')).toBe(true);
-    });
-
-    it('names no other column’s handle that starts with the same word', () => {
-      expect(shares.namesHandleOf('trades')('resize tradesmen, 24%')).toBe(false);
-    });
-  });
 });

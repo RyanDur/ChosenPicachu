@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useRef} from 'react';
 import {maybe} from '@ryandur/sand';
-import {Body, Cell, Column, DraggableColumn, DragSortable, Headers, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
+import {Body, Cell, Column, DraggableColumn, DragSortable, Headers, lostHold, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
 import {shares, tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '../../../Market';
 import {useMarketRead} from '../../../Market/Trading';
@@ -25,7 +25,8 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
     maybe(measured.current).map(table => shares.measuredFloors(order, table)).orElse({}));
   return <section aria-label="live aggregations" className="still-table widened-columns ticking contained focus-ringed" tabIndex={0}>
     <DragSortable value={sortable}>
-      <table ref={measured} id="live-aggregations" className={sortable.className}>
+      <table ref={measured} id="live-aggregations" className={sortable.className}
+        onPointerDownCapture={lostHold.takeOver(sortable.dispatch, sortable.now, sharesKept.resized)}>
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
           <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}

@@ -32,6 +32,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
 
   return <button type="button"
     tabIndex={0}
+    data-resize-handle
     disabled={not(hydrated)}
     className="resize-handle borderless unfilled held-bar-after focus-ringed"
     aria-label={shares.resizeLabel(column, namedShare)}
