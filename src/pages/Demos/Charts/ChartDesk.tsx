@@ -5,6 +5,7 @@ import {maybe, Maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {CarriedLink} from '@navigation/carried-link';
 import {chartKinds} from './chart-kinds';
+import {ChartKind} from '../ReaderSettings';
 import {firstPart} from './first-part';
 import {feedStatus} from './feed-status';
 import {classes, useHydrated} from '@components';
@@ -27,6 +28,13 @@ const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
     .mBind(removed => maybe(removed.parentElement))
     .mBind(list => maybe(list.children[at]))
     .mBind(neighbor => maybe([...neighbor.children].find(child => child instanceof HTMLAnchorElement)));
+
+const doorwayNames: Record<ChartKind, string> = {
+  price: 'Draw the price line in part 1',
+  candles: 'Draw the candles in part 1',
+  pressure: 'Draw the pressure in part 1',
+  pie: 'Draw the pie in part 1'
+};
 
 export const ChartDesk: FC = () => {
   const {tradeProduct} = useEnvironment();
@@ -87,7 +95,7 @@ export const ChartDesk: FC = () => {
         onDrop={event => event.preventDefault()}
         onDragEnd={release}>
         <CarriedLink className="doorway focal" to={createPath(firstPart.building(kind))} onKeyDown={keys(at)}>
-          <span className="off-screen">{`${chartKinds.names[kind]} tutorial`}</span>
+          <span className="off-screen">{doorwayNames[kind]}</span>
         </CarriedLink>
         {plural && <Grip onPressed={() => arm(at)} onReleased={disarm}/>}
         {chartKinds.match(kind, {

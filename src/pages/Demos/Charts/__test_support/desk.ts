@@ -10,7 +10,7 @@ const theAddMenu = (): HTMLElement => screen.getByLabelText('charts to add');
 const addChart = async (name: string): Promise<void> =>
   userEvent.click(within(theAddMenu()).getByRole('button', {name, hidden: true}));
 
-const doorwayName = (chart: string): string => `${chart} tutorial`;
+const doorwayName = (chart: string): string => `Draw the ${chart.toLowerCase()} in part 1`;
 
 const doorway = (chart: string): HTMLElement => screen.getByRole('link', {name: doorwayName(chart)});
 
@@ -99,7 +99,7 @@ export const chartsDesk = {
   size: (): Promise<HTMLElement> => screen.findByText(sizeLine),
   findChartList: (): Promise<HTMLElement> => screen.findByRole('list', {name: 'charts'}),
   findDoorways: async (): Promise<HTMLElement[]> =>
-    within(await screen.findByRole('list', {name: 'charts'})).findAllByRole('link', {name: / tutorial$/}),
+    within(await screen.findByRole('list', {name: 'charts'})).findAllByRole('link', {name: /^Draw the .+ in part 1$/}),
   leftOutShown: (): HTMLElement | null => screen.queryByText('What the page left out:'),
   findPieLegend: async (): Promise<HTMLElement> => within(await screen.findByRole('region', {name: 'Pie'})).getByRole('list'),
   pieShares: (): string[] => within(within(chart('Pie')).getByRole('list')).getAllByRole('listitem').map(share => share.textContent),
