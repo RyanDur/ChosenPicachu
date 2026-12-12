@@ -847,6 +847,14 @@ describe('a link saved to a story when it was on the tables tab', () => {
     expect(appAddress.fragment()).toBe('#the-slices-heading');
   });
 
+  test('should land on the slices’ heading when a saved address points to the features the tab once held', async () => {
+    const old = demosAt('tables');
+    render(<TestApp at={`${old}#features-asked-for`}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-slices'));
+    expect(appAddress.fragment()).toBe('#the-slices-heading');
+  });
+
   test('should open the part page of a build station it points to, with the dials', async () => {
     const old = demosAt('tables', '?world=vanilla');
     render(<TestApp at={`${old}#station-2`}/>);
