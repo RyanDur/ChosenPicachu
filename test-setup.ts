@@ -37,6 +37,7 @@ globalThis.AnimationEvent ??= class extends Event {
 };
 /* eslint-disable tests/no-double-of-ours -- jsdom lacks these; the stand-ins are inert, not doubles */
 HTMLElement.prototype.setPointerCapture = () => undefined;
+HTMLElement.prototype.hasPointerCapture = () => false;
 Element.prototype.getAnimations = () => [];
 Document.prototype.getAnimations = () => [];
 Element.prototype.scrollIntoView = () => undefined;
