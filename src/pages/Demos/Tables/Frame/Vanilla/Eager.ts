@@ -175,7 +175,6 @@ const wired = (context: TableContext): void => {
   hand.subscribe((previous, current) => dress(context, previous, current()));
   hand.subscribe((previous, current) =>
     tableState.resized(previous, current()).map(resized => tell(table, 'column-resized', resized)));
-  // a page tells the table its shares through these two, the only events the table hears rather than raises
   table.addEventListener('shares-given', ({detail}) =>
     hand.dispatch(tableActions.widthsGiven(detail, shares.measuredFloors(order(), table))));
   table.addEventListener('shares-forgotten', () => hand.dispatch(tableActions.widthsForgotten()));
