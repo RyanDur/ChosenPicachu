@@ -540,6 +540,16 @@ describe('a list of charts', () => {
       return recipeFolds.fold(document.body, 'The trader can see who owns the session');
     };
 
+    test('should send the reader to part 1, where the pie’s shares are rounded to whole percentages', async () => {
+      const story = await pieStory();
+      await recipeFolds.press(document.body, 'The trader can see who owns the session');
+
+      await demoPage.followIn(story, 'part 1');
+
+      expect(await demoPage.findSays(/^The figures over and under the drawing are whole percentages\./)).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=pie'));
+    });
+
     test('should head each step with what happens', async () => {
       expect(recipeFolds.stepTitles(await pieStory())).toEqual([
         'Add up each side',
