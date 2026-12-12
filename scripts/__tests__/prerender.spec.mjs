@@ -32,7 +32,12 @@ describe('the pages drawn into the build', () => {
     `${Paths.demos}tables/the-slices/`,
     `${Paths.demos}tables/the-still-table/`,
     `${Paths.demos}tables/the-live-table-and-the-store/`,
-    ...chartsBook.all.map(part => `${Paths.demos}charts/${part}/`),
+    ...chartsBook.all.map(chartsBook.address),
+    `${Paths.demos}charts/draw-the-chart/`,
+    `${Paths.demos}charts/price/`,
+    `${Paths.demos}charts/candles/`,
+    `${Paths.demos}charts/pressure/`,
+    `${Paths.demos}charts/pie/`,
     ...concerns.inOrder.map(practiceAddress.of)
   ])('include %s', address => {
     expect(prerender.pages).toContain(address);
