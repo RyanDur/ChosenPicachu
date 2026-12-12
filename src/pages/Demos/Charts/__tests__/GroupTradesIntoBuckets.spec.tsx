@@ -350,6 +350,16 @@ describe('the bars’ places gloss component', () => {
   });
 });
 
+describe('the line’s markup glosses class', () => {
+  test('sends the reader to the accordions part that teaches it', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    await groupTradesIntoBuckets.follow('A box remembers the fold, and a rule reads it');
+
+    expect(await appAddress.movedOnFrom(theBucketsPage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
+  });
+});
+
 describe('the shapes handed to the drawing gloss context', () => {
   test('with the candles chosen, sends the reader to the z-index part that teaches it', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);

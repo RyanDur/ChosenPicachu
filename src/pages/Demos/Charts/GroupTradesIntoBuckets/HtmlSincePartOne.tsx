@@ -4,6 +4,7 @@ import lineFigureSource from '../DrawTheChart/LineFigure.tsx?sample';
 import barSource from '../Bar.tsx?sample';
 import pieWedgesSource from '../Pie/PieWedges.tsx?sample';
 import {useChosenChart} from './useChosenChart';
+import {ClassGloss} from '@pages/Demos/Accordions';
 
 const writtenOnEveryTrade = 'Written again on every trade.';
 const changesWithItsBucket = 'Changes when a trade lands in its bucket or moves the scale.';
@@ -21,8 +22,8 @@ const turnedWedge = carve.elided(carve.elided(carve.elided(
 
 const LineMarkup: FC = () => <Piece>
   <PieceCode><InkedLines label="HTML" lines={drawnLine}/></PieceCode>
-  <PieceNote when={changesWithTheNewestClose}>The three shapes are part 1’s. Shared classes now carry their
-    strokes: <code className="monospaced">drawn</code>, <code className="monospaced">drawn-line</code> and <code
+  <PieceNote when={changesWithTheNewestClose}>The three shapes are part 1’s. <ClassGloss/> Shared
+    classes now carry their strokes: <code className="monospaced">drawn</code>, <code className="monospaced">drawn-line</code> and <code
     className="monospaced">dashed-drawn</code> on the dashed line, in place of part 1’s <code
     className="monospaced">.first-close</code>, and <code className="monospaced">current-stroke</code> on the polyline
     and the dot, in place of the strokes <code className="monospaced">.trend</code> and <code
