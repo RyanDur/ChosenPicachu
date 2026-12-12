@@ -4,14 +4,16 @@ import type {Language} from './language';
 import {partLanguages} from './part-languages';
 import './PartLanguages.css';
 
-export const PartLanguages: FC<{languages: readonly Language[]}> = ({languages}) =>
-  has(languages) && <p className="part-languages caption">
-    <span className="off-screen">{partLanguages.spoken(languages)}</span>
+export const PartLanguages: FC<{languages: readonly Language[]}> = ({languages}) => has(languages) && <>
+  <p className="off-screen">{partLanguages.spoken(languages)}</p>
+  <ul className="part-languages caption" aria-hidden="true">
     {partLanguages.drawn.map(language => languages.includes(language)
-      ? <span key={language} className="part-language-used field-inverse-filled inverse-ink" aria-hidden="true">
+      ? <li key={language}
+        className="language-mark inverse-ink field-inverse-filled field-inverse-outlined rounded-corners">
         {partLanguages.markOf(language)}
-      </span>
-      : <span key={language} className="part-language-unused muted-dashed-outline muted-ink" aria-hidden="true">
+      </li>
+      : <li key={language} className="language-mark muted-ink muted-dashed-outline rounded-corners">
         {partLanguages.markOf(language)}
-      </span>)}
-  </p>;
+      </li>)}
+  </ul>
+</>;
