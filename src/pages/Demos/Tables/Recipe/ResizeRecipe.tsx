@@ -281,8 +281,8 @@ const WidenSteps: FC = () => {
           <Says>The handle’s look is shared
             classes. <code className="monospaced">borderless</code> and <code className="monospaced">unfilled</code> take off the
             browser’s button chrome. <code className="monospaced">held-bar-after</code> paints the line: faded leather,
-            a tan, while a pointer rests on or presses a handle that can be pressed, and faded mint, a pale green, while
-            the handle has focus and nothing presses it. <code className="monospaced">focus-ringed</code> draws the site’s
+            a tan, while a pointer presses a handle or rests on one that has no focus, and faded mint, a pale green,
+            while the handle has focus and nothing presses it. <code className="monospaced">focus-ringed</code> draws the site’s
             ring when the keyboard reaches it.</Says>
           <Codes>
             {handleMarkup[world]}
