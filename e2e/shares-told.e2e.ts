@@ -7,6 +7,8 @@ const untraded = ['lookback', 'trades', 'buys', 'sells', 'volume'];
 
 type Shares = Readonly<Record<string, number>>;
 
+const twoGainsShownApart = 0.02;
+
 const toTenths = (points: number): number => Math.round(points * 10) / 10;
 
 const gainOf = (name: string, before: Shares, after: Shares): number => toTenths(after[name] - before[name]);
@@ -51,8 +53,8 @@ for (const stage of tableWorlds.stages) {
       await expect.poll(async () => gainOf('vwap', before, await sharesIn(shares))).toBeGreaterThan(0);
       await expect.poll(async () => {
         const after = await sharesIn(shares);
-        return toTenths(gainOf('vwap', before, after) + gainOf('change', before, after));
-      }).toBe(0);
+        return Math.abs(after.vwap - before.vwap + after.change - before.change);
+      }).toBeLessThanOrEqual(twoGainsShownApart + Number.EPSILON * 10);
       await expect.poll(async () => untradedMoved(before, await sharesIn(shares))).toBe(0);
     });
 
