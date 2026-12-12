@@ -115,15 +115,6 @@ test('a reader of the still table in Vanilla whose market is still quiet is told
   await expect(table).toHaveAttribute('aria-busy', 'false');
 });
 
-test('a reader of Move a row in Vanilla finds the market’s numbers, whatever set the address carries',
-  async ({page}) => {
-    await market(page).answers();
-    await page.goto('demos/tables/row/?demos-world=vanilla&demos-numbers=set-2');
-    await siteFrame(page).hydrated();
-
-    await expect(stillTables.vanilla(page).thisHour).toHaveText(market(page).thisHour);
-  });
-
 for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as const) {
   test(`a reader of the still table in ${build}, its columns sized by what is in them, sees vwap move with the numbers`,
     async ({page}) => {

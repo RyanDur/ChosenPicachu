@@ -4,9 +4,6 @@ import {appAddress} from '@__test_support/address';
 import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, storyBuilt, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {site} from '@pages/__test_support';
-import {tradeHistoryAnswers} from '@__test_support/server';
-import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
-import {stillTable} from '../Builds/__test_support/still-table';
 
 describe('the table tutorials, each on its own page', () => {
   test('should frame the live table on the tutorial Move a column as a column the trader can move', async () => {
@@ -22,20 +19,11 @@ describe('the table tutorials, each on its own page', () => {
       expect(await aggregations.framedBy('A table that keeps its rows in order')).toBeInTheDocument();
     });
 
-  test('should show the tutorial Move a row the table standing still, until that tutorial builds its own', async () => {
+  test('should frame the live table on the tutorial Move a row as a row the trader can put on top', async () => {
     render(<TestApp at={demosAt('tables/row')}/>);
 
-    expect(await tablesTab.stillTableFramedBy('The table, standing still')).toBeInTheDocument();
+    expect(await aggregations.framedBy('A row the trader can put on top')).toBeInTheDocument();
   });
-
-  test('should show the market’s numbers in the still table of Move a row, whatever set the address carries',
-    async () => {
-      tradeHistoryAnswers(recentTradesNewestFirst);
-      render(<TestApp at={demosAt('tables/row', '?demos-world=react&demos-numbers=set-2')}/>);
-
-      await waitFor(() => expect(stillTable.numbersOf('this hour'))
-        .toEqual(['4', '3', '1', '0.41', '$50,001.93', '+$3.00']));
-    });
 
   test('should frame the live table on the tutorial Widen a column as a column the trader can widen', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
