@@ -255,7 +255,8 @@ describe('the table that compares the two ways', () => {
       'Only the language: a union type and an if. The compiler will not let us read the value until we have asked ' +
       'which kind we hold.',
       'The chain reads from the inside out, because bind is a function we call and not a method on the value. We also ' +
-      'keep which state the connection is in, opening, open or stopped, in the site’s store, and read it on every event.'
+      'keep which state the connection is in, opening, open or stopped, in the site’s store, and read it when the ' +
+      'connection opens or closes.'
     ]);
   });
 
