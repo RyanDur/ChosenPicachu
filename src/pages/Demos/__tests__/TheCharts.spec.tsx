@@ -531,14 +531,14 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
     });
 
-    test('should send the reader to the open a socket part, where Maybe is taught', async () => {
+    test('should send the reader to part 4, where the pressure finds each trade’s minute', async () => {
       const story = await pressureStory();
       await recipeFolds.press(document.body, 'The trader can see who is driving the move');
 
-      await demoPage.followIn(story, 'Open a socket part');
+      await demoPage.followIn(story, 'part 4');
 
-      expect(await demoPage.findTitle('Open a socket')).toBeVisible();
-      expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
+      expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=pressure'));
     });
   });
 

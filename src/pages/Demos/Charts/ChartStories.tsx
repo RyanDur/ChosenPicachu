@@ -385,12 +385,10 @@ const PressureStory: FC = () =>
           <Says><code className="monospaced">pressureShapes.buckets</code> groups the trades into minutes and keeps two
             sums for each minute: the size buyers took and the size sellers took. The chart shows up to 60
             minutes.</Says>
-          <Says><code className="monospaced">candles.bucketOpening</code> rounds a trade’s time down to the start of
-            its minute, the same way the candles find theirs. For each
-            trade, <code className="monospaced">buckets</code> looks at the last minute it has kept and finds it only
-            when it started at that same time. <code className="monospaced">maybe</code> wraps that find, which can come back
-            empty, in a Maybe, as the <DemoLink to={maybeTaughtAt}>Open a socket part</DemoLink> explains. <code className="monospaced">map</code> adds
-            the trade to the minute when it holds one, and <code className="monospaced">orElse</code> handles nothing: <code className="monospaced">openedBy</code> starts a new minute with the trade.</Says>
+          <Says><code className="monospaced">buckets</code> finds each trade’s minute the same way the candles find
+            theirs, as <DemoLink
+            to={`${chartsBook.address(bucketsPart)}?demos-builds=pressure`}>part {chartsBook
+              .ordinalOf(bucketsPart)}</DemoLink> shows.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
