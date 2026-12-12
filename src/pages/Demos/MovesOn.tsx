@@ -8,7 +8,8 @@ import {retiredChoices} from './retired-choices';
 import {movedAddress} from './movedAddress';
 
 export const MovesOn: FC = () => {
-  const {pathname, hash} = useLocation();
+  const {pathname, hash, search} = useLocation();
+  const namesAsWritten = new Set(new URLSearchParams(search).keys());
   const retiredInTheAddress = useDecodedSearchParams(retiredChoices.decoders);
   const decoded = decodedChoices.pickedFrom(retiredChoices.names, retiredInTheAddress);
   const written = useDecodedSearchParams(retiredChoices.asWritten);
@@ -16,7 +17,7 @@ export const MovesOn: FC = () => {
   const hydrated = useHydrated();
   const moved = movers
     .reduce((first: Maybe<string>, mover) =>
-      first.or(() => mover.movedFrom(pathname, decoded, hash).map(createPath)), nothing())
+      first.or(() => mover.movedFrom(pathname, decoded, hash, namesAsWritten).map(createPath)), nothing())
     .map(place => carried.toward(place).address);
   const asksARetiredName = retiredChoices.names.some(name => not(maybe(written[name]).isNothing));
   const settling = hydrated && moved.isNothing && asksARetiredName;

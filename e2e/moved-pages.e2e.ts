@@ -1,7 +1,7 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  addressTrail, documentScrollY, hydration, pillSwitch, pressTab, siteFrame, tablesDemo, twoFramesLater
+  addressTrail, chartsPage, documentScrollY, hydration, pillSwitch, pressTab, siteFrame, tablesDemo, twoFramesLater
 } from './__test_support';
 
 test('a link saved to the old Development address lands on its Practice tab, and Back returns to where it was followed from',
@@ -276,6 +276,21 @@ test('a link saved to the old first chart part opens it at the tab, keeping its 
   await expect(page).toHaveURL(/\/demos\/charts\/\?demos-builds=candles#draw-the-chart-heading$/);
   await siteFrame(page).hydrated();
   expect(await pillSwitch(page, 'The chart this tutorial builds').chosen()).toBe('candles');
+});
+
+test('a desk saved at the tab with the old name for its charts opens the workspace with that desk', async ({page}) => {
+  await page.goto('demos/charts/?charts=price,pie');
+
+  await expect(page).toHaveURL(/\/demos\/charts\/the-workspace\/\?demos-charts=price,pie$/);
+  await expect(chartsPage(page).doorway('Price line')).toBeVisible();
+  await expect(chartsPage(page).doorway('Pie')).toBeVisible();
+});
+
+test('a link at the tab carrying the charts’ new name stays on the first part', async ({page}) => {
+  await page.goto('demos/charts/?demos-charts=price,pie');
+  await siteFrame(page).hydrated();
+
+  await expect(page).toHaveURL(/\/demos\/charts\/\?demos-charts=price,pie$/);
 });
 
 test('an address with no page answers that it is not found, and says there is no such room', async ({page}) => {
