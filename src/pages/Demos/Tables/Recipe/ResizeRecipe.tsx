@@ -92,7 +92,8 @@ const handleSays: Record<World, ReactNode> = {
     exists its label states the <Term word="share">share</Term> too.{labelHoldsItsShare} It pins itself to the
     header’s end edge. The button is a grid container whose only item is the 8px line
     its <code className="monospaced">::after</code> paints, and padding makes it wider than the line, so the pointer
-    has room to land. Under a mouse it is a 24px square at the bottom of the cell, with the line at its end. On a
+    has room to land. Under a mouse it is a 24px square at the bottom of the cell, with the line at its end. This
+    part’s own sheet, <code className="monospaced">widened-columns.css</code>, sets that size and place. On a
     touchscreen it is a 44px square at the bottom of the cell, with the line in its middle.
     The <code className="monospaced">col-resize</code> <Mdn path="Web/CSS/cursor">cursor</Mdn> offers the gesture,
     and <Mdn path="Web/CSS/touch-action"><code className="monospaced">touch-action: none</code></Mdn> lets the pointer
@@ -106,8 +107,10 @@ const handleSays: Record<World, ReactNode> = {
       the <Term word="share">share</Term> too.{labelHoldsItsShare} It pins itself to the header’s end edge. The button is
       a grid container whose only item is the 8px line its <code className="monospaced">::after</code> paints, and
       padding makes it wider than the line, so the pointer has room to land. Under a mouse it is a 24px square at the
-      bottom of the cell, with the line at its end. On a touchscreen it is a 44px square at the bottom of the cell,
-      with the line in its middle. The <code className="monospaced">col-resize</code> <Mdn path="Web/CSS/cursor">cursor</Mdn> offers the
+      bottom of the cell, with the line at its end. This part’s own sheet, <code
+      className="monospaced">widened-columns.css</code>, sets that size and place. On a touchscreen it is a 44px
+      square at the bottom of the cell, with the line in its
+      middle. The <code className="monospaced">col-resize</code> <Mdn path="Web/CSS/cursor">cursor</Mdn> offers the
       gesture, and <Mdn path="Web/CSS/touch-action"><code className="monospaced">touch-action: none</code></Mdn> lets
       the pointer drag it on a touchscreen. The frame’s handles are enabled from the start, so the
       sample’s <code className="monospaced">:not(:disabled)</code> and <code className="monospaced">:enabled</code> always
@@ -294,6 +297,8 @@ const WidenSteps: FC = () => {
             <Snippet label="CSS" lines={[
               ...carve.unit(baseCss, '.resize-handle {'), lines.blank,
               ...carve.unit(baseCss, '@media (pointer: fine) {\n  .resize-handle {'), lines.blank,
+              ...carve.unit(widenedCss, '.still-table.widened-columns .fancy-table.sortable .header-cell {'),
+              lines.blank,
               ...carve.unit(surfaceCss, '.borderless {'), lines.blank,
               ...carve.unit(surfaceCss, '.unfilled {'), lines.blank,
               ...carve.unit(surfaceCss, '.held-bar-after {'), lines.blank,
