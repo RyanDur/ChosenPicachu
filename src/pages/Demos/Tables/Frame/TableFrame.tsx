@@ -27,6 +27,12 @@ import {useRowsTraversed} from '../useRowsTraversed';
 import {orderedByMessage, OrderedBy} from '../orderedByMessage';
 import {useOrderedBy} from '../useOrderedBy';
 import {useOrderingTraversed} from '../useOrderingTraversed';
+import {columnShares} from '../columnShares';
+import {columnsResizedMessage} from '../columnsResizedMessage';
+import {chosenShares, SharesChosen} from '../chosenShares';
+import {sharesForgottenMessage, SharesForgotten} from '../sharesForgottenMessage';
+import {useColumnShares} from '../useColumnShares';
+import {useSharesTraversed} from '../useSharesTraversed';
 import './TableFrame.css';
 
 const millisecondsTheFrameHasToApplyTheChoices = 1000;
@@ -44,7 +50,7 @@ const measured = (body: HTMLElement, dispatch: (change: TableFrameChange) => voi
 export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const chosenForTheTable = useChosenForTheTable();
   const dispatchHeard = useFramedTableTold().dispatch;
-  const {title, assembled, movesColumns, movesRows, ordersRows} = useContext(TableFrameSource);
+  const {title, assembled, movesColumns, movesRows, ordersRows, resizesColumns} = useContext(TableFrameSource);
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
   const [{frameMarkup, frame, body, height, waitingForTheFrame}, dispatch] =
@@ -74,6 +80,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const {keepFramedLanding} = useColumnOrder();
   const keepFramedRows = useRowOrder().keepFramedLanding;
   const {keepFramedChosen} = useOrderedBy();
+  const {keepFramedResized} = useColumnShares();
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
@@ -82,6 +89,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
         columnsMovedMessage.heard(data).map(columns => keepFramedLanding(columnOrder.readKnown(columns)));
         rowsMovedMessage.heard(data).map(rows => keepFramedRows(rowOrder.readKnown(rows)));
         orderedByMessage.heard(data).map(keepFramedChosen);
+        columnsResizedMessage.heard(data).map(keepFramedResized);
         if (choicesAppliedMessage.heard(data)) {
           dispatch(tableFrameChange.choicesApplied());
           dispatchHeard(frameHeardChange.stood());
@@ -90,9 +98,12 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     };
     page.addEventListener('message', hearing);
     return () => page.removeEventListener('message', hearing);
-  }).orElse(() => undefined), [frame, dispatchHeard, page, keepFramedLanding, keepFramedRows, keepFramedChosen]);
+  }).orElse(() => undefined),
+  [frame, dispatchHeard, page, keepFramedLanding, keepFramedRows, keepFramedChosen, keepFramedResized]);
 
-  const tellTheFrame = useCallback((told: Chose | ColumnsChosen | RowsChosen | OrderedBy): void => {
+  const tellTheFrame = useCallback((
+    told: Chose | ColumnsChosen | RowsChosen | OrderedBy | SharesChosen | SharesForgotten
+  ): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
       framed.postMessage(told, page.origin));
   }, [frame, body, page]);
@@ -116,6 +127,13 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       tellTheFrame(orderedByMessage.telling(traversed));
     }
   }, [tellTheFrame, ordersRows]));
+  useSharesTraversed(useCallback(traversed => {
+    if (resizesColumns) {
+      tellTheFrame(traversed.either(
+        given => chosenShares.telling(columnShares.writtenFrom(given)),
+        () => sharesForgottenMessage.telling()));
+    }
+  }, [tellTheFrame, resizesColumns]));
 
   const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
 

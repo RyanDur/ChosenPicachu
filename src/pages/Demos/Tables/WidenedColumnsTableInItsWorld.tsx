@@ -11,13 +11,16 @@ import {TheReadersChoices} from './theReadersChoices';
 import {useReadersChoices} from './useReadersChoices';
 import {useOrderedBy} from './useOrderedBy';
 import {useRowOrder} from './useRowOrder';
+import {columnShares} from './columnShares';
+import {useColumnShares} from './useColumnShares';
 
 export const WidenedColumnsTableInItsWorld: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
   const ordered = useOrderedBy().ordering.map(orderedBy.writtenFrom).orElse(undefined);
+  const shares = useColumnShares().given.map(columnShares.writtenFrom).orElse(undefined);
   const readersChoices = useReadersChoices();
-  const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows, ordered})),
-    [readersChoices, rows, ordered]);
+  const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows, ordered, shares})),
+    [readersChoices, rows, ordered, shares]);
   useEffect(() => widenedColumnsFrame.prefetch(), []);
   return <>
     {dials.world(useControls().world, {

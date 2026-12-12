@@ -10,6 +10,7 @@ export type ReaderChoices = {
   readonly columns?: string;
   readonly rows?: string;
   readonly ordered?: string;
+  readonly shares?: string;
 };
 
 export type Chose = {readonly type: 'readerChose'; readonly chose: ReaderChoices};
@@ -22,7 +23,7 @@ const message: schema.Decoder<Chose> = schema.object({
         widths: readerSettings.decoders['demos-widths'],
         numbers: readerSettings.decoders['demos-numbers']
       },
-      optional: {columns: columnOrder.decoder, rows: rowOrder.decoder, ordered: schema.string}
+      optional: {columns: columnOrder.decoder, rows: rowOrder.decoder, ordered: schema.string, shares: schema.string}
     })
   }
 });

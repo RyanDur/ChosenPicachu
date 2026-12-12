@@ -9,6 +9,7 @@ export type FrameSource = {
   movesColumns: boolean;
   movesRows: boolean;
   ordersRows: boolean;
+  resizesColumns: boolean;
 };
 
 export const TableFrameSource = createContext<FrameSource>(liveFrame);

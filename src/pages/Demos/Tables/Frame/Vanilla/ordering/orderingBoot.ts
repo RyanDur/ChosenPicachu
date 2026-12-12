@@ -5,6 +5,7 @@ import {dragSortable} from '../Eager';
 import {framedColumns} from '../framedColumns';
 import {framedRowOrder} from '../framedRowOrder';
 import {framedRows} from '../framedRows';
+import {framedShares} from '../framedShares';
 import {keyOfLookbackNamed} from '../keyOfLookbackNamed';
 import {framedOrdering} from './framedOrdering';
 
@@ -27,6 +28,7 @@ const fed = (table: HTMLTableElement): void => {
   framedRowOrder.sharedWithThePage(window, table, market);
   framedRows.sharedWithThePage(window, market);
   framedOrdering.sharedWithThePage(window, table, market);
+  framedShares.sharedWithThePage(window, table);
 };
 
 export const orderingBoot = {

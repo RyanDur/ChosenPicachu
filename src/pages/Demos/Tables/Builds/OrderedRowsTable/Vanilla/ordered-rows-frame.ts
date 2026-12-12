@@ -13,5 +13,6 @@ export const orderedRowsFrame = {
   assembled,
   movesColumns: true,
   movesRows: true,
-  ordersRows: true
+  ordersRows: true,
+  resizesColumns: false
 };

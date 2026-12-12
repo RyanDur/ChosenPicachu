@@ -13,5 +13,6 @@ export const widenedColumnsFrame = {
   assembled,
   movesColumns: true,
   movesRows: true,
-  ordersRows: true
+  ordersRows: true,
+  resizesColumns: true
 };

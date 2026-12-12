@@ -1,5 +1,5 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
-import {arrangements, arrows, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting} from '@components/DragSortableTable/model';
+import {arrangements, arrows, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting, shares} from '@components/DragSortableTable/model';
 import {
   dressWidths,
   Given,
@@ -173,6 +173,12 @@ const reconciled = (context: MountedTable, before: readonly TableColumn<Labeled>
 const wired = (context: TableContext): void => {
   const {table, store: hand, order, standing} = context;
   hand.subscribe((previous, current) => dress(context, previous, current()));
+  hand.subscribe((previous, current) =>
+    tableState.resized(previous, current()).map(resized => tell(table, 'column-resized', resized)));
+  // a page tells the table its shares through these two, the only events the table hears rather than raises
+  table.addEventListener('shares-given', ({detail}) =>
+    hand.dispatch(tableActions.widthsGiven(detail, shares.measuredFloors(order(), table))));
+  table.addEventListener('shares-forgotten', () => hand.dispatch(tableActions.widthsForgotten()));
   frameColumns.makeMovableHeadersGrabbable(table);
   wireParts(context);
   mountedTable.columnHeaders(table).forEach(th => {
