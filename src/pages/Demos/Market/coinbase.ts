@@ -13,7 +13,7 @@ const TradeDecoder = schema.object({required: tradeFields});
 
 const MatchDecoder = schema.object({required: {type: schema.literal('match'), ...tradeFields}});
 
-type TradeRow = schema.Output<typeof TradeDecoder>;
+export type TradeRow = schema.Output<typeof TradeDecoder>;
 
 type Side = 'buy' | 'sell';
 
@@ -55,9 +55,13 @@ const decodeTrade = (raw: unknown): Maybe<Trade> =>
 type Coinbase = {
   TradeDecoder: schema.Decoder<TradeRow>;
   MatchDecoder: schema.Decoder<TradeRow & {type: 'match'}>;
+  numberIn: (text: string) => number;
+  takerSideOf: (mark: Side) => Side;
   toTrade: (row: TradeRow) => Maybe<Trade>;
   subscribeTo: (product: string) => string;
   decodeTrade: (raw: unknown) => Maybe<Trade>;
 };
 
-export const coinbase: Coinbase = {TradeDecoder, MatchDecoder, toTrade, subscribeTo, decodeTrade};
+export const coinbase: Coinbase = {
+  TradeDecoder, MatchDecoder, numberIn, takerSideOf, toTrade, subscribeTo, decodeTrade
+};
