@@ -229,14 +229,16 @@ const WidenSteps: FC = () => {
             So <code className="monospaced">min-width: 60.6rem</code> is 606px, and that minimum keeps the
             width on a narrower page, so the container scrolls sideways.</Says>
           <Says>Since <DemoLink to={tableTutorials.addressOf('row')}>part {tableTutorials.ordinalOf('row')}</DemoLink> each
-            row starts with a grip, and the grip takes room in the lookback column. So when the table holds a grip, the
-            minimum grows by the grip’s room divided by 0.2123, lookback’s share in that sheet, which keeps the column’s
-            words as wide as they were before the grip came. When the pointer is coarse, CSS’s word for a finger on a
-            touchscreen, the grip’s room is a fingertip wide, and the minimum grows with it.</Says>
-          <Says>This part’s table also wears the class <code className="monospaced">widened-columns</code>, whose own
-            sheet gives every column its own share and leaves lookback the rest. At a desk it also holds the table
-            between 58rem and 64rem wide, so vwap’s 12% is at most 77px, narrower than a price of five digits and cents,
-            so it opens cut short, and the trader has a reason to reach for the handle.</Says>
+            row starts with a grip, and the grip takes room in the lookback column. So
+            in <code className="monospaced">still-table.css</code>, when the table holds a grip, the minimum grows by the
+            grip’s room divided by lookback’s share, which keeps the column’s words as wide as they were before the grip
+            came. When the pointer is coarse, CSS’s word for a finger on a touchscreen, the grip’s room is a fingertip
+            wide, and the minimum grows with it.</Says>
+          <Says>This part’s table also wears the class <code className="monospaced">widened-columns</code>, and that
+            class’s own sheet replaces those sizes. It gives every column its own share and leaves lookback the rest.
+            At a desk it holds the table between 58rem and 64rem wide, so vwap’s 12% is at most 77px, narrower than a
+            price of five digits and cents, so it opens cut short, and the trader has a reason to reach for the handle.
+            Under a finger it holds the table at least 91.5rem wide.</Says>
           {ledgerCodes[world]}
         </Reveal>
       </Step>
