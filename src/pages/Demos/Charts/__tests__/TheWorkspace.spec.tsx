@@ -318,6 +318,14 @@ describe('the live charts’ axes', () => {
     expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
   });
 
+  test('should send the reader to part 1’s pressure, where the pressure is defined', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    await theWorkspacePart.followInTelling('Label the prices and the time', 'The pressure');
+
+    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('draw-the-chart', '?demos-builds=pressure'));
+  });
+
   test('should send the reader to the open a socket part, where the Maybe the extent is kept in is taught', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 

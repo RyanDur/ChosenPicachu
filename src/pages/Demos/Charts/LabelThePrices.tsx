@@ -6,6 +6,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {DemoTopics} from '@pages/Demos';
 import {carve, lines, Mdn, Snippet} from '../Recipe';
 import {maybeTaughtAt} from './maybe-taught';
+import {pressureDefinedAt} from './pressure-defined';
 import {axesHeadingId} from './axesHeading';
 import priceSource from './PriceChart/PriceChart.tsx?sample';
 import axesSource from './Axes/Axes.tsx?sample';
@@ -46,7 +47,8 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
     function a component calls to read something React holds, such as a context. When no chart wraps <code
     className="monospaced">Axes</code> in <code className="monospaced">ChartAxes</code>, the hook throws rather than
     draw empty axes.</p>
-  <p className="paragraph">The pressure hands <code className="monospaced">Axes</code> its own label function, <code
+  <p className="paragraph"><DemoLink to={pressureDefinedAt}>The pressure</DemoLink> hands <code
+    className="monospaced">Axes</code> its own label function, <code
     className="monospaced">money.bitcoin</code>, through <code className="monospaced">ChartAxes</code>, so its scale
     reads in bitcoin rather than dollars.</p>
   <p className="paragraph">Before the first candle arrives there is nothing to label. The extent holds the times, the
