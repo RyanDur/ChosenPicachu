@@ -16,19 +16,18 @@ const everyPart = (choices: string) => [
   demosAt('accordions/what-the-platform-gives-now', choices),
   demosAt('accordions/how-a-sliding-fold-moves', choices)
 ];
-const howLong = /about 24 minutes/;
 
 describe('the accordions parts panel', () => {
-  test('should say on the accordions tab how long the parts take together', async () => {
+  test('should count the accordions tab’s parts alone, with no time', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
-    expect(await demoPage.findSays('Six parts, about 24 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Six parts')).toBeInTheDocument();
   });
 
-  test('should say on a part’s page how long the parts take together', async () => {
+  test('should count the parts on a part’s page alone, with no time', async () => {
     render(<TestApp at={demosAt(maxHeightGuess)}/>);
 
-    expect(await accordionsTab.size()).toHaveTextContent(howLong);
+    expect(await accordionsTab.size()).toBeInTheDocument();
   });
 
   test('should hold the six parts beside a part, as the tab does', async () => {

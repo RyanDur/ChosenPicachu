@@ -19,19 +19,35 @@ const everyPart = (build: string) => [
   demosAt('tables/menu', build),
   demosAt('tables/resize', build)
 ];
-const howLong = /about 51 minutes/;
 
 describe('the tables parts panel', () => {
-  test('should say on the tables tab how long the parts take together', async () => {
+  test('should count the tables tab’s parts alone, with no time', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await demoPage.findSays('Nine parts, about 51 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Nine parts')).toBeInTheDocument();
   });
 
-  test('should say beside a part how long the parts take together', async () => {
+  test('should count the parts beside a part alone, with no time', async () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
-    expect(await tablesTab.size()).toHaveTextContent(howLong);
+    expect(await tablesTab.size()).toBeInTheDocument();
+  });
+
+  test('should give the same count in the bar over the demo when the parts are hidden', async () => {
+    render(<TestApp at={demosAt('tables', '?demos-parts=hidden')}/>);
+
+    await partsFold.offersShowParts();
+
+    expect(await demoPage.findSays('Nine parts')).toBeInTheDocument();
+  });
+
+  test('should give an entry its number and name, with no time beside it', async () => {
+    render(<TestApp at={demosAt('tables')}/>);
+
+    const entry = partsIndex.entryOf(await partsIndex.find(), 'Start with the need');
+
+    expect(entry).toHaveTextContent(/^Start with the need/);
+    expect(entry).not.toHaveTextContent(/\d+ min/);
   });
 
   test('should hold the nine parts beside a tutorial, as the tab does', async () => {

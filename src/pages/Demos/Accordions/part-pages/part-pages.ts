@@ -26,11 +26,11 @@ const titles: Record<BookPart, string> = {
   'motion-heading': 'How a sliding fold moves'
 };
 
-type Listing = {heading: BookPart; minutes: number};
+type Listing = {heading: BookPart};
 
-type Told = {heading: BookPart; name: string; minutes: number; ordinal: number; says: string};
+type Told = {heading: BookPart; name: string; ordinal: number; says: string};
 
-type Listed = Place & {title: string; minutes: number; says: string};
+type Listed = Place & {title: string; says: string};
 
 type AccordionParts = {
   told: (part: AccordionPart) => Told;
@@ -46,15 +46,14 @@ type AccordionParts = {
 };
 
 const listings: Record<AccordionPart, Listing> = {
-  'a-box-remembers-the-fold': {heading: 'remembers-heading', minutes: 8},
-  'the-max-height-guess': {heading: 'max-height-guess-heading', minutes: 1},
-  'the-measured-height': {heading: 'measured-heading', minutes: 5},
-  'what-the-platform-gives-now': {heading: 'platform-way-heading', minutes: 7},
-  'how-a-sliding-fold-moves': {heading: 'motion-heading', minutes: 2}
+  'a-box-remembers-the-fold': {heading: 'remembers-heading'},
+  'the-max-height-guess': {heading: 'max-height-guess-heading'},
+  'the-measured-height': {heading: 'measured-heading'},
+  'what-the-platform-gives-now': {heading: 'platform-way-heading'},
+  'how-a-sliding-fold-moves': {heading: 'motion-heading'}
 };
 
 const htmlAlone = {
-  minutes: 1,
   says: 'The browser shows and hides a details element’s text and remembers whether it is open, with no CSS and no script.'
 };
 
@@ -83,7 +82,7 @@ const listed = (heading: BookPart): Listed => ({
   ...whereIs(heading),
   title: titles[heading],
   ...partWith(heading).either(
-    part => ({minutes: listings[part].minutes, says: accordionPartListings[part].description}),
+    part => ({says: accordionPartListings[part].description}),
     () => htmlAlone)
 });
 
@@ -94,11 +93,10 @@ const partAt = (pathname: string): Maybe<AccordionPart> => {
 
 export const accordionParts: AccordionParts = {
   told: part => {
-    const {heading, minutes} = listings[part];
+    const {heading} = listings[part];
     return {
       heading,
       name: titles[heading],
-      minutes,
       ordinal: placeOf(heading) + 1,
       says: accordionPartListings[part].description
     };

@@ -46,12 +46,13 @@ describe('the z-index parts list', () => {
       .toEqual([]);
   });
 
-  test('should give let’s build this feature its minutes, as 10 min', async () => {
+  test('should give let’s build this feature its name, with no time beside it', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
     const entry = partsIndex.entryOf(await partsIndex.find(), 'Let’s build this feature');
 
-    expect(explanation.saying(entry, '10 min')).toBeInTheDocument();
+    expect(entry).toHaveTextContent(/^Let’s build this feature/);
+    expect(entry).not.toHaveTextContent(/\d+ min/);
   });
 
   test('should say under why the popover wins what its part is about', async () => {

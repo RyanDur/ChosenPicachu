@@ -119,7 +119,6 @@
 }
 
 .parts-count {
-  container: parts-count / inline-size;
   display: flex;
   align-items: center;
   min-block-size: var(--parts-count-reach);
@@ -131,20 +130,6 @@
     align-items: start;
     padding-block-start: calc((var(--parts-count-reach) - 1lh) / 2);
     padding-inline-end: var(--base);
-  }
-}
-
-.parts-count-in-brief {
-  display: none;
-}
-
-@container parts-count (width < 14em) {
-  .parts-count-in-full {
-    display: none;
-  }
-
-  .parts-count-in-brief {
-    display: inline;
   }
 }
 

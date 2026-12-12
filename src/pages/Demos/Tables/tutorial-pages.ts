@@ -11,7 +11,6 @@ type ToldInAStory = Exclude<Tutorial, 'column'>;
 type TableTutorials = {
   all: () => readonly Tutorial[];
   nameOf: (tutorial: Tutorial) => string;
-  minutesOf: (tutorial: Tutorial) => number;
   saysOf: (tutorial: Tutorial) => string;
   addressOf: (tutorial: Tutorial) => string;
   ordinalOf: (tutorial: Tutorial) => number;
@@ -37,8 +36,6 @@ const named: Record<Tutorial, string> = {
   menu: 'Order the rows by a measure',
   resize: 'Widen a column'
 };
-
-const minutes: Record<Tutorial, number> = {column: 7, row: 4, menu: 9, resize: 10};
 
 const stories: Record<ToldInAStory, string> = {
   row: 'sort-row-story',
@@ -87,7 +84,6 @@ const ordinalOf = (tutorial: Tutorial): number => tableParts.count + inOrder.ind
 export const tableTutorials: TableTutorials = {
   all: () => inOrder,
   nameOf: tutorial => named[tutorial],
-  minutesOf: tutorial => minutes[tutorial],
   saysOf: tutorial => tableTutorialListings[tutorial].description,
   addressOf,
   ordinalOf,

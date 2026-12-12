@@ -120,20 +120,13 @@ describe('the parts index', () => {
     expect(accordionsTab.currentPagesIn(partsIndex)).toEqual([]);
   });
 
-  test('should give the accordion in HTML alone its minutes, as 1 min', async () => {
-    render(<TestApp at={demosAt('accordions')}/>);
-
-    const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), htmlAlone);
-
-    expect(explanation.saying(entry, '1 min')).toBeInTheDocument();
-  });
-
-  test('should give the measured height its minutes, as 5 min', async () => {
+  test('should give the measured height its name, with no time beside it', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
     const entry = accordionsTab.entryOf(await accordionsTab.partsIndex(), 'The measured height');
 
-    expect(explanation.saying(entry, '5 min')).toBeInTheDocument();
+    expect(entry).toHaveTextContent(/^The measured height/);
+    expect(entry).not.toHaveTextContent(/\d+ min/);
   });
 
   test('should say what the part “An accordion in HTML alone” does, under its title, on a one-column page', async () => {

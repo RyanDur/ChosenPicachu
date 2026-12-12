@@ -11,28 +11,28 @@ const labels = [
 
 type Label = typeof labels[number];
 
-type Part = {title: string; minutes: number; group: Label};
+type Part = {title: string; group: Label};
 
 const book = {
-  'why-third-is-on-top': {title: 'Why Third is on top', minutes: 2, group: 'The order HTML gives'},
-  'how-position-places-a-box': {title: 'How position places a box', minutes: 3, group: 'The order HTML gives'},
-  'why-9999-still-loses': {title: 'Why 9999 still loses', minutes: 2, group: 'The order HTML gives'},
+  'why-third-is-on-top': {title: 'Why Third is on top', group: 'The order HTML gives'},
+  'how-position-places-a-box': {title: 'How position places a box', group: 'The order HTML gives'},
+  'why-9999-still-loses': {title: 'Why 9999 still loses', group: 'The order HTML gives'},
   'what-else-forms-a-stacking-context': {
-    title: 'What else forms a stacking context', minutes: 3, group: 'The order HTML gives'
+    title: 'What else forms a stacking context', group: 'The order HTML gives'
   },
   'why-a-fixed-banner-still-loses': {
-    title: 'Why a fixed banner still loses', minutes: 3, group: 'How we used to raise things'
+    title: 'Why a fixed banner still loses', group: 'How we used to raise things'
   },
-  'why-the-popover-wins': {title: 'Why the popover wins', minutes: 4, group: 'What the platform gives now'},
+  'why-the-popover-wins': {title: 'Why the popover wins', group: 'What the platform gives now'},
   'a-modal-with-the-dialog-element': {
-    title: 'A modal with the dialog element', minutes: 3, group: 'What the platform gives now'
+    title: 'A modal with the dialog element', group: 'What the platform gives now'
   },
-  'lets-build-this-feature': {title: 'Let’s build this feature', minutes: 10, group: 'Apply it'}
+  'lets-build-this-feature': {title: 'Let’s build this feature', group: 'Apply it'}
 } satisfies Record<ZIndexPart, Part>;
 
 type Group = {label: Label; parts: readonly ZIndexPart[]};
 
-type Told = {name: string; minutes: number; ordinal: number; says: string};
+type Told = {name: string; ordinal: number; says: string};
 
 type ZIndexParts = {
   told: (part: ZIndexPart) => Told;
@@ -67,8 +67,8 @@ const partAt = (pathname: string): Maybe<ZIndexPart> => {
 
 export const zIndexParts: ZIndexParts = {
   told: part => {
-    const {title, minutes} = book[part];
-    return {name: title, minutes, ordinal: placeOf(part) + 1, says: zIndexPartListings[part].description};
+    const {title} = book[part];
+    return {name: title, ordinal: placeOf(part) + 1, says: zIndexPartListings[part].description};
   },
   addressOf,
   shownAt: partAt,

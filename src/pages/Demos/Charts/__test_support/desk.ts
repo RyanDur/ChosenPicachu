@@ -65,7 +65,7 @@ const keys = async (chart: string, key: string): Promise<void> => {
   await userEvent.keyboard(`{${key}}`);
 };
 
-const sizeLine = /^Five parts, about \d+ minutes\.$/;
+const sizeLine = /^Five parts$/;
 
 export const chartsDesk = {
   addMenu,

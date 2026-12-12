@@ -10,7 +10,6 @@ export type TablePart = keyof typeof tablePartListings;
 type Told = {
   name: string;
   says: string;
-  minutes: number;
   ordinal: number;
 };
 
@@ -26,14 +25,6 @@ const titles: Record<TablePart, string> = {
   'the-slices': storiesHeading.title,
   'the-still-table': 'Read the market in a table',
   'the-live-table-and-the-store': 'Watch the market live'
-};
-
-const minutes: Record<TablePart, number> = {
-  'the-need-and-its-clues': 2,
-  'the-sketch': 3,
-  'the-slices': 2,
-  'the-still-table': 5,
-  'the-live-table-and-the-store': 9
 };
 
 export type PartPlace = Place & {
@@ -54,7 +45,6 @@ const placeOf = (part: TablePart): PartPlace =>
 export const tableParts = {
   told: (part: TablePart): Told => ({
     name: titles[part],
-    minutes: minutes[part],
     ordinal: ordinalOf(part),
     says: tablePartListings[part].description
   }),

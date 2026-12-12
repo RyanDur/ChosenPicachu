@@ -124,10 +124,10 @@ describe('a z-index part’s page', () => {
     expect(partsIndex.currentIn(index)).toHaveAccessibleName('Why 9999 still loses');
   });
 
-  test('says beside the part how long the parts take together', async () => {
+  test('counts the parts beside the part alone, with no time', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses')}/>);
 
-    expect(await zIndexTab.size()).toHaveTextContent(/about 30 minutes/);
+    expect(await zIndexTab.size()).toBeInTheDocument();
   });
 
   test('leads from the panel to every part, with the reader’s choices carried', async () => {
@@ -175,9 +175,9 @@ describe('a z-index part’s page', () => {
 });
 
 describe('the z-index tab’s panel', () => {
-  test('says how long the parts take together', async () => {
+  test('counts its parts alone, with no time', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
 
-    expect(await demoPage.findSays('Eight parts, about 30 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Eight parts')).toBeInTheDocument();
   });
 });

@@ -18,7 +18,6 @@ const all: readonly ChartPart[] = [drawTheChart, ...pages];
 
 type Told = {
   says: string;
-  minutes: number;
 };
 
 const names: Record<ChartPart, string> = {
@@ -30,24 +29,20 @@ const names: Record<ChartPart, string> = {
 };
 
 const told: Record<ChartPart, Told> = {
-  [drawTheChart]: {says: 'A few closing prices become a line you read at a glance, with no charting library.', minutes: 5},
+  [drawTheChart]: {says: 'A few closing prices become a line you read at a glance, with no charting library.'},
   [openASocket]: {
     says: 'A live chart starts with a connection to the exchange, and nothing it sends is trusted until it has been '
-      + 'checked.',
-    minutes: 5
+      + 'checked.'
   },
   [joinThePast]: {
-    says: 'The trader arrives mid-session. The left of the chart happened before they came.',
-    minutes: 6
+    says: 'The trader arrives mid-session. The left of the chart happened before they came.'
   },
   [groupTradesIntoBuckets]: {
-    says: 'Raw trades arrive too fast to draw. A chart needs one set of numbers for each bucket of time.',
-    minutes: 6
+    says: 'Raw trades arrive too fast to draw. A chart needs one set of numbers for each bucket of time.'
   },
   [theWorkspace]: {
     says: 'The trader reads several charts of the same trades together, because each one answers a different '
-      + 'question, and comes back to find them as they left them.',
-    minutes: 11
+      + 'question, and comes back to find them as they left them.'
   }
 };
 
