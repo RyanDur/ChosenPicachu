@@ -12,6 +12,6 @@ const ArrangementHeld: FC = () =>
 export const TableTold: FC = () =>
   <dl className="told-pairs paragraph">
     <ArrangementHeld/>
-    <MeasuredAtTheGrab>nothing yet. Press a header.</MeasuredAtTheGrab>
+    <MeasuredAtTheGrab of={['column']}>nothing yet. Press a header.</MeasuredAtTheGrab>
     <MoveReported/>
   </dl>;

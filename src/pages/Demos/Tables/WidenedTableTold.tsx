@@ -11,6 +11,6 @@ export const WidenedTableTold: FC = () =>
     <ArrangementWithRowsHeld/>
     <RowsHanded/>
     <SharesHeld/>
-    <MeasuredAtTheGrab>nothing yet. Press a grip or a header.</MeasuredAtTheGrab>
+    <MeasuredAtTheGrab of={['column']}>nothing yet. Press a header.</MeasuredAtTheGrab>
     <MoveReported/>
   </dl>;

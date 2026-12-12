@@ -143,3 +143,40 @@ describe('what the table tells under it on the part Order the rows by a measure'
     expect(aggregations.told(arrangementLine)).toMatch(/\. Rows: .+\. Ordered by: no measure\.$/);
   });
 });
+
+describe('what the table tells under it on the part Widen a column', () => {
+  const theWidenedPart = async (world = 'react'): Promise<void> => {
+    render(<TestApp at={demosAt('tables/resize', `?demos-world=${world}`)}/>);
+    await aggregations.framedBy('A column the trader can widen');
+  };
+
+  test('before any press, asks for a header', async () => {
+    await theWidenedPart();
+
+    expect(aggregations.told(measuredLine)).toBe('nothing yet. Press a header.');
+  });
+
+  test('while a row is held by its grip, has measured nothing', async () => {
+    await theWidenedPart();
+
+    await aggregations.handOnGrip(1).press();
+
+    expect(aggregations.told(measuredLine)).toBe('nothing yet. Press a header.');
+  });
+
+  test('in the vanilla world, while a row is held by its grip, has measured nothing', async () => {
+    await theWidenedPart('vanilla');
+
+    await aggregations.handOnGrip(1).press();
+
+    expect(aggregations.told(measuredLine)).toBe('nothing yet. Press a header.');
+  });
+
+  test('while a header is held, tells what was measured at the grab', async () => {
+    await theWidenedPart();
+
+    await aggregations.handOn('trades').press();
+
+    expect(aggregations.told(measuredLine)).toMatch(/^the table starts /);
+  });
+});

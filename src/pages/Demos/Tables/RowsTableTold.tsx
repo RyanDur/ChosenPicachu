@@ -9,6 +9,6 @@ export const RowsTableTold: FC = () =>
   <dl className="told-pairs paragraph">
     <ArrangementWithRowsHeld/>
     <RowsHanded/>
-    <MeasuredAtTheGrab>nothing yet. Press a grip or a header.</MeasuredAtTheGrab>
+    <MeasuredAtTheGrab of={['column', 'row']}>nothing yet. Press a grip or a header.</MeasuredAtTheGrab>
     <MoveReported/>
   </dl>;
