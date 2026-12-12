@@ -2,7 +2,9 @@ import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {RequestWritten} from '../../ReaderSettings';
 import {WaysCompared} from '../WaysCompared';
-import {wayLook} from '../wayLook';
+import {wayRowLook} from '../wayRowLook';
+import {wayNameLook} from '../wayNameLook';
+import {wayToldLook} from '../wayToldLook';
 
 type Way = {written: RequestWritten; way: string; gives: string; expect: string};
 
@@ -26,10 +28,10 @@ export const PastWaysCompared: FC = () => {
   return <WaysCompared>
     {pastWays.map(({written, way, gives, expect}) => {
       const isChosen = written === requestWritten;
-      return <tr key={written} className={wayLook.row(isChosen)} aria-current={isChosen || undefined}>
-        <th scope="row" className={wayLook.name(isChosen)}>{way}</th>
-        <td className={wayLook.told}>{gives}</td>
-        <td className={wayLook.told}>{expect}</td>
+      return <tr key={written} className={wayRowLook(isChosen)} aria-current={isChosen || undefined}>
+        <th scope="row" className={wayNameLook(isChosen)}>{way}</th>
+        <td className={wayToldLook}>{gives}</td>
+        <td className={wayToldLook}>{expect}</td>
       </tr>;
     })}
   </WaysCompared>;
