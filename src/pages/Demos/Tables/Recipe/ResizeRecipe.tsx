@@ -8,12 +8,15 @@ import resizeSource from '@components/DragSortableTable/ResizeHandle.tsx?sample'
 import stateSource from '@components/DragSortableTable/model/table-state.ts?sample';
 import baseCss from '@components/DragSortableTable/Table.css?sample';
 import surfaceCss from '../../../../styles/surface.css?sample';
-import frameTable from '../Frame/table.html?sample';
+import widenedTable from '../Builds/WidenedColumnsTable/Vanilla/widened-columns-table.html?sample';
 import headerSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import looksSource from '@components/DragSortableTable/model/looks.ts?sample';
 import frameResize from '../Frame/Vanilla/table/resize.ts?sample';
 import frameHandle from '../Frame/Vanilla/table/handle.ts?sample';
-import widthsSource from '../Aggregations.css?sample';
+import stillCss from '../Builds/still-table.css?sample';
+import widenedCss from '../Builds/WidenedColumnsTable/widened-columns.css?sample';
+import {DemoLink} from '@pages/Demos/DemoLink';
+import {tableParts} from '../part-pages';
 import {TheImplementation} from './steps';
 import {WhatACustomPropertyIs} from './WhatACustomPropertyIs';
 import {WhatTheDomIs} from './WhatTheDomIs';
@@ -34,7 +37,9 @@ const ledgerCodes: Record<World, ReactNode> = {
     ]}/>
     <Snippet label="CSS" lines={[
       ...carve.unit(baseCss, '.fancy-table.apportioned .header-cell.shared {'), lines.blank,
-      ...carve.unit(widthsSource, '.fancy-table {')
+      ...carve.unit(stillCss, '.fancy-table {'), lines.blank,
+      ...carve.unit(stillCss, '.fancy-table:has(.grip) {'), lines.blank,
+      ...carve.unit(widenedCss, '.still-table.widened-columns {')
     ]}/>
   </Codes>,
   vanilla: <Codes>
@@ -47,7 +52,9 @@ const ledgerCodes: Record<World, ReactNode> = {
     ]}/>
     <Snippet label="CSS" lines={[
       ...carve.unit(baseCss, '.fancy-table.apportioned .header-cell.shared {'), lines.blank,
-      ...carve.unit(widthsSource, '.fancy-table {')
+      ...carve.unit(stillCss, '.fancy-table {'), lines.blank,
+      ...carve.unit(stillCss, '.fancy-table:has(.grip) {'), lines.blank,
+      ...carve.unit(widenedCss, '.still-table.widened-columns {')
     ]}/>
   </Codes>
 };
@@ -57,8 +64,8 @@ const edgeMarkup: Record<World, ReactNode> = {
     ...carve.between(headerSource, 'return <th {...th}', '{children}')
   ]}/>,
   vanilla: <Snippet label="HTML" lines={[
-    ...carve.between(frameTable, '<th scope="col" class="trades header-cell cell', 'aria-label="sort trades"></button>'), lines.blank,
-    ...carve.between(frameTable, '</menu>', '</th>')
+    ...carve.between(widenedTable, '<th scope="col" class="trades header-cell cell', 'aria-label="sort trades"></button>'), lines.blank,
+    ...carve.between(widenedTable, '</menu>', '</th>')
   ]}/>
 };
 
@@ -72,7 +79,7 @@ const handleMarkup: Record<World, ReactNode> = {
     ...carve.between(resizeSource, '<button type="button"', 'aria-label={shares.resizeLabel(column, namedShare)}')
   ]}/>,
   vanilla: <Snippet label="HTML" lines={[
-    ...carve.between(frameTable, '<button type="button" tabindex="0" data-resize-handle', 'aria-label="resize lookback"></button>')
+    ...carve.between(widenedTable, '<button type="button" tabindex="0" data-resize-handle', 'aria-label="resize lookback"></button>')
   ]}/>
 };
 
@@ -209,18 +216,25 @@ const WidenSteps: FC = () => {
             width from its share. The header’s share is written as a custom
             property, <code className="monospaced">--share</code>, one of
             the <WhatACustomPropertyIs/>.</Says>
-          <Says>In <code className="monospaced">Aggregations.css</code>, beside the opening widths, three declarations
-            in the table’s rule size it: a width, a minimum width and a table
+          <Says>In <code className="monospaced">still-table.css</code>, the sheet the table has worn
+            since <DemoLink to={tableParts.addressOf('the-still-table')}>part {tableParts.told('the-still-table').ordinal}</DemoLink>,
+            three declarations in the table’s rule size it: a width, a minimum width and a table
             layout. <code className="monospaced">width: 100%</code> fills its container.
             Fixed <Mdn path="Web/CSS/table-layout">table layout</Mdn> holds each column at its declared share of
             whatever width the table has.</Says>
           <Says>The minimum width is in rem. A rem is the text size of the root element, html, which this site sets to
             62.5% of the browser’s default, 10px when that default is the usual 16px.
-            So <code className="monospaced">min-width: 75.3rem</code> is 753px, and that minimum keeps the
+            So <code className="monospaced">min-width: 60.6rem</code> is 606px, and that minimum keeps the
             width on a narrower page, so the container scrolls sideways.</Says>
-          <Says>When the pointer is coarse, the platform’s word for a finger on a touchscreen, each header carries a
-            fingertip-wide resize handle and sort toggle, and they need room. So the minimum is 86rem at every width,
-            and the columns take shares cut for that wider table, which give vwap and change more of it.</Says>
+          <Says>Since <DemoLink to={tableTutorials.addressOf('row')}>part {tableTutorials.ordinalOf('row')}</DemoLink> each
+            row starts with a grip, and the grip takes room in the lookback column. So when the table holds a grip, the
+            minimum grows by the grip’s room divided by 0.2123, lookback’s share in that sheet, which keeps the column’s
+            words as wide as they were before the grip came. When the pointer is coarse, CSS’s word for a finger on a
+            touchscreen, the grip’s room is a fingertip wide, and the minimum grows with it.</Says>
+          <Says>This part’s table also wears the class <code className="monospaced">widened-columns</code>, whose own
+            sheet gives two columns their own shares: vwap 11% and lookback 28.39%. At a desk, today’s price needs more
+            than 11% of the table, so it opens cut short, and the trader has a reason to reach for the handle. The other
+            shares and the minimum are <code className="monospaced">still-table.css</code>’s.</Says>
           {ledgerCodes[world]}
         </Reveal>
       </Step>
