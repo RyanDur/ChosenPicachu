@@ -535,7 +535,17 @@ describe('a list of charts', () => {
       const story = await pressureStory();
       await recipeFolds.press(document.body, 'The trader can see who is driving the move');
 
-      await demoPage.followIn(story, 'part 4');
+      await demoPage.followIn(recipeFolds.stepHeaded(story, 'Sum each minute by who took the trade'), 'part 4');
+
+      expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=pressure'));
+    });
+
+    test('should send the reader to part 4, where the pressure’s bars are scaled and stood on the line', async () => {
+      const story = await pressureStory();
+      await recipeFolds.press(document.body, 'The trader can see who is driving the move');
+
+      await demoPage.followIn(recipeFolds.stepHeaded(story, 'Scale both sides by the larger one'), 'part 4');
 
       expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=pressure'));

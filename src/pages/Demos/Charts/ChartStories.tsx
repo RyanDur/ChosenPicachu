@@ -409,11 +409,12 @@ const PressureStory: FC = () =>
         <Words>
           <Want>The two sides can only be compared on one scale. A taller bar has to mean more size and nothing
             else.</Want>
-          <Says><code className="monospaced">pressureShapes.heaviestSide</code> finds the largest single side of any
-            minute on the chart, and that sets the scale. <code
-            className="monospaced">boughtPlace</code> puts a bought bar’s foot on the middle line, so it rises from
-            there. <code className="monospaced">soldPlace</code> puts a sold bar’s foot below the line by the bar’s own
-            height, so it hangs from it. A minute that bought four and sold two shows bars in that proportion.</Says>
+          <Says><code className="monospaced">heaviestSide</code> sets one scale for both sides, and <code
+            className="monospaced">boughtPlace</code> and <code className="monospaced">soldPlace</code> stand a bar on
+            the middle line or hang it from it, as <DemoLink
+            to={`${chartsBook.address(bucketsPart)}?demos-builds=pressure`}>part {chartsBook
+              .ordinalOf(bucketsPart)}</DemoLink> shows. A minute that bought four and sold two shows bars in that
+            proportion.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[

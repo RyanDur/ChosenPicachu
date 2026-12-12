@@ -89,10 +89,24 @@ const PressureCounted: FC = () => <>
       className="monospaced">openedBy</code>.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(pressureSource, 'const drawn = (')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(pressureSource, 'const heaviestSide'),
+      lines.blank,
+      ...carve.unit(pressureSource, 'const drawn = (')
+    ]}/></PieceCode>
     <PieceNote when="Runs each time a trade arrives.">Turns each bucket into two bars that meet at the middle line.
       What was bought rises from it and what was sold hangs below it. The heaviest side in any bucket reaches the edge,
       and every other bar is measured against it.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(pressureSource, 'const boughtPlace'),
+      lines.blank,
+      ...carve.unit(pressureSource, 'const soldPlace')
+    ]}/></PieceCode>
+    <PieceNote when="Runs for every bar, each time a trade arrives.">Works out where each bar stands. A bought bar’s
+      foot is the middle line, so it rises from it. A sold bar’s foot is its own height below the line, so it hangs
+      from it.</PieceNote>
   </Piece>
   <BarPlaces/>
 </>;
