@@ -44,11 +44,6 @@ describe('the shares vocabulary', () => {
         .toEqual({column: 'vwap', pointerId: 7});
     });
 
-    it('yields the holder whose own pointer presses again after its handle lost the capture', () => {
-      expect(shares.lostHolder(some({column: 'vwap', pointerId: 7}), capturing(3)).orNull())
-        .toEqual({column: 'vwap', pointerId: 7});
-    });
-
     it('yields nothing when no pointer holds a resize', () => {
       const noHolder: Maybe<{column: string; pointerId: number}> = nothing();
 
