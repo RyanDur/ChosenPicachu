@@ -10,7 +10,7 @@ const theWorkspacePage = chartPageAt('the-workspace');
 
 describe('the workspace part', () => {
   test('should open on what the part says in the parts list', async () => {
-    render(<TestApp at={chartPageAt('the-workspace')}/>);
+    render(<TestApp at={theWorkspacePage}/>);
 
     expect(await theWorkspacePart.opening()).toHaveTextContent(new RegExp(
       '^The trader reads several charts of the same trades together, because each one answers a different '
@@ -18,7 +18,7 @@ describe('the workspace part', () => {
   });
 
   test('should link the working code on the site', async () => {
-    render(<TestApp at={chartPageAt('the-workspace')}/>);
+    render(<TestApp at={theWorkspacePage}/>);
 
     expect(await theWorkspacePart.workingCode()).toEqual([
       ['Charts/desk.ts', repository.file('src/pages/Demos/Charts/desk.ts')],
@@ -29,7 +29,7 @@ describe('the workspace part', () => {
   });
 
   test('should send the reader to the open a socket part, where Maybe is taught', async () => {
-    render(<TestApp at={chartPageAt('the-workspace')}/>);
+    render(<TestApp at={theWorkspacePage}/>);
 
     await theWorkspacePart.followInListing('Open a socket part');
 
@@ -38,20 +38,20 @@ describe('the workspace part', () => {
   });
 
   test('should link the z-index tab, where the reader built a menu', async () => {
-    render(<TestApp at={chartPageAt('the-workspace')}/>);
+    render(<TestApp at={theWorkspacePage}/>);
 
     expect(demoPage.linksToTabsIn(await theWorkspacePart.find())).toContainEqual(['Z-index tab', demosAt('z-index')]);
   });
 
   test('should link the drag sort tab’s part that moves its items by the arrow keys', async () => {
-    render(<TestApp at={chartPageAt('the-workspace')}/>);
+    render(<TestApp at={theWorkspacePage}/>);
 
     expect(demoPage.linksToPageIn(await theWorkspacePart.find(), demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
       .toEqual([['The same moves from the keyboard', demosAt('drag-and-drop/the-same-moves-from-the-keyboard')]]);
   });
 
   test('should link the state it glosses to the z-index part that defines it', async () => {
-    render(<TestApp at={chartPageAt('the-workspace')}/>);
+    render(<TestApp at={theWorkspacePage}/>);
 
     const whyThePopoverWins = demosAt('z-index/why-the-popover-wins');
 
@@ -60,7 +60,7 @@ describe('the workspace part', () => {
   });
 
   test('should link the dials it glosses to the accordions tab, which teaches them', async () => {
-    render(<TestApp at={chartPageAt('the-workspace')}/>);
+    render(<TestApp at={theWorkspacePage}/>);
 
     expect(demoPage.linksToTabsIn(await theWorkspacePart.find())).toContainEqual(['dials', demosAt('accordions')]);
   });
@@ -75,7 +75,7 @@ describe('the workspace part', () => {
     });
 
     test('should name the desk before any of its code', async () => {
-      render(<TestApp at={chartPageAt('the-workspace')}/>);
+      render(<TestApp at={theWorkspacePage}/>);
 
       const caption = await theWorkspacePart.caption();
 
@@ -112,7 +112,7 @@ describe('the workspace part', () => {
     });
 
     test('should say which changes leave an earlier address for Back', async () => {
-      render(<TestApp at={chartPageAt('the-workspace')}/>);
+      render(<TestApp at={theWorkspacePage}/>);
 
       expect(await theWorkspacePart.description('Back:')).toHaveTextContent(new RegExp('^an add, a removal, a move '
         + 'with the arrow keys and a chosen period each leave an earlier address to go back to\\. A drag leaves none\\.$'));
@@ -177,7 +177,7 @@ describe('the workspace part', () => {
   });
 
   test('should say its controls\' tab stop outright, so a browser that tabs only to fields still reaches them', async () => {
-    render(<TestApp at={chartPageAt('the-workspace')} environment={{origin: 'https://reader.example'}}/>);
+    render(<TestApp at={theWorkspacePage} environment={{origin: 'https://reader.example'}}/>);
 
     expect(await theWorkspacePart.addButton()).toHaveAttribute('tabindex', '0');
     expect(await theWorkspacePart.copyButton()).toHaveAttribute('tabindex', '0');
