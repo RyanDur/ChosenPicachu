@@ -1,4 +1,5 @@
 import {render} from '@testing-library/react';
+import {appAddress} from '@__test_support/address';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, pageFoot} from '@pages/Demos/__test_support';
@@ -105,6 +106,16 @@ describe('how position places a box, on its own page', () => {
     render(<TestApp at={demosAt(howPosition, '?demos-second-position=sideways')}/>);
 
     await explanation.part(title);
+
+    expect(positionExhibit.pill('static')).toBeChecked();
+  });
+
+  test('should take Second back to static when the reader goes Back after choosing fixed', async () => {
+    render(<TestApp cameFrom={demosAt('z-index')} at={demosAt(howPosition)}/>);
+    await explanation.part(title);
+    await positionExhibit.choose('fixed');
+
+    await appAddress.back();
 
     expect(positionExhibit.pill('static')).toBeChecked();
   });
