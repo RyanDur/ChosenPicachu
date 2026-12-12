@@ -1,10 +1,18 @@
-import {expect} from '@playwright/test';
+import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {tableWorlds} from './__test_support';
+import {Stage, tableWorlds} from './__test_support';
 
 const narrowVwap = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:8,change:18.3';
 const vwapAboveItsFloor = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:9,change:17.3';
 const vwapBelowItsFloor = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:5,change:21.3';
+
+const widenedByAnArrow = async (page: Page, stage: Stage) => {
+  const table = await tableWorlds.opened(page, stage);
+  await table.focusHandle('vwap');
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/demos-shares=/);
+  return table;
+};
 
 for (const stage of tableWorlds.stages) {
   const linked = {...stage, at: `${stage.at}&${narrowVwap}`};
@@ -42,14 +50,21 @@ for (const stage of tableWorlds.stages) {
     });
 
     test('takes the first resize back to the sheet’s widths in one Back', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage);
-      await table.focusHandle('vwap');
-      await page.keyboard.press('ArrowRight');
-      await expect(page).toHaveURL(/demos-shares=/);
+      const table = await widenedByAnArrow(page, stage);
 
       await page.goBack();
 
       await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap');
+    });
+
+    test('still widens a column by its arrow once Back has taken the first resize away', async ({page}) => {
+      const table = await widenedByAnArrow(page, stage);
+      await page.goBack();
+      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap');
+
+      await page.keyboard.press('ArrowRight');
+
+      await expect(page).toHaveURL(/[?&]demos-shares=[^&]*vwap:/);
     });
 
     test('opens a link whose share is below a column\'s floor raised to the floor the keyboard stops at', async ({page, context}) => {
