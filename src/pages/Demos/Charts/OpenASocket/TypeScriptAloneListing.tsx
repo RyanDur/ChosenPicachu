@@ -4,7 +4,7 @@ import tracksSource from '../../Market/tracks.ts?sample';
 import coinbaseSource from '../../Market/coinbaseWithTypeScriptAlone.ts?sample';
 import streamSource from '../../Market/streamWithTypeScriptAlone.ts?sample';
 
-export const TypeScriptAloneListing: FC = () => <AnnotatedListing heading="Script · what it means, and when it runs">
+export const TypeScriptAloneListing: FC = () => <AnnotatedListing heading="Script · the steps, in order">
   <Piece>
     <PieceCode><InkedLines label="TS"
       lines={carve.between(tracksSource, 'export type Track<T>', 'const failed: Track<never>')}/></PieceCode>
@@ -46,7 +46,10 @@ export const TypeScriptAloneListing: FC = () => <AnnotatedListing heading="Scrip
     <p className={pieceNoteLook}>Check 3: are its numbers real?</p>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(streamSource, "socket.addEventListener('close'")}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(streamSource, "if (socket.kind === 'failed')"), lines.blank,
+      ...carve.unit(streamSource, "socket.addEventListener('close'")
+    ]}/></PieceCode>
     <p className={pieceNoteLook}>Fail.</p>
   </Piece>
   <Piece>
