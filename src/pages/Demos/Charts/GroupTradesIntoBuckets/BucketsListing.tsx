@@ -98,8 +98,8 @@ const PressureCounted: FC = () => <>
       as <code className="monospaced">bucketTrades</code> does, and finds each trade’s bucket with the same <code
       className="monospaced">bucketOpening</code>. Each bucket keeps only what was bought and what was sold. The first
       trade in a bucket opens it, and each later one is added to it. It looks only at the last bucket it has kept. The
-      find may come back empty, so <code className="monospaced">maybe</code> wraps it, a value that holds the bucket or
-      nothing, as <DemoLink to={maybeTaughtAt}>part {chartsBook
+      find may come back empty, so <code className="monospaced">maybe</code> wraps it in a Maybe, a value that holds the
+      bucket or nothing, as <DemoLink to={maybeTaughtAt}>part {chartsBook
       .ordinalOf(chartsBook.openASocket)}</DemoLink> explains: <code className="monospaced">map</code> adds the trade
       to that bucket, and <code className="monospaced">orElse</code> opens a new one with <code
       className="monospaced">openedBy</code>. The chart keeps only its period’s last buckets, with <code
