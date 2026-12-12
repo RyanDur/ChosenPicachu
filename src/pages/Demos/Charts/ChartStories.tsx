@@ -200,9 +200,9 @@ const CandlesStory: FC = () =>
             wears <code className="monospaced">sell-side</code>, shared classes that set a side’s colors. The body
             wears <code className="monospaced">side-face</code> and the wall <code className="monospaced">side-wall</code>, so the shared style sheet paints
             them, and the wick wears <code className="monospaced">drawn</code>, which gives it its charcoal stroke.</Says>
-          <Says><code className="monospaced">Bar</code> draws the wall and the face around what the chart puts inside
-            it, here the wick, as <DemoLink to={bucketsCandlesAt}>part {chartsBook
-            .ordinalOf(bucketsPart)}</DemoLink> shows.</Says>
+          <Says><code className="monospaced">Bar</code> draws the wall first, then what the chart puts inside it, here
+            the wick, then the face over both, the order <DemoLink to={bucketsCandlesAt}>part {chartsBook
+            .ordinalOf(bucketsPart)}</DemoLink> tells.</Says>
           <Says>The body and the wall each start as a square one unit on a side, and the wick as a line one unit
             tall. <code className="monospaced">shapes.placed</code> gives every shape four custom properties: where the
             shape starts across, where its foot sits, how wide it is and how tall. A custom property is a value set by
