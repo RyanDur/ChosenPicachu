@@ -5,7 +5,6 @@ import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {DemoTopics} from '@pages/Demos';
 import {carve, lines, Mdn, Snippet} from '../Recipe';
-import {chartsBook} from './charts-book';
 import {maybeTaughtAt} from './maybe-taught';
 import {axesHeadingId} from './axesHeading';
 import priceSource from './PriceChart/PriceChart.tsx?sample';
@@ -36,9 +35,8 @@ export const LabelThePrices: FC = () => <section aria-labelledby={axesHeadingId}
   <p className="paragraph">How far apart the time marks sit comes from the period: every ten minutes on the hour
     chart, every four hours on the day chart, every two days on the week chart. <code
     className="monospaced">Axes</code> reads its chart’s period from the address, where the period menu keeps it,
-    as <DemoLink to={chartsBook.address('price')}>the Price line part</DemoLink> shows, and puts each mark on the
-    reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not a candle starts
-    there.</p>
+    and puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour or a midnight, whether or not
+    a candle starts there.</p>
   <p className="paragraph"><code className="monospaced">PriceChart</code>, the workspace’s live price line,
     hands <code className="monospaced">Axes</code> what it labels through a
     React <PartTermLink part="lets-build-this-feature">context</PartTermLink>, <code

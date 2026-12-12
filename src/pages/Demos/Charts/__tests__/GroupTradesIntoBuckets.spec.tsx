@@ -137,12 +137,12 @@ describe('the group trades into buckets part', () => {
     expect(await demoPage.findTitle('Join the past to the present')).toBeVisible();
   });
 
-  test('leads on to the price line', async () => {
+  test('leads on to the workspace', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
-    await pageFoot.follow('Next: 5. Price line');
+    await pageFoot.follow('Next: 5. The workspace');
 
-    expect(await demoPage.findTitle('Price line tutorial')).toBeVisible();
+    expect(await demoPage.findTitle('The workspace')).toBeVisible();
   });
 
   test('offers the chart chooser, and keeps the chosen chart in the address', async () => {

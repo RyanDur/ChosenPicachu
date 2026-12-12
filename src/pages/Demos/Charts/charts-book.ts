@@ -15,7 +15,7 @@ export type ChartPart =
   | typeof theWorkspace;
 
 const all: readonly ChartPart[] =
-  [drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, ...chartKinds.all, theWorkspace];
+  [drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, theWorkspace, ...chartKinds.all];
 
 type Told = {
   says: string;

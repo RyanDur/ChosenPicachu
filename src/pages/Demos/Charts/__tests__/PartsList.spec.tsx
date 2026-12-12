@@ -18,7 +18,8 @@ describe('the charts parts list', () => {
 
     expect(partsIndex.titlesIn(index)).toEqual(
       ['Draw the chart', 'Open a socket', 'Join the past to the present',
-        'Group trades into buckets, and let the script set the numbers', 'Price line', 'Candles', 'Pressure', 'Pie', 'The workspace']);
+        'Group trades into buckets, and let the script set the numbers', 'The workspace', 'Price line', 'Candles', 'Pressure',
+        'Pie']);
   });
 
   test('should take the reader to the open a socket part', async () => {
