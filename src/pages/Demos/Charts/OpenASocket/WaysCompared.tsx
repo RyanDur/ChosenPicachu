@@ -9,7 +9,8 @@ type Way = {written: ChecksWritten; way: string; gives: string; expect: string};
 const ways: readonly Way[] = [{
   written: 'maybe',
   way: 'With Maybe',
-  gives: 'The checks read top to bottom as one chain. The trade stays inside the Maybe, and map is the one way to reach it.',
+  gives: 'The checks read top to bottom as one chain. The first starts the Maybe, and each check after it reaches the ' +
+    'value through mBind, which runs only while the Maybe holds one.',
   expect: 'New words to read: Maybe, attempt, map and mBind.'
 }, {
   written: 'typescript-alone',
