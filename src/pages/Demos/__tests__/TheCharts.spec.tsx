@@ -475,6 +475,16 @@ describe('a list of charts', () => {
       return recipeFolds.fold(document.body, 'The trader can read the same trades as candles');
     };
 
+    test('should send the reader to part 4, where each candle is given its place', async () => {
+      const story = await candlesStory();
+      await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
+
+      await demoPage.followIn(recipeFolds.stepHeaded(story, 'Draw each candle as a body, a wall and a wick'), 'part 4');
+
+      expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=candles'));
+    });
+
     test('should send the reader to part 1, where a candle is defined', async () => {
       const story = await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
