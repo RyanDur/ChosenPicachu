@@ -6,7 +6,7 @@ import {MessagesAtTheStart} from './messages-at-the-start';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
-import {Mdn, WorkingCode} from '../../Recipe';
+import {Mdn} from '../../Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
 import {chartsBookPlace} from '../place-in-the-book';
@@ -17,11 +17,8 @@ import {FeedLog} from './FeedLog';
 import {FeedResult} from './FeedResult';
 import {FeedAnnounced} from './FeedAnnounced';
 import {SocketListing} from './SocketListing';
+import {SocketWorkingCode} from './SocketWorkingCode';
 import {HeldTrades} from './HeldTrades';
-import exchangePath from '../../Market/exchange.ts?path';
-import frameBatchPath from '../../Market/frameBatch.ts?path';
-import coinbasePath from '../../Market/coinbase.ts?path';
-import liveTradesPath from '../../Market/live-trades.ts?path';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
 import './OpenASocket.css';
@@ -48,7 +45,7 @@ const TheFeed: FC = () =>
     <ChecksWrittenChoice/>
     <FeedLog/>
     <SocketListing/>
-    <WorkingCode paths={[coinbasePath, exchangePath, frameBatchPath, liveTradesPath]}/>
+    <SocketWorkingCode/>
     <FeedResult/>
   </section>;
 
