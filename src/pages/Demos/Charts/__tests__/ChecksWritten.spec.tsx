@@ -94,4 +94,11 @@ describe('the three checks, written with TypeScript alone', () => {
       ['Market/live-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts']
     ]);
   });
+
+  test('mark their own row in the table that compares the two ways', async () => {
+    render(<TestApp at={writtenAlone}/>);
+
+    expect(await openASocket.wayRow('With TypeScript alone')).toHaveAttribute('aria-current', 'true');
+    expect(await openASocket.wayRow('With Maybe')).not.toHaveAttribute('aria-current');
+  });
 });

@@ -1,0 +1,10 @@
+.ways-compared {
+  border-collapse: collapse;
+  inline-size: 100%;
+
+  .way-cell {
+    padding: var(--base-x-0_75) var(--base);
+    text-align: start;
+    vertical-align: top;
+  }
+}
