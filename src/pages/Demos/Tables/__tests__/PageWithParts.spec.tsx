@@ -41,7 +41,7 @@ describe('the tables parts panel', () => {
     expect(await demoPage.findSays('Nine parts')).toBeInTheDocument();
   });
 
-  test('should give an entry its number and name, with no time beside it', async () => {
+  test('should give an entry its name, with no time beside it', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     const entry = partsIndex.entryOf(await partsIndex.find(), 'Start with the need');
