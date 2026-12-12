@@ -28,6 +28,6 @@ export const partsPanel = (page: Page) => ({
   parts: page.getByRole('navigation', {name: 'Parts', exact: true}),
   showParts: page.getByRole('button', {name: 'Show parts'}),
   world: page.getByRole('group', {name: 'world'}),
-  partsAndMinutes: page.getByText(/^Nine parts, about \d+ minutes\.$/),
+  partsCount: page.getByText(/^Nine parts$/),
   partTitled: (title: string): Locator => page.getByRole('heading', {level: 2, name: title, exact: true})
 });
