@@ -43,6 +43,7 @@ import {CarriedLink} from '@navigation/carried-link';
 
 const pastPart = chartsBook.joinThePast;
 const workspaceAt = chartsBook.address(chartsBook.theWorkspace);
+const workspaceName = chartsBook.names[chartsBook.theWorkspace].toLowerCase();
 const socketPart = chartsBook.openASocket;
 const bucketsPart = chartsBook.groupTradesIntoBuckets;
 
@@ -103,23 +104,11 @@ const PriceStory: FC = () =>
         <Words>
           <Want>The trader picks the period on the chart, and a link the trader copies opens at the same
             period.</Want>
-          <Says>The period menu sits on the chart. It is a <Mdn path="Web/API/Popover_API">popover</Mdn>, the kind of
-            menu taught in the z-index part <PartLink part="why-the-popover-wins"/>.</Says>
-          <Says>When a reader first arrives, the page is already drawn, made when the site was built, and its script
-            hasn’t run yet. The browser could open the menu then, since a popover needs no script, but choosing a period
-            needs the script, so until then the button is disabled. <code
-            className="monospaced">useHydrated()</code> answers false until the page’s script first runs, and true from
-            then on.</Says>
+          <Says>The trader chooses it through the period menu on the chart, as <DemoLink
+            to={workspaceAt}>{workspaceName} part</DemoLink> tells.</Says>
           <Says>The choice is written into the address, in its <code className="monospaced">demos-charts</code> value,
             so a link opens the chart at the same period. <code className="monospaced">candles:day</code> is the
             candle chart at a day, and a chart at the hour, the default, is written as its kind alone.</Says>
-          <Says>The period menu is built from Menu, Entry and Item. Each is a component. They write a menu, an li,
-            which is one item of a list, and a button.</Says>
-          <Says><ClassGloss/> Item gives its button the site’s shared classes that set its look. Menu leaves its
-            own look to whatever draws it, so <code className="monospaced">PeriodMenu</code>, which the price and candle
-            charts share, gives Menu its look with three of the site’s shared classes, <code
-            className="monospaced">card</code>, <code className="monospaced">rounded-corners</code> and <code
-            className="monospaced">lifted</code>, as the sample shows.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
