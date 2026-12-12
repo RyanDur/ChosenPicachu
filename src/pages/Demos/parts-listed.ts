@@ -1,10 +1,12 @@
-import {maybe} from '@ryandur/sand';
+import {has, maybe} from '@ryandur/sand';
+import type {Language} from './language';
 
 export type PartsEntry = {
   readonly to: string;
   readonly heading?: string;
   readonly name: string;
   readonly says: string;
+  readonly languages: readonly Language[];
 };
 
 export type PartsGroup = {
@@ -24,9 +26,13 @@ const counted = (groups: readonly PartsGroup[]): string => partsOf(entriesIn(gro
 
 const startOf = (groups: readonly PartsGroup[], at: number): number => entriesIn(groups.slice(0, at)).length + 1;
 
+const languagesMarked = (groups: readonly PartsGroup[]): boolean =>
+  entriesIn(groups).some(({languages}) => has(languages));
+
 type PartsListed = {
   counted: (groups: readonly PartsGroup[]) => string;
   startOf: (groups: readonly PartsGroup[], at: number) => number;
+  languagesMarked: (groups: readonly PartsGroup[]) => boolean;
 };
 
-export const partsListed: PartsListed = {counted, startOf};
+export const partsListed: PartsListed = {counted, startOf, languagesMarked};
