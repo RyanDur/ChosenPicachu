@@ -8,6 +8,7 @@ import {listings} from '@pages/Demos/Recipe/__test_support';
 const thePastPage = chartPageAt('join-the-past');
 const notFetchedYet = chartPageAt('join-the-past', '?demos-past=not-fetched');
 const whileClosed = chartPageAt('join-the-past', '?demos-connection=closed');
+const typeScriptAlone = chartPageAt('join-the-past', '?demos-request=typescript-alone');
 const aSecondAndAHalf = 1500;
 const boxesOnceTheNewMinuteArrives = ['08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
   '09:00 106 live', '09:01 107 live', '09:02 102 live', '09:03 97 live'];
@@ -34,6 +35,15 @@ describe('the past, then the live trades', () => {
     render(<TestApp at={thePastPage}/>);
 
     expect((await joinThePast.minutes()).slice(7)).toEqual(['09:00 103 fetched, dropped', '09:01 102 fetched, dropped']);
+  });
+
+  test('with TypeScript alone chosen, its own read and cut give each minute one box, fetched before the live ones begin', async () => {
+    render(<TestApp at={typeScriptAlone}/>);
+
+    expect((await joinThePast.minutes()).slice(0, 7)).toEqual([
+      '08:56 100 fetched', '08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
+      '09:00 106 live', '09:01 107 live', '09:02 102 live'
+    ]);
   });
 
   test('with the past fetched, names the minute where the fetched candles and the live ones meet', async () => {

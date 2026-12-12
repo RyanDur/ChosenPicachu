@@ -33,7 +33,7 @@ const countedAfter = (arrived: number): Counted => {
 
 const drawnAfter = (arrived: number): Drawings => {
   const {trades, live} = liveBucketsAfter(arrived);
-  const drawn = candles.mergeLive(thePast.seeds.fetched, live, Period.hour).slice(-shown);
+  const drawn = candles.mergeLive(thePast.seeds['async-result'].fetched, live, Period.hour).slice(-shown);
   const livePressures = pressureShapes.buckets(trades, bucketMilliseconds);
   const pressures = drawn.map(({openedAt}) =>
     maybe(livePressures.find(pressure => pressure.openedAt === openedAt)).orElse(noSides(openedAt)));

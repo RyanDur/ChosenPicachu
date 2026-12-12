@@ -11,6 +11,8 @@ export {cells} from './cells';
 export type {Trade} from './coinbase';
 export {coinbase} from './coinbase';
 export {coinbaseWithTypeScriptAlone} from './coinbaseWithTypeScriptAlone';
+export {coinbaseHistory} from './coinbase-history';
+export {historyWithTypeScriptAlone} from './historyWithTypeScriptAlone';
 export {Period} from './Period';
 export {periods} from './periods';
 export type {LiveTradesState} from './live-trades';
