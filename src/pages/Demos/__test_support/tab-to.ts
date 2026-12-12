@@ -1,14 +1,14 @@
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 
-const stopsBeforeGivingUp = 100;
+const pressesBeforeGivingUp = 100;
 
-const to = async (target: HTMLElement): Promise<void> => {
-  for (let stop = 0; stop < stopsBeforeGivingUp; stop += 1) {
-    if (target.ownerDocument.activeElement === target) return;
+const to = async (stop: HTMLElement): Promise<void> => {
+  for (let press = 0; press < pressesBeforeGivingUp; press += 1) {
+    if (stop.ownerDocument.activeElement === stop) return;
     await userEvent.tab();
   }
-  throw new Error(`Tab never reached ${computeAccessibleName(target)}`);
+  throw new Error(`Tab never reached ${computeAccessibleName(stop)}`);
 };
 
 export const tabbing = {to};
