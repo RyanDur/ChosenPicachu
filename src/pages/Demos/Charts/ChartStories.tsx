@@ -16,11 +16,11 @@ import candleShapesSource from './Candles/candle-shapes.ts?sample';
 import candleSeriesSource from '@pages/Demos/Market/candles.ts?sample';
 import sparklineSource from './sparkline.ts?sample';
 import priceSource from './PriceChart/PriceChart.tsx?sample';
-import periodMenuSource from './PeriodMenu.tsx?sample';
 import candlesSource from './Candles/Candles.tsx?sample';
 import candlesticksSource from './Candles/Candlesticks.tsx?sample';
 import candlesticksCss from './Candles/Candlesticks.css?sample';
 import barSource from './Bar.tsx?sample';
+import useDeskSource from './useDesk.ts?sample';
 import shapesSource from './shapes.ts?sample';
 import shapeCss from './shape.css?sample';
 import pressureShapesSource from './Pressure/pressure-shapes.ts?sample';
@@ -113,7 +113,7 @@ const PriceStory: FC = () =>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
-            ...carve.between(periodMenuSource, '  const {periodOf, choosePeriod}', '  const period = periodOf(kind);')
+            ...carve.between(useDeskSource, 'choosePeriod: (kind', 'desk.periodChosen(kind, period, seats)}),')
           ]}/>
         </Codes>
       </Step>
