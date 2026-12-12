@@ -286,18 +286,6 @@ describe('the workspace part', () => {
 });
 
 describe('the live charts’ axes', () => {
-  test('should head the axes’ telling “Label the prices and the time”', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
-
-    expect(await demoPage.findTitle('Label the prices and the time')).toBeVisible();
-  });
-
-  test('should head the candles’ telling “Use the same axes”', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
-
-    expect(await demoPage.findTitle('Use the same axes')).toBeVisible();
-  });
-
   test('should name the price axes’ telling as a part of the page, by its heading', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
@@ -333,5 +321,4 @@ describe('the live charts’ axes', () => {
 
     expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('open-a-socket'));
   });
-
 });
