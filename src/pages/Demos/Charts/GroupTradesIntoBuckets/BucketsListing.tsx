@@ -54,8 +54,9 @@ const BarPlaces: FC = () => <Piece>
     properties the CSS reads. In <DemoLink
     to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those four
     numbers were worked out from buckets we made up, each time we added one. Each shape is drawn by <code
-    className="monospaced">Bar</code>, a component, a function that writes a piece of the page, as taught in the
-    z-index part <PartLink part="why-the-popover-wins"/>, that the candles and the pressure share. It draws the wall first, then
+    className="monospaced">Bar</code>, which the candles and the pressure share. <code
+    className="monospaced">Bar</code> is a component, a function that writes a piece of the page, as taught in the
+    z-index part <PartLink part="why-the-popover-wins"/>. It draws the wall first, then
     what the chart puts inside it, such as the candle’s wick, then the face on top.</PieceNote>
 </Piece>;
 
