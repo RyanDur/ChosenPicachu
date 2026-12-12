@@ -1,9 +1,12 @@
 import {FC} from 'react';
 import {useControls} from '../../Controls';
 import {ChecksWritten} from '../../ReaderSettings';
-import {Way, WaysCompared} from '../WaysCompared';
+import {WaysCompared} from '../WaysCompared';
+import {wayLook} from '../wayLook';
 
-const socketWays: readonly Way<ChecksWritten>[] = [{
+type Way = {written: ChecksWritten; way: string; gives: string; expect: string};
+
+const socketWays: readonly Way[] = [{
   written: 'maybe',
   way: 'With Maybe',
   gives: 'The checks read top to bottom as one chain. The first starts the Maybe, and each check after it reaches the ' +
@@ -19,4 +22,16 @@ const socketWays: readonly Way<ChecksWritten>[] = [{
     'the connection opens or closes.'
 }];
 
-export const SocketWaysCompared: FC = () => <WaysCompared ways={socketWays} chosen={useControls().checksWritten}/>;
+export const SocketWaysCompared: FC = () => {
+  const {checksWritten} = useControls();
+  return <WaysCompared>
+    {socketWays.map(({written, way, gives, expect}) => {
+      const isChosen = written === checksWritten;
+      return <tr key={written} className={wayLook.row(isChosen)} aria-current={isChosen || undefined}>
+        <th scope="row" className={wayLook.name(isChosen)}>{way}</th>
+        <td className={wayLook.told}>{gives}</td>
+        <td className={wayLook.told}>{expect}</td>
+      </tr>;
+    })}
+  </WaysCompared>;
+};
