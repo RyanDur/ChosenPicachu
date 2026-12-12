@@ -177,6 +177,24 @@ for (const stage of tableWorlds.menuPart) {
           'session, this hour, this minute, last 5 minutes, last 15 minutes.');
       });
 
+      test('forgets the ordering when a row is carried away and home again, and one Back gives it back', async ({page}) => {
+        const table = await openedOnTwoTrades(page, stage);
+        await table.sortBy('volume', 'descending');
+        await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+        const hold = await table.holdRow(1);
+        await hold.carryTo(table.row(/^this minute/));
+        await hold.carryHome();
+        await hold.drop();
+        await expect(page).not.toHaveURL(/[?&]demos-ordered=/);
+
+        await page.reload();
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
+        await page.goBack();
+
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+      });
+
       test('forgets the ordering on reset', async ({page}) => {
         const table = await openedOnTwoTrades(page, stage);
         await table.sortBy('volume', 'descending');
