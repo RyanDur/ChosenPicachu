@@ -83,8 +83,9 @@ export const DeskListing: FC = () =>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.between(useDeskSource, 'periodOf: (kind',
         'desk.seated(from, to, seats)}, options)')}/></PieceCode>
-      <PieceNote when={runsOnEveryChange}>Where a change goes. Each one writes the next address and does nothing
-        else. The page then reads the address again, through <code className="monospaced">dealt</code>, and draws what
+      <PieceNote when={runsOnEveryChange}>Where a change goes. <code className="monospaced">periodOf</code> reads
+        the chart’s period from the address. Each of the other four writes the next address and does nothing else.
+        The page then reads the address again, through <code className="monospaced">dealt</code>, and draws what
         it says. A swap made while dragging passes replace, so it rewrites the newest address in place, and a drag adds
         no step for Back.</PieceNote>
     </Piece>
