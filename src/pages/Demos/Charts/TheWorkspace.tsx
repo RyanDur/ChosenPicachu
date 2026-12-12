@@ -78,6 +78,7 @@ export const TheWorkspace: FC = () => {
         <WorkingCode paths={[
           'src/pages/Demos/Charts/desk.ts',
           'src/pages/Demos/Charts/useDesk.ts',
+          'src/pages/Demos/Charts/PeriodMenu.tsx',
           'src/pages/Demos/Charts/ChartDesk.tsx',
           'src/pages/Demos/Charts/useChartTravel.ts'
         ]}/>
