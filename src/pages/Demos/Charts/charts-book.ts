@@ -40,12 +40,12 @@ const told: Record<ChartPart, Told> = {
   },
   [groupTradesIntoBuckets]: {
     says: 'Raw trades arrive too fast to draw. A chart needs one set of numbers for each bucket of time.',
-    minutes: 5
+    minutes: 6
   },
   [theWorkspace]: {
     says: 'The trader reads several charts of the same trades together, because each one answers a different '
       + 'question, and comes back to find them as they left them.',
-    minutes: 10
+    minutes: 11
   }
 };
 

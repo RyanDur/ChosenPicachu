@@ -30,7 +30,7 @@ describe('a chart part’s page', () => {
   test('should say on the part’s page how long the parts take together', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    expect(await chartsDesk.size()).toHaveTextContent(/about 31 minutes/);
+    expect(await chartsDesk.size()).toHaveTextContent(/about 33 minutes/);
   });
 
   test('an address naming no part should say there is no room there', async () => {
