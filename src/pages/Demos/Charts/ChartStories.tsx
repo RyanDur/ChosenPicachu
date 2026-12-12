@@ -371,9 +371,8 @@ const PressureStory: FC = () =>
             through <code className="monospaced">ShapedPressure</code>, a
             React <PartTermLink part="lets-build-this-feature">context</PartTermLink>. PressureBars reads them there
             and draws.</Says>
-          <Says>The chart gives <DemoLink to={axesTaughtAt}><code className="monospaced">Axes</code></DemoLink> a
-            function for its labels through <DemoLink to={axesTaughtAt}><code className="monospaced">ChartAxes</code></DemoLink>, so the scale
-            reads in bitcoin instead of dollars. The caption says how many minutes are on show, up to the
+          <Says>The chart’s scale reads in bitcoin, through <DemoLink to={axesTaughtAt}><code
+            className="monospaced">Axes</code></DemoLink>. The caption says how many minutes are on show, up to the
             last {capWritten} trades.</Says>
         </Words>
         <Codes>
