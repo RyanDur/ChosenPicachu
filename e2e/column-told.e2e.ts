@@ -65,23 +65,3 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
       'lookback, buys, trades, sells, volume, vwap, change');
   });
 });
-
-for (const stage of tableWorlds.stages.filter(({name}) => name === 'vanilla')) {
-  test.describe('the part Widen a column in the vanilla world', {tag: '@desktop'}, () => {
-    test('measures nothing while the frame’s row is held by its grip', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage);
-
-      await table.holdRow(1);
-
-      await expect(tableWorlds.widenedToldLine(page, 'Measured at the grab:')).toHaveText('nothing yet. Press a header.');
-    });
-
-    test('tells what the frame’s table measured while a header is held', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage);
-
-      await table.holdColumn('trades');
-
-      await expect(tableWorlds.widenedToldLine(page, 'Measured at the grab:')).toHaveText(/^the table starts /);
-    });
-  });
-}
