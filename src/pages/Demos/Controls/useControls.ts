@@ -3,13 +3,12 @@ import {useDecodedSearchParams} from '@navigation/search-params';
 import {Placement, unplaced} from '@banners';
 import {
   Address, ChartKind, ChecksWritten, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
-  Position, readerSettings, Track, Widths, NumbersShown, World, Worn
+  Position, readerSettings, Widths, NumbersShown, World, Worn
 } from '../ReaderSettings';
 import {movers} from '../movers';
 
 export type Settings = Placement & {
   world: World;
-  track: Track;
   foldType: FoldType;
   foldMotion: FoldMotion;
   wears: Worn;
@@ -28,7 +27,6 @@ export type Controls = Settings & {change: (next: Partial<Settings>) => void};
 
 const defaults: Address = {
   'demos-world': 'react',
-  'demos-track': 'pointer',
   'demos-fold-type': 'exclusive',
   'demos-fold-motion': 'reveal',
   'demos-enter': unplaced.enter,
@@ -47,7 +45,6 @@ const defaults: Address = {
 
 const settingsFrom = (address: Address): Settings => ({
   world: address['demos-world'],
-  track: address['demos-track'],
   foldType: address['demos-fold-type'],
   foldMotion: address['demos-fold-motion'],
   enter: address['demos-enter'],
@@ -68,7 +65,6 @@ type EveryNameOf<T> = {[K in keyof T]: T[K] | undefined};
 
 const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
   'demos-world': settings.world,
-  'demos-track': settings.track,
   'demos-fold-type': settings.foldType,
   'demos-fold-motion': settings.foldMotion,
   'demos-enter': settings.enter,

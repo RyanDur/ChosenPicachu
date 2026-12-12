@@ -5,7 +5,6 @@ export const renamedChoices: ReadonlyMap<string, string> = new Map([
   ['origin', 'demos-origin'],
   ['motion', 'demos-motion'],
   ['world', 'demos-world'],
-  ['track', 'demos-track'],
   ['type', 'demos-fold-type'],
   ['style', 'demos-fold-motion'],
   ['enter', 'demos-enter'],
