@@ -521,6 +521,16 @@ describe('a list of charts', () => {
       ]);
     });
 
+    test('should send the reader to part 2, where a trade keeps the side of the trader who took it', async () => {
+      const story = await pressureStory();
+      await recipeFolds.press(document.body, 'The trader can see who is driving the move');
+
+      await demoPage.followIn(story, 'part 2');
+
+      expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
+    });
+
     test('should send the reader to the open a socket part, where Maybe is taught', async () => {
       const story = await pressureStory();
       await recipeFolds.press(document.body, 'The trader can see who is driving the move');

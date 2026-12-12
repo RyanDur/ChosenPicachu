@@ -242,6 +242,7 @@ describe('the listing of the socket’s script', () => {
       ['Check 1', 'Runs on every message.'],
       ['Check 2', 'Runs on every message that parsed.'],
       ['Check 3', 'Runs on every message that is a match.'],
+      ['Flip', 'Runs on every match whose numbers are real.'],
       ['Fail', 'Runs if the exchange hangs up or refuses.'],
       ['Stop', 'Runs when the reader leaves the demos.']
     ]);

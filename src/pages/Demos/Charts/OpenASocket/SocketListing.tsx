@@ -82,6 +82,13 @@ export const SocketListing: FC = () => <AnnotatedListing heading="Script · what
       real.</PieceNote>
   </Piece>
   <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(coinbaseSource, 'const takerSideOf')}/></PieceCode>
+    <PieceNote when="Runs on every match whose numbers are real.">Flip: Coinbase marks each match with the side of the
+      order that was waiting, so a mark of sell means a buyer came and took it. <code
+      className="monospaced">takerSideOf</code> flips the mark, so each trade keeps the side of the trader who took
+      it, as <code className="monospaced">takerSide</code>.</PieceNote>
+  </Piece>
+  <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.elided(carve.between(exchangeSource, '.onClose(() => {', 'onTrouble(trouble);'), 'arriving.handOver()',
         'dispatch(marketActions.feedFailed())', handedToTheStore), lines.plain('});')
