@@ -128,7 +128,7 @@ const CssListing: FC = () =>
       ])}/></PieceCode>
       <PieceNote when={neverChanges}>Gives each custom property the markup sets a type and a starting value: the turn
         and the swing are angles, and the push out from the center is two lengths. Before the markup sets them, a wedge
-        sits unturned at the center, with its half discs swung a half turn back, out of sight.</PieceNote>
+        sits unturned at the center.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
