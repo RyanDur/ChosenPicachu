@@ -343,7 +343,6 @@ module.exports = [
     rules: mutationFree.framework.markup
   },
   {
-    // the TypeScript-alone history shows a promise of a union type in place of Result.Async (the board, #644)
     files: ['src/pages/Demos/Market/historyWithTypeScriptAlone.ts'],
     rules: {
       'no-restricted-syntax': mutationFree.presence['no-restricted-syntax']
