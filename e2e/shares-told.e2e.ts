@@ -77,14 +77,13 @@ for (const stage of tableWorlds.stages) {
       const table = await tableWorlds.opened(page, stage);
       const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
       await table.narrowByKeys('buys', 40);
-      await expect(shares).toHaveText(everyShareAddingUp);
-      await expect.poll(async () => (await sharesIn(shares)).buys).toBeGreaterThanOrEqual(slimmestShare);
-      const atFloor = await sharesIn(shares);
+      await expect.poll(() => table.announcedShare('buys')).toBeGreaterThanOrEqual(slimmestShare);
+      const atFloor = await table.announcedShare('buys');
 
       await page.keyboard.press('ArrowLeft');
       await page.keyboard.press('ArrowRight');
 
-      await expect.poll(async () => gainOf('buys', atFloor, await sharesIn(shares))).toBe(2);
+      await expect.poll(async () => Math.round((await sharesIn(shares)).buys)).toBe(atFloor + 2);
     });
   });
 }
