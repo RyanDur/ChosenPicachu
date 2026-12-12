@@ -28,9 +28,15 @@ const menuFrame = (page: Page) => {
   return {vanillaFrameShown, vanillaFrame: vanillaFrameShown.contentFrame()};
 };
 
+const resizePartInVanilla: Stage = {
+  name: 'vanilla',
+  at: '/ChosenPicachu/demos/tables/resize/?demos-world=vanilla',
+  holder: page => tablesCard(page).vanillaFrame
+};
+
 const stages: readonly Stage[] = [
   {name: 'react', at: '/ChosenPicachu/demos/tables/resize/?demos-world=react', holder: page => tablesCard(page).card},
-  {name: 'vanilla', at: '/ChosenPicachu/demos/tables/resize/?demos-world=vanilla', holder: page => tablesCard(page).vanillaFrame}
+  resizePartInVanilla
 ];
 
 const columnPart: Stage = {
@@ -111,6 +117,7 @@ export const tableWorlds = {
   columnPartInReact,
   menuPart,
   menuPartInVanilla,
+  resizePartInVanilla,
   rowPart,
   toldLine,
   rowsToldLine,
