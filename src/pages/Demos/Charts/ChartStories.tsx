@@ -43,6 +43,7 @@ import {CarriedLink} from '@navigation/carried-link';
 
 const pastPart = chartsBook.joinThePast;
 const workspaceAt = chartsBook.address(chartsBook.theWorkspace);
+const bucketsPressureAt = `${chartsBook.address(chartsBook.groupTradesIntoBuckets)}?demos-builds=pressure`;
 const bucketsCandlesAt = `${chartsBook.address(chartsBook.groupTradesIntoBuckets)}?demos-builds=candles`;
 const workspaceName = chartsBook.names[chartsBook.theWorkspace].toLowerCase();
 const socketPart = chartsBook.openASocket;
@@ -350,9 +351,9 @@ const PressureStory: FC = () =>
           <Says>Each bar is drawn by <code className="monospaced">Bar</code>, the component the candles use: a function
             that writes a piece of the page, as taught in the z-index
             part <PartLink part="why-the-popover-wins"/>. <code className="monospaced">Bar</code> draws a bar and the
-            wall behind it, and <CarriedLink className="signpost" to={chartsBook.address('candles')}>the candles chart’s
-              steps</CarriedLink> show it in full. Each shape starts as a square one unit on a side, takes its four
-            custom properties from <code className="monospaced">shapes.placed</code>, and moves by
+            wall behind it, and the <CarriedLink className="signpost" to={bucketsPressureAt}>{
+            `${chartsBook.names[chartsBook.groupTradesIntoBuckets]} part`}</CarriedLink> shows it in full. Each shape
+            starts as a square one unit on a side, takes its four custom properties from <code className="monospaced">shapes.placed</code>, and moves by
             the <Mdn path="Web/CSS/transform">transform</Mdn> in <code className="monospaced">shape.css</code>. I move
             things only by transform and opacity, which spare the browser a new layout on every frame. When a minute’s
             sums change, its bars grow to their new size over 300 milliseconds.</Says>

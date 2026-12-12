@@ -469,12 +469,13 @@ describe('a list of charts', () => {
     });
   });
 
-  test('should link the pressure chart’s story to the candles chart’s steps', async () => {
+  test('should link the pressure chart’s story to part 4’s pressure, where Bar is told', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
     await chartsDesk.findTitle('Pressure tutorial', 2);
 
-    expect(demoPage.signpost('the candles chart’s steps')).toHaveAttribute('href', chartPageAt('candles'));
+    expect(demoPage.signpost('Group trades into buckets, and let the script set the numbers part'))
+      .toHaveAttribute('href', chartPageAt('group-trades-into-buckets', '?demos-builds=pressure'));
   });
 
   describe('the candles’ story', () => {
