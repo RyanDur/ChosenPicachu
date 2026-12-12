@@ -4,6 +4,8 @@ import deskSource from './desk.ts?sample';
 import useDeskSource from './useDesk.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {maybeTaughtAt} from './maybe-taught';
+import periodMenuSource from './PeriodMenu.tsx?sample';
+import {PartLink} from '@pages/Demos/ZIndexDemo';
 
 const runsOnEveryDraw = 'Runs each time the page is drawn.';
 const runsOnEveryChange = 'Run when the reader adds, removes or moves a chart, or chooses its period.';
@@ -69,6 +71,23 @@ export const DeskListing: FC = () =>
       <PieceNote when={runsOnEveryChange}>The four changes. Each takes the seats as they are and hands back the next
         address as text. A new chart goes first, and a chosen period stays with its chart. None of the four changes the
         seats it was given.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.between(periodMenuSource, 'const hydrated', 'const hydrated'), lines.blank,
+        ...carve.between(periodMenuSource, '<button', '</Menu>')
+      ]}/></PieceCode>
+      <PieceNote when="Runs when the chart is drawn, and when the reader opens the menu.">The period menu. It is a
+        popover, the kind of menu taught in the z-index part <PartLink part="why-the-popover-wins"/>. When a reader
+        first arrives, the page is already drawn, made when the site was built, and its script hasn’t run yet.
+        Choosing a period needs the script, so until then the button is disabled: <code
+        className="monospaced">useHydrated()</code> answers false until the page’s script first runs, and true from
+        then on. The menu is built from <code className="monospaced">Menu</code>, <code
+        className="monospaced">Entry</code> and <code className="monospaced">Item</code>, components that write a
+        menu, an li and a button. <code className="monospaced">Menu</code> leaves its own look to whatever draws it,
+        so <code className="monospaced">PeriodMenu</code> gives it three of the site’s shared classes, <code
+        className="monospaced">card</code>, <code className="monospaced">rounded-corners</code> and <code
+        className="monospaced">lifted</code>.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(deskSource, 'const absent')}/></PieceCode>
