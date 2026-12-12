@@ -15,6 +15,7 @@ import {useChosenChart} from './useChosenChart';
 import {HtmlSincePartOne} from './HtmlSincePartOne';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
+import {maybeTaughtAt} from '../maybe-taught';
 
 const drawingPart = chartsBook.drawTheChart;
 
@@ -80,7 +81,12 @@ const PressureCounted: FC = () => <>
     <PieceNote when="Runs each time a trade arrives.">The pressure’s own grouping. It goes through the trades in order
       as <code className="monospaced">bucketTrades</code> does, and finds each trade’s bucket with the same <code
       className="monospaced">bucketOpening</code>. Each bucket keeps only what was bought and what was sold. The first
-      trade in a bucket opens it, and each later one is added to it.</PieceNote>
+      trade in a bucket opens it, and each later one is added to it. It looks only at the last bucket it has kept. The
+      find may come back empty, so <code className="monospaced">maybe</code> wraps it, a value that holds the bucket or
+      nothing, as <DemoLink to={maybeTaughtAt}>part {chartsBook
+      .ordinalOf(chartsBook.openASocket)}</DemoLink> explains: <code className="monospaced">map</code> adds the trade
+      to that bucket, and <code className="monospaced">orElse</code> opens a new one with <code
+      className="monospaced">openedBy</code>.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(pressureSource, 'const drawn = (')}/></PieceCode>

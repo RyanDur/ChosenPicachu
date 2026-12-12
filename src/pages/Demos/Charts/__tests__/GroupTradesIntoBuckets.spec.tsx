@@ -329,6 +329,16 @@ describe('the listing sends the reader back to part 1', () => {
   });
 });
 
+describe('the pressure’s grouping glosses Maybe', () => {
+  test('sends the reader to part 2, where Maybe is taught', async () => {
+    render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
+
+    await groupTradesIntoBuckets.followInTheScript('part 2');
+
+    expect(await demoPage.findTitle('Open a socket')).toBeVisible();
+  });
+});
+
 describe('the working code', () => {
   const candles = ['Market/candles.ts', repository.file('src/pages/Demos/Market/candles.ts')];
   const tally = ['Charts/tally.ts', repository.file('src/pages/Demos/Charts/tally.ts')];
