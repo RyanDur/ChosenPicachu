@@ -76,7 +76,7 @@ export const chartsPage = (page: Page) => {
     scriptedMarket: (prices: number[]): Promise<void> => scriptedMarket(page, prices),
     feedStillConnecting: (prices: number[]): Promise<{opens: () => void}> => feedStillConnecting(page, prices),
     seat,
-    doorway: (chart: string): Locator => page.getByRole('link', {name: `${chart} tutorial`, exact: true}),
+    doorway: (chart: string): Locator => page.getByRole('link', {name: `Draw the ${chart.toLowerCase()} in part 1`, exact: true}),
     partLink: (name: string): Locator =>
       page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name, exact: true}),
     carryByTheGrip,

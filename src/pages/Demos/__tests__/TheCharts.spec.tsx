@@ -37,7 +37,7 @@ describe('a list of charts', () => {
     await feedIsSubscribed(feed);
 
     expect((await chartsDesk.findDoorways()).map(doorway => doorway.textContent))
-      .toEqual(['Pie tutorial', 'Candles tutorial']);
+      .toEqual(['Draw the pie in part 1', 'Draw the candles in part 1']);
   });
 
   test('an address with a name the page doesn’t know and a repeat says what the page left out', async () => {
