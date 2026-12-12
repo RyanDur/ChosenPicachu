@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {TrackDial, useControls} from '../../Controls';
 import {Steps} from '../../Recipe';
 import {CarryVertical, GripArrows, TurnedVertical} from './steps';
 import {eagerBuild} from './eagerBuild';
@@ -10,17 +9,13 @@ import {StepsOneAtATime} from './StepsOneAtATime';
 
 const {buildSource, rowSource} = eagerBuild;
 
-export const RowRecipe: FC = () => {
-  const {track} = useControls();
-  return <section aria-label={buildRegion.named(tableTutorials.nameOf('row'))} className="build-steps">
-    <TrackDial/>
+export const RowRecipe: FC = () =>
+  <section aria-label={buildRegion.named(tableTutorials.nameOf('row'))} className="build-steps">
     <StepsOneAtATime>
-      {track === 'pointer'
-        ? <>
-          <TurnedVertical/>
-          <Steps><CarryVertical rowSource={rowSource} buildSource={buildSource}/></Steps>
-        </>
-        : <Steps><GripArrows rowSource={rowSource} buildSource={buildSource}/></Steps>}
+      <TurnedVertical/>
+      <Steps>
+        <CarryVertical rowSource={rowSource} buildSource={buildSource}/>
+        <GripArrows rowSource={rowSource} buildSource={buildSource}/>
+      </Steps>
     </StepsOneAtATime>
   </section>;
-};
