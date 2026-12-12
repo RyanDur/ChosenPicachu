@@ -63,5 +63,6 @@ const said = ({arrived, kept}: Counts, connection: Connection): string =>
   (connection === 'closed' ? ' The connection is closed, so nothing more arrives by itself.' : '');
 
 export const feed = {
-  startingWith, reduce, messageArrived, messageBrought, connectionChanged, said, arrivesEveryMilliseconds: 1500
+  nothingArrived, startingWith, reduce, messageArrived, messageBrought, connectionChanged, said,
+  arrivesEveryMilliseconds: 1500
 };
