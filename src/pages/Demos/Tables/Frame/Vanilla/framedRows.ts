@@ -1,3 +1,4 @@
+import {not} from '@ryandur/sand';
 import {MarketStore} from '@pages/Demos/Market';
 import {rowsTold} from '../../rows-told';
 import {rowsToldMessage} from '../../rowsToldMessage';
@@ -13,7 +14,7 @@ const sharedWithThePage = (framed: Window, market: MarketStore): void => {
     }
   });
   market.subscribe(previous => {
-    if (!rowsTold.alike(rowsTold.of(previous), rowsTold.of(market.state))) {
+    if (not(rowsTold.alike(rowsTold.of(previous), rowsTold.of(market.state)))) {
       tellTheRows();
     }
   });
