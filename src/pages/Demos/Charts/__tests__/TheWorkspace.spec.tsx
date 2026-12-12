@@ -38,6 +38,20 @@ describe('the workspace part', () => {
     expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
   });
 
+  test('should send the reader to the part that teaches bucketTrades, which the price line and the candles share', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+    const buckets = chartPageAt('group-trades-into-buckets');
+
+    expect(demoPage.linksToPageIn(await theWorkspacePart.find(), buckets)).toContainEqual(['part 4', buckets]);
+  });
+
+  test('should send the reader to the part that teaches mergeLive, which the price line and the candles share', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+    const past = chartPageAt('join-the-past');
+
+    expect(demoPage.linksToPageIn(await theWorkspacePart.find(), past)).toContainEqual(['part 3', past]);
+  });
+
   test('should link the z-index tab, where the reader built a menu', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
