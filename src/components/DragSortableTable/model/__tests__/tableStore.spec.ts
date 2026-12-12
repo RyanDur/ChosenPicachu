@@ -293,7 +293,7 @@ describe('a sizing', () => {
     const ended = after(
       tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
       tableActions.tradedBy('lookback', 'trades', 2),
-      tableActions.gripped('trades', {fromX: 100, pxPerShare: 10}));
+      tableActions.gripped('trades', {fromX: 100, pxPerShare: 10}, 1));
 
     expect(ended.report).toEqual({about: 'share', name: 'lookback', share: 15});
   });
@@ -301,10 +301,10 @@ describe('a sizing', () => {
   test('a lifted arrow leaves a pointer drag of the same column under way', () => {
     const dragged = after(
       tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}),
+      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
       tableActions.tradedBy('lookback', 'trades', 1),
       tableActions.arrowLifted('lookback'),
-      tableActions.handleDragged('lookback', 'trades', 120));
+      tableActions.handleDragged('lookback', 'trades', 120, 1));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(16);
   });
@@ -313,7 +313,7 @@ describe('a sizing', () => {
     const keyed = after(
       tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
       tableActions.tradedBy('lookback', 'trades', 1),
-      tableActions.handleDragged('lookback', 'trades', 200));
+      tableActions.handleDragged('lookback', 'trades', 200, 1));
 
     expect(tableState.widthsOf(keyed).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(14);
   });
@@ -321,8 +321,8 @@ describe('a sizing', () => {
   test('a pointer move on a handle that holds no grip trades nothing', () => {
     const elsewhere = after(
       tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}),
-      tableActions.handleDragged('trades', 'buys', 120));
+      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
+      tableActions.handleDragged('trades', 'buys', 120, 1));
 
     expect(tableState.widthsOf(elsewhere).orNull()).toEqual({lookback: 13, trades: 40, buys: 47});
   });
@@ -330,9 +330,9 @@ describe('a sizing', () => {
   test('a release on another handle leaves the grip under way', () => {
     const dragged = after(
       tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}),
-      tableActions.handleReleased('trades'),
-      tableActions.handleDragged('lookback', 'trades', 120));
+      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
+      tableActions.handleReleased('trades', 1),
+      tableActions.handleDragged('lookback', 'trades', 120, 1));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
@@ -340,12 +340,42 @@ describe('a sizing', () => {
   test('a release on the gripped handle ends the grip and says its new share', () => {
     const released = after(
       tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
-      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}),
-      tableActions.handleDragged('lookback', 'trades', 120),
-      tableActions.handleReleased('lookback'),
-      tableActions.handleDragged('lookback', 'trades', 200));
+      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
+      tableActions.handleDragged('lookback', 'trades', 120, 1),
+      tableActions.handleReleased('lookback', 1),
+      tableActions.handleDragged('lookback', 'trades', 200, 1));
 
     expect(tableState.widthsOf(released).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
     expect(released.report).toEqual({about: 'share', name: 'lookback', share: 15});
+  });
+
+  test("a second pointer's press on another handle leaves the first pointer's drag under way", () => {
+    const dragged = after(
+      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
+      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
+      tableActions.gripped('trades', {fromX: 300, pxPerShare: 10}, 2),
+      tableActions.handleDragged('lookback', 'trades', 120, 1));
+
+    expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
+  });
+
+  test("a second pointer's drag trades nothing while the first pointer holds a handle", () => {
+    const held = after(
+      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
+      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
+      tableActions.gripped('trades', {fromX: 300, pxPerShare: 10}, 2),
+      tableActions.handleDragged('trades', 'buys', 350, 2));
+
+    expect(tableState.widthsOf(held).orNull()).toEqual({lookback: 13, trades: 40, buys: 47});
+  });
+
+  test("a second pointer lifting from the gripped handle leaves the first pointer's drag under way", () => {
+    const dragged = after(
+      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
+      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
+      tableActions.handleReleased('lookback', 2),
+      tableActions.handleDragged('lookback', 'trades', 120, 1));
+
+    expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
 });

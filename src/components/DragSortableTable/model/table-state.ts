@@ -63,10 +63,12 @@ export type Settling = {
 
 type Sizing =
   | {readonly stage: 'keyed'; readonly column: string; readonly from: number}
-  | {readonly stage: 'gripped'; readonly column: string; readonly from: number; readonly grip: Grip}
-  | {readonly stage: 'dragging'; readonly column: string; readonly from: number; readonly grip: Grip; readonly carried: number};
+  | {readonly stage: 'gripped'; readonly column: string; readonly from: number; readonly grip: Grip; readonly pointer: number}
+  | {readonly stage: 'dragging'; readonly column: string; readonly from: number; readonly grip: Grip; readonly pointer: number; readonly carried: number};
 
 type PointerSizing = Exclude<Sizing, {stage: 'keyed'}>;
+
+export type PointerAt = {readonly clientX: number; readonly pointer: number};
 
 export type Traces<Shove> = {
   readonly settlingFrom?: Settling;
@@ -123,32 +125,35 @@ const tradeBy = (state: TableState, column: string, neighbor: string, delta: num
     .orElse(ours);
 };
 
-const grip = (state: TableState, column: string, at: Grip): TableState => {
-  const ours = sizingOf(state, column);
-  return startedAt(ours, column)
-    .map((from): TableState => ({...ours, sizing: {stage: 'gripped', column, from, grip: at}}))
-    .orElse(ours);
-};
-
 const pointerSizing = (sizing: Sizing): Maybe<PointerSizing> =>
   sizing.stage === 'keyed' ? nothing() : some(sizing);
 
-const gripOf = (state: TableState, column: string): Maybe<PointerSizing> =>
-  ownSizing(state, column).mBind(pointerSizing);
+const gripFor = (state: TableState, column: string, at: Grip, pointer: number): TableState => {
+  const ours = sizingOf(state, column);
+  return startedAt(ours, column)
+    .map((from): TableState => ({...ours, sizing: {stage: 'gripped', column, from, grip: at, pointer}}))
+    .orElse(ours);
+};
+
+const grip = (state: TableState, column: string, at: Grip, pointer: number): TableState =>
+  maybe(state.sizing).mBind(pointerSizing).either(() => state, () => gripFor(state, column, at, pointer));
+
+const gripOf = (state: TableState, column: string, pointer: number): Maybe<PointerSizing> =>
+  ownSizing(state, column).mBind(pointerSizing).mBind(sizing => sizing.pointer === pointer ? some(sizing) : nothing());
 
 const pointerHolds = (state: TableState, column: string): boolean =>
-  gripOf(state, column).map(() => true).orElse(false);
+  ownSizing(state, column).mBind(pointerSizing).map(() => true).orElse(false);
 
-const dragHandle = (state: TableState, column: string, neighbor: string, clientX: number): TableState =>
-  gripOf(state, column)
+const dragHandle = (state: TableState, column: string, neighbor: string, {clientX, pointer}: PointerAt): TableState =>
+  gripOf(state, column, pointer)
     .map((sizing): TableState => {
       const sought = shares.soughtTrade(sizing.grip, clientX, sizing.stage === 'dragging' ? sizing.carried : 0);
       return {...trade(state, column, neighbor, sought.delta), sizing: {...sizing, stage: 'dragging', carried: sought.carried}};
     })
     .orElse(state);
 
-const ungripOf = (state: TableState, column: string): TableState =>
-  gripOf(state, column).map(() => endSizing(state)).orElse(state);
+const ungripOf = (state: TableState, column: string, pointer: number): TableState =>
+  gripOf(state, column, pointer).map(() => endSizing(state)).orElse(state);
 
 const endKeyedSizingOf = (state: TableState, column: string): TableState =>
   ownSizing(state, column).map(sizing => sizing.stage === 'keyed' ? endSizing(state) : state).orElse(state);

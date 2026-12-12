@@ -16,15 +16,16 @@ const resizing = (context: Resizing, column: string, handle: HTMLElement): void 
     event.stopPropagation();
     awaken(context);
     shares.grippedAt(context.table.getBoundingClientRect().width, event.clientX)
-      .map(grip => context.store.dispatch(tableActions.gripped(column, grip)));
+      .map(grip => context.store.dispatch(tableActions.gripped(column, grip, event.pointerId)));
     handle.setPointerCapture(event.pointerId);
   });
   handle.addEventListener('pointermove', event => not(tableState.pointerHolds(context.store.state, column))
     ? undefined
     : context.store.dispatch(
-      tableActions.handleDragged(column, shares.neighborOf(context.order(), column), event.clientX)));
+      tableActions.handleDragged(column, shares.neighborOf(context.order(), column), event.clientX, event.pointerId)));
   (['pointerup', 'pointercancel', 'lostpointercapture'] as const).forEach(landing =>
-    handle.addEventListener(landing, () => context.store.dispatch(tableActions.handleReleased(column))));
+    handle.addEventListener(landing, event =>
+      context.store.dispatch(tableActions.handleReleased(column, event.pointerId))));
   handle.addEventListener('keyup', shares.resizeArrowLifted(() => context.store.dispatch(tableActions.arrowLifted(column))));
   handle.addEventListener('blur', () => context.store.dispatch(tableActions.handleLeft(column)));
   handle.addEventListener('keydown', shares.resizeArrows(delta => {

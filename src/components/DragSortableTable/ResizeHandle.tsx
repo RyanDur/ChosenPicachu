@@ -17,9 +17,10 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const awaken = (table: HTMLTableElement): void =>
     dispatch(tableActions.awoken(shares.measuredWidths(order, table), shares.measuredFloors(order, table)));
   const trade = (delta: number): void => dispatch(tableActions.tradedBy(column, neighbor, delta));
-  const release = (): void => dispatch(tableActions.handleReleased(column));
+  const release = (event: PointerEvent<HTMLElement>): void =>
+    dispatch(tableActions.handleReleased(column, event.pointerId));
   const followed = (event: PointerEvent<HTMLElement>): void =>
-    dispatch(tableActions.handleDragged(column, neighbor, event.clientX));
+    dispatch(tableActions.handleDragged(column, neighbor, event.clientX, event.pointerId));
 
   return <button type="button"
     tabIndex={0}
@@ -38,7 +39,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
       maybe(event.currentTarget.closest('table')).map(table => {
         awaken(table);
         shares.grippedAt(table.getBoundingClientRect().width, event.clientX)
-          .map(grip => dispatch(tableActions.gripped(column, grip)));
+          .map(grip => dispatch(tableActions.gripped(column, grip, event.pointerId)));
       });
     }}
     onPointerMove={held ? followed : undefined}
