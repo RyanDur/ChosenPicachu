@@ -16,6 +16,12 @@ const theFeed = async (): Promise<HTMLElement> =>
 
 const messagesIn = async (): Promise<HTMLElement[]> => within(await theFeed()).queryAllByRole('listitem');
 
+type Connection = 'open' | 'closed';
+type ChecksWritten = 'with Maybe' | 'with TypeScript alone';
+
+const radioNamed = async (name: Connection | ChecksWritten): Promise<HTMLElement> =>
+  within(await theExhibit()).getByRole('radio', {name});
+
 export const openASocket = {
   place: async (): Promise<HTMLElement> =>
     within(await thePart()).getByText(/^Charts · part /),
@@ -45,14 +51,10 @@ export const openASocket = {
   },
   bringTheNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
-  choose: async (connection: 'open' | 'closed'): Promise<void> =>
-    userEvent.click(within(await theExhibit()).getByRole('radio', {name: connection})),
-  connection: async (connection: 'open' | 'closed'): Promise<HTMLElement> =>
-    within(await theExhibit()).getByRole('radio', {name: connection}),
-  chooseChecks: async (written: string): Promise<void> =>
-    userEvent.click(within(await theExhibit()).getByRole('radio', {name: written})),
-  checks: async (written: string): Promise<HTMLElement> =>
-    within(await theExhibit()).getByRole('radio', {name: written}),
+  choose: async (connection: Connection): Promise<void> => userEvent.click(await radioNamed(connection)),
+  connection: (connection: Connection): Promise<HTMLElement> => radioNamed(connection),
+  chooseChecks: async (written: ChecksWritten): Promise<void> => userEvent.click(await radioNamed(written)),
+  checks: (written: ChecksWritten): Promise<HTMLElement> => radioNamed(written),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
