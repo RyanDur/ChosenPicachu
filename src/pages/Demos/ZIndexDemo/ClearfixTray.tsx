@@ -4,7 +4,7 @@ import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {useDecodedSearchParams} from '@navigation/search-params';
-import {carve, exhibitSteps, Line, lines, Snippet, WrittenForThePage} from '../Recipe';
+import {carve, exhibitSteps, Line, lines, Snippet} from '../Recipe';
 import {Verdict} from '../Exhibit';
 import sheet from './ClearfixTray.css?sample';
 import './ZIndexDemo.css';
@@ -93,10 +93,8 @@ export const ClearfixTray: FC = () => {
         <p className="paragraph">{story}</p>
         <section className="side-by-side">
           <section className="lost-height-code">
-            <Snippet label="HTML" lines={markup}/>
-            {step !== 'in-the-flow' && <WrittenForThePage/>}
-            <Snippet label="CSS" lines={rules}/>
-            {step === 'in-the-flow' && <WrittenForThePage/>}
+            <Snippet label="HTML" lines={markup} saysWritten={step !== 'in-the-flow'}/>
+            <Snippet label="CSS" lines={rules} saysWritten={step === 'in-the-flow'}/>
           </section>
           <section className="little-window card hairline-outline rounded-corners">
             <p className="little-bar caption uppercase field hairline-rule-below" id={pageLabelId}>The page</p>

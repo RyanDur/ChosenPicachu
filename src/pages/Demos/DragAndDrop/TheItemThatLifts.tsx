@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {Line, lines, Snippet, WrittenForThePage, useExhibitStep, WorkingCode} from '../Recipe';
+import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import '../LittleWindow.css';
 import './DragExhibit.css';
@@ -71,8 +71,7 @@ export const TheItemThatLifts: FC = () => {
         </section>
       </figure>
       <Snippet label="HTML" lines={markup(kindOfItem)}/>
-      <Snippet label="TS" lines={script}/>
-      <WrittenForThePage/>
+      <Snippet label="TS" lines={script} saysWritten/>
       <WorkingCode paths={[hideItemPath]}/>
       <Verdict aria-label="what pressing and pulling does">{verdict}</Verdict>
       <output aria-label="how the browser treats the item" className="paragraph">{how}</output>
