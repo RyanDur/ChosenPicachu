@@ -1,28 +1,18 @@
-import * as schema from 'schemawax';
 import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {survey} from '@components/DragSortableTable/model';
 import {cells} from '../Market';
+import {addressedOrder} from './addressedOrder';
 
 const columns = cells.measures.map(({name}) => name);
 
 const movable: readonly string[] = columns.filter((_, position) => not(survey.anchored(position, columns.length)));
 
-const namesIn = (written: string): string[] => written.split(',');
-
-const namesEachMovableOnce = (names: readonly string[]): boolean =>
-  names.length === movable.length && movable.every(name => names.includes(name));
-
-const decoder: schema.Decoder<string> = schema.string.andThen(written => {
-  if (not(namesEachMovableOnce(namesIn(written)))) {
-    throw new schema.DecoderError(`The address names each of ${movable.join(', ')} once, not ${written}`);
-  }
-  return written;
-});
+const decoder = addressedOrder.naming(movable);
 
 const name = 'demos-columns';
 
 const seatedFrom = (written: Maybe<string>): readonly string[] =>
-  written.map(namesIn).map(names => [columns[0], ...names, columns[columns.length - 1]]).orElse(columns);
+  written.map(addressedOrder.namesIn).map(names => [columns[0], ...names, columns[columns.length - 1]]).orElse(columns);
 
 const readKnown = (written: string): readonly string[] => seatedFrom(some(written));
 
