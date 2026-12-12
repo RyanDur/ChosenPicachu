@@ -62,7 +62,7 @@ const candlesOf = granularity => page.waitForResponse(response => {
   return address.pathname.endsWith('/candles') && address.searchParams.get('granularity') === String(granularity) && response.ok();
 }, {timeout: 30_000});
 const minuteCandles = candlesOf(60);
-await page.goto(`${site}demos/charts/candles/`);
+await page.goto(`${site}demos/charts/the-workspace/?demos-charts=candles`);
 await minuteCandles;
 for (const {period, granularity} of [{period: 'day', granularity: 3600}, {period: 'week', granularity: 21600}]) {
   const periodCandles = candlesOf(granularity);
