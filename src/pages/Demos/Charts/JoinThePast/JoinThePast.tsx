@@ -14,6 +14,7 @@ import {useControls} from '../../Controls';
 import {ConnectionChoice, FeedAnnounced, FeedProvider, MessagesAtTheStart} from '../OpenASocket';
 import {PastChoice} from './PastChoice';
 import {PastWorkingCode} from './PastWorkingCode';
+import {PastWaysCompared} from './PastWaysCompared';
 import {RequestWrittenChoice} from './RequestWrittenChoice';
 import {TheMinutes} from './TheMinutes';
 import {PastResult} from './PastResult';
@@ -45,10 +46,16 @@ const ThePastJoined: FC = () =>
     <p className="paragraph">A request has more ways to fail than a message has. It may never reach the exchange, the
       exchange may refuse it, or the answer may be something we cannot read. We write it in the railway style from
       part {chartsBook.ordinalOf(socketPart)}, and here the second track carries the reason.</p>
+    <p className="paragraph">The control below shows the same two ways, both in TypeScript and both with the same
+      decoder: one with AsyncResult, a value that arrives later as a success or a failure, and one with a promise of a
+      union type. In part {chartsBook.ordinalOf(socketPart)} the two ways came out about the same. Here the request can
+      fail for a reason, its answer arrives later, and we can stop it. The listings below show how each way handles all
+      three.</p>
     <ConnectionChoice/>
     <PastChoice/>
     <RequestWrittenChoice/>
     <TheMinutes/>
+    <PastWaysCompared/>
     <PastListing/>
     <PastWorkingCode/>
     <PastResult/>

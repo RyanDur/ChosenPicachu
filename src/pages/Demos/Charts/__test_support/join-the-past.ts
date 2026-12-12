@@ -37,6 +37,8 @@ export const joinThePast = {
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: written})),
   request: async (written: RequestPill): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('radio', {name: written}),
+  wayRow: async (way: 'With AsyncResult' | 'With TypeScript alone'): Promise<HTMLElement> =>
+    within(await theExhibit()).getByRole('row', {name: new RegExp(`^${way} `)}),
   bringTheNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),

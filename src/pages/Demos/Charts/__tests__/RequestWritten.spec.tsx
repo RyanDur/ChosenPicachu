@@ -70,4 +70,18 @@ describe('the request, written', () => {
       ['transport/refusals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/refusals.ts']
     ]);
   });
+
+  test('written with AsyncResult, marks its own row in the table that compares the two ways', async () => {
+    render(<TestApp at={thePastPage}/>);
+
+    expect(await joinThePast.wayRow('With AsyncResult')).toHaveAttribute('aria-current', 'true');
+    expect(await joinThePast.wayRow('With TypeScript alone')).not.toHaveAttribute('aria-current');
+  });
+
+  test('written with TypeScript alone, marks its own row in the table that compares the two ways', async () => {
+    render(<TestApp at={writtenAlone}/>);
+
+    expect(await joinThePast.wayRow('With TypeScript alone')).toHaveAttribute('aria-current', 'true');
+    expect(await joinThePast.wayRow('With AsyncResult')).not.toHaveAttribute('aria-current');
+  });
 });
