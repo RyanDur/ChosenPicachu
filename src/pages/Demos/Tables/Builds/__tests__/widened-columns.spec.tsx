@@ -4,7 +4,8 @@ import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {Trading} from '@pages/Demos/Market/Trading';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
-import {Aggregations} from '../Aggregations';
+import {liveTable} from '../__test_support/table';
+import {WidenedColumnsTable} from '../WidenedColumnsTable';
 
 const now = 1700000000000;
 const fourTrades = [
@@ -14,10 +15,10 @@ const fourTrades = [
   tradeFrame(50004, now, '0.01', 'bought')
 ];
 
-describe('the live aggregations', () => {
+describe('part 9’s table', () => {
   test('the fixed lookbacks hold their rows while the stream fills the cells', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at="/" feed={feed}><Trading><Aggregations/></Trading></TestApp>);
+    render(<TestApp at="/" feed={feed}><Trading><WidenedColumnsTable/></Trading></TestApp>);
     await feedIsSubscribed(feed);
     await aggregations.arrived();
     expect(aggregations.columns()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
@@ -39,7 +40,7 @@ describe('the live aggregations', () => {
 
   test('should tell a screen reader the number in a cell and which way a trade moved it', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at="/" feed={feed}><Trading><Aggregations/></Trading></TestApp>);
+    render(<TestApp at="/" feed={feed}><Trading><WidenedColumnsTable/></Trading></TestApp>);
     await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now));
     broadcast(feed, [tradeFrame(50002, now + 1000)]);
     await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toBe('2 up'));
@@ -47,11 +48,19 @@ describe('the live aggregations', () => {
 
   test('should mark every number a burst of trades moved, not only the number its last trade moved', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at="/" feed={feed}><Trading><Aggregations/></Trading></TestApp>);
+    render(<TestApp at="/" feed={feed}><Trading><WidenedColumnsTable/></Trading></TestApp>);
     await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now));
     broadcast(feed, [tradeFrame(50002, now + 1000, '0.01', 'bought'), tradeFrame(50003, now + 2000)]);
     await waitFor(() => expect(aggregations.spokenIn('this minute', 'sells')).toBe('2 up'));
 
     expect(aggregations.spokenIn('this minute', 'buys')).toBe('1 up');
+  });
+
+  test('should offer a resize handle on every column', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at="/" feed={feed}><Trading><WidenedColumnsTable/></Trading></TestApp>);
+    await feedIsSubscribed(feed);
+
+    expect(liveTable.columnsWithoutAResizeHandle()).toEqual([]);
   });
 });

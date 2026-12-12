@@ -1,7 +1,7 @@
 import {FC, useReducer} from 'react';
 import {render} from '@testing-library/react';
 import {Lookback, Measures, cells} from '@pages/Demos/Market';
-import {measuresFor} from '../../Aggregations/__test_support';
+import {measuresFor} from '../__test_support/measures';
 import {Column, DragSortable, useDragSortable} from '@components/DragSortableTable';
 import {arrangements} from '@components/DragSortableTable/model';
 import {arrangedView} from '@pages/Demos/Market';
