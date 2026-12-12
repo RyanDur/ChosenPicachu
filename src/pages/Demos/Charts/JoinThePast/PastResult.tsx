@@ -6,8 +6,7 @@ import {RequestWritten} from '../../ReaderSettings';
 import {thePast} from './the-past';
 
 const fetchedSays = (arrived: number, requestWritten: RequestWritten): string => {
-  const {fetchedCount, liveCount, meetAt} =
-    thePast.joined(thePast.seeds[requestWritten].fetched, arrived, requestWritten);
+  const {fetchedCount, liveCount, meetAt} = thePast.joined('fetched', requestWritten, arrived);
   const fetchedCandles = fetchedCount === 1 ? '1 fetched candle' : `${fetchedCount} fetched candles`;
   return fetchedCount === 0
     ? `The fetched candles have all left the drawing. All ${thePast.shown} candles are live.`
@@ -16,7 +15,7 @@ const fetchedSays = (arrived: number, requestWritten: RequestWritten): string =>
 };
 
 const notFetchedSays = (arrived: number, requestWritten: RequestWritten): string =>
-  `${thePast.joined(thePast.seeds[requestWritten]['not-fetched'], arrived, requestWritten).liveCount} live candles. Nothing before them has been `
+  `${thePast.joined('not-fetched', requestWritten, arrived).liveCount} live candles. Nothing before them has been `
   + 'fetched.';
 
 const WhatTheDrawingShows: FC = () => {

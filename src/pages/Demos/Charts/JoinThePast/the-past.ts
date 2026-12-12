@@ -58,7 +58,8 @@ const joinWith: Record<RequestWritten, typeof candles.mergeLive> = {
   'typescript-alone': historyWithTypeScriptAlone.mergeLive
 };
 
-const joined = (seed: readonly Candle[], arrived: number, requestWritten: RequestWritten): Joined => {
+const joined = (past: Past, requestWritten: RequestWritten, arrived: number): Joined => {
+  const seed = seeds[requestWritten][past];
   const liveCandles = liveCandlesFrom(arrived);
   const meetAt = maybe(liveCandles[0]).map(({openedAt}) => openedAt);
   const kept = joinWith[requestWritten](seed, liveCandles, thePeriod).slice(-shown);
