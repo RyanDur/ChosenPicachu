@@ -49,9 +49,8 @@ test('a reader opens the candles doorway on the workspace and comes back by the 
 
   await chartsPage(page).doorway('Candles').click();
   await expect(page).toHaveURL(/demos\/charts\/candles\/\?demos-charts=candles,price$/);
-  await partFoot(page).link('Next: 7. Pressure').click();
-  await partFoot(page).link('Next: 8. Pie').click();
-  await partFoot(page).link('Next: 9. The workspace').click();
+  await partFoot(page).link('Previous: 6. Price line').click();
+  await partFoot(page).link('Previous: 5. The workspace').click();
 
   await expect(page).toHaveURL(/demos\/charts\/the-workspace\/\?demos-charts=candles,price$/);
   await expect(chartsPage(page).doorway('Candles')).toBeAttached();
