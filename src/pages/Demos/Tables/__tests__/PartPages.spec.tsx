@@ -361,18 +361,6 @@ describe('the tables tab’s parts, each on its own page', () => {
     expect(tablesTab.titleShown(unanswered)).not.toBeInTheDocument();
   });
 
-  test('the tables tab should give the need its minutes, as 2 min', async () => {
-    render(<TestApp at={demosAt('tables')}/>);
-
-    expect(await tablesTab.minutesOf(theNeed)).toHaveTextContent(/^2 min$/);
-  });
-
-  test('the tables tab should give the sketch its minutes, as 3 min', async () => {
-    render(<TestApp at={demosAt('tables')}/>);
-
-    expect(await tablesTab.minutesOf(theSketch)).toHaveTextContent(/^3 min$/);
-  });
-
   test('should title the sketch’s page with its tab', async () => {
     render(<TestApp at={theSketchsPage}/>);
 
@@ -439,12 +427,6 @@ describe('the tables tab’s parts, each on its own page', () => {
     await tablesTab.partLink(theSlices);
 
     expect(tablesTab.titleShown(theStory)).not.toBeInTheDocument();
-  });
-
-  test('the tables tab should give the slices their minutes, as 2 min', async () => {
-    render(<TestApp at={demosAt('tables')}/>);
-
-    expect(await tablesTab.minutesOf(theSlices)).toHaveTextContent(/^2 min$/);
   });
 
   test('should title the slices’ page with its tab', async () => {
@@ -776,12 +758,6 @@ describe('the tables tab’s parts, each on its own page', () => {
     render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
     expect(await demoPage.findTitle(theStoreStory)).toBeInTheDocument();
-  });
-
-  test('should give the part Watch the market live its minutes on the tables tab, as 9 min', async () => {
-    render(<TestApp at={demosAt('tables')}/>);
-
-    expect(await tablesTab.minutesOf(theLiveTable)).toHaveTextContent(/^9 min$/);
   });
 
   test('should title the part Watch the market live with its tab', async () => {

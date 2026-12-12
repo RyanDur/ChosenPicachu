@@ -13,7 +13,6 @@ export type DragSortPart = {
   readonly group: DragSortGroup;
   readonly name: string;
   readonly says: string;
-  readonly minutes: number;
   readonly address: string;
 };
 
@@ -24,7 +23,6 @@ const listItemThatDrags: DragSortPart = {
   name: 'A list item that drags',
   says: 'One attribute lets the browser lift an item. This part shows what the browser does with it before we write ' +
     'any script.',
-  minutes: 6,
   address: tabAddress
 };
 
@@ -32,7 +30,6 @@ const whereItMayLand: DragSortPart = {
   group: 'What the browser already does',
   name: 'Where it may land',
   says: dragSortPartListings['where-it-may-land'].description,
-  minutes: 2,
   address: `${tabAddress}where-it-may-land/`
 };
 
@@ -40,7 +37,6 @@ const theOrderChanges: DragSortPart = {
   group: 'What the browser already does',
   name: 'The order changes',
   says: dragSortPartListings['the-order-changes'].description,
-  minutes: 2,
   address: `${tabAddress}the-order-changes/`
 };
 
@@ -48,7 +44,6 @@ const makingRoom: DragSortPart = {
   group: 'What we build on it',
   name: 'Making room: as we hover, or on the drop',
   says: dragSortPartListings['making-room'].description,
-  minutes: 3,
   address: `${tabAddress}making-room/`
 };
 
@@ -56,7 +51,6 @@ const theItemLeftBehind: DragSortPart = {
   group: 'What we build on it',
   name: 'The item left behind: keep it or hide it',
   says: dragSortPartListings['the-item-left-behind'].description,
-  minutes: 2,
   address: `${tabAddress}the-item-left-behind/`
 };
 
@@ -64,7 +58,6 @@ const slidingTheNeighbors: DragSortPart = {
   group: 'What we build on it',
   name: 'Sliding the neighbors',
   says: dragSortPartListings['sliding-the-neighbors'].description,
-  minutes: 2,
   address: `${tabAddress}sliding-the-neighbors/`
 };
 
@@ -72,7 +65,6 @@ const theSameMovesFromTheKeyboard: DragSortPart = {
   group: 'The keyboard',
   name: 'The same moves from the keyboard',
   says: dragSortPartListings['the-same-moves-from-the-keyboard'].description,
-  minutes: 2,
   address: `${tabAddress}the-same-moves-from-the-keyboard/`
 };
 

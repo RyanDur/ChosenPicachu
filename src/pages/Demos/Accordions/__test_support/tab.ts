@@ -37,7 +37,7 @@ export const accordionsTab = {
     userEvent.click(explanation.linkNamed(explanation.opener(await explanation.part(part)), name)),
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
   partsIndex: partsIndex.find,
-  size: (): Promise<HTMLElement> => screen.findByText(/^Six parts, about \d+ minutes\.$/),
+  size: (): Promise<HTMLElement> => screen.findByText(/^Six parts$/),
   writtenInOf: (exhibit: HTMLElement): string[] =>
     within(within(exhibit).getAllByRole('list')[0]).getAllByRole('listitem').map(mark => mark.textContent),
   htmlAlone: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'An accordion in HTML alone'}),

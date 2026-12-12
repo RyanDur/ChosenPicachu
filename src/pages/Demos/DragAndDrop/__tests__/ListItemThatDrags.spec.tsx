@@ -52,10 +52,19 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
     expect(partsIndex.currentIn(await partsIndex.find())).toHaveAccessibleName('A list item that drags');
   });
 
-  test('should say on its tab that its seven parts take about nineteen minutes', async () => {
+  test('should count its seven parts alone on its tab, with no time', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await demoPage.findSays('Seven parts, about 19 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Seven parts')).toBeInTheDocument();
+  });
+
+  test('should give a list item that drags its name, with no time beside it', async () => {
+    render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+    const entry = partsIndex.entryOf(await partsIndex.find(), 'A list item that drags');
+
+    expect(entry).toHaveTextContent(/^A list item that drags/);
+    expect(entry).not.toHaveTextContent(/\d+ min/);
   });
 
   test('should lead back to the z-index tab', async () => {

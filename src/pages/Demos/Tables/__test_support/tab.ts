@@ -13,7 +13,7 @@ type Headers = {
 
 const tabsOpening = /^This tab is about how a feature gets built/;
 
-const sizeLine = /^Nine parts, about \d+ minutes\.$/;
+const sizeLine = /^Nine parts$/;
 
 const traderToldUs = {name: 'What the trader told us'};
 const whatTheTraderTold = (): HTMLElement => screen.getByRole('region', traderToldUs);
@@ -68,11 +68,6 @@ export const tablesTab = {
   partsIn: async (group: string): Promise<(string | null)[][]> =>
     within(await screen.findByRole('list', {name: group}, untilTheTablesTabRenders)).getAllByRole('link')
       .map(anchor => [computeAccessibleName(anchor), anchor.getAttribute('href')]),
-  minutesOf: async (name: string): Promise<HTMLElement> => {
-    const parts = await screen.findByRole('navigation', {name: 'Parts'}, untilTheTablesTabRenders);
-    const [entry] = within(parts).getAllByRole('listitem').filter(item => within(item).queryByRole('link', {name}));
-    return within(entry).getByRole('time');
-  },
   titles: (name: string, level?: number): HTMLElement[] => screen.queryAllByRole('heading', {name, level}),
   titlesIn: (page: HTMLElement): (string | null)[] =>
     within(page).getAllByRole('heading', {level: 2}).map(heading => heading.textContent),

@@ -21,14 +21,7 @@
 .parts-index-entry {
   --entry-room: var(--base);
 
-  position: relative;
   padding-block: var(--entry-room);
-
-  .minutes {
-    position: absolute;
-    inset-block-start: calc(var(--entry-room) + var(--title-reach));
-    inset-inline-end: 0;
-  }
 
   .says {
     margin-block-start: var(--base-x-0_5);
@@ -37,7 +30,6 @@
 
 .parts-index-link {
   display: inline-flex;
-  margin-inline-end: var(--base-x-7);
 }
 
 @media (pointer: coarse) {

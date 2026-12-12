@@ -59,30 +59,6 @@ describe('the table tutorials, each on its own page', () => {
     expect(tablesTab.recipeShown('Widen a column')).not.toBeInTheDocument();
   });
 
-  test('should give the tutorial Order the rows by a measure its minutes on the tables tab, as 9 min', async () => {
-    render(<TestApp at={demosAt('tables')}/>);
-
-    expect(await tablesTab.minutesOf('Order the rows by a measure')).toHaveTextContent(/^9 min$/);
-  });
-
-  test('should give the tutorial Move a column its minutes on the tables tab, as 7 min', async () => {
-    render(<TestApp at={demosAt('tables')}/>);
-
-    expect(await tablesTab.minutesOf('Move a column')).toHaveTextContent(/^7 min$/);
-  });
-
-  test('should give the tutorial Move a row its minutes on the tables tab, as 4 min', async () => {
-    render(<TestApp at={demosAt('tables')}/>);
-
-    expect(await tablesTab.minutesOf('Move a row')).toHaveTextContent(/^4 min$/);
-  });
-
-  test('should give the tutorial Widen a column its minutes on the tables tab, as 10 min', async () => {
-    render(<TestApp at={demosAt('tables')}/>);
-
-    expect(await tablesTab.minutesOf('Widen a column')).toHaveTextContent(/^10 min$/);
-  });
-
   test('a tutorial’s page should show the live table, then only that tutorial', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 
 const findExpand = (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Expand', expanded: false});
 
-const sizeLine = /^Eight parts, about \d+ minutes\.$/;
+const sizeLine = /^Eight parts$/;
 
 export const zIndexTab = {
   opening: (): Promise<HTMLElement> => screen.findByText(/^A z-index moves a box/),

@@ -16,7 +16,6 @@ export const tablesListed: readonly PartsGroup[] = [
       ...tableTutorials.all().map(tutorial => ({
         to: tableTutorials.addressOf(tutorial),
         name: tableTutorials.nameOf(tutorial),
-        minutes: tableTutorials.minutesOf(tutorial),
         says: tableTutorials.saysOf(tutorial)
       }))
     ]

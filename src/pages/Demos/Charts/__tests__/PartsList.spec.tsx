@@ -42,22 +42,23 @@ describe('the charts parts list', () => {
     expect(outOfReadingOrder([await chartsDesk.size(), index, await drawTheChart.opening()])).toEqual([]);
   });
 
-  test('should say on its tab that the five parts take about 33 minutes', async () => {
+  test('should count its five parts alone on its tab, with no time', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(await demoPage.findSays('Five parts, about 33 minutes.')).toBeInTheDocument();
+    expect(await demoPage.findSays('Five parts')).toBeInTheDocument();
   });
 
-  test('should give the workspace its minutes, as 11 min', async () => {
+  test('should give the workspace its name, with no time beside it', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
     const entry = partsIndex.entryOf(await partsIndex.find(), 'The workspace');
 
-    expect(explanation.saying(entry, '11 min')).toBeInTheDocument();
+    expect(entry).toHaveTextContent(/^The workspace/);
+    expect(entry).not.toHaveTextContent(/\d+ min/);
   });
 
   test('should say under the buckets part what it is about', async () => {
