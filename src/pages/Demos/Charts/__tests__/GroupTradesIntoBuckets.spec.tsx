@@ -344,6 +344,7 @@ describe('the working code', () => {
   const tally = ['Charts/tally.ts', repository.file('src/pages/Demos/Charts/tally.ts')];
   const shapes = ['Charts/shapes.ts', repository.file('src/pages/Demos/Charts/shapes.ts')];
   const bar = ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')];
+  const bucketPlaces = ['Charts/bucket-places.ts', repository.file('src/pages/Demos/Charts/bucket-places.ts')];
 
   test('links the files behind the line’s steps to GitHub', async () => {
     render(<TestApp at={theBucketsPage}/>);
@@ -362,6 +363,7 @@ describe('the working code', () => {
     expect(await groupTradesIntoBuckets.workingCode()).toEqual([
       candles,
       ['Candles/candle-shapes.ts', repository.file('src/pages/Demos/Charts/Candles/candle-shapes.ts')],
+      bucketPlaces,
       shapes,
       bar
     ]);
@@ -374,6 +376,8 @@ describe('the working code', () => {
       candles,
       tally,
       ['Pressure/pressure-shapes.ts', repository.file('src/pages/Demos/Charts/Pressure/pressure-shapes.ts')],
+      ['Pressure/Pressure.tsx', repository.file('src/pages/Demos/Charts/Pressure/Pressure.tsx')],
+      bucketPlaces,
       shapes,
       bar
     ]);

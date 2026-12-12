@@ -189,9 +189,10 @@ export const BucketsListing: FC = () => {
     price: () =>
       <WorkingCode paths={[candlesSource.path, sparklineSource.path, handDrawnSource.path, lineFigurePath]}/>,
     candles: () =>
-      <WorkingCode paths={[candlesSource.path, candleShapesSource.path, shapesSource.path, barPath]}/>,
-    pressure: () => <WorkingCode paths={[candlesSource.path, tallySource.path, pressureSource.path, shapesSource.path,
-      barPath]}/>,
+      <WorkingCode paths={[candlesSource.path, candleShapesSource.path, bucketPlacesSource.path, shapesSource.path,
+        barPath]}/>,
+    pressure: () => <WorkingCode paths={[candlesSource.path, tallySource.path, pressureSource.path,
+      pressureChartSource.path, bucketPlacesSource.path, shapesSource.path, barPath]}/>,
     pie: () => <WorkingCode paths={[candlesSource.path, tallySource.path, pieSource.path, pieWedgesPath]}/>
   })}
   </>;
