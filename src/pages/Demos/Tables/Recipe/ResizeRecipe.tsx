@@ -246,9 +246,9 @@ const WidenSteps: FC = () => {
             wide, and the minimum grows with it.</Says>
           <Says>This part’s table also wears the class <code className="monospaced">widened-columns</code>, and that
             class’s own sheet replaces those sizes. It gives every column its own share and leaves lookback the rest.
-            At a desk it holds the table between 58rem and 64rem wide, so vwap’s 12% is at most 77px, narrower than a
-            price of five digits and cents, so it opens cut short, and the trader has a reason to reach for the handle.
-            Under a finger it holds the table at least 91.5rem wide.</Says>
+            At a desk the table takes the exhibit’s width, so how much of a price shows depends on the screen: where
+            vwap’s 12% is narrower than a price of five digits and cents, it opens cut short, and the trader has a
+            reason to reach for the handle. Under a finger it holds the table at least 91.5rem wide.</Says>
           {ledgerCodes[world]}
         </Reveal>
       </Step>
