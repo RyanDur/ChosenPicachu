@@ -71,7 +71,7 @@ const CandlesShaped: FC = () => <Piece>
     lines.blank,
     ...carve.unit(candlesticksSource, 'const {candles, bodies')
   ]}/></PieceCode>
-  <PieceNote when="Runs each time a trade arrives."><code className="monospaced">Candles</code> works out every shape
+  <PieceNote when="Runs each time the chart draws."><code className="monospaced">Candles</code> works out every shape
     from the trades and hands them to <code className="monospaced">Candlesticks</code> through <code
     className="monospaced">ShapedCandles</code>, a {contextTaught}. <code className="monospaced">Candlesticks</code> reads
     them there with <code className="monospaced">useContext</code> and draws.</PieceNote>
@@ -83,7 +83,7 @@ const PressureShaped: FC = () => <Piece>
     lines.blank,
     ...carve.unit(pressureBarsSource, 'const {pressures, bars')
   ]}/></PieceCode>
-  <PieceNote when="Runs each time a trade arrives."><code className="monospaced">Pressure</code> works out every bar
+  <PieceNote when="Runs each time the chart draws."><code className="monospaced">Pressure</code> works out every bar
     from the trades and hands them to <code className="monospaced">PressureBars</code> through <code
     className="monospaced">ShapedPressure</code>, a {contextTaught}. <code className="monospaced">PressureBars</code> reads
     them there with <code className="monospaced">useContext</code> and draws.</PieceNote>
