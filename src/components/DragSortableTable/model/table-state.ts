@@ -61,6 +61,8 @@ export type Settling = {
   readonly drift: Drift;
 };
 
+export type Resized = {readonly column: string; readonly shares: ColumnWidths};
+
 type Sizing =
   | {readonly stage: 'keyed'; readonly column: string; readonly from: number}
   | {
@@ -114,6 +116,11 @@ const endSizing = ({sizing, ...state}: TableState): TableState =>
     .mBind(({column, from}) => maybe(state.widths).mBind(widths => maybe(widths[column]))
       .map((share): TableState => shares.wholePercent(share) === shares.wholePercent(from) ? state : {...state, report: {about: 'share', name: column, share}}))
     .orElse(state);
+
+const resized = (before: TableState, after: TableState): Maybe<Resized> =>
+  maybe(after.report)
+    .mBind(report => report !== before.report && report.about === 'share' ? some(report.name) : nothing())
+    .mBind(column => maybe(after.widths).map((shares): Resized => ({column, shares})));
 
 const ownSizing = (state: TableState, column: string): Maybe<Sizing> =>
   maybe(state.sizing).mBind(sizing => sizing.column === column ? some(sizing) : nothing());
@@ -287,6 +294,7 @@ export const tableState = {
   measure,
   awaken,
   widthsOf,
+  resized,
   tradeBy,
   grip,
   pointerHolder,
