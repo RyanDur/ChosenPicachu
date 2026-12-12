@@ -23,6 +23,7 @@ const ways: readonly Way[] = [{
 export const WaysCompared: FC = () => {
   const {checksWritten} = useControls();
   return <table className="ways-compared card hairline-outline rounded-corners">
+    <caption className="off-screen">The two ways, compared</caption>
     <thead>
       <tr>
         <th scope="col" className="way-cell caption uppercase">The way</th>

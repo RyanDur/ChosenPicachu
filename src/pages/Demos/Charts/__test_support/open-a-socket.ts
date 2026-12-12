@@ -55,6 +55,8 @@ export const openASocket = {
   connection: (connection: ConnectionPill): Promise<HTMLElement> => radioNamed(connection),
   chooseChecks: async (written: ChecksPill): Promise<void> => userEvent.click(await radioNamed(written)),
   checks: (written: ChecksPill): Promise<HTMLElement> => radioNamed(written),
+  waysCompared: async (): Promise<HTMLElement> =>
+    within(await theExhibit()).getByRole('table', {name: 'The two ways, compared'}),
   wayRow: async (way: 'With Maybe' | 'With TypeScript alone'): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('row', {name: new RegExp(`^${way} `)}),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
