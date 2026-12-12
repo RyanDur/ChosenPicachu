@@ -1,0 +1,33 @@
+import {render} from '@testing-library/react';
+import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
+import {demosAt} from '@pages/Demos/__test_support';
+import {tablesTab} from '@pages/Demos/Tables/__test_support';
+
+describe('the tables tab’s own page', () => {
+  test('should open on what the tab is about', async () => {
+    render(<TestApp at={demosAt('tables')}/>);
+
+    expect(await tablesTab.findTabsOpening()).toHaveTextContent(/^This tab is about how a feature gets built\./);
+  });
+
+  test('should name no feature above the trader’s quote', async () => {
+    render(<TestApp at={demosAt('tables')}/>);
+
+    expect(await tablesTab.featuresNamedAboveTheQuote()).toEqual([]);
+  });
+
+  test('should say once what the tab builds on', async () => {
+    render(<TestApp at={demosAt('tables')}/>);
+
+    expect(await tablesTab.everyBuildsOn()).toHaveLength(1);
+  });
+
+  test('should take the reader from what the tab builds on to the charts tab', async () => {
+    render(<TestApp at={demosAt('tables')}/>);
+
+    await tablesTab.followFromBuildsOn('charts tab');
+
+    expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(demosAt('charts'));
+  });
+});

@@ -38,7 +38,7 @@ export const PartPage: FC<{readonly part: TablePart}> = ({part}) => {
   const Part = parts[part];
   const {previous, next} = tablesBookNeighbors.of(part);
   const place = `${demoTab.names[DemoTopics.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
-  return <ThePart value={{heading: name, headingId: `${part}-heading`, place, previous, next}}><PartSection>
+  return <ThePart value={{heading: name, headingId: tableParts.headingIdOf(part), place, previous, next}}><PartSection>
     {opensTheTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader
       about their day, and they tell us what gets in their way. We find the needs in what they said, write a story from
       those needs, and build the story in pieces. After each piece we put the table in front of the trader again.</p>}

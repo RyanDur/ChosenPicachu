@@ -13,6 +13,15 @@ type Headers = {
 
 const tabsOpening = /^This tab is about how a feature gets built/;
 
+const featureWords = /\b(drag\w*|resiz\w*|sort\w*|widen\w*|move[sd]?|moving|order\w*)\b/i;
+
+const textsIn = (node: Node): Text[] => node instanceof Text ? [node] : [...node.childNodes].flatMap(textsIn);
+
+const comesBefore = (text: Text, quote: HTMLElement): boolean =>
+  (quote.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_PRECEDING) === Node.DOCUMENT_POSITION_PRECEDING;
+
+const buildsOnName = {name: 'What this tab builds on'};
+
 const sizeLine = /^Nine parts$/;
 
 const traderToldUs = {name: 'What the trader told us'};
@@ -44,10 +53,6 @@ export const tablesTab = {
   titleShown: (name: string): HTMLElement | null => screen.queryByRole('heading', {name}),
   exhibitShown: (name: string): HTMLElement | null => screen.queryByRole('region', {name}),
   recipe,
-  features: (): HTMLElement => screen.getByRole('region', {name: 'let’s build this feature'}),
-  featureLinks: (): (string | null)[][] =>
-    within(screen.getByRole('region', {name: 'let’s build this feature'})).getAllByRole('link')
-      .map(anchor => [computeAccessibleName(anchor), anchor.getAttribute('href')]),
   partLink,
   follow: async (name: string): Promise<void> => userEvent.click(await link(name)),
   implementationLink: (): Promise<HTMLElement> => screen.findByRole('link', {name: 'the implementation'}),
@@ -57,13 +62,27 @@ export const tablesTab = {
       .queryByRole('link', {name}),
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
   tabsOpening: (): HTMLElement | null => screen.queryByText(tabsOpening),
+  findTabsOpening: (): Promise<HTMLElement> => screen.findByText(tabsOpening, {}, untilTheTablesTabRenders),
+  featuresNamedAboveTheQuote: async (): Promise<string[]> => {
+    const tab = await screen.findByRole('region', {name: 'Tables'}, untilTheTablesTabRenders);
+    const quote = await within(tab).findByRole('blockquote', {}, untilTheTablesTabRenders);
+    const indexes = within(tab).queryAllByRole('navigation');
+    return textsIn(tab)
+      .filter(text => comesBefore(text, quote))
+      .filter(text => not(indexes.some(index => index.contains(text))))
+      .map(text => text.data)
+      .filter(words => featureWords.test(words));
+  },
+  everyBuildsOn: async (): Promise<HTMLElement[]> =>
+    screen.findAllByRole('region', buildsOnName, untilTheTablesTabRenders),
+  followFromBuildsOn: async (name: string): Promise<void> =>
+    userEvent.click(within(await screen.findByRole('region', buildsOnName, untilTheTablesTabRenders))
+      .getByRole('link', {name})),
   tabsOpeningInPart: (title: string): boolean =>
     screen.getByRole('region', {name: title}).contains(screen.getByText(tabsOpening)),
   tabsOpeningLeads: (title: string): boolean =>
     (screen.getByText(tabsOpening).compareDocumentPosition(screen.getByRole('heading', {name: title}))
       & Node.DOCUMENT_POSITION_FOLLOWING) === Node.DOCUMENT_POSITION_FOLLOWING,
-  opening: (): Promise<HTMLElement> =>
-    screen.findByText(/^A table of live trades is the hardest thing on this site/, {}, untilTheTablesTabRenders),
   size: (): Promise<HTMLElement> => screen.findByText(sizeLine, {}, untilTheTablesTabRenders),
   partsIn: async (group: string): Promise<(string | null)[][]> =>
     within(await screen.findByRole('list', {name: group}, untilTheTablesTabRenders)).getAllByRole('link')
@@ -80,7 +99,7 @@ export const tablesTab = {
   traderSaid: (): HTMLElement => within(whatTheTraderTold()).getByRole('blockquote'),
   needsStated: (): HTMLElement[] => within(whatTheTraderTold()).getAllByRole('definition'),
   whatTheTraderToldShown: (): HTMLElement | null => screen.queryByRole('region', traderToldUs),
-  buildsOn: (): HTMLElement => screen.getByRole('region', {name: 'What this tab builds on'}),
+  buildsOn: (): HTMLElement => screen.getByRole('region', buildsOnName),
   columnScriptShown: (): HTMLElement | null => maybe(screen.queryByRole('region', {name: 'Move a column'}))
     .map(part => within(part).queryByRole('figure', {name: listingHeadings.script}))
     .orNull(),

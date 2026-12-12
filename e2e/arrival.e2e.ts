@@ -20,8 +20,10 @@ const theSamePlace = 2;
 const backAndForwardReturnTheReader = async (
   page: Page, otherTab: string, arrivedOnTheOtherTab: Locator
 ): Promise<void> => {
-  await page.goto('demos/tables/#features-asked-for');
-  await expect(page.getByRole('region', {name: 'let’s build this feature'})).toBeFocused();
+  const theSlices = page.getByRole('heading', {level: 2, name: 'Slice the design into stories'});
+  await page.goto('demos/tables/#station-6');
+  await expect(page).toHaveURL(/\/demos\/tables\/the-slices\/#the-slices-heading$/);
+  await expect(theSlices).toBeInViewport();
   const atTheTutorial = await settledScrollY(page);
   await clickWhereItIs(page, page.getByRole('navigation', {name: 'demos'}).getByRole('link', {name: otherTab}));
   await expect(arrivedOnTheOtherTab).toBeAttached();
@@ -29,7 +31,7 @@ const backAndForwardReturnTheReader = async (
 
   await page.goBack();
 
-  await expect(page.getByRole('table', {name: 'the features'})).toBeAttached();
+  await expect(theSlices).toBeAttached();
   await expect.poll(async () => Math.abs(await documentScrollY(page) - atTheTutorial))
     .toBeLessThanOrEqual(theSamePlace);
 
