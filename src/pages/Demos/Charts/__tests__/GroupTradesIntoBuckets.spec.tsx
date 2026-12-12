@@ -123,7 +123,7 @@ describe('the group trades into buckets part', () => {
       + 'for each bucket of time.')).toBeInTheDocument();
   });
 
-  test('is the fourth of the nine chart parts', async () => {
+  test('is the fourth of the five chart parts', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
     expect(await groupTradesIntoBuckets.place()).toHaveTextContent('Charts · part 4 of 5');
