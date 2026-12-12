@@ -41,9 +41,9 @@ const sharesWorded = (shares: readonly ColumnShare[]): string =>
 
 const said = (told: TableTold) => ({
   sharesOr: (nothingYet: string): string => maybe(told.shares).map(sharesWorded).orElse(nothingYet),
-  measuredOr: <NothingYet>(nothingYet: NothingYet, axes: readonly Axis[]): string | NothingYet =>
+  measuredOr: (nothingYet: string, axes: readonly Axis[]): string =>
     maybe(told.measured).mBind(measure => axes.includes(measure.axis) ? some(measure) : nothing())
-      .map<string | NothingYet>(measured).orElse(nothingYet),
+      .map(measured).orElse(nothingYet),
   reportOr: (nothingYet: string): string => maybe(told.report).orElse(nothingYet)
 });
 
