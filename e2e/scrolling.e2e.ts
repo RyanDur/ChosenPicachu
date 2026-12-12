@@ -49,12 +49,6 @@ test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow'
     expect(await topOf(tabs)).toBe(where);
   });
 
-  test('an address that names the features asked for takes the keyboard to them', async ({page}) => {
-    await page.goto('demos/tables/#features-asked-for');
-
-    await expect(page.getByRole('region', {name: 'let’s build this feature'})).toBeFocused();
-  });
-
   test('the wheel moves the page, and an open Feedback dialog holds it still', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
     await siteFrame(page).hydrated();

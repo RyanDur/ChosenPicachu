@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {outOfReadingOrder} from '@__test_support/reading-order';
-import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {tableTutorials} from '@pages/Demos/Tables/tutorial-pages';
@@ -30,14 +30,12 @@ describe('the tables parts list', () => {
     ]);
   });
 
-  test('should come after the size line, and before the opening and let’s build this feature', async () => {
+  test('should come after the size line, and before the tab’s opening', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     const index = await partsIndex.list();
 
-    expect(outOfReadingOrder([await tablesTab.size(), index, await tablesTab.opening(),
-      await demoPage.findTitle('let’s build this feature')]))
-      .toEqual([]);
+    expect(outOfReadingOrder([await tablesTab.size(), index, await tablesTab.findTabsOpening()])).toEqual([]);
   });
 
   test('should say under the tutorial Order the rows by a measure what its part is about', async () => {

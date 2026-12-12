@@ -32,7 +32,7 @@ describe('the table’s exhibit', () => {
   test('the tables tab should show no table', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab.opening();
+    await tablesTab.findTabsOpening();
 
     expect(aggregations.shown()).not.toBeInTheDocument();
   });
@@ -187,14 +187,6 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Next: 2. Sketch a design from the need', demosAt('tables/the-sketch', '?demos-world=vanilla')]
       ]);
     });
-
-  test('the tables tab should lead to the need’s page instead of showing what the trader told us', async () => {
-    render(<TestApp at={demosAt('tables')}/>);
-
-    await tablesTab.partLink(theNeed);
-
-    expect(tablesTab.whatTheTraderToldShown()).not.toBeInTheDocument();
-  });
 
   test('should title the need’s page with its tab', async () => {
     render(<TestApp at={theNeedsPage}/>);
@@ -847,12 +839,12 @@ describe('a link saved to a story when it was on the tables tab', () => {
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/menu', '?demos-charts=candles,price'));
   });
 
-  test('should land at the features on the tables tab when it points to their station, without the story', async () => {
+  test('should land on the slices’ heading, where the features are listed, when it points to their station', async () => {
     const old = demosAt('tables', '?world=vanilla&living=still');
     render(<TestApp at={`${old}#station-6`}/>);
 
-    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables', '?demos-world=vanilla'));
-    expect(appAddress.fragment()).toBe('#features-asked-for');
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-slices', '?demos-world=vanilla'));
+    expect(appAddress.fragment()).toBe('#the-slices-heading');
   });
 
   test('should open the part page of a build station it points to, with the dials', async () => {

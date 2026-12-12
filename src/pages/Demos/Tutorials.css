@@ -49,10 +49,6 @@
       }
     }
 
-    .clue {
-      min-width: 18ch;
-    }
-
     .cell-heading {
       display: none;
     }

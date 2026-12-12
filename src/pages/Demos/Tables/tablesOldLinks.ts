@@ -7,7 +7,6 @@ import {Asked, retiredChoices} from './retired-choices';
 import {tableTutorials, Tutorial} from './tutorial-pages';
 import {TablePart, tableParts} from './part-pages';
 import {livingStories} from './living-stories';
-import {featuresPlace} from './features-place';
 
 const tellers = new Map<string, TablePart>([
   [livingStories.ids.still, 'the-still-table'],
@@ -24,7 +23,8 @@ type StationPlace = Omit<Path, 'search'>;
 const stationed = new Map<string, StationPlace>([
   ...tableParts.inOrder.map((part, index): [string, StationPlace] =>
     [`#${stations.idOf(index + 1)}`, {pathname: tableParts.addressOf(part), hash: ''}]),
-  [`#${stations.idOf(tableParts.count + 1)}`, {pathname: tableParts.tabAddress, hash: `#${featuresPlace.id}`}]
+  [`#${stations.idOf(tableParts.count + 1)}`,
+    {pathname: tableParts.addressOf('the-slices'), hash: `#${tableParts.headingIdOf('the-slices')}`}]
 ]);
 
 const pageForNamedTutorial = (asked: Asked, hash: string): Maybe<Path> => {

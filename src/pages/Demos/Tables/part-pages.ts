@@ -50,6 +50,7 @@ export const tableParts = {
   }),
   tabAddress,
   addressOf,
+  headingIdOf: (part: TablePart): string => `${part}-heading`,
   placeOf,
   numbered,
   shownAt: (pathname: string): Maybe<TablePart> => maybe(inOrder.find(part => pathname === addressOf(part))),

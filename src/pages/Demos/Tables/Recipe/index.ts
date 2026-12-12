@@ -4,7 +4,6 @@ export {ColumnListings} from './ColumnListings';
 export {RowOpening} from './RowOpening';
 export {RowRecipe} from './RowRecipe';
 export {ResizeRecipe} from './ResizeRecipe';
-export {FeaturesAskedFor} from './FeaturesAskedFor';
 export {StartWithTheNeed} from './StartWithTheNeed';
 export {DesignAsk} from './DesignAsk';
 export {TablesStories} from './TablesStories';
