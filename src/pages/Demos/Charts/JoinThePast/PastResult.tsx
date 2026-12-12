@@ -39,6 +39,7 @@ export const PastResult: FC = () => {
         is counted twice. The dashed boxes are those. The drawing then keeps the newest {thePast.shown}, so the oldest
         candles leave from the left as new ones arrive.</p>
       : <p className="paragraph">Until the past is fetched, the drawing holds only live candles.</p>}
+    <p className="paragraph">Both ways send the same request, make the same four checks and keep the same candles.</p>
     {pastFetched
       ? <ResultLine label="In this drawing:">the fetched candles and the live trades are made up. At first, two of the
         fetched candles cover minutes the live trades also cover, so the join has something to drop.</ResultLine>
