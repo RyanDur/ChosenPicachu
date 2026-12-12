@@ -571,9 +571,10 @@ const PieStory: FC = () =>
         <StepHeading title="Print each share"/>
         <Words>
           <Want>A circle without numbers is only an impression. The trader wants the split in figures.</Want>
-          <Says>The legend prints each share as a whole percentage, in its wedge’s color. It rounds every share but
-            the last, and the last is what is left of 100, so the figures always add up to 100. The caption says what
-            the pie is: the size traded on each side, up to the last {capWritten} trades.</Says>
+          <Says>The legend prints each share in its wedge’s color, as the whole percentages <DemoLink
+            to={`${chartsBook.address(chartsBook.drawTheChart)}?demos-builds=pie`}>part {chartsBook
+              .ordinalOf(chartsBook.drawTheChart)}</DemoLink> explains. The caption says what the pie is: the size
+            traded on each side, up to the last {capWritten} trades.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
