@@ -1,4 +1,5 @@
 import {within} from '@testing-library/react';
+import {is, not} from '@ryandur/sand';
 import {computeAccessibleName} from 'dom-accessibility-api';
 
 const kindOf = (paragraph: HTMLElement): string => /^(Never runs|Runs|Written|Changes)\b/.test(paragraph.textContent)
@@ -11,14 +12,14 @@ const numbersIn = (holder: HTMLElement): string[] =>
 const writtenForThisPage = 'Written for this page, not taken from the site’s code.';
 
 const isAListing = (figure: HTMLElement): boolean =>
-  within(figure).queryAllByRole('figure').length === 0 && within(figure).queryAllByRole('code').length > 0;
+  not(within(figure).queryAllByRole('figure').length) && is(within(figure).queryAllByRole('code').length);
 
 const inReadingOrder = (first: HTMLElement, second: HTMLElement): number =>
   first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 
 const readAs = (element: HTMLElement): string => {
   if (element.textContent === writtenForThisPage) return 'Written for this page';
-  return within(element).queryByRole('link', {name: /on GitHub$/}) ? 'a listing from the site' : 'a listing';
+  return is(within(element).queryByRole('link', {name: /on GitHub$/})) ? 'a listing from the site' : 'a listing';
 };
 
 export const listings = {
