@@ -41,6 +41,22 @@ for (const stage of tableWorlds.stages) {
       await expect(table.sortMenu('trades')).toBeVisible();
       await expect(table.resizeHandle('trades')).toHaveAccessibleName('resize trades');
     });
+
+    test('resizes under a new finger after a column move took the held header out of the page', async ({page, browserName}) => {
+      test.skip(browserName !== 'chromium', 'only Chromium\'s DevTools protocol gives each finger its own pointer id');
+      const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
+      const first = await table.fingerOnHandle('trades', 1);
+      await table.columnHeader('trades').focus();
+      await page.keyboard.press('ArrowRight');
+      await first.lift();
+      const before = await table.announcedShare('sells');
+
+      const second = await table.fingerOnHandle('sells', 2);
+      await second.carryTo(60);
+      await second.lift();
+
+      await expect.poll(() => table.announcedShare('sells')).toBeGreaterThan(before);
+    });
   });
 
   test.describe(`a mouse, in ${stage.name}`, {tag: '@desktop'}, () => {
