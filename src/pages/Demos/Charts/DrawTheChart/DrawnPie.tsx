@@ -208,12 +208,12 @@ export const DrawnPie: FC = () => {
       shows all of it. The second runs from zero up to a half turn. Nothing here is a path worked out from sine and
       cosine, so the browser can turn each piece to its new angle when a trade changes the split. Only the small push
       that parts the wedges uses them.</p>
-    <p className="paragraph">We tried other ways first. A conic gradient, a background that sweeps color around a
-      point, paints the split, but a painted background has no parts: nothing to label, nothing for a test to find,
-      nothing to give a class. An SVG arc carries a flag that flips when the arc passes half the circle. A flag can’t
-      move gradually, so a split that crosses half jumps. A dashed stroke on a circle can move gradually, but only by
-      changing its dash, and this site moves things only by transform and opacity. A rotation is one angle, and a
-      transition can move it smoothly without rebuilding the shape.</p>
+    <p className="paragraph">We tried other ways first. A conic gradient, a background that sweeps color around a point,
+      paints the split, but as one background, with no wedge of its own for a class to dress or a transform to turn. An
+      SVG arc carries a flag that flips when the arc passes half the circle. A flag can’t move gradually, so a split
+      that crosses half jumps. A dashed stroke on a circle can move gradually, but only by changing its dash, and this
+      site moves things only by transform and opacity. A rotation is one angle, and a transition can move it smoothly
+      without rebuilding the shape.</p>
     <p className="paragraph">The percentages above and below the drawing are whole numbers. The bought share is
       rounded, and the sold share is whatever is left of 100, so the two always add up to 100.</p>
   </section>;
