@@ -13,9 +13,9 @@ describe('the reader’s choices a frame hears', () => {
     expect(choicesMessage.heard(told).map(({ordered}) => ordered).orNull()).toBe('volume,descending');
   });
 
-  test('should not be heard when the ordering it carries is not the table’s', () => {
+  test('should be heard with an ordering the table refuses, which only the ordered frame reads', () => {
     const told = {type: 'readerChose', chose: {widths: 'sized', numbers: 'market', ordered: 'lookback,descending'}};
 
-    expect(choicesMessage.heard(told).isNothing).toBe(true);
+    expect(choicesMessage.heard(told).map(({widths}) => widths).orNull()).toBe('sized');
   });
 });

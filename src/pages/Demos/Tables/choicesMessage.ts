@@ -2,7 +2,6 @@ import * as schema from 'schemawax';
 import {maybe, Maybe} from '@ryandur/sand';
 import {NumbersShown, readerSettings, Widths} from '../ReaderSettings';
 import {columnOrder} from './columnOrder';
-import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
 
 export type ReaderChoices = {
@@ -23,7 +22,7 @@ const message: schema.Decoder<Chose> = schema.object({
         widths: readerSettings.decoders['demos-widths'],
         numbers: readerSettings.decoders['demos-numbers']
       },
-      optional: {columns: columnOrder.decoder, rows: rowOrder.decoder, ordered: orderedBy.decoder}
+      optional: {columns: columnOrder.decoder, rows: rowOrder.decoder, ordered: schema.string}
     })
   }
 });
