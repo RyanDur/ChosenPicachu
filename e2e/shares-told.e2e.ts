@@ -39,6 +39,23 @@ for (const stage of tableWorlds.stages) {
       await expect(tableWorlds.widenedToldLine(page, 'The shares the table holds:')).toHaveText(everyShareAddingUp);
     });
 
+    test('trade width between a dragged column and its neighbor, and the rest stay', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
+      await table.dragEdge('vwap', {by: 20, moves: 5});
+      await expect(shares).toHaveText(everyShareAddingUp);
+      const before = await sharesIn(shares);
+
+      await table.dragEdge('vwap', {by: 40, moves: 5});
+
+      await expect.poll(async () => gainOf('vwap', before, await sharesIn(shares))).toBeGreaterThan(0);
+      await expect.poll(async () => {
+        const after = await sharesIn(shares);
+        return toTenths(gainOf('vwap', before, after) + gainOf('change', before, after));
+      }).toBe(0);
+      await expect.poll(async () => untradedMoved(before, await sharesIn(shares))).toBe(0);
+    });
+
     test('trade two points between a column and its neighbor on an arrow, and the rest stay', async ({page}) => {
       const table = await tableWorlds.opened(page, stage);
       const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
