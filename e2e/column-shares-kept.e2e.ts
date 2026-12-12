@@ -1,4 +1,4 @@
-import {expect, Page} from '@playwright/test';
+import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {Stage, tableWorlds} from './__test_support';
 
@@ -12,6 +12,15 @@ const widenedByAnArrow = async (page: Page, stage: Stage) => {
   await page.keyboard.press('ArrowRight');
   await expect(page).toHaveURL(/demos-shares=/);
   return table;
+};
+
+const vwapFloorByKeys = async (context: BrowserContext, stage: Stage): Promise<number> => {
+  const keyed = await tableWorlds.opened(await context.newPage(), stage);
+  await keyed.narrowByKeys('vwap', 40);
+  const floor = await keyed.announcedShare('vwap');
+  await keyed.narrowByKeys('vwap', 1);
+  await expect(keyed.resizeHandle('vwap')).toHaveAccessibleName(`resize vwap, ${floor}%`);
+  return floor;
 };
 
 for (const stage of tableWorlds.stages) {
@@ -68,10 +77,7 @@ for (const stage of tableWorlds.stages) {
     });
 
     test('opens a link whose share is below a column\'s floor raised to the floor the keyboard stops at', async ({page, context}) => {
-      const keyed = await tableWorlds.opened(await context.newPage(), stage);
-      await keyed.narrowByKeys('vwap', 40);
-      await expect(keyed.resizeHandle('vwap')).not.toHaveAccessibleName('resize vwap, 12%');
-      const floor = await keyed.announcedShare('vwap');
+      const floor = await vwapFloorByKeys(context, stage);
 
       const table = await tableWorlds.opened(page, {...stage, at: `${stage.at}&${vwapBelowItsFloor}`});
 
@@ -80,10 +86,12 @@ for (const stage of tableWorlds.stages) {
   });
 
   test.describe(`a desk link opened on a phone, in ${stage.name}`, {tag: '@iPhone'}, () => {
-    test('raises vwap’s share to the room its header’s controls take', async ({page}) => {
+    test('raises vwap’s share to the floor the keyboard stops at', async ({page, context}) => {
+      const floor = await vwapFloorByKeys(context, stage);
+
       const table = await tableWorlds.opened(page, linked);
 
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName(/^resize vwap, (9|[1-9]\d)%$/);
+      await expect(table.resizeHandle('vwap')).toHaveAccessibleName(`resize vwap, ${floor}%`);
     });
   });
 }
