@@ -495,6 +495,16 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=candles'));
     });
 
+    test('should send the reader to part 4’s candles, where Bar is told', async () => {
+      const story = await candlesStory();
+      await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
+
+      await demoPage.followIn(story, 'Group trades into buckets, and let the script set the numbers part');
+
+      expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
+      expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=candles'));
+    });
+
     test('should send the reader to the workspace’s axes, where the candles’ axes are told', async () => {
       const story = await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
@@ -1204,12 +1214,12 @@ describe('the links to other tabs', () => {
     expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(`${Paths.demos}z-index/why-the-popover-wins/`);
   });
 
-  test('should cite Why the popover wins twice, on the candles chart’s page', async () => {
+  test('should cite Why the popover wins once, on the candles chart’s page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(2);
+    expect(demoPage.linksNamedIn(demoPage.wholePage(), 'Why the popover wins')).toHaveLength(1);
   });
 
   test('takes the reader from a cite of Why the popover wins to that part, on the candles chart’s page', async () => {
