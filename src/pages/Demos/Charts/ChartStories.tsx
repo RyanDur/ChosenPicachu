@@ -113,7 +113,6 @@ const PriceStory: FC = () =>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
-            ...carve.unit(periodMenuSource, 'const spoken'), lines.blank,
             ...carve.between(periodMenuSource, '  const {periodOf, choosePeriod}', '  const period = periodOf(kind);')
           ]}/>
         </Codes>
