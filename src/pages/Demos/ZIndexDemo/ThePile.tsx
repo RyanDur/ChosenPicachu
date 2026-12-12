@@ -1,5 +1,4 @@
 import {FC, Fragment, useId} from 'react';
-import {not} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {carve, exhibitSteps, Line, lines, Snippet} from '../Recipe';
@@ -8,20 +7,17 @@ import {Card, CardLines} from './pile-lines';
 import {pileCode} from './pile-code';
 import {PileLines} from './PileLines';
 import {Step, usePile} from './usePile';
+import {Flow, pileSteps} from './pile-steps';
 import {Exhibit, ExhibitFoot, Verdict} from '../Exhibit';
 import sheet from './ThePile.css?sample';
 import './ZIndexDemo.css';
 import './ThePile.css';
-
-type Flow = Extract<Step, 'block' | 'inline'>;
 
 const {names} = pileCode;
 const steps: Choice<Step>[] = exhibitSteps.numbered([
   {words: 'Block', value: 'block'}, {words: 'Inline', value: 'inline'},
   {words: 'Overlap', value: 'overlap'}, {words: 'Z-index', value: 'z-index'}
 ]);
-const flows: readonly Step[] = ['block', 'inline'];
-const flowing = (step: Step): step is Flow => flows.includes(step);
 const cardsToRaise: Choice<RaisedCard>[] = inOrder.raisedCards.map(value => ({words: names[value], value}));
 
 const stories: Record<Step, string> = {
@@ -78,11 +74,11 @@ export const ThePile: FC = () => {
       </section>
       <p className="paragraph">{stories[step]}</p>
       <section className="beside">
-        <PileLines saysWritten={not(flowing(step))}/>
-        <Snippet label="CSS" lines={flowing(step) ? flowRules[step] : rulesShown(raised)} saysWritten={flowing(step)}/>
+        <PileLines/>
+        <Snippet label="CSS" lines={pileSteps.flowing(step) ? flowRules[step] : rulesShown(raised)} saysWritten={pileSteps.flowing(step)}/>
         <p className="paragraph">{hints[step]}</p>
       </section>
-      {flowing(step)
+      {pileSteps.flowing(step)
         ? <section className="beside">
           <p className="caption uppercase" id={drawingName}>What the browser draws</p>
           <section className={classes.of('flow-drawing', step === 'inline' && 'along-a-line lines-for-padded-boxes')}
