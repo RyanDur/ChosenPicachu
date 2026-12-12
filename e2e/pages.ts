@@ -52,7 +52,7 @@ export const pages: readonly SitePage[] = [
     name: 'tables',
     path: 'demos/tables/',
     ready: 'main',
-    loaded: page => page.getByRole('heading', {level: 2, name: 'let’s build this feature'}),
+    loaded: page => page.getByRole('heading', {level: 2, name: 'Start with the need'}),
     budgeted: true
   },
   {

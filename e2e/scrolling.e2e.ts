@@ -25,7 +25,7 @@ test('going back shows the link the reader left from', {
 test.describe('a keyboard and a mouse', {tag: ['@desktop', '@iPadSidewaysWindow', '@iPadUprightWindow']}, () => {
   test('Page Down moves the page straight after it arrives', async ({page}) => {
     await page.goto('demos/tables/');
-    const opening = page.getByRole('heading', {name: 'let’s build this feature'});
+    const opening = page.getByRole('heading', {level: 2, name: 'Start with the need'});
     await expect(opening).toBeVisible();
     const before = await topOf(opening);
 
