@@ -242,7 +242,8 @@ describe('the table that compares the two ways', () => {
 
     expect(await openASocket.wayTold('With Maybe')).toEqual([
       'With Maybe',
-      'The checks read top to bottom as one chain. The trade stays inside the Maybe, and map is the one way to reach it.',
+      'The checks read top to bottom as one chain. The first starts the Maybe, and each check after it reaches the ' +
+      'value through mBind, which runs only while the Maybe holds one.',
       'New words to read: Maybe, attempt, map and mBind.'
     ]);
   });
