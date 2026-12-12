@@ -306,6 +306,7 @@ describe('the listing of the fetch and the join', () => {
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbase-history.ts'],
       ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
       ['transport/http.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/http.ts'],
+      ['transport/refusals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/refusals.ts'],
       ['transport/decoded.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/decoded.ts']
     ]);
   });
