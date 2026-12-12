@@ -7,7 +7,7 @@ export type Stage = {name: string; at: string; holder: (page: Page) => Locator |
 
 const tablesCard = (page: Page) => {
   const card = page.getByRole('region', {name: 'live aggregations'});
-  const vanillaFrameShown = page.getByTitle(/, in vanilla$/);
+  const vanillaFrameShown = card.getByTitle('the living table, in vanilla');
   const vanillaFrame = vanillaFrameShown.contentFrame();
   return {
     card,
@@ -21,6 +21,11 @@ const tablesCard = (page: Page) => {
 const columnFrame = (page: Page) => {
   const vanillaFrame = page.getByTitle('the table whose columns move, in vanilla').contentFrame();
   return {vanillaFrame, vanillaTable: vanillaFrame.getByRole('table')};
+};
+
+const menuFrame = (page: Page) => {
+  const vanillaFrameShown = page.getByTitle('the table ordered by a measure, in vanilla');
+  return {vanillaFrameShown, vanillaFrame: vanillaFrameShown.contentFrame()};
 };
 
 const stages: readonly Stage[] = [
@@ -43,7 +48,7 @@ const columnPartInReact: Stage = {
 const menuPartInVanilla: Stage = {
   name: 'vanilla',
   at: '/ChosenPicachu/demos/tables/menu/?demos-world=vanilla',
-  holder: page => tablesCard(page).vanillaFrame
+  holder: page => menuFrame(page).vanillaFrame
 };
 
 const menuPart: readonly Stage[] = [
@@ -100,6 +105,7 @@ export const tableWorlds = {
   stagesWith,
   card: tablesCard,
   columnFrame,
+  menuFrame,
   opened,
   columnPart,
   columnPartInReact,
