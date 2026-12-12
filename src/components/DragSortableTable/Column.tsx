@@ -10,6 +10,7 @@ export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, cla
   const width = useTableRead(tableReads.widthOfColumn(column));
 
   return <th {...th}
+    data-column={column}
     className={classes.of(className, ...looks.headerCell, ...looks.headerNeeds(false, width))}
     scope="col"
     aria-label={data.label}

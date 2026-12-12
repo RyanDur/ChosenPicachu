@@ -78,6 +78,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   };
 
   return <th {...th}
+    data-column={column}
     className={classes.of(
       className, ...looks.headerCell, ...looks.headerNeeds(movable, width),
       ...looks.motionStates(carried, settlingFrom, shoved))}

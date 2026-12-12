@@ -6,7 +6,6 @@ export {sortMenus} from './menus';
 export {wireParts} from './parts';
 export {moveReport} from './report';
 export {columnWidths} from './resize';
-export {captured} from './captured';
 export {numberCell} from './number-cell';
 export {frameRows} from './rows';
 export {settle} from './settle';
