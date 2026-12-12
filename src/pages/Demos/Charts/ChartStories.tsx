@@ -186,8 +186,9 @@ const CandlesStory: FC = () =>
           <Says>The same <DemoLink to={workspaceAt} heading={sameAxesHeadingId}><code
             className="monospaced">Axes</code></DemoLink> labels its prices and marks its time, as on the price
             line.</Says>
-          <Says>Candles works out every shape from the trades and hands them to Candlesticks
-            through <code className="monospaced">ShapedCandles</code>, a
+          <Says>React is the library this site’s script is written in, and a component is a function that writes a
+            piece of the page, both as taught in the z-index part <PartLink part="why-the-popover-wins"/>. Candles
+            works out every shape from the trades and hands them to Candlesticks through <code className="monospaced">ShapedCandles</code>, a
             React <PartTermLink part="lets-build-this-feature">context</PartTermLink>. Candlesticks reads them there and
             draws.</Says>
           <Says><ClassGloss/> Each candle’s group wears the class <code className="monospaced">candle</code>.</Says>
