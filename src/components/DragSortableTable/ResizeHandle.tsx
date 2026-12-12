@@ -43,7 +43,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
       });
     }}
     onPointerMove={held ? followed : undefined}
-    onPointerUp={held ? release : undefined}
-    onPointerCancel={held ? release : undefined}
-    onLostPointerCapture={held ? release : undefined}/>;
+    onPointerUp={release}
+    onPointerCancel={release}
+    onLostPointerCapture={release}/>;
 };
