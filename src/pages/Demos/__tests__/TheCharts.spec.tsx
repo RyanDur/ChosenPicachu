@@ -1217,6 +1217,16 @@ describe('the links to other tabs', () => {
     expect(await appAddress.movedOnFrom(chartPageAt('price'))).toBe(`${Paths.demos}z-index/why-the-popover-wins/`);
   });
 
+  test('takes the reader from the candles chart’s React gloss to the z-index part that teaches it', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('candles')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+
+    await demoPage.followFirst('Why the popover wins');
+
+    expect(await appAddress.movedOnFrom(chartPageAt('candles'))).toBe(`${Paths.demos}z-index/why-the-popover-wins/`);
+  });
+
   test('should cite Why the popover wins once, on the pressure chart’s page', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('pressure')} feed={feed}/>);
