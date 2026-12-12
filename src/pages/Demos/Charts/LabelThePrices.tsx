@@ -7,7 +7,7 @@ import {DemoTopics} from '@pages/Demos';
 import {carve, lines, Mdn, Snippet} from '../Recipe';
 import {maybeTaughtAt} from './maybe-taught';
 import {pressureDefinedAt} from './pressure-defined';
-import {axesHeadingId} from './axesHeading';
+import {axesHeadingId} from './axesHeadingId';
 import priceSource from './PriceChart/PriceChart.tsx?sample';
 import axesSource from './Axes/Axes.tsx?sample';
 import axisExtentSource from './Axes/axisExtent.ts?sample';
