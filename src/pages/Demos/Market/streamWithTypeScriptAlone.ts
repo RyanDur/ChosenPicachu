@@ -7,14 +7,14 @@ import {FeedTrouble, Subscription} from './exchange';
 import {batchedPerFrame} from './frameBatch';
 import {MarketAction, marketActions} from './marketActions';
 
-export type Connection = 'opening' | 'open' | 'stopped';
+type SocketState = 'opening' | 'open' | 'stopped';
 
 type ConnectionChange = {readonly type: 'opened'} | {readonly type: 'stopped'};
 
 const opened = (): ConnectionChange => ({type: 'opened'});
 const stopped = (): ConnectionChange => ({type: 'stopped'});
 
-const connectionAfter = (connection: Connection, {type}: ConnectionChange): Connection =>
+const connectionAfter = (connection: SocketState, {type}: ConnectionChange): SocketState =>
   connection === 'stopped' || type === 'stopped' ? 'stopped' : 'open';
 
 type Dispatch = (action: MarketAction) => void;
@@ -32,7 +32,7 @@ type Opened = {socket: WebSocket; product: string};
 
 const streamOn = ({socket, product}: Opened, paints: Paints, dispatch: Dispatch, onTrouble: Trouble) => {
   const arriving = batchedPerFrame(paints, dispatch);
-  const connection = store<Connection, ConnectionChange>({slice: {initial: 'opening', reduce: connectionAfter}});
+  const connection = store<SocketState, ConnectionChange>({slice: {initial: 'opening', reduce: connectionAfter}});
   socket.addEventListener('open', () => {
     connection.dispatch(opened());
     socket.send(coinbase.subscribeTo(product));
@@ -43,7 +43,7 @@ const streamOn = ({socket, product}: Opened, paints: Paints, dispatch: Dispatch,
     if (track.kind === 'passed') arriving.hold(track.held);
   });
   socket.addEventListener('close', () => {
-    const closed: Record<Connection, () => void> = {
+    const closed: Record<SocketState, () => void> = {
       opening: () => {
         dispatch(marketActions.feedFailed());
         onTrouble({type: 'handshakeRefused'});
