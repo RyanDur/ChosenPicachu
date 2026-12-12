@@ -1,3 +1,4 @@
-import {chartsBook} from './charts-book';
+import {createPath} from 'react-router';
+import {firstPart} from './first-part';
 
-export const pressureDefinedAt = `${chartsBook.address(chartsBook.drawTheChart)}?demos-builds=pressure`;
+export const pressureDefinedAt = createPath(firstPart.building('pressure'));

@@ -4,7 +4,7 @@ import {retiring} from '../retiring';
 import type {Mover} from '../movers';
 import {chartKinds} from './chart-kinds';
 import {chartsBook} from './charts-book';
-import {firstPartBuilding} from './first-part-building';
+import {firstPart} from './first-part';
 import {oldChartPages} from './old-chart-pages';
 
 const oldChartPage = (pathname: string): Maybe<ChartKind> =>
@@ -13,6 +13,6 @@ const oldChartPage = (pathname: string): Maybe<ChartKind> =>
 export const chartsOldLinks: Mover = {
   movedFrom: (pathname, _decoded, hash) => pathname === oldChartPages.firstPart
     ? some({pathname: chartsBook.address(chartsBook.drawTheChart), search: '', hash})
-    : oldChartPage(pathname).map(firstPartBuilding),
+    : oldChartPage(pathname).map(firstPart.building),
   retired: retiring({})
 };
