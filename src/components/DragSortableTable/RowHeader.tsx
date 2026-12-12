@@ -10,7 +10,7 @@ import './motion.css';
 
 export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; label: string}> = ({column, row, label, className, ...th}) => {
   const dispatch = useTableDispatch();
-  const {onRowMoved, onRowLanded} = useBodyEvents();
+  const {onRowMoved, onRowLanded, onRowCarriedHome} = useBodyEvents();
   const order = useTableRead(tableReads.order);
   const columnCarried = useTableRead(tableReads.columnHeld(column));
   const carried = useTableRead(tableReads.rowHeld(row));
@@ -28,6 +28,9 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
 
   const landed = (landing: readonly string[]): void => {
     maybe(onRowLanded).map(tellLanded => tellLanded({row, standing: landing}));
+  };
+  const carriedHome = (): void => {
+    maybe(onRowCarriedHome).map(tellCarriedHome => tellCarriedHome({row, standing}));
   };
   const nudged = (to: number, heights: PixelSizes): void =>
     dispatch(tableActions.rowWalkedTo({row, label}, to, heights, standing));
@@ -47,7 +50,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
     travel.eager(survey.rowUnder(standing, held.survey), row, neighbor => beside(neighbor, held.survey))(moving);
   };
   const release = (): void => {
-    drag.mBind(held => tableState.rowLanding(held, standing)).map(landed);
+    drag.map(held => tableState.rowLanding(held, standing).either(landed, carriedHome));
     settling.map(settled => dispatch(tableActions.dropped({axis: 'row', held: row}, settled, {name: label, order: standing})));
   };
 

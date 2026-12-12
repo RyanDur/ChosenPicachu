@@ -7,7 +7,7 @@ export {Row} from './Row';
 export {Body} from './Body';
 export {DragSortable} from './DragSortable';
 export {useDragSortable} from './useDragSortable';
-export type {BodyEvents, ColumnLanded, ColumnMoved, HeaderEvents, RowLanded, RowMoved, Sorted} from './tableContexts';
+export type {BodyEvents, ColumnLanded, ColumnMoved, HeaderEvents, RowCarriedHome, RowLanded, RowMoved, Sorted} from './tableContexts';
 export {ResizeHandle} from './ResizeHandle';
 export {SortMenu} from './SortMenu';
 export {useTableRead} from './useTableRead';

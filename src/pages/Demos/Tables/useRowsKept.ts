@@ -1,15 +1,17 @@
 import {useCallback, useEffect} from 'react';
 import {useLocation} from 'react-router';
-import {RowLanded, RowMoved} from '@components/DragSortableTable';
+import {not} from '@ryandur/sand';
+import {RowCarriedHome, RowLanded, RowMoved} from '@components/DragSortableTable';
 import {arrangements} from '@components/DragSortableTable/model';
-import {useMarketDispatch} from '../Market/Trading';
+import {useMarketDispatch, useMarketRead} from '../Market/Trading';
 import {useReaderArrived} from './useReaderArrived';
 import {useRowOrder} from './useRowOrder';
 import {useRowsTraversed} from './useRowsTraversed';
 
 export const useRowsKept = () => {
   const dispatch = useMarketDispatch();
-  const {order, keepLanding} = useRowOrder();
+  const {order, keepLanding, keepCarriedHome} = useRowOrder();
+  const sort = useMarketRead(({arrangement}) => arrangement.sort);
 
   const {key} = useLocation();
   const arrived = useReaderArrived();
@@ -24,6 +26,11 @@ export const useRowsKept = () => {
 
   return {
     moved: ({row, to, standing}: RowMoved) => dispatch(arrangements.rowMoved(row, to, standing)),
-    landed: ({standing: landing}: RowLanded) => keepLanding(landing)
+    landed: ({standing: landing}: RowLanded) => keepLanding(landing),
+    carriedHome: ({standing}: RowCarriedHome) => {
+      if (not(sort)) {
+        keepCarriedHome(standing);
+      }
+    }
   };
 };
