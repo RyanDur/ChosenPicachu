@@ -34,9 +34,16 @@ const streamOn = ({socket, product}: Opened, paints: Paints, dispatch: Dispatch,
   const arriving = batchedPerFrame(paints, dispatch);
   const connection = store<SocketState, ConnectionChange>({slice: {initial: 'opening', reduce: connectionAfter}});
   socket.addEventListener('open', () => {
-    connection.dispatch(opened());
-    socket.send(coinbase.subscribeTo(product));
-    dispatch(marketActions.feedOpened());
+    const opens: Record<SocketState, () => void> = {
+      opening: () => {
+        connection.dispatch(opened());
+        socket.send(coinbase.subscribeTo(product));
+        dispatch(marketActions.feedOpened());
+      },
+      open: () => undefined,
+      stopped: () => undefined
+    };
+    opens[connection.state]();
   });
   socket.addEventListener('message', event => {
     const track = coinbaseWithTypeScriptAlone.decodeTrade(event.data);
