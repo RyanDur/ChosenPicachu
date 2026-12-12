@@ -43,6 +43,7 @@ import {CarriedLink} from '@navigation/carried-link';
 
 const pastPart = chartsBook.joinThePast;
 const workspaceAt = chartsBook.address(chartsBook.theWorkspace);
+const bucketsCandlesAt = `${chartsBook.address(chartsBook.groupTradesIntoBuckets)}?demos-builds=candles`;
 const workspaceName = chartsBook.names[chartsBook.theWorkspace].toLowerCase();
 const socketPart = chartsBook.openASocket;
 const bucketsPart = chartsBook.groupTradesIntoBuckets;
@@ -184,7 +185,7 @@ const CandlesStory: FC = () =>
           <Says>Prices are placed by the same proportion the price line uses, with the highest high at the top and the
             lowest low at the bottom. Across the chart, <code className="monospaced">bucketPlaces.of</code> gives each
             candle an equal place, as <DemoLink
-            to={`${chartsBook.address(bucketsPart)}?demos-builds=candles`}>part {chartsBook
+            to={bucketsCandlesAt}>part {chartsBook
               .ordinalOf(bucketsPart)}</DemoLink> shows.</Says>
           <Says>The same <DemoLink to={workspaceAt} heading={axesHeadingId}><code
             className="monospaced">Axes</code></DemoLink> labels its prices and marks its time, as on the price
@@ -202,9 +203,8 @@ const CandlesStory: FC = () =>
             wears <code className="monospaced">sell-side</code>, shared classes that set a side’s colors. The body
             wears <code className="monospaced">side-face</code> and the wall <code className="monospaced">side-wall</code>, so the shared style sheet paints
             them, and the wick wears <code className="monospaced">drawn</code>, which gives it its charcoal stroke.</Says>
-          <Says><code className="monospaced">Bar</code> is a component, a function that writes a piece of the page, as
-            taught in the z-index part <PartLink part="why-the-popover-wins"/>. It draws the wall first, then what the
-            candle puts inside it, here the wick, then the body on top, so the wick shows over the wall.</Says>
+          <Says><code className="monospaced">Bar</code> draws each shape, as the <DemoLink to={bucketsCandlesAt}>{
+            `${chartsBook.names[bucketsPart]} part`}</DemoLink> shows.</Says>
           <Says>The body and the wall each start as a square one unit on a side, and the wick as a line one unit
             tall. <code className="monospaced">shapes.placed</code> gives every shape four custom properties: where the
             shape starts across, where its foot sits, how wide it is and how tall. A custom property is a value set by
