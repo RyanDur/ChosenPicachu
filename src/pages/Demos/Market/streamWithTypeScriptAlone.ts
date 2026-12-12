@@ -1,6 +1,7 @@
 import {matchOn} from '@ryandur/sand';
 import {store} from '@components/store';
 import type {Paints} from '@page';
+import {Checked, checked} from './checked';
 import {coinbase} from './coinbase';
 import {coinbaseWithTypeScriptAlone} from './coinbaseWithTypeScriptAlone';
 import {FeedTrouble, Subscription} from './exchange';
@@ -21,15 +22,20 @@ const stopped = (): ConnectionChange => ({type: 'stopped'});
 const connectionAfter = (_connection: Connection, {type}: ConnectionChange): Connection =>
   type === 'opened' ? 'open' : 'stopped';
 
-export const streamWithTypeScriptAlone = (
-  {address, product}: Subscription,
-  paints: Paints,
-  dispatch: (action: MarketAction) => void,
-  onTrouble: (trouble: FeedTrouble) => void
-): () => void => {
+type Dispatch = (action: MarketAction) => void;
+type Trouble = (trouble: FeedTrouble) => void;
+
+const socketAt = (address: string): Checked<WebSocket> => {
+  try {
+    return checked.passed(new WebSocket(address));
+  } catch {
+    return checked.failed;
+  }
+};
+
+const streamOn = (socket: WebSocket, product: string, paints: Paints, dispatch: Dispatch, onTrouble: Trouble) => {
   const arriving = batchedPerFrame(paints, dispatch);
   const connection = store<Connection, ConnectionChange>({slice: {initial: 'opening', reduce: connectionAfter}});
-  const socket = new WebSocket(address);
   socket.addEventListener('open', () => {
     connection.dispatch(opened());
     socket.send(coinbase.subscribeTo(product));
@@ -58,4 +64,19 @@ export const streamWithTypeScriptAlone = (
     arriving.discard();
     socket.close();
   };
+};
+
+export const streamWithTypeScriptAlone = (
+  {address, product}: Subscription,
+  paints: Paints,
+  dispatch: Dispatch,
+  onTrouble: Trouble
+): () => void => {
+  const socket = socketAt(address);
+  if (socket.kind === 'failed') {
+    dispatch(marketActions.feedFailed());
+    onTrouble({type: 'handshakeRefused'});
+    return () => undefined;
+  }
+  return streamOn(socket.value, product, paints, dispatch, onTrouble);
 };

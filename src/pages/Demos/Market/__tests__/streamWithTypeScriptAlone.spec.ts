@@ -67,6 +67,13 @@ describe('the socket, written with TypeScript alone', () => {
     expect(types()).toEqual(['feedFailed']);
   });
 
+  test('should tell a refused handshake when the address is not one a socket can open', () => {
+    const {told, types} = aStream('ftp://exchange.test');
+
+    expect(told).toEqual([{type: 'handshakeRefused'}]);
+    expect(types()).toEqual(['feedFailed']);
+  });
+
   test('should tell nothing when the page closes the connection itself', async () => {
     const hungUp: Client[] = [];
     server.use(coinbase.addEventListener('connection', ({client}) => {
