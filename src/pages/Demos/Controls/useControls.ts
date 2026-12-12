@@ -1,9 +1,11 @@
+import {useLocation} from 'react-router';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {Placement, unplaced} from '@banners';
 import {
   Address, ChartKind, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
   Position, readerSettings, Track, Widths, NumbersShown, World, Worn
 } from '../ReaderSettings';
+import {movers} from '../movers';
 
 export type Settings = Placement & {
   world: World;
@@ -80,6 +82,8 @@ const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
 });
 
 export const useControls = (): Controls => {
-  const {keep, ...address} = useDecodedSearchParams(readerSettings.decoders, defaults);
+  const {pathname} = useLocation();
+  const implied = movers.reduce((choices, mover) => ({...choices, ...mover.choicesImpliedAt(pathname)}), defaults);
+  const {keep, ...address} = useDecodedSearchParams(readerSettings.decoders, implied);
   return {...settingsFrom(address), change: next => keep(addressFrom(next))};
 };

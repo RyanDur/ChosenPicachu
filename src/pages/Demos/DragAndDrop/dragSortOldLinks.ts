@@ -101,5 +101,6 @@ export const dragSortOldLinks: Mover = {
       .or(() => whereTheDialsLead(decoded))
       .or(() => topOfTheTabFor(hash));
   },
+  choicesImpliedAt: () => ({}),
   retired: retiring({[key]: retiredPace, [motionKey]: retiredMotion, [originKey]: retiredOrigin})
 };
