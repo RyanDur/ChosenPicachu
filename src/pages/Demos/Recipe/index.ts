@@ -5,6 +5,7 @@ export {CountedSteps} from './CountedSteps';
 export {foldLook} from './foldLook';
 export {foldBarLook} from './foldBarLook';
 export {foldCardLook} from './foldCardLook';
+export {pieceNoteLook} from './pieceNoteLook';
 export {StepTally} from './StepTally';
 export {Tell} from './Tell';
 export {Steps} from './Steps';

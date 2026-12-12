@@ -1,7 +1,8 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage} from '@pages/Demos/__test_support';
+import {listings} from '@pages/Demos/Recipe/__test_support';
 import {openASocket} from '@pages/Demos/Charts/__test_support';
 
 const theSocketPage = chartPageAt('open-a-socket');
@@ -59,5 +60,24 @@ describe('the three checks, written with TypeScript alone', () => {
     await openASocket.bringTheNextMessage(6);
 
     expect(await openASocket.trace()).toHaveTextContent(/^the newest message: parsed as JSON → is not a match → nothing$/);
+  });
+
+  test('list their own script, the two tracks and the switch between them before Open', async () => {
+    render(<TestApp at={writtenAlone}/>);
+    await openASocket.place();
+
+    expect(listings.steps(listings.headed(demoPage.part('Open a socket'), 'Script · what it means, and when it runs'))
+      .map(([step]) => step)).toEqual([
+      'The two tracks',
+      'The switch between the tracks',
+      'Open',
+      'Subscribe',
+      'Receive',
+      'Check 1',
+      'Check 2',
+      'Check 3',
+      'Fail',
+      'Stop'
+    ]);
   });
 });
