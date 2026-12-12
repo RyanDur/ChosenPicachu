@@ -126,9 +126,10 @@ const CssListing: FC = () =>
         '@property --turn {', '  syntax: \'<angle>\';', '  inherits: true;', '  initial-value: 0deg;', '}',
         '@property --swing {', '  syntax: \'<angle>\';', '  inherits: true;', '  initial-value: -180deg;', '}'
       ])}/></PieceCode>
-      <PieceNote when={neverChanges}>Gives each custom property the markup sets a type and a starting value: the turn
-        and the swing are angles, and the push out from the center is two lengths. Before the markup sets them, a wedge
-        sits unturned at the center.</PieceNote>
+      <PieceNote when={neverChanges}><code className="monospaced">@property</code> is a rule that gives a custom
+        property a type and a starting value. Here it gives one to each the markup sets: the turn and the swing are
+        angles, and the push out from the center is two lengths. Before the markup sets them, a wedge sits unturned at
+        the center.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="CSS" lines={listingLines.plain([
