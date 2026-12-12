@@ -83,7 +83,8 @@ export const DeskListing: FC = () =>
         first arrives, the page is already drawn, made when the site was built, and its script hasn’t run yet.
         Choosing a period needs the script, so until then the button is disabled: <code
         className="monospaced">useHydrated()</code> answers false until the page’s script first runs, and true from
-        then on. The menu is built from three components, functions that each write a piece of the page: <code
+        then on. The menu is built from three components, functions that each write a piece of the page, as the
+        same part teaches: <code
         className="monospaced">Menu</code> writes a menu, <code className="monospaced">Entry</code> an li, one item of
         a list, and <code className="monospaced">Item</code> a button. <ClassGloss/> <code className="monospaced">Menu</code> leaves its own look to whatever draws it,
         so <code className="monospaced">PeriodMenu</code> gives it three of the site’s shared classes, <code
