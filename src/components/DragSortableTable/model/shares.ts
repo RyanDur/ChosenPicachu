@@ -64,7 +64,10 @@ const sought = ({fromX, pxPerShare}: Grip, clientX: number): number => (clientX 
 
 const width = (share: number): `${number}%` => `${share}%`;
 
-const wholePercent = (share: number): number => Math.round(share);
+// a share traded away and back, or measured from pixels, can land a float's hair off a half percent
+const withoutFloatNoise = (share: number): number => Math.round(share * 1e9) / 1e9;
+
+const wholePercent = (share: number): number => Math.round(withoutFloatNoise(share));
 
 const resizeLabel = (column: string, share: Maybe<number>): string =>
   share.either(named => `resize ${column}, ${wholePercent(named)}%`, () => `resize ${column}`);
