@@ -12,14 +12,14 @@ export type TableAction =
   | {readonly type: 'measured'; readonly widths: ColumnWidths; readonly floors: ColumnWidths}
   | {readonly type: 'awoken'; readonly widths: ColumnWidths; readonly floors: ColumnWidths}
   | {readonly type: 'tradedBy'; readonly column: string; readonly neighbor: string; readonly delta: number}
-  | {readonly type: 'gripped'; readonly column: string; readonly grip: Grip; readonly pointer: number}
-  | {readonly type: 'handleDragged'; readonly column: string; readonly neighbor: string; readonly at: PointerAt}
+  | {readonly type: 'gripped'; readonly column: string; readonly grip: Grip; readonly pointerId: number}
+  | {readonly type: 'handleDragged'; readonly column: string; readonly neighbor: string; readonly pointerAt: PointerAt}
   | {readonly type: 'lifted'; readonly carry: Carry; readonly grab: Grab}
   | {readonly type: 'drifted'; readonly moving: Moving}
   | {readonly type: 'released'}
   | {readonly type: 'arrowLifted'; readonly column: string}
   | {readonly type: 'handleLeft'; readonly column: string}
-  | {readonly type: 'handleReleased'; readonly column: string; readonly pointer: number}
+  | {readonly type: 'handleReleased'; readonly column: string; readonly pointerId: number}
   | {readonly type: 'dropped'; readonly carry: Carry; readonly from: Settling; readonly landing: Landing}
   | {readonly type: 'unsettled'; readonly carry: Carry; readonly from: Settling}
   | {readonly type: 'settled'; readonly carry: Carry}
@@ -64,15 +64,15 @@ const recognizes = (action: Foreign): action is TableAction => action.type in ac
 const measured = (widths: ColumnWidths, floors: ColumnWidths): Action => ({type: 'measured', widths, floors});
 const awoken = (widths: ColumnWidths, floors: ColumnWidths): Action => ({type: 'awoken', widths, floors});
 const tradedBy = (column: string, neighbor: string, delta: number): Action => ({type: 'tradedBy', column, neighbor, delta});
-const gripped = (column: string, grip: Grip, pointer: number): Action => ({type: 'gripped', column, grip, pointer});
-const handleDragged = (column: string, neighbor: string, clientX: number, pointer: number): Action =>
-  ({type: 'handleDragged', column, neighbor, at: {clientX, pointer}});
+const gripped = (column: string, grip: Grip, pointerId: number): Action => ({type: 'gripped', column, grip, pointerId});
+const handleDragged = (column: string, neighbor: string, clientX: number, pointerId: number): Action =>
+  ({type: 'handleDragged', column, neighbor, pointerAt: {clientX, pointerId}});
 const lifted = (carry: Carry, grab: Grab): Action => ({type: 'lifted', carry, grab});
 const drifted = (moving: Moving): Action => ({type: 'drifted', moving: {clientX: moving.clientX, clientY: moving.clientY}});
 const released = (): Action => ({type: 'released'});
 const arrowLifted = (column: string): Action => ({type: 'arrowLifted', column});
 const handleLeft = (column: string): Action => ({type: 'handleLeft', column});
-const handleReleased = (column: string, pointer: number): Action => ({type: 'handleReleased', column, pointer});
+const handleReleased = (column: string, pointerId: number): Action => ({type: 'handleReleased', column, pointerId});
 const dropped = (carry: Carry, from: Settling, landing: Landing): Action => ({type: 'dropped', carry, from, landing});
 const unsettled = (carry: Carry, from: Settling): Action => ({type: 'unsettled', carry, from});
 const settled = (carry: Carry): Action => ({type: 'settled', carry});
