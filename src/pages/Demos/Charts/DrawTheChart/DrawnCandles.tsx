@@ -41,7 +41,8 @@ const HtmlListing: FC = () => {
       ])}/></PieceCode>
       <PieceNote when="The side class changes when the candle changes direction.">A group for one bucket. It draws
         nothing itself. Its side class colors the body and its wall: buy-side, green, when the bucket closed at or
-        above its open, and sell-side, orange, when it closed below. The wick wears drawn, as every line in these
+        above its open, and sell-side, orange, when it closed below. The volume drawing below wears volume-side, which
+        colors each bar’s face faded leather and its wall drab. The wick wears drawn, as every line in these
         drawings does.</PieceNote>
     </Piece>
     <Piece>
