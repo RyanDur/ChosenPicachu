@@ -257,15 +257,16 @@ const WidenSteps: FC = () => {
         <Words>
           <Want>A header cell holds a title, sometimes a menu, sometimes a handle; the controls must sit at the cell’s
             end edge, and a table cell cannot become a grid without ceasing to be a table cell.</Want>
-          <Says>No box arranges them. The cell holds its title as text and each control places
-            itself: <code className="monospaced"><Mdn path="Web/CSS/position">position</Mdn>: absolute</code> against
+          <Says>No box arranges them. The cell holds its title in a span that cuts it on one line, and
+            each control places itself: <code
+            className="monospaced"><Mdn path="Web/CSS/position">position</Mdn>: absolute</code> against
             the cell’s end edge, with the cell reserving the room in its own padding.</Says>
         </Words>
         <Reveal>
           <Says>You reach for a wrapper: a div inside the cell that becomes a grid and deals every
             piece of furniture a track. It works, and it costs a generic element whose only job is
             to arrange three children, plus an id to hang the column’s name on, because the title
-            text is no longer the cell’s own.</Says>
+            is no longer a child of the cell.</Says>
           <Says>So the cell holds a title, a menu where the page writes one, a handle, and
             nothing else. Each control pins itself to the end edge, and
             a <Mdn path="Web/CSS/:has"><code className="monospaced">:has()</code></Mdn> rule on the
