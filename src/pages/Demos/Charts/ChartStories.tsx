@@ -11,6 +11,7 @@ import {candleDefinedAt} from './candle-defined';
 import {periodsToldHeadingId} from './periodsToldHeadingId';
 import {capWritten} from '@pages/Demos/Market';
 import {axesHeadingId} from './axesHeadingId';
+import {sameAxesHeadingId} from './sameAxesHeadingId';
 import {Codes, Mdn, Says, Snippet, Step, StepHeading, Steps, Stories, Story, Tell, Want, Words, lines, carve} from '../Recipe';
 import candleShapesSource from './Candles/candle-shapes.ts?sample';
 import candleSeriesSource from '@pages/Demos/Market/candles.ts?sample';
@@ -182,7 +183,7 @@ const CandlesStory: FC = () =>
             candle an equal place, as <DemoLink
             to={bucketsCandlesAt}>part {chartsBook
               .ordinalOf(bucketsPart)}</DemoLink> shows.</Says>
-          <Says>The same <DemoLink to={workspaceAt} heading={axesHeadingId}><code
+          <Says>The same <DemoLink to={workspaceAt} heading={sameAxesHeadingId}><code
             className="monospaced">Axes</code></DemoLink> labels its prices and marks its time, as on the price
             line.</Says>
           <Says>Candles works out every shape from the trades and hands them to Candlesticks

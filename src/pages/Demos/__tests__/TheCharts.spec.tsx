@@ -508,7 +508,7 @@ describe('a list of charts', () => {
       expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=candles'));
     });
 
-    test('should send the reader to the workspace’s axes, where the candles’ axes are told', async () => {
+    test('should send the reader to the workspace’s shared axes, where the candles’ axes are told', async () => {
       const story = await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
 
@@ -516,7 +516,7 @@ describe('a list of charts', () => {
 
       expect(await demoPage.findTitle('Label the prices and the time')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('the-workspace'));
-      expect(appAddress.fragment()).toBe('#label-the-prices-and-the-time');
+      expect(appAddress.fragment()).toBe('#use-the-same-axes');
     });
 
     test('should send the reader to part 1, where a candle is defined', async () => {

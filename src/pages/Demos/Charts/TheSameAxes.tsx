@@ -1,8 +1,7 @@
 import {FC} from 'react';
 import {carve, lines, Snippet} from '../Recipe';
 import candlesSource from './Candles/Candles.tsx?sample';
-
-const sameAxesHeadingId = 'use-the-same-axes';
+import {sameAxesHeadingId} from './sameAxesHeadingId';
 
 export const TheSameAxes: FC = () => <section aria-labelledby={sameAxesHeadingId} className="exhibit-telling">
   <h3 id={sameAxesHeadingId} className="sub-title bold">Use the same axes</h3>
