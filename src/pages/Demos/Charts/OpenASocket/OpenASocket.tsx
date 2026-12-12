@@ -18,7 +18,7 @@ import {FeedResult} from './FeedResult';
 import {FeedAnnounced} from './FeedAnnounced';
 import {SocketListing} from './SocketListing';
 import {SocketWorkingCode} from './SocketWorkingCode';
-import {WaysCompared} from './WaysCompared';
+import {SocketWaysCompared} from './SocketWaysCompared';
 import {HeldTrades} from './HeldTrades';
 import '../../LittleWindow.css';
 import '../../Tutorials.css';
@@ -45,7 +45,7 @@ const TheFeed: FC = () =>
     <ConnectionChoice/>
     <ChecksWrittenChoice/>
     <FeedLog/>
-    <WaysCompared/>
+    <SocketWaysCompared/>
     <SocketListing/>
     <SocketWorkingCode/>
     <FeedResult/>
