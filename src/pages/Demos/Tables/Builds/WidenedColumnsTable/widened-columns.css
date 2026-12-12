@@ -1,4 +1,3 @@
-/* at a desk the table is held at most 64rem wide, so vwap's share stays narrower than a live price */
 .still-table.widened-columns .fancy-table:has(.menu-toggle) {
   @media (pointer: fine) {
     min-width: 58rem;
@@ -20,7 +19,6 @@
   .change { width: 15%; }
 }
 
-/* the controls stack under the name, as at a coarse pointer, so vwap can open narrower than a price with its name whole */
 .still-table.widened-columns .fancy-table.sortable .header-cell {
   @media (pointer: fine) {
     &,
