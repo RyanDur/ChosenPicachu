@@ -371,6 +371,18 @@ describe('a sizing', () => {
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
 
+  test('a press from the pointer whose release was lost ends its old resize and grips the new handle', () => {
+    const regripped = after(
+      tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
+      tableActions.gripped('lookback', {fromX: 100, pxPerShare: 10}, 1),
+      tableActions.handleDragged('lookback', 'trades', 120, 1),
+      tableActions.gripped('trades', {fromX: 300, pxPerShare: 10}, 1),
+      tableActions.handleDragged('trades', 'buys', 320, 1));
+
+    expect(regripped.report).toEqual({about: 'share', name: 'lookback', share: 15});
+    expect(tableState.widthsOf(regripped).orNull()).toEqual({lookback: 15, trades: 40, buys: 45});
+  });
+
   test("a second pointer's drag trades nothing while the first pointer holds a handle", () => {
     const held = after(
       tableActions.measured({lookback: 13, trades: 40, buys: 47}, noFloors),
