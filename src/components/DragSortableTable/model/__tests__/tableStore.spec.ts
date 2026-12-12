@@ -154,6 +154,14 @@ describe('the arrangement', () => {
     expect(rearranged).toEqual({...byTrades, columns: ['lookback', 'buys', 'trades']});
   });
 
+  test('an order of rows given whole replaces the rows and leaves the columns and the sort as they were', () => {
+    const byTrades = arrangements.reducer(arranged, arrangements.sorted('trades', some<Direction>('descending')));
+
+    const rearranged = arrangements.reducer(byTrades, arrangements.rowsGiven(['this hour', 'this minute']));
+
+    expect(rearranged).toEqual({...byTrades, rows: ['this hour', 'this minute']});
+  });
+
   test('a foreign action leaves the arrangement as it was', () => {
     const aBatchOfTrades = {type: 'tradesArrived', trades: []};
 

@@ -15,12 +15,14 @@ export type ArrangementAction =
   | {readonly type: 'rowMoved'; readonly row: string; readonly to: number; readonly standing: readonly string[]}
   | {readonly type: 'sorted'; readonly column: string; readonly direction: Maybe<Direction>}
   | {readonly type: 'columnsGiven'; readonly columns: readonly string[]}
+  | {readonly type: 'rowsGiven'; readonly rows: readonly string[]}
   | {readonly type: 'arrived'; readonly keys: readonly string[]};
 
 const columnMoved = (column: string, to: number): ArrangementAction => ({type: 'columnMoved', column, to});
 const rowMoved = (row: string, to: number, standing: readonly string[]): ArrangementAction => ({type: 'rowMoved', row, to, standing});
 const sorted = (column: string, direction: Maybe<Direction>): ArrangementAction => ({type: 'sorted', column, direction});
 const columnsGiven = (columns: readonly string[]): ArrangementAction => ({type: 'columnsGiven', columns});
+const rowsGiven = (rows: readonly string[]): ArrangementAction => ({type: 'rowsGiven', rows});
 const arrived = (keys: readonly string[]): ArrangementAction => ({type: 'arrived', keys});
 
 const of = (columns: readonly string[], rows: readonly string[] = []): Arrangement =>
@@ -50,6 +52,7 @@ const arrangementActions: Record<ArrangementAction['type'], true> = {
   rowMoved: true,
   sorted: true,
   columnsGiven: true,
+  rowsGiven: true,
   arrived: true
 };
 
@@ -64,6 +67,7 @@ const answering = (arrangement: Arrangement, action: ArrangementAction): Arrange
     .map((chosen): Arrangement => ({...arrangement, sort: {column, direction: chosen}}))
     .orElse(unsorted(arrangement)),
   columnsGiven: ({columns}): Arrangement => ({...arrangement, columns}),
+  rowsGiven: ({rows}): Arrangement => ({...arrangement, rows}),
   arrived: ({keys}): Arrangement => ({...arrangement, rows: seatingOf(arrangement.rows, keys)})
 });
 
@@ -75,6 +79,7 @@ export const arrangements = {
   rowMoved,
   sorted,
   columnsGiven,
+  rowsGiven,
   arrived,
   of,
   movedTo,
