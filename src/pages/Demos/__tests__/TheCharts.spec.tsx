@@ -502,7 +502,7 @@ describe('a list of charts', () => {
       await candlesStory();
       await recipeFolds.press(document.body, 'The trader can read the same trades as candles');
 
-      await demoPage.followIn(await demoPage.findSays(/draws each shape/), 'part 4');
+      await demoPage.followIn(await demoPage.findSays(/draws the wall and the face around what the chart puts inside/), 'part 4');
 
       expect(await demoPage.findTitle('Group trades into buckets, and let the script set the numbers')).toBeVisible();
       expect(appAddress.shown()).toBe(chartPageAt('group-trades-into-buckets', '?demos-builds=candles'));
