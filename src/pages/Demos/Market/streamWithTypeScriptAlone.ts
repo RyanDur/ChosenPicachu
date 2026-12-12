@@ -28,7 +28,9 @@ const socketAt = (address: string): Track<WebSocket> => {
   }
 };
 
-const streamOn = (socket: WebSocket, product: string, paints: Paints, dispatch: Dispatch, onTrouble: Trouble) => {
+type Opened = {socket: WebSocket; product: string};
+
+const streamOn = ({socket, product}: Opened, paints: Paints, dispatch: Dispatch, onTrouble: Trouble) => {
   const arriving = batchedPerFrame(paints, dispatch);
   const connection = store<Connection, ConnectionChange>({slice: {initial: 'opening', reduce: connectionAfter}});
   socket.addEventListener('open', () => {
@@ -74,5 +76,5 @@ export const streamWithTypeScriptAlone = (
     onTrouble({type: 'handshakeRefused'});
     return () => undefined;
   }
-  return streamOn(socket.held, product, paints, dispatch, onTrouble);
+  return streamOn({socket: socket.held, product}, paints, dispatch, onTrouble);
 };
