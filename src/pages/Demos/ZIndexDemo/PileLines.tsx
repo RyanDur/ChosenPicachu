@@ -5,6 +5,7 @@ import {InkedLines, writtenForThisPage} from '../Recipe';
 import {Card, Way} from './pile-lines';
 import {pileCode} from './pile-code';
 import {usePile} from './usePile';
+import {pileSteps} from './pile-steps';
 import '../Snippet.css';
 import './PileLines.css';
 
@@ -16,7 +17,7 @@ const focusTheOtherArrowBeside = (pressed: HTMLElement): void => {
     .map(focusOn);
 };
 
-export const PileLines: FC<{saysWritten: boolean}> = ({saysWritten}) => {
+export const PileLines: FC = () => {
   const {step, raised, cardLines, moveLine} = usePile();
   const hydrated = useHydrated();
   const last = cardLines.length - 1;
@@ -47,6 +48,6 @@ export const PileLines: FC<{saysWritten: boolean}> = ({saysWritten}) => {
         </li>)}
       </ol>
     </section>
-    {saysWritten && <figcaption className="sources caption ink">{writtenForThisPage}</figcaption>}
+    {not(pileSteps.flowing(step)) && <figcaption className="sources caption ink">{writtenForThisPage}</figcaption>}
   </figure>;
 };
