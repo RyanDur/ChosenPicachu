@@ -101,7 +101,9 @@ const CandlesScaled: FC = () => <>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(candleShapesSource, 'const volumes = (')}/></PieceCode>
-    <PieceNote when="Runs each time a trade arrives.">Turns each candle’s volume into a bar in the strip below. The
+    <PieceNote when="Runs each time a trade arrives.">A price move on little trading and one on heavy trading
+      mean different things, and the strip lets the trader read both at once. Turns each candle’s volume into a bar
+      in the strip below. The
       bucket with the most traded fills the strip, and every other bar is measured against it.</PieceNote>
   </Piece>
   <BucketsPlaced/>
