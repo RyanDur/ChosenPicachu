@@ -667,44 +667,56 @@ describe('a chart part’s foot', () => {
 });
 
 describe('the workspace’s doorways', () => {
-  test('should link the price line doorway to the first part, building the price line and carrying the desk', async () => {
+  test('should take the reader through the price line doorway to the first part, building the price line and carrying the desk', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie')} feed={feed}/>);
+    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
+    render(<TestApp at={desk} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Price line'))
-      .toHaveAttribute('href', demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=price'));
+    await chartsDesk.open('Price line');
+
+    expect(await appAddress.movedOnFrom(desk))
+      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=price'));
   });
 
-  test('should link the candles doorway to the first part, building the candles and carrying the desk', async () => {
+  test('should take the reader through the candles doorway to the first part, building the candles and carrying the desk', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie')} feed={feed}/>);
+    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
+    render(<TestApp at={desk} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Candles'))
-      .toHaveAttribute('href', demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=candles'));
+    await chartsDesk.open('Candles');
+
+    expect(await appAddress.movedOnFrom(desk))
+      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=candles'));
   });
 
-  test('should link the pressure doorway to the first part, building the pressure and carrying the desk', async () => {
+  test('should take the reader through the pressure doorway to the first part, building the pressure and carrying the desk', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie')} feed={feed}/>);
+    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
+    render(<TestApp at={desk} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Pressure'))
-      .toHaveAttribute('href', demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=pressure'));
+    await chartsDesk.open('Pressure');
+
+    expect(await appAddress.movedOnFrom(desk))
+      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=pressure'));
   });
 
-  test('should link the pie doorway to the first part, building the pie and carrying the desk', async () => {
+  test('should take the reader through the pie doorway to the first part, building the pie and carrying the desk', async () => {
     const feed = await listeningFeed();
-    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie')} feed={feed}/>);
+    const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
+    render(<TestApp at={desk} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
 
-    expect(chartsDesk.doorway('Pie'))
-      .toHaveAttribute('href', demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=pie'));
+    await chartsDesk.open('Pie');
+
+    expect(await appAddress.movedOnFrom(desk))
+      .toBe(demosAt('charts', '?demos-charts=price,candles,pressure,pie&demos-builds=pie'));
   });
 });
 
