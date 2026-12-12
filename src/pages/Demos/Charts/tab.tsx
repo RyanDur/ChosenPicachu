@@ -14,4 +14,4 @@ const pages: Record<ChartPage, ReactElement> = {
   [chartsBook.theWorkspace]: <TheWorkspace/>
 };
 
-export const Room: FC = () => useShownPart().either(page => pages[page], () => <DrawTheChart/>);
+export const Room: FC = () => useShownPart().whenShown(pages, <DrawTheChart/>);
