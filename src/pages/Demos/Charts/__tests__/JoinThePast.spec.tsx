@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, pageFoot} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {joinThePast} from '@pages/Demos/Charts/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 
@@ -337,7 +337,7 @@ describe('the join the past part', () => {
     await joinThePast.follow('candle');
 
     expect(await demoPage.findSays(/^A candle is one mark that carries four numbers for a bucket of time/)).toBeVisible();
-    expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart', '?demos-builds=candles'));
+    expect(appAddress.shown()).toBe(demosAt('charts', '?demos-builds=candles'));
   });
 
   test('links the checks on the fetched candles to part 2, which teaches them', async () => {

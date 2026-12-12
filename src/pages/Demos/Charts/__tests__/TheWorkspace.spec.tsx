@@ -350,7 +350,7 @@ describe('the live charts’ axes', () => {
 
     await theWorkspacePart.followInTelling('Label the prices and the time', 'The pressure');
 
-    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('draw-the-chart', '?demos-builds=pressure'));
+    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('charts', '?demos-builds=pressure'));
   });
 
   test('should send the reader to the open a socket part, where the Maybe the extent is kept in is taught', async () => {

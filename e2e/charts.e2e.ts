@@ -4,7 +4,7 @@ import {boxOf, chartsPage, documentScrollY, hydration, siteFrame, twoFramesLater
 
 test('the price period menu stays hidden until the reader asks for it', async ({page}) => {
   const charts = chartsPage(page);
-  await page.goto('demos/charts/');
+  await page.goto('demos/charts/the-workspace/');
 
   await expect(charts.periodToggle).toBeVisible();
   await expect(charts.period('week')).toBeHidden();
@@ -16,7 +16,7 @@ test('the price period menu stays hidden until the reader asks for it', async ({
 test('the feed says it is connecting, then that it is live', async ({page}) => {
   const feed = await chartsPage(page).feedStillConnecting([50000, 50100]);
   const status = page.getByRole('status', {name: 'feed'});
-  await page.goto('demos/charts/');
+  await page.goto('demos/charts/the-workspace/');
   await expect(status).toHaveText('connecting to the live feed…');
 
   feed.opens();
@@ -25,7 +25,7 @@ test('the feed says it is connecting, then that it is live', async ({page}) => {
 });
 
 test('a link saved with an old name keeps the reader’s place on the page while the address takes the new name', async ({page}) => {
-  const {charts, release} = await chartsTabWithItsScriptHeldBack(page, 'demos/charts/?charts=price');
+  const {charts, release} = await theWorkspaceWithItsScriptHeldBack(page, 'demos/charts/the-workspace/?charts=price');
   await charts.doorway('Price line').focus();
   await page.mouse.wheel(0, 400);
   await expect.poll(() => documentScrollY(page)).toBeGreaterThan(0);
@@ -33,7 +33,7 @@ test('a link saved with an old name keeps the reader’s place on the page while
 
   await release();
 
-  await expect(page).toHaveURL(/\/demos\/charts\/\?demos-charts=price$/);
+  await expect(page).toHaveURL(/\/demos\/charts\/the-workspace\/\?demos-charts=price$/);
   await expect(charts.doorway('Price line')).toBeFocused();
   await siteFrame(page).hydrated();
   await twoFramesLater(page);
@@ -42,7 +42,7 @@ test('a link saved with an old name keeps the reader’s place on the page while
 
 test('removing a chart leaves focus on the next chart\'s link', async ({page}) => {
   const charts = chartsPage(page);
-  await page.goto('demos/charts/?demos-charts=price,candles');
+  await page.goto('demos/charts/the-workspace/?demos-charts=price,candles');
   await siteFrame(page).hydrated();
   await charts.doorway('Price line').focus();
 
@@ -54,7 +54,7 @@ test('removing a chart leaves focus on the next chart\'s link', async ({page}) =
 const aPressOpensTheFirstPartBuildingIt = async (
   page: Page, byTouch: boolean, kind: string, region: string
 ): Promise<void> => {
-  await page.goto(`demos/charts/?demos-charts=${kind}`);
+  await page.goto(`demos/charts/the-workspace/?demos-charts=${kind}`);
   await siteFrame(page).hydrated();
   const drawing = page.getByRole('region', {name: region, exact: true}).getByRole('figure');
   await drawing.scrollIntoViewIfNeeded();
@@ -63,7 +63,7 @@ const aPressOpensTheFirstPartBuildingIt = async (
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
   await (byTouch ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
 
-  await expect(page).toHaveURL(new RegExp(`/demos/charts/draw-the-chart/\\?demos-charts=${kind}&demos-builds=${kind}$`));
+  await expect(page).toHaveURL(new RegExp(`/demos/charts/\\?demos-charts=${kind}&demos-builds=${kind}$`));
 };
 
 test.describe('a press in the middle of a drawing', {tag: ['@iPhone', '@desktop']}, () => {
@@ -78,7 +78,7 @@ test.describe('a press in the middle of a drawing', {tag: ['@iPhone', '@desktop'
 
 test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, () => {
   test('the chart swaps back only once the pointer has come a third of its height back', async ({page}) => {
-    await page.goto('demos/charts/?demos-charts=price,pie');
+    await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
     const charts = chartsPage(page);
     const carried = await charts.carryByTheGrip('Price line');
 
@@ -94,7 +94,7 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
 
 test('a finger pressed on a chart\'s grip and taken over by the browser leaves the chart at rest', {tag: '@iPhone'}, async ({page, browserName}) => {
   test.skip(browserName !== 'chromium', 'only Chromium\'s DevTools protocol cancels a finger');
-  await page.goto('demos/charts/?demos-charts=price,candles');
+  await page.goto('demos/charts/the-workspace/?demos-charts=price,candles');
   const charts = chartsPage(page);
 
   const finger = await charts.fingerOnTheGrip('Price line');
@@ -104,15 +104,15 @@ test('a finger pressed on a chart\'s grip and taken over by the browser leaves t
   await expect(charts.seat('Price line')).not.toHaveAttribute('draggable', 'true');
 });
 
-const chartsTabWithItsScriptHeldBack = async (page: Page, address = 'demos/charts/') => {
+const theWorkspaceWithItsScriptHeldBack = async (page: Page, address = 'demos/charts/the-workspace/') => {
   const script = hydration(page);
   await script.holdBack(address);
   await page.goto(address);
   return {charts: chartsPage(page), release: script.release};
 };
 
-test('given the charts tab before its script runs, Add a chart is disabled; once the script runs, a chart chosen from it is added', async ({page}) => {
-  const {charts, release} = await chartsTabWithItsScriptHeldBack(page);
+test('given the workspace before its script runs, Add a chart is disabled; once the script runs, a chart chosen from it is added', async ({page}) => {
+  const {charts, release} = await theWorkspaceWithItsScriptHeldBack(page);
 
   await expect(charts.adder).toBeDisabled();
   await release();
@@ -124,8 +124,8 @@ test('given the charts tab before its script runs, Add a chart is disabled; once
   await expect(charts.report).toHaveText('Candles added');
 });
 
-test('given the charts tab before its script runs, the period toggle is disabled; once the script runs, a period chosen from it is taken', async ({page}) => {
-  const {charts, release} = await chartsTabWithItsScriptHeldBack(page);
+test('given the workspace before its script runs, the period toggle is disabled; once the script runs, a period chosen from it is taken', async ({page}) => {
+  const {charts, release} = await theWorkspaceWithItsScriptHeldBack(page);
 
   await expect(charts.periodToggle).toBeDisabled();
   await release();

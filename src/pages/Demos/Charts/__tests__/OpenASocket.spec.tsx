@@ -175,7 +175,7 @@ describe('what a screen reader hears', () => {
   });
 
   test('nothing, when the reader arrives from drawing the chart', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart')}/>);
+    render(<TestApp at={demosAt('charts')}/>);
 
     await pageFoot.follow('Next: 2. Open a socket');
     await openASocket.result();
@@ -317,7 +317,7 @@ describe('the open a socket part', () => {
     await openASocket.follow('part 1');
 
     expect(await demoPage.findTitle('Draw the chart')).toBeVisible();
-    expect(appAddress.shown()).toBe(chartPageAt('draw-the-chart'));
+    expect(appAddress.shown()).toBe(demosAt('charts'));
   });
 
   test('links the working code on the site to its files on GitHub', async () => {

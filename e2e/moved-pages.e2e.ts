@@ -239,7 +239,7 @@ test.describe('a reader with script turned off', () => {
 const anOldChartPageOpensTheFirstPart = async (page: Page, kind: string, chosen: string): Promise<void> => {
   await page.goto(`demos/charts/${kind}/`);
 
-  await expect(page).toHaveURL(new RegExp(`/demos/charts/draw-the-chart/\\?demos-builds=${kind}$`));
+  await expect(page).toHaveURL(new RegExp(`/demos/charts/\\?demos-builds=${kind}$`));
   await siteFrame(page).hydrated();
   expect(await pillSwitch(page, 'The chart this tutorial builds').chosen()).toBe(chosen);
 };
@@ -255,6 +255,14 @@ test('a link saved to the old pressure page opens the first chart part with pres
 
 test('a link saved to the old pie page opens the first chart part with the pie chosen',
   ({page}) => anOldChartPageOpensTheFirstPart(page, 'pie', 'the pie'));
+
+test('a link saved to the old first chart part opens it at the tab, keeping its choices and its place', async ({page}) => {
+  await page.goto('demos/charts/draw-the-chart/?demos-builds=candles#draw-the-chart-heading');
+
+  await expect(page).toHaveURL(/\/demos\/charts\/\?demos-builds=candles#draw-the-chart-heading$/);
+  await siteFrame(page).hydrated();
+  expect(await pillSwitch(page, 'The chart this tutorial builds').chosen()).toBe('candles');
+});
 
 test('an address with no page answers that it is not found, and says there is no such room', async ({page}) => {
   const answer = await page.goto('nowhere/');

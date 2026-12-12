@@ -5,7 +5,7 @@ import {outOfReadingOrder} from '@__test_support/reading-order';
 import {chartPageAt, demoPage, demosAt, feedIsSubscribed, partsIndex} from '@pages/Demos/__test_support';
 import {listeningFeed} from '@pages/Demos/__test_support/feed';
 import {explanation} from '@pages/Demos/Recipe/__test_support';
-import {chartsDesk} from '@pages/Demos/Charts/__test_support';
+import {chartsDesk, drawTheChart} from '@pages/Demos/Charts/__test_support';
 import {chartsBook} from '@pages/Demos/Charts';
 
 describe('the charts parts list', () => {
@@ -32,15 +32,14 @@ describe('the charts parts list', () => {
     expect(await appAddress.movedOnFrom(demosAt('charts'))).toBe(chartPageAt('open-a-socket'));
   });
 
-  test('should come after the size line, and before the opening and the live chart', async () => {
+  test('should come after the size line, and before the opening', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
     const index = await partsIndex.list();
 
-    expect(outOfReadingOrder([await chartsDesk.size(), index, await chartsDesk.opening(),
-      await chartsDesk.findChartList()])).toEqual([]);
+    expect(outOfReadingOrder([await chartsDesk.size(), index, await drawTheChart.opening()])).toEqual([]);
   });
 
   test('should say on its tab that the five parts take about 33 minutes', async () => {

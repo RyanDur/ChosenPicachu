@@ -1,6 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {generatePath} from 'react-router';
-import {Paths} from '@navigation';
+import {demoTab} from '@pages/Demos/demo-tab';
+import {DemoTopics} from '@pages/Demos/demo-topics';
 
 const drawTheChart = 'draw-the-chart' as const;
 const openASocket = 'open-a-socket' as const;
@@ -8,11 +8,13 @@ const joinThePast = 'join-the-past' as const;
 const groupTradesIntoBuckets = 'group-trades-into-buckets' as const;
 const theWorkspace = 'the-workspace' as const;
 
-export type ChartPart =
-  | typeof drawTheChart | typeof openASocket | typeof joinThePast | typeof groupTradesIntoBuckets
-  | typeof theWorkspace;
+export type ChartPage = typeof openASocket | typeof joinThePast | typeof groupTradesIntoBuckets | typeof theWorkspace;
 
-const all: readonly ChartPart[] = [drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, theWorkspace];
+export type ChartPart = typeof drawTheChart | ChartPage;
+
+const pages: readonly ChartPage[] = [openASocket, joinThePast, groupTradesIntoBuckets, theWorkspace];
+
+const all: readonly ChartPart[] = [drawTheChart, ...pages];
 
 type Told = {
   says: string;
@@ -57,10 +59,11 @@ const ordinalOf = (part: ChartPart): number => all.indexOf(part) + 1;
 
 const numbered = (part: ChartPart): string => `${ordinalOf(part)}. ${names[part]}`;
 
-// generatePath drops the route's trailing slash, and the prerendered pages live at the slashed address.
-const address = (part: ChartPart): string => `${generatePath(Paths.chartTutorial, {part})}/`;
+const tabAddress = demoTab.address(DemoTopics.charts);
 
-const shownAt = (pathname: string): Maybe<ChartPart> => maybe(all.find(part => pathname === address(part)));
+const address = (part: ChartPart): string => part === drawTheChart ? tabAddress : `${tabAddress}${part}/`;
+
+const shownAt = (pathname: string): Maybe<ChartPage> => maybe(pages.find(page => pathname === address(page)));
 
 export const chartsBook = {
   drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, theWorkspace, all, names, told, address, shownAt,

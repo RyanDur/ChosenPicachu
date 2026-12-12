@@ -26,7 +26,7 @@ test.describe('a reader on a phone or an upright tablet', {tag: ['@iPhone', '@iP
 
   test('changes the price period from a finger that lands just off the toggle', async ({page}) => {
     const charts = chartsPage(page);
-    await page.goto('demos/charts/');
+    await page.goto('demos/charts/the-workspace/');
     await expect(charts.periodToggle).toBeVisible({timeout: 30_000});
 
     await fingerTap(page, charts.periodToggle);

@@ -44,8 +44,10 @@ export const TheWorkspace: FC = () => {
             price went. Pressure shows whether buyers or sellers took it there. Read one above the other, the two answer
             a question that neither answers alone: the price rose, and buyers drove it. The workspace is where a trader
             puts the charts they want to compare, in the order they want to read them.</p>
-          <p className="paragraph">Two charts of the same trades have to agree. The price line and the candles group
-            trades with the same <code className="monospaced">bucketTrades</code>, from <DemoLink
+          <p className="paragraph">Two charts of the same trades have to agree. Every chart’s numbers come from two
+            things the store keeps: the live trades from the socket, and the past it fetched for each period. Each
+            works its numbers out from those every time it draws, and none keeps numbers of its own. The price line
+            and the candles group trades with the same <code className="monospaced">bucketTrades</code>, from <DemoLink
             to={chartsBook.address(bucketsPart)}>part {chartsBook.ordinalOf(bucketsPart)}</DemoLink>, and join the
             fetched past to the live trades with the same <code className="monospaced">mergeLive</code>, from <DemoLink
             to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink>. Set to the same

@@ -1,10 +1,10 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {chartPageAt} from '@pages/Demos/__test_support';
+import {demosAt} from '@pages/Demos/__test_support';
 import {drawThePressure} from '@pages/Demos/Charts/__test_support';
 import {repository} from '@navigation';
 
-const thePressurePage = chartPageAt('draw-the-chart', '?demos-builds=pressure');
+const thePressurePage = demosAt('charts', '?demos-builds=pressure');
 
 describe('drawing the pressure', () => {
   test('should open the part with the need the pressure answers', async () => {
