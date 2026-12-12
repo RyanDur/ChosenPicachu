@@ -8,6 +8,8 @@ const sizeLine = /^Eight parts, about \d+ minutes\.$/;
 export const zIndexTab = {
   opening: (): Promise<HTMLElement> => screen.findByText(/^A z-index moves a box/),
   leadIn: (): Promise<HTMLElement> => screen.findByText(/^We are going to build this site’s banner/),
+  afterThePile: (): Promise<HTMLElement> => screen.findByText(/^The pile is one stacking context\./),
+  byTheEnd: (): Promise<HTMLElement> => screen.findByText(/^By the end you can say/),
   pile: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The pile'}),
   pileVerdict: async (): Promise<HTMLElement> =>
     within(await screen.findByRole('region', {name: 'The pile'})).findByRole('status'),
