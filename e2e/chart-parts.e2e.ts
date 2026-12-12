@@ -3,7 +3,7 @@ import {test} from './__test_support/journey';
 import {chartsPage, partFoot, pillSwitch, siteFrame} from './__test_support';
 
 test('a desk reader follows Open a socket from the panel beside the first part to the Open a socket part', {tag: '@desktop'}, async ({page}) => {
-  await page.goto('demos/charts/draw-the-chart/');
+  await page.goto('demos/charts/');
   await siteFrame(page).hydrated();
 
   await chartsPage(page).partLink('Open a socket').click();
@@ -13,7 +13,7 @@ test('a desk reader follows Open a socket from the panel beside the first part t
 });
 
 test('a desk reader goes from the first part to the Tables tab by its tab', {tag: '@desktop'}, async ({page}) => {
-  await page.goto('demos/charts/draw-the-chart/');
+  await page.goto('demos/charts/');
   await siteFrame(page).hydrated();
 
   await page.getByRole('navigation', {name: 'demos'}).getByRole('link', {name: 'Tables', exact: true}).click();
@@ -23,7 +23,7 @@ test('a desk reader goes from the first part to the Tables tab by its tab', {tag
 });
 
 test('a reader on the first chart part’s page follows its foot back to the drag sort tab', async ({page}) => {
-  await page.goto('demos/charts/draw-the-chart/');
+  await page.goto('demos/charts/');
   await siteFrame(page).hydrated();
 
   await partFoot(page).link('Previous tab: Drag sort').click();
@@ -48,7 +48,7 @@ test('a reader opens the candles doorway on the workspace onto the first part bu
   await siteFrame(page).hydrated();
 
   await chartsPage(page).doorway('Candles').click();
-  await expect(page).toHaveURL(/demos\/charts\/draw-the-chart\/\?demos-charts=candles,price&demos-builds=candles$/);
+  await expect(page).toHaveURL(/demos\/charts\/\?demos-charts=candles,price&demos-builds=candles$/);
   await siteFrame(page).hydrated();
   expect(await pillSwitch(page, 'The chart this tutorial builds').chosen()).toBe('candles');
   await page.goBack();

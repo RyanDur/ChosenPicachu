@@ -67,7 +67,7 @@ for (const {name, path, ready, loaded} of pages) {
 const thePriceCardHasNoViolations = async (page: Page, prices: number[], sign: RegExp): Promise<void> => {
   const charts = chartsPage(page);
   await charts.scriptedMarket(prices);
-  await page.goto('demos/charts/');
+  await page.goto('demos/charts/the-workspace/');
 
   await expect(charts.priceDelta).toBeVisible({timeout: 30_000});
   await expect(charts.priceDelta).toHaveText(sign);

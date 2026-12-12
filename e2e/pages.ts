@@ -42,7 +42,12 @@ export const pages: readonly SitePage[] = [
     ready: 'main',
     loaded: page => page.getByRole('button', {name: 'left', exact: true, pressed: true})
   },
-  {name: 'charts', path: 'demos/charts/', ready: 'main', loaded: page => chartsPage(page).priceDelta},
+  {
+    name: 'charts',
+    path: 'demos/charts/',
+    ready: 'main',
+    loaded: page => page.getByRole('region', {name: 'A line through the closing prices'})
+  },
   {
     name: 'tables',
     path: 'demos/tables/',
@@ -105,12 +110,6 @@ export const pages: readonly SitePage[] = [
     ready: 'main',
     loaded: page => page.getByTitle('the living table, in vanilla'),
     budgeted: true
-  },
-  {
-    name: 'draw the chart',
-    path: 'demos/charts/draw-the-chart/',
-    ready: 'main',
-    loaded: page => page.getByRole('region', {name: 'A line through the closing prices'})
   },
   {
     name: 'open a socket',

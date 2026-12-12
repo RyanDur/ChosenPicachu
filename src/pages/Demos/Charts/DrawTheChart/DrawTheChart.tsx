@@ -24,6 +24,10 @@ import {drawnCharts} from './drawn-charts';
 import {ChartDrawings} from './chart-drawings';
 import {OffersAChart} from '@pages/Demos/OffersAChart';
 import {useControls} from '@pages/Demos/Controls';
+import {TabLink} from '@pages/Demos/TabLink';
+import {DemoTopics} from '@pages/Demos';
+import {dragSortBook} from '@pages/Demos/DragAndDrop';
+import {DemoLink} from '@pages/Demos/DemoLink';
 import '../../Recipe/Recipe.css';
 import '../../Tutorials.css';
 import '../../LittleWindow.css';
@@ -233,6 +237,8 @@ const DrawnByHand: FC = () => {
   </section>;
 };
 
+const keyboardPart = dragSortBook.theSameMovesFromTheKeyboard.address;
+
 const HandDrawnCharts: FC<PropsWithChildren> = ({children}) => {
   const {drawing, candles, pressure, pie} = useBuckets();
   return <ChartDrawings.Provider value={{line: drawing, candles, pressure, pie}}>{children}</ChartDrawings.Provider>;
@@ -261,14 +267,19 @@ export const DrawTheChart: FC = () => {
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for
         drawings, <code className="monospaced">{'<svg>'}</code>, and the arithmetic that turns a number into a place
         on the page is short. This tab draws five charts that way, with no charting library.</p>
+      <p className="paragraph">This tab assumes what three earlier tabs teach.
+        The <TabLink to={DemoTopics.accordions}>accordions tab</TabLink> defines a class.
+        The <TabLink to={DemoTopics.zIndex}>z-index tab</TabLink> explains a popover, a component and its state.
+        The <DemoLink to={keyboardPart}>drag sort tab</DemoLink> moves an item by its grip and by the arrow keys.</p>
       <p className="paragraph">A charting library is a good start when a design asks for a lot: many kinds of chart,
         zooming, tooltips, export. It also brings its own weight to the page, its own look, its own code that we take
         on trust, and its own updates to keep up with. When the design asks for a line, some bars and a circle, the
         browser already has what we need.</p>
       <p className="paragraph">The chart below draws a short list of trades we made up, grouped into buckets of time.
         A bucket’s close, or closing price, is the price of its last trade. In the later parts the numbers become
-        live: every trade of bitcoin for US dollars on Coinbase, sent to the page through a web socket, a connection
-        that stays open so the exchange can send each trade the moment it is made.</p>
+        live: every trade of bitcoin for US dollars on Coinbase, an exchange where bitcoin is bought and sold, sent
+        to the page through a web socket, a connection that stays open so the exchange can send each trade the moment
+        it is made.</p>
     </header>
     <PartItself>
       <BuildingAChart>

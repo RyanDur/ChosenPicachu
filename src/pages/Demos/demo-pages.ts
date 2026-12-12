@@ -2,7 +2,7 @@ import {matchOn, maybe, Maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import type {Listing} from '@page';
 import {accordionPartListings, accordionParts} from './Accordions/part-pages';
-import {chartPartListings, chartsBook} from './Charts';
+import {chartPartListings, chartsBook, oldChartPages} from './Charts';
 import {demoTabListings} from './demo-tab-listings';
 import {dragSortBook, dragSortPartListings} from './DragAndDrop';
 import {tableParts, tablePartListings, tableTutorialListings, tableTutorials} from './Tables';
@@ -17,8 +17,9 @@ const headingOf = (topic: DemoTopics): string => `Demos ${demoTab.names[topic]}`
 const demoWithin = (topic: DemoTopics, name: string, listed: Listing): Demo =>
   ({topic, pageName: `${headingOf(topic)} · ${name}`, listed});
 
-const tabDemo = (pathname: string): Maybe<Demo> => demoTab.addressedAt(pathname)
-  .map((topic): Demo => ({topic, pageName: headingOf(topic), listed: demoTabListings[topic]}));
+const tabOf = (topic: DemoTopics): Demo => ({topic, pageName: headingOf(topic), listed: demoTabListings[topic]});
+
+const tabDemo = (pathname: string): Maybe<Demo> => demoTab.addressedAt(pathname).map(tabOf);
 
 const tabIn = (pathname: string): Maybe<string> =>
   maybe(pathname.startsWith(Paths.demos) ? pathname.slice(Paths.demos.length).split('/')[0] : undefined);
@@ -34,8 +35,9 @@ const shownAt = (pathname: string): Maybe<Demo> => topicIn(pathname).mBind(topic
     demoWithin(DemoTopics.zIndex, zIndexParts.told(part).name, zIndexPartListings[part])),
   [DemoTopics.dragAndDrop]: (): Maybe<Demo> => dragSortBook.shownAt(pathname).map(page =>
     demoWithin(DemoTopics.dragAndDrop, dragSortBook.pages[page].name, dragSortPartListings[page])),
-  [DemoTopics.charts]: (): Maybe<Demo> => chartsBook.shownAt(pathname).map(part =>
-    demoWithin(DemoTopics.charts, chartsBook.names[part], chartPartListings[part])),
+  [DemoTopics.charts]: (): Maybe<Demo> => chartsBook.shownAt(pathname)
+    .map(part => demoWithin(DemoTopics.charts, chartsBook.names[part], chartPartListings[part]))
+    .or(() => maybe(oldChartPages.all.find(old => old === pathname)).map(() => tabOf(DemoTopics.charts))),
   [DemoTopics.tables]: (): Maybe<Demo> => tableTutorials.at(pathname)
     .map(tutorial => demoWithin(DemoTopics.tables, tableTutorials.nameOf(tutorial), tableTutorialListings[tutorial]))
     .or(() => tableParts.shownAt(pathname)

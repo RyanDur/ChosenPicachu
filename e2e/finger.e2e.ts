@@ -22,7 +22,7 @@ const closesBasaltFromAFingerOnItsName = async (page: Page): Promise<void> => {
 };
 
 const opensAndClosesTheExplainer = async (page: Page): Promise<void> => {
-  await page.goto('demos/charts/');
+  await page.goto('demos/charts/the-workspace/');
   const fold = chartsPage(page).explainer;
   const told = fold.getByRole('paragraph', {includeHidden: true}).first();
   await expect(fold).toBeVisible({timeout: 30_000});

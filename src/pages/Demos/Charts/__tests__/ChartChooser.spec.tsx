@@ -1,11 +1,11 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt} from '@pages/Demos/__test_support';
+import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
 import {partsFold} from '@pages/Demos/__test_support/parts-fold';
 import {chartChooser, drawTheCandles, drawThePie, drawThePressure} from '@pages/Demos/Charts/__test_support';
 
-const drawTheChartsPage = chartPageAt('draw-the-chart');
+const drawTheChartsPage = demosAt('charts');
 
 describe('choosing the chart part 1 draws', () => {
   test('should offer the charts built so far', async () => {
@@ -69,19 +69,19 @@ describe('choosing the chart part 1 draws', () => {
   });
 
   test('should draw the chart a copied address chose', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-builds=candles')}/>);
+    render(<TestApp at={demosAt('charts', '?demos-builds=candles')}/>);
 
     expect(await drawTheCandles.theExhibit()).toBeInTheDocument();
   });
 
   test('should choose the price line when an address names a chart the tutorial doesn’t build', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-builds=volume')}/>);
+    render(<TestApp at={demosAt('charts', '?demos-builds=volume')}/>);
 
     expect(await chartChooser.chosen()).toHaveAccessibleName('the price line');
   });
 
   test('should keep the chosen chart when the reader starts again', async () => {
-    const candlesAtFive = chartPageAt('draw-the-chart', '?demos-builds=candles&demos-buckets=5');
+    const candlesAtFive = demosAt('charts', '?demos-builds=candles&demos-buckets=5');
     render(<TestApp at={candlesAtFive}/>);
 
     await drawTheCandles.startAgain();

@@ -5,7 +5,7 @@ import {chartPageAt, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {drawTheChart} from '@pages/Demos/Charts/__test_support';
 import {repository} from '@navigation';
 
-const drawTheChartsPage = chartPageAt('draw-the-chart');
+const drawTheChartsPage = demosAt('charts');
 
 describe('drawing the chart', () => {
   test('should list the four made-up buckets’ closing prices beside the buttons', async () => {
@@ -63,32 +63,32 @@ describe('drawing the chart', () => {
   });
 
   test('a drawing saved with the old name for its buckets draws that many, and reads with the new name', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?buckets=6')}/>);
+    render(<TestApp at={demosAt('charts', '?buckets=6')}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-buckets=6$/));
     expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104, 98, 102$/);
   });
 
   test('should draw as many buckets as a copied address holds', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-buckets=6')}/>);
+    render(<TestApp at={demosAt('charts', '?demos-buckets=6')}/>);
 
     expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104, 98, 102$/);
   });
 
   test('should draw the first four buckets when an address asks for more buckets than there are', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-buckets=8')}/>);
+    render(<TestApp at={demosAt('charts', '?demos-buckets=8')}/>);
 
     expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104$/);
   });
 
   test('should draw the first four buckets when an address asks for fewer than four', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-buckets=3')}/>);
+    render(<TestApp at={demosAt('charts', '?demos-buckets=3')}/>);
 
     expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104$/);
   });
 
   test('should stop offering the next bucket once the seventh is drawn', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-buckets=6')}/>);
+    render(<TestApp at={demosAt('charts', '?demos-buckets=6')}/>);
 
     await drawTheChart.addTheNextBucket();
 
@@ -97,7 +97,7 @@ describe('drawing the chart', () => {
   });
 
   test('should keep the seven buckets when the reader presses for another', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-buckets=7')}/>);
+    render(<TestApp at={demosAt('charts', '?demos-buckets=7')}/>);
 
     await drawTheChart.addTheNextBucket();
 
@@ -105,7 +105,7 @@ describe('drawing the chart', () => {
   });
 
   test('should go back to the first four buckets when the reader starts again', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?demos-buckets=6')}/>);
+    render(<TestApp at={demosAt('charts', '?demos-buckets=6')}/>);
 
     await drawTheChart.startAgain();
 
@@ -113,7 +113,7 @@ describe('drawing the chart', () => {
   });
 
   test('should leave the number of buckets out of the address when the reader starts again', async () => {
-    const sixBuckets = chartPageAt('draw-the-chart', '?demos-buckets=6');
+    const sixBuckets = demosAt('charts', '?demos-buckets=6');
     render(<TestApp at={sixBuckets}/>);
 
     await drawTheChart.startAgain();

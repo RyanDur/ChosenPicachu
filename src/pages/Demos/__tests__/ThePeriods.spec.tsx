@@ -1,6 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
 import {readerZone} from '@__test_support/reader-zone';
-import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
+import {chartPageAt} from '@pages/Demos/__test_support';
 import {render, waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {HISTORY, server} from '@__test_support/server';
@@ -30,7 +30,7 @@ const flatRows = (count: number, stepSeconds: number): number[][] =>
 
 const chartsWithHistory = async (stepSeconds: number): Promise<void> => {
   server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(rowsSpaced(stepSeconds))));
-  render(<TestApp at={demosAt('charts', '?demos-charts=price,candles')}/>);
+  render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles')}/>);
   await chartsDesk.findChart('Candles');
 };
 
@@ -43,7 +43,7 @@ describe('the chart periods', () => {
       asked.push(new URL(request.url));
       return HttpResponse.json(rowsSpaced(granularityAsked(request)));
     }));
-    render(<TestApp at={demosAt('charts', '?demos-charts=price,candles:day')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles:day')}/>);
     await chartsDesk.findOnChart('Candles', '5 candles · 1h each');
 
     await chartsDesk.choosePeriod('candle', 'hour');
@@ -73,35 +73,35 @@ describe('the chart periods', () => {
 
   test('the hour chart draws at most 60 candles when the history holds more', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(70, 60))));
-    render(<TestApp at={demosAt('charts', '?demos-charts=candles')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles')}/>);
 
     expect(await chartsDesk.findOnChart('Candles', '60 candles · 1m each')).toBeVisible();
   });
 
   test('the price line draws at most 60 points when the hour’s history holds more', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(70, 60))));
-    render(<TestApp at={demosAt('charts', '?demos-charts=price')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price')}/>);
 
     await waitFor(() => expect(chartsDesk.drawnPoints()).toBe(60));
   });
 
   test('the day chart draws at most 24 candles when the history holds more', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(30, 3600))));
-    render(<TestApp at={demosAt('charts', '?demos-charts=candles:day')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles:day')}/>);
 
     expect(await chartsDesk.findOnChart('Candles', '24 candles · 1h each')).toBeVisible();
   });
 
   test('the week chart draws at most 28 candles when the history holds more', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(35, 21600))));
-    render(<TestApp at={demosAt('charts', '?demos-charts=candles:week')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles:week')}/>);
 
     expect(await chartsDesk.findOnChart('Candles', '28 candles · 6h each')).toBeVisible();
   });
 
   test('a period with one candle names it in the singular', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(rowsSpaced(60).slice(0, 1))));
-    render(<TestApp at={demosAt('charts', '?demos-charts=candles')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles')}/>);
 
     expect(await chartsDesk.findOnChart('Candles', '1 candle · 1m each')).toBeVisible();
   });
@@ -109,7 +109,7 @@ describe('the chart periods', () => {
   test('switching from the day to the hour draws the hour’s candles from history', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, ({request}) =>
       HttpResponse.json(rowsSpaced(granularityAsked(request)))));
-    render(<TestApp at={demosAt('charts', '?demos-charts=price,candles:day')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles:day')}/>);
     await chartsDesk.findOnChart('Candles', '5 candles · 1h each');
 
     await chartsDesk.choosePeriod('candle', 'hour');
@@ -142,7 +142,7 @@ describe('the chart periods', () => {
   test('history that cannot load says so', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.error()));
 
-    render(<TestApp at={demosAt('charts', '?demos-charts=price,candles')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles')}/>);
     await chartsDesk.findChart('Candles');
 
     await chartsDesk.choosePeriod('candle', 'week');
@@ -167,7 +167,7 @@ describe('the chart periods', () => {
   };
 
   const chartsWithTheHourInHand = async (): Promise<void> => {
-    render(<TestApp at={demosAt('charts', '?demos-charts=price,candles')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles')}/>);
     await chartsDesk.findChart('Candles');
     await waitFor(() => expect(chartsDesk.drawnCandles()).toBe(3));
     await waitFor(() => expect(chartsDesk.drawnPoints()).toBe(3));
@@ -213,7 +213,7 @@ describe('the chart periods', () => {
 
   test('while the opening history loads the candles draw no scale', async () => {
     const releaseHistory = heldHistory(Period.hour);
-    render(<TestApp at={demosAt('charts', '?demos-charts=price,candles')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles')}/>);
 
     await chartsDesk.findOnChart('Candles', 'loading history');
 
@@ -222,7 +222,7 @@ describe('the chart periods', () => {
   });
 
   test('with history in hand and no trade yet, the captions wait', async () => {
-    render(<TestApp at={demosAt('charts', '?demos-charts=price,candles')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles')}/>);
 
     expect(await chartsDesk.findOnChart('Candles', 'waiting for the first trade')).toBeInTheDocument();
     expect(await chartsDesk.findOnPriceCard('waiting for the first trade')).toBeInTheDocument();
@@ -234,7 +234,7 @@ describe('the chart periods', () => {
       Array.from({length: 30}, (_, index) => [from + index * 60, 49990, 50010, 50000, 50005, 1]);
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () =>
       HttpResponse.json([...minutesFrom(HOUR_ALIGNED), ...minutesFrom(afterTheGap)].reverse())));
-    render(<TestApp at={demosAt('charts', '?demos-charts=candles')}/>);
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles')}/>);
 
     expect(await chartsDesk.findOnChart('Candles', '30 candles · 1m each')).toBeVisible();
   });
@@ -244,7 +244,7 @@ describe('the chart periods', () => {
 
     test('the candles mark the day by the reader\'s own clock', async () => {
       server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(24, 3600))));
-      render(<TestApp at={demosAt('charts', '?demos-charts=candles:day')}/>);
+      render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles:day')}/>);
       await chartsDesk.findOnChart('Candles', '24 candles · 1h each');
 
       expect(chartsDesk.ticksOn('Candles')).toEqual(['16:00', '20:00', '00:00', '04:00', '08:00', '12:00']);

@@ -11,7 +11,9 @@ test('the accordion labels survive a visit to the streaming charts', async ({pag
   const before = await accordions.rememberedFoldLabels(page);
 
   await demos.getByRole('link', {name: 'Charts'}).click();
+  await page.getByRole('navigation', {name: 'Parts'}).getByRole('link', {name: 'The workspace'}).click();
   await expect(chartsPage(page).priceCard.getByText('$50,001.00')).toBeVisible();
+  await page.goBack();
   await page.goBack();
 
   await expect.poll(() => accordions.rememberedFoldLabels(page)).toEqual(before);

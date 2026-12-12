@@ -1,8 +1,4 @@
 export const chartPartListings = {
-  'draw-the-chart': {
-    title: 'Draw the chart · Charts · Chosen Picachu',
-    description: 'Draw a price line from a few buckets of trades, with no charting library.'
-  },
   'open-a-socket': {
     title: 'Open a socket · Charts · Chosen Picachu',
     description: 'Open a WebSocket to the exchange, and check every message before it counts as a trade.'

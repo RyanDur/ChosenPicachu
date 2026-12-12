@@ -40,13 +40,13 @@ test.describe('a finger that lands just off a pill\'s middle', {tag: ['@iPhone',
   });
 
   test('every chart pill in the first chart part’s bar is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/charts/draw-the-chart/?demos-parts=hidden');
+    await page.goto('demos/charts/?demos-parts=hidden');
 
     expect(await pillsAFingerCannotChoose(page, 'The chart this tutorial builds')).toEqual([]);
   });
 
   test('every chart pill in the first chart part’s panel is chosen by a finger that lands just off its middle', async ({page}) => {
-    await page.goto('demos/charts/draw-the-chart/');
+    await page.goto('demos/charts/');
 
     expect(await pillsAFingerCannotChoose(page, 'The chart this tutorial builds')).toEqual([]);
   });

@@ -1,10 +1,10 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {chartPageAt} from '@pages/Demos/__test_support';
+import {demosAt} from '@pages/Demos/__test_support';
 import {drawThePie} from '@pages/Demos/Charts/__test_support';
 import {repository} from '@navigation';
 
-const thePiePage = chartPageAt('draw-the-chart', '?demos-builds=pie');
+const thePiePage = demosAt('charts', '?demos-builds=pie');
 
 describe('drawing the pie', () => {
   test('should open the part with the need the pie answers', async () => {

@@ -1,29 +1,17 @@
-import {FC} from 'react';
-import {PageWithParts} from '../PageWithParts';
-import {Exhibit, ExhibitFoot} from '../Exhibit';
-import {ChartsIntroduction} from './Introduction';
-import {ChartDesk} from './ChartDesk';
-import {LeftOutLine} from './LeftOutLine';
-import {deskExhibit} from './desk-exhibit';
+import {FC, ReactElement} from 'react';
 import {DrawTheChart} from './DrawTheChart';
 import {OpenASocket} from './OpenASocket';
 import {JoinThePast} from './JoinThePast';
 import {GroupTradesIntoBuckets} from './GroupTradesIntoBuckets';
 import {TheWorkspace} from './TheWorkspace';
-import {chartsBook} from './charts-book';
+import {ChartPage, chartsBook} from './charts-book';
 import {useShownPart} from './useShownPart';
 
-export const Room: FC = () => useShownPart().whenShown({
-  [chartsBook.drawTheChart]: <DrawTheChart/>,
+const pages: Record<ChartPage, ReactElement> = {
   [chartsBook.openASocket]: <OpenASocket/>,
   [chartsBook.joinThePast]: <JoinThePast/>,
   [chartsBook.groupTradesIntoBuckets]: <GroupTradesIntoBuckets/>,
   [chartsBook.theWorkspace]: <TheWorkspace/>
-}, <PageWithParts>
-  <ChartsIntroduction/>
-  <Exhibit name={deskExhibit.name}>
-    <ChartDesk/>
-    <LeftOutLine/>
-    <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
-  </Exhibit>
-</PageWithParts>);
+};
+
+export const Room: FC = () => useShownPart().either(page => pages[page], () => <DrawTheChart/>);

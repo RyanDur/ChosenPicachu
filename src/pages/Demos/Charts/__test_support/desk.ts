@@ -96,16 +96,10 @@ export const chartsDesk = {
   chartsNamed: (name: string): HTMLElement[] => screen.getAllByRole('region', {name}),
   findDesk: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'A desk of charts, kept in the address'}),
   saidIn: (holder: HTMLElement, told: string): HTMLElement => within(holder).getByText(told),
-  opening: (): Promise<HTMLElement> => screen.findByText(/^A live chart draws numbers that are still arriving\./),
   size: (): Promise<HTMLElement> => screen.findByText(sizeLine),
   findChartList: (): Promise<HTMLElement> => screen.findByRole('list', {name: 'charts'}),
   findDoorways: async (): Promise<HTMLElement[]> =>
     within(await screen.findByRole('list', {name: 'charts'})).findAllByRole('link', {name: / tutorial$/}),
-  findLeftOut: async (): Promise<HTMLElement> => {
-    const line = (await screen.findByText('What the page left out:')).parentElement;
-    if (line) return line;
-    throw new Error('what the page left out sits in no line');
-  },
   leftOutShown: (): HTMLElement | null => screen.queryByText('What the page left out:'),
   findPieLegend: async (): Promise<HTMLElement> => within(await screen.findByRole('region', {name: 'Pie'})).getByRole('list'),
   pieShares: (): string[] => within(within(chart('Pie')).getByRole('list')).getAllByRole('listitem').map(share => share.textContent),

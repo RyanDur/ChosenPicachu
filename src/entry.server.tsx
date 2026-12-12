@@ -3,7 +3,7 @@ import {renderToReadableStream} from 'react-dom/server';
 import {createStaticHandler, createStaticRouter, RouteObject, StaticRouterProvider} from 'react-router';
 import {Paths} from '@navigation';
 import {accordionPartListings} from '@pages/Demos/Accordions/part-pages';
-import {chartPartListings} from '@pages/Demos/Charts';
+import {chartPartListings, oldChartPages} from '@pages/Demos/Charts';
 import {demoTabListings} from '@pages/Demos';
 import {dragSortPartListings} from '@pages/Demos/DragAndDrop';
 import {practiceTabListings} from '@pages/Practice';
@@ -27,6 +27,7 @@ const pages = [
   ...tabsOf(`${Paths.demos}z-index/`, zIndexPartListings),
   ...tabsOf(`${Paths.demos}drag-and-drop/`, dragSortPartListings),
   ...tabsOf(`${Paths.demos}charts/`, chartPartListings),
+  ...oldChartPages.all,
   ...tabsOf(`${Paths.demos}tables/`, tableTutorialListings),
   ...[...tableTutorials.retired.keys()].map(slug => `${Paths.demos}tables/${slug}/`),
   ...tabsOf(`${Paths.demos}tables/`, tablePartListings),

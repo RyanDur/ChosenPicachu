@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt, demoTabs, dials, partsFold} from '@pages/Demos/__test_support';
+import {demoPage, demosAt, demoTabs, dials, partsFold} from '@pages/Demos/__test_support';
 
 const readsAs = async (search: RegExp): Promise<void> => {
   await waitFor(() => expect(demoPage.urlSearch()).toHaveTextContent(search));
@@ -107,7 +107,7 @@ describe('a link saved with the old name of a reader setting', () => {
   });
 
   test('opens on the chart it saved, and the chart dial writes the new name', async () => {
-    render(<TestApp at={chartPageAt('draw-the-chart', '?parts=hidden&builds=candles')}/>);
+    render(<TestApp at={demosAt('charts', '?parts=hidden&builds=candles')}/>);
 
     await readsAs(/^\?demos-parts=hidden&demos-builds=candles$/);
     expect(await dials.choice('The chart this tutorial builds', 'candles')).toBeChecked();
