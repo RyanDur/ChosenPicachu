@@ -250,7 +250,7 @@ describe('the listing of the socket’s script', () => {
 });
 
 describe('the open a socket part', () => {
-  test('is the second of the nine chart parts', async () => {
+  test('is the second of the five chart parts', async () => {
     render(<TestApp at={theSocketPage}/>);
 
     expect(await openASocket.place()).toHaveTextContent('Charts · part 2 of 5');

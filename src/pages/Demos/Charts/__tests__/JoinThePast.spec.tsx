@@ -357,7 +357,7 @@ describe('the join the past part', () => {
     expect(appAddress.shown()).toBe(chartPageAt('open-a-socket'));
   });
 
-  test('is the third of the nine chart parts', async () => {
+  test('is the third of the five chart parts', async () => {
     render(<TestApp at={thePastPage}/>);
 
     expect(await joinThePast.place()).toHaveTextContent('Charts · part 3 of 5');
