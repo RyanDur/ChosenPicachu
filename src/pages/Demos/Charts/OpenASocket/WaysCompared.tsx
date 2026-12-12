@@ -24,7 +24,7 @@ const ways: readonly Way[] = [{
 
 export const WaysCompared: FC = () => {
   const {checksWritten} = useControls();
-  return <table className="ways-compared card hairline-outline rounded-corners">
+  return <table className="ways-compared card hairline-outline">
     <caption className="off-screen">The two ways, compared</caption>
     <thead>
       <tr>
