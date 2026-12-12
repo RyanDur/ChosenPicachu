@@ -75,11 +75,17 @@ export const DeskListing: FC = () =>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
-        ...carve.between(periodMenuSource, 'const hydrated', 'const hydrated'), lines.blank,
+        ...carve.unit(periodMenuSource, 'const spoken'), lines.blank,
+        ...carve.between(periodMenuSource, '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();'),
+        lines.blank,
         ...carve.between(periodMenuSource, '<button', '</Menu>')
       ]}/></PieceCode>
       <PieceNote when="Runs when the chart is drawn, and when the reader chooses a period.">The period menu. It is a
-        popover, the kind of menu taught in the z-index part <PartLink part="why-the-popover-wins"/>. When a reader
+        popover, the kind of menu taught in the z-index part <PartLink part="why-the-popover-wins"/>. <code
+        className="monospaced">useDesk()</code> gives the chart its period and <code
+        className="monospaced">choosePeriod</code>, the change that picks a new one, and <code
+        className="monospaced">spoken</code> names the chart for a screen reader, in words that stay hidden on
+        screen. When a reader
         first arrives, the page is already drawn, made when the site was built, and its script hasn’t run yet.
         Choosing a period needs the script, so until then the button is disabled: <code
         className="monospaced">useHydrated()</code> answers false until the page’s script first runs, and true from
