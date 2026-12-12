@@ -3,14 +3,14 @@ import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/parts-panel';
 
 test.describe('a reader on a desk or a phone', {tag: ['@desktop', '@iPhone']}, () => {
-  test('folds the parts list away, and the tab’s size and Show parts stay', async ({page}) => {
+  test('folds the parts list away, and the parts count and Show parts stay', async ({page}) => {
     const panel = partsPanel(page);
     await panel.openTheSketch();
 
     await panel.hideTheParts();
 
     await expect(panel.parts).toBeHidden();
-    await expect(panel.partsAndMinutes).toBeVisible();
+    await expect(panel.partsCount).toBeVisible();
     await expect(panel.showParts).toBeVisible();
   });
 
@@ -44,14 +44,14 @@ test.describe('a reader on a desk or a phone', {tag: ['@desktop', '@iPhone']}, (
     await expect(panel.parts).toBeHidden();
   });
 
-  test('folds the parts away on the tab’s own page, and the tab’s size and Show parts stay', async ({page}) => {
+  test('folds the parts away on the tab’s own page, and the parts count and Show parts stay', async ({page}) => {
     const panel = partsPanel(page);
     await panel.openTheTab();
 
     await panel.hideTheParts();
 
     await expect(panel.parts).toBeHidden();
-    await expect(panel.partsAndMinutes).toBeVisible();
+    await expect(panel.partsCount).toBeVisible();
     await expect(panel.showParts).toBeVisible();
   });
 
