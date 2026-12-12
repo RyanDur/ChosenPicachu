@@ -337,6 +337,14 @@ describe('the live charts’ axes', () => {
     expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
   });
 
+  test('should send the reader from its React gloss to the z-index part that teaches it', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    await theWorkspacePart.followInTelling('Label the prices and the time', 'Why the popover wins');
+
+    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('z-index/why-the-popover-wins'));
+  });
+
   test('should send the reader to part 1’s pressure, where the pressure is defined', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
