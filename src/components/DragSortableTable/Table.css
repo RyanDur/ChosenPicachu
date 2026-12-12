@@ -34,6 +34,12 @@
     &:has(.menu-toggle) {
       padding-inline-end: var(--base-x-5_5);
     }
+
+    &:has(.resize-handle):has(.menu-toggle) {
+      @media (pointer: fine) {
+        padding-inline-end: calc(var(--pointer-reach) + var(--base-x-3) + var(--base));
+      }
+    }
   }
 }
 
