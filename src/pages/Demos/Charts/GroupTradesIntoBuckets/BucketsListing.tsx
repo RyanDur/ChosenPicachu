@@ -129,7 +129,7 @@ const PressureCounted: FC = () => <>
       lines.blank,
       ...carve.unit(pressureChartSource, 'const pressures = periods.lastOf')
     ]}/></PieceCode>
-    <PieceNote when="Runs each time a trade arrives.">The pressure’s own grouping. It goes through the trades in order
+    <PieceNote when="Runs each time the chart draws.">The pressure’s own grouping. It goes through the trades in order
       as <code className="monospaced">bucketTrades</code> does, and finds each trade’s bucket with the same <code
       className="monospaced">bucketOpening</code>. Each bucket keeps only what was bought and what was sold. The first
       trade in a bucket opens it, and each later one is added to it. It looks only at the last bucket it has kept. The
