@@ -230,6 +230,15 @@ describe('the line under the list', () => {
   });
 });
 
+describe('the table that compares the two ways', () => {
+  test('marks the Maybe way’s row while the checks are written with Maybe', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.wayRow('With Maybe')).toHaveAttribute('aria-current', 'true');
+    expect(await openASocket.wayRow('With TypeScript alone')).not.toHaveAttribute('aria-current');
+  });
+});
+
 describe('the listing of the socket’s script', () => {
   test('runs its steps in order, each with a line saying when it runs', async () => {
     render(<TestApp at={theSocketPage}/>);

@@ -261,6 +261,8 @@
 
 .trim-bar-beside { border-inline-start: var(--hairline-x-3) solid var(--trim); }
 
+.muted-bar-beside { border-inline-start: var(--hairline-x-3) solid var(--ink-muted); }
+
 .trim-rule-above { border-block-start: var(--hairline-x-3) solid var(--trim); }
 
 .trim-rail-along::after { background: var(--trim); }
