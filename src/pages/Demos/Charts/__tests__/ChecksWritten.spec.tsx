@@ -66,7 +66,7 @@ describe('the three checks, written with TypeScript alone', () => {
     render(<TestApp at={writtenAlone}/>);
     await openASocket.place();
 
-    expect(listings.steps(listings.headed(demoPage.part('Open a socket'), 'Script · what it means, and when it runs'))
+    expect(listings.steps(listings.headed(demoPage.part('Open a socket'), 'Script · the steps, in order'))
       .map(([step]) => step)).toEqual([
       'The two tracks',
       'The switch between the tracks',
