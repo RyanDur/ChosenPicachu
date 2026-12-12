@@ -28,6 +28,7 @@ import {tablesBookNeighbors} from './parts-beside';
 import {Exhibit, ExhibitFoot} from '../Exhibit';
 import {StillTableAbove} from './StillTableAbove';
 import {TableTold} from './TableTold';
+import {WidenedTableTold} from './WidenedTableTold';
 import {RowsTableTold} from './RowsTableTold';
 import '../Tutorials.css';
 
@@ -58,7 +59,7 @@ const MovedTable: FC = () =>
 
 const WidenedTable: FC = () =>
   <Exhibit name={widenedName}>
-    <Aggregations/>
+    <Aggregations><WidenedTableTold/></Aggregations>
     <ExhibitFoot><strong className="bold">{`${widenedName}.`}</strong> A width is a share of the table, and a column
       widens by taking from its neighbor.</ExhibitFoot>
   </Exhibit>;
