@@ -47,10 +47,12 @@ const periodCandles = (
     .map(toCandles);
 
 type CoinbaseHistory = {
-  HistoryRowsDecoder: typeof HistoryRowsDecoder;
+  rowsDecoder: typeof HistoryRowsDecoder;
   toCandles: (rows: readonly HistoryRow[]) => readonly Candle[];
   periodQuery: (period: Period, now: Date) => string;
   periodCandles: (base: string, product: string, query: string) => Result.Async<readonly Candle[], HTTPError>;
 };
 
-export const coinbaseHistory: CoinbaseHistory = {HistoryRowsDecoder, toCandles, periodQuery, periodCandles};
+export const coinbaseHistory: CoinbaseHistory = {
+  rowsDecoder: HistoryRowsDecoder, toCandles, periodQuery, periodCandles
+};
