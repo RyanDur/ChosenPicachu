@@ -23,7 +23,8 @@ const reduce = (heard: FrameHeard, change: FrameHeardChange): FrameHeard => unio
     told: (): FrameHeard => heard
   }),
   told: ({told}): FrameHeard => ({...heard, table: {kind: 'told', told}}),
-  rowsTold: ({told}): FrameHeard => ({...heard, rows: told})
+  rowsTold: ({told}): FrameHeard => ({...heard, rows: told}),
+  loaded: (): FrameHeard => ({table: heard.table})
 });
 
 const hasStood = ({table}: FrameHeard): boolean => unions.caseOf(table, 'kind', {

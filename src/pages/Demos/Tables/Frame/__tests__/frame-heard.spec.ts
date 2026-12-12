@@ -23,4 +23,11 @@ describe('what the page has heard from the frame', () => {
   test('has not stood for the rows alone', () => {
     expect(frameHeard.hasStood(frameHeard.reduce(frameHeard.initial, frameHeardChange.rowsTold(rows)))).toBe(false);
   });
+
+  test('forgets the rows it was told once the frame loads again', () => {
+    const heard = [frameHeardChange.rowsTold(rows), frameHeardChange.loaded()]
+      .reduce(frameHeard.reduce, frameHeard.initial);
+
+    expect(frameHeard.rowsIn(heard).orNull()).toBeNull();
+  });
 });
