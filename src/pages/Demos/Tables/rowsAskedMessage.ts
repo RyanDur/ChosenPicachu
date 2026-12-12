@@ -1,12 +1,12 @@
 import * as schema from 'schemawax';
 import {is} from '@ryandur/sand';
 
-type Asked = {readonly type: 'rowsAsked'};
+export type RowsAsked = {readonly type: 'rowsAsked'};
 
-const message: schema.Decoder<Asked> = schema.object({required: {type: schema.literal('rowsAsked')}});
+const message: schema.Decoder<RowsAsked> = schema.object({required: {type: schema.literal('rowsAsked')}});
 
 const heard = (posted: unknown): boolean => is(message.decode(posted));
 
-const telling = (): Asked => ({type: 'rowsAsked'});
+const telling = (): RowsAsked => ({type: 'rowsAsked'});
 
 export const rowsAskedMessage = {heard, telling};
