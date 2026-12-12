@@ -43,15 +43,6 @@ describe('a link saved with the old name of a reader setting', () => {
     await readsAs(/^\?demos-world=react$/);
   });
 
-  test('opens on the track it saved, and the track dial writes the new name', async () => {
-    render(<TestApp at={demosAt('tables/row', '?track=keyboard')}/>);
-
-    await readsAs(/^\?demos-track=keyboard$/);
-    expect(await dials.choice('input track', 'By keyboard')).toBeChecked();
-    await dials.choose('input track', 'By pointer');
-    await readsAs(/^\?demos-track=pointer$/);
-  });
-
   test('opens with the fold type it saved, and the fold type dial writes the new name', async () => {
     render(<TestApp at={demosAt('accordions', '?type=inclusive')}/>);
 
@@ -140,5 +131,19 @@ describe('a link saved with a setting the demos no longer offer', () => {
 
     await readsAs(/^\?demos-parts=hidden$/);
     expect((await demoTabs.addresses()).filter(address => /side|align/.test(address ?? ''))).toEqual([]);
+  });
+
+  test('drops the input track saved by its old name, so no tab link carries it, and keeps the settings that live', async () => {
+    render(<TestApp at={demosAt('tables/row', '?track=keyboard&demos-world=vanilla')}/>);
+
+    await readsAs(/^\?demos-world=vanilla$/);
+    expect((await demoTabs.addresses()).filter(address => /track/.test(address ?? ''))).toEqual([]);
+  });
+
+  test('drops the input track saved by its new name, so no tab link carries it', async () => {
+    render(<TestApp at={demosAt('tables/row', '?demos-track=keyboard&demos-world=vanilla')}/>);
+
+    await readsAs(/^\?demos-world=vanilla$/);
+    expect((await demoTabs.addresses()).filter(address => /track/.test(address ?? ''))).toEqual([]);
   });
 });
