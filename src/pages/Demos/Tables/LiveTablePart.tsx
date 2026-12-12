@@ -17,6 +17,7 @@ import {useControls} from '../Controls';
 import type {World} from '../ReaderSettings';
 import marketActionsSource from '../Market/marketActions.ts?sample';
 import exchangeSource from '../Market/exchange.ts?sample';
+import frameBatchSource from '../Market/frameBatch.ts?sample';
 import marketSliceSource from '../Market/marketSlice.ts?sample';
 import marketStoreSource from '../Market/marketStore.ts?sample';
 import heldTradesSource from '../Market/held-trades.ts?sample';
@@ -91,7 +92,7 @@ const storePieces = <>
       together, in one action.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(exchangeSource, 'const deliver =')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'const deliver =')}/></PieceCode>
     <PieceNote when={`Runs before each paint that follows a trade, when ${capWritten} trades are held between paints, as in a hidden tab, and when the feed closes with trades still held.`}>The exchange is <Term
       word="middleware">middleware</Term>. It holds each trade that passes its checks in a small store
       of its own, <code className="monospaced">batch</code>. Before the next paint it reads what the batch holds,
@@ -202,9 +203,9 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   </Piece>
 </AnnotatedListing>;
 
-const marketCode = [marketActionsSource.path, exchangeSource.path, liveTradesPath, recentTradesPath,
-  marketSliceSource.path, marketStoreSource.path, heldTradesSource.path, marketReadsSource.path, tradeTotalsSource.path,
-  cellsPath, countsPath];
+const marketCode = [marketActionsSource.path, exchangeSource.path, frameBatchSource.path, liveTradesPath,
+  recentTradesPath, marketSliceSource.path, marketStoreSource.path, heldTradesSource.path, marketReadsSource.path,
+  tradeTotalsSource.path, cellsPath, countsPath];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [inItsWorldPath, liveTableSource.path, tradePathComponentPath, tradePathStepLookPath, tradePathNameLookPath,
