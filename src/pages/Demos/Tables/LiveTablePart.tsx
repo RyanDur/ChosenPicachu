@@ -16,7 +16,7 @@ import {chartsBook} from '@pages/Demos/Charts';
 import {useControls} from '../Controls';
 import type {World} from '../ReaderSettings';
 import marketActionsSource from '../Market/marketActions.ts?sample';
-import exchangeSource from '../Market/exchange.ts?sample';
+import exchangePath from '../Market/exchange.ts?path';
 import frameBatchSource from '../Market/frameBatch.ts?sample';
 import marketSliceSource from '../Market/marketSlice.ts?sample';
 import marketStoreSource from '../Market/marketStore.ts?sample';
@@ -203,7 +203,7 @@ const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   </Piece>
 </AnnotatedListing>;
 
-const marketCode = [marketActionsSource.path, exchangeSource.path, frameBatchSource.path, liveTradesPath,
+const marketCode = [marketActionsSource.path, exchangePath, frameBatchSource.path, liveTradesPath,
   recentTradesPath, marketSliceSource.path, marketStoreSource.path, heldTradesSource.path, marketReadsSource.path,
   tradeTotalsSource.path, cellsPath, countsPath];
 
