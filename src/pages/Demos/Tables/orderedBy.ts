@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {Maybe, maybe, nothing, some} from '@ryandur/sand';
+import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {ArrangementAction, arrangements, Sort, sorting} from '@components/DragSortableTable/model';
 import {cells} from '../Market';
 
@@ -10,7 +10,7 @@ const name = 'demos-ordered';
 const sortIn = (written: string): Maybe<Sort> => {
   const [column, chosen, ...beyond] = written.split(',');
   return sorting.choiceOf(chosen).mBind(sorting.directionOf)
-    .mBind(direction => maybe(measures.includes(column) && beyond.length === 0 ? {column, direction} : undefined));
+    .mBind(direction => maybe(measures.includes(column) && not(beyond.length) ? {column, direction} : undefined));
 };
 
 const refused = (written: string): never => {
