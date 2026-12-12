@@ -1,4 +1,5 @@
-import {FC, PropsWithChildren, useMemo} from 'react';
+import {Explainer} from '@components/Explainer';
+import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
 import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {OrderedRowsTable} from './Builds/OrderedRowsTable';
@@ -13,13 +14,23 @@ export const OrderedRowsTableInItsWorld: FC<PropsWithChildren> = ({children}) =>
   const rows = rowOrder.writtenFrom(useRowOrder().order);
   const readersChoices = useReadersChoices();
   const choices = useMemo(() => readersChoices.map(chose => ({...chose, rows})), [readersChoices, rows]);
-  return dials.world(useControls().world, {
-    react: () => <OrderedRowsTable>{children}</OrderedRowsTable>,
-    vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={orderedRowsFrame}>
-      <HearsTheFrame>
-        <TableFrame><OrderedRowsTable>{children}</OrderedRowsTable></TableFrame>
-        <AfterTheFrame>{children}</AfterTheFrame>
-      </HearsTheFrame>
-    </TableFrameSource></TheReadersChoices>
-  });
+  useEffect(() => orderedRowsFrame.prefetch(), []);
+  return <>
+    {dials.world(useControls().world, {
+      react: () => <OrderedRowsTable>{children}</OrderedRowsTable>,
+      vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={orderedRowsFrame}>
+        <HearsTheFrame>
+          <TableFrame><OrderedRowsTable>{children}</OrderedRowsTable></TableFrame>
+          <AfterTheFrame>{children}</AfterTheFrame>
+        </HearsTheFrame>
+      </TableFrameSource></TheReadersChoices>
+    })}
+    <Explainer>
+      The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per
+      measure: how many trades arrived, the split of buys and sells, the bitcoin traded, the volume-weighted average
+      price paid, and how far the price moved. Every cell updates as trades land. The grid never grows: no row or
+      column is added or removed. Only the numbers change,
+      and while a column is sorted, the rows reseat as their numbers do.
+    </Explainer>
+  </>;
 };
