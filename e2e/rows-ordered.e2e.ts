@@ -129,26 +129,26 @@ for (const stage of tableWorlds.menuPart) {
 }
 
 test.describe('the part Order the rows by a measure in the vanilla world, its frame reloaded', {tag: '@desktop'}, () => {
-  test('tells the rows the reloaded frame holds, ordered by no measure', async ({page}) => {
+  test('tells the rows the reloaded frame holds, still ordered by the measure the address names', async ({page}) => {
     const table = await openedOnTwoTrades(page, tableWorlds.menuPartInVanilla);
     await table.sortBy('volume', 'descending');
     await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
 
     await frameOf(tableWorlds.menuFrame(page).vanillaFrameShown).reload();
 
-    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
-    await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${tradersRows}.`);
+    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+    await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${byVolumeDescending}.`);
   });
 
   test('tells a sort made in the reloaded frame', async ({page}) => {
     const table = await openedOnTwoTrades(page, tableWorlds.menuPartInVanilla);
     await table.sortBy('volume', 'descending');
     await frameOf(tableWorlds.menuFrame(page).vanillaFrameShown).reload();
-    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
-
-    await table.sortBy('volume', 'descending');
-
     await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+
+    await table.sortBy('trades', 'descending');
+
+    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: trades, descending\.$/);
   });
 });
 
