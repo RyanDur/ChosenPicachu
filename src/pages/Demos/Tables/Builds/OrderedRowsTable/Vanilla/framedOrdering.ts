@@ -1,10 +1,10 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Sort} from '@components/DragSortableTable/model';
 import {MarketStore} from '@pages/Demos/Market';
-import {choicesMessage} from '../../choicesMessage';
-import {orderedBy} from '../../orderedBy';
-import {orderedByMessage} from '../../orderedByMessage';
-import {framesPage} from './framesPage';
+import {choicesMessage} from '../../../choicesMessage';
+import {framesPage} from '../../../Frame/Vanilla';
+import {orderedBy} from '../../../orderedBy';
+import {orderedByMessage} from '../../../orderedByMessage';
 
 const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
   const given = (ordering: Maybe<Sort>): void => {
