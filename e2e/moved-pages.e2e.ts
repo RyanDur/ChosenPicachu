@@ -298,6 +298,7 @@ test('a link at the tab carrying the charts’ new name stays on the first part'
   await siteFrame(page).hydrated();
 
   await expect(page).toHaveURL(/\/demos\/charts\/\?demos-charts=price,pie$/);
+  await expect(page.getByRole('heading', {level: 2, name: 'Draw the chart'})).toBeVisible();
 });
 
 test('an address with no page answers that it is not found, and says there is no such room', async ({page}) => {
