@@ -58,4 +58,15 @@ describe('the recipe of the tutorial Move a row', () => {
 
     expect(recipeFolds.sourceLink(vertical, 'Vanilla/Eager.ts on GitHub')).toBeInTheDocument();
   });
+
+  test('in plain HTML, the carry step leaves the arrow keys to the arrows step', async () => {
+    render(<TestApp at="/?demos-world=vanilla"><RowRecipe/></TestApp>);
+    const recipe = await tablesTab.recipe(part);
+    await recipeFolds.press(recipe, theSteps);
+
+    const carry = await recipeFolds.revealed(recipeFolds.stepHeaded(recipe, 'Turn the carry vertical'));
+
+    expect(carry).toHaveTextContent('carry.follow(grip, context);');
+    expect(carry).not.toHaveTextContent("grip.addEventListener('keydown'");
+  });
 });
