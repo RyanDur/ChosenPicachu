@@ -161,9 +161,6 @@ const ungripOf = (state: TableState, column: string, pointer: number): TableStat
 const endKeyedSizingOf = (state: TableState, column: string): TableState =>
   ownSizing(state, column).map(sizing => sizing.stage === 'keyed' ? endSizing(state) : state).orElse(state);
 
-const endSizingOf = (state: TableState, column: string): TableState =>
-  ownSizing(state, column).map(() => endSizing(state)).orElse(state);
-
 const namedShare = (state: TableState, column: string): Maybe<number> =>
   startedAt(state, column);
 
@@ -287,7 +284,6 @@ export const tableState = {
   dragHandle,
   ungripOf,
   endKeyedSizingOf,
-  endSizingOf,
   namedShare,
   unsettle,
   settlingFromSeat,
