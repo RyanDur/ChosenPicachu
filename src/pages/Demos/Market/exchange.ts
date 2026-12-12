@@ -67,7 +67,7 @@ const candlesFor = (
     return () => undefined;
   });
 
-type Subscription = {
+export type Subscription = {
   address: string;
   product: string;
 };
