@@ -135,8 +135,11 @@ const gripFor = (state: TableState, column: string, at: Grip, pointer: number): 
     .orElse(ours);
 };
 
+const heldByAnother = (state: TableState, pointer: number): Maybe<PointerSizing> =>
+  maybe(state.sizing).mBind(pointerSizing).mBind(sizing => sizing.pointer === pointer ? nothing() : some(sizing));
+
 const grip = (state: TableState, column: string, at: Grip, pointer: number): TableState =>
-  maybe(state.sizing).mBind(pointerSizing).either(() => state, () => gripFor(state, column, at, pointer));
+  heldByAnother(state, pointer).either(() => state, () => gripFor(state, column, at, pointer));
 
 const gripOf = (state: TableState, column: string, pointer: number): Maybe<PointerSizing> =>
   ownSizing(state, column).mBind(pointerSizing).mBind(sizing => sizing.pointer === pointer ? some(sizing) : nothing());
