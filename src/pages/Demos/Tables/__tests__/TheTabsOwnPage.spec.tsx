@@ -1,6 +1,7 @@
 import {render, screen} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
+import {outOfReadingOrder} from '@__test_support/reading-order';
 import {demosAt} from '@pages/Demos/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 
@@ -8,7 +9,13 @@ describe('the tables tab’s own page', () => {
   test('should open on what the tab is about', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    expect(await tablesTab.findTabsOpening()).toHaveTextContent(/^This tab is about how a feature gets built\./);
+    const opening = await tablesTab.findTabsOpening();
+
+    expect(outOfReadingOrder([
+      opening,
+      screen.getByRole('heading', {level: 2, name: 'Start with the need'}),
+      tablesTab.traderSaid()
+    ])).toEqual([]);
   });
 
   test('should name no feature in the tab’s own words above the trader’s quote', async () => {
