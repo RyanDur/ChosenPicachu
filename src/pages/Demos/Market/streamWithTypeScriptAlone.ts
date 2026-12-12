@@ -1,6 +1,6 @@
 import {store} from '@components/store';
 import type {Paints} from '@page';
-import {Checked, checked} from './checked';
+import {Track, tracks} from './tracks';
 import {coinbase} from './coinbase';
 import {coinbaseWithTypeScriptAlone} from './coinbaseWithTypeScriptAlone';
 import {FeedTrouble, Subscription} from './exchange';
@@ -20,11 +20,11 @@ const connectionAfter = (_connection: Connection, {type}: ConnectionChange): Con
 type Dispatch = (action: MarketAction) => void;
 type Trouble = (trouble: FeedTrouble) => void;
 
-const socketAt = (address: string): Checked<WebSocket> => {
+const socketAt = (address: string): Track<WebSocket> => {
   try {
-    return checked.passed(new WebSocket(address));
+    return tracks.passed(new WebSocket(address));
   } catch {
-    return checked.failed;
+    return tracks.failed;
   }
 };
 
@@ -37,8 +37,8 @@ const streamOn = (socket: WebSocket, product: string, paints: Paints, dispatch: 
     dispatch(marketActions.feedOpened());
   });
   socket.addEventListener('message', event => {
-    const checked = coinbaseWithTypeScriptAlone.decodeTrade(event.data);
-    if (checked.kind === 'passed') arriving.hold(checked.value);
+    const track = coinbaseWithTypeScriptAlone.decodeTrade(event.data);
+    if (track.kind === 'passed') arriving.hold(track.held);
   });
   socket.addEventListener('close', () => {
     const closed: Record<Connection, () => void> = {
@@ -74,5 +74,5 @@ export const streamWithTypeScriptAlone = (
     onTrouble({type: 'handshakeRefused'});
     return () => undefined;
   }
-  return streamOn(socket.value, product, paints, dispatch, onTrouble);
+  return streamOn(socket.held, product, paints, dispatch, onTrouble);
 };
