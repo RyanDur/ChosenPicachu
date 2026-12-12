@@ -1,7 +1,6 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {frameOf, market, tableWorlds} from './__test_support';
-import type {Stage} from './__test_support/table-worlds';
+import {frameOf, market, type Stage, tableWorlds} from './__test_support';
 
 const held = 'The arrangement the store holds:';
 const handed = 'The order the read hands the table:';
@@ -67,6 +66,64 @@ for (const stage of tableWorlds.menuPart) {
       await table.sortBy('volume', 'reset');
 
       await expect(table.moveReport()).toHaveText('volume sort reset');
+    });
+  });
+}
+
+for (const stage of tableWorlds.menuPart) {
+  test.describe(`the part Order the rows by a measure, its table, in the ${stage.name} world`, {tag: '@desktop'}, () => {
+    test('puts the row with the most volume on top when the reader orders by volume, largest first', async ({page}) => {
+      const table = await openedOnTwoTrades(page, stage);
+
+      await table.sortBy('volume', 'descending');
+
+      await expect.poll(async () => (await table.rowOrder())[0]).toBe('this hour');
+    });
+
+    test('says in the volume header that the rows are ordered largest first', async ({page}) => {
+      const table = await openedOnTwoTrades(page, stage);
+
+      await table.sortBy('volume', 'descending');
+
+      await expect(table.columnHeader('volume')).toHaveAttribute('aria-sort', 'descending');
+    });
+
+    test('gives back the rows the reader arranged when the reader chooses reset', async ({page}) => {
+      const table = await openedOnTwoTrades(page, stage);
+      await table.moveRowByKey(5, 'ArrowUp');
+      await table.sortBy('volume', 'descending');
+      await expect(table.columnHeader('volume')).toHaveAttribute('aria-sort', 'descending');
+
+      await table.sortBy('volume', 'reset');
+
+      await expect.poll(() => table.rowOrder())
+        .toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour']);
+    });
+
+    test('offers the menu in every measure’s header and none in the lookback’s', async ({page}) => {
+      await openedOnTwoTrades(page, stage);
+      const holder = stage.holder(page);
+
+      await expect(holder.getByRole('button', {name: /^sort /})).toHaveCount(6);
+      await expect(holder.getByRole('button', {name: 'sort lookback'})).toHaveCount(0);
+    });
+
+    test('offers no resize handle', async ({page}) => {
+      await openedOnTwoTrades(page, stage);
+
+      await expect(stage.holder(page).getByRole('button', {name: /^resize /})).toHaveCount(0);
+    });
+
+    test('still moves a row by its grip and a column past its neighbor', async ({page}) => {
+      const table = await openedOnTwoTrades(page, stage);
+
+      await table.moveRowByKey(5, 'ArrowUp');
+      await table.dragColumnPast('trades', 'buys');
+
+      await expect.poll(() => table.rowOrder())
+        .toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour']);
+      await expect.poll(() => table.columnOrder())
+        .toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
     });
   });
 }

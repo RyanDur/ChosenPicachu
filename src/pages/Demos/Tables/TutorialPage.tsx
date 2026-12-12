@@ -8,6 +8,7 @@ import {DemoTopics, demoTab} from '@pages/Demos';
 import {Aggregations} from './Aggregations';
 import {ArrangedColumnsTableInItsWorld} from './ArrangedColumnsTableInItsWorld';
 import {ArrangedRowsTableInItsWorld} from './ArrangedRowsTableInItsWorld';
+import {OrderedRowsTableInItsWorld} from './OrderedRowsTableInItsWorld';
 import {Tutorial, tableTutorials} from './tutorial-pages';
 import {
   ColumnListings,
@@ -77,7 +78,7 @@ const orderedName = 'A table that keeps its rows in order';
 
 const OrderedTable: FC = () =>
   <Exhibit name={orderedName}>
-    <Aggregations><RowsTableTold/></Aggregations>
+    <OrderedRowsTableInItsWorld><RowsTableTold/></OrderedRowsTableInItsWorld>
     <ExhibitFoot><strong className="bold">{`${orderedName}.`}</strong> The ordering is one fact in the store, and reset
       gives the trader’s order back.</ExhibitFoot>
   </Exhibit>;
