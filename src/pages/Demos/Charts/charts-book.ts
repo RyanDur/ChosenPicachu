@@ -61,7 +61,15 @@ const numbered = (part: ChartPart): string => `${ordinalOf(part)}. ${names[part]
 
 const tabAddress = demoTab.address(DemoTopics.charts);
 
-const address = (part: ChartPart): string => part === drawTheChart ? tabAddress : `${tabAddress}${part}/`;
+const addresses: Record<ChartPart, string> = {
+  [drawTheChart]: tabAddress,
+  [openASocket]: `${tabAddress}${openASocket}/`,
+  [joinThePast]: `${tabAddress}${joinThePast}/`,
+  [groupTradesIntoBuckets]: `${tabAddress}${groupTradesIntoBuckets}/`,
+  [theWorkspace]: `${tabAddress}${theWorkspace}/`
+};
+
+const address = (part: ChartPart): string => addresses[part];
 
 const shownAt = (pathname: string): Maybe<ChartPage> => maybe(pages.find(page => pathname === address(page)));
 
