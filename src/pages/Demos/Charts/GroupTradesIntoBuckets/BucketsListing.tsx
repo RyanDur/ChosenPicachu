@@ -51,7 +51,9 @@ const BarPlaces: FC = () => <Piece>
   <PieceNote when="Runs for every bar, each time a trade arrives.">Turns a bar’s place and size into the four
     properties the CSS reads. In <DemoLink
     to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those four
-    numbers were worked out from buckets we made up, each time we added one.</PieceNote>
+    numbers were worked out from buckets we made up, each time we added one. Each shape is drawn by <code
+    className="monospaced">Bar</code>, a component the candles and the pressure share. It draws the wall first, then
+    what the chart puts inside it, such as the candle’s wick, then the face on top.</PieceNote>
 </Piece>;
 
 const CandlesScaled: FC = () => <>
