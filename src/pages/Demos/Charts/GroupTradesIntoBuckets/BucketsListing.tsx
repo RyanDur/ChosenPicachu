@@ -8,6 +8,7 @@ import pieSource from '../Pie/pie-shapes.ts?sample';
 import tallySource from '../tally.ts?sample';
 import pressureSource from '../Pressure/pressure-shapes.ts?sample';
 import candleShapesSource from '../Candles/candle-shapes.ts?sample';
+import bucketPlacesSource from '../bucket-places.ts?sample';
 import lineFigurePath from '../DrawTheChart/LineFigure.tsx?path';
 import barPath from '../Bar.tsx?path';
 import pieWedgesPath from '../Pie/PieWedges.tsx?path';
@@ -38,6 +39,13 @@ const LinePlaces: FC = () => <>
   </Piece>
 </>;
 
+const BucketsPlaced: FC = () => <Piece>
+  <PieceCode><InkedLines label="TS" lines={carve.unit(bucketPlacesSource, 'const of = (')}/></PieceCode>
+  <PieceNote when="Runs each time a trade arrives.">Gives every bucket an equal place across the drawing, with one
+    empty place after the newest. A candle’s body or a pressure bar is 60% of its place wide and sits in the middle of
+    it, so neighbors never touch.</PieceNote>
+</Piece>;
+
 const BarPlaces: FC = () => <Piece>
   <PieceCode><InkedLines label="TS" lines={carve.unit(shapesSource, 'const placed = ')}/></PieceCode>
   <PieceNote when="Runs for every bar, each time a trade arrives.">Turns a bar’s place and size into the four
@@ -59,6 +67,7 @@ const CandlesScaled: FC = () => <>
     <PieceNote when="Runs each time a trade arrives.">Turns each candle’s volume into a bar in the strip below. The
       bucket with the most traded fills the strip, and every other bar is measured against it.</PieceNote>
   </Piece>
+  <BucketsPlaced/>
   <BarPlaces/>
 </>;
 
@@ -108,6 +117,7 @@ const PressureCounted: FC = () => <>
       foot is the middle line, so it rises from it. A sold bar’s foot is its own height below the line, so it hangs
       from it.</PieceNote>
   </Piece>
+  <BucketsPlaced/>
   <BarPlaces/>
 </>;
 

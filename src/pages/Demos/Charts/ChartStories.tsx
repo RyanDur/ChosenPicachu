@@ -259,8 +259,10 @@ const CandlesStory: FC = () =>
             the close, and the wick, a thin line through the body, runs from the high to the low. The chart adds a
             third, the wall: a copy of the body moved 1 right and 1.5 down, which gives the body an edge.</Says>
           <Says>Prices are placed by the same proportion the price line uses, with the highest high at the top and the
-            lowest low at the bottom. Across the chart, <code className="monospaced">bucketPlaces.of</code> gives each candle an equal place and makes the body
-            60% of that place wide, so two candles never touch.</Says>
+            lowest low at the bottom. Across the chart, <code className="monospaced">bucketPlaces.of</code> gives each
+            candle an equal place, as <DemoLink
+            to={`${chartsBook.address(bucketsPart)}?demos-builds=candles`}>part {chartsBook
+              .ordinalOf(bucketsPart)}</DemoLink> shows.</Says>
           <Says>Candles works out every shape from the trades and hands them to Candlesticks
             through <code className="monospaced">ShapedCandles</code>, a
             React <PartTermLink part="lets-build-this-feature">context</PartTermLink>. Candlesticks reads them there and
