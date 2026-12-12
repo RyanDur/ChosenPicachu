@@ -6,7 +6,9 @@
   @media (pointer: coarse) {
     min-width: 91.5rem;
   }
+}
 
+.still-table.widened-columns :where(.fancy-table:has(.menu-toggle)) {
   .lookback { width: auto; }
   .trades { width: 13.84%; }
   .buys { width: 12.48%; }
