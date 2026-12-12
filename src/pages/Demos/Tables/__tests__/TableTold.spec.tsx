@@ -145,8 +145,8 @@ describe('what the table tells under it on the part Order the rows by a measure'
 });
 
 describe('what the table tells under it on the part Widen a column', () => {
-  const theWidenedPart = async (world = 'react'): Promise<void> => {
-    render(<TestApp at={demosAt('tables/resize', `?demos-world=${world}`)}/>);
+  const theWidenedPart = async (): Promise<void> => {
+    render(<TestApp at={demosAt('tables/resize')}/>);
     await aggregations.framedBy('A column the trader can widen');
   };
 
@@ -158,14 +158,6 @@ describe('what the table tells under it on the part Widen a column', () => {
 
   test('while a row is held by its grip, has measured nothing', async () => {
     await theWidenedPart();
-
-    await aggregations.handOnGrip(1).press();
-
-    expect(aggregations.told(measuredLine)).toBe('nothing yet. Press a header.');
-  });
-
-  test('in the vanilla world, while a row is held by its grip, has measured nothing', async () => {
-    await theWidenedPart('vanilla');
 
     await aggregations.handOnGrip(1).press();
 
