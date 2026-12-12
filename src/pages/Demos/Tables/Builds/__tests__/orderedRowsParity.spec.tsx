@@ -6,7 +6,7 @@ import {Trading} from '@pages/Demos/Market/Trading';
 import {tableShape, vanillaFrame} from '../../Frame/__test_support';
 import {OrderedRowsTable} from '../OrderedRowsTable';
 import orderedRowsHtml from '../OrderedRowsTable/Vanilla/ordered-rows-table.html?raw';
-import {orderedRowsBoot} from '../OrderedRowsTable/Vanilla/boot';
+import {orderingBoot} from '../../Frame/Vanilla/ordering';
 
 const theRegion = (): HTMLElement => screen.getByRole('region', {name: 'live aggregations'});
 
@@ -27,7 +27,7 @@ describe('the two worlds of part 8 deal the same table', () => {
     const react = tableShape.read(region);
     unmount();
 
-    vanillaFrame.standAs(orderedRowsHtml, orderedRowsBoot.into);
+    vanillaFrame.standAs(orderedRowsHtml, orderingBoot.into);
 
     expect(tableShape.read(theRegion())).toEqual(react);
   });

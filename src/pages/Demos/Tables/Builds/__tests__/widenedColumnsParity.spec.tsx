@@ -6,7 +6,7 @@ import {Trading} from '@pages/Demos/Market/Trading';
 import {tableShape, vanillaFrame} from '../../Frame/__test_support';
 import {WidenedColumnsTable} from '../WidenedColumnsTable';
 import widenedColumnsHtml from '../WidenedColumnsTable/Vanilla/widened-columns-table.html?raw';
-import {widenedColumnsBoot} from '../WidenedColumnsTable/Vanilla/boot';
+import {orderingBoot} from '../../Frame/Vanilla/ordering';
 
 const theRegion = (): HTMLElement => screen.getByRole('region', {name: 'live aggregations'});
 
@@ -27,7 +27,7 @@ describe('the two worlds of part 9 deal the same table', () => {
     const react = tableShape.read(region);
     unmount();
 
-    vanillaFrame.standAs(widenedColumnsHtml, widenedColumnsBoot.into);
+    vanillaFrame.standAs(widenedColumnsHtml, orderingBoot.into);
 
     expect(tableShape.read(theRegion())).toEqual(react);
   });
