@@ -11,6 +11,8 @@ import {ClassGloss} from '@pages/Demos/Accordions';
 const runsOnEveryDraw = 'Runs each time the page is drawn.';
 const runsOnEveryChange = 'Run when the reader adds, removes or moves a chart, or chooses its period.';
 
+const periodMenuRuns = 'Runs when the chart is drawn, and when the reader chooses a period.';
+
 export const DeskListing: FC = () =>
   <AnnotatedListing heading="Script · what it means, and when it runs">
     <Piece>
@@ -74,40 +76,41 @@ export const DeskListing: FC = () =>
         seats it was given.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
-        ...carve.unit(periodMenuSource, 'const spoken'), lines.blank,
-        ...carve.between(periodMenuSource, '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();'),
-        lines.blank,
-        ...carve.between(periodMenuSource, '<button', '</Menu>')
-      ]}/></PieceCode>
-      <PieceNote when="Runs when the chart is drawn, and when the reader chooses a period.">The period menu. It is a
-        popover, the kind of menu taught in the z-index part <PartLink part="why-the-popover-wins"/>. <code
-        className="monospaced">useDesk()</code> gives the chart its period and <code
-        className="monospaced">choosePeriod</code>, the change that picks a new one, and <code
-        className="monospaced">spoken</code> names the chart for a screen reader, in words that stay hidden on
-        screen. When a reader
-        first arrives, the page is already drawn, made when the site was built, and its script hasn’t run yet.
-        Choosing a period needs the script, so until then the button is disabled: <code
-        className="monospaced">useHydrated()</code> answers false until the page’s script first runs, and true from
-        then on. The menu is built from three components, functions that each write a piece of the page, as the
-        same part teaches: <code
-        className="monospaced">Menu</code> writes a menu, <code className="monospaced">Entry</code> an li, one item of
-        a list, and <code className="monospaced">Item</code> a button. <ClassGloss/> <code className="monospaced">Menu</code> leaves its own look to whatever draws it,
-        so <code className="monospaced">PeriodMenu</code> gives it three of the site’s shared classes, <code
-        className="monospaced">card</code>, <code className="monospaced">rounded-corners</code> and <code
-        className="monospaced">lifted</code>.</PieceNote>
-    </Piece>
-    <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(deskSource, 'const absent')}/></PieceCode>
       <PieceNote when={runsOnEveryDraw}>What the + menu offers: the charts that are not on the desk. When every chart
         is on the desk, the page leaves the + button out.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.between(useDeskSource, 'choosePeriod: (kind',
+      <PieceCode><InkedLines label="TS" lines={carve.between(useDeskSource, 'periodOf: (kind',
         'desk.seated(from, to, seats)}, options)')}/></PieceCode>
       <PieceNote when={runsOnEveryChange}>Where a change goes. Each one writes the next address and does nothing
         else. The page then reads the address again, through <code className="monospaced">dealt</code>, and draws what
         it says. A swap made while dragging passes replace, so it rewrites the newest address in place, and a drag adds
         no step for Back.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(periodMenuSource, 'const spoken'), lines.blank,
+        ...carve.between(periodMenuSource, '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();')
+      ]}/></PieceCode>
+      <PieceNote when={periodMenuRuns}><code className="monospaced">useDesk()</code> gives the period menu <code
+        className="monospaced">periodOf</code>, which reads the chart’s period from the address, and <code
+        className="monospaced">choosePeriod</code>, the change that picks a new one. <code
+        className="monospaced">spoken</code> names the chart for a screen reader, in words that stay hidden on
+        screen. When a reader first arrives, the page is already drawn, made when the site was built, and its script
+        hasn’t run yet. Choosing a period needs the script, so until then the button is disabled: <code
+        className="monospaced">useHydrated()</code> answers false until the page’s script first runs, and true from
+        then on.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.between(periodMenuSource, '<button', '</Menu>')}/></PieceCode>
+      <PieceNote when={periodMenuRuns}>The period menu is a popover, the kind of menu taught in the z-index
+        part <PartLink part="why-the-popover-wins"/>. It is built from three components, functions that each write a
+        piece of the page, as the same part teaches: <code className="monospaced">Menu</code> writes a menu, <code
+        className="monospaced">Entry</code> an li, one item of a list, and <code className="monospaced">Item</code> a
+        button. <ClassGloss/> <code className="monospaced">Menu</code> leaves its own look to whatever draws it,
+        so <code className="monospaced">PeriodMenu</code> gives it three of the site’s shared classes, <code
+        className="monospaced">card</code>, <code className="monospaced">rounded-corners</code> and <code
+        className="monospaced">lifted</code>.</PieceNote>
     </Piece>
   </AnnotatedListing>;
