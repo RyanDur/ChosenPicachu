@@ -26,7 +26,7 @@ export const Headers: FC<ComponentProps<'tr'> & HeaderEvents> = ({
   const dispatch = useResizeDispatch(onColumnResized);
 
   const takeOverLostHold = (event: PointerEvent<HTMLTableRowElement>): void => {
-    shares.lostHolder(holder, event.pointerId, stillCapturedIn(event.currentTarget))
+    shares.lostHolder(holder, stillCapturedIn(event.currentTarget))
       .map(lost => dispatch(tableActions.handleReleased(lost.column, lost.pointerId)));
   };
 
