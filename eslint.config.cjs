@@ -24,7 +24,8 @@ const readsWithAReason = [
   'e2e/__test_support/hydration.ts',
   'e2e/__test_support/lists.ts',
   'e2e/__test_support/scrolling.ts',
-  'e2e/__test_support/whole-on-top.ts'
+  'e2e/__test_support/whole-on-top.ts',
+  'e2e/arrival.e2e.ts'
 ];
 const owedHrefReads = ['e2e/carried-choices.e2e.ts'];
 const owedReadsByScript = [
@@ -47,9 +48,7 @@ const owedReadsByScript = [
   'e2e/__test_support/site.ts',
   'e2e/__test_support/stacking.ts',
   'e2e/__test_support/terms.ts',
-  'e2e/__test_support/tutorial-tables.ts',
   'e2e/__test_support/z-index.ts',
-  'e2e/arrival.e2e.ts',
   'e2e/feedback.e2e.ts',
   'e2e/gallery.e2e.ts',
   'e2e/users.e2e.ts',
