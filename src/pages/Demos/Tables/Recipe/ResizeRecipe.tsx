@@ -39,7 +39,7 @@ const ledgerCodes: Record<World, ReactNode> = {
       ...carve.unit(baseCss, '.fancy-table.apportioned .header-cell.shared {'), lines.blank,
       ...carve.unit(stillCss, '.fancy-table {'), lines.blank,
       ...carve.unit(stillCss, '.fancy-table:has(.grip) {'), lines.blank,
-      ...carve.unit(widenedCss, '.still-table.widened-columns {')
+      ...carve.unit(widenedCss, '.still-table.widened-columns .fancy-table:has(.menu-toggle) {')
     ]}/>
   </Codes>,
   vanilla: <Codes>
@@ -54,7 +54,7 @@ const ledgerCodes: Record<World, ReactNode> = {
       ...carve.unit(baseCss, '.fancy-table.apportioned .header-cell.shared {'), lines.blank,
       ...carve.unit(stillCss, '.fancy-table {'), lines.blank,
       ...carve.unit(stillCss, '.fancy-table:has(.grip) {'), lines.blank,
-      ...carve.unit(widenedCss, '.still-table.widened-columns {')
+      ...carve.unit(widenedCss, '.still-table.widened-columns .fancy-table:has(.menu-toggle) {')
     ]}/>
   </Codes>
 };
