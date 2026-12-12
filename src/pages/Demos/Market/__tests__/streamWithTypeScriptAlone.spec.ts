@@ -89,6 +89,26 @@ describe('the socket, written with TypeScript alone', () => {
     expect(types()).not.toContain('feedFailed');
   });
 
+  test('should hand over nothing it holds when the page closes the connection itself', async () => {
+    coinbaseOnSubscribe(client => client.send(tradeFrame(100)));
+    const asked: FrameRequestCallback[] = [];
+    const canceled: number[] = [];
+    const paintedWhenTold: Paints = {
+      requestAnimationFrame: paint => asked.push(paint),
+      cancelAnimationFrame: frame => {
+        canceled.push(frame);
+      }
+    };
+    const {stop, told, pricesHandedOver} = aStream(exchangeAt, paintedWhenTold);
+    await vi.waitFor(() => expect(asked).toHaveLength(1));
+
+    stop();
+    asked.filter((_, at) => !canceled.includes(at + 1)).forEach(paint => paint(0));
+
+    expect(pricesHandedOver()).toEqual([]);
+    expect(told).toEqual([]);
+  });
+
   test('should tell nothing when the page closes the connection before it opens', async () => {
     server.use(coinbase.addEventListener('connection', () => undefined));
     const stopped = aStream();
