@@ -1,0 +1,19 @@
+import {render, screen} from '@testing-library/react';
+import {TestApp} from '@__test_support/TestApp';
+import {demosAt} from '@pages/Demos/__test_support';
+
+describe('the note beside the build choice', () => {
+  test('with React chosen, says React renders the table and that the build carries from part to part', async () => {
+    render(<TestApp at={demosAt('tables/row')}/>);
+
+    expect(await screen.findByText(/^React builds and rebuilds this table/)).toHaveTextContent(
+      /^React builds and rebuilds this table; the page you read is its render\. The build you choose carries from part to part\.$/);
+  });
+
+  test('with Vanilla chosen, says the table stands in its own document and that the build carries from part to part', async () => {
+    render(<TestApp at={demosAt('tables/row', '?demos-world=vanilla')}/>);
+
+    expect(await screen.findByText(/^The table stands in its own document/)).toHaveTextContent(
+      /^The table stands in its own document: markup, style sheet, and script, no framework\. The build you choose carries from part to part\.$/);
+  });
+});
