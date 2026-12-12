@@ -1,9 +1,9 @@
 import {is, maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {Carry, ColumnWidths, Survey, TableState, tableReports} from '@components/DragSortableTable/model';
 
-export type Held = Carry['axis'];
+export type Axis = Carry['axis'];
 
-export type GrabMeasure = {readonly held: Held; readonly left: number; readonly widths: readonly number[]};
+export type GrabMeasure = {readonly axis: Axis; readonly left: number; readonly widths: readonly number[]};
 
 export type ColumnShare = {readonly column: string; readonly share: number};
 
@@ -16,8 +16,8 @@ export type TableTold = {
 
 type Told = {readonly type: 'tableTold'; readonly told: TableTold};
 
-const measureOf = (held: Held, {left, columnWidths}: Survey): GrabMeasure =>
-  ({held, left, widths: Object.values(columnWidths)});
+const measureOf = (axis: Axis, {left, columnWidths}: Survey): GrabMeasure =>
+  ({axis, left, widths: Object.values(columnWidths)});
 
 const sharesOf = (arrangement: readonly string[], widths: ColumnWidths): readonly ColumnShare[] =>
   arrangement.flatMap(column => maybe(widths[column]).map(share => [{column, share}]).orElse([]));
@@ -41,8 +41,8 @@ const sharesWorded = (shares: readonly ColumnShare[]): string =>
 
 const said = (told: TableTold) => ({
   sharesOr: (nothingYet: string): string => maybe(told.shares).map(sharesWorded).orElse(nothingYet),
-  measuredOr: <NothingYet>(nothingYet: NothingYet, of: readonly Held[]): string | NothingYet =>
-    maybe(told.measured).mBind(measure => of.includes(measure.held) ? some(measure) : nothing())
+  measuredOr: <NothingYet>(nothingYet: NothingYet, axes: readonly Axis[]): string | NothingYet =>
+    maybe(told.measured).mBind(measure => axes.includes(measure.axis) ? some(measure) : nothing())
       .map<string | NothingYet>(measured).orElse(nothingYet),
   reportOr: (nothingYet: string): string => maybe(told.report).orElse(nothingYet)
 });
@@ -51,12 +51,12 @@ const isNumber = (value: unknown): value is number => typeof value === 'number';
 const isString = (value: unknown): value is string => typeof value === 'string';
 const isObject = (value: unknown): value is object => typeof value === 'object' && is(value);
 
-const isHeld = (value: unknown): value is Held => value === 'column' || value === 'row';
+const isAxis = (value: unknown): value is Axis => value === 'column' || value === 'row';
 
 const measureIn = (value: unknown): Maybe<GrabMeasure> =>
-  isObject(value) && 'held' in value && isHeld(value.held) && 'left' in value && isNumber(value.left)
+  isObject(value) && 'axis' in value && isAxis(value.axis) && 'left' in value && isNumber(value.left)
   && 'widths' in value && Array.isArray(value.widths) && value.widths.every(isNumber)
-    ? some({held: value.held, left: value.left, widths: value.widths.filter(isNumber)})
+    ? some({axis: value.axis, left: value.left, widths: value.widths.filter(isNumber)})
     : nothing();
 
 const isColumnShare = (value: unknown): value is ColumnShare =>
