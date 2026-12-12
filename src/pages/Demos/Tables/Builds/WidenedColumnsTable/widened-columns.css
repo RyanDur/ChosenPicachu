@@ -1,6 +1,8 @@
+/* at a desk the table is held at most 64rem wide, so vwap's share stays narrower than a live price */
 .still-table.widened-columns .fancy-table:has(.menu-toggle) {
   @media (pointer: fine) {
-    min-width: 80.9rem;
+    min-width: 58rem;
+    max-width: 64rem;
   }
 
   @media (pointer: coarse) {
@@ -10,10 +12,36 @@
 
 .still-table.widened-columns :where(.fancy-table:has(.menu-toggle)) {
   .lookback { width: auto; }
-  .trades { width: 13.84%; }
-  .buys { width: 12.48%; }
-  .sells { width: 12.36%; }
-  .volume { width: 14.71%; }
-  .vwap { width: 12.98%; }
-  .change { width: 14.71%; }
+  .trades { width: 12%; }
+  .buys { width: 11%; }
+  .sells { width: 10%; }
+  .volume { width: 13%; }
+  .vwap { width: 12%; }
+  .change { width: 15%; }
+}
+
+/* the controls stack under the name, as at a coarse pointer, so vwap can open narrower than a price with its name whole */
+.still-table.widened-columns .fancy-table.sortable .header-cell {
+  @media (pointer: fine) {
+    &,
+    &:has(.resize-handle),
+    &:has(.menu-toggle),
+    &:has(.resize-handle):has(.menu-toggle) {
+      height: calc(var(--base-x-5) + var(--pointer-reach));
+      vertical-align: top;
+      padding-block: var(--base) var(--pointer-reach);
+      padding-inline-end: var(--base);
+    }
+
+    .menu-toggle {
+      top: auto;
+      bottom: 0;
+      translate: none;
+    }
+
+    .resize-handle {
+      inset-block-start: auto;
+      block-size: var(--pointer-reach);
+    }
+  }
 }
