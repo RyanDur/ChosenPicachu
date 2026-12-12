@@ -32,7 +32,7 @@ const names: Record<ChartPart, string> = {
 };
 
 const told: Record<ChartPart, Told> = {
-  [drawTheChart]: {says: 'A few closing prices become a line you read at a glance, with no charting library.', minutes: 4},
+  [drawTheChart]: {says: 'A few closing prices become a line you read at a glance, with no charting library.', minutes: 5},
   [openASocket]: {
     says: 'A live chart starts with a connection to the exchange, and nothing it sends is trusted until it has been '
       + 'checked.',
