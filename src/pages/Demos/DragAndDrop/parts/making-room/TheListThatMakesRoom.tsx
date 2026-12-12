@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {Line, lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
+import {Line, lines, Snippet, WrittenForThePage, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext, useThreeItems} from '../ThreeItemsContext';
@@ -181,6 +181,7 @@ export const TheListThatMakesRoom: FC = () => {
         <Snippet label="HTML" lines={threeItems.markupOpenedBy('<ol class="row">')}/>
         <Snippet label="CSS" lines={theRow}/>
         <Snippet label="TS" lines={scripts[room]}/>
+        <WrittenForThePage/>
         <WorkingCode
           paths={['src/pages/Demos/DragAndDrop/crossing.ts', 'src/pages/Demos/DragAndDrop/drag-sort.ts']}/>
         <Verdict aria-label="what the list does as we drag">{verdict}</Verdict>

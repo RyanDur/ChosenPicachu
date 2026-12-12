@@ -1,7 +1,8 @@
 import {FC, Fragment, useId} from 'react';
+import {not} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {carve, exhibitSteps, Line, lines, Snippet} from '../Recipe';
+import {carve, exhibitSteps, Line, lines, Snippet, WrittenForThePage} from '../Recipe';
 import {inOrder, RaisedCard} from '../ReaderSettings';
 import {Card, CardLines} from './pile-lines';
 import {pileCode} from './pile-code';
@@ -78,7 +79,9 @@ export const ThePile: FC = () => {
       <p className="paragraph">{stories[step]}</p>
       <section className="beside">
         <PileLines/>
+        {not(flowing(step)) && <WrittenForThePage/>}
         <Snippet label="CSS" lines={flowing(step) ? flowRules[step] : rulesShown(raised)}/>
+        {flowing(step) && <WrittenForThePage/>}
         <p className="paragraph">{hints[step]}</p>
       </section>
       {flowing(step)

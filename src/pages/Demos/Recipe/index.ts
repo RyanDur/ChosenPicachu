@@ -21,7 +21,7 @@ export {ClueOverview} from './ClueOverview';
 export {designWords} from './design-words';
 export {Codes} from './Codes';
 export {Snippet} from './Snippet';
-export {writtenForThisPage} from './written-for-this-page';
+export {WrittenForThePage} from './WrittenForThePage';
 export {AnnotatedListing} from './AnnotatedListing';
 export {listingHeadings} from './listing-headings';
 export {Piece} from './Piece';

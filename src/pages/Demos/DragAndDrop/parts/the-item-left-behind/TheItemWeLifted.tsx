@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
+import {Line, lines, Snippet, WrittenForThePage, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
@@ -96,6 +96,7 @@ export const TheItemWeLifted: FC = () => {
         <ThreeItemsWindow/>
         <Snippet label="CSS" lines={styles[whatItDoes]}/>
         <Snippet label="TS" lines={scripts[whatItDoes]}/>
+        <WrittenForThePage/>
         {codeBehind(whatItDoes).whenThere(paths => <WorkingCode paths={paths}/>)}
         <Verdict aria-label="what the lifted item does">{verdict}</Verdict>
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>

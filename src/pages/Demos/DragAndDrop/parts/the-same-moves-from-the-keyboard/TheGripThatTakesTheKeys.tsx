@@ -1,5 +1,5 @@
 import {FC, useId} from 'react';
-import {lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
+import {lines, Snippet, WrittenForThePage, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {HidingList} from '../../HidingList';
 import {letterLook, MoveReport} from '../../items';
@@ -64,6 +64,7 @@ export const TheGripThatTakesTheKeys: FC = () => {
       </figure>
       <Snippet label="HTML" lines={markup}/>
       <Snippet label="TS" lines={script}/>
+      <WrittenForThePage/>
       <WorkingCode paths={theCodeBehind}/>
       <Verdict aria-label="what the keys do">Tab to a grip and press the left or right arrow: the item moves one place,
         and focus goes with it.</Verdict>

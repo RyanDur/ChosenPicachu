@@ -2,13 +2,20 @@ import {render, screen, waitFor, within} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt, demoTabs, pageFoot, partsIndex} from '@pages/Demos/__test_support';
-import {explanation} from '@pages/Demos/Recipe/__test_support';
+import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
 import {contextInside, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const stillLoses = 'z-index/why-9999-still-loses';
 const title = 'Why 9999 still loses';
 
 describe('why 9999 still loses, on its own page', () => {
+  test('should say its markup was written for the page, above the style sheet taken from the site', async () => {
+    render(<TestApp at={demosAt(stillLoses)}/>);
+
+    expect(listings.readingOrder(await contextInside.find()))
+      .toEqual(['a listing', 'Written for this page', 'a listing from the site']);
+  });
+
   test('should leave the sample marked where nothing was marked, once a step changes it', async () => {
     render(<TestApp at={demosAt(stillLoses)}/>);
     expect(await contextInside.marks()).toHaveLength(0);

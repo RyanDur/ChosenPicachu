@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Choice, LegendDrawn, PillGlider} from '@components/PillGlider';
-import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
+import {Line, lines, Snippet, WrittenForThePage, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
@@ -154,6 +154,7 @@ export const TheNeighborThatSlides: FC = () => {
         <ThreeItemsWindow/>
         <Snippet label="CSS" lines={styles[howItMoves]}/>
         <Snippet label="TS" lines={scripts[room][howItMoves]}/>
+        <WrittenForThePage/>
         <WorkingCode paths={theCodeBehind}/>
         <Verdict aria-label="what the moved items do">{verdict}</Verdict>
         <output aria-label="how the moved items move" className="paragraph">{how}</output>

@@ -4,7 +4,6 @@ import {Label} from './highlight';
 import {Line} from './sample';
 import {InkedLines} from './InkedLines';
 import {fileNames} from './fileNames';
-import {writtenForThisPage} from './written-for-this-page';
 import '../Snippet.css';
 
 type Props = {
@@ -43,13 +42,12 @@ export const Snippet: FC<Props> = ({label, lines}) => {
       <span className="lang caption uppercase comment-ink" aria-hidden="true">{label}</span>
       <code><InkedLines label={label} lines={lines}/></code>
     </pre>
-    <figcaption className="sources caption ink">
+    {has(sources) && <figcaption className="sources caption ink">
       {exhibitFiles.map(source => <FileLink href={linesOnGitHub(source)} key={source.path}>
         {fileNames.of(source.path, source.owner)} on GitHub</FileLink>)}
       {has(exhibitFiles) && <p>Taken from the exhibit on this page.</p>}
       {sharedFiles.map(source => <FileLink href={linesOnGitHub(source)} key={source.path}>
         {fileNames.of(source.path, source.owner)} on GitHub</FileLink>)}
-      {not(has(sources)) && writtenForThisPage}
-    </figcaption>
+    </figcaption>}
   </figure>;
 };

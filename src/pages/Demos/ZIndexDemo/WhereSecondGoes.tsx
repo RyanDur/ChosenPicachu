@@ -3,7 +3,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
-import {carve, Line, lines, Snippet} from '../Recipe';
+import {carve, Line, lines, Snippet, WrittenForThePage} from '../Recipe';
 import {useControls} from '../Controls';
 import whereSecondGoesCss from './WhereSecondGoes.css?sample';
 import {PartTermLink} from './PartTermLink';
@@ -158,6 +158,7 @@ export const WhereSecondGoes: FC = () => {
         <dd className="paragraph">{words.whereWeMeetIt}</dd>
       </dl>
       <Snippet label="HTML" lines={markupShown(chosenPosition, measuredFrom)}/>
+      <WrittenForThePage/>
       <Snippet label="CSS" lines={rulesShown(chosenPosition, measuredFrom)}/>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>
