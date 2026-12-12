@@ -4,6 +4,7 @@ import {tableWorlds} from './__test_support';
 
 const narrowVwap = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:8,change:18.3';
 const vwapAboveItsFloor = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:9,change:17.3';
+const vwapBelowItsFloor = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:5,change:21.3';
 
 for (const stage of tableWorlds.stages) {
   const linked = {...stage, at: `${stage.at}&${narrowVwap}`};
@@ -38,6 +39,17 @@ for (const stage of tableWorlds.stages) {
       await page.goBack();
 
       await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 9%');
+    });
+
+    test('opens a link whose share is below a column\'s floor raised to the floor the keyboard stops at', async ({page, context}) => {
+      const keyed = await tableWorlds.opened(await context.newPage(), stage);
+      await keyed.narrowByKeys('vwap', 40);
+      await expect(keyed.resizeHandle('vwap')).not.toHaveAccessibleName('resize vwap, 12%');
+      const floor = await keyed.announcedShare('vwap');
+
+      const table = await tableWorlds.opened(page, {...stage, at: `${stage.at}&${vwapBelowItsFloor}`});
+
+      await expect(table.resizeHandle('vwap')).toHaveAccessibleName(`resize vwap, ${floor}%`);
     });
   });
 
