@@ -1,6 +1,7 @@
 import type {FrameLocator, Locator, Page} from '@playwright/test';
 import {siteFrame} from './site';
 import {type Box, boxOf} from './box';
+import {dragReads} from './drag-reads';
 
 type Point = {x: number; y: number};
 
@@ -23,8 +24,7 @@ export type Hold = {
 
 const held = async (page: Page, grip: Locator, along: 'x' | 'y', pressedAt: (grip: Locator) => Promise<Point>): Promise<Hold> => {
   await siteFrame(page).hydrated();
-  // a carry that runs past the edge of the view scrolls the page under the pointer, which no hand can do
-  await grip.evaluate(element => element.scrollIntoView({block: 'center', inline: 'center'}));
+  await dragReads.centeredInView(grip);
   const home = await pressedAt(grip);
   let at = home;
   const moveTo = async (to: Point): Promise<void> => {
@@ -58,21 +58,12 @@ const dragTo = async (page: Page, start: Point, x: number, y: number): Promise<v
 
 export type FingerPress = 'name' | 'middle';
 
-const nameWithin = (header: Locator): Promise<Point> => header.evaluate(cell => {
-  const words = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT, {acceptNode: text => (text.textContent ?? '').trim() === '' ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT}).nextNode();
-  const range = document.createRange();
-  range.selectNodeContents(words ?? cell);
-  const word = range.getBoundingClientRect();
-  const box = cell.getBoundingClientRect();
-  return {x: word.x - box.x + word.width / 2, y: word.y - box.y + word.height / 2};
-});
-
 const pressedOn = async (header: Locator, where: FingerPress): Promise<Point> => {
   const box = await boxOf(header);
   if (where === 'middle') {
     return centerOf(box);
   }
-  const within = await nameWithin(header);
+  const within = await dragReads.nameWithin(header);
   return {x: box.x + within.x, y: box.y + within.y};
 };
 
@@ -176,17 +167,16 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       const edge = {...box, x: box.x + box.width - 1, width: 0};
       await dragTo(page, centerOf(edge), edge.x + by, edge.y + edge.height / 2);
     },
-    columnOrder: (): Promise<(string | null)[]> =>
-      holder.getByRole('columnheader').evaluateAll(headers => headers.map(header => header.getAttribute('aria-label'))),
-    rowOrder: (): Promise<string[]> =>
-      holder.getByRole('rowheader').evaluateAll(cells =>
-        cells.map(cell => cell.getAttribute('aria-label') ?? (cell.textContent ?? '').trim())),
+    columnOrder: async (): Promise<(string | null)[]> =>
+      Promise.all((await holder.getByRole('columnheader').all()).map(header => header.getAttribute('aria-label'))),
+    rowOrder: async (): Promise<string[]> =>
+      Promise.all((await holder.getByRole('rowheader').all()).map(async cell =>
+        await cell.getAttribute('aria-label') ?? (await cell.textContent() ?? '').trim())),
     holdColumn,
     holdRow,
     pressColumn: async (column: string): Promise<void> => (await holdColumn(column)).drop(),
     pressRow: async (row: number): Promise<void> => (await holdRow(row)).drop(),
-    selectedText: (): Promise<string> =>
-      holder.getByRole('table').evaluate(table => table.ownerDocument.getSelection()?.toString() ?? ''),
+    selectedText: (): Promise<string> => dragReads.selectedText(holder.getByRole('table')),
     reading: async (): Promise<string[]> => (await holder.getByRole('table').ariaSnapshot()).split('\n')
       .map(line => line.trim())
       .filter(line => /^- (table|caption|columnheader|rowheader|img)\b/.test(line)),
@@ -218,16 +208,10 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     moveReport: (): Locator => holder.getByRole('status', {name: 'move report'}),
     listenToTheMoveReport: async (): Promise<void> => {
       await siteFrame(page).hydrated();
-      await holder.getByRole('status', {name: 'move report'}).evaluate(report => {
-        const said: string[] = [];
-        new MutationObserver(() => said.push(report.textContent ?? '')).observe(report, {childList: true, characterData: true, subtree: true});
-        Reflect.set(globalThis, 'moveReportSaid', said);
-      });
+      await dragReads.moveReport.listenTo(holder.getByRole('status', {name: 'move report'}));
     },
-    whatTheMoveReportSaid: (): Promise<unknown[]> => holder.getByRole('status', {name: 'move report'}).evaluate(() => {
-      const said: unknown = Reflect.get(globalThis, 'moveReportSaid');
-      return Array.isArray(said) ? said.filter(text => text !== '') : [];
-    }),
+    whatTheMoveReportSaid: (): Promise<unknown[]> =>
+      dragReads.moveReport.whatWasSaid(holder.getByRole('status', {name: 'move report'})),
     sortBy: async (column: string, direction: string): Promise<void> => {
       await siteFrame(page).hydrated();
       await holder.getByRole('button', {name: `sort ${column}`}).click();
