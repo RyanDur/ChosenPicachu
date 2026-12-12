@@ -7,5 +7,6 @@ const assembled = (environment: Exchange): Result.Async<string, unknown> =>
 export const stillTableFrame = {
   title: 'the still table, in vanilla',
   assembled,
-  movesColumns: false
+  movesColumns: false,
+  movesRows: false
 };

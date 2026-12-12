@@ -63,6 +63,7 @@ const rowTo = (context: MountedTable, row: string, {to, heights}: RowNudge): voi
   const before = context.standing();
   tell(context.table, 'row-moved', {row, to, standing: before});
   context.store.dispatch(tableActions.rowWalkedTo({row, label: row}, to, heights, before));
+  tell(context.table, 'row-landed', {row, standing: arrangements.movedTo(before, row, to)});
 };
 
 const rowBeside = (context: MountedTable, row: string, neighbor: string): void => {
@@ -87,6 +88,13 @@ const drop = (context: MountedTable): void => {
     } else {
       settle.row(context, drag.held, from);
     }
+  }
+};
+
+const rowLanded = ({store, standing, table}: MountedTable): void => {
+  const {drag} = store.state;
+  if (has(drag) && drag.axis === 'row') {
+    tableState.rowLanding(drag, standing()).map(landing => tell(table, 'row-landed', {row: drag.held, standing: landing}));
   }
 };
 
@@ -135,7 +143,10 @@ const withVerbs = (parts: MountedTable): TableContext => {
     ...parts,
     lifted: (carry, grab) => lift(context, carry, grab),
     moved: moving => moved(context, moving),
-    dropped: () => drop(context),
+    dropped: () => {
+      rowLanded(context);
+      drop(context);
+    },
     rowNudged: (row, nudge) => rowNudged(context, row, nudge),
     rowMoved: (row, nudge) => rowTo(context, row, nudge)
   };

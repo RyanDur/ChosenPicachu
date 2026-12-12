@@ -8,5 +8,6 @@ const assembled = (environment: Exchange): Result.Async<string, unknown> =>
 export const arrangedColumnsFrame = {
   title: 'the table whose columns move, in vanilla',
   assembled,
-  movesColumns: true
+  movesColumns: true,
+  movesRows: false
 };

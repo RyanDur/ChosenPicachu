@@ -29,7 +29,7 @@ export const ArrangedRowsTable: FC<PropsWithChildren> = ({children}) => {
             <Column column="change" className="change">change</Column>
           </Headers>
         </thead>
-        <Body onRowMoved={rowsKept.moved}>
+        <Body onRowMoved={rowsKept.moved} onRowLanded={rowsKept.landed}>
           {rows.map(row => {
             const lookback = row.lookback.key;
             return <Row key={lookback}>
