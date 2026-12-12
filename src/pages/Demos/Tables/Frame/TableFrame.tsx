@@ -11,7 +11,7 @@ import {useFramedTableTold} from './useFramedTableTold';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
 import {rowsToldMessage} from '../rowsToldMessage';
-import {rowsAskedMessage} from '../rowsAskedMessage';
+import {rowsAskedMessage, RowsAsked} from '../rowsAskedMessage';
 import {choicesMessage, Chose} from '../choicesMessage';
 import {chosenColumns, ColumnsChosen} from '../chosenColumns';
 import {choicesAppliedMessage} from '../choicesAppliedMessage';
@@ -78,14 +78,14 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       }
     };
     page.addEventListener('message', hearing);
-    framed.postMessage(rowsAskedMessage.telling(), page.origin);
     return () => page.removeEventListener('message', hearing);
   }).orElse(() => undefined), [frame, dispatchHeard, page, keepFramedLanding]);
 
-  const tellTheFrame = useCallback((told: Chose | ColumnsChosen): void => {
+  const tellTheFrame = useCallback((told: Chose | ColumnsChosen | RowsAsked): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
       framed.postMessage(told, page.origin));
   }, [frame, body, page]);
+  useEffect(() => tellTheFrame(rowsAskedMessage.telling()), [tellTheFrame]);
   const owedTheOrder = useEffectEvent((): boolean => waitingForTheFrame);
   useEffect(() => {
     chosenForTheTable.whenChosen(({widths, numbers, columns}) =>
