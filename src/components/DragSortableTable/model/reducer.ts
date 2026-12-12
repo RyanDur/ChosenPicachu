@@ -106,21 +106,19 @@ const dragging = (state: TableState, action: TableAction): TableState => {
   }
 };
 
-const widths = (state: TableState, action: TableAction): TableState => {
-  switch (action.type) {
-    case 'measured': return tableState.measure(state, action.widths, action.floors);
-    case 'awoken': return tableState.awaken(state, action.widths, action.floors);
-    case 'widthsGiven': return tableState.give(state, action.widths, action.floors);
-    case 'widthsForgotten': return tableState.forget(state);
-    case 'tradedBy': return tableState.tradeBy(state, action.column, action.neighbor, action.delta);
-    case 'arrowLifted': return tableState.endKeyedSizingOf(state, action.column);
-    case 'handleLeft': return tableState.endKeyedSizingOf(state, action.column);
-    case 'gripped': return tableState.grip(state, action.column, action.grip, action.pointerId);
-    case 'handleDragged': return tableState.dragHandle(state, action.column, action.neighbor, action.pointerAt);
-    case 'handleReleased': return tableState.ungripOf(state, action.column, action.pointerId);
-    default: return state;
-  }
-};
+const widths = (state: TableState, action: TableAction): TableState => unions.someCaseOf(action, 'type', {
+  measured: ({widths, floors}): TableState => tableState.measure(state, widths, floors),
+  awoken: ({widths, floors}): TableState => tableState.awaken(state, widths, floors),
+  widthsGiven: ({widths, floors}): TableState => tableState.give(state, widths, floors),
+  widthsForgotten: (): TableState => tableState.forget(state),
+  tradedBy: ({column, neighbor, delta}): TableState => tableState.tradeBy(state, column, neighbor, delta),
+  arrowLifted: ({column}): TableState => tableState.endKeyedSizingOf(state, column),
+  handleLeft: ({column}): TableState => tableState.endKeyedSizingOf(state, column),
+  gripped: ({column, grip, pointerId}): TableState => tableState.grip(state, column, grip, pointerId),
+  handleDragged: ({column, neighbor, pointerAt}): TableState =>
+    tableState.dragHandle(state, column, neighbor, pointerAt),
+  handleReleased: ({column, pointerId}): TableState => tableState.ungripOf(state, column, pointerId)
+}).orElse(state);
 
 const sorting = (state: TableState, action: TableAction): TableState =>
   action.type === 'sortChosen' ? {...state, report: {about: 'sort', name: action.column, direction: action.direction}} : state;
