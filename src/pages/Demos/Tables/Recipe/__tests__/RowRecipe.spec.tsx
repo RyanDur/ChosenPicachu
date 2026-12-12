@@ -1,4 +1,4 @@
-import {render} from '@testing-library/react';
+import {render, within} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {recipeFolds} from '@pages/Demos/Recipe/__test_support';
@@ -24,7 +24,7 @@ describe('the recipe of the tutorial Move a row', () => {
     expect(recipeFolds.fold(recipe, theSteps)).not.toHaveAttribute('open');
   });
 
-  test('the pointer track teaches the carry turned vertical, by the grip', async () => {
+  test('teaches the carry turned vertical, by the grip', async () => {
     render(<TestApp at="/"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
@@ -33,18 +33,24 @@ describe('the recipe of the tutorial Move a row', () => {
     expect(recipeFolds.stepTitled(recipe, 'Turn the carry vertical')).toBeInTheDocument();
   });
 
-  test('the keyboard track teaches the up and down arrows', async () => {
-    render(<TestApp at="/?demos-track=keyboard"><RowRecipe/></TestApp>);
+  test('teaches the up and down arrows beside the carry', async () => {
+    render(<TestApp at="/"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
 
     await recipeFolds.press(recipe, theSteps);
 
     expect(recipeFolds.stepTitled(recipe, 'Turn the arrows vertical')).toBeInTheDocument();
-    expect(recipeFolds.queryStepTitled(recipe, 'Turn the carry vertical')).not.toBeInTheDocument();
+  });
+
+  test('offers no input track to choose', async () => {
+    render(<TestApp at="/"><RowRecipe/></TestApp>);
+    const recipe = await tablesTab.recipe(part);
+
+    expect(within(recipe).queryByRole('radio', {name: 'By keyboard'})).not.toBeInTheDocument();
   });
 
   test('the row build in plain HTML shows the build the table runs', async () => {
-    render(<TestApp at="/?demos-world=vanilla&demos-pace=lazy"><RowRecipe/></TestApp>);
+    render(<TestApp at="/?demos-world=vanilla"><RowRecipe/></TestApp>);
     const recipe = await tablesTab.recipe(part);
     await recipeFolds.press(recipe, theSteps);
 
