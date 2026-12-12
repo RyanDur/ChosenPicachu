@@ -72,7 +72,8 @@ export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({row
             ...carve.unit(sources.survey, 'const stackedLength = <'), lines.blank,
             ...carve.unit(sources.survey, 'const rowUnder'), lines.blank,
             ...carve.unit(buildSource, 'const rowBeside = '), lines.blank,
-            ...carve.between(sources.frameGrip, 'const gripping = ', 'carry.follow(grip, context);'), lines.blank,
+            ...carve.elided(carve.unit(sources.frameGrip, 'const gripping = '), "grip.addEventListener('keydown'", '};',
+              '// the arrow keys: the next step'), lines.blank,
             ...carve.unit(sources.frameGrip, 'export const rowGrip = '), lines.blank,
             ...carve.unit(sources.frameParts, 'export const wireParts = '),
             lines.aside('// the grip lifts and the grip travels; retake the pointer anywhere else and Safari drops it')
