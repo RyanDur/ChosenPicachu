@@ -310,14 +310,6 @@ describe('the live charts’ axes', () => {
     expect(await screen.findByRole('region', {name: 'Use the same axes'})).toBeInTheDocument();
   });
 
-  test('should send the reader to the Price line part, where the period menu keeps the period', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
-
-    await theWorkspacePart.followInTelling('Label the prices and the time', 'the Price line part');
-
-    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('price'));
-  });
-
   test('should link where it names the later-siblings combinator to the accordions part that teaches it', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
