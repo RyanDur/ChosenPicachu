@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {useTableTold} from './useTableTold';
 import {toldTermLook} from './toldTermLook';
-import {MeasuredAtTheGrab} from './MeasuredAtTheGrab';
+import {MeasuredAtAColumnGrab} from './MeasuredAtAColumnGrab';
 import {MoveReported} from './MoveReported';
 import './TableTold.css';
 
@@ -12,6 +12,6 @@ const ArrangementHeld: FC = () =>
 export const TableTold: FC = () =>
   <dl className="told-pairs paragraph">
     <ArrangementHeld/>
-    <MeasuredAtTheGrab of={['column']}>nothing yet. Press a header.</MeasuredAtTheGrab>
+    <MeasuredAtAColumnGrab/>
     <MoveReported/>
   </dl>;

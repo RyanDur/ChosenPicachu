@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {ArrangementWithRowsHeld} from './ArrangementWithRowsHeld';
 import {RowsHanded} from './RowsHanded';
 import {SharesHeld} from './SharesHeld';
-import {MeasuredAtTheGrab} from './MeasuredAtTheGrab';
+import {MeasuredAtAColumnGrab} from './MeasuredAtAColumnGrab';
 import {MoveReported} from './MoveReported';
 import './TableTold.css';
 
@@ -11,6 +11,6 @@ export const WidenedTableTold: FC = () =>
     <ArrangementWithRowsHeld/>
     <RowsHanded/>
     <SharesHeld/>
-    <MeasuredAtTheGrab of={['column']}>nothing yet. Press a header.</MeasuredAtTheGrab>
+    <MeasuredAtAColumnGrab/>
     <MoveReported/>
   </dl>;
