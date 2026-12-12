@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {carve, Snippet} from '../Recipe';
+import {carve, lines, Snippet} from '../Recipe';
 import candlesSource from './Candles/Candles.tsx?sample';
 
 const sameAxesHeadingId = 'use-the-same-axes';
@@ -12,6 +12,8 @@ export const TheSameAxes: FC = () => <section aria-labelledby={sameAxesHeadingId
   <p className="paragraph"><code className="monospaced">Axes</code> does one job, so every chart that has that job
     uses it.</p>
   <Snippet label="TS" lines={[
+    ...carve.between(candlesSource, 'const extent = axisExtent.ofCandles', 'const extent = axisExtent.ofCandles'),
+    lines.blank,
     ...carve.elided(carve.between(candlesSource, '<ChartAxes.Provider', '</ChartAxes.Provider>'),
       '<ShapedCandles.Provider', '</Axes>', '{/* …the candles */}')
   ]}/>
