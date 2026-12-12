@@ -8,7 +8,8 @@ import {Term} from './Term';
 import menuCss from '@components/Menu/Menu.css?sample';
 import headerCss from '@components/DragSortableTable/Header.css?sample';
 import sortingSource from '@components/DragSortableTable/model/sorting.ts?sample';
-import frameTable from '../Frame/table.html?sample';
+import orderedTable from '../Builds/OrderedRowsTable/OrderedRowsTable.tsx?sample';
+import orderedFrameTable from '../Builds/OrderedRowsTable/Vanilla/ordered-rows-table.html?sample';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
 import arrangedViewSource from '@pages/Demos/Market/arrangedView.ts?sample';
 import frameMenus from '../Frame/Vanilla/table/menus.ts?sample';
@@ -69,7 +70,7 @@ const SortedDirectly: FC = () => {
 
 const RankSteps: FC = () => {
   const {world} = useControls();
-  const {headerSource, tableSource, rowSource, buildSource} = eagerBuild;
+  const {headerSource, rowSource, buildSource} = eagerBuild;
   const menuSource = sources.menu;
   return <StepsOneAtATime>
     <TheImplementation/>
@@ -132,7 +133,7 @@ const RankSteps: FC = () => {
                 ...carve.between(menuSource, '<Menu id={`sort-${column}`}', '</Menu>')
               ]}/>,
               vanilla: () => <Snippet label="HTML" lines={[
-                ...carve.between(frameTable, '<button type="button" tabindex="0" data-sort-toggle', '</menu>')
+                ...carve.between(orderedFrameTable, '<button type="button" tabindex="0" data-sort-toggle', '</menu>')
               ]}/>
             })}
           </Codes>
@@ -239,7 +240,7 @@ const RankSteps: FC = () => {
                 ...carve.between(headerSource, 'aria-sort={sorted}', 'aria-sort={sorted}')
               ]}/>,
               vanilla: () => <Snippet label="HTML" lines={[
-                ...carve.between(frameTable, '<th scope="col" class="trades header-cell cell', 'aria-label="sort trades"></button>')
+                ...carve.between(orderedFrameTable, '<th scope="col" class="trades header-cell cell', 'aria-label="sort trades"></button>')
               ]}/>
             })}
           </Codes>
@@ -338,12 +339,12 @@ const RankSteps: FC = () => {
             })}
             {dials.world(world, {
               react: () => <Snippet label="HTML" lines={[
-                ...carve.between(tableSource, '<Column column="lookback"', '</Column>'),
-                ...carve.between(tableSource, '<DraggableColumn column="trades"', '</DraggableColumn>')
+                ...carve.between(orderedTable, '<Column column="lookback"', '</Column>'),
+                ...carve.between(orderedTable, '<DraggableColumn column="trades"', '</DraggableColumn>')
               ]}/>,
               vanilla: () => <Snippet label="HTML" lines={[
-                ...carve.between(frameTable, '<th scope="col" class="lookback header-cell cell', '</th>'),
-                ...carve.between(frameTable, '<th scope="col" class="trades header-cell cell', 'aria-label="sort trades"></button>')
+                ...carve.between(orderedFrameTable, '<th scope="col" class="lookback header-cell cell', '</th>'),
+                ...carve.between(orderedFrameTable, '<th scope="col" class="trades header-cell cell', 'aria-label="sort trades"></button>')
               ]}/>
             })}
             <Snippet label="CSS" lines={[
