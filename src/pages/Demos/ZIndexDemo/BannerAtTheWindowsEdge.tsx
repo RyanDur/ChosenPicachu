@@ -3,7 +3,7 @@ import * as schema from 'schemawax';
 import {has, maybe, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {useDecodedSearchParams} from '@navigation/search-params';
-import {carve, Line, lines, Snippet, WrittenForThePage} from '../Recipe';
+import {carve, Line, lines, Snippet} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
@@ -334,8 +334,7 @@ export const BannerAtTheWindowsEdge: FC = () => {
         </section>
       </section>
       <section className="side-by-side">
-        <Snippet label="HTML" lines={markup({lands, from, goes, room})}/>
-        <WrittenForThePage/>
+        <Snippet label="HTML" lines={markup({lands, from, goes, room})} saysWritten/>
         <Snippet label="CSS" lines={theRules({lands, from, goes, room})}/>
       </section>
       <Verdict aria-label="what the banner did">The banner

@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {lines, Mdn, Snippet, WrittenForThePage} from '../Recipe';
+import {lines, Mdn, Snippet} from '../Recipe';
 import {OneGuessTwoFolds} from './Diagrams';
 import {looks} from './looks';
 import {RemembersTheFoldLink} from './RemembersTheFoldLink';
@@ -26,8 +26,7 @@ export const MaxHeightGuess: FC = () => <>
         lines.plain('.info-toggle:checked ~ .info {'),
         lines.plain('  max-height: 1000px;'),
         lines.plain('}')
-      ]}/>
-      <WrittenForThePage/>
+      ]} saysWritten/>
       <OneGuessTwoFolds/>
     </li>
   </ol>

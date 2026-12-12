@@ -1,7 +1,7 @@
 import {FC, MouseEvent} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
-import {InkedLines} from '../Recipe';
+import {InkedLines, writtenForThisPage} from '../Recipe';
 import {Card, Way} from './pile-lines';
 import {pileCode} from './pile-code';
 import {usePile} from './usePile';
@@ -16,7 +16,7 @@ const focusTheOtherArrowBeside = (pressed: HTMLElement): void => {
     .map(focusOn);
 };
 
-export const PileLines: FC = () => {
+export const PileLines: FC<{saysWritten: boolean}> = ({saysWritten}) => {
   const {step, raised, cardLines, moveLine} = usePile();
   const hydrated = useHydrated();
   const last = cardLines.length - 1;
@@ -47,5 +47,6 @@ export const PileLines: FC = () => {
         </li>)}
       </ol>
     </section>
+    {saysWritten && <figcaption className="sources caption ink">{writtenForThisPage}</figcaption>}
   </figure>;
 };

@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {Line, lines, Snippet, WrittenForThePage, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
+import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
@@ -69,8 +69,7 @@ export const TheListThatTakesADrop: FC = () => {
         <ThreeItemsContext><ThreeItemsWindow/></ThreeItemsContext>
       </ThreeItemsBehavior.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
-      <Snippet label="TS" lines={scripts[items]}/>
-      <WrittenForThePage/>
+      <Snippet label="TS" lines={scripts[items]} saysWritten/>
       <WorkingCode paths={[dropTargetPath, hidingListPath]}/>
       <Verdict aria-label="what letting go does">{verdict}</Verdict>
       <output aria-label="how the browser treats the drop" className="paragraph">{how}</output>

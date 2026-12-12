@@ -4,7 +4,7 @@ import {is, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {useDecodedSearchParams} from '@navigation/search-params';
-import {carve, Line, lines, Snippet, WrittenForThePage, useExhibitStep} from '../Recipe';
+import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {PartTermLink} from './PartTermLink';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
@@ -158,8 +158,7 @@ export const MenuInTheTopLayer: FC = () => {
           className="monospaced">z-index: 9999</code>.</span>
       </label>
       <section className="side-by-side">
-        <Snippet label="HTML" lines={markup(place)}/>
-        <WrittenForThePage/>
+        <Snippet label="HTML" lines={markup(place)} saysWritten/>
         <Snippet label="CSS" lines={[...(raised ? [...cardOneRule, lines.blank] : []), ...theBrowsersOwnRule,
           lines.blank, ...rules]}/>
       </section>

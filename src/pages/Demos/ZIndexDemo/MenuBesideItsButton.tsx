@@ -2,7 +2,7 @@ import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {carve, Line, lines, Snippet, WrittenForThePage, useExhibitStep} from '../Recipe';
+import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
@@ -113,8 +113,7 @@ export const MenuBesideItsButton: FC = () => {
         </section>
       </section>
       <section className="side-by-side">
-        <Snippet label="HTML" lines={markup}/>
-        <WrittenForThePage/>
+        <Snippet label="HTML" lines={markup} saysWritten/>
         <Snippet label="CSS" lines={rules}/>
       </section>
       <Verdict aria-label="what the list did">{verdict}</Verdict>

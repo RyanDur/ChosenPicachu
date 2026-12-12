@@ -3,7 +3,7 @@ import {DemoButton} from '@pages/Demos/DemoButton';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {DemoTopics} from '@pages/Demos';
 import {TabLink} from '@pages/Demos/TabLink';
-import {carve, Line, lines, Snippet, WrittenForThePage, useExhibitStep} from '../Recipe';
+import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
 import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
@@ -120,8 +120,7 @@ export const BannerAtTheEdge: FC = () => {
       </dl>
       <p className="paragraph">The buttons in the drawing do nothing when pressed. They are there to show the Tab
         stops.</p>
-      <Snippet label="HTML" lines={markup}/>
-      <WrittenForThePage/>
+      <Snippet label="HTML" lines={markup} saysWritten/>
       <Snippet label="CSS" lines={rules}/>
       <section className="little-window card hairline-outline rounded-corners">
         <p className="little-bar caption uppercase field hairline-rule-below">The window</p>

@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Reveal, Snippet, WrittenForThePage, lines} from '../Recipe';
+import {Reveal, Snippet, lines} from '../Recipe';
 import {CardTwoOnTop} from './CardTwoOnTop';
 import '../Runs.css';
 import './ZIndexDemo.css';
@@ -54,8 +54,7 @@ export const WhichCardIsOnTop: FC = () =>
           has 9999. Card two has 2. Card three has auto and comes last in the code. Which one paints on top, and
           why?</p>
         <Snippet label="HTML" lines={cards}/>
-        <Snippet label="CSS" lines={theirNumbers}/>
-        <WrittenForThePage/>
+        <Snippet label="CSS" lines={theirNumbers} saysWritten/>
       </li>
       <li className="run">
         <Reveal summary="show the answer">
