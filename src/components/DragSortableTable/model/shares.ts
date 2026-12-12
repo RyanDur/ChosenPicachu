@@ -117,15 +117,15 @@ const resizeArrowLifted = (ended: () => void) =>
     }
   };
 
-const capturedIn = (table: Element, pointerId: number): boolean =>
-  [...table.querySelectorAll('.resize-handle')].some(handle => handle.hasPointerCapture(pointerId));
+const namesHandleOf = (column: string) => (label: string): boolean =>
+  label === resizeLabel(column, nothing()) || label.startsWith(`${resizeLabel(column, nothing())}, `);
 
 const lostHolder = <Holder extends {readonly pointerId: number}>(
   holder: Maybe<Holder>,
   pointerId: number,
-  table: Element
+  stillCaptured: (held: Holder) => boolean
 ): Maybe<Holder> =>
-  holder.mBind(held => held.pointerId === pointerId || capturedIn(table, held.pointerId) ? nothing() : some(held));
+  holder.mBind(held => held.pointerId === pointerId || stillCaptured(held) ? nothing() : some(held));
 
 export const shares = {
   measuredWidths,
@@ -138,6 +138,7 @@ export const shares = {
   width,
   wholePercent,
   resizeLabel,
+  namesHandleOf,
   grippedAt,
   soughtTrade,
   resizeArrows,
