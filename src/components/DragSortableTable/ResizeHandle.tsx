@@ -17,7 +17,13 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
 
   const awaken = (table: HTMLTableElement): void =>
     dispatch(tableActions.awoken(shares.measuredWidths(order, table), shares.measuredFloors(order, table)));
-  const trade = (delta: number): void => dispatch(tableActions.tradedBy(column, neighbor, delta));
+  const awakenFrom = (handle: HTMLElement): void => {
+    maybe(handle.closest('table')).map(awaken);
+  };
+  const tradeFrom = (handle: HTMLElement) => (delta: number): void => {
+    awakenFrom(handle);
+    dispatch(tableActions.tradedBy(column, neighbor, delta));
+  };
   const release = (event: PointerEvent<HTMLElement>): void =>
     dispatch(tableActions.handleReleased(column, event.pointerId));
   const followed = (event: PointerEvent<HTMLElement>): void =>
@@ -28,9 +34,8 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
     disabled={not(hydrated)}
     className="resize-handle borderless unfilled held-bar-after focus-ringed"
     aria-label={shares.resizeLabel(column, namedShare)}
-    onFocus={(event: FocusEvent<HTMLElement>) =>
-      maybe(event.currentTarget.closest('table')).map(awaken)}
-    onKeyDown={shares.resizeArrows(trade)}
+    onFocus={(event: FocusEvent<HTMLElement>) => awakenFrom(event.currentTarget)}
+    onKeyDown={event => shares.resizeArrows(tradeFrom(event.currentTarget))(event)}
     onKeyUp={shares.resizeArrowLifted(() => dispatch(tableActions.arrowLifted(column)))}
     onBlur={() => dispatch(tableActions.handleLeft(column))}
     onMouseDown={event => event.stopPropagation()}
