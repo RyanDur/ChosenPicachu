@@ -128,6 +128,70 @@ for (const stage of tableWorlds.menuPart) {
   });
 }
 
+for (const stage of tableWorlds.menuPart) {
+  test.describe(`the part Order the rows by a measure, its ordering in the address, in the ${stage.name} world`,
+    {tag: '@desktop'}, () => {
+      test('opens a copied link ordered by the measure it names', async ({page}) => {
+        await market(page).answers();
+        await market(page).keepsItsFeedQuiet();
+
+        const table = await tableWorlds.opened(page, {...stage, at: `${stage.at}&demos-ordered=volume,descending`});
+
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+        await expect(table.columnHeader('volume')).toHaveAttribute('aria-sort', 'descending');
+      });
+
+      test('keeps the ordering through a reload', async ({page}) => {
+        const table = await openedOnTwoTrades(page, stage);
+        await table.sortBy('volume', 'descending');
+        await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+
+        await page.reload();
+
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+      });
+
+      test('takes the ordering back on Back', async ({page}) => {
+        const table = await openedOnTwoTrades(page, stage);
+        await table.sortBy('volume', 'descending');
+        await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+
+        await page.goBack();
+
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
+        await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${tradersRows}.`);
+      });
+
+      test('forgets the ordering when a row moves by its grip, and keeps the order that was showing', async ({page}) => {
+        const table = await openedOnTwoTrades(page, stage);
+        await table.sortBy('volume', 'descending');
+        await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+        await table.moveRowByKey(1, 'ArrowDown');
+        await expect(page).not.toHaveURL(/[?&]demos-ordered=/);
+
+        await page.reload();
+
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
+        await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(
+          'session, this hour, this minute, last 5 minutes, last 15 minutes.');
+      });
+
+      test('forgets the ordering on reset', async ({page}) => {
+        const table = await openedOnTwoTrades(page, stage);
+        await table.sortBy('volume', 'descending');
+        await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+        await table.sortBy('volume', 'reset');
+        await expect(page).not.toHaveURL(/[?&]demos-ordered=/);
+
+        await page.reload();
+
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
+      });
+    });
+}
+
 test.describe('the part Order the rows by a measure in the vanilla world, its frame reloaded', {tag: '@desktop'}, () => {
   test('tells the rows the reloaded frame holds, still ordered by the measure the address names', async ({page}) => {
     const table = await openedOnTwoTrades(page, tableWorlds.menuPartInVanilla);

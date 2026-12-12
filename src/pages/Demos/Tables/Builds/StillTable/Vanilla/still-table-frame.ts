@@ -8,5 +8,6 @@ export const stillTableFrame = {
   title: 'the still table, in vanilla',
   assembled,
   movesColumns: false,
-  movesRows: false
+  movesRows: false,
+  ordersRows: false
 };

@@ -11,5 +11,6 @@ export const liveFrame = {
   },
   assembled,
   movesColumns: true,
-  movesRows: false
+  movesRows: false,
+  ordersRows: false
 };

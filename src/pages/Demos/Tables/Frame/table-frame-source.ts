@@ -8,6 +8,7 @@ export type FrameSource = {
   assembled: (environment: Exchange) => Result.Async<string, unknown>;
   movesColumns: boolean;
   movesRows: boolean;
+  ordersRows: boolean;
 };
 
 export const TableFrameSource = createContext<FrameSource>(liveFrame);
