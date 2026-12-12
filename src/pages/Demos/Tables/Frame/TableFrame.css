@@ -12,7 +12,7 @@
   visibility: hidden;
 }
 
-/* a concealed frame takes its width from its exhibit, not the window, so what it measures on arrival holds once it stands */
+/* an absolutely positioned element's containing block is its nearest positioned ancestor */
 .exhibit:has(> .table-frame) {
   position: relative;
 }
