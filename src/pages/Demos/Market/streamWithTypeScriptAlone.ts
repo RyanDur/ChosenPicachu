@@ -64,12 +64,7 @@ const streamOn = ({socket, product}: Opened, paints: Paints, dispatch: Dispatch,
   };
 };
 
-export const streamWithTypeScriptAlone = (
-  {address, product}: Subscription,
-  paints: Paints,
-  dispatch: Dispatch,
-  onTrouble: Trouble
-): () => void => {
+const open = ({address, product}: Subscription, paints: Paints, dispatch: Dispatch, onTrouble: Trouble): () => void => {
   const socket = socketAt(address);
   if (socket.kind === 'failed') {
     dispatch(marketActions.feedFailed());
@@ -78,3 +73,5 @@ export const streamWithTypeScriptAlone = (
   }
   return streamOn({socket: socket.held, product}, paints, dispatch, onTrouble);
 };
+
+export const streamWithTypeScriptAlone = {open};

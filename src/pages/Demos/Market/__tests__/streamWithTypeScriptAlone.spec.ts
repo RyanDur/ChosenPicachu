@@ -23,7 +23,7 @@ const coinbaseOnSubscribe = (answer: (client: Client) => void): void =>
 const aStream = (address = exchangeAt, paints: Paints = paintsAtOnce) => {
   const dispatched: MarketAction[] = [];
   const told: FeedTrouble[] = [];
-  const stop = streamWithTypeScriptAlone(
+  const stop = streamWithTypeScriptAlone.open(
     {address, product: 'BTC-USD'}, paints, action => dispatched.push(action), trouble => told.push(trouble));
   const pricesHandedOver = (): number[] => dispatched
     .flatMap(action => action.type === 'tradesArrived' ? action.trades.map(({price}) => price) : []);
