@@ -7,9 +7,11 @@ export type Stage = {name: string; at: string; holder: (page: Page) => Locator |
 
 const tablesCard = (page: Page) => {
   const card = page.getByRole('region', {name: 'live aggregations'});
-  const vanillaFrame = card.getByTitle('the living table, in vanilla').contentFrame();
+  const vanillaFrameShown = card.getByTitle('the living table, in vanilla');
+  const vanillaFrame = vanillaFrameShown.contentFrame();
   return {
     card,
+    vanillaFrameShown,
     vanillaFrame,
     ownTables: card.getByRole('table'),
     vanillaTable: vanillaFrame.getByRole('table')
@@ -38,9 +40,15 @@ const columnPartInReact: Stage = {
   holder: page => tablesCard(page).card
 };
 
+const menuPartInVanilla: Stage = {
+  name: 'vanilla',
+  at: '/ChosenPicachu/demos/tables/menu/?demos-world=vanilla',
+  holder: page => tablesCard(page).vanillaFrame
+};
+
 const menuPart: readonly Stage[] = [
   {name: 'react', at: '/ChosenPicachu/demos/tables/menu/?demos-world=react', holder: page => tablesCard(page).card},
-  {name: 'vanilla', at: '/ChosenPicachu/demos/tables/menu/?demos-world=vanilla', holder: page => tablesCard(page).vanillaFrame}
+  menuPartInVanilla
 ];
 
 const columnToldTerms = ['The arrangement the store holds:', 'Measured at the grab:', 'The move report, which a screen reader announces:'];
@@ -76,6 +84,7 @@ export const tableWorlds = {
   columnPart,
   columnPartInReact,
   menuPart,
+  menuPartInVanilla,
   toldLine,
   rowsToldLine
 };

@@ -1,6 +1,6 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {market, tableWorlds} from './__test_support';
+import {frameOf, market, tableWorlds} from './__test_support';
 import type {Stage} from './__test_support/table-worlds';
 
 const held = 'The arrangement the store holds:';
@@ -70,3 +70,16 @@ for (const stage of tableWorlds.menuPart) {
     });
   });
 }
+
+test.describe('the part Order the rows by a measure in the vanilla world, its frame reloaded', {tag: '@desktop'}, () => {
+  test('tells the rows the reloaded frame holds, ordered by no measure', async ({page}) => {
+    const table = await openedOnTwoTrades(page, tableWorlds.menuPartInVanilla);
+    await table.sortBy('volume', 'descending');
+    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
+
+    await frameOf(tableWorlds.card(page).vanillaFrameShown).reload();
+
+    await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
+    await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${tradersRows}.`);
+  });
+});
