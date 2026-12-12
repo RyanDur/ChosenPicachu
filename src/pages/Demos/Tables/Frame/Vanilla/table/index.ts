@@ -1,12 +1,12 @@
 export {carry} from './carry';
 export {frameColumns} from './columns';
 export type {TableContext} from './context';
-export {tell} from './events';
+export {tableEvents} from './events';
 export {sortMenus} from './menus';
 export {wireParts} from './parts';
 export {moveReport} from './report';
-export {dressWidths} from './resize';
-export {stillCapturedIn} from './captured';
+export {columnWidths} from './resize';
+export {captured} from './captured';
 export {numberCell} from './number-cell';
 export {frameRows} from './rows';
 export {settle} from './settle';

@@ -21,6 +21,8 @@ type TableEvent =
   | 'column-moved' | 'column-landed' | 'row-moved' | 'row-landed' | 'row-carried-home' | 'sorted' | 'column-resized'
   | 'shares-given' | 'shares-forgotten';
 
-export const tell = <Type extends TableEvent>(table: HTMLElement, type: Type, detail: HTMLElementEventMap[Type]['detail']): void => {
+const tell = <Type extends TableEvent>(table: HTMLElement, type: Type, detail: HTMLElementEventMap[Type]['detail']): void => {
   table.dispatchEvent(new CustomEvent(type, {detail}));
 };
+
+export const tableEvents = {tell};
