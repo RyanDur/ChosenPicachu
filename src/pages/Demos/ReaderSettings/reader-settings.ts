@@ -11,6 +11,7 @@ export type PartsShown = 'shown' | 'hidden';
 export type Connection = 'open' | 'closed';
 export type ChecksWritten = 'maybe' | 'typescript-alone';
 export type Past = 'fetched' | 'not-fetched';
+export type RequestWritten = 'async-result' | 'typescript-alone';
 export type Widths = 'sized' | 'dealt';
 export type NumbersShown = 'market' | 'set-1' | 'set-2' | 'set-3';
 export type Position = typeof inOrder.positions[number];
@@ -31,6 +32,7 @@ export type Address = {
   'demos-connection': Connection;
   'demos-checks': ChecksWritten;
   'demos-past': Past;
+  'demos-request': RequestWritten;
   'demos-widths': Widths;
   'demos-numbers': NumbersShown;
 };
@@ -49,6 +51,7 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-connection': schema.literalUnion('open', 'closed'),
   'demos-checks': schema.literalUnion('maybe', 'typescript-alone'),
   'demos-past': schema.literalUnion('fetched', 'not-fetched'),
+  'demos-request': schema.literalUnion('async-result', 'typescript-alone'),
   'demos-widths': schema.literalUnion('sized', 'dealt'),
   'demos-numbers': schema.literalUnion('market', 'set-1', 'set-2', 'set-3')
 };

@@ -3,7 +3,7 @@ import {useDecodedSearchParams} from '@navigation/search-params';
 import {Placement, unplaced} from '@banners';
 import {
   Address, ChartKind, ChecksWritten, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
-  Position, readerSettings, Widths, NumbersShown, World, Worn
+  Position, readerSettings, RequestWritten, Widths, NumbersShown, World, Worn
 } from '../ReaderSettings';
 import {movers} from '../movers';
 
@@ -19,6 +19,7 @@ export type Settings = Placement & {
   connection: Connection;
   checksWritten: ChecksWritten;
   past: Past;
+  requestWritten: RequestWritten;
   widths: Widths;
   numbers: NumbersShown;
 };
@@ -39,6 +40,7 @@ const defaults: Address = {
   'demos-connection': 'open',
   'demos-checks': 'maybe',
   'demos-past': 'fetched',
+  'demos-request': 'async-result',
   'demos-widths': 'sized',
   'demos-numbers': 'market'
 };
@@ -57,6 +59,7 @@ const settingsFrom = (address: Address): Settings => ({
   connection: address['demos-connection'],
   checksWritten: address['demos-checks'],
   past: address['demos-past'],
+  requestWritten: address['demos-request'],
   widths: address['demos-widths'],
   numbers: address['demos-numbers']
 });
@@ -77,6 +80,7 @@ const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
   'demos-connection': settings.connection,
   'demos-checks': settings.checksWritten,
   'demos-past': settings.past,
+  'demos-request': settings.requestWritten,
   'demos-widths': settings.widths,
   'demos-numbers': settings.numbers
 });

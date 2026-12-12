@@ -6,6 +6,8 @@ import {connectionChoice} from './connection-choice';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The past, then the live trades'});
 
+type RequestPill = 'with AsyncResult' | 'with TypeScript alone';
+
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Join the past to the present'});
 
 const thePeriodsTold = (): Promise<HTMLElement> =>
@@ -31,6 +33,10 @@ export const joinThePast = {
     userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
   choose: async (pill: 'not fetched yet' | 'fetched' | 'open' | 'closed'): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: pill})),
+  chooseRequest: async (written: RequestPill): Promise<void> =>
+    userEvent.click(within(await theExhibit()).getByRole('radio', {name: written})),
+  request: async (written: RequestPill): Promise<HTMLElement> =>
+    within(await theExhibit()).getByRole('radio', {name: written}),
   bringTheNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
