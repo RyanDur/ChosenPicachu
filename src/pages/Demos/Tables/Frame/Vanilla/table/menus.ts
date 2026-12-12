@@ -1,7 +1,7 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
 import {Direction, Labeled, TableColumn, sorting, tableActions} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './table-state';
-import {tell} from './events';
+import {tableEvents} from './events';
 
 const announce = (table: HTMLTableElement, column: string, sorted?: Direction): void => {
   mountedTable.columnHeaderOf(table, column).map(header => {
@@ -23,7 +23,7 @@ const announceChanged = ({table, columns}: Pick<MountedTable, 'table' | 'columns
 };
 
 const choose = ({table, store}: Pick<MountedTable, 'table' | 'store'>, column: string, chosen: Maybe<Direction>): void => {
-  tell(table, 'sorted', {column, direction: chosen});
+  tableEvents.tell(table, 'sorted', {column, direction: chosen});
   store.dispatch(tableActions.sortChosen(column, chosen));
 };
 

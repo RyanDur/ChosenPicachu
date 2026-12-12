@@ -23,10 +23,12 @@ const undressColumn = (table: HTMLTableElement, column: string): void => {
   });
 };
 
-export const dressWidths = ({table, store, order}: Pick<MountedTable, 'table' | 'store' | 'order'>): void => {
+const dress = ({table, store, order}: Pick<MountedTable, 'table' | 'store' | 'order'>): void => {
   tableState.widthsOf(store.state).either(widths => {
     table.classList.add('apportioned');
     order().forEach(column =>
       dressColumn(table, column, widths[column], tableState.namedShare(store.state, column)));
   }, () => order().forEach(column => undressColumn(table, column)));
 };
+
+export const columnWidths = {dress};

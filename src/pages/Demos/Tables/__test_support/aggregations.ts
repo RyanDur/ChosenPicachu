@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import {sortableTable} from '@components/DragSortableTable/__test_support';
 import {broadcast, Feed} from '@pages/Demos/__test_support/feed';
 import {feedIsSubscribed} from '@pages/Demos/__test_support/subscription';
-import {tabTo} from '@pages/Demos/__test_support/tab-to';
+import {tabbing} from '@pages/Demos/__test_support/tab-to';
 import {ticked} from './ticked';
 import {untilTheTablesTabRenders} from './patience';
 
@@ -85,7 +85,7 @@ export const aggregations = {
   },
   resizeHandle,
   widenByKey: async (measure: string): Promise<void> => {
-    await tabTo(resizeHandle(measure));
+    await tabbing.to(resizeHandle(measure));
     await userEvent.keyboard('{ArrowRight}');
   },
   handOn,

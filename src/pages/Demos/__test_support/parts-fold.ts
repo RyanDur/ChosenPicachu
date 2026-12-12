@@ -1,7 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {tabTo} from './tab-to';
+import {tabbing} from './tab-to';
 
 const hideParts = (): Promise<HTMLElement> =>
   screen.findByRole('button', {name: 'Hide parts'});
@@ -18,7 +18,7 @@ export const partsFold = {
     await waitFor(() => {
       if (hide.hasAttribute('disabled')) throw new Error('Hide parts waits for the script');
     });
-    await tabTo(hide);
+    await tabbing.to(hide);
     await userEvent.keyboard('{Enter}');
   }
 };

@@ -1,13 +1,13 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
 import {arrangements, arrows, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting, shares} from '@components/DragSortableTable/model';
 import {
-  dressWidths,
-  stillCapturedIn,
+  columnWidths,
+  captured,
   Given,
   MountedTable,
   Reconcile,
   TableContext,
-  tell,
+  tableEvents,
   wireParts,
   mountedTable,
   carry,
@@ -22,7 +22,7 @@ import {tableTold} from '../../table-told';
 const columnShoving = (context: MountedTable, name: string, to: number, widths: PixelSizes): void => {
   const current = context.order();
   const from = current.indexOf(name);
-  tell(context.table, 'column-moved', {column: name, to});
+  tableEvents.tell(context.table, 'column-moved', {column: name, to});
   settle.shoveColumns(context, survey.displacedBetween(current, from, to), {toward: to > from ? 'start' : 'end', by: maybe(widths[name]).orElse(0)});
 };
 
@@ -36,7 +36,7 @@ const columnTo = (context: MountedTable, name: string, to: number, widths: Pixel
     settle.column(context, name, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
     const landing = arrangements.movedTo(current, name, to);
     if (arrangements.reordered(current, landing)) {
-      tell(context.table, 'column-landed', {column: name, order: landing});
+      tableEvents.tell(context.table, 'column-landed', {column: name, order: landing});
     }
   }
 };
@@ -62,15 +62,15 @@ const rowNudged = (context: MountedTable, row: string, {from, to, heights}: RowN
 
 const rowTo = (context: MountedTable, row: string, {to, heights}: RowNudge): void => {
   const before = context.standing();
-  tell(context.table, 'row-moved', {row, to, standing: before});
+  tableEvents.tell(context.table, 'row-moved', {row, to, standing: before});
   context.store.dispatch(tableActions.rowWalkedTo({row, label: row}, to, heights, before));
-  tell(context.table, 'row-landed', {row, standing: arrangements.movedTo(before, row, to)});
+  tableEvents.tell(context.table, 'row-landed', {row, standing: arrangements.movedTo(before, row, to)});
 };
 
 const rowBeside = (context: MountedTable, row: string, neighbor: string): void => {
   const before = context.standing();
   const to = before.indexOf(neighbor);
-  tell(context.table, 'row-moved', {row, to, standing: before});
+  tableEvents.tell(context.table, 'row-moved', {row, to, standing: before});
   rowShoving(context, row, before,
     {to, heights: maybe(context.store.state.drag).map(drag => drag.survey.rowHeights).orElse({})});
 };
@@ -84,7 +84,7 @@ const drop = (context: MountedTable): void => {
     if (drag.axis === 'column') {
       settle.column(context, drag.held, from);
       if (arrangements.reordered(tableState.orderAtLift(drag), order())) {
-        tell(context.table, 'column-landed', {column: drag.held, order: order()});
+        tableEvents.tell(context.table, 'column-landed', {column: drag.held, order: order()});
       }
     } else {
       settle.row(context, drag.held, from);
@@ -96,8 +96,8 @@ const rowLanded = ({store, standing, table}: MountedTable): void => {
   const {drag} = store.state;
   if (has(drag) && drag.axis === 'row') {
     tableState.rowLanding(drag, standing()).either(
-      landing => tell(table, 'row-landed', {row: drag.held, standing: landing}),
-      () => tell(table, 'row-carried-home', {row: drag.held, standing: standing()})
+      landing => tableEvents.tell(table, 'row-landed', {row: drag.held, standing: landing}),
+      () => tableEvents.tell(table, 'row-carried-home', {row: drag.held, standing: standing()})
     );
   }
 };
@@ -129,7 +129,7 @@ const surveyOf = ({drag}: TableState) => maybe(drag).map(held => held.survey).or
 
 const dress = (context: MountedTable, previous: TableState, next: TableState): void => {
   if (previous.widths !== next.widths || previous.sizing !== next.sizing) {
-    dressWidths(context);
+    columnWidths.dress(context);
   }
   if (previous.drag !== next.drag) {
     carry.dress(context, next);
@@ -175,12 +175,12 @@ const wired = (context: TableContext): void => {
   const {table, store: hand, order, standing} = context;
   hand.subscribe((previous, current) => dress(context, previous, current()));
   hand.subscribe((previous, current) =>
-    tableState.resized(previous, current()).map(resized => tell(table, 'column-resized', resized)));
+    tableState.resized(previous, current()).map(resized => tableEvents.tell(table, 'column-resized', resized)));
   table.addEventListener('shares-given', ({detail}) =>
     hand.dispatch(tableActions.widthsGiven(detail, shares.measuredFloors(order(), table))));
   table.addEventListener('shares-forgotten', () => hand.dispatch(tableActions.widthsForgotten()));
   table.addEventListener('pointerdown', ({pointerId}) =>
-    shares.lostHolder(tableState.pointerHolder(hand.state), pointerId, stillCapturedIn(table))
+    shares.lostHolder(tableState.pointerHolder(hand.state), pointerId, captured.stillIn(table))
       .map(lost => hand.dispatch(tableActions.handleReleased(lost.column, lost.pointerId))), {capture: true});
   frameColumns.makeMovableHeadersGrabbable(table);
   wireParts(context);

@@ -3,7 +3,7 @@ import {survey} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './table-state';
 import {orders} from './orders';
 import {keepingFocus} from './focus';
-import {dressWidths} from './resize';
+import {columnWidths} from './resize';
 
 const shown = (table: HTMLTableElement): string[] => mountedTable.columnHeaders(table).map(mountedTable.columnOfHeader);
 
@@ -38,7 +38,7 @@ const arrange = (context: Pick<MountedTable, 'table' | 'store' | 'order'>): void
   if (orders.differ(onPage, order())) {
     keepingFocus(maybe(table.ownerDocument.activeElement), () => reconcileColumns(table, onPage, order()));
     makeMovableHeadersGrabbable(table);
-    dressWidths(context);
+    columnWidths.dress(context);
   }
 };
 
