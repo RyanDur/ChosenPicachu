@@ -1,5 +1,4 @@
 import {FC, useId} from 'react';
-import {maybe} from '@ryandur/sand';
 import {useControls} from '../../Controls';
 import {madeUpFeed} from './made-up-feed';
 import {useFeed} from './useFeed';
@@ -20,8 +19,7 @@ export const FeedLog: FC = () => {
           {' '}<span>{madeUpFeed.saidOf(message, checksWritten)}</span>
         </li>)}
       </ol>
-      <p className="caption monospaced">the newest message: {maybe(newestFirst[0])
-        .map(message => madeUpFeed.traceOf(message, checksWritten)).orElse('')}</p>
+      <p className="caption monospaced">the newest message: {madeUpFeed.newestTraced(newestFirst, checksWritten)}</p>
     </section>
   </figure>;
 };

@@ -95,8 +95,11 @@ const stopOf = ({text, wrong}: MadeUpMessage, written: ChecksWritten): string[] 
 const traceOf = (message: MadeUpMessage, written: ChecksWritten): string =>
   [...passedWords.slice(0, checksPassed(message.text, written)), ...stopOf(message, written)].join(' → ');
 
+const newestTraced = (newestFirst: readonly MadeUpMessage[], written: ChecksWritten): string =>
+  maybe(newestFirst[0]).map(message => traceOf(message, written)).orElse('');
+
 const tradesAmong = (arrived: number): readonly Trade[] =>
   Array.from({length: arrived}, (_, at) => messageAt(at))
     .flatMap(({text}) => coinbase.decodeTrade(text).map(trade => [trade]).orElse([]));
 
-export const madeUpFeed = {opening: theOpening, messageAt, tradesAmong, kept, saidOf, traceOf};
+export const madeUpFeed = {opening: theOpening, messageAt, tradesAmong, kept, saidOf, traceOf, newestTraced};
