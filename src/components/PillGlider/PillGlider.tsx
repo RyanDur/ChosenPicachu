@@ -16,13 +16,17 @@ type Props<T extends string> = {
   chosen: T;
   onChosen: (value: T) => void;
   wraps?: boolean;
+  className?: string;
 };
 
-export const PillGlider = <T extends string>({label, name, choices, chosen, onChosen, wraps = false}: Props<T>) => {
+export const PillGlider = <T extends string>(
+  {label, name, choices, chosen, onChosen, wraps = false, className}: Props<T>
+) => {
   const hydrated = useHydrated();
   const legendDrawn = useContext(LegendDrawn);
   return <fieldset key={String(hydrated)}
-    className={classes.of('pill-glider rounded-corners ringed hover-veiled choice-filled-before', wraps && 'wraps')}>
+    className={classes.of('pill-glider rounded-corners ringed hover-veiled choice-filled-before', wraps && 'wraps',
+      className)}>
     <legend className={classes.of('pill-glider-legend caption uppercase', not(legendDrawn) && 'off-screen')}>
       {label}
     </legend>
