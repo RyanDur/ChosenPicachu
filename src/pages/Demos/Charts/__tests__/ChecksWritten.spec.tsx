@@ -80,4 +80,18 @@ describe('the three checks, written with TypeScript alone', () => {
       'Stop'
     ]);
   });
+
+  test('name their own working code', async () => {
+    render(<TestApp at={writtenAlone}/>);
+
+    expect(await openASocket.workingCode()).toEqual([
+      ['Market/coinbaseWithTypeScriptAlone.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbaseWithTypeScriptAlone.ts'],
+      ['Market/tracks.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/tracks.ts'],
+      ['Market/streamWithTypeScriptAlone.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/streamWithTypeScriptAlone.ts'],
+      ['Market/frameBatch.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/frameBatch.ts'],
+      ['Market/live-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts']
+    ]);
+  });
 });
