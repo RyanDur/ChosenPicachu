@@ -56,8 +56,13 @@ const columnToldTerms = ['The arrangement the store holds:', 'Measured at the gr
 const rowsToldTerms = ['The arrangement the store holds:', 'The order the read hands the table:', 'Measured at the grab:',
   'The move report, which a screen reader announces:'];
 
+const placeOf = (terms: readonly string[], label: string): number => {
+  if (terms.includes(label)) return terms.indexOf(label);
+  throw new Error(`"${label}" is not one of the told terms: ${terms.join(' ')}`);
+};
+
 const toldLineIn = (page: Page, exhibit: string, terms: readonly string[], label: string): Locator =>
-  page.getByRole('region', {name: exhibit}).getByRole('definition').nth(terms.indexOf(label));
+  page.getByRole('region', {name: exhibit}).getByRole('definition').nth(placeOf(terms, label));
 
 const toldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A column the trader can move', columnToldTerms, label);
 
