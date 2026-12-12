@@ -40,16 +40,18 @@ describe('the workspace part', () => {
 
   test('should send the reader to the part that teaches bucketTrades, which the price line and the candles share', async () => {
     render(<TestApp at={theWorkspacePage}/>);
-    const buckets = chartPageAt('group-trades-into-buckets');
 
-    expect(demoPage.linksToPageIn(await theWorkspacePart.find(), buckets)).toContainEqual(['part 4', buckets]);
+    await theWorkspacePart.followInTelling('A desk of charts, kept in the address', 'part 4');
+
+    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('group-trades-into-buckets'));
   });
 
   test('should send the reader to the part that teaches mergeLive, which the price line and the candles share', async () => {
     render(<TestApp at={theWorkspacePage}/>);
-    const past = chartPageAt('join-the-past');
 
-    expect(demoPage.linksToPageIn(await theWorkspacePart.find(), past)).toContainEqual(['part 3', past]);
+    await theWorkspacePart.followInTelling('A desk of charts, kept in the address', 'part 3');
+
+    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('join-the-past'));
   });
 
   test('should link the z-index tab, where the reader built a menu', async () => {
