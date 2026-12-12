@@ -11,6 +11,7 @@ export {looks} from './looks';
 export type {Report} from './report';
 export {tableReports} from './report';
 export {tableReads} from './reads';
+export type {ColumnWidths} from './shares';
 export {shares} from './shares';
 export type {Direction} from './sorting';
 export {sorting} from './sorting';

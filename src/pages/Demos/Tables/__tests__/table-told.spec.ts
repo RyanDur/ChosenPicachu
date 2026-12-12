@@ -27,13 +27,31 @@ describe('what the table tells the page', () => {
       .toBe('trades moved to column 3 of 7');
   });
 
+  test('holds the shares the table holds in the arrangement\'s order', () => {
+    expect(tableTold.of(arrangement, {...tableState.resting, widths: {trades: 30.5, buys: 29.5, lookback: 40}}).shares)
+      .toEqual([{column: 'lookback', share: 40}, {column: 'trades', share: 30.5}, {column: 'buys', share: 29.5}]);
+  });
+
+  test('words each share to two places at most, with the whole they add up to', () => {
+    expect(tableTold.said({arrangement, shares: [
+      {column: 'lookback', share: 20.304}, {column: 'trades', share: 13.254}, {column: 'buys', share: 66.442}
+    ]}).sharesOr('none yet')).toBe('lookback 20.3%, trades 13.25%, buys 66.44%. They add up to 100%.');
+  });
+
+  test('words what it was given while no share is held', () => {
+    expect(tableTold.said({arrangement}).sharesOr('none yet')).toBe('none yet');
+  });
+
   test('words what was measured in whole pixels', () => {
     expect(tableTold.measured({left: 31.6, widths: [120.4, 79.5, 80.2]})).toBe(
       'the table starts 32px from the left, and its columns are 120, 80, 80px wide. Nothing has been measured since.');
   });
 
   test('hears what it told, carried as a message', () => {
-    const told = {arrangement, measured: {left: 4, widths: [120, 80, 80]}, report: 'trades moved to column 3 of 7'};
+    const told = {
+      arrangement, measured: {left: 4, widths: [120, 80, 80]}, report: 'trades moved to column 3 of 7',
+      shares: [{column: 'lookback', share: 40}, {column: 'trades', share: 60}]
+    };
 
     expect(tableTold.heard(structuredClone(tableTold.telling(told))).orNull()).toEqual(told);
   });
@@ -44,5 +62,10 @@ describe('what the table tells the page', () => {
 
   test('hears nothing in a message whose arrangement is not a list of names', () => {
     expect(tableTold.heard({type: 'tableTold', told: {arrangement: [1, 2]}}).orNull()).toBeNull();
+  });
+
+  test('hears a message whose shares are not columns with shares, without them', () => {
+    expect(tableTold.heard({type: 'tableTold', told: {arrangement, shares: [{column: 'lookback'}]}}).orNull())
+      .toEqual({arrangement});
   });
 });
