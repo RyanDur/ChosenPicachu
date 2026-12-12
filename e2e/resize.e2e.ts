@@ -1,6 +1,6 @@
 import {expect, Locator} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {arrivalPatience, fingertipMiss, tableWorlds} from './__test_support';
+import {arrivalPatience, columnHeaders, fingertipMiss, tableWorlds} from './__test_support';
 
 const namingAShare = /, \d+%$/;
 
@@ -48,6 +48,7 @@ for (const stage of tableWorlds.stages) {
       const first = await table.fingerOnHandle('trades', 1);
       await table.columnHeader('trades').focus();
       await page.keyboard.press('ArrowRight');
+      await columnHeaders.inOrder(stage.holder(page), ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
       await first.lift();
       const before = await table.announcedShare('sells');
 
