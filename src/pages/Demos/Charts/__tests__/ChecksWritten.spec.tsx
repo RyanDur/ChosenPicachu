@@ -95,8 +95,6 @@ describe('the three checks, written with TypeScript alone', () => {
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/frameBatch.ts'],
       ['Market/live-trades.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts'],
-      ['Market/streamWithTypeScriptAlone.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/streamWithTypeScriptAlone.ts'],
       ['Market/tracks.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/tracks.ts']
     ]);
