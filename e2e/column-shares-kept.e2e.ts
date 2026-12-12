@@ -41,6 +41,17 @@ for (const stage of tableWorlds.stages) {
       await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 9%');
     });
 
+    test('takes the first resize back to the sheet’s widths in one Back', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      await table.focusHandle('vwap');
+      await page.keyboard.press('ArrowRight');
+      await expect(page).toHaveURL(/demos-shares=/);
+
+      await page.goBack();
+
+      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap');
+    });
+
     test('opens a link whose share is below a column\'s floor raised to the floor the keyboard stops at', async ({page, context}) => {
       const keyed = await tableWorlds.opened(await context.newPage(), stage);
       await keyed.narrowByKeys('vwap', 40);
