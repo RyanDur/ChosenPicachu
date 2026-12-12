@@ -196,6 +196,7 @@ for (const stage of tableWorlds.menuPart) {
         const table = await openedOnTwoTrades(page, stage);
         await table.sortBy('volume', 'descending');
         await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
+        await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
         await table.moveRowByKey(1, 'ArrowDown');
         await expect(page).not.toHaveURL(/[?&]demos-ordered=/);
 
