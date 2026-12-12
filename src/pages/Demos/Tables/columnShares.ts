@@ -1,0 +1,52 @@
+import * as schema from 'schemawax';
+import {Maybe, maybe} from '@ryandur/sand';
+import {ColumnWidths} from '@components/DragSortableTable/model';
+import {cells} from '../Market';
+
+const columns: readonly string[] = cells.measures.map(({name}) => name);
+
+const name = 'demos-shares';
+
+const whole = 100;
+
+const roundingRoom = 0.5;
+
+type Named = readonly [string, number];
+
+const namedIn = (written: string): Named[] => written.split(',').map(pair => {
+  const [column, share] = pair.split(':');
+  return [column, Number(share)];
+});
+
+const namesEachOnce = (named: readonly Named[]): boolean =>
+  named.length === columns.length && columns.every(column => named.some(([found]) => found === column));
+
+const sumOf = (named: readonly Named[]): number => named.reduce((sum, [, share]) => sum + share, 0);
+
+const sharesFill = (named: readonly Named[]): boolean =>
+  named.every(([, share]) => share > 0) && Math.abs(sumOf(named) - whole) <= roundingRoom;
+
+const refused = (written: string): never => {
+  throw new schema.DecoderError(`The address names a share for each of ${columns.join(', ')}, filling the table, not ${written}`);
+};
+
+const decoder: schema.Decoder<string> = schema.string.andThen(written => {
+  const named = namedIn(written);
+  return namesEachOnce(named) && sharesFill(named) ? written : refused(written);
+});
+
+const sharesIn = (written: string): ColumnWidths => {
+  const named = namedIn(written);
+  const sum = sumOf(named);
+  return Object.fromEntries(named.map(([column, share]) => [column, share * whole / sum]));
+};
+
+const readFrom = (search: string): Maybe<ColumnWidths> =>
+  maybe(new URLSearchParams(search).get(name)).mBind(written => maybe(decoder.decode(written))).map(sharesIn);
+
+const toATenth = (share: number): number => Math.round(share * 10) / 10;
+
+const writtenFrom = (shares: ColumnWidths): string =>
+  columns.map(column => `${column}:${toATenth(shares[column])}`).join(',');
+
+export const columnShares = {name, decoder, readFrom, writtenFrom};
