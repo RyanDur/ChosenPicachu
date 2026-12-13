@@ -1,3 +1,7 @@
+.fancy-table + .told-pairs {
+  margin-block-start: var(--base-x-2);
+}
+
 .told-pairs {
   .told-term,
   .told-value {
