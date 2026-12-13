@@ -1,7 +1,13 @@
 import {screen, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 
+const pressesBeforeGivingUp = 100;
+
 const found = (): Promise<HTMLElement> => screen.findByRole('group', {name: 'The board'});
+
+const gameFound = (): Promise<HTMLElement> =>
+  screen.findByRole('region', {name: 'A game of chess for two players at this screen'});
 
 const squareNames = async (): Promise<string[]> =>
   within(await found()).getAllByRole('button').map(square => computeAccessibleName(square));
@@ -11,4 +17,23 @@ const square = async (name: string): Promise<HTMLElement> =>
 
 const holdsFocus = async (): Promise<boolean> => (await found()).contains(document.activeElement);
 
-export const chessBoard = {found, squareNames, square, holdsFocus};
+const tabbedInto = async (board: HTMLElement, pressesLeft: number): Promise<void> => {
+  if (board.contains(document.activeElement)) return;
+  if (pressesLeft === 0) throw new Error('Tab never reached the board');
+  await userEvent.tab();
+  return tabbedInto(board, pressesLeft - 1);
+};
+
+const tabInto = async (): Promise<void> => tabbedInto(await found(), pressesBeforeGivingUp);
+
+const step = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): Promise<void> => {
+  await userEvent.keyboard(`{${key}}`);
+};
+
+const press = async (name: string): Promise<void> => userEvent.click(await square(name));
+
+const tabOut = (): Promise<void> => userEvent.tab();
+
+const tabBack = (): Promise<void> => userEvent.tab({shift: true});
+
+export const chessBoard = {found, gameFound, squareNames, square, holdsFocus, tabInto, step, press, tabOut, tabBack};
