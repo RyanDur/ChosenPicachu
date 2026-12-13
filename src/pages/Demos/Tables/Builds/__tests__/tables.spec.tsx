@@ -102,7 +102,6 @@ describe('columns by hand', () => {
 
     expect(liveTable.columnsWithoutAResizeHandle()).toEqual([]);
   });
-
 });
 
 describe('rows by hand', () => {
