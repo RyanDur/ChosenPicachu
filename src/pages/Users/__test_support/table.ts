@@ -1,7 +1,6 @@
 import {is, maybe} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {tabbing} from '@pages/Demos/__test_support/tab-to';
 
 const table = (): HTMLElement => screen.getByRole('table');
 
@@ -41,11 +40,6 @@ export const usersTable = {
 
   resizeHandles: (column: string): HTMLElement[] =>
     within(table()).getAllByRole('button', {name: new RegExp(`resize ${column}`)}),
-  resizeByKey: async (column: string, key: string): Promise<void> => {
-    await tabbing.to(within(table()).getByRole('button', {name: new RegExp(`resize ${column}`)}));
-    await userEvent.keyboard(key);
-  },
-
   sortMenu: (column: string): HTMLElement | null => within(table()).queryByRole('button', {name: `sort ${column}`}),
 
   titled: (name: string): HTMLElement => screen.getByRole('table', {name}),

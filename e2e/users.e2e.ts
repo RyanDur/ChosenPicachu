@@ -74,6 +74,19 @@ test('a person in the roster drags to a new seat once the roster has arrived, an
   await expect.poll(() => roster.whatTheMoveReportSaid()).toEqual([`${first} moved to 3 of ${rest.length + 3}`]);
 });
 
+test('an arrow on age\'s resize handle in the roster widens age', {tag: '@desktop'}, async ({page}) => {
+  const users = usersPage(page);
+  await page.goto('users');
+  await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
+  const roster = dragSortTable(page, page.getByRole('region', {name: 'User Candidates'}));
+  await roster.focusHandle('age');
+  const before = await roster.announcedShare('age');
+
+  await page.keyboard.press('ArrowRight');
+
+  await expect.poll(() => roster.announcedShare('age')).toBeGreaterThan(before);
+});
+
 test('following View in a row\'s actions closes the actions and shows that person in the form', async ({page}) => {
   const users = usersPage(page);
   await page.goto('users');
