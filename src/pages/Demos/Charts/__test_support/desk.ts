@@ -105,7 +105,7 @@ export const chartsDesk = {
   pieShares: (): string[] => within(within(chart('Pie')).getByRole('list')).getAllByRole('listitem').map(share => share.textContent),
   findTitle: (name: string | RegExp, level?: number): Promise<HTMLElement> => screen.findByRole('heading', {name, level}),
   titleIn: (holder: HTMLElement, name: string | RegExp, level?: number): HTMLElement => within(holder).getByRole('heading', {name, level}),
-  deskReport: (): HTMLElement => screen.getByRole('status', {name: 'desk report'}),
+  deskReport: (): HTMLElement => screen.getByRole('status', {name: 'The desk report, which a screen reader announces:'}),
   feedStatus,
   trouble: (told: string): HTMLElement => within(alert()).getByText(told),
   findTrouble: async (told: string): Promise<HTMLElement> => within(await screen.findByRole('alert')).findByText(told),

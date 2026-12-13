@@ -91,7 +91,7 @@ export const chartsPage = (page: Page) => {
     period: (name: string): Locator => periodMenu.getByRole('button', {name}),
     adder: page.getByRole('button', {name: 'Add a chart', exact: true}),
     chartToAdd: (name: string): Locator => page.getByLabel('charts to add').getByRole('button', {name, exact: true}),
-    report: page.getByRole('status', {name: 'desk report'}),
+    report: page.getByRole('status', {name: 'The desk report, which a screen reader announces:'}),
     deskCount: page.getByRole('term').filter({hasText: / on the desk:$/}),
     described: (words: RegExp): Locator => page.getByRole('definition').filter({hasText: words}),
     linkToThisDesk,
