@@ -6,7 +6,8 @@ import {desk} from './desk';
 import {ChartKind, readerSettings} from '../ReaderSettings';
 
 export const useDesk = () => {
-  const {[readerSettings.deskParam]: charts = 'price', keep} = useDecodedSearchParams({[readerSettings.deskParam]: schema.string});
+  const {[readerSettings.deskParam]: charts = desk.unwritten, keep} =
+    useDecodedSearchParams({[readerSettings.deskParam]: schema.string});
   const seats = desk.dealt(charts);
   return {
     seats,

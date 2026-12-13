@@ -1,11 +1,23 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import type {SessionEntries, SessionEntry} from '@transport';
+import {readerSettings} from '../ReaderSettings';
+import {desk} from './desk';
 
-const pageOf = ({url}: SessionEntry): string => maybe(url).map(address => new URL(address).pathname).orElse('');
+const addressOf = ({url}: SessionEntry): Maybe<URL> => maybe(url).map(address => new URL(address));
+
+const pageOf = (entry: SessionEntry): string => addressOf(entry).map(({pathname}) => pathname).orElse('');
+
+const deskOf = (entry: SessionEntry): string => addressOf(entry)
+  .mBind(({searchParams}) => maybe(searchParams.get(readerSettings.deskParam))).orElse(desk.unwritten);
+
+const sinceAnotherPage = (entries: readonly SessionEntry[], page: string): readonly SessionEntry[] =>
+  entries.slice(Math.max(0, ...entries.flatMap((entry, at) => pageOf(entry) === page ? [] : [at + 1])));
 
 const earlierOnThisDesk = (entries: SessionEntries): Maybe<number> =>
-  maybe(entries.currentEntry).map(current => entries.entries().slice(0, current.index)
-    .filter(entry => pageOf(entry) === pageOf(current)).length);
+  maybe(entries.currentEntry).map(current => {
+    const onThisDesk = sinceAnotherPage(entries.entries().slice(0, current.index + 1), pageOf(current));
+    return onThisDesk.slice(0, -1).filter((entry, at) => deskOf(entry) !== deskOf(onThisDesk[at + 1])).length;
+  });
 
 const said = (count: number): string => count === 0
   ? 'no earlier address yet. Change the desk, then press Back.'
