@@ -60,6 +60,14 @@ describe('the table tutorials, each on its own page', () => {
           'The rows and the columns still move, as in parts 6 and 7')).toBeInTheDocument();
     });
 
+  test('should tell the reader how to widen a column, and that parts 6 to 8 still work, on Widen a column', async () => {
+    render(<TestApp at={demosAt('tables/resize')}/>);
+
+    expect((await windowIn('A column the trader can widen'))
+      .getByText('The table · A price under vwap may open cut short. Drag the handle at the end of its header, or ' +
+        'focus the handle and press the right arrow. Parts 6 to 8 still work')).toBeInTheDocument();
+  });
+
   test('following a tutorial from the tables tab should open that tutorial’s page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
