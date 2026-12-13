@@ -139,6 +139,13 @@ describe('the workspace part', () => {
     expect(await theWorkspacePart.chartsInTheWindow()).toBeInTheDocument();
   });
 
+  test('should show what the desk report says in the window, nothing yet until the reader changes the desk', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    expect(await theWorkspacePart.reportInTheWindow())
+      .toHaveTextContent(/^The desk report, which a screen reader announces: nothing yet$/);
+  });
+
   describe('under the desk', () => {
     test('should tell what the desk holds before any of its code', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles,price')}/>);

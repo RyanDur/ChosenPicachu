@@ -22,6 +22,7 @@ import {Pressure} from './Pressure';
 import {Pie} from './Pie';
 import './ChartDesk.css';
 import {DemoButton} from '@pages/Demos/DemoButton';
+import {ResultLine} from '@pages/Demos/Exhibit';
 
 const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
   maybe(pressed.closest('li'))
@@ -40,7 +41,7 @@ export const ChartDesk: FC = () => {
   const {tradeProduct} = useEnvironment();
   const status = useMarketRead(marketReads.feedStatus);
   const {seats, absentKinds, add, remove, reorder} = useDesk();
-  const [report, setReport] = useState('');
+  const [report, setReport] = useState('nothing yet');
   const hydrated = useHydrated();
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
   const removed = (at: number, pressed: Element): void => {
@@ -63,7 +64,6 @@ export const ChartDesk: FC = () => {
     <header className="desk-controls veiled-rule-below">
       <p className="paragraph bold ink">{`Bitcoin, live: every ${tradeProduct} trade on Coinbase`}</p>
       <output className={classes.of('status', 'muted-ink', 'tracked', feedStatus.lamp[status])} aria-label="feed">{feedStatus.words[status]}</output>
-      <output className="off-screen" aria-label="desk report">{report}</output>
       {has(absentKinds) &&
           <>
             <DemoButton type="button" className="add-chart rounded-corners button secondary circular round-glyph"
@@ -107,5 +107,6 @@ export const ChartDesk: FC = () => {
       </li>;
     })}
     </ol>
+    <ResultLine label="The desk report, which a screen reader announces:">{report}</ResultLine>
   </>;
 };
