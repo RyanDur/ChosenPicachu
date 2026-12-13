@@ -13,9 +13,9 @@ const deskOf = (entry: SessionEntry): string => addressOf(entry)
 const sinceAnotherPage = (entries: readonly SessionEntry[], page: string): readonly SessionEntry[] =>
   entries.slice(Math.max(0, ...entries.flatMap((entry, at) => pageOf(entry) === page ? [] : [at + 1])));
 
-const earlierOnThisDesk = (entries: SessionEntries): Maybe<number> =>
-  maybe(entries.currentEntry).map(current => {
-    const onThisDesk = sinceAnotherPage(entries.entries().slice(0, current.index + 1), pageOf(current));
+const earlierOnThisDesk = (session: SessionEntries): Maybe<number> =>
+  maybe(session.currentEntry).map(current => {
+    const onThisDesk = sinceAnotherPage(session.entries().slice(0, current.index + 1), pageOf(current));
     return onThisDesk.slice(0, -1).filter((entry, at) => deskOf(entry) !== deskOf(onThisDesk[at + 1])).length;
   });
 
@@ -27,6 +27,6 @@ const said = (count: number): string => count === 0
 const uncounted = 'an add, a removal, a move with the arrow keys and a chosen period each leave an earlier address '
   + 'to go back to. A drag leaves none.';
 
-const toldFor = (entries: SessionEntries): string => earlierOnThisDesk(entries).map(said).orElse(uncounted);
+const toldFor = (session: SessionEntries): string => earlierOnThisDesk(session).map(said).orElse(uncounted);
 
 export const backCount = {uncounted, toldFor};
