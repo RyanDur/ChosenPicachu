@@ -93,6 +93,16 @@ describe('the drop that moves an item', () => {
     expect((await theOrderChanges.how()).textContent).not.toBe(whenMoved);
   });
 
+  test('should keep when the payload can be read and the keyboard line out of what a screen reader announces',
+    async () => {
+      render(<TestApp at={demosAt(theOrderChangesAt)}/>);
+
+      await theOrderChanges.verdict();
+
+      expect(await theOrderChanges.resultLine('When we can read it:')).not.toHaveRole('status');
+      expect(await theOrderChanges.resultLine('From the keyboard:')).not.toHaveRole('status');
+    });
+
   test('should say when the payload can be read, when the drop moves the item', async () => {
     render(<TestApp at={demosAt(theOrderChangesAt)}/>);
 

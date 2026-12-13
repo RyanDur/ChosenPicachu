@@ -4,7 +4,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {paragraphReading} from '@__test_support/paragraph';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {connectionChoice} from './connection-choice';
-import {labeledLine} from './labeledLine';
+import {labeledLine} from '@pages/Demos/__test_support';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The chart, drawn by the feed'});
 

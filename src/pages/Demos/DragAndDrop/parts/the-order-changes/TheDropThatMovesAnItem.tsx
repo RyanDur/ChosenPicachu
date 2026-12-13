@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
+import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -114,7 +114,7 @@ export const TheDropThatMovesAnItem: FC = () => {
       <WorkingCode paths={[dragSortPath]}/>
       <Verdict aria-label="what the drop does">{verdict}</Verdict>
       <output aria-label="how the list treats the drop" className="paragraph">{how}</output>
-      {drop === 'moves' && <ResultLine id="when-we-can-read-it" label="When we can read it:">the specification seals
+      {drop === 'moves' && <ResultNote id="when-we-can-read-it" label="When we can read it:">the specification seals
         the payload, the data a drag carries, from the moment the drag starts until the drop. The events in
         between, <code className="monospaced">dragenter</code> when the pointer comes onto an element, <code
         className="monospaced">dragover</code> while it is over one, and <code
@@ -123,7 +123,7 @@ export const TheDropThatMovesAnItem: FC = () => {
         keep that seal; Firefox lets the page’s own handlers read it. The site’s own list keeps which item is held
         in state instead, since a hover can’t count on reading the payload. <DemoLink
         to={dragSortBook.makingRoom.address}>Part {dragSortBook.ordinalOf(dragSortBook.makingRoom)}</DemoLink> shows
-        what <code className="monospaced">dragover</code> reads in your browser.</ResultLine>}
+        what <code className="monospaced">dragover</code> reads in your browser.</ResultNote>}
       <FromTheKeyboard/>
     </figure>
     <ExhibitFoot>

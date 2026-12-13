@@ -93,6 +93,14 @@ describe('the list that takes a drop', () => {
     expect((await whereItMayLand.how()).textContent).not.toBe(whenAccepted);
   });
 
+  test('should keep what the drop handler does out of what a screen reader announces', async () => {
+    render(<TestApp at={demosAt(whereItMayLandAt)}/>);
+
+    await whereItMayLand.verdict();
+
+    expect(await whereItMayLand.dropHandler()).not.toHaveRole('status');
+  });
+
   test('should say what the drop handler does when the items accept the drop', async () => {
     render(<TestApp at={demosAt(whereItMayLandAt)}/>);
 

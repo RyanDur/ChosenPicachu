@@ -7,6 +7,12 @@ import {menuBesideItsButton} from '@pages/Demos/ZIndexDemo/__test_support';
 const letsBuild = 'z-index/lets-build-this-feature';
 
 describe('the menu beside its button, in let’s build this feature', () => {
+  test('should keep the tab order out of what a screen reader announces', async () => {
+    render(<TestApp at={demosAt(letsBuild)}/>);
+
+    expect(await menuBesideItsButton.tabOrder()).not.toHaveRole('status');
+  });
+
   test('should mark the sample once the reader anchors the list, where nothing was marked before', async () => {
     render(<TestApp at={demosAt(letsBuild)}/>);
     expect(await menuBesideItsButton.marks()).toHaveLength(0);

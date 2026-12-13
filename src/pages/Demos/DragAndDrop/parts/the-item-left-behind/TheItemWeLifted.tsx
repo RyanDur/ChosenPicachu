@@ -2,7 +2,7 @@ import {FC, ReactNode} from 'react';
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
+import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
@@ -99,7 +99,7 @@ export const TheItemWeLifted: FC = () => {
         {codeBehind(whatItDoes).whenThere(paths => <WorkingCode paths={paths}/>)}
         <Verdict aria-label="what the lifted item does">{verdict}</Verdict>
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
-        {whyItFades(whatItDoes).whenThere(why => <ResultLine label="Why it fades and does not go:">{why}</ResultLine>)}
+        {whyItFades(whatItDoes).whenThere(why => <ResultNote label="Why it fades and does not go:">{why}</ResultNote>)}
         <FromTheKeyboard/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>

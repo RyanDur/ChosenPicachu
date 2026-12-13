@@ -142,6 +142,16 @@ describe('the item that lifts', () => {
     expect((await listItemThatDrags.how()).textContent).not.toBe(whenDraggable);
   });
 
+  test('should keep what draggable costs and what stays the browser’s out of what a screen reader announces',
+    async () => {
+      render(<TestApp at={demosAt('drag-and-drop')}/>);
+
+      await listItemThatDrags.verdict();
+
+      expect(await listItemThatDrags.resultLine('What it costs:')).not.toHaveRole('status');
+      expect(await listItemThatDrags.resultLine('What stays the browser’s:')).not.toHaveRole('status');
+    });
+
   test('should say what draggable costs and what stays the browser’s', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 

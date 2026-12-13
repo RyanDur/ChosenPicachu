@@ -4,7 +4,7 @@ import {has, maybe, not} from '@ryandur/sand';
 import {classes, useHydrated} from '@components';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {carve, Line, lines, Snippet} from '../Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {Exhibit, ExhibitFoot, ResultLine, ResultNote, Verdict} from '../Exhibit';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
@@ -348,10 +348,10 @@ export const BannerAtTheWindowsEdge: FC = () => {
         has to wait for its reader.</p>
       <p className="paragraph">As with the menu, this site’s reset takes away the browser’s centering, so the banner
         gets margin: auto back.</p>
-      {has(lands) && <ResultLine label="Where it lands:">we write over the banner’s own margin: auto. A side with the
+      {has(lands) && <ResultNote label="Where it lands:">we write over the banner’s own margin: auto. A side with the
         site’s 16px gap, var(--base-x-2), holds the banner near that edge, and a side with auto gives way. The banner
         needs no anchor, because it belongs to the window and not to its button. On a phone, the site lifts the bottom
-        places above its own bars.</ResultLine>}
+        places above its own bars.</ResultNote>}
       {has(from) && <ResultLine label="Where it comes from:">a closed banner is not drawn at all, so it has no place to slide from.
         translate gives it one outside the window: 100vh is the window’s height and 100vw is its width.
         @starting-style says where an arriving banner starts, since it has no earlier style to start
@@ -359,12 +359,12 @@ export const BannerAtTheWindowsEdge: FC = () => {
           + 'out on its own.' : 'Leaving, it would drop out of the top layer at once, so transition-property holds '
           + 'display and overlay, with allow-discrete, until the slide out ends, where the browser supports overlay.'}
       </ResultLine>}
-      {has(goes) && <ResultLine label="More than one:">the popover becomes a panel, and each banner is an item in its
+      {has(goes) && <ResultNote label="More than one:">the popover becomes a panel, and each banner is an item in its
         list. Save’s popovertarget shows the panel, and script opens an item. When we press ×, script gives that
         item the class closed and makes it inert, so Tab skips its × while it slides away.
         The style sheet hides it with display: none, and allow-discrete makes that wait until any slide has
         ended. Once no item is open, :has() hides the empty panel as well, so a screen reader meets no empty
-        list.</ResultLine>}
+        list.</ResultNote>}
       {chosen.whenItsRoomOpens(timing =>
         <ResultLine label="Its room:">each item is a grid of three tracks, the banner’s room between two
           half gaps. Open, they are half a gap, 1fr and half a gap; closed, they are 0, 0fr and 0. The p is what
@@ -377,12 +377,13 @@ export const BannerAtTheWindowsEdge: FC = () => {
       {(has(from) || (has(goes) && has(room))) &&
         <ResultLine label="For a reader who asks for less motion:">inside @media (prefers-reduced-motion: reduce) we set
           the durations{has(goes) && has(room) && ' and the delays'} to 0s, and the banner opens in place.</ResultLine>}
-      <ResultLine label="For a screen reader:">showing a popover announces nothing, so the site’s banner panel is also
-        an alert, and a screen reader reads out the news it holds.</ResultLine>
+      <ResultNote label="For a screen reader:">showing a popover announces nothing, so the site’s banner panel is also
+        an alert, and a screen reader reads out the news it holds.</ResultNote>
       <ResultLine label="Tab order:">the little page, Save, then {has(goes)
         ? 'the × of each open banner' : 'the banner’s × while it is open'}, then Open. The {has(goes)
         ? 'banners sit after their' : 'banner sits after its'} button in the code.</ResultLine>
-      <ResultLine label="Compared with:">nothing. The top layer is above every stacking context on the page.</ResultLine>
+      <ResultNote label="Compared with:">nothing. The top layer is above every stacking context on the
+        page.</ResultNote>
     </figure>
     <ExhibitFoot>
       <strong className="bold">The banner, at the window’s edge.</strong> Four settings, each empty to start with:

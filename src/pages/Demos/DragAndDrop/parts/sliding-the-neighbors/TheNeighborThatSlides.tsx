@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Choice, LegendDrawn, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
+import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '@pages/Demos/Exhibit';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../ThreeItemsContext';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
@@ -157,10 +157,10 @@ export const TheNeighborThatSlides: FC = () => {
         <WorkingCode paths={theCodeBehind}/>
         <Verdict aria-label="what the moved items do">{verdict}</Verdict>
         <output aria-label="how the moved items move" className="paragraph">{how}</output>
-        <ResultLine label="The item we lifted:">it fades where it was, as in the part before, so the picture under the
-          pointer reads as the item itself.</ResultLine>
-        {howItMoves === 'slides' && <ResultLine label="For a reader who asks for less motion:">the site’s reset
-          shortens every animation to almost nothing, so the item takes its new place at once.</ResultLine>}
+        <ResultNote label="The item we lifted:">it fades where it was, as in the part before, so the picture under the
+          pointer reads as the item itself.</ResultNote>
+        {howItMoves === 'slides' && <ResultNote label="For a reader who asks for less motion:">the site’s reset
+          shortens every animation to almost nothing, so the item takes its new place at once.</ResultNote>}
         <FromTheKeyboard/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>

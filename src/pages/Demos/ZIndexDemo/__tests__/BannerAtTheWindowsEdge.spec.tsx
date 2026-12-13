@@ -94,6 +94,15 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
       'The banner opens at the top left corner of the window, sliding in from the left, and stays until we press ×.');
   });
 
+  test('should keep the lines whose words never change out of what a screen reader announces', async () => {
+    render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right&demos-banner-goes=down')}/>);
+
+    expect(await bannerAtTheWindowsEdge.resultLine('Where it lands:')).not.toHaveRole('status');
+    expect(await bannerAtTheWindowsEdge.resultLine('More than one:')).not.toHaveRole('status');
+    expect(await bannerAtTheWindowsEdge.resultLine('For a screen reader:')).not.toHaveRole('status');
+    expect(await bannerAtTheWindowsEdge.resultLine('Compared with:')).not.toHaveRole('status');
+  });
+
   test('should tell where the banner lands once a place other than the middle is chosen', async () => {
     render(<TestApp at={demosAt(letsBuild, '?demos-banner-lands=bottom-right')}/>);
 
