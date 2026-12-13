@@ -1,5 +1,5 @@
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
-import {modifiers} from './modifiers';
+import {Modifiers, modifiers} from './modifiers';
 const SLIMMEST = 5;
 
 export type ColumnWidths = Readonly<Record<string, number>>;
@@ -100,8 +100,8 @@ const grippedAt = (width: number, clientX: number): Maybe<Grip> => {
 
 const arrowTrades: Record<string, number> = {ArrowRight: step, ArrowLeft: -step};
 
-type ArrowPress = {
-  key: string; altKey: boolean; metaKey: boolean; ctrlKey: boolean;
+type ArrowPress = Modifiers & {
+  key: string;
   preventDefault: () => void; stopPropagation: () => void;
 };
 
