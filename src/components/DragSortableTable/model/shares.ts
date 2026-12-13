@@ -1,4 +1,4 @@
-import {has, maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 const SLIMMEST = 5;
 
 export type ColumnWidths = Readonly<Record<string, number>>;
@@ -104,10 +104,17 @@ const soughtTrade = (grip: Grip, clientX: number, carried: number): {delta: numb
 
 const arrowTrades: Record<string, number> = {ArrowRight: step, ArrowLeft: -step};
 
+type ArrowPress = {
+  key: string; altKey: boolean; metaKey: boolean; ctrlKey: boolean;
+  preventDefault: () => void; stopPropagation: () => void;
+};
+
+const leftToTheBrowser = ({altKey, metaKey, ctrlKey}: ArrowPress): boolean => altKey || metaKey || ctrlKey;
+
 const resizeArrows = (trade: (delta: number) => void) =>
-  (event: {key: string; preventDefault: () => void; stopPropagation: () => void}): void => {
+  (event: ArrowPress): void => {
     const delta = arrowTrades[event.key];
-    if (has(delta)) {
+    if (has(delta) && not(leftToTheBrowser(event))) {
       event.preventDefault();
       event.stopPropagation();
       trade(delta);
