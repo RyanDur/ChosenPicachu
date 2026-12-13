@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {listings} from '@pages/Demos/Recipe/__test_support';
-import {exhibitSamples} from '@pages/Demos/__test_support';
+import {exhibitSamples, labeledLineIfShown} from '@pages/Demos/__test_support';
 
 type Names = {
   readonly part: string;
@@ -24,8 +24,7 @@ export const dragExhibit = <Choice extends string, Result extends string>({part,
     chosen: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('radio', {checked: true}),
     verdict: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: verdict}),
     how: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: how}),
-    resultLine: async (label: Result): Promise<HTMLElement | null> =>
-      within(await theExhibit()).queryByRole('status', {name: label}),
+    resultLine: async (label: Result): Promise<HTMLElement | null> => labeledLineIfShown(await theExhibit(), label),
     eventsSent: (): Promise<HTMLElement> => paragraphStarting('Events the browser sent'),
     marksInTheScript: async (): Promise<HTMLElement[]> =>
       exhibitSamples.marksIn(exhibitSamples.script(await theExhibit())),

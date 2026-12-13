@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '../Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '../Exhibit';
 import '../LittleWindow.css';
 import './DragExhibit.css';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -76,10 +76,10 @@ export const TheItemThatLifts: FC = () => {
       <Verdict aria-label="what pressing and pulling does">{verdict}</Verdict>
       <output aria-label="how the browser treats the item" className="paragraph">{how}</output>
       {lifts && <>
-        <ResultLine label="What it costs:">every press and pull on an item now starts a lift, so the text in it can
-          no longer be selected by dragging across it. We come back to that with a grip.</ResultLine>
-        <ResultLine label="What stays the browser’s:">the drag image and the cursor. No property restyles
-          them.</ResultLine>
+        <ResultNote label="What it costs:">every press and pull on an item now starts a lift, so the text in it can
+          no longer be selected by dragging across it. We come back to that with a grip.</ResultNote>
+        <ResultNote label="What stays the browser’s:">the drag image and the cursor. No property restyles
+          them.</ResultNote>
       </>}
     </figure>
     <ExhibitFoot>

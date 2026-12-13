@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '@pages/Demos/Exhibit';
+import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
@@ -73,9 +73,9 @@ export const TheListThatTakesADrop: FC = () => {
       <WorkingCode paths={[dropTargetPath, hidingListPath]}/>
       <Verdict aria-label="what letting go does">{verdict}</Verdict>
       <output aria-label="how the browser treats the drop" className="paragraph">{how}</output>
-      {items === 'accept' && <ResultLine label="The drop handler:">it calls preventDefault too. For a dropped link or
+      {items === 'accept' && <ResultNote label="The drop handler:">it calls preventDefault too. For a dropped link or
         file the browser’s default is to open it as a page. This list accepts whatever is dragged over it, so the call
-        matters here: without it, a link or a file let go over an item would open in the tab.</ResultLine>}
+        matters here: without it, a link or a file let go over an item would open in the tab.</ResultNote>}
     </figure>
     <ExhibitFoot>
       <strong className="bold">The list that takes a drop.</strong> Three draggable items that refuse a drop, then

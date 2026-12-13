@@ -2,7 +2,7 @@ import {computeAccessibleName} from 'dom-accessibility-api';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {listings} from '@pages/Demos/Recipe/__test_support';
-import {exhibitSamples} from '@pages/Demos/__test_support';
+import {exhibitSamples, labeledLineIfShown} from '@pages/Demos/__test_support';
 
 type KindOfItemIs = 'a plain item' | 'draggable';
 
@@ -28,7 +28,7 @@ export const listItemThatDrags = {
   how: async (): Promise<HTMLElement> =>
     within(await theExhibit()).getByRole('status', {name: 'how the browser treats the item'}),
   resultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
-    within(await theExhibit()).queryByRole('status', {name: label}),
+    labeledLineIfShown(await theExhibit(), label),
   marksInTheHtml: async (): Promise<HTMLElement[]> =>
     exhibitSamples.marksIn(exhibitSamples.html(await theExhibit())),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),

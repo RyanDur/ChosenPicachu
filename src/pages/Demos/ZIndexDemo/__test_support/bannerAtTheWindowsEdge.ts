@@ -1,6 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {exhibitSamples} from '@pages/Demos/__test_support';
+import {exhibitSamples, labeledLineIfShown, labeledLineOnceShown} from '@pages/Demos/__test_support';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
@@ -11,7 +11,7 @@ type Direction = 'below' | 'above' | 'to the left' | 'to the right';
 
 type Timing = 'before the slide' | 'with the slide';
 
-type ResultLabel = 'More than one:' | 'Its room:' | 'Where it lands:' | 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'Compared with:';
+type ResultLabel = 'More than one:' | 'Its room:' | 'Where it lands:' | 'Where it comes from:' | 'For a reader who asks for less motion:' | 'Tab order:' | 'Compared with:' | 'For a screen reader:';
 
 const exhibitRegion = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'The banner, at the window’s edge'});
@@ -67,10 +67,9 @@ export const bannerAtTheWindowsEdge = {
     within(await exhibitRegion()).getByRole('status', {name: 'what the banner did'}),
   paragraphs: async (): Promise<string[]> => within(await exhibitRegion()).getAllByRole('paragraph')
     .map(({textContent}) => (textContent ?? '').replace(/\s+/g, ' ').trim()),
-  resultLine: async (label: ResultLabel): Promise<HTMLElement> =>
-    within(await exhibitRegion()).findByRole('status', {name: label}),
+  resultLine: async (label: ResultLabel): Promise<HTMLElement> => labeledLineOnceShown(await exhibitRegion(), label),
   missingResultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
-    within(await exhibitRegion()).queryByRole('status', {name: label}),
+    labeledLineIfShown(await exhibitRegion(), label),
   marksInTheCss: async (): Promise<HTMLElement[]> =>
     exhibitSamples.marksIn(exhibitSamples.css(await exhibitRegion()).slice(0, 1))
 };

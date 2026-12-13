@@ -133,6 +133,13 @@ describe('the neighbor that slides', () => {
     expect((await slidingTheNeighbors.how()).textContent).not.toBe(asWeHover);
   });
 
+  test('should keep the lifted item and less motion lines out of what a screen reader announces', async () => {
+    render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop')}/>);
+
+    expect(await slidingTheNeighbors.resultLine('The item we lifted:')).not.toHaveRole('status');
+    expect(await slidingTheNeighbors.resultLine('For a reader who asks for less motion:')).not.toHaveRole('status');
+  });
+
   test('should say what a reader who asks for less motion sees, when the list slides on the drop', async () => {
     render(<TestApp at={demosAt(slidingTheNeighborsAt, '?demos-makes-room=drop')}/>);
 

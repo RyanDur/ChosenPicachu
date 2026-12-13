@@ -45,6 +45,13 @@ describe('the drag sort tab’s seventh part, the same moves from the keyboard, 
 });
 
 describe('the grip that takes the keys', () => {
+  test('should keep what a screen reader hears and the grip line out of what a screen reader announces', async () => {
+    render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
+
+    expect(await theSameMovesFromTheKeyboard.resultLine('What a screen reader hears:')).not.toHaveRole('status');
+    expect(await theSameMovesFromTheKeyboard.resultLine('The grip and the pointer:')).not.toHaveRole('status');
+  });
+
   test('should tell the reader in the window to tab to a grip, then press an arrow', async () => {
     render(<TestApp at={demosAt(fromTheKeyboardAt)}/>);
 

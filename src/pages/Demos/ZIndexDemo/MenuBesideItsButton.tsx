@@ -3,7 +3,7 @@ import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {carve, Line, lines, Snippet, useExhibitStep} from '../Recipe';
-import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../Exhibit';
+import {Exhibit, ExhibitFoot, ResultNote, Verdict} from '../Exhibit';
 import {badgedLittleButtonLook} from './badgedLittleButtonLook';
 import {TextOnThePage} from './TextOnThePage';
 import {theBrowsersOwnRule} from './the-browsers-own-rule';
@@ -118,8 +118,8 @@ export const MenuBesideItsButton: FC = () => {
       </section>
       <Verdict aria-label="what the list did">{verdict}</Verdict>
       <p className="paragraph">{whyItLandsThere}</p>
-      <ResultLine label="Tab order:">the little page, Sort by, then Newest and Oldest while the list is open. The list
-        sits after its button in the code. The red numbers count the stops after the little page.</ResultLine>
+      <ResultNote label="Tab order:">the little page, Sort by, then Newest and Oldest while the list is open. The list
+        sits after its button in the code. The red numbers count the stops after the little page.</ResultNote>
     </figure>
     <ExhibitFoot>
       <strong className="bold">The menu, beside its button.</strong> Three steps: a popover, an anchor, and a second

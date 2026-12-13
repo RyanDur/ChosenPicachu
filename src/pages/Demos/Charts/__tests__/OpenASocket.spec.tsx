@@ -126,6 +126,12 @@ describe('the connection', () => {
 });
 
 describe('what a screen reader hears', () => {
+  test('nothing of how many messages we keep', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.howManyWeKeep()).not.toHaveRole('status');
+  });
+
   test('nothing of what the drawing stands in for', async () => {
     render(<TestApp at={theSocketPage}/>);
 

@@ -86,6 +86,12 @@ describe('the item we lifted', () => {
     expect((await theItemLeftBehind.how()).textContent).not.toBe(fading);
   });
 
+  test('should keep why the item fades out of what a screen reader announces', async () => {
+    render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
+
+    expect(await theItemLeftBehind.resultLine('Why it fades and does not go:')).not.toHaveRole('status');
+  });
+
   test('should say why the item fades and does not go, when it fades', async () => {
     render(<TestApp at={demosAt(theItemLeftBehindAt)}/>);
 
