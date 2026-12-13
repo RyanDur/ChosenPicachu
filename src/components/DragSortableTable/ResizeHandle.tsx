@@ -7,9 +7,15 @@ import {shares, tableActions, tableReads} from './model';
 import {useHeaderEvents} from './useHeaderEvents';
 import {useResizeDispatch} from './useResizeDispatch';
 import {useTableElement} from './useTableElement';
+import {lostHold} from './lostHold';
+import {useTableDispatch} from './useTableDispatch';
+import {useTableNow} from './useTableNow';
 
 export const ResizeHandle: FC<{column: string}> = ({column}) => {
-  const dispatch = useResizeDispatch(useHeaderEvents().onColumnResized);
+  const {onColumnResized} = useHeaderEvents();
+  const dispatch = useResizeDispatch(onColumnResized);
+  const dispatchToTable = useTableDispatch();
+  const now = useTableNow();
   const order = useTableRead(tableReads.order);
   const neighbor = useTableRead(tableReads.neighborOfColumn(column));
   const namedShare = useTableRead(tableReads.namedShareOfColumn(column));
@@ -23,6 +29,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
     maybe(table.current).map(awaken);
   };
   const traded = (delta: number): void => {
+    maybe(table.current).map(lostHold.released(dispatchToTable, now, onColumnResized));
     awakened();
     dispatch(tableActions.tradedBy(column, neighbor, delta));
   };
