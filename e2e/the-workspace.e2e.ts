@@ -6,8 +6,7 @@ test('a reader types a desk into the address bar and the workspace opens on it',
   await page.goto('demos/charts/the-workspace/?demos-charts=pressure,pie');
   await siteFrame(page).hydrated();
 
-  await expect(chartsPage(page).deskCount).toHaveText('2 charts on the desk:');
-  await expect(chartsPage(page).described(/^Pressure, Pie\.$/)).toBeVisible();
+  await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Pressure, Pie.');
 });
 
 test('a reader tries the messy desk, reads what was left out, and goes back to their own desk', async ({page}) => {
@@ -17,14 +16,14 @@ test('a reader tries the messy desk, reads what was left out, and goes back to t
   await chartsPage(page).messyDesk.click();
 
   await expect(page).toHaveURL(/the-workspace\/\?demos-charts=pie,bogus,pie,candles:day$/);
-  await expect(chartsPage(page).described(/^Pie, Candles\.$/)).toBeVisible();
-  await expect(chartsPage(page).described(/^“bogus” isn’t a chart\. /)).toBeVisible();
+  await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Pie, Candles.');
+  await expect(chartsPage(page).leftOut).toHaveText(/^What the page left out: “bogus” isn’t a chart\. /);
   await expect(chartsPage(page).periodShown('candle', 'day')).toBeVisible();
 
   await page.goBack();
 
   await expect(page).toHaveURL(/the-workspace\/\?demos-charts=candles,price$/);
-  await expect(chartsPage(page).described(/^Candles, Price line\.$/)).toBeVisible();
+  await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Candles, Price line.');
 });
 
 test('a reader adds a chart, presses Back, and finds the desk as it was', async ({page}) => {
@@ -32,12 +31,12 @@ test('a reader adds a chart, presses Back, and finds the desk as it was', async 
   await siteFrame(page).hydrated();
   await chartsPage(page).adder.click();
   await chartsPage(page).chartToAdd('Pie').click();
-  await expect(chartsPage(page).described(/^Pie, Candles, Price line\.$/)).toBeVisible();
+  await expect(chartsPage(page).verdict).toHaveText('3 charts on the desk: Pie, Candles, Price line.');
 
   await page.goBack();
 
   await expect(page).toHaveURL(/the-workspace\/\?demos-charts=candles,price$/);
-  await expect(chartsPage(page).described(/^Candles, Price line\.$/)).toBeVisible();
+  await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Candles, Price line.');
 });
 
 test.describe('a mouse dragging a chart on the desk', {tag: '@desktop'}, () => {
@@ -49,7 +48,7 @@ test.describe('a mouse dragging a chart on the desk', {tag: '@desktop'}, () => {
     const carried = await chartsPage(page).carryByTheGrip('Price line');
     await carried.pointerWhenTheyTrade(1);
     await page.mouse.up();
-    await expect(chartsPage(page).described(/^Pie, Price line\.$/)).toBeVisible();
+    await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Pie, Price line.');
 
     await page.goBack();
 
@@ -97,7 +96,7 @@ test('a reader copies the link to their desk, and whoever opens it finds the sam
   await opened.goto(copied);
   await siteFrame(opened).hydrated();
 
-  await expect(chartsPage(opened).described(/^Pie, Candles\.$/)).toBeVisible();
+  await expect(chartsPage(opened).verdict).toHaveText('2 charts on the desk: Pie, Candles.');
 });
 
 test('a reader whose browser refuses the copy is told so', async ({page}) => {

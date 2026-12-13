@@ -7,7 +7,7 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
-import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
+import {Exhibit, ExhibitFoot, ResultNote} from '@pages/Demos/Exhibit';
 import {chartsBook} from './charts-book';
 import {chartsBookPlace} from './place-in-the-book';
 import {ChartDesk} from './ChartDesk';
@@ -81,13 +81,11 @@ export const TheWorkspace: FC = () => {
               <ChartDesk/>
             </section>
           </figure>
-          <dl className="desk-result paragraph">
-            <DeskVerdict/>
-            <LeftOutEntry/>
-            <dt className="desk-term bold">Back:</dt> <dd className="desk-says">an add, a removal, a move with the arrow keys
-              and a chosen period each leave an earlier address to go back to. A drag leaves none.</dd>
-            <LinkLine/>
-          </dl>
+          <DeskVerdict/>
+          <LeftOutEntry/>
+          <ResultNote label="Back:">an add, a removal, a move with the arrow keys and a chosen period each leave an
+            earlier address to go back to. A drag leaves none.</ResultNote>
+          <LinkLine/>
           <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
         </Exhibit>
         <DeskListing/>
