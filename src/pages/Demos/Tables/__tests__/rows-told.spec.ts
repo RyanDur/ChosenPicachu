@@ -16,6 +16,10 @@ describe('what the frame tells the page about its rows', () => {
       'columns: lookback, volume. Rows: this minute, this hour. Ordered by: no measure.');
   });
 
+  test('words the columns and rows it holds, with no ordering', () => {
+    expect(rowsTold.heldWorded(columns)(unordered)).toBe('columns: lookback, volume. Rows: this minute, this hour.');
+  });
+
   test('words the order the read hands the table', () => {
     expect(rowsTold.handedWorded(ordered)).toBe('this hour, this minute.');
   });

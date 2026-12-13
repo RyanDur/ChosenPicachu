@@ -31,6 +31,7 @@ import {TableTold} from './TableTold';
 import {WidenedColumnsTableInItsWorld} from './WidenedColumnsTableInItsWorld';
 import {WidenedTableTold} from './WidenedTableTold';
 import {RowsTableTold} from './RowsTableTold';
+import {MovedRowsTableTold} from './MovedRowsTableTold';
 import '../Tutorials.css';
 
 const recipes: Record<Tutorial, FC> = {
@@ -62,7 +63,7 @@ const rowsMovedName = 'A row the trader can put on top';
 
 const RowsMovedTable: FC = () =>
   <Exhibit name={rowsMovedName}>
-    <ArrangedRowsTableInItsWorld/>
+    <ArrangedRowsTableInItsWorld><MovedRowsTableTold/></ArrangedRowsTableInItsWorld>
     <ExhibitFoot><strong className="bold">{`${rowsMovedName}.`}</strong> The rows’ order lives in the store beside the
       columns’, and every row can move.</ExhibitFoot>
   </Exhibit>;
