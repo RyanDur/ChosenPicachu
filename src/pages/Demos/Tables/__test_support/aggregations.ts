@@ -83,6 +83,10 @@ export const aggregations = {
     within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}).focus();
     await userEvent.keyboard(key);
   },
+  moveRowByKey: async (row: number, keys: string): Promise<void> => {
+    within(card()).getByRole('button', {name: `move row ${row}`}).focus();
+    await userEvent.keyboard(keys);
+  },
   resizeHandle,
   widenByKey: async (measure: string): Promise<void> => {
     await tabbing.to(resizeHandle(measure));

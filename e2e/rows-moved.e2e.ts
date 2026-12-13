@@ -17,6 +17,28 @@ for (const stage of tableWorlds.rowPart) {
       await expect.poll(() => table.rowOrder()).toEqual(sessionOnTop);
     });
 
+    test('tells the rows in the order the reader moved them to', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      const hold = await table.holdRow(5);
+
+      await hold.carryTo(table.row(/^this minute/));
+      await hold.drop();
+
+      await expect(tableWorlds.movedRowsToldLine(page, 'The arrangement the store holds:'))
+        .toHaveText(new RegExp(`Rows: ${sessionOnTop.join(', ')}\\.$`));
+    });
+
+    test('reports where the moved row landed', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      const hold = await table.holdRow(5);
+
+      await hold.carryTo(table.row(/^this minute/));
+      await hold.drop();
+
+      await expect(tableWorlds.movedRowsToldLine(page, 'The move report, which a screen reader announces:'))
+        .toHaveText('session moved to 1 of 5');
+    });
+
     test('moves a row one place up on the up arrow and keeps the focus on its grip', async ({page}) => {
       const table = await tableWorlds.opened(page, stage);
 

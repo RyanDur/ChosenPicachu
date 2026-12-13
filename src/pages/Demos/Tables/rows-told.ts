@@ -30,10 +30,12 @@ const alike = (told: RowsTold, otherTold: RowsTold): boolean =>
 
 const orderOf = ({column, direction}: OrderedBy): string => `${column}, ${direction}`;
 
-const arrangementWorded = (columns: readonly string[]) => ({held: rows, orderedBy}: RowsTold): string =>
-  `columns: ${columns.join(', ')}. Rows: ${rows.join(', ')}. Ordered by: ${
-    maybe(orderedBy).map(orderOf).orElse('no measure')}.`;
+const heldWorded = (columns: readonly string[]) => ({held: rows}: RowsTold): string =>
+  `columns: ${columns.join(', ')}. Rows: ${rows.join(', ')}.`;
+
+const arrangementWorded = (columns: readonly string[]) => (told: RowsTold): string =>
+  `${heldWorded(columns)(told)} Ordered by: ${maybe(told.orderedBy).map(orderOf).orElse('no measure')}.`;
 
 const handedWorded = (told: RowsTold): string => `${told.handed.join(', ')}.`;
 
-export const rowsTold = {of, alike, arrangementWorded, handedWorded};
+export const rowsTold = {of, alike, heldWorded, arrangementWorded, handedWorded};

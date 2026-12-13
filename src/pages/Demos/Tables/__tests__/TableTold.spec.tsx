@@ -144,6 +144,48 @@ describe('what the table tells under it on the part Order the rows by a measure'
   });
 });
 
+describe('what the table tells under it on the part Move a row', () => {
+  const theRowPart = async (world: 'react' | 'vanilla' = 'react'): Promise<void> => {
+    render(<TestApp at={demosAt('tables/row', `?demos-world=${world}`)}/>);
+    await aggregations.framedBy('A row the trader can put on top');
+  };
+
+  test('before any move, holds the columns and the rows in their first order', async () => {
+    await theRowPart();
+
+    expect(aggregations.told(arrangementLine)).toBe('columns: lookback, trades, buys, sells, volume, vwap, change. ' +
+      'Rows: this minute, last 5 minutes, last 15 minutes, this hour, session.');
+  });
+
+  test('before any press, asks for a grip or a header', async () => {
+    await theRowPart();
+
+    expect(aggregations.told(measuredLine)).toBe('nothing yet. Press a grip or a header.');
+  });
+
+  test('before any move, has reported nothing', async () => {
+    await theRowPart();
+
+    expect(aggregations.told(reportLine)).toBe('nothing yet');
+  });
+
+  test('after session is moved to the top, reports where it landed', async () => {
+    await theRowPart();
+
+    await aggregations.moveRowByKey(5, '{ArrowUp}{ArrowUp}{ArrowUp}{ArrowUp}');
+
+    expect(aggregations.told(reportLine)).toBe('session moved to 1 of 5');
+  });
+
+  test('in the vanilla world, reports where a row moved on the table that stands in for the frame', async () => {
+    await theRowPart('vanilla');
+
+    await aggregations.moveRowByKey(5, '{ArrowUp}{ArrowUp}{ArrowUp}{ArrowUp}');
+
+    expect(aggregations.told(reportLine)).toBe('session moved to 1 of 5');
+  });
+});
+
 describe('what the table tells under it on the part Widen a column', () => {
   const theWidenedPart = async (): Promise<void> => {
     render(<TestApp at={demosAt('tables/resize')}/>);

@@ -76,6 +76,8 @@ const rowPart: readonly Stage[] = [
 
 const columnToldTerms = ['The arrangement the store holds:', 'Measured at the grab:', 'The move report, which a screen reader announces:'];
 
+const movedRowsToldTerms = columnToldTerms;
+
 const rowsToldTerms = ['The arrangement the store holds:', 'The order the read hands the table:', 'Measured at the grab:',
   'The move report, which a screen reader announces:'];
 
@@ -91,6 +93,9 @@ const toldLineIn = (page: Page, exhibit: string, terms: readonly string[], label
   page.getByRole('region', {name: exhibit}).getByRole('definition').nth(placeOf(terms, label));
 
 const toldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A column the trader can move', columnToldTerms, label);
+
+const movedRowsToldLine = (page: Page, label: string): Locator =>
+  toldLineIn(page, 'A row the trader can put on top', movedRowsToldTerms, label);
 
 const rowsToldLine = (page: Page, label: string): Locator =>
   toldLineIn(page, 'A table that keeps its rows in order', rowsToldTerms, label);
@@ -124,6 +129,7 @@ export const tableWorlds = {
   resizePartInVanilla,
   rowPart,
   toldLine,
+  movedRowsToldLine,
   rowsToldLine,
   widenedToldLine
 };
