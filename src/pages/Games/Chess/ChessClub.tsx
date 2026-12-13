@@ -1,6 +1,5 @@
 import {FC} from 'react';
 import {ChessGame} from './ChessGame';
-import '../../../styles/chess.css';
 import './ChessClub.css';
 
 export const ChessClub: FC = () =>
