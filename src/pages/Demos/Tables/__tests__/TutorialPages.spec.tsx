@@ -9,11 +9,12 @@ const windowIn = async (exhibit: string) =>
   within(within(await screen.findByRole('region', {name: exhibit})).getByRole('figure'));
 
 describe('the table tutorials, each on its own page', () => {
-  test('should frame the live table on the tutorial Move a column as a column the trader can move', async () => {
-    render(<TestApp at={demosAt('tables/column')}/>);
+  test('should frame the live table on the tutorial Move a column as a column that moves while the numbers keep arriving',
+    async () => {
+      render(<TestApp at={demosAt('tables/column')}/>);
 
-    expect(await aggregations.framedBy('A column that moves while the numbers keep arriving')).toBeInTheDocument();
-  });
+      expect(await aggregations.framedBy('A column that moves while the numbers keep arriving')).toBeInTheDocument();
+    });
 
   test('should frame the live table on the tutorial Order the rows by a measure as a table that keeps its rows in order',
     async () => {
