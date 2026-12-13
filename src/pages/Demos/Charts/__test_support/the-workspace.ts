@@ -77,6 +77,8 @@ export const theWorkspacePart = {
   caption: (): Promise<HTMLElement> => saying('paragraph', /^A desk of charts, kept in the address\. Add, move and remove /),
   chartsInTheWindow: async (): Promise<HTMLElement> =>
     within(await theDeskWindow()).getByRole('list', {name: 'charts'}),
+  statusesBesideTheFeedLamp: async (): Promise<HTMLElement[]> =>
+    within(await thePart()).getAllByRole('status', {name: name => name !== 'feed'}),
   reportInTheWindow: async (): Promise<HTMLElement> => within(await theDeskWindow())
     .getByRole('status', {name: 'The desk report, which a screen reader announces:'}),
   addButton: async (): Promise<HTMLElement> => within(await thePart()).findByRole('button', {name: 'Add a chart'}),

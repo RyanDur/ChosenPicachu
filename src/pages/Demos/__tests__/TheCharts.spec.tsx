@@ -426,6 +426,24 @@ describe('a list of charts', () => {
     expect(chartsDesk.deskReport()).toBeEmptyDOMElement();
   });
 
+  test('a report goes quiet for good, so going Back twice to the desk it was made on does not bring it back', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp cameFrom="/" at={chartPageAt('the-workspace', '?demos-charts=candles,price')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await chartsDesk.findChart('Candles');
+    await chartsDesk.addChart('Pie');
+    await chartsDesk.findChart('Pie');
+    await chartsDesk.removeFirst();
+    await waitFor(() => expect(chartsDesk.deskReport()).toHaveTextContent('Pie removed'));
+    await appAddress.back();
+    await chartsDesk.findChart('Pie');
+
+    await appAddress.back();
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-charts=candles,price$/));
+    expect(chartsDesk.deskReport()).toBeEmptyDOMElement();
+  });
+
   test('a period choice says nothing in the desk report', async () => {
     const feed = await listeningFeed();
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
