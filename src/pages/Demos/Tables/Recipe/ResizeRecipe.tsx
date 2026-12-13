@@ -137,8 +137,9 @@ const captureSays: Record<World, ReactNode> = {
     into shares and trades only the increment since the last one, so a clamped trade never
     accumulates error. Each press is matched to its pointer by the pointer’s id, so the first pointer on a handle
     owns the resize until it lifts: a second finger’s press is turned away, and only the owner’s moves and release
-    count. A column move leaves the handle in the page, so its capture is never lost. A move with no button pressed
-    ends a resize too, which covers a mouse let go where the handle couldn’t hear it.</Says>
+    count. A column move may take the held header out of the page for a moment. If the browser drops the capture
+    then, the handle hears it go and ends the resize. A move with no button pressed ends a resize too, which covers a
+    mouse let go where the handle couldn’t hear it.</Says>
 };
 
 const GripWords: FC = () =>
