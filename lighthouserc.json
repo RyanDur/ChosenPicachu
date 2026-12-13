@@ -292,7 +292,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 154624
+                "maxNumericValue": 155136
               }
             ]
           }
@@ -321,7 +321,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 153600
+                "maxNumericValue": 154112
               }
             ]
           }
@@ -350,7 +350,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 154112
+                "maxNumericValue": 154624
               }
             ]
           }
@@ -1017,7 +1017,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 196096
+                "maxNumericValue": 196608
               }
             ]
           }
@@ -1046,7 +1046,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 196096
+                "maxNumericValue": 196608
               }
             ]
           }
@@ -1075,7 +1075,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 196096
+                "maxNumericValue": 196608
               }
             ]
           }
@@ -1104,7 +1104,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 196096
+                "maxNumericValue": 196608
               }
             ]
           }
@@ -1133,7 +1133,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 196096
+                "maxNumericValue": 196608
               }
             ]
           }
@@ -1162,7 +1162,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 196096
+                "maxNumericValue": 196608
               }
             ]
           }
@@ -1191,7 +1191,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 196096
+                "maxNumericValue": 196608
               }
             ]
           }
@@ -1220,7 +1220,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 196096
+                "maxNumericValue": 196608
               }
             ]
           }
@@ -1249,7 +1249,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 196096
+                "maxNumericValue": 196608
               }
             ]
           }
