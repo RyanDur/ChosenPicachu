@@ -46,8 +46,8 @@ describe('a list of charts', () => {
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie,bogus,pie,candles:day')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(await theWorkspacePart.description('What the page left out:'))
-      .toHaveTextContent(/^“bogus” isn’t a chart\. Pie was already on the desk\.$/);
+    expect(await theWorkspacePart.lineLabeled('What the page left out:'))
+      .toHaveTextContent(/^What the page left out: “bogus” isn’t a chart\. Pie was already on the desk\.$/);
   });
 
   test('what the page left out is read after the charts', async () => {
@@ -56,7 +56,7 @@ describe('a list of charts', () => {
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie,bogus')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    const told = await theWorkspacePart.description('What the page left out:');
+    const told = await theWorkspacePart.lineLabeled('What the page left out:');
     expect(outOfReadingOrder([await chartsDesk.findChartList(), told])).toEqual([]);
   });
 
@@ -66,8 +66,8 @@ describe('a list of charts', () => {
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=bogus')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(await theWorkspacePart.description('What the page left out:'))
-      .toHaveTextContent(/^“bogus” isn’t a chart\. No chart was left, so the page shows the price line\.$/);
+    expect(await theWorkspacePart.lineLabeled('What the page left out:'))
+      .toHaveTextContent(/^What the page left out: “bogus” isn’t a chart\. No chart was left, so the page shows the price line\.$/);
   });
 
   test('an address with a period the chart doesn’t have says the chart shows the hour', async () => {
@@ -76,8 +76,8 @@ describe('a list of charts', () => {
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles:decade')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(await theWorkspacePart.description('What the page left out:'))
-      .toHaveTextContent(/^Candles has no “decade” period, so it shows the hour\.$/);
+    expect(await theWorkspacePart.lineLabeled('What the page left out:'))
+      .toHaveTextContent(/^What the page left out: Candles has no “decade” period, so it shows the hour\.$/);
   });
 
   test('an address giving a period to a chart that has none says it has no periods', async () => {
@@ -86,7 +86,7 @@ describe('a list of charts', () => {
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie:day')} feed={feed}/>);
     await feedIsSubscribed(feed);
 
-    expect(await theWorkspacePart.description('What the page left out:')).toHaveTextContent(/^Pie has no periods\.$/);
+    expect(await theWorkspacePart.lineLabeled('What the page left out:')).toHaveTextContent(/^What the page left out: Pie has no periods\.$/);
   });
 
   test('an address naming each chart once says nothing was left out', async () => {

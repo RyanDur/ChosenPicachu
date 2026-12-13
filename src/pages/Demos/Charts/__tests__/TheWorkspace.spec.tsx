@@ -150,9 +150,9 @@ describe('the workspace part', () => {
     test('should tell what the desk holds before any of its code', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles,price')}/>);
 
-      const count = await theWorkspacePart.termFor(/ on the desk:$/);
+      const verdict = await theWorkspacePart.verdict();
 
-      expect(outOfReadingOrder([count, await theWorkspacePart.scriptListing()])).toEqual([]);
+      expect(outOfReadingOrder([verdict, await theWorkspacePart.scriptListing()])).toEqual([]);
     });
 
     test('should name the desk before any of its code', async () => {
@@ -166,36 +166,33 @@ describe('the workspace part', () => {
     test('should count the charts on the desk and name them in order', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles,price')}/>);
 
-      const count = await theWorkspacePart.termFor(/ on the desk:$/);
-
-      expect(count).toHaveTextContent(/^2 charts on the desk:$/);
-      expect(await theWorkspacePart.describedBy(count)).toHaveTextContent(/^Candles, Price line\.$/);
+      expect(await theWorkspacePart.verdict()).toHaveTextContent(/^2 charts on the desk: Candles, Price line\.$/);
     });
 
     test('should count a lone chart as one chart', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie')}/>);
 
-      expect(await theWorkspacePart.termFor(/ on the desk:$/)).toHaveTextContent(/^1 chart on the desk:$/);
+      expect(await theWorkspacePart.verdict()).toHaveTextContent(/^1 chart on the desk: Pie\.$/);
     });
 
     test('a desk saved with the old name for its charts holds those charts, and reads with the new name', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')}/>);
 
       await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-charts=candles,price$/));
-      expect(await theWorkspacePart.termFor(/ on the desk:$/)).toHaveTextContent(/^2 charts on the desk:$/);
+      expect(await theWorkspacePart.verdict()).toHaveTextContent(/^2 charts on the desk: Candles, Price line\.$/);
     });
 
     test('should say what the page left out of the address', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie,bogus')}/>);
 
-      expect(await theWorkspacePart.description('What the page left out:'))
-        .toHaveTextContent(/^“bogus” isn’t a chart\.$/);
+      expect(await theWorkspacePart.lineLabeled('What the page left out:'))
+        .toHaveTextContent(/^What the page left out: “bogus” isn’t a chart\.$/);
     });
 
     test('should say which changes leave an earlier address for Back', async () => {
       render(<TestApp at={theWorkspacePage}/>);
 
-      expect(await theWorkspacePart.description('Back:')).toHaveTextContent(new RegExp('^an add, a removal, a move '
+      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(new RegExp('^Back: an add, a removal, a move '
         + 'with the arrow keys and a chosen period each leave an earlier address to go back to\\. A drag leaves none\\.$'));
     });
 
@@ -203,9 +200,9 @@ describe('the workspace part', () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
       render(<TestApp at={here} environment={{origin: 'https://reader.example'}}/>);
 
-      const link = await theWorkspacePart.description('The link to this desk:');
+      const link = await theWorkspacePart.lineLabeled('The link to this desk:');
 
-      expect(link).toHaveTextContent(`https://reader.example${here}. Anyone who opens it sees these charts in this `
+      expect(link).toHaveTextContent(`The link to this desk: https://reader.example${here}. Anyone who opens it sees these charts in this `
         + 'order. So does a bookmark of it.');
       await theWorkspacePart.followTheDeskLink();
       await waitFor(() => expect(appAddress.shown()).toBe(here));
@@ -334,10 +331,10 @@ describe('the workspace part', () => {
       await theWorkspacePart.copiesTheLink();
       await theWorkspacePart.copyOutcome('link copied');
       await theWorkspacePart.triesTheMessyDesk();
-      await theWorkspacePart.description('What the page left out:');
+      await theWorkspacePart.lineLabeled('What the page left out:');
 
       await appAddress.back();
-      await theWorkspacePart.description('The link to this desk:');
+      await theWorkspacePart.lineLabeled('The link to this desk:');
 
       expect(await theWorkspacePart.shownCopyOutcome('link copied')).toBeUndefined();
     });
@@ -348,7 +345,7 @@ describe('the workspace part', () => {
       await theWorkspacePart.copyOutcome('the browser refused the copy');
 
       await theWorkspacePart.triesTheMessyDesk();
-      await theWorkspacePart.description('What the page left out:');
+      await theWorkspacePart.lineLabeled('What the page left out:');
 
       expect(await theWorkspacePart.shownCopyOutcome('the browser refused the copy')).toBeUndefined();
     });
@@ -359,7 +356,7 @@ describe('the workspace part', () => {
       await theWorkspacePart.copyOutcome('link copied');
 
       await theWorkspacePart.triesTheMessyDesk();
-      await theWorkspacePart.description('What the page left out:');
+      await theWorkspacePart.lineLabeled('What the page left out:');
 
       expect(await theWorkspacePart.shownCopyOutcome('link copied')).toBeUndefined();
     });

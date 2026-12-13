@@ -16,14 +16,13 @@ const saying = async (role: string, words: string | RegExp): Promise<HTMLElement
   });
 };
 
-const termFor = (words: string | RegExp): Promise<HTMLElement> => saying('term', words);
-
-const describedBy = async (term: HTMLElement): Promise<HTMLElement> => {
+const lineLabeled = async (label: string): Promise<HTMLElement> => {
   const part = await thePart();
-  const place = within(part).getAllByRole('term').indexOf(term);
-  const description = within(part).getAllByRole('definition').find((_, index) => index === place);
-  if (description) return description;
-  throw new Error(`${term.textContent} describes nothing`);
+  return waitFor(() => {
+    const line = within(part).getByText(label).parentElement;
+    if (line) return line;
+    throw new Error(`no line is labeled ${label}`);
+  });
 };
 
 const tryLink = async (): Promise<HTMLElement> =>
@@ -46,7 +45,7 @@ const paragraphAfter = async (paragraph: HTMLElement): Promise<HTMLElement> => {
 };
 
 const followTheDeskLink = async (): Promise<string> => {
-  const link = within(await describedBy(await termFor('The link to this desk:'))).getByRole('link');
+  const link = within(await lineLabeled('The link to this desk:')).getByRole('link');
   const shown = link.textContent ?? '';
   await userEvent.click(link);
   return shown;
@@ -68,9 +67,8 @@ export const theWorkspacePart = {
   afterTheMovesTelling: async (): Promise<HTMLElement> => paragraphAfter(await movesTelling()),
   find: thePart,
   opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^The trader reads several charts /),
-  termFor,
-  describedBy,
-  description: async (term: string): Promise<HTMLElement> => describedBy(await termFor(term)),
+  verdict: (): Promise<HTMLElement> => saying('paragraph', / on the desk: /),
+  lineLabeled,
   tryLink,
   copyButton,
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePart()),

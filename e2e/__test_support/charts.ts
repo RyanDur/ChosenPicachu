@@ -33,7 +33,7 @@ const feedStillConnecting = async (page: Page, prices: number[]): Promise<{opens
 };
 
 export const chartsPage = (page: Page) => {
-  const linkToThisDesk = page.getByRole('definition').getByRole('link');
+  const linkToThisDesk = page.getByRole('paragraph').filter({hasText: 'The link to this desk:'}).getByRole('link');
   const priceCard = page.getByRole('region', {name: 'Price line'});
   const periodMenu = page.getByLabel('price period by');
   const seat = (region: string): Locator => page.getByRole('listitem').filter({has: page.getByRole('region', {name: region, exact: true})});
@@ -92,8 +92,8 @@ export const chartsPage = (page: Page) => {
     adder: page.getByRole('button', {name: 'Add a chart', exact: true}),
     chartToAdd: (name: string): Locator => page.getByLabel('charts to add').getByRole('button', {name, exact: true}),
     report: page.getByRole('status', {name: 'The desk report, which a screen reader announces:'}),
-    deskCount: page.getByRole('term').filter({hasText: / on the desk:$/}),
-    described: (words: RegExp): Locator => page.getByRole('definition').filter({hasText: words}),
+    verdict: page.getByText(/ on the desk: /),
+    leftOut: page.getByRole('status', {name: 'What the page left out:'}),
     linkToThisDesk,
     listenToTheDeskLink: (): Promise<void> => linkToThisDesk.evaluate(link => {
       const said: string[] = [];
