@@ -713,6 +713,8 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Tables/tradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesHeld.ts'],
         ['Tables/tradesHeldMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesHeldMessage.ts'],
         ['Tables/tradesAskedMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesAskedMessage.ts'],
+        ['Frame/TableFrame.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/TableFrame.tsx'],
+        ['Frame/frame-heard.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/frame-heard.ts'],
         ['Tables/TableWindow.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableWindow.tsx'],
         ['Recipe/TradePath.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.tsx'],
         ['Recipe/tradePathStepLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathStepLook.ts'],
