@@ -1,10 +1,9 @@
-import {ReactElement} from 'react';
 import {ChartKind} from '../../ReaderSettings';
 import {useControls} from '../../Controls';
 import {chartKinds} from '../chart-kinds';
 
 type ChosenChart = {
-  pick: (byChart: Record<ChartKind, () => ReactElement>) => ReactElement;
+  pick: <Picked>(byChart: Record<ChartKind, () => Picked>) => Picked;
 };
 
 export const useChosenChart = (): ChosenChart => {
