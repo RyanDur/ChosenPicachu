@@ -72,6 +72,9 @@ export const theWorkspacePart = {
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePart()),
   scriptListing,
   caption: (): Promise<HTMLElement> => saying('paragraph', /^A desk of charts, kept in the address\. Add, move and remove /),
+  chartsInTheWindow: async (): Promise<HTMLElement> => within(within(await thePart()).getByRole('figure', {
+    name: 'The desk · press +, press ×, drag a grip, or focus a chart and press an arrow key'
+  })).getByRole('list', {name: 'charts'}),
   addButton: async (): Promise<HTMLElement> => within(await thePart()).findByRole('button', {name: 'Add a chart'}),
   copiesTheLink: async (): Promise<void> => userEvent.click(await copyButton()),
   triesTheMessyDesk: async (): Promise<void> => userEvent.click(await tryLink()),

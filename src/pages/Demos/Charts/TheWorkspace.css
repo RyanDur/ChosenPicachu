@@ -5,6 +5,12 @@
   gap: var(--base);
 }
 
+.desk-window > .little-view {
+  display: grid;
+  gap: var(--base-x-2);
+  padding: var(--base-x-2);
+}
+
 .desk-result {
   .desk-term,
   .desk-says {
