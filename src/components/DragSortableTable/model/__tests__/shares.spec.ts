@@ -33,11 +33,15 @@ describe('the shares vocabulary', () => {
   });
 
   describe('an arrow on a resize handle', () => {
-    const pressed = (init: KeyboardEventInit) => {
+    const pressed = (held: {key: string; altKey?: boolean; metaKey?: boolean; ctrlKey?: boolean}) => {
       const trades: number[] = [];
-      const event = new KeyboardEvent('keydown', {cancelable: true, ...init});
-      shares.resizeArrows(delta => trades.push(delta))(event);
-      return {trades, prevented: event.defaultPrevented};
+      const preventions: boolean[] = [];
+      shares.resizeArrows(delta => trades.push(delta))({
+        altKey: false, metaKey: false, ctrlKey: false, ...held,
+        preventDefault: () => preventions.push(true),
+        stopPropagation: () => undefined
+      });
+      return {trades, prevented: preventions.length > 0};
     };
 
     it('trades a step away from the column on its own', () => {
