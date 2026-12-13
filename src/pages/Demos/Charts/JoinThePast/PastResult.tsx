@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {useControls} from '../../Controls';
-import {ResultLine} from '../../Exhibit';
+import {ResultNote} from '../../Exhibit';
 import {useFeed} from '../OpenASocket';
 import {RequestWritten} from '../../ReaderSettings';
 import {thePast} from './the-past';
@@ -40,8 +40,8 @@ export const PastResult: FC = () => {
       : <p className="paragraph">Until the past is fetched, the drawing holds only live candles.</p>}
     <p className="paragraph">Both ways send the same request, make the same four checks and keep the same candles.</p>
     {pastFetched
-      ? <ResultLine label="In this drawing:">the fetched candles and the live trades are made up. At first, two of the
-        fetched candles cover minutes the live trades also cover, so the join has something to drop.</ResultLine>
-      : <ResultLine label="In this drawing:">the live trades are made up.</ResultLine>}
+      ? <ResultNote label="In this drawing:">the fetched candles and the live trades are made up. At first, two of the
+        fetched candles cover minutes the live trades also cover, so the join has something to drop.</ResultNote>
+      : <ResultNote label="In this drawing:">the live trades are made up.</ResultNote>}
   </>;
 };
