@@ -11,7 +11,7 @@ export const PartLanguages: FC = () => {
     <ul className="part-languages caption" aria-hidden="true">
       {partLanguages.drawn.map(language => <li key={language} className={languages.includes(language)
         ? 'language-mark inverse-ink field-inverse-filled field-inverse-outlined rounded-corners'
-        : 'language-mark muted-ink muted-dashed-outline rounded-corners'}>{partLanguages.markOf(language)}</li>)}
+        : 'language-mark muted-ink muted-dashed-outline rounded-corners'}>{partLanguages.badgeOf(language)}</li>)}
     </ul>
   </>;
 };
