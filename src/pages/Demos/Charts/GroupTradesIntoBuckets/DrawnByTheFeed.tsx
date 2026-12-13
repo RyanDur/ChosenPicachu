@@ -2,6 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {ConnectionChoice, useFeed} from '../OpenASocket';
 import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../DrawTheChart';
 import {DemoLink} from '@pages/Demos/DemoLink';
+import {ResultLine} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../charts-book';
 import {useChosenChart} from './useChosenChart';
 import {theBuckets} from './the-buckets';
@@ -22,7 +23,7 @@ const TradesSoFar: FC = () => {
     + 'Each trade changes the newest bucket, and the shapes follow.'}</p>;
 };
 
-const cssUnchanged = 'The CSS: the rules from part 1, unchanged.';
+const cssUnchanged = 'the rules from part 1, unchanged.';
 
 export const DrawnByTheFeed: FC = () => {
   const chosenChart = useChosenChart();
@@ -48,15 +49,15 @@ export const DrawnByTheFeed: FC = () => {
     <BucketsListing/>
     <TradesSoFar/>
     {chosenChart.pick({
-      price: () => <p className="caption ink">The CSS: the rules from part 1, with the lines’ strokes moved to shared
-        classes and the dot’s translate moved into its style attribute.</p>,
-      candles: () => <p className="caption ink">{cssUnchanged}</p>,
-      pressure: () => <p className="caption ink">{cssUnchanged}</p>,
-      pie: () => <p className="caption ink">{cssUnchanged}</p>
+      price: () => <ResultLine label="The CSS:">the rules from part 1, with the lines’ strokes moved to shared
+        classes and the dot’s translate moved into its style attribute.</ResultLine>,
+      candles: () => <ResultLine label="The CSS:">{cssUnchanged}</ResultLine>,
+      pressure: () => <ResultLine label="The CSS:">{cssUnchanged}</ResultLine>,
+      pie: () => <ResultLine label="The CSS:">{cssUnchanged}</ResultLine>
     })}
-    <p className="caption ink"><strong className="bold">In this drawing:</strong> the trades are made up, and one
+    <ResultLine label="In this drawing:">the trades are made up, and one
       arrives every second or two while the connection is open. The built page draws from Coinbase. The minutes fetched
       in <DemoLink to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink> carry a volume
-      but no sides, so pressure and the pie count only the live trades.</p>
+      but no sides, so pressure and the pie count only the live trades.</ResultLine>
   </section>;
 };

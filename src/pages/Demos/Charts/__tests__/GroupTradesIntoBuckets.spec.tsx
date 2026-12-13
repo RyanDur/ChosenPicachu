@@ -103,8 +103,9 @@ describe('the chart, drawn by the feed', () => {
   test('says the trades are made up, and how often one arrives', async () => {
     render(<TestApp at={theBucketsPage}/>);
 
-    expect(await groupTradesIntoBuckets.opensWith(new RegExp('^In this drawing: the trades are made up, and one arrives '
-      + 'every second or two while the connection is open\\. The built page draws from Coinbase\\.'))).toBeInTheDocument();
+    expect(await groupTradesIntoBuckets.inThisDrawing()).toHaveTextContent(new RegExp('^In this drawing: the trades are '
+      + 'made up, and one arrives every second or two while the connection is open\\. The built page draws from '
+      + 'Coinbase\\.'));
   });
 
   test('names the exhibit in its foot, and says what it draws', async () => {
@@ -151,6 +152,14 @@ describe('the group trades into buckets part', () => {
     await chartChooser.choose('candles');
 
     expect(await appAddress.movedOnFrom(theBucketsPage)).toBe(`${theBucketsPage}?demos-builds=candles`);
+  });
+
+  test('tells a screen reader what the CSS is when the reader chooses another chart', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    await chartChooser.choose('candles');
+
+    expect(await groupTradesIntoBuckets.theCss()).toHaveTextContent(/^The CSS: the rules from part 1, unchanged\.$/);
   });
 
   test('draws the chart the reader chose', async () => {
