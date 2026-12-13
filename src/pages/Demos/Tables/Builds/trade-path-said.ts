@@ -26,6 +26,6 @@ const store = (tradesInTheHour: number): string =>
 const read = `${tradeTotals.lookbacks.length} rows worked out from them`;
 
 const table = (cellsWritten: number): string =>
-  `${cellsWritten} of ${tradeTotals.lookbacks.length * cells.numberNames.length} cells written`;
+  `${cellsWritten} of ${cells.inTheTable} cells written`;
 
 export const tradePathSaid = {steps, socket, action, store, read, table};
