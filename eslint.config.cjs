@@ -234,6 +234,8 @@ const vanilla = ['src/pages/Demos/Tables/Frame/Vanilla/**', 'src/pages/Demos/Acc
 const refsWithAReason = [
   'src/banners/Banners.tsx', 'src/components/Modal/Modal.tsx', 'src/pages/Demos/Accordions/MeasuredPanel.tsx',
   'src/pages/Demos/Controls/DialGroup.tsx', 'src/pages/Demos/ZIndexDemo/TheQuestionThatHoldsThePage.tsx',
+  // reason (2): a handle reads its table's measured width and floors, and asks the table's handles whether a pointer
+  // is still held; no event hands the handle its table
   'src/components/DragSortableTable/useDragSortable.ts'
 ];
 
