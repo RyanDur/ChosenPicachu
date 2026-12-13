@@ -29,7 +29,7 @@ test.describe('the part Widen a column in react, its parts hidden', {tag: '@desk
     const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact);
     const held = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
     await table.dragEdge('vwap', {by: 3, moves: 2});
-    await expect(held).toHaveText(/^lookback /);
+    await expect(held).toHaveText(/^The shares the table holds: lookback /);
     const resized = await held.textContent();
 
     await partsPanel(page).hideTheParts();

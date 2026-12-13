@@ -36,7 +36,7 @@ for (const stage of tableWorlds.rowPart) {
       await hold.drop();
 
       await expect(tableWorlds.movedRowsToldLine(page, 'The move report, which a screen reader announces:'))
-        .toHaveText('session moved to 1 of 5');
+        .toHaveText('The move report, which a screen reader announces: session moved to 1 of 5');
     });
 
     test('moves a row one place up on the up arrow and keeps the focus on its grip', async ({page}) => {

@@ -17,11 +17,13 @@ const gainOf = (name: string, before: Shares, after: Shares): number => toTenths
 const untradedMoved = (before: Shares, after: Shares): number =>
   toTenths(untraded.reduce((moved, name) => moved + Math.abs(after[name] - before[name]), 0));
 
+const sharesLabel = 'The shares the table holds: ';
+
 const everyShareAddingUp = new RegExp(
-  `^${asDealt.map(name => `${name} \\d+(\\.\\d{1,2})?%`).join(', ')}\\. They add up to 100%\\.$`);
+  `^${sharesLabel}${asDealt.map(name => `${name} \\d+(\\.\\d{1,2})?%`).join(', ')}\\. They add up to 100%\\.$`);
 
 const sharesIn = async (line: Locator): Promise<Shares> =>
-  Object.fromEntries(String(await line.textContent()).replace(/\. They add up to \d+%\.$/, '').split(', ')
+  Object.fromEntries(String(await line.textContent()).replace(sharesLabel, '').replace(/\. They add up to \d+%\.$/, '').split(', ')
     .map(namedShare => namedShare.split(' '))
     .map(([name, share]) => [name, Number.parseFloat(share)]));
 
@@ -31,7 +33,7 @@ for (const stage of tableWorlds.stages) {
       await tableWorlds.opened(page, stage);
 
       await expect(tableWorlds.widenedToldLine(page, 'The shares the table holds:'))
-        .toHaveText('none yet. The widths are the style sheet’s until a handle is focused or pressed.');
+        .toHaveText('The shares the table holds: none yet. The widths are the style sheet’s until a handle is focused or pressed.');
     });
 
     test('are every column’s once a handle is focused, adding up to 100%', async ({page}) => {

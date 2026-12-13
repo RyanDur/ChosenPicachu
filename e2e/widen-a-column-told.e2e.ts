@@ -11,7 +11,7 @@ test.describe('the part Widen a column in the vanilla world', {tag: '@desktop'},
 
     await expect(tableWorlds.widenedToldLine(page, 'The arrangement the store holds:')).toContainText(
       'Rows: last 5 minutes, this minute,');
-    await expect(tableWorlds.widenedToldLine(page, 'Measured at the grab:')).toHaveText('nothing yet. Press a header.');
+    await expect(tableWorlds.widenedToldLine(page, 'Measured at the grab:')).toHaveText('Measured at the grab: nothing yet. Press a header.');
   });
 
   test('tells what the frame’s table measured while a header is held', async ({page}) => {
@@ -19,6 +19,6 @@ test.describe('the part Widen a column in the vanilla world', {tag: '@desktop'},
 
     await table.holdColumn('trades');
 
-    await expect(tableWorlds.widenedToldLine(page, 'Measured at the grab:')).toHaveText(/^the table starts /);
+    await expect(tableWorlds.widenedToldLine(page, 'Measured at the grab:')).toHaveText(/^Measured at the grab: the table starts /);
   });
 });

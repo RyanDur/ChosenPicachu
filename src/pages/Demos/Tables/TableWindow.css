@@ -4,4 +4,12 @@
     > :not(.little-bar, .full-bleed) {
         padding: var(--edge-room);
     }
+
+    > .paragraph:has(+ .paragraph) {
+        padding-block-end: 0;
+    }
+
+    > .paragraph + .paragraph {
+        padding-block-start: 0;
+    }
 }

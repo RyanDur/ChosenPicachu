@@ -1,8 +1,7 @@
 import {FC} from 'react';
+import {ResultNote} from '../Exhibit';
 import {rowsTold} from './rows-told';
 import {useRowsTold} from './useRowsTold';
-import {toldTermLook} from './toldTermLook';
 
 export const RowsHanded: FC = () =>
-  <><dt className={toldTermLook}>The order the read hands the table:</dt> <dd className="told-value">{
-    rowsTold.handedWorded(useRowsTold())}</dd></>;
+  <ResultNote label="The order the read hands the table:">{rowsTold.handedWorded(useRowsTold())}</ResultNote>;
