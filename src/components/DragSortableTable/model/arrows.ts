@@ -1,7 +1,6 @@
 import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {PixelSizes, survey} from './survey';
-
-type Modifiers = {altKey: boolean; metaKey: boolean; ctrlKey: boolean};
+import {Modifiers, modifiers} from './modifiers';
 
 type ArrowKey = Modifiers & {
   key: string;
@@ -21,17 +20,14 @@ type Arrows = {
   rowSteps: Steps;
   column: (held: string, order: () => readonly string[], arrange: (nudge: ColumnNudge) => void) => ArrowListener;
   row: (held: string, standing: () => readonly string[], moves: RowMoves) => ArrowListener;
-  leftToTheBrowser: (pressed: Modifiers) => boolean;
 };
 
 const columnSteps: Steps = {ArrowRight: 1, ArrowLeft: -1};
 
 const rowSteps: Steps = {ArrowDown: 1, ArrowUp: -1};
 
-const leftToTheBrowser: Arrows['leftToTheBrowser'] = ({altKey, metaKey, ctrlKey}) => altKey || metaKey || ctrlKey;
-
 const stepOf = (steps: Steps, event: ArrowKey): Maybe<1 | -1> =>
-  leftToTheBrowser(event) ? nothing() : maybe(steps[event.key]);
+  modifiers.leftToTheBrowser(event) ? nothing() : maybe(steps[event.key]);
 
 const column: Arrows['column'] = (held, order, arrange) => event => {
   stepOf(columnSteps, event).map(toward => {
@@ -62,4 +58,4 @@ const row: Arrows['row'] = (held, standing, {nudged, moved}) => event => {
   });
 };
 
-export const arrows: Arrows = {columnSteps, rowSteps, column, row, leftToTheBrowser};
+export const arrows: Arrows = {columnSteps, rowSteps, column, row};
