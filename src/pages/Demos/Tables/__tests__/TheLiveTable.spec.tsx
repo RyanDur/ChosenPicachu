@@ -2,7 +2,7 @@ import {render, screen, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt, feedIsSubscribed} from '@pages/Demos/__test_support';
+import {chartPageAt, demoPage, demosAt, dials, feedIsSubscribed} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
 import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {stillTable} from '../Builds/__test_support/still-table';
@@ -67,6 +67,19 @@ describe('the live table on its part', () => {
     expect(path.compareDocumentPosition(tableWindow)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(path).toHaveTextContent('waiting for the first trade');
   });
+
+  test('should keep the vanilla path and the line on what the frame tells, though the page’s market holds a trade',
+    async () => {
+      const feed = await theLivePartStreaming();
+      await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
+      broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
+      await screen.findByText(/^1 trade held/);
+
+      await dials.choose('world', 'Vanilla');
+
+      expect(await tradePath.step('2 · an action')).toHaveTextContent('waiting for the first trade');
+      expect(await screen.findByText('No trades held in the last hour.')).toBeVisible();
+    });
 
   test('should fill its numbers from the market’s recent trades', async () => {
     tradeHistoryAnswers(recentTradesNewestFirst);
