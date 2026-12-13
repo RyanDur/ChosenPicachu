@@ -11,8 +11,8 @@ export const BackLine: FC = () => {
       entries.addEventListener('currententrychange', changed);
       return () => entries.removeEventListener('currententrychange', changed);
     }).orElse(() => undefined),
-    () => backCount.toldFor(navigation),
-    () => backCount.toldFor()
+    () => maybe(navigation).map(backCount.toldFor).orElse(backCount.uncounted),
+    () => backCount.uncounted
   );
   return <ResultNote label="Back:">{told}</ResultNote>;
 };

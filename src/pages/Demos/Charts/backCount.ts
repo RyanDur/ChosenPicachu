@@ -27,7 +27,6 @@ const said = (count: number): string => count === 0
 const uncounted = 'an add, a removal, a move with the arrow keys and a chosen period each leave an earlier address '
   + 'to go back to. A drag leaves none.';
 
-const toldFor = (entries?: SessionEntries): string =>
-  maybe(entries).mBind(earlierOnThisDesk).map(said).orElse(uncounted);
+const toldFor = (entries: SessionEntries): string => earlierOnThisDesk(entries).map(said).orElse(uncounted);
 
-export const backCount = {toldFor};
+export const backCount = {uncounted, toldFor};
