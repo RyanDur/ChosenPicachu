@@ -86,6 +86,10 @@ const rowsToldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A
 
 const widenedToldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A column the trader can widen', label);
 
+const changeWithStepsToGive = 'demos-shares=lookback:17.5,trades:12.5,buys:11.5,sells:11.5,volume:13.5,vwap:12,change:21.5';
+
+const withStepsToGive = (stage: Stage): Stage => ({...stage, at: `${stage.at}&${changeWithStepsToGive}`});
+
 const stagesWith = (dials: string): readonly Stage[] =>
   stages.map(stage => ({...stage, name: `${stage.name}, ${dials}`, at: `${stage.at}&${dials}`}));
 
@@ -100,6 +104,7 @@ const opened = async (page: Page, {at, holder}: Pick<Stage, 'at' | 'holder'>, {p
 export const tableWorlds = {
   stages,
   stagesWith,
+  withStepsToGive,
   card: tablesCard,
   columnFrame,
   menuFrame,
