@@ -4,8 +4,8 @@ import {Shade, Square, squares, Step} from './model';
 import './ChessBoard.css';
 
 type ChessBoardProps = {
-  cursor: Square;
-  onCursorMoved: (to: Square) => void;
+  place: Square;
+  onPlaceMoved: (to: Square) => void;
 };
 
 const steps: Readonly<Partial<Record<string, Step>>> = {
@@ -22,12 +22,12 @@ const focusOn = (board: HTMLFieldSetElement, square: Square): void => {
     .map(button => button instanceof HTMLButtonElement && button.focus());
 };
 
-export const ChessBoard: FC<ChessBoardProps> = ({cursor, onCursorMoved}) => {
+export const ChessBoard: FC<ChessBoardProps> = ({place, onPlaceMoved}) => {
   const stepped = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
     maybe(steps[event.key]).map(step => {
       event.preventDefault();
-      const to = squares.stepped(cursor, step);
-      onCursorMoved(to);
+      const to = squares.stepped(place, step);
+      onPlaceMoved(to);
       focusOn(event.currentTarget, to);
     });
   };
@@ -35,7 +35,7 @@ export const ChessBoard: FC<ChessBoardProps> = ({cursor, onCursorMoved}) => {
     <legend className="off-screen">The board</legend>
     {squares.inOrder.map(square =>
       <button type="button" key={square} className={`chess-square borderless wood-focus-ringed ${shadeLooks[squares.shadeOf(square)]}`}
-        tabIndex={square === cursor ? 0 : -1} aria-label={`${square}, empty`}
-        onClick={() => onCursorMoved(square)}/>)}
+        tabIndex={square === place ? 0 : -1} aria-label={`${square}, empty`}
+        onClick={() => onPlaceMoved(square)}/>)}
   </fieldset>;
 };
