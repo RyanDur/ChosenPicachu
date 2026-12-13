@@ -32,7 +32,6 @@ const owedReadsByScript = [
   'e2e/__test_support/accordions.ts',
   'e2e/__test_support/banner-edge.ts',
   'e2e/__test_support/banner-windows-edge.ts',
-  'e2e/__test_support/charts.ts',
   'e2e/__test_support/dialog-exhibit.ts',
   'e2e/__test_support/drawing-reads.ts',
   'e2e/__test_support/feedback.ts',
