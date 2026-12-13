@@ -1,25 +1,26 @@
-import {FC, PropsWithChildren, useEffect, useState} from 'react';
+import {FC, PropsWithChildren, useEffect} from 'react';
 import {maybe} from '@ryandur/sand';
 import {usePage} from '@page';
-import {useFramedTableTold} from './Frame';
-import {tradesHeld} from './tradesHeld';
+import {frameHeard, frameHeardChange, useFramedTableTold} from './Frame';
 import {tradesHeldMessage} from './tradesHeldMessage';
 import {tradesAskedMessage} from './tradesAskedMessage';
 import {TheTradesHeld} from './theTradesHeld';
 
 export const TradesHeldByTheFrame: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
-  const {framed} = useFramedTableTold().heard;
-  const [told, heardTelling] = useState(tradesHeld.noneYet);
+  const {heard, dispatch} = useFramedTableTold();
+  const {load} = heard;
 
-  useEffect(() => maybe(framed).map(frame => {
+  useEffect(() => maybe(load).map(({framed}) => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
-      if (source === frame && origin === page.origin) tradesHeldMessage.heard(data).map(heardTelling);
+      if (source === framed && origin === page.origin) {
+        tradesHeldMessage.heard(data).map(told => dispatch(frameHeardChange.tradesHeld(told)));
+      }
     };
     page.addEventListener('message', hearing);
-    frame.postMessage(tradesAskedMessage.telling(), page.origin);
+    framed.postMessage(tradesAskedMessage.telling(), page.origin);
     return () => page.removeEventListener('message', hearing);
-  }).orElse(() => undefined), [framed, page]);
+  }).orElse(() => undefined), [load, page, dispatch]);
 
-  return <TheTradesHeld value={told}>{children}</TheTradesHeld>;
+  return <TheTradesHeld value={frameHeard.tradesIn(heard)}>{children}</TheTradesHeld>;
 };
