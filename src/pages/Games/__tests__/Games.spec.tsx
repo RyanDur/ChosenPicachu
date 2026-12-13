@@ -73,6 +73,15 @@ describe('the chess board', () => {
     expect(await chessBoard.square('f2')).toHaveFocus();
   });
 
+  test('should step from a square pressed and slid off before letting go', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.pressAndSlideOff('c7');
+
+    await chessBoard.step('ArrowRight');
+
+    expect(await chessBoard.square('c8')).toHaveFocus();
+  });
+
   test('should make a pressed square the board’s tab stop', async () => {
     render(<TestApp at={Paths.games}/>);
     await chessBoard.press('c7');
