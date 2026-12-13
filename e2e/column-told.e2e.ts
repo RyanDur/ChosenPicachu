@@ -9,7 +9,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
     await tableWorlds.opened(page, tableWorlds.columnPart);
 
     await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
-      'lookback, trades, buys, sells, volume, vwap, change');
+      'The arrangement the store holds: lookback, trades, buys, sells, volume, vwap, change');
   });
 
   test('tells what the frame’s table measured at the grab, in whole pixels', async ({page}) => {
@@ -22,7 +22,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
     await table.holdColumn('trades');
 
     await expect(tableWorlds.toldLine(page, 'Measured at the grab:')).toHaveText(
-      `the table starts ${Math.round(shown.x - frameStart.x)}px from the left, and its columns are ${widths.join(', ')}px wide. Nothing has been measured since.`);
+      `Measured at the grab: the table starts ${Math.round(shown.x - frameStart.x)}px from the left, and its columns are ${widths.join(', ')}px wide. Nothing has been measured since.`);
   });
 
   test('tells the arrangement the store holds and the move report once a header is carried past its neighbor', async ({page}) => {
@@ -33,9 +33,9 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
     await hold.drop();
 
     await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
-      'lookback, buys, trades, sells, volume, vwap, change');
+      'The arrangement the store holds: lookback, buys, trades, sells, volume, vwap, change');
     await expect(tableWorlds.toldLine(page, 'The move report, which a screen reader announces:')).toHaveText(
-      'trades moved to column 3 of 7');
+      'The move report, which a screen reader announces: trades moved to column 3 of 7');
   });
 
   test('tells the order the reader left in the React world once the frame stands', async ({page}) => {
@@ -48,7 +48,7 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
 
     await expect(tableWorlds.columnFrame(page).vanillaTable).toBeVisible();
     await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
-      'lookback, buys, trades, sells, volume, vwap, change');
+      'The arrangement the store holds: lookback, buys, trades, sells, volume, vwap, change');
   });
 
   test('tells the order the reader left in the vanilla world once the React table stands', async ({page}) => {
@@ -62,6 +62,6 @@ test.describe('the part Move a column in the vanilla world', {tag: '@desktop'}, 
 
     await expect(page.getByRole('region', {name: 'live aggregations'}).getByRole('table')).toBeVisible();
     await expect(tableWorlds.toldLine(page, 'The arrangement the store holds:')).toHaveText(
-      'lookback, buys, trades, sells, volume, vwap, change');
+      'The arrangement the store holds: lookback, buys, trades, sells, volume, vwap, change');
   });
 });

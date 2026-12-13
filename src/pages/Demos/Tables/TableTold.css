@@ -1,15 +1,3 @@
-.fancy-table + .told-pairs {
+.still-table > .fancy-table + .paragraph {
   margin-block-start: var(--base-x-2);
-}
-
-.told-pairs {
-  .told-term,
-  .told-value {
-    display: inline;
-  }
-
-  .told-value::after {
-    content: '';
-    display: block;
-  }
 }

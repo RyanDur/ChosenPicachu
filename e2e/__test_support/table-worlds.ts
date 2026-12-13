@@ -74,34 +74,17 @@ const rowPart: readonly Stage[] = [
   }
 ];
 
-const columnToldTerms = ['The arrangement the store holds:', 'Measured at the grab:', 'The move report, which a screen reader announces:'];
+const toldLineIn = (page: Page, exhibit: string, label: string): Locator =>
+  page.getByRole('region', {name: exhibit}).getByRole('paragraph').filter({hasText: new RegExp(`^${label}`)});
 
-const movedRowsToldTerms = columnToldTerms;
+const toldLine = (page: Page, label: string): Locator =>
+  toldLineIn(page, 'A column that moves while the numbers keep arriving', label);
 
-const rowsToldTerms = ['The arrangement the store holds:', 'The order the read hands the table:', 'Measured at the grab:',
-  'The move report, which a screen reader announces:'];
+const movedRowsToldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A row the trader can put on top', label);
 
-const widenedToldTerms = ['The arrangement the store holds:', 'The order the read hands the table:',
-  'The shares the table holds:', 'Measured at the grab:', 'The move report, which a screen reader announces:'];
+const rowsToldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A table that keeps its rows in order', label);
 
-const placeOf = (terms: readonly string[], label: string): number => {
-  if (terms.includes(label)) return terms.indexOf(label);
-  throw new Error(`"${label}" is not one of the told terms: ${terms.join(' ')}`);
-};
-
-const toldLineIn = (page: Page, exhibit: string, terms: readonly string[], label: string): Locator =>
-  page.getByRole('region', {name: exhibit}).getByRole('definition').nth(placeOf(terms, label));
-
-const toldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A column that moves while the numbers keep arriving', columnToldTerms, label);
-
-const movedRowsToldLine = (page: Page, label: string): Locator =>
-  toldLineIn(page, 'A row the trader can put on top', movedRowsToldTerms, label);
-
-const rowsToldLine = (page: Page, label: string): Locator =>
-  toldLineIn(page, 'A table that keeps its rows in order', rowsToldTerms, label);
-
-const widenedToldLine = (page: Page, label: string): Locator =>
-  toldLineIn(page, 'A column the trader can widen', widenedToldTerms, label);
+const widenedToldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A column the trader can widen', label);
 
 const stagesWith = (dials: string): readonly Stage[] =>
   stages.map(stage => ({...stage, name: `${stage.name}, ${dials}`, at: `${stage.at}&${dials}`}));

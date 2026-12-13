@@ -32,30 +32,30 @@ for (const stage of tableWorlds.menuPart) {
       await table.sortBy('volume', 'descending');
 
       await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(new RegExp(`Rows: ${tradersRows}\\. Ordered by: volume`));
-      await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${byVolumeDescending}.`);
+      await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`The order the read hands the table: ${byVolumeDescending}.`);
     });
 
     test('hands the table the trader’s rows again on reset', async ({page}) => {
       const table = await openedOnTwoTrades(page, stage);
       await table.sortBy('volume', 'descending');
-      await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${byVolumeDescending}.`);
+      await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`The order the read hands the table: ${byVolumeDescending}.`);
 
       await table.sortBy('volume', 'reset');
 
       await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
-      await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${tradersRows}.`);
+      await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`The order the read hands the table: ${tradersRows}.`);
     });
 
     test('ends the ordering when a row moves by its grip, and keeps the other rows where they were showing', async ({page}) => {
       const table = await openedOnTwoTrades(page, stage);
       await table.sortBy('volume', 'descending');
-      await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${byVolumeDescending}.`);
+      await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`The order the read hands the table: ${byVolumeDescending}.`);
 
       await table.moveRowByKey(1, 'ArrowDown');
 
       await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
       await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(
-        'session, this hour, this minute, last 5 minutes, last 15 minutes.');
+        'The order the read hands the table: session, this hour, this minute, last 5 minutes, last 15 minutes.');
     });
 
     test('reports the ordering and its reset', async ({page}) => {
@@ -160,7 +160,7 @@ for (const stage of tableWorlds.menuPart) {
         await page.goBack();
 
         await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
-        await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${tradersRows}.`);
+        await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`The order the read hands the table: ${tradersRows}.`);
       });
 
       test('writes nothing when reset is chosen with nothing sorted', async ({page}) => {
@@ -204,7 +204,7 @@ for (const stage of tableWorlds.menuPart) {
 
         await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: no measure\.$/);
         await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(
-          'session, this hour, this minute, last 5 minutes, last 15 minutes.');
+          'The order the read hands the table: session, this hour, this minute, last 5 minutes, last 15 minutes.');
       });
 
       test('forgets the ordering when a row is carried away and home again, and one Back gives it back', async ({page}) => {
@@ -265,7 +265,7 @@ test.describe('the part Order the rows by a measure in the vanilla world, its fr
     await frameOf(tableWorlds.menuFrame(page).vanillaFrameShown).reload();
 
     await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(/Ordered by: volume, descending\.$/);
-    await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${byVolumeDescending}.`);
+    await expect(tableWorlds.rowsToldLine(page, handed)).toHaveText(`The order the read hands the table: ${byVolumeDescending}.`);
   });
 
   test('tells a sort made in the reloaded frame', async ({page}) => {
@@ -329,6 +329,6 @@ test.describe('the part Order the rows by a measure in the vanilla world, opened
       await tableWorlds.opened(page, {at: `${at}&demos-columns=buys,trades,sells,volume,vwap`, holder});
 
       await expect(tableWorlds.rowsToldLine(page, held)).toHaveText(
-        /^columns: lookback, buys, trades, sells, volume, vwap, change\. /);
+        /^The arrangement the store holds: columns: lookback, buys, trades, sells, volume, vwap, change\. /);
     });
   });

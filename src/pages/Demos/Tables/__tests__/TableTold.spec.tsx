@@ -18,6 +18,12 @@ const theColumnPart = async (): Promise<void> => {
 };
 
 describe('what the table tells under it on the part Move a column', () => {
+  test('speaks only through the table\'s move report', async () => {
+    await theColumnPart();
+
+    expect(aggregations.statusesIn('A column that moves while the numbers keep arriving')).toEqual([aggregations.moveReport()]);
+  });
+
   test('before any press, holds the columns in their first order', async () => {
     await theColumnPart();
 
@@ -110,6 +116,12 @@ const theOrderedPart = async (world = 'react'): Promise<void> => {
 };
 
 describe('what the table tells under it on the part Order the rows by a measure', () => {
+  test('speaks only through the table\'s move report', async () => {
+    await theOrderedPart();
+
+    expect(aggregations.statusesIn('A table that keeps its rows in order')).toEqual([aggregations.moveReport()]);
+  });
+
   test('before any choice, holds the columns and the trader’s rows, ordered by no measure', async () => {
     await theOrderedPart();
 
@@ -149,6 +161,12 @@ describe('what the table tells under it on the part Move a row', () => {
     render(<TestApp at={demosAt('tables/row', `?demos-world=${world}`)}/>);
     await aggregations.framedBy('A row the trader can put on top');
   };
+
+  test('speaks only through the table\'s move report', async () => {
+    await theRowPart();
+
+    expect(aggregations.statusesIn('A row the trader can put on top')).toEqual([aggregations.moveReport()]);
+  });
 
   test('before any move, holds the columns and the rows in their first order', async () => {
     await theRowPart();
@@ -191,6 +209,12 @@ describe('what the table tells under it on the part Widen a column', () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
     await aggregations.framedBy('A column the trader can widen');
   };
+
+  test('speaks only through the table\'s move report', async () => {
+    await theWidenedPart();
+
+    expect(aggregations.statusesIn('A column the trader can widen')).toEqual([aggregations.moveReport()]);
+  });
 
   test('before any press, asks for a header', async () => {
     await theWidenedPart();

@@ -58,6 +58,8 @@ const handOnGrip = (row: number): Hand => handOnThe(within(card()).getByRole('bu
 export const aggregations = {
   arrived,
   afterItsFirstTrade,
+  statusesIn: (exhibit: string): HTMLElement[] =>
+    within(screen.getByRole('region', {name: exhibit})).getAllByRole('status'),
   framedBy: async (exhibit: string): Promise<HTMLElement> =>
     within(await screen.findByRole('region', {name: exhibit}, untilTheTablesTabRenders)).getByRole('region', {name: 'live aggregations'}),
   findExhibitTitle: (name: string): Promise<HTMLElement> =>
@@ -91,9 +93,8 @@ export const aggregations = {
   handOn,
   handOnGrip,
   told: (label: string): string =>
-    maybe(within(card()).getAllByRole('definition')[
-      within(card()).getAllByRole('term').findIndex(({textContent}) => textContent === label)])
-      .map(({textContent}) => textContent).orElse(''),
+    maybe(within(card()).getAllByRole('paragraph').find(({textContent}) => (textContent ?? '').startsWith(`${label} `)))
+      .map(({textContent}) => String(textContent).slice(label.length + 1)).orElse(''),
   buttons: (): string[] => within(card()).queryAllByRole('button', {hidden: true}).map(button => computeAccessibleName(button)),
   sort: async (measure: string, direction: 'ascending' | 'descending'): Promise<void> =>
     userEvent.click(within(within(card()).getByLabelText(`sort ${measure} by`)).getByRole('button', {name: direction, hidden: true}))

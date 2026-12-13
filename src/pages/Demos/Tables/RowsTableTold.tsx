@@ -5,10 +5,9 @@ import {MeasuredAtAnyGrab} from './MeasuredAtAnyGrab';
 import {MoveReported} from './MoveReported';
 import './TableTold.css';
 
-export const RowsTableTold: FC = () =>
-  <dl className="told-pairs paragraph">
-    <ArrangementWithRowsHeld/>
-    <RowsHanded/>
-    <MeasuredAtAnyGrab/>
-    <MoveReported/>
-  </dl>;
+export const RowsTableTold: FC = () => <>
+  <ArrangementWithRowsHeld/>
+  <RowsHanded/>
+  <MeasuredAtAnyGrab/>
+  <MoveReported/>
+</>;
