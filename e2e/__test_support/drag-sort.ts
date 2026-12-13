@@ -80,6 +80,31 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     await resizeHandle(name).scrollIntoViewIfNeeded();
     return centerOf(await boxOf(resizeHandle(name)));
   };
+
+  const fingerOnHandle = async (name: string, finger: number): Promise<{
+    carryTo: (by: number) => Promise<void>;
+    lift: () => Promise<void>;
+    cancel: () => Promise<void>;
+  }> => {
+    const devtools = await page.context().newCDPSession(page);
+    const middle = await centerOfHandle(name);
+    const touch = async (type: 'touchStart' | 'touchMove', x: number): Promise<void> => {
+      await devtools.send('Input.dispatchTouchEvent', {type, touchPoints: [{x, y: middle.y, id: finger}]});
+    };
+    const ended = async (type: 'touchEnd' | 'touchCancel'): Promise<void> => {
+      await devtools.send('Input.dispatchTouchEvent', {type, touchPoints: []});
+    };
+    await touch('touchStart', middle.x);
+    return {
+      carryTo: async by => {
+        for (let step = 1; step <= 8; step++) {
+          await touch('touchMove', middle.x + by * step / 8);
+        }
+      },
+      lift: () => ended('touchEnd'),
+      cancel: () => ended('touchCancel')
+    };
+  };
   return {
     columnHeader,
     fingerDragColumn: async (name: string, {by, from}: {by: number; from: FingerPress}): Promise<void> => {
@@ -137,33 +162,11 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       };
     },
     fingerCanceledOnHandle: async (name: string, by: number): Promise<void> => {
-      const devtools = await page.context().newCDPSession(page);
-      const middle = await centerOfHandle(name);
-      await devtools.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: middle.x, y: middle.y}]});
-      for (let step = 1; step <= 8; step++) {
-        await devtools.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: middle.x + by * step / 8, y: middle.y}]});
-      }
-      await devtools.send('Input.dispatchTouchEvent', {type: 'touchCancel', touchPoints: []});
+      const finger = await fingerOnHandle(name, 0);
+      await finger.carryTo(by);
+      await finger.cancel();
     },
-    fingerOnHandle: async (
-      name: string,
-      finger: number
-    ): Promise<{carryTo: (by: number) => Promise<void>; lift: () => Promise<void>}> => {
-      const devtools = await page.context().newCDPSession(page);
-      const middle = await centerOfHandle(name);
-      const touch = async (type: 'touchStart' | 'touchMove' | 'touchEnd', x: number): Promise<void> => {
-        await devtools.send('Input.dispatchTouchEvent', {type, touchPoints: type === 'touchEnd' ? [] : [{x, y: middle.y, id: finger}]});
-      };
-      await touch('touchStart', middle.x);
-      return {
-        carryTo: async by => {
-          for (let step = 1; step <= 8; step++) {
-            await touch('touchMove', middle.x + by * step / 8);
-          }
-        },
-        lift: () => touch('touchEnd', middle.x)
-      };
-    },
+    fingerOnHandle,
     hoverAcrossHandle: async (name: string, by: number): Promise<void> => {
       const middle = await centerOfHandle(name);
       await page.mouse.move(middle.x, middle.y);
