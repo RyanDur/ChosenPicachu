@@ -176,8 +176,7 @@ const gestureCodes: Record<World, ReactNode> = {
       ...carve.between(resizeSource, 'onPointerDown={(event', 'event.stopPropagation();'),
       lines.aside('// …the press measures; the bubbling stops here'), lines.blank,
       ...carve.unit(sharesSource, 'const resizeArrows'), lines.blank,
-      ...carve.between(resizeSource, 'onKeyDown={event => shares.resizeArrows(tradeFrom(event.currentTarget))(event)}',
-        'onKeyDown={event => shares.resizeArrows(tradeFrom(event.currentTarget))(event)}'),
+      ...carve.between(resizeSource, 'onKeyDown={shares.resizeArrows(traded)}', 'onKeyDown={shares.resizeArrows(traded)}'),
       lines.aside('// the column drag above never gets the press')
     ]}/>
   </Codes>,

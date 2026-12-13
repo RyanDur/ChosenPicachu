@@ -8,6 +8,7 @@ import {arrangedView} from '@pages/Demos/Market';
 import {EagerTable, TheEagerTableDealt, TheEagerTableHandlers} from '../EagerTable';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {liveTable} from '../__test_support/table';
+import {tabbing} from '@pages/Demos/__test_support/tab-to';
 
 const lookbacks = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
 
@@ -101,6 +102,15 @@ describe('columns by hand', () => {
     seat();
 
     expect(liveTable.columnsWithoutAResizeHandle()).toEqual([]);
+  });
+
+  test('an arrow on a column’s resize handle gives the column a share the handle names', async () => {
+    seat();
+    await tabbing.to(liveTable.resizeHandleIn('trades'));
+
+    await liveTable.press('{ArrowRight}');
+
+    expect(liveTable.resizeHandleIn('trades')).toHaveAccessibleName(/^resize trades, -?\d+%$/);
   });
 });
 

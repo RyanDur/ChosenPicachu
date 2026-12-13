@@ -22,7 +22,7 @@ export const UsersTable: FC = () => {
   const sortable = useDragSortable(columns, userColumns.seated(users));
 
   return <DragSortable value={sortable}>
-    <table id="users-table" className={sortable.className}>
+    <table ref={sortable.table} id="users-table" className={sortable.className}>
       <caption className="off-screen">User candidates</caption>
       <thead>
         <Headers

@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useRef} from 'react';
+import {FC, PropsWithChildren} from 'react';
 import {maybe} from '@ryandur/sand';
 import {Body, Cell, Column, DraggableColumn, DragSortable, Headers, lostHold, ResizeHandle, Row, RowHeader, SortMenu, useDragSortable} from '@components/DragSortableTable';
 import {shares, tableReports, tableReads} from '@components/DragSortableTable/model';
@@ -19,13 +19,12 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const rowsKept = useRowsKept();
   const rows = useMarketRead(marketReads.rows);
   const sortable = useDragSortable(useMarketRead(marketReads.columns), cells.seated(rows));
-  const aggregationsTable = useRef<HTMLTableElement>(null);
   const order = tableReads.order(sortable);
   const sharesKept = useSharesKept(sortable.dispatch, () =>
-    maybe(aggregationsTable.current).map(table => shares.measuredFloors(order, table)).orElse({}));
+    maybe(sortable.table.current).map(table => shares.measuredFloors(order, table)).orElse({}));
   return <section aria-label="live aggregations" className="still-table widened-columns ticking contained focus-ringed" tabIndex={0}>
     <DragSortable value={sortable}>
-      <table ref={aggregationsTable} id="live-aggregations" className={sortable.className}
+      <table ref={sortable.table} id="live-aggregations" className={sortable.className}
         onPointerDownCapture={lostHold.takeOver(sortable.dispatch, sortable.now, sharesKept.resized)}>
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
