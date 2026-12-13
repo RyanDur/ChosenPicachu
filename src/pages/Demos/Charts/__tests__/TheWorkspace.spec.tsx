@@ -219,7 +219,7 @@ describe('the workspace part', () => {
         [`${desk}?demos-charts=candles`, 'https://reader.example/demos/charts/', desk, `${desk}?demos-charts=pie`], 3);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
-      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(new RegExp('^Back: 1 earlier address to go '
+      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(new RegExp('^Back: 1 earlier desk to go '
         + 'back to\\. An add, a removal, a move with the arrow keys and a chosen period each leave one\\. A drag leaves '
         + 'none\\.$'));
     });
@@ -230,7 +230,7 @@ describe('the workspace part', () => {
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
       expect(await theWorkspacePart.lineLabeled('Back:'))
-        .toHaveTextContent(/^Back: no earlier address yet\. Change the desk, then press Back\.$/);
+        .toHaveTextContent(/^Back: no earlier desk yet\. Change the desk, then press Back\.$/);
     });
 
     test('where the browser lists two earlier desks, should count both for Back', async () => {
@@ -238,7 +238,7 @@ describe('the workspace part', () => {
       const navigation = theWorkspacePart.sessionEntries([desk, `${desk}?demos-charts=price,pie`, `${desk}?demos-charts=pie`], 2);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
-      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 2 earlier addresses to go back to\. /);
+      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 2 earlier desks to go back to\. /);
     });
 
     test('where the browser lists one earlier address on this desk, should count it alone for Back', async () => {
@@ -246,7 +246,7 @@ describe('the workspace part', () => {
       const navigation = theWorkspacePart.sessionEntries([desk, `${desk}?demos-charts=pie`], 1);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
-      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 1 earlier address to go back to\. /);
+      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 1 earlier desk to go back to\. /);
     });
 
     test('where the browser lists no earlier address on this desk, should ask for a change first', async () => {
@@ -255,7 +255,7 @@ describe('the workspace part', () => {
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
       expect(await theWorkspacePart.lineLabeled('Back:'))
-        .toHaveTextContent(/^Back: no earlier address yet\. Change the desk, then press Back\.$/);
+        .toHaveTextContent(/^Back: no earlier desk yet\. Change the desk, then press Back\.$/);
     });
 
     test('where the browser does not list its history, should say which changes leave an earlier address for Back', async () => {

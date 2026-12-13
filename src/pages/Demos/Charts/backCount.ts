@@ -20,8 +20,8 @@ const earlierOnThisDesk = (session: SessionEntries): Maybe<number> =>
   });
 
 const said = (count: number): string => count === 0
-  ? 'no earlier address yet. Change the desk, then press Back.'
-  : `${count} earlier ${count === 1 ? 'address' : 'addresses'} to go back to. An add, a removal, a move with the arrow `
+  ? 'no earlier desk yet. Change the desk, then press Back.'
+  : `${count} earlier ${count === 1 ? 'desk' : 'desks'} to go back to. An add, a removal, a move with the arrow `
     + 'keys and a chosen period each leave one. A drag leaves none.';
 
 const uncounted = 'an add, a removal, a move with the arrow keys and a chosen period each leave an earlier address '
