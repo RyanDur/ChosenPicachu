@@ -1,1 +1,3 @@
-export const addingLeaves: readonly string[] = ['users-id', 'users-mode'];
+import {renamedChoices} from './renamed-choices';
+
+export const addingLeaves: readonly string[] = [...renamedChoices.values(), ...renamedChoices.keys()];

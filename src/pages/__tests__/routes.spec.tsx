@@ -378,6 +378,14 @@ describe('the rail goes straight to the first tab', () => {
     expect(site.railLink('Users')).toHaveAttribute('href', `${Paths.users}?demos-world=vanilla`);
   });
 
+  test('should open an empty form from the rail’s users link, though another page’s address holds the open user by its old names', async () => {
+    render(<TestApp at={demosAt('tables', '?id=X&mode=edit')}/>);
+
+    await site.followRail('Users');
+
+    await waitFor(() => expect(appAddress.shown()).toBe(`${Paths.users}?demos-place=tables`));
+  });
+
   test('should carry everything the address holds on every page link, the gallery link setting its own choices', async () => {
     render(<TestApp at={demosAt('tables', '?demos-world=vanilla&gallery-tab=harvard&gallery-page=2')}/>);
 
