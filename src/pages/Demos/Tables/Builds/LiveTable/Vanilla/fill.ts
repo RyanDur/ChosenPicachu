@@ -1,8 +1,11 @@
-import {maybe, Maybe} from '@ryandur/sand';
-import {cells, exchange, Exchange, marketActions, marketReads, MarketState, marketStore, Measures} from '../../../../Market';
+import {maybe, Maybe, not} from '@ryandur/sand';
+import {cells, exchange, Exchange, marketActions, marketReads, MarketState, MarketStore, marketStore, Measures} from '../../../../Market';
 import {marketTrouble} from '../../market-trouble';
 import {tradePathSaid} from '../../trade-path-said';
 import {numberCell} from '../../../Frame/Vanilla/table';
+import {tradesHeld} from '../../../tradesHeld';
+import {tradesHeldMessage} from '../../../tradesHeldMessage';
+import {tradesAskedMessage} from '../../../tradesAskedMessage';
 
 const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
   [...table.tBodies[0].rows].forEach((row, at) =>
@@ -23,19 +26,34 @@ const tell = (path: Element, state: MarketState): void => {
   says(path, tradePathSaid.steps.table, tradePathSaid.table(marketReads.cellsWritten(state)));
 };
 
+const tellThePage = (state: MarketState): void =>
+  window.parent.postMessage(tradesHeldMessage.telling(tradesHeld.of(state)), window.origin);
+
+const toldThePage = (previous: MarketState, state: MarketState): void => {
+  if (not(tradesHeld.alike(tradesHeld.of(previous), tradesHeld.of(state)))) tellThePage(state);
+};
+
+const fromItsPage = ({source, origin}: MessageEvent): boolean => source === window.parent && origin === window.origin;
+
+const answeredThePage = (market: MarketStore) => (heard: MessageEvent): void => {
+  if (fromItsPage(heard) && tradesAskedMessage.heard(heard.data)) tellThePage(market.state);
+};
+
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>
   maybe(document.querySelector('table'));
 
 const fill = (table: HTMLTableElement, status: Element, path: Maybe<Element>, environment: Exchange): void => {
   const market = marketStore(exchange(environment, window, () => undefined));
-  market.subscribe(() => {
+  market.subscribe(previous => {
     path.map(steps => tell(steps, market.state));
+    toldThePage(previous, market.state);
     const trouble = marketTrouble.said(market.state);
     if (status.textContent !== trouble) status.textContent = trouble;
     if (marketReads.historyStatus(market.state) === 'waiting') return;
     write(table, marketReads.lookbackRows(market.state));
     table.setAttribute('aria-busy', 'false');
   });
+  window.addEventListener('message', answeredThePage(market));
   market.dispatch(marketActions.feedRequested());
 };
 

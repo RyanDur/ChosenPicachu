@@ -12,6 +12,8 @@ import {FrameStood} from './frame-stood';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
 import {rowsToldMessage} from '../rowsToldMessage';
+import {tradesHeldMessage} from '../tradesHeldMessage';
+import {TradesAsked, tradesAskedMessage} from '../tradesAskedMessage';
 import {choicesMessage, Chose} from '../choicesMessage';
 import {chosenColumns, ColumnsChosen} from '../chosenColumns';
 import {chosenRows, RowsChosen} from '../chosenRows';
@@ -87,6 +89,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       if (source === framed && origin === page.origin) {
         tableTold.heard(data).map(told => dispatchHeard(frameHeardChange.told(told)));
         rowsToldMessage.heard(data).map(told => dispatchHeard(frameHeardChange.rowsTold(told)));
+        tradesHeldMessage.heard(data).map(told => dispatchHeard(frameHeardChange.tradesHeld(told)));
         columnsMovedMessage.heard(data).map(columns => keepFramedLanding(columnOrder.readKnown(columns)));
         rowsMovedMessage.heard(data).map(rows => keepFramedRows(rowOrder.readKnown(rows)));
         orderedByMessage.heard(data).map(keepFramedChosen);
@@ -103,11 +106,12 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   [frame, dispatchHeard, page, keepFramedLanding, keepFramedRows, keepFramedChosen, keepFramedResized]);
 
   const tellTheFrame = useCallback((
-    told: Chose | ColumnsChosen | RowsChosen | OrderedBy | SharesChosen | SharesForgotten
+    told: Chose | ColumnsChosen | RowsChosen | OrderedBy | SharesChosen | SharesForgotten | TradesAsked
   ): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
       framed.postMessage(told, page.origin));
   }, [frame, body, page]);
+  useEffect(() => tellTheFrame(tradesAskedMessage.telling()), [tellTheFrame]);
   const owedTheOrder = useEffectEvent((): boolean => waitingForTheFrame);
   useEffect(() => {
     chosenForTheTable.whenChosen(chose =>
