@@ -157,7 +157,7 @@ describe('the live frame', () => {
     });
     afterEach(() => window.removeEventListener('message', hearing));
 
-    test('how many trades it holds, how many cells the newest one changed, and what it brought', async () => {
+    test('how many trades it holds, how many cells its last write changed, and what it brought', async () => {
       tradeHistoryAnswers([]);
       const feed = await standStreaming();
 
