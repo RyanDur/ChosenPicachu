@@ -1,3 +1,13 @@
 .still-table > .fancy-table + .paragraph {
   margin-block-start: var(--base-x-2);
 }
+
+:is(.exhibit:has(> .table-frame), .table-window) {
+  > .paragraph:has(+ .paragraph) {
+    padding-block-end: 0;
+  }
+
+  > .paragraph + .paragraph {
+    padding-block-start: 0;
+  }
+}
