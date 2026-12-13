@@ -139,10 +139,17 @@ describe('the workspace part', () => {
     expect(await theWorkspacePart.chartsInTheWindow()).toBeInTheDocument();
   });
 
-  test('should announce the desk report alone, nothing yet until the reader changes the desk', async () => {
+  test('should announce nothing until the reader changes the desk', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
-    expect(await theWorkspacePart.reportInTheWindow()).toHaveTextContent(/^nothing yet$/);
+    expect(await theWorkspacePart.reportInTheWindow()).toBeEmptyDOMElement();
+  });
+
+  test('should show nothing yet in the desk report before the reader changes the desk', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    expect(await theWorkspacePart.lineLabeled('The desk report, which a screen reader announces:'))
+      .toHaveTextContent(/^The desk report, which a screen reader announces: nothing yet$/);
   });
 
   describe('under the desk', () => {

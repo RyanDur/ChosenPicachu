@@ -8,6 +8,7 @@ const shown = (): string => `${path().textContent}${search().textContent}`;
 
 export const appAddress = {
   back: async (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'browser back'})),
+  forward: async (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'browser forward'})),
   shown,
   path,
   search,

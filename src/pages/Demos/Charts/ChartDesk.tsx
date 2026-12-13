@@ -1,7 +1,7 @@
 import {Entry, Item, Menu} from '@components/Menu';
 import {FC, useId, useState} from 'react';
 import {createPath} from 'react-router';
-import {maybe, Maybe, has, not} from '@ryandur/sand';
+import {maybe, Maybe, has, not, nothing, some} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {CarriedLink} from '@navigation/carried-link';
 import {chartKinds} from './chart-kinds';
@@ -37,13 +37,21 @@ const doorwayNames: Record<ChartKind, string> = {
 };
 
 type Reported = {readonly said: string; readonly onDesk: string};
+type DeskReport = {readonly reported: Maybe<Reported>; readonly seenOn: string};
 
 export const ChartDesk: FC = () => {
   const {tradeProduct} = useEnvironment();
   const status = useMarketRead(marketReads.feedStatus);
   const {seats, charts, absentKinds, add, remove, reorder} = useDesk();
-  const [reported, setReported] = useState<Reported>({said: 'nothing yet', onDesk: charts});
-  const report = reported.onDesk === charts ? reported.said : 'nothing yet';
+  const [deskReport, setDeskReport] = useState<DeskReport>({reported: nothing(), seenOn: charts});
+  if (deskReport.seenOn !== charts) {
+    setDeskReport({
+      seenOn: charts,
+      reported: deskReport.reported.mBind(reported => reported.onDesk === charts ? some(reported) : nothing())
+    });
+  }
+  const setReported = (reported: Reported): void => setDeskReport(current => ({...current, reported: some(reported)}));
+  const report = deskReport.reported.map(({said}) => said).orElse('');
   const reportLabel = useId();
   const hydrated = useHydrated();
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
@@ -111,6 +119,6 @@ export const ChartDesk: FC = () => {
     })}
     </ol>
     <p className="paragraph"><span id={reportLabel} className="bold">The desk report, which a screen reader
-      announces:</span> <output aria-labelledby={reportLabel}>{report}</output></p>
+      announces:</span> <output aria-labelledby={reportLabel}>{report}</output>{not(has(report)) && 'nothing yet'}</p>
   </>;
 };

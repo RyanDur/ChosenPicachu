@@ -410,17 +410,34 @@ describe('a list of charts', () => {
     expect(legend).toHaveTextContent('75% sold');
   });
 
-  test('a report goes back to nothing yet when Back takes the desk away from it', async () => {
+  test('a report goes quiet when Back takes the desk away from it, and Forward does not bring it back', async () => {
     const feed = await listeningFeed();
     render(<TestApp cameFrom="/" at={chartPageAt('the-workspace')} feed={feed}/>);
     await feedIsSubscribed(feed);
     await chartsDesk.findChart('Price line');
     await chartsDesk.addChart('Pie');
     await chartsDesk.findChart('Pie');
-
     await appAddress.back();
+    await waitFor(() => expect(chartsDesk.deskReport()).toBeEmptyDOMElement());
 
-    await waitFor(() => expect(chartsDesk.deskReport()).toHaveTextContent(/^nothing yet$/));
+    await appAddress.forward();
+
+    await chartsDesk.findChart('Pie');
+    expect(chartsDesk.deskReport()).toBeEmptyDOMElement();
+  });
+
+  test('a period choice says nothing in the desk report', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await chartsDesk.findChart('Price line');
+    await chartsDesk.addChart('Pie');
+    await chartsDesk.findChart('Pie');
+
+    await chartsDesk.choosePeriod('price', 'day');
+
+    await chartsDesk.findPeriodShown('price', 'day');
+    expect(chartsDesk.deskReport()).toBeEmptyDOMElement();
   });
 
   test('an added chart says so', async () => {
