@@ -410,6 +410,19 @@ describe('a list of charts', () => {
     expect(legend).toHaveTextContent('75% sold');
   });
 
+  test('a report goes back to nothing yet when Back takes the desk away from it', async () => {
+    const feed = await listeningFeed();
+    render(<TestApp cameFrom="/" at={chartPageAt('the-workspace')} feed={feed}/>);
+    await feedIsSubscribed(feed);
+    await chartsDesk.findChart('Price line');
+    await chartsDesk.addChart('Pie');
+    await chartsDesk.findChart('Pie');
+
+    await appAddress.back();
+
+    await waitFor(() => expect(chartsDesk.deskReport()).toHaveTextContent(/^nothing yet$/));
+  });
+
   test('an added chart says so', async () => {
     const feed = await listeningFeed();
 

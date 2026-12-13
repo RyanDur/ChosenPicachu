@@ -11,6 +11,7 @@ export const useDesk = () => {
   const seats = desk.dealt(charts);
   return {
     seats,
+    charts,
     leftOut: desk.leftOut(charts),
     absentKinds: desk.absent(seats),
     periodOf: (kind: ChartKind): Period =>
