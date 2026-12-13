@@ -53,8 +53,6 @@ const widenedName = 'A column the trader can widen';
 
 const movedName = 'A column that moves while the numbers keep arriving';
 
-const partOf = tableTutorials.ordinalOf;
-
 const MovedTable: FC = () =>
   <Exhibit name={movedName}>
     <TableWindow instruction="Drag a header between the first and the last, or focus one and press an arrow key">
@@ -69,7 +67,7 @@ const rowsMovedName = 'A row the trader can put on top';
 const RowsMovedTable: FC = () =>
   <Exhibit name={rowsMovedName}>
     <TableWindow instruction={'Drag a row by its grip, or focus a grip and press the up or down arrow. ' +
-      `The columns still move, as in part ${partOf('column')}`}>
+      `The columns still move, as in part ${tableTutorials.ordinalOf('column')}`}>
       <ArrangedRowsTableInItsWorld><MovedRowsTableTold/></ArrangedRowsTableInItsWorld>
     </TableWindow>
     <ExhibitFoot><strong className="bold">{`${rowsMovedName}.`}</strong> The rows’ order lives in the store beside the
@@ -88,7 +86,7 @@ const orderedName = 'A table that keeps its rows in order';
 const OrderedTable: FC = () =>
   <Exhibit name={orderedName}>
     <TableWindow instruction={'Press the button in a header and choose. The rows and the columns still move, as in ' +
-      `parts ${partOf('column')} and ${partOf('row')}`}>
+      `parts ${tableTutorials.ordinalOf('column')} and ${tableTutorials.ordinalOf('row')}`}>
       <OrderedRowsTableInItsWorld><RowsTableTold/></OrderedRowsTableInItsWorld>
     </TableWindow>
     <ExhibitFoot><strong className="bold">{`${orderedName}.`}</strong> The ordering is one fact in the store, and reset
