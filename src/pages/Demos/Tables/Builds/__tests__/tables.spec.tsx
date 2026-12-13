@@ -8,6 +8,7 @@ import {arrangedView} from '@pages/Demos/Market';
 import {EagerTable, TheEagerTableDealt, TheEagerTableHandlers} from '../EagerTable';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {liveTable} from '../__test_support/table';
+import {tabbing} from '@pages/Demos/__test_support/tab-to';
 
 const lookbacks = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
 
@@ -102,6 +103,17 @@ describe('columns by hand', () => {
 
     expect(liveTable.columnsWithoutAResizeHandle()).toEqual([]);
   });
+
+  test('an arrow pressed with Alt on a resize handle is left to the browser: no column moves or widens', async () => {
+    seat();
+    await tabbing.to(liveTable.resizeHandleIn('trades'));
+    const named = liveTable.resizeHandleIn('trades').getAttribute('aria-label');
+
+    await liveTable.press('{Alt>}{ArrowRight}{/Alt}');
+
+    expect(liveTable.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+    expect(liveTable.resizeHandleIn('trades')).toHaveAccessibleName(String(named));
+  });
 });
 
 describe('rows by hand', () => {
@@ -122,6 +134,15 @@ describe('rows by hand', () => {
     await liveTable.press('{ArrowDown}');
     expect(liveTable.lookbackNames()).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
     await liveTable.press('{ArrowUp}');
+    expect(liveTable.lookbackNames()).toEqual(lookbacks);
+  });
+
+  test('an arrow pressed with Alt on a row is left to the browser: the row keeps its seat', async () => {
+    seat();
+    liveTable.focusRow('this minute');
+
+    await liveTable.press('{Alt>}{ArrowDown}{/Alt}');
+
     expect(liveTable.lookbackNames()).toEqual(lookbacks);
   });
 
