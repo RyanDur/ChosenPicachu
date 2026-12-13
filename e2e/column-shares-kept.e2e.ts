@@ -1,6 +1,7 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {Stage, tableWorlds} from './__test_support';
+import {partsPanel} from './__test_support/parts-panel';
 
 const narrowVwap = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:8,change:18.3';
 const vwapAboveItsFloor = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:9,change:17.3';
@@ -22,6 +23,20 @@ const vwapFloorByKeys = async (context: BrowserContext, stage: Stage): Promise<n
   await expect(keyed.resizeHandle('vwap')).toHaveAccessibleName(`resize vwap, ${floor}%`);
   return floor;
 };
+
+test.describe('the part Widen a column in react, its parts hidden', {tag: '@desktop'}, () => {
+  test('keeps a resize under a whole percent when the parts are hidden', async ({page}) => {
+    const table = await tableWorlds.opened(page, tableWorlds.resizePartInReact);
+    const held = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
+    await table.dragEdge('vwap', {by: 3, moves: 2});
+    await expect(held).toHaveText(/^lookback /);
+    const resized = await held.textContent();
+
+    await partsPanel(page).hideTheParts();
+
+    await expect(held).toHaveText(String(resized));
+  });
+});
 
 for (const stage of tableWorlds.stages) {
   const linked = {...stage, at: `${stage.at}&${narrowVwap}`};
