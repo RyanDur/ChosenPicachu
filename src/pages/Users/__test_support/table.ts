@@ -40,6 +40,7 @@ export const usersTable = {
 
   resizeHandles: (column: string): HTMLElement[] =>
     within(table()).getAllByRole('button', {name: new RegExp(`resize ${column}`)}),
+
   sortMenu: (column: string): HTMLElement | null => within(table()).queryByRole('button', {name: `sort ${column}`}),
 
   titled: (name: string): HTMLElement => screen.getByRole('table', {name}),
