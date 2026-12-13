@@ -1,7 +1,8 @@
 import {FC, KeyboardEvent} from 'react';
 import {maybe, nothing} from '@ryandur/sand';
+import {classes} from '@components';
 import {modifiers} from '@components/modifiers';
-import {game, Shade, Square, squares, Step} from './model';
+import {game, Square, squares, Step} from './model';
 import {useChessGame} from './Context';
 import './ChessBoard.css';
 
@@ -11,8 +12,6 @@ const steps: Readonly<Partial<Record<string, Step>>> = {
   ArrowUp: 'up',
   ArrowDown: 'down'
 };
-
-const shadeLooks: Readonly<Record<Shade, string>> = {light: 'light-wood', dark: 'dark-wood'};
 
 const focusOn = (board: HTMLFieldSetElement, square: Square): void => {
   maybe(board.elements[squares.inOrder.indexOf(square)])
@@ -32,12 +31,15 @@ export const ChessBoard: FC = () => {
   };
   return <fieldset className="chess-board wood-framed rounded-corners borderless" onKeyDown={stepped}>
     <legend className="off-screen">The board</legend>
-    {squares.inOrder.map(square =>
-      <button type="button" key={square} className={`chess-square borderless wood-focus-ringed ${shadeLooks[squares.shadeOf(square)]}`}
+    {squares.inOrder.map(square => {
+      const shade = squares.shadeOf(square);
+      return <button type="button" key={square}
+        className={classes.of('chess-square borderless wood-focus-ringed', shade === 'light' ? 'light-wood' : 'dark-wood')}
         tabIndex={square === place ? 0 : -1} aria-label={`${square}, empty`}
         onFocus={() => placeMoved(square)} onClick={event => {
           placeMoved(square);
           event.currentTarget.focus();
-        }}/>)}
+        }}/>;
+    })}
   </fieldset>;
 };
