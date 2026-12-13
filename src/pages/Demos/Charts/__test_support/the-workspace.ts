@@ -1,6 +1,6 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type {BrowserHistory} from '@transport';
+import type {SessionEntries} from '@transport';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The workspace'});
@@ -107,7 +107,7 @@ export const clipboards = {
   refusing: {writeText: (): Promise<void> => Promise.reject(new Error('the browser refused the copy'))}
 };
 
-export const browserHistory = (urls: readonly string[], current: number): BrowserHistory => ({
+export const sessionEntries = (urls: readonly string[], current: number): SessionEntries => ({
   entries: () => urls.map((url, index) => ({url, index})),
   currentEntry: {url: urls[current], index: current},
   addEventListener: () => undefined,

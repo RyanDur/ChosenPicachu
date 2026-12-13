@@ -1,10 +1,10 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import type {BrowserHistory, HistoryEntry} from '@transport';
+import type {SessionEntries, SessionEntry} from '@transport';
 
-const pageOf = ({url}: HistoryEntry): string => maybe(url).map(address => new URL(address).pathname).orElse('');
+const pageOf = ({url}: SessionEntry): string => maybe(url).map(address => new URL(address).pathname).orElse('');
 
-const earlierOnThisDesk = (history: BrowserHistory): Maybe<number> =>
-  maybe(history.currentEntry).map(current => history.entries().slice(0, current.index)
+const earlierOnThisDesk = (entries: SessionEntries): Maybe<number> =>
+  maybe(entries.currentEntry).map(current => entries.entries().slice(0, current.index)
     .filter(entry => pageOf(entry) === pageOf(current)).length);
 
 const said = (count: number): string => count === 0

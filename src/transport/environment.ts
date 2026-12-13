@@ -7,11 +7,11 @@ export type Workers = {
   readonly addEventListener: (type: 'controllerchange', listener: () => void, options: AddEventListenerOptions) => void;
 };
 
-export type HistoryEntry = {readonly url: string | null; readonly index: number};
+export type SessionEntry = {readonly url: string | null; readonly index: number};
 
-export type BrowserHistory = {
-  readonly entries: (this: BrowserHistory) => readonly HistoryEntry[];
-  readonly currentEntry: HistoryEntry | null;
+export type SessionEntries = {
+  readonly entries: (this: SessionEntries) => readonly SessionEntry[];
+  readonly currentEntry: SessionEntry | null;
   readonly addEventListener: (type: 'currententrychange', listener: () => void) => void;
   readonly removeEventListener: (type: 'currententrychange', listener: () => void) => void;
 };
@@ -33,7 +33,7 @@ export type Environment = {
   workers?: Workers;
   origin?: string;
   clipboard?: {readonly writeText: (text: string) => Promise<void>};
-  navigation?: BrowserHistory;
+  navigation?: SessionEntries;
 };
 
 declare global {
