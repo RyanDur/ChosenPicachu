@@ -93,7 +93,7 @@ export const aggregations = {
   handOn,
   handOnGrip,
   told: (label: string): string =>
-    maybe(within(card()).getAllByRole('paragraph').find(({textContent}) => (textContent ?? '').startsWith(`${label} `)))
+    maybe(within(card()).getAllByRole('paragraph').find(({textContent}) => maybe(textContent).map(text => text.startsWith(`${label} `)).orElse(false)))
       .map(({textContent}) => String(textContent).slice(label.length + 1)).orElse(''),
   buttons: (): string[] => within(card()).queryAllByRole('button', {hidden: true}).map(button => computeAccessibleName(button)),
   sort: async (measure: string, direction: 'ascending' | 'descending'): Promise<void> =>
