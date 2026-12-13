@@ -25,6 +25,8 @@ export const PartsList: FC = () => {
       labeled => <PartsIndexGroup key={labeled} label={labeled} start={start}>{items}</PartsIndexGroup>,
       () => <ol key={start} className="parts-index-list numbered" start={start}>{items}</ol>);
   })}
-  {partsListed.languagesMarked(groups) && <p className="caption" aria-hidden="true">A filled mark means the part uses that language.</p>}
+  {partsListed.languagesMarked(groups) && <p className="caption" aria-hidden="true">
+    A filled mark means the part uses that language.
+  </p>}
   </>;
 };
