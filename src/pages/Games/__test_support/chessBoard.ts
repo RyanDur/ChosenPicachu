@@ -34,6 +34,10 @@ const step = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): 
   await userEvent.keyboard(`{${key}}`);
 };
 
+const stepHolding = async (modifier: 'Alt' | 'Control' | 'Meta', key: 'ArrowLeft' | 'ArrowRight'): Promise<void> => {
+  await userEvent.keyboard(`{${modifier}>}{${key}}{/${modifier}}`);
+};
+
 const press = async (name: string): Promise<void> => userEvent.click(await square(name));
 
 const pressAndSlideOff = async (name: string): Promise<void> => {
@@ -47,5 +51,5 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, square, holdsFocus,
-  tabInto, step, press, pressAndSlideOff, tabOut, tabBack
+  tabInto, step, stepHolding, press, pressAndSlideOff, tabOut, tabBack
 };

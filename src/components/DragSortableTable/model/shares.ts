@@ -1,5 +1,5 @@
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
-import {Modifiers, modifiers} from './modifiers';
+import {Modifiers, modifiers} from '@components/modifiers';
 const SLIMMEST = 5;
 
 export type ColumnWidths = Readonly<Record<string, number>>;

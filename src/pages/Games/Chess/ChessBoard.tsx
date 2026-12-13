@@ -1,5 +1,6 @@
 import {FC, KeyboardEvent} from 'react';
-import {maybe} from '@ryandur/sand';
+import {maybe, nothing} from '@ryandur/sand';
+import {modifiers} from '@components/modifiers';
 import {game, Shade, Square, squares, Step} from './model';
 import {useChessGame} from './Context';
 import './ChessBoard.css';
@@ -22,7 +23,7 @@ export const ChessBoard: FC = () => {
   const {played: {place}, dispatch} = useChessGame();
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const stepped = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
-    maybe(steps[event.key]).map(step => {
+    (modifiers.leftToTheBrowser(event) ? nothing() : maybe(steps[event.key])).map(step => {
       event.preventDefault();
       const to = squares.stepped(place, step);
       placeMoved(to);
