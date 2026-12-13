@@ -97,4 +97,6 @@ const absent = (seats: readonly Seat[]): readonly ChartKind[] =>
 const atAfterRemoval = (at: number, standing: number): Maybe<number> =>
   maybe([at + 1, at - 1].find(next => next >= 0 && next < standing));
 
-export const desk = {dealt, added, without, seated, periodChosen, absent, atAfterRemoval, leftOut};
+const unwritten = 'price';
+
+export const desk = {unwritten, dealt, added, without, seated, periodChosen, absent, atAfterRemoval, leftOut};

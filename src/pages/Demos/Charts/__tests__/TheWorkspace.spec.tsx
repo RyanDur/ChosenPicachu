@@ -189,15 +189,32 @@ describe('the workspace part', () => {
         .toHaveTextContent(/^What the page left out: “bogus” isn’t a chart\.$/);
     });
 
-    test('where the browser lists its history, should count the earlier addresses on this desk for Back', async () => {
+    test('where the browser lists its history, should count only the desks Back reaches before another page', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
       const navigation = sessionEntries(
-        [`${desk}?demos-charts=price`, 'https://reader.example/demos/charts/', desk, `${desk}?demos-charts=pie`], 3);
+        [`${desk}?demos-charts=candles`, 'https://reader.example/demos/charts/', desk, `${desk}?demos-charts=pie`], 3);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
-      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(new RegExp('^Back: 2 earlier addresses to go '
+      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(new RegExp('^Back: 1 earlier address to go '
         + 'back to\\. An add, a removal, a move with the arrow keys and a chosen period each leave one\\. A drag leaves '
         + 'none\\.$'));
+    });
+
+    test('where the browser lists an earlier address with the same desk, should not count it for Back', async () => {
+      const desk = 'https://reader.example/demos/charts/the-workspace/?demos-charts=pie';
+      const navigation = sessionEntries([desk, `${desk}&demos-world=vanilla`], 1);
+      render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
+
+      expect(await theWorkspacePart.lineLabeled('Back:'))
+        .toHaveTextContent(/^Back: no earlier address yet\. Change the desk, then press Back\.$/);
+    });
+
+    test('where the browser lists two earlier desks, should count both for Back', async () => {
+      const desk = 'https://reader.example/demos/charts/the-workspace/';
+      const navigation = sessionEntries([desk, `${desk}?demos-charts=price,pie`, `${desk}?demos-charts=pie`], 2);
+      render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
+
+      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 2 earlier addresses to go back to\. /);
     });
 
     test('where the browser lists one earlier address on this desk, should count it alone for Back', async () => {
