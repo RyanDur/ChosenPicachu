@@ -10,6 +10,5 @@ export const stillTableFrame = {
   movesColumns: false,
   movesRows: false,
   ordersRows: false,
-  resizesColumns: false,
-  carriesTrades: false
+  resizesColumns: false
 };

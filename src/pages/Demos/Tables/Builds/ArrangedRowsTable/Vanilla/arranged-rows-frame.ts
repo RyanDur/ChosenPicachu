@@ -11,6 +11,5 @@ export const arrangedRowsFrame = {
   movesColumns: true,
   movesRows: true,
   ordersRows: false,
-  resizesColumns: false,
-  carriesTrades: false
+  resizesColumns: false
 };
