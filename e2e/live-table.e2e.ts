@@ -75,5 +75,5 @@ test('a reader of the live table in Vanilla reads on the path of a trade how man
   const path = page.getByRole('list', {name: 'The path of a trade'});
 
   await expect(path.getByRole('listitem').filter({hasText: '5 · the table'}).getByRole('paragraph'))
-    .toHaveText(/^\d+ of 30 cells written$/);
+    .toHaveText(/^[1-9]\d* of 30 cells written$/);
 });
