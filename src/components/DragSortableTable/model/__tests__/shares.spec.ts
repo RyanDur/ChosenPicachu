@@ -32,6 +32,31 @@ describe('the shares vocabulary', () => {
     expect(shares.resizeLabel('trades', nothing())).toBe('resize trades');
   });
 
+  describe('an arrow on a resize handle', () => {
+    const pressed = (init: KeyboardEventInit) => {
+      const trades: number[] = [];
+      const event = new KeyboardEvent('keydown', {cancelable: true, ...init});
+      shares.resizeArrows(delta => trades.push(delta))(event);
+      return {trades, prevented: event.defaultPrevented};
+    };
+
+    it('trades a step away from the column on its own', () => {
+      expect(pressed({key: 'ArrowLeft'})).toEqual({trades: [-2], prevented: true});
+    });
+
+    it('is left to the browser with Alt held, so Alt+ArrowLeft goes Back', () => {
+      expect(pressed({key: 'ArrowLeft', altKey: true})).toEqual({trades: [], prevented: false});
+    });
+
+    it('is left to the browser with Meta held', () => {
+      expect(pressed({key: 'ArrowLeft', metaKey: true})).toEqual({trades: [], prevented: false});
+    });
+
+    it('is left to the browser with Ctrl held', () => {
+      expect(pressed({key: 'ArrowRight', ctrlKey: true})).toEqual({trades: [], prevented: false});
+    });
+  });
+
   describe('a press from another pointer', () => {
     const capturing = (capture: number) => ({pointerId}: {pointerId: number}): boolean => pointerId === capture;
 
