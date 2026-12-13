@@ -18,6 +18,18 @@ describe('Games', () => {
     expect(site.roomLinks()).toHaveLength(0);
   });
 
+  test('the chess club is headed by its name', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    expect(await chessBoard.clubHeading()).toBeInTheDocument();
+  });
+
+  test('the chess club is named by its heading', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    expect(await chessBoard.clubFound()).toContainElement(await chessBoard.clubHeading());
+  });
+
   test('the games page sets a game of chess for two players at one screen', async () => {
     render(<TestApp at={Paths.games}/>);
 

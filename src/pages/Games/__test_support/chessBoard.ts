@@ -9,6 +9,10 @@ const found = (): Promise<HTMLElement> => screen.findByRole('group', {name: 'The
 const gameFound = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'A game of chess for two players at this screen'});
 
+const clubFound = (): Promise<HTMLElement> => screen.findByRole('article', {name: 'Chess club'});
+
+const clubHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {level: 2, name: 'Chess club'});
+
 const squareNames = async (): Promise<string[]> =>
   within(await found()).getAllByRole('button').map(square => computeAccessibleName(square));
 
@@ -36,4 +40,6 @@ const tabOut = (): Promise<void> => userEvent.tab();
 
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
-export const chessBoard = {found, gameFound, squareNames, square, holdsFocus, tabInto, step, press, tabOut, tabBack};
+export const chessBoard = {
+  found, gameFound, clubFound, clubHeading, squareNames, square, holdsFocus, tabInto, step, press, tabOut, tabBack
+};
