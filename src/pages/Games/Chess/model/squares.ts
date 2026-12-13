@@ -31,7 +31,7 @@ const shadeOf = (square: Square): Shade => {
 
 const kept = (index: number): number => Math.min(lastIndex, Math.max(0, index));
 
-const moves: Record<Step, RowAndColumn> = {
+const stepOffsets: Record<Step, RowAndColumn> = {
   left: {row: 0, column: -1},
   right: {row: 0, column: 1},
   up: {row: -1, column: 0},
@@ -40,7 +40,7 @@ const moves: Record<Step, RowAndColumn> = {
 
 const stepped = (square: Square, step: Step): Square => {
   const {row, column} = rowAndColumnOf(square);
-  const by = moves[step];
+  const by = stepOffsets[step];
   return maybe(inOrder[kept(row + by.row) * across + kept(column + by.column)]).orElse(square);
 };
 
