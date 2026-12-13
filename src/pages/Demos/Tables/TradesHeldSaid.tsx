@@ -1,4 +1,5 @@
 import {FC} from 'react';
-import {TradesHeld, tradesHeld} from './tradesHeld';
+import {tradesHeld} from './tradesHeld';
+import {useTradesHeld} from './useTradesHeld';
 
-export const TradesHeldSaid: FC<{told: TradesHeld}> = ({told}) => <p className="paragraph bold">{tradesHeld.said(told)}</p>;
+export const TradesHeldSaid: FC = () => <p className="paragraph bold">{tradesHeld.said(useTradesHeld())}</p>;

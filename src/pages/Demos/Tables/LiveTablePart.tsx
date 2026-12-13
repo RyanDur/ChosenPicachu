@@ -40,7 +40,6 @@ import liveHtmlPath from './Builds/LiveTable/Vanilla/live-table.html?path';
 import tradePathSaidPath from './Builds/trade-path-said.ts?path';
 import tradePathCssPath from './Recipe/TradePath.css?path';
 import tradePathComponentPath from './Recipe/TradePath.tsx?path';
-import tradePathStepsPath from './Recipe/TradePathSteps.tsx?path';
 import tradePathStepLookPath from './Recipe/tradePathStepLook.ts?path';
 import tradePathNameLookPath from './Recipe/tradePathNameLook.ts?path';
 import tradePathSaysLookPath from './Recipe/tradePathSaysLook.ts?path';
@@ -209,7 +208,7 @@ const marketCode = [marketActionsSource.path, exchangePath, frameBatchSource.pat
   tradeTotalsSource.path, cellsPath, countsPath];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [inItsWorldPath, liveTableSource.path, tradePathComponentPath, tradePathStepsPath, tradePathStepLookPath,
+  react: [inItsWorldPath, liveTableSource.path, tradePathComponentPath, tradePathStepLookPath,
     tradePathNameLookPath, tradePathSaysLookPath, tradePathSaidPath, headerCellLookPath, rowHeaderLookPath,
     numberCellLookPath, directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveSnapshotSource.path,
     marketReadPath, stillSnapshotPath, ...marketCode, stillCssPath, tickingCssPath, tradePathCssPath, surfaceCss.path],
