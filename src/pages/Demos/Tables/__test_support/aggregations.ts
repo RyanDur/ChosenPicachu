@@ -75,10 +75,6 @@ export const aggregations = {
     computeAccessibleName(cellOf(lookback, measure)),
   moveReport: (): HTMLElement => within(card()).getByRole('status', {name: 'move report'}),
   lookbacks: (): (string | null)[] => within(card()).getAllByRole('rowheader').map(header => header.textContent),
-  moveWindowByKey: async (row: number, key: string): Promise<void> => {
-    within(card()).getByRole('button', {name: `move row ${row}`}).focus();
-    await userEvent.keyboard(key);
-  },
   moveColumnByKey: async (measure: string, key: string): Promise<void> => {
     within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}).focus();
     await userEvent.keyboard(key);
