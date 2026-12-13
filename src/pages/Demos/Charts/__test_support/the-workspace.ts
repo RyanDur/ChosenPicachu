@@ -84,7 +84,13 @@ export const theWorkspacePart = {
   triesTheMessyDesk: async (): Promise<void> => userEvent.click(await tryLink()),
   copyOutcome: (words: string): Promise<HTMLElement> => saying('status', words),
   shownCopyOutcome: async (words: string): Promise<HTMLElement | undefined> =>
-    within(await thePart()).queryAllByRole('status').find(status => says(status, words))
+    within(await thePart()).queryAllByRole('status').find(status => says(status, words)),
+  sessionEntries: (urls: readonly string[], current: number): SessionEntries => ({
+    entries: () => urls.map((url, index) => ({url, index})),
+    currentEntry: {url: urls[current], index: current},
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined
+  })
 };
 
 export const clipboards = {
@@ -106,10 +112,3 @@ export const clipboards = {
   },
   refusing: {writeText: (): Promise<void> => Promise.reject(new Error('the browser refused the copy'))}
 };
-
-export const sessionEntries = (urls: readonly string[], current: number): SessionEntries => ({
-  entries: () => urls.map((url, index) => ({url, index})),
-  currentEntry: {url: urls[current], index: current},
-  addEventListener: () => undefined,
-  removeEventListener: () => undefined
-});

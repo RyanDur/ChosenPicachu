@@ -4,7 +4,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {paragraphReading} from '@__test_support/paragraph';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {connectionChoice} from './connection-choice';
-import {labeledLine} from '@pages/Demos/__test_support';
+import {labeledLines} from '@pages/Demos/__test_support';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The chart, drawn by the feed'});
 
@@ -27,7 +27,7 @@ export const groupTradesIntoBuckets = {
   whatTheFeedKept: async (): Promise<HTMLElement> =>
     within(await thePart()).getByRole('status', {name: 'what the feed kept'}),
   theCss: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: 'The CSS:'}),
-  inThisDrawing: async (): Promise<HTMLElement> => labeledLine(await theExhibit(), 'In this drawing:'),
+  inThisDrawing: async (): Promise<HTMLElement> => labeledLines.shown(await theExhibit(), 'In this drawing:'),
   choose: async (pill: 'open' | 'closed'): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: pill})),
   bringTheNextMessage: async (times = 1): Promise<void> =>
