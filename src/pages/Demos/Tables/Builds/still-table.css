@@ -41,7 +41,7 @@
   .vwap { width: 18.16%; }
   .change { width: 17.4%; }
 
-  @media (width <= 600px) {
+  @container table-room (width <= 600px) {
     .cell {
       padding: var(--base-x-0_75);
     }
