@@ -4,7 +4,7 @@ import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {WidenedColumnsTable} from './Builds/WidenedColumnsTable';
 import {widenedColumnsFrame} from './Builds/WidenedColumnsTable/Vanilla';
-import {AfterTheFrame, HearsTheFrame, TableFrame, TableFrameSource} from './Frame';
+import {AfterTheFrame, HearsTheFrame, TableFrame, TableFrameSource, UntilTheFrameStands} from './Frame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
 import {TheReadersChoices} from './theReadersChoices';
@@ -27,8 +27,10 @@ export const WidenedColumnsTableInItsWorld: FC<PropsWithChildren> = ({children})
       react: () => <WidenedColumnsTable>{children}</WidenedColumnsTable>,
       vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={widenedColumnsFrame}>
         <HearsTheFrame>
-          <TableFrame><WidenedColumnsTable>{children}</WidenedColumnsTable></TableFrame>
-          <AfterTheFrame>{children}</AfterTheFrame>
+          <TableFrame>
+            <UntilTheFrameStands><WidenedColumnsTable>{children}</WidenedColumnsTable></UntilTheFrameStands>
+            <AfterTheFrame>{children}</AfterTheFrame>
+          </TableFrame>
         </HearsTheFrame>
       </TableFrameSource></TheReadersChoices>
     })}

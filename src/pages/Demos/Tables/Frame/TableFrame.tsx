@@ -8,6 +8,7 @@ import {tableFrame} from './table-frame';
 import {TableFrameSource} from './table-frame-source';
 import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import {useFramedTableTold} from './useFramedTableTold';
+import {FrameStood} from './frame-stood';
 import {frameHeardChange} from './frame-heard-change';
 import {tableTold} from '../table-told';
 import {rowsToldMessage} from '../rowsToldMessage';
@@ -150,6 +151,6 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
         measured(frameBody, dispatch);
       })}
       srcDoc={frameMarkup}/>}
-    {not(stood) && children}
+    <FrameStood value={stood}>{children}</FrameStood>
   </>;
 };

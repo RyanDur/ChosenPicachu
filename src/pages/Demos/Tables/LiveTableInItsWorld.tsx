@@ -3,7 +3,7 @@ import {useControls} from '../Controls';
 import {LiveTable, useLiveSnapshot} from './Builds/LiveTable';
 import {TableSnapshot} from './Builds/StillTable';
 import {liveTableFrame} from './Builds/LiveTable/Vanilla';
-import {TableFrame, TableFrameSource} from './Frame';
+import {TableFrame, TableFrameSource, UntilTheFrameStands} from './Frame';
 import {TradePath, TradePathBeforeTheFirstTrade} from './Recipe';
 import {dials} from '../ReaderSettings';
 
@@ -21,10 +21,10 @@ export const LiveTableInItsWorld: FC = () => dials.world(useControls().world, {
     <ReactLiveTable/>
   </>,
   vanilla: () => <TableFrameSource value={liveTableFrame}>
-    <TableFrame>
+    <TableFrame><UntilTheFrameStands>
       <TradePathBeforeTheFirstTrade/>
       <p className="caption uppercase muted-ink">{theTableIsMarked}</p>
       <LiveTable/>
-    </TableFrame>
+    </UntilTheFrameStands></TableFrame>
   </TableFrameSource>
 });

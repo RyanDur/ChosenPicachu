@@ -1,6 +1,4 @@
-import {FC, PropsWithChildren} from 'react';
-import {frameHeard} from './frame-heard';
-import {useFramedTableTold} from './useFramedTableTold';
+import {FC, PropsWithChildren, useContext} from 'react';
+import {FrameStood} from './frame-stood';
 
-export const AfterTheFrame: FC<PropsWithChildren> = ({children}) =>
-  frameHeard.hasStood(useFramedTableTold().heard) && children;
+export const AfterTheFrame: FC<PropsWithChildren> = ({children}) => useContext(FrameStood) && children;
