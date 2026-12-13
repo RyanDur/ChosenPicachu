@@ -1,7 +1,9 @@
 import {frameHeard} from '../frame-heard';
 import {frameHeardChange} from '../frame-heard-change';
+import {TradesHeld, tradesHeld} from '../../tradesHeld';
 
 const rows = {held: ['this minute', 'this hour'], handed: ['this hour', 'this minute']};
+const trades: TradesHeld = {held: 2, cellsChanged: 25, delivered: {tradeCount: 1, newest: {takerSide: 'buy', size: 0.2}}};
 
 describe('what the page has heard from the frame', () => {
   test('holds no rows before the frame tells them', () => {
@@ -29,5 +31,31 @@ describe('what the page has heard from the frame', () => {
       .reduce(frameHeard.reduce, frameHeard.initial);
 
     expect(frameHeard.rowsIn(heard).orNull()).toBeNull();
+  });
+
+  test('holds no trades before the frame tells them', () => {
+    expect(frameHeard.tradesIn(frameHeard.initial)).toEqual(tradesHeld.noneYet);
+  });
+
+  test('holds the trades the frame told', () => {
+    expect(frameHeard.tradesIn(frameHeard.reduce(frameHeard.initial, frameHeardChange.tradesHeld(trades))))
+      .toEqual(trades);
+  });
+
+  test('forgets the trades it was told once the frame loads again', () => {
+    const heard = [
+      frameHeardChange.loaded(window), frameHeardChange.tradesHeld(trades), frameHeardChange.loaded(window)
+    ]
+      .reduce(frameHeard.reduce, frameHeard.initial);
+
+    expect(frameHeard.tradesIn(heard)).toEqual(tradesHeld.noneYet);
+  });
+
+  test('tells each load of the frame from the one before, though its window stays the same', () => {
+    const firstLoad = frameHeard.reduce(frameHeard.initial, frameHeardChange.loaded(window));
+    const nextLoad = frameHeard.reduce(firstLoad, frameHeardChange.loaded(window));
+
+    expect(nextLoad.load).not.toBe(firstLoad.load);
+    expect(nextLoad.load?.framed).toBe(window);
   });
 });
