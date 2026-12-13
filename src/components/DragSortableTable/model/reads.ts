@@ -1,7 +1,7 @@
 import {Report} from './report';
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {shares} from './shares';
-import {TableColumn, ColumnDrag, ColumnShove, Labeled, PointerSizing, Traces, RowDrag, RowShove, Settling, TableView, tableState} from './table-state';
+import {TableColumn, ColumnDrag, ColumnShove, Labeled, Traces, RowDrag, RowShove, Settling, TableView, tableState} from './table-state';
 import {survey} from './survey';
 import {Drift} from './travel';
 
@@ -45,8 +45,6 @@ const rowDrag = (key: string) => ({state}: TableView): Maybe<RowDrag> =>
 const columnHeld = (name: string) => (view: TableView): boolean => not(columnDrag(name)(view).isNothing);
 
 const columnGripped = (name: string) => ({state}: TableView): boolean => tableState.pointerHolds(state, name);
-
-const pointerHolder = ({state}: TableView): Maybe<PointerSizing> => tableState.pointerHolder(state);
 
 const report = ({state}: TableView): Maybe<Report> => maybe(state.report);
 
@@ -92,7 +90,6 @@ export const tableReads = {
   rowDrag,
   columnHeld,
   columnGripped,
-  pointerHolder,
   report,
   rowHeld,
   seatOfColumn,
