@@ -30,6 +30,6 @@
     padding: var(--edge-room);
 }
 
-.exhibit > .little-window {
+.exhibit > .little-window:not(.full-bleed) {
     margin: var(--edge-room);
 }
