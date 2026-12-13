@@ -8,7 +8,7 @@ const message: schema.Decoder<Told> = schema.object({
   required: {
     type: schema.literal('tradesHeld'),
     told: schema.object({
-      required: {held: schema.number, changed: schema.number},
+      required: {held: schema.number, cellsChanged: schema.number},
       optional: {
         delivered: schema.object({
           required: {

@@ -30,12 +30,12 @@ const table = (cellsWritten: number): string =>
 
 type StepSaid = {readonly name: string; readonly says: string};
 
-const of = ({delivered, held, changed}: TradesHeld): readonly StepSaid[] => [
+const of = ({delivered, held, cellsChanged}: TradesHeld): readonly StepSaid[] => [
   {name: steps.socket, says: socket},
   {name: steps.action, says: action(maybe(delivered))},
   {name: steps.store, says: store(held)},
   {name: steps.read, says: read},
-  {name: steps.table, says: table(changed)}
+  {name: steps.table, says: table(cellsChanged)}
 ];
 
 export const tradePathSaid = {steps, socket, action, store, read, table, of};

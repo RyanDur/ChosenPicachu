@@ -2,7 +2,7 @@ import {tradePathSaid} from '../Builds';
 import {TradesHeld, tradesHeld} from '../tradesHeld';
 import {tradesHeldMessage} from '../tradesHeldMessage';
 
-const aBuyDelivered: TradesHeld = {held: 3, changed: 24, delivered: {tradeCount: 1, newest: {takerSide: 'buy', size: 0.2}}};
+const aBuyDelivered: TradesHeld = {held: 3, cellsChanged: 24, delivered: {tradeCount: 1, newest: {takerSide: 'buy', size: 0.2}}};
 
 const heardByThePage = (told: TradesHeld): TradesHeld =>
   tradesHeldMessage.heard(structuredClone(tradesHeldMessage.telling(told))).orElse(tradesHeld.noneYet);
