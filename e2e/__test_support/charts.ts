@@ -1,5 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
+import {dragReads} from './drag-reads';
 
 const tradeFrame = (id: number, price: number, at: number): string => JSON.stringify({
   type: 'match',
@@ -81,7 +82,6 @@ export const chartsPage = (page: Page) => {
       page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name, exact: true}),
     carryByTheGrip,
     fingerOnTheGrip,
-    stillSliding: (): Promise<number> => page.getByRole('listitem').evaluateAll(charts => charts.flatMap(chart => chart.getAnimations()).length),
     explainer: page.getByRole('group').filter({has: page.getByText('what am I looking at?', {exact: true})}).first(),
     priceCard,
     priceCardScope: async (): Promise<string> =>
@@ -96,18 +96,7 @@ export const chartsPage = (page: Page) => {
     leftOut: page.getByRole('paragraph').filter({hasText: /^What the page left out:/}),
     backLine: page.getByRole('paragraph').filter({hasText: /^Back: /}),
     linkToThisDesk,
-    listenToTheDeskLink: (): Promise<void> => linkToThisDesk.evaluate(link => {
-      const said: string[] = [];
-      const listen = (): void => void said.push(link.textContent ?? '', link.getAttribute('href') ?? '');
-      listen();
-      new MutationObserver(listen)
-        .observe(link, {childList: true, characterData: true, subtree: true, attributes: true});
-      Reflect.set(globalThis, 'deskLinkSaid', said);
-    }),
-    whatTheDeskLinkSaid: (): Promise<unknown[]> => page.evaluate(() => {
-      const said: unknown = Reflect.get(globalThis, 'deskLinkSaid');
-      return Array.isArray(said) ? said : [];
-    }),
+    stillSliding: (): Promise<number> => dragReads.stillSliding(page.getByRole('listitem')),
     copyLink: page.getByRole('button', {name: 'copy the link to this desk', exact: true}),
     copyOutcome: (words: string): Locator => page.getByRole('status').filter({hasText: words}),
     periodShown: (chart: string, period: string): Locator => page.getByRole('button', {name: new RegExp(`^${chart} period ${period}\\b`)}),

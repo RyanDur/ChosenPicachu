@@ -29,4 +29,8 @@ const whatWasSaid = (report: Locator): Promise<unknown[]> => report.evaluate(() 
   return Array.isArray(said) ? said.filter(text => text !== '') : [];
 });
 
-export const dragReads = {centeredInView, nameWithin, selectedText, moveReport: {listenTo, whatWasSaid}};
+// a step taken while the neighbor still slides is refused by design, and nothing on the page says the slide is over
+const stillSliding = (items: Locator): Promise<number> =>
+  items.evaluateAll(cards => cards.flatMap(card => card.getAnimations()).length);
+
+export const dragReads = {centeredInView, nameWithin, selectedText, stillSliding, moveReport: {listenTo, whatWasSaid}};

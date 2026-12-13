@@ -303,6 +303,14 @@ describe('the workspace part', () => {
       expect(shown).toBe(`https://reader.example${here}`);
       await waitFor(() => expect(appAddress.shown()).toBe(here));
     });
+
+    test('should show the link to a desk saved with the old name for its charts by the new name', async () => {
+      render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')} environment={{origin: 'https://reader.example'}}/>);
+
+      const shown = await theWorkspacePart.followTheDeskLink();
+
+      expect(shown).toBe(`https://reader.example${chartPageAt('the-workspace', '?demos-charts=candles,price')}`);
+    });
   });
 
   test('should offer a messy desk to try, keeping the reader\'s other dials', async () => {
