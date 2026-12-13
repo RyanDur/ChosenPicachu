@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {CandlesFigure} from './CandlesFigure';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
-import {Verdict} from '../../Exhibit';
+import {ResultLine, Verdict} from '../../Exhibit';
 import {barDepth} from '../bar-depth';
 import {sideOf} from '../sides';
 import {handDrawnCandles} from './hand-drawn-candles';
@@ -115,7 +115,7 @@ export const DrawnCandles: FC = () => {
     <CandlesFigure/>
     <HtmlListing/>
     <ShapeCssListing/>
-    <p className="caption ink"><strong className="bold">Script:</strong> {scriptInTenths}</p>
+    <ResultLine label="Script:">{scriptInTenths}</ResultLine>
     <WorkingCode paths={['src/pages/Demos/Charts/Candles/candle-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
     <Verdict>{`${buckets.length} buckets, ${buckets.length} candles.`
       + (allDrawn ? '' : ' Add a bucket, and every candle slides to its new place and size.')}</Verdict>

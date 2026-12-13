@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
-import {paragraphOpening, paragraphReading} from '@__test_support/paragraph';
+import {paragraphReading} from '@__test_support/paragraph';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {connectionChoice} from './connection-choice';
 
@@ -20,15 +20,14 @@ export const groupTradesIntoBuckets = {
     await thePart();
     return paragraphReading(paragraph);
   },
-  opensWith: async (opening: RegExp): Promise<HTMLElement> => {
-    await thePart();
-    return paragraphOpening(opening);
-  },
   result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^\d+ trades? so far, in /),
   liveRegionsCounting: async (): Promise<HTMLElement[]> => within(await theExhibit()).queryAllByRole('status')
     .filter(region => /trades? so far/.test(region.textContent ?? '')),
   whatTheFeedKept: async (): Promise<HTMLElement> =>
     within(await thePart()).getByRole('status', {name: 'what the feed kept'}),
+  theCss: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: 'The CSS:'}),
+  inThisDrawing: async (): Promise<HTMLElement> =>
+    within(await theExhibit()).getByRole('status', {name: 'In this drawing:'}),
   choose: async (pill: 'open' | 'closed'): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: pill})),
   bringTheNextMessage: async (times = 1): Promise<void> =>

@@ -7,7 +7,7 @@ import {ThePart} from '@pages/Demos/the-part';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
-import {Exhibit, ExhibitFoot, Verdict} from '../../Exhibit';
+import {Exhibit, ExhibitFoot, ResultLine, Verdict} from '../../Exhibit';
 import {chartsBook} from '../charts-book';
 import {chartKinds} from '../chart-kinds';
 import {chartsBookPlace} from '../place-in-the-book';
@@ -221,8 +221,8 @@ const DrawnByHand: FC = () => {
     <LineFigure/>
     <HtmlListing/>
     <CssListing/>
-    <p className="caption ink"><strong className="bold">Script:</strong> a few lines work out every number above from
-      the closes, each time a bucket is added. The listing shows what they wrote for the buckets drawn now.</p>
+    <ResultLine label="Script:">a few lines work out every number above from the closes, each time a bucket is
+      added. The listing shows what they wrote for the buckets drawn now.</ResultLine>
     <WorkingCode paths={[
       'src/pages/Demos/Charts/DrawTheChart/hand-drawn.ts',
       'src/pages/Demos/Charts/DrawTheChart/printed.ts',
