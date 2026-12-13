@@ -76,7 +76,7 @@ test('a reader reads the link to their desk, and it is the address they are on',
   await expect(chartsPage(page).linkToThisDesk).toHaveText(page.url());
 });
 
-test('a reader opens a desk saved with the old name for its charts, and its link never shows the old name', async ({page}) => {
+test('a reader opens a desk saved with the old name for its charts, and its link shows the new name once the page is ready', async ({page}) => {
   const saved = 'demos/charts/the-workspace/?charts=candles,price';
   const script = hydration(page);
   await script.holdBack(saved);
