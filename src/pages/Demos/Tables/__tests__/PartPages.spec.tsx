@@ -660,12 +660,18 @@ describe('the tables tab’s parts, each on its own page', () => {
 
       expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
         ['Tables/LiveTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/LiveTableInItsWorld.tsx'],
+        ['Tables/TradesHeldByTheStore.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TradesHeldByTheStore.tsx'],
+        ['Tables/theTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/theTradesHeld.ts'],
+        ['Tables/useTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useTradesHeld.ts'],
+        ['Tables/tradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesHeld.ts'],
+        ['Tables/TableWindow.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableWindow.tsx'],
         ['LiveTable/LiveTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/LiveTable.tsx'],
         ['Recipe/TradePath.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.tsx'],
         ['Recipe/tradePathStepLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathStepLook.ts'],
         ['Recipe/tradePathNameLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathNameLook.ts'],
         ['Recipe/tradePathSaysLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathSaysLook.ts'],
         ['Builds/trade-path-said.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/trade-path-said.ts'],
+        ['Tables/TradesHeldSaid.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TradesHeldSaid.tsx'],
         ['StillTable/headerCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/headerCellLook.ts'],
         ['StillTable/rowHeaderLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/rowHeaderLook.ts'],
         ['StillTable/numberCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberCellLook.ts'],
@@ -689,6 +695,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Market/counts.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/counts.ts'],
         ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
         ['Tables/ticking.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/ticking.css'],
+        ['Tables/TableWindow.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableWindow.css'],
         ['Recipe/TradePath.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.css'],
         ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
       ]);
@@ -699,6 +706,20 @@ describe('the tables tab’s parts, each on its own page', () => {
       render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
       expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
+        ['Tables/LiveTableInItsWorld.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/LiveTableInItsWorld.tsx'],
+        ['Tables/TradesHeldByTheFrame.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TradesHeldByTheFrame.tsx'],
+        ['Tables/theTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/theTradesHeld.ts'],
+        ['Tables/useTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useTradesHeld.ts'],
+        ['Tables/tradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesHeld.ts'],
+        ['Tables/tradesHeldMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesHeldMessage.ts'],
+        ['Tables/tradesAskedMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesAskedMessage.ts'],
+        ['Tables/TableWindow.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableWindow.tsx'],
+        ['Recipe/TradePath.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.tsx'],
+        ['Recipe/tradePathStepLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathStepLook.ts'],
+        ['Recipe/tradePathNameLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathNameLook.ts'],
+        ['Recipe/tradePathSaysLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/tradePathSaysLook.ts'],
+        ['Builds/trade-path-said.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/trade-path-said.ts'],
+        ['Tables/TradesHeldSaid.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TradesHeldSaid.tsx'],
         ['Vanilla/live-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/live-table.html'],
         ['Vanilla/live.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/live.main.ts'],
         ['Vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/LiveTable/Vanilla/fill.ts'],
@@ -719,6 +740,8 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Builds/market-trouble.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-trouble.ts'],
         ['Builds/still-table.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/still-table.css'],
         ['Tables/ticking.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/ticking.css'],
+        ['Tables/TableWindow.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableWindow.css'],
+        ['Recipe/TradePath.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.css'],
         ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
       ]);
     });

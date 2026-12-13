@@ -34,6 +34,16 @@ import stillSnapshotPath from './Builds/StillTable/snapshot.ts?path';
 import tableSnapshotPath from './Builds/StillTable/table-snapshot.ts?path';
 import useTableSnapshotPath from './Builds/StillTable/useTableSnapshot.ts?path';
 import inItsWorldPath from './LiveTableInItsWorld.tsx?path';
+import tradesHeldByTheStorePath from './TradesHeldByTheStore.tsx?path';
+import tradesHeldByTheFramePath from './TradesHeldByTheFrame.tsx?path';
+import theTradesHeldPath from './theTradesHeld.ts?path';
+import useTradesHeldPath from './useTradesHeld.ts?path';
+import tradesHeldPath from './tradesHeld.ts?path';
+import tradesHeldMessagePath from './tradesHeldMessage.ts?path';
+import tradesAskedMessagePath from './tradesAskedMessage.ts?path';
+import tableWindowPath from './TableWindow.tsx?path';
+import tableWindowCssPath from './TableWindow.css?path';
+import tradesHeldSaidPath from './TradesHeldSaid.tsx?path';
 import liveTableSource from './Builds/LiveTable/LiveTable.tsx?sample';
 import liveSnapshotSource from './Builds/LiveTable/useLiveSnapshot.ts?sample';
 import liveHtmlPath from './Builds/LiveTable/Vanilla/live-table.html?path';
@@ -207,13 +217,21 @@ const marketCode = [marketActionsSource.path, exchangePath, frameBatchSource.pat
   recentTradesPath, marketSliceSource.path, marketStoreSource.path, heldTradesSource.path, marketReadsSource.path,
   tradeTotalsSource.path, cellsPath, countsPath];
 
+const tradesHeldCode = [theTradesHeldPath, useTradesHeldPath, tradesHeldPath];
+
+const tradePathCode = [tradePathComponentPath, tradePathStepLookPath, tradePathNameLookPath, tradePathSaysLookPath,
+  tradePathSaidPath];
+
 const workingCode: Record<World, readonly string[]> = {
-  react: [inItsWorldPath, liveTableSource.path, tradePathComponentPath, tradePathStepLookPath,
-    tradePathNameLookPath, tradePathSaysLookPath, tradePathSaidPath, headerCellLookPath, rowHeaderLookPath,
-    numberCellLookPath, directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveSnapshotSource.path,
-    marketReadPath, stillSnapshotPath, ...marketCode, stillCssPath, tickingCssPath, tradePathCssPath, surfaceCss.path],
-  vanilla: [liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
-    marketRefusalPath, marketTroublePath, stillCssPath, tickingCssPath, surfaceCss.path]
+  react: [inItsWorldPath, tradesHeldByTheStorePath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
+    ...tradePathCode, tradesHeldSaidPath, headerCellLookPath, rowHeaderLookPath, numberCellLookPath,
+    directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveSnapshotSource.path, marketReadPath,
+    stillSnapshotPath, ...marketCode, stillCssPath, tickingCssPath, tableWindowCssPath, tradePathCssPath,
+    surfaceCss.path],
+  vanilla: [inItsWorldPath, tradesHeldByTheFramePath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
+    tableWindowPath, ...tradePathCode, tradesHeldSaidPath, liveHtmlPath, liveScriptPath, fillSource.path,
+    numberCellSource.path, ...marketCode, marketRefusalPath, marketTroublePath, stillCssPath, tickingCssPath,
+    tableWindowCssPath, tradePathCssPath, surfaceCss.path]
 };
 
 const TheCode: FC = () => {
