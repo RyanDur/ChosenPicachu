@@ -11,14 +11,6 @@ describe('the shares vocabulary', () => {
     expect(shares.grippedAt(0, 120).orNull()).toBeNull();
   });
 
-  it('folds each move into the increment since the last one', () => {
-    const grip = {fromX: 100, pxPerShare: 7};
-
-    const first = shares.soughtTrade(grip, 170, 0);
-    expect(first).toEqual({delta: 10, carried: 10});
-    expect(shares.soughtTrade(grip, 240, first.carried)).toEqual({delta: 10, carried: 20});
-  });
-
   it('floors a column at its header\'s padding, where its controls sit, when that is wider than the controls', () => {
     expect(shares.floorShare({controls: 48, padded: 66}, 800)).toBe(8.25);
   });

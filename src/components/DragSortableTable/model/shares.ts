@@ -98,11 +98,6 @@ const grippedAt = (width: number, clientX: number): Maybe<Grip> => {
   return pxPerShare ? some({fromX: clientX, pxPerShare}) : nothing();
 };
 
-const soughtTrade = (grip: Grip, clientX: number, carried: number): {delta: number; carried: number} => {
-  const share = sought(grip, clientX);
-  return {delta: share - carried, carried: share};
-};
-
 const arrowTrades: Record<string, number> = {ArrowRight: step, ArrowLeft: -step};
 
 type ArrowPress = {
@@ -139,7 +134,6 @@ export const shares = {
   wholePercent,
   resizeLabel,
   grippedAt,
-  soughtTrade,
   resizeArrows,
   resizeArrowLifted
 };
