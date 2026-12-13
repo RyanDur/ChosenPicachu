@@ -26,6 +26,10 @@
     }
 }
 
-.exhibit > :not(.button, .full-bleed) {
+.exhibit > :not(.button, .full-bleed, .little-window) {
     padding: var(--edge-room);
+}
+
+.exhibit > .little-window {
+    margin: var(--edge-room);
 }
