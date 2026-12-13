@@ -43,7 +43,7 @@ export const ChartDesk: FC = () => {
   const {seats, charts, absentKinds, add, remove, reorder} = useDesk();
   const [report, reportChanged] = useReducer(deskReport.reduce, charts, deskReport.quiet);
   if (deskReport.behind(report, charts)) {
-    reportChanged(deskReport.deskSeen(charts));
+    reportChanged(deskReport.seen(charts));
   }
   const reported = (words: string, onDesk: string): void => reportChanged(deskReport.reported(words, onDesk));
   const reportLabel = useId();
