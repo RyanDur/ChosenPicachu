@@ -4,6 +4,7 @@ import {useControls} from '../../Controls';
 import type {World} from '../../ReaderSettings';
 import {Term} from './Term';
 import sharesSource from '@components/DragSortableTable/model/shares.ts?sample';
+import modifiersSource from '@components/DragSortableTable/model/modifiers.ts?sample';
 import resizeSource from '@components/DragSortableTable/ResizeHandle.tsx?sample';
 import stateSource from '@components/DragSortableTable/model/table-state.ts?sample';
 import baseCss from '@components/DragSortableTable/Table.css?sample';
@@ -15,6 +16,7 @@ import frameResize from '../Frame/Vanilla/table/resize.ts?sample';
 import frameHandle from '../Frame/Vanilla/table/handle.ts?sample';
 import stillCss from '../Builds/still-table.css?sample';
 import widenedCss from '../Builds/WidenedColumnsTable/widened-columns.css?sample';
+import lostHoldSource from '@components/DragSortableTable/lostHold.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {tableParts} from '../part-pages';
 import {TheImplementation} from './steps';
@@ -158,7 +160,8 @@ const captureCodes: Record<World, ReactNode> = {
   react: <Codes>
     <Snippet label="TS" lines={[
       ...carve.unit(resizeSource, 'onPointerDown={(event'), lines.blank,
-      ...carve.unit(resizeSource, 'const followed')
+      ...carve.unit(resizeSource, 'const followed'), lines.blank,
+      ...carve.unit(lostHoldSource, 'const takeOver')
     ]}/>
     <GripWords/>
   </Codes>,
@@ -176,6 +179,9 @@ const gestureCodes: Record<World, ReactNode> = {
     <Snippet label="TS" lines={[
       ...carve.between(resizeSource, 'onPointerDown={(event', 'event.stopPropagation();'),
       lines.aside('// …the press measures; the bubbling stops here'), lines.blank,
+      ...carve.unit(modifiersSource, 'export type Modifiers'), lines.blank,
+      ...carve.unit(modifiersSource, 'const leftToTheBrowser'), lines.blank,
+      ...carve.unit(sharesSource, 'type ArrowPress'), lines.blank,
       ...carve.unit(sharesSource, 'const resizeArrows'), lines.blank,
       ...carve.between(resizeSource, 'onKeyDown={shares.resizeArrows(traded)}', 'onKeyDown={shares.resizeArrows(traded)}'),
       lines.aside('// the column drag above never gets the press')
@@ -185,6 +191,9 @@ const gestureCodes: Record<World, ReactNode> = {
     <Snippet label="TS" lines={[
       ...carve.between(frameHandle, "handle.addEventListener('pointerdown', event => {", 'event.stopPropagation();'),
       lines.aside('// …the press measures; the bubbling stops here'), lines.blank,
+      ...carve.unit(modifiersSource, 'export type Modifiers'), lines.blank,
+      ...carve.unit(modifiersSource, 'const leftToTheBrowser'), lines.blank,
+      ...carve.unit(sharesSource, 'type ArrowPress'), lines.blank,
       ...carve.unit(sharesSource, 'const resizeArrows'), lines.blank,
       ...carve.unit(frameHandle, "handle.addEventListener('keydown'"),
       lines.aside('// the column drag above never gets the press')
