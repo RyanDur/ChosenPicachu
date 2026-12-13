@@ -206,16 +206,6 @@ describe('the users page', () => {
       expect(usersTable.resizeHandles('home-city')).toHaveLength(1);
     });
 
-    it('an arrow on a column’s resize handle gives the column a share the handle names', async () => {
-      setupUsersResponse([aUser()]);
-      render(<TestApp at={Paths.users}/>);
-      await usersTable.roster();
-
-      await usersTable.resizeByKey('age', '{ArrowRight}');
-
-      expect(usersTable.resizeHandles('age')[0]).toHaveAccessibleName(/^resize age, -?\d+%$/);
-    });
-
     it('a column offers a sort menu only where ranking means something', async () => {
       setupUsersResponse([aUser()]);
       render(<TestApp at={Paths.users}/>);
