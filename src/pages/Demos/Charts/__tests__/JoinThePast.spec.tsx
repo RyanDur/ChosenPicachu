@@ -256,6 +256,15 @@ describe('what the part tells the reader', () => {
       + 'join has something to drop.');
   });
 
+  test('should be heard once for a fetch choice, through what the drawing shows alone', async () => {
+    render(<TestApp at={thePastPage}/>);
+    await joinThePast.inThisDrawing();
+
+    await joinThePast.choose('not fetched yet');
+
+    expect(await joinThePast.statuses()).toEqual([await joinThePast.announced()]);
+  });
+
   test('with the past not fetched yet, says only the live trades in the drawing are made up', async () => {
     render(<TestApp at={notFetchedYet}/>);
 

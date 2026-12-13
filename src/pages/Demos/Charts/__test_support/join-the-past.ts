@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
 import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
 import {connectionChoice} from './connection-choice';
+import {labeledLines} from '@pages/Demos/__test_support';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The past, then the live trades'});
 
@@ -27,8 +28,8 @@ export const joinThePast = {
   whatTheFeedKept: async (): Promise<HTMLElement> =>
     within(await thePart()).getByRole('status', {name: 'what the feed kept'}),
   says: async (sentence: string): Promise<HTMLElement> => within(await thePart()).getByText(sentence),
-  inThisDrawing: async (): Promise<HTMLElement> =>
-    within(await theExhibit()).getByRole('status', {name: 'In this drawing:'}),
+  inThisDrawing: async (): Promise<HTMLElement> => labeledLines.shown(await theExhibit(), 'In this drawing:'),
+  statuses: async (): Promise<HTMLElement[]> => within(await theExhibit()).getAllByRole('status'),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('link', {name: link})),
   choose: async (pill: 'not fetched yet' | 'fetched' | 'open' | 'closed'): Promise<void> =>
