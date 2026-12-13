@@ -109,10 +109,10 @@ describe('the story part 6 builds', () => {
       tradeHistoryKeepsQuiet();
       render(<TestApp at={moveAColumn}/>);
 
-      expect(await storyBuilt.inOrderAround('A column the trader can move', theStory)).toEqual([
+      expect(await storyBuilt.inOrderAround('A column that moves while the numbers keep arriving', theStory)).toEqual([
         theStory,
         'How we will know it is done',
-        'A column the trader can move',
+        'A column that moves while the numbers keep arriving',
         'What we put in front of the trader'
       ]);
     });

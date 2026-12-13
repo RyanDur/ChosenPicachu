@@ -295,8 +295,8 @@ export const StillTablePart: FC = () => <>
     </fieldset>
     <StillTableAsChosen/><TheCode/>
     <WhatTheColumnsDid/>
-    <ExhibitFoot><strong className="bold">{`${stillExhibitName}.`}</strong> Headers on both axes, columns sized by
-      their numbers or dealt by the style sheet, and numbers from the exchange or a made-up set.</ExhibitFoot>
+    <ExhibitFoot><strong className="bold">{`${stillExhibitName}.`}</strong> Headers on both axes, and columns sized
+      by what is in them or dealt by the style sheet.</ExhibitFoot>
   </Exhibit>
   <WhatWePutInFrontOfTheTrader/>
 </>;

@@ -92,7 +92,7 @@ const placeOf = (terms: readonly string[], label: string): number => {
 const toldLineIn = (page: Page, exhibit: string, terms: readonly string[], label: string): Locator =>
   page.getByRole('region', {name: exhibit}).getByRole('definition').nth(placeOf(terms, label));
 
-const toldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A column the trader can move', columnToldTerms, label);
+const toldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A column that moves while the numbers keep arriving', columnToldTerms, label);
 
 const movedRowsToldLine = (page: Page, label: string): Locator =>
   toldLineIn(page, 'A row the trader can put on top', movedRowsToldTerms, label);
