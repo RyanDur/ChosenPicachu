@@ -43,7 +43,10 @@ describe('the live table on its part', () => {
     tradeHistoryAnswers([]);
     render(<TestApp at={theLivePart}/>);
 
-    expect(await screen.findByRole('figure', {name: /^The table · /})).not.toContainElement(await tradePath.found());
+    const path = await tradePath.found();
+    const tableWindow = await screen.findByRole('figure', {name: /^The table · /});
+
+    expect(path.compareDocumentPosition(tableWindow)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   test('should show the vanilla table in a window whose bar says what its colors mean', async () => {
@@ -59,7 +62,9 @@ describe('the live table on its part', () => {
 
     const path = await tradePath.found();
 
-    expect(await screen.findByRole('figure', {name: /^The table · /})).not.toContainElement(path);
+    const tableWindow = await screen.findByRole('figure', {name: /^The table · /});
+
+    expect(path.compareDocumentPosition(tableWindow)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(path).toHaveTextContent('waiting for the first trade');
   });
 
