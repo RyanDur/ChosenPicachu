@@ -42,6 +42,8 @@ import tradesHeldPath from './tradesHeld.ts?path';
 import tradesHeldMessagePath from './tradesHeldMessage.ts?path';
 import tradesAskedMessagePath from './tradesAskedMessage.ts?path';
 import tableFramePath from './Frame/TableFrame.tsx?path';
+import hearsTheFramePath from './Frame/HearsTheFrame.tsx?path';
+import frameHeardChangePath from './Frame/frame-heard-change.ts?path';
 import frameHeardPath from './Frame/frame-heard.ts?path';
 import tableWindowPath from './TableWindow.tsx?path';
 import tableWindowCssPath from './TableWindow.css?path';
@@ -237,9 +239,10 @@ const workingCode: Record<World, readonly string[]> = {
     stillSnapshotPath, ...marketCode, stillCssPath, tickingCssPath, tableWindowCssPath, tradePathCssPath,
     surfaceCss.path],
   vanilla: [inItsWorldPath, tradesHeldByTheFramePath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
-    tableFramePath, frameHeardPath, tableWindowPath, ...tradePathCode, tradesHeldSaidPath, liveHtmlPath,
-    liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode, marketRefusalPath, marketTroublePath,
-    stillCssPath, tickingCssPath, tableWindowCssPath, tradePathCssPath, surfaceCss.path]
+    tableFramePath, hearsTheFramePath, frameHeardChangePath, frameHeardPath, tableWindowPath, ...tradePathCode,
+    tradesHeldSaidPath, liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
+    marketRefusalPath, marketTroublePath, stillCssPath, tickingCssPath, tableWindowCssPath, tradePathCssPath,
+    surfaceCss.path]
 };
 
 const TheCode: FC = () => {
