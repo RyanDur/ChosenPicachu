@@ -2,7 +2,8 @@ import {FC} from 'react';
 import {useTableTold} from './useTableTold';
 import {rowsTold} from './rows-told';
 import {useRowsTold} from './useRowsTold';
-import {ArrangementHeld} from './ArrangementHeld';
+import {ResultNote} from '../Exhibit';
+import {arrangementLabel} from './arrangementLabel';
 
 export const ColumnsAndRowsHeld: FC = () =>
-  <ArrangementHeld>{rowsTold.heldWorded(useTableTold().arrangement)(useRowsTold())}</ArrangementHeld>;
+  <ResultNote label={arrangementLabel}>{rowsTold.heldWorded(useTableTold().arrangement)(useRowsTold())}</ResultNote>;
