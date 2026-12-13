@@ -13,4 +13,4 @@ const naming = (each: readonly string[]): schema.Decoder<string> => schema.strin
   return written;
 });
 
-export const addressedOrder = {namesIn, naming};
+export const addressedOrder = {namesIn, namesEachOnce, naming};

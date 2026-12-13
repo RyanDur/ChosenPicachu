@@ -1,9 +1,8 @@
 import * as schema from 'schemawax';
 import {Maybe, maybe} from '@ryandur/sand';
 import {ColumnWidths} from '@components/DragSortableTable/model';
-import {cells} from '../Market';
-
-const columns: readonly string[] = cells.measures.map(({name}) => name);
+import {addressedOrder} from './addressedOrder';
+import {columnOrder} from './columnOrder';
 
 const name = 'demos-shares';
 
@@ -18,21 +17,22 @@ const namedIn = (written: string): Named[] => written.split(',').map(pair => {
   return [column, Number(share)];
 });
 
-const namesEachOnce = (named: readonly Named[]): boolean =>
-  named.length === columns.length && columns.every(column => named.some(([found]) => found === column));
-
 const sumOf = (named: readonly Named[]): number => named.reduce((sum, [, share]) => sum + share, 0);
 
 const sharesFill = (named: readonly Named[]): boolean =>
   named.every(([, share]) => share > 0) && Math.abs(sumOf(named) - whole) <= roundingRoom;
 
+const namesEachColumnOnce = (named: readonly Named[]): boolean =>
+  addressedOrder.namesEachOnce(named.map(([column]) => column), columnOrder.columns);
+
 const refused = (written: string): never => {
-  throw new schema.DecoderError(`The address names a share for each of ${columns.join(', ')}, filling the table, not ${written}`);
+  throw new schema.DecoderError(
+    `The address names a share for each of ${columnOrder.columns.join(', ')}, filling the table, not ${written}`);
 };
 
 const decoder: schema.Decoder<string> = schema.string.andThen(written => {
   const named = namedIn(written);
-  return namesEachOnce(named) && sharesFill(named) ? written : refused(written);
+  return namesEachColumnOnce(named) && sharesFill(named) ? written : refused(written);
 });
 
 const sharesIn = (written: string): ColumnWidths => {
@@ -49,6 +49,6 @@ const readFrom = (search: string): Maybe<ColumnWidths> =>
 const toAHundredth = (share: number): number => Math.round(share * 100) / 100;
 
 const writtenFrom = (shares: ColumnWidths): string =>
-  columns.map(column => `${column}:${toAHundredth(shares[column])}`).join(',');
+  columnOrder.columns.map(column => `${column}:${toAHundredth(shares[column])}`).join(',');
 
 export const columnShares = {name, decoder, givenFrom, readFrom, writtenFrom};
