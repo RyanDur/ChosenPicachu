@@ -61,10 +61,6 @@
     @media (pointer: fine) {
       min-width: 74.6rem;
     }
-
-    .header-cell > .ellipsis {
-      display: block;
-    }
   }
 
   :where(.fancy-table:has(.menu-toggle)) {

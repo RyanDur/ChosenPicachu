@@ -25,10 +25,17 @@ const paddedWidth = (header: Element): number => {
     pixels(borderInlineEndWidth);
 };
 
-type HeaderRoom = {readonly controls: number; readonly padded: number};
+// scrollWidth rounds to the nearest pixel, so a laid-out name can need up to half a pixel more than it reports.
+const withRoundingRoom = (width: number): number => width && width + 1;
 
-const floorShare = ({controls, padded}: HeaderRoom, total: number): number =>
-  Math.max(controls, padded) / (total || 1) * 100;
+const nameWidth = (header: Element): number =>
+  Math.max(0, ...[...header.querySelectorAll(':scope > :not(button, menu)')]
+    .map(name => withRoundingRoom(name.scrollWidth)));
+
+type HeaderRoom = {readonly controls: number; readonly padded: number; readonly name: number};
+
+const floorShare = ({controls, padded, name}: HeaderRoom, total: number): number =>
+  Math.max(controls, padded + name) / (total || 1) * 100;
 
 const measuredFloors = (keys: readonly string[], table: HTMLTableElement): ColumnWidths => {
   const headers = [...table.querySelectorAll('thead th')];
@@ -36,7 +43,9 @@ const measuredFloors = (keys: readonly string[], table: HTMLTableElement): Colum
   return keys.reduce<ColumnWidths>((floors, key, at) => ({
     ...floors,
     [key]: maybe(headers[at])
-      .map(header => floorShare({controls: controlsWidth(header), padded: paddedWidth(header)}, total))
+      .map(header => floorShare({
+        controls: controlsWidth(header), padded: paddedWidth(header), name: nameWidth(header)
+      }, total))
       .orElse(0)
   }), {});
 };
