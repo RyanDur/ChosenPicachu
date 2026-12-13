@@ -143,6 +143,10 @@
   font-family: 'SF Mono', 'Fira Code', monospace;
 }
 
+.serif {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+
 .tracked {
   letter-spacing: 0.05em;
 }

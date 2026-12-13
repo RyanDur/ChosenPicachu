@@ -1,0 +1,13 @@
+.chess-club {
+  container: chess-club / inline-size;
+  inline-size: 100%;
+  padding-block-end: var(--base-x-2);
+
+  .chess-club-head {
+    padding: var(--base-x-1_5) var(--base-x-3);
+  }
+
+  .chess-club-mark {
+    margin: 0;
+  }
+}
