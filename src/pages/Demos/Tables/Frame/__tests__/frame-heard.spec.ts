@@ -25,7 +25,7 @@ describe('what the page has heard from the frame', () => {
   });
 
   test('forgets the rows it was told once the frame loads again', () => {
-    const heard = [frameHeardChange.rowsTold(rows), frameHeardChange.loaded()]
+    const heard = [frameHeardChange.rowsTold(rows), frameHeardChange.loaded(window)]
       .reduce(frameHeard.reduce, frameHeard.initial);
 
     expect(frameHeard.rowsIn(heard).orNull()).toBeNull();

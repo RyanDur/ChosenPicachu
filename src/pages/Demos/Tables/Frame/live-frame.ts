@@ -13,6 +13,5 @@ export const liveFrame = {
   movesColumns: true,
   movesRows: false,
   ordersRows: false,
-  resizesColumns: false,
-  carriesTrades: false
+  resizesColumns: false
 };
