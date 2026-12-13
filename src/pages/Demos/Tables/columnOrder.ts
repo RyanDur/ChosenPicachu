@@ -21,4 +21,4 @@ const readFrom = (search: string): readonly string[] =>
 
 const writtenFrom = (arranged: readonly string[]): string => arranged.filter(column => movable.includes(column)).join(',');
 
-export const columnOrder = {name, decoder, seatedFrom, readKnown, readFrom, writtenFrom};
+export const columnOrder = {name, columns, decoder, seatedFrom, readKnown, readFrom, writtenFrom};
