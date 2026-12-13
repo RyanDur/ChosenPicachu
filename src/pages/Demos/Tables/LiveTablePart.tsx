@@ -40,6 +40,7 @@ import liveHtmlPath from './Builds/LiveTable/Vanilla/live-table.html?path';
 import tradePathSaidPath from './Builds/trade-path-said.ts?path';
 import tradePathCssPath from './Recipe/TradePath.css?path';
 import tradePathComponentPath from './Recipe/TradePath.tsx?path';
+import tradePathStepsPath from './Recipe/TradePathSteps.tsx?path';
 import tradePathStepLookPath from './Recipe/tradePathStepLook.ts?path';
 import tradePathNameLookPath from './Recipe/tradePathNameLook.ts?path';
 import tradePathSaysLookPath from './Recipe/tradePathSaysLook.ts?path';
@@ -186,8 +187,8 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const fill =')}/></PieceCode>
       <PieceNote when="Runs once, when the frame loads. What it subscribes runs each time the state changes.">The frame
         builds a store of its own over a socket of its own. Each time the state changes, it writes the rows, tells
-        the path what the delivery changed, and says under the table when the feed stopped or the market refused the
-        recent past.</PieceNote>
+        its page what the delivery changed, for the path above the window, and says under the table when the feed
+        stopped or the market refused the recent past.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
@@ -208,13 +209,12 @@ const marketCode = [marketActionsSource.path, exchangePath, frameBatchSource.pat
   tradeTotalsSource.path, cellsPath, countsPath];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [inItsWorldPath, liveTableSource.path, tradePathComponentPath, tradePathStepLookPath, tradePathNameLookPath,
-    tradePathSaysLookPath, tradePathSaidPath, headerCellLookPath, rowHeaderLookPath, numberCellLookPath,
-    directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveSnapshotSource.path, marketReadPath,
-    stillSnapshotPath, ...marketCode, stillCssPath, tickingCssPath, tradePathCssPath, surfaceCss.path],
+  react: [inItsWorldPath, liveTableSource.path, tradePathComponentPath, tradePathStepsPath, tradePathStepLookPath,
+    tradePathNameLookPath, tradePathSaysLookPath, tradePathSaidPath, headerCellLookPath, rowHeaderLookPath,
+    numberCellLookPath, directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveSnapshotSource.path,
+    marketReadPath, stillSnapshotPath, ...marketCode, stillCssPath, tickingCssPath, tradePathCssPath, surfaceCss.path],
   vanilla: [liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
-    marketRefusalPath, marketTroublePath, tradePathSaidPath, stillCssPath, tickingCssPath, tradePathCssPath,
-    surfaceCss.path]
+    marketRefusalPath, marketTroublePath, stillCssPath, tickingCssPath, surfaceCss.path]
 };
 
 const TheCode: FC = () => {
@@ -223,9 +223,9 @@ const TheCode: FC = () => {
     <WorldDial/>
     {scriptPieces[world]}
     {stylePieces}
-    {world === 'vanilla' && <p className="paragraph">HTML: as part 4 left it, but for the table’s name, the path of a
-      trade above it, and the caption between them. The cells hold a dash until the first numbers are written, and
-      the HTML says nothing about which way a number moved.</p>}
+    {world === 'vanilla' && <p className="paragraph">HTML: as part 4 left it, but for the table’s name. The cells hold
+      a dash until the first numbers are written, and the HTML says nothing about which way a number moved. The path
+      of a trade and the bar’s words are the page’s, above the frame.</p>}
     <WorkingCode paths={workingCode[world]}/>
   </>;
 };

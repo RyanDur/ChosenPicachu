@@ -11,6 +11,7 @@ import {ticked} from '../__test_support/ticked';
 import {storyBuilt, tablesTab} from '@pages/Demos/Tables/__test_support';
 
 const theLivePart = demosAt('tables/the-live-table-and-the-store', '?demos-world=react');
+const theVanillaPart = demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla');
 const refusal = 'The market didn’t answer. Reload to try again.';
 const now = 1700000000000;
 
@@ -24,9 +25,42 @@ const theLivePartStreaming = async () => {
 
 describe('the live table on its part', () => {
   test('should show the path of a trade in the vanilla world before its frame stands', async () => {
-    render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
+    render(<TestApp at={theVanillaPart}/>);
 
     expect(await tradePath.found()).toBeInTheDocument();
+  });
+
+  test('should show the table in a window whose bar says what its colors mean', async () => {
+    tradeHistoryAnswers([]);
+    render(<TestApp at={theLivePart}/>);
+
+    expect(await screen.findByRole('figure',
+      {name: 'The table · a number the newest trade raised is green, and one it lowered is orange'}))
+      .toContainElement(await stillTable.found());
+  });
+
+  test('should show the path of a trade before the table’s window', async () => {
+    tradeHistoryAnswers([]);
+    render(<TestApp at={theLivePart}/>);
+
+    expect(await screen.findByRole('figure', {name: /^The table · /})).not.toContainElement(await tradePath.found());
+  });
+
+  test('should show the vanilla table in a window whose bar says what its colors mean', async () => {
+    render(<TestApp at={theVanillaPart}/>);
+
+    expect(await screen.findByRole('figure',
+      {name: 'The table · a number the newest trade raised is green, and one it lowered is orange'}))
+      .toContainElement(await stillTable.found());
+  });
+
+  test('should show the vanilla path of a trade before the table’s window, waiting for the first trade', async () => {
+    render(<TestApp at={theVanillaPart}/>);
+
+    const path = await tradePath.found();
+
+    expect(await screen.findByRole('figure', {name: /^The table · /})).not.toContainElement(path);
+    expect(path).toHaveTextContent('waiting for the first trade');
   });
 
   test('should fill its numbers from the market’s recent trades', async () => {
