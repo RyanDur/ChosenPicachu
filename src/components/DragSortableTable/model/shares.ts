@@ -1,4 +1,5 @@
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {arrows} from './arrows';
 const SLIMMEST = 5;
 
 export type ColumnWidths = Readonly<Record<string, number>>;
@@ -109,12 +110,10 @@ type ArrowPress = {
   preventDefault: () => void; stopPropagation: () => void;
 };
 
-const leftToTheBrowser = ({altKey, metaKey, ctrlKey}: ArrowPress): boolean => altKey || metaKey || ctrlKey;
-
 const resizeArrows = (trade: (delta: number) => void) =>
   (event: ArrowPress): void => {
     const delta = arrowTrades[event.key];
-    if (has(delta) && not(leftToTheBrowser(event))) {
+    if (has(delta) && not(arrows.leftToTheBrowser(event))) {
       event.preventDefault();
       event.stopPropagation();
       trade(delta);
