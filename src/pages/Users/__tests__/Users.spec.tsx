@@ -287,7 +287,7 @@ describe('the users page', () => {
       await usersTable.clone(profile.fullName(aiko));
 
       await waitFor(() => expect(appAddress.shown())
-        .toBe(`${Paths.users}?demos-world=vanilla&${createSearchParams({id: aiko.id})}`));
+        .toBe(`${Paths.users}?demos-world=vanilla&${createSearchParams({'users-id': aiko.id})}`));
     });
 
     it('Edit carries everything else the address holds', async () => {
@@ -299,7 +299,25 @@ describe('the users page', () => {
       await usersTable.edit(profile.fullName(kai));
 
       await waitFor(() => expect(appAddress.search())
-        .toHaveTextContent(`?demos-world=vanilla&${createSearchParams({id: kai.id, mode: 'edit'})}`));
+        .toHaveTextContent(`?demos-world=vanilla&${createSearchParams({'users-id': kai.id, 'users-mode': 'edit'})}`));
+    });
+
+    it('an address saved with the old names for the user and the mode reads with the new names', async () => {
+      const kai = aUser();
+      setupUsersResponse([kai]);
+      render(<TestApp at={`${Paths.users}?${createSearchParams({id: kai.id, mode: 'edit'})}`}/>);
+
+      await waitFor(() => expect(appAddress.search())
+        .toHaveTextContent(`?${createSearchParams({'users-id': kai.id, 'users-mode': 'edit'})}`));
+    });
+
+    it('an address saved with the old names for the user and the mode opens that user to edit', async () => {
+      const kai = aUser();
+      setupUsersResponse([kai]);
+      render(<TestApp at={`${Paths.users}?${createSearchParams({id: kai.id, mode: 'edit'})}`}/>);
+      await usersTable.roster();
+
+      expect(userForm.updateButtonIfAny()).toBeVisible();
     });
 
     it('Add New User from a person open to view opens an empty form to add', async () => {
@@ -515,7 +533,7 @@ describe('the users page', () => {
 
     it('canceling an edit returns to viewing the user', async () => {
       await userForm.cancel();
-      expect(appAddress.shown()).toContain('mode=view');
+      expect(appAddress.shown()).toContain('users-mode=view');
     });
 
     test('canceling an edit shows the user as stored', async () => {
