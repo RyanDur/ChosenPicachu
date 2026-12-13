@@ -2,7 +2,7 @@ import {maybe, Maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {TableTold} from '../table-told';
 import {RowsTold} from '../rows-told';
-import {TradesHeld, tradesHeld} from '../tradesHeld';
+import {TradesHeld} from '../tradesHeld';
 import {FrameHeardChange} from './frame-heard-change';
 
 type TableHeard =
@@ -40,7 +40,7 @@ const toldIn = ({table}: FrameHeard): Maybe<TableTold> => unions.someCaseOf(tabl
 
 const rowsIn = ({rows}: FrameHeard): Maybe<RowsTold> => maybe(rows);
 
-const tradesIn = ({trades}: FrameHeard): TradesHeld => maybe(trades).orElse(tradesHeld.noneYet);
+const tradesIn = ({trades}: FrameHeard): Maybe<TradesHeld> => maybe(trades);
 
 type FrameHeardModule = {
   initial: FrameHeard;
@@ -48,7 +48,7 @@ type FrameHeardModule = {
   hasStood: (heard: FrameHeard) => boolean;
   toldIn: (heard: FrameHeard) => Maybe<TableTold>;
   rowsIn: (heard: FrameHeard) => Maybe<RowsTold>;
-  tradesIn: (heard: FrameHeard) => TradesHeld;
+  tradesIn: (heard: FrameHeard) => Maybe<TradesHeld>;
 };
 
 export const frameHeard: FrameHeardModule = {initial, reduce, hasStood, toldIn, rowsIn, tradesIn};
