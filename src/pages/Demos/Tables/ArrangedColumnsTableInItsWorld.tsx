@@ -3,7 +3,7 @@ import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {ArrangedColumnsTable} from './Builds/ArrangedColumnsTable';
 import {arrangedColumnsFrame} from './Builds/ArrangedColumnsTable/Vanilla';
-import {AfterTheFrame, HearsTheFrame, TableFrame, TableFrameSource} from './Frame';
+import {AfterTheFrame, HearsTheFrame, TableFrame, TableFrameSource, UntilTheFrameStands} from './Frame';
 import {TheReadersChoices} from './theReadersChoices';
 import {useReadersChoices} from './useReadersChoices';
 
@@ -13,8 +13,10 @@ export const ArrangedColumnsTableInItsWorld: FC<PropsWithChildren> = ({children}
     react: () => <ArrangedColumnsTable>{children}</ArrangedColumnsTable>,
     vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={arrangedColumnsFrame}>
       <HearsTheFrame>
-        <TableFrame><ArrangedColumnsTable>{children}</ArrangedColumnsTable></TableFrame>
-        <AfterTheFrame>{children}</AfterTheFrame>
+        <TableFrame>
+          <UntilTheFrameStands><ArrangedColumnsTable>{children}</ArrangedColumnsTable></UntilTheFrameStands>
+          <AfterTheFrame>{children}</AfterTheFrame>
+        </TableFrame>
       </HearsTheFrame>
     </TableFrameSource></TheReadersChoices>
   });

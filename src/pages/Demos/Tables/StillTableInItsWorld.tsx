@@ -3,7 +3,7 @@ import {useControls} from '../Controls';
 import {numberSets, TableSnapshot, StillTable, useTableSnapshot} from './Builds/StillTable';
 import {marketRefusal} from './Builds';
 import {stillTableFrame} from './Builds/StillTable/Vanilla';
-import {TableFrame, TableFrameSource} from './Frame';
+import {TableFrame, TableFrameSource, UntilTheFrameStands} from './Frame';
 import {useMarketSnapshot} from './useMarketSnapshot';
 import {useChosenForTheTable} from './useChosenForTheTable';
 import {dials} from '../ReaderSettings';
@@ -23,5 +23,7 @@ const ReactStillTable: FC = () => {
 
 export const StillTableInItsWorld: FC = () => dials.world(useControls().world, {
   react: () => <ReactStillTable/>,
-  vanilla: () => <TableFrameSource value={stillTableFrame}><TableFrame><StillTable/></TableFrame></TableFrameSource>
+  vanilla: () => <TableFrameSource value={stillTableFrame}>
+    <TableFrame><UntilTheFrameStands><StillTable/></UntilTheFrameStands></TableFrame>
+  </TableFrameSource>
 });
