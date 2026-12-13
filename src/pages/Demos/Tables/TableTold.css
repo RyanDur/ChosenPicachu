@@ -2,12 +2,12 @@
   margin-block-start: var(--base-x-2);
 }
 
-:is(.exhibit:has(> .table-frame), .table-window) {
-  > .paragraph:has(+ .paragraph) {
+:is(.exhibit, .table-window) {
+  > .told:has(+ .told) {
     padding-block-end: 0;
   }
 
-  > .paragraph + .paragraph {
+  > .told + .told {
     padding-block-start: 0;
   }
 }

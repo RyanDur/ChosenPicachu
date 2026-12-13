@@ -7,7 +7,7 @@ import {MoveReported} from './MoveReported';
 import './TableTold.css';
 
 export const TableTold: FC = () => <>
-  <ResultNote label={arrangementLabel}>{useTableTold().arrangement.join(', ')}</ResultNote>
+  <ResultNote className="told" label={arrangementLabel}>{useTableTold().arrangement.join(', ')}</ResultNote>
   <MeasuredAtAColumnGrab/>
   <MoveReported/>
 </>;
