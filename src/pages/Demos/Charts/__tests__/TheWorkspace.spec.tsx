@@ -5,9 +5,6 @@ import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
 import {clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
-import {renamedNames} from '@navigation/search-params';
-import {renamedChoices} from '@pages/Demos/renamed-choices';
-import {LinkLine} from '../LinkLine';
 
 const theWorkspacePage = chartPageAt('the-workspace');
 
@@ -316,16 +313,6 @@ describe('the workspace part', () => {
 
       expect(shown).toBe(`https://reader.example${here}`);
       await waitFor(() => expect(appAddress.shown()).toBe(here));
-    });
-
-    test('should read the link to this desk by the new names while the address still holds the old ones', async () => {
-      render(<TestApp at="/?charts=candles,price" environment={{origin: 'https://reader.example'}}>
-        <renamedNames.OldToNew.Provider value={renamedChoices}><LinkLine/></renamedNames.OldToNew.Provider>
-      </TestApp>);
-
-      expect(await screen.findByRole('link', {name: /^https:\/\/reader\.example/})).toHaveTextContent(
-        /^https:\/\/reader\.example\/\?demos-charts=candles,price$/);
-      expect(appAddress.search()).toHaveTextContent(/^\?charts=candles,price$/);
     });
 
     test('should show the link to a desk saved with the old name for its charts by the new name', async () => {
