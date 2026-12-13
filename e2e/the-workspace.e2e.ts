@@ -43,12 +43,12 @@ test('a reader adds a chart, and the Back line counts the address the desk left'
   await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
   await siteFrame(page).hydrated();
   await expect(chartsPage(page).backLine)
-    .toHaveText('Back: no earlier address yet. Change the desk, then press Back.');
+    .toHaveText('Back: no earlier desk yet. Change the desk, then press Back.');
 
   await chartsPage(page).adder.click();
   await chartsPage(page).chartToAdd('Pie').click();
 
-  await expect(chartsPage(page).backLine).toHaveText('Back: 1 earlier address to go back to. An add, a removal, a move '
+  await expect(chartsPage(page).backLine).toHaveText('Back: 1 earlier desk to go back to. An add, a removal, a move '
     + 'with the arrow keys and a chosen period each leave one. A drag leaves none.');
 });
 
