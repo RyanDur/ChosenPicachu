@@ -200,8 +200,9 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       ...carve.between(stillCss, '@container table-room (width <= 600px)', '    }'), lines.plain('}')
     ]}/></PieceCode>
     <PieceNote when="Never changes.">Where the words sit in each cell: the room around them, the height of the header
-      row, and the lookbacks against the start of their column. On a narrow screen the cells keep less
-      room.</PieceNote>
+      row, and the lookbacks against the start of their column. When the box that holds the table is 600px wide or
+      narrower, the cells keep less room. The step asks that box, not the screen, so the table reads the same in either
+      world.</PieceNote>
   </Piece>
 </AnnotatedListing>;
 
