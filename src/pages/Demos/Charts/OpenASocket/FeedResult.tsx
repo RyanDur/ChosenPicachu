@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {useControls} from '../../Controls';
-import {ResultLine} from '../../Exhibit';
+import {ResultLine, ResultNote} from '../../Exhibit';
 import {feed} from './feed';
 import {useFeed} from './useFeed';
 import {capWritten} from '@pages/Demos/Market';
@@ -15,7 +15,7 @@ export const FeedResult: FC = () => {
       page draws from.</p>
     <ResultLine label="How many we keep:">the newest {capWritten} trades. The feed never
       ends, and the page must not grow with it.</ResultLine>
-    <ResultLine label="In this drawing:">the messages are made up, and some are wrong on purpose, so the checks have
-      something to drop. The built page connects to Coinbase.</ResultLine>
+    <ResultNote label="In this drawing:">the messages are made up, and some are wrong on purpose, so the checks have
+      something to drop. The built page connects to Coinbase.</ResultNote>
   </>;
 };

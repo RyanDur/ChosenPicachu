@@ -126,6 +126,12 @@ describe('the connection', () => {
 });
 
 describe('what a screen reader hears', () => {
+  test('nothing of what the drawing stands in for', async () => {
+    render(<TestApp at={theSocketPage}/>);
+
+    expect(await openASocket.inThisDrawing()).not.toHaveRole('status');
+  });
+
   test('nothing while the feed ticks by itself', async () => {
     render(<TestApp at={theSocketPage}/>);
     await openASocket.result();
