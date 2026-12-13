@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {paragraphOpening} from '@__test_support/paragraph';
-import {exhibitSamples, labeledLine} from '@pages/Demos/__test_support';
+import {exhibitSamples, labeledLines} from '@pages/Demos/__test_support';
 import {exhibitReads} from './exhibit-reads';
 
 type Step = '1 · A popover' | '2 · Anchor it' | '3 · A second placement';
@@ -12,7 +12,7 @@ const step = async (named: Step): Promise<HTMLElement> =>
   within(within(await exhibitRegion()).getByRole('group', {name: 'Build the menu'})).getByRole('radio', {name: named});
 
 export const menuBesideItsButton = {
-  tabOrder: async (): Promise<HTMLElement> => labeledLine(await exhibitRegion(), 'Tab order:'),
+  tabOrder: async (): Promise<HTMLElement> => labeledLines.shown(await exhibitRegion(), 'Tab order:'),
   step,
   stepsTo: async (named: Step): Promise<void> => userEvent.click(await step(named)),
   windowBar: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByText(/^The window/),

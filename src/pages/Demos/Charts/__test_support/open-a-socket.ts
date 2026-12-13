@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
 import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
 import {connectionChoice} from './connection-choice';
-import {labeledLine} from '@pages/Demos/__test_support';
+import {labeledLines} from '@pages/Demos/__test_support';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The messages, as they arrive'});
 
@@ -24,8 +24,8 @@ const radioNamed = async (name: ConnectionPill | ChecksPill): Promise<HTMLElemen
   within(await theExhibit()).getByRole('radio', {name});
 
 export const openASocket = {
-  inThisDrawing: async (): Promise<HTMLElement> => labeledLine(await theExhibit(), 'In this drawing:'),
-  howManyWeKeep: async (): Promise<HTMLElement> => labeledLine(await theExhibit(), 'How many we keep:'),
+  inThisDrawing: async (): Promise<HTMLElement> => labeledLines.shown(await theExhibit(), 'In this drawing:'),
+  howManyWeKeep: async (): Promise<HTMLElement> => labeledLines.shown(await theExhibit(), 'How many we keep:'),
   place: async (): Promise<HTMLElement> =>
     within(await thePart()).getByText(/^Charts · part /),
   messages: async (): Promise<string[]> => (await messagesIn()).map(message => message.textContent ?? ''),

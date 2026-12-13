@@ -4,7 +4,7 @@ import {outOfReadingOrder} from '@__test_support/reading-order';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
-import {clipboards, sessionEntries, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
+import {clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
 
 const theWorkspacePage = chartPageAt('the-workspace');
 
@@ -197,7 +197,7 @@ describe('the workspace part', () => {
 
     test('where the browser lists its history, should count only the desks Back reaches before another page', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
-      const navigation = sessionEntries(
+      const navigation = theWorkspacePart.sessionEntries(
         [`${desk}?demos-charts=candles`, 'https://reader.example/demos/charts/', desk, `${desk}?demos-charts=pie`], 3);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
@@ -208,7 +208,7 @@ describe('the workspace part', () => {
 
     test('where the browser lists an earlier address with the same desk, should not count it for Back', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/?demos-charts=pie';
-      const navigation = sessionEntries([desk, `${desk}&demos-world=vanilla`], 1);
+      const navigation = theWorkspacePart.sessionEntries([desk, `${desk}&demos-world=vanilla`], 1);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
       expect(await theWorkspacePart.lineLabeled('Back:'))
@@ -217,7 +217,7 @@ describe('the workspace part', () => {
 
     test('where the browser lists two earlier desks, should count both for Back', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
-      const navigation = sessionEntries([desk, `${desk}?demos-charts=price,pie`, `${desk}?demos-charts=pie`], 2);
+      const navigation = theWorkspacePart.sessionEntries([desk, `${desk}?demos-charts=price,pie`, `${desk}?demos-charts=pie`], 2);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
       expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 2 earlier addresses to go back to\. /);
@@ -225,7 +225,7 @@ describe('the workspace part', () => {
 
     test('where the browser lists one earlier address on this desk, should count it alone for Back', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
-      const navigation = sessionEntries([desk, `${desk}?demos-charts=pie`], 1);
+      const navigation = theWorkspacePart.sessionEntries([desk, `${desk}?demos-charts=pie`], 1);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
       expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 1 earlier address to go back to\. /);
@@ -233,7 +233,7 @@ describe('the workspace part', () => {
 
     test('where the browser lists no earlier address on this desk, should ask for a change first', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
-      const navigation = sessionEntries(['https://reader.example/demos/charts/', desk], 1);
+      const navigation = theWorkspacePart.sessionEntries(['https://reader.example/demos/charts/', desk], 1);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
       expect(await theWorkspacePart.lineLabeled('Back:'))

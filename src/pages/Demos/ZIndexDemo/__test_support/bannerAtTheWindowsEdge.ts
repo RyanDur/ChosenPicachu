@@ -1,6 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {exhibitSamples, labeledLineIfShown, labeledLineOnceShown} from '@pages/Demos/__test_support';
+import {exhibitSamples, labeledLines} from '@pages/Demos/__test_support';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
@@ -67,9 +67,9 @@ export const bannerAtTheWindowsEdge = {
     within(await exhibitRegion()).getByRole('status', {name: 'what the banner did'}),
   paragraphs: async (): Promise<string[]> => within(await exhibitRegion()).getAllByRole('paragraph')
     .map(({textContent}) => (textContent ?? '').replace(/\s+/g, ' ').trim()),
-  resultLine: async (label: ResultLabel): Promise<HTMLElement> => labeledLineOnceShown(await exhibitRegion(), label),
+  resultLine: async (label: ResultLabel): Promise<HTMLElement> => labeledLines.onceShown(await exhibitRegion(), label),
   missingResultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
-    labeledLineIfShown(await exhibitRegion(), label),
+    labeledLines.ifShown(await exhibitRegion(), label),
   marksInTheCss: async (): Promise<HTMLElement[]> =>
     exhibitSamples.marksIn(exhibitSamples.css(await exhibitRegion()).slice(0, 1))
 };
