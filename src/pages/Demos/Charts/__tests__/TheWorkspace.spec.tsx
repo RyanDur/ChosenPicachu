@@ -261,11 +261,11 @@ describe('the workspace part', () => {
         .toHaveTextContent(/^Back: no earlier desk yet\. Change the desk, then press Back\.$/);
     });
 
-    test('where the browser does not list its history, should say which changes leave an earlier address for Back', async () => {
+    test('where the browser does not list its history, should say which changes leave an earlier desk for Back', async () => {
       render(<TestApp at={theWorkspacePage}/>);
 
       expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(new RegExp('^Back: an add, a removal, a move '
-        + 'with the arrow keys and a chosen period each leave an earlier address to go back to\\. A drag leaves none\\.$'));
+        + 'with the arrow keys and a chosen period each leave an earlier desk to go back to\\. A drag leaves none\\.$'));
     });
 
     test('should give the link to this desk, which opens these charts in this order', async () => {
