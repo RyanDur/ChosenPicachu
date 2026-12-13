@@ -4,7 +4,7 @@ import {outOfReadingOrder} from '@__test_support/reading-order';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
-import {browserHistory, clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
+import {clipboards, sessionEntries, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
 
 const theWorkspacePage = chartPageAt('the-workspace');
 
@@ -191,7 +191,7 @@ describe('the workspace part', () => {
 
     test('where the browser lists its history, should count the earlier addresses on this desk for Back', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
-      const navigation = browserHistory(
+      const navigation = sessionEntries(
         [`${desk}?demos-charts=price`, 'https://reader.example/demos/charts/', desk, `${desk}?demos-charts=pie`], 3);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
@@ -202,7 +202,7 @@ describe('the workspace part', () => {
 
     test('where the browser lists one earlier address on this desk, should count it alone for Back', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
-      const navigation = browserHistory([desk, `${desk}?demos-charts=pie`], 1);
+      const navigation = sessionEntries([desk, `${desk}?demos-charts=pie`], 1);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
       expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 1 earlier address to go back to\. /);
@@ -210,7 +210,7 @@ describe('the workspace part', () => {
 
     test('where the browser lists no earlier address on this desk, should ask for a change first', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
-      const navigation = browserHistory(['https://reader.example/demos/charts/', desk], 1);
+      const navigation = sessionEntries(['https://reader.example/demos/charts/', desk], 1);
       render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
 
       expect(await theWorkspacePart.lineLabeled('Back:'))

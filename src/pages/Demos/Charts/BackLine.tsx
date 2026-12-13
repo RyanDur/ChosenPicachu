@@ -10,9 +10,9 @@ const uncounted = 'an add, a removal, a move with the arrow keys and a chosen pe
 export const BackLine: FC = () => {
   const {navigation} = useEnvironment();
   const earlier = useSyncExternalStore(
-    changed => maybe(navigation).map(history => {
-      history.addEventListener('currententrychange', changed);
-      return () => history.removeEventListener('currententrychange', changed);
+    changed => maybe(navigation).map(entries => {
+      entries.addEventListener('currententrychange', changed);
+      return () => entries.removeEventListener('currententrychange', changed);
     }).orElse(() => undefined),
     () => maybe(navigation).mBind(backCount.earlierOnThisDesk).orElse(undefined),
     () => undefined
