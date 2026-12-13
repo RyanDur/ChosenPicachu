@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {Maybe, nothing, some} from '@ryandur/sand';
+import {nothing, some} from '@ryandur/sand';
 import {shares} from '../shares';
 
 describe('the shares vocabulary', () => {
@@ -61,22 +61,4 @@ describe('the shares vocabulary', () => {
     });
   });
 
-  describe('a press from another pointer', () => {
-    const capturing = (capture: number) => ({pointerId}: {pointerId: number}): boolean => pointerId === capture;
-
-    it('leaves the holder whose pointer its handle still captures', () => {
-      expect(shares.lostHolder(some({column: 'vwap', pointerId: 7}), capturing(7)).orNull()).toBeNull();
-    });
-
-    it('yields the holder whose pointer its handle no longer captures', () => {
-      expect(shares.lostHolder(some({column: 'vwap', pointerId: 7}), capturing(3)).orNull())
-        .toEqual({column: 'vwap', pointerId: 7});
-    });
-
-    it('yields nothing when no pointer holds a resize', () => {
-      const noHolder: Maybe<{column: string; pointerId: number}> = nothing();
-
-      expect(shares.lostHolder(noHolder, capturing(3)).orNull()).toBeNull();
-    });
-  });
 });

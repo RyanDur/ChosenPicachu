@@ -1,13 +1,17 @@
 import {Dispatch, PointerEvent} from 'react';
-import {captured, Resized, shares, TableAction, TableState, tableActions, tableState} from './model';
+import {Maybe, nothing, some} from '@ryandur/sand';
+import {captured, Resized, TableAction, TableState, tableActions, tableState} from './model';
 import {resizeDispatch} from './resizeDispatch';
+
+const lostHolder = <Holder>(holder: Maybe<Holder>, stillCaptured: (held: Holder) => boolean): Maybe<Holder> =>
+  holder.mBind(held => stillCaptured(held) ? nothing() : some(held));
 
 const released = (
   dispatchToTable: Dispatch<TableAction>,
   tableNow: () => TableState,
   onColumnResized?: (resized: Resized) => void
 ) => (table: HTMLTableElement): void => {
-  shares.lostHolder(tableState.pointerHolder(tableNow()), captured.stillIn(table))
+  lostHolder(tableState.pointerHolder(tableNow()), captured.stillIn(table))
     .map(lost => resizeDispatch.reporting(dispatchToTable, tableNow, onColumnResized)(
       tableActions.handleReleased(lost.column, lost.pointerId)));
 };

@@ -128,9 +128,6 @@ const resizeArrowLifted = (ended: () => void) =>
     }
   };
 
-const lostHolder = <Holder>(holder: Maybe<Holder>, stillCaptured: (held: Holder) => boolean): Maybe<Holder> =>
-  holder.mBind(held => stillCaptured(held) ? nothing() : some(held));
-
 export const shares = {
   measuredWidths,
   measuredFloors,
@@ -145,6 +142,5 @@ export const shares = {
   grippedAt,
   soughtTrade,
   resizeArrows,
-  resizeArrowLifted,
-  lostHolder
+  resizeArrowLifted
 };
