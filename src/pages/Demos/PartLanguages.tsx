@@ -9,14 +9,9 @@ export const PartLanguages: FC = () => {
   return has(languages) && <>
     <p className="off-screen">{partLanguages.spoken(languages)}</p>
     <ul className="part-languages caption" aria-hidden="true">
-      {partLanguages.drawn.map(language => languages.includes(language)
-        ? <li key={language}
-          className="language-mark inverse-ink field-inverse-filled field-inverse-outlined rounded-corners">
-          {partLanguages.markOf(language)}
-        </li>
-        : <li key={language} className="language-mark muted-ink muted-dashed-outline rounded-corners">
-          {partLanguages.markOf(language)}
-        </li>)}
+      {partLanguages.drawn.map(language => <li key={language} className={languages.includes(language)
+        ? 'language-mark inverse-ink field-inverse-filled field-inverse-outlined rounded-corners'
+        : 'language-mark muted-ink muted-dashed-outline rounded-corners'}>{partLanguages.markOf(language)}</li>)}
     </ul>
   </>;
 };
