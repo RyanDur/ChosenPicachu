@@ -4,7 +4,7 @@ const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
 const ranks = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 
 type BoardFile = typeof files[number];
-type Rank = typeof ranks[number];
+export type Rank = typeof ranks[number];
 
 export type Square = `${BoardFile}${Rank}`;
 export type Shade = 'light' | 'dark';
@@ -13,6 +13,8 @@ export type Step = 'left' | 'right' | 'up' | 'down';
 const named = (file: BoardFile, rank: Rank): Square => `${file}${rank}`;
 
 const inOrder: readonly Square[] = files.flatMap(file => ranks.map(rank => named(file, rank)));
+
+const onRank = (rank: Rank): readonly Square[] => files.map(file => named(file, rank));
 
 const across = ranks.length;
 const lastIndex = across - 1;
@@ -44,4 +46,4 @@ const stepped = (square: Square, step: Step): Square => {
   return maybe(inOrder[kept(row + by.row) * across + kept(column + by.column)]).orElse(square);
 };
 
-export const squares = {inOrder, shadeOf, stepped};
+export const squares = {inOrder, onRank, shadeOf, stepped};
