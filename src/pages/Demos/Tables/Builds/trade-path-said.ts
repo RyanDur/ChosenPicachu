@@ -38,4 +38,4 @@ const of = ({delivered, held, cellsChanged}: TradesHeld): readonly StepSaid[] =>
   {name: steps.table, says: table(cellsChanged)}
 ];
 
-export const tradePathSaid = {steps, socket, action, store, read, table, of};
+export const tradePathSaid = {action, store, of};
