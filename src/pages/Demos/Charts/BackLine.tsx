@@ -7,9 +7,9 @@ import {backCount} from './backCount';
 export const BackLine: FC = () => {
   const {navigation} = useEnvironment();
   const told = useSyncExternalStore(
-    changed => maybe(navigation).map(entries => {
-      entries.addEventListener('currententrychange', changed);
-      return () => entries.removeEventListener('currententrychange', changed);
+    changed => maybe(navigation).map(session => {
+      session.addEventListener('currententrychange', changed);
+      return () => session.removeEventListener('currententrychange', changed);
     }).orElse(() => undefined),
     () => maybe(navigation).map(backCount.toldFor).orElse(backCount.uncounted),
     () => backCount.uncounted
