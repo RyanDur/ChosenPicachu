@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {PieFigure} from './PieFigure';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
-import {ResultLine, Verdict} from '../../Exhibit';
+import {ResultNote, Verdict} from '../../Exhibit';
 import {pieMeasures, pieShapes, SideWedge} from '../Pie';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
@@ -200,7 +200,7 @@ export const DrawnPie: FC = () => {
     <PieFigure/>
     <HtmlListing/>
     <CssListing/>
-    <ResultLine label="Script:">{scriptInTenths}</ResultLine>
+    <ResultNote label="Script:">{scriptInTenths}</ResultNote>
     <WorkingCode paths={['src/pages/Demos/Charts/Pie/pie-shapes.ts', 'src/pages/Demos/Charts/Pie/PieWedges.tsx']}/>
     <Verdict>{`Bought is ${totals.bought} of the ${totals.bought + totals.sold} bitcoin traded, so its wedge is ${
       sweep(bought)} degrees of the turn.`}</Verdict>

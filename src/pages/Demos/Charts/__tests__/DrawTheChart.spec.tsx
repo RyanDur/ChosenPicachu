@@ -8,6 +8,12 @@ import {repository} from '@navigation';
 const drawTheChartsPage = demosAt('charts');
 
 describe('drawing the chart', () => {
+  test('should keep what the script does out of what a screen reader announces', async () => {
+    render(<TestApp at={drawTheChartsPage}/>);
+
+    expect(await drawTheChart.script()).not.toHaveRole('status');
+  });
+
   test('should list the four made-up buckets’ closing prices beside the buttons', async () => {
     render(<TestApp at={drawTheChartsPage}/>);
 

@@ -7,6 +7,12 @@ import {repository} from '@navigation';
 const thePiePage = demosAt('charts', '?demos-builds=pie');
 
 describe('drawing the pie', () => {
+  test('should keep what the script does out of what a screen reader announces', async () => {
+    render(<TestApp at={thePiePage}/>);
+
+    expect(await drawThePie.script()).not.toHaveRole('status');
+  });
+
   test('should open the part with the need the pie answers', async () => {
     render(<TestApp at={thePiePage}/>);
 

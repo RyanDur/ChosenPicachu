@@ -7,6 +7,12 @@ import {repository} from '@navigation';
 const theCandlesPage = demosAt('charts', '?demos-builds=candles');
 
 describe('drawing the candles', () => {
+  test('should keep what the script does out of what a screen reader announces', async () => {
+    render(<TestApp at={theCandlesPage}/>);
+
+    expect(await drawTheCandles.script()).not.toHaveRole('status');
+  });
+
   test('should open the part with the need the candles answer', async () => {
     render(<TestApp at={theCandlesPage}/>);
 

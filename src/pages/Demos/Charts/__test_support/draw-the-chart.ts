@@ -1,6 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {listings} from '@pages/Demos/Recipe/__test_support';
+import {labeledLine} from './labeledLine';
 
 const partName = 'Draw the chart';
 
@@ -46,6 +47,7 @@ export const drawTheChart = {
   buckets: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('group'),
   figureNamed: async (name: string): Promise<HTMLElement> => within(await theExhibit()).getByRole('figure', {name}),
   howItStretches: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^Nothing on the page /),
+  script: async (): Promise<HTMLElement> => labeledLine(await theExhibit(), 'Script:'),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit())
 };
 
@@ -63,6 +65,7 @@ export const chartChooser = {
 
 export const drawThePressure = {
   theExhibit: thePressure,
+  script: async (): Promise<HTMLElement> => labeledLine(await thePressure(), 'Script:'),
   opening: async (): Promise<HTMLElement> =>
     within(await thePart()).getByText(/^The trader can see who is driving the move/),
   drawingCaption: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^The drawing · /),
@@ -80,6 +83,7 @@ export const drawThePressure = {
 
 export const drawThePie = {
   theExhibit: thePie,
+  script: async (): Promise<HTMLElement> => labeledLine(await thePie(), 'Script:'),
   opening: async (): Promise<HTMLElement> =>
     within(await thePart()).getByText(/^The trader can see who owns the session/),
   drawingCaption: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^The drawing · /),
@@ -95,6 +99,7 @@ export const drawThePie = {
 
 export const drawTheCandles = {
   theExhibit: theCandles,
+  script: async (): Promise<HTMLElement> => labeledLine(await theCandles(), 'Script:'),
   opening: async (): Promise<HTMLElement> =>
     within(await thePart()).getByText(/^The trader can read the same trades as candles/),
   drawingCaption: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^The drawing · /),
