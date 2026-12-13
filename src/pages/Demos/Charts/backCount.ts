@@ -24,4 +24,10 @@ const said = (count: number): string => count === 0
   : `${count} earlier ${count === 1 ? 'address' : 'addresses'} to go back to. An add, a removal, a move with the arrow `
     + 'keys and a chosen period each leave one. A drag leaves none.';
 
-export const backCount = {earlierOnThisDesk, said};
+const uncounted = 'an add, a removal, a move with the arrow keys and a chosen period each leave an earlier address '
+  + 'to go back to. A drag leaves none.';
+
+const toldFor = (entries?: SessionEntries): string =>
+  maybe(entries).mBind(earlierOnThisDesk).map(said).orElse(uncounted);
+
+export const backCount = {toldFor};
