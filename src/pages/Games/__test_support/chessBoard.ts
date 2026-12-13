@@ -36,10 +36,16 @@ const step = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): 
 
 const press = async (name: string): Promise<void> => userEvent.click(await square(name));
 
+const pressAndSlideOff = async (name: string): Promise<void> => {
+  await userEvent.pointer({keys: '[MouseLeft>]', target: await square(name)});
+  await userEvent.pointer({keys: '[/MouseLeft]', target: await found()});
+};
+
 const tabOut = (): Promise<void> => userEvent.tab();
 
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessBoard = {
-  found, gameFound, clubFound, clubHeading, squareNames, square, holdsFocus, tabInto, step, press, tabOut, tabBack
+  found, gameFound, clubFound, clubHeading, squareNames, square, holdsFocus,
+  tabInto, step, press, pressAndSlideOff, tabOut, tabBack
 };

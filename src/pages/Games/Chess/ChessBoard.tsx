@@ -34,6 +34,6 @@ export const ChessBoard: FC = () => {
     {squares.inOrder.map(square =>
       <button type="button" key={square} className={`chess-square borderless wood-focus-ringed ${shadeLooks[squares.shadeOf(square)]}`}
         tabIndex={square === place ? 0 : -1} aria-label={`${square}, empty`}
-        onClick={() => placeMoved(square)}/>)}
+        onFocus={() => placeMoved(square)} onClick={() => placeMoved(square)}/>)}
   </fieldset>;
 };
