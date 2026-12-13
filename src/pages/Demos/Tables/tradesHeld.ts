@@ -31,9 +31,14 @@ const alike = (told: TradesHeld, otherTold: TradesHeld): boolean =>
   told.held === otherTold.held && told.cellsChanged === otherTold.cellsChanged
   && sameDelivery(told.delivered, otherTold.delivered);
 
-const said = ({held, cellsChanged}: TradesHeld): string => held === 0
-  ? 'No trades held in the last hour.'
-  : `${counts.grouped(held)} ${held === 1 ? 'trade' : 'trades'} held. `
-    + `The last write changed ${cellsChanged} of ${cells.inTheTable} cells.`;
+const heldSaid = (held: number): string => `${counts.grouped(held)} ${held === 1 ? 'trade' : 'trades'} held.`;
+
+const writeSaid = (cellsChanged: number): string =>
+  ` The last write changed ${cellsChanged} of ${cells.inTheTable} cells.`;
+
+const said = ({held, cellsChanged}: TradesHeld): string => {
+  if (held === 0) return 'No trades held in the last hour.';
+  return cellsChanged === 0 ? heldSaid(held) : heldSaid(held) + writeSaid(cellsChanged);
+};
 
 export const tradesHeld = {noneYet, of, alike, said};

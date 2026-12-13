@@ -176,6 +176,18 @@ describe('the live table on its part', () => {
     expect(await screen.findByText('1 trade held. The last write changed 25 of 30 cells.')).toBeVisible();
   });
 
+  test('while the recent past is still on its way, should say how many trades the store holds, and nothing of a write',
+    async () => {
+      tradeHistoryKeepsQuiet();
+      const feed = await listeningFeed();
+      render(<TestApp at={theLivePart} feed={feed}/>);
+      await feedIsSubscribed(feed);
+
+      broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
+
+      expect(await screen.findByText('2 trades held.')).toBeVisible();
+    });
+
   test('before the first trade, should say the store holds none in the last hour, and nothing of a write', async () => {
     await theLivePartStreaming();
 
