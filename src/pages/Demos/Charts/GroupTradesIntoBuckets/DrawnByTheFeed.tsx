@@ -24,6 +24,7 @@ const TradesSoFar: FC = () => {
 };
 
 const cssUnchanged = 'the rules from part 1, unchanged.';
+const cssOfThePriceLine = 'the rules from part 1, with the lines’ strokes moved to shared classes and the dot’s translate moved into its style attribute.';
 
 export const DrawnByTheFeed: FC = () => {
   const chosenChart = useChosenChart();
@@ -48,16 +49,15 @@ export const DrawnByTheFeed: FC = () => {
     </FeedDrawnCharts>
     <BucketsListing/>
     <TradesSoFar/>
-    {chosenChart.pick({
-      price: () => <ResultLine label="The CSS:">the rules from part 1, with the lines’ strokes moved to shared
-        classes and the dot’s translate moved into its style attribute.</ResultLine>,
-      candles: () => <ResultLine label="The CSS:">{cssUnchanged}</ResultLine>,
-      pressure: () => <ResultLine label="The CSS:">{cssUnchanged}</ResultLine>,
-      pie: () => <ResultLine label="The CSS:">{cssUnchanged}</ResultLine>
-    })}
-    <ResultLine label="In this drawing:">the trades are made up, and one
-      arrives every second or two while the connection is open. The built page draws from Coinbase. The minutes fetched
-      in <DemoLink to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink> carry a volume
-      but no sides, so pressure and the pie count only the live trades.</ResultLine>
+    <ResultLine label="The CSS:">{chosenChart.pick({
+      price: () => cssOfThePriceLine,
+      candles: () => cssUnchanged,
+      pressure: () => cssUnchanged,
+      pie: () => cssUnchanged
+    })}</ResultLine>
+    <ResultLine label="In this drawing:">the trades are made up, and one arrives every second or two while the
+      connection is open. The built page draws from Coinbase. The minutes fetched in <DemoLink
+      to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink> carry a volume but no
+      sides, so pressure and the pie count only the live trades.</ResultLine>
   </section>;
 };
