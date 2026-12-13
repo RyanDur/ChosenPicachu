@@ -57,3 +57,23 @@ test('a reader of the live table in Vanilla reads above it what the store holds,
 
   await expect(path.getByRole('listitem').filter({hasText: '3 · the store'})).toHaveText(/2 trades in the last hour/);
 });
+
+test('a reader of the live table in Vanilla reads on the path of a trade that a delivery arrived', async ({page}) => {
+  await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
+  await siteFrame(page).hydrated();
+
+  const path = page.getByRole('list', {name: 'The path of a trade'});
+
+  await expect(path.getByRole('listitem').filter({hasText: '2 · an action'}).getByRole('paragraph'))
+    .toHaveText(/^tradesArrived: /);
+});
+
+test('a reader of the live table in Vanilla reads on the path of a trade how many cells were written', async ({page}) => {
+  await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
+  await siteFrame(page).hydrated();
+
+  const path = page.getByRole('list', {name: 'The path of a trade'});
+
+  await expect(path.getByRole('listitem').filter({hasText: '5 · the table'}).getByRole('paragraph'))
+    .toHaveText(/^\d+ of 30 cells written$/);
+});
