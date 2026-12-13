@@ -1,0 +1,7 @@
+.table-window {
+    margin: var(--edge-room);
+
+    > :not(.little-bar, .full-bleed) {
+        padding: var(--edge-room);
+    }
+}

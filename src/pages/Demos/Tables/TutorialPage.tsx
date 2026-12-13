@@ -32,6 +32,7 @@ import {WidenedColumnsTableInItsWorld} from './WidenedColumnsTableInItsWorld';
 import {WidenedTableTold} from './WidenedTableTold';
 import {RowsTableTold} from './RowsTableTold';
 import {MovedRowsTableTold} from './MovedRowsTableTold';
+import {TableWindow} from './TableWindow';
 import '../Tutorials.css';
 
 const recipes: Record<Tutorial, FC> = {
@@ -50,20 +51,27 @@ const introductions: Record<Tutorial, string> = {
 
 const widenedName = 'A column the trader can widen';
 
-const movedName = 'A column the trader can move';
+const movedName = 'A column that moves while the numbers keep arriving';
+
+const partOf = tableTutorials.ordinalOf;
 
 const MovedTable: FC = () =>
   <Exhibit name={movedName}>
-    <ArrangedColumnsTableInItsWorld><TableTold/></ArrangedColumnsTableInItsWorld>
-    <ExhibitFoot><strong className="bold">{`${movedName}.`}</strong> Drag a header between the first and the last, or
-      focus one and press an arrow key.</ExhibitFoot>
+    <TableWindow instruction="Drag a header between the first and the last, or focus one and press an arrow key">
+      <ArrangedColumnsTableInItsWorld><TableTold/></ArrangedColumnsTableInItsWorld>
+    </TableWindow>
+    <ExhibitFoot><strong className="bold">{`${movedName}.`}</strong> The order lives in the store, and the drag is
+      measured once.</ExhibitFoot>
   </Exhibit>;
 
 const rowsMovedName = 'A row the trader can put on top';
 
 const RowsMovedTable: FC = () =>
   <Exhibit name={rowsMovedName}>
-    <ArrangedRowsTableInItsWorld><MovedRowsTableTold/></ArrangedRowsTableInItsWorld>
+    <TableWindow instruction={'Drag a row by its grip, or focus a grip and press the up or down arrow. ' +
+      `The columns still move, as in part ${partOf('column')}`}>
+      <ArrangedRowsTableInItsWorld><MovedRowsTableTold/></ArrangedRowsTableInItsWorld>
+    </TableWindow>
     <ExhibitFoot><strong className="bold">{`${rowsMovedName}.`}</strong> The rows’ order lives in the store beside the
       columns’, and every row can move.</ExhibitFoot>
   </Exhibit>;
@@ -79,7 +87,10 @@ const orderedName = 'A table that keeps its rows in order';
 
 const OrderedTable: FC = () =>
   <Exhibit name={orderedName}>
-    <OrderedRowsTableInItsWorld><RowsTableTold/></OrderedRowsTableInItsWorld>
+    <TableWindow instruction={'Press the button in a header and choose. The rows and the columns still move, as in ' +
+      `parts ${partOf('column')} and ${partOf('row')}`}>
+      <OrderedRowsTableInItsWorld><RowsTableTold/></OrderedRowsTableInItsWorld>
+    </TableWindow>
     <ExhibitFoot><strong className="bold">{`${orderedName}.`}</strong> The ordering is one fact in the store, and reset
       gives the trader’s order back.</ExhibitFoot>
   </Exhibit>;

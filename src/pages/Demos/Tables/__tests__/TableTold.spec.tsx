@@ -9,12 +9,12 @@ const reportLine = 'The move report, which a screen reader announces:';
 
 const theVanillaColumnPart = async (): Promise<void> => {
   render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
-  await aggregations.framedBy('A column the trader can move');
+  await aggregations.framedBy('A column that moves while the numbers keep arriving');
 };
 
 const theColumnPart = async (): Promise<void> => {
   render(<TestApp at={demosAt('tables/column')}/>);
-  await aggregations.framedBy('A column the trader can move');
+  await aggregations.framedBy('A column that moves while the numbers keep arriving');
 };
 
 describe('what the table tells under it on the part Move a column', () => {
