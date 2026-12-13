@@ -1,4 +1,4 @@
 export const gamesListing = {
   title: 'Games · Chosen Picachu',
-  description: 'No game yet.'
+  description: 'Chess for two players at one screen.'
 };

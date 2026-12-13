@@ -1,4 +1,4 @@
 import {FC} from 'react';
+import {ChessClub} from './Chess';
 
-export const GamesPage: FC = () =>
-  <p className="paragraph prose">No game yet. The first will be three in a row.</p>;
+export const GamesPage: FC = () => <ChessClub/>;
