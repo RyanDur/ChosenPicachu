@@ -40,7 +40,7 @@ for (const stage of tableWorlds.stages) {
     });
 
     test('an arrow held through its repeats says the share once, when it is let go', async ({page}) => {
-      const trades = await tableWorlds.opened(page, stage);
+      const trades = await tableWorlds.opened(page, tableWorlds.withStepsToGive(stage));
       await trades.focusHandle('vwap');
       const vwap = await trades.announcedShare('vwap');
       await trades.listenToTheMoveReport();

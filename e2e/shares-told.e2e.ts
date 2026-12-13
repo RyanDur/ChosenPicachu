@@ -45,7 +45,7 @@ for (const stage of tableWorlds.stages) {
     });
 
     test('trade width between a dragged column and its neighbor, and the rest stay', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage);
+      const table = await tableWorlds.opened(page, tableWorlds.withStepsToGive(stage));
       const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
       await table.dragEdge('vwap', {by: 20, moves: 5});
       await expect(shares).toHaveText(everyShareAddingUp);

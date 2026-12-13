@@ -4,7 +4,8 @@ import {Stage, tableWorlds} from './__test_support';
 import {partsPanel} from './__test_support/parts-panel';
 
 const narrowVwap = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:8,change:18.3';
-const vwapAboveItsFloor = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:9,change:17.3';
+const narrowVwapAtADesk = 'demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:12,change:17';
+const vwapAboveItsFloor = 'demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:13,change:16';
 const vwapBelowItsFloor = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:5,change:21.3';
 
 const widenedByAnArrow = async (page: Page, stage: Stage) => {
@@ -40,37 +41,38 @@ test.describe('the part Widen a column in react, its parts hidden', {tag: '@desk
 
 for (const stage of tableWorlds.stages) {
   const linked = {...stage, at: `${stage.at}&${narrowVwap}`};
+  const linkedAtADesk = {...stage, at: `${stage.at}&${narrowVwapAtADesk}`};
   const linkedAboveTheFloor = {...stage, at: `${stage.at}&${vwapAboveItsFloor}`};
 
   test.describe(`the part Widen a column keeps the reader’s widths in the address, in ${stage.name}`, {tag: '@desktop'}, () => {
     test('opens a copied link with the shares it holds', async ({page}) => {
-      const table = await tableWorlds.opened(page, linked);
+      const table = await tableWorlds.opened(page, linkedAtADesk);
 
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 8%');
-      await expect(table.resizeHandle('change')).toHaveAccessibleName('resize change, 18%');
+      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 12%');
+      await expect(table.resizeHandle('change')).toHaveAccessibleName('resize change, 17%');
     });
 
     test('writes a resize into the address once the arrow lifts', async ({page}) => {
       const table = await tableWorlds.opened(page, linkedAboveTheFloor);
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 9%');
+      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 13%');
       await table.focusHandle('vwap');
 
       await page.keyboard.press('ArrowRight');
 
       await expect(page).toHaveURL(
-        /[?&]demos-shares=lookback:30\.4,trades:10\.1,buys:10\.1,sells:10\.1,volume:13,vwap:11,change:15\.3(&|$)/);
+        /[?&]demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:15,change:14(&|$)/);
     });
 
     test('takes a resize back in one Back', async ({page}) => {
       const table = await tableWorlds.opened(page, linkedAboveTheFloor);
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 9%');
+      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 13%');
       await table.focusHandle('vwap');
       await page.keyboard.press('ArrowRight');
-      await expect(page).toHaveURL(/vwap:11,/);
+      await expect(page).toHaveURL(/vwap:15,/);
 
       await page.goBack();
 
-      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 9%');
+      await expect(table.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 13%');
     });
 
     test('takes the first resize back to the sheet’s widths in one Back', async ({page}) => {
