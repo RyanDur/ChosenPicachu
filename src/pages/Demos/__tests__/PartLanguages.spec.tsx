@@ -58,11 +58,22 @@ describe('the languages each part uses, in the parts list', () => {
     ])).toEqual([]);
   });
 
-  test('should say no part of the tables tab uses a language', async () => {
+  test('should keep the legend out of what a screen reader hears', async () => {
+    render(<TestApp at={demosAt('accordions')}/>);
+
+    const index = await partsIndex.find();
+
+    expect(isInaccessible(within(index).getByText(filledMarkMeans))).toBe(true);
+  });
+
+  test('should mark no languages on the tables tab, and show no legend', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     const index = await partsIndex.find();
 
-    expect(index).not.toHaveTextContent(/Uses|A filled mark/);
+    expect([
+      within(index).queryByText(/^Uses (HTML|CSS|JavaScript)/),
+      within(index).queryByText(filledMarkMeans)
+    ]).toEqual([null, null]);
   });
 });
