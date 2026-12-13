@@ -1,4 +1,4 @@
-import {FC, FocusEvent, PointerEvent} from 'react';
+import {FC, PointerEvent} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import './Table.css';
@@ -6,6 +6,7 @@ import {useTableRead} from './useTableRead';
 import {shares, tableActions, tableReads} from './model';
 import {useHeaderEvents} from './useHeaderEvents';
 import {useResizeDispatch} from './useResizeDispatch';
+import {useTableElement} from './useTableElement';
 
 export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const dispatch = useResizeDispatch(useHeaderEvents().onColumnResized);
@@ -14,14 +15,15 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const namedShare = useTableRead(tableReads.namedShareOfColumn(column));
   const held = useTableRead(tableReads.columnGripped(column));
   const hydrated = useHydrated();
+  const table = useTableElement();
 
-  const awaken = (table: HTMLTableElement): void =>
-    dispatch(tableActions.awoken(shares.measuredWidths(order, table), shares.measuredFloors(order, table)));
-  const awakenFrom = (handle: HTMLElement): void => {
-    maybe(handle.closest('table')).map(awaken);
+  const awaken = (measured: HTMLTableElement): void =>
+    dispatch(tableActions.awoken(shares.measuredWidths(order, measured), shares.measuredFloors(order, measured)));
+  const awakened = (): void => {
+    maybe(table.current).map(awaken);
   };
-  const tradeFrom = (handle: HTMLElement) => (delta: number): void => {
-    awakenFrom(handle);
+  const traded = (delta: number): void => {
+    awakened();
     dispatch(tableActions.tradedBy(column, neighbor, delta));
   };
   const release = (event: PointerEvent<HTMLElement>): void =>
@@ -36,17 +38,17 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
     disabled={not(hydrated)}
     className="resize-handle borderless unfilled held-bar-after focus-ringed"
     aria-label={shares.resizeLabel(column, namedShare)}
-    onFocus={(event: FocusEvent<HTMLElement>) => awakenFrom(event.currentTarget)}
-    onKeyDown={event => shares.resizeArrows(tradeFrom(event.currentTarget))(event)}
+    onFocus={() => awakened()}
+    onKeyDown={shares.resizeArrows(traded)}
     onKeyUp={shares.resizeArrowLifted(() => dispatch(tableActions.arrowLifted(column)))}
     onBlur={() => dispatch(tableActions.handleLeft(column))}
     onMouseDown={event => event.stopPropagation()}
     onPointerDown={(event: PointerEvent<HTMLElement>) => {
       event.stopPropagation();
       event.currentTarget.setPointerCapture(event.pointerId);
-      maybe(event.currentTarget.closest('table')).map(table => {
-        awaken(table);
-        shares.grippedAt(table.getBoundingClientRect().width, event.clientX)
+      maybe(table.current).map(measured => {
+        awaken(measured);
+        shares.grippedAt(measured.getBoundingClientRect().width, event.clientX)
           .map(grip => dispatch(tableActions.gripped(column, grip, event.pointerId)));
       });
     }}

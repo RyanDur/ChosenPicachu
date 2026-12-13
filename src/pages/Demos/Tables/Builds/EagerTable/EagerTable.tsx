@@ -15,7 +15,7 @@ export const EagerTable: FC<Props> = ({caption, children}) => {
   const {onColumnMoved, onColumnLanded, onSorted, onRowMoved} = useEagerTableHandlers();
   const sortable = useDragSortable(columns, cells.seated(rows));
   return <DragSortable value={sortable}>
-    <table id="live-aggregations" className={sortable.className}>
+    <table ref={sortable.table} id="live-aggregations" className={sortable.className}>
       <caption className="off-screen">{caption}</caption>
       <thead>
         <Headers onColumnMoved={onColumnMoved} onColumnLanded={onColumnLanded} onSorted={onSorted}>
