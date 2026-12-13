@@ -1,5 +1,5 @@
 import {Entry, Item, Menu} from '@components/Menu';
-import {FC, useState} from 'react';
+import {FC, useId, useState} from 'react';
 import {createPath} from 'react-router';
 import {maybe, Maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
@@ -22,7 +22,6 @@ import {Pressure} from './Pressure';
 import {Pie} from './Pie';
 import './ChartDesk.css';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {ResultLine} from '@pages/Demos/Exhibit';
 
 const doorwayAt = (at: number, pressed: Element): Maybe<HTMLElement> =>
   maybe(pressed.closest('li'))
@@ -42,6 +41,7 @@ export const ChartDesk: FC = () => {
   const status = useMarketRead(marketReads.feedStatus);
   const {seats, absentKinds, add, remove, reorder} = useDesk();
   const [report, setReport] = useState('nothing yet');
+  const reportLabel = useId();
   const hydrated = useHydrated();
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
   const removed = (at: number, pressed: Element): void => {
@@ -107,6 +107,7 @@ export const ChartDesk: FC = () => {
       </li>;
     })}
     </ol>
-    <ResultLine label="The desk report, which a screen reader announces:">{report}</ResultLine>
+    <p className="paragraph"><span id={reportLabel} className="bold">The desk report, which a screen reader
+      announces:</span> <output aria-labelledby={reportLabel}>{report}</output></p>
   </>;
 };

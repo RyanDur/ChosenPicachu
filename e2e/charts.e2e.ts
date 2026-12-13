@@ -121,7 +121,7 @@ test('given the workspace before its script runs, Add a chart is disabled; once 
   await charts.chartToAdd('Candles').click();
 
   await expect(charts.seat('Candles')).toBeVisible();
-  await expect(charts.report).toHaveText('The desk report, which a screen reader announces: Candles added');
+  await expect(charts.report).toHaveText('Candles added');
 });
 
 test('given the workspace before its script runs, the period toggle is disabled; once the script runs, a period chosen from it is taken', async ({page}) => {
