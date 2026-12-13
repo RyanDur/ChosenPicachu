@@ -1,0 +1,55 @@
+:root {
+  --walnut: rgb(138, 90, 60);
+  --walnut-grain: rgb(123, 77, 50);
+  --maple: rgb(241, 229, 200);
+  --maple-grain: rgb(233, 218, 182);
+  --bog-oak: rgb(44, 20, 17);
+  --straw: rgb(230, 211, 166);
+  --club-blue: rgb(31, 58, 95);
+  --club-mist: rgb(231, 236, 242);
+  --midnight: rgb(19, 28, 40);
+
+  --dark-square: var(--walnut);
+  --dark-square-grain: var(--walnut-grain);
+  --light-square: var(--maple);
+  --light-square-grain: var(--maple-grain);
+  --board-frame: var(--bog-oak);
+  --board-line: var(--straw);
+  --club: var(--club-blue);
+  --club-ground: var(--club-mist);
+  --club-ink: var(--midnight);
+  --light-square-wood: repeating-linear-gradient(88deg, rgb(from var(--white) r g b / 0.1) 0 3px,
+    rgb(from var(--walnut) r g b / 0.07) 3px 7px, rgb(from var(--white) r g b / 0) 7px 13px),
+    linear-gradient(160deg, var(--light-square), var(--light-square-grain));
+  --dark-square-wood: repeating-linear-gradient(92deg, rgb(from var(--white) r g b / 0.045) 0 2px,
+    rgb(from var(--black) r g b / 0.1) 2px 6px, rgb(from var(--white) r g b / 0) 6px 12px),
+    linear-gradient(160deg, var(--dark-square), var(--dark-square-grain));
+  --board-frame-wood: linear-gradient(100deg, rgb(from var(--white) r g b / 0.1),
+    rgb(from var(--white) r g b / 0) 32%, rgb(from var(--black) r g b / 0.18) 100%), var(--board-frame);
+  --board-frame-shadow: inset 0 1px 0 rgb(from var(--white) r g b / 0.22),
+    inset 0 -2px 0 rgb(from var(--black) r g b / 0.4), 0 10px 22px rgb(from var(--board-frame) r g b / 0.35);
+}
+
+.club-filled { background: var(--club); }
+
+.club-grounded {
+  background: var(--club-ground);
+  color: var(--club-ink);
+}
+
+.light-wood { background: var(--light-square-wood); }
+
+.dark-wood { background: var(--dark-square-wood); }
+
+.wood-framed {
+  background: var(--board-frame-wood);
+  box-shadow: var(--board-frame-shadow);
+
+  &::before { border: var(--hairline-x-2) solid var(--board-line); }
+}
+
+.wood-focus-ringed:focus-visible {
+  outline: var(--hairline-x-4) solid var(--white);
+  outline-offset: calc(var(--hairline-x-4) * -1);
+  box-shadow: inset 0 0 0 calc(var(--hairline-x-3) * 2) var(--board-frame);
+}
