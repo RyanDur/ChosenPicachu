@@ -8,6 +8,10 @@ describe('the squares of the board', () => {
     expect(squares.inOrder.slice(0, 9)).toEqual(['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'b1']);
   });
 
+  test('should list a rank’s squares from a to h', () => {
+    expect(squares.onRank(2)).toEqual(['a2', 'b2', 'c2', 'd2', 'e2', 'f2', 'g2', 'h2']);
+  });
+
   test('should hold sixty-four, ending on h8', () => {
     expect([squares.inOrder.length, squares.inOrder[63]]).toEqual([64, 'h8']);
   });
