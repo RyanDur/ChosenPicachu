@@ -1,4 +1,8 @@
 .still-table.widened-columns .fancy-table:has(.menu-toggle) {
+  @media (pointer: fine) {
+    min-width: 100%;
+  }
+
   @media (pointer: coarse) {
     min-width: 91.5rem;
   }
