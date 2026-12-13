@@ -1,4 +1,4 @@
-import {render, within} from '@testing-library/react';
+import {isInaccessible, render, within} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {outOfReadingOrder} from '@__test_support/reading-order';
 import {demosAt, partsIndex} from '@pages/Demos/__test_support';
@@ -21,6 +21,30 @@ describe('the languages each part uses, in the parts list', () => {
     const index = await partsIndex.find();
 
     expect(within(partsIndex.entryOf(index, 'An accordion in HTML alone')).getByText('Uses HTML.')).toBeInTheDocument();
+  });
+
+  test('should say the max-height guess uses HTML and CSS', async () => {
+    render(<TestApp at={demosAt('accordions')}/>);
+
+    const index = await partsIndex.find();
+
+    expect(within(partsIndex.entryOf(index, 'The max-height guess')).getByText('Uses HTML and CSS.')).toBeInTheDocument();
+  });
+
+  test('should say how a sliding fold moves uses CSS', async () => {
+    render(<TestApp at={demosAt('accordions')}/>);
+
+    const index = await partsIndex.find();
+
+    expect(within(partsIndex.entryOf(index, 'How a sliding fold moves')).getByText('Uses CSS.')).toBeInTheDocument();
+  });
+
+  test('should keep the marks out of what a screen reader hears', async () => {
+    render(<TestApp at={demosAt('accordions')}/>);
+
+    const index = await partsIndex.find();
+
+    expect(isInaccessible(within(partsIndex.entryOf(index, 'The measured height')).getByText('JS'))).toBe(true);
   });
 
   test('should say what a filled mark means after the last part', async () => {
