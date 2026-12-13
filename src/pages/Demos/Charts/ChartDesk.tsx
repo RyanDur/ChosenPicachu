@@ -36,25 +36,28 @@ const doorwayNames: Record<ChartKind, string> = {
   pie: 'Draw the pie in part 1'
 };
 
+type Reported = {readonly said: string; readonly onDesk: string};
+
 export const ChartDesk: FC = () => {
   const {tradeProduct} = useEnvironment();
   const status = useMarketRead(marketReads.feedStatus);
-  const {seats, absentKinds, add, remove, reorder} = useDesk();
-  const [report, setReport] = useState('nothing yet');
+  const {seats, charts, absentKinds, add, remove, reorder} = useDesk();
+  const [reported, setReported] = useState<Reported>({said: 'nothing yet', onDesk: charts});
+  const report = reported.onDesk === charts ? reported.said : 'nothing yet';
   const reportLabel = useId();
   const hydrated = useHydrated();
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
   const removed = (at: number, pressed: Element): void => {
     desk.atAfterRemoval(at, seats.length).mBind(next => doorwayAt(next, pressed)).map(link => link.focus());
     remove(at);
-    setReport(`${nameAt(at)} removed`);
+    setReported({said: `${nameAt(at)} removed`, onDesk: desk.without(at, seats)});
   };
   const {isArmed, arm, disarm, dress, lift, travel, release, keys, settled} =
     useChartTravel({
       seats: seats.length,
       onSeated: (from, to, options) => {
         reorder(from, to, options);
-        setReport(`${nameAt(from)} moved to ${to + 1} of ${seats.length}`);
+        setReported({said: `${nameAt(from)} moved to ${to + 1} of ${seats.length}`, onDesk: desk.seated(from, to, seats)});
       },
       onRemoved: removed
     });
@@ -78,7 +81,7 @@ export const ChartDesk: FC = () => {
                     popoverTarget="add-chart" popoverTargetAction="hide"
                     onClick={() => {
                       add(kind);
-                      setReport(`${chartKinds.names[kind]} added`);
+                      setReported({said: `${chartKinds.names[kind]} added`, onDesk: desk.added(kind, seats)});
                     }}>{chartKinds.names[kind]}</Item>
                 </Entry>)}
             </Menu>
