@@ -1,12 +1,8 @@
 import {FC, KeyboardEvent} from 'react';
 import {maybe} from '@ryandur/sand';
-import {Shade, Square, squares, Step} from './model';
+import {game, Shade, Square, squares, Step} from './model';
+import {useChessGame} from './Context';
 import './ChessBoard.css';
-
-type ChessBoardProps = {
-  place: Square;
-  onPlaceMoved: (to: Square) => void;
-};
 
 const steps: Readonly<Partial<Record<string, Step>>> = {
   ArrowLeft: 'left',
@@ -22,12 +18,14 @@ const focusOn = (board: HTMLFieldSetElement, square: Square): void => {
     .map(button => button instanceof HTMLButtonElement && button.focus());
 };
 
-export const ChessBoard: FC<ChessBoardProps> = ({place, onPlaceMoved}) => {
+export const ChessBoard: FC = () => {
+  const {played: {place}, dispatch} = useChessGame();
+  const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const stepped = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
     maybe(steps[event.key]).map(step => {
       event.preventDefault();
       const to = squares.stepped(place, step);
-      onPlaceMoved(to);
+      placeMoved(to);
       focusOn(event.currentTarget, to);
     });
   };
@@ -36,6 +34,6 @@ export const ChessBoard: FC<ChessBoardProps> = ({place, onPlaceMoved}) => {
     {squares.inOrder.map(square =>
       <button type="button" key={square} className={`chess-square borderless wood-focus-ringed ${shadeLooks[squares.shadeOf(square)]}`}
         tabIndex={square === place ? 0 : -1} aria-label={`${square}, empty`}
-        onClick={() => onPlaceMoved(square)}/>)}
+        onClick={() => placeMoved(square)}/>)}
   </fieldset>;
 };
