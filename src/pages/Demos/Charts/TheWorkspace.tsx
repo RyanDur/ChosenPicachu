@@ -23,6 +23,7 @@ import {LabelThePrices} from './LabelThePrices';
 import {TheSameAxes} from './TheSameAxes';
 import {WorkingCode} from '../Recipe';
 import '../Tutorials.css';
+import '@pages/Demos/LittleWindow.css';
 import './TheWorkspace.css';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -73,7 +74,13 @@ export const TheWorkspace: FC = () => {
             kept the same way. Each dial is one entry in the
             address, so a link to a tutorial opens it with the dials where the sender left them.</p>
           <p className="desk-links paragraph"><MessyDeskLink/><CopyDeskLink key={deskLink.orElse('')}/></p>
-          <ChartDesk/>
+          <figure className="desk-window little-window card hairline-outline rounded-corners">
+            <figcaption className="little-bar caption uppercase field hairline-rule-below">The desk · press +, press ×,
+              drag a grip, or focus a chart and press an arrow key</figcaption>
+            <section className="little-view">
+              <ChartDesk/>
+            </section>
+          </figure>
           <dl className="desk-result paragraph">
             <DeskVerdict/>
             <LeftOutEntry/>

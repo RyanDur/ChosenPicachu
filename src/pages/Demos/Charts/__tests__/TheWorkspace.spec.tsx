@@ -133,6 +133,12 @@ describe('the workspace part', () => {
     expect(demoPage.linksToTabsIn(await theWorkspacePart.find())).toContainEqual(['dials', demosAt('accordions')]);
   });
 
+  test('should hold the desk in a window whose bar says what to do in it', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    expect(await theWorkspacePart.chartsInTheWindow()).toBeInTheDocument();
+  });
+
   describe('under the desk', () => {
     test('should tell what the desk holds before any of its code', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles,price')}/>);
