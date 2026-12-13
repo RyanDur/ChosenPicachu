@@ -1,7 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {cells, counts, money, tradeTotals} from '@pages/Demos/Market';
-import type {Trade} from '@pages/Demos/Market';
-import type {TradesHeld} from '../tradesHeld';
+import type {Delivered, TradesHeld} from '../tradesHeld';
 
 const steps = {
   socket: '1 · the socket',
@@ -11,16 +10,11 @@ const steps = {
   table: '5 · the table'
 } as const;
 
-export type DeliveryOnThePath = {
-  readonly tradeCount: number;
-  readonly newest: Pick<Trade, 'takerSide' | 'size'>;
-};
-
-const tradeSaid = ({takerSide, size}: DeliveryOnThePath['newest']): string => `a ${takerSide} of ${money.bitcoin(size)}`;
+const tradeSaid = ({takerSide, size}: Delivered['newest']): string => `a ${takerSide} of ${money.bitcoin(size)}`;
 
 const socket = 'a message passes its checks';
 
-const action = (lastDelivery: Maybe<DeliveryOnThePath>): string => lastDelivery
+const action = (lastDelivery: Maybe<Delivered>): string => lastDelivery
   .map(({tradeCount, newest}) => tradeCount === 1
     ? `tradesArrived: ${tradeSaid(newest)}`
     : `tradesArrived: ${counts.grouped(tradeCount)} trades, the newest ${tradeSaid(newest)}`)
