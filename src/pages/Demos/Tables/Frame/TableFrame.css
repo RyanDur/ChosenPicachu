@@ -13,6 +13,6 @@
 }
 
 /* an absolutely positioned element's containing block is its nearest positioned ancestor */
-.exhibit:has(> .table-frame) {
+.exhibit:has(> .table-frame), .table-window:has(> .table-frame) {
   position: relative;
 }
