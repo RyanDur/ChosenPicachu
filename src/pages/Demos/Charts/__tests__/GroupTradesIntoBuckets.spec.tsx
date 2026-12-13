@@ -100,6 +100,12 @@ describe('the chart, drawn by the feed', () => {
     expect(await appAddress.movedOnFrom(theBucketsPage)).toBe(whileClosed);
   });
 
+  test('should keep what the drawing stands in for out of what a screen reader announces', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    expect(await groupTradesIntoBuckets.inThisDrawing()).not.toHaveRole('status');
+  });
+
   test('says the trades are made up, and how often one arrives', async () => {
     render(<TestApp at={theBucketsPage}/>);
 

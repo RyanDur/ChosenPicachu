@@ -2,7 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {ConnectionChoice, useFeed} from '../OpenASocket';
 import {CandlesFigure, ChartDrawings, LineFigure, PieFigure, PressureFigure} from '../DrawTheChart';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {ResultLine} from '@pages/Demos/Exhibit';
+import {ResultLine, ResultNote} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../charts-book';
 import {useChosenChart} from './useChosenChart';
 import {theBuckets} from './the-buckets';
@@ -55,9 +55,9 @@ export const DrawnByTheFeed: FC = () => {
       pressure: () => cssUnchanged,
       pie: () => cssUnchanged
     })}</ResultLine>
-    <ResultLine label="In this drawing:">the trades are made up, and one arrives every second or two while the
+    <ResultNote label="In this drawing:">the trades are made up, and one arrives every second or two while the
       connection is open. The built page draws from Coinbase. The minutes fetched in <DemoLink
       to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink> carry a volume but no
-      sides, so pressure and the pie count only the live trades.</ResultLine>
+      sides, so pressure and the pie count only the live trades.</ResultNote>
   </section>;
 };

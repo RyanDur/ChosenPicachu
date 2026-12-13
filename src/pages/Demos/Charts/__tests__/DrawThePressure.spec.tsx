@@ -7,6 +7,12 @@ import {repository} from '@navigation';
 const thePressurePage = demosAt('charts', '?demos-builds=pressure');
 
 describe('drawing the pressure', () => {
+  test('should keep what the script does out of what a screen reader announces', async () => {
+    render(<TestApp at={thePressurePage}/>);
+
+    expect(await drawThePressure.script()).not.toHaveRole('status');
+  });
+
   test('should open the part with the need the pressure answers', async () => {
     render(<TestApp at={thePressurePage}/>);
 

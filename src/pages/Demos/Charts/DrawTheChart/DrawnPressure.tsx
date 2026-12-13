@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {PressureFigure} from './PressureFigure';
 import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
-import {ResultLine, Verdict} from '../../Exhibit';
+import {ResultNote, Verdict} from '../../Exhibit';
 import {pressureShapes} from '../Pressure';
 import {barDepth} from '../bar-depth';
 import {handDrawnPressure} from './hand-drawn-pressure';
@@ -104,7 +104,7 @@ export const DrawnPressure: FC = () => {
     <PressureFigure/>
     <HtmlListing/>
     <ShapeCssListing/>
-    <ResultLine label="Script:">{scriptInTenths}</ResultLine>
+    <ResultNote label="Script:">{scriptInTenths}</ResultNote>
     <WorkingCode paths={['src/pages/Demos/Charts/Pressure/pressure-shapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
     <Verdict>{`The tallest side is ${peak} bitcoin, and it reaches half the height.`}</Verdict>
     <p className="paragraph">A bar is placed by its foot. A bought bar stands on the middle line, so its foot is the
