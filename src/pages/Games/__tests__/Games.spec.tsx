@@ -82,6 +82,33 @@ describe('the chess board', () => {
     expect(await chessBoard.square('c8')).toHaveFocus();
   });
 
+  test('should leave Alt with an arrow key to the browser', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.tabInto();
+
+    await chessBoard.stepHolding('Alt', 'ArrowRight');
+
+    expect(await chessBoard.square('e2')).toHaveFocus();
+  });
+
+  test('should leave Control with an arrow key to the browser', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.tabInto();
+
+    await chessBoard.stepHolding('Control', 'ArrowRight');
+
+    expect(await chessBoard.square('e2')).toHaveFocus();
+  });
+
+  test('should leave Meta with an arrow key to the browser', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.tabInto();
+
+    await chessBoard.stepHolding('Meta', 'ArrowLeft');
+
+    expect(await chessBoard.square('e2')).toHaveFocus();
+  });
+
   test('should make a pressed square the board’s tab stop', async () => {
     render(<TestApp at={Paths.games}/>);
     await chessBoard.press('c7');

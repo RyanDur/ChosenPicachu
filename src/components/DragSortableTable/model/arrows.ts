@@ -1,6 +1,6 @@
 import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {PixelSizes, survey} from './survey';
-import {Modifiers, modifiers} from './modifiers';
+import {Modifiers, modifiers} from '@components/modifiers';
 
 type ArrowKey = Modifiers & {
   key: string;
