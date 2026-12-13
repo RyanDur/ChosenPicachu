@@ -7,13 +7,14 @@ import {PartFoot} from '@pages/Demos/PartFoot';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
-import {Exhibit, ExhibitFoot, ResultNote} from '@pages/Demos/Exhibit';
+import {Exhibit, ExhibitFoot} from '@pages/Demos/Exhibit';
 import {chartsBook} from './charts-book';
 import {chartsBookPlace} from './place-in-the-book';
 import {ChartDesk} from './ChartDesk';
 import {DeskVerdict} from './DeskVerdict';
 import {LeftOutEntry} from './LeftOutEntry';
 import {LinkLine} from './LinkLine';
+import {BackLine} from './BackLine';
 import {MessyDeskLink} from './MessyDeskLink';
 import {CopyDeskLink} from './CopyDeskLink';
 import {useDeskLink} from './useDeskLink';
@@ -83,8 +84,7 @@ export const TheWorkspace: FC = () => {
           </figure>
           <DeskVerdict/>
           <LeftOutEntry/>
-          <ResultNote label="Back:">an add, a removal, a move with the arrow keys and a chosen period each leave an
-            earlier address to go back to. A drag leaves none.</ResultNote>
+          <BackLine/>
           <LinkLine/>
           <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
         </Exhibit>

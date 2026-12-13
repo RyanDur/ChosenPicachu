@@ -7,6 +7,15 @@ export type Workers = {
   readonly addEventListener: (type: 'controllerchange', listener: () => void, options: AddEventListenerOptions) => void;
 };
 
+export type HistoryEntry = {readonly url: string | null; readonly index: number};
+
+export type BrowserHistory = {
+  readonly entries: (this: BrowserHistory) => readonly HistoryEntry[];
+  readonly currentEntry: HistoryEntry | null;
+  readonly addEventListener: (type: 'currententrychange', listener: () => void) => void;
+  readonly removeEventListener: (type: 'currententrychange', listener: () => void) => void;
+};
+
 export type Environment = {
   tradeFeed: string;
   tradeProduct: string;
@@ -24,6 +33,7 @@ export type Environment = {
   workers?: Workers;
   origin?: string;
   clipboard?: {readonly writeText: (text: string) => Promise<void>};
+  navigation?: BrowserHistory;
 };
 
 declare global {
@@ -43,5 +53,6 @@ export const environment: Environment = import.meta.env.SSR
     ...window.__environment ?? unconfigured,
     workers: navigator.serviceWorker,
     origin: window.location.origin,
-    clipboard: navigator.clipboard
+    clipboard: navigator.clipboard,
+    navigation: window.navigation
   };

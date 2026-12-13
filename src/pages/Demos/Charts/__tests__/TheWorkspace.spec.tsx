@@ -4,7 +4,7 @@ import {outOfReadingOrder} from '@__test_support/reading-order';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {chartPageAt, demoPage, demosAt} from '@pages/Demos/__test_support';
-import {clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
+import {browserHistory, clipboards, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
 
 const theWorkspacePage = chartPageAt('the-workspace');
 
@@ -189,7 +189,35 @@ describe('the workspace part', () => {
         .toHaveTextContent(/^What the page left out: “bogus” isn’t a chart\.$/);
     });
 
-    test('should say which changes leave an earlier address for Back', async () => {
+    test('where the browser lists its history, should count the earlier addresses on this desk for Back', async () => {
+      const desk = 'https://reader.example/demos/charts/the-workspace/';
+      const navigation = browserHistory(
+        [`${desk}?demos-charts=price`, 'https://reader.example/demos/charts/', desk, `${desk}?demos-charts=pie`], 3);
+      render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
+
+      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(new RegExp('^Back: 2 earlier addresses to go '
+        + 'back to\\. An add, a removal, a move with the arrow keys and a chosen period each leave one\\. A drag leaves '
+        + 'none\\.$'));
+    });
+
+    test('where the browser lists one earlier address on this desk, should count it alone for Back', async () => {
+      const desk = 'https://reader.example/demos/charts/the-workspace/';
+      const navigation = browserHistory([desk, `${desk}?demos-charts=pie`], 1);
+      render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
+
+      expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 1 earlier address to go back to\. /);
+    });
+
+    test('where the browser lists no earlier address on this desk, should ask for a change first', async () => {
+      const desk = 'https://reader.example/demos/charts/the-workspace/';
+      const navigation = browserHistory(['https://reader.example/demos/charts/', desk], 1);
+      render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
+
+      expect(await theWorkspacePart.lineLabeled('Back:'))
+        .toHaveTextContent(/^Back: no earlier address yet\. Change the desk, then press Back\.$/);
+    });
+
+    test('where the browser does not list its history, should say which changes leave an earlier address for Back', async () => {
       render(<TestApp at={theWorkspacePage}/>);
 
       expect(await theWorkspacePart.lineLabeled('Back:')).toHaveTextContent(new RegExp('^Back: an add, a removal, a move '
