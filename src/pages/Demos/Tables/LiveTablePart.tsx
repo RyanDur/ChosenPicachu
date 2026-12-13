@@ -251,9 +251,10 @@ const TheCode: FC = () => {
     <WorldDial/>
     {scriptPieces[world]}
     {stylePieces}
-    {world === 'vanilla' && <p className="paragraph">HTML: as part 4 left it, but for the table’s name. The cells hold
-      a dash until the first numbers are written, and the HTML says nothing about which way a number moved. The path
-      of a trade and the bar’s words are the page’s, above the frame.</p>}
+    {world === 'vanilla' && <p className="paragraph">HTML: as part 4 left it, but for the table’s name and the
+      class <code className="monospaced">ticking</code>, which the marks hang on. The cells hold a dash until the
+      first numbers are written, and the HTML says nothing about which way a number moved. The path of a trade and the
+      bar’s words are the page’s, above the frame.</p>}
     <WorkingCode paths={workingCode[world]}/>
   </>;
 };
