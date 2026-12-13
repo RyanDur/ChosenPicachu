@@ -117,6 +117,15 @@ for (const stage of tableWorlds.stages) {
   });
 
   test.describe(`a keyboard, in ${stage.name}`, {tag: '@desktop'}, () => {
+    test('keeps an arrow’s resize in the address after a column move left a mouse’s hold behind', async ({page}) => {
+      const table = await tableWithAHoldAColumnMoveTook(page, stage);
+
+      await table.focusHandle('trades');
+      await page.keyboard.press('ArrowRight');
+
+      await expect(page).toHaveURL(/demos-shares=/);
+    });
+
     test('narrows a column by a key while its sort menu is open', async ({page}) => {
       const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
       await table.sortToggle('trades').click();
