@@ -10,6 +10,8 @@ import {liveFill} from '../LiveTable/Vanilla';
 import {stillTable} from '../__test_support/still-table';
 import {tradePath} from '../__test_support/trade-path';
 import {ticked} from '../../__test_support/ticked';
+import {TradesHeld} from '../../tradesHeld';
+import {tradesHeldMessage} from '../../tradesHeldMessage';
 
 const now = 1700000000000;
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -63,6 +65,21 @@ describe('the live frame', () => {
 
     await waitFor(() => expect(stillTable.numbersOf('this minute').map(ticked.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
+  });
+
+  test('tells its page how many trades it holds and how many cells the newest one changed', async () => {
+    const told: TradesHeld[] = [];
+    const hearing = ({data}: MessageEvent): void => {
+      tradesHeldMessage.heard(data).map(held => told.push(held));
+    };
+    window.addEventListener('message', hearing);
+    tradeHistoryAnswers([]);
+    const feed = await standStreaming();
+
+    await aTradeIsCounted(feed);
+
+    await waitFor(() => expect(told).toContainEqual({held: 1, changed: 25}));
+    window.removeEventListener('message', hearing);
   });
 
   test('tells a screen reader which way the newest trade moved a number', async () => {

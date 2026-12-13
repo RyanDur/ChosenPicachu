@@ -2,6 +2,7 @@ import {maybe, Maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {TableTold} from '../table-told';
 import {RowsTold} from '../rows-told';
+import {TradesHeld, tradesHeld} from '../tradesHeld';
 import {FrameHeardChange} from './frame-heard-change';
 
 type TableHeard =
@@ -12,6 +13,7 @@ type TableHeard =
 export type FrameHeard = {
   readonly table: TableHeard;
   readonly rows?: RowsTold;
+  readonly trades?: TradesHeld;
 };
 
 const initial: FrameHeard = {table: {kind: 'standingIn'}};
@@ -24,6 +26,7 @@ const reduce = (heard: FrameHeard, change: FrameHeardChange): FrameHeard => unio
   }),
   told: ({told}): FrameHeard => ({...heard, table: {kind: 'told', told}}),
   rowsTold: ({told}): FrameHeard => ({...heard, rows: told}),
+  tradesHeld: ({told}): FrameHeard => ({...heard, trades: told}),
   loaded: (): FrameHeard => ({table: heard.table})
 });
 
@@ -37,12 +40,15 @@ const toldIn = ({table}: FrameHeard): Maybe<TableTold> => unions.someCaseOf(tabl
 
 const rowsIn = ({rows}: FrameHeard): Maybe<RowsTold> => maybe(rows);
 
+const tradesIn = ({trades}: FrameHeard): TradesHeld => maybe(trades).orElse(tradesHeld.noneYet);
+
 type FrameHeardModule = {
   initial: FrameHeard;
   reduce: (heard: FrameHeard, change: FrameHeardChange) => FrameHeard;
   hasStood: (heard: FrameHeard) => boolean;
   toldIn: (heard: FrameHeard) => Maybe<TableTold>;
   rowsIn: (heard: FrameHeard) => Maybe<RowsTold>;
+  tradesIn: (heard: FrameHeard) => TradesHeld;
 };
 
-export const frameHeard: FrameHeardModule = {initial, reduce, hasStood, toldIn, rowsIn};
+export const frameHeard: FrameHeardModule = {initial, reduce, hasStood, toldIn, rowsIn, tradesIn};

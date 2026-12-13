@@ -119,6 +119,32 @@ describe('the live table on its part', () => {
       await waitFor(() => expect(tableStep).toHaveTextContent('20 of 30 cells written'));
     });
 
+  test('should say how many trades the store holds and how many cells the newest one changed', async () => {
+    const feed = await theLivePartStreaming();
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
+
+    broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
+
+    expect(await screen.findByText('2 trades held. The newest one changed 30 of 30 cells.')).toBeVisible();
+  });
+
+  test('should count a lone trade held as one', async () => {
+    const feed = await theLivePartStreaming();
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
+
+    broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
+
+    expect(await screen.findByText('1 trade held. The newest one changed 25 of 30 cells.')).toBeVisible();
+  });
+
+  test('before the first trade, should say the store holds none yet, and nothing of a newest one', async () => {
+    await theLivePartStreaming();
+
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
+
+    expect(screen.getByText('No trades held yet.')).toBeVisible();
+  });
+
   test('should keep the number the trader is reading in its row and column when a trade arrives that does not count toward it',
     async () => {
       const feed = await theLivePartStreaming();

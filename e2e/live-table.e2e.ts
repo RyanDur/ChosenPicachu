@@ -37,3 +37,12 @@ test('a reader of the live table in Vanilla whose market refuses sees the line s
 
   await expect(frame.getByText('The market didn’t answer. Reload to try again.')).toBeVisible();
 });
+
+test('a reader of the live table in Vanilla reads under it how many trades the store holds', async ({page}) => {
+  await market(page).answers();
+  await market(page).keepsItsFeedQuiet();
+  await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
+  await siteFrame(page).hydrated();
+
+  await expect(page.getByText(/^2 trades held\. The newest one changed \d+ of 30 cells\.$/)).toBeVisible();
+});
