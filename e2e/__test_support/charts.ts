@@ -93,7 +93,7 @@ export const chartsPage = (page: Page) => {
     chartToAdd: (name: string): Locator => page.getByLabel('charts to add').getByRole('button', {name, exact: true}),
     report: page.getByRole('status', {name: 'The desk report, which a screen reader announces:'}),
     verdict: page.getByText(/^\d+ charts? on the desk: /),
-    leftOut: page.getByRole('status', {name: 'What the page left out:'}),
+    leftOut: page.getByRole('paragraph').filter({hasText: /^What the page left out:/}),
     backLine: page.getByRole('paragraph').filter({hasText: /^Back: /}),
     linkToThisDesk,
     listenToTheDeskLink: (): Promise<void> => linkToThisDesk.evaluate(link => {

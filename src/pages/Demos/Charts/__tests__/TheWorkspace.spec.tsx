@@ -188,6 +188,13 @@ describe('the workspace part', () => {
         .toHaveTextContent(/^What the page left out: “bogus” isn’t a chart\.$/);
     });
 
+    test('should tell what the page left out without announcing it, so the desk report stays the one voice', async () => {
+      render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie,bogus')}/>);
+
+      await theWorkspacePart.lineLabeled('What the page left out:');
+      expect(screen.queryByRole('status', {name: 'What the page left out:'})).not.toBeInTheDocument();
+    });
+
     test('where the browser lists its history, should count only the desks Back reaches before another page', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
       const navigation = sessionEntries(
