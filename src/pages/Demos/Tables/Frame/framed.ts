@@ -1,6 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {Exchange} from '@pages/Demos/Market';
 import scaffold from './frame.html?raw';
+import tableRoomCss from '../table-room.css?frame';
 import {Sheet} from '../../Stage';
 
 type FrameScript = {
@@ -21,7 +22,7 @@ const tagsFor = ({environment, module}: FrameScript): string =>
 export const frameScaffold = {
   document: ({title, sheets, html, script}: FramePieces): string => scaffold
     .replace('<!-- the title -->', () => title)
-    .replace('/* the cascade */', () => sheets.map(({css}) => css).join('\n'))
+    .replace('/* the cascade */', () => [tableRoomCss, ...sheets.map(({css}) => css)].join('\n'))
     .replace('<!-- the table as it starts -->', () => html)
     .replace('<!-- the scripts -->', () => maybe(script).map(tagsFor).orElse(''))
 };

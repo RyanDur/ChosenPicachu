@@ -61,6 +61,7 @@ import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
 import {tableTutorials} from './tutorial-pages';
 import './StillTablePart.css';
+import './table-room.css';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 
@@ -196,7 +197,7 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(stillCss, '  .cell {', 'text-align: left;'), lines.plain('}'), lines.blank,
-      ...carve.between(stillCss, '@media (width <= 600px)', '    }'), lines.plain('}')
+      ...carve.between(stillCss, '@container table-room (width <= 600px)', '    }'), lines.plain('}')
     ]}/></PieceCode>
     <PieceNote when="Never changes.">Where the words sit in each cell: the room around them, the height of the header
       row, and the lookbacks against the start of their column. On a narrow screen the cells keep less
@@ -287,7 +288,7 @@ const TheCode: FC = () => {
 export const StillTablePart: FC = () => <>
   <StoryThisPartBuilds/>
   <HowWeWillKnow/>
-  <Exhibit name={stillExhibitName}>{opening}
+  <Exhibit name={stillExhibitName} className="table-room">{opening}
     <fieldset className={classes.of('still-table-choices', controlRowLook)}>
       <legend className="off-screen">the table’s choices</legend>
       <ColumnWidthsChoice/>
