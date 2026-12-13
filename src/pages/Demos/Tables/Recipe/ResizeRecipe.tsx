@@ -128,13 +128,17 @@ const captureSays: Record<World, ReactNode> = {
     the table once: pixels per share. Each move converts the drag into shares and trades only
     the increment since the last one, so a clamped trade never accumulates error. Each press is matched to its
     pointer by the pointer’s id, so the first pointer on a handle owns the resize until it lifts: a second finger’s
-    press is turned away, and only the owner’s moves and release count.</Says>,
+    press is turned away, and only the owner’s moves and release count. Two things end a resize without a release.
+    A column move that takes the held header out of the page loses the capture, so the next press on the table
+    takes the resize over. A move with no button pressed ends it too, which covers a mouse let go where the
+    handle couldn’t hear it.</Says>,
   vanilla: <Says>A press wakes the ledger, <Mdn path="Web/API/Element/setPointerCapture">captures
     the pointer</Mdn> and measures the table once: pixels per share. Each move converts the drag
     into shares and trades only the increment since the last one, so a clamped trade never
     accumulates error. Each press is matched to its pointer by the pointer’s id, so the first pointer on a handle
     owns the resize until it lifts: a second finger’s press is turned away, and only the owner’s moves and release
-    count.</Says>
+    count. A column move leaves the handle in the page, so its capture is never lost. A move with no button pressed
+    ends a resize too, which covers a mouse let go where the handle couldn’t hear it.</Says>
 };
 
 const GripWords: FC = () =>
@@ -344,9 +348,9 @@ const WidenSteps: FC = () => {
         <Words>
           <Want>Pointer positions arrive in pixels while the ledger holds shares. <WhatTheDomIs/> Asking it for
             the table’s width on every move forces a layout each time, since every move changes a width.</Want>
-          <Says>Capture on the handle, which is safe here because unlike a moved column’s
-            cells the handle never moves in the DOM, and measure the table once: pixels per share, the
-            resize’s own <Term word="survey">survey</Term>.</Says>
+          <Says>Capture on the handle and measure the table once: pixels per share, the resize’s
+            own <Term word="survey">survey</Term>. A capture lasts while the handle stays in the page. The
+            details below say what happens when a column move takes it out.</Says>
         </Words>
         <Reveal>
           {captureSays[world]}
