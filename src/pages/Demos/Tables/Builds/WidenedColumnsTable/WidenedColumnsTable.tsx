@@ -19,13 +19,13 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const rowsKept = useRowsKept();
   const rows = useMarketRead(marketReads.rows);
   const sortable = useDragSortable(useMarketRead(marketReads.columns), cells.seated(rows));
-  const measured = useRef<HTMLTableElement>(null);
+  const aggregationsTable = useRef<HTMLTableElement>(null);
   const order = tableReads.order(sortable);
   const sharesKept = useSharesKept(sortable.dispatch, () =>
-    maybe(measured.current).map(table => shares.measuredFloors(order, table)).orElse({}));
+    maybe(aggregationsTable.current).map(table => shares.measuredFloors(order, table)).orElse({}));
   return <section aria-label="live aggregations" className="still-table widened-columns ticking contained focus-ringed" tabIndex={0}>
     <DragSortable value={sortable}>
-      <table ref={measured} id="live-aggregations" className={sortable.className}
+      <table ref={aggregationsTable} id="live-aggregations" className={sortable.className}
         onPointerDownCapture={lostHold.takeOver(sortable.dispatch, sortable.now, sharesKept.resized)}>
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
