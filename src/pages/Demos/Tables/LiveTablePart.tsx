@@ -195,9 +195,10 @@ const scriptPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const fill =')}/></PieceCode>
       <PieceNote when="Runs once, when the frame loads. What it subscribes runs each time the state changes.">The frame
-        builds a store of its own over a socket of its own. Each time the state changes, it writes the rows, tells
-        its page what the delivery changed, for the path above the window, and says under the table when the feed
-        stopped or the market refused the recent past.</PieceNote>
+        builds a store of its own over a socket of its own. Each time the state changes, it writes the rows. When
+        what it holds changes, it tells its page, for the path above the window, and it answers its page’s ask once
+        the frame has loaded. It says under the table when the feed stopped or the market refused the recent
+        past.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
