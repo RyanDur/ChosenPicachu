@@ -1,6 +1,7 @@
-import {Maybe} from '@ryandur/sand';
+import {maybe, Maybe} from '@ryandur/sand';
 import {cells, counts, money, tradeTotals} from '@pages/Demos/Market';
 import type {Trade} from '@pages/Demos/Market';
+import type {TradesHeld} from '../tradesHeld';
 
 const steps = {
   socket: '1 · the socket',
@@ -33,4 +34,14 @@ const read = `${tradeTotals.lookbacks.length} rows worked out from them`;
 const table = (cellsWritten: number): string =>
   `${cellsWritten} of ${cells.inTheTable} cells written`;
 
-export const tradePathSaid = {steps, socket, action, store, read, table};
+type StepSaid = {readonly name: string; readonly says: string};
+
+const of = ({delivered, held, changed}: TradesHeld): readonly StepSaid[] => [
+  {name: steps.socket, says: socket},
+  {name: steps.action, says: action(maybe(delivered))},
+  {name: steps.store, says: store(held)},
+  {name: steps.read, says: read},
+  {name: steps.table, says: table(changed)}
+];
+
+export const tradePathSaid = {steps, socket, action, store, read, table, of};
