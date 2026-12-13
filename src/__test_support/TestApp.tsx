@@ -44,6 +44,7 @@ const Probes: FC<{backable: boolean}> = ({backable}) => {
     <output aria-label="url fragment">{hash}</output>
     <ul aria-label="errors reported">{errors.map((error, at) => <li key={`${at} ${error}`}>{error}</li>)}</ul>
     {backable && <button type="button" onClick={() => navigate(-1)}>browser back</button>}
+    {backable && <button type="button" onClick={() => navigate(1)}>browser forward</button>}
   </>;
 };
 
