@@ -164,7 +164,7 @@ describe('the live frame', () => {
       await aTradeIsCounted(feed);
 
       await waitFor(() => expect(told).toContainEqual(
-        {held: 1, changed: 25, delivered: {tradeCount: 1, newest: {takerSide: 'buy', size: 0.1}}}));
+        {held: 1, cellsChanged: 25, delivered: {tradeCount: 1, newest: {takerSide: 'buy', size: 0.1}}}));
     });
 
     test('no delivery before the first trade', async () => {
@@ -198,7 +198,7 @@ describe('the live frame', () => {
       tradeHistoryAnswers([]);
       await standStreaming();
 
-      await waitFor(() => expect(told).toContainEqual(expect.objectContaining({changed: 20})));
+      await waitFor(() => expect(told).toContainEqual(expect.objectContaining({cellsChanged: 20})));
     });
   });
 });
