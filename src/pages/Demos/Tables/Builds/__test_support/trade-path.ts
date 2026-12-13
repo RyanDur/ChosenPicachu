@@ -12,7 +12,6 @@ const step = async (name: string): Promise<HTMLElement> => {
 
 export const tradePath = {
   found,
-  allSteps,
   stepNames: async (): Promise<string[]> => (await allSteps()).map(nameOf),
   step
 };
