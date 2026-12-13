@@ -14,5 +14,6 @@ export const widenedColumnsFrame = {
   movesColumns: true,
   movesRows: true,
   ordersRows: true,
-  resizesColumns: true
+  resizesColumns: true,
+  carriesTrades: false
 };
