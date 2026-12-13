@@ -1,6 +1,6 @@
 .still-table.widened-columns .fancy-table:has(.menu-toggle) {
   @media (pointer: fine) {
-    min-width: 81.3rem;
+    min-width: 94.53rem;
   }
 
   @media (pointer: coarse) {
@@ -18,11 +18,11 @@
   .change { width: 15%; }
 
   @media (pointer: fine) {
-    .trades { width: 11.2rem; }
-    .buys { width: 10.2rem; }
-    .sells { width: 10rem; }
-    .volume { width: 12rem; }
-    .vwap { width: 10.5rem; }
-    .change { width: 12rem; }
+    .trades { width: 13.09rem; }
+    .buys { width: 12.09rem; }
+    .sells { width: 11.89rem; }
+    .volume { width: 13.89rem; }
+    .vwap { width: 12.39rem; }
+    .change { width: 13.89rem; }
   }
 }
