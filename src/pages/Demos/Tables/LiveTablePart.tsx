@@ -149,7 +149,7 @@ const storePieces = <>
       ...carve.between(marketReadsSource, '  cellsWritten: ({trades})',
         'recentTrades.hydrated(history, streamed).length,')
     ]}/></PieceCode>
-    <PieceNote when="Runs each time the path is drawn.">What the path counts: the trades the store holds for the hour,
+    <PieceNote when="Runs each time the path or the line under the table is drawn. In the vanilla build, the frame also runs it at each change of its state, to know whether to tell its page.">What the path counts: the trades the store holds for the hour,
       and the cells whose number or mark differs from the rows last shown.</PieceNote>
   </Piece>
   <Piece>
@@ -195,12 +195,17 @@ const scriptPieces: Record<World, ReactNode> = {
         says.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.unit(fillSource, 'const fill =')}/></PieceCode>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(fillSource, 'const tellThePage ='), lines.blank,
+        ...carve.unit(fillSource, 'const toldThePage ='), lines.blank,
+        ...carve.unit(fillSource, 'const answeredThePage ='), lines.blank,
+        ...carve.unit(fillSource, 'const fill =')
+      ]}/></PieceCode>
       <PieceNote when="Runs once, when the frame loads. What it subscribes runs each time the state changes.">The frame
         builds a store of its own over a socket of its own. Each time the state changes, it writes the rows. When
-        what it holds changes, it tells its page, for the path above the window, and it answers its page’s ask once
-        the frame has loaded. It says under the table when the feed stopped or the market refused the recent
-        past.</PieceNote>
+        what it holds changes, it tells its page, for the path above the window and the line under the table, and it
+        answers its page’s ask once the frame has loaded. It says under the table when the feed stopped or the market
+        refused the recent past.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
