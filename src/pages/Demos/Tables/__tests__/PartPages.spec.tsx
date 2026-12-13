@@ -714,6 +714,8 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Tables/tradesHeldMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesHeldMessage.ts'],
         ['Tables/tradesAskedMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesAskedMessage.ts'],
         ['Frame/TableFrame.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/TableFrame.tsx'],
+        ['Frame/HearsTheFrame.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/HearsTheFrame.tsx'],
+        ['Frame/frame-heard-change.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/frame-heard-change.ts'],
         ['Frame/frame-heard.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Frame/frame-heard.ts'],
         ['Tables/TableWindow.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableWindow.tsx'],
         ['Recipe/TradePath.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Recipe/TradePath.tsx'],
