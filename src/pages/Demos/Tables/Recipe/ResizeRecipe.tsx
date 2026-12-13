@@ -94,9 +94,8 @@ const handleSays: Record<World, ReactNode> = {
     exists its label states the <Term word="share">share</Term> too.{labelHoldsItsShare} It pins itself to the
     header’s end edge. The button is a grid container whose only item is the 8px line
     its <code className="monospaced">::after</code> paints, and padding makes it wider than the line, so the pointer
-    has room to land. Under a mouse it is a 24px square at the bottom of the cell, with the line at its end. This
-    part’s own sheet, <code className="monospaced">widened-columns.css</code>, sets that size and place. On a
-    touchscreen it is a 44px square at the bottom of the cell, with the line in its middle.
+    has room to land. Under a mouse it is 24px wide and as tall as the header cell, at its end edge, with the line at
+    its end. <code className="monospaced">Table.css</code> sets that size and place. On a touchscreen it is a 44px square at the bottom of the cell, with the line in its middle.
     The <code className="monospaced">col-resize</code> <Mdn path="Web/CSS/cursor">cursor</Mdn> offers the gesture,
     and <Mdn path="Web/CSS/touch-action"><code className="monospaced">touch-action: none</code></Mdn> lets the pointer
     drag it on a touchscreen. Until the page’s script runs the handle is disabled. It takes no focus and no press,
@@ -108,9 +107,9 @@ const handleSays: Record<World, ReactNode> = {
       once the ledger exists <code className="monospaced">dressColumn</code> rewrites that label to state
       the <Term word="share">share</Term> too.{labelHoldsItsShare} It pins itself to the header’s end edge. The button is
       a grid container whose only item is the 8px line its <code className="monospaced">::after</code> paints, and
-      padding makes it wider than the line, so the pointer has room to land. Under a mouse it is a 24px square at the
-      bottom of the cell, with the line at its end. This part’s own sheet, <code
-      className="monospaced">widened-columns.css</code>, sets that size and place. On a touchscreen it is a 44px
+      padding makes it wider than the line, so the pointer has room to land. Under a mouse it is 24px wide and as tall
+      as the header cell, at its end edge, with the line at its end. <code
+      className="monospaced">Table.css</code> sets that size and place. On a touchscreen it is a 44px
       square at the bottom of the cell, with the line in its
       middle. The <code className="monospaced">col-resize</code> <Mdn path="Web/CSS/cursor">cursor</Mdn> offers the
       gesture, and <Mdn path="Web/CSS/touch-action"><code className="monospaced">touch-action: none</code></Mdn> lets
@@ -259,10 +258,12 @@ const WidenSteps: FC = () => {
             came. When the pointer is coarse, CSS’s word for a finger on a touchscreen, the grip’s room is a fingertip
             wide, and the minimum grows with it.</Says>
           <Says>This part’s table also wears the class <code className="monospaced">widened-columns</code>, and that
-            class’s own sheet gives every column its own share and leaves lookback the rest. At a desk the table takes
-            the exhibit’s width, so how much of a price shows depends on the screen: where vwap’s 12% is narrower than a
-            price of five digits and cents, it opens cut short, and the trader has a reason to reach for the handle.
-            Under a finger the class’s sheet replaces that minimum and holds the table at least 91.5rem wide.</Says>
+            class’s own sheet gives every column its own share and leaves lookback the rest. At a desk each column
+            opens as wide as its name and its controls need, lookback takes the rest, and the table is never narrower
+            than those widths together, so in a narrow window it scrolls sideways. A name always opens whole. A price is
+            not measured, so where vwap opens narrower than a price of five digits and cents, the price opens cut short,
+            and the trader has a reason to reach for the handle. Under a finger the class’s sheet replaces that minimum
+            and holds the table at least 91.5rem wide.</Says>
           {ledgerCodes[world]}
         </Reveal>
       </Step>
@@ -319,8 +320,6 @@ const WidenSteps: FC = () => {
             <Snippet label="CSS" lines={[
               ...carve.unit(baseCss, '.resize-handle {'), lines.blank,
               ...carve.unit(baseCss, '@media (pointer: fine) {\n  .resize-handle {'), lines.blank,
-              ...carve.unit(widenedCss, '.still-table.widened-columns .fancy-table.sortable .header-cell {'),
-              lines.blank,
               ...carve.unit(surfaceCss, '.borderless {'), lines.blank,
               ...carve.unit(surfaceCss, '.unfilled {'), lines.blank,
               ...carve.unit(surfaceCss, '.held-bar-after {'), lines.blank,

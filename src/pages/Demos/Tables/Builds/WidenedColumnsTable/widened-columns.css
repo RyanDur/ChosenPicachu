@@ -1,6 +1,6 @@
 .still-table.widened-columns .fancy-table:has(.menu-toggle) {
   @media (pointer: fine) {
-    min-width: 100%;
+    min-width: 81.3rem;
   }
 
   @media (pointer: coarse) {
@@ -16,29 +16,13 @@
   .volume { width: 13%; }
   .vwap { width: 12%; }
   .change { width: 15%; }
-}
 
-.still-table.widened-columns .fancy-table.sortable .header-cell {
   @media (pointer: fine) {
-    &,
-    &:has(.resize-handle),
-    &:has(.menu-toggle),
-    &:has(.resize-handle):has(.menu-toggle) {
-      height: calc(var(--base-x-5) + var(--pointer-reach));
-      vertical-align: top;
-      padding-block: var(--base) var(--pointer-reach);
-      padding-inline-end: var(--base);
-    }
-
-    .menu-toggle {
-      top: auto;
-      bottom: 0;
-      translate: none;
-    }
-
-    .resize-handle {
-      inset-block-start: auto;
-      block-size: var(--pointer-reach);
-    }
+    .trades { width: 11.2rem; }
+    .buys { width: 10.2rem; }
+    .sells { width: 10rem; }
+    .volume { width: 12rem; }
+    .vwap { width: 10.5rem; }
+    .change { width: 12rem; }
   }
 }
