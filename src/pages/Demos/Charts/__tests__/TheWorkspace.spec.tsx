@@ -145,6 +145,17 @@ describe('the workspace part', () => {
     expect(await theWorkspacePart.reportInTheWindow()).toBeEmptyDOMElement();
   });
 
+  test('should announce only what answers a press, the copy outcome and the desk report, apart from the feed lamp', async () => {
+    render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie,bogus')}
+      environment={{origin: 'https://reader.example', clipboard: clipboards.accepting()}}/>);
+    await theWorkspacePart.lineLabeled('What the page left out:');
+    await theWorkspacePart.copiesTheLink();
+
+    const answers = [await theWorkspacePart.copyOutcome('link copied'), await theWorkspacePart.reportInTheWindow()];
+
+    expect(await theWorkspacePart.statusesBesideTheFeedLamp()).toEqual(answers);
+  });
+
   test('should show nothing yet in the desk report before the reader changes the desk', async () => {
     render(<TestApp at={theWorkspacePage}/>);
 
