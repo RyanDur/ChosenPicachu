@@ -1,9 +1,12 @@
-import {render, waitFor} from '@testing-library/react';
+import {render, screen, waitFor, within} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {demoPage, demosAt, demoTabs, pageFoot} from '@pages/Demos/__test_support';
 import {aggregations, storyBuilt, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {site} from '@pages/__test_support';
+
+const windowIn = async (exhibit: string) =>
+  within(within(await screen.findByRole('region', {name: exhibit})).getByRole('figure'));
 
 describe('the table tutorials, each on its own page', () => {
   test('should frame the live table on the tutorial Move a column as a column the trader can move', async () => {
@@ -30,6 +33,31 @@ describe('the table tutorials, each on its own page', () => {
 
     expect(await aggregations.framedBy('A column the trader can widen')).toBeInTheDocument();
   });
+
+  test('should tell the reader how to move a column, in the window over the table on Move a column', async () => {
+    render(<TestApp at={demosAt('tables/column')}/>);
+
+    expect((await windowIn('A column that moves while the numbers keep arriving'))
+      .getByText('The table · Drag a header between the first and the last, or focus one and press an arrow key'))
+      .toBeInTheDocument();
+  });
+
+  test('should tell the reader how to move a row, and that the columns of part 6 still move, on Move a row', async () => {
+    render(<TestApp at={demosAt('tables/row')}/>);
+
+    expect((await windowIn('A row the trader can put on top'))
+      .getByText('The table · Drag a row by its grip, or focus a grip and press the up or down arrow. ' +
+        'The columns still move, as in part 6')).toBeInTheDocument();
+  });
+
+  test('should tell the reader how to order the rows, and that parts 6 and 7 still move, on Order the rows by a measure',
+    async () => {
+      render(<TestApp at={demosAt('tables/menu')}/>);
+
+      expect((await windowIn('A table that keeps its rows in order'))
+        .getByText('The table · Press the button in a header and choose. ' +
+          'The rows and the columns still move, as in parts 6 and 7')).toBeInTheDocument();
+    });
 
   test('following a tutorial from the tables tab should open that tutorial’s page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
