@@ -1,4 +1,4 @@
-import {PointerSizing} from './table-state';
+import {PointerSizing} from './model';
 
 const stillIn = (table: HTMLTableElement) => ({column, pointerId}: PointerSizing): boolean =>
   [...table.querySelectorAll('thead th[data-column]')]

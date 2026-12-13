@@ -1,6 +1,7 @@
 import {Dispatch, PointerEvent} from 'react';
 import {Maybe, nothing, some} from '@ryandur/sand';
-import {captured, Resized, TableAction, TableState, tableActions, tableState} from './model';
+import {Resized, TableAction, TableState, tableActions, tableState} from './model';
+import {captured} from './captured';
 import {resizeDispatch} from './resizeDispatch';
 
 const lostHolder = <Holder>(holder: Maybe<Holder>, stillCaptured: (held: Holder) => boolean): Maybe<Holder> =>

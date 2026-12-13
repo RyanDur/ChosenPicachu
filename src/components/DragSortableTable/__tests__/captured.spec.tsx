@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest';
 import {Maybe, maybe} from '@ryandur/sand';
 import {render, screen} from '@testing-library/react';
 import {captured} from '../captured';
-import {PointerSizing} from '../table-state';
+import {PointerSizing} from '../model';
 
 const heldTrades: PointerSizing = {stage: 'gripped', column: 'trades', from: 20, grip: {fromX: 0, pxPerShare: 1}, pointerId: 7};
 
