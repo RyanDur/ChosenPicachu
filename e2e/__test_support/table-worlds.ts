@@ -34,10 +34,13 @@ const resizePartInVanilla: Stage = {
   holder: page => tablesCard(page).vanillaFrame
 };
 
-const stages: readonly Stage[] = [
-  {name: 'react', at: '/ChosenPicachu/demos/tables/resize/?demos-world=react', holder: page => tablesCard(page).card},
-  resizePartInVanilla
-];
+const resizePartInReact: Stage = {
+  name: 'react',
+  at: '/ChosenPicachu/demos/tables/resize/?demos-world=react',
+  holder: page => tablesCard(page).card
+};
+
+const stages: readonly Stage[] = [resizePartInReact, resizePartInVanilla];
 
 const columnPart: Stage = {
   name: 'vanilla',
@@ -117,6 +120,7 @@ export const tableWorlds = {
   columnPartInReact,
   menuPart,
   menuPartInVanilla,
+  resizePartInReact,
   resizePartInVanilla,
   rowPart,
   toldLine,
