@@ -371,7 +371,7 @@ describe('the rail goes straight to the first tab', () => {
   });
 
   test('should leave the open user out of the rail’s users link, which opens an empty form to add one', async () => {
-    render(<TestApp at={`${Paths.users}?demos-world=vanilla&id=X&mode=edit`}/>);
+    render(<TestApp at={`${Paths.users}?demos-world=vanilla&users-id=X&users-mode=edit`}/>);
 
     await site.nav();
 

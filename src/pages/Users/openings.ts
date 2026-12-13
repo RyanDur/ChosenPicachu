@@ -30,6 +30,6 @@ export const openings: Openings = {
       edit: (): Opened => ({mode: 'editing', user})
     }).orElse({mode: 'adding', copying: user}))
     .orElse({mode: 'adding'}),
-  at: (id, mode) => `${Paths.users}?${createSearchParams({id, mode})}`,
-  copying: id => `${Paths.users}?${createSearchParams({id})}`
+  at: (id, mode) => `${Paths.users}?${createSearchParams({'users-id': id, 'users-mode': mode})}`,
+  copying: id => `${Paths.users}?${createSearchParams({'users-id': id})}`
 };
