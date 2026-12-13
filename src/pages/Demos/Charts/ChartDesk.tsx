@@ -1,7 +1,7 @@
 import {Entry, Item, Menu} from '@components/Menu';
-import {FC, useId, useState} from 'react';
+import {FC, useId, useReducer} from 'react';
 import {createPath} from 'react-router';
-import {maybe, Maybe, has, not, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {CarriedLink} from '@navigation/carried-link';
 import {chartKinds} from './chart-kinds';
@@ -13,6 +13,7 @@ import {marketReads} from '../Market';
 import {useMarketRead} from '../Market/Trading';
 import {useDesk} from './useDesk';
 import {desk} from './desk';
+import {deskReport} from './deskReport';
 import {useChartTravel} from './useChartTravel';
 import {Grip} from './Grip';
 import {Dismissal} from './Dismissal';
@@ -36,36 +37,29 @@ const doorwayNames: Record<ChartKind, string> = {
   pie: 'Draw the pie in part 1'
 };
 
-type Reported = {readonly said: string; readonly onDesk: string};
-type DeskReport = {readonly reported: Maybe<Reported>; readonly seenOn: string};
-
 export const ChartDesk: FC = () => {
   const {tradeProduct} = useEnvironment();
   const status = useMarketRead(marketReads.feedStatus);
   const {seats, charts, absentKinds, add, remove, reorder} = useDesk();
-  const [deskReport, setDeskReport] = useState<DeskReport>({reported: nothing(), seenOn: charts});
-  if (deskReport.seenOn !== charts) {
-    setDeskReport({
-      seenOn: charts,
-      reported: deskReport.reported.mBind(reported => reported.onDesk === charts ? some(reported) : nothing())
-    });
+  const [report, reportChanged] = useReducer(deskReport.reduce, charts, deskReport.quiet);
+  if (deskReport.behind(report, charts)) {
+    reportChanged(deskReport.deskSeen(charts));
   }
-  const setReported = (reported: Reported): void => setDeskReport(current => ({...current, reported: some(reported)}));
-  const report = deskReport.reported.map(({said}) => said).orElse('');
+  const reported = (words: string, onDesk: string): void => reportChanged(deskReport.reported(words, onDesk));
   const reportLabel = useId();
   const hydrated = useHydrated();
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
   const removed = (at: number, pressed: Element): void => {
     desk.atAfterRemoval(at, seats.length).mBind(next => doorwayAt(next, pressed)).map(link => link.focus());
     remove(at);
-    setReported({said: `${nameAt(at)} removed`, onDesk: desk.without(at, seats)});
+    reported(`${nameAt(at)} removed`, desk.without(at, seats));
   };
   const {isArmed, arm, disarm, dress, lift, travel, release, keys, settled} =
     useChartTravel({
       seats: seats.length,
       onSeated: (from, to, options) => {
         reorder(from, to, options);
-        setReported({said: `${nameAt(from)} moved to ${to + 1} of ${seats.length}`, onDesk: desk.seated(from, to, seats)});
+        reported(`${nameAt(from)} moved to ${to + 1} of ${seats.length}`, desk.seated(from, to, seats));
       },
       onRemoved: removed
     });
@@ -89,7 +83,7 @@ export const ChartDesk: FC = () => {
                     popoverTarget="add-chart" popoverTargetAction="hide"
                     onClick={() => {
                       add(kind);
-                      setReported({said: `${chartKinds.names[kind]} added`, onDesk: desk.added(kind, seats)});
+                      reported(`${chartKinds.names[kind]} added`, desk.added(kind, seats));
                     }}>{chartKinds.names[kind]}</Item>
                 </Entry>)}
             </Menu>
@@ -119,6 +113,6 @@ export const ChartDesk: FC = () => {
     })}
     </ol>
     <p className="paragraph"><span id={reportLabel} className="bold">The desk report, which a screen reader
-      announces:</span> <output aria-labelledby={reportLabel}>{report}</output>{not(has(report)) && 'nothing yet'}</p>
+      announces:</span> <output aria-labelledby={reportLabel}>{report.said}</output>{not(has(report.said)) && 'nothing yet'}</p>
   </>;
 };
