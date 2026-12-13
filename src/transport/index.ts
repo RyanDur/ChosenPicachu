@@ -1,5 +1,5 @@
 export {decoded} from './decoded';
-export type {Environment, Workers} from './environment';
+export type {BrowserHistory, Environment, HistoryEntry, Workers} from './environment';
 export {environment} from './environment';
 export {http} from './http';
 export {HTTPError} from './HTTPError';

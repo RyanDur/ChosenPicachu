@@ -39,6 +39,19 @@ test('a reader adds a chart, presses Back, and finds the desk as it was', async 
   await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Candles, Price line.');
 });
 
+test('a reader adds a chart, and the Back line counts the address the desk left', async ({page}) => {
+  await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
+  await siteFrame(page).hydrated();
+  await expect(chartsPage(page).backLine)
+    .toHaveText('Back: no earlier address yet. Change the desk, then press Back.');
+
+  await chartsPage(page).adder.click();
+  await chartsPage(page).chartToAdd('Pie').click();
+
+  await expect(chartsPage(page).backLine).toHaveText('Back: 1 earlier address to go back to. An add, a removal, a move '
+    + 'with the arrow keys and a chosen period each leave one. A drag leaves none.');
+});
+
 test.describe('a mouse dragging a chart on the desk', {tag: '@desktop'}, () => {
   test('leaves no earlier address, so Back returns to the address before the drag', async ({page}) => {
     await page.goto('demos/charts/the-workspace/?demos-charts=candles');
