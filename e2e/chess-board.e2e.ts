@@ -11,3 +11,14 @@ test('two players on the Games page see a board of sixty-four squares between th
   await expect(board.getByRole('button')).toHaveCount(64);
   await expect(board.getByRole('button', {name: 'h1, empty'})).toBeVisible();
 });
+
+test('a player who presses a square steps from it with an arrow key', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const board = page.getByRole('group', {name: 'The board'});
+
+  await board.getByRole('button', {name: 'c7, empty'}).click();
+  await page.keyboard.press('ArrowRight');
+
+  await expect(board.getByRole('button', {name: 'c8, empty'})).toBeFocused();
+});
