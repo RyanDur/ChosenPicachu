@@ -283,6 +283,16 @@ describe('a sizing', () => {
     expect(ended.report).toBeUndefined();
   });
 
+  test('a handle dragged until its neighbor meets its floor, and back, ends where it began', () => {
+    const dragged = after(
+      tableActions.measured({lookback: 40, vwap: 12, change: 48}, {change: 44}),
+      tableActions.gripped('vwap', {fromX: 500, pxPerShare: 10}, 1),
+      tableActions.handleDragged('vwap', 'change', 560, 1),
+      tableActions.handleDragged('vwap', 'change', 500, 1));
+
+    expect(tableState.widthsOf(dragged).orNull()).toEqual({lookback: 40, vwap: 12, change: 48});
+  });
+
   test('says the new share when it ends on another whole percent', () => {
     const ended = after(
       tableActions.measured({lookback: 12.999544950163525, trades: 40, buys: 47.000455049836475}, noFloors),
@@ -360,7 +370,7 @@ describe('a sizing', () => {
       tableActions.arrowLifted('lookback'),
       tableActions.handleDragged('lookback', 'trades', 120, 1));
 
-    expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(16);
+    expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
 
   test('a pointer moving while an arrow holds the resize trades nothing', () => {

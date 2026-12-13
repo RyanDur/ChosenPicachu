@@ -127,27 +127,27 @@ const handleSays: Record<World, ReactNode> = {
 const captureSays: Record<World, ReactNode> = {
   react: <Says>On pointerdown the
     handle <Mdn path="Web/API/Element/setPointerCapture">captures its pointer</Mdn> and measures
-    the table once: pixels per share. Each move converts the drag into shares and trades only
-    the increment since the last one, so a clamped trade never accumulates error. Each press is matched to its
-    pointer by the pointer’s id, so the first pointer on a handle owns the resize until it lifts: a second finger’s
-    press is turned away, and only the owner’s moves and release count. Two things end a resize without a release.
-    A column move that takes the held header out of the page loses the capture, so the next press on the table
-    takes the resize over. A move with no button pressed ends it too, which covers a mouse let go where the
-    handle couldn’t hear it.</Says>,
+    the table once: pixels per share. Each move converts the whole drag since the grab into shares and trades it
+    from the widths the grab began with, so a drag that runs a neighbor into its floor and comes back ends where it
+    started. Each press is matched to its pointer by the pointer’s id, so the first pointer on a handle owns the
+    resize until it lifts: a second finger’s press is turned away, and only the owner’s moves and release count.
+    Two things end a resize without a release. A column move that takes the held header out of the page loses the
+    capture, so the next press on the table takes the resize over. A move with no button pressed ends it too, which
+    covers a mouse let go where the handle couldn’t hear it.</Says>,
   vanilla: <Says>A press wakes the ledger, <Mdn path="Web/API/Element/setPointerCapture">captures
-    the pointer</Mdn> and measures the table once: pixels per share. Each move converts the drag
-    into shares and trades only the increment since the last one, so a clamped trade never
-    accumulates error. Each press is matched to its pointer by the pointer’s id, so the first pointer on a handle
-    owns the resize until it lifts: a second finger’s press is turned away, and only the owner’s moves and release
-    count. A column move may take the held header out of the page for a moment. If the browser drops the capture
-    then, the handle hears it go and ends the resize. A move with no button pressed ends a resize too, which covers a
-    mouse let go where the handle couldn’t hear it.</Says>
+    the pointer</Mdn> and measures the table once: pixels per share. Each move converts the whole drag since the
+    grab into shares and trades it from the widths the grab began with, so a drag that runs a neighbor into its
+    floor and comes back ends where it started. Each press is matched to its pointer by the pointer’s id, so the
+    first pointer on a handle owns the resize until it lifts: a second finger’s press is turned away, and only the
+    owner’s moves and release count. A column move may take the held header out of the page for a moment. If the
+    browser drops the capture then, the handle hears it go and ends the resize. A move with no button pressed ends
+    a resize too, which covers a mouse let go where the handle couldn’t hear it.</Says>
 };
 
 const GripWords: FC = () =>
   <Snippet label="TS" lines={[
     ...carve.unit(sharesSource, 'const grippedAt'), lines.blank,
-    ...carve.unit(sharesSource, 'const soughtTrade'), lines.blank,
+    ...carve.unit(sharesSource, 'const sought ='), lines.blank,
     ...carve.unit(stateSource, 'const gripFor'), lines.blank,
     ...carve.unit(stateSource, 'const heldByAnother'), lines.blank,
     ...carve.unit(stateSource, 'const grip ='), lines.blank,

@@ -67,11 +67,7 @@ type Sizing =
   | {readonly stage: 'keyed'; readonly column: string; readonly from: number}
   | {
     readonly stage: 'gripped'; readonly column: string; readonly from: number; readonly grip: Grip;
-    readonly pointerId: number;
-  }
-  | {
-    readonly stage: 'dragging'; readonly column: string; readonly from: number; readonly grip: Grip;
-    readonly pointerId: number; readonly carried: number;
+    readonly pointerId: number; readonly began: ColumnWidths;
   };
 
 export type PointerSizing = Exclude<Sizing, {stage: 'keyed'}>;
@@ -149,7 +145,8 @@ const pointerSizing = (sizing: Sizing): Maybe<PointerSizing> =>
 const gripFor = (state: TableState, column: string, at: Grip, pointerId: number): TableState => {
   const ours = sizingOf(state, column);
   return startedAt(ours, column)
-    .map((from): TableState => ({...ours, sizing: {stage: 'gripped', column, from, grip: at, pointerId}}))
+    .mBind(from => widthsOf(ours)
+      .map((began): TableState => ({...ours, sizing: {stage: 'gripped', column, from, grip: at, pointerId, began}})))
     .orElse(ours);
 };
 
@@ -170,10 +167,8 @@ const pointerHolds = (state: TableState, column: string): boolean =>
 
 const dragHandle = (state: TableState, column: string, neighbor: string, {clientX, pointerId}: PointerAt): TableState =>
   gripOf(state, column, pointerId)
-    .map((sizing): TableState => {
-      const sought = shares.soughtTrade(sizing.grip, clientX, sizing.stage === 'dragging' ? sizing.carried : 0);
-      return {...trade(state, column, neighbor, sought.delta), sizing: {...sizing, stage: 'dragging', carried: sought.carried}};
-    })
+    .map(({grip, began}): TableState =>
+      measure(state, shares.traded(column, neighbor, shares.sought(grip, clientX), state.floors)(began), state.floors))
     .orElse(state);
 
 const ungripOf = (state: TableState, column: string, pointerId: number): TableState =>
