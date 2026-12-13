@@ -6,4 +6,4 @@ import {ResultNote} from '../Exhibit';
 import {arrangementLabel} from './arrangementLabel';
 
 export const ColumnsAndRowsHeld: FC = () =>
-  <ResultNote label={arrangementLabel}>{rowsTold.heldWorded(useTableTold().arrangement)(useRowsTold())}</ResultNote>;
+  <ResultNote className="told" label={arrangementLabel}>{rowsTold.heldWorded(useTableTold().arrangement)(useRowsTold())}</ResultNote>;
