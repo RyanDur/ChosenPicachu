@@ -1,8 +1,13 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Rank, Square, squares} from './squares';
-import {Kind, Piece, Side} from './pieces';
+import {Kind, Piece, pieces, Side} from './pieces';
 
 export type Position = ReadonlyMap<Square, Piece>;
+
+type OnASquare = {
+  named: () => string;
+  whenOccupied: <T>(draw: (piece: Piece) => T) => T | null;
+};
 
 const backRow: readonly Kind[] = ['rook', 'knight', 'bishop', 'queen', 'king', 'bishop', 'knight', 'rook'];
 
@@ -18,4 +23,12 @@ const starting: Position = new Map([
 
 const pieceOn = (placed: Position, square: Square): Maybe<Piece> => maybe(placed.get(square));
 
-export const position = {starting, pieceOn};
+const on = (placed: Position, square: Square): OnASquare => {
+  const standing = pieceOn(placed, square);
+  return {
+    named: () => `${square}, ${standing.map(pieces.named).orElse('empty')}`,
+    whenOccupied: draw => standing.map(draw).orNull()
+  };
+};
+
+export const position = {starting, on};
