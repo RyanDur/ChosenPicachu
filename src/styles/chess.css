@@ -8,6 +8,8 @@
   --club-blue: rgb(31, 58, 95);
   --club-mist: rgb(231, 236, 242);
   --midnight: rgb(19, 28, 40);
+  --ebony: rgb(20, 10, 8);
+  --ivory: rgb(246, 236, 212);
 
   --dark-square: var(--walnut);
   --dark-square-grain: var(--walnut-grain);
@@ -18,6 +20,9 @@
   --club: var(--club-blue);
   --club-ground: var(--club-mist);
   --club-ink: var(--midnight);
+  --piece-ink: var(--ebony);
+  --piece-edge: var(--ivory);
+  --piece-size: 75cqi;
   --light-square-wood: repeating-linear-gradient(88deg, rgb(from var(--white) r g b / 0.1) 0 3px,
     rgb(from var(--walnut) r g b / 0.07) 3px 7px, rgb(from var(--white) r g b / 0) 7px 13px),
     linear-gradient(160deg, var(--light-square), var(--light-square-grain));
@@ -52,4 +57,24 @@
   outline: var(--hairline-x-4) solid var(--white);
   outline-offset: calc(var(--hairline-x-4) * -1);
   box-shadow: inset 0 0 0 calc(var(--hairline-x-3) * 2) var(--board-frame);
+}
+
+.chess-type {
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols2', 'DejaVu Sans', sans-serif;
+  font-size: var(--piece-size);
+  line-height: 1;
+}
+
+.white-piece {
+  color: var(--white);
+  -webkit-text-stroke: calc(1em / 16) var(--piece-ink);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 var(--hairline-x-2) var(--hairline) rgb(from var(--piece-ink) r g b / 0.45));
+}
+
+.black-piece {
+  color: var(--piece-ink);
+  -webkit-text-stroke: calc(1em / 36) var(--piece-edge);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 var(--hairline-x-2) var(--hairline) rgb(from var(--piece-ink) r g b / 0.35));
 }

@@ -1,9 +1,19 @@
 .chess-game {
-  --board-chrome: 19rem;
+  --board-chrome: 21.8rem;
   --board: max(21.6rem, min(64rem, 100cqi - var(--base-x-2), 100dvh - var(--board-chrome)));
 
   inline-size: var(--board);
   margin: var(--base-x-2) auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-x-1_25);
+}
+
+.chess-sides {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
 }
 
 .chess-board {
@@ -24,9 +34,14 @@
   .chess-square {
     position: relative;
     aspect-ratio: 1;
+    container-type: inline-size;
     min-inline-size: 0;
     padding: 0;
     margin: 0;
+  }
+
+  .chess-piece {
+    display: block;
   }
 
   .chess-square:focus-visible {
