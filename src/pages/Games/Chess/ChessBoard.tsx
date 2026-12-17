@@ -1,7 +1,6 @@
 import {FC, KeyboardEvent} from 'react';
 import {maybe, Maybe, nothing} from '@ryandur/sand';
-import {classes} from '@components';
-import {modifiers} from '@components/modifiers';
+import {classes, modifiers} from '@components';
 import {game, pieces, position, Square, squares, Step} from './model';
 import {useChessGame} from './Context';
 import './ChessBoard.css';
