@@ -30,6 +30,12 @@ describe('Games', () => {
     expect(await chessBoard.clubFound()).toContainElement(await chessBoard.clubHeading());
   });
 
+  test('the game names its two sides, White first and Black after', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    expect(await chessBoard.sidesNamed()).toEqual(['White', 'Black']);
+  });
+
   test('the games page sets a game of chess for two players at one screen', async () => {
     render(<TestApp at={Paths.games}/>);
 
@@ -38,13 +44,37 @@ describe('Games', () => {
 });
 
 describe('the chess board', () => {
-  test('should name each of its sixty-four squares, a to h down and 1 to 8 across, all empty', async () => {
+  test('should name each of its sixty-four squares, a to h down and 1 to 8 across, with what stands on it', async () => {
     render(<TestApp at={Paths.games}/>);
 
     const names = await chessBoard.squareNames();
 
-    expect([names.length, names[0], names[1], names[8], names[63]])
-      .toEqual([64, 'a1, empty', 'a2, empty', 'b1, empty', 'h8, empty']);
+    expect([names.length, names[0], names[1], names[2], names[8], names[63]])
+      .toEqual([64, 'a1, white rook', 'a2, white pawn', 'a3, empty', 'b1, white knight', 'h8, black rook']);
+  });
+
+  test('should set White’s sixteen pieces in the two places at the left of every row', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    const sides = (await chessBoard.rows()).map(row => row.slice(0, 2).map(chessBoard.sideIn));
+
+    expect(sides.flat()).toEqual(Array(16).fill('white'));
+  });
+
+  test('should set Black’s sixteen pieces in the two places at the right of every row', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    const sides = (await chessBoard.rows()).map(row => row.slice(6).map(chessBoard.sideIn));
+
+    expect(sides.flat()).toEqual(Array(16).fill('black'));
+  });
+
+  test('should leave the four places between the two sides empty', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    const sides = (await chessBoard.rows()).map(row => row.slice(2, 6).map(chessBoard.sideIn));
+
+    expect(sides.flat()).toEqual(Array(32).fill('empty'));
   });
 
   test('should take Tab to its one tab stop, on e2', async () => {
