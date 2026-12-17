@@ -35,19 +35,19 @@ export const ChessBoard: FC = () => {
     <legend className="off-screen">The board</legend>
     {squares.inOrder.map(square => {
       const shade = squares.shadeOf(square);
-      const standing = position.pieceOn(placed, square);
+      const onTheSquare = position.on(placed, square);
       return <button type="button" key={square}
         className={classes.of('chess-square borderless wood-focus-ringed', shade === 'light' ? 'light-wood' : 'dark-wood')}
-        tabIndex={square === place ? 0 : -1} aria-label={`${square}, ${standing.map(pieces.named).orElse('empty')}`}
+        tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()}
         onFocus={() => placeMoved(square)} onClick={event => {
           placeMoved(square);
           event.currentTarget.focus();
         }}>
-        {standing.map(piece =>
-          <span key="piece" className={classes.of('chess-piece chess-type', piece.side === 'white' ? 'white-piece' : 'black-piece')}
+        {onTheSquare.whenOccupied(piece =>
+          <span className={classes.of('chess-piece chess-type', piece.side === 'white' ? 'white-piece' : 'black-piece')}
             aria-hidden="true">
             {pieces.glyphOf(piece.kind)}
-          </span>).orNull()}
+          </span>)}
       </button>;
     })}
   </fieldset>;

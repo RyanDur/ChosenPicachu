@@ -3,7 +3,7 @@ import {pieces} from '../pieces';
 import {Rank, Square, squares} from '../squares';
 
 const standingOn = (square: Square): string =>
-  position.pieceOn(position.starting, square).map(pieces.named).orElse('empty');
+  position.on(position.starting, square).whenOccupied(pieces.named) ?? 'empty';
 
 const alongRank = (rank: Rank): readonly string[] => squares.onRank(rank).map(standingOn);
 
@@ -36,5 +36,23 @@ describe('the starting position', () => {
 
   test('should stand the black queen on a dark square, on the same row', () => {
     expect([standingOn('d8'), squares.shadeOf('d8')]).toEqual(['black queen', 'dark']);
+  });
+});
+
+describe('a square of the position', () => {
+  test('should be named for the square and the piece standing on it', () => {
+    expect(position.on(position.starting, 'g1').named()).toBe('g1, white knight');
+  });
+
+  test('should be named for the square and as empty when no piece stands on it', () => {
+    expect(position.on(position.starting, 'e4').named()).toBe('e4, empty');
+  });
+
+  test('should draw the piece standing on it', () => {
+    expect(position.on(position.starting, 'd8').whenOccupied(pieces.named)).toBe('black queen');
+  });
+
+  test('should draw nothing when no piece stands on it', () => {
+    expect(position.on(position.starting, 'e4').whenOccupied(pieces.named)).toBeNull();
   });
 });
