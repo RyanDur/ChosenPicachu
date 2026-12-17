@@ -2,7 +2,7 @@ import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {render} from '@testing-library/react';
 import {site} from '@pages/__test_support';
-import {chessBoard} from '../__test_support/chessBoard';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
 
 describe('Games', () => {
   test('the games page is named Games', async () => {
