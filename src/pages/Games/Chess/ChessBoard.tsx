@@ -1,5 +1,5 @@
 import {FC, KeyboardEvent} from 'react';
-import {maybe, nothing} from '@ryandur/sand';
+import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {classes} from '@components';
 import {modifiers} from '@components/modifiers';
 import {game, pieces, position, Square, squares, Step} from './model';
@@ -13,10 +13,9 @@ const steps: Readonly<Partial<Record<string, Step>>> = {
   ArrowDown: 'down'
 };
 
-const focusOn = (board: HTMLFieldSetElement, square: Square): void => {
+const buttonOn = (board: HTMLFieldSetElement, square: Square): Maybe<HTMLButtonElement> =>
   maybe(board.elements[squares.inOrder.indexOf(square)])
-    .map(button => button instanceof HTMLButtonElement && button.focus());
-};
+    .mBind(control => maybe(control instanceof HTMLButtonElement ? control : undefined));
 
 export const ChessBoard: FC = () => {
   const {played, dispatch} = useChessGame();
@@ -28,7 +27,7 @@ export const ChessBoard: FC = () => {
       event.preventDefault();
       const to = squares.stepped(place, step);
       placeMoved(to);
-      focusOn(event.currentTarget, to);
+      buttonOn(event.currentTarget, to).map(button => button.focus());
     });
   };
   return <fieldset className="chess-board wood-framed rounded-corners borderless" onKeyDown={stepped}>
