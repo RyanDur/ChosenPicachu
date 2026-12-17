@@ -4,7 +4,7 @@ import {useControls} from '../../Controls';
 import type {World} from '../../ReaderSettings';
 import {Term} from './Term';
 import sharesSource from '@components/DragSortableTable/model/shares.ts?sample';
-import modifiersSource from '@components/modifiers/modifiers.ts?sample';
+import modifiersSource from '@components/modifiers.ts?sample';
 import resizeSource from '@components/DragSortableTable/ResizeHandle.tsx?sample';
 import stateSource from '@components/DragSortableTable/model/table-state.ts?sample';
 import baseCss from '@components/DragSortableTable/Table.css?sample';
