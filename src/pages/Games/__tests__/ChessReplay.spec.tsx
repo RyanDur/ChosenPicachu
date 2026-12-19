@@ -526,6 +526,14 @@ describe('playing a finished game through', () => {
     expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
 
+  test('should dim no arrow while the moves play, since each one stops them', async () => {
+    chessReplay.opensFinished('&games-move=0');
+
+    await chessReplay.pressesPlayThrough('Play it through from here');
+
+    expect(await chessReplay.arrow('Back one move')).not.toHaveAttribute('aria-disabled', 'true');
+  });
+
   test('should stop when a player presses an arrow that goes nowhere', async () => {
     chessReplay.opensFinished('&games-move=0');
     await chessReplay.pressesPlayThrough('Play it through from here');

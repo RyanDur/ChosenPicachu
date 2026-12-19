@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {has} from '@ryandur/sand';
+import {has, not} from '@ryandur/sand';
 import {useChessGame} from './Context';
 import {tickScale} from './tickScale';
 import './BackThroughTheGame.css';
@@ -37,7 +37,7 @@ export const BackThroughTheGame: FC = () => {
       const destination = to(moveShown, last);
       return <button key={name} type="button" value={destination} aria-label={name} title={title}
         className="move-arrow card club-outlined club-dimmable rounded-corners attentive reachable"
-        aria-disabled={destination === moveShown} onClick={() => goTo(destination)}>
+        aria-disabled={destination === moveShown && not(playing)} onClick={() => goTo(destination)}>
         <svg className="move-arrow-drawn club-stroked" viewBox="0 0 24 24" aria-hidden="true"><path d={drawn}/></svg>
       </button>;
     })}
