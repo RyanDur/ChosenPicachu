@@ -1,19 +1,8 @@
 import type {Locator} from '@playwright/test';
 
-type Point = {x: number; y: number};
-
 // a carry that runs past the edge of the view scrolls the page under the pointer, which no hand can do
 const centeredInView = (grip: Locator): Promise<void> =>
   grip.evaluate(element => element.scrollIntoView({block: 'center', inline: 'center'}));
-
-const nameWithin = (header: Locator): Promise<Point> => header.evaluate(cell => {
-  const words = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT, {acceptNode: text => (text.textContent ?? '').trim() === '' ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT}).nextNode();
-  const range = document.createRange();
-  range.selectNodeContents(words ?? cell);
-  const word = range.getBoundingClientRect();
-  const box = cell.getBoundingClientRect();
-  return {x: word.x - box.x + word.width / 2, y: word.y - box.y + word.height / 2};
-});
 
 const selectedText = (table: Locator): Promise<string> =>
   table.evaluate(element => element.ownerDocument.getSelection()?.toString() ?? '');
@@ -32,4 +21,4 @@ const whatWasSaid = (report: Locator): Promise<unknown[]> => report.evaluate(() 
 const stillSliding = (items: Locator): Promise<number> =>
   items.evaluateAll(cards => cards.flatMap(card => card.getAnimations()).length);
 
-export const dragReads = {centeredInView, nameWithin, selectedText, stillSliding, moveReport: {listenTo, whatWasSaid}};
+export const dragReads = {centeredInView, selectedText, stillSliding, moveReport: {listenTo, whatWasSaid}};
