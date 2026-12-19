@@ -17,8 +17,8 @@ export const MovesSoFar: FC = () => {
         </tr>
       </thead>
       <tbody>
-        {rows.map(({number, white, black}) => <tr key={number}>
-          <th scope="row" className="move-number muted-ink">{number}</th>
+        {rows.map(({moveNumber, white, black}) => <tr key={moveNumber}>
+          <th scope="row" className="move-number muted-ink">{moveNumber}</th>
           <td className="move-written"><PlayedMove label={white.words}>{white.notation}</PlayedMove></td>
           <td className="move-written">{black && <PlayedMove label={black.words}>{black.notation}</PlayedMove>}</td>
         </tr>)}
