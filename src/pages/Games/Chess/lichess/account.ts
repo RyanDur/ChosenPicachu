@@ -32,6 +32,7 @@ const patienceWhenSigningIn = 10_000;
 
 const patienceWhenLeaving = 2000;
 
+// `AbortSignal.timeout` does this too, but vitest's fake clock cannot move it, and the specs hold the clock
 const tiredOfWaitingAfter = (milliseconds: number): AbortSignal => {
   const patience = new AbortController();
   setTimeout(() => patience.abort(), milliseconds);
