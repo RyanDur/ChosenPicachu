@@ -17,23 +17,23 @@ export type SessionEntries = {
 };
 
 export type Environment = {
-  tradeFeed: string;
-  tradeProduct: string;
-  tradeHistory: string;
-  aicDomain: string;
-  aicPictures: string;
-  harvardDomain: string;
-  harvardAPIKey: string;
-  vamDomain: string;
-  vamPictures: string;
-  clevelandDomain: string;
-  usersDomain: string;
-  lichessDomain: string;
-  feedbackToken: string;
-  feedbackEndpoint: string;
-  workers?: Workers;
-  origin?: string;
-  clipboard?: {readonly writeText: (text: string) => Promise<void>};
+  readonly tradeFeed: string;
+  readonly tradeProduct: string;
+  readonly tradeHistory: string;
+  readonly aicDomain: string;
+  readonly aicPictures: string;
+  readonly harvardDomain: string;
+  readonly harvardAPIKey: string;
+  readonly vamDomain: string;
+  readonly vamPictures: string;
+  readonly clevelandDomain: string;
+  readonly usersDomain: string;
+  readonly lichessDomain: string;
+  readonly feedbackToken: string;
+  readonly feedbackEndpoint: string;
+  readonly workers?: Workers;
+  readonly origin?: string;
+  readonly clipboard?: {readonly writeText: (text: string) => Promise<void>};
   navigation?: SessionEntries;
 };
 
