@@ -36,4 +36,4 @@ A page's `route.tsx` sits in a directory of its own, since `routes.ts` finds pag
 
 ## What `components` holds
 
-Parts, listed above, and the Look's `classes` and `Quotation`. Two more are not parts: `fibs`, the made-up people and words that the demos, the stand-in users server and the specs all draw from, and `PropsWithClassName`, a type. `components` is a directory named by kind, which the review's design rubric calls a finding (`scripts/review/design.md`). Once only Parts are left in it, it takes that name.
+Parts, listed above, and the Look's `classes` and `Quotation`. Two more are not parts: `fibs`, the made-up people and words that two demos, the stand-in users server (`backend/users`) and the specs’ own setup (`test-setup.ts`) draw from, and `PropsWithClassName`, a type. `components` is a directory named by kind, which the review's design rubric calls a finding (`scripts/review/design.md`). Once only Parts are left in it, it takes that name.
