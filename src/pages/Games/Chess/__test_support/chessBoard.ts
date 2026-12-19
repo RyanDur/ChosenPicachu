@@ -68,6 +68,17 @@ const escape = async (): Promise<void> => {
 
 const press = async (name: string): Promise<void> => userEvent.click(await square(name));
 
+const givesMateAsBlack = async (): Promise<void> => {
+  await press('f2');
+  await press('f3');
+  await press('e7');
+  await press('e5');
+  await press('g2');
+  await press('g4');
+  await press('d8');
+  await press('h4');
+};
+
 const pressAndSlideOff = async (name: string): Promise<void> => {
   await userEvent.pointer({keys: '[MouseLeft>]', target: await square(name)});
   await userEvent.pointer({keys: '[/MouseLeft]', target: await found()});
@@ -165,7 +176,7 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
-  turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
+  turnSaid, sidesMarkedToMove, sidesRead, givesMateAsBlack, heard, square, holdsFocus, nameOf,
   menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, noMoreRoomSaidIfAny, reasonIfAny,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
   bringThePositionUpThreeTimes, claimIfAny, playedMove, focusIsInTheMoves, tabIntoTheMoves, moveKey, pointAtMove,

@@ -31,6 +31,8 @@ type OnTheBoard = OnASquare & {
 export type Reading = {
   readonly hasEnded: () => boolean;
   readonly isToMove: (side: Side) => boolean;
+  readonly isWonBy: (side: Side) => boolean;
+  readonly isDrawn: () => boolean;
   readonly said: () => string;
   readonly heard: () => string;
   readonly canClaimADraw: () => boolean;
@@ -249,6 +251,7 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
   const {placed, turn: side} = standing;
   const ending = endingOf(played);
   const over = ending.map(() => true).orElse(false);
+  const winner = ending.mBind(endings.winner);
   const gameStanding: GameStanding = {...standing, over};
   const movedHere = piecesMovedHere(shown);
   const attackedKing = check.kingUnderAttack(placed, side);
@@ -261,6 +264,8 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
   return {
     hasEnded: () => over,
     isToMove: asked => not(over) && asked === side,
+    isWonBy: asked => winner.map(won => won === asked).orElse(false),
+    isDrawn: () => over && winner.map(() => false).orElse(true),
     said: () => said,
     heard: () => heardOf(shown, canClaimADraw ? `${said}. ${claimSaid}` : said),
     canClaimADraw: () => canClaimADraw,
