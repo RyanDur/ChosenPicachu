@@ -86,7 +86,10 @@
   @media (--phone-sideways), (orientation: landscape) and (height <= 500px) {
     --board-chrome: 7.6rem;
     --beside: var(--base-x-2);
-    --card-room: calc(100cqw - var(--base-x-2) * 2 - var(--beside) - var(--board-with-details));
+    --narrowest-card: 27rem;
+    --board-and-card: calc(100cqw - var(--base-x-2) * 2 - var(--beside));
+    --board-with-details: max(21.6rem, min(64rem, var(--board-down), var(--board-and-card) - var(--narrowest-card)));
+    --card-room: calc(var(--board-and-card) - var(--board-with-details));
     --card-track: minmax(0, 1fr);
 
     grid-template-columns: var(--board-tracks) var(--card-track);
