@@ -80,9 +80,9 @@ const leaves = async (at: string, keep = false): Promise<URL> => {
   await opens();
   if (keep) await asksToBeKept();
   await goesOn();
-  const address = await waitFor(() => new URL(leftFor[0]));
+  await waitFor(() => expect(leftFor).toHaveLength(1));
   closes();
-  return address;
+  return new URL(leftFor[0]);
 };
 
 const comesBack = (from: URL, answer: Record<string, string>, storages?: Storages) => {
