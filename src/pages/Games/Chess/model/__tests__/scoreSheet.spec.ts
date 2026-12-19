@@ -313,6 +313,45 @@ describe('a move in the formal wording', () => {
     expect(formally(placed, {from: 'b7', to: 'c8', becomes: 'rook'})).toBe('Pawn takes Bishop, becoming a Rook');
   });
 
+  test('should name the square a rook came from when another could have made the move', () => {
+    const placed: Placement = new Map([['a1', {side: 'white', kind: 'rook'}], ['h1', {side: 'white', kind: 'rook'}]]);
+
+    expect(formally(placed, {from: 'a1', to: 'd1'})).toBe('Rook on Queen’s Rook one to Queen one');
+  });
+
+  test('should name the square a knight took from when another could have taken', () => {
+    const placed: Placement = new Map([
+      ['f3', {side: 'white', kind: 'knight'}], ['c4', {side: 'white', kind: 'knight'}],
+      ['e5', {side: 'black', kind: 'pawn'}]
+    ]);
+
+    expect(formally(placed, {from: 'f3', to: 'e5'})).toBe('Knight on King’s Bishop three takes Pawn');
+  });
+
+  test('should name the square a pawn took from when another could have taken', () => {
+    const placed: Placement = new Map([
+      ['e4', {side: 'white', kind: 'pawn'}], ['c4', {side: 'white', kind: 'pawn'}],
+      ['d5', {side: 'black', kind: 'pawn'}]
+    ]);
+
+    expect(formally(placed, {from: 'e4', to: 'd5'})).toBe('Pawn on King four takes Pawn');
+  });
+
+  test('should leave out the square when only one pawn could have taken', () => {
+    const placed: Placement = new Map([['e4', {side: 'white', kind: 'pawn'}], ['d5', {side: 'black', kind: 'pawn'}]]);
+
+    expect(formally(placed, {from: 'e4', to: 'd5'})).toBe('Pawn takes Pawn');
+  });
+
+  test('should name the square a pawn took from in passing when another could have', () => {
+    const placed: Placement = new Map([
+      ['e5', {side: 'white', kind: 'pawn'}], ['c5', {side: 'white', kind: 'pawn'}],
+      ['d5', {side: 'black', kind: 'pawn'}]
+    ]);
+
+    expect(formally(placed, {from: 'e5', to: 'd6'})).toBe('Pawn on King five takes Pawn in passing');
+  });
+
   test('should say that a pawn takes in passing', () => {
     const placed: Placement = new Map([['e5', {side: 'white', kind: 'pawn'}], ['d5', {side: 'black', kind: 'pawn'}]]);
 

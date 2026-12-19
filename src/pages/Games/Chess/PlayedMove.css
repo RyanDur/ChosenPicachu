@@ -14,11 +14,13 @@
   --approach-anchor: --approach-unset;
 
   inset: auto;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  white-space: normal;
   margin: var(--hairline-x-4) 0;
   padding: var(--base-x-0_5) var(--base);
   position-anchor: var(--approach-anchor);
   position-area: var(--words-beside, block-start) var(--words-along, span-inline-end);
   position-try-fallbacks: flip-block, flip-inline;
-  white-space: nowrap;
   pointer-events: none;
 }
