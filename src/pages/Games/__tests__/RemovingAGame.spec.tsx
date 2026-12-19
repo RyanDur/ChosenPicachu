@@ -55,6 +55,13 @@ describe('removing a kept game', () => {
     expect(await chessDashboard.diagrams()).toEqual(['The board after 2 moves', 'The board after 1 move']);
   });
 
+  test('should describe the button that asks by the game it is about', async () => {
+    openWithTwoGames();
+
+    expect(await removalQuestion.asker(0)).toHaveAccessibleDescription('White to move 2 moves played.');
+    expect(await removalQuestion.asker(1)).toHaveAccessibleDescription('Black to move 1 move played.');
+  });
+
   test('should say a removed game cannot be brought back', async () => {
     openWithTwoGames();
 

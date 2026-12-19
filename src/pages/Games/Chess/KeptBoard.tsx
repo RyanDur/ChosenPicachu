@@ -16,6 +16,7 @@ export const KeptBoard: FC = () => {
   const ended = reading.hasEnded();
   const standingId = useId();
   const movesPlayedId = useId();
+  const gameInWords = `${standingId} ${movesPlayedId}`;
   return <li className={classes.of('board-card club-outlined rounded-corners', ended ? 'club-settled' : 'card')}>
     <BoardDiagram/>
     <h4 className="paragraph bold">White against Black</h4>
@@ -30,8 +31,9 @@ export const KeptBoard: FC = () => {
       <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
         ended ? 'card hairline-outline attentive' : 'club-pressable bold')}
       to={chessPlaces.toGame(id)} leaving={chessPlaces.moveNames}
-      aria-describedby={`${standingId} ${movesPlayedId}`}>{ended ? 'Replay' : 'Continue'}</CarriedLink>
+      aria-describedby={gameInWords}>{ended ? 'Replay' : 'Continue'}</CarriedLink>
       <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={() => dispatch(removals.asked(id))}
+        aria-describedby={gameInWords}
         className="board-remover muted-ink underlined unfilled borderless rounded-corners paragraph attentive reachable">Remove</button>
     </section>}
   </li>;
