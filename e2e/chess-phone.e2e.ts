@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, chessMoves, devices, openAChessGame, siteFrame} from './__test_support';
+import {blockStorage, chessGame, chessMoves, devices, openAChessGame, siteFrame} from './__test_support';
 
 test.describe('a game of chess on a phone held upright', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
@@ -50,6 +50,30 @@ test.describe('a game of chess on a phone held upright', () => {
 
     await expect(chessGame.movesCard(page)
       .getByText('The same position came up three times, and a draw was claimed.')).toBeVisible();
+  });
+
+  test('a player who opens an address with the details hidden reads who won on the Moves card alone', async ({page}) => {
+    await page.goto('games/?games-board=new&games-details=hidden');
+    await siteFrame(page).hydrated();
+
+    await page.getByRole('button', {name: 'Game', exact: true}).click();
+    await page.getByRole('button', {name: 'White resigns'}).click();
+
+    await expect(chessGame.movesCard(page).getByText('White resigned. Black wins.')).toBeVisible();
+    await expect(page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'))
+      .toHaveText(['White', 'Black'], {useInnerText: true});
+  });
+
+  test('a player who opens an address with the details hidden reads once that the game is not kept', async ({page}) => {
+    const notKept = 'This browser does not let this site keep games, so this one is gone when you leave it.';
+    await blockStorage(page);
+    await page.goto('games/?games-board=new&games-details=hidden');
+    await siteFrame(page).hydrated();
+
+    await chessMoves.pressed(chessGame.board(page), /^e2,/, /^e4,/);
+
+    await expect(chessGame.movesCard(page).getByText(notKept)).toBeVisible();
+    await expect(chessGame.region(page).getByRole('paragraph').filter({hasText: notKept})).toHaveCount(1);
   });
 
   test('a player who picks a pawn up and then widens the window plays it with the arrows as drawn there', async ({page}) => {
