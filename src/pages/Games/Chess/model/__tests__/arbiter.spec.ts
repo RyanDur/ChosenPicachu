@@ -354,6 +354,103 @@ describe('a pawn’s move', () => {
   });
 });
 
+describe('taking in passing', () => {
+  const whiteOnE5: readonly (readonly [Square, Piece])[] = [
+    ['e1', {side: 'white', kind: 'king'}],
+    ['e5', {side: 'white', kind: 'pawn'}],
+    ['h8', {side: 'black', kind: 'king'}]
+  ];
+  const justPassed: GameStanding = {
+    placed: new Map([...whiteOnE5, ['d5', {side: 'black', kind: 'pawn'}]]),
+    moves: [{from: 'd7', to: 'd5'}],
+    turn: 'white',
+    over: false
+  };
+
+  test('should be allowed onto the square the pawn passed over', () => {
+    expect(arbiter.judge(justPassed, {from: 'e5', to: 'd6'}).orNull()).toEqual({from: 'e5', to: 'd6'});
+  });
+
+  test('should be allowed for Black', () => {
+    const whitePassed: GameStanding = {
+      placed: new Map([['d4', {side: 'black', kind: 'pawn'}], ['c4', {side: 'white', kind: 'pawn'}]]),
+      moves: [{from: 'c2', to: 'c4'}],
+      turn: 'black',
+      over: false
+    };
+
+    expect(arbiter.judge(whitePassed, {from: 'd4', to: 'c3'}).orNull()).toEqual({from: 'd4', to: 'c3'});
+  });
+
+  test('should be refused one move later', () => {
+    const aMoveLater: GameStanding =
+      {...justPassed, moves: [...justPassed.moves, {from: 'e1', to: 'e2'}, {from: 'h8', to: 'h7'}]};
+
+    expect(refusalOf(arbiter.judge(aMoveLater, {from: 'e5', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
+  });
+
+  test('should be refused when the pawn came one square at a time', () => {
+    const oneStep: GameStanding = {...justPassed, moves: [{from: 'd6', to: 'd5'}]};
+
+    expect(refusalOf(arbiter.judge(oneStep, {from: 'e5', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
+  });
+
+  test('should be refused when the piece that came two squares is no pawn', () => {
+    const rookPassed: GameStanding =
+      {...justPassed, placed: new Map([...whiteOnE5, ['d5', {side: 'black', kind: 'rook'}]])};
+
+    expect(refusalOf(arbiter.judge(rookPassed, {from: 'e5', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
+  });
+
+  test('should be refused to a pawn that does not stand beside it', () => {
+    const tooFarBack: GameStanding =
+      {...justPassed, placed: new Map([...justPassed.placed, ['c4', {side: 'white', kind: 'pawn'}]])};
+
+    expect(refusalOf(arbiter.judge(tooFarBack, {from: 'c4', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
+  });
+
+  test('should not let a rook through the pawn that passed', () => {
+    const rookBelow: GameStanding =
+      {...justPassed, placed: new Map([...justPassed.placed, ['d1', {side: 'white', kind: 'rook'}]])};
+
+    expect(refusalOf(arbiter.judge(rookBelow, {from: 'd1', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'rook'});
+  });
+
+  test('should be refused when losing both pawns from the row leaves the king attacked', () => {
+    const onOneRow: GameStanding = {
+      ...justPassed,
+      placed: new Map([
+        ['e1', {side: 'white', kind: 'king'}],
+        ['e5', {side: 'white', kind: 'pawn'}],
+        ['d5', {side: 'black', kind: 'pawn'}],
+        ['e8', {side: 'black', kind: 'rook'}]
+      ])
+    };
+
+    expect(refusalOf(arbiter.judge(onOneRow, {from: 'e5', to: 'd6'}))).toEqual({type: 'exposesKing'});
+  });
+
+  test('should be allowed when it takes the pawn that gives check', () => {
+    const pawnGivesCheck: GameStanding = {
+      ...justPassed,
+      placed: new Map([
+        ['c4', {side: 'white', kind: 'king'}],
+        ['e5', {side: 'white', kind: 'pawn'}],
+        ['d5', {side: 'black', kind: 'pawn'}]
+      ])
+    };
+
+    expect(arbiter.judge(pawnGivesCheck, {from: 'e5', to: 'd6'}).orNull()).toEqual({from: 'e5', to: 'd6'});
+  });
+
+  test('should be refused when it does not end a check', () => {
+    const inCheck: GameStanding =
+      {...justPassed, placed: new Map([...justPassed.placed, ['a1', {side: 'black', kind: 'rook'}]])};
+
+    expect(refusalOf(arbiter.judge(inCheck, {from: 'e5', to: 'd6'}))).toEqual({type: 'staysInCheck'});
+  });
+});
+
 describe('a move while the king is in check', () => {
   const inCheck: GameStanding = {
     placed: new Map([
@@ -506,6 +603,23 @@ describe('whether a side has a move', () => {
     };
 
     expect(arbiter.hasAMove(withAWayOut)).toBe(true);
+  });
+
+  test('should be yes when the only one is taking in passing', () => {
+    const onlyInPassing: Standing = {
+      placed: new Map([
+        ['a1', {side: 'white', kind: 'king'}],
+        ['e5', {side: 'white', kind: 'pawn'}],
+        ['e6', {side: 'black', kind: 'pawn'}],
+        ['d5', {side: 'black', kind: 'pawn'}],
+        ['b8', {side: 'black', kind: 'rook'}],
+        ['h2', {side: 'black', kind: 'rook'}]
+      ]),
+      moves: [{from: 'd7', to: 'd5'}],
+      turn: 'white'
+    };
+
+    expect(arbiter.hasAMove(onlyInPassing)).toBe(true);
   });
 
   test('should be about the side to move alone', () => {

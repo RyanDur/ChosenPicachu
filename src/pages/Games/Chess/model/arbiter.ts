@@ -5,6 +5,7 @@ import {Kind, pieces, Side} from './pieces';
 import {Castle} from './castles';
 import {Move, Placement, placement} from './placement';
 import {reach} from './reach';
+import {passing} from './passing';
 import {check} from './check';
 
 type GameOver = {readonly type: 'gameOver'};
@@ -32,10 +33,13 @@ const notTheOtherSides = ({placed, turn}: Standing, square: Square): Result<Squa
 const pickUp = (standing: GameStanding, square: Square): Result<Square, Refusal> =>
   stillOn(standing, square).mBind(allowed => notTheOtherSides(standing, allowed));
 
-const withinReach = ({placed}: Standing, move: Move): Result<Move, Refusal> =>
-  placement.pieceOn(placed, move.from)
+const reachedFrom = ({placed, moves}: Standing, from: Square): readonly Square[] =>
+  [...reach.of(placed, from), ...passing.openTo(placed, moves, from).map(square => [square]).orElse([])];
+
+const withinReach = (standing: Standing, move: Move): Result<Move, Refusal> =>
+  placement.pieceOn(standing.placed, move.from)
     .map(({kind}): Result<Move, Refusal> =>
-      reach.of(placed, move.from).includes(move.to) ? success(move) : failure({type: 'outOfReach', kind}))
+      reachedFrom(standing, move.from).includes(move.to) ? success(move) : failure({type: 'outOfReach', kind}))
     .orElse(success(move));
 
 const neverMoved = ({placed, moves}: Standing, square: Square): boolean =>
@@ -67,7 +71,7 @@ const judge = (standing: GameStanding, move: Move): Result<Move, Refusal> =>
 const hasAMove = (standing: Standing): boolean => {
   const {placed, turn} = standing;
   return [...placed].some(([from, {side}]) => side === turn
-    && reach.of(placed, from).some(to => keepsItsKingSafe(standing, {from, to}).isSuccess));
+    && reachedFrom(standing, from).some(to => keepsItsKingSafe(standing, {from, to}).isSuccess));
 };
 
 const offers = (standing: GameStanding, move: Move): boolean => judge(standing, move).isSuccess;

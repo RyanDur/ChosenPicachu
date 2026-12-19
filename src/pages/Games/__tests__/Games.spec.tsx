@@ -363,6 +363,27 @@ describe('the chess board', () => {
     expect(await chessBoard.nameOf('b7')).toBe('b7, white pawn');
   });
 
+  test('should take a pawn in passing off the board', async () => {
+    openAChessGame();
+    await chessBoard.pressInTurn('e2', 'e4', 'a7', 'a6', 'e4', 'e5', 'd7', 'd5');
+
+    await chessBoard.pressInTurn('e5', 'd6');
+
+    expect(await chessBoard.nameOf('d6')).toBe('d6, white pawn');
+    expect(await chessBoard.nameOf('d5')).toBe('d5, empty');
+  });
+
+  test('should turn away taking in passing one move later', async () => {
+    openAChessGame();
+    await chessBoard.pressInTurn('e2', 'e4', 'a7', 'a6', 'e4', 'e5', 'd7', 'd5', 'h2', 'h3', 'h7', 'h6');
+
+    await chessBoard.pressInTurn('e5', 'd6');
+
+    expect(await chessBoard.nameOf('d6')).toBe('d6, empty');
+    expect(await chessBoard.resultSaid('That move was turned away. A pawn moves forward one square, or two '
+      + 'from its starting square, when the way is empty. It takes one square forward on a diagonal.')).toBeVisible();
+  });
+
   test('should move the rook with the king when a player castles', async () => {
     openAChessGame();
     await chessBoard.makeRoomToCastle();
