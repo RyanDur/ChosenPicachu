@@ -14,6 +14,9 @@ type Seat = {readonly type: 'signedOut'} | {readonly type: 'justSignedOut'} | {r
 
 type Player = {readonly seat: Seat; readonly answered?: string};
 
+// a tab hears no `storage` event for what it wrote itself
+const lichessAnswered = 'lichess-answered';
+
 const signedOut: Seat = {type: 'signedOut'};
 const justSignedOut: Seat = {type: 'justSignedOut'};
 const signingIn: Seat = {type: 'signingIn'};
@@ -77,7 +80,10 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         player.dispatch(seatChange.asking());
         return account.signIn({lichess, code, secret, returnTo, now: Date.now()})
           .mBind(signedIn => keeps(lichess, signedIn, keep))
-          .onComplete(() => player.dispatch(seatChange.settled(read())));
+          .onComplete(() => {
+            player.dispatch(seatChange.settled(read()));
+            page.dispatchEvent(new Event(lichessAnswered));
+          });
       },
       declined: ({type}): Result.Async<SignedIn, WhySignedOut> => asyncFailure(type),
       refused: ({type}): Result.Async<SignedIn, WhySignedOut> => asyncFailure(type)
@@ -94,8 +100,10 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     subscribe: changed => {
       const stopHearing = player.subscribe(() => changed());
       page.addEventListener('storage', readAgain);
+      page.addEventListener(lichessAnswered, readAgain);
       return () => {
         page.removeEventListener('storage', readAgain);
+        page.removeEventListener(lichessAnswered, readAgain);
         stopHearing();
       };
     },
