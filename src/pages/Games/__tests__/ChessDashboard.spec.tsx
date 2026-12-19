@@ -61,7 +61,7 @@ describe('the chess dashboard', () => {
     keptGames.writeTo(window, afterTwoMoves);
     open();
 
-    expect(await chessDashboard.pictures()).toEqual(['The board after 2 moves', 'The board after 1 move']);
+    expect(await chessDashboard.diagrams()).toEqual(['The board after 2 moves', 'The board after 1 move']);
   });
 
   test('should list a finished game after the games still going, with nobody to move', async () => {

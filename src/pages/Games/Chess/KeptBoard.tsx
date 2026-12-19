@@ -3,7 +3,7 @@ import {classes} from '@components';
 import {CarriedLink} from '@navigation/carried-link';
 import {game, pieces} from './model';
 import {useChessGame} from './Context';
-import {BoardPicture} from './BoardPicture';
+import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
 import {movesCounted} from './movesCounted';
 import {toMoveLook} from './toMoveLook';
@@ -14,7 +14,7 @@ export const KeptBoard: FC<{id: string}> = ({id}) => {
   const standingId = useId();
   const movesPlayedId = useId();
   return <li className={classes.of('board-card club-outlined rounded-corners', ended ? 'club-settled' : 'card')}>
-    <BoardPicture/>
+    <BoardDiagram/>
     <h4 className="paragraph bold">White against Black</h4>
     <ul className="board-tags" aria-label="How this game was set up">
       <li className="board-tag card club-outlined round-ended caption">local</li>

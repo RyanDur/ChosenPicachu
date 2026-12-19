@@ -94,7 +94,7 @@ describe('keeping a chess game', () => {
 
     await chessBoard.followFromTheMenu('Back to the dashboard');
 
-    expect(await chessDashboard.pictures()).toEqual(['The board after 1 move']);
+    expect(await chessDashboard.diagrams()).toEqual(['The board after 1 move']);
   });
 
   test('should keep a finished game when the players play again', async () => {
