@@ -4,7 +4,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {chessDetails} from '../Chess/__test_support/chessDetails';
+import {movesCardFold} from '../Chess/__test_support/movesCardFold';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
 import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
 
@@ -23,35 +23,35 @@ describe('hiding the details of a chess game', () => {
   test('should offer to hide the details, said as expanded, beside a game', async () => {
     open('?games-board=new');
 
-    expect(await chessDetails.hideButton()).toBeVisible();
+    expect(await movesCardFold.hideButton()).toBeVisible();
   });
 
   test('should say the button controls the Moves card', async () => {
     open('?games-board=new');
 
-    expect(await chessDetails.panelControlled()).toBe(await chessBoard.movesCard());
+    expect(await movesCardFold.panelControlled()).toBe(await chessBoard.movesCard());
   });
 
   test('should offer to show the details, with the focus still there, once they are hidden', async () => {
     open('?games-board=new');
 
-    await chessDetails.hides();
+    await movesCardFold.hides();
 
-    expect(await chessDetails.showButton()).toHaveFocus();
+    expect(await movesCardFold.showButton()).toHaveFocus();
   });
 
   test('should offer to hide the details again once they are shown', async () => {
     open('?games-board=new&games-details=hidden');
 
-    await chessDetails.shows();
+    await movesCardFold.shows();
 
-    expect(await chessDetails.hideButton()).toHaveFocus();
+    expect(await movesCardFold.hideButton()).toHaveFocus();
   });
 
   test('should write the choice to the address', async () => {
     open('?games-board=new');
 
-    await chessDetails.hides();
+    await movesCardFold.hides();
 
     expect(appAddress.shown()).toContain('games-details=hidden');
   });
@@ -59,7 +59,7 @@ describe('hiding the details of a chess game', () => {
   test('should open a game with its details hidden when the address says so', async () => {
     open('?games-board=new&games-details=hidden');
 
-    expect(await chessDetails.showButton()).toBeVisible();
+    expect(await movesCardFold.showButton()).toBeVisible();
   });
 
   test('should still tell a screen reader each move while the details are hidden', async () => {
@@ -74,7 +74,7 @@ describe('hiding the details of a chess game', () => {
     open('?games-board=new');
     await chessBoard.press('e2');
 
-    await chessDetails.hides();
+    await movesCardFold.hides();
 
     expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn, picked up');
   });
@@ -84,7 +84,7 @@ describe('hiding the details of a chess game', () => {
     await chessDashboard.starts();
     await whitePlays();
 
-    await chessDetails.hides();
+    await movesCardFold.hides();
 
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
@@ -93,11 +93,11 @@ describe('hiding the details of a chess game', () => {
     openWithStorageBlocked(Paths.games);
     await chessDashboard.starts();
     await whitePlays();
-    await chessDetails.hides();
+    await movesCardFold.hides();
 
     await appAddress.back();
 
-    expect(await chessDetails.hideButton()).toBeVisible();
+    expect(await movesCardFold.hideButton()).toBeVisible();
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 
@@ -105,7 +105,7 @@ describe('hiding the details of a chess game', () => {
     chessReplay.opensFinished();
     await chessReplay.presses('Back one move');
 
-    await chessDetails.hides();
+    await movesCardFold.hides();
 
     expect(await chessReplay.title()).toBe('Moves 3 of 4');
     await waitFor(() => expect(chessReplay.address()).toContain('games-move=3'));
@@ -116,7 +116,7 @@ describe('hiding the details of a chess game', () => {
 
     await chessDashboard.says('Two players at this screen');
 
-    expect(chessDetails.offered()).toEqual([]);
+    expect(movesCardFold.offered()).toEqual([]);
   });
 
   test('should open the next game the way the player left the last one', async () => {
@@ -124,7 +124,7 @@ describe('hiding the details of a chess game', () => {
 
     await chessDashboard.starts();
 
-    expect(await chessDetails.showButton()).toBeVisible();
+    expect(await movesCardFold.showButton()).toBeVisible();
   });
 });
 
@@ -144,7 +144,7 @@ describe('the result of a game whose details are hidden', () => {
     await whitePlays();
     await chessBoard.chooseFromTheMenu('Black resigns');
 
-    await chessDetails.hides();
+    await movesCardFold.hides();
 
     expect(await chessBoard.sidesRead()).toEqual(['White wins', 'Black']);
   });
@@ -153,7 +153,7 @@ describe('the result of a game whose details are hidden', () => {
     open('?games-board=new');
     await chessBoard.chooseFromTheMenu('Agree a draw');
 
-    await chessDetails.hides();
+    await movesCardFold.hides();
 
     expect(await chessBoard.sidesRead()).toEqual(['White draw', 'Black draw']);
   });
@@ -163,7 +163,7 @@ describe('the result of a game whose details are hidden', () => {
     await chessBoard.bringThePositionUpThreeTimes();
     await chessBoard.chooseFromTheMenu('Claim a draw');
 
-    await chessDetails.hides();
+    await movesCardFold.hides();
 
     expect(await chessBoard.sidesRead()).toEqual(['White draw', 'Black draw']);
   });
@@ -189,7 +189,7 @@ describe('the result of a game whose details are hidden', () => {
     open('?games-board=new&games-details=hidden');
     await chessBoard.givesMateAsBlack();
 
-    await chessDetails.shows();
+    await movesCardFold.shows();
 
     expect(await chessBoard.sidesRead()).toEqual(['White', 'Black']);
   });
