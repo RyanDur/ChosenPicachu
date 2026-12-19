@@ -1,4 +1,4 @@
-import {maybe, Result} from '@ryandur/sand';
+import {failure, maybe, not, Result} from '@ryandur/sand';
 import {store} from '@components/store';
 import type {Page} from '@page';
 import {KeptGame, keptGames, NotKept, Shelf} from './keptGames';
@@ -11,9 +11,14 @@ export type KeptShelf = {
   readonly onPlayedElsewhere: (id: string, listener: (game: KeptGame) => void) => () => void;
 };
 
+const holds = ({games, unreadable}: Shelf, id: string): boolean =>
+  games.some(game => game.id === id) || unreadable.includes(id);
+
 export const keptShelf = (page: Page): KeptShelf => {
   const read = (): Result<Shelf, NotKept> => keptGames.readFrom(page);
   const shelf = store<Result<Shelf, NotKept>, void>({slice: {initial: read(), reduce: read}});
+  const wasRemovedElsewhere = (id: string): boolean => shelf.state.map(listed => holds(listed, id)).orElse(false)
+    && read().map(there => not(holds(there, id))).orElse(false);
   const readAgain = (): void => shelf.dispatch();
   return {
     subscribe: changed => {
@@ -26,7 +31,7 @@ export const keptShelf = (page: Page): KeptShelf => {
     },
     now: () => shelf.state,
     keep: game => {
-      const written = keptGames.writeTo(page, game);
+      const written = wasRemovedElsewhere(game.id) ? failure<NotKept, void>('removed') : keptGames.writeTo(page, game);
       readAgain();
       return written;
     },

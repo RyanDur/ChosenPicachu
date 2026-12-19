@@ -4,7 +4,8 @@ import {OpenGame} from './openGame';
 
 const reasons: Readonly<Record<NotKept, string>> = {
   blocked: 'This browser does not let this site keep games, so this one is gone when you leave it.',
-  full: 'This browser has no more room, so moves from here on are not kept. You can play on.'
+  full: 'This browser has no more room, so moves from here on are not kept. You can play on.',
+  removed: ''
 };
 
 const reasonsFromTheStart: typeof reasons = {

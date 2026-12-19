@@ -1,0 +1,17 @@
+import {game} from '../../model';
+import {notKept} from '../notKept';
+import {OpenGame} from '../openGame';
+
+const removedElsewhere: OpenGame = {
+  played: game.start, movesWhenLastPlayedHere: 0, notKept: 'removed', newlyNotKept: true
+};
+
+describe('what an open game says about not being kept', () => {
+  test('should say nothing when the game was removed', () => {
+    expect(notKept.said(removedElsewhere, false)).toBe('');
+  });
+
+  test('should tell a screen reader nothing when the game was removed', () => {
+    expect(notKept.heard(removedElsewhere, false)).toBe('');
+  });
+});
