@@ -154,4 +154,10 @@ describe('letting go', () => {
   test('should leave the board as it was', () => {
     expect(game.position(game.reduce(pressedIn(game.start, 'e2'), game.letGo()))).toEqual(position.starting);
   });
+
+  test('should give back the very same game when nothing is held', () => {
+    const moved = pressedIn(game.start, 'e2', 'e4');
+
+    expect(game.reduce(moved, game.letGo())).toBe(moved);
+  });
 });

@@ -28,7 +28,9 @@ const changed = (played: Game, change: Change): Game => unions.caseOf(change, 't
   placeMoved: ({to}): Game => ({...played, place: to}),
   picked: ({square}): Game => ({...played, place: square, picked: square}),
   put: ({move}): Game => ({place: move.to, moves: [...played.moves, move]}),
-  letGo: (): Game => ({place: played.place, moves: played.moves})
+  letGo: (): Game => maybe(played.picked)
+    .map((): Game => ({place: played.place, moves: played.moves}))
+    .orElse(played)
 });
 
 const positionAfter = (moves: readonly Move[]): Position => moves.reduce(position.moved, position.starting);
