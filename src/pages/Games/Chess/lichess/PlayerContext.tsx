@@ -43,11 +43,9 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
     justSignedOut,
     leavesForLichess: keep => signIn.leaves({lichess, returnTo, from, keep})
       .map(address => page.location.assign(address)),
-    signsOut: () => {
-      signIn.signsOut(lichess);
-    },
+    signsOut: () => signIn.signsOut(lichess),
     signsOutOfBoth: () => {
-      signIn.signsOut(lichess).onComplete(() => page.location.assign(`${lichess}/logout`));
+      signIn.signsOutToLeave(lichess).onComplete(() => page.location.assign(`${lichess}/logout`));
     }
   }), [from, hydrated, justSignedOut, lichess, page, returnTo, signIn, signedIn, signingIn]);
   return <ThePlayer.Provider value={thePlayer}>{children}</ThePlayer.Provider>;

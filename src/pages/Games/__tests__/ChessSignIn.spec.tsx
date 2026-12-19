@@ -1,4 +1,5 @@
 import {waitFor} from '@testing-library/react';
+import {heldClock} from '@__test_support/heldClock';
 import {Paths} from '@navigation';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 
@@ -197,5 +198,35 @@ describe('signing out of Lichess', () => {
     await signIn.signsOutOfBoth();
 
     await waitFor(() => expect(leftFor).toEqual(['https://lichess.test/logout']));
+  });
+
+  describe('when Lichess is slow', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    test('should go on to Lichess after two seconds without an answer', async () => {
+      signIn.leavesTheAccessUnanswered();
+      const {leftFor} = await signIn.signsIn();
+      await signIn.opensTheAccount();
+      heldClock.hold();
+
+      await signIn.signsOutOfBoth();
+      await heldClock.moves(2000);
+
+      await waitFor(() => expect(leftFor).toEqual(['https://lichess.test/logout']));
+    });
+
+    test('should go on to Lichess only once when it has answered', async () => {
+      signIn.accessTaken();
+      const {leftFor} = await signIn.signsIn();
+      await signIn.opensTheAccount();
+      heldClock.hold();
+
+      await signIn.signsOutOfBoth();
+      await heldClock.moves(3000);
+
+      expect(leftFor).toEqual(['https://lichess.test/logout']);
+    });
   });
 });

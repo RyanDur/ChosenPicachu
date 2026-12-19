@@ -42,8 +42,11 @@ export const http = {
         .or(() => maybe(response, isCreated).map(createdBody<T>))
         .orElse(fail(response))),
 
-  delete: (endpoint: string, {headers}: {headers?: Headings} = {}): Result.Async<Maybe<never>, HTTPError> =>
-    request(endpoint, 'DELETE', {headers}).mBind(response =>
+  delete: (
+    endpoint: string,
+    {headers, signal}: {headers?: Headings; signal?: AbortSignal} = {}
+  ): Result.Async<Maybe<never>, HTTPError> =>
+    request(endpoint, 'DELETE', {headers, signal}).mBind(response =>
       maybe(response, isNoContent).map(noBody<never>)
         .orElse(fail(response)))
 };
@@ -55,9 +58,9 @@ const postAnswer = (response: Response) =>
 const noBody = <T>() => asyncSuccess<Maybe<T>, HTTPError>(nothing());
 const createdBody = <T>(response: Response) => bodyResult(response).map((body: T) => maybe(body));
 
-type RequestOptions = {body?: unknown; cache?: RequestCache; headers?: Headings};
+type RequestOptions = {body?: unknown; cache?: RequestCache; headers?: Headings; signal?: AbortSignal};
 
-const request = (uri: string, method: HTTPMethod, {body, cache, headers}: RequestOptions = {}) =>
-  requesting(uri, {method, mode: 'cors', body, cache, headers}, () => HTTPError.NETWORK_ERROR);
+const request = (uri: string, method: HTTPMethod, {body, cache, headers, signal}: RequestOptions = {}) =>
+  requesting(uri, {method, mode: 'cors', body, cache, headers, signal}, () => HTTPError.NETWORK_ERROR);
 
 const fail = (response: Response) => asyncFailure(maybe(refusals[response.status]).orElse(HTTPError.UNKNOWN));

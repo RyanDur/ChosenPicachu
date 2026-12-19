@@ -25,7 +25,8 @@ export type PlayerSignIn = {
   readonly now: () => Seat;
   readonly leaves: (trip: Lichess & {readonly from: string; readonly keep: boolean}) => Result.Async<string, 'blocked'>;
   readonly comesBack: (search: string, lichess: Lichess) => Maybe<Arrived>;
-  readonly signsOut: (lichess: string) => Result.Async<void, never>;
+  readonly signsOut: (lichess: string) => void;
+  readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
 
 export const playerSignIn = (page: Page): PlayerSignIn => {
@@ -57,6 +58,13 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       .onComplete(() => seat.dispatch(seatChange.settled()));
   };
 
+  const forgotten = (): Maybe<KeptSignIn> => {
+    const {signedIn} = seat.state;
+    keptSignIn.forgetIn(page);
+    seat.dispatch(seatChange.signedOut());
+    return signedIn;
+  };
+
   return {
     subscribe: changed => {
       const stopHearing = seat.subscribe(() => changed());
@@ -75,10 +83,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         return {from: back.from, signedIn: answered(back, lichess)};
       }),
     signsOut: lichess => {
-      const {signedIn} = seat.state;
-      keptSignIn.forgetIn(page);
-      seat.dispatch(seatChange.signedOut());
-      return signedIn.map(({token}) => account.signOut(lichess, token)).orElse(asyncSuccess(undefined));
-    }
+      forgotten().map(({token}) => account.signOut(lichess, token));
+    },
+    signsOutToLeave: lichess =>
+      forgotten().map(({token}) => account.signOutToLeave(lichess, token)).orElse(asyncSuccess(undefined))
   };
 };
