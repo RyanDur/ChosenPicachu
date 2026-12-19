@@ -1,4 +1,4 @@
-import {asyncFailure, asyncSuccess, has, maybe, Maybe, nothing, Result, some, tryCatch} from '@ryandur/sand';
+import {asyncFailure, asyncSuccess, attempt, has, maybe, Maybe, nothing, Result, some, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {clientId} from './clientId';
 import {proofKey} from './proofKey';
@@ -20,7 +20,7 @@ export type Back = Approved | {readonly type: 'declined'; readonly from: string}
   readonly from?: string;
 };
 
-const name = 'lichess-round-trip';
+const storageKey = 'lichess-round-trip';
 
 const permission = 'board:play';
 
@@ -30,21 +30,18 @@ const written = schema.object({
 
 type Left = schema.Output<typeof written>;
 
-const leftIn = (text: string): Maybe<Left> =>
-  tryCatch((): unknown => JSON.parse(text), () => undefined)
-    .map(parsed => maybe(written.decode(parsed)))
-    .orElse(nothing());
+const leftIn = (text: string | null): Maybe<Left> =>
+  attempt((): unknown => JSON.parse(text ?? '')).mBind(parsed => maybe(written.decode(parsed)));
 
-const takenFrom = (browser: Browser): Maybe<Left> =>
-  tryCatch(() => {
-    const text = browser.sessionStorage.getItem(name);
-    browser.sessionStorage.removeItem(name);
-    return maybe(text).mBind(leftIn);
-  }, () => undefined).orElse(nothing());
+const takenFrom = (browser: Browser): Maybe<Left> => attempt(() => {
+  const text = browser.sessionStorage.getItem(storageKey);
+  browser.sessionStorage.removeItem(storageKey);
+  return text;
+}).mBind(leftIn);
 
 const leavingFrom = (browser: Browser, {lichess, returnTo, from, keep}: Trip): Result.Async<string, 'blocked'> => {
   const left: Left = {secret: proofKey.secret(), state: proofKey.secret(), from, keep};
-  return tryCatch(() => browser.sessionStorage.setItem(name, JSON.stringify(left)), () => undefined).either(
+  return tryCatch(() => browser.sessionStorage.setItem(storageKey, JSON.stringify(left)), () => undefined).either(
     () => proofKey.challengeFor(left.secret).map(challenge => `${lichess}/oauth?${new URLSearchParams({
       response_type: 'code',
       client_id: clientId,

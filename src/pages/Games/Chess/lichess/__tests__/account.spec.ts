@@ -122,8 +122,23 @@ describe('the player’s Lichess account', () => {
   test('should take this site’s access away when the player signs out', async () => {
     const told = revoked();
 
-    await account.signOut(lichess, 'lio_madeUp').value;
+    await account.signOut(lichess, ['lio_madeUp']).value;
 
     expect(told).toEqual(['Bearer lio_madeUp']);
+  });
+
+  test('should ask Lichess for one thing at a time', async () => {
+    const told: string[] = [];
+    server.use(http.delete(`${lichess}/api/token`, async ({request}) => {
+      const token = String(request.headers.get('authorization'));
+      told.push(`asked ${token}`);
+      await delay(20);
+      told.push(`answered ${token}`);
+      return new HttpResponse(null, {status: 204});
+    }));
+
+    await account.signOut(lichess, ['one', 'two']).value;
+
+    expect(told).toEqual(['asked Bearer one', 'answered Bearer one', 'asked Bearer two', 'answered Bearer two']);
   });
 });

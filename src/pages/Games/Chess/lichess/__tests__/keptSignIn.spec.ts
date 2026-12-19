@@ -79,7 +79,7 @@ describe('the sign-in kept in this browser', () => {
 
   test('should be nobody when what was kept cannot be read', () => {
     keptSignIn.writeTo(window, signedIn, true);
-    window.localStorage.setItem(keptSignIn.name, '{"token":');
+    window.localStorage.setItem(keptSignIn.storageKey, '{"token":');
 
     expect(nameKept()).toBeNull();
   });

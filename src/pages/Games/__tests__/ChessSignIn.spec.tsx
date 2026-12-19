@@ -102,6 +102,18 @@ describe('signing in with Lichess', () => {
     expect(signIn.address()).toBe(Paths.games);
   });
 
+  test('should take back the access of a sign-in it replaces', async () => {
+    const taken = signIn.accessTaken();
+    signIn.answers();
+    const left = await signIn.leaves(Paths.games, true);
+    signIn.keptByAnotherTab('Grace', 'lio_another');
+
+    signIn.comesBack(left, {code: 'given'});
+    await signIn.player('Ryan_D');
+
+    await waitFor(() => expect(taken).toEqual(['Bearer lio_another']));
+  });
+
   test('should stay on the page when the browser keeps nothing', async () => {
     const {leftFor} = signIn.gamesAt(Paths.games, signIn.keepsNothing);
     await signIn.opens();
@@ -154,6 +166,32 @@ describe('signing out of Lichess', () => {
     await signIn.signsOut();
 
     await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
+  });
+
+  test('should sign out a player another tab kept on this computer too, and take their access away', async () => {
+    const taken = signIn.accessTaken();
+    await signIn.signsIn();
+    signIn.keptByAnotherTab('Grace', 'lio_another');
+    await signIn.opensTheAccount();
+
+    await signIn.signsOut();
+
+    expect(await signIn.opener()).toBeVisible();
+    await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp', 'Bearer lio_another']));
+  });
+
+  test('should sign out a player who is signed in twice, and take both accesses away', async () => {
+    const taken = signIn.accessTaken();
+    const {closes} = await signIn.signsIn();
+    signIn.keptByAnotherTab('Ryan_D', 'lio_second');
+    await signIn.opensTheAccount();
+    await signIn.signsOut();
+    await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp', 'Bearer lio_second']));
+    closes();
+
+    signIn.gamesAt(Paths.games);
+
+    expect(await signIn.opener()).toBeVisible();
   });
 
   test('should still be signed out on the next visit', async () => {
