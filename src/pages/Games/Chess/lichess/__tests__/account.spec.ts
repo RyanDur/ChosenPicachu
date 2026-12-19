@@ -1,4 +1,4 @@
-import {http, HttpResponse} from 'msw';
+import {delay, http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
 import {account} from '../account';
 
@@ -93,7 +93,7 @@ describe('the player’s Lichess account', () => {
     server.use(tokenGiven(), http.get(`${lichess}/api/account`, () => new HttpResponse(null, {status: 429})));
 
     expect(await whyNot()).toBe('busy');
-    expect(told).toEqual(['Bearer lio_madeUp']);
+    await vi.waitFor(() => expect(told).toEqual(['Bearer lio_madeUp']));
   });
 
   test('should still say why when the token cannot be given back either', async () => {
@@ -101,6 +101,19 @@ describe('the player’s Lichess account', () => {
       tokenGiven(),
       http.get(`${lichess}/api/account`, () => new HttpResponse(null, {status: 429})),
       http.delete(`${lichess}/api/token`, () => HttpResponse.error())
+    );
+
+    expect(await whyNot()).toBe('busy');
+  });
+
+  test('should say why without waiting for the token to be taken back', async () => {
+    server.use(
+      tokenGiven(),
+      http.get(`${lichess}/api/account`, () => new HttpResponse(null, {status: 429})),
+      http.delete(`${lichess}/api/token`, async () => {
+        await delay('infinite');
+        return new HttpResponse(null);
+      })
     );
 
     expect(await whyNot()).toBe('busy');

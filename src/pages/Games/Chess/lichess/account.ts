@@ -40,7 +40,10 @@ const nameOf = (lichess: string, token: string): Result.Async<string, HTTPError>
   http.get<unknown>(`${lichess}/api/account`, bearing(token))
     .mBind(decoded.by(player))
     .map(({username}) => username)
-    .or(error => signOut(lichess, token).mBind(() => asyncFailure<HTTPError, string>(error)));
+    .or(error => {
+      signOut(lichess, token);
+      return asyncFailure<HTTPError, string>(error);
+    });
 
 const signIn = ({lichess, code, secret, returnTo, now}: Approval): Result.Async<SignedIn, NotSignedIn> =>
   http.postForm<unknown>(`${lichess}/api/token`, {
