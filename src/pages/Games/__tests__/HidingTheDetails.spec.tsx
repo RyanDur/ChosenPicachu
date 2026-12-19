@@ -1,4 +1,4 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
@@ -122,6 +122,16 @@ describe('hiding the details of a chess game', () => {
 
     expect(await chessDetails.hideButton()).toBeVisible();
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+  });
+
+  test('should keep the move the board went back to when the details are hidden at once', async () => {
+    chessReplay.opensFinished();
+    await chessReplay.presses('Back one move');
+
+    await chessDetails.hides();
+
+    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+    await waitFor(() => expect(chessReplay.address()).toContain('games-move=3'));
   });
 
   test('should not offer to hide anything on the dashboard', async () => {
