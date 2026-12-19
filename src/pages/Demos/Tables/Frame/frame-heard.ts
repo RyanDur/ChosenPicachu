@@ -16,6 +16,7 @@ export type FrameHeard = {
   readonly table: TableHeard;
   readonly rows?: RowsTold;
   readonly trades?: TradesHeld;
+  readonly said?: string;
   readonly load?: FrameLoad;
 };
 
@@ -30,6 +31,7 @@ const reduce = (heard: FrameHeard, change: FrameHeardChange): FrameHeard => unio
   told: ({told}): FrameHeard => ({...heard, table: {kind: 'told', told}}),
   rowsTold: ({told}): FrameHeard => ({...heard, rows: told}),
   tradesHeld: ({told}): FrameHeard => ({...heard, trades: told}),
+  numberSaid: ({said}): FrameHeard => ({...heard, said}),
   loaded: ({framed}): FrameHeard => ({table: heard.table, load: {framed}})
 });
 
@@ -45,6 +47,8 @@ const rowsIn = ({rows}: FrameHeard): Maybe<RowsTold> => maybe(rows);
 
 const tradesIn = ({trades}: FrameHeard): TradesHeld => maybe(trades).orElse(tradesHeld.noneYet);
 
+const saidIn = ({said}: FrameHeard): Maybe<string> => maybe(said);
+
 type FrameHeardModule = {
   initial: FrameHeard;
   reduce: (heard: FrameHeard, change: FrameHeardChange) => FrameHeard;
@@ -52,6 +56,7 @@ type FrameHeardModule = {
   toldIn: (heard: FrameHeard) => Maybe<TableTold>;
   rowsIn: (heard: FrameHeard) => Maybe<RowsTold>;
   tradesIn: (heard: FrameHeard) => TradesHeld;
+  saidIn: (heard: FrameHeard) => Maybe<string>;
 };
 
-export const frameHeard: FrameHeardModule = {initial, reduce, hasStood, toldIn, rowsIn, tradesIn};
+export const frameHeard: FrameHeardModule = {initial, reduce, hasStood, toldIn, rowsIn, tradesIn, saidIn};

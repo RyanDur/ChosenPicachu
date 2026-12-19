@@ -18,9 +18,11 @@ const measureNames = ['lookback', ...numberNames] as const;
 
 export type MeasureName = typeof measureNames[number];
 
-type NumberName = typeof numberNames[number];
+export type NumberName = typeof numberNames[number];
 
 const dash: Measure = {display: '—'};
+
+const hasArrived = ({display}: Measure): boolean => display !== dash.display;
 
 const priceChange = (traded?: Traded): Measure =>
   has(traded) ? {display: money.deltaLabel(traded.opened, traded.closed), value: traded.closed - traded.opened} : dash;
@@ -86,6 +88,7 @@ type Cells = {
   measures: readonly {name: MeasureName; data: Measured}[];
   numberNames: readonly NumberName[];
   inTheTable: number;
+  hasArrived: (measure: Measure) => boolean;
   seated: (rows: readonly Measures[]) => readonly Seated[];
   from: (aggregate: LookbackTotals) => Measures;
   markedAgainst: (was: Measures, now: Measures) => Measures;
@@ -94,4 +97,4 @@ type Cells = {
 
 const inTheTable = tradeTotals.lookbacks.length * numberNames.length;
 
-export const cells: Cells = {measures, numberNames, inTheTable, seated, from, markedAgainst, waiting};
+export const cells: Cells = {measures, numberNames, inTheTable, hasArrived, seated, from, markedAgainst, waiting};

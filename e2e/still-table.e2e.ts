@@ -1,4 +1,4 @@
-import {expect} from '@playwright/test';
+import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {anotherWindow, frameOf, market, pillSwitch, siteFrame, stillTables, stoppedClock} from './__test_support';
 
@@ -158,3 +158,120 @@ test('a reader of the still table in Vanilla who changes its columns from sized 
     await expect(still.thisHour.first()).toHaveText('790');
     expect(await still.vwapStartsAt()).toBe(before);
   });
+
+for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as const) {
+  const address = `demos/tables/the-still-table/?demos-world=${world}&demos-numbers=set-1`;
+  const vwapSaid = 'A screen reader says: last 5 minutes, vwap, $97,405.66';
+
+  const pressedAnotherAfterChangingTheNumbers = async (page: Page) => {
+    await market(page).answers();
+    await page.goto(`${address}&demos-pressed=five-minutes,vwap`);
+    await siteFrame(page).hydrated();
+    const still = stillTables[world](page);
+    await still.showOtherNumbers();
+    await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: last 5 minutes, vwap, $97,421.37');
+    await still.numberAt('this hour', 'trades').click();
+    await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: this hour, trades, 755');
+    return still;
+  };
+
+  test(`a reader of the still table in ${build} who presses a number reads what a screen reader says of it, and a link to it`,
+    async ({page}) => {
+      const still = stillTables[world](page);
+      await still.open('sized');
+      await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: press a number in the table.');
+
+      await still.numberAt('last 5 minutes', 'vwap').click();
+
+      await expect(still.whatAScreenReaderSays).toHaveText(vwapSaid);
+      await expect(page).toHaveURL(/demos-pressed=five-minutes(,|%2C)vwap/);
+    });
+
+  test(`a reader of the still table in ${build} moves from number to number with the arrow keys, and stops at the edge`,
+    async ({page}) => {
+      const still = stillTables[world](page);
+      await still.open('sized');
+      await still.numberAt('last 5 minutes', 'vwap').click();
+
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('ArrowDown');
+
+      await expect(still.numberAt('last 15 minutes', 'change')).toBeFocused();
+      await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: last 15 minutes, change, -$4.02');
+    });
+
+  test(`a reader who opens a link to a number of the still table in ${build} reads it, and Tab lands on it`,
+    async ({page}) => {
+      await market(page).answers();
+      await page.goto(`${address}&demos-pressed=five-minutes,vwap`);
+      await siteFrame(page).hydrated();
+      const still = stillTables[world](page);
+
+      await expect(still.whatAScreenReaderSays).toHaveText(vwapSaid);
+      await expect(still.shown).toBeVisible();
+      await expect(still.numberAt('last 5 minutes', 'vwap')).not.toBeFocused();
+      await expect(still.numberAt('last 5 minutes', 'vwap')).toHaveAttribute('tabindex', '0');
+    });
+
+  test(`a reader of the still table in ${build} who presses another number after changing the numbers finds the first again on Back`,
+    async ({page}) => {
+      const still = await pressedAnotherAfterChangingTheNumbers(page);
+
+      await page.goBack();
+
+      await expect(still.whatAScreenReaderSays).toHaveText(vwapSaid);
+      await expect(still.numberAt('last 5 minutes', 'vwap')).toHaveAttribute('tabindex', '0');
+      await expect(page).toHaveURL(/demos-pressed=five-minutes(,|%2C)vwap/);
+    });
+
+  test(`a reader of the still table in ${build} who goes Back to an earlier number moves on from it with the arrow keys`,
+    async ({page}) => {
+      const still = await pressedAnotherAfterChangingTheNumbers(page);
+
+      await page.goBack();
+      await expect(still.numberAt('last 5 minutes', 'vwap')).toBeFocused();
+      await page.keyboard.press('ArrowDown');
+
+      await expect(still.numberAt('last 15 minutes', 'vwap')).toBeFocused();
+    });
+
+  test(`a reader of the still table in ${build} who goes Back to before they pressed a number is asked for one, and Tab reaches the first`,
+    async ({page}) => {
+      const still = stillTables[world](page);
+      await still.open('sized');
+      await still.showOtherNumbers();
+      await still.numberAt('this hour', 'trades').click();
+      await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: this hour, trades, 755');
+
+      await page.goBack();
+
+      await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: press a number in the table.');
+      await expect(still.section).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(still.numberAt('this minute', 'trades')).toBeFocused();
+    });
+
+  test(`a reader who has left the still table in ${build} for a control outside it stays on that control on Back`,
+    async ({page}) => {
+      const still = await pressedAnotherAfterChangingTheNumbers(page);
+      await still.otherNumbers.focus();
+
+      await page.goBack();
+
+      await expect(still.whatAScreenReaderSays).toHaveText(vwapSaid);
+      await expect(still.otherNumbers).toBeFocused();
+    });
+}
+
+test('a reader of the still table in Vanilla who reloads the frame finds the number they pressed still said', async ({page}) => {
+  const vanilla = stillTables.vanilla(page);
+  await vanilla.open('sized');
+  await vanilla.numberAt('last 5 minutes', 'vwap').click();
+  await expect(vanilla.whatAScreenReaderSays).toHaveText('A screen reader says: last 5 minutes, vwap, $97,405.66');
+
+  await frameOf(vanilla.shown).reload();
+
+  await expect(vanilla.numberAt('last 5 minutes', 'vwap')).toHaveAttribute('tabindex', '0');
+  await expect(vanilla.whatAScreenReaderSays).toHaveText('A screen reader says: last 5 minutes, vwap, $97,405.66');
+});

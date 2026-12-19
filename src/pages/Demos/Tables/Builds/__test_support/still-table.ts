@@ -20,6 +20,7 @@ export const stillTable = {
   refusal: (): Promise<HTMLElement> => screen.findByText(refusal),
   regionIn: (holder: HTMLElement): HTMLElement => within(holder).getByRole('region', {name: 'the live table'}),
   cellAt,
+  cellsWithFocus: (): HTMLElement[] => within(table()).getAllByRole('cell').filter(cell => cell.matches(':focus')),
   numberAt: (lookback: string, measure: string): string => maybe(cellAt(lookback, measure)).map(textOf).orElse(''),
   numbersOf: (lookback: string): string[] => cellsOf(lookback).slice(1).map(textOf),
   controls: (): HTMLElement[] => within(table()).queryAllByRole('button')

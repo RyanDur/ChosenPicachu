@@ -4,6 +4,9 @@ import {market} from './market';
 import {siteFrame} from './site';
 import {pillSwitch} from './pills';
 
+const measures = ['trades', 'buys', 'sells', 'volume', 'vwap', 'change'] as const;
+type Measure = typeof measures[number];
+
 type Widths = 'sized' | 'dealt';
 
 const widthsWords: Record<Widths, string> = {sized: 'sized by what is in them', dealt: 'dealt by the style sheet'};
@@ -16,6 +19,11 @@ const tableIn = (holder: Page | FrameLocator): Locator => holder.getByRole('tabl
 const stillTableOf = ({page, world, holder, shown}: Parts) => {
   const table = tableIn(holder);
   const thisHour = table.getByRole('row', {name: /this hour/}).getByRole('cell');
+
+  const numberAt = (lookback: string, measure: Measure): Locator =>
+    table.getByRole('row', {name: lookback}).getByRole('cell').nth(measures.indexOf(measure));
+
+  const otherNumbers = page.getByRole('button', {name: 'show other numbers'});
 
   const vwapStartsAt = async (): Promise<number> => {
     const vwap = table.getByRole('columnheader', {name: 'vwap'});
@@ -34,12 +42,16 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
 
   return {
     table,
+    section: holder.getByRole('region', {name: 'the still table', exact: true}),
     shown,
     thisHour,
+    numberAt,
+    whatAScreenReaderSays: page.getByRole('paragraph').filter({hasText: /^A screen reader says:/}),
     refusal: holder.getByText('The market didn’t answer. Reload to try again.'),
     open,
     vwapStartsAt,
-    showOtherNumbers: (): Promise<void> => page.getByRole('button', {name: 'show other numbers'}).click(),
+    otherNumbers,
+    showOtherNumbers: (): Promise<void> => otherNumbers.click(),
     chooseWidths: (widths: Widths): Promise<void> =>
       pillSwitch(page, 'The columns’ widths').choose(widthsWords[widths])
   };

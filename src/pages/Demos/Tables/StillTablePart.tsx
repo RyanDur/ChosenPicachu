@@ -19,6 +19,7 @@ import stillTableSource from './Builds/StillTable/StillTable.tsx?sample';
 import headerCellLookSource from './Builds/StillTable/headerCellLook.ts?sample';
 import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
 import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';
+import numberCellSource from './Builds/StillTable/NumberCell.tsx?sample';
 import stillHtml from './Builds/StillTable/Vanilla/still-table.html?sample';
 import stillCss from './Builds/still-table.css?sample';
 import tableRoomCss from './table-room.css?sample';
@@ -26,9 +27,18 @@ import surfaceCssPath from '../../../styles/surface.css?path';
 import snapshotPath from './Builds/StillTable/snapshot.ts?path';
 import fillSource from './Builds/StillTable/Vanilla/fill.ts?sample';
 import stillScriptPath from './Builds/StillTable/Vanilla/still.main.ts?path';
+import pressedCellsSource from './Builds/StillTable/Vanilla/pressedCells.ts?sample';
 import framedFillSource from './Builds/StillTable/Vanilla/framedFill.ts?sample';
 import shownNumbersPath from './Builds/StillTable/Vanilla/shownNumbers.ts?path';
 import numberSetsPath from './Builds/StillTable/numberSets.ts?path';
+import numberCellsSource from './numberCells.ts?sample';
+import pressedNumberSource from './pressedNumber.ts?sample';
+import useFocusOnBackPath from './useFocusOnBack.ts?path';
+import usePressedNumberPath from './usePressedNumber.ts?path';
+import numberSaidPath from './NumberSaid.tsx?path';
+import numberSaidByTheFrameSource from './NumberSaidByTheFrame.tsx?sample';
+import numberPressedMessagePath from './numberPressedMessage.ts?path';
+import numberSaidMessagePath from './numberSaidMessage.ts?path';
 import choicesMessagePath from './choicesMessage.ts?path';
 import choicesAppliedMessagePath from './choicesAppliedMessage.ts?path';
 import storePath from '@components/store/store.ts?path';
@@ -63,7 +73,6 @@ import {WorldDial} from './WorldDial';
 import {tableParts} from './part-pages';
 import {tableTutorials} from './tutorial-pages';
 import './StillTablePart.css';
-import './table-room.css';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 
@@ -77,7 +86,9 @@ const opening = <>
     weighted by volume, which traders call vwap, and how far the price moved.</p>
   <p className="paragraph">We write it with the browser’s own table elements. Each header cell says which way it points:
     down its column, or along its row. From that alone a screen reader can say which lookback and which measure a number
-    belongs to, as its reader moves from cell to cell. We write no script for it.</p>
+    belongs to, as its reader moves from cell to cell. That takes no script. The line under the table is ours: it
+    writes out what a screen reader says, for a reader who isn’t using one. So are the arrow keys, which move the focus
+    from number to number.</p>
   <p className="paragraph">One choice is ours: how the columns get their widths. Left alone, the browser sizes each
     column from what is in it, so a longer number widens its column and moves the ones beside it. The control below
     shows both ways.</p>
@@ -99,16 +110,26 @@ const markupPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.elided(carve.elided(carve.withoutImports(stillTableSource),
         'className={`buys ', '</tr>', eachMeasureInJsx),
-      '{row.buys.display}', '</tr>)}', eachMeasureInJsx)}/></PieceCode>
+      'measure="buys"', '</tr>)}', eachMeasureInJsx)}/></PieceCode>
       <PieceNote when="Runs each time the page is drawn."><code className="monospaced">StillTable</code> is a
         component, a function that writes a piece of the page, as taught in the z-index part <ZIndexPartLink
-        part="why-the-popover-wins"/>. It writes the table with the browser’s own elements: a th for each header, a th to start each row, and a td for each number. <code className="monospaced">scope="col"</code> says
+        part="why-the-popover-wins"/>. It writes the table with the browser’s own elements: a th for each header, a th to start each row, and, in <code className="monospaced">NumberCell</code>, a td for each number. <code className="monospaced">scope="col"</code> says
         a header names every cell under it, and <code className="monospaced">scope="row"</code> every cell beside it,
         so a screen reader says each number with its lookback and its measure. The rows come from the market, filled
         by the script below, and <code className="monospaced">aria-busy</code> tells a screen reader the numbers
         are still on their way. “Show other numbers” swaps in one of three made-up sets. The section around the table
         takes <code className="monospaced">tabindex="0"</code>,
         so a keyboard can reach it and scroll a table wider than the page.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.withoutImports(numberCellSource)}/></PieceCode>
+      <PieceNote when="Runs for each number, each time the table is drawn."><code
+        className="monospaced">NumberCell</code> writes the td. <code className="monospaced">tabIndex</code> is 0 on one
+        number and -1 on the rest, so Tab stops once among the numbers, and a script can move the focus to any of them.
+        The 0 is on the pressed number, or on the first one before any press. Focusing a number is what presses it,
+        whether by a click, Tab or an arrow key: <code className="monospaced">onFocus</code> puts the number in the
+        address, and the line under the table is written from there. <code className="monospaced">ringed</code> draws
+        the mark around it.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.withoutImports(headerCellLookSource)}/></PieceCode>
@@ -163,7 +184,10 @@ const markupPieces: Record<World, ReactNode> = {
         body: one row for each lookback. Each row starts with a header cell of its own. <code
           className="monospaced">scope="row"</code> says it names every cell beside it, so the lookback is said with each
         number in the row. <code className="monospaced">hover-approached</code> tints the row under the
-        pointer.</PieceNote>
+        pointer. <code className="monospaced">tabindex</code> is 0 on the first number and -1 on the rest, so Tab stops
+        once among the numbers, and a script can move the focus to any of them. When a number is pressed, the script
+        below moves the 0 to it, and the class <code className="monospaced">ringed</code>, which draws the
+        mark.</PieceNote>
     </Piece>
   </AnnotatedListing>
 };
@@ -215,7 +239,7 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       room. <Mdn path="Web/CSS/container"><code className="monospaced">container</code></Mdn> gives that box a
       name, <code className="monospaced">table-room</code>, and lets a rule ask its width. <Mdn
       path="Web/CSS/@container"><code className="monospaced">@container</code></Mdn> is the rule that asks. A media
-      query would ask the window instead. In React the exhibit around the table wears the class, and in vanilla the
+      query would ask the window instead. In React the window around the table wears the class, and in vanilla the
       frame’s body does, so the table reads the same in either world.</PieceNote>
   </Piece>
 </AnnotatedListing>;
@@ -233,6 +257,25 @@ const fetchPieces = <>
   </Piece>
 </>;
 
+const arrowPieces = <>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(pressedNumberSource, 'const steps'), lines.blank,
+      ...carve.unit(numberCellsSource, 'const stepped =')
+    ]}/></PieceCode>
+    <PieceNote when="Runs at each key pressed on a number.">An arrow key moves the focus to the number beside this one,
+      and at the edge of the table it stays where it is. With Alt, Control or Command held, the key is left to the
+      browser, which has shortcuts of its own.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.between(pressedNumberSource, 'const saidOf =', '.map(row =>')}/>
+    </PieceCode>
+    <PieceNote when="Runs whenever the pressed number or the numbers in the table change.">The line is the row’s header,
+      the column’s header and the number, in that order. While the number is still a dash there is nothing to say, and
+      the line goes on asking for a press.</PieceNote>
+  </Piece>
+</>;
+
 const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
     {fetchPieces}
@@ -243,6 +286,7 @@ const scriptPieces: Record<World, ReactNode> = {
         the lookbacks with a dash for each
         number. When the totals arrive, the rows are set, and React draws the table again.</PieceNote>
     </Piece>
+    {arrowPieces}
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {fetchPieces}
@@ -272,6 +316,29 @@ const scriptPieces: Record<World, ReactNode> = {
         page’s message: it puts the sizing class on the table or takes it off, hands the chosen numbers to the store,
         then tells the page it has done so, so the page can show the table.</PieceNote>
     </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(pressedCellsSource, 'const mark ='), lines.blank,
+        ...carve.unit(pressedCellsSource, 'const listen =')
+      ]}/></PieceCode>
+      <PieceNote when="Listens from when the frame loads, and moves the mark whenever the table is shown.">Focusing a
+        number is what presses it, whether by a click, Tab or an arrow key. <code className="monospaced">mark</code>
+      {' '}then gives that cell the 0 and the class, and takes them from the others.</PieceNote>
+    </Piece>
+    {arrowPieces}
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(framedFillSource, 'const tellTheWords ='), lines.blank,
+        ...carve.unit(framedFillSource, 'const pressing ='), lines.blank,
+        ...carve.unit(numberSaidByTheFrameSource, 'const hearing ='), lines.blank,
+        ...carve.unit(numberSaidByTheFrameSource, 'const tellTheFrame =')
+      ]}/></PieceCode>
+      <PieceNote when="Runs at each press, and whenever the numbers in the frame change.">The table is in a frame, and
+        the address and the line are on the page around it, so the two send each other messages. The frame says which
+        number was pressed and the words for it. The page puts the number in the address and writes the words under the
+        table. When the frame loads, and when the reader goes Back, the page tells the frame which number the address
+        holds.</PieceNote>
+    </Piece>
   </AnnotatedListing>
 };
 
@@ -279,11 +346,14 @@ const fetchCode = [snapshotPath, recentTradesSource.path, tradeTotalsSource.path
 
 const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, headerCellLookSource.path, rowHeaderLookSource.path, numberCellLookSource.path,
-    snapshotHookSource.path, ...fetchCode, numberSetsPath, stillTableInItsWorldPath, marketRefusalPath,
+    numberCellSource.path, numberCellsSource.path, pressedNumberSource.path, usePressedNumberPath, useFocusOnBackPath,
+    numberSaidPath, snapshotHookSource.path, ...fetchCode, numberSetsPath, stillTableInItsWorldPath, marketRefusalPath,
     columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath, stillTableAsChosenPath, useChosenForTheTablePath,
     stillCss.path, tableRoomCss.path, stillPartCssPath, surfaceCssPath],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
-    marketRefusalPath, shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
+    pressedCellsSource.path, numberCellsSource.path, pressedNumberSource.path, numberPressedMessagePath,
+    numberSaidMessagePath, numberSaidByTheFrameSource.path, usePressedNumberPath, numberSaidPath, marketRefusalPath,
+    shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
     stillTableAsChosenPath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
     readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, tableRoomCss.path,
     stillPartCssPath, surfaceCssPath]
@@ -303,7 +373,7 @@ const TheCode: FC = () => {
 export const StillTablePart: FC = () => <>
   <StoryThisPartBuilds/>
   <HowWeWillKnow/>
-  <Exhibit name={stillExhibitName} className="table-room">{opening}
+  <Exhibit name={stillExhibitName}>{opening}
     <fieldset className={classes.of('still-table-choices', controlRowLook)}>
       <legend className="off-screen">the table’s choices</legend>
       <ColumnWidthsChoice/>
