@@ -1,0 +1,33 @@
+.moves-so-far {
+  position: relative;
+  flex: 0 1 auto;
+  min-block-size: 6.4rem;
+  max-block-size: 16.8rem;
+  overflow: auto;
+  display: flex;
+  flex-direction: column-reverse;
+
+  .moves-written {
+    flex: none;
+    margin-block-end: auto;
+    inline-size: 100%;
+    border-collapse: separate;
+  }
+
+  .moves-head {
+    position: sticky;
+    inset-block-start: 0;
+  }
+
+  .moves-head,
+  .move-number,
+  .move-written {
+    padding: var(--base-x-0_75);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .move-number { inline-size: 1%; }
+
+  .move-written { inline-size: 50%; }
+}
