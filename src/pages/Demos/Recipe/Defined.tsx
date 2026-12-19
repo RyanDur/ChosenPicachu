@@ -1,5 +1,6 @@
 import {FC, PropsWithChildren, ReactNode, useId, useState} from 'react';
 import {Maybe, maybe, not} from '@ryandur/sand';
+import './Defined.css';
 
 type Intent = ReturnType<typeof setTimeout>;
 

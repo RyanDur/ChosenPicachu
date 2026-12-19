@@ -1,0 +1,35 @@
+.term {
+  padding: 0;
+  margin: 0;
+  cursor: help;
+  --term-anchor: --term-unset;
+  anchor-name: var(--term-anchor);
+}
+
+.term-definition {
+  --term-anchor: --term-unset;
+  inset: auto;
+  position-anchor: var(--term-anchor);
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline;
+  padding: var(--base) var(--base-x-1_5);
+  max-width: min(44ch, calc(100vw - var(--base-x-4)));
+  text-wrap: pretty;
+}
+
+@media (width <= 600px) {
+  .term-definition {
+    position-area: block-end span-all;
+    justify-self: center;
+    inline-size: min(var(--measure-floor), calc(100vw - var(--base-x-4)));
+    max-width: none;
+  }
+}
+
+@supports not (position-area: block-end) {
+  .term-definition:popover-open {
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+  }
+}
