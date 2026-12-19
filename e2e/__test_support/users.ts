@@ -50,10 +50,8 @@ export const usersPage = (page: Page) => {
       await page.touchscreen.tap(end === 'start' ? box.x + 4 : box.x + box.width - 4, box.y + box.height / 2);
     },
     columns,
-    scrollRosterSideways: async (): Promise<void> => {
-      await columns.first().hover();
-      await page.mouse.wheel(3000, 0);
-    },
+    pointAtTheRoster: async (): Promise<void> => columns.first().hover(),
+    scrollSideways: async (): Promise<void> => page.mouse.wheel(3000, 0),
     rowOf: ({firstName, lastName}: Person) => page.getByRole('rowheader', {name: `${firstName} ${lastName}`}),
     firstName: form.getByLabel('First Name'),
     addButton,
