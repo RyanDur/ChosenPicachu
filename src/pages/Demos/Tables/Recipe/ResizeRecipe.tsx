@@ -259,7 +259,7 @@ const WidenSteps: FC = () => {
             wide, and the minimum grows with it.</Says>
           <Says>This part’s table also wears the class <code className="monospaced">widened-columns</code>, and that
             class’s own sheet gives every column its own share and leaves lookback the rest. At a desk each column
-            opens a step wider than its name and its controls need, lookback takes the rest, and the table is never
+            opens wider than its name and its controls need, lookback takes the rest, and the table is never
             narrower than those widths together, so in a narrow window it scrolls sideways. A name always opens whole,
             and so does a five-digit price. A price is not measured, so a longer one would open cut short, and the
             handle makes room for it. Under a finger the class’s sheet replaces that minimum
