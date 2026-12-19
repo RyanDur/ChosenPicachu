@@ -1,23 +1,23 @@
 import {not} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {Direction, RowAndColumn, Square, squares} from './squares';
+import {RowAndColumn, Square, squares, Way} from './squares';
 import {Piece, Side} from './pieces';
 import {Placement, placement} from './placement';
 
-const alongRowAndColumn: readonly Direction[] = ['left', 'right', 'up', 'down'];
+const alongRowAndColumn: readonly Way[] = ['left', 'right', 'up', 'down'];
 
-const alongDiagonals: readonly Direction[] = ['upLeft', 'upRight', 'downLeft', 'downRight'];
+const alongDiagonals: readonly Way[] = ['upLeft', 'upRight', 'downLeft', 'downRight'];
 
-const everyDirection: readonly Direction[] = [...alongRowAndColumn, ...alongDiagonals];
+const everyWay: readonly Way[] = [...alongRowAndColumn, ...alongDiagonals];
 
-const kingSteps: readonly RowAndColumn[] = everyDirection.map(direction => squares.directionDistances[direction]);
+const kingSteps: readonly RowAndColumn[] = everyWay.map(way => squares.wayDistances[way]);
 
 const knightLeaps: readonly RowAndColumn[] = [
   {row: -2, column: -1}, {row: -2, column: 1}, {row: -1, column: -2}, {row: -1, column: 2},
   {row: 1, column: -2}, {row: 1, column: 2}, {row: 2, column: -1}, {row: 2, column: 1}
 ];
 
-const forwardFor: Readonly<Record<Side, Direction>> = {white: 'right', black: 'left'};
+const forwardFor: Readonly<Record<Side, Way>> = {white: 'right', black: 'left'};
 
 const holdsTheOtherSide = (placed: Placement, side: Side, square: Square): boolean =>
   placement.pieceOn(placed, square).map(piece => piece.side !== side).orElse(false);
@@ -32,9 +32,9 @@ const openAlong = (placed: Placement, side: Side, line: readonly Square[]): read
   line.filter((square, at) => isClear(placed, line.slice(0, at)) && mayLandOn(placed, side, square));
 
 const openIn = (
-  placed: Placement, from: Square, side: Side, directions: readonly Direction[]
+  placed: Placement, from: Square, side: Side, ways: readonly Way[]
 ): readonly Square[] =>
-  directions.flatMap(direction => openAlong(placed, side, squares.lineFrom(from, direction)));
+  ways.flatMap(way => openAlong(placed, side, squares.lineFrom(from, way)));
 
 const squaresAt = (from: Square, distances: readonly RowAndColumn[]): readonly Square[] =>
   distances.flatMap((by): readonly Square[] => squares.awayFrom(from, by).map(square => [square]).orElse([]));
@@ -50,7 +50,7 @@ const stepsForward = (placed: Placement, from: Square, pawn: Piece): readonly Sq
     .filter((_square, at, steps) => isClear(placed, steps.slice(0, at + 1)));
 
 const diagonalsForward = (side: Side): readonly RowAndColumn[] => {
-  const {column} = squares.directionDistances[forwardFor[side]];
+  const {column} = squares.wayDistances[forwardFor[side]];
   return [{row: -1, column}, {row: 1, column}];
 };
 
@@ -61,7 +61,7 @@ const of = (placed: Placement, from: Square): readonly Square[] =>
   placement.pieceOn(placed, from).map(piece => unions.caseOf(piece, 'kind', {
     rook: ({side}): readonly Square[] => openIn(placed, from, side, alongRowAndColumn),
     bishop: ({side}): readonly Square[] => openIn(placed, from, side, alongDiagonals),
-    queen: ({side}): readonly Square[] => openIn(placed, from, side, everyDirection),
+    queen: ({side}): readonly Square[] => openIn(placed, from, side, everyWay),
     knight: ({side}): readonly Square[] => landings(placed, from, side, knightLeaps),
     king: ({side}): readonly Square[] => landings(placed, from, side, kingSteps),
     pawn: (pawn): readonly Square[] => [...stepsForward(placed, from, pawn), ...takesForward(placed, from, pawn.side)]

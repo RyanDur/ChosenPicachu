@@ -9,7 +9,7 @@ export type Rank = typeof ranks[number];
 export type Square = `${BoardFile}${Rank}`;
 export type Shade = 'light' | 'dark';
 export type Step = 'left' | 'right' | 'up' | 'down';
-export type Direction = Step | 'upLeft' | 'upRight' | 'downLeft' | 'downRight';
+export type Way = Step | 'upLeft' | 'upRight' | 'downLeft' | 'downRight';
 
 const named = (file: BoardFile, rank: Rank): Square => `${file}${rank}`;
 
@@ -49,7 +49,7 @@ const stepped = (square: Square, step: Step): Square => {
   return maybe(inOrder[kept(row + by.row) * across + kept(column + by.column)]).orElse(square);
 };
 
-const directionDistances: Record<Direction, RowAndColumn> = {
+const wayDistances: Record<Way, RowAndColumn> = {
   ...stepDistances,
   upLeft: {row: -1, column: -1},
   upRight: {row: -1, column: 1},
@@ -65,9 +65,9 @@ const awayFrom = (square: Square, by: RowAndColumn): Maybe<Square> => {
   return squareAt({row: row + by.row, column: column + by.column});
 };
 
-const lineFrom = (square: Square, direction: Direction): readonly Square[] =>
-  awayFrom(square, directionDistances[direction])
-    .map((next): readonly Square[] => [next, ...lineFrom(next, direction)])
+const lineFrom = (square: Square, way: Way): readonly Square[] =>
+  awayFrom(square, wayDistances[way])
+    .map((next): readonly Square[] => [next, ...lineFrom(next, way)])
     .orElse([]);
 
 const distanceBack = (from: Square, to: Square): RowAndColumn => {
@@ -76,4 +76,4 @@ const distanceBack = (from: Square, to: Square): RowAndColumn => {
   return {row: departed.row - landed.row, column: departed.column - landed.column};
 };
 
-export const squares = {inOrder, onRank, shadeOf, stepped, directionDistances, awayFrom, lineFrom, distanceBack};
+export const squares = {inOrder, onRank, shadeOf, stepped, wayDistances, awayFrom, lineFrom, distanceBack};
