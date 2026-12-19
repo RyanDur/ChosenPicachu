@@ -8,7 +8,7 @@ import {arbiter, Standing} from './arbiter';
 
 type Seen = {readonly standing: Standing; readonly positions: readonly string[]};
 
-const canBeTakenInPassing = (standing: Standing): Maybe<Square> => {
+const squareTakenInPassing = (standing: Standing): Maybe<Square> => {
   const {placed, moves} = standing;
   return maybe([...placed.keys()].flatMap((from): readonly Square[] => passing.openTo(placed, moves, from)
     .map((to): readonly Square[] => arbiter.offers({...standing, over: false}, {from, to}) ? [to] : [])
@@ -21,7 +21,7 @@ const described = (standing: Standing): string => {
     turn,
     ...[...placed].map(([square, piece]) => `${square} ${pieces.named(piece)}`).sort(),
     ...castlingRights.heldBy(placed, moves).map(({side, wing}) => `${side} may castle on the ${wing}’s side`),
-    canBeTakenInPassing(standing).orElse('')
+    squareTakenInPassing(standing).orElse('')
   ].join();
 };
 
