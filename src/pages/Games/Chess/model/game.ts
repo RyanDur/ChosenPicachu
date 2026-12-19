@@ -169,20 +169,18 @@ const endingSaid = (ending: Ending): string => unions.caseOf(ending, 'type', {
   stalemated: (): string => 'Stalemate. The game is a draw.'
 });
 
-const takingSaid = (played: Game, {to}: Move): string =>
-  placement.pieceOn(placementAfter(played.moves.slice(0, -1)), to)
-    .map(({kind}) => `, taking a ${kind}`)
-    .orElse('');
+const takingSaid = (before: Placement, {to}: Move): string =>
+  placement.pieceOn(before, to).map(({kind}) => `, taking a ${kind}`).orElse('');
 
-const moveSaid = (played: Game, {from, to}: Move): Maybe<string> => placement.pieceOn(placementOf(played), to)
-  .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${from} to ${to}${takingSaid(played, {from, to})}`);
+const moveSaid = (before: Placement, move: Move): Maybe<string> => placement.pieceOn(before, move.from)
+  .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${move.from} to ${move.to}${takingSaid(before, move)}`);
 
 const pieceSaid = (played: Game, square: Square): string => placement.pieceOn(placementOf(played), square)
   .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${square}`)
   .orElse(square);
 
 const moveHeard = (played: Game, said: string): string => lastMove(played)
-  .mBind(move => moveSaid(played, move))
+  .mBind(move => moveSaid(placementAfter(played.moves.slice(0, -1)), move))
   .map(theMove => `${theMove}. ${said}`)
   .orElse(said);
 
