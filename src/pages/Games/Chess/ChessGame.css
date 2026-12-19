@@ -1,7 +1,7 @@
 .chess-game {
   --board-chrome: 26.8rem;
 
-  --board: max(21.6rem, min(64rem, 100cqi - var(--base-x-2) * 2, 100dvh - var(--board-chrome)));
+  --board: max(21.6rem, min(64rem, 100cqw - var(--base-x-2) * 2, 100dvh - var(--board-chrome)));
 
   inline-size: var(--board);
   margin: var(--base-x-2) auto 0;
@@ -11,11 +11,27 @@
 
   &.moves-card-away .moves-card { display: none; }
 
+  @media (width <= 600px) and (orientation: portrait) {
+    &.moves-card-away .moves-card { display: flex; }
+
+    @supports (writing-mode: sideways-lr) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      .chess-sides { grid-area: 1 / 1 / span 3; }
+
+      .chess-board {
+        grid-area: 2 / 1;
+        inline-size: var(--board);
+      }
+    }
+  }
+
   @media (orientation: landscape) {
     @container chess-club (width >= 60rem) {
       --beside: var(--base-x-4);
       --card-room: 32rem;
-      --board: max(21.6rem, min(64rem, 100cqi - var(--card-room) - var(--beside) - var(--base-x-2) * 2,
+      --board: max(21.6rem, min(64rem, 100cqw - var(--card-room) - var(--beside) - var(--base-x-2) * 2,
         100dvh - var(--board-chrome)));
 
       inline-size: fit-content;

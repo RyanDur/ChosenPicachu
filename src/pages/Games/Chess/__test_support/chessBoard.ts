@@ -18,7 +18,7 @@ const squareNames = async (): Promise<string[]> =>
   within(await found()).getAllByRole('button').map(square => computeAccessibleName(square));
 
 const sides = async (): Promise<HTMLElement[]> =>
-  within(within(await gameFound()).getByRole('list', {name: 'The two sides, left to right'})).getAllByRole('listitem');
+  within(within(await gameFound()).getByRole('list', {name: 'The two sides'})).getAllByRole('listitem');
 
 const sideNamed = (side: HTMLElement): string | undefined => side.textContent?.match(/White|Black/)?.[0];
 
