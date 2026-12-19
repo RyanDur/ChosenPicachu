@@ -1,4 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
+import {has} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {game, scoreSheet} from '../model';
 import {useKeptGames} from '../kept';
@@ -33,6 +34,8 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const ended = useMemo(() => game.read(played).hasEnded(), [played]);
   const {at, goneBack, whenJustGoneTo, goTo, slideTo} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
+  const gameHeard = whenJustGoneTo(sheet.after(at).said).orElse(reading.heard());
+  const notKeptHeard = notKept.heard(open, keptSoFar);
   const theGame = {
     id,
     played,
@@ -40,10 +43,8 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
     reading,
     sheet,
     moveShown: at,
-    heard: sentences.joined(
-      whenJustGoneTo(sheet.after(at).said).orElse(reading.heard()),
-      notKept.heard(open, keptSoFar)
-    ),
+    heard: has(notKeptHeard) ? sentences.ended(gameHeard) : gameHeard,
+    notKeptHeard,
     goTo,
     slideTo,
     notKeptSaid: notKept.said(open, keptSoFar),
