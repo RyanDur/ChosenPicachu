@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": [
+    "import",
     "typescript",
     "react",
     "unicorn",
@@ -9,6 +10,13 @@
     "jsx-a11y"
   ],
   "rules": {
+    "import/default": "off",
+    "import/no-cycle": [
+      "error",
+      {
+        "ignoreTypes": true
+      }
+    ],
     "vitest/require-mock-type-parameters": "off",
     "vitest/no-restricted-vi-methods": [
       "error",
