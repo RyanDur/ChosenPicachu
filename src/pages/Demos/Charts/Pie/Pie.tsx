@@ -1,5 +1,5 @@
 import {has} from '@ryandur/sand';
-import {Explainer} from '@components/Explainer';
+import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useId} from 'react';
 import {classes} from '@components';
 import {liveTrades, marketReads} from '../../Market';
