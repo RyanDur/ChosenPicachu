@@ -2,25 +2,32 @@ import {Maybe, maybe, nothing} from '@ryandur/sand';
 import {modifiers} from '@components';
 import {pressedNumber, PressedNumber} from './pressedNumber';
 
-type Arrow = Pick<KeyboardEvent, 'altKey' | 'metaKey' | 'ctrlKey' | 'key' | 'preventDefault'>;
+type Key = Pick<KeyboardEvent, 'altKey' | 'metaKey' | 'ctrlKey' | 'key' | 'preventDefault'>;
+
+type InItsCell = {readonly number: PressedNumber; readonly cell: HTMLTableCellElement};
+
+export type Pressing = {
+  readonly pressed: Maybe<PressedNumber>;
+  readonly press: (number: PressedNumber) => void;
+};
 
 const cellIn = (body: HTMLTableSectionElement, number: PressedNumber): Maybe<HTMLTableCellElement> => {
   const {row, column} = pressedNumber.placeOf(number);
   return maybe(body.rows[row]).mBind(({cells}) => maybe(cells[column]));
 };
 
-const stepped = (event: Arrow, from: PressedNumber, cell: HTMLTableCellElement): void => {
-  const next = modifiers.leftToTheBrowser(event) ? nothing() : pressedNumber.stepped(from, event.key);
+const clicked = ({number, cell}: InItsCell, {press}: Pressing): void => {
+  press(number);
+  cell.focus();
+};
+
+const keyed = (event: Key, {number, cell}: InItsCell, {pressed, press}: Pressing): void => {
+  const next = modifiers.leftToTheBrowser(event) ? nothing() : pressedNumber.keyed(event.key, number, pressed);
   next.map(to => {
     event.preventDefault();
+    press(to);
     maybe(cell.closest('tbody')).mBind(body => cellIn(body, to)).map(reached => reached.focus());
   });
 };
 
-const followed = (focused: Maybe<Element>, pressed: Maybe<PressedNumber>): void => {
-  focused.mBind(element => maybe(element.closest('td'))).mBind(cell => maybe(cell.closest('tbody'))).map(body =>
-    pressed.mBind((number): Maybe<HTMLElement> => cellIn(body, number)).or(() => maybe(body.closest('section')))
-      .map(reached => reached.focus({preventScroll: true})));
-};
-
-export const numberCells = {cellIn, stepped, followed};
+export const numberCells = {cellIn, clicked, keyed};

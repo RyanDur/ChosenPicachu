@@ -19,7 +19,7 @@ import stillTableSource from './Builds/StillTable/StillTable.tsx?sample';
 import headerCellLookSource from './Builds/StillTable/headerCellLook.ts?sample';
 import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
 import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';
-import numberCellSource from './Builds/StillTable/NumberCell.tsx?sample';
+import useNumberCellsSource from './Builds/StillTable/useNumberCells.ts?sample';
 import stillHtml from './Builds/StillTable/Vanilla/still-table.html?sample';
 import stillCss from './Builds/still-table.css?sample';
 import tableRoomCss from './table-room.css?sample';
@@ -33,9 +33,11 @@ import shownNumbersPath from './Builds/StillTable/Vanilla/shownNumbers.ts?path';
 import numberSetsPath from './Builds/StillTable/numberSets.ts?path';
 import numberCellsSource from './numberCells.ts?sample';
 import pressedNumberSource from './pressedNumber.ts?sample';
-import useFocusOnBackPath from './useFocusOnBack.ts?path';
 import usePressedNumberPath from './usePressedNumber.ts?path';
 import numberSaidPath from './NumberSaid.tsx?path';
+import wordsSaidPath from './wordsSaid.ts?path';
+import theWordsSaidPath from './theWordsSaid.ts?path';
+import useWordsSaidPath from './useWordsSaid.ts?path';
 import numberSaidByTheFrameSource from './NumberSaidByTheFrame.tsx?sample';
 import numberPressedMessagePath from './numberPressedMessage.ts?path';
 import numberSaidMessagePath from './numberSaidMessage.ts?path';
@@ -110,10 +112,10 @@ const markupPieces: Record<World, ReactNode> = {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.elided(carve.elided(carve.withoutImports(stillTableSource),
         'className={`buys ', '</tr>', eachMeasureInJsx),
-      'measure="buys"', '</tr>)}', eachMeasureInJsx)}/></PieceCode>
+      'cellFor(row, \'buys\')', '</tr>)}', eachMeasureInJsx)}/></PieceCode>
       <PieceNote when="Runs each time the page is drawn."><code className="monospaced">StillTable</code> is a
         component, a function that writes a piece of the page, as taught in the z-index part <ZIndexPartLink
-        part="why-the-popover-wins"/>. It writes the table with the browser’s own elements: a th for each header, a th to start each row, and, in <code className="monospaced">NumberCell</code>, a td for each number. <code className="monospaced">scope="col"</code> says
+        part="why-the-popover-wins"/>. It writes the table with the browser’s own elements: a th for each header, a th to start each row, and a td for each number. <code className="monospaced">scope="col"</code> says
         a header names every cell under it, and <code className="monospaced">scope="row"</code> every cell beside it,
         so a screen reader says each number with its lookback and its measure. The rows come from the market, filled
         by the script below, and <code className="monospaced">aria-busy</code> tells a screen reader the numbers
@@ -122,14 +124,14 @@ const markupPieces: Record<World, ReactNode> = {
         so a keyboard can reach it and scroll a table wider than the page.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.withoutImports(numberCellSource)}/></PieceCode>
+      <PieceCode><InkedLines label="TS" lines={carve.withoutImports(useNumberCellsSource)}/></PieceCode>
       <PieceNote when="Runs for each number, each time the table is drawn."><code
-        className="monospaced">NumberCell</code> writes the td. <code className="monospaced">tabIndex</code> is 0 on one
-        number and -1 on the rest, so Tab stops once among the numbers, and a script can move the focus to any of them.
-        The 0 is on the pressed number, or on the first one before any press. Focusing a number is what presses it,
-        whether by a click, Tab or an arrow key: <code className="monospaced">onFocus</code> puts the number in the
-        address, and the line under the table is written from there. <code className="monospaced">ringed</code> draws
-        the mark around it.</PieceNote>
+        className="monospaced">cellFor</code> gives each td its classes, its place in the Tab order and what it does when
+        pressed. <code className="monospaced">tabIndex</code> is 0 on one number and -1 on the rest, so Tab stops once
+        among the numbers, and a script can move the focus to any of them. The 0 is on the pressed number, or on the
+        first one before any press. A click presses a number, and so do Enter, Space and the arrow keys. The press puts
+        the number in the address, and the line under the table is written from
+        there. <code className="monospaced">ringed</code> draws the mark around it.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.withoutImports(headerCellLookSource)}/></PieceCode>
@@ -261,17 +263,19 @@ const arrowPieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(pressedNumberSource, 'const steps'), lines.blank,
-      ...carve.unit(numberCellsSource, 'const stepped =')
+      ...carve.unit(pressedNumberSource, 'const keyed ='), lines.blank,
+      ...carve.unit(numberCellsSource, 'const keyed =')
     ]}/></PieceCode>
-    <PieceNote when="Runs at each key pressed on a number.">An arrow key moves the focus to the number beside this one,
-      and at the edge of the table it stays where it is. With Alt, Control or Command held, the key is left to the
-      browser, which has shortcuts of its own.</PieceNote>
+    <PieceNote when="Runs at each key pressed on a number.">An arrow key presses the number beside the pressed one and
+      moves the focus to it. At the edge of the table it stays where it is. With Alt, Control or Command held, the key
+      is left to the browser, which has shortcuts of its own.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.between(pressedNumberSource, 'const saidOf =', '.map(row =>')}/>
     </PieceCode>
     <PieceNote when="Runs whenever the pressed number or the numbers in the table change.">The line is the row’s header,
-      the column’s header and the number, in that order. While the number is still a dash there is nothing to say, and
+      the column’s header and the number. A screen reader works from the same three, but their order, and whether it
+      repeats a header, depends on which one you use. While the number is still a dash there is nothing to say, and
       the line goes on asking for a press.</PieceNote>
   </Piece>
 </>;
@@ -321,10 +325,9 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(pressedCellsSource, 'const mark ='), lines.blank,
         ...carve.unit(pressedCellsSource, 'const listen =')
       ]}/></PieceCode>
-      <PieceNote when="Listens from when the frame loads, and moves the mark whenever the table is shown.">Focusing a
-        number is what presses it, whether by a click, Tab or an arrow
-        key. <code className="monospaced">mark</code> then gives that cell the 0 and the class, and takes them from the
-        others.</PieceNote>
+      <PieceNote when="Listens from when the frame loads, and moves the mark whenever the table is shown.">A click presses
+        a number, and so do Enter, Space and the arrow keys. <code className="monospaced">mark</code> then gives that
+        cell the 0 and the class, and takes them from the others.</PieceNote>
     </Piece>
     {arrowPieces}
     <Piece>
@@ -345,15 +348,17 @@ const scriptPieces: Record<World, ReactNode> = {
 
 const fetchCode = [snapshotPath, recentTradesSource.path, tradeTotalsSource.path, cellsPath];
 
+const numberSaidCode = [numberSaidPath, wordsSaidPath, theWordsSaidPath, useWordsSaidPath];
+
 const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, headerCellLookSource.path, rowHeaderLookSource.path, numberCellLookSource.path,
-    numberCellSource.path, numberCellsSource.path, pressedNumberSource.path, usePressedNumberPath, useFocusOnBackPath,
-    numberSaidPath, snapshotHookSource.path, ...fetchCode, numberSetsPath, stillTableInItsWorldPath, marketRefusalPath,
-    columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath, stillTableAsChosenPath, useChosenForTheTablePath,
-    stillCss.path, tableRoomCss.path, stillPartCssPath, surfaceCssPath],
+    useNumberCellsSource.path, numberCellsSource.path, pressedNumberSource.path, usePressedNumberPath,
+    ...numberSaidCode, snapshotHookSource.path, ...fetchCode, numberSetsPath, stillTableInItsWorldPath,
+    marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath, stillTableAsChosenPath,
+    useChosenForTheTablePath, stillCss.path, tableRoomCss.path, stillPartCssPath, surfaceCssPath],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
     pressedCellsSource.path, numberCellsSource.path, pressedNumberSource.path, numberPressedMessagePath,
-    numberSaidMessagePath, numberSaidByTheFrameSource.path, usePressedNumberPath, numberSaidPath, marketRefusalPath,
+    numberSaidMessagePath, numberSaidByTheFrameSource.path, usePressedNumberPath, ...numberSaidCode, marketRefusalPath,
     shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
     stillTableAsChosenPath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
     readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, tableRoomCss.path,

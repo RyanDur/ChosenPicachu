@@ -16,6 +16,7 @@ export const stillTable = {
   found: (): Promise<HTMLElement> => screen.findByRole('table', {name: tableName}),
   drawn: (): HTMLElement => table(),
   inThePage: (): HTMLElement | null => screen.queryByRole('table', {name: tableName}),
+  section: (): HTMLElement => screen.getByRole('region', {name: 'the still table'}),
   lineUnder: (): HTMLElement => screen.getByRole('status'),
   refusal: (): Promise<HTMLElement> => screen.findByText(refusal),
   regionIn: (holder: HTMLElement): HTMLElement => within(holder).getByRole('region', {name: 'the live table'}),

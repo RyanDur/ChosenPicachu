@@ -1,39 +1,49 @@
-import {FC, PropsWithChildren, useEffect} from 'react';
+import {FC, PropsWithChildren, useEffect, useEffectEvent} from 'react';
 import {maybe} from '@ryandur/sand';
 import {usePage} from '@page';
 import {frameHeard, frameHeardChange, useFramedTableTold} from './Frame';
 import {numberPressedMessage} from './numberPressedMessage';
 import {NumberSaid} from './NumberSaid';
 import {numberSaidMessage} from './numberSaidMessage';
-import {pressedNumber} from './pressedNumber';
+import {PressedNumber, pressedNumber} from './pressedNumber';
+import {TheWordsSaid} from './theWordsSaid';
 import {usePressedNumber} from './usePressedNumber';
+import {wordsSaid} from './wordsSaid';
 
 export const NumberSaidByTheFrame: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
   const {heard, dispatch} = useFramedTableTold();
-  const {press} = usePressedNumber();
+  const {pressed, press} = usePressedNumber();
   const {load} = heard;
+
+  const pressedInTheFrame = useEffectEvent((number: PressedNumber): void => {
+    dispatch(frameHeardChange.numberHeld(number));
+    press(number);
+  });
 
   useEffect(() => maybe(load).map(({framed}) => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
-        numberPressedMessage.heard(data).map(pressed => pressed.map(press));
+        numberPressedMessage.heard(data).map(told => told.map(pressedInTheFrame));
         numberSaidMessage.heard(data).map(said => dispatch(frameHeardChange.numberSaid(said.orElse(undefined))));
       }
     };
     page.addEventListener('message', hearing);
     return () => page.removeEventListener('message', hearing);
-  }).orElse(() => undefined), [load, page, press, dispatch]);
+  }).orElse(() => undefined), [load, page, dispatch]);
 
-  useEffect(() => maybe(load).map(({framed}) => {
-    // In WebKit a post returned straight from a listener names the frame as its own sender, and the frame refuses it.
-    const tellTheFrame = (): void => {
-      framed.postMessage(numberPressedMessage.telling(pressedNumber.readFrom(page.location.search)), page.origin);
-    };
-    page.addEventListener('popstate', tellTheFrame);
-    tellTheFrame();
-    return () => page.removeEventListener('popstate', tellTheFrame);
-  }).orElse(() => undefined), [load, page]);
+  const tellTheFrame = useEffectEvent((framed: Window): void => {
+    if (pressedNumber.alike(pressed, frameHeard.numberHeldIn(heard))) return;
+    framed.postMessage(numberPressedMessage.telling(pressed), page.origin);
+    dispatch(frameHeardChange.numberHeld(pressed.orElse(undefined)));
+  });
 
-  return <>{children}<NumberSaid said={frameHeard.saidIn(heard)}/></>;
+  useEffect(() => {
+    maybe(load).map(({framed}) => tellTheFrame(framed));
+  }, [load, pressed]);
+
+  return <>
+    {children}
+    <TheWordsSaid value={wordsSaid.of(frameHeard.saidIn(heard))}><NumberSaid/></TheWordsSaid>
+  </>;
 };

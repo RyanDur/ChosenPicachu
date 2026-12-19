@@ -11,8 +11,9 @@ import {NumberSaid} from './NumberSaid';
 import {NumberSaidByTheFrame} from './NumberSaidByTheFrame';
 import {pressedNumber} from './pressedNumber';
 import {TableWindow} from './TableWindow';
-import {useFocusOnBack} from './useFocusOnBack';
+import {TheWordsSaid} from './theWordsSaid';
 import {usePressedNumber} from './usePressedNumber';
+import {wordsSaid} from './wordsSaid';
 
 const pressANumber = 'press a number to hear it as a screen reader says it';
 
@@ -23,11 +24,11 @@ const Refusal: FC = () =>
 
 const SaidFromItsRows: FC = () => {
   const {rows} = useTableSnapshot();
-  return <NumberSaid said={usePressedNumber().pressed.mBind(number => pressedNumber.saidOf(number, rows))}/>;
+  const said = usePressedNumber().pressed.mBind(number => pressedNumber.saidOf(number, rows));
+  return <TheWordsSaid value={wordsSaid.of(said)}><NumberSaid/></TheWordsSaid>;
 };
 
 const ReactStillTable: FC = () => {
-  useFocusOnBack();
   const numbers = useChosenForTheTable().numbersOr('market');
   return <TableSnapshot value={numberSets.shown(numbers, useMarketSnapshot())}>
     <TableWindow instruction={pressANumber}>

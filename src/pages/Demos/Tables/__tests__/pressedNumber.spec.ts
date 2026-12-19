@@ -1,3 +1,4 @@
+import {nothing, some} from '@ryandur/sand';
 import {numberSets} from '../Builds/StillTable';
 import {cells} from '../../Market';
 import {pressedNumber} from '../pressedNumber';
@@ -30,41 +31,60 @@ describe('the pressed number, as the address holds it', () => {
   });
 });
 
-describe('the number an arrow moves to', () => {
+describe('the number a key presses', () => {
   const vwap = {lookback: 'five-minutes', measure: 'vwap'} as const;
+  const trades = {lookback: 'hour', measure: 'trades'} as const;
+  const first = {lookback: 'minute', measure: 'trades'} as const;
+  const last = {lookback: 'session', measure: 'change'} as const;
 
   test('should be the next measure on the right arrow', () => {
-    expect(pressedNumber.stepped(vwap, 'ArrowRight').orNull()).toEqual({lookback: 'five-minutes', measure: 'change'});
+    expect(pressedNumber.keyed('ArrowRight', vwap, some(vwap)).orNull())
+      .toEqual({lookback: 'five-minutes', measure: 'change'});
   });
 
   test('should be the measure before on the left arrow', () => {
-    expect(pressedNumber.stepped(vwap, 'ArrowLeft').orNull()).toEqual({lookback: 'five-minutes', measure: 'volume'});
+    expect(pressedNumber.keyed('ArrowLeft', vwap, some(vwap)).orNull())
+      .toEqual({lookback: 'five-minutes', measure: 'volume'});
   });
 
   test('should be the next lookback on the down arrow', () => {
-    expect(pressedNumber.stepped(vwap, 'ArrowDown').orNull()).toEqual({lookback: 'fifteen-minutes', measure: 'vwap'});
+    expect(pressedNumber.keyed('ArrowDown', vwap, some(vwap)).orNull())
+      .toEqual({lookback: 'fifteen-minutes', measure: 'vwap'});
   });
 
   test('should be the lookback before on the up arrow', () => {
-    expect(pressedNumber.stepped(vwap, 'ArrowUp').orNull()).toEqual({lookback: 'minute', measure: 'vwap'});
+    expect(pressedNumber.keyed('ArrowUp', vwap, some(vwap)).orNull()).toEqual({lookback: 'minute', measure: 'vwap'});
+  });
+
+  test('should step from the pressed number when another holds the focus', () => {
+    expect(pressedNumber.keyed('ArrowRight', trades, some(vwap)).orNull())
+      .toEqual({lookback: 'five-minutes', measure: 'change'});
+  });
+
+  test('should step from the focused number while none is pressed', () => {
+    expect(pressedNumber.keyed('ArrowRight', trades, nothing()).orNull()).toEqual({lookback: 'hour', measure: 'buys'});
   });
 
   test('should stay on the first number at the table’s start', () => {
-    const first = {lookback: 'minute', measure: 'trades'} as const;
-
-    expect(pressedNumber.stepped(first, 'ArrowLeft').orNull()).toEqual(first);
-    expect(pressedNumber.stepped(first, 'ArrowUp').orNull()).toEqual(first);
+    expect(pressedNumber.keyed('ArrowLeft', first, some(first)).orNull()).toEqual(first);
+    expect(pressedNumber.keyed('ArrowUp', first, some(first)).orNull()).toEqual(first);
   });
 
   test('should stay on the last number at the table’s end', () => {
-    const last = {lookback: 'session', measure: 'change'} as const;
-
-    expect(pressedNumber.stepped(last, 'ArrowRight').orNull()).toEqual(last);
-    expect(pressedNumber.stepped(last, 'ArrowDown').orNull()).toEqual(last);
+    expect(pressedNumber.keyed('ArrowRight', last, some(last)).orNull()).toEqual(last);
+    expect(pressedNumber.keyed('ArrowDown', last, some(last)).orNull()).toEqual(last);
   });
 
-  test('should be no number for a key that is not an arrow', () => {
-    expect(pressedNumber.stepped(vwap, 'Enter').orNull()).toBeNull();
+  test('should be the focused number on Enter', () => {
+    expect(pressedNumber.keyed('Enter', trades, some(vwap)).orNull()).toEqual(trades);
+  });
+
+  test('should be the focused number on Space', () => {
+    expect(pressedNumber.keyed(' ', trades, some(vwap)).orNull()).toEqual(trades);
+  });
+
+  test('should be none for any other key', () => {
+    expect(pressedNumber.keyed('Home', vwap, some(vwap)).orNull()).toBeNull();
   });
 });
 

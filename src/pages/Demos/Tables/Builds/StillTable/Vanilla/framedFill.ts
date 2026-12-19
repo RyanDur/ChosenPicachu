@@ -1,12 +1,11 @@
-import {Maybe, maybe, some} from '@ryandur/sand';
+import {maybe, some} from '@ryandur/sand';
 import {Store, store} from '@components/store';
 import {Exchange} from '../../../../Market';
 import {ReaderChoices, choicesMessage} from '../../../choicesMessage';
 import {choicesAppliedMessage} from '../../../choicesAppliedMessage';
 import {numberPressedMessage} from '../../../numberPressedMessage';
 import {numberSaidMessage} from '../../../numberSaidMessage';
-import {numberCells} from '../../../numberCells';
-import {pressedNumber, PressedNumber} from '../../../pressedNumber';
+import {Pressing} from '../../../numberCells';
 import {marketRefusal} from '../..';
 import {Snapshot} from '../table-snapshot';
 import {marketFill} from './fill';
@@ -26,11 +25,13 @@ const show = ({table, status}: Framed, {rows, busy, refused}: Snapshot): void =>
 const tellTheWords = ({framed}: Framed, shown: ShownNumbers): void =>
   framed.parent.postMessage(numberSaidMessage.telling(shownNumbers.saidOf(shown)), framed.origin);
 
-const pressing = ({framed}: Framed, shown: Shown) => (number: PressedNumber): void => {
-  if (pressedNumber.isPressed(shownNumbers.pressedIn(shown.state), number)) return;
-  shown.dispatch(shownNumbers.numberPressed(number));
-  framed.parent.postMessage(numberPressedMessage.telling(some(number)), framed.origin);
-};
+const pressing = ({framed}: Framed, shown: Shown) => (): Pressing => ({
+  pressed: shownNumbers.pressedIn(shown.state),
+  press: number => {
+    shown.dispatch(shownNumbers.numberPressed(number));
+    framed.parent.postMessage(numberPressedMessage.telling(some(number)), framed.origin);
+  }
+});
 
 const fromItsPage = ({framed}: Framed, {source, origin}: MessageEvent): boolean =>
   source === framed.parent && origin === framed.origin;
@@ -41,18 +42,11 @@ const obey = ({framed, table}: Framed, shown: Shown, {widths, numbers}: ReaderCh
   framed.parent.postMessage(choicesAppliedMessage.telling(), framed.origin);
 };
 
-const holdsThePagesFocus = ({frameElement}: Window): boolean =>
-  maybe(frameElement).map(frame => frame.ownerDocument.activeElement === frame).orElse(false);
-
-const follow = ({framed, table}: Framed, shown: Shown, pressed: Maybe<PressedNumber>): void => {
-  shown.dispatch(shownNumbers.numberPressed(pressed.orElse(undefined)));
-  if (holdsThePagesFocus(framed)) numberCells.followed(maybe(table.ownerDocument.activeElement), pressed);
-};
-
 const hearing = (framing: Framed, shown: Shown) => (heard: MessageEvent): void => {
   if (fromItsPage(framing, heard)) {
     choicesMessage.heard(heard.data).map(choices => obey(framing, shown, choices));
-    numberPressedMessage.heard(heard.data).map(pressed => follow(framing, shown, pressed));
+    numberPressedMessage.heard(heard.data).map(pressed =>
+      shown.dispatch(shownNumbers.numberPressed(pressed.orElse(undefined))));
   }
 };
 

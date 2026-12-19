@@ -1,12 +1,13 @@
 import {FC} from 'react';
 import {headerCellLook} from './headerCellLook';
 import {rowHeaderLook} from './rowHeaderLook';
-import {NumberCell} from './NumberCell';
+import {useNumberCells} from './useNumberCells';
 import {useTableSnapshot} from './useTableSnapshot';
 import '../still-table.css';
 
 export const StillTable: FC = () => {
   const {rows, busy} = useTableSnapshot();
+  const {cellFor} = useNumberCells();
   return <section aria-label="the still table" className="still-table focus-ringed" tabIndex={0}>
     <table className="fancy-table" aria-busy={busy}>
       <caption className="off-screen">Totals by lookback</caption>
@@ -25,12 +26,12 @@ export const StillTable: FC = () => {
         {rows.map(row =>
           <tr key={row.lookback.key} className="row hover-approached">
             <th scope="row" className={rowHeaderLook}>{row.lookback.display}</th>
-            <NumberCell row={row} measure="trades"/>
-            <NumberCell row={row} measure="buys"/>
-            <NumberCell row={row} measure="sells"/>
-            <NumberCell row={row} measure="volume"/>
-            <NumberCell row={row} measure="vwap"/>
-            <NumberCell row={row} measure="change"/>
+            <td {...cellFor(row, 'trades')}>{row.trades.display}</td>
+            <td {...cellFor(row, 'buys')}>{row.buys.display}</td>
+            <td {...cellFor(row, 'sells')}>{row.sells.display}</td>
+            <td {...cellFor(row, 'volume')}>{row.volume.display}</td>
+            <td {...cellFor(row, 'vwap')}>{row.vwap.display}</td>
+            <td {...cellFor(row, 'change')}>{row.change.display}</td>
           </tr>)}
       </tbody>
     </table>
