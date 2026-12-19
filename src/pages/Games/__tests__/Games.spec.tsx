@@ -179,6 +179,45 @@ describe('Games', () => {
   });
 });
 
+describe('the moves of the game', () => {
+  test('should be none before the first move', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    expect(await chessBoard.movesHeard()).toEqual([]);
+  });
+
+  test('should be read to a screen reader in words, White’s and then Black’s', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('g1');
+    await chessBoard.press('f3');
+    await chessBoard.press('e7');
+
+    await chessBoard.press('e5');
+
+    expect(await chessBoard.movesHeard()).toEqual([['1.', 'knight to f3', 'pawn to e5']]);
+  });
+
+  test('should leave Black’s place empty until Black has moved', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+
+    await chessBoard.press('e4');
+
+    expect(await chessBoard.movesHeard()).toEqual([['1.', 'pawn to e4', '']]);
+  });
+
+  test('should be cleared when the players start again', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+    await chessBoard.press('e4');
+
+    await chessBoard.chooseStartAgain();
+    await chessBoard.answer('Start again');
+
+    expect(await chessBoard.movesHeard()).toEqual([]);
+  });
+});
+
 describe('the chess board', () => {
   test('should name each of its sixty-four squares, a to h down and 1 to 8 across, with what stands on it', async () => {
     render(<TestApp at={Paths.games}/>);

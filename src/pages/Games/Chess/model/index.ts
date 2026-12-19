@@ -4,3 +4,4 @@ export {squares} from './squares';
 export type {Game, GameAction, Offer, Reading} from './game';
 export {game} from './game';
 export {pieces} from './pieces';
+export {scoreSheet} from './scoreSheet';
