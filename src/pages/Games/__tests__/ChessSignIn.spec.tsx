@@ -124,7 +124,27 @@ describe('signing in with Lichess', () => {
     expect(signIn.saysIfAny('Lichess could not sign you in. Try again.')).toBeNull();
   });
 
-  test('should say the browser keeps nothing when it will not keep the sign-in', async () => {
+  test('should sign in for the tab where the browser keeps only what the tab needs', async () => {
+    signIn.answers();
+
+    signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'}, signIn.keepsOnlyForTheTab);
+
+    expect(await signIn.player('Ryan_D')).toBeVisible();
+  });
+
+  test('should not leave for Lichess when the browser will not keep the sign-in the player asked to keep', async () => {
+    const {leftFor} = signIn.gamesAt(Paths.games, signIn.keepsOnlyForTheTab);
+    await signIn.opens();
+    await signIn.asksToBeKept();
+
+    await signIn.goesOn();
+
+    expect(await signIn.saysInTheDialog(
+      'This browser does not let this site keep your sign-in, so it cannot sign you in.')).toBeVisible();
+    expect(leftFor).toEqual([]);
+  });
+
+  test('should say the browser will not keep the sign-in when it refuses after Lichess has answered', async () => {
     signIn.accessTaken();
     signIn.answers();
     const left = await signIn.leaves(Paths.games, true);
@@ -132,7 +152,7 @@ describe('signing in with Lichess', () => {
     signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTheTab);
 
     expect(await signIn.says(
-      'This browser does not let this site keep anything, so it cannot sign you in.')).toBeVisible();
+      'This browser does not let this site keep your sign-in, so it cannot sign you in.')).toBeVisible();
   });
 
   test('should take back the new access when the browser will not keep the sign-in', async () => {
@@ -195,7 +215,7 @@ describe('signing in with Lichess', () => {
     await signIn.goesOn();
 
     expect(await signIn.saysInTheDialog(
-      'This browser does not let this site keep anything, so it cannot sign you in.')).toBeVisible();
+      'This browser does not let this site keep your sign-in, so it cannot sign you in.')).toBeVisible();
     expect(leftFor).toEqual([]);
   });
 });

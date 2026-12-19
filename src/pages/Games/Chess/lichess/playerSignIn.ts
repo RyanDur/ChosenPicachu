@@ -98,7 +98,10 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       };
     },
     now: () => player.state.seat,
-    leaves: trip => roundTrip.leavingFrom(page, trip),
+    leaves: trip => keptSignIn.hasRoomIn(page, trip.keep).either(
+      () => roundTrip.leavingFrom(page, trip),
+      () => asyncFailure<'blocked', string>('blocked')
+    ),
     comesBack: (search, lichess) => maybe(search === player.state.answered ? undefined : search)
       .mBind(answer => roundTrip.backTo(page, answer))
       .map(back => {
