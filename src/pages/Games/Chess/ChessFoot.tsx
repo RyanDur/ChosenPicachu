@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {game} from './model';
 import {useChessGame} from './Context';
+import './ChessFoot.css';
 
 export const ChessFoot: FC = () => {
   const {played} = useChessGame();

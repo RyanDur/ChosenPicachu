@@ -1,0 +1,13 @@
+.chess-sides {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.chess-side {
+  display: flex;
+  align-items: baseline;
+  gap: var(--base-x-1_25);
+}
+
+.chess-to-move { padding: var(--hairline) var(--base); }

@@ -3,6 +3,7 @@ import {ChessGameContext} from './Context';
 import {ChessSides} from './ChessSides';
 import {ChessBoard} from './ChessBoard';
 import {ChessFoot} from './ChessFoot';
+import './ChessGame.css';
 
 export const ChessGame: FC = () =>
   <ChessGameContext>
