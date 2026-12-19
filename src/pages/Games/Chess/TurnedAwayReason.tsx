@@ -5,5 +5,5 @@ import './TurnedAwayReason.css';
 
 export const TurnedAwayReason: FC = () => {
   const {played} = useChessGame();
-  return <p className="chess-reason paragraph alarm-ink">{game.reason(played)}</p>;
+  return <p className="chess-reason paragraph refusal-ink">{game.reason(played)}</p>;
 };

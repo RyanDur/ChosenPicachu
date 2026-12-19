@@ -13,6 +13,7 @@
   --ebony: rgb(20, 10, 8);
   --ivory: rgb(246, 236, 212);
   --jade: rgb(47, 158, 131);
+  --oxblood: rgb(125, 28, 33);
 
   --dark-square: var(--walnut);
   --dark-square-grain: var(--walnut-grain);
@@ -28,6 +29,7 @@
   --piece-ink: var(--ebony);
   --piece-edge: var(--ivory);
   --picked: var(--jade);
+  --refusal-ink: var(--oxblood);
   --piece-size: 75cqi;
   --light-square-wood: repeating-linear-gradient(88deg, rgb(from var(--white) r g b / 0.1) 0 3px,
     rgb(from var(--walnut) r g b / 0.07) 3px 7px, rgb(from var(--white) r g b / 0) 7px 13px),
@@ -68,6 +70,8 @@
   color: var(--club-ink);
   border-radius: var(--base-x-0_5);
 }
+
+.refusal-ink { color: var(--refusal-ink); }
 
 .light-wood { background: var(--light-square-wood); }
 
