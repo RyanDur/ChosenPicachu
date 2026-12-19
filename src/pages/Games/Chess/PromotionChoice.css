@@ -19,3 +19,10 @@
   margin-inline-start: calc(var(--base-x-0_75) * -1);
   padding-inline: var(--base-x-0_75);
 }
+
+.chess-promotion-panel {
+  @media (width <= 600px) and (orientation: portrait) {
+    position-anchor: --chess-board;
+    align-self: anchor-center;
+  }
+}
