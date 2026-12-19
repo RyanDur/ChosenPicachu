@@ -5,6 +5,7 @@ import {game, Offer, pieces, Shade, Side, Square, squares, Step} from './model';
 import {useChessGame} from './Context';
 import {boardButtons} from './boardButtons';
 import {pieceSlide} from './pieceSlide';
+import {promotionId} from './promotionId';
 import './ChessBoard.css';
 
 const steps: Readonly<Partial<Record<string, Step>>> = {
@@ -24,7 +25,7 @@ const offerLook: Readonly<Record<Offer, string>> = {
   none: ''
 };
 
-export const ChessBoard: FC<{promotion: string}> = ({promotion}) => {
+export const ChessBoard: FC = () => {
   const {played, reading, dispatch} = useChessGame();
   const {place} = played;
   const ended = reading.hasEnded();
@@ -54,7 +55,7 @@ export const ChessBoard: FC<{promotion: string}> = ({promotion}) => {
           square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
           onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}
         tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={ended}
-        commandfor={onTheSquare.promotes() ? promotion : undefined}
+        commandfor={onTheSquare.promotes() ? promotionId : undefined}
         command={onTheSquare.promotes() ? 'show-modal' : undefined}
         onFocus={() => placeMoved(square)} onClick={event => {
           dispatch(game.pressed(square));
