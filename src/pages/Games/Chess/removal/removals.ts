@@ -31,11 +31,16 @@ const kept = (): RemovalChange => ({type: 'kept'});
 const refused = (): RemovalChange => ({type: 'refused'});
 const removed = (): RemovalChange => ({type: 'removed'});
 
-const asksAbout = (removal: Removal, id: string): boolean => removal.type === 'asking' && removal.id === id;
+const asksAbout = (removal: Removal, id: string): boolean =>
+  unions.someCaseOf(removal, 'type', {asking: (asking): boolean => asking.id === id}).orElse(false);
 
-const wasKept = (removal: Removal, id: string): boolean => removal.type === 'kept' && removal.id === id;
+const wasKept = (removal: Removal, id: string): boolean =>
+  unions.someCaseOf(removal, 'type', {kept: (keeping): boolean => keeping.id === id}).orElse(false);
 
 const refusals = (removal: Removal): number =>
   unions.someCaseOf(removal, 'type', {asking: (asking): number => asking.refusals}).orElse(0);
 
-export const removals = {initial, reduce, asked, kept, refused, removed, asksAbout, wasKept, refusals};
+const said = (removal: Removal): string =>
+  unions.someCaseOf(removal, 'type', {removed: (): string => 'Game removed.'}).orElse('');
+
+export const removals = {initial, reduce, asked, kept, refused, removed, asksAbout, wasKept, refusals, said};

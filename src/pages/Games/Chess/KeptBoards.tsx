@@ -52,7 +52,7 @@ export const KeptBoards: FC = () => {
       {has(games) && <ul className="kept-boards" aria-label="Boards">
         {[...going, ...finished].map(({id}) => <StillGame key={id} id={id}><KeptBoard/></StillGame>)}
       </ul>}
-      <output className="off-screen">{removal.type === 'removed' && 'Game removed.'}</output>
+      <output className="off-screen">{removals.said(removal)}</output>
     </section>;
   });
 };

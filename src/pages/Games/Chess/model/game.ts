@@ -165,7 +165,9 @@ const whatAChoiceDoes = (played: Game, becomes: Promoted): Change =>
 
 const claimIsOpen = (played: Game): boolean => not(hasEnded(played)) && positions.timesSeen(played.moves) >= 3;
 
-const isClaim = (action: GameAction): boolean => action.type === 'ended' && action.ending.type === 'drawClaimed';
+const isClaim = (action: GameAction): boolean => unions.someCaseOf(action, 'type', {
+  ended: ({ending}): boolean => unions.someCaseOf(ending, 'type', {drawClaimed: (): boolean => true}).orElse(false)
+}).orElse(false);
 
 const whatAnActionDoes = (played: Game, action: GameAction): Change => unions.caseOf(action, 'type', {
   placeMoved: (moved): Change => moved,
