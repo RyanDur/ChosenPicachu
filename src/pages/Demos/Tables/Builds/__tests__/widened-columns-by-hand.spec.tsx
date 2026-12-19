@@ -53,7 +53,7 @@ describe('a header the table does not know', () => {
     const Page: FC = () =>
       <DragSortable value={useDragSortable([{name: 'lookback', data: {label: 'lookback'}}], [])}>
         <table>
-          <thead><tr><Column column="ghost">a header</Column></tr></thead>
+          <thead><tr><Column column="ghost"/></tr></thead>
         </table>
       </DragSortable>;
     render(<Page/>);

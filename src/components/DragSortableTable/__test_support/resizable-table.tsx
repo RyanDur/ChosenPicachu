@@ -9,9 +9,9 @@ export const ResizableTable: FC = () => {
     <table ref={sortable.table}>
       <thead>
         <Headers>
-          <Column column="lookback">lookback<ResizeHandle column="lookback"/></Column>
-          <DraggableColumn column="trades">trades<ResizeHandle column="trades"/></DraggableColumn>
-          <DraggableColumn column="buys">buys<ResizeHandle column="buys"/></DraggableColumn>
+          <Column column="lookback"><ResizeHandle column="lookback"/></Column>
+          <DraggableColumn column="trades"><ResizeHandle column="trades"/></DraggableColumn>
+          <DraggableColumn column="buys"><ResizeHandle column="buys"/></DraggableColumn>
         </Headers>
       </thead>
     </table>

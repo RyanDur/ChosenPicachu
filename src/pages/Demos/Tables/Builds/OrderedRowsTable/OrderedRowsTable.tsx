@@ -23,23 +23,23 @@ export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
         <thead>
           <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}
             onSorted={orderingKept.sorted}>
-            <Column column="lookback" className="lookback"><span className="ellipsis">lookback</span></Column>
-            <DraggableColumn column="trades" className="trades"><span className="ellipsis">trades</span>
+            <Column column="lookback" className="lookback"/>
+            <DraggableColumn column="trades" className="trades">
               <SortMenu column="trades"/>
             </DraggableColumn>
-            <DraggableColumn column="buys" className="buys"><span className="ellipsis">buys</span>
+            <DraggableColumn column="buys" className="buys">
               <SortMenu column="buys"/>
             </DraggableColumn>
-            <DraggableColumn column="sells" className="sells"><span className="ellipsis">sells</span>
+            <DraggableColumn column="sells" className="sells">
               <SortMenu column="sells"/>
             </DraggableColumn>
-            <DraggableColumn column="volume" className="volume"><span className="ellipsis">volume</span>
+            <DraggableColumn column="volume" className="volume">
               <SortMenu column="volume"/>
             </DraggableColumn>
-            <DraggableColumn column="vwap" className="vwap"><span className="ellipsis">vwap</span>
+            <DraggableColumn column="vwap" className="vwap">
               <SortMenu column="vwap"/>
             </DraggableColumn>
-            <Column column="change" className="change"><span className="ellipsis">change</span>
+            <Column column="change" className="change">
               <SortMenu column="change"/>
             </Column>
           </Headers>

@@ -11,7 +11,7 @@ export const ArrangedTable: FC<{rows: readonly string[]}> = ({rows}) => {
   return <DragSortable value={sortable}>
     <table ref={sortable.table}>
       <thead>
-        <Headers><Column column="name">name</Column></Headers>
+        <Headers><Column column="name"/></Headers>
       </thead>
       <Body onRowMoved={({row, to, standing: shown}) => dispatch(arrangements.rowMoved(row, to, shown))}>
         {standing.map(row => <Row key={row}><RowHeader column="name" row={row} label={row}/></Row>)}
