@@ -66,22 +66,29 @@ const menuPart: readonly Stage[] = [
   menuPartInVanilla
 ];
 
-const rowPart: readonly Stage[] = [
-  {name: 'react', at: '/ChosenPicachu/demos/tables/row/?demos-world=react', holder: page => tablesCard(page).card},
+type RowStage = Stage & {viewStartsAt: (page: Page) => Promise<number>};
+
+const rowFrame = (page: Page): FrameLocator => page.getByTitle('the table whose rows move, in vanilla').contentFrame();
+
+const rowPart: readonly RowStage[] = [
+  {
+    name: 'react',
+    at: '/ChosenPicachu/demos/tables/row/?demos-world=react',
+    holder: page => tablesCard(page).card,
+    viewStartsAt: () => Promise.resolve(0)
+  },
   {
     name: 'vanilla',
     at: '/ChosenPicachu/demos/tables/row/?demos-world=vanilla',
-    holder: page => page.getByTitle('the table whose rows move, in vanilla').contentFrame()
+    holder: rowFrame,
+    viewStartsAt: async page => (await boxOf(rowFrame(page).getByRole('region', {name: 'live aggregations'}))).y
   }
 ];
 
-const rowsAsTold = async (page: Page, {name, holder}: Stage): Promise<string> => {
-  const surface = holder(page);
-  const [, ...bodyRows] = await surface.getByRole('row').all();
+const rowsAsTold = async (page: Page, {holder, viewStartsAt}: RowStage): Promise<string> => {
+  const [, ...bodyRows] = await holder(page).getByRole('row').all();
   const rows = await Promise.all(bodyRows.map(row => boxOf(row)));
-  const topOfTheView = name === 'vanilla'
-    ? (await boxOf(surface.getByRole('region', {name: 'live aggregations'}))).y
-    : 0;
+  const topOfTheView = await viewStartsAt(page);
   return `the rows start ${Math.round(rows[0].y - topOfTheView)}px from the top, and they are ${
     rows.map(({height}) => Math.round(height)).join(', ')}px tall.`;
 };
