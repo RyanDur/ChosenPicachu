@@ -190,7 +190,8 @@ export const tableStories = {
       {
         context: 'the trader doesn’t need a column, and wants its room for one they do',
         action: 'the trader drags the handle at the end of that column’s header toward its start',
-        outcome: 'the column narrows as they drag, and the column beside it takes the room.'
+        outcome: 'the column narrows as they drag, and the column beside it takes the room, so a price too long for '
+          + 'that column shows to the cent.'
       },
       {
         context: 'the trader is widening a column',
@@ -198,7 +199,7 @@ export const tableStories = {
         outcome: 'the column beside it narrows by the same amount, and the table stays the width it was.'
       },
       {
-        context: 'a column is as narrow as it can go, with the buttons in its header still whole',
+        context: 'a column is as narrow as it can go, with its name and the buttons in its header still whole',
         action: 'the trader keeps narrowing it',
         outcome: 'it stays at that width.'
       },
