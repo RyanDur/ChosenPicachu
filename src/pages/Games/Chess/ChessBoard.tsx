@@ -53,7 +53,8 @@ export const ChessBoard: FC = () => {
         }}>
         {onTheSquare.whenOccupied(piece =>
           // CSS starts an animation when an element arrives
-          <span key={piece.side} className={classes.of('chess-piece chess-type', sideLook[piece.side], slide.className())}
+          <span key={piece.side}
+            className={classes.of('chess-piece chess-type', sideLook[piece.side], slide.className())}
             style={slide.startingPlace()} aria-hidden="true">
             {pieces.glyphOf(piece.kind)}
           </span>)}
