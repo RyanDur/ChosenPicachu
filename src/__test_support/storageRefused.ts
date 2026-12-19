@@ -1,3 +1,4 @@
+import {store} from '@components/store';
 import type {Tab} from './freshBrowser';
 
 const refused = (): never => {
@@ -20,6 +21,17 @@ export const storageRefused = {
       return refused();
     }
   }),
+  atFirst: (tab: Tab): Tab => {
+    const asked = store<boolean, boolean>({slice: {initial: false, reduce: (_, next) => next}});
+    return {
+      ...tab,
+      get localStorage() {
+        if (asked.state) return tab.localStorage;
+        asked.dispatch(true);
+        return refused();
+      }
+    };
+  },
   whenRemoving: (tab: Tab): Tab => ({
     ...tab,
     localStorage: {
