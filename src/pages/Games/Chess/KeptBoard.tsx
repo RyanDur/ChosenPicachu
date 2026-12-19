@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, useId} from 'react';
 import {classes} from '@components';
 import {CarriedLink} from '@navigation/carried-link';
 import {game, pieces} from './model';
@@ -11,6 +11,8 @@ import {toMoveLook} from './toMoveLook';
 export const KeptBoard: FC<{id: string}> = ({id}) => {
   const {played, reading} = useChessGame();
   const ended = reading.hasEnded();
+  const standingId = useId();
+  const movesPlayedId = useId();
   return <li className={classes.of('board-card club-outlined rounded-corners', ended ? 'club-settled' : 'card')}>
     <BoardPicture/>
     <h4 className="paragraph bold">White against Black</h4>
@@ -18,11 +20,11 @@ export const KeptBoard: FC<{id: string}> = ({id}) => {
       <li className="board-tag card club-outlined round-ended caption">local</li>
     </ul>
     {ended
-      ? <p className="paragraph bold">{reading.said()}</p>
-      : <p className={toMoveLook}>{pieces.sideNamed(game.turn(played))} to move</p>}
-    <p className="caption">{movesCounted.said(played.moves)} played.</p>
+      ? <p className="paragraph bold" id={standingId}>{reading.said()}</p>
+      : <p className={toMoveLook} id={standingId}>{pieces.sideNamed(game.turn(played))} to move</p>}
+    <p className="caption" id={movesPlayedId}>{movesCounted.said(played.moves)} played.</p>
     <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
       ended ? 'card hairline-outline attentive' : 'club-pressable bold')}
-    to={gamePlaces.toGame(id)}>{ended ? 'View' : 'Continue'}</CarriedLink>
+    to={gamePlaces.toGame(id)} aria-describedby={`${standingId} ${movesPlayedId}`}>{ended ? 'View' : 'Continue'}</CarriedLink>
   </li>;
 };

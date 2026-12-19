@@ -83,6 +83,21 @@ describe('the chess dashboard', () => {
     expect(finished).toHaveTextContent('Black resigned. White wins.');
   });
 
+  test('should describe the link back to a game by whose move it is and how many were played', async () => {
+    keptGames.writeTo(window, afterOneMove);
+    open();
+
+    expect(await chessDashboard.linkOfTheFirst()).toHaveAccessibleDescription('Black to move 1 move played.');
+  });
+
+  test('should describe the link to a finished game by how it ended and how many moves were played', async () => {
+    keptGames.writeTo(window, {...afterOneMove, ending: {type: 'resigned', side: 'black'}});
+    open();
+
+    expect(await chessDashboard.linkOfTheFirst())
+      .toHaveAccessibleDescription('Black resigned. White wins. 1 move played.');
+  });
+
   test('should name the kept games as a part of the page a screen reader can go to', async () => {
     keptGames.writeTo(window, afterOneMove);
     open();
