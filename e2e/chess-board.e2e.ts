@@ -66,9 +66,9 @@ test('a player moves a pawn with the keyboard alone', async ({page}) => {
   await page.goto('games/');
   await siteFrame(page).hydrated();
   const board = page.getByRole('group', {name: 'The board'});
-  await board.getByRole('button', {name: 'e2, white pawn'}).focus();
-  await page.keyboard.press('ArrowUp');
-  await page.keyboard.press('ArrowDown');
+  await page.getByRole('heading', {name: 'Chess club'}).click();
+  await page.keyboard.press('Tab');
+  await expect(board.getByRole('button', {name: 'e2, white pawn'})).toBeFocused();
 
   await page.keyboard.press('Enter');
   await expect(board.getByRole('button', {name: 'e2, white pawn, picked up'})).toBeFocused();
