@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useCallback, useContext, useEffect, useEffectEvent, useReducer} from 'react';
+import {FC, PropsWithChildren, useCallback, useContext, useEffect, useEffectEvent, useLayoutEffect, useReducer} from 'react';
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useEnvironment} from '@environment';
@@ -70,12 +70,10 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   })).orElse(() => undefined), [frame, body]);
 
   useEffect(() => maybe(body).map(waitedOn => {
-    const giveUp = setTimeout(() => {
-      dispatch(tableFrameChange.gaveUpWaiting(waitedOn));
-      dispatchHeard(frameHeardChange.stood());
-    }, millisecondsTheFrameHasToApplyTheChoices);
+    const giveUp = setTimeout(() => dispatch(tableFrameChange.gaveUpWaiting(waitedOn)),
+      millisecondsTheFrameHasToApplyTheChoices);
     return () => clearTimeout(giveUp);
-  }).orElse(() => undefined), [body, dispatchHeard]);
+  }).orElse(() => undefined), [body]);
 
   const page = usePage();
   const {keepFramedLanding} = useColumnOrder();
@@ -93,7 +91,6 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
         columnsResizedMessage.heard(data).map(keepFramedResized);
         if (choicesAppliedMessage.heard(data)) {
           dispatch(tableFrameChange.choicesApplied());
-          dispatchHeard(frameHeardChange.stood());
         }
       }
     };
@@ -137,6 +134,11 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   }, [tellTheFrame, resizesColumns]));
 
   const stood = is(frame) && chosenForTheTable.settledWhen(not(waitingForTheFrame));
+  useLayoutEffect(() => {
+    if (stood) {
+      dispatchHeard(frameHeardChange.stood());
+    }
+  }, [stood, dispatchHeard]);
 
   return <>
     {has(frameMarkup) && <iframe className={classes.of('table-frame full-bleed', not(stood) && 'concealed')}
@@ -145,9 +147,6 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
       onLoad={({currentTarget}) => bodyOf(currentTarget).map(frameBody => {
         dispatch(tableFrameChange.loaded(currentTarget, frameBody));
         maybe(currentTarget.contentWindow).map(framed => dispatchHeard(frameHeardChange.loaded(framed)));
-        if (chosenForTheTable.settledWhen(false)) {
-          dispatchHeard(frameHeardChange.stood());
-        }
         measured(frameBody, dispatch);
       })}
       srcDoc={frameMarkup}/>}
