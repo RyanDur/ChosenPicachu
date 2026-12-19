@@ -23,7 +23,7 @@ test.describe('a game of chess on a phone held upright', () => {
     await expect(chessGame.square(page, 'f2')).toBeFocused();
   });
 
-  test('a player who opens an address with the details hidden sees them, with no button to hide them', async ({page}) => {
+  test('a player who opens an address with the details hidden sees them, with no button to show or hide them', async ({page}) => {
     await page.goto('games/?games-board=new&games-details=hidden');
     await siteFrame(page).hydrated();
 
