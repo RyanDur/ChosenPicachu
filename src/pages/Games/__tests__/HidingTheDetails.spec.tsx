@@ -211,3 +211,69 @@ describe('the result of a game whose details are hidden', () => {
     expect(await chessBoard.heard()).toBe('Black queen, d8 to h4. Checkmate. Black wins.');
   });
 });
+
+describe('what the Moves card says, while the details are hidden', () => {
+  const claim = 'This position has come up three times. Either player can claim a draw from the Game menu.';
+  const gone = 'This browser does not let this site keep games, so this one is gone when you leave it.';
+
+  afterEach(() => window.localStorage.clear());
+
+  test('should say how to reach the menu a draw is claimed from', async () => {
+    open('?games-board=new&games-details=hidden');
+
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    expect(await chessBoard.saidUnderTheBoard()).toEqual([`${claim} Show the details to reach it.`]);
+  });
+
+  test('should tell a screen reader how to reach the menu a draw is claimed from', async () => {
+    open('?games-board=new&games-details=hidden');
+
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    expect(await chessBoard.heard())
+      .toBe(`Black knight, f6 to g8. White to move. ${claim} Show the details to reach it.`);
+  });
+
+  test('should not tell a screen reader about the menu again when a piece is picked up', async () => {
+    open('?games-board=new&games-details=hidden');
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    await chessBoard.press('e2');
+
+    expect(await chessBoard.heard()).toBe('White pawn, e2, picked up');
+  });
+
+  test('should leave out how to reach the menu while the details are shown', async () => {
+    open('?games-board=new');
+
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    expect(await chessBoard.saidUnderTheBoard()).toEqual([claim]);
+    expect(await chessBoard.heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
+  });
+
+  test('should say under the board that the browser does not keep the game', async () => {
+    openWithStorageBlocked(`${Paths.games}?games-board=new&games-details=hidden`);
+
+    await chessBoard.whitePlays();
+
+    expect(await chessBoard.saidUnderTheBoard()).toEqual([gone, '']);
+  });
+
+  test('should say both that the game is not kept and that a draw can be claimed', async () => {
+    openWithStorageBlocked(`${Paths.games}?games-board=new&games-details=hidden`);
+
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    expect(await chessBoard.saidUnderTheBoard()).toEqual([gone, `${claim} Show the details to reach it.`]);
+  });
+
+  test('should leave the words about keeping to the card while the details are shown', async () => {
+    openWithStorageBlocked();
+
+    await chessBoard.whitePlays();
+
+    expect(await chessBoard.saidUnderTheBoard()).toEqual(['']);
+  });
+});

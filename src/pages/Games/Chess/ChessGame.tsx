@@ -1,5 +1,5 @@
 import {FC, SyntheticEvent} from 'react';
-import {maybe, not} from '@ryandur/sand';
+import {has, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {game, Game} from './model';
 import {useChessGame} from './Context';
@@ -9,6 +9,8 @@ import {ChessBoard} from './ChessBoard';
 import {PromotionChoice} from './PromotionChoice';
 import {promotionId} from './promotionId';
 import {ChessNote} from './ChessNote';
+import {HowToReachTheMenu} from './HowToReachTheMenu';
+import {NotKeptNote} from './NotKeptNote';
 import {MovesCard} from './MovesCard';
 import {chessPlaces} from './chessPlaces';
 import {useMovesCard} from './useMovesCard';
@@ -18,8 +20,10 @@ const standingOf = ({moves, ending}: Game): string =>
   `${moves.length} ${maybe(ending).map(({type}) => type).orElse('going on')}`;
 
 export const ChessGame: FC = () => {
-  const {played, heard, dispatch} = useChessGame();
+  const {played, reading, heard, dispatch} = useChessGame();
   const {shown} = useMovesCard();
+  const claimSaid = reading.claimSaid();
+  const claimHeard = has(claimSaid) && heard.endsWith(claimSaid);
   const takesTheMoveBack = ({currentTarget: choice}: SyntheticEvent<HTMLDialogElement>): void => {
     maybe(played.promoting).map(({from}) => {
       dispatch(game.letGo());
@@ -34,9 +38,10 @@ export const ChessGame: FC = () => {
     aria-label="A game of chess for two players at this screen">
     <ChessSides/>
     <ChessBoard/>
+    <NotKeptNote/>
     <ChessNote/>
     <MovesCard/>
-    <output className="off-screen">{heard}</output>
+    <output className="off-screen">{heard}{claimHeard && <HowToReachTheMenu/>}</output>
     <PromotionChoice key={standingOf(played)} id={promotionId} onClose={takesTheMoveBack}/>
   </section>;
 };

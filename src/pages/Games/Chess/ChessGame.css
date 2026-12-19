@@ -23,6 +23,8 @@
       grid-template-columns: var(--board) var(--card-room);
       column-gap: var(--beside);
 
+      .chess-note { grid-column: 1; }
+
       .moves-card {
         contain: size;
         grid-area: 1 / 2 / span 2;
