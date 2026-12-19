@@ -4,17 +4,23 @@ import {scoreSheet} from '../scoreSheet';
 const twoMoves: readonly Move[] = [{from: 'g1', to: 'f3'}, {from: 'e7', to: 'e5'}];
 
 describe('the rows of the score sheet', () => {
+  const rowsWritten = (moves: readonly Move[]) => scoreSheet.rowsOf(moves)
+    .map(({moveNumber, white, whenBlackMoved}) => ({moveNumber, white, black: whenBlackMoved(move => move)}));
+
   test('should be none before the first move', () => {
-    expect(scoreSheet.rowsOf([])).toEqual([]);
+    expect(rowsWritten([])).toEqual([]);
   });
 
   test('should hold White’s move alone until Black has moved', () => {
-    expect(scoreSheet.rowsOf([{from: 'e2', to: 'e4'}]))
-      .toEqual([{moveNumber: '1.', white: {notation: 'e4', words: 'pawn to e4', formal: 'Pawn to King four'}}]);
+    expect(rowsWritten([{from: 'e2', to: 'e4'}])).toEqual([{
+      moveNumber: '1.',
+      white: {notation: 'e4', words: 'pawn to e4', formal: 'Pawn to King four'},
+      black: null
+    }]);
   });
 
   test('should hold White’s move and Black’s side by side', () => {
-    expect(scoreSheet.rowsOf(twoMoves)).toEqual([{
+    expect(rowsWritten(twoMoves)).toEqual([{
       moveNumber: '1.',
       white: {notation: 'Nf3', words: 'knight to f3', formal: 'Knight to King’s Bishop three'},
       black: {notation: 'e5', words: 'pawn to e5', formal: 'Pawn to King four'}
@@ -22,10 +28,11 @@ describe('the rows of the score sheet', () => {
   });
 
   test('should write each move from where the pieces stood before it', () => {
-    expect(scoreSheet.rowsOf([...twoMoves, {from: 'f3', to: 'e5'}])[1])
+    expect(rowsWritten([...twoMoves, {from: 'f3', to: 'e5'}])[1])
       .toEqual({
         moveNumber: '2.',
-        white: {notation: 'Nxe5', words: 'knight on f3 takes on e5', formal: 'Knight takes Pawn'}
+        white: {notation: 'Nxe5', words: 'knight on f3 takes on e5', formal: 'Knight takes Pawn'},
+        black: null
       });
   });
 });
