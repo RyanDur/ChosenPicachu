@@ -141,6 +141,22 @@ describe('a queen’s move', () => {
   });
 });
 
+describe('a knight’s move', () => {
+  test('should be allowed from g1 to f3 in a new game', () => {
+    expect(arbiter.judge(whiteToMove, {from: 'g1', to: 'f3'}).orNull()).toEqual({from: 'g1', to: 'f3'});
+  });
+
+  test('should be refused from g1 to g3 in a new game', () => {
+    expect(refusalOf(arbiter.judge(whiteToMove, {from: 'g1', to: 'g3'}))).toEqual({type: 'outOfReach', kind: 'knight'});
+  });
+
+  test('should be refused with how a knight moves', () => {
+    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'knight'})).toBe(
+      'That move was turned away. A knight moves two squares one way and one square to the side.'
+    );
+  });
+});
+
 describe('the move of a piece with no rule yet', () => {
   test('should be allowed anywhere', () => {
     expect(arbiter.judge(whiteToMove, {from: 'e2', to: 'a6'}).orNull()).toEqual({from: 'e2', to: 'a6'});

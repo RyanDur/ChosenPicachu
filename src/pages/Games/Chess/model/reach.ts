@@ -1,12 +1,17 @@
 import {Maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {Direction, Square, squares} from './squares';
+import {Direction, RowAndColumn, Square, squares} from './squares';
 import {Side} from './pieces';
 import {Placement, placement} from './placement';
 
 const alongRowAndColumn: readonly Direction[] = ['left', 'right', 'up', 'down'];
 
 const alongDiagonals: readonly Direction[] = ['upLeft', 'upRight', 'downLeft', 'downRight'];
+
+const knightLeaps: readonly RowAndColumn[] = [
+  {row: -2, column: -1}, {row: -2, column: 1}, {row: -1, column: -2}, {row: -1, column: 2},
+  {row: 1, column: -2}, {row: 1, column: 2}, {row: 2, column: -1}, {row: 2, column: 1}
+];
 
 const mayLandOn = (placed: Placement, side: Side, square: Square): boolean =>
   placement.pieceOn(placed, square).map(piece => piece.side !== side).orElse(true);
@@ -22,11 +27,19 @@ const openIn = (
 ): readonly Square[] =>
   directions.flatMap(direction => openAlong(placed, side, squares.lineFrom(from, direction)));
 
+const landings = (
+  placed: Placement, from: Square, side: Side, leaps: readonly RowAndColumn[]
+): readonly Square[] =>
+  leaps
+    .flatMap((leap): readonly Square[] => squares.awayFrom(from, leap).map(square => [square]).orElse([]))
+    .filter(square => mayLandOn(placed, side, square));
+
 const of = (placed: Placement, from: Square): Maybe<readonly Square[]> =>
   placement.pieceOn(placed, from).mBind(piece => unions.someCaseOf(piece, 'kind', {
     rook: ({side}): readonly Square[] => openIn(placed, from, side, alongRowAndColumn),
     bishop: ({side}): readonly Square[] => openIn(placed, from, side, alongDiagonals),
-    queen: ({side}): readonly Square[] => openIn(placed, from, side, [...alongRowAndColumn, ...alongDiagonals])
+    queen: ({side}): readonly Square[] => openIn(placed, from, side, [...alongRowAndColumn, ...alongDiagonals]),
+    knight: ({side}): readonly Square[] => landings(placed, from, side, knightLeaps)
   }));
 
 export const reach = {of};
