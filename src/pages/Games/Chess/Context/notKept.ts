@@ -7,9 +7,15 @@ const reasons: Readonly<Record<NotKept, string>> = {
   full: 'This browser has no more room, so moves from here on are not kept. You can play on.'
 };
 
-const said = (open: OpenGame): string => maybe(open.notKept).map(why => reasons[why]).orElse('');
+const reasonsFromTheStart: typeof reasons = {
+  ...reasons,
+  full: 'This browser has no more room, so this game is not kept. You can play on.'
+};
+
+const said = (open: OpenGame, keptSoFar: boolean): string =>
+  maybe(open.notKept).map(why => (keptSoFar ? reasons : reasonsFromTheStart)[why]).orElse('');
 
 export const notKept = {
   said,
-  heard: (open: OpenGame): string => open.newlyNotKept ? `. ${said(open)}` : ''
+  heard: (open: OpenGame, keptSoFar: boolean): string => open.newlyNotKept ? `. ${said(open, keptSoFar)}` : ''
 };

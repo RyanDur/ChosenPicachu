@@ -167,11 +167,24 @@ describe('keeping a chess game', () => {
     )).toBeVisible();
   });
 
-  test('should say beside the board that a full browser keeps no more moves', async () => {
+  test('should say beside the board that a full browser does not keep a game it never had room for', async () => {
     fillTheRoomLeft();
     openAChessGame();
 
     await whitePlays();
+    await blackAnswers();
+
+    expect(await chessBoard.resultSaid(
+      'This browser has no more room, so this game is not kept. You can play on.'
+    )).toBeVisible();
+  });
+
+  test('should say beside the board that a full browser keeps no more moves', async () => {
+    openAChessGame();
+    await whitePlays();
+    fillTheRoomLeft();
+
+    await blackAnswers();
 
     expect(await chessBoard.resultSaid(
       'This browser has no more room, so moves from here on are not kept. You can play on.'
