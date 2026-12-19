@@ -74,6 +74,16 @@ test('a reader who chose the vanilla build on a tables part and follows Next fin
   await expect.poll(() => pillSwitch(page, 'world').chosen()).toBe('Vanilla');
 });
 
+test('a step chosen in an exhibit travels with a reader who goes straight on to the next part', async ({page}) => {
+  await page.goto('demos/drag-and-drop/sliding-the-neighbors/');
+  await siteFrame(page).hydrated();
+  await pillSwitch(page, 'An item that changes place').choose('jumps there');
+
+  await partFoot(page).links().filter({hasText: /^Next: /}).click();
+
+  await expect(page).toHaveURL(/\/demos\/drag-and-drop\/the-same-moves-from-the-keyboard\/\?demos-changes-place=jumps$/);
+});
+
 test('a reader who chose the vanilla build and follows a link within the Record finds the demos holding that build', async ({page}) => {
   await page.goto('record/?demos-world=vanilla');
   await siteFrame(page).hydrated();
