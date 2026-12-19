@@ -1,6 +1,7 @@
 ---
 paths:
   - "src/pages/Demos/**"
+  - "src/pages/Practice/**"
   - "scripts/review/tutorials.md"
 ---
 
