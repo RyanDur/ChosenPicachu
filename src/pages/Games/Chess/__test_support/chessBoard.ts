@@ -1,6 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
+import {is} from '@ryandur/sand';
 
 const pressesBeforeGivingUp = 100;
 
@@ -27,7 +28,7 @@ const turnSaid = async (): Promise<string | null> =>
   (await screen.findByText(/^(White|Black) to move$/)).textContent;
 
 const sidesMarkedToMove = async (): Promise<(string | undefined)[]> =>
-  (await sides()).filter(side => within(side).queryAllByText('to move').length > 0).map(sideNamed);
+  (await sides()).filter(side => is(within(side).queryAllByText('to move').length)).map(sideNamed);
 
 const heard = async (): Promise<string | null> => within(await gameFound()).getByRole('status').textContent;
 
