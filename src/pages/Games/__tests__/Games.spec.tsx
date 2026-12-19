@@ -301,6 +301,22 @@ describe('the chess board', () => {
     expect(await chessBoard.nameOf('e8')).toBe('e8, black king, in check');
   });
 
+  test('should offer only a new game after a checkmate', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('f2');
+    await chessBoard.press('f3');
+    await chessBoard.press('e7');
+    await chessBoard.press('e5');
+    await chessBoard.press('g2');
+    await chessBoard.press('g4');
+    await chessBoard.press('d8');
+
+    await chessBoard.press('h4');
+
+    expect(await chessBoard.resultSaid('Checkmate. Black wins.')).toBeVisible();
+    expect(await chessBoard.menuOffers()).toEqual(['Start again']);
+  });
+
   test('should let go of a picked piece with Escape', async () => {
     render(<TestApp at={Paths.games}/>);
     await chessBoard.press('e2');

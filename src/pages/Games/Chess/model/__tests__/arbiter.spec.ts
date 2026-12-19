@@ -1,5 +1,5 @@
 import {Result} from '@ryandur/sand';
-import {arbiter, GameStanding, Refusal} from '../arbiter';
+import {arbiter, GameStanding, Refusal, Standing} from '../arbiter';
 import {Placement, placement} from '../placement';
 import {Square, squares} from '../squares';
 
@@ -326,5 +326,45 @@ describe('the squares offered to a piece', () => {
 
   test('should be none when the arbiter would refuse the move', () => {
     expect(offeredTo('a1', {...standing, turn: 'black'})).toEqual([]);
+  });
+});
+
+describe('whether a side has a move', () => {
+  const backRank: Standing = {
+    placed: new Map([
+      ['g8', {side: 'black', kind: 'king'}],
+      ['f7', {side: 'black', kind: 'pawn'}],
+      ['g7', {side: 'black', kind: 'pawn'}],
+      ['h7', {side: 'black', kind: 'pawn'}],
+      ['a8', {side: 'white', kind: 'rook'}],
+      ['g1', {side: 'white', kind: 'king'}]
+    ]),
+    turn: 'black'
+  };
+
+  test('should be no when nothing ends a check on the last row', () => {
+    expect(arbiter.hasAMove(backRank)).toBe(false);
+  });
+
+  test('should be yes when a piece can stand in the way of the check', () => {
+    const withABishop: Standing = {
+      ...backRank,
+      placed: new Map([...backRank.placed, ['b5', {side: 'black', kind: 'bishop'}]])
+    };
+
+    expect(arbiter.hasAMove(withABishop)).toBe(true);
+  });
+
+  test('should be yes when the king has a square to go to', () => {
+    const withAWayOut: Standing = {
+      ...backRank,
+      placed: new Map([...backRank.placed].filter(([square]) => square !== 'h7'))
+    };
+
+    expect(arbiter.hasAMove(withAWayOut)).toBe(true);
+  });
+
+  test('should be about the side to move alone', () => {
+    expect(arbiter.hasAMove({...backRank, turn: 'white'})).toBe(true);
   });
 });

@@ -496,3 +496,38 @@ describe('a check', () => {
     expect(game.said(game.reduce(inCheck, game.resigned(inCheck)))).toBe('Black resigned. White wins.');
   });
 });
+
+describe('a checkmate', () => {
+  const blackWon = pressedIn(game.start, 'f2', 'f3', 'e7', 'e5', 'g2', 'g4', 'd8', 'h4');
+  const whiteWon = pressedIn(
+    game.start, 'e2', 'e4', 'e7', 'e5', 'f1', 'c4', 'b8', 'c6', 'd1', 'h5', 'g8', 'f6', 'h5', 'f7'
+  );
+
+  test('should say that Black wins when White has no move left', () => {
+    expect(game.said(blackWon)).toBe('Checkmate. Black wins.');
+  });
+
+  test('should say that White wins when Black has no move left', () => {
+    expect(game.said(whiteWon)).toBe('Checkmate. White wins.');
+  });
+
+  test('should be heard after the move that gave it', () => {
+    expect(game.heard(blackWon)).toBe('Black queen, d8 to h4. Checkmate. Black wins.');
+  });
+
+  test('should leave neither side to move', () => {
+    expect([game.isToMove(blackWon, 'white'), game.isToMove(blackWon, 'black')]).toEqual([false, false]);
+  });
+
+  test('should turn away a press on a piece, because the game is over', () => {
+    expect(game.reason(pressedIn(blackWon, 'a2'))).toBe('The game is over, so no piece can move.');
+  });
+
+  test('should keep the king named as in check', () => {
+    expect(game.boardOf(blackWon).on('e1').named()).toBe('e1, white king, in check');
+  });
+
+  test('should leave no game to lose by starting again', () => {
+    expect(game.underWay(blackWon)).toBe(false);
+  });
+});
