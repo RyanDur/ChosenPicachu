@@ -1,6 +1,6 @@
-import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
+import {FC, PropsWithChildren, ReactNode, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
 import {useHref, useLocation, useNavigate} from 'react-router';
-import {maybe, nothing} from '@ryandur/sand';
+import {maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {useHydrated} from '@components';
 import {useEnvironment} from '@environment';
@@ -43,7 +43,8 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => comeBack(), [search]);
 
   const thePlayer = useMemo((): ThePlayer => ({
-    signedIn: hydrated ? signedIn : nothing(),
+    whenSignedIn: show => hydrated ? signedIn.map(show).orElse(null) : null,
+    whenSignedOut: show => hydrated ? signedIn.map((): ReactNode => null).orElse(show()) : show(),
     signingIn,
     justSignedOut,
     leavesForLichess: keep => signIn.leaves({lichess, returnTo, from, keep})

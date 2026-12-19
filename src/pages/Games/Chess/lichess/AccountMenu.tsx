@@ -1,14 +1,13 @@
-import {FC, useContext} from 'react';
+import {FC} from 'react';
 import {Entry, Item, Menu} from '@components/Menu';
-import {KeptSignIn} from './keptSignIn';
-import {ThePlayer} from './thePlayer';
+import {usePlayer} from './usePlayer';
 import './AccountMenu.css';
 
 const menuId = 'lichess-account';
 
-export const AccountMenu: FC<Pick<KeptSignIn, 'name' | 'kept'>> = ({name, kept}) => {
-  const {signsOut, signsOutOfBoth} = useContext(ThePlayer);
-  return <>
+export const AccountMenu: FC = () => {
+  const {whenSignedIn, signsOut, signsOutOfBoth} = usePlayer();
+  return whenSignedIn(({name, kept}) => <>
     <button type="button" popoverTarget={menuId} aria-label={`Account, ${name}`}
       className="player-seat path field hairline-outline paragraph bold attentive reachable">
       <span className="player-initial circular field-inverse-filled inverse-ink"
@@ -26,5 +25,5 @@ export const AccountMenu: FC<Pick<KeptSignIn, 'name' | 'kept'>> = ({name, kept})
       <Entry className="field"><Item className="paragraph bold"
         onClick={signsOutOfBoth}>Sign out, then go to Lichess</Item></Entry>
     </Menu>
-  </>;
+  </>);
 };

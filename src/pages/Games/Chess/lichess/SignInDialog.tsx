@@ -1,14 +1,14 @@
-import {FC, SubmitEvent, useContext, useState} from 'react';
+import {FC, SubmitEvent, useState} from 'react';
 import {Modal} from '@components/Modal';
 import {useEnvironment} from '@environment';
-import {ThePlayer} from './thePlayer';
+import {usePlayer} from './usePlayer';
 import './SignInDialog.css';
 
 const headingId = 'lichess-sign-in-heading';
 
 export const SignInDialog: FC<{readonly id: string}> = ({id}) => {
   const {lichessDomain} = useEnvironment();
-  const {leavesForLichess} = useContext(ThePlayer);
+  const {leavesForLichess} = usePlayer();
   const [blocked, setBlocked] = useState(false);
   const goOn = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();

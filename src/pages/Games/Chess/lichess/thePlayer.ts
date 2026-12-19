@@ -1,9 +1,12 @@
-import {createContext} from 'react';
-import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
+import {createContext, ReactNode} from 'react';
+import {asyncFailure, Result} from '@ryandur/sand';
 import {KeptSignIn} from './keptSignIn';
 
+type Who = Pick<KeptSignIn, 'name' | 'kept'>;
+
 export type ThePlayer = {
-  readonly signedIn: Maybe<Pick<KeptSignIn, 'name' | 'kept'>>;
+  readonly whenSignedIn: (show: (who: Who) => ReactNode) => ReactNode;
+  readonly whenSignedOut: (show: () => ReactNode) => ReactNode;
   readonly signingIn: boolean;
   readonly justSignedOut: boolean;
   readonly leavesForLichess: (keep: boolean) => Result.Async<void, 'blocked'>;
@@ -12,7 +15,8 @@ export type ThePlayer = {
 };
 
 export const ThePlayer = createContext<ThePlayer>({
-  signedIn: nothing(),
+  whenSignedIn: () => null,
+  whenSignedOut: show => show(),
   signingIn: false,
   justSignedOut: false,
   leavesForLichess: () => asyncFailure('blocked'),
