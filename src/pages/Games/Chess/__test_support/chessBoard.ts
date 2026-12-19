@@ -30,6 +30,8 @@ const turnSaid = async (): Promise<string | null> =>
 const sidesMarkedToMove = async (): Promise<(string | undefined)[]> =>
   (await sides()).filter(side => is(within(side).queryAllByText('to move').length)).map(sideNamed);
 
+const sidesRead = async (): Promise<(string | null)[]> => (await sides()).map(side => side.textContent);
+
 const heard = async (): Promise<string | null> => within(await gameFound()).getByRole('status').textContent;
 
 const square = async (name: string): Promise<HTMLElement> =>
@@ -77,6 +79,6 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
-  turnSaid, sidesMarkedToMove, heard, square, holdsFocus, nameOf,
+  turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
   tabInto, step, stepHolding, enter, escape, press, pressAndSlideOff, tabOut, tabBack
 };
