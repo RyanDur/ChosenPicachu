@@ -25,7 +25,7 @@ const sideNamed = (side: HTMLElement): string | undefined => side.textContent?.m
 const sidesNamed = async (): Promise<(string | undefined)[]> => (await sides()).map(sideNamed);
 
 const turnSaid = async (): Promise<string | null> =>
-  (await screen.findByText(/^(White|Black) to move$/)).textContent;
+  (await screen.findByText(/^(White|Black) to move$/, {selector: 'p'})).textContent;
 
 const sidesMarkedToMove = async (): Promise<(string | undefined)[]> =>
   (await sides()).filter(side => is(within(side).queryAllByText('to move').length)).map(sideNamed);
@@ -73,6 +73,20 @@ const pressAndSlideOff = async (name: string): Promise<void> => {
   await userEvent.pointer({keys: '[/MouseLeft]', target: await found()});
 };
 
+const chooseStartAgain = async (): Promise<void> => {
+  const played = within(await gameFound());
+  await userEvent.click(played.getByRole('button', {name: 'Game'}));
+  const menu = within(played.getByLabelText('Game'));
+  await userEvent.click(menu.getByRole('button', {name: 'Start again', hidden: true}));
+};
+
+const questionIfAny = (): HTMLElement | null => screen.queryByRole('dialog', {name: 'Start again?'});
+
+const question = (): HTMLElement => screen.getByRole('dialog', {name: 'Start again?'});
+
+const answer = async (choice: 'Keep playing' | 'Start again'): Promise<void> =>
+  userEvent.click(within(question()).getByRole('button', {name: choice}));
+
 const tabOut = (): Promise<void> => userEvent.tab();
 
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
@@ -80,5 +94,6 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
+  chooseStartAgain, questionIfAny, question, answer,
   tabInto, step, stepHolding, enter, escape, press, pressAndSlideOff, tabOut, tabBack
 };

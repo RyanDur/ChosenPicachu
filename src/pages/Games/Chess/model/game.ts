@@ -11,8 +11,9 @@ type Pressed = {readonly type: 'pressed'; readonly square: Square};
 type Picked = {readonly type: 'picked'; readonly square: Square};
 type Put = {readonly type: 'put'; readonly move: Move};
 type LetGo = {readonly type: 'letGo'};
+type StartedAgain = {readonly type: 'startedAgain'};
 
-export type GameAction = PlaceMoved | Pressed | LetGo;
+export type GameAction = PlaceMoved | Pressed | LetGo | StartedAgain;
 
 type Change = Exclude<GameAction, Pressed> | Picked | Put;
 
@@ -23,6 +24,7 @@ const pressed = (square: Square): Pressed => ({type: 'pressed', square});
 const picked = (square: Square): Picked => ({type: 'picked', square});
 const put = (move: Move): Put => ({type: 'put', move});
 const letGo = (): LetGo => ({type: 'letGo'});
+const startedAgain = (): StartedAgain => ({type: 'startedAgain'});
 
 const changed = (played: Game, change: Change): Game => unions.caseOf(change, 'type', {
   placeMoved: ({to}): Game => ({...played, place: to}),
@@ -30,12 +32,15 @@ const changed = (played: Game, change: Change): Game => unions.caseOf(change, 't
   put: ({move}): Game => ({place: move.to, moves: [...played.moves, move]}),
   letGo: (): Game => maybe(played.picked)
     .map((): Game => ({place: played.place, moves: played.moves}))
-    .orElse(played)
+    .orElse(played),
+  startedAgain: (): Game => start
 });
 
 const placementAfter = (moves: readonly Move[]): Placement => moves.reduce(placement.moved, placement.starting);
 
 const placementOf = (played: Game): Placement => placementAfter(played.moves);
+
+const underWay = (played: Game): boolean => played.moves.length > 0;
 
 const turn = (played: Game): Side => played.moves.length % 2 === 0 ? 'white' : 'black';
 
@@ -61,7 +66,8 @@ const whatAPressDoes = (played: Game, square: Square): Change => {
 const reduce = (played: Game, action: GameAction): Game => changed(played, unions.caseOf(action, 'type', {
   placeMoved: (moved): Change => moved,
   pressed: ({square}): Change => whatAPressDoes(played, square),
-  letGo: (escaped): Change => escaped
+  letGo: (escaped): Change => escaped,
+  startedAgain: (again): Change => again
 }));
 
 const on = (played: Game, square: Square): OnASquare => {
@@ -87,8 +93,9 @@ const moveSaid = (played: Game, {from, to}: Move): Maybe<string> => placement.pi
 const heard = (played: Game): string => lastMove(played)
   .mBind(move => moveSaid(played, move))
   .map(said => `${said}. ${toMove(played)}`)
-  .orElse('');
+  .orElse(toMove(played));
 
 export const game = {
-  start, reduce, placement: placementOf, on, pressed, lastMove, turn, toMove, heard, placeMoved, letGo
+  start, reduce, placement: placementOf, on, pressed, lastMove, underWay, turn, toMove, heard,
+  placeMoved, letGo, startedAgain
 };

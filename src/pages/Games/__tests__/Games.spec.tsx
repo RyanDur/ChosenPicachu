@@ -84,12 +84,84 @@ describe('Games', () => {
     expect(await chessBoard.heard()).toBe('White pawn, e2 to e4. Black to move');
   });
 
-  test('should tell a screen reader nothing before the first move', async () => {
+  test('should tell a screen reader whose move it is before the first move', async () => {
     render(<TestApp at={Paths.games}/>);
 
     await chessBoard.press('e2');
 
-    expect(await chessBoard.heard()).toBe('');
+    expect(await chessBoard.heard()).toBe('White to move');
+  });
+
+  test('should ask before starting again once a move has been played', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+    await chessBoard.press('e4');
+
+    await chessBoard.chooseStartAgain();
+
+    expect(chessBoard.question()).toHaveAccessibleDescription('The board goes back to the start. This game is not kept.');
+  });
+
+  test('should keep the game on the board while it asks', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+    await chessBoard.press('e4');
+
+    await chessBoard.chooseStartAgain();
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+  });
+
+  test('should put the pieces back once the players say to start again', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+    await chessBoard.press('e4');
+    await chessBoard.chooseStartAgain();
+
+    await chessBoard.answer('Start again');
+
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
+  });
+
+  test('should close the question once the players say to start again', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+    await chessBoard.press('e4');
+    await chessBoard.chooseStartAgain();
+
+    await chessBoard.answer('Start again');
+
+    expect(chessBoard.questionIfAny()).not.toBeInTheDocument();
+  });
+
+  test('should keep a picked piece in hand when the players keep playing', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+    await chessBoard.press('e4');
+    await chessBoard.press('e7');
+    await chessBoard.chooseStartAgain();
+
+    await chessBoard.answer('Keep playing');
+
+    expect(await chessBoard.nameOf('e7')).toBe('e7, black pawn, picked up');
+  });
+
+  test('should start again without asking when no move has been played', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+
+    await chessBoard.chooseStartAgain();
+
+    expect(chessBoard.questionIfAny()).not.toBeInTheDocument();
+  });
+
+  test('should let go of a picked piece when starting again with no move played', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+
+    await chessBoard.chooseStartAgain();
+
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
   });
 
   test('the games page sets a game of chess for two players at one screen', async () => {

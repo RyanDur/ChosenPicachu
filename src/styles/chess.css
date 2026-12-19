@@ -6,6 +6,7 @@
   --bog-oak: rgb(44, 20, 17);
   --straw: rgb(230, 211, 166);
   --club-blue: rgb(31, 58, 95);
+  --club-navy: rgb(22, 43, 71);
   --club-mist: rgb(231, 236, 242);
   --club-sky: rgb(211, 223, 238);
   --midnight: rgb(19, 28, 40);
@@ -20,6 +21,7 @@
   --board-frame: var(--bog-oak);
   --board-line: var(--straw);
   --club: var(--club-blue);
+  --club-approached: var(--club-navy);
   --club-ground: var(--club-mist);
   --club-ink: var(--midnight);
   --turn-ground: var(--club-sky);
@@ -44,6 +46,21 @@
 .club-grounded {
   background: var(--club-ground);
   color: var(--club-ink);
+}
+
+.club-pressable {
+  background: var(--club);
+  color: var(--white);
+
+  &:focus-visible {
+    background: var(--club-approached);
+    outline: var(--hairline-x-2) solid var(--ring);
+    outline-offset: var(--hairline-x-2);
+  }
+
+  @media (hover: hover) {
+    &:hover { background: var(--club-approached); }
+  }
 }
 
 .turn-marked {
