@@ -10,13 +10,7 @@
     [middle-start] minmax(0, max-content)
     [middle-end] minmax(0, var(--beyond-the-board))
     [panel-end] minmax(0, var(--beside-the-panel));
-  align-items: start;
-
-  &::before {
-    content: '';
-    grid-area: 1 / panel;
-    align-self: stretch;
-  }
+  align-self: start;
 
   &::after {
     content: '';

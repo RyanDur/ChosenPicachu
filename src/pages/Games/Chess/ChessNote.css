@@ -1,3 +1,3 @@
 .chess-note {
-  min-block-size: 2lh;
+  @media (--phone-upright) { min-block-size: 2lh; }
 }

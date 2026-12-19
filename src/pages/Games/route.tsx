@@ -11,5 +11,5 @@ export const ErrorBoundary: FC = () => <>
 
 export const Room: FC = () => <PlayerContext>
   <Header pageName="Games" listed={gamesListing}><PlayerSeat/></Header>
-  <main className="app-main in-view field-before"><GamesPage/></main>
+  <main className="app-main in-view"><GamesPage/></main>
 </PlayerContext>;
