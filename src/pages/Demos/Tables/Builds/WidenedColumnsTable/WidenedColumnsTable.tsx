@@ -22,8 +22,8 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const order = tableReads.order(sortable);
   const sharesKept = useSharesKept(sortable.dispatch, () =>
     maybe(sortable.table.current).map(table => shares.measuredFloors(order, table)).orElse({}));
-  return <section aria-label="live aggregations" className="still-table widened-columns ticking contained focus-ringed" tabIndex={0}>
-    <DragSortable value={sortable}>
+  return <DragSortable value={sortable}>
+    <section aria-label="live aggregations" className="still-table widened-columns ticking contained focus-ringed" tabIndex={0}>
       <table ref={sortable.table} id="live-aggregations" className={sortable.className}
         onPointerDownCapture={lostHold.takeOver(sortable.dispatch, sortable.now, sharesKept.resized)}>
         <caption className="off-screen">Live totals by lookback</caption>
@@ -86,8 +86,8 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
           })}
         </Body>
       </table>
-      {children}
       <output className="off-screen" htmlFor="live-aggregations" aria-label="move report">{tableReports.spoken(tableReads.report(sortable))}</output>
-    </DragSortable>
-  </section>;
+    </section>
+    {children}
+  </DragSortable>;
 };

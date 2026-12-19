@@ -11,6 +11,8 @@ import {untilTheTablesTabRenders} from './patience';
 
 const card = (): HTMLElement => screen.getByRole('region', {name: 'live aggregations'});
 
+const itsWindow = (): HTMLElement => maybe(card().closest('figure')).orElse(card());
+
 const arrived = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'live aggregations'}, untilTheTablesTabRenders);
 
 const rowOf = (lookback: string): HTMLElement => within(card()).getByRole('row', {name: new RegExp(`^${lookback}`)});
@@ -93,7 +95,7 @@ export const aggregations = {
   handOn,
   handOnGrip,
   told: (label: string): string =>
-    maybe(within(card()).getAllByRole('paragraph').find(({textContent}) => maybe(textContent).map(text => text.startsWith(`${label} `)).orElse(false)))
+    maybe(within(itsWindow()).getAllByRole('paragraph').find(({textContent}) => maybe(textContent).map(text => text.startsWith(`${label} `)).orElse(false)))
       .map(({textContent}) => String(textContent).slice(label.length + 1)).orElse(''),
   buttons: (): string[] => within(card()).queryAllByRole('button', {hidden: true}).map(button => computeAccessibleName(button)),
   sort: async (measure: string, direction: 'ascending' | 'descending'): Promise<void> =>
