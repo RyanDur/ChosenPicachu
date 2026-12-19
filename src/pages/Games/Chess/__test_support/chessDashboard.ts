@@ -1,6 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {not} from '@ryandur/sand';
+import {computeAccessibleName} from 'dom-accessibility-api';
+import {is, not} from '@ryandur/sand';
 
 const boards = async (): Promise<HTMLElement> => screen.findByRole('list', {name: 'Boards'});
 
@@ -10,13 +11,11 @@ const says = (words: string): Promise<HTMLElement> => screen.findByText(words);
 
 const starts = async (): Promise<void> => userEvent.click(await screen.findByRole('link', {name: 'Start a game'}));
 
-const cards = async (): Promise<HTMLElement[]> => {
-  const list = await boards();
-  return within(list).getAllByRole('listitem').filter(item => item.parentElement === list);
-};
+const cards = async (): Promise<HTMLElement[]> =>
+  within(await boards()).getAllByRole('listitem').filter(item => is(within(item).queryAllByRole('heading').length));
 
-const pictures = async (): Promise<(string | null)[]> =>
-  within(await boards()).getAllByRole('img').map(picture => picture.getAttribute('aria-label'));
+const pictures = async (): Promise<string[]> =>
+  within(await boards()).getAllByRole('img').map(picture => computeAccessibleName(picture));
 
 const continuesTheFirst = async (): Promise<void> =>
   userEvent.click(within((await cards())[0]).getByRole('link', {name: 'Continue'}));
