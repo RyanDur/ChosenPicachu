@@ -6,11 +6,11 @@ type TheGame = {
   movesWhenLastPlayedHere: number;
   reading: Reading;
   notKeptSaid: string;
-  notKeptHeard: string;
+  heard: string;
   dispatch: Dispatch<GameAction>;
 };
 
 export const TheGame = createContext<TheGame>({
   played: game.start, movesWhenLastPlayedHere: 0, reading: game.read(game.start),
-  notKeptSaid: '', notKeptHeard: '', dispatch: () => undefined
+  notKeptSaid: '', heard: '', dispatch: () => undefined
 });
