@@ -14,7 +14,7 @@ export const ChessDashboard: FC = () =>
         <h4 className="paragraph bold">Two players at this screen</h4>
         <p className="paragraph muted-ink">White sits at the left and Black at the right.</p>
         <CarriedLink className="board-link club-pressable rounded-corners paragraph bold reachable"
-          to={chessPlaces.toGame(chessPlaces.newGame)}>Start a game</CarriedLink>
+          to={chessPlaces.toGame(chessPlaces.newGame)} leaving={chessPlaces.moveNames}>Start a game</CarriedLink>
       </article>
     </section>
     <KeptBoards/>

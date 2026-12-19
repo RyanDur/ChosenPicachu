@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
 import {useDecodedSearchParams} from '@navigation/search-params';
-import {game} from '../model';
+import {game, scoreSheet} from '../model';
 import {useKeptGames} from '../kept';
 import {chessPlaces} from '../chessPlaces';
 import {openedGame} from '../openedGame';
@@ -8,6 +8,7 @@ import {notKept} from './notKept';
 import {openGame} from './openGame';
 import {sentences} from './sentences';
 import {TheGame} from './theGame';
+import {useMoveShown} from './useMoveShown';
 
 export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
   const {gameOn, isKept, keep, onPlayedElsewhere} = useKeptGames();
@@ -27,16 +28,24 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   useEffect(() => onPlayedElsewhere(id, kept => store.dispatch(game.playedElsewhere(kept))),
     [id, onPlayedElsewhere, store]);
 
-  const theGame = useMemo(() => {
-    const reading = game.read(open.played);
-    return {
-      played: open.played,
-      movesWhenLastPlayedHere: open.movesWhenLastPlayedHere,
-      reading,
-      notKeptSaid: notKept.said(open, keptSoFar),
-      heard: sentences.joined(reading.heard(), notKept.heard(open, keptSoFar)),
-      dispatch: store.dispatch
-    };
-  }, [keptSoFar, open, store]);
+  const {played} = open;
+  const sheet = useMemo(() => scoreSheet.of(played.moves), [played.moves]);
+  const ended = useMemo(() => game.read(played).hasEnded(), [played]);
+  const {at, goneBack, whenJustGoneTo, goTo} = useMoveShown(played, ended);
+  const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
+  const theGame = {
+    played,
+    movesWhenLastPlayedHere: open.movesWhenLastPlayedHere,
+    reading,
+    sheet,
+    moveShown: at,
+    heard: sentences.joined(
+      whenJustGoneTo(sheet.after(at).said).orElse(reading.heard()),
+      notKept.heard(open, keptSoFar)
+    ),
+    goTo,
+    notKeptSaid: notKept.said(open, keptSoFar),
+    dispatch: store.dispatch
+  };
   return <TheGame.Provider value={theGame}>{children}</TheGame.Provider>;
 };

@@ -1,0 +1,73 @@
+import {useEffect, useEffectEvent, useState} from 'react';
+import {NavigationType, useLocation, useNavigation, useNavigationType} from 'react-router';
+import {maybe, Maybe, not} from '@ryandur/sand';
+import {useDecodedSearchParams} from '@navigation/search-params';
+import {Game, GoneBack} from '../model';
+import {chessPlaces} from '../chessPlaces';
+
+type Step = GoneBack & {
+  readonly saidByTheMarker: boolean;
+  readonly during: Game['lastHappening'];
+};
+
+type Visit = {readonly key: string; readonly step?: Step};
+
+type MoveShown = {
+  readonly at: number;
+  readonly goneBack?: GoneBack;
+  readonly whenJustGoneTo: (said: string) => Maybe<string>;
+  readonly goTo: GoTo;
+};
+
+export type GoTo = (move: number, by?: 'marker') => void;
+
+const millisecondsUntilStill = 200;
+
+const replacing = {replace: true, flushSync: false};
+
+export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): MoveShown => {
+  const {'games-move': asked, keep, without} = useDecodedSearchParams(chessPlaces.moveParam);
+  const {key} = useLocation();
+  const arrived = useNavigationType() !== NavigationType.Replace;
+  const idle = useNavigation().state === 'idle';
+  const last = moves.length;
+  const isAMove = (move: number): boolean => move >= 0 && move <= last;
+  const visitFrom = (): Visit => ({
+    key,
+    step: maybe(asked).mBind(move => maybe(ended && isAMove(move) ? move : undefined))
+      .map((upTo): Step => ({upTo, steppedForward: false, saidByTheMarker: false, during: lastHappening}))
+      .orElse(undefined)
+  });
+  const [visit, setVisit] = useState(visitFrom);
+  if (visit.key !== key) setVisit(arrived ? visitFrom() : {...visit, key});
+  const {step} = visit;
+  const at = maybe(step).map(({upTo}) => upTo).orElse(last);
+  const addressed = at === last ? undefined : at;
+  const unwritten = ended && asked !== addressed;
+
+  const writeTheMove = useEffectEvent(() => maybe(addressed).either(
+    move => keep({'games-move': move}, replacing),
+    () => without(chessPlaces.moveNames, replacing)
+  ));
+
+  useEffect(() => {
+    const still = unwritten && idle ? setTimeout(() => writeTheMove(), millisecondsUntilStill) : undefined;
+    return () => clearTimeout(still);
+  }, [at, unwritten, idle]);
+
+  return {
+    at,
+    goneBack: step,
+    whenJustGoneTo: said => maybe(step).mBind(gone => maybe(gone.during === lastHappening ? gone : undefined))
+      .map(({saidByTheMarker}) => saidByTheMarker ? '' : said),
+    goTo: (move, by) => {
+      if (not(ended && isAMove(move)) || move === at) return;
+      setVisit({key, step: {
+        upTo: move,
+        steppedForward: move === at + 1,
+        saidByTheMarker: by === 'marker',
+        during: lastHappening
+      }});
+    }
+  };
+};

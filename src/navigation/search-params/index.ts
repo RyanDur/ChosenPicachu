@@ -1,4 +1,5 @@
 export {useDecodedSearchParams, type SearchParamDecoders} from './useDecodedSearchParams';
+export {numberParam} from './numberParam';
 export {addressQuery} from './address-query';
 export {choicesAsWritten} from './choicesAsWritten';
 export {decodedChoices, type DecodedChoices} from './decodedChoices';

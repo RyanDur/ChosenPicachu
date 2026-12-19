@@ -1,0 +1,218 @@
+import {waitFor} from '@testing-library/react';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {chessReplay} from '../Chess/__test_support/chessReplay';
+
+const longerThanAStepSettles = 400;
+
+describe('going back through a finished game', () => {
+  afterEach(() => window.localStorage.clear());
+
+  test('should wait until the game is over', async () => {
+    chessReplay.opensUnfinished();
+
+    await chessBoard.found();
+
+    expect(chessReplay.controlsIfAny()).toBeNull();
+  });
+
+  test('should open at the last move', async () => {
+    chessReplay.opensFinished();
+
+    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+  });
+
+  test('should show the board as it stood one move back', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('Back one move');
+
+    expect(await chessBoard.nameOf('b8')).toBe('b8, black knight');
+  });
+
+  test('should count the move shown', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('Back one move');
+
+    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+  });
+
+  test('should say who made the move shown', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('Back one move');
+
+    expect(await chessReplay.says('White, move 2')).toBeVisible();
+  });
+
+  test('should say the move shown in words with its notation', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('Back one move');
+
+    expect(await chessReplay.says('Knight to King’s Bishop three (Nf3)')).toBeVisible();
+  });
+
+  test('should still say how the game ended', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('Back one move');
+
+    expect(await chessBoard.resultSaid('White resigned. Black wins.')).toBeVisible();
+  });
+
+  test('should say so at the start', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('To the start of the game');
+
+    expect(await chessReplay.says('Before the first move')).toBeVisible();
+  });
+
+  test('should dim the arrows back at the start', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('To the start of the game');
+
+    expect(await chessReplay.arrow('Back one move')).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should go nowhere from a dimmed arrow', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('Forward one move');
+
+    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+  });
+
+  test('should keep the focus on an arrow that has just dimmed', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('To the start of the game');
+
+    expect(await chessReplay.arrow('To the start of the game')).toHaveFocus();
+  });
+
+  test('should go to a move pressed in the list', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.pressesMove('Go to move 2, pawn to e5, e5');
+
+    expect(await chessReplay.title()).toBe('Moves 2 of 4');
+  });
+
+  test('should mark the move shown in the list', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.pressesMove('Go to move 2, pawn to e5, e5');
+
+    expect(await chessReplay.marked()).toEqual(['e5']);
+  });
+
+  test('should be heard as the move gone to', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('Back one move');
+
+    expect(await chessBoard.heard()).toBe('Move 3 of 4, knight to f3');
+  });
+
+  test('should be heard as the starting position at the start', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('To the start of the game');
+
+    expect(await chessBoard.heard()).toBe('The starting position');
+  });
+
+  test('should be heard turning away a piece pressed on the way', async () => {
+    chessReplay.opensFinished();
+    await chessReplay.presses('Back one move');
+
+    await chessBoard.press('b8');
+
+    expect(await chessBoard.heard()).toBe('Black knight, b8. The game is over, so no piece can move.');
+  });
+
+  test('should tell the move shown on its marker', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('Back one move');
+
+    expect(await chessReplay.marker()).toHaveAttribute('aria-valuetext', 'Move 3 of 4, knight to f3');
+  });
+});
+
+describe('the address of a move', () => {
+  afterEach(() => window.localStorage.clear());
+
+  test('should open the game at that move', async () => {
+    chessReplay.opensFinished('&games-move=1');
+
+    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+  });
+
+  test('should open the starting position at 0', async () => {
+    chessReplay.opensFinished('&games-move=0');
+
+    expect(await chessReplay.title()).toBe('Moves 0 of 4');
+  });
+
+  test('should open the last move for one the game does not have', async () => {
+    chessReplay.opensFinished('&games-move=99');
+
+    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+  });
+
+  test('should open the last move for a word', async () => {
+    chessReplay.opensFinished('&games-move=first');
+
+    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+  });
+
+  test('should not take effect when an unfinished game ends', async () => {
+    chessReplay.opensUnfinished('&games-move=1');
+
+    await chessBoard.chooseFromTheMenu('White resigns');
+
+    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+  });
+
+  test('should be the move shown once the steps are still', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('Back one move');
+    await chessReplay.presses('Back one move');
+
+    await waitFor(() => expect(chessReplay.address()).toBe('?games-board=finished&games-move=2'));
+  });
+
+  test('should name no move at the last one', async () => {
+    chessReplay.opensFinished('&games-move=3');
+
+    await chessReplay.presses('Forward one move');
+
+    await waitFor(() => expect(chessReplay.address()).toBe('?games-board=finished'));
+  });
+
+  test('should leave the next page alone when the players leave before the steps are still', async () => {
+    chessReplay.opensFinished();
+    await chessReplay.presses('Back one move');
+
+    await chessBoard.followFromTheMenu('Back to the dashboard');
+    await chessDashboard.part('Play');
+    await new Promise(settled => setTimeout(settled, longerThanAStepSettles));
+
+    expect(chessReplay.address()).toBe('');
+  });
+
+  test('should stay behind when the players play again', async () => {
+    chessReplay.opensFinished('&games-move=1');
+
+    await chessBoard.found();
+    await chessBoard.followFromTheMenu('Play again');
+
+    await waitFor(() => expect(chessReplay.address()).toBe('?games-board=new'));
+  });
+});

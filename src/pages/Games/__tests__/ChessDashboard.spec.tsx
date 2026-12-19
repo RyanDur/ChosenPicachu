@@ -117,7 +117,7 @@ describe('the chess dashboard', () => {
     keptGames.writeTo(window, {...afterOneMove, ending: {type: 'resigned', side: 'black'}});
     open();
 
-    await chessDashboard.viewsTheFirst();
+    await chessDashboard.replaysTheFirst();
     await chessBoard.press('e4');
 
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');

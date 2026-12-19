@@ -22,8 +22,8 @@ const linkOfTheFirst = async (): Promise<HTMLElement> => within((await cards())[
 const continuesTheFirst = async (): Promise<void> =>
   userEvent.click(within((await cards())[0]).getByRole('link', {name: 'Continue'}));
 
-const viewsTheFirst = async (): Promise<void> =>
-  userEvent.click(within((await cards())[0]).getByRole('link', {name: 'View'}));
+const replaysTheFirst = async (): Promise<void> =>
+  userEvent.click(within((await cards())[0]).getByRole('link', {name: 'Replay'}));
 
 const tagsOfTheFirst = async (): Promise<(string | null)[]> =>
   within(within((await cards())[0]).getByRole('list', {name: 'How this game was set up'})).getAllByRole('listitem')
@@ -31,5 +31,5 @@ const tagsOfTheFirst = async (): Promise<(string | null)[]> =>
 
 const hasNoBoards = (): boolean => not(screen.queryAllByRole('list', {name: 'Boards'}).length);
 
-export const chessDashboard = {part, says, starts, cards, diagrams, continuesTheFirst, viewsTheFirst, tagsOfTheFirst,
+export const chessDashboard = {part, says, starts, cards, diagrams, continuesTheFirst, replaysTheFirst, tagsOfTheFirst,
   linkOfTheFirst, hasNoBoards};

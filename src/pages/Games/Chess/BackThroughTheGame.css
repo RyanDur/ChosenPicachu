@@ -1,0 +1,46 @@
+.back-through-the-game {
+  min-inline-size: 0;
+  padding-block-start: var(--base-x-1_25);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--base-x-0_75);
+
+  .back-through-move,
+  .move-marker { grid-column: 1 / -1; }
+
+  .back-through-who { display: block; }
+
+  .back-through-written {
+    display: block;
+    min-block-size: 2lh;
+  }
+
+  .move-marker {
+    inline-size: 100%;
+    block-size: 1.8rem;
+    margin: 0;
+    padding: 0;
+
+    @media (pointer: coarse) { block-size: var(--finger-reach); }
+
+    &::-webkit-slider-thumb {
+      box-sizing: border-box;
+      inline-size: var(--club-marker);
+      block-size: var(--club-marker);
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      inline-size: var(--club-marker);
+      block-size: var(--club-marker);
+    }
+  }
+
+  .move-arrow {
+    display: grid;
+    place-items: center;
+    min-block-size: 3rem;
+  }
+
+  .move-arrow-drawn { inline-size: var(--base-x-2); }
+}

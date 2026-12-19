@@ -1,4 +1,4 @@
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {Page, ThePage} from '@page';
 import {appAddress} from '@__test_support/address';
@@ -7,6 +7,7 @@ import {site} from '@pages/__test_support/site';
 import {GamesPage} from '../GamesPage';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {chessReplay} from '../Chess/__test_support/chessReplay';
 import {openAChessGame} from '../Chess/__test_support/openAChessGame';
 import {fillTheRoomLeft} from '../Chess/__test_support/fillTheRoomLeft';
 import {keptGames, KeptGame} from '../Chess/kept';
@@ -38,6 +39,16 @@ const whitePlays = async (): Promise<void> => {
 const blackAnswers = async (): Promise<void> => {
   await chessBoard.press('e7');
   await chessBoard.press('e5');
+};
+
+const goBackInAGameNotKept = async (): Promise<void> => {
+  openWithStorageBlocked(Paths.games);
+  await chessDashboard.starts();
+  await whitePlays();
+  await blackAnswers();
+  await chessBoard.chooseFromTheMenu('White resigns');
+  await chessReplay.presses('Back one move');
+  await waitFor(() => expect(chessReplay.address()).toBe('?games-board=new&games-move=1'));
 };
 
 describe('keeping a chess game', () => {
@@ -153,6 +164,21 @@ describe('keeping a chess game', () => {
     await appAddress.back();
 
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+  });
+
+  test('should leave a game that is not kept on the board when the players go back through it', async () => {
+    await goBackInAGameNotKept();
+
+    expect(await chessReplay.title()).toBe('Moves 1 of 2');
+  });
+
+  test('should set the board up again when the players play again after going back and nothing is kept', async () => {
+    await goBackInAGameNotKept();
+
+    await chessBoard.followFromTheMenu('Play again');
+
+    expect(await chessBoard.turnSaid()).toBe('White to move');
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
   });
 
   test('should say beside the board that a blocked browser does not keep the game', async () => {
