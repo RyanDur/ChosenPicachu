@@ -76,4 +76,4 @@ const distanceBack = (from: Square, to: Square): RowAndColumn => {
   return {row: departed.row - landed.row, column: departed.column - landed.column};
 };
 
-export const squares = {inOrder, onRank, shadeOf, stepped, awayFrom, lineFrom, distanceBack};
+export const squares = {inOrder, onRank, shadeOf, stepped, directionDistances, awayFrom, lineFrom, distanceBack};

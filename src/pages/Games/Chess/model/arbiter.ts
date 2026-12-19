@@ -46,7 +46,8 @@ const howItMoves = (outOfReach: OutOfReach): string => unions.someCaseOf(outOfRe
   bishop: (): string => ' A bishop moves along a diagonal, and stops at the first piece in its way.',
   queen: (): string =>
     ' A queen moves along a row, a column or a diagonal, and stops at the first piece in its way.',
-  knight: (): string => ' A knight moves two squares one way and one square to the side.'
+  knight: (): string => ' A knight moves two squares one way and one square to the side.',
+  king: (): string => ' A king moves one square in any direction.'
 }).orElse('');
 
 const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, 'type', {
