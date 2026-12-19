@@ -32,7 +32,7 @@ export const KeptBoard: FC = () => {
       to={chessPlaces.toGame(id)} leaving={chessPlaces.moveNames}
       aria-describedby={`${standingId} ${movesPlayedId}`}>{ended ? 'Replay' : 'Continue'}</CarriedLink>
       <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={() => dispatch(removals.asked(id))}
-        className="board-remover club-linked unfilled borderless rounded-corners paragraph attentive reachable">Remove</button>
+        className="board-remover muted-ink underlined unfilled borderless rounded-corners paragraph attentive reachable">Remove</button>
     </section>}
   </li>;
 };
