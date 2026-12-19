@@ -70,12 +70,6 @@ describe('hiding the details of a chess game', () => {
     expect(await chessBoard.heard()).toBe('White pawn, e2 to e4. Black to move');
   });
 
-  test('should tell a screen reader of a move outside the card that hides', async () => {
-    open('?games-board=new');
-
-    expect(await chessDetails.panelControlled()).not.toContainElement(await chessBoard.heardFrom());
-  });
-
   test('should keep a piece picked up when the details are hidden before the first move', async () => {
     open('?games-board=new');
     await chessBoard.press('e2');
@@ -214,7 +208,7 @@ describe('the result of a game whose details are hidden', () => {
     expect(await chessBoard.sidesRead()).toEqual(['White', 'Black to move']);
   });
 
-  test('should be told to a screen reader only once', async () => {
+  test('should be told to a screen reader with the move that ended the game', async () => {
     open('?games-board=new&games-details=hidden');
 
     await chessBoard.givesMateAsBlack();

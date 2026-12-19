@@ -1,6 +1,6 @@
 import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {openAChessGame, pressTab} from './__test_support';
+import {chessMoves, openAChessGame, pressTab} from './__test_support';
 
 const board = (page: Page): Locator => page.getByRole('group', {name: 'The board'});
 
@@ -19,6 +19,17 @@ test('a player who hides the details leaves the board by Tab without meeting the
 
   await expect(square(page, 'e2')).not.toBeFocused();
   await expect(page.getByRole('button', {name: 'Game', exact: true})).toBeHidden();
+});
+
+test('a player who can’t see the board still hears a move while the details are hidden', async ({page}) => {
+  await openAChessGame(page);
+  await page.getByRole('button', {name: 'Hide details'}).click();
+  await expect(details(page)).toBeHidden();
+
+  await chessMoves.pressed(board(page), /^e2,/, /^e4,/);
+
+  await expect(page.getByRole('region', {name: 'A game of chess for two players at this screen'}).getByRole('status'))
+    .toHaveText('White pawn, e2 to e4. Black to move');
 });
 
 test('a player who shows the details again has the Game menu back, one Tab from the board', async ({page}) => {
