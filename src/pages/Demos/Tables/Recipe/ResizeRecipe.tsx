@@ -338,12 +338,13 @@ const WidenSteps: FC = () => {
         </Words>
         <Reveal>
           <Says>Whatever one column gains, the next gives, clamped so neither side drops below its
-            floor. A column’s floor is the room its header’s controls need, and never less than the slimmest share, 5%
-            of the table.
+            floor. A column’s floor is the wider of two things: the room its header’s controls need, and its name with
+            the cell’s padding. It is never less than the slimmest share, 5% of the table.
           </Says>
           <Codes>
             <Snippet label="TS" lines={[
               ...carve.unit(sharesSource, 'const SLIMMEST'), lines.blank,
+              ...carve.unit(sharesSource, 'const floorShare'), lines.blank,
               ...carve.unit(sharesSource, 'const floorOf'), lines.blank,
               ...carve.unit(sharesSource, 'const traded')
             ]}/>
