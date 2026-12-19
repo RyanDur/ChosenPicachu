@@ -47,15 +47,17 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
   const at = visits.moveShown(visit, moves);
   const addressed = at === last ? undefined : at;
   const unwritten = ended && asked !== addressed;
-  const nextIn = visits.nextMoveIn(visit, moves).orElse(undefined);
-  const playing = maybe(nextIn).map(() => true).orElse(false);
+  const millisecondsUntilTheNextMove = visits.millisecondsUntilTheNextMove(visit, moves).orElse(undefined);
+  const playing = maybe(millisecondsUntilTheNextMove).map(() => true).orElse(false);
 
   const playOn = useEffectEvent(() => dispatch(visits.playedOn(moves, lastHappening)));
 
   useEffect(() => {
-    const next = maybe(idle ? nextIn : undefined).map(soon => setTimeout(() => playOn(), soon)).orElse(undefined);
+    const next = maybe(idle ? millisecondsUntilTheNextMove : undefined)
+      .map(milliseconds => setTimeout(() => playOn(), milliseconds))
+      .orElse(undefined);
     return () => clearTimeout(next);
-  }, [at, nextIn, idle]);
+  }, [at, millisecondsUntilTheNextMove, idle]);
 
   const writeTheMove = useEffectEvent(() => {
     if (not(settledAt(location))) return;
