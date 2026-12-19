@@ -11,6 +11,8 @@ export type KeptSignIn = SignedIn & {readonly kept: boolean};
 
 const storageKey = 'lichess-sign-in';
 
+const trialKey = 'lichess-sign-in-trial';
+
 const written = schema.object({required: {token: schema.string, name: schema.string, ends: schema.number}});
 
 const signInOn = (shelf: () => Shelf): Maybe<SignedIn> => attempt(() => shelf().getItem(storageKey))
@@ -29,15 +31,25 @@ const readFrom = (browser: Browser, now: number): Maybe<KeptSignIn> => {
       .map((signedIn): KeptSignIn => ({...signedIn, kept: true})));
 };
 
-const forgetIn = (browser: Browser): Result<void, 'blocked'> => tryCatch(() => {
-  browser.sessionStorage.removeItem(storageKey);
-  browser.localStorage.removeItem(storageKey);
+const forgetIn = (browser: Browser): void => {
+  attempt(() => browser.sessionStorage.removeItem(storageKey));
+  attempt(() => browser.localStorage.removeItem(storageKey));
+};
+
+const chosenIn = (browser: Browser, keep: boolean): Shelf => keep ? browser.localStorage : browser.sessionStorage;
+
+const hasRoomIn = (browser: Browser, keep: boolean): Result<void, 'blocked'> => tryCatch(() => {
+  const shelf = chosenIn(browser, keep);
+  shelf.setItem(trialKey, trialKey);
+  shelf.removeItem(trialKey);
 }, (): 'blocked' => 'blocked');
 
-const writeTo = (browser: Browser, signedIn: SignedIn, keep: boolean): Result<void, 'blocked'> =>
-  forgetIn(browser).mBind(() => tryCatch(
-    () => (keep ? browser.localStorage : browser.sessionStorage).setItem(storageKey, JSON.stringify(signedIn)),
+const writeTo = (browser: Browser, signedIn: SignedIn, keep: boolean): Result<void, 'blocked'> => {
+  forgetIn(browser);
+  return tryCatch(
+    () => chosenIn(browser, keep).setItem(storageKey, JSON.stringify(signedIn)),
     (): 'blocked' => 'blocked'
-  ));
+  );
+};
 
-export const keptSignIn = {storageKey, readFrom, tokensIn, writeTo, forgetIn};
+export const keptSignIn = {storageKey, readFrom, tokensIn, hasRoomIn, writeTo, forgetIn};

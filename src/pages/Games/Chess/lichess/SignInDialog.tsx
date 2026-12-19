@@ -1,7 +1,7 @@
 import {FC, SubmitEvent, useState} from 'react';
 import {Modal} from '@components/Modal';
 import {useEnvironment} from '@environment';
-import {browserKeepsNothing} from './browserKeepsNothing';
+import {signInNotKept} from './signInNotKept';
 import {usePlayer} from './usePlayer';
 import './SignInDialog.css';
 
@@ -31,7 +31,7 @@ export const SignInDialog: FC<{readonly id: string}> = ({id}) => {
         <a className="signpost reachable" href={`${lichessDomain}/password/reset`}>Forgot your password?</a>
       </p>
       <p className="sign-in-part field caption">Lichess will ask whether this site may play games for you.</p>
-      <output className="sign-in-trouble paragraph alarm-ink">{blocked && browserKeepsNothing}</output>
+      <output className="sign-in-trouble paragraph alarm-ink">{blocked && signInNotKept}</output>
       <button type="button" className="sign-in-part path sub-title bold attentive field hairline-outline ink reachable"
         commandfor={id} command="close">Cancel</button>
     </form>

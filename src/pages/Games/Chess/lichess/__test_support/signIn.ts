@@ -126,8 +126,9 @@ const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
 export const signIn = {
-  gamesAt, keepsNothing: refusingStorage.browser, keepsOnlyForTheTab, answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
-  isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack,
+  gamesAt, keepsNothing: refusingStorage.browser, keepsOnlyForTheTab,
+  answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
+  isOutOfReach, opener, opens, asksToBeKept, dialog, keptBox, goesOn, leaves, comesBack,
   signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab,
   opensTheAccount,
   signsOut: (): Promise<void> => chooses('Sign out'),
