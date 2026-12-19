@@ -148,13 +148,28 @@ describe('the player’s Lichess account', () => {
       vi.useRealTimers();
     });
 
-    test('should still ask for the second access to be taken away before the player leaves', async () => {
+    const askedInVain = (): string[] => {
       const told: string[] = [];
       server.use(http.delete(`${lichess}/api/token`, async ({request}) => {
         told.push(String(request.headers.get('authorization')));
         await delay('infinite');
         return new HttpResponse(null);
       }));
+      return told;
+    };
+
+    test('should still ask for the second access to be taken away when the player stays', async () => {
+      const told = askedInVain();
+      heldClock.hold();
+
+      account.signOut(lichess, ['one', 'two']);
+      await heldClock.moves(10_000);
+
+      await vi.waitFor(() => expect(told).toEqual(['Bearer one', 'Bearer two']));
+    });
+
+    test('should still ask for the second access to be taken away before the player leaves', async () => {
+      const told = askedInVain();
       heldClock.hold();
 
       account.signOutToLeave(lichess, ['one', 'two']);
