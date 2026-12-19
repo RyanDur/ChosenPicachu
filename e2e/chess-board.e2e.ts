@@ -253,7 +253,7 @@ test('two players read their first two moves as one row of the score sheet', asy
   await openAChessGame(page);
   const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
 
-  await chessMoves.moves(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
+  await chessMoves.pressed(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
 
   const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '1.', exact: true})});
   await expect(row.getByText('Nf3', {exact: true})).toBeVisible();
@@ -263,9 +263,9 @@ test('two players read their first two moves as one row of the score sheet', asy
 test('a player who takes a pawn reads the capture on the score sheet', async ({page}) => {
   await openAChessGame(page);
   const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
-  await chessMoves.moves(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
+  await chessMoves.pressed(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
 
-  await chessMoves.moves(game, /^f3,/, /^e5,/);
+  await chessMoves.pressed(game, /^f3,/, /^e5,/);
 
   const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '2.', exact: true})});
   await expect(row.getByText('Nxe5', {exact: true})).toBeVisible();
@@ -306,7 +306,7 @@ test.describe('a move in words', () => {
   const afterAKnightMove = async (page: Page): Promise<Locator> => {
     await openAChessGame(page);
     const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
-    await chessMoves.moves(game, /^g1,/, /^f3,/);
+    await chessMoves.pressed(game, /^g1,/, /^f3,/);
     return game;
   };
 
