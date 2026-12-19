@@ -7,6 +7,13 @@
   display: flex;
   flex-direction: column-reverse;
 
+  @media (orientation: landscape) {
+    @container chess-club (width >= 60rem) {
+      flex: 1 1 0;
+      max-block-size: none;
+    }
+  }
+
   .moves-written {
     flex: none;
     margin-block-end: auto;

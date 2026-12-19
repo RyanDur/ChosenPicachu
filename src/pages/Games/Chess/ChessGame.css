@@ -26,11 +26,6 @@
         grid-area: 1 / 2 / span 2;
       }
 
-      .moves-so-far {
-        flex: 1 1 0;
-        max-block-size: none;
-      }
-
       @media (height <= 500px) {
         --board-chrome: 7.6rem;
         --beside: var(--base-x-2);
