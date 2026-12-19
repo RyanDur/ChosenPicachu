@@ -11,7 +11,9 @@ const menuId = 'chess-game-menu';
 const questionId = 'chess-start-again';
 
 const closesItsMenu = ({currentTarget: chosen}: MouseEvent<HTMLButtonElement>): void => {
-  maybe(chosen.closest<HTMLElement>('[popover]')).map(menu => menu.hidePopover());
+  maybe(chosen.closest('[popover]'))
+    .mBind(menu => maybe(menu instanceof HTMLElement ? menu : undefined))
+    .map(menu => menu.hidePopover());
 };
 
 export const GameMenu: FC = () => {
