@@ -66,6 +66,15 @@ describe('Games', () => {
     expect(await chessBoard.sidesMarkedToMove()).toEqual(['Black']);
   });
 
+  test('should read Black’s name before the words that it is to move', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+
+    await chessBoard.press('e4');
+
+    expect(await chessBoard.sidesRead()).toEqual(['White', 'Black to move']);
+  });
+
   test('should tell a screen reader the move and then the turn', async () => {
     render(<TestApp at={Paths.games}/>);
     await chessBoard.press('e2');

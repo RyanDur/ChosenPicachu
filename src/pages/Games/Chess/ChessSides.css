@@ -8,6 +8,8 @@
   display: flex;
   align-items: baseline;
   gap: var(--base-x-1_25);
+
+  &:last-child { flex-direction: row-reverse; }
 }
 
 .chess-to-move { padding: var(--hairline) var(--base); }
