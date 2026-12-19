@@ -49,6 +49,7 @@
 .wood-framed {
   background: var(--board-frame-wood);
   box-shadow: var(--board-frame-shadow);
+  forced-color-adjust: none;
 
   &::before { border: var(--hairline-x-2) solid var(--board-line); }
 }
