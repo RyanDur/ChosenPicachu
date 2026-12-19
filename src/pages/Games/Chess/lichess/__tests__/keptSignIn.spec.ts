@@ -1,3 +1,4 @@
+import {refusingStorage} from '@__test_support/refusingStorage';
 import {keptSignIn} from '../keptSignIn';
 
 const noon = Date.UTC(2026, 11, 19, 12);
@@ -7,15 +8,6 @@ const another = {token: 'lio_another', name: 'Grace', ends: noon + 1};
 const closeTheTab = (): void => window.sessionStorage.clear();
 
 const nameKept = (at = noon): string | null => keptSignIn.readFrom(window, at).map(({name}) => name).orNull();
-
-const blocked = {
-  get sessionStorage(): Storage {
-    throw new DOMException('The operation is insecure.', 'SecurityError');
-  },
-  get localStorage(): Storage {
-    throw new DOMException('The operation is insecure.', 'SecurityError');
-  }
-};
 
 describe('the sign-in kept in this browser', () => {
   beforeEach(() => {
@@ -93,10 +85,10 @@ describe('the sign-in kept in this browser', () => {
   });
 
   test('should say so when the browser keeps nothing', () => {
-    expect(keptSignIn.writeTo(blocked, signedIn, true).either(() => 'kept', why => why)).toBe('blocked');
+    expect(keptSignIn.writeTo(refusingStorage.browser, signedIn, true).either(() => 'kept', why => why)).toBe('blocked');
   });
 
   test('should be nobody when the browser keeps nothing', () => {
-    expect(keptSignIn.readFrom(blocked, noon).orNull()).toBeNull();
+    expect(keptSignIn.readFrom(refusingStorage.browser, noon).orNull()).toBeNull();
   });
 });

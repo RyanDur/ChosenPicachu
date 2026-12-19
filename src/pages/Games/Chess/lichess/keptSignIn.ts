@@ -1,5 +1,6 @@
 import {attempt, maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {keptJson} from '../keptJson';
 import {SignedIn} from './account';
 
 type Shelf = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -13,8 +14,8 @@ const storageKey = 'lichess-sign-in';
 const written = schema.object({required: {token: schema.string, name: schema.string, ends: schema.number}});
 
 const signInOn = (shelf: () => Shelf): Maybe<SignedIn> => attempt(() => shelf().getItem(storageKey))
-  .mBind(text => attempt((): unknown => JSON.parse(text ?? '')))
-  .mBind(parsed => maybe(written.decode(parsed)));
+  .mBind(text => maybe(text))
+  .mBind(keptJson.readBy(written));
 
 const tokensIn = (browser: Browser): readonly string[] =>
   [signInOn(() => browser.sessionStorage), signInOn(() => browser.localStorage)]

@@ -6,24 +6,16 @@ import {maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {Page, ThePage} from '@page';
 import {environment} from '@transport';
+import {refusingStorage} from '@__test_support/refusingStorage';
 import {server} from '@__test_support/server';
 import {TestApp} from '@__test_support/TestApp';
 import {Room} from '../../../route';
 
 type Storages = Pick<Page, 'localStorage' | 'sessionStorage'>;
 
-const insecure = (): never => {
-  throw new DOMException('The operation is insecure.', 'SecurityError');
-};
-
-const keepsNothing: Storages = {
-  get localStorage() { return insecure(); },
-  get sessionStorage() { return insecure(); }
-};
-
 const keepsOnlyForTheTab: Storages = {
   sessionStorage: window.sessionStorage,
-  get localStorage() { return insecure(); }
+  get localStorage() { return refusingStorage.refuse(); }
 };
 
 const gamesAt = (at: string, storages: Storages = window) => {
@@ -134,7 +126,7 @@ const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
 export const signIn = {
-  gamesAt, keepsNothing, keepsOnlyForTheTab, answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
+  gamesAt, keepsNothing: refusingStorage.browser, keepsOnlyForTheTab, answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
   isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack,
   signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab,
   opensTheAccount,

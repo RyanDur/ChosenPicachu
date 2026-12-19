@@ -1,15 +1,10 @@
+import {refusingStorage} from '@__test_support/refusingStorage';
 import {fillTheRoomLeft} from '../../__test_support/fillTheRoomLeft';
 import {KeptGame, keptGames} from '..';
 
 const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
 const shelf = () => keptGames.readFrom(window).orElse({games: [], unreadable: []});
-
-const blockedBrowser = {
-  get localStorage(): Storage {
-    throw new DOMException('The operation is insecure.', 'SecurityError');
-  }
-};
 
 describe('the games kept in a browser', () => {
   afterEach(() => window.localStorage.clear());
@@ -84,11 +79,11 @@ describe('the games kept in a browser', () => {
   });
 
   test('should say the browser blocks them when it lets nothing be read', () => {
-    expect(keptGames.readFrom(blockedBrowser).either(() => 'read', reason => reason)).toBe('blocked');
+    expect(keptGames.readFrom(refusingStorage.browser).either(() => 'read', reason => reason)).toBe('blocked');
   });
 
   test('should say the browser blocks them when it lets nothing be written', () => {
-    expect(keptGames.writeTo(blockedBrowser, afterOneMove).either(() => 'kept', reason => reason)).toBe('blocked');
+    expect(keptGames.writeTo(refusingStorage.browser, afterOneMove).either(() => 'kept', reason => reason)).toBe('blocked');
   });
 
   test('should say the browser is full when there is no more room', () => {
@@ -116,6 +111,6 @@ describe('the games kept in a browser', () => {
   });
 
   test('should say the browser blocks them when it lets nothing be removed', () => {
-    expect(keptGames.removeFrom(blockedBrowser, 'one').either(() => 'removed', reason => reason)).toBe('blocked');
+    expect(keptGames.removeFrom(refusingStorage.browser, 'one').either(() => 'removed', reason => reason)).toBe('blocked');
   });
 });

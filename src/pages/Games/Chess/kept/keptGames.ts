@@ -1,5 +1,6 @@
 import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {keptJson} from '../keptJson';
 import {Game, squares} from '../model';
 
 export type KeptGame = Pick<Game, 'moves' | 'ending'> & {readonly id: string; readonly lastPlayed: number};
@@ -35,9 +36,7 @@ const written = schema.object({
 });
 
 const gameIn = (id: string, text: string): Maybe<KeptGame> =>
-  tryCatch((): unknown => JSON.parse(text), () => undefined)
-    .map(parsed => maybe(written.decode(parsed)).map((game): KeptGame => ({id, ...game})))
-    .orElse(maybe<KeptGame>(undefined));
+  keptJson.readBy(written)(text).map((game): KeptGame => ({id, ...game}));
 
 const entriesIn = ({localStorage}: Browser): readonly Entry[] =>
   Array.from({length: localStorage.length}, (_, at) => maybe(localStorage.key(at)).orElse(''))
