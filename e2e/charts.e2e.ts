@@ -116,6 +116,7 @@ test('given the workspace before its script runs, Add a chart is disabled; once 
 
   await expect(charts.adder).toBeDisabled();
   await release();
+  await expect(charts.adder).toBeEnabled();
 
   await charts.adder.click();
   await charts.chartToAdd('Candles').click();
@@ -129,6 +130,7 @@ test('given the workspace before its script runs, the period toggle is disabled;
 
   await expect(charts.periodToggle).toBeDisabled();
   await release();
+  await expect(charts.periodToggle).toBeEnabled();
 
   await charts.periodToggle.click();
   await charts.period('week').click();
