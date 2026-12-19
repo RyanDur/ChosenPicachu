@@ -21,6 +21,18 @@ const keepsOnlyForTheTab: Browser = {
   get localStorage() { return refusingStorage.refuse(); }
 };
 
+const forgetsNothing: Browser = {
+  localStorage: {
+    get length(): number {
+      return window.localStorage.length;
+    },
+    key: at => window.localStorage.key(at),
+    getItem: key => window.localStorage.getItem(key),
+    setItem: (key, text) => window.localStorage.setItem(key, text),
+    removeItem: refusingStorage.refuse
+  }
+};
+
 const gamesAt = (at: string, browser: Browser = {}) => {
   const leftFor: string[] = [];
   const page: Page = Object.defineProperties({
@@ -168,7 +180,7 @@ const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
 export const signIn = {
-  gamesAt, keepsNothing: refusingStorage.browser, keepsOnlyForTheTab, notSecure,
+  gamesAt, keepsNothing: refusingStorage.browser, keepsOnlyForTheTab, forgetsNothing, notSecure,
   answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
   isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack, comesBackToTheSite, goesTo, holdsItsAnswer,
   asksToBeKept, asksNotToBeKept, cancels, whatLichessWillAsk,

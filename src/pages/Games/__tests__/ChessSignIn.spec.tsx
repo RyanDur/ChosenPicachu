@@ -438,6 +438,17 @@ describe('signing out of Lichess', () => {
     expect(await signIn.opener()).toBeVisible();
   });
 
+  test('should sign out here even when the browser will not forget the sign-in', async () => {
+    signIn.accessTaken();
+    signIn.answers();
+    signIn.comesBack(await signIn.leaves(Paths.games, true), {code: 'given'}, signIn.forgetsNothing);
+    await signIn.opensTheAccount();
+
+    await signIn.signsOut();
+
+    expect(await signIn.opener()).toBeVisible();
+  });
+
   test('should go on to Lichess’s sign-out page, signed out here', async () => {
     const taken = signIn.accessTaken();
     const {leftFor} = await signIn.signsIn();
