@@ -119,6 +119,18 @@ describe('keeping a chess game', () => {
     expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
   });
 
+  test('should set the board up again each time the players play again and nothing is kept', async () => {
+    openWithStorageBlocked();
+    await chessBoard.chooseFromTheMenu('White resigns');
+    await chessBoard.followFromTheMenu('Play again');
+    await whitePlays();
+    await chessBoard.chooseFromTheMenu('Black resigns');
+
+    await chessBoard.followFromTheMenu('Play again');
+
+    expect(await chessBoard.turnSaid()).toBe('White to move');
+  });
+
   test('should say beside the board that a blocked browser does not keep the game', async () => {
     openWithStorageBlocked();
 
