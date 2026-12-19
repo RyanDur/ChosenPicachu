@@ -30,30 +30,30 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
         <thead>
           <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}
             onSorted={orderingKept.sorted} onColumnResized={sharesKept.resized}>
-            <Column column="lookback" className="lookback"><span className="ellipsis">lookback</span>
+            <Column column="lookback" className="lookback">
               <ResizeHandle column="lookback"/>
             </Column>
-            <DraggableColumn column="trades" className="trades"><span className="ellipsis">trades</span>
+            <DraggableColumn column="trades" className="trades">
               <SortMenu column="trades"/>
               <ResizeHandle column="trades"/>
             </DraggableColumn>
-            <DraggableColumn column="buys" className="buys"><span className="ellipsis">buys</span>
+            <DraggableColumn column="buys" className="buys">
               <SortMenu column="buys"/>
               <ResizeHandle column="buys"/>
             </DraggableColumn>
-            <DraggableColumn column="sells" className="sells"><span className="ellipsis">sells</span>
+            <DraggableColumn column="sells" className="sells">
               <SortMenu column="sells"/>
               <ResizeHandle column="sells"/>
             </DraggableColumn>
-            <DraggableColumn column="volume" className="volume"><span className="ellipsis">volume</span>
+            <DraggableColumn column="volume" className="volume">
               <SortMenu column="volume"/>
               <ResizeHandle column="volume"/>
             </DraggableColumn>
-            <DraggableColumn column="vwap" className="vwap"><span className="ellipsis">vwap</span>
+            <DraggableColumn column="vwap" className="vwap">
               <SortMenu column="vwap"/>
               <ResizeHandle column="vwap"/>
             </DraggableColumn>
-            <Column column="change" className="change"><span className="ellipsis">change</span>
+            <Column column="change" className="change">
               <SortMenu column="change"/>
               <ResizeHandle column="change"/>
             </Column>

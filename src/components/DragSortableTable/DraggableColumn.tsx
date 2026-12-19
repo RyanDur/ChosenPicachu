@@ -97,6 +97,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
       '--share': width.map(shares.width).orElse(undefined),
       ...looks.placement({seat, drift, settlingFrom, shove: shoved})
     }}>
+    <span className="ellipsis">{data.label}</span>
     {children}
   </th>;
 };

@@ -16,6 +16,7 @@ export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, cla
     aria-label={data.label}
     aria-sort={sorted}
     style={{'--share': width.map(shares.width).orElse(undefined)}}>
+    <span className="ellipsis">{data.label}</span>
     {children}
   </th>;
 };

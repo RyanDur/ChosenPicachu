@@ -20,13 +20,13 @@ export const ArrangedRowsTable: FC<PropsWithChildren> = ({children}) => {
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
           <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>
-            <Column column="lookback" className="lookback">lookback</Column>
-            <DraggableColumn column="trades" className="trades">trades</DraggableColumn>
-            <DraggableColumn column="buys" className="buys">buys</DraggableColumn>
-            <DraggableColumn column="sells" className="sells">sells</DraggableColumn>
-            <DraggableColumn column="volume" className="volume">volume</DraggableColumn>
-            <DraggableColumn column="vwap" className="vwap">vwap</DraggableColumn>
-            <Column column="change" className="change">change</Column>
+            <Column column="lookback" className="lookback"/>
+            <DraggableColumn column="trades" className="trades"/>
+            <DraggableColumn column="buys" className="buys"/>
+            <DraggableColumn column="sells" className="sells"/>
+            <DraggableColumn column="volume" className="volume"/>
+            <DraggableColumn column="vwap" className="vwap"/>
+            <Column column="change" className="change"/>
           </Headers>
         </thead>
         <Body onRowMoved={rowsKept.moved} onRowLanded={rowsKept.landed}>

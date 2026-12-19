@@ -31,24 +31,19 @@ export const UsersTable: FC = () => {
           onColumnMoved={({column, to}) => dispatch(arrangements.columnMoved(column, to))}
           onSorted={({column, direction}) => dispatch(arrangements.sorted(column, direction))}>
           <Column column="full-name" className="full-name">
-            <span className="ellipsis">Full Name</span>
             <ResizeHandle column="full-name"/>
           </Column>
           <DraggableColumn column="home-city" className="home-city">
-            <span className="ellipsis">Home City</span>
             <ResizeHandle column="home-city"/>
           </DraggableColumn>
           <DraggableColumn column="age" className="age">
-            <span className="ellipsis">Age</span>
             <SortMenu column="age"/>
             <ResizeHandle column="age"/>
           </DraggableColumn>
           <DraggableColumn column="friends" className="friends">
-            <span className="ellipsis">Friends</span>
             <ResizeHandle column="friends"/>
           </DraggableColumn>
           <Column column="works-from-home" className="works-from-home">
-            <span className="ellipsis">Works from Home</span>
             <SortMenu column="works-from-home"/>
             <ResizeHandle column="works-from-home"/>
           </Column>
