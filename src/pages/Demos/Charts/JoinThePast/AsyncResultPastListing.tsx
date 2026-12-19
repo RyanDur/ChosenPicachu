@@ -35,6 +35,8 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading="Scrip
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(httpSource, 'type RequestHeaders ='),
+      lines.blank,
       ...carve.between(httpSource, 'get: <T>', '.orElse(fail(response))),'),
       lines.blank,
       ...carve.unit(httpSource, 'const fail = ')
