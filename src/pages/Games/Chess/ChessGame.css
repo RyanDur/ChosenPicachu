@@ -31,7 +31,7 @@
 
   .chess-sides { grid-row: 1; }
 
-  &.moves-card-away {
+  .moves-card-away & {
     --flank: 0fr;
     --spread: 1fr;
 
@@ -45,7 +45,7 @@
   }
 
   @media (--phone-upright) {
-    &.moves-card-away .moves-card { visibility: visible; }
+    .moves-card-away & .moves-card { visibility: visible; }
 
     .card-stand-in { display: none; }
 
@@ -80,7 +80,7 @@
       align-self: start;
     }
 
-    &.moves-card-away {
+    .moves-card-away & {
       --note-room: 0px;
       --card-row: 0fr;
     }
@@ -103,7 +103,7 @@
       margin-inline-start: var(--beside);
     }
 
-    &.moves-card-away { --card-track: 0px; }
+    .moves-card-away & { --card-track: 0px; }
   }
 
   @media (--short-landscape) {

@@ -1,6 +1,5 @@
 import {FC, SyntheticEvent} from 'react';
-import {maybe, not} from '@ryandur/sand';
-import {classes} from '@components';
+import {maybe} from '@ryandur/sand';
 import {game, Game} from './model';
 import {useChessGame} from './Context';
 import {boardButtons} from './boardButtons';
@@ -12,7 +11,6 @@ import {ChessNote} from './ChessNote';
 import {NotKeptNote} from './NotKeptNote';
 import {MovesCard} from './MovesCard';
 import {chessPlaces} from './chessPlaces';
-import {useMovesCard} from './useMovesCard';
 import './ChessGame.css';
 
 const standingOf = ({moves, ending}: Game): string =>
@@ -20,7 +18,6 @@ const standingOf = ({moves, ending}: Game): string =>
 
 export const ChessGame: FC = () => {
   const {played, heard, dispatch} = useChessGame();
-  const {shown} = useMovesCard();
   const takesTheMoveBack = ({currentTarget: choice}: SyntheticEvent<HTMLDialogElement>): void => {
     maybe(played.promoting).map(({from}) => {
       dispatch(game.letGo());
@@ -31,7 +28,7 @@ export const ChessGame: FC = () => {
         .map(pawn => pawn.focus());
     });
   };
-  return <section className={classes.of('chess-game', not(shown) && 'moves-card-away')} id={chessPlaces.gameRegion} tabIndex={-1}
+  return <section className="chess-game" id={chessPlaces.gameRegion} tabIndex={-1}
     aria-label="A game of chess for two players at this screen">
     <ChessSides/>
     <ChessBoard/>
