@@ -49,8 +49,14 @@ test('signing in and out with Lichess has no accessibility violations', async ({
 
   const menu = await new AxeBuilder({page}).withTags(standards).analyze();
 
+  await playerSeat.signOutButton(page).click();
+  await expect(playerSeat.opener(page)).toBeFocused();
+
+  const signedOut = await new AxeBuilder({page}).withTags(standards).analyze();
+
   expect(violationsOf(dialog)).toEqual([]);
   expect(violationsOf(menu)).toEqual([]);
+  expect(violationsOf(signedOut)).toEqual([]);
 });
 
 test('the record has no accessibility violations with its folds open', async ({page}) => {
