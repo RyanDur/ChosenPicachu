@@ -1,11 +1,11 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {finishedChessGame} from './__test_support';
+import {chessGame, finishedChessGame} from './__test_support';
 
 const square = (page: Page, name: string) =>
-  page.getByRole('group', {name: 'The board'}).getByRole('button', {name, exact: true});
+  chessGame.board(page).getByRole('button', {name, exact: true});
 
-const title = (page: Page) => page.getByRole('region', {name: 'Moves', exact: true}).getByRole('heading', {level: 3});
+const title = (page: Page) => chessGame.movesCard(page).getByRole('heading', {level: 3});
 
 const inTheList = (page: Page, name: string) =>
   page.getByRole('region', {name: 'Moves so far', exact: true}).getByRole('button', {name, exact: true});

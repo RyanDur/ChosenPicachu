@@ -1,6 +1,6 @@
 import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, chessMoves, openAChessGame, pressTab} from './__test_support';
+import {chessGame, boxOf, chessMoves, openAChessGame, pressTab} from './__test_support';
 
 const whiteMovesAPawn = async (game: Locator): Promise<void> => {
   await game.getByRole('button', {name: 'e2, white pawn'}).click();
@@ -10,7 +10,7 @@ const whiteMovesAPawn = async (game: Locator): Promise<void> => {
 test('two players on the Games page see a board of sixty-four squares between them', async ({page}) => {
   await openAChessGame(page);
 
-  const board = page.getByRole('group', {name: 'The board'});
+  const board = chessGame.board(page);
 
   await expect(board.getByRole('button')).toHaveCount(64);
   await expect(board.getByRole('button', {name: 'e4, empty'})).toBeVisible();
@@ -19,7 +19,7 @@ test('two players on the Games page see a board of sixty-four squares between th
 test('two players on the Games page find the pieces set up for a game, each named with its square', async ({page}) => {
   await openAChessGame(page);
 
-  const board = page.getByRole('group', {name: 'The board'});
+  const board = chessGame.board(page);
 
   await expect(board.getByRole('button', {name: 'g1, white knight'})).toBeVisible();
   await expect(board.getByRole('button', {name: 'd8, black queen'})).toBeVisible();
@@ -27,7 +27,7 @@ test('two players on the Games page find the pieces set up for a game, each name
 
 test('a player who presses a square steps from it with an arrow key', async ({page}) => {
   await openAChessGame(page);
-  const board = page.getByRole('group', {name: 'The board'});
+  const board = chessGame.board(page);
 
   await board.getByRole('button', {name: /^c7, /}).click();
   await page.keyboard.press('ArrowRight');
@@ -37,7 +37,7 @@ test('a player who presses a square steps from it with an arrow key', async ({pa
 
 test('a player moves a pawn by pressing it and then an empty square', async ({page}) => {
   await openAChessGame(page);
-  const board = page.getByRole('group', {name: 'The board'});
+  const board = chessGame.board(page);
 
   await board.getByRole('button', {name: 'e2, white pawn'}).click();
   await board.getByRole('button', {name: 'e4, empty'}).click();
@@ -48,7 +48,7 @@ test('a player moves a pawn by pressing it and then an empty square', async ({pa
 
 test('a player who picked a pawn up lets go of it with Escape', async ({page}) => {
   await openAChessGame(page);
-  const board = page.getByRole('group', {name: 'The board'});
+  const board = chessGame.board(page);
   await board.getByRole('button', {name: 'e2, white pawn'}).click();
   await expect(board.getByRole('button', {name: 'e2, white pawn, picked up'})).toBeVisible();
 
@@ -59,7 +59,7 @@ test('a player who picked a pawn up lets go of it with Escape', async ({page}) =
 
 test('a player moves a pawn with the keyboard alone', async ({page}) => {
   await openAChessGame(page);
-  const board = page.getByRole('group', {name: 'The board'});
+  const board = chessGame.board(page);
   await page.getByRole('button', {name: 'Hide details'}).focus();
   await page.keyboard.press('Tab');
   await expect(board.getByRole('button', {name: 'e2, white pawn'})).toBeFocused();
@@ -76,14 +76,14 @@ test('a player moves a pawn with the keyboard alone', async ({page}) => {
 
 test('two players who start a game read that White is to move', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
 
   await expect(game.getByRole('paragraph').filter({hasText: /^White to move$/})).toBeVisible();
 });
 
 test('two players read that the turn passes to Black once White moves', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
 
   await whiteMovesAPawn(game);
 
@@ -92,7 +92,7 @@ test('two players read that the turn passes to Black once White moves', async ({
 
 test('a player who can’t see the board hears the move and then whose turn it is', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
 
   await whiteMovesAPawn(game);
 
@@ -101,7 +101,7 @@ test('a player who can’t see the board hears the move and then whose turn it i
 
 test('a player who presses a black piece on White’s move picks nothing up', async ({page}) => {
   await openAChessGame(page);
-  const board = page.getByRole('group', {name: 'The board'});
+  const board = chessGame.board(page);
 
   await board.getByRole('button', {name: 'e7, black pawn'}).click();
 
@@ -111,7 +111,7 @@ test('a player who presses a black piece on White’s move picks nothing up', as
 
 test('a player takes a black pawn by putting a white one on its square', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
   await whiteMovesAPawn(game);
   await game.getByRole('button', {name: 'd7, black pawn'}).click();
   await game.getByRole('button', {name: 'd5, empty'}).click();
@@ -125,7 +125,7 @@ test('a player takes a black pawn by putting a white one on its square', async (
 
 test('a player who picked one pawn up changes their mind and picks another', async ({page}) => {
   await openAChessGame(page);
-  const board = page.getByRole('group', {name: 'The board'});
+  const board = chessGame.board(page);
   await board.getByRole('button', {name: 'e2, white pawn'}).click();
 
   await board.getByRole('button', {name: 'd2, white pawn'}).click();
@@ -137,7 +137,7 @@ test('a player who picked one pawn up changes their mind and picks another', asy
 
 test('a player resigns on their move, and the page says who won and takes no more moves', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
   await whiteMovesAPawn(game);
 
   await game.getByRole('button', {name: 'Game', exact: true}).click();
@@ -151,7 +151,7 @@ test('a player resigns on their move, and the page says who won and takes no mor
 
 test('two players agree a draw, and the page says so and takes no more moves', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
   await whiteMovesAPawn(game);
 
   await game.getByRole('button', {name: 'Game', exact: true}).click();
@@ -165,7 +165,7 @@ test('two players agree a draw, and the page says so and takes no more moves', a
 
 test('the Game menu closes once a player resigns from it', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
   const menu = game.getByRole('list', {name: 'Game'});
   await game.getByRole('button', {name: 'Game', exact: true}).click();
   await expect(menu).toBeVisible();
@@ -178,7 +178,7 @@ test('the Game menu closes once a player resigns from it', async ({page}) => {
 
 test('a player at the keyboard is back on the Game button after agreeing a draw', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
   const opener = game.getByRole('button', {name: 'Game', exact: true});
   await opener.press('Enter');
 
@@ -190,7 +190,7 @@ test('a player at the keyboard is back on the Game button after agreeing a draw'
 
 test('a player who presses the other side’s piece reads why it was turned away, until they pick up their own', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
   const reason = 'That piece is Black’s, and it is White’s move.';
 
   await game.getByRole('button', {name: 'e7, black pawn'}).click();
@@ -204,7 +204,7 @@ test('a player who presses the other side’s piece reads why it was turned away
 
 test('a player who presses a piece after the game has ended reads that no piece can move', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
   await game.getByRole('button', {name: 'Game', exact: true}).click();
   await game.getByRole('list', {name: 'Game'}).getByRole('button', {name: 'Agree a draw'}).click();
 
@@ -216,7 +216,7 @@ test('a player who presses a piece after the game has ended reads that no piece 
 
 test('a player whose rook is blocked reads how a rook moves, and still holds it', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
   const reason = 'That move was turned away. A rook moves along its row or its column, '
     + 'and stops at the first piece in its way.';
   await game.getByRole('button', {name: 'a1, white rook'}).click();
@@ -231,7 +231,7 @@ test('a player whose rook is blocked reads how a rook moves, and still holds it'
 
 test('a player who picks up a rook sees where it can go, and takes a piece it can reach', async ({page}) => {
   await openAChessGame(page);
-  const board = page.getByRole('group', {name: 'The board'});
+  const board = chessGame.board(page);
   await board.getByRole('button', {name: 'a2, white pawn'}).click();
   await board.getByRole('button', {name: 'a4, empty'}).click();
   await board.getByRole('button', {name: 'b7, black pawn'}).click();
@@ -251,7 +251,7 @@ test('a player who picks up a rook sees where it can go, and takes a piece it ca
 
 test('two players read their first two moves as one row of the score sheet', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
 
   await chessMoves.pressed(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
 
@@ -262,7 +262,7 @@ test('two players read their first two moves as one row of the score sheet', asy
 
 test('a player who takes a pawn reads the capture on the score sheet', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
   await chessMoves.pressed(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
 
   await chessMoves.pressed(game, /^f3,/, /^e5,/);
@@ -273,7 +273,7 @@ test('a player who takes a pawn reads the capture on the score sheet', async ({p
 
 test('a player whose pawn reaches the last row chooses what it becomes', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
   await chessMoves.whiteReachesTheLastRow(game);
 
   await page.getByRole('dialog', {name: 'The pawn becomes a'}).getByRole('button', {name: 'Queen'}).click();
@@ -284,7 +284,7 @@ test('a player whose pawn reaches the last row chooses what it becomes', async (
 
 test('a player takes back a pawn’s move to the last row, and is back on the pawn each way', async ({page}) => {
   await openAChessGame(page);
-  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const game = chessGame.region(page);
   const choice = page.getByRole('dialog', {name: 'The pawn becomes a'});
   const pawn = game.getByRole('button', {name: 'b7, white pawn', exact: true});
   await chessMoves.whiteReachesTheLastRow(game);
@@ -305,7 +305,7 @@ test.describe('a move in words', () => {
 
   const afterAKnightMove = async (page: Page): Promise<Locator> => {
     await openAChessGame(page);
-    const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+    const game = chessGame.region(page);
     await chessMoves.pressed(game, /^g1,/, /^f3,/);
     return game;
   };

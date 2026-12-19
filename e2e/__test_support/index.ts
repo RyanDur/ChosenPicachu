@@ -49,5 +49,5 @@ export {stoppedClock} from './stoppedClock';
 export {stillTables} from './stillTables';
 export {openAChessGame} from './open-a-chess-game';
 export {chessMoves} from './chess-moves';
-export {accessibilityTree} from './accessibilityTree';
+export {chessGame} from './chessGame';
 export {finishedChessGame} from './finished-chess-game';
