@@ -186,6 +186,7 @@ const runtimeEnvironment = env => {
     vamPictures: setting('VITE_APP_VAM_PICTURES'),
     clevelandDomain: setting('VITE_APP_CLEVELAND_API'),
     usersDomain: setting('VITE_APP_USERS_API'),
+    lichessDomain: setting('VITE_APP_LICHESS', 'https://lichess.org'),
     feedbackToken: setting('VITE_APP_FEEDBACK_TOKEN'),
     feedbackEndpoint: setting('VITE_APP_FEEDBACK_ENDPOINT', 'https://api.github.com/graphql')
   };

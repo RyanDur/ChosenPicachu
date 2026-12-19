@@ -1,0 +1,49 @@
+.app-header > .player-seat {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  place-self: center end;
+  display: flex;
+  align-items: center;
+  gap: var(--base);
+  margin-inline-end: var(--page-inset);
+  padding: var(--base) var(--base-x-1_5);
+
+  &[inert] { visibility: hidden; }
+}
+
+.player-initial {
+  display: grid;
+  place-items: center;
+  inline-size: var(--base-x-3);
+  aspect-ratio: 1;
+}
+
+.sign-in-dialog {
+  inline-size: min(92%, 45ch);
+}
+
+.sign-in-form {
+  display: grid;
+  gap: var(--base);
+}
+
+.sign-in-part { padding: var(--base) var(--base-x-2); }
+
+.sign-in-keep {
+  display: flex;
+  align-items: center;
+  gap: var(--base);
+}
+
+.sign-in-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--base);
+}
+
+.sign-in-trouble {
+  padding-inline: var(--base-x-2);
+
+  &:empty { position: absolute; }
+}

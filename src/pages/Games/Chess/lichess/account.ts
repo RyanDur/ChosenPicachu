@@ -1,0 +1,53 @@
+import {asyncFailure, maybe, Result} from '@ryandur/sand';
+import * as schema from 'schemawax';
+import {decoded, http, HTTPError} from '@transport';
+import {clientId} from './clientId';
+
+export type SignedIn = {readonly token: string; readonly name: string; readonly ends: number};
+
+export type NotSignedIn = 'busy' | 'silent' | 'refused';
+
+type Approval = {
+  readonly lichess: string;
+  readonly code: string;
+  readonly secret: string;
+  readonly returnTo: string;
+  readonly now: number;
+};
+
+const millisecondsInASecond = 1000;
+
+const tokenGiven = schema.object({required: {access_token: schema.string, expires_in: schema.number}});
+
+const player = schema.object({required: {username: schema.string}});
+
+const reasons: Partial<Record<HTTPError, NotSignedIn>> = {
+  [HTTPError.TOO_MANY_REQUESTS]: 'busy',
+  [HTTPError.NETWORK_ERROR]: 'silent'
+};
+
+const whyNot = (error: HTTPError): NotSignedIn => maybe(reasons[error]).orElse('refused');
+
+const bearing = (token: string) => ({headers: {authorization: `Bearer ${token}`}});
+
+const giveBack = (lichess: string, token: string) => http.delete(`${lichess}/api/token`, bearing(token));
+
+const nameOf = (lichess: string, token: string): Result.Async<string, HTTPError> =>
+  http.get<unknown>(`${lichess}/api/account`, bearing(token))
+    .mBind(decoded.by(player))
+    .map(({username}) => username)
+    .or(error => giveBack(lichess, token).either(
+      () => asyncFailure<HTTPError, string>(error),
+      () => asyncFailure<HTTPError, string>(error)
+    ));
+
+const signIn = ({lichess, code, secret, returnTo, now}: Approval): Result.Async<SignedIn, NotSignedIn> =>
+  http.postForm<unknown>(`${lichess}/api/token`, {
+    grant_type: 'authorization_code', code, code_verifier: secret, redirect_uri: returnTo, client_id: clientId
+  })
+    .mBind(decoded.by(tokenGiven))
+    .mBind(({access_token: token, expires_in: seconds}) => nameOf(lichess, token)
+      .map((name): SignedIn => ({token, name, ends: now + seconds * millisecondsInASecond})))
+    .or(error => asyncFailure(whyNot(error)));
+
+export const account = {signIn};

@@ -28,6 +28,7 @@ export type Environment = {
   vamPictures: string;
   clevelandDomain: string;
   usersDomain: string;
+  lichessDomain: string;
   feedbackToken: string;
   feedbackEndpoint: string;
   workers?: Workers;

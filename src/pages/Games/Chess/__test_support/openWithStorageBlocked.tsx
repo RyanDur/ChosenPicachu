@@ -8,8 +8,11 @@ const blockedPage: Page = {
   addEventListener: () => undefined,
   removeEventListener: () => undefined,
   origin: '',
-  location: {search: ''},
+  location: {search: '', assign: () => undefined},
   get localStorage(): Storage {
+    throw new DOMException('The operation is insecure.', 'SecurityError');
+  },
+  get sessionStorage(): Storage {
     throw new DOMException('The operation is insecure.', 'SecurityError');
   }
 };
