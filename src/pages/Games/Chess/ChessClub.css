@@ -14,5 +14,7 @@
   .moves-card-fold {
     margin-block: calc(var(--base-x-1_5) * -1);
     padding: var(--base-x-0_5) var(--base-x-1_75);
+
+    @media (width <= 600px) and (orientation: portrait) { display: none; }
   }
 }

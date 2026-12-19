@@ -1,21 +1,15 @@
 import {FC, KeyboardEvent} from 'react';
-import {maybe, nothing} from '@ryandur/sand';
+import {nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
-import {game, Offer, pieces, Square, squares, Step} from './model';
+import {game, Offer, pieces, Square, squares} from './model';
 import {useChessGame} from './Context';
+import {arrowSteps} from './arrowSteps';
 import {boardButtons} from './boardButtons';
 import {pieceLook} from './pieceLook';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from './promotionId';
 import {squareWood} from './squareWood';
 import './ChessBoard.css';
-
-const steps: Readonly<Partial<Record<string, Step>>> = {
-  ArrowLeft: 'left',
-  ArrowRight: 'right',
-  ArrowUp: 'up',
-  ArrowDown: 'down'
-};
 
 const offerLook: Readonly<Record<Offer, string>> = {
   canMove: 'open-to-move move-dotted',
@@ -30,7 +24,7 @@ export const ChessBoard: FC = () => {
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
     if (event.key === 'Escape') dispatch(game.letGo());
-    (modifiers.leftToTheBrowser(event) ? nothing() : maybe(steps[event.key])).map(step => {
+    (modifiers.leftToTheBrowser(event) ? nothing() : arrowSteps.on(event.currentTarget, event.key)).map(step => {
       event.preventDefault();
       const to = squares.stepped(place, step);
       placeMoved(to);

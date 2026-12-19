@@ -11,7 +11,7 @@
 }
 
 @keyframes slide-in-from-the-square-left {
-  from { translate: calc(var(--slid-columns) * 100cqi) calc(var(--slid-rows) * 100cqi); }
+  from { translate: calc(var(--slid-across) * 100cqi) calc(var(--slid-down) * 100cqi); }
 }
 
 .chess-board {
@@ -30,6 +30,7 @@
   }
 
   .chess-square {
+    writing-mode: horizontal-tb;
     position: relative;
     aspect-ratio: 1;
     container-type: inline-size;
@@ -64,6 +65,9 @@
   .king-in-check.picked-ringed:focus-visible::after { inset: calc(var(--hairline-x-3) * 2 + var(--hairline-x-4)); }
 
   .slid-in {
+    --slid-across: var(--slid-columns);
+    --slid-down: var(--slid-rows);
+
     position: relative;
     z-index: 2;
     animation: slide-in-from-the-square-left var(--piece-slide-duration) ease;
@@ -75,5 +79,16 @@
 
   .chess-square:has(.slid-in) {
     isolation: auto;
+  }
+
+  @supports (writing-mode: sideways-lr) {
+    @media (width <= 600px) and (orientation: portrait) {
+      writing-mode: sideways-lr;
+
+      .slid-in {
+        --slid-across: var(--slid-rows);
+        --slid-down: calc(var(--slid-columns) * -1);
+      }
+    }
   }
 }

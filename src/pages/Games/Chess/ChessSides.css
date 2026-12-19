@@ -14,3 +14,24 @@
 }
 
 .chess-standing { padding: var(--hairline) var(--base); }
+
+@media (width <= 600px) and (orientation: portrait) {
+  .side-result { display: none; }
+
+  @supports (writing-mode: sideways-lr) {
+    .chess-sides {
+      display: grid;
+      grid-template-rows: subgrid;
+    }
+
+    .chess-side {
+      grid-row: 3;
+      min-block-size: var(--base-x-2_5);
+
+      &:last-child {
+        grid-row: 1;
+        flex-direction: row;
+      }
+    }
+  }
+}
