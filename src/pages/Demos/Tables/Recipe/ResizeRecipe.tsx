@@ -293,7 +293,13 @@ const WidenSteps: FC = () => {
             header’s for the sort button’s offset.
             The column names itself with <code className="monospaced">aria-label</code>, since the cell’s own text would
             take in its buttons’ names too.</Says>
-          {edgeMarkup[world]}
+          <Codes>
+            {edgeMarkup[world]}
+            <Snippet label="CSS" lines={
+              carve.unit(baseCss,
+                '@media (pointer: fine) {\n  .fancy-table .header-cell:has(.menu-toggle):has(.resize-handle) {')
+            }/>
+          </Codes>
         </Reveal>
       </Step>
       <Step>
