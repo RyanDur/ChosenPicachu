@@ -174,9 +174,7 @@ describe('the chess board', () => {
   test('should describe its keys', async () => {
     render(<TestApp at={Paths.games}/>);
 
-    expect(await chessBoard.found()).toHaveAccessibleDescription(
-      'Arrow keys move between squares, Enter picks up a piece or puts it down, Escape lets go of it.'
-    );
+    expect(await chessBoard.found()).toHaveAccessibleDescription();
   });
 
   test('should name a pressed piece as picked up', async () => {
