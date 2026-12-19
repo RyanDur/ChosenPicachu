@@ -62,7 +62,7 @@ describe('what the review is asked', () => {
     const onThePull = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
 
     expect(onThePull).toContain('gh pr view 412');
-    expect(onThePull).toContain('A missing list is a concern.');
+    expect(onThePull).toContain('A missing list is a concern: put it on the first line the diff adds');
   });
 
   test('should leave line comments out of the ask when there is no pull request', () => {
