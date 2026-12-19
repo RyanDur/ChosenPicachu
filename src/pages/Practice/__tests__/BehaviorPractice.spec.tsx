@@ -162,11 +162,11 @@ describe('the Behavior practice tab', () => {
       .toHaveAttribute('href', repository.directory('src/components/DragSortableTable/model/__tests__'));
   });
 
-  test('should send the quotation on how journeys run to AGENTS.md', async () => {
+  test('should send the quotation on how journeys run to the rules for journeys', async () => {
     render(<TestApp at={practiceAt('behavior')}/>);
     await practicePage.arrivedOn('Behavior');
 
-    expect(practicePage.linkUnder('The test the state has to pass', /^“Journeys run as a reader/)).toHaveAttribute('href', repository.file('AGENTS.md'));
+    expect(practicePage.linkUnder('The test the state has to pass', /^“Journeys run as a reader/)).toHaveAttribute('href', repository.file('.claude/rules/journeys.md'));
   });
 
   test('should send the type check to the pull request\'s checks', async () => {
@@ -177,11 +177,11 @@ describe('the Behavior practice tab', () => {
       .toHaveAttribute('href', repository.file('.github/workflows/checks.yml'));
   });
 
-  test('should send the quotation of the ref rule to AGENTS.md', async () => {
+  test('should send the quotation of the ref rule to the rules for components', async () => {
     render(<TestApp at={practiceAt('behavior')}/>);
     await practicePage.arrivedOn('Behavior');
 
     expect(practicePage.linkUnder('The test the state has to pass', /^“A useRef is allowed only/))
-      .toHaveAttribute('href', repository.file('AGENTS.md'));
+      .toHaveAttribute('href', repository.file('.claude/rules/components.md'));
   });
 });

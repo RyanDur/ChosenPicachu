@@ -224,8 +224,8 @@ export const BehaviorPractice: FC = () =>
       </li>
       <li className="paragraph">The journeys test the shell, because it touches the world. They drive the tables by
         pointer and by key in three browsers, and check the order a reader sees and the move report a screen reader
-        hears. AGENTS.md sets one rule for
-        them: <a className="signpost" href={repository.file('AGENTS.md')}>“Journeys run as a reader who asks for less
+        hears. The repository’s rules for journeys set one for
+        them: <a className="signpost" href={repository.file('.claude/rules/journeys.md')}>“Journeys run as a reader who asks for less
           motion, and none is retried or skipped.”</a>
       </li>
       <li className="paragraph">Every pull request that changes code runs <code className="monospaced">tsc -b</code> <a className="signpost" href={repository.file('.github/workflows/checks.yml')}>before it can merge</a>, and the
@@ -235,7 +235,7 @@ export const BehaviorPractice: FC = () =>
     <p className="paragraph">ESLint refuses <code className="monospaced">useRef</code>, <code className="monospaced">createRef</code> and <code className="monospaced">forwardRef</code> in any file that
       is not on <a className="signpost" href={repository.file('eslint.config.cjs')}>a list in its configuration</a>.
       A ref keeps a value outside the state, where no reducer sees it and no test reads it. A file joins the list for
-      one of the four reasons AGENTS.md gives: <a className="signpost" href={repository.file('AGENTS.md')}>“A <code className="monospaced">useRef</code> is
+      one of the four reasons the rules for components give: <a className="signpost" href={repository.file('.claude/rules/components.md')}>“A <code className="monospaced">useRef</code> is
         allowed only (1) to hold a <code className="monospaced">dialog</code> shown as a modal, to show it
         with <code className="monospaced">showModal()</code> or to close it when the page removes it, (2) to read the element’s own details, such as its
         measured size, when nothing else gives them, such as an event, (3) to show a popover the site raises with no
