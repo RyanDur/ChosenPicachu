@@ -128,3 +128,86 @@ describe('hiding the details of a chess game', () => {
     expect(await chessDetails.showButton()).toBeVisible();
   });
 });
+
+describe('the result of a game whose details are hidden', () => {
+  afterEach(() => window.localStorage.clear());
+
+  test('should stand beside the side that gave checkmate', async () => {
+    open('?games-board=new&games-details=hidden');
+
+    await chessBoard.givesMateAsBlack();
+
+    expect(await chessBoard.sidesRead()).toEqual(['White', 'Black wins']);
+  });
+
+  test('should stand beside the side that did not resign', async () => {
+    open('?games-board=new');
+    await whitePlays();
+    await chessBoard.chooseFromTheMenu('Black resigns');
+
+    await chessDetails.hides();
+
+    expect(await chessBoard.sidesRead()).toEqual(['White wins', 'Black']);
+  });
+
+  test('should stand beside both sides after a draw the players agreed', async () => {
+    open('?games-board=new');
+    await chessBoard.chooseFromTheMenu('Agree a draw');
+
+    await chessDetails.hides();
+
+    expect(await chessBoard.sidesRead()).toEqual(['White draw', 'Black draw']);
+  });
+
+  test('should stand beside both sides after a draw a player claimed', async () => {
+    open('?games-board=new');
+    await chessBoard.bringThePositionUpThreeTimes();
+    await chessBoard.chooseFromTheMenu('Claim a draw');
+
+    await chessDetails.hides();
+
+    expect(await chessBoard.sidesRead()).toEqual(['White draw', 'Black draw']);
+  });
+
+  test('should stand beside both sides after a draw the board brought', async () => {
+    open('?games-board=new&games-details=hidden');
+
+    await chessBoard.bringThePositionUpThreeTimes();
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    expect(await chessBoard.sidesRead()).toEqual(['White draw', 'Black draw']);
+  });
+
+  test('should leave the names alone while the card says it', async () => {
+    open('?games-board=new');
+
+    await chessBoard.chooseFromTheMenu('Agree a draw');
+
+    expect(await chessBoard.sidesRead()).toEqual(['White', 'Black']);
+  });
+
+  test('should leave the names once the details are shown again', async () => {
+    open('?games-board=new&games-details=hidden');
+    await chessBoard.givesMateAsBlack();
+
+    await chessDetails.shows();
+
+    expect(await chessBoard.sidesRead()).toEqual(['White', 'Black']);
+  });
+
+  test('should not be there while the game goes on', async () => {
+    open('?games-board=new&games-details=hidden');
+
+    await whitePlays();
+
+    expect(await chessBoard.sidesRead()).toEqual(['White', 'Black to move']);
+  });
+
+  test('should be told to a screen reader only once', async () => {
+    open('?games-board=new&games-details=hidden');
+
+    await chessBoard.givesMateAsBlack();
+
+    expect(await chessBoard.heard()).toBe('Black queen, d8 to h4. Checkmate. Black wins.');
+  });
+});

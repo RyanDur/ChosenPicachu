@@ -47,4 +47,9 @@ const said = (ending: Ending): string => unions.caseOf(ending, 'type', {
   seenFiveTimes: (): string => 'The same position has come up five times. The game is a draw.'
 });
 
-export const endings = {reachedOnTheBoard, said};
+const winner = (ending: Ending): Maybe<Side> => unions.someCaseOf(ending, 'type', {
+  resigned: ({side}): Side => pieces.otherSide(side),
+  checkmated: ({side}): Side => pieces.otherSide(side)
+});
+
+export const endings = {reachedOnTheBoard, said, winner};
