@@ -14,8 +14,8 @@ const {elements} = require('./scripts/lint/elements.mjs');
 const {tests} = require('./scripts/lint/tests.mjs');
 const {unions} = require('./scripts/lint/unions.mjs');
 
-const lookInAJourney = 'a journey tests what a reader does and meets, and a computed style is a look, which is the designer’s measurement (AGENTS.md); e2e/looks reads looks';
-const readByLocators = 'a journey reads the page through locators and web-first assertions, as Playwright’s best practices ask; what only the browser draws is the lead’s hand check (AGENTS.md)';
+const lookInAJourney = 'a journey tests what a reader does and meets, and a computed style is a look, which is the designer’s measurement (.claude/rules/tests.md); e2e/looks reads looks';
+const readByLocators = 'a journey reads the page through locators and web-first assertions, as Playwright’s best practices ask; what only the browser draws is the lead’s hand check (.claude/rules/tests.md)';
 const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
   .map(property => ({property, message: lookInAJourney}));
 const readsWithAReason = [
@@ -146,7 +146,7 @@ const promiseFree = {
   markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], aBarePromise]}
 };
 const shapedByTheFramework = ['src/routes.ts', 'src/entry.server.tsx'];
-const noMutation = 'No mutation in src (AGENTS.md): build a new value, or keep state between events in a store from ' +
+const noMutation = 'No mutation in src (.claude/rules/modules.md): build a new value, or keep state between events in a store from ' +
   '@components/store';
 const platformFields = 'textContent|value|defaultValue|checked|open|hidden|tabIndex|className|current|' +
   'effectAllowed|dropEffect';

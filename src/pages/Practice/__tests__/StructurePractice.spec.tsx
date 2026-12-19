@@ -68,11 +68,11 @@ describe('the Structure practice tab', () => {
       .toHaveAttribute('href', repository.file('e2e/a11y.e2e.ts'));
   });
 
-  test('should send the quotation on how a test finds things to AGENTS.md', async () => {
+  test('should send the quotation on how a test finds things to the rules for tests', async () => {
     render(<TestApp at={practiceAt('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
-    expect(practicePage.linkUnder('The styles-off test', /^“Tests find what a reader finds/)).toHaveAttribute('href', repository.file('AGENTS.md'));
+    expect(practicePage.linkUnder('The styles-off test', /^“Tests find what a reader finds/)).toHaveAttribute('href', repository.file('.claude/rules/tests.md'));
   });
 
   test('should send outOfReadingOrder to its file', async () => {

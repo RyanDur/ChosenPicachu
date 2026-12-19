@@ -1,0 +1,10 @@
+---
+paths:
+  - "scripts/lint/**"
+  - "eslint.config.cjs"
+  - "stylelint.config.cjs"
+---
+
+# Lints
+
+- A rule a lint holds has no list of files that still break it once its debt pass ends. While a pass runs, its list is a ratchet: no file is added, each pull request of the pass takes its files off, and the pass's last pull request leaves it empty and deletes it. The lint can't see a listed file gain a call or a file join the list, so the review holds both. The lists from the 2026-11-07 debt pass, `stillReachForThePage` and `stillMoveOnTheMainThread`, ended empty and are gone; `owedFiles`, the 2026-12-03 no-mutation pass's, ended empty on 2026-12-04 and is gone; `owedReadsByScript` and `owedHrefReads` are the 2026-12-03 read-by-locators pass's; `owedSwitches`, the files still to move off `switch`, is the 2026-12-05 pass's. `refsWithAReason`, `readsWithAReason` and `motionWithAReason` are not debt: the first holds the files that keep a ref for one of its four reasons, the second the journey helpers that keep a refused call for theirs, and the third names the old-way exhibits' slide, which is what they show. Why: Ryan, 2026-11-07, "keep the ratchet, but all must be gone by the end".

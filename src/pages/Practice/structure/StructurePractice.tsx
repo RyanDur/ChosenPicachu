@@ -252,7 +252,7 @@ export const StructurePractice: FC = () =>
           html5 site”</a>.
       </li>
     </ul>
-    <p className="paragraph">The rule the review holds is one line in AGENTS.md: <a className="signpost" href={repository.file('AGENTS.md')}>“Tests find what a reader finds: by role, label
+    <p className="paragraph">The rule the review holds is one line in the rules for tests: <a className="signpost" href={repository.file('.claude/rules/tests.md')}>“Tests find what a reader finds: by role, label
       and text, never by class.”</a> A test that found a thing by its class would pass where a reader could not find
       it.</p>
   </>;

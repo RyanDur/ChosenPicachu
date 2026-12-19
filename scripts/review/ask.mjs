@@ -27,10 +27,10 @@ export const askFor = ({before, after, pull, reviewers}) => [
   `Review with the code-review skill: call the Skill tool with skill "code-review" and args "high ${empty(pull) ? `${before}..${after}` : `--comment ${pull}`} --max-findings all".`,
   'Hold the change to this project\'s own standards as well as to correctness. Read each of these whole before',
   'reviewing, and report a finding against one only where its rule holds:',
-  'AGENTS.md (the house rules), scripts/review/values.md and scripts/review/plain.md (how a finding is worded),',
+  'AGENTS.md (the house rules), every file in .claude/rules whose "paths" cover a file the change touches, scripts/review/values.md and scripts/review/plain.md (how a finding is worded),',
   `${reviewers.map(({file, asks}) => `${file} (${asks})`).join('; ')}.`,
   'Give every finding two more fields: "severity", one of "violation" (a bug a reader meets, or a broken rule from',
-  'AGENTS.md or a rubric), "concern" or "note"; and "rubric", the file whose rule it answers to, or "correctness".',
+  'AGENTS.md, .claude/rules or a rubric), "concern" or "note"; and "rubric", the file whose rule it answers to, or "correctness".',
   'Answer with every finding in the structured output, an empty list when there are none.',
   ...empty(pull) ? [] : [
     'Post an inline comment for a violation or a concern only, and begin it with that severity, "Violation:" or',
