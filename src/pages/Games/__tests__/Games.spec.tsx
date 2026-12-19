@@ -204,7 +204,7 @@ describe('the moves of the game', () => {
 
     await chessBoard.press('e4');
 
-    expect(await chessBoard.movesHeard()).toEqual([['1.', 'pawn to e4', '']]);
+    expect(await chessBoard.movesHeard()).toEqual([['1.', 'pawn to e4']]);
   });
 
   test('should be cleared when the players start again', async () => {
@@ -216,6 +216,110 @@ describe('the moves of the game', () => {
     await chessBoard.answer('Start again');
 
     expect(await chessBoard.movesHeard()).toEqual([]);
+  });
+});
+
+describe('the moves from the keyboard', () => {
+  const afterThreeMoves = async (): Promise<void> => {
+    openAChessGame();
+    for (const square of ['e2', 'e4', 'e7', 'e5', 'g1', 'f3']) await chessBoard.press(square);
+    await chessBoard.tabIntoTheMoves();
+  };
+
+  test('should take Tab to the newest move', async () => {
+    await afterThreeMoves();
+
+    expect(await chessBoard.playedMove('knight to f3')).toHaveFocus();
+  });
+
+  test('should go to the move before with the left arrow', async () => {
+    await afterThreeMoves();
+
+    await chessBoard.moveKey('ArrowLeft');
+
+    expect(await chessBoard.playedMove('pawn to e5')).toHaveFocus();
+  });
+
+  test('should go to the move after with the right arrow', async () => {
+    await afterThreeMoves();
+    await chessBoard.moveKey('Home');
+
+    await chessBoard.moveKey('ArrowRight');
+
+    expect(await chessBoard.playedMove('pawn to e5')).toHaveFocus();
+  });
+
+  test('should go to the same side’s move before with the up arrow', async () => {
+    await afterThreeMoves();
+
+    await chessBoard.moveKey('ArrowUp');
+
+    expect(await chessBoard.playedMove('pawn to e4')).toHaveFocus();
+  });
+
+  test('should go to the same side’s move after with the down arrow', async () => {
+    await afterThreeMoves();
+    await chessBoard.moveKey('Home');
+
+    await chessBoard.moveKey('ArrowDown');
+
+    expect(await chessBoard.playedMove('knight to f3')).toHaveFocus();
+  });
+
+  test('should go to the first move with Home', async () => {
+    await afterThreeMoves();
+
+    await chessBoard.moveKey('Home');
+
+    expect(await chessBoard.playedMove('pawn to e4')).toHaveFocus();
+  });
+
+  test('should go to the newest move with End', async () => {
+    await afterThreeMoves();
+    await chessBoard.moveKey('Home');
+
+    await chessBoard.moveKey('End');
+
+    expect(await chessBoard.playedMove('knight to f3')).toHaveFocus();
+  });
+
+  test('should take Tab out of the list from a move the arrows reached', async () => {
+    await afterThreeMoves();
+    await chessBoard.moveKey('Home');
+
+    await chessBoard.tabOut();
+
+    expect(await chessBoard.focusIsInTheMoves()).toBe(false);
+  });
+
+  test('should take Tab back to the move the arrows reached', async () => {
+    await afterThreeMoves();
+    await chessBoard.moveKey('Home');
+    await chessBoard.tabBack();
+
+    await chessBoard.tabOut();
+
+    expect(await chessBoard.playedMove('pawn to e4')).toHaveFocus();
+  });
+
+  test('should take Tab to the newest move again once another is played', async () => {
+    await afterThreeMoves();
+    await chessBoard.moveKey('Home');
+    await chessBoard.press('d7');
+    await chessBoard.press('d6');
+
+    await chessBoard.tabIntoTheMoves();
+
+    expect(await chessBoard.playedMove('pawn to d6')).toHaveFocus();
+  });
+
+  test('should stay on a move with no move after it on the same side', async () => {
+    await afterThreeMoves();
+    await chessBoard.moveKey('ArrowLeft');
+
+    await chessBoard.moveKey('ArrowDown');
+
+    expect(await chessBoard.playedMove('pawn to e5')).toHaveFocus();
   });
 });
 

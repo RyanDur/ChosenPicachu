@@ -1,4 +1,5 @@
-import {FC, PropsWithChildren} from 'react';
+import {ButtonHTMLAttributes, FC} from 'react';
+import './PlayedMove.css';
 
-export const PlayedMove: FC<PropsWithChildren<{label: string}>> = ({label, children: notation}) =>
-  <><span aria-hidden="true">{notation}</span><span className="off-screen">{label}</span></>;
+export const PlayedMove: FC<ButtonHTMLAttributes<HTMLButtonElement>> = props =>
+  <button type="button" className="played-move borderless unfilled rounded-corners focus-ringed" {...props}/>;

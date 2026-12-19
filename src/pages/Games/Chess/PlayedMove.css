@@ -1,0 +1,6 @@
+.played-move {
+  --beyond-the-words: calc(var(--base-x-0_75) * -1);
+
+  margin: calc(var(--hairline-x-2) * -1) var(--beyond-the-words);
+  padding: var(--hairline-x-2) var(--base-x-0_75);
+}
