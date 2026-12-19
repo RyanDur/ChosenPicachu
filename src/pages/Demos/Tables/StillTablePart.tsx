@@ -2,6 +2,7 @@ import {FC, ReactNode} from 'react';
 import {
   AnnotatedListing,
   InkedLines,
+  Mdn,
   Piece,
   PieceCode,
   PieceNote,
@@ -203,8 +204,12 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
     ]}/></PieceCode>
     <PieceNote when="Never changes.">Where the words sit in each cell: the room around them, the height of the header
       row, and the lookbacks against the start of their column. When the box that holds the table is 600px wide or
-      narrower, the cells keep less room. The step asks that box, not the screen, so the table reads the same in either
-      world.</PieceNote>
+      narrower, the cells keep less room. <Mdn path="Web/CSS/container"><code
+      className="monospaced">container</code></Mdn> gives that box a name, <code
+      className="monospaced">table-room</code>, and lets a rule ask its width. <Mdn path="Web/CSS/@container"><code
+      className="monospaced">@container</code></Mdn> is the rule that asks. A media query would ask the window
+      instead. In React the exhibit around the table wears the class, and in vanilla the frame’s body does, so the
+      table reads the same in either world.</PieceNote>
   </Piece>
 </AnnotatedListing>;
 
