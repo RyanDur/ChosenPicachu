@@ -1,5 +1,11 @@
-import {game} from '../game';
+import {game, Game} from '../game';
 import {position} from '../position';
+import {Square} from '../squares';
+
+const pressedIn = (played: Game, ...pressed: readonly Square[]): Game =>
+  pressed.reduce((now, square) => game.reduce(now, game.pressed(now, square)), played);
+
+const standingOn = (played: Game, square: Square): string => position.on(game.position(played), square).named();
 
 describe('a game of chess', () => {
   test('should start with the reader’s place on e2', () => {
@@ -12,5 +18,62 @@ describe('a game of chess', () => {
 
   test('should stand the pieces in their starting places before any move', () => {
     expect(game.position(game.start)).toEqual(position.starting);
+  });
+
+  test('should start with nothing picked', () => {
+    expect(game.start.picked).toBeUndefined();
+  });
+});
+
+describe('a press on the board', () => {
+  test('should pick up the piece on the pressed square when nothing is picked', () => {
+    expect(pressedIn(game.start, 'e2').picked).toBe('e2');
+  });
+
+  test('should move the place to the pressed square', () => {
+    expect(pressedIn(game.start, 'g1').place).toBe('g1');
+  });
+
+  test('should pick up nothing on an empty square', () => {
+    expect(pressedIn(game.start, 'e4').picked).toBeUndefined();
+  });
+
+  test('should let go when the picked square is pressed again', () => {
+    expect(pressedIn(game.start, 'e2', 'e2').picked).toBeUndefined();
+  });
+
+  test('should pick up a piece of the same side in place of the one picked', () => {
+    expect(pressedIn(game.start, 'e2', 'g1').picked).toBe('g1');
+  });
+
+  test('should keep the pick when a piece of the other side is pressed', () => {
+    expect(pressedIn(game.start, 'e2', 'e7').picked).toBe('e2');
+  });
+
+  test('should put the picked piece on a pressed empty square', () => {
+    const played = pressedIn(game.start, 'e2', 'e4');
+
+    expect([standingOn(played, 'e4'), standingOn(played, 'e2')]).toEqual(['e4, white pawn', 'e2, empty']);
+  });
+
+  test('should let go once the piece is put down', () => {
+    expect(pressedIn(game.start, 'e2', 'e4').picked).toBeUndefined();
+  });
+
+  test('should move each piece in turn as the moves were made', () => {
+    const played = pressedIn(game.start, 'e2', 'e4', 'e7', 'e5', 'e4', 'e3');
+
+    expect([standingOn(played, 'e3'), standingOn(played, 'e5'), standingOn(played, 'e4')])
+      .toEqual(['e3, white pawn', 'e5, black pawn', 'e4, empty']);
+  });
+});
+
+describe('letting go', () => {
+  test('should drop the pick', () => {
+    expect(game.reduce(pressedIn(game.start, 'e2'), game.letGo()).picked).toBeUndefined();
+  });
+
+  test('should leave the board as it was', () => {
+    expect(game.position(game.reduce(pressedIn(game.start, 'e2'), game.letGo()))).toEqual(position.starting);
   });
 });

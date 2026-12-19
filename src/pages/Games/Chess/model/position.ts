@@ -4,6 +4,8 @@ import {Kind, Piece, pieces, Side} from './pieces';
 
 export type Position = ReadonlyMap<Square, Piece>;
 
+export type Move = {readonly from: Square; readonly to: Square};
+
 type OnASquare = {
   named: () => string;
   whenOccupied: <T>(draw: (piece: Piece) => T) => T | null;
@@ -31,4 +33,9 @@ const on = (placed: Position, square: Square): OnASquare => {
   };
 };
 
-export const position = {starting, on};
+const moved = (placed: Position, {from, to}: Move): Position => new Map([
+  ...[...placed].filter(([square]) => square !== from && square !== to),
+  ...pieceOn(placed, from).map((piece): (readonly [Square, Piece])[] => [[to, piece]]).orElse([])
+]);
+
+export const position = {starting, pieceOn, on, moved};
