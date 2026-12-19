@@ -76,8 +76,8 @@ const RowsMovedTable: FC = () =>
 
 const WidenedTable: FC = () =>
   <Exhibit name={widenedName}>
-    <TableWindow instruction={'A price under vwap may open cut short. Drag the handle at the end of its header, or ' +
-      'focus the handle and press the right arrow. ' +
+    <TableWindow instruction={'Drag the handle at the end of a header, or focus the handle and press the left or ' +
+      'right arrow. ' +
       `Parts ${tableTutorials.ordinalOf('column')} to ${tableTutorials.ordinalOf('menu')} still work`}>
       <WidenedColumnsTableInItsWorld><WidenedTableTold/></WidenedColumnsTableInItsWorld>
     </TableWindow>

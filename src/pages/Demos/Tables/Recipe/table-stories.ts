@@ -188,9 +188,9 @@ export const tableStories = {
     said: 'can’t read them to the cent',
     examples: [
       {
-        context: 'a price is too long for its column and is cut short',
-        action: 'the trader drags the handle at the end of the column’s header',
-        outcome: 'the column widens as they drag, and they can widen it until the whole price shows, to the cent.'
+        context: 'the trader doesn’t need a column, and wants its room for one they do',
+        action: 'the trader drags the handle at the end of that column’s header toward its start',
+        outcome: 'the column narrows as they drag, and the column beside it takes the room.'
       },
       {
         context: 'the trader is widening a column',
