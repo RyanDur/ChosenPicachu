@@ -41,6 +41,18 @@
     display: block;
   }
 
+  .open-to-move::after,
+  .open-to-take::after {
+    content: '';
+    position: absolute;
+  }
+
+  .open-to-move::after { inset: 36%; }
+
+  .open-to-take::after { inset: 0; }
+
+  .open-to-take:focus-visible::after { inset: calc(var(--hairline-x-3) * 2); }
+
   .slid-in {
     animation: slide-in-from-the-square-left var(--piece-slide-duration) ease;
   }
