@@ -34,6 +34,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const {at, goneBack, whenJustGoneTo, goTo} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
   const theGame = {
+    id,
     played,
     movesWhenLastPlayedHere: open.movesWhenLastPlayedHere,
     reading,

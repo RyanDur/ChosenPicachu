@@ -3,6 +3,7 @@ import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet} from '../model'
 import {GoTo} from './useMoveShown';
 
 type TheGame = {
+  id: string;
   played: Game;
   movesWhenLastPlayedHere: number;
   reading: Reading;
@@ -15,6 +16,6 @@ type TheGame = {
 };
 
 export const TheGame = createContext<TheGame>({
-  played: game.start, movesWhenLastPlayedHere: 0, reading: game.read(game.start), sheet: scoreSheet.of([]),
-  moveShown: 0, heard: '', goTo: () => undefined, notKeptSaid: '', dispatch: () => undefined
+  id: '', played: game.start, movesWhenLastPlayedHere: 0, reading: game.read(game.start),
+  sheet: scoreSheet.of([]), moveShown: 0, heard: '', goTo: () => undefined, notKeptSaid: '', dispatch: () => undefined
 });
