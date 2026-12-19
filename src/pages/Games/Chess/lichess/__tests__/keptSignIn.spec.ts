@@ -30,7 +30,13 @@ describe('the sign-in kept in this browser', () => {
   test('should be the player who signed in', () => {
     keptSignIn.writeTo(window, signedIn, false);
 
-    expect(keptSignIn.readFrom(window, noon).orNull()).toEqual(signedIn);
+    expect(keptSignIn.readFrom(window, noon).orNull()).toEqual({...signedIn, kept: false});
+  });
+
+  test('should tell a sign-in kept on this computer from one that ends with the tab', () => {
+    keptSignIn.writeTo(window, signedIn, true);
+
+    expect(keptSignIn.readFrom(window, noon).map(({kept}) => kept).orNull()).toBe(true);
   });
 
   test('should end with the tab', () => {

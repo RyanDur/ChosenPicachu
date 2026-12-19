@@ -36,6 +36,8 @@ const gamesAt = (at: string, storages: Storages = window) => {
   return {leftFor, closes: unmount};
 };
 
+const player = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Account, ${name}`});
+
 const answers = (name = 'Ryan_D'): void => server.use(
   http.post(`${environment.lichessDomain}/api/token`, () =>
     HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 3600})),
@@ -86,17 +88,37 @@ const comesBack = (from: URL, answer: Record<string, string>) => {
 const signsIn = async (keep = false) => {
   answers();
   const visit = comesBack(await leaves(Paths.games, keep), {code: 'given'});
-  await screen.findByText('Ryan_D');
+  await player('Ryan_D');
   return visit;
 };
+
+const accessTaken = (): string[] => {
+  const taken: string[] = [];
+  server.use(http.delete(`${environment.lichessDomain}/api/token`, ({request}) => {
+    taken.push(String(request.headers.get('authorization')));
+    return new HttpResponse(null, {status: 204});
+  }));
+  return taken;
+};
+
+const keepsTheAccess = (): void =>
+  server.use(http.delete(`${environment.lichessDomain}/api/token`, () => HttpResponse.error()));
+
+const opensTheAccount = async (name = 'Ryan_D'): Promise<void> =>
+  userEvent.click(await player(name));
+
+const chooses = async (words: string): Promise<void> =>
+  userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
 export const signIn = {
   gamesAt, keepsNothing, answers, answersWith, keepsThePlayerWaiting,
   isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack,
-  signsIn,
+  signsIn, accessTaken, keepsTheAccess, opensTheAccount,
+  signsOut: (): Promise<void> => chooses('Sign out'),
+  signsOutOfBoth: (): Promise<void> => chooses('Sign out, then go to Lichess'),
+  howLong: (): string | null => screen.getByText(/^Signed in with Lichess as/).textContent,
   closesTheTab: (): void => window.sessionStorage.clear(),
-  player: (name: string): Promise<HTMLElement> => screen.findByText(name),
-  playerIfAny: (name: string): HTMLElement | null => screen.queryByText(name),
+  player,
   says: (words: string): Promise<HTMLElement> => screen.findByText(words),
   saysInTheDialog: (words: string): Promise<HTMLElement> => within(dialog()).findByText(words),
   address: (): string => ['url path', 'url search', 'url fragment']

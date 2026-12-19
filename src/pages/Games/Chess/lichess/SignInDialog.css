@@ -1,0 +1,44 @@
+.sign-in-dialog {
+  inline-size: min(92%, 45ch);
+}
+
+.sign-in-form {
+  display: grid;
+  gap: var(--base);
+}
+
+.sign-in-part { padding: var(--base) var(--base-x-2); }
+
+.sign-in-keep {
+  display: flex;
+  align-items: center;
+  gap: var(--base);
+}
+
+.sign-in-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--base);
+}
+
+.sign-in-trouble {
+  padding-inline: var(--base-x-2);
+
+  &:empty { position: absolute; }
+}
+
+@media (height <= 500px) {
+  .sign-in-dialog { inline-size: min(92%, 80ch); }
+
+  .sign-in-form {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(4, auto);
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sign-in-trouble {
+    grid-row: 5;
+    grid-column: 1 / -1;
+  }
+}

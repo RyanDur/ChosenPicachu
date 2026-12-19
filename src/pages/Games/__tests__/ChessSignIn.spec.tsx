@@ -1,3 +1,4 @@
+import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 
@@ -109,5 +110,92 @@ describe('signing in with Lichess', () => {
     expect(await signIn.saysInTheDialog(
       'This browser does not let this site keep anything, so it cannot sign you in.')).toBeVisible();
     expect(leftFor).toEqual([]);
+  });
+});
+
+describe('signing out of Lichess', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  });
+
+  test('should say the sign-in ends with the tab', async () => {
+    await signIn.signsIn();
+
+    await signIn.opensTheAccount();
+
+    expect(signIn.howLong()).toContain('as Ryan_D, until this tab closes.');
+  });
+
+  test('should say the sign-in is kept on this computer', async () => {
+    await signIn.signsIn(true);
+
+    await signIn.opensTheAccount();
+
+    expect(signIn.howLong()).toContain('as Ryan_D, and kept signed in on this computer.');
+  });
+
+  test('should offer to sign in again, where the keyboard already is', async () => {
+    signIn.accessTaken();
+    await signIn.signsIn();
+    await signIn.opensTheAccount();
+
+    await signIn.signsOut();
+
+    expect(await signIn.opener()).toHaveFocus();
+  });
+
+  test('should take this site’s access to the account away', async () => {
+    const taken = signIn.accessTaken();
+    await signIn.signsIn();
+    await signIn.opensTheAccount();
+
+    await signIn.signsOut();
+
+    await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
+  });
+
+  test('should still be signed out on the next visit', async () => {
+    signIn.accessTaken();
+    const {closes} = await signIn.signsIn(true);
+    await signIn.opensTheAccount();
+    await signIn.signsOut();
+    closes();
+
+    signIn.gamesAt(Paths.games);
+
+    expect(await signIn.opener()).toBeVisible();
+  });
+
+  test('should sign out here even when Lichess does not answer', async () => {
+    signIn.keepsTheAccess();
+    await signIn.signsIn();
+    await signIn.opensTheAccount();
+
+    await signIn.signsOut();
+
+    expect(await signIn.opener()).toBeVisible();
+  });
+
+  test('should go on to Lichess’s sign-out page, signed out here', async () => {
+    const taken = signIn.accessTaken();
+    const {leftFor} = await signIn.signsIn();
+    await signIn.opensTheAccount();
+
+    await signIn.signsOutOfBoth();
+
+    await waitFor(() => expect(leftFor).toEqual(['https://lichess.test/logout']));
+    expect(taken).toEqual(['Bearer lio_madeUp']);
+    expect(await signIn.opener()).toBeVisible();
+  });
+
+  test('should go on to Lichess even when it kept this site’s access', async () => {
+    signIn.keepsTheAccess();
+    const {leftFor} = await signIn.signsIn();
+    await signIn.opensTheAccount();
+
+    await signIn.signsOutOfBoth();
+
+    await waitFor(() => expect(leftFor).toEqual(['https://lichess.test/logout']));
   });
 });

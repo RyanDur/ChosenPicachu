@@ -105,4 +105,12 @@ describe('the player’s Lichess account', () => {
 
     expect(await whyNot()).toBe('busy');
   });
+
+  test('should take this site’s access away when the player signs out', async () => {
+    const told = revoked();
+
+    await account.signOut(lichess, 'lio_madeUp').value;
+
+    expect(told).toEqual(['Bearer lio_madeUp']);
+  });
 });

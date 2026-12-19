@@ -48,6 +48,7 @@ export {market} from './market';
 export {stoppedClock} from './stoppedClock';
 export {stillTables} from './stillTables';
 export {openAChessGame} from './open-a-chess-game';
+export {standInLichess} from './stand-in-lichess';
 export {chessMoves} from './chess-moves';
 export {chessGame} from './chessGame';
 export {blockStorage} from './blockStorage';

@@ -3,11 +3,16 @@ import {store} from '@components/store';
 import {unions} from '@components/unions';
 import type {Page} from '@page';
 import {account, NotSignedIn, SignedIn} from './account';
-import {keptSignIn} from './keptSignIn';
+import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {Back, roundTrip} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 
-type Seat = {readonly signedIn: Maybe<SignedIn>; readonly signingIn: boolean; readonly answered?: string};
+type Seat = {
+  readonly signedIn: Maybe<KeptSignIn>;
+  readonly signingIn: boolean;
+  readonly justSignedOut: boolean;
+  readonly answered?: string;
+};
 
 export type WhySignedOut = NotSignedIn | 'declined';
 
@@ -20,16 +25,18 @@ export type PlayerSignIn = {
   readonly now: () => Seat;
   readonly leaves: (trip: Lichess & {readonly from: string; readonly keep: boolean}) => Result.Async<string, 'blocked'>;
   readonly comesBack: (search: string, lichess: Lichess) => Maybe<Arrived>;
+  readonly signsOut: (lichess: string) => Result.Async<void, never>;
 };
 
 export const playerSignIn = (page: Page): PlayerSignIn => {
-  const read = (): Maybe<SignedIn> => keptSignIn.readFrom(page, Date.now());
+  const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(page, Date.now());
   const seat = store<Seat, SeatChange>({slice: {
-    initial: {signedIn: read(), signingIn: false},
+    initial: {signedIn: read(), signingIn: false, justSignedOut: false},
     reduce: (held, change) => unions.caseOf(change, 'type', {
       answered: ({search}): Seat => ({...held, answered: search}),
       asking: (): Seat => ({...held, signingIn: true}),
-      settled: (): Seat => ({...held, signingIn: false, signedIn: read()}),
+      settled: (): Seat => ({...held, signingIn: false, justSignedOut: false, signedIn: read()}),
+      signedOut: (): Seat => ({...held, justSignedOut: true, signedIn: read()}),
       reread: (): Seat => ({...held, signedIn: read()})
     })
   }});
@@ -42,7 +49,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     return account.signIn({lichess, code, secret, returnTo, now: Date.now()})
       .mBind(signedIn => keptSignIn.writeTo(page, signedIn, keep).either(
         () => asyncSuccess<SignedIn, WhySignedOut>(signedIn),
-        () => asyncFailure<WhySignedOut, SignedIn>('refused')
+        () => account.signOut(lichess, signedIn.token)
+          .mBind(() => asyncFailure<WhySignedOut, SignedIn>('refused'))
       ))
       .onComplete(() => seat.dispatch(seatChange.settled()));
   };
@@ -63,6 +71,12 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       .map(back => {
         seat.dispatch(seatChange.answered(search));
         return {from: back.from, signedIn: answered(back, lichess)};
-      })
+      }),
+    signsOut: lichess => {
+      const {signedIn} = seat.state;
+      keptSignIn.forgetIn(page);
+      seat.dispatch(seatChange.signedOut());
+      return signedIn.map(({token}) => account.signOut(lichess, token)).orElse(asyncSuccess(undefined));
+    }
   };
 };

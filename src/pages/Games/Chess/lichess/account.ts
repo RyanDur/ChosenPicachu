@@ -1,4 +1,4 @@
-import {asyncFailure, maybe, Result} from '@ryandur/sand';
+import {asyncFailure, asyncSuccess, maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
 import {clientId} from './clientId';
@@ -30,16 +30,17 @@ const whyNot = (error: HTTPError): NotSignedIn => maybe(reasons[error]).orElse('
 
 const bearing = (token: string) => ({headers: {authorization: `Bearer ${token}`}});
 
-const giveBack = (lichess: string, token: string) => http.delete(`${lichess}/api/token`, bearing(token));
+const signOut = (lichess: string, token: string): Result.Async<void, never> =>
+  http.delete(`${lichess}/api/token`, bearing(token)).either(
+    () => asyncSuccess<void, never>(undefined),
+    () => asyncSuccess<void, never>(undefined)
+  );
 
 const nameOf = (lichess: string, token: string): Result.Async<string, HTTPError> =>
   http.get<unknown>(`${lichess}/api/account`, bearing(token))
     .mBind(decoded.by(player))
     .map(({username}) => username)
-    .or(error => giveBack(lichess, token).either(
-      () => asyncFailure<HTTPError, string>(error),
-      () => asyncFailure<HTTPError, string>(error)
-    ));
+    .or(error => signOut(lichess, token).mBind(() => asyncFailure<HTTPError, string>(error)));
 
 const signIn = ({lichess, code, secret, returnTo, now}: Approval): Result.Async<SignedIn, NotSignedIn> =>
   http.postForm<unknown>(`${lichess}/api/token`, {
@@ -50,4 +51,4 @@ const signIn = ({lichess, code, secret, returnTo, now}: Approval): Result.Async<
       .map((name): SignedIn => ({token, name, ends: now + seconds * millisecondsInASecond})))
     .or(error => asyncFailure(whyNot(error)));
 
-export const account = {signIn};
+export const account = {signIn, signOut};
