@@ -28,10 +28,15 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   const [signIn] = useState(() => playerSignIn(page));
   const {signedIn, signingIn, justSignedOut} = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
 
+  const sayWhySignedOut = (why: WhySignedOut): void => signIn.now().signedIn.either(
+    () => undefined,
+    () => dispatchBanner(bannerChange.raised(said[why]))
+  );
+
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
       void navigate(maybe(back.from).orElse(Paths.games), {replace: true});
-      back.signedIn.onFailure(why => dispatchBanner(bannerChange.raised(said[why])));
+      back.signedIn.onFailure(sayWhySignedOut);
     });
   });
 
