@@ -42,7 +42,8 @@ const offers = (standing: Standing, move: Move): boolean =>
   && judge(standing, move).isSuccess;
 
 const howItMoves = (outOfReach: OutOfReach): string => unions.someCaseOf(outOfReach, 'kind', {
-  rook: (): string => ' A rook moves along its row or its column, and stops at the first piece in its way.'
+  rook: (): string => ' A rook moves along its row or its column, and stops at the first piece in its way.',
+  bishop: (): string => ' A bishop moves along a diagonal, and stops at the first piece in its way.'
 }).orElse('');
 
 const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, 'type', {

@@ -87,6 +87,35 @@ describe('a rook’s move', () => {
   });
 });
 
+describe('a bishop’s move', () => {
+  const whiteToMoveOn = (placed: Placement): Standing => ({placed, turn: 'white', over: false});
+  const alone = whiteToMoveOn(new Map([['c1', {side: 'white', kind: 'bishop'}]]));
+
+  test('should be allowed along an open diagonal', () => {
+    expect(arbiter.judge(alone, {from: 'c1', to: 'h6'}).orNull()).toEqual({from: 'c1', to: 'h6'});
+  });
+
+  test('should be refused past a piece in the way', () => {
+    const behindItsPawn = whiteToMoveOn(new Map([
+      ['c1', {side: 'white', kind: 'bishop'}],
+      ['d2', {side: 'white', kind: 'pawn'}]
+    ]));
+
+    expect(refusalOf(arbiter.judge(behindItsPawn, {from: 'c1', to: 'e3'})))
+      .toEqual({type: 'outOfReach', kind: 'bishop'});
+  });
+
+  test('should be refused off its diagonals', () => {
+    expect(refusalOf(arbiter.judge(alone, {from: 'c1', to: 'c4'}))).toEqual({type: 'outOfReach', kind: 'bishop'});
+  });
+
+  test('should be refused with how a bishop moves', () => {
+    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'bishop'})).toBe(
+      'That move was turned away. A bishop moves along a diagonal, and stops at the first piece in its way.'
+    );
+  });
+});
+
 describe('the move of a piece with no rule yet', () => {
   test('should be allowed anywhere', () => {
     expect(arbiter.judge(whiteToMove, {from: 'e2', to: 'a6'}).orNull()).toEqual({from: 'e2', to: 'a6'});

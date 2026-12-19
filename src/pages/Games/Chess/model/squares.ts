@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {maybe, Maybe} from '@ryandur/sand';
 
 const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
 const ranks = [1, 2, 3, 4, 5, 6, 7, 8] as const;
@@ -9,10 +9,13 @@ export type Rank = typeof ranks[number];
 export type Square = `${BoardFile}${Rank}`;
 export type Shade = 'light' | 'dark';
 export type Step = 'left' | 'right' | 'up' | 'down';
+export type Direction = Step | 'upLeft' | 'upRight' | 'downLeft' | 'downRight';
 
 const named = (file: BoardFile, rank: Rank): Square => `${file}${rank}`;
 
-const inOrder: readonly Square[] = files.flatMap(file => ranks.map(rank => named(file, rank)));
+const rows: readonly (readonly Square[])[] = files.map(file => ranks.map(rank => named(file, rank)));
+
+const inOrder: readonly Square[] = rows.flat();
 
 const onRank = (rank: Rank): readonly Square[] => files.map(file => named(file, rank));
 
@@ -46,9 +49,23 @@ const stepped = (square: Square, step: Step): Square => {
   return maybe(inOrder[kept(row + by.row) * across + kept(column + by.column)]).orElse(square);
 };
 
-const lineFrom = (square: Square, step: Step): readonly Square[] => {
-  const next = stepped(square, step);
-  return next === square ? [] : [next, ...lineFrom(next, step)];
+const directionDistances: Record<Direction, RowAndColumn> = {
+  ...stepDistances,
+  upLeft: {row: -1, column: -1},
+  upRight: {row: -1, column: 1},
+  downLeft: {row: 1, column: -1},
+  downRight: {row: 1, column: 1}
+};
+
+const squareAt = ({row, column}: RowAndColumn): Maybe<Square> =>
+  maybe(rows[row]).mBind(squaresInRow => maybe(squaresInRow[column]));
+
+const lineFrom = (square: Square, direction: Direction): readonly Square[] => {
+  const {row, column} = rowAndColumnOf(square);
+  const by = directionDistances[direction];
+  return squareAt({row: row + by.row, column: column + by.column})
+    .map((next): readonly Square[] => [next, ...lineFrom(next, direction)])
+    .orElse([]);
 };
 
 const distanceBack = (from: Square, to: Square): RowAndColumn => {

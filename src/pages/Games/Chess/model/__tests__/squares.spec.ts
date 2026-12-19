@@ -77,4 +77,12 @@ describe('the line of squares from a square', () => {
   test('should have no squares at the edge', () => {
     expect(squares.lineFrom('a4', 'up')).toEqual([]);
   });
+
+  test('should run along a diagonal to the edge of the board', () => {
+    expect(squares.lineFrom('c1', 'downRight')).toEqual(['d2', 'e3', 'f4', 'g5', 'h6']);
+  });
+
+  test('should not carry a diagonal past the edge onto the next row', () => {
+    expect(squares.lineFrom('c8', 'downRight')).toEqual([]);
+  });
 });
