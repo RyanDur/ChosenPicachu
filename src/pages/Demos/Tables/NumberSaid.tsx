@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import {Maybe} from '@ryandur/sand';
 import {ResultNote} from '../Exhibit';
+import {useWordsSaid} from './useWordsSaid';
 
-export const NumberSaid: FC<{said: Maybe<string>}> = ({said}) =>
-  <ResultNote label="A screen reader says:">{said.orElse('press a number in the table.')}</ResultNote>;
+export const NumberSaid: FC = () =>
+  <ResultNote label="A screen reader says:">{useWordsSaid().saidOr('press a number in the table.')}</ResultNote>;

@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {Maybe, maybe, not} from '@ryandur/sand';
+import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {cells, Lookback, Measures, NumberName, tradeTotals} from '../Market';
 
 export type PressedNumber = {readonly lookback: Lookback; readonly measure: NumberName};
@@ -32,8 +32,10 @@ const placeOf = ({lookback, measure}: PressedNumber): {row: number; column: numb
 
 const first: PressedNumber = {lookback: lookbacks[0], measure: cells.numberNames[0]};
 
-const isPressed = (pressed: Maybe<PressedNumber>, number: PressedNumber): boolean =>
-  pressed.map(writtenFrom).orElse('') === writtenFrom(number);
+const alike = (one: Maybe<PressedNumber>, other: Maybe<PressedNumber>): boolean =>
+  one.map(writtenFrom).orElse('') === other.map(writtenFrom).orElse('');
+
+const isPressed = (pressed: Maybe<PressedNumber>, number: PressedNumber): boolean => alike(pressed, some(number));
 
 const isTabStop = (pressed: Maybe<PressedNumber>, number: PressedNumber): boolean =>
   writtenFrom(pressed.orElse(first)) === writtenFrom(number);
@@ -55,11 +57,17 @@ const steps: Readonly<Partial<Record<string, Step>>> = {
 
 const stepped = (from: PressedNumber, key: string): Maybe<PressedNumber> => maybe(steps[key]).map(step => step(from));
 
+const pressesItsOwn: readonly string[] = ['Enter', ' '];
+
+const keyed = (key: string, focused: PressedNumber, pressed: Maybe<PressedNumber>): Maybe<PressedNumber> =>
+  pressesItsOwn.includes(key) ? some(focused) : stepped(pressed.orElse(focused), key);
+
 const saidOf = ({lookback, measure}: PressedNumber, rows: readonly Measures[]): Maybe<string> =>
   maybe(rows.find(row => row.lookback.key === lookback))
     .mBind(row => maybe(cells.hasArrived(row[measure]) ? row : undefined))
     .map(row => `${row.lookback.display}, ${measure}, ${row[measure].display}`);
 
 export const pressedNumber = {
-  name, decoder, every, numberIn, readFrom, writtenFrom, placeOf, isPressed, isTabStop, stepped, saidOf
+  name, decoder, every, numberIn, readFrom, writtenFrom, placeOf, alike, isPressed, isTabStop, keyed,
+  saidOf
 };

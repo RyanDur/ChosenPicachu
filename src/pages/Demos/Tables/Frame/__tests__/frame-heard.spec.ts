@@ -64,6 +64,19 @@ describe('what the page has heard from the frame', () => {
     expect(frameHeard.saidIn(heard).orNull()).toBeNull();
   });
 
+  test('holds the number the frame holds', () => {
+    const heard = frameHeard.reduce(frameHeard.initial, frameHeardChange.numberHeld({lookback: 'hour', measure: 'vwap'}));
+
+    expect(frameHeard.numberHeldIn(heard).orNull()).toEqual({lookback: 'hour', measure: 'vwap'});
+  });
+
+  test('forgets the number the frame held once it loads again, so the page tells it once more', () => {
+    const heard = [frameHeardChange.numberHeld({lookback: 'hour', measure: 'vwap'}), frameHeardChange.loaded(window)]
+      .reduce(frameHeard.reduce, frameHeard.initial);
+
+    expect(frameHeard.numberHeldIn(heard).orNull()).toBeNull();
+  });
+
   test('tells each load of the frame from the one before, though its window stays the same', () => {
     const firstLoad = frameHeard.reduce(frameHeard.initial, frameHeardChange.loaded(window));
     const nextLoad = frameHeard.reduce(firstLoad, frameHeardChange.loaded(window));

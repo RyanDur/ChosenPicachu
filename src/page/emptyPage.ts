@@ -4,6 +4,5 @@ export const emptyPage: Page = {
   addEventListener: () => undefined,
   removeEventListener: () => undefined,
   origin: '',
-  location: {search: ''},
-  document: {activeElement: null}
+  location: {search: ''}
 };

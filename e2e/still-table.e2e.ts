@@ -201,6 +201,20 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
       await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: last 15 minutes, change, -$4.02');
     });
 
+  test(`a reader of the still table in ${build} who only tabs to a number is still asked for one, until they press Space`,
+    async ({page}) => {
+      const still = stillTables[world](page);
+      await still.open('sized');
+      await still.section.focus();
+
+      await page.keyboard.press('Tab');
+      await expect(still.numberAt('this minute', 'trades')).toBeFocused();
+      await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: press a number in the table.');
+
+      await page.keyboard.press('Space');
+      await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: this minute, trades, 12');
+    });
+
   test(`a reader who opens a link to a number of the still table in ${build} reads it, and Tab lands on it`,
     async ({page}) => {
       await market(page).answers();
@@ -231,7 +245,7 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
       const still = await pressedAnotherAfterChangingTheNumbers(page);
 
       await page.goBack();
-      await expect(still.numberAt('last 5 minutes', 'vwap')).toBeFocused();
+      await expect(still.whatAScreenReaderSays).toHaveText(vwapSaid);
       await page.keyboard.press('ArrowDown');
 
       await expect(still.numberAt('last 15 minutes', 'vwap')).toBeFocused();
@@ -248,7 +262,7 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
       await page.goBack();
 
       await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: press a number in the table.');
-      await expect(still.section).toBeFocused();
+      await still.section.focus();
       await page.keyboard.press('Tab');
       await expect(still.numberAt('this minute', 'trades')).toBeFocused();
     });

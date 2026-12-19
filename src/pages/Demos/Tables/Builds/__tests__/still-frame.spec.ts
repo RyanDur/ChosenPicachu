@@ -99,6 +99,26 @@ describe('the still frame', () => {
         .toEqual(['hour,vwap', 'fifteen-minutes,vwap', 'fifteen-minutes,volume']));
     });
 
+    test('should not be the number Tab only reaches', async () => {
+      await standFilled();
+      stillTable.section().focus();
+
+      await userEvent.tab();
+
+      expect(stillTable.cellAt('this minute', 'trades')).toHaveFocus();
+      expect(pressesTold).toEqual([]);
+    });
+
+    test('should be the focused number on Enter', async () => {
+      await standFilled();
+      stillTable.section().focus();
+      await userEvent.tab();
+
+      await userEvent.keyboard('{Enter}');
+
+      await waitFor(() => expect(pressesTold).toEqual(['minute,trades']));
+    });
+
     test('should be the table’s one Tab stop', async () => {
       await standFilled();
       await userEvent.click(stillTable.cellAt('this hour', 'vwap'));

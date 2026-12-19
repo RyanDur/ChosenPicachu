@@ -1,4 +1,4 @@
-import {render, screen, waitFor} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
@@ -54,6 +54,26 @@ describe('the number a reader presses in the still table', () => {
       .toHaveTextContent('A screen reader says: last 15 minutes, change, -$4.02'));
   });
 
+  test('should not be the number Tab only reaches', async () => {
+    await standing(thePage);
+    stillTable.section().focus();
+
+    await userEvent.tab();
+
+    expect(stillTable.cellAt('this minute', 'trades')).toHaveFocus();
+    expect(theLine()).toHaveTextContent('A screen reader says: press a number in the table.');
+  });
+
+  test('should be the focused number on Enter', async () => {
+    await standing(thePage);
+    stillTable.section().focus();
+    await userEvent.tab();
+
+    await userEvent.keyboard('{Enter}');
+
+    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: this minute, trades, 12'));
+  });
+
   test('should leave an arrow held with a modifier to the browser', async () => {
     await standing(thePage);
     await userEvent.click(stillTable.cellAt('last 5 minutes', 'vwap'));
@@ -65,22 +85,13 @@ describe('the number a reader presses in the still table', () => {
 
   test('should be the table’s one Tab stop', async () => {
     await standing(theLink);
-    screen.getByRole('region', {name: 'the still table'}).focus();
+    stillTable.section().focus();
 
     await userEvent.tab();
     expect(stillTable.cellAt('last 5 minutes', 'vwap')).toHaveFocus();
 
     await userEvent.tab();
     expect(stillTable.cellsWithFocus()).toEqual([]);
-  });
-
-  test('should be the first number at the Tab stop while none is pressed', async () => {
-    await standing(thePage);
-    screen.getByRole('region', {name: 'the still table'}).focus();
-
-    await userEvent.tab();
-
-    expect(stillTable.cellAt('this minute', 'trades')).toHaveFocus();
   });
 
   test('should be written out from a link, without taking the focus', async () => {
