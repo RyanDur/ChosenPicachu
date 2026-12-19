@@ -24,7 +24,7 @@ const theStory = 'The story';
 const theStillTablesPage = demosAt('tables/the-still-table');
 const theLiveTable = 'Watch the market live';
 const theLiveExhibit = 'The table, kept current by a store';
-const theStoreStory = 'The table keeps a store of its own';
+const theStoreStory = 'A table the trader can rearrange keeps a store of its own';
 const theLiveTablesPage = demosAt('tables/the-live-table-and-the-store');
 const standingStill = 'The table, standing still';
 
