@@ -241,12 +241,13 @@ describe('the address of a move', () => {
   });
 
   test('should leave the next page alone when the players leave before the steps are still', async () => {
+    heldClock.hold();
     chessReplay.opensFinished();
     await chessReplay.presses('Back one move');
 
     await chessBoard.followFromTheMenu('Back to the dashboard');
     await chessDashboard.part('Play');
-    await new Promise(settled => setTimeout(settled, longerThanAStepSettles));
+    await heldClock.moves(longerThanAStepSettles);
 
     expect(chessReplay.address()).toBe('');
   });
