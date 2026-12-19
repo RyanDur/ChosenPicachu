@@ -2,7 +2,7 @@ import {createElement} from 'react';
 import {render, screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {delay, http, HttpResponse} from 'msw';
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {Page, ThePage} from '@page';
 import {environment} from '@transport';
@@ -67,10 +67,16 @@ const dialog = (): HTMLElement => screen.getByRole('dialog', {name: 'Sign in'});
 
 const opens = async (): Promise<void> => userEvent.click(await opener());
 
-const keptBox = (): HTMLElement =>
-  within(dialog()).getByRole('checkbox', {name: 'Keep me signed in on this computer'});
+const keptBox = (): HTMLInputElement =>
+  within(dialog()).getByRole<HTMLInputElement>('checkbox', {name: 'Keep me signed in on this computer'});
 
-const pressesTheKeptBox = async (): Promise<void> => userEvent.click(keptBox());
+const asksToBeKept = async (): Promise<void> => {
+  if (not(keptBox().checked)) await userEvent.click(keptBox());
+};
+
+const asksNotToBeKept = async (): Promise<void> => {
+  if (keptBox().checked) await userEvent.click(keptBox());
+};
 
 const cancels = async (): Promise<void> =>
   userEvent.click(within(dialog()).getByRole('button', {name: 'Cancel'}));
@@ -84,7 +90,7 @@ const goesOn = async (): Promise<void> =>
 const leaves = async (at: string, keep = false): Promise<URL> => {
   const {leftFor, closes} = gamesAt(at);
   await opens();
-  if (keep) await pressesTheKeptBox();
+  if (keep) await asksToBeKept();
   await goesOn();
   await waitFor(() => expect(leftFor).toHaveLength(1));
   closes();
@@ -135,7 +141,7 @@ export const signIn = {
   gamesAt, keepsNothing: refusingStorage.browser, keepsOnlyForTheTab,
   answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
   isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack,
-  asksToBeKept: pressesTheKeptBox, asksNotToBeKept: pressesTheKeptBox, cancels, whatLichessWillAsk,
+  asksToBeKept, asksNotToBeKept, cancels, whatLichessWillAsk,
   signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab,
   opensTheAccount,
   signsOut: (): Promise<void> => chooses('Sign out'),
