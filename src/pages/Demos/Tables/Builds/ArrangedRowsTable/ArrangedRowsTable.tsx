@@ -14,8 +14,8 @@ export const ArrangedRowsTable: FC<PropsWithChildren> = ({children}) => {
   const rowsKept = useRowsKept();
   const rows = useMarketRead(marketReads.rowsAsMoved);
   const sortable = useDragSortable(useMarketRead(marketReads.columnsAsMoved), cells.seated(rows));
-  return <section aria-label="live aggregations" className="still-table ticking contained focus-ringed" tabIndex={0}>
-    <DragSortable value={sortable}>
+  return <DragSortable value={sortable}>
+    <section aria-label="live aggregations" className="still-table ticking contained focus-ringed" tabIndex={0}>
       <table id="live-aggregations" className={sortable.className}>
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
@@ -56,8 +56,8 @@ export const ArrangedRowsTable: FC<PropsWithChildren> = ({children}) => {
           })}
         </Body>
       </table>
-      {children}
       <output className="off-screen" htmlFor="live-aggregations" aria-label="move report">{tableReports.spoken(tableReads.report(sortable))}</output>
-    </DragSortable>
-  </section>;
+    </section>
+    {children}
+  </DragSortable>;
 };
