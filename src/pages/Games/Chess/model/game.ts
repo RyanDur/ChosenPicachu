@@ -1,4 +1,4 @@
-import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {has, maybe, Maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from './squares';
 import {pieces, Promoted, Side} from './pieces';
@@ -6,17 +6,7 @@ import {Castle} from './castles';
 import {Move, OnASquare, Placement, placement} from './placement';
 import {check} from './check';
 import {arbiter, GameStanding, Refusal, Standing} from './arbiter';
-
-type Resigned = {readonly type: 'resigned'; readonly side: Side};
-type Drawn = {readonly type: 'drawn'};
-
-type SaidByThePlayers = Resigned | Drawn;
-
-type Checkmated = {readonly type: 'checkmated'; readonly side: Side};
-
-type Stalemated = {readonly type: 'stalemated'};
-
-type Ending = SaidByThePlayers | Checkmated | Stalemated;
+import {Ending, endings, SaidByThePlayers} from './endings';
 
 type Happening =
   | {readonly type: 'started'}
@@ -109,14 +99,8 @@ const turn = (played: Game): Side => played.moves.length % 2 === 0 ? 'white' : '
 const standingOf = (played: Game): Standing =>
   ({placed: placementOf(played), moves: played.moves, turn: turn(played)});
 
-const reachedOnTheBoard = (standing: Standing): Maybe<Ending> => {
-  const {placed, turn: side} = standing;
-  if (arbiter.hasAMove(standing)) return nothing();
-  return some<Ending>(check.isOn(placed, side) ? {type: 'checkmated', side} : {type: 'stalemated'});
-};
-
 const endingOf = (played: Game): Maybe<Ending> =>
-  maybe<Ending>(played.ending).or(() => reachedOnTheBoard(standingOf(played)));
+  maybe<Ending>(played.ending).or(() => endings.reachedOnTheBoard(standingOf(played)));
 
 const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orElse(false);
 
@@ -188,14 +172,6 @@ const lastMoved = (played: Game): readonly Move[] => lastMove(played)
   .map(move => placement.everyPieceMoved(beforeTheLastMove(played), move))
   .orElse([]);
 
-const endingSaid = (ending: Ending): string => unions.caseOf(ending, 'type', {
-  resigned: ({side}): string =>
-    `${pieces.sideNamed(side)} resigned. ${pieces.sideNamed(pieces.otherSide(side))} wins.`,
-  drawn: (): string => 'The players agreed a draw.',
-  checkmated: ({side}): string => `Checkmate. ${pieces.sideNamed(pieces.otherSide(side))} wins.`,
-  stalemated: (): string => 'Stalemate. The game is a draw.'
-});
-
 const takingSaid = (before: Placement, move: Move): string =>
   placement.pieceOn(before, move.to).map(({kind}) => `, taking a ${kind}`)
     .or(() => placement.takenInPassing(before, move).map(() => ', taking a pawn in passing'))
@@ -243,7 +219,7 @@ const read = (played: Game): Reading => {
   const justMoved = lastMoved(played);
   const attackedKing = check.kingUnderAttack(placed, side);
   const checkSaid = attackedKing.map(() => 'Check. ').orElse('');
-  const said = ending.map(endingSaid).orElse(`${checkSaid}${pieces.sideNamed(side)} to move`);
+  const said = ending.map(endings.said).orElse(`${checkSaid}${pieces.sideNamed(side)} to move`);
   return {
     hasEnded: () => over,
     underWay: () => has(played.moves) && not(over),
