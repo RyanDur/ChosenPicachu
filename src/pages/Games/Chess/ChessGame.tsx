@@ -6,7 +6,7 @@ import {boardButtons} from './boardButtons';
 import {ChessSides} from './ChessSides';
 import {ChessBoard} from './ChessBoard';
 import {PromotionChoice} from './PromotionChoice';
-import {TurnedAwayReason} from './TurnedAwayReason';
+import {ChessNote} from './ChessNote';
 import {MovesCard} from './MovesCard';
 import './ChessGame.css';
 
@@ -27,7 +27,7 @@ export const ChessGame: FC = () => {
   return <section className="chess-game" aria-label="A game of chess for two players at this screen">
     <ChessSides/>
     <ChessBoard promotion={promotionId}/>
-    <TurnedAwayReason/>
+    <ChessNote/>
     <MovesCard/>
     <PromotionChoice id={promotionId} onClose={takesTheMoveBack}/>
   </section>;

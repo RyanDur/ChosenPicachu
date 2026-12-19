@@ -448,6 +448,51 @@ describe('the chess board', () => {
     expect(await chessBoard.menuOffers()).toEqual(['Start again']);
   });
 
+  test('should say that a draw can be claimed the third time a position comes up', async () => {
+    openAChessGame();
+
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    expect(chessBoard.claimIfAny()).toHaveTextContent(
+      'This position has come up three times. Either player can claim a draw from the Game menu.'
+    );
+    expect(await chessBoard.menuOffers()).toEqual(['Claim a draw', 'Agree a draw', 'White resigns', 'Start again']);
+  });
+
+  test('should end in a draw when a player claims one, and take no more moves', async () => {
+    openAChessGame();
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    await chessBoard.chooseFromTheMenu('Claim a draw');
+
+    expect(await chessBoard.resultSaid('The same position came up three times, and a draw was claimed.')).toBeVisible();
+    expect(chessBoard.claimIfAny()).not.toBeInTheDocument();
+    await chessBoard.press('e2');
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
+  });
+
+  test('should stop offering the claim once the players play on to a new position', async () => {
+    openAChessGame();
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    await chessBoard.pressInTurn('e2', 'e4');
+
+    expect(chessBoard.claimIfAny()).not.toBeInTheDocument();
+    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'Black resigns', 'Start again']);
+  });
+
+  test('should say why a press was turned away in the claim’s place until a piece is picked up', async () => {
+    openAChessGame();
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    await chessBoard.press('e7');
+
+    expect(chessBoard.reasonIfAny()).toHaveTextContent('That piece is Black’s, and it is White’s move.');
+    expect(chessBoard.claimIfAny()).not.toBeInTheDocument();
+    await chessBoard.press('e2');
+    expect(chessBoard.claimIfAny()).toBeVisible();
+  });
+
   test('should let go of a picked piece with Escape', async () => {
     openAChessGame();
     await chessBoard.press('e2');

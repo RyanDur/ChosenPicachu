@@ -7,6 +7,7 @@ import {Move, OnASquare, Placement, placement} from './placement';
 import {check} from './check';
 import {arbiter, GameStanding, Refusal, Standing} from './arbiter';
 import {Ending, endings, SaidByThePlayers} from './endings';
+import {positions} from './positions';
 
 type Happening =
   | {readonly type: 'started'}
@@ -32,6 +33,8 @@ export type Reading = {
   readonly isToMove: (side: Side) => boolean;
   readonly said: () => string;
   readonly heard: () => string;
+  readonly canClaimADraw: () => boolean;
+  readonly claimSaid: () => string;
   readonly on: (square: Square) => OnTheBoard;
 };
 
@@ -106,6 +109,7 @@ const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orE
 
 const resigned = (played: Game): Ended => ({type: 'ended', ending: {type: 'resigned', side: turn(played)}});
 const drawAgreed = (): Ended => ({type: 'ended', ending: {type: 'drawn'}});
+const drawClaimed = (): Ended => ({type: 'ended', ending: {type: 'drawClaimed'}});
 
 const sideOn = (placed: Placement, square: Square): Maybe<Side> =>
   placement.pieceOn(placed, square).map(piece => piece.side);
@@ -220,12 +224,18 @@ const read = (played: Game): Reading => {
   const attackedKing = check.kingUnderAttack(placed, side);
   const checkSaid = attackedKing.map(() => 'Check. ').orElse('');
   const said = ending.map(endings.said).orElse(`${checkSaid}${pieces.sideNamed(side)} to move`);
+  const canClaimADraw = not(over) && positions.timesSeen(played.moves) >= 3;
+  const claimSaid = canClaimADraw
+    ? 'This position has come up three times. Either player can claim a draw from the Game menu.'
+    : '';
   return {
     hasEnded: () => over,
     underWay: () => has(played.moves) && not(over),
     isToMove: asked => not(over) && asked === side,
     said: () => said,
-    heard: () => heardOf(played, said),
+    heard: () => heardOf(played, canClaimADraw ? `${said}. ${claimSaid}` : said),
+    canClaimADraw: () => canClaimADraw,
+    claimSaid: () => claimSaid,
     on: square => {
       const onTheSquare = placement.on(placed, square);
       const offer = maybe(played.picked).map(from => offerFor(gameStanding, {from, to: square})).orElse('none');
@@ -251,5 +261,5 @@ const read = (played: Game): Reading => {
 
 export const game = {
   start, reduce, placement: placementOf, read, pressed, turn, reason,
-  placeMoved, became, letGo, resigned, drawAgreed, startedAgain
+  placeMoved, became, letGo, resigned, drawAgreed, drawClaimed, startedAgain
 };

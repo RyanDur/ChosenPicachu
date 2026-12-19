@@ -26,6 +26,9 @@ export const GameMenu: FC = () => {
     <button type="button" className="chess-menu-opener card hairline-outline rounded-corners paragraph bold attentive reachable"
       popoverTarget={menuId}>Game<span className="chess-menu-arrow" aria-hidden="true">▾</span></button>
     <Menu id={menuId} tabIndex={-1} popover="auto" className="card rounded-corners lifted" aria-label="Game">
+      {reading.canClaimADraw() && <Entry>
+        <Item className="sub-title" onClick={plays(game.drawClaimed())}>Claim a draw</Item>
+      </Entry>}
       {not(reading.hasEnded()) && <>
         <Entry>
           <Item className="sub-title" onClick={plays(game.drawAgreed())}>Agree a draw</Item>

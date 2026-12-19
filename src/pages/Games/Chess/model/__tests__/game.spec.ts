@@ -692,6 +692,55 @@ describe('fifty moves each without a capture or a pawn move', () => {
   });
 });
 
+describe('a position that comes up again', () => {
+  const knightsOutAndBack: readonly Square[] = ['g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8'];
+  const twice = pressedIn(game.start, ...knightsOutAndBack);
+  const threeTimes = pressedIn(twice, ...knightsOutAndBack);
+  const fourTimes = pressedIn(threeTimes, ...knightsOutAndBack);
+  const claim = 'This position has come up three times. Either player can claim a draw from the Game menu.';
+
+  test('should offer no claim the second time', () => {
+    expect(game.read(twice).canClaimADraw()).toBe(false);
+    expect(game.read(twice).claimSaid()).toBe('');
+  });
+
+  test('should let either player claim a draw the third time', () => {
+    expect(game.read(threeTimes).canClaimADraw()).toBe(true);
+    expect(game.read(threeTimes).claimSaid()).toBe(claim);
+  });
+
+  test('should keep the game going the third time when nobody claims', () => {
+    expect(game.read(threeTimes).said()).toBe('White to move');
+  });
+
+  test('should be heard after the move that brought it up', () => {
+    expect(game.read(threeTimes).heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
+  });
+
+  test('should still offer the claim the fourth time', () => {
+    expect(game.read(fourTimes).canClaimADraw()).toBe(true);
+  });
+
+  test('should offer no claim once a new position comes up', () => {
+    expect(game.read(pressedIn(threeTimes, 'e2', 'e4')).canClaimADraw()).toBe(false);
+  });
+
+  test('should end the game when a draw is claimed', () => {
+    const claimed = game.read(game.reduce(threeTimes, game.drawClaimed()));
+
+    expect(claimed.said()).toBe('The same position came up three times, and a draw was claimed.');
+    expect(claimed.heard()).toBe('The same position came up three times, and a draw was claimed.');
+    expect(claimed.canClaimADraw()).toBe(false);
+  });
+
+  test('should end the game by itself the fifth time', () => {
+    const fiveTimes = game.read(pressedIn(fourTimes, ...knightsOutAndBack));
+
+    expect(fiveTimes.said()).toBe('The same position has come up five times. The game is a draw.');
+    expect(fiveTimes.canClaimADraw()).toBe(false);
+  });
+});
+
 describe('a pawn that reaches the last row', () => {
   const oneStepAway = pressedIn(game.start,
     'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6');
