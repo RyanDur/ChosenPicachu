@@ -3,17 +3,26 @@ import {unions} from '@components/unions';
 import {Square} from './squares';
 import {pieces, Side} from './pieces';
 import {Move, OnASquare, Placement, placement} from './placement';
+import {arbiter, Refusal, Standing} from './arbiter';
 
 type Resigned = {readonly type: 'resigned'; readonly side: Side};
 type Drawn = {readonly type: 'drawn'};
 
 type Ending = Resigned | Drawn;
 
+type GameEvent =
+  | {readonly type: 'started'}
+  | {readonly type: 'moved'}
+  | {readonly type: 'turnedAway'; readonly refusal: Refusal}
+  | {readonly type: 'reasonCleared'}
+  | {readonly type: 'ended'};
+
 export type Game = {
   readonly place: Square;
   readonly moves: readonly Move[];
   readonly picked?: Square;
   readonly ending?: Ending;
+  readonly lastEvent: GameEvent;
 };
 
 type PlaceMoved = {readonly type: 'placeMoved'; readonly to: Square};
@@ -21,30 +30,37 @@ type Pressed = {readonly type: 'pressed'; readonly square: Square};
 type Picked = {readonly type: 'picked'; readonly square: Square};
 type Put = {readonly type: 'put'; readonly move: Move};
 type LetGo = {readonly type: 'letGo'};
+type TurnedAway = {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal};
 type Ended = {readonly type: 'ended'; readonly ending: Ending};
 type StartedAgain = {readonly type: 'startedAgain'};
 
 export type GameAction = PlaceMoved | Pressed | LetGo | Ended | StartedAgain;
 
-type Change = Exclude<GameAction, Pressed> | Picked | Put;
+type Change = Exclude<GameAction, Pressed> | Picked | Put | TurnedAway;
 
-const start: Game = {place: 'e2', moves: []};
+const start: Game = {place: 'e2', moves: [], lastEvent: {type: 'started'}};
 
 const placeMoved = (to: Square): PlaceMoved => ({type: 'placeMoved', to});
 const pressed = (square: Square): Pressed => ({type: 'pressed', square});
 const picked = (square: Square): Picked => ({type: 'picked', square});
 const put = (move: Move): Put => ({type: 'put', move});
 const letGo = (): LetGo => ({type: 'letGo'});
+const turnedAway = (square: Square, refusal: Refusal): TurnedAway => ({type: 'turnedAway', square, refusal});
 const startedAgain = (): StartedAgain => ({type: 'startedAgain'});
+
+const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastEvent, 'type', {
+  turnedAway: (): Game => ({...played, lastEvent: {type: 'reasonCleared'}})
+}).orElse(played);
 
 const changed = (played: Game, change: Change): Game => unions.caseOf(change, 'type', {
   placeMoved: ({to}): Game => ({...played, place: to}),
-  picked: ({square}): Game => ({...played, place: square, picked: square}),
-  put: ({move}): Game => ({place: move.to, moves: [...played.moves, move]}),
+  picked: ({square}): Game => ({...withNoReason(played), place: square, picked: square}),
+  put: ({move}): Game => ({place: move.to, moves: [...played.moves, move], lastEvent: {type: 'moved'}}),
   letGo: (): Game => maybe(played.picked)
-    .map((): Game => ({...played, picked: undefined}))
-    .orElse(played),
-  ended: ({ending}): Game => ({...played, picked: undefined, ending}),
+    .map((): Game => ({...withNoReason(played), picked: undefined}))
+    .orElse(withNoReason(played)),
+  turnedAway: ({square, refusal}): Game => ({...played, place: square, lastEvent: {type: 'turnedAway', refusal}}),
+  ended: ({ending}): Game => ({...played, picked: undefined, ending, lastEvent: {type: 'ended'}}),
   startedAgain: (): Game => start
 });
 
@@ -69,16 +85,29 @@ const sideOn = (placed: Placement, square: Square): Maybe<Side> =>
 const sameSide = (placed: Placement, one: Square, other: Square): boolean =>
   sideOn(placed, one).and(sideOn(placed, other)).map(([first, second]) => first === second).orElse(false);
 
-const pressedHolding = (placed: Placement, from: Square, square: Square): Change => {
+const standingOf = (played: Game): Standing =>
+  ({placed: placementOf(played), turn: turn(played), over: hasEnded(played)});
+
+const pressedHolding = (standing: Standing, from: Square, square: Square): Change => {
   if (square === from) return letGo();
-  return sameSide(placed, from, square) ? picked(square) : put({from, to: square});
+  if (sameSide(standing.placed, from, square)) return picked(square);
+  return arbiter.judge(standing, {from, to: square})
+    .either((move): Change => put(move), refusal => turnedAway(square, refusal));
 };
 
+const pressedEmptyHanded = (standing: Standing, square: Square): Change =>
+  arbiter.pickUp(standing, square).either(
+    (allowed): Change => sideOn(standing.placed, allowed)
+      .map((): Change => picked(allowed))
+      .orElse(placeMoved(allowed)),
+    refusal => turnedAway(square, refusal)
+  );
+
 const whatAPressDoes = (played: Game, square: Square): Change => {
-  const placed = placementOf(played);
+  const standing = standingOf(played);
   return maybe(played.picked).either(
-    from => pressedHolding(placed, from, square),
-    () => sideOn(placed, square).map(side => isToMove(played, side)).orElse(false) ? picked(square) : placeMoved(square)
+    from => pressedHolding(standing, from, square),
+    () => pressedEmptyHanded(standing, square)
   );
 };
 
@@ -118,12 +147,24 @@ const takingSaid = (played: Game, {to}: Move): string =>
 const moveSaid = (played: Game, {from, to}: Move): Maybe<string> => placement.pieceOn(placementOf(played), to)
   .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${from} to ${to}${takingSaid(played, {from, to})}`);
 
-const heard = (played: Game): string => hasEnded(played) ? said(played) : lastMove(played)
+const moveHeard = (played: Game): string => lastMove(played)
   .mBind(move => moveSaid(played, move))
   .map(theMove => `${theMove}. ${said(played)}`)
   .orElse(said(played));
 
+const heard = (played: Game): string => unions.caseOf(played.lastEvent, 'type', {
+  started: (): string => said(played),
+  moved: (): string => moveHeard(played),
+  turnedAway: ({refusal}): string => arbiter.reasonFor(refusal),
+  reasonCleared: (): string => '',
+  ended: (): string => said(played)
+});
+
+const reason = ({lastEvent}: Game): string => unions.someCaseOf(lastEvent, 'type', {
+  turnedAway: ({refusal}): string => arbiter.reasonFor(refusal)
+}).orElse('');
+
 export const game = {
-  start, reduce, placement: placementOf, on, pressed, lastMove, underWay, hasEnded, turn, isToMove, said, heard,
+  start, reduce, placement: placementOf, on, pressed, lastMove, underWay, hasEnded, turn, isToMove, said, heard, reason,
   placeMoved, letGo, resigned, drawAgreed, startedAgain
 };
