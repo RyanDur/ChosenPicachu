@@ -11,13 +11,13 @@ const dialogId = 'lichess-sign-in';
 
 export const PlayerSeat: FC = () => {
   const hydrated = useHydrated();
-  const {whenSignedOut, signingIn, justSignedOut} = usePlayer();
-  if (signingIn) return <output className="player-seat paragraph bold">Signing in…</output>;
+  const {whenSigningIn, whenSignedOut} = usePlayer();
   return <>
     <AccountMenu/>
-    {whenSignedOut(() => <>
+    {whenSigningIn(() => <output className="player-seat paragraph bold">Signing in…</output>)}
+    {whenSignedOut(({justNow}) => <>
       <ModalOpener className="player-seat path field hairline-outline paragraph bold attentive reachable"
-        autoFocus={justSignedOut} modal={hydrated ? dialogId : undefined} inert={not(hydrated)}>Sign in</ModalOpener>
+        autoFocus={justNow} modal={hydrated ? dialogId : undefined} inert={not(hydrated)}>Sign in</ModalOpener>
       {hydrated && <SignInDialog id={dialogId}/>}
     </>)}
   </>;

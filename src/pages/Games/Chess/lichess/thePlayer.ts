@@ -6,9 +6,8 @@ type Who = Pick<KeptSignIn, 'name' | 'kept'>;
 
 export type ThePlayer = {
   readonly whenSignedIn: (show: (who: Who) => ReactNode) => ReactNode;
-  readonly whenSignedOut: (show: () => ReactNode) => ReactNode;
-  readonly signingIn: boolean;
-  readonly justSignedOut: boolean;
+  readonly whenSigningIn: (show: () => ReactNode) => ReactNode;
+  readonly whenSignedOut: (show: (signedOut: {readonly justNow: boolean}) => ReactNode) => ReactNode;
   readonly leavesForLichess: (keep: boolean) => Result.Async<void, 'blocked'>;
   readonly signsOut: () => void;
   readonly signsOutOfBoth: () => void;
@@ -16,9 +15,8 @@ export type ThePlayer = {
 
 export const ThePlayer = createContext<ThePlayer>({
   whenSignedIn: () => null,
-  whenSignedOut: show => show(),
-  signingIn: false,
-  justSignedOut: false,
+  whenSigningIn: () => null,
+  whenSignedOut: show => show({justNow: false}),
   leavesForLichess: () => asyncFailure('blocked'),
   signsOut: () => undefined,
   signsOutOfBoth: () => undefined

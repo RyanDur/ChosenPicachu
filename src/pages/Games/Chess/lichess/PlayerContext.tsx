@@ -1,8 +1,9 @@
 import {FC, PropsWithChildren, ReactNode, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
 import {useHref, useLocation, useNavigate} from 'react-router';
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {useHydrated} from '@components';
+import {unions} from '@components/unions';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
 import {usePage} from '@page';
@@ -26,12 +27,12 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   const navigate = useNavigate();
   const dispatchBanner = useBannerDispatch();
   const [signIn] = useState(() => playerSignIn(page));
-  const {signedIn, signingIn, justSignedOut} = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
+  const seat = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
 
-  const sayWhySignedOut = (why: WhySignedOut): void => signIn.now().signedIn.either(
-    () => undefined,
-    () => dispatchBanner(bannerChange.raised(said[why]))
-  );
+  const sayWhySignedOut = (why: WhySignedOut): void => {
+    const say = (): void => dispatchBanner(bannerChange.raised(said[why]));
+    unions.someCaseOf(signIn.now(), 'type', {signedOut: (): void => say(), justSignedOut: (): void => say()});
+  };
 
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
@@ -43,16 +44,24 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => comeBack(), [search]);
 
   const thePlayer = useMemo((): ThePlayer => ({
-    whenSignedIn: show => hydrated ? signedIn.map(show).orElse(null) : null,
-    whenSignedOut: show => hydrated ? signedIn.map((): ReactNode => null).orElse(show()) : show(),
-    signingIn,
-    justSignedOut,
+    whenSignedIn: show => unions.someCaseOf(seat, 'type', {
+      signedIn: ({who}): ReactNode => hydrated && show(who)
+    }).orElse(null),
+    whenSigningIn: show => unions.someCaseOf(seat, 'type', {
+      signingIn: (): ReactNode => show()
+    }).orElse(null),
+    whenSignedOut: show => unions.caseOf(seat, 'type', {
+      signedOut: (): ReactNode => show({justNow: false}),
+      justSignedOut: (): ReactNode => show({justNow: true}),
+      signingIn: (): ReactNode => null,
+      signedIn: (): ReactNode => not(hydrated) && show({justNow: false})
+    }),
     leavesForLichess: keep => signIn.leaves({lichess, returnTo, from, keep})
       .map(address => page.location.assign(address)),
     signsOut: () => signIn.signsOut(lichess),
     signsOutOfBoth: () => {
       signIn.signsOutToLeave(lichess).onComplete(() => page.location.assign(`${lichess}/logout`));
     }
-  }), [from, hydrated, justSignedOut, lichess, page, returnTo, signIn, signedIn, signingIn]);
+  }), [from, hydrated, lichess, page, returnTo, seat, signIn]);
   return <ThePlayer.Provider value={thePlayer}>{children}</ThePlayer.Provider>;
 };
