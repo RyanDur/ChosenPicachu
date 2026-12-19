@@ -24,8 +24,9 @@
   anchor-name: --chess-board;
   min-inline-size: 0;
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  padding: var(--frame);
+  grid-template: repeat(8, var(--whole-pixel-square)) / repeat(8, var(--whole-pixel-square));
+  place-content: center;
+  aspect-ratio: 1;
 
   &::before {
     content: '';
