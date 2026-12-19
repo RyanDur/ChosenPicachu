@@ -57,47 +57,45 @@
   }
 
   @media (orientation: landscape) {
-    @container chess-club (width >= 60rem) {
-      --beside: var(--base-x-4);
-      --card-room: 32rem;
-      --card-track: calc(var(--card-room) + var(--beside));
+    --beside: var(--base-x-4);
+    --card-room: 32rem;
+    --card-track: calc(var(--card-room) + var(--beside));
 
-      grid-template-columns: minmax(0, var(--flank)) var(--board-tracks) var(--card-track) minmax(0, var(--flank));
+    grid-template-columns: minmax(0, var(--flank)) var(--board-tracks) var(--card-track) minmax(0, var(--flank));
+
+    .moves-card {
+      contain: size;
+      grid-area: 1 / board-end / span 2;
+      justify-self: start;
+      inline-size: var(--card-room);
+      margin-inline-start: var(--beside);
+    }
+
+    &.moves-card-away {
+      --card-track: 0px;
 
       .moves-card {
-        contain: size;
-        grid-area: 1 / board-end / span 2;
-        justify-self: start;
-        inline-size: var(--card-room);
-        margin-inline-start: var(--beside);
+        display: flex;
+        visibility: hidden;
       }
+    }
 
-      &.moves-card-away {
-        --card-track: 0px;
+    .pushed-last & .moves-card { transition: visibility 0.3s; }
+  }
 
-        .moves-card {
-          display: flex;
-          visibility: hidden;
-        }
-      }
+  @media (--phone-sideways), (orientation: landscape) and (height <= 500px) {
+    --board-chrome: 7.6rem;
+    --beside: var(--base-x-2);
+    --card-room: calc(100cqw - var(--base-x-2) * 2 - var(--beside) - var(--board-with-details));
+    --card-track: minmax(0, 1fr);
 
-      .pushed-last & .moves-card { transition: visibility 0.3s; }
+    grid-template-columns: var(--board-tracks) var(--card-track);
 
-      @media (height <= 500px) {
-        --board-chrome: 7.6rem;
-        --beside: var(--base-x-2);
-        --card-room: calc(100cqw - var(--base-x-2) * 2 - var(--beside) - var(--board-with-details));
-        --card-track: minmax(0, 1fr);
+    &.moves-card-away { --card-track: minmax(0, 0fr); }
 
-        grid-template-columns: var(--board-tracks) var(--card-track);
-        grid-template-rows: auto 1fr;
-
-        &.moves-card-away { --card-track: minmax(0, 0fr); }
-
-        .chess-board { align-self: start; }
-
-        .moves-card { contain: inline-size; }
-      }
+    .moves-card {
+      grid-row: 2;
+      overflow-y: auto;
     }
   }
 }
