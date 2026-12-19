@@ -1,4 +1,5 @@
 import {has, is, maybe, Maybe, not} from '@ryandur/sand';
+import {unions} from '@components/unions';
 import {arbiter} from './arbiter';
 import {check} from './check';
 import {Kind, Piece, pieces} from './pieces';
@@ -49,10 +50,9 @@ const whichOne = (from: Square, others: readonly Square[]): string => {
   return others.every(other => rankOf(other) !== rankOf(from)) ? rankOf(from) : from;
 };
 
-const whereFrom = (placed: Placement, piece: Piece, move: Move): string => {
-  if (piece.kind === 'pawn') return takes(placed, move) ? fileOf(move.from) : '';
-  return whichOne(move.from, likePiecesFor(placed, piece, move));
-};
+const whereFrom = (placed: Placement, piece: Piece, move: Move): string =>
+  unions.someCaseOf(piece, 'kind', {pawn: (): string => takes(placed, move) ? fileOf(move.from) : ''})
+    .either(pawnsFile => pawnsFile, () => whichOne(move.from, likePiecesFor(placed, piece, move)));
 
 const threatAfter = (placed: Placement, {side}: Piece, move: Move): Maybe<Threat> =>
   maybe({placed: placement.moved(placed, move), turn: pieces.otherSide(side)},
