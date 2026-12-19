@@ -25,6 +25,25 @@ describe('a popover in the test page', () => {
     expect(popover.matches(':popover-open')).toBe(false);
   });
 
+  test('should be visible once shown, after it was found hidden', () => {
+    const popover = aPopover();
+    expect(popover).not.toBeVisible();
+
+    popover.showPopover();
+
+    expect(popover).toBeVisible();
+  });
+
+  test('should be hidden once hidden, after it was found visible', () => {
+    const popover = aPopover();
+    popover.showPopover();
+    expect(popover).toBeVisible();
+
+    popover.hidePopover();
+
+    expect(popover).not.toBeVisible();
+  });
+
   test('should refuse to show an element that is not a popover', () => {
     const plain = document.createElement('section');
     document.body.append(plain);
