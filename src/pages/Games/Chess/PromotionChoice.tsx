@@ -1,7 +1,8 @@
 import {FC, SyntheticEvent} from 'react';
+import {Modal} from '@components/Modal';
 import {game, pieces} from './model';
 import {useChessGame} from './Context';
-import {ChessQuestion} from './ChessQuestion';
+import {chessQuestionLook} from './chessQuestionLook';
 import './PromotionChoice.css';
 
 type PromotionChoiceProps = {
@@ -12,7 +13,7 @@ type PromotionChoiceProps = {
 export const PromotionChoice: FC<PromotionChoiceProps> = ({id, onClose}) => {
   const {dispatch} = useChessGame();
   const asked = `${id}-asked`;
-  return <ChessQuestion id={id} aria-labelledby={asked} onClose={onClose}>
+  return <Modal id={id} className={chessQuestionLook} aria-labelledby={asked} onClose={onClose}>
     <fieldset className="chess-promotions borderless">
       <legend className="chess-promotions-asked">
         <h2 className="serif sub-title bold" id={asked}>The pawn becomes a</h2>
@@ -26,5 +27,5 @@ export const PromotionChoice: FC<PromotionChoiceProps> = ({id, onClose}) => {
     </fieldset>
     <button type="button" className="chess-taken-back club-linked unfilled borderless rounded-corners paragraph attentive reachable"
       commandfor={id} command="close">Take the move back</button>
-  </ChessQuestion>;
+  </Modal>;
 };
