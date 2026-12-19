@@ -1,9 +1,10 @@
+import {maybe} from '@ryandur/sand';
 import {position} from '../position';
 import {pieces} from '../pieces';
 import {Rank, Square, squares} from '../squares';
 
 const standingOn = (square: Square): string =>
-  position.on(position.starting, square).whenOccupied(pieces.named) ?? 'empty';
+  maybe(position.on(position.starting, square).whenOccupied(pieces.named)).orElse('empty');
 
 const alongRank = (rank: Rank): readonly string[] => squares.onRank(rank).map(standingOn);
 
