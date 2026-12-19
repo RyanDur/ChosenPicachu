@@ -113,6 +113,7 @@ const leavesTheAccessUnanswered = (): void =>
 const opensTheAccount = async (name = 'Ryan_D'): Promise<void> =>
   userEvent.click(await player(name));
 
+// jsdom opens no popover from its popovertarget button, so the menu stays hidden here; the journeys press it open
 const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
