@@ -1,6 +1,6 @@
 import {render, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {createElement} from 'react';
+import {createElement, ReactNode} from 'react';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {keptGames, KeptGame} from '../kept';
@@ -14,12 +14,14 @@ const fourMoves: KeptGame = {
   ending: {type: 'resigned', side: 'white'}
 };
 
-const opens = (address: string, kept: KeptGame): void => {
+const opens = (address: string, kept: KeptGame, ...rooms: readonly ReactNode[]): void => {
   keptGames.writeTo(window, kept);
-  render(createElement(TestApp, {at: `${Paths.games}?games-board=${kept.id}${address}`}));
+  render(createElement(TestApp, {at: `${Paths.games}?games-board=${kept.id}${address}`}, ...rooms));
 };
 
 const opensFinished = (address = ''): void => opens(address, fourMoves);
+
+const opensFinishedAmong = (...rooms: readonly ReactNode[]): void => opens('', fourMoves, ...rooms);
 
 const opensUnfinished = (address = ''): void => opens(address, {...fourMoves, ending: undefined});
 
@@ -44,8 +46,25 @@ const marker = async (): Promise<HTMLElement> => within(await card()).findByRole
 
 const controlsIfAny = (): HTMLElement | null => screen.queryByRole('group', {name: 'Go back through the game'});
 
+const longerThanTheStepsTakeToBeStill = 400;
+
+// a press moves the router at once and React draws it later, so the steps become still in between
+const stepsAreStillDuringThePressOf = (words: string): void => {
+  const pressed = ({target}: MouseEvent): void => {
+    if (target instanceof Element && target.textContent === words) {
+      vi.advanceTimersByTime(longerThanTheStepsTakeToBeStill);
+    }
+  };
+  window.addEventListener('click', pressed);
+  onTestFinished(() => window.removeEventListener('click', pressed));
+};
+
+const replacesTheAddressInPlace = async (): Promise<void> =>
+  userEvent.click(screen.getByRole('button', {name: 'replace the address'}));
+
 const address = (): string | null => screen.getByLabelText('url search').textContent;
 
 export const chessReplay = {
-  opensFinished, opensUnfinished, title, arrow, presses, pressesMove, marked, says, marker, controlsIfAny, address
+  opensFinished, opensFinishedAmong, opensUnfinished, stepsAreStillDuringThePressOf, replacesTheAddressInPlace,
+  title, arrow, presses, pressesMove, marked, says, marker, controlsIfAny, address
 };

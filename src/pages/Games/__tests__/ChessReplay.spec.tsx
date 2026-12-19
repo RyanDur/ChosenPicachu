@@ -1,9 +1,34 @@
+import {FC} from 'react';
 import {waitFor} from '@testing-library/react';
+import {Route, useLocation, useNavigate} from 'react-router';
+import {Paths} from '@navigation';
+import {GalleryPaths} from '@pages/Gallery';
+import {appAddress} from '@__test_support/address';
+import {site} from '@pages/__test_support/site';
+import {GamesPage} from '../GamesPage';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
 
 const longerThanAStepSettles = 400;
+
+const gallery = `${Paths.artGallery}${GalleryPaths.home}`;
+
+type LaterPage = {readonly loaded: Promise<{element: string}>; readonly loads: () => void};
+
+const laterPage = (): LaterPage => {
+  let loads = (): void => undefined;
+  const loaded = new Promise<{element: string}>(resolve => {
+    loads = () => resolve({element: 'the gallery'});
+  });
+  return {loaded, loads: () => loads()};
+};
+
+const ReplacedInPlace: FC = () => {
+  const {search} = useLocation();
+  const navigate = useNavigate();
+  return <button type="button" onClick={() => void navigate({search}, {replace: true})}>replace the address</button>;
+};
 
 describe('going back through a finished game', () => {
   afterEach(() => window.localStorage.clear());
@@ -145,7 +170,10 @@ describe('going back through a finished game', () => {
 });
 
 describe('the address of a move', () => {
-  afterEach(() => window.localStorage.clear());
+  afterEach(() => {
+    vi.useRealTimers();
+    window.localStorage.clear();
+  });
 
   test('should open the game at that move', async () => {
     chessReplay.opensFinished('&games-move=1');
@@ -205,6 +233,45 @@ describe('the address of a move', () => {
     await new Promise(settled => setTimeout(settled, longerThanAStepSettles));
 
     expect(chessReplay.address()).toBe('');
+  });
+
+  test('should not bring the players back from a page that is still loading', async () => {
+    vi.useFakeTimers({shouldAdvanceTime: true, toFake: ['setTimeout', 'clearTimeout']});
+    const later = laterPage();
+    chessReplay.opensFinishedAmong(
+      <Route key="games" path={Paths.games} element={<GamesPage/>}/>,
+      <Route key="gallery" path={gallery} lazy={() => later.loaded}/>
+    );
+    await chessReplay.presses('Back one move');
+    chessReplay.stepsAreStillDuringThePressOf('Gallery');
+
+    await site.followRail('Gallery');
+    later.loads();
+
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(gallery));
+  });
+
+  test('should not bring the players back from an address they have already gone to', async () => {
+    vi.useFakeTimers({shouldAdvanceTime: true, toFake: ['setTimeout', 'clearTimeout']});
+    chessReplay.opensFinished();
+    await chessReplay.presses('Back one move');
+    chessReplay.stepsAreStillDuringThePressOf('Back to the dashboard');
+
+    await chessBoard.followFromTheMenu('Back to the dashboard');
+
+    expect(await chessDashboard.part('Play')).toBeVisible();
+    expect(chessReplay.address()).toBe('');
+  });
+
+  test('should still be written when the address is replaced in place as the steps become still', async () => {
+    vi.useFakeTimers({shouldAdvanceTime: true, toFake: ['setTimeout', 'clearTimeout']});
+    chessReplay.opensFinishedAmong(<Route path={Paths.games} element={<><GamesPage/><ReplacedInPlace/></>}/>);
+    await chessReplay.presses('Back one move');
+    chessReplay.stepsAreStillDuringThePressOf('replace the address');
+
+    await chessReplay.replacesTheAddressInPlace();
+
+    await waitFor(() => expect(chessReplay.address()).toBe('?games-board=finished&games-move=3'));
   });
 
   test('should stay behind when the players play again', async () => {
