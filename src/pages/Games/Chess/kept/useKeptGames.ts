@@ -7,7 +7,7 @@ type SaidOfTheShelf = {readonly noneKept: string; readonly someKept: string; rea
 
 type ShelfRead = Shelf & {readonly saying: (said: SaidOfTheShelf) => string};
 
-type KeptGames = Pick<TheShelf, 'keep' | 'onPlayedElsewhere'> & {
+type KeptGames = Pick<TheShelf, 'keep' | 'remove' | 'onPlayedElsewhere'> & {
   readonly gameOn: (id: string) => Maybe<KeptGame>;
   readonly isKept: (id: string) => boolean;
   readonly whenRead: (show: (shelf: ShelfRead) => ReactElement) => ReactElement | null;
@@ -16,10 +16,11 @@ type KeptGames = Pick<TheShelf, 'keep' | 'onPlayedElsewhere'> & {
 const nothingKept: Shelf = {games: [], unreadable: []};
 
 export const useKeptGames = (): KeptGames => {
-  const {read, keep, onPlayedElsewhere} = useContext(TheShelf);
+  const {read, keep, remove, onPlayedElsewhere} = useContext(TheShelf);
   const {games} = read.map(found => found.orElse(nothingKept)).orElse(nothingKept);
   return {
     keep,
+    remove,
     onPlayedElsewhere,
     gameOn: id => maybe(games.find(kept => kept.id === id)),
     isKept: id => has(games.filter(kept => kept.id === id)),
