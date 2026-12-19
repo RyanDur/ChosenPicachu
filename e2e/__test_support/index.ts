@@ -40,7 +40,7 @@ export {whatCardAWears, type Worn} from './trap';
 export {pressTab, tabsTo} from './keyboard';
 export {seedRandom} from './random';
 export {terms} from './terms';
-export {arrivalPatience} from './patience';
+export {arrivalPatience, assertionPatience} from './patience';
 export {menuBeside, type MenuStep} from './menu-beside';
 export {bannerWindowsEdge} from './banner-windows-edge';
 export {dialogExhibit, type OpenedWith, type ClosedBy} from './dialog-exhibit';
