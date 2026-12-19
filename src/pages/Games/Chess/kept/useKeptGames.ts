@@ -26,7 +26,7 @@ export const useKeptGames = (): KeptGames => {
     whenRead: show => read.map(found => show({
       ...found.orElse(nothingKept),
       saying: ({noneKept, someKept, blocked}) =>
-        found.either(shelf => empty(shelf.games) ? noneKept : someKept, () => blocked)
+        found.either(shelf => empty(shelf.games) && empty(shelf.unreadable) ? noneKept : someKept, () => blocked)
     })).orNull()
   };
 };

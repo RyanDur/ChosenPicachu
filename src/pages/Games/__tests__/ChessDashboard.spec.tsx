@@ -137,6 +137,15 @@ describe('the chess dashboard', () => {
     expect(await chessDashboard.says('One kept game could not be read, so it is not listed.')).toBeVisible();
   });
 
+  test('should not say that no games are kept when it cannot read the one there is', async () => {
+    window.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
+    open();
+
+    expect(await chessDashboard.says(
+      'Games kept in this browser. Everyone who uses this browser can see them.'
+    )).toBeVisible();
+  });
+
   test('should count the kept games it cannot read', async () => {
     window.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
     window.localStorage.setItem(keptGames.keyOf('odd'), '{}');
