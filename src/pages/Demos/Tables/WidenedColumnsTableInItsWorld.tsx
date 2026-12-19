@@ -1,4 +1,4 @@
-import {Explainer} from '@components/Explainer';
+import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
 import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';

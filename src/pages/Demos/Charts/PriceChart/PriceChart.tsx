@@ -1,4 +1,4 @@
-import {Explainer} from '@components/Explainer';
+import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useId} from 'react';
 import {maybe, notEmpty} from '@ryandur/sand';
 import {loadingLook} from '@components/Loading';
