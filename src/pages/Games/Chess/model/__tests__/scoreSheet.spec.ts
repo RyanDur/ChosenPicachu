@@ -10,12 +10,12 @@ describe('the rows of the score sheet', () => {
 
   test('should hold White’s move alone until Black has moved', () => {
     expect(scoreSheet.rowsOf([{from: 'e2', to: 'e4'}]))
-      .toEqual([{number: '1.', white: {notation: 'e4', words: 'pawn to e4'}}]);
+      .toEqual([{moveNumber: '1.', white: {notation: 'e4', words: 'pawn to e4'}}]);
   });
 
   test('should hold White’s move and Black’s side by side', () => {
     expect(scoreSheet.rowsOf(twoMoves)).toEqual([{
-      number: '1.',
+      moveNumber: '1.',
       white: {notation: 'Nf3', words: 'knight to f3'},
       black: {notation: 'e5', words: 'pawn to e5'}
     }]);
@@ -23,7 +23,7 @@ describe('the rows of the score sheet', () => {
 
   test('should write each move from where the pieces stood before it', () => {
     expect(scoreSheet.rowsOf([...twoMoves, {from: 'f3', to: 'e5'}])[1])
-      .toEqual({number: '2.', white: {notation: 'Nxe5', words: 'knight on f3 takes on e5'}});
+      .toEqual({moveNumber: '2.', white: {notation: 'Nxe5', words: 'knight on f3 takes on e5'}});
   });
 });
 

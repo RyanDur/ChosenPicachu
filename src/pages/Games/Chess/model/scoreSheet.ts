@@ -7,7 +7,7 @@ import {Square} from './squares';
 
 type WrittenMove = {readonly notation: string; readonly words: string};
 
-type Row = {readonly number: string; readonly white: WrittenMove; readonly black?: WrittenMove};
+type Row = {readonly moveNumber: string; readonly white: WrittenMove; readonly black?: WrittenMove};
 
 type Sheet = {readonly placed: Placement; readonly written: readonly WrittenMove[]};
 
@@ -49,7 +49,7 @@ const whichOne = (from: Square, others: readonly Square[]): string => {
   return others.every(other => rankOf(other) !== rankOf(from)) ? rankOf(from) : from;
 };
 
-const cameFrom = (placed: Placement, piece: Piece, move: Move): string => {
+const whereFrom = (placed: Placement, piece: Piece, move: Move): string => {
   if (piece.kind === 'pawn') return takes(placed, move) ? fileOf(move.from) : '';
   return whichOne(move.from, likePiecesFor(placed, piece, move));
 };
@@ -62,22 +62,22 @@ const threatAfter = (placed: Placement, {side}: Piece, move: Move): Maybe<Threat
 const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => ({
   ...move,
   kind: piece.kind,
-  cameFrom: cameFrom(placed, piece, move),
+  cameFrom: whereFrom(placed, piece, move),
   takes: takes(placed, move),
   threat: threatAfter(placed, piece, move)
 });
 
-const notationOf = ({kind, cameFrom: origin, takes: taking, to, threat}: MoveReading): string => [
+const notationOf = ({kind, cameFrom, takes: taking, to, threat}: MoveReading): string => [
   letters[kind],
-  origin,
+  cameFrom,
   taking ? 'x' : '',
   to,
   threat.map(given => threatMarks[given]).orElse('')
 ].join('');
 
-const wordsOf = ({kind, cameFrom: origin, takes: taking, from, to, threat}: MoveReading): string => [
+const wordsOf = ({kind, cameFrom, takes: taking, from, to, threat}: MoveReading): string => [
   kind,
-  is(origin) || taking ? ` on ${from}` : '',
+  is(cameFrom) || taking ? ` on ${from}` : '',
   taking ? ' takes on ' : ' to ',
   to,
   threat.map(given => `, ${given}`).orElse('')
@@ -99,7 +99,7 @@ const rowsOf = (moves: readonly Move[]): readonly Row[] => {
   const sheet = moves.reduce(withTheMove, blank);
   return sheet.written
     .filter((_white, at) => at % 2 === 0)
-    .map((white, at) => ({number: `${at + 1}.`, white, black: sheet.written[at * 2 + 1]}));
+    .map((white, at) => ({moveNumber: `${at + 1}.`, white, black: sheet.written[at * 2 + 1]}));
 };
 
 export const scoreSheet = {rowsOf, written};
