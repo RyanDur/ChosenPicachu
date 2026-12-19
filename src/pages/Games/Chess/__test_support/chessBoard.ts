@@ -73,10 +73,9 @@ const pressAndSlideOff = async (name: string): Promise<void> => {
   await userEvent.pointer({keys: '[/MouseLeft]', target: await found()});
 };
 
-const menuItems = async (): Promise<HTMLElement[]> =>
-  within(within(await gameFound()).getByLabelText('Game')).queryAllByRole('button', {hidden: true});
-
-const menuOffers = async (): Promise<(string | null)[]> => (await menuItems()).map(item => item.textContent);
+const menuOffers = async (): Promise<(string | null)[]> =>
+  within(within(await gameFound()).getByLabelText('Game')).getAllByRole('listitem', {hidden: true})
+    .map(entry => entry.textContent);
 
 const chooseFromTheMenu = async (choice: string): Promise<void> => {
   const played = within(await gameFound());
