@@ -333,7 +333,7 @@ describe('the chess board', () => {
 
     await chessBoard.press('e7');
 
-    expect(await chessBoard.heard()).toBe('That piece is Black’s, and it is White’s move.');
+    expect(await chessBoard.heard()).toBe('Black pawn, e7. That piece is Black’s, and it is White’s move.');
   });
 
   test('should give no reason until a press is turned away', async () => {

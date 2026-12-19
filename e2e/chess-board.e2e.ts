@@ -269,7 +269,7 @@ test('a player who presses the other side’s piece reads why it was turned away
   await game.getByRole('button', {name: 'e7, black pawn'}).click();
 
   await expect(game.getByRole('paragraph').filter({hasText: reason})).toBeVisible();
-  await expect(game.getByRole('status')).toHaveText(reason);
+  await expect(game.getByRole('status')).toHaveText(`Black pawn, e7. ${reason}`);
   await game.getByRole('button', {name: 'e2, white pawn'}).click();
   await expect(game.getByRole('button', {name: 'e2, white pawn, picked up'})).toBeVisible();
   await expect(game.getByText(reason)).toHaveCount(0);
@@ -299,7 +299,7 @@ test('a player whose rook is blocked reads how a rook moves, and still holds it'
   await game.getByRole('button', {name: 'a3, empty'}).click();
 
   await expect(game.getByRole('paragraph').filter({hasText: reason})).toBeVisible();
-  await expect(game.getByRole('status')).toHaveText(reason);
+  await expect(game.getByRole('status')).toHaveText(`a3. ${reason}`);
   await expect(game.getByRole('button', {name: 'a1, white rook, picked up'})).toBeVisible();
   await expect(game.getByRole('button', {name: 'a3, empty'})).toBeVisible();
 });
