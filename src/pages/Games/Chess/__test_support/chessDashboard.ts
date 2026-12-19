@@ -17,6 +17,8 @@ const cards = async (): Promise<HTMLElement[]> =>
 const pictures = async (): Promise<string[]> =>
   within(await boards()).getAllByRole('img').map(picture => computeAccessibleName(picture));
 
+const linkOfTheFirst = async (): Promise<HTMLElement> => within((await cards())[0]).getByRole('link');
+
 const continuesTheFirst = async (): Promise<void> =>
   userEvent.click(within((await cards())[0]).getByRole('link', {name: 'Continue'}));
 
@@ -30,4 +32,4 @@ const tagsOfTheFirst = async (): Promise<(string | null)[]> =>
 const hasNoBoards = (): boolean => not(screen.queryAllByRole('list', {name: 'Boards'}).length);
 
 export const chessDashboard = {part, says, starts, cards, pictures, continuesTheFirst, viewsTheFirst, tagsOfTheFirst,
-  hasNoBoards};
+  linkOfTheFirst, hasNoBoards};
