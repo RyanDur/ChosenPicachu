@@ -1,7 +1,7 @@
 import {FC, SyntheticEvent} from 'react';
 import {has, maybe, not, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {NotKept, useKeptGames} from './kept';
+import {StorageRefusal, useKeptGames} from './kept';
 import {removals, useRemoval} from './removal';
 import {StillGame} from './Context';
 import {KeptBoard} from './KeptBoard';
@@ -28,7 +28,9 @@ export const KeptBoards: FC = () => {
   const removesTheGame = (event: SyntheticEvent<HTMLElement>): void => {
     event.preventDefault();
     const boards = event.currentTarget;
-    unions.someCaseOf(removal, 'type', {asking: ({id}): Result<void, NotKept> => remove(id)}).map(result => result.either(
+    unions.someCaseOf(removal, 'type', {
+      asking: ({id}): Result<void, StorageRefusal> => remove(id)
+    }).map(result => result.either(
       () => {
         maybe(boards.querySelector('h3')).map(boardsHeading => boardsHeading.focus());
         dispatch(removals.removed());

@@ -4,7 +4,7 @@ import {Game, squares} from '../model';
 
 export type KeptGame = Pick<Game, 'moves' | 'ending'> & {readonly id: string; readonly lastPlayed: number};
 
-export type NotKept = 'blocked' | 'full' | 'removed';
+export type StorageRefusal = 'blocked' | 'full';
 
 export type Shelf = {readonly games: readonly KeptGame[]; readonly unreadable: readonly string[]};
 
@@ -54,16 +54,16 @@ const shelved = (entries: readonly Entry[]): Shelf => ({
   unreadable: entries.filter(({game}) => game.map(() => false).orElse(true)).map(({id}) => id)
 });
 
-const readFrom = (browser: Browser): Result<Shelf, NotKept> =>
-  tryCatch(() => shelved(entriesIn(browser)), (): NotKept => 'blocked');
+const readFrom = (browser: Browser): Result<Shelf, StorageRefusal> =>
+  tryCatch(() => shelved(entriesIn(browser)), (): StorageRefusal => 'blocked');
 
-const whyNotKept = (thrown: unknown): NotKept =>
+const whyNotKept = (thrown: unknown): StorageRefusal =>
   thrown instanceof DOMException && thrown.name === 'QuotaExceededError' ? 'full' : 'blocked';
 
-const writeTo = (browser: Browser, {id, ...game}: KeptGame): Result<void, NotKept> =>
+const writeTo = (browser: Browser, {id, ...game}: KeptGame): Result<void, StorageRefusal> =>
   tryCatch(() => browser.localStorage.setItem(keyOf(id), JSON.stringify(game)), whyNotKept);
 
-const removeFrom = (browser: Browser, id: string): Result<void, NotKept> =>
-  tryCatch(() => browser.localStorage.removeItem(keyOf(id)), (): NotKept => 'blocked');
+const removeFrom = (browser: Browser, id: string): Result<void, StorageRefusal> =>
+  tryCatch(() => browser.localStorage.removeItem(keyOf(id)), (): StorageRefusal => 'blocked');
 
 export const keptGames = {keyOf, readFrom, writeTo, removeFrom};
