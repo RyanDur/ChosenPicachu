@@ -5,6 +5,7 @@ const phrases: Record<HTTPError, string> = {
   [HTTPError.SERVER_ERROR]: 'is having trouble',
   [HTTPError.FORBIDDEN]: 'turned the request away',
   [HTTPError.NOT_FOUND]: 'has nothing at that address',
+  [HTTPError.TOO_MANY_REQUESTS]: 'is busy',
   [HTTPError.CANNOT_DECODE]: 'sent something unreadable',
   [HTTPError.JSON_BODY_ERROR]: 'sent something unreadable',
   [HTTPError.UNKNOWN]: 'failed'
