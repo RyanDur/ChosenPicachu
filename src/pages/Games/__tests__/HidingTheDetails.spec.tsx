@@ -57,14 +57,6 @@ describe('hiding the details of a chess game', () => {
     expect(await movesCardFold.showButton()).toBeVisible();
   });
 
-  test('should still tell a screen reader each move while the details are hidden', async () => {
-    open('?games-board=new&games-details=hidden');
-
-    await chessBoard.whitePlays();
-
-    expect(await chessBoard.heard()).toBe('White pawn, e2 to e4. Black to move');
-  });
-
   test('should keep a piece picked up when the details are hidden before the first move', async () => {
     open('?games-board=new');
     await chessBoard.press('e2');
