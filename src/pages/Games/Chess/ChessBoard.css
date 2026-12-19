@@ -16,6 +16,7 @@
 
 .chess-board {
   position: relative;
+  isolation: isolate;
   min-inline-size: 0;
   display: grid;
   grid-template-columns: repeat(8, 1fr);
