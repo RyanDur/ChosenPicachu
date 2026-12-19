@@ -428,7 +428,7 @@ describe('playing a finished game through', () => {
 
     await chessBoard.found();
 
-    expect(chessReplay.playThroughIfAny()).toBeNull();
+    expect(await chessReplay.playThroughIfAny()).toBeNull();
   });
 
   test('should not be offered for a game that ended before any move', async () => {
@@ -436,7 +436,7 @@ describe('playing a finished game through', () => {
 
     await chessBoard.found();
 
-    expect(chessReplay.playThroughIfAny()).toBeNull();
+    expect(await chessReplay.playThroughIfAny()).toBeNull();
   });
 
   test('should offer to stop while the moves play', async () => {

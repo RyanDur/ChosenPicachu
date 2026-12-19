@@ -116,3 +116,11 @@ test('the moves stop when another tab changes the game', async ({page, context})
   await expect(heading(page)).toHaveText(/of 150$/);
   await expect(control(page, 'Play it through from here')).toBeVisible();
 });
+
+test('players at a desk find one set of steps and one play button, in the Moves card', async ({page}) => {
+  await finishedChessGame.opens(page, 6);
+
+  await expect(page.getByRole('button', {name: 'Back one move', exact: true})).toHaveCount(1);
+  await expect(page.getByRole('button', {name: /^Play it through/})).toHaveCount(1);
+  await expect(control(page, 'Play it through from here')).toBeVisible();
+});

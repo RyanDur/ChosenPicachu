@@ -1,6 +1,5 @@
-import {FC, SyntheticEvent, useEffect, useRef} from 'react';
+import {FC, useEffect, useRef} from 'react';
 import {has, maybe} from '@ryandur/sand';
-import {usePagePaints} from '@page';
 import {BackThroughTheGame} from './BackThroughTheGame';
 import {useChessGame} from './Context';
 import {GameMenu} from './GameMenu';
@@ -11,23 +10,14 @@ import './MovesCard.css';
 
 export const MovesCard: FC = () => {
   const {played, movesWhenLastPlayedHere, reading, moveShown, playing, notKeptSaid} = useChessGame();
-  const paints = usePagePaints();
   const movesCard = useRef<HTMLElement>(null);
 
   useEffect(() => {
     maybe(playing ? movesCard.current : undefined).map(card => movesInTheList.bringsIntoView(card, moveShown));
   }, [playing, moveShown]);
 
-  const followsTheStep = ({currentTarget: card, target}: SyntheticEvent<HTMLElement>): void => {
-    maybe(target instanceof Element ? target : undefined)
-      .mBind(pressed => maybe(pressed.closest('.move-slider, .move-arrow')))
-      .mBind(control =>
-        maybe(control instanceof HTMLInputElement || control instanceof HTMLButtonElement ? control : undefined))
-      .map(({value}) =>
-        paints.requestAnimationFrame(() => movesInTheList.bringsIntoView(card, Number(value))));
-  };
   return <section ref={movesCard} id={movesCardId} className="moves-card card club-outlined rounded-corners"
-    aria-labelledby="chess-moves-name" onClick={followsTheStep} onChange={followsTheStep}>
+    aria-labelledby="chess-moves-name">
     <header className="moves-card-head">
       <h3><span id="chess-moves-name" className="serif sub-title bold">Moves</span>{reading.hasEnded() &&
         <> <span className="paragraph muted-ink">{moveShown} of {played.moves.length}</span></>}</h3>

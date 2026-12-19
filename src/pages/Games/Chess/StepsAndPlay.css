@@ -1,0 +1,13 @@
+.move-arrow {
+  display: grid;
+  place-items: center;
+  block-size: 3rem;
+}
+
+.move-arrow-drawn { inline-size: var(--base-x-2); }
+
+.play-through {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding-inline: var(--base-x-0_75);
+}
