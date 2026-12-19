@@ -145,6 +145,49 @@ describe('signing in with Lichess', () => {
     await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
   });
 
+  describe('when Lichess is slow', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    test('should say Lichess did not answer after ten seconds', async () => {
+      signIn.keepsThePlayerWaiting();
+      const left = await signIn.leaves(Paths.games);
+      heldClock.hold();
+
+      signIn.comesBack(left, {code: 'given'});
+      await heldClock.moves(10_000);
+
+      expect(await signIn.says('Lichess did not answer, so you are still signed out. Try again in a minute.'))
+        .toBeVisible();
+    });
+
+    test('should take back the access when Lichess gives no name after ten seconds', async () => {
+      const taken = signIn.accessTaken();
+      signIn.keepsTheNameBack();
+      const left = await signIn.leaves(Paths.games);
+      heldClock.hold();
+
+      signIn.comesBack(left, {code: 'given'});
+      await heldClock.moves(10_000);
+
+      await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
+    });
+
+    test('should say Lichess did not answer when it gives no name after ten seconds', async () => {
+      signIn.accessTaken();
+      signIn.keepsTheNameBack();
+      const left = await signIn.leaves(Paths.games);
+      heldClock.hold();
+
+      signIn.comesBack(left, {code: 'given'});
+      await heldClock.moves(10_000);
+
+      expect(await signIn.says('Lichess did not answer, so you are still signed out. Try again in a minute.'))
+        .toBeVisible();
+    });
+  });
+
   test('should stay on the page when the browser keeps nothing', async () => {
     const {leftFor} = signIn.gamesAt(Paths.games, signIn.keepsNothing);
     await signIn.opens();

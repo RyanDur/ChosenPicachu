@@ -28,7 +28,15 @@ const reasons: Partial<Record<HTTPError, NotSignedIn>> = {
 
 const whyNot = (error: HTTPError): NotSignedIn => maybe(reasons[error]).orElse('refused');
 
+const patienceWhenSigningIn = 10_000;
+
 const patienceWhenLeaving = 2000;
+
+const tiredOfWaitingAfter = (milliseconds: number): AbortSignal => {
+  const patience = new AbortController();
+  setTimeout(() => patience.abort(), milliseconds);
+  return patience.signal;
+};
 
 const bearing = (token: string) => ({headers: {authorization: `Bearer ${token}`}});
 
@@ -43,14 +51,11 @@ const signOut = (lichess: string, tokens: readonly string[], signal?: AbortSigna
   tokens.reduce((before, token) => before.mBind(() => takenBack(lichess, token, signal)),
     asyncSuccess<void, never>(undefined));
 
-const signOutToLeave = (lichess: string, tokens: readonly string[]): Result.Async<void, never> => {
-  const tiredOfWaiting = new AbortController();
-  setTimeout(() => tiredOfWaiting.abort(), patienceWhenLeaving);
-  return signOut(lichess, tokens, tiredOfWaiting.signal);
-};
+const signOutToLeave = (lichess: string, tokens: readonly string[]): Result.Async<void, never> =>
+  signOut(lichess, tokens, tiredOfWaitingAfter(patienceWhenLeaving));
 
-const nameOf = (lichess: string, token: string): Result.Async<string, HTTPError> =>
-  http.get<unknown>(`${lichess}/api/account`, bearing(token))
+const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<string, HTTPError> =>
+  http.get<unknown>(`${lichess}/api/account`, {...bearing(token), signal})
     .mBind(decoded.by(player))
     .map(({username}) => username)
     .or(error => {
@@ -58,13 +63,15 @@ const nameOf = (lichess: string, token: string): Result.Async<string, HTTPError>
       return asyncFailure<HTTPError, string>(error);
     });
 
-const signIn = ({lichess, code, secret, returnTo, now}: Approval): Result.Async<SignedIn, NotSignedIn> =>
-  http.postForm<unknown>(`${lichess}/api/token`, {
+const signIn = ({lichess, code, secret, returnTo, now}: Approval): Result.Async<SignedIn, NotSignedIn> => {
+  const signal = tiredOfWaitingAfter(patienceWhenSigningIn);
+  return http.postForm<unknown>(`${lichess}/api/token`, {
     grant_type: 'authorization_code', code, code_verifier: secret, redirect_uri: returnTo, client_id: clientId
-  })
+  }, {signal})
     .mBind(decoded.by(tokenGiven))
-    .mBind(({access_token: token, expires_in: seconds}) => nameOf(lichess, token)
+    .mBind(({access_token: token, expires_in: seconds}) => nameOf(lichess, token, signal)
       .map((name): SignedIn => ({token, name, ends: now + seconds * millisecondsInASecond})))
     .or(error => asyncFailure(whyNot(error)));
+};
 
 export const account = {signIn, signOut, signOutToLeave};

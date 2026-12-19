@@ -17,9 +17,9 @@ const formOf = (fields: Record<string, string>): string => new URLSearchParams(f
 export const http = {
   get: <T>(
     endpoint: string,
-    {cache, headers}: {cache?: RequestCache; headers?: RequestHeaders} = {}
+    {cache, headers, signal}: {cache?: RequestCache; headers?: RequestHeaders; signal?: AbortSignal} = {}
   ): Result.Async<T, HTTPError> =>
-    request(endpoint, 'GET', {cache, headers}).mBind(response =>
+    request(endpoint, 'GET', {cache, headers, signal}).mBind(response =>
       maybe(response, isOk).map(bodyResult)
         .orElse(fail(response))),
 
@@ -31,8 +31,12 @@ export const http = {
     request(endpoint, 'POST', {body, headers}).mBind(postAnswer),
 
   // sand's requesting writes every body as JSON
-  postForm: <T>(endpoint: string, fields: Record<string, string>): Result.Async<T, HTTPError> =>
-    asyncResult(fetch(endpoint, {method: 'POST', mode: 'cors', headers: formHeaders, body: formOf(fields)}))
+  postForm: <T>(
+    endpoint: string,
+    fields: Record<string, string>,
+    {signal}: {signal?: AbortSignal} = {}
+  ): Result.Async<T, HTTPError> =>
+    asyncResult(fetch(endpoint, {method: 'POST', mode: 'cors', headers: formHeaders, body: formOf(fields), signal}))
       .or(() => asyncFailure(HTTPError.NETWORK_ERROR))
       .mBind(postAnswer),
 
