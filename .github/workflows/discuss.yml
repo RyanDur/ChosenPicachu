@@ -85,6 +85,7 @@ jobs:
         run: |
           [ -n "$ANSWER" ] || { echo "::error::Claude Code ended without an answer"; exit 1; }
           echo "verdict=$(jq -r .verdict <<< "$ANSWER")" >> "$GITHUB_OUTPUT"
+          jq -r '"\(.verdict). \(.body)"' <<< "$ANSWER" >> "$GITHUB_STEP_SUMMARY"
 
   reply:
     needs: answer
@@ -97,7 +98,7 @@ jobs:
       FIRST: ${{ needs.answer.outputs.first }}
       ANSWER: ${{ needs.answer.outputs.answer }}
       VERDICT: ${{ needs.answer.outputs.verdict }}
-      LOG: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Answer in the thread
@@ -106,7 +107,7 @@ jobs:
           if [ -n "$ANSWER" ]; then
             body=$(jq -r '"\(.verdict). \(.body)"' <<< "$ANSWER")
           else
-            body="$VERDICT. GitHub held back the reasons because they looked like a secret. They are in [this run's log]($LOG)."
+            body="$VERDICT. GitHub held back the reasons because they looked like a secret. They are in [this run's summary]($RUN)."
           fi
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL/comments/$FIRST/replies" -f body="$body" > /dev/null
 
