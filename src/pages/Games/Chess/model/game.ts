@@ -2,7 +2,7 @@ import {maybe, Maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from './squares';
 import {pieces, Side} from './pieces';
-import {Move, OnASquare, Position, position} from './position';
+import {Move, OnASquare, Placement, placement} from './placement';
 
 export type Game = {readonly place: Square; readonly moves: readonly Move[]; readonly picked?: Square};
 
@@ -33,25 +33,25 @@ const changed = (played: Game, change: Change): Game => unions.caseOf(change, 't
     .orElse(played)
 });
 
-const positionAfter = (moves: readonly Move[]): Position => moves.reduce(position.moved, position.starting);
+const placementAfter = (moves: readonly Move[]): Placement => moves.reduce(placement.moved, placement.starting);
 
-const positionOf = (played: Game): Position => positionAfter(played.moves);
+const placementOf = (played: Game): Placement => placementAfter(played.moves);
 
 const turn = (played: Game): Side => played.moves.length % 2 === 0 ? 'white' : 'black';
 
-const sideOn = (placed: Position, square: Square): Maybe<Side> =>
-  position.pieceOn(placed, square).map(piece => piece.side);
+const sideOn = (placed: Placement, square: Square): Maybe<Side> =>
+  placement.pieceOn(placed, square).map(piece => piece.side);
 
-const sameSide = (placed: Position, one: Square, other: Square): boolean =>
+const sameSide = (placed: Placement, one: Square, other: Square): boolean =>
   sideOn(placed, one).and(sideOn(placed, other)).map(([first, second]) => first === second).orElse(false);
 
-const pressedHolding = (placed: Position, from: Square, square: Square): Change => {
+const pressedHolding = (placed: Placement, from: Square, square: Square): Change => {
   if (square === from) return letGo();
   return sameSide(placed, from, square) ? picked(square) : put({from, to: square});
 };
 
 const whatAPressDoes = (played: Game, square: Square): Change => {
-  const placed = positionOf(played);
+  const placed = placementOf(played);
   return maybe(played.picked).either(
     from => pressedHolding(placed, from, square),
     () => sideOn(placed, square).map(side => side === turn(played)).orElse(false) ? picked(square) : placeMoved(square)
@@ -65,7 +65,7 @@ const reduce = (played: Game, action: GameAction): Game => changed(played, union
 }));
 
 const on = (played: Game, square: Square): OnASquare => {
-  const onTheSquare = position.on(positionOf(played), square);
+  const onTheSquare = placement.on(placementOf(played), square);
   return {
     named: () => played.picked === square ? `${onTheSquare.named()}, picked up` : onTheSquare.named(),
     whenOccupied: onTheSquare.whenOccupied
@@ -77,11 +77,11 @@ const lastMove = (played: Game): Maybe<Move> => maybe(played.moves[played.moves.
 const toMove = (played: Game): string => `${pieces.sideNamed(turn(played))} to move`;
 
 const takingSaid = (played: Game, {to}: Move): string =>
-  position.pieceOn(positionAfter(played.moves.slice(0, -1)), to)
+  placement.pieceOn(placementAfter(played.moves.slice(0, -1)), to)
     .map(({kind}) => `, taking a ${kind}`)
     .orElse('');
 
-const moveSaid = (played: Game, {from, to}: Move): Maybe<string> => position.pieceOn(positionOf(played), to)
+const moveSaid = (played: Game, {from, to}: Move): Maybe<string> => placement.pieceOn(placementOf(played), to)
   .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${from} to ${to}${takingSaid(played, {from, to})}`);
 
 const heard = (played: Game): string => lastMove(played)
@@ -90,5 +90,5 @@ const heard = (played: Game): string => lastMove(played)
   .orElse('');
 
 export const game = {
-  start, reduce, position: positionOf, on, pressed, lastMove, turn, toMove, heard, placeMoved, letGo
+  start, reduce, placement: placementOf, on, pressed, lastMove, turn, toMove, heard, placeMoved, letGo
 };
