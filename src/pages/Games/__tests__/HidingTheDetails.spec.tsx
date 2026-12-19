@@ -2,31 +2,14 @@ import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {Page, ThePage} from '@page';
-import {GamesPage} from '../GamesPage';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {chessDetails} from '../Chess/__test_support/chessDetails';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
-
-const blockedPage: Page = {
-  addEventListener: () => undefined,
-  removeEventListener: () => undefined,
-  origin: '',
-  location: {search: ''},
-  get localStorage(): Storage {
-    throw new DOMException('The operation is insecure.', 'SecurityError');
-  }
-};
+import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
 
 const open = (query: string): void => {
   render(<TestApp at={`${Paths.games}${query}`}/>);
-};
-
-const openWithStorageBlocked = (): void => {
-  render(<TestApp at={Paths.games} cameFrom={Paths.home}>
-    <ThePage.Provider value={blockedPage}><GamesPage/></ThePage.Provider>
-  </TestApp>);
 };
 
 const whitePlays = async (): Promise<void> => {
@@ -103,7 +86,7 @@ describe('hiding the details of a chess game', () => {
   });
 
   test('should play on in a game the browser does not keep when the details are hidden', async () => {
-    openWithStorageBlocked();
+    openWithStorageBlocked(Paths.games);
     await chessDashboard.starts();
     await whitePlays();
 
@@ -113,7 +96,7 @@ describe('hiding the details of a chess game', () => {
   });
 
   test('should leave a game the browser does not keep on the board when Back shows the details again', async () => {
-    openWithStorageBlocked();
+    openWithStorageBlocked(Paths.games);
     await chessDashboard.starts();
     await whitePlays();
     await chessDetails.hides();
