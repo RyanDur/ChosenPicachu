@@ -36,8 +36,7 @@ export const BackThroughTheGame: FC = () => {
       return <button key={name} type="button" value={destination} aria-label={name} title={title}
         className="move-arrow card club-outlined club-dimmable rounded-corners attentive reachable"
         aria-disabled={destination === moveShown} onClick={() => goTo(destination)}>
-        <svg className="move-arrow-drawn" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-          strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={drawn}/></svg>
+        <svg className="move-arrow-drawn club-stroked" viewBox="0 0 24 24" aria-hidden="true"><path d={drawn}/></svg>
       </button>;
     })}
   </fieldset>;
