@@ -1,6 +1,11 @@
-import {expect} from '@playwright/test';
+import {expect, Locator} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {siteFrame} from './__test_support';
+
+const whiteMovesAPawn = async (game: Locator): Promise<void> => {
+  await game.getByRole('button', {name: 'e2, white pawn'}).click();
+  await game.getByRole('button', {name: 'e4, empty'}).click();
+};
 
 test('two players on the Games page see a board of sixty-four squares between them', async ({page}) => {
   await page.goto('games/');
@@ -73,4 +78,43 @@ test('a player moves a pawn with the keyboard alone', async ({page}) => {
 
   await expect(board.getByRole('button', {name: 'e4, white pawn', exact: true})).toBeFocused();
   await expect(board.getByRole('button', {name: 'e2, empty'})).toBeVisible();
+});
+
+test('two players who start a game read that White is to move', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+
+  await expect(game.getByRole('paragraph').filter({hasText: /^White to move$/})).toBeVisible();
+});
+
+test('two players read that the turn passes to Black once White moves', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+
+  await whiteMovesAPawn(game);
+
+  await expect(game.getByRole('paragraph').filter({hasText: /^Black to move$/})).toBeVisible();
+});
+
+test('a player who can’t see the board hears the move and then whose turn it is', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+
+  await whiteMovesAPawn(game);
+
+  await expect(game.getByRole('status')).toHaveText('White pawn, e2 to e4. Black to move');
+});
+
+test('a player who presses a black piece on White’s move picks nothing up', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const board = page.getByRole('group', {name: 'The board'});
+
+  await board.getByRole('button', {name: 'e7, black pawn'}).click();
+
+  await expect(board.getByRole('button', {name: 'e7, black pawn', exact: true})).toBeFocused();
+  await expect(board.getByRole('button', {name: /picked up/})).toHaveCount(0);
 });
