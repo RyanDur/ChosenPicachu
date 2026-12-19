@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {is} from '@ryandur/sand';
+import {is, not} from '@ryandur/sand';
 
 const pressesBeforeGivingUp = 100;
 
@@ -175,6 +175,14 @@ const bringThePositionUpThreeTimes = (): Promise<void> => pressInTurn(
 const claimIfAny = (): HTMLElement | null =>
   screen.queryByText(/^This position has come up three times/, {selector: 'p'});
 
+const saidUnderTheBoard = async (): Promise<(string | null)[]> => {
+  const board = await found();
+  const card = await movesCard();
+  return within(await gameFound()).getAllByRole('paragraph')
+    .filter(said => not(board.contains(said) || card.contains(said)))
+    .map(said => said.textContent);
+};
+
 const tabOut = (): Promise<void> => userEvent.tab();
 
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
@@ -184,7 +192,7 @@ export const chessBoard = {
   turnSaid, sidesMarkedToMove, sidesRead, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf,
   menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, noMoreRoomSaidIfAny, reasonIfAny,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
-  bringThePositionUpThreeTimes, claimIfAny, movesCard, playedMove, focusIsInTheMoves, tabIntoTheMoves, moveKey,
-  pointAtMove, pointAwayFromMove, pressMove, wordsOfTheMove,
+  bringThePositionUpThreeTimes, claimIfAny, saidUnderTheBoard, movesCard, playedMove, focusIsInTheMoves,
+  tabIntoTheMoves, moveKey, pointAtMove, pointAwayFromMove, pressMove, wordsOfTheMove,
   tabInto, step, stepHolding, enter, escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };
