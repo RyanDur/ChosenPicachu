@@ -393,6 +393,12 @@ describe('the marks on the board', () => {
     expect(marked(rookPicked, 'canTake')).toEqual(['a7']);
   });
 
+  test('should show a knight picked up in a new game f3 and h3, and no other square', () => {
+    const knightPicked = pressedIn(game.start, 'g1');
+
+    expect([marked(knightPicked, 'canMove'), marked(knightPicked, 'canTake')]).toEqual([['f3', 'h3'], []]);
+  });
+
   test('should say in an empty square’s name that the piece can move there', () => {
     expect(game.on(rookPicked, 'a4').named()).toBe('a4, empty, your piece can move here');
   });

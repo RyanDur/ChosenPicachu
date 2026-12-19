@@ -22,7 +22,7 @@ const onRank = (rank: Rank): readonly Square[] => files.map(file => named(file, 
 const across = ranks.length;
 const lastIndex = across - 1;
 
-type RowAndColumn = {readonly row: number; readonly column: number};
+export type RowAndColumn = {readonly row: number; readonly column: number};
 
 const rowAndColumnOf = (square: Square): RowAndColumn => {
   const at = inOrder.indexOf(square);
@@ -60,13 +60,15 @@ const directionDistances: Record<Direction, RowAndColumn> = {
 const squareAt = ({row, column}: RowAndColumn): Maybe<Square> =>
   maybe(rows[row]).mBind(squaresInRow => maybe(squaresInRow[column]));
 
-const lineFrom = (square: Square, direction: Direction): readonly Square[] => {
+const awayFrom = (square: Square, by: RowAndColumn): Maybe<Square> => {
   const {row, column} = rowAndColumnOf(square);
-  const by = directionDistances[direction];
-  return squareAt({row: row + by.row, column: column + by.column})
+  return squareAt({row: row + by.row, column: column + by.column});
+};
+
+const lineFrom = (square: Square, direction: Direction): readonly Square[] =>
+  awayFrom(square, directionDistances[direction])
     .map((next): readonly Square[] => [next, ...lineFrom(next, direction)])
     .orElse([]);
-};
 
 const distanceBack = (from: Square, to: Square): RowAndColumn => {
   const departed = rowAndColumnOf(from);
@@ -74,4 +76,4 @@ const distanceBack = (from: Square, to: Square): RowAndColumn => {
   return {row: departed.row - landed.row, column: departed.column - landed.column};
 };
 
-export const squares = {inOrder, onRank, shadeOf, stepped, lineFrom, distanceBack};
+export const squares = {inOrder, onRank, shadeOf, stepped, awayFrom, lineFrom, distanceBack};
