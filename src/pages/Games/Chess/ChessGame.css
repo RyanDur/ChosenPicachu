@@ -33,6 +33,11 @@
         inline-size: auto;
         margin-inline: var(--base-x-2);
         grid-template-columns: var(--board) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+
+        .chess-board { align-self: start; }
+
+        .moves-card { contain: inline-size; }
       }
     }
   }
