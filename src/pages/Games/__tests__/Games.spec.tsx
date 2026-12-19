@@ -503,7 +503,7 @@ describe('the chess board', () => {
     expect(await chessBoard.nameOf('e8')).toBe('e8, black king, in check');
   });
 
-  test('should offer only a new game after a checkmate', async () => {
+  test('should offer only a new game and the dashboard after a checkmate', async () => {
     openAChessGame();
     await chessBoard.press('f2');
     await chessBoard.press('f3');
@@ -516,7 +516,7 @@ describe('the chess board', () => {
     await chessBoard.press('h4');
 
     expect(await chessBoard.resultSaid('Checkmate. Black wins.')).toBeVisible();
-    expect(await chessBoard.menuOffers()).toEqual([]);
+    expect(await chessBoard.menuOffers()).toEqual(['Play again', 'Back to the dashboard']);
   });
 
   test('should say that a draw can be claimed the third time a position comes up', async () => {
@@ -527,7 +527,9 @@ describe('the chess board', () => {
     expect(chessBoard.claimIfAny()).toHaveTextContent(
       'This position has come up three times. Either player can claim a draw from the Game menu.'
     );
-    expect(await chessBoard.menuOffers()).toEqual(['Claim a draw', 'Agree a draw', 'White resigns']);
+    expect(await chessBoard.menuOffers()).toEqual([
+      'Claim a draw', 'Agree a draw', 'White resigns', 'Back to the dashboard'
+    ]);
   });
 
   test('should end in a draw when a player claims one, and take no more moves', async () => {
@@ -549,7 +551,7 @@ describe('the chess board', () => {
     await chessBoard.pressInTurn('e2', 'e4');
 
     expect(chessBoard.claimIfAny()).not.toBeInTheDocument();
-    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'Black resigns']);
+    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'Black resigns', 'Back to the dashboard']);
   });
 
   test('should say why a press was turned away in the claim’s place until a piece is picked up', async () => {
@@ -598,7 +600,7 @@ describe('the chess board', () => {
   test('should offer a draw and White’s resigning on White’s move', async () => {
     openAChessGame();
 
-    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'White resigns']);
+    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'White resigns', 'Back to the dashboard']);
   });
 
   test('should say why a press on the other side’s piece was turned away', async () => {
@@ -648,7 +650,7 @@ describe('the chess board', () => {
     await chessBoard.press('e2');
     await chessBoard.press('e4');
 
-    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'Black resigns']);
+    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'Black resigns', 'Back to the dashboard']);
   });
 
   test('should say who resigned and who wins', async () => {
@@ -725,7 +727,7 @@ describe('the chess board', () => {
 
     await chessBoard.chooseFromTheMenu('Agree a draw');
 
-    expect(await chessBoard.menuOffers()).toEqual([]);
+    expect(await chessBoard.menuOffers()).toEqual(['Play again', 'Back to the dashboard']);
   });
 
   test('should keep the tab stop on the square the reader moved to', async () => {
