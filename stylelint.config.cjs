@@ -117,7 +117,8 @@ module.exports = {
         join(__dirname, 'src', 'styles', 'colors.css'),
         join(__dirname, 'src', 'styles', 'spacing.css'),
         join(__dirname, 'src', 'styles', 'timing.css'),
-        join(__dirname, 'src', 'styles', 'typography.css')
+        join(__dirname, 'src', 'styles', 'typography.css'),
+        join(__dirname, 'src', 'styles', 'chess.css')
       ]
     }],
     'scale-unlimited/declaration-strict-value': [
