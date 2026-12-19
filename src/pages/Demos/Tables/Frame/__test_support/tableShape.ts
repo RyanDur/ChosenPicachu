@@ -10,7 +10,11 @@ type CellShape = {
   ticked?: string;
 };
 
-type TableShape = {headers: CellShape[]; rows: CellShape[][]};
+type NameShape = {tag: string; classes: string[]};
+
+type HeaderShape = CellShape & {nameIn: NameShape};
+
+type TableShape = {headers: HeaderShape[]; rows: CellShape[][]};
 
 const described = (cell: HTMLElement): CellShape => ({
   tag: cell.tagName,
@@ -21,11 +25,17 @@ const described = (cell: HTMLElement): CellShape => ({
   ticked: cell.dataset.ticked
 });
 
+const nameHolder = (header: HTMLElement): NameShape => {
+  const holder = within(header).getByText(computeAccessibleName(header));
+  return {tag: holder.tagName, classes: [...holder.classList].sort()};
+};
+
 export const tableShape = {
   read: (root: HTMLElement): TableShape => {
     const [head, body] = within(root).getAllByRole('rowgroup', {hidden: true});
     return {
-      headers: within(head).getAllByRole('columnheader', {hidden: true}).map(described),
+      headers: within(head).getAllByRole('columnheader', {hidden: true})
+        .map(header => ({...described(header), nameIn: nameHolder(header)})),
       rows: within(body).getAllByRole('row', {hidden: true})
         .map(lane => [within(lane).getByRole('rowheader', {hidden: true}), ...within(lane).getAllByRole('cell', {hidden: true})].map(described))
     };
