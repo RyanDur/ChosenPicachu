@@ -383,7 +383,7 @@ describe('the marks on the board', () => {
   const rookOpened = pressedIn(game.start, 'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'e7', 'e5');
   const rookPicked = pressedIn(rookOpened, 'a1');
   const offered = (played: Game, offer: Offer): readonly Square[] =>
-    squares.inOrder.filter(square => game.on(played, square).offer() === offer);
+    squares.inOrder.filter(square => game.boardOf(played).on(square).offer() === offer);
 
   test('should show a picked rook the empty squares it can move to', () => {
     expect(offered(rookPicked, 'canMove')).toEqual(['a2', 'a3', 'a4', 'a5', 'a6']);
@@ -406,11 +406,11 @@ describe('the marks on the board', () => {
   });
 
   test('should say in an empty square’s name that the piece can move there', () => {
-    expect(game.on(rookPicked, 'a4').named()).toBe('a4, empty, your piece can move here');
+    expect(game.boardOf(rookPicked).on('a4').named()).toBe('a4, empty, your piece can move here');
   });
 
   test('should say in a piece’s name that it can be taken', () => {
-    expect(game.on(rookPicked, 'a7').named()).toBe('a7, black pawn, your piece can take here');
+    expect(game.boardOf(rookPicked).on('a7').named()).toBe('a7, black pawn, your piece can take here');
   });
 
   test('should be on no square while nothing is picked', () => {

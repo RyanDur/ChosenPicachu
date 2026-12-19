@@ -1,11 +1,11 @@
 import {Result} from '@ryandur/sand';
-import {arbiter, Refusal, Standing} from '../arbiter';
+import {arbiter, GameStanding, Refusal} from '../arbiter';
 import {Placement, placement} from '../placement';
 import {Square, squares} from '../squares';
 
-const whiteToMove: Standing = {placed: placement.starting, turn: 'white', over: false};
-const blackToMove: Standing = {...whiteToMove, turn: 'black'};
-const over: Standing = {...whiteToMove, over: true};
+const whiteToMove: GameStanding = {placed: placement.starting, turn: 'white', over: false};
+const blackToMove: GameStanding = {...whiteToMove, turn: 'black'};
+const over: GameStanding = {...whiteToMove, over: true};
 
 const refusalOf = <Allowed>(judged: Result<Allowed, Refusal>): Refusal | 'allowed' =>
   judged.either((): Refusal | 'allowed' => 'allowed', refusal => refusal);
@@ -60,7 +60,7 @@ describe('the reason for a refusal', () => {
 });
 
 describe('a rook’s move', () => {
-  const whiteToMoveOn = (placed: Placement): Standing => ({placed, turn: 'white', over: false});
+  const whiteToMoveOn = (placed: Placement): GameStanding => ({placed, turn: 'white', over: false});
   const alone = whiteToMoveOn(new Map([['a1', {side: 'white', kind: 'rook'}]]));
 
   test('should be allowed along an open line', () => {
@@ -88,7 +88,7 @@ describe('a rook’s move', () => {
 });
 
 describe('a bishop’s move', () => {
-  const whiteToMoveOn = (placed: Placement): Standing => ({placed, turn: 'white', over: false});
+  const whiteToMoveOn = (placed: Placement): GameStanding => ({placed, turn: 'white', over: false});
   const alone = whiteToMoveOn(new Map([['c1', {side: 'white', kind: 'bishop'}]]));
 
   test('should be allowed along an open diagonal', () => {
@@ -117,7 +117,7 @@ describe('a bishop’s move', () => {
 });
 
 describe('a queen’s move', () => {
-  const alone: Standing = {placed: new Map([['d1', {side: 'white', kind: 'queen'}]]), turn: 'white', over: false};
+  const alone: GameStanding = {placed: new Map([['d1', {side: 'white', kind: 'queen'}]]), turn: 'white', over: false};
 
   test('should be allowed along her row', () => {
     expect(arbiter.judge(alone, {from: 'd1', to: 'd8'}).orNull()).toEqual({from: 'd1', to: 'd8'});
@@ -158,7 +158,7 @@ describe('a knight’s move', () => {
 });
 
 describe('a king’s move', () => {
-  const alone: Standing = {placed: new Map([['e1', {side: 'white', kind: 'king'}]]), turn: 'white', over: false};
+  const alone: GameStanding = {placed: new Map([['e1', {side: 'white', kind: 'king'}]]), turn: 'white', over: false};
 
   test('should be allowed from e1 to an empty e2', () => {
     expect(arbiter.judge(alone, {from: 'e1', to: 'e2'}).orNull()).toEqual({from: 'e1', to: 'e2'});
@@ -176,7 +176,7 @@ describe('a king’s move', () => {
 });
 
 describe('a pawn’s move', () => {
-  const facing = (square: Square): Standing => ({
+  const facing = (square: Square): GameStanding => ({
     placed: new Map([['e4', {side: 'white', kind: 'pawn'}], [square, {side: 'black', kind: 'pawn'}]]),
     turn: 'white',
     over: false
@@ -220,8 +220,8 @@ describe('the squares offered to a piece', () => {
     ['a2', {side: 'white', kind: 'pawn'}],
     ['e1', {side: 'white', kind: 'knight'}]
   ]);
-  const standing: Standing = {placed: rookAndKnight, turn: 'white', over: false};
-  const offeredTo = (from: Square, on: Standing): readonly Square[] =>
+  const standing: GameStanding = {placed: rookAndKnight, turn: 'white', over: false};
+  const offeredTo = (from: Square, on: GameStanding): readonly Square[] =>
     squares.inOrder.filter(to => arbiter.offers(on, {from, to}));
 
   test('should be the ones a rook can reach', () => {

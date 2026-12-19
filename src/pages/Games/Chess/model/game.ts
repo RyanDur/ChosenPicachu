@@ -3,7 +3,7 @@ import {unions} from '@components/unions';
 import {Square} from './squares';
 import {pieces, Side} from './pieces';
 import {Move, OnASquare, Placement, placement} from './placement';
-import {arbiter, Refusal, Standing} from './arbiter';
+import {arbiter, GameStanding, Refusal} from './arbiter';
 
 type Resigned = {readonly type: 'resigned'; readonly side: Side};
 type Drawn = {readonly type: 'drawn'};
@@ -22,6 +22,8 @@ type Happening =
 export type Offer = 'canMove' | 'canTake' | 'none';
 
 type OnTheBoard = OnASquare & {offer: () => Offer};
+
+type Board = {readonly on: (square: Square) => OnTheBoard};
 
 export type Game = {
   readonly place: Square;
@@ -92,17 +94,17 @@ const sideOn = (placed: Placement, square: Square): Maybe<Side> =>
 const sameSide = (placed: Placement, one: Square, other: Square): boolean =>
   sideOn(placed, one).and(sideOn(placed, other)).map(([first, second]) => first === second).orElse(false);
 
-const standingOf = (played: Game): Standing =>
+const standingOf = (played: Game): GameStanding =>
   ({placed: placementOf(played), turn: turn(played), over: hasEnded(played)});
 
-const pressedHolding = (standing: Standing, from: Square, square: Square): Change => {
+const pressedHolding = (standing: GameStanding, from: Square, square: Square): Change => {
   if (square === from) return letGo();
   if (sameSide(standing.placed, from, square)) return picked(square);
   return arbiter.judge(standing, {from, to: square})
     .either((move): Change => put(move), refusal => turnedAway(square, refusal));
 };
 
-const pressedEmptyHanded = (standing: Standing, square: Square): Change =>
+const pressedEmptyHanded = (standing: GameStanding, square: Square): Change =>
   arbiter.pickUp(standing, square).either(
     (allowed): Change => sideOn(standing.placed, allowed)
       .map((): Change => picked(allowed))
@@ -132,19 +134,23 @@ const offerSaid: Readonly<Record<Offer, string>> = {
   none: ''
 };
 
-const offerFor = (standing: Standing, move: Move): Offer => {
+const offerFor = (standing: GameStanding, move: Move): Offer => {
   if (not(arbiter.offers(standing, move))) return 'none';
   return standing.placed.has(move.to) ? 'canTake' : 'canMove';
 };
 
-const on = (played: Game, square: Square): OnTheBoard => {
+const boardOf = (played: Game): Board => {
   const standing = standingOf(played);
-  const onTheSquare = placement.on(standing.placed, square);
-  const offer = maybe(played.picked).map(from => offerFor(standing, {from, to: square})).orElse('none');
   return {
-    named: () => `${onTheSquare.named()}${played.picked === square ? ', picked up' : ''}${offerSaid[offer]}`,
-    whenOccupied: onTheSquare.whenOccupied,
-    offer: () => offer
+    on: square => {
+      const onTheSquare = placement.on(standing.placed, square);
+      const offer = maybe(played.picked).map(from => offerFor(standing, {from, to: square})).orElse('none');
+      return {
+        named: () => `${onTheSquare.named()}${played.picked === square ? ', picked up' : ''}${offerSaid[offer]}`,
+        whenOccupied: onTheSquare.whenOccupied,
+        offer: () => offer
+      };
+    }
   };
 };
 
@@ -192,6 +198,7 @@ const reason = ({lastHappening}: Game): string => unions.someCaseOf(lastHappenin
 }).orElse('');
 
 export const game = {
-  start, reduce, placement: placementOf, on, pressed, lastMove, underWay, hasEnded, turn, isToMove, said, heard, reason,
+  start, reduce, placement: placementOf, boardOf, pressed, lastMove, underWay, hasEnded, turn, isToMove,
+  said, heard, reason,
   placeMoved, letGo, resigned, drawAgreed, startedAgain
 };
