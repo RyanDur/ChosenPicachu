@@ -14,7 +14,7 @@ import elementSource from '@components/DragSortableTable/useDragSortable.ts?samp
 import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
 import headerSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import buildSource from '../Frame/Vanilla/Eager.ts?sample';
-import bootSource from '../Frame/Vanilla/boot.ts?sample';
+import bootSource from '../Frame/Vanilla/ordering/orderingBoot.ts?sample';
 import {livingStories} from '../living-stories';
 import {tableParts} from '../part-pages';
 import {buildRegion} from './build-region';

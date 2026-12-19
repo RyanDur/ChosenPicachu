@@ -129,10 +129,10 @@ describe('the Structure practice tab', () => {
     render(<TestApp at={practiceAt('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
-    const plainCell = practicePage.sample('Frame/table.html on GitHub', '…ascending, descending and reset…');
+    const plainCell = practicePage.sample('Vanilla/widened-columns-table.html on GitHub', '…ascending, descending and reset…');
 
     expect(practicePage.sampleAfter(plainCell))
-      .toBe(practicePage.sample('EagerTable/EagerTable.tsx on GitHub', '<DraggableColumn column="trades"'));
+      .toBe(practicePage.sample('WidenedColumnsTable/WidenedColumnsTable.tsx on GitHub', '<DraggableColumn column="trades"'));
   });
 
   test('should send custom elements to the concert’s paragraph on them, and the first rule of ARIA to Using ARIA', async () => {
