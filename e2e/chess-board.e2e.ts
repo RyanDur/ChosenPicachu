@@ -118,3 +118,31 @@ test('a player who presses a black piece on White’s move picks nothing up', as
   await expect(board.getByRole('button', {name: 'e7, black pawn', exact: true})).toBeFocused();
   await expect(board.getByRole('button', {name: /picked up/})).toHaveCount(0);
 });
+
+test('a player takes a black pawn by putting a white one on its square', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  await whiteMovesAPawn(game);
+  await game.getByRole('button', {name: 'd7, black pawn'}).click();
+  await game.getByRole('button', {name: 'd5, empty'}).click();
+  await game.getByRole('button', {name: 'e4, white pawn'}).click();
+
+  await game.getByRole('button', {name: 'd5, black pawn'}).click();
+
+  await expect(game.getByRole('button', {name: 'd5, white pawn', exact: true})).toBeVisible();
+  await expect(game.getByRole('button', {name: /, black /})).toHaveCount(15);
+});
+
+test('a player who picked one pawn up changes their mind and picks another', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const board = page.getByRole('group', {name: 'The board'});
+  await board.getByRole('button', {name: 'e2, white pawn'}).click();
+
+  await board.getByRole('button', {name: 'd2, white pawn'}).click();
+
+  await expect(board.getByRole('button', {name: 'd2, white pawn, picked up'})).toBeVisible();
+  await expect(board.getByRole('button', {name: 'e2, white pawn', exact: true})).toBeVisible();
+  await expect(board.getByRole('button', {name: /, (white|black) /})).toHaveCount(32);
+});
