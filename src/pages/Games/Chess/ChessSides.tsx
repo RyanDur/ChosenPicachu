@@ -3,12 +3,12 @@ import {has} from '@ryandur/sand';
 import {useChessGame} from './Context';
 import {Side} from './model';
 import {standingLook} from './standingLook';
-import {useDetails} from './useDetails';
+import {useMovesCard} from './useMovesCard';
 import './ChessSides.css';
 
 export const ChessSides: FC = () => {
   const {reading} = useChessGame();
-  const {shown} = useDetails();
+  const {shown} = useMovesCard();
   const besideTheName = (side: Side): string => {
     if (reading.isToMove(side)) return 'to move';
     if (shown) return '';

@@ -9,7 +9,7 @@
   flex-direction: column;
   gap: var(--base-x-1_25);
 
-  &.details-away .moves-card { display: none; }
+  &.moves-card-away .moves-card { display: none; }
 
   @media (orientation: landscape) {
     @container chess-club (width >= 60rem) {
@@ -28,7 +28,7 @@
         grid-area: 1 / 2 / span 2;
       }
 
-      &.details-away .moves-card {
+      &.moves-card-away .moves-card {
         display: flex;
         translate: var(--base-x-6) 0;
         opacity: 0;

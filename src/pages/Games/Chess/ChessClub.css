@@ -11,7 +11,7 @@
     padding: var(--base-x-1_5) var(--base-x-3);
   }
 
-  .chess-details-fold {
+  .moves-card-fold {
     margin-block: calc(var(--base-x-1_5) * -1);
     padding: var(--base-x-0_5) var(--base-x-1_75);
   }

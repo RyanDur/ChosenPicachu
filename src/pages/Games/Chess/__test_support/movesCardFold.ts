@@ -15,4 +15,4 @@ const panelControlled = async (): Promise<HTMLElement | null> =>
 
 const offered = (): HTMLElement[] => screen.queryAllByRole('button', {name: /^(Hide|Show) details$/});
 
-export const chessDetails = {hideButton, showButton, hides, shows, panelControlled, offered};
+export const movesCardFold = {hideButton, showButton, hides, shows, panelControlled, offered};
