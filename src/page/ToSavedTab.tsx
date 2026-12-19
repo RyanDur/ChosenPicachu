@@ -3,8 +3,7 @@ import {Navigate, useHref, useLocation} from 'react-router';
 import * as schema from 'schemawax';
 import {useHydrated} from '@components';
 import {maybe} from '@ryandur/sand';
-import {useCarriedAddress, useDecodedSearchParams} from '@navigation/search-params';
-import {usePlaceLeftIn} from './usePlaceLeftIn';
+import {useCarriedAddress, useDecodedSearchParams, usePlaceLeftIn} from '@navigation/search-params';
 import {TabAddresses} from './TabAddresses';
 
 const savedTabParam = {tab: schema.string};

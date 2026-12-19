@@ -6,6 +6,7 @@ export {decodedChoices, type DecodedChoices} from './decodedChoices';
 export {useCarriedAddress} from './useCarriedAddress';
 export {places, type Place} from './places';
 export {placesKept} from './places-kept';
+export {usePlaceLeftIn} from './usePlaceLeftIn';
 export {useRenamedAddress} from './useRenamedAddress';
 export {renamedNames} from './renamed-names';
 export type {CarriedAddress} from './useCarriedAddress';
