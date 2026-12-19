@@ -32,10 +32,10 @@ const nameWidth = (header: Element): number =>
   Math.max(0, ...[...header.querySelectorAll(':scope > :not(button, menu)')]
     .map(name => withRoundingRoom(name.scrollWidth)));
 
-type HeaderRoom = {readonly controls: number; readonly padded: number; readonly name: number};
+type HeaderRoom = {readonly controls: number; readonly padded: number; readonly named: number};
 
-const floorShare = ({controls, padded, name}: HeaderRoom, total: number): number =>
-  Math.max(controls, padded + name) / (total || 1) * 100;
+const floorShare = ({controls, padded, named}: HeaderRoom, total: number): number =>
+  Math.max(controls, padded + named) / (total || 1) * 100;
 
 const measuredFloors = (keys: readonly string[], table: HTMLTableElement): ColumnWidths => {
   const headers = [...table.querySelectorAll('thead th')];
@@ -44,7 +44,7 @@ const measuredFloors = (keys: readonly string[], table: HTMLTableElement): Colum
     ...floors,
     [key]: maybe(headers[at])
       .map(header => floorShare({
-        controls: controlsWidth(header), padded: paddedWidth(header), name: nameWidth(header)
+        controls: controlsWidth(header), padded: paddedWidth(header), named: nameWidth(header)
       }, total))
       .orElse(0)
   }), {});
