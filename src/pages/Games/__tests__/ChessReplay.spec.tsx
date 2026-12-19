@@ -53,8 +53,6 @@ const besideALinkToTheBoardAtTheSecondMove = <Route path={Paths.games} element={
 </>}/>;
 
 describe('going back through a finished game', () => {
-  afterEach(() => window.localStorage.clear());
-
   test('should wait until the game is over', async () => {
     chessReplay.opensUnfinished();
 
@@ -192,10 +190,7 @@ describe('going back through a finished game', () => {
 });
 
 describe('the address of a move', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-    window.localStorage.clear();
-  });
+  afterEach(() => vi.useRealTimers());
 
   test('should open the game at that move', async () => {
     chessReplay.opensFinished('&games-move=1');
@@ -406,10 +401,7 @@ describe('the address of a move', () => {
 describe('playing a finished game through', () => {
   beforeEach(() => heldClock.hold());
 
-  afterEach(() => {
-    vi.useRealTimers();
-    window.localStorage.clear();
-  });
+  afterEach(() => vi.useRealTimers());
 
   test('should be offered from the move shown', async () => {
     chessReplay.opensFinished('&games-move=2');

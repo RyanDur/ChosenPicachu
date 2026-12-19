@@ -2,6 +2,7 @@ import {render, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {createElement, ReactNode} from 'react';
 import {Paths} from '@navigation';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {keptGames, KeptGame} from '../kept';
 
@@ -17,8 +18,11 @@ const fourMoves: KeptGame = {
 };
 
 const opens = (address: string, kept: KeptGame, ...rooms: readonly ReactNode[]): void => {
-  keptGames.writeTo(window, kept);
-  render(createElement(TestApp, {at: `${Paths.games}?games-board=${kept.id}${address}`, cameFrom: Paths.home}, ...rooms));
+  const page = freshBrowser().tab();
+  keptGames.writeTo(page, kept);
+  render(createElement(
+    TestApp, {at: `${Paths.games}?games-board=${kept.id}${address}`, cameFrom: Paths.home, page}, ...rooms
+  ));
 };
 
 const opensFinished = (address = ''): void => opens(address, fourMoves);

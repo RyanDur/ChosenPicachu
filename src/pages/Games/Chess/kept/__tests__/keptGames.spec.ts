@@ -1,116 +1,130 @@
-import {refusingStorage} from '@__test_support/refusingStorage';
-import {fillTheRoomLeft} from '../../__test_support/fillTheRoomLeft';
+import type {Page} from '@page';
+import {freshBrowser} from '@__test_support/freshBrowser';
+import {storageRefused} from '@__test_support/storageRefused';
 import {KeptGame, keptGames} from '..';
 
 const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
-const shelf = () => keptGames.readFrom(window).orElse({games: [], unreadable: []});
+const shelfIn = (page: Page) => keptGames.readFrom(page).orElse({games: [], unreadable: []});
+
+const blockedTab = storageRefused.altogether(freshBrowser().tab());
 
 describe('the games kept in a browser', () => {
-  afterEach(() => window.localStorage.clear());
-
   test('should be none before a game is kept', () => {
-    expect(shelf().games).toEqual([]);
+    const page = freshBrowser().tab();
+    expect(shelfIn(page).games).toEqual([]);
   });
 
   test('should hold a game with its moves', () => {
-    keptGames.writeTo(window, afterOneMove);
+    const page = freshBrowser().tab();
+    keptGames.writeTo(page, afterOneMove);
 
-    expect(shelf().games).toEqual([afterOneMove]);
+    expect(shelfIn(page).games).toEqual([afterOneMove]);
   });
 
   test('should hold how the players ended a game', () => {
+    const page = freshBrowser().tab();
     const resigned: KeptGame = {...afterOneMove, ending: {type: 'resigned', side: 'black'}};
 
-    keptGames.writeTo(window, resigned);
+    keptGames.writeTo(page, resigned);
 
-    expect(shelf().games).toEqual([resigned]);
+    expect(shelfIn(page).games).toEqual([resigned]);
   });
 
   test('should hold a draw that a player claimed', () => {
+    const page = freshBrowser().tab();
     const claimed: KeptGame = {...afterOneMove, ending: {type: 'drawClaimed'}};
 
-    keptGames.writeTo(window, claimed);
+    keptGames.writeTo(page, claimed);
 
-    expect(shelf().games).toEqual([claimed]);
+    expect(shelfIn(page).games).toEqual([claimed]);
   });
 
   test('should hold a game once, as it was last written', () => {
+    const page = freshBrowser().tab();
     const afterTwoMoves: KeptGame = {...afterOneMove, moves: [...afterOneMove.moves, {from: 'e7', to: 'e5'}]};
-    keptGames.writeTo(window, afterOneMove);
+    keptGames.writeTo(page, afterOneMove);
 
-    keptGames.writeTo(window, afterTwoMoves);
+    keptGames.writeTo(page, afterTwoMoves);
 
-    expect(shelf().games).toEqual([afterTwoMoves]);
+    expect(shelfIn(page).games).toEqual([afterTwoMoves]);
   });
 
   test('should come newest first', () => {
-    keptGames.writeTo(window, {...afterOneMove, id: 'older', lastPlayed: 1});
-    keptGames.writeTo(window, {...afterOneMove, id: 'newer', lastPlayed: 2});
+    const page = freshBrowser().tab();
+    keptGames.writeTo(page, {...afterOneMove, id: 'older', lastPlayed: 1});
+    keptGames.writeTo(page, {...afterOneMove, id: 'newer', lastPlayed: 2});
 
-    expect(shelf().games.map(({id}) => id)).toEqual(['newer', 'older']);
+    expect(shelfIn(page).games.map(({id}) => id)).toEqual(['newer', 'older']);
   });
 
   test('should leave out what others keep in the same browser', () => {
-    window.localStorage.setItem('theme', 'dark');
+    const page = freshBrowser().tab();
+    page.localStorage.setItem('theme', 'dark');
 
-    expect(shelf()).toEqual({games: [], unreadable: []});
+    expect(shelfIn(page)).toEqual({games: [], unreadable: []});
   });
 
   test('should name a game that is not written as one, and still hold the rest', () => {
-    keptGames.writeTo(window, afterOneMove);
-    window.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
+    const page = freshBrowser().tab();
+    keptGames.writeTo(page, afterOneMove);
+    page.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
 
-    expect(shelf()).toEqual({games: [afterOneMove], unreadable: ['torn']});
+    expect(shelfIn(page)).toEqual({games: [afterOneMove], unreadable: ['torn']});
   });
 
   test('should name a game with a square no board has', () => {
-    window.localStorage.setItem(keptGames.keyOf('odd'), JSON.stringify({lastPlayed: 1, moves: [{from: 'e2', to: 'e9'}]}));
+    const page = freshBrowser().tab();
+    page.localStorage.setItem(keptGames.keyOf('odd'), JSON.stringify({lastPlayed: 1, moves: [{from: 'e2', to: 'e9'}]}));
 
-    expect(shelf().unreadable).toEqual(['odd']);
+    expect(shelfIn(page).unreadable).toEqual(['odd']);
   });
 
   test('should leave a game it cannot read where it is', () => {
-    window.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
+    const page = freshBrowser().tab();
+    page.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
 
-    shelf();
+    shelfIn(page);
 
-    expect(window.localStorage.getItem(keptGames.keyOf('torn'))).toBe('{"moves":');
+    expect(page.localStorage.getItem(keptGames.keyOf('torn'))).toBe('{"moves":');
   });
 
   test('should say the browser blocks them when it lets nothing be read', () => {
-    expect(keptGames.readFrom(refusingStorage.browser).either(() => 'read', reason => reason)).toBe('blocked');
+    expect(keptGames.readFrom(blockedTab).either(() => 'read', reason => reason)).toBe('blocked');
   });
 
   test('should say the browser blocks them when it lets nothing be written', () => {
-    expect(keptGames.writeTo(refusingStorage.browser, afterOneMove).either(() => 'kept', reason => reason)).toBe('blocked');
+    expect(keptGames.writeTo(blockedTab, afterOneMove).either(() => 'kept', reason => reason)).toBe('blocked');
   });
 
   test('should say the browser is full when there is no more room', () => {
-    fillTheRoomLeft();
+    const browser = freshBrowser();
+    browser.fillsUp();
 
-    expect(keptGames.writeTo(window, afterOneMove).either(() => 'kept', reason => reason)).toBe('full');
+    expect(keptGames.writeTo(browser.tab(), afterOneMove).either(() => 'kept', reason => reason)).toBe('full');
   });
 
   test('should no longer hold a game that is removed', () => {
-    keptGames.writeTo(window, afterOneMove);
+    const page = freshBrowser().tab();
+    keptGames.writeTo(page, afterOneMove);
 
-    keptGames.removeFrom(window, 'one');
+    keptGames.removeFrom(page, 'one');
 
-    expect(shelf().games).toEqual([]);
+    expect(shelfIn(page).games).toEqual([]);
   });
 
   test('should hold every other game when one is removed', () => {
+    const page = freshBrowser().tab();
     const another: KeptGame = {...afterOneMove, id: 'another'};
-    keptGames.writeTo(window, afterOneMove);
-    keptGames.writeTo(window, another);
+    keptGames.writeTo(page, afterOneMove);
+    keptGames.writeTo(page, another);
 
-    keptGames.removeFrom(window, 'one');
+    keptGames.removeFrom(page, 'one');
 
-    expect(shelf().games).toEqual([another]);
+    expect(shelfIn(page).games).toEqual([another]);
   });
 
   test('should say the browser blocks them when it lets nothing be removed', () => {
-    expect(keptGames.removeFrom(refusingStorage.browser, 'one').either(() => 'removed', reason => reason)).toBe('blocked');
+    expect(keptGames.removeFrom(blockedTab, 'one').either(() => 'removed', reason => reason)).toBe('blocked');
   });
 });

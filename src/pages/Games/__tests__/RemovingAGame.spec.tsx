@@ -1,9 +1,8 @@
 import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
-import {Page, ThePage} from '@page';
-import {refusingStorage} from '@__test_support/refusingStorage';
+import {freshBrowser, Tab} from '@__test_support/freshBrowser';
+import {storageRefused} from '@__test_support/storageRefused';
 import {TestApp} from '@__test_support/TestApp';
-import {GamesPage} from '../GamesPage';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
 import {removalQuestion} from '../Chess/__test_support/removalQuestion';
@@ -15,40 +14,21 @@ const afterTwoMoves: KeptGame = {
   id: 'two', lastPlayed: 2, moves: [{from: 'd2', to: 'd4'}, {from: 'd7', to: 'd5'}]
 };
 
-const refusingPage: Page = {
-  addEventListener: () => undefined,
-  removeEventListener: () => undefined,
-  dispatchEvent: () => true,
-  origin: '',
-  document: window.document,
-  location: {search: '', assign: () => undefined},
-  crypto: window.crypto,
-  sessionStorage: window.sessionStorage,
-  localStorage: {
-    get length(): number {
-      return window.localStorage.length;
-    },
-    key: at => window.localStorage.key(at),
-    getItem: key => window.localStorage.getItem(key),
-    setItem: () => undefined,
-    removeItem: refusingStorage.refuse
-  }
-};
-
-const openWithTwoGames = (): void => {
-  keptGames.writeTo(window, afterOneMove);
-  keptGames.writeTo(window, afterTwoMoves);
-  render(<TestApp at={Paths.games}/>);
+const openWithTwoGames = (): Tab => {
+  const page = freshBrowser().tab();
+  keptGames.writeTo(page, afterOneMove);
+  keptGames.writeTo(page, afterTwoMoves);
+  render(<TestApp at={Paths.games} page={page}/>);
+  return page;
 };
 
 const openWhereNothingCanBeRemoved = (): void => {
-  keptGames.writeTo(window, afterOneMove);
-  render(<TestApp at={Paths.games}><ThePage.Provider value={refusingPage}><GamesPage/></ThePage.Provider></TestApp>);
+  const page = freshBrowser().tab();
+  keptGames.writeTo(page, afterOneMove);
+  render(<TestApp at={Paths.games} page={storageRefused.whenRemoving(page)}/>);
 };
 
 describe('removing a kept game', () => {
-  afterEach(() => window.localStorage.clear());
-
   test('should ask before it removes a game', async () => {
     openWithTwoGames();
 
@@ -118,12 +98,12 @@ describe('removing a kept game', () => {
   });
 
   test('should remove only the game it asked about', async () => {
-    openWithTwoGames();
+    const page = openWithTwoGames();
 
     await removalQuestion.removesTheFirst();
 
     expect(await chessDashboard.diagrams()).toEqual(['The board after 1 move']);
-    expect(keptGames.readFrom(window).map(({games}) => games).orElse([])).toEqual([afterOneMove]);
+    expect(keptGames.readFrom(page).map(({games}) => games).orElse([])).toEqual([afterOneMove]);
   });
 
   test('should put the focus on the Boards heading once a game is removed', async () => {
@@ -162,8 +142,9 @@ describe('removing a kept game', () => {
   });
 
   test('should open the next game at its last move when the removed one was open at an earlier move', async () => {
-    keptGames.writeTo(window, {...afterTwoMoves, ending: {type: 'resigned', side: 'white'}});
-    render(<TestApp at={`${Paths.games}?games-board=removed&games-move=1`}/>);
+    const page = freshBrowser().tab();
+    keptGames.writeTo(page, {...afterTwoMoves, ending: {type: 'resigned', side: 'white'}});
+    render(<TestApp at={`${Paths.games}?games-board=removed&games-move=1`} page={page}/>);
     expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
 
     await chessDashboard.replaysTheFirst();

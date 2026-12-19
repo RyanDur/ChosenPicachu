@@ -22,6 +22,7 @@ import {SiteProviders} from '../SiteProviders';
 import {Opener, RoomModule, roomsOpenedBy, siteHolding} from '../routes';
 import {Environment, environment} from '@transport';
 import {Feed} from '@pages/Demos/__test_support/feed';
+import {freshBrowser, Tab} from './freshBrowser';
 
 type Props = PropsWithChildren<{
   readonly at?: string;
@@ -29,15 +30,16 @@ type Props = PropsWithChildren<{
   readonly feed?: Feed;
   readonly environment?: Partial<Environment>;
   readonly pageHasFocus?: () => boolean;
+  readonly page?: Tab;
 }>;
 
 const Reported = createContext<readonly string[]>([]);
 
-const Probes: FC<{backable: boolean}> = ({backable}) => {
+const Probes: FC<{backable: boolean; page: Tab}> = ({backable, page}) => {
   const {pathname, search, hash} = useLocation();
   const navigate = useNavigate();
   const errors = useContext(Reported);
-  useLayoutEffect(() => window.location.replace(`${pathname}${search}${hash}`), [pathname, search, hash]);
+  useLayoutEffect(() => page.arrivesAt(`${pathname}${search}${hash}`), [page, pathname, search, hash]);
 
   return <>
     <Outlet/>
@@ -78,12 +80,15 @@ const routesAt = (at: string, children: ReactNode): RouteObject[] =>
       .map(({path, ErrorBoundary}): RouteObject[] => [{path, ErrorBoundary, element: children}])
       .orElse([{path: pathOf(at), element: children}]);
 
-export const TestApp: FC<Props> = ({at = '/', cameFrom, feed, environment: overrides = {}, pageHasFocus = () => document.hasFocus(), children}) => {
+export const TestApp: FC<Props> = ({
+  at = '/', cameFrom, feed, environment: overrides = {}, pageHasFocus = () => document.hasFocus(), page: given, children
+}) => {
+  const [page] = useState(() => maybe(given).orElse(freshBrowser().tab()));
   const backable = has(cameFrom);
   const [memory] = useState(() => createMemoryRouter([{
     id: 'probes',
-    element: <Probes backable={backable}/>,
-    errorElement: <Probes backable={backable}/>,
+    element: <Probes backable={backable} page={page}/>,
+    errorElement: <Probes backable={backable} page={page}/>,
     children: [siteHolding(has(children) ? [...routesAt(at, children), {path: '*', element: null}] : siteRooms)]
   }], {initialEntries: maybe(cameFrom).map(from => [from, at]).orElse([at]), hydrationData: {}}));
   const [settledAt] = useState(() => settledIn(memory));
@@ -101,7 +106,7 @@ export const TestApp: FC<Props> = ({at = '/', cameFrom, feed, environment: overr
         <ArrivalDrawn.Provider value={arrived.drawn}>
           <PageFocus.Provider value={pageHasFocus}>
             <PagePaints.Provider value={window}>
-              <ThePage.Provider value={window}>
+              <ThePage.Provider value={page}>
                 <SettledAt.Provider value={settledAt}>
                   <RouterProvider router={memory} flushSync={redraw.atOnce} onError={report}/>
                 </SettledAt.Provider>
