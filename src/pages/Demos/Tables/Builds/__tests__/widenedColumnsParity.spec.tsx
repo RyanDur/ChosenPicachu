@@ -1,22 +1,15 @@
 import {render, screen, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {broadcast, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import {Trading} from '@pages/Demos/Market/Trading';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
-import {tableShape, vanillaFrame} from '../../Frame/__test_support';
+import {bothWorlds, tableShape, vanillaFrame} from '../../Frame/__test_support';
 import {WidenedColumnsTable} from '../WidenedColumnsTable';
 import widenedColumnsHtml from '../WidenedColumnsTable/Vanilla/widened-columns-table.html?raw';
 import {orderingBoot} from '../../Frame/Vanilla/ordering';
 
 const theRegion = (): HTMLElement => screen.getByRole('region', {name: 'live aggregations'});
-
-const theReactRegion = async (): Promise<{region: HTMLElement; unmount: () => void}> => {
-  tradeHistoryKeepsQuiet();
-  const {unmount} = render(<TestApp at="/"><Trading><WidenedColumnsTable/></Trading></TestApp>);
-  return {region: await screen.findByRole('region', {name: 'live aggregations'}), unmount};
-};
 
 describe('the two worlds of part 9 deal the same table', () => {
   afterEach(() => {
@@ -25,13 +18,9 @@ describe('the two worlds of part 9 deal the same table', () => {
   });
 
   test('should stand the frame markup exactly as the react table renders', async () => {
-    const {region, unmount} = await theReactRegion();
-    const react = tableShape.read(region);
-    unmount();
+    const {react, vanilla} = await bothWorlds.shapesOf(<WidenedColumnsTable/>, widenedColumnsHtml, orderingBoot.into);
 
-    vanillaFrame.standAs(widenedColumnsHtml, orderingBoot.into);
-
-    expect(tableShape.read(theRegion())).toEqual(react);
+    expect(vanilla).toEqual(react);
   });
 
   test('should mark a ticked cell the same way in both worlds', async () => {
