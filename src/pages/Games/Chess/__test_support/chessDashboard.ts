@@ -29,24 +29,6 @@ const tagsOfTheFirst = async (): Promise<(string | null)[]> =>
   within(within((await cards())[0]).getByRole('list', {name: 'How this game was set up'})).getAllByRole('listitem')
     .map(tag => tag.textContent);
 
-const question = {name: 'Remove this game?'};
-
-const asksToRemove = async (at: number): Promise<void> =>
-  userEvent.click(within((await cards())[at]).getByRole('button', {name: 'Remove'}));
-
-const asksOn = async (): Promise<boolean[]> =>
-  (await cards()).map(card => has(within(card).queryAllByRole('group', question)));
-
-const keepsIt = async (): Promise<void> => userEvent.click(await screen.findByRole('button', {name: 'Keep it'}));
-
-const removesIt = async (): Promise<void> =>
-  userEvent.click(within(await screen.findByRole('group', question)).getByRole('button', {name: 'Remove'}));
-
-const removesTheFirst = async (): Promise<void> => {
-  await asksToRemove(0);
-  await removesIt();
-};
-
 const boardsHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {name: 'Boards'});
 
 const heard = (): string[] => within(screen.getByRole('region', {name: 'Boards'})).getAllByRole('status')
@@ -55,4 +37,4 @@ const heard = (): string[] => within(screen.getByRole('region', {name: 'Boards'}
 const hasNoBoards = (): boolean => not(screen.queryAllByRole('list', {name: 'Boards'}).length);
 
 export const chessDashboard = {part, says, starts, cards, diagrams, continuesTheFirst, replaysTheFirst, tagsOfTheFirst,
-  linkOfTheFirst, hasNoBoards, asksToRemove, asksOn, keepsIt, removesIt, removesTheFirst, boardsHeading, heard};
+  linkOfTheFirst, hasNoBoards, boardsHeading, heard};
