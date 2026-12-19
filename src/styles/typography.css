@@ -147,6 +147,12 @@
   font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
 }
 
+.chess-type {
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols2', 'DejaVu Sans', sans-serif;
+  font-size: var(--piece-size);
+  line-height: 1;
+}
+
 .tracked {
   letter-spacing: 0.05em;
 }
