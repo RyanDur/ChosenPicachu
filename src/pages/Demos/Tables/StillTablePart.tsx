@@ -112,17 +112,21 @@ const markupPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.withoutImports(headerCellLookSource)}/></PieceCode>
-      <PieceNote when="Never changes."><ClassGloss/> The classes every header cell wears after its column’s own word: <code
+      <PieceNote when="Never changes."><ClassGloss/> The classes every header cell ends with: <code
         className="monospaced">header-cell</code> and <code className="monospaced">cell</code>, then the rule after
-        the cell and the bar below it.</PieceNote>
+        the cell and the bar below it. Before them comes the column’s own word and, on the number columns, <code
+        className="monospaced">numbers-lined-up</code>, which sets the name against the end of its
+        column.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.withoutImports(rowHeaderLookSource), lines.blank, ...carve.withoutImports(numberCellLookSource)
       ]}/></PieceCode>
-      <PieceNote when="Never changes.">The classes for the cell that names a row and for each number: <code
-        className="monospaced">row-header</code> first on the one that names the row, then <code
-        className="monospaced">cell</code>, the rule after it and the rule below it.</PieceNote>
+      <PieceNote when="Never changes.">The classes for the cell that names a row and for each number. <code
+        className="monospaced">row-header</code> comes first on the one that names the row, and <code
+        className="monospaced">numbers-lined-up</code> first on each number, which sets it against the end of its
+        column. Then both have <code className="monospaced">cell</code>, the rule after it and the rule below
+        it.</PieceNote>
     </Piece>
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={listingHeadings.markup}>
@@ -144,8 +148,9 @@ const markupPieces: Record<World, ReactNode> = {
       <PieceNote when="Never changes.">The head: one header cell for each column. <code
         className="monospaced">scope="col"</code> says the header names every cell under it, so a screen reader can say
         “trades” with each number in that column. The class <code className="monospaced">lookback</code> or <code
-        className="monospaced">trades</code> names the column for the style sheet that sets its width. The two muted
-        classes draw the rule after the cell and the bar below it.</PieceNote>
+        className="monospaced">trades</code> names the column for the style sheet that sets its width. <code
+        className="monospaced">numbers-lined-up</code>, on each number and on the header above it, sets them against
+        the end of their column. The two muted classes draw the rule after the cell and the bar below it.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={[
