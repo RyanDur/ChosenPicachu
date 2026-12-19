@@ -82,7 +82,7 @@ const rowsAsTold = async (page: Page, {name, holder}: Stage): Promise<string> =>
   const topOfTheView = name === 'vanilla'
     ? (await boxOf(surface.getByRole('region', {name: 'live aggregations'}))).y
     : 0;
-  return `the rows start ${Math.round(rows[0].y - topOfTheView)}px from the top of the window, and they are ${
+  return `the rows start ${Math.round(rows[0].y - topOfTheView)}px from the top, and they are ${
     rows.map(({height}) => Math.round(height)).join(', ')}px tall.`;
 };
 
