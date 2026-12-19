@@ -33,7 +33,7 @@ const shadeOf = (square: Square): Shade => {
 
 const kept = (index: number): number => Math.min(lastIndex, Math.max(0, index));
 
-const stepOffsets: Record<Step, RowAndColumn> = {
+const stepDistances: Record<Step, RowAndColumn> = {
   left: {row: 0, column: -1},
   right: {row: 0, column: 1},
   up: {row: -1, column: 0},
@@ -42,14 +42,14 @@ const stepOffsets: Record<Step, RowAndColumn> = {
 
 const stepped = (square: Square, step: Step): Square => {
   const {row, column} = rowAndColumnOf(square);
-  const by = stepOffsets[step];
+  const by = stepDistances[step];
   return maybe(inOrder[kept(row + by.row) * across + kept(column + by.column)]).orElse(square);
 };
 
-const offset = (from: Square, to: Square): RowAndColumn => {
-  const left = rowAndColumnOf(from);
+const distanceBack = (from: Square, to: Square): RowAndColumn => {
+  const departed = rowAndColumnOf(from);
   const landed = rowAndColumnOf(to);
-  return {row: left.row - landed.row, column: left.column - landed.column};
+  return {row: departed.row - landed.row, column: departed.column - landed.column};
 };
 
-export const squares = {inOrder, onRank, shadeOf, stepped, offset};
+export const squares = {inOrder, onRank, shadeOf, stepped, distanceBack};

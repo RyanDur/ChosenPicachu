@@ -65,6 +65,6 @@ describe('the squares of the board', () => {
   });
 
   test('should count the rows and columns back from where a piece landed to where it left', () => {
-    expect(squares.offset('e2', 'c5')).toEqual({row: 2, column: -3});
+    expect(squares.distanceBack('e2', 'c5')).toEqual({row: 2, column: -3});
   });
 });
