@@ -8,6 +8,7 @@ import {GamesPage} from '../../GamesPage';
 const blockedPage: Page = {
   addEventListener: () => undefined,
   removeEventListener: () => undefined,
+  dispatchEvent: () => true,
   origin: '',
   location: {search: '', assign: () => undefined},
   crypto: {},

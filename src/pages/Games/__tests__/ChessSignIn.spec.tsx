@@ -267,6 +267,40 @@ describe('signing in with Lichess', () => {
   });
 });
 
+describe('leaving the Games page before Lichess has answered', () => {
+  const backBeforeTheAnswer = async () => {
+    const {lets} = signIn.holdsItsAnswer();
+    signIn.comesBackToTheSite(await signIn.leaves(Paths.games), {code: 'given'});
+    await signIn.says('Signing in…');
+    await signIn.goesTo('Home');
+    await signIn.goesTo('Games');
+    await signIn.opener();
+    return lets;
+  };
+
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  });
+
+  test('should name the player who is back on the page when Lichess answers', async () => {
+    const lets = await backBeforeTheAnswer();
+
+    lets.answer();
+
+    expect(await signIn.player('Ryan_D')).toBeVisible();
+  });
+
+  test('should still offer to sign in, and say why, when Lichess refuses', async () => {
+    const lets = await backBeforeTheAnswer();
+
+    lets.refuse();
+
+    expect(await signIn.says('Lichess could not sign you in. Try again.')).toBeVisible();
+    expect(await signIn.opener()).toBeVisible();
+  });
+});
+
 describe('signing out of Lichess', () => {
   beforeEach(() => {
     window.localStorage.clear();

@@ -3,6 +3,7 @@ import type {Page} from './ThePage';
 export const emptyPage: Page = {
   addEventListener: () => undefined,
   removeEventListener: () => undefined,
+  dispatchEvent: () => true,
   origin: '',
   location: {search: '', assign: () => undefined},
   localStorage: {

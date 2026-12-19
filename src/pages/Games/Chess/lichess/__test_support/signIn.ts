@@ -25,6 +25,7 @@ const gamesAt = (at: string, browser: Browser = {}) => {
   const leftFor: string[] = [];
   const page: Page = Object.defineProperties({
     addEventListener: window.addEventListener.bind(window),
+    dispatchEvent: () => true,
     removeEventListener: window.removeEventListener.bind(window),
     origin: 'https://site.test',
     location: {search: '', assign: (address: string | URL) => void leftFor.push(String(address))},
@@ -53,6 +54,19 @@ const keepsThePlayerWaiting = (): void =>
     await delay('infinite');
     return new HttpResponse(null);
   }));
+
+const holdsItsAnswer = () => {
+  const heard: ((allowed: boolean) => void)[] = [];
+  const allowed = new Promise<boolean>(resolve => heard.push(resolve));
+  answers();
+  server.use(http.post(`${environment.lichessDomain}/api/token`, async () => await allowed
+    ? HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 3600})
+    : new HttpResponse(null, {status: 400})));
+  return {lets: {
+    answer: (): void => heard.forEach(hear => hear(true)),
+    refuse: (): void => heard.forEach(hear => hear(false))
+  }};
+};
 
 const keepsTheNameBack = (): void => {
   answers();
@@ -101,10 +115,21 @@ const leaves = async (at: string, keep = false): Promise<URL> => {
   return new URL(leftFor[0]);
 };
 
-const comesBack = (from: URL, answer: Record<string, string>, browser?: Browser) => {
+const answeredAddress = (from: URL, answer: Record<string, string>): string => {
   const state = maybe(from.searchParams.get('state')).orElse('');
-  return gamesAt(`${Paths.games}?${new URLSearchParams({state, ...answer}).toString()}`, browser);
+  return `${Paths.games}?${new URLSearchParams({state, ...answer}).toString()}`;
 };
+
+const comesBack = (from: URL, answer: Record<string, string>, browser?: Browser) =>
+  gamesAt(answeredAddress(from, answer), browser);
+
+const comesBackToTheSite = (from: URL, answer: Record<string, string>): void => {
+  render(createElement(TestApp, {at: answeredAddress(from, answer)}));
+};
+
+// jsdom opens no popover, so the site's menu stays hidden here
+const goesTo = async (page: 'Home' | 'Games'): Promise<void> =>
+  userEvent.click(within(screen.getByLabelText('site')).getByRole('link', {name: page, hidden: true}));
 
 const signsIn = async (keep = false) => {
   answers();
@@ -144,7 +169,7 @@ const chooses = async (words: string): Promise<void> =>
 export const signIn = {
   gamesAt, keepsNothing: refusingStorage.browser, keepsOnlyForTheTab, notSecure,
   answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
-  isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack,
+  isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack, comesBackToTheSite, goesTo, holdsItsAnswer,
   asksToBeKept, asksNotToBeKept, cancels, whatLichessWillAsk,
   signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab,
   opensTheAccount,

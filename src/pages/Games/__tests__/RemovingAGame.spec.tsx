@@ -18,6 +18,7 @@ const afterTwoMoves: KeptGame = {
 const refusingPage: Page = {
   addEventListener: () => undefined,
   removeEventListener: () => undefined,
+  dispatchEvent: () => true,
   origin: '',
   location: {search: '', assign: () => undefined},
   crypto: {},
