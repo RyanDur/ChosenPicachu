@@ -65,6 +65,7 @@ import numberCellLookPath from './Builds/StillTable/numberCellLook.ts?path';
 import directionWordPath from './DirectionWord.tsx?path';
 import liveScriptPath from './Builds/LiveTable/Vanilla/live.main.ts?path';
 import stillCssPath from './Builds/still-table.css?path';
+import tableRoomCssPath from './table-room.css?path';
 import tickingCssPath from './ticking.css?path';
 import surfaceCss from '../../../styles/surface.css?sample';
 import {HowWeWillKnow, StoreRecipe, StoryThisPartBuilds, Term, WhatWePutInFrontOfTheTrader} from './Recipe';
@@ -236,13 +237,13 @@ const workingCode: Record<World, readonly string[]> = {
   react: [inItsWorldPath, tradesHeldByTheStorePath, ...tradesHeldCode, tableWindowPath, liveTableSource.path,
     ...tradePathCode, tradesHeldSaidPath, headerCellLookPath, rowHeaderLookPath, numberCellLookPath,
     directionWordPath, useTableSnapshotPath, tableSnapshotPath, liveSnapshotSource.path, marketReadPath,
-    stillSnapshotPath, ...marketCode, stillCssPath, tickingCssPath, tableWindowCssPath, tradePathCssPath,
-    surfaceCss.path],
+    stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
+    tradePathCssPath, surfaceCss.path],
   vanilla: [inItsWorldPath, tradesHeldByTheFramePath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
     tableFramePath, hearsTheFramePath, frameHeardChangePath, frameHeardPath, tableWindowPath, ...tradePathCode,
     tradesHeldSaidPath, liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
-    marketRefusalPath, marketTroublePath, stillCssPath, tickingCssPath, tableWindowCssPath, tradePathCssPath,
-    surfaceCss.path]
+    marketRefusalPath, marketTroublePath, stillCssPath, tableRoomCssPath, tickingCssPath, tableWindowCssPath,
+    tradePathCssPath, surfaceCss.path]
 };
 
 const TheCode: FC = () => {
