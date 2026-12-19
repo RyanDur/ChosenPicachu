@@ -16,6 +16,5 @@ export {typedValues} from './typedValues';
 export {usePage} from './usePage';
 export {usePageFocus} from './usePageFocus';
 export {usePagePaints} from './usePagePaints';
-export {usePlaceLeftIn} from './usePlaceLeftIn';
 export {usePushedLast} from './usePushedLast';
 export {closedListings} from './closed-listings';

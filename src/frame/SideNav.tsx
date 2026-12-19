@@ -3,8 +3,7 @@ import {is, Maybe, not} from '@ryandur/sand';
 import {useMatch} from 'react-router';
 import {Paths} from '@navigation';
 import {CarriedLink, CarriedNavLink} from '@navigation/carried-link';
-import {addressQuery} from '@navigation/search-params';
-import {usePlaceLeftIn} from '@page';
+import {addressQuery, usePlaceLeftIn} from '@navigation/search-params';
 import {demoPages, DemoTopics, demoTab} from '@pages/Demos';
 import {practiceAddress} from '@pages/Practice';
 import {opening} from '@pages/Gallery';
@@ -25,17 +24,23 @@ const PathLink: FC<PathLinkProps> = ({id, to, children}) => useContext(PageUnkno
   ? <CarriedLink id={id} className={railPath()} to={to} leaving={leftOnTheWay(to)}>{children}</CarriedLink>
   : <CarriedNavLink id={id} className={railPath} to={to} leaving={leftOnTheWay(to)}>{children}</CarriedNavLink>;
 
+type Section = Paths.practice | Paths.demos;
+
+const addressIn: Record<Section, (placeLeft: string) => Maybe<string>> = {
+  [Paths.practice]: practiceAddress.ofPlace,
+  [Paths.demos]: demoPages.addressOfPlace
+};
+
 type SectionLinkProps = PropsWithChildren<{
   readonly id: string;
-  readonly page: string;
+  readonly page: Section;
   readonly to: string;
-  readonly ofPlace: (place: string) => Maybe<string>;
 }>;
 
-const SectionLink: FC<SectionLinkProps> = ({id, page, to, ofPlace, children}) => {
+const SectionLink: FC<SectionLinkProps> = ({id, page, to, children}) => {
   const pageUnknown = useContext(PageUnknown);
   const onThePage = is(useMatch({path: page, end: false})) && not(pageUnknown);
-  const placeLeft = usePlaceLeftIn(page, ofPlace);
+  const placeLeft = usePlaceLeftIn(page, addressIn[page]);
   return <CarriedLink id={id} className={railPath()} to={onThePage ? to : placeLeft.orElse(to)}
     aria-current={onThePage ? 'page' : undefined}>{children}</CarriedLink>;
 };
@@ -53,10 +58,8 @@ export const SideNav: FC = () =>
     aria-label="site" onClick={closedOnAPageChosen}>
     <PathLink id="navigate-home" to={Paths.home}>Home</PathLink>
     <PathLink id="navigate-record" to={Paths.record}>Record</PathLink>
-    <SectionLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}
-      ofPlace={practiceAddress.ofPlace}>Practice</SectionLink>
-    <SectionLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}
-      ofPlace={demoPages.addressOfPlace}>Demos</SectionLink>
+    <SectionLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}>Practice</SectionLink>
+    <SectionLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}>Demos</SectionLink>
     <PathLink id="navigate-users" to={Paths.users}>Users</PathLink>
     <PathLink id="navigate-form"
       to={`${Paths.artGallery}${addressQuery.fromChoices({
