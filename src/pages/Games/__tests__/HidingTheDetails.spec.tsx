@@ -1,4 +1,5 @@
 import {render, screen} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
@@ -7,6 +8,7 @@ import {GamesPage} from '../GamesPage';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {chessDetails} from '../Chess/__test_support/chessDetails';
+import {chessReplay} from '../Chess/__test_support/chessReplay';
 
 const blockedPage: Page = {
   addEventListener: () => undefined,
@@ -23,7 +25,7 @@ const open = (query: string): void => {
 };
 
 const openWithStorageBlocked = (): void => {
-  render(<TestApp at={`${Paths.games}?games-board=new`}>
+  render(<TestApp at={Paths.games} cameFrom={Paths.home}>
     <ThePage.Provider value={blockedPage}><GamesPage/></ThePage.Provider>
   </TestApp>);
 };
@@ -105,10 +107,23 @@ describe('hiding the details of a chess game', () => {
 
   test('should play on in a game the browser does not keep when the details are hidden', async () => {
     openWithStorageBlocked();
+    await chessDashboard.starts();
     await whitePlays();
 
     await chessDetails.hides();
 
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+  });
+
+  test('should leave a game the browser does not keep on the board when Back shows the details again', async () => {
+    openWithStorageBlocked();
+    await chessDashboard.starts();
+    await whitePlays();
+    await chessDetails.hides();
+
+    await userEvent.click(screen.getByRole('button', {name: 'browser back'}));
+
+    expect(await chessDetails.hideButton()).toBeVisible();
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 
@@ -193,6 +208,12 @@ describe('the result of a game whose details are hidden', () => {
     await chessDetails.shows();
 
     expect(await chessBoard.sidesRead()).toEqual(['White', 'Black']);
+  });
+
+  test('should stand while the board shows an earlier move', async () => {
+    chessReplay.opensFinished('&games-move=1&games-details=hidden');
+
+    expect(await chessBoard.sidesRead()).toEqual(['White', 'Black wins']);
   });
 
   test('should not be there while the game goes on', async () => {
