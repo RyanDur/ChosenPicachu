@@ -25,7 +25,7 @@ export const ChessBoard: FC = () => {
   const {played, dispatch} = useChessGame();
   const {place} = played;
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
-  const stepped = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
+  const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
     if (event.key === 'Escape') dispatch(game.letGo());
     (modifiers.leftToTheBrowser(event) ? nothing() : maybe(steps[event.key])).map(step => {
       event.preventDefault();
@@ -34,7 +34,7 @@ export const ChessBoard: FC = () => {
       buttonOn(event.currentTarget, to).map(button => button.focus());
     });
   };
-  return <fieldset className="chess-board wood-framed rounded-corners borderless" onKeyDown={stepped}
+  return <fieldset className="chess-board wood-framed rounded-corners borderless" onKeyDown={keyPressed}
     aria-describedby="chess-board-keys">
     <legend className="off-screen">The board</legend>
     <p className="off-screen" id="chess-board-keys">
