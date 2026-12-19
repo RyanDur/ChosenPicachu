@@ -367,4 +367,17 @@ describe('whether a side has a move', () => {
   test('should be about the side to move alone', () => {
     expect(arbiter.hasAMove({...backRank, turn: 'white'})).toBe(true);
   });
+
+  test('should be no when every square beside a king that is not in check is attacked', () => {
+    const cornered: Standing = {
+      placed: new Map([
+        ['h8', {side: 'black', kind: 'king'}],
+        ['f7', {side: 'white', kind: 'king'}],
+        ['g6', {side: 'white', kind: 'queen'}]
+      ]),
+      turn: 'black'
+    };
+
+    expect(arbiter.hasAMove(cornered)).toBe(false);
+  });
 });

@@ -533,3 +533,27 @@ describe('a checkmate', () => {
     expect(game.read(blackWon).underWay()).toBe(false);
   });
 });
+
+describe('a stalemate', () => {
+  const drawn = pressedIn(
+    game.start, 'e2', 'e3', 'a7', 'a5', 'd1', 'h5', 'a8', 'a6', 'h5', 'a5', 'h7', 'h5', 'h2', 'h4', 'a6', 'h6',
+    'a5', 'c7', 'f7', 'f6', 'c7', 'd7', 'e8', 'f7', 'd7', 'b7', 'd8', 'd3', 'b7', 'b8', 'd3', 'h7',
+    'b8', 'c8', 'f7', 'g6', 'c8', 'e6'
+  );
+
+  test('should say that the game is a draw', () => {
+    expect(game.read(drawn).said()).toBe('Stalemate. The game is a draw.');
+  });
+
+  test('should be heard after the move that gave it', () => {
+    expect(game.read(drawn).heard()).toBe('White queen, c8 to e6. Stalemate. The game is a draw.');
+  });
+
+  test('should turn away a press on a piece, because the game is over', () => {
+    expect(game.reason(pressedIn(drawn, 'g6'))).toBe('The game is over, so no piece can move.');
+  });
+
+  test('should name no king as in check', () => {
+    expect(game.read(drawn).on('g6').named()).toBe('g6, black king');
+  });
+});
