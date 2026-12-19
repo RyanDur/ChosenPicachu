@@ -2,14 +2,14 @@
   padding: 0;
   margin: 0;
   cursor: help;
-  --term-anchor: --term-unset;
-  anchor-name: var(--term-anchor);
+  --approach-anchor: --approach-unset;
+  anchor-name: var(--approach-anchor);
 }
 
 .term-definition {
-  --term-anchor: --term-unset;
+  --approach-anchor: --approach-unset;
   inset: auto;
-  position-anchor: var(--term-anchor);
+  position-anchor: var(--approach-anchor);
   position-area: block-end span-inline-end;
   position-try-fallbacks: flip-block, flip-inline;
   padding: var(--base) var(--base-x-1_5);
