@@ -12,7 +12,8 @@ const blockedSaid = 'This browser does not let this site keep games. ' +
 
 const keptSaid = 'Games kept in this browser. Everyone who uses this browser can see them.';
 
-const noneKeptSaid = 'No games are kept in this browser yet. A game you start is kept here from its first move.';
+const noneKeptSaid = 'No games are kept in this browser yet. ' +
+  'A game you start is kept here from its first move, so you can leave it and come back.';
 
 const unreadableSaid = (count: number): string => count === 1
   ? 'One kept game could not be read, so it is not listed.'
