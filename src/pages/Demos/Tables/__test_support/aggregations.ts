@@ -1,11 +1,10 @@
 import {maybe} from '@ryandur/sand';
-import {screen, waitFor, within} from '@testing-library/react';
+import {act, screen, waitFor, within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import userEvent from '@testing-library/user-event';
 import {sortableTable} from '@components/DragSortableTable/__test_support';
 import {broadcast, Feed} from '@pages/Demos/__test_support/feed';
 import {feedIsSubscribed} from '@pages/Demos/__test_support/subscription';
-import {tabbing} from '@pages/Demos/__test_support/tab-to';
 import {ticked} from './ticked';
 import {untilTheTablesTabRenders} from './patience';
 
@@ -87,7 +86,7 @@ export const aggregations = {
   },
   resizeHandle,
   widenByKey: async (measure: string): Promise<void> => {
-    await tabbing.to(resizeHandle(measure));
+    act(() => resizeHandle(measure).focus());
     await userEvent.keyboard('{ArrowRight}');
   },
   handOn,
