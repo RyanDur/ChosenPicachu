@@ -1,0 +1,32 @@
+import {Game} from '../../model';
+import {Visit, visits} from '../visits';
+
+const played: Game = {
+  place: 'e5', moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], lastHappening: {type: 'ended'}
+};
+
+const {moves, lastHappening} = played;
+
+const atTheFirstMove = visits.reduce({key: 'first'}, visits.wentTo(1, false, moves, lastHappening));
+
+const shownIn = (visit: Visit): number => visits.moveShown(visit, moves);
+
+describe('a visit to a finished game', () => {
+  test('should keep the move shown when only the address is new', () => {
+    expect(shownIn(visits.reduce(atTheFirstMove, visits.readdressed('second', 1)))).toBe(1);
+  });
+
+  test('should let go of the move shown when the visit is new', () => {
+    expect(shownIn(visits.reduce(atTheFirstMove, visits.visited({key: 'second'})))).toBe(2);
+  });
+
+  test('should stay at the last move when it is told to play on from there', () => {
+    expect(shownIn(visits.reduce({key: 'first'}, visits.playedOn(moves, lastHappening)))).toBe(2);
+  });
+
+  test('should not play on in a game whose moves have changed', () => {
+    const playing = visits.reduce(atTheFirstMove, visits.started(moves, lastHappening));
+
+    expect(visits.nextMoveIn(playing, [...moves]).orNull()).toBeNull();
+  });
+});

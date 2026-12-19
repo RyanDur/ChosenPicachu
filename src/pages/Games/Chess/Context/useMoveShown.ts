@@ -1,20 +1,11 @@
-import {useEffect, useEffectEvent, useState} from 'react';
+import {useEffect, useEffectEvent, useReducer} from 'react';
 import {NavigationType, useLocation, useNavigation, useNavigationType} from 'react-router';
 import {maybe, Maybe, not} from '@ryandur/sand';
 import {useSettledAt} from '@navigation/settled';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {Game, GoneBack} from '../model';
 import {chessPlaces} from '../chessPlaces';
-
-type PlayingThrough = {readonly moves: Game['moves']; readonly nextIn: number};
-
-type MoveGoneTo = GoneBack & {
-  readonly saidByTheSlider: boolean;
-  readonly during: Game['lastHappening'];
-  readonly playingThrough?: PlayingThrough;
-};
-
-type Visit = {readonly key: string; readonly asked?: number; readonly goneTo?: MoveGoneTo};
+import {Visit, visits} from './visits';
 
 type MoveShown = {
   readonly at: number;
@@ -29,10 +20,6 @@ type MoveShown = {
 export type GoTo = (move: number) => void;
 
 const millisecondsUntilStill = 200;
-
-const millisecondsUntilTheFirstMove = 500;
-
-const millisecondsUntilTheNextMove = 700;
 
 const replacing = {replace: true};
 
@@ -49,36 +36,21 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
     key,
     asked,
     goneTo: maybe(asked).mBind(move => maybe(ended && isAMove(move) ? move : undefined))
-      .map((upTo): MoveGoneTo => ({upTo, steppedForward: false, saidByTheSlider: false, during: lastHappening}))
+      .map(upTo => ({upTo, steppedForward: false, saidByTheSlider: false, during: lastHappening}))
       .orElse(undefined)
   });
-  const [visit, setVisit] = useState(visitFrom);
+  const [visit, dispatch] = useReducer(visits.reduce, undefined, visitFrom);
   const keepsTheMove = cameBy === NavigationType.Replace
     || (cameBy === NavigationType.Push && asked === visit.asked);
-  if (visit.key !== key) setVisit(keepsTheMove ? {...visit, key, asked} : visitFrom());
+  if (visit.key !== key) dispatch(keepsTheMove ? visits.readdressed(key, asked) : visits.visited(visitFrom()));
   const {goneTo} = visit;
-  const at = maybe(goneTo).map(({upTo}) => upTo).orElse(last);
+  const at = visits.moveShown(visit, moves);
   const addressed = at === last ? undefined : at;
   const unwritten = ended && asked !== addressed;
-  const nextIn = maybe(goneTo).mBind(({playingThrough}) => maybe(playingThrough))
-    .mBind(through => maybe(through.moves === moves ? through.nextIn : undefined))
-    .orElse(undefined);
+  const nextIn = visits.nextMoveIn(visit, moves).orElse(undefined);
   const playing = maybe(nextIn).map(() => true).orElse(false);
 
-  const showMove = (upTo: number, gone: Partial<MoveGoneTo>): void => setVisit({key, asked, goneTo: {
-    upTo, steppedForward: upTo === at + 1, saidByTheSlider: false, during: lastHappening, ...gone
-  }});
-  const stop = (): void => showMove(at, {
-    steppedForward: maybe(goneTo).map(({steppedForward}) => steppedForward).orElse(false)
-  });
-  const start = (): void => showMove(at === last ? 0 : at, {
-    playingThrough: {moves, nextIn: millisecondsUntilTheFirstMove}
-  });
-
-  const playOn = useEffectEvent(() => {
-    if (at === last) stop();
-    else showMove(at + 1, {playingThrough: {moves, nextIn: millisecondsUntilTheNextMove}});
-  });
+  const playOn = useEffectEvent(() => dispatch(visits.playedOn(moves, lastHappening)));
 
   useEffect(() => {
     const next = maybe(idle ? nextIn : undefined).map(soon => setTimeout(() => playOn(), soon)).orElse(undefined);
@@ -100,8 +72,8 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
 
   const playersGoTo = (move: number, saidByTheSlider: boolean): void => {
     if (not(ended && isAMove(move))) return;
-    if (move !== at) showMove(move, {saidByTheSlider});
-    else if (playing) stop();
+    if (move !== at) dispatch(visits.wentTo(move, saidByTheSlider, moves, lastHappening));
+    else if (playing) dispatch(visits.stopped(moves, lastHappening));
   };
 
   return {
@@ -112,6 +84,6 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
     goTo: move => playersGoTo(move, false),
     slideTo: move => playersGoTo(move, true),
     playing,
-    playOrStop: () => playing ? stop() : start()
+    playOrStop: () => dispatch(playing ? visits.stopped(moves, lastHappening) : visits.started(moves, lastHappening))
   };
 };
