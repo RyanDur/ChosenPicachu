@@ -7,12 +7,19 @@ import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {Back, roundTrip} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 
-type Seat = {
-  readonly signedIn: Maybe<KeptSignIn>;
-  readonly signingIn: boolean;
-  readonly justSignedOut: boolean;
-  readonly answered?: string;
+type Seat = {readonly type: 'signedOut'} | {readonly type: 'justSignedOut'} | {readonly type: 'signingIn'} | {
+  readonly type: 'signedIn';
+  readonly who: KeptSignIn;
 };
+
+type Player = {readonly seat: Seat; readonly answered?: string};
+
+const signedOut: Seat = {type: 'signedOut'};
+const justSignedOut: Seat = {type: 'justSignedOut'};
+const signingIn: Seat = {type: 'signingIn'};
+
+const seated = (signedIn: Maybe<KeptSignIn>, otherwise: Seat): Seat =>
+  signedIn.map((who): Seat => ({type: 'signedIn', who})).orElse(otherwise);
 
 export type WhySignedOut = NotSignedIn | 'declined';
 
@@ -31,17 +38,22 @@ export type PlayerSignIn = {
 
 export const playerSignIn = (page: Page): PlayerSignIn => {
   const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(page, Date.now());
-  const seat = store<Seat, SeatChange>({slice: {
-    initial: {signedIn: read(), signingIn: false, justSignedOut: false},
+  const player = store<Player, SeatChange>({slice: {
+    initial: {seat: seated(read(), signedOut)},
     reduce: (held, change) => unions.caseOf(change, 'type', {
-      answered: ({search}): Seat => ({...held, answered: search}),
-      asking: (): Seat => ({...held, signingIn: true}),
-      settled: ({signedIn}): Seat => ({...held, signingIn: false, justSignedOut: false, signedIn}),
-      signedOut: ({signedIn}): Seat => ({...held, justSignedOut: true, signedIn}),
-      reread: ({signedIn}): Seat => ({...held, signedIn})
+      answered: ({search}): Player => ({...held, answered: search}),
+      asking: (): Player => ({...held, seat: signingIn}),
+      settled: ({signedIn}): Player => ({...held, seat: seated(signedIn, signedOut)}),
+      signedOut: ({signedIn}): Player => ({...held, seat: seated(signedIn, justSignedOut)}),
+      reread: ({signedIn}): Player => ({...held, seat: unions.caseOf(held.seat, 'type', {
+        signingIn: (seat): Seat => seat,
+        signedIn: (): Seat => seated(signedIn, signedOut),
+        signedOut: (): Seat => seated(signedIn, signedOut),
+        justSignedOut: (): Seat => seated(signedIn, signedOut)
+      })})
     })
   }});
-  const readAgain = (): void => seat.dispatch(seatChange.reread(read()));
+  const readAgain = (): void => player.dispatch(seatChange.reread(read()));
 
   const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhySignedOut> => {
     const replaced = keptSignIn.tokensIn(page);
@@ -60,10 +72,10 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   const answered = (back: Back, {lichess, returnTo}: Lichess): Result.Async<SignedIn, WhySignedOut> =>
     unions.caseOf(back, 'type', {
       approved: ({code, secret, keep}): Result.Async<SignedIn, WhySignedOut> => {
-        seat.dispatch(seatChange.asking());
+        player.dispatch(seatChange.asking());
         return account.signIn({lichess, code, secret, returnTo, now: Date.now()})
           .mBind(signedIn => keeps(lichess, signedIn, keep))
-          .onComplete(() => seat.dispatch(seatChange.settled(read())));
+          .onComplete(() => player.dispatch(seatChange.settled(read())));
       },
       declined: ({type}): Result.Async<SignedIn, WhySignedOut> => asyncFailure(type),
       refused: ({type}): Result.Async<SignedIn, WhySignedOut> => asyncFailure(type)
@@ -72,25 +84,25 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   const tokensForgotten = (): readonly string[] => {
     const tokens = keptSignIn.tokensIn(page);
     keptSignIn.forgetIn(page);
-    seat.dispatch(seatChange.signedOut(read()));
+    player.dispatch(seatChange.signedOut(read()));
     return tokens;
   };
 
   return {
     subscribe: changed => {
-      const stopHearing = seat.subscribe(() => changed());
+      const stopHearing = player.subscribe(() => changed());
       page.addEventListener('storage', readAgain);
       return () => {
         page.removeEventListener('storage', readAgain);
         stopHearing();
       };
     },
-    now: () => seat.state,
+    now: () => player.state.seat,
     leaves: trip => roundTrip.leavingFrom(page, trip),
-    comesBack: (search, lichess) => maybe(search === seat.state.answered ? undefined : search)
+    comesBack: (search, lichess) => maybe(search === player.state.answered ? undefined : search)
       .mBind(answer => roundTrip.backTo(page, answer))
       .map(back => {
-        seat.dispatch(seatChange.answered(search));
+        player.dispatch(seatChange.answered(search));
         return {from: back.from, signedIn: answered(back, lichess)};
       }),
     signsOut: lichess => {

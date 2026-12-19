@@ -19,12 +19,23 @@ const goToLichess = async (page: Page, {keep} = {keep: false}): Promise<void> =>
   await page.getByRole('button', {name: 'Continue with Lichess'}).click();
 };
 
-const signIn = async (page: Page, choice = {keep: false}): Promise<void> => {
-  await openGames(page);
+const signInFrom = async (page: Page, choice = {keep: false}): Promise<void> => {
   await goToLichess(page, choice);
   await standInLichess.saysYes(page);
   await expect(account(page)).toBeVisible();
 };
+
+const signIn = async (page: Page, choice = {keep: false}): Promise<void> => {
+  await openGames(page);
+  await signInFrom(page, choice);
+};
+
+const signOut = async (page: Page): Promise<void> => {
+  await account(page).click();
+  await page.getByRole('button', {name: 'Sign out', exact: true}).click();
+};
+
+const whereTheyWere = (page: Page) => page.getByRole('link', {name: 'Start a game'});
 
 const anotherTab = async (context: BrowserContext): Promise<Page> => {
   const tab = await context.newPage();
@@ -76,11 +87,25 @@ test('a player who signs out is signed out in their other tab too', async ({page
   const other = await anotherTab(context);
   await expect(account(other)).toBeVisible();
 
-  await account(page).click();
-  await page.getByRole('button', {name: 'Sign out', exact: true}).click();
+  await signOut(page);
 
   await expect(opener(page)).toBeVisible();
   await expect(opener(other)).toBeVisible();
+});
+
+test('a player is left where they were when their other tab signs in and out', async ({page, context}) => {
+  await signIn(page);
+  await signOut(page);
+  await expect(opener(page)).toBeFocused();
+  await whereTheyWere(page).focus();
+  const other = await anotherTab(context);
+
+  await signInFrom(other, {keep: true});
+  await expect(account(page)).toBeVisible();
+  await signOut(other);
+
+  await expect(opener(page)).toBeVisible();
+  await expect(whereTheyWere(page)).toBeFocused();
 });
 
 test('a player on a shared computer goes on to sign out at Lichess', async ({page}) => {
