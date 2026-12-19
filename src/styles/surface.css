@@ -199,6 +199,8 @@
 
 .ink-underline { border-block-end: var(--hairline-x-2) solid var(--ink); }
 
+.underlined { text-decoration: underline; }
+
 .dotted-underlined {
   text-decoration: underline dotted;
   text-underline-offset: 0.2em;
