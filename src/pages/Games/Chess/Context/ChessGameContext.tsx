@@ -4,9 +4,9 @@ import {game} from '../model';
 import {useKeptGames} from '../kept';
 import {chessPlaces} from '../chessPlaces';
 import {openedGame} from '../openedGame';
-import {heardTogether} from './heardTogether';
 import {notKept} from './notKept';
 import {openGame} from './openGame';
+import {sentences} from './sentences';
 import {TheGame} from './theGame';
 
 export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
@@ -34,7 +34,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
       movesWhenLastPlayedHere: open.movesWhenLastPlayedHere,
       reading,
       notKeptSaid: notKept.said(open, keptSoFar),
-      heard: heardTogether(reading.heard(), notKept.heard(open, keptSoFar)),
+      heard: sentences.joined(reading.heard(), notKept.heard(open, keptSoFar)),
       dispatch: store.dispatch
     };
   }, [keptSoFar, open, store]);
