@@ -35,9 +35,7 @@
         visibility: hidden;
       }
 
-      @media not (prefers-reduced-motion: reduce) {
-        .pushed-last & .moves-card { transition: translate 0.3s ease, opacity 0.3s ease, visibility 0.3s; }
-      }
+      .pushed-last & .moves-card { transition: translate 0.3s ease, opacity 0.3s ease, visibility 0.3s; }
 
       @media (height <= 500px) {
         --board-chrome: 7.6rem;
