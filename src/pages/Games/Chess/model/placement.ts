@@ -25,6 +25,9 @@ const starting: Placement = new Map([
 
 const pieceOn = (placed: Placement, square: Square): Maybe<Piece> => maybe(placed.get(square));
 
+const startsOn = ({side, kind}: Piece, square: Square): boolean =>
+  pieceOn(starting, square).map(first => first.side === side && first.kind === kind).orElse(false);
+
 const on = (placed: Placement, square: Square): OnASquare => {
   const standing = pieceOn(placed, square);
   return {
@@ -38,4 +41,4 @@ const moved = (placed: Placement, {from, to}: Move): Placement => new Map([
   ...pieceOn(placed, from).map((piece): (readonly [Square, Piece])[] => [[to, piece]]).orElse([])
 ]);
 
-export const placement = {starting, pieceOn, on, moved};
+export const placement = {starting, pieceOn, startsOn, on, moved};

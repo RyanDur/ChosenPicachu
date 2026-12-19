@@ -57,3 +57,21 @@ describe('a square of the placement', () => {
     expect(placement.on(placement.starting, 'e4').whenOccupied(pieces.named)).toBeNull();
   });
 });
+
+describe('where a piece starts', () => {
+  test('should be a square its own kind and side starts on', () => {
+    expect(placement.startsOn({side: 'white', kind: 'pawn'}, 'e2')).toBe(true);
+  });
+
+  test('should not be a square the other side starts on', () => {
+    expect(placement.startsOn({side: 'white', kind: 'pawn'}, 'e7')).toBe(false);
+  });
+
+  test('should not be a square another kind starts on', () => {
+    expect(placement.startsOn({side: 'white', kind: 'knight'}, 'e2')).toBe(false);
+  });
+
+  test('should not be a square that starts empty', () => {
+    expect(placement.startsOn({side: 'white', kind: 'pawn'}, 'e4')).toBe(false);
+  });
+});

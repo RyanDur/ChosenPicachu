@@ -25,30 +25,27 @@ const notTheOtherSides = ({placed, turn}: Standing, square: Square): Result<Squa
 const pickUp = (standing: Standing, square: Square): Result<Square, Refusal> =>
   stillOn(standing, square).mBind(allowed => notTheOtherSides(standing, allowed));
 
-const reaches = (placed: Placement, {from, to}: Move): boolean =>
-  reach.of(placed, from).map(reached => reached.includes(to)).orElse(true);
-
 const withinReach = ({placed}: Standing, move: Move): Result<Move, Refusal> =>
   placement.pieceOn(placed, move.from)
     .map(({kind}): Result<Move, Refusal> =>
-      reaches(placed, move) ? success(move) : failure({type: 'outOfReach', kind}))
+      reach.of(placed, move.from).includes(move.to) ? success(move) : failure({type: 'outOfReach', kind}))
     .orElse(success(move));
 
 const judge = (standing: Standing, move: Move): Result<Move, Refusal> =>
   pickUp(standing, move.from).mBind(() => withinReach(standing, move));
 
-const offers = (standing: Standing, move: Move): boolean =>
-  reach.of(standing.placed, move.from).map(reached => reached.includes(move.to)).orElse(false)
-  && judge(standing, move).isSuccess;
+const offers = (standing: Standing, move: Move): boolean => judge(standing, move).isSuccess;
 
-const howItMoves = (outOfReach: OutOfReach): string => unions.someCaseOf(outOfReach, 'kind', {
+const howItMoves = (outOfReach: OutOfReach): string => unions.caseOf(outOfReach, 'kind', {
   rook: (): string => ' A rook moves along its row or its column, and stops at the first piece in its way.',
   bishop: (): string => ' A bishop moves along a diagonal, and stops at the first piece in its way.',
   queen: (): string =>
     ' A queen moves along a row, a column or a diagonal, and stops at the first piece in its way.',
   knight: (): string => ' A knight moves two squares one way and one square to the side.',
-  king: (): string => ' A king moves one square in any direction.'
-}).orElse('');
+  king: (): string => ' A king moves one square in any direction.',
+  pawn: (): string => ' A pawn moves forward one square, or two from its starting square, when the way is empty.'
+    + ' It takes one square forward on a diagonal.'
+});
 
 const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, 'type', {
   gameOver: (): string => 'The game is over, so no piece can move.',
