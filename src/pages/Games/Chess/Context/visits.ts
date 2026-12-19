@@ -8,7 +8,7 @@ type Happening = Game['lastHappening'];
 
 type Played = {readonly moves: Moves; readonly during: Happening};
 
-type PlayingThrough = {readonly moves: Moves; readonly nextIn: number};
+type PlayingThrough = {readonly moves: Moves; readonly millisecondsUntilTheNextMove: number};
 
 type MoveGoneTo = GoneBack & {
   readonly saidByTheSlider: boolean;
@@ -26,13 +26,13 @@ type VisitChange =
 
 const millisecondsUntilTheFirstMove = 500;
 
-const millisecondsUntilTheNextMove = 700;
+const millisecondsBetweenMoves = 700;
 
 const moveShown = ({goneTo}: Visit, moves: Moves): number => maybe(goneTo).map(({upTo}) => upTo).orElse(moves.length);
 
-const nextMoveIn = ({goneTo}: Visit, moves: Moves): Maybe<number> =>
+const millisecondsUntilTheNextMove = ({goneTo}: Visit, moves: Moves): Maybe<number> =>
   maybe(goneTo).mBind(({playingThrough}) => maybe(playingThrough))
-    .mBind(through => maybe(through.moves === moves ? through.nextIn : undefined));
+    .mBind(through => maybe(through.moves === moves ? through.millisecondsUntilTheNextMove : undefined));
 
 const stoppedAt = (visit: Visit, upTo: number, during: Happening): Visit => ({...visit, goneTo: {
   upTo,
@@ -54,7 +54,7 @@ const reduce = (visit: Visit, change: VisitChange): Visit => unions.caseOf(chang
       steppedForward: false,
       saidByTheSlider: false,
       during,
-      playingThrough: {moves, nextIn: millisecondsUntilTheFirstMove}
+      playingThrough: {moves, millisecondsUntilTheNextMove: millisecondsUntilTheFirstMove}
     }};
   },
   playedOn: ({moves, during}): Visit => {
@@ -64,7 +64,7 @@ const reduce = (visit: Visit, change: VisitChange): Visit => unions.caseOf(chang
       steppedForward: true,
       saidByTheSlider: false,
       during,
-      playingThrough: {moves, nextIn: millisecondsUntilTheNextMove}
+      playingThrough: {moves, millisecondsUntilTheNextMove: millisecondsBetweenMoves}
     }};
   },
   stopped: ({moves, during}): Visit => stoppedAt(visit, moveShown(visit, moves), during)
@@ -78,4 +78,6 @@ const started = (moves: Moves, during: Happening): VisitChange => ({type: 'start
 const playedOn = (moves: Moves, during: Happening): VisitChange => ({type: 'playedOn', moves, during});
 const stopped = (moves: Moves, during: Happening): VisitChange => ({type: 'stopped', moves, during});
 
-export const visits = {reduce, visited, readdressed, wentTo, started, playedOn, stopped, moveShown, nextMoveIn};
+export const visits = {
+  reduce, visited, readdressed, wentTo, started, playedOn, stopped, moveShown, millisecondsUntilTheNextMove
+};
