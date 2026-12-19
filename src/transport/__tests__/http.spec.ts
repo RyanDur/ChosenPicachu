@@ -46,6 +46,30 @@ describe('http', () => {
     expect(asked.map(headers => headers.get('authorization'))).toEqual(['bearer token']);
   });
 
+  test('a get carries the headers it is given', async () => {
+    const asked: Headers[] = [];
+    server.use(handle.get(endpoint, ({request}) => {
+      asked.push(request.headers);
+      return HttpResponse.json(testObject);
+    }));
+
+    await http.get(endpoint, {headers: {authorization: 'bearer token'}}).value;
+
+    expect(asked.map(headers => headers.get('authorization'))).toEqual(['bearer token']);
+  });
+
+  test('a delete carries the headers it is given', async () => {
+    const asked: Headers[] = [];
+    server.use(handle.delete(endpoint, ({request}) => {
+      asked.push(request.headers);
+      return new HttpResponse(null, {status: 204});
+    }));
+
+    await http.delete(endpoint, {headers: {authorization: 'bearer token'}}).value;
+
+    expect(asked.map(headers => headers.get('authorization'))).toEqual(['bearer token']);
+  });
+
   const handlers = {
     GET: handle.get,
     POST: handle.post,
@@ -98,6 +122,12 @@ describe('http', () => {
       respondWith('GET', 500, '');
 
       expect(await outcomeOf(sent())).toEqual(failure(HTTPError.SERVER_ERROR).inspect());
+    });
+
+    test('fails as too many requests when the server asks for a wait', async () => {
+      respondWith('GET', 429, '');
+
+      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.TOO_MANY_REQUESTS).inspect());
     });
 
     test('fails as unknown when the server answers with a status it has no name for', async () => {
@@ -168,6 +198,42 @@ describe('http', () => {
       respondWith('POST', 201, '');
 
       expect(await outcomeOf(sent())).toEqual(failure(HTTPError.JSON_BODY_ERROR).inspect());
+    });
+  });
+
+  describe('a posted form', () => {
+    const sent = () => http.postForm(endpoint, {code: 'a b&c', state: 'kept'});
+
+    test('sends its fields as a form', async () => {
+      const asked: {type: string | null; fields: [string, string][]}[] = [];
+      server.use(handle.post(endpoint, async ({request}) => {
+        asked.push({type: request.headers.get('content-type'), fields: [...new URLSearchParams(await request.text())]});
+        return HttpResponse.json(testObject);
+      }));
+
+      await sent().value;
+
+      expect(asked).toEqual([{
+        type: 'application/x-www-form-urlencoded', fields: [['code', 'a b&c'], ['state', 'kept']]
+      }]);
+    });
+
+    test('gives back the body the server answered OK with', async () => {
+      respondWith('POST', 200, JSON.stringify(testObject));
+
+      expect(await sent().orNull()).toEqual(testObject);
+    });
+
+    test('fails as unknown when the server turns the form down', async () => {
+      respondWith('POST', 400, JSON.stringify(testObject));
+
+      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.UNKNOWN).inspect());
+    });
+
+    test('fails as a network error when the network is down', async () => {
+      networkFailsFor('POST');
+
+      expect(await outcomeOf(sent())).toEqual(failure(HTTPError.NETWORK_ERROR).inspect());
     });
   });
 

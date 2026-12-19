@@ -4,5 +4,6 @@ export const refusals: Partial<Record<number, HTTPError>> = {
   401: HTTPError.FORBIDDEN,
   403: HTTPError.FORBIDDEN,
   404: HTTPError.NOT_FOUND,
+  429: HTTPError.TOO_MANY_REQUESTS,
   500: HTTPError.SERVER_ERROR
 };
