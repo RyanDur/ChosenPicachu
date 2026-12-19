@@ -49,7 +49,6 @@
 .turn-marked {
   background: var(--turn-ground);
   color: var(--club-ink);
-  font-size: var(--text-caption);
   border-radius: var(--base-x-0_5);
 }
 
