@@ -3,7 +3,7 @@ import {position} from '../position';
 import {Square} from '../squares';
 
 const pressedIn = (played: Game, ...pressed: readonly Square[]): Game =>
-  pressed.reduce((now, square) => game.reduce(now, game.pressed(now, square)), played);
+  pressed.reduce((now, square) => game.reduce(now, game.pressed(square)), played);
 
 const standingOn = (played: Game, square: Square): string => position.on(game.position(played), square).named();
 
