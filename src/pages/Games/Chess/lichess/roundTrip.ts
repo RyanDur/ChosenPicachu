@@ -1,10 +1,11 @@
 import {asyncFailure, asyncSuccess, attempt, has, maybe, Maybe, nothing, Result, some, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import type {Page} from '@page';
 import {keptJson} from '../keptJson';
 import {clientId} from './clientId';
 import {proofKey} from './proofKey';
 
-type Browser = {readonly sessionStorage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>};
+type Browser = Pick<Page, 'sessionStorage'>;
 
 type Trip = {readonly lichess: string; readonly returnTo: string; readonly from: string; readonly keep: boolean};
 
@@ -20,6 +21,8 @@ export type Back = Approved | {readonly type: 'declined'; readonly from: string}
   readonly type: 'refused';
   readonly from?: string;
 };
+
+export type WhyNotLeft = 'blocked' | 'insecure';
 
 const storageKey = 'lichess-round-trip';
 
@@ -37,10 +40,12 @@ const takenFrom = (browser: Browser): Maybe<Left> => attempt(() => {
   return text;
 }).mBind(text => maybe(text)).mBind(keptJson.readBy(written));
 
-const leavingFrom = (browser: Browser, {lichess, returnTo, from, keep}: Trip): Result.Async<string, 'blocked'> => {
+const leavingFrom = (
+  browser: Browser & Pick<Page, 'crypto'>, {lichess, returnTo, from, keep}: Trip
+): Result.Async<string, WhyNotLeft> => {
   const left: Left = {secret: proofKey.secret(), state: proofKey.secret(), from, keep};
-  return tryCatch(() => browser.sessionStorage.setItem(storageKey, JSON.stringify(left)), () => undefined).either(
-    () => proofKey.challengeFor(left.secret).map(challenge => `${lichess}/oauth?${new URLSearchParams({
+  return proofKey.challengeFor(browser.crypto, left.secret).mBind(challenge => {
+    const address = `${lichess}/oauth?${new URLSearchParams({
       response_type: 'code',
       client_id: clientId,
       redirect_uri: returnTo,
@@ -48,9 +53,12 @@ const leavingFrom = (browser: Browser, {lichess, returnTo, from, keep}: Trip): R
       code_challenge: challenge,
       scope: permission,
       state: left.state
-    }).toString()}`).mBind(address => asyncSuccess<string, 'blocked'>(address)),
-    () => asyncFailure<'blocked', string>('blocked')
-  );
+    }).toString()}`;
+    return tryCatch(() => browser.sessionStorage.setItem(storageKey, JSON.stringify(left)), () => undefined).either(
+      () => asyncSuccess<string, 'blocked'>(address),
+      () => asyncFailure<'blocked', string>('blocked')
+    );
+  });
 };
 
 const nobodyLeft: Back = {type: 'refused'};
