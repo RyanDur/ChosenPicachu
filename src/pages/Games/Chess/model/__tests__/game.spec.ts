@@ -11,6 +11,6 @@ describe('a game of chess', () => {
   });
 
   test('should stand the pieces in their starting places before any move', () => {
-    expect(game.position(game.start)).toBe(position.starting);
+    expect(game.position(game.start)).toEqual(position.starting);
   });
 });
