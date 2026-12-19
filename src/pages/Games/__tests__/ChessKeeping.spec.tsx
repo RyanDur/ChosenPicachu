@@ -13,11 +13,6 @@ import {keptGames, KeptGame} from '../Chess/kept';
 const kept = (): readonly KeptGame[] =>
   keptGames.readFrom(window).map(({games}) => games).orElse([]);
 
-const whitePlays = async (): Promise<void> => {
-  await chessBoard.press('e2');
-  await chessBoard.press('e4');
-};
-
 const blackAnswers = async (): Promise<void> => {
   await chessBoard.press('e7');
   await chessBoard.press('e5');
@@ -26,7 +21,7 @@ const blackAnswers = async (): Promise<void> => {
 const goBackInAGameNotKept = async (): Promise<void> => {
   openWithStorageBlocked(Paths.games);
   await chessDashboard.starts();
-  await whitePlays();
+  await chessBoard.whitePlays();
   await blackAnswers();
   await chessBoard.chooseFromTheMenu('White resigns');
   await chessReplay.presses('Back one move');
@@ -45,7 +40,7 @@ describe('keeping a chess game', () => {
   test('should keep a game from its first move', async () => {
     openAChessGame();
 
-    await whitePlays();
+    await chessBoard.whitePlays();
 
     expect(kept().map(({moves}) => moves)).toEqual([[{from: 'e2', to: 'e4'}]]);
   });
@@ -53,7 +48,7 @@ describe('keeping a chess game', () => {
   test('should keep the same game on from its first move', async () => {
     openAChessGame();
 
-    await whitePlays();
+    await chessBoard.whitePlays();
     await blackAnswers();
 
     expect(kept().map(({moves}) => moves)).toEqual([[{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]]);
@@ -62,14 +57,14 @@ describe('keeping a chess game', () => {
   test('should leave the focus on the square just played when the game is first kept', async () => {
     openAChessGame();
 
-    await whitePlays();
+    await chessBoard.whitePlays();
 
     expect(await chessBoard.square('e4')).toHaveFocus();
   });
 
   test('should take the players to the dashboard when they play on in a game that was removed', async () => {
     openAChessGame();
-    await whitePlays();
+    await chessBoard.whitePlays();
     window.localStorage.clear();
 
     await blackAnswers();
@@ -88,7 +83,7 @@ describe('keeping a chess game', () => {
 
   test('should keep how the players ended a game', async () => {
     openAChessGame();
-    await whitePlays();
+    await chessBoard.whitePlays();
 
     await chessBoard.chooseFromTheMenu('Black resigns');
 
@@ -97,7 +92,7 @@ describe('keeping a chess game', () => {
 
   test('should list the game on the dashboard the players go back to', async () => {
     openAChessGame();
-    await whitePlays();
+    await chessBoard.whitePlays();
 
     await chessBoard.followFromTheMenu('Back to the dashboard');
 
@@ -107,19 +102,19 @@ describe('keeping a chess game', () => {
   test('should keep a finished game when the players play again', async () => {
     vi.setSystemTime(new Date('2026-12-19T12:00:00.000Z'));
     openAChessGame();
-    await whitePlays();
+    await chessBoard.whitePlays();
     await chessBoard.chooseFromTheMenu('Black resigns');
 
     vi.setSystemTime(new Date('2026-12-19T12:01:00.000Z'));
     await chessBoard.followFromTheMenu('Play again');
-    await whitePlays();
+    await chessBoard.whitePlays();
 
     expect(kept().map(({ending}) => ending?.type)).toEqual([undefined, 'resigned']);
   });
 
   test('should set the board up again when the players play again and nothing is kept', async () => {
     openWithStorageBlocked();
-    await whitePlays();
+    await chessBoard.whitePlays();
     await chessBoard.chooseFromTheMenu('Black resigns');
 
     await chessBoard.followFromTheMenu('Play again');
@@ -133,7 +128,7 @@ describe('keeping a chess game', () => {
     await chessDashboard.starts();
     await chessBoard.chooseFromTheMenu('White resigns');
     await chessBoard.followFromTheMenu('Play again');
-    await whitePlays();
+    await chessBoard.whitePlays();
     await chessBoard.chooseFromTheMenu('Black resigns');
 
     await chessBoard.followFromTheMenu('Play again');
@@ -144,7 +139,7 @@ describe('keeping a chess game', () => {
   test('should leave a game that is not kept on the board when a player presses Games in the site menu', async () => {
     openWithStorageBlocked(Paths.games);
     await chessDashboard.starts();
-    await whitePlays();
+    await chessBoard.whitePlays();
 
     await site.followRail('Games');
 
@@ -154,7 +149,7 @@ describe('keeping a chess game', () => {
   test('should leave a game that is not kept on the board when a player presses Games and then goes Back', async () => {
     openWithStorageBlocked(Paths.games);
     await chessDashboard.starts();
-    await whitePlays();
+    await chessBoard.whitePlays();
 
     await site.followRail('Games');
     await appAddress.back();
@@ -180,7 +175,7 @@ describe('keeping a chess game', () => {
   test('should say beside the board that a blocked browser does not keep the game', async () => {
     openWithStorageBlocked();
 
-    await whitePlays();
+    await chessBoard.whitePlays();
 
     expect(await chessBoard.resultSaid(
       'This browser does not let this site keep games, so this one is gone when you leave it.'
@@ -191,7 +186,7 @@ describe('keeping a chess game', () => {
     fillTheRoomLeft();
     openAChessGame();
 
-    await whitePlays();
+    await chessBoard.whitePlays();
     await blackAnswers();
 
     expect(await chessBoard.resultSaid(
@@ -201,7 +196,7 @@ describe('keeping a chess game', () => {
 
   test('should say beside the board that a full browser keeps no more moves', async () => {
     openAChessGame();
-    await whitePlays();
+    await chessBoard.whitePlays();
     fillTheRoomLeft();
 
     await blackAnswers();
@@ -213,7 +208,7 @@ describe('keeping a chess game', () => {
 
   test('should tell a screen reader how a game ended and then that the browser is full', async () => {
     openAChessGame();
-    await whitePlays();
+    await chessBoard.whitePlays();
     fillTheRoomLeft();
 
     await chessBoard.chooseFromTheMenu('Black resigns');
@@ -224,7 +219,7 @@ describe('keeping a chess game', () => {
 
   test('should say nothing about a full browser once the game it stopped keeping is removed', async () => {
     openAChessGame();
-    await whitePlays();
+    await chessBoard.whitePlays();
     fillTheRoomLeft();
     await blackAnswers();
 
@@ -239,7 +234,7 @@ describe('keeping a chess game', () => {
   test('should tell a screen reader once, after the first move that is not kept', async () => {
     openWithStorageBlocked();
 
-    await whitePlays();
+    await chessBoard.whitePlays();
     const afterTheFirst = await chessBoard.heard();
     await blackAnswers();
 
