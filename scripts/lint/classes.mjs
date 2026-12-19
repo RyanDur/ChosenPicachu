@@ -79,6 +79,10 @@ const wornClasses = (node, wear) => {
     case 'ArrayExpression':
       node.elements.forEach(element => wornClasses(element, wear));
       return;
+    case 'ObjectExpression':
+      node.properties.filter(property => property.type === 'Property')
+        .forEach(property => wornClasses(property.value, wear));
+      return;
     case 'TSAsExpression':
       wornClasses(node.expression, wear);
       return;

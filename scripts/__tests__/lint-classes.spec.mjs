@@ -24,6 +24,7 @@ tester.run('class-defined', classes.rules['class-defined'], {
     {name: 'should accept a class an html class attribute wears', code: "__htmlClass('fancy muted-ink');", filename: fancyField},
     {name: 'should accept a class a sheet in a folder above reads', code: '<header className="chart-header"/>', filename: candle},
     {name: 'should leave a string constant alone when its name does not end in Look', code: "const heading = 'no-such-word';", filename: fancyField},
+    {name: 'should not read a look record\'s keys as classes', code: "const cardLook = {'no-such-word': 'muted-ink'};", filename: fancyField},
     {name: 'should accept a class the frame world imports, in a file inside the frame', code: "cell.classList.add('grabbable');", filename: frameBuild}
   ],
   invalid: [
@@ -36,6 +37,7 @@ tester.run('class-defined', classes.rules['class-defined'], {
     {name: 'should read what a classList call adds', code: "cell.classList.toggle('no-such-word', on);", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read what an html class attribute wears', code: "__htmlClass('muted-ink no-such-word');", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read what a look constant holds', code: "const cardLook = 'muted-ink no-such-word';", filename: fancyField, errors: [unread('no-such-word')]},
+    {name: 'should read each value a look record holds', code: "const cardLook = {quiet: 'muted-ink', loud: 'no-such-word'};", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read a look constant built by classes.of', code: "const cardLook = classes.of('muted-ink', on && 'no-such-word');", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read both sides of || and ??', code: "const p = <p className={classes.of('no-such-word' || 'nor-this', 'nor-that' ?? 'nor-these')}/>;", filename: fancyField, errors: [unread('no-such-word'), unread('nor-this'), unread('nor-that'), unread('nor-these')]}
   ]
