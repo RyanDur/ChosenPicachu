@@ -216,3 +216,47 @@ test('players who play again find the finished game kept, and open it to look at
 
   await expect(board(page).getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
 });
+
+const asksToRemoveIt = async (page: Page): Promise<void> =>
+  kept(page).getByRole('button', {name: 'Remove'}).press('Enter');
+
+const removesIt = async (page: Page): Promise<void> => {
+  await asksToRemoveIt(page);
+  await page.getByRole('group', {name: 'Remove this game?'}).getByRole('button', {name: 'Remove'}).press('Enter');
+};
+
+test('a player who keeps a game after all is back on the button that asked', async ({page}) => {
+  await openAChessGame(page);
+  await whiteOpens(page);
+  await openTheDashboard(page);
+
+  await asksToRemoveIt(page);
+  await expect(page.getByRole('button', {name: 'Keep it'})).toBeFocused();
+  await page.keyboard.press('Enter');
+
+  await expect(kept(page).getByRole('button', {name: 'Remove'})).toBeFocused();
+});
+
+test('a player who removes the last game lands on the Boards heading', async ({page}) => {
+  await openAChessGame(page);
+  await whiteOpens(page);
+  await openTheDashboard(page);
+
+  await removesIt(page);
+
+  await expect(page.getByText('No games are kept in this browser yet.')).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Boards', exact: true})).toBeFocused();
+});
+
+test('a game removed in one tab leaves the other, and does not come back', async ({page, context}) => {
+  await openAChessGame(page);
+  await whiteOpens(page);
+  const otherTab = await context.newPage();
+  await openTheDashboard(otherTab);
+
+  await removesIt(otherTab);
+
+  await expect(page.getByText('That game is not kept in this browser.')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('No games are kept in this browser yet.')).toBeVisible();
+});
