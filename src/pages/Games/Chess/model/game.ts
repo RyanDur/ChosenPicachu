@@ -49,6 +49,8 @@ export type Game = {
 
 type SoFar = Pick<Game, 'moves' | 'ending'>;
 
+export type GoneBack = {readonly upTo: number; readonly steppedForward: boolean};
+
 type PlaceMoved = {readonly type: 'placeMoved'; readonly to: Square};
 type Pressed = {readonly type: 'pressed'; readonly square: Square};
 type Picked = {readonly type: 'picked'; readonly square: Square};
@@ -226,13 +228,19 @@ const reason = ({lastHappening}: Game): string => unions.someCaseOf(lastHappenin
   turnedAway: ({refusal}): string => arbiter.reasonFor(refusal)
 }).orElse('');
 
-const read = (played: Game): Reading => {
-  const standing = standingOf(played);
+const asItStood = (played: Game, {upTo, steppedForward}: GoneBack): Game => {
+  const moves = played.moves.slice(0, upTo);
+  return {...played, moves, movedHere: steppedForward ? moves[moves.length - 1] : undefined};
+};
+
+const read = (played: Game, goneBack?: GoneBack): Reading => {
+  const shown = maybe(goneBack).map(to => asItStood(played, to)).orElse(played);
+  const standing = standingOf(shown);
   const {placed, turn: side} = standing;
   const ending = endingOf(played);
   const over = ending.map(() => true).orElse(false);
   const gameStanding: GameStanding = {...standing, over};
-  const movedHere = piecesMovedHere(played);
+  const movedHere = piecesMovedHere(shown);
   const attackedKing = check.kingUnderAttack(placed, side);
   const checkSaid = attackedKing.map(() => 'Check. ').orElse('');
   const said = ending.map(endings.said).orElse(`${checkSaid}${pieces.sideNamed(side)} to move`);
@@ -244,7 +252,7 @@ const read = (played: Game): Reading => {
     hasEnded: () => over,
     isToMove: asked => not(over) && asked === side,
     said: () => said,
-    heard: () => heardOf(played, canClaimADraw ? `${said}. ${claimSaid}` : said),
+    heard: () => heardOf(shown, canClaimADraw ? `${said}. ${claimSaid}` : said),
     canClaimADraw: () => canClaimADraw,
     claimSaid: () => claimSaid,
     on: square => {
