@@ -6,5 +6,5 @@ import {useMovesCard} from './useMovesCard';
 export const NotKeptNote: FC = () => {
   const {notKeptSaid} = useChessGame();
   const {shown} = useMovesCard();
-  return not(shown) && has(notKeptSaid) && <p className="paragraph muted-ink">{notKeptSaid}</p>;
+  return not(shown) && has(notKeptSaid) && <p className="card-stand-in paragraph muted-ink">{notKeptSaid}</p>;
 };

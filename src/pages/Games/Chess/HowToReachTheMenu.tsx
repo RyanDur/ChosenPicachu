@@ -4,5 +4,5 @@ import {useMovesCard} from './useMovesCard';
 
 export const HowToReachTheMenu: FC = () => {
   const {shown} = useMovesCard();
-  return not(shown) && <> <span>Show the details to reach it.</span></>;
+  return not(shown) && <> <span className="card-stand-in">Show the details to reach it.</span></>;
 };

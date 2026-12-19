@@ -1,6 +1,6 @@
 import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {openAChessGame, siteFrame} from './__test_support';
+import {chessMoves, openAChessGame, siteFrame} from './__test_support';
 import {devices} from './__test_support/devices';
 
 const square = (page: Page, name: string): Locator =>
@@ -33,6 +33,27 @@ test.describe('a game of chess on a phone held upright', () => {
 
     await expect(page.getByRole('region', {name: 'Moves', exact: true})).toBeVisible();
     await expect(page.getByRole('button', {name: 'Show details'})).toBeHidden();
+  });
+
+  test('a player who opens an address with the details hidden claims a draw, and is not told to show them', async ({page}) => {
+    const claim = 'This position has come up three times. Either player can claim a draw from the Game menu.';
+    const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+    await page.goto('games/?games-board=new&games-details=hidden');
+    await siteFrame(page).hydrated();
+
+    await chessMoves.pressed(page.getByRole('group', {name: 'The board'}), ...[
+      'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8'
+    ].map(name => new RegExp(`^${name},`)));
+
+    await expect(game.getByRole('paragraph').filter({hasText: claim})).toHaveText(claim, {useInnerText: true});
+    await expect(game.getByRole('status'))
+      .toHaveText(`Black knight, f6 to g8. White to move. ${claim}`, {useInnerText: true});
+
+    await page.getByRole('button', {name: 'Game', exact: true}).click();
+    await page.getByRole('button', {name: 'Claim a draw'}).click();
+
+    await expect(page.getByRole('region', {name: 'Moves', exact: true})
+      .getByText('The same position came up three times, and a draw was claimed.')).toBeVisible();
   });
 
   test('a player who picks a pawn up and then widens the window plays it with the arrows as drawn there', async ({page}) => {
