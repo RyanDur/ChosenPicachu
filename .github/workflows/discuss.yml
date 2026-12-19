@@ -96,12 +96,19 @@ jobs:
       PULL: ${{ github.event.pull_request.number || inputs.pull }}
       FIRST: ${{ needs.answer.outputs.first }}
       ANSWER: ${{ needs.answer.outputs.answer }}
+      VERDICT: ${{ needs.answer.outputs.verdict }}
+      LOG: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Answer in the thread
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL/comments/$FIRST/replies" \
-            -f body="$(jq -r '"\(.verdict). \(.body)"' <<< "$ANSWER")" > /dev/null
+          # GitHub passes no output between jobs that it takes for a secret, so the reasons can arrive empty
+          if [ -n "$ANSWER" ]; then
+            body=$(jq -r '"\(.verdict). \(.body)"' <<< "$ANSWER")
+          else
+            body="$VERDICT. GitHub held back the reasons because they looked like a secret. They are in [this run's log]($LOG)."
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL/comments/$FIRST/replies" -f body="$body" > /dev/null
 
   resolve:
     needs: [answer, reply]
