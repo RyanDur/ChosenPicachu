@@ -1,5 +1,5 @@
-import {FC, SyntheticEvent} from 'react';
-import {has, maybe} from '@ryandur/sand';
+import {FC, SyntheticEvent, useEffect, useState} from 'react';
+import {has, maybe, not} from '@ryandur/sand';
 import {usePagePaints} from '@page';
 import {BackThroughTheGame} from './BackThroughTheGame';
 import {useChessGame} from './Context';
@@ -10,10 +10,20 @@ import {MovesSoFar} from './MovesSoFar';
 import './MovesCard.css';
 
 export const MovesCard: FC = () => {
-  const {played, movesWhenLastPlayedHere, reading, moveShown, notKeptSaid} = useChessGame();
+  const {played, movesWhenLastPlayedHere, reading, moveShown, playing, notKeptSaid} = useChessGame();
   const paints = usePagePaints();
+  const [cardPlaying, setCardPlaying] = useState<Element>();
+  if (cardPlaying && not(playing)) setCardPlaying(undefined);
+
+  useEffect(() => {
+    maybe(cardPlaying).map(card => movesInTheList.bringsIntoView(card, moveShown));
+  }, [cardPlaying, moveShown]);
+
   const followsTheStep = ({currentTarget: card, target}: SyntheticEvent<HTMLElement>): void => {
-    maybe(target instanceof Element ? target.closest('.move-marker, .move-arrow') : undefined)
+    const pressed = maybe(target instanceof Element ? target : undefined);
+    pressed.mBind(within => maybe(within.closest('.play-through')))
+      .map(() => not(playing) && setCardPlaying(card));
+    pressed.mBind(within => maybe(within.closest('.move-marker, .move-arrow')))
       .mBind(step => maybe(step instanceof HTMLInputElement || step instanceof HTMLButtonElement ? step : undefined))
       .map(({value}) =>
         paints.requestAnimationFrame(() => movesInTheList.bringsIntoView(card, Number(value))));
