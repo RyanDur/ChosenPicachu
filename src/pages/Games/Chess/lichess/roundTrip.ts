@@ -1,5 +1,6 @@
 import {asyncFailure, asyncSuccess, attempt, has, maybe, Maybe, nothing, Result, some, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {keptJson} from '../keptJson';
 import {clientId} from './clientId';
 import {proofKey} from './proofKey';
 
@@ -30,14 +31,11 @@ const written = schema.object({
 
 type Left = schema.Output<typeof written>;
 
-const leftIn = (text: string | null): Maybe<Left> =>
-  attempt((): unknown => JSON.parse(text ?? '')).mBind(parsed => maybe(written.decode(parsed)));
-
 const takenFrom = (browser: Browser): Maybe<Left> => attempt(() => {
   const text = browser.sessionStorage.getItem(storageKey);
   browser.sessionStorage.removeItem(storageKey);
   return text;
-}).mBind(leftIn);
+}).mBind(text => maybe(text)).mBind(keptJson.readBy(written));
 
 const leavingFrom = (browser: Browser, {lichess, returnTo, from, keep}: Trip): Result.Async<string, 'blocked'> => {
   const left: Left = {secret: proofKey.secret(), state: proofKey.secret(), from, keep};

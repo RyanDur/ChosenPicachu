@@ -1,4 +1,5 @@
 import {maybe} from '@ryandur/sand';
+import {refusingStorage} from '@__test_support/refusingStorage';
 import {proofKey} from '../proofKey';
 import {roundTrip} from '../roundTrip';
 
@@ -13,12 +14,6 @@ const left = async (): Promise<URLSearchParams> =>
   new URL(await roundTrip.leavingFrom(window, trip).orElse('https://never.left')).searchParams;
 
 const asked = (sent: URLSearchParams, name: string): string => maybe(sent.get(name)).orElse('');
-
-const blocked = {
-  get sessionStorage(): Storage {
-    throw new DOMException('The operation is insecure.', 'SecurityError');
-  }
-};
 
 describe('the round trip to Lichess', () => {
   beforeEach(() => window.sessionStorage.clear());
@@ -116,12 +111,12 @@ describe('the round trip to Lichess', () => {
   });
 
   test('should not start when the browser keeps nothing', async () => {
-    const leaving = await roundTrip.leavingFrom(blocked, trip).value;
+    const leaving = await roundTrip.leavingFrom(refusingStorage.browser, trip).value;
 
     expect(leaving.either(() => 'left', why => why)).toBe('blocked');
   });
 
   test('should refuse an answer when the browser keeps nothing', () => {
-    expect(roundTrip.backTo(blocked, '?code=given&state=any').orNull()).toEqual({type: 'refused'});
+    expect(roundTrip.backTo(refusingStorage.browser, '?code=given&state=any').orNull()).toEqual({type: 'refused'});
   });
 });

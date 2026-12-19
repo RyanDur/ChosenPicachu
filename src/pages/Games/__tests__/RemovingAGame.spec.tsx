@@ -1,6 +1,7 @@
 import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {Page, ThePage} from '@page';
+import {refusingStorage} from '@__test_support/refusingStorage';
 import {TestApp} from '@__test_support/TestApp';
 import {GamesPage} from '../GamesPage';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
@@ -27,9 +28,7 @@ const refusingPage: Page = {
     key: at => window.localStorage.key(at),
     getItem: key => window.localStorage.getItem(key),
     setItem: () => undefined,
-    removeItem: () => {
-      throw new DOMException('The operation is insecure.', 'SecurityError');
-    }
+    removeItem: refusingStorage.refuse
   }
 };
 
