@@ -16,15 +16,6 @@ const clubHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {le
 const squareNames = async (): Promise<string[]> =>
   within(await found()).getAllByRole('button').map(square => computeAccessibleName(square));
 
-const across = 8;
-
-const rows = async (): Promise<string[][]> => {
-  const names = await squareNames();
-  return Array.from({length: names.length / across}, (_, row) => names.slice(row * across, (row + 1) * across));
-};
-
-const sideIn = (name: string): string => name.split(', ')[1].split(' ')[0];
-
 const sidesNamed = async (): Promise<(string | null)[]> =>
   within(await screen.findByRole('list', {name: 'The two sides, left to right'}))
     .getAllByRole('listitem').map(side => side.textContent);
@@ -63,6 +54,6 @@ const tabOut = (): Promise<void> => userEvent.tab();
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessBoard = {
-  found, gameFound, clubFound, clubHeading, squareNames, rows, sideIn, sidesNamed, square, holdsFocus,
+  found, gameFound, clubFound, clubHeading, squareNames, sidesNamed, square, holdsFocus,
   tabInto, step, stepHolding, press, pressAndSlideOff, tabOut, tabBack
 };

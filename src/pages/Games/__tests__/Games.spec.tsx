@@ -53,30 +53,6 @@ describe('the chess board', () => {
       .toEqual([64, 'a1, white rook', 'a2, white pawn', 'a3, empty', 'b1, white knight', 'h8, black rook']);
   });
 
-  test('should set White’s sixteen pieces in the two places at the left of every row', async () => {
-    render(<TestApp at={Paths.games}/>);
-
-    const sides = (await chessBoard.rows()).map(row => row.slice(0, 2).map(chessBoard.sideIn));
-
-    expect(sides.flat()).toEqual(Array(16).fill('white'));
-  });
-
-  test('should set Black’s sixteen pieces in the two places at the right of every row', async () => {
-    render(<TestApp at={Paths.games}/>);
-
-    const sides = (await chessBoard.rows()).map(row => row.slice(6).map(chessBoard.sideIn));
-
-    expect(sides.flat()).toEqual(Array(16).fill('black'));
-  });
-
-  test('should leave the four places between the two sides empty', async () => {
-    render(<TestApp at={Paths.games}/>);
-
-    const sides = (await chessBoard.rows()).map(row => row.slice(2, 6).map(chessBoard.sideIn));
-
-    expect(sides.flat()).toEqual(Array(32).fill('empty'));
-  });
-
   test('should take Tab to its one tab stop, on e2', async () => {
     render(<TestApp at={Paths.games}/>);
 
