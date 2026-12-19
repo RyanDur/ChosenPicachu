@@ -1,5 +1,4 @@
-import {render, screen} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
@@ -47,7 +46,7 @@ describe('hiding the details of a chess game', () => {
   test('should say the button controls the Moves card', async () => {
     open('?games-board=new');
 
-    expect(await chessDetails.panelControlled()).toBe(await screen.findByRole('region', {name: 'Moves'}));
+    expect(await chessDetails.panelControlled()).toBe(await chessBoard.movesCard());
   });
 
   test('should offer to show the details, with the focus still there, once they are hidden', async () => {
@@ -91,9 +90,7 @@ describe('hiding the details of a chess game', () => {
   test('should tell a screen reader of a move outside the card that hides', async () => {
     open('?games-board=new');
 
-    expect(await chessDetails.panelControlled()).not.toContainElement(
-      await screen.findByText('White to move', {selector: 'output'})
-    );
+    expect(await chessDetails.panelControlled()).not.toContainElement(await chessBoard.heardFrom());
   });
 
   test('should keep a piece picked up when the details are hidden before the first move', async () => {
@@ -121,7 +118,7 @@ describe('hiding the details of a chess game', () => {
     await whitePlays();
     await chessDetails.hides();
 
-    await userEvent.click(screen.getByRole('button', {name: 'browser back'}));
+    await appAddress.back();
 
     expect(await chessDetails.hideButton()).toBeVisible();
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
