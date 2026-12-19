@@ -1,5 +1,5 @@
 import {game, Game, Offer} from '../game';
-import {placement} from '../placement';
+import {Move, placement} from '../placement';
 import {Square, squares} from '../squares';
 
 const pressedIn = (played: Game, ...pressed: readonly Square[]): Game =>
@@ -828,5 +828,48 @@ describe('a pawn that reaches the last row', () => {
     const rookCanTake = game.read(pressedIn(oneStepAway, 'a1')).on('a8');
 
     expect([rookCanTake.offer(), rookCanTake.promotes()]).toEqual(['canTake', false]);
+  });
+
+  test('should keep the moves another tab made when a piece is chosen too late', () => {
+    const chosenElsewhere: readonly Move[] = [...reached.moves, {from: 'b7', to: 'b8', becomes: 'rook'}];
+    const movedOn = game.reduce(reached, game.playedElsewhere({moves: chosenElsewhere}));
+
+    expect(game.reduce(movedOn, game.became('queen')).moves).toEqual(chosenElsewhere);
+  });
+});
+
+describe('a game whose moves come from elsewhere', () => {
+  const kingsPawns: readonly Move[] = [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}];
+  const elsewhere = (played: Game): Game => game.reduce(played, game.playedElsewhere({moves: kingsPawns}));
+
+  test('should stand as it was left when it is come back to', () => {
+    expect(game.read(game.comeBackTo({moves: kingsPawns})).on('e5').named()).toBe('e5, black pawn');
+  });
+
+  test('should not say the last move again when it is come back to', () => {
+    expect(game.read(game.comeBackTo({moves: kingsPawns})).heard()).toBe('White to move');
+  });
+
+  test('should say a move made in another tab', () => {
+    expect(game.read(elsewhere(pressedIn(game.start, 'e2', 'e4'))).heard())
+      .toBe('Black pawn, e7 to e5. White to move');
+  });
+
+  test('should let go of a picked piece when another tab moves', () => {
+    expect(elsewhere(pressedIn(game.start, 'e2', 'e4', 'g8')).picked).toBeUndefined();
+  });
+
+  test('should leave the player on their own square when another tab moves', () => {
+    expect(elsewhere(pressedIn(game.start, 'e2', 'e4', 'g8')).place).toBe('g8');
+  });
+
+  test('should not slide a move made in another tab', () => {
+    expect(game.read(elsewhere(pressedIn(game.start, 'e2', 'e4'))).on('e5').cameFrom().orNull()).toBeNull();
+  });
+
+  test('should say how the players ended it in another tab', () => {
+    const resigned = game.playedElsewhere({moves: kingsPawns, ending: {type: 'resigned', side: 'white'}});
+
+    expect(game.read(game.reduce(game.start, resigned)).heard()).toBe('White resigned. Black wins.');
   });
 });

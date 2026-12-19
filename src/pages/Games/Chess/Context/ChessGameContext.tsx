@@ -9,7 +9,7 @@ import {openGame} from './openGame';
 import {TheGame} from './theGame';
 
 export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
-  const {gameOn, keep} = useKeptGames();
+  const {gameOn, keep, onPlayedElsewhere} = useKeptGames();
   const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(gamePlaces.boardParam);
   const [store] = useState(() => openGame({
     opened: openedGame.from(gameOn(id)),
@@ -21,6 +21,9 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   });
 
   useEffect(() => store.onKept(() => nameTheGame()), [store]);
+
+  useEffect(() => onPlayedElsewhere(id, kept => store.dispatch(game.playedElsewhere(kept))),
+    [id, onPlayedElsewhere, store]);
 
   const value = useMemo(() => ({
     played: open.played,

@@ -10,7 +10,10 @@ export const KeptGamesContext: FC<PropsWithChildren> = ({children}) => {
   const hydrated = useHydrated();
   const [shelf] = useState(() => keptShelf(page));
   const read = useSyncExternalStore(shelf.subscribe, shelf.now, shelf.now);
-  const value = useMemo((): TheShelf => ({read: hydrated ? some(read) : nothing(), keep: shelf.keep}),
-    [hydrated, read, shelf]);
+  const value = useMemo((): TheShelf => ({
+    read: hydrated ? some(read) : nothing(),
+    keep: shelf.keep,
+    onPlayedElsewhere: shelf.onPlayedElsewhere
+  }), [hydrated, read, shelf]);
   return <TheShelf.Provider value={value}>{children}</TheShelf.Provider>;
 };

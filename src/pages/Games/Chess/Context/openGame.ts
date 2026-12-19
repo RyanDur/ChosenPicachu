@@ -44,7 +44,8 @@ export const openGame = ({opened, keep}: Opening): OpenGameStore => {
   });
   held.subscribe((previous, current, dispatch, action) => {
     const {played} = current();
-    if (action.type === 'keepingTold' || not(worthKeeping(previous.played, played))) return;
+    const madeHere = action.type !== 'keepingTold' && action.type !== 'playedElsewhere';
+    if (not(madeHere && worthKeeping(previous.played, played))) return;
     dispatch(keep(played).either(
       (): KeepingTold => ({type: 'keepingTold'}),
       notKept => ({type: 'keepingTold', notKept})
