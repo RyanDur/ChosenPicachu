@@ -1,40 +1,37 @@
-import {FC, startTransition, useEffect, useSyncExternalStore} from 'react';
+import {FC, startTransition, useCallback, useEffect, useState} from 'react';
 import {createRoot, hydrateRoot} from 'react-dom/client';
 import {DataRouter, NavigationType, RouterProvider} from 'react-router';
 import {Arrival, arrival, ArrivalDrawn} from '@navigation/arrival';
 import {redraw} from '@navigation';
-import {store, Store} from '@components/store';
 import {PageFocus, PagePaints, popovers, PushedLast, ThePage} from '@page';
 import {galleryForms} from '@pages/Gallery';
 import {Site} from './Site';
 
-type Moves = Store<boolean, NavigationType>;
-type RoutedSiteProps = {router: DataRouter; arrived: Arrival; moves: Moves};
+type RoutedSiteProps = {router: DataRouter; arrived: Arrival};
+
+const pushedLastAfter: Readonly<Record<NavigationType, (pushedLast: boolean) => boolean>> = {
+  [NavigationType.Pop]: () => false,
+  [NavigationType.Push]: () => true,
+  [NavigationType.Replace]: pushedLast => pushedLast
+};
 
 const pageHasFocus = (): boolean => document.hasFocus();
 const logError = (error: unknown): void => console.error(error);
 
-// hears the router before RouterProvider does, so the class that lets a layout slide is drawn with the new address
-const movesOf = (router: DataRouter): Moves => {
-  const moves: Moves = store({
-    slice: {
-      initial: false,
-      reduce: (pushedLast: boolean, move: NavigationType) =>
-        move === NavigationType.Replace ? pushedLast : move === NavigationType.Push
-    }
-  });
-  router.subscribe(({historyAction}) => moves.dispatch(historyAction));
-  return moves;
-};
-
-const RoutedSite: FC<RoutedSiteProps> = ({router, arrived, moves}) => {
-  const pushedLast = useSyncExternalStore(moves.subscribe, () => moves.state, () => false);
+const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
+  const [pushedLast, notePush] = useState(false);
   useEffect(() => arrived.follow(router), [arrived, router]);
+  const noteTheMove = useCallback(() => notePush(pushedLastAfter[router.state.historyAction]), [router]);
+  const drawAtOnce = useCallback((drawTheMove: () => unknown) => redraw.atOnce(() => {
+    noteTheMove();
+    drawTheMove();
+  }), [noteTheMove]);
+  useEffect(() => router.subscribe(noteTheMove), [router, noteTheMove]);
   return <PushedLast.Provider value={pushedLast}><Site><ArrivalDrawn.Provider value={arrived.drawn}>
     <PageFocus.Provider value={pageHasFocus}>
       <PagePaints.Provider value={window}>
         <ThePage.Provider value={window}>
-          <RouterProvider router={router} flushSync={redraw.atOnce} onError={logError}/>
+          <RouterProvider router={router} flushSync={drawAtOnce} onError={logError}/>
         </ThePage.Provider>
       </PagePaints.Provider>
     </PageFocus.Provider>
@@ -48,7 +45,7 @@ export const hydrateTheSite = {
     galleryForms(window).putBackOnBackAndForward();
     startTransition(() => {
       hydrateRoot(document,
-        <RoutedSite router={router} arrived={arrival(window)} moves={movesOf(router)}/>);
+        <RoutedSite router={router} arrived={arrival(window)}/>);
     });
   },
   afresh: (router: DataRouter): void => {
@@ -56,6 +53,6 @@ export const hydrateTheSite = {
     popovers(window).closedOnBackAndForward();
     galleryForms(window).putBackOnBackAndForward();
     createRoot(document)
-      .render(<RoutedSite router={router} arrived={arrival(window)} moves={movesOf(router)}/>);
+      .render(<RoutedSite router={router} arrived={arrival(window)}/>);
   }
 };
