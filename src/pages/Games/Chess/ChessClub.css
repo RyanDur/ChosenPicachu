@@ -39,7 +39,7 @@
 
 .chess-club {
   grid-area: 1 / panel;
-  overflow-x: clip;
+  overflow: clip;
   padding-block-end: var(--base-x-2);
 
   .chess-club-head {
