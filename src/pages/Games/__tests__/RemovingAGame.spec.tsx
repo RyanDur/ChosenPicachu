@@ -4,6 +4,7 @@ import {Page, ThePage} from '@page';
 import {TestApp} from '@__test_support/TestApp';
 import {GamesPage} from '../GamesPage';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {chessReplay} from '../Chess/__test_support/chessReplay';
 import {KeptGame, keptGames} from '../Chess/kept';
 
 const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
@@ -151,6 +152,16 @@ describe('removing a kept game', () => {
     await chessDashboard.asksToRemove(0);
 
     expect(chessDashboard.heard()).toEqual([]);
+  });
+
+  test('should open the next game at its last move when the removed one was open at an earlier move', async () => {
+    keptGames.writeTo(window, {...afterTwoMoves, ending: {type: 'resigned', side: 'white'}});
+    render(<TestApp at={`${Paths.games}?games-board=removed&games-move=1`}/>);
+    expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
+
+    await chessDashboard.replaysTheFirst();
+
+    expect(await chessReplay.title()).toBe('Moves 2 of 2');
   });
 
   test('should say so when the browser does not let the game be removed', async () => {
