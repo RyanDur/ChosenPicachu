@@ -5,6 +5,8 @@ import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {keptGames, KeptGame} from '../kept';
 
+type PlayThrough = 'Play it through from here' | 'Play it through from the start' | 'Stop';
+
 type Arrow = 'To the start of the game' | 'Back one move' | 'Forward one move' | 'To the end of the game';
 
 const fourMoves: KeptGame = {
@@ -26,6 +28,8 @@ const opensFinishedAmong = (address: string, ...rooms: readonly ReactNode[]): vo
 
 const opensUnfinished = (address = ''): void => opens(address, {...fourMoves, ending: undefined});
 
+const opensEndedBeforeAnyMove = (): void => opens('', {...fourMoves, moves: [], ending: {type: 'drawn'}});
+
 const card = async (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Moves'});
 
 const title = async (): Promise<string | null> =>
@@ -37,6 +41,13 @@ const presses = async (name: Arrow): Promise<void> => userEvent.click(await arro
 
 const pressesMove = async (name: string): Promise<void> =>
   userEvent.click(within(await card()).getByRole('button', {name}));
+
+const playThrough = async (name: PlayThrough): Promise<HTMLElement> =>
+  within(await card()).findByRole('button', {name});
+
+const playThroughIfAny = (): HTMLElement | null => screen.queryByRole('button', {name: /^Play it through|^Stop$/});
+
+const pressesPlayThrough = async (name: PlayThrough): Promise<void> => userEvent.click(await playThrough(name));
 
 const marked = async (): Promise<(string | null)[]> =>
   within(await card()).getAllByRole('button', {current: true}).map(move => move.textContent);
@@ -72,7 +83,7 @@ const followsTheLinkToTheBoard = async (): Promise<void> =>
 const address = (): string | null => screen.getByLabelText('url search').textContent;
 
 export const chessReplay = {
-  opensFinished, opensFinishedAmong, opensUnfinished, stepsAreStillDuringThePressOf, replacesTheAddressInPlace,
-  followsTheLinkToTheFirstMove, followsTheLinkToTheBoard,
-  title, arrow, presses, pressesMove, marked, says, marker, controlsIfAny, address
+  opensFinished, opensFinishedAmong, opensUnfinished, opensEndedBeforeAnyMove, stepsAreStillDuringThePressOf,
+  replacesTheAddressInPlace, followsTheLinkToTheFirstMove, followsTheLinkToTheBoard, title, arrow, presses, pressesMove,
+  playThrough, playThroughIfAny, pressesPlayThrough, marked, says, marker, controlsIfAny, address
 };

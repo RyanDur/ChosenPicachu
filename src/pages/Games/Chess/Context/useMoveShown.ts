@@ -6,9 +6,12 @@ import {useDecodedSearchParams} from '@navigation/search-params';
 import {Game, GoneBack} from '../model';
 import {chessPlaces} from '../chessPlaces';
 
+type PlayingThrough = {readonly moves: Game['moves']; readonly nextIn: number};
+
 type Step = GoneBack & {
   readonly saidByTheMarker: boolean;
   readonly during: Game['lastHappening'];
+  readonly playingThrough?: PlayingThrough;
 };
 
 type Visit = {readonly key: string; readonly asked?: number; readonly step?: Step};
@@ -19,11 +22,17 @@ type MoveShown = {
   readonly whenJustGoneTo: (said: string) => Maybe<string>;
   readonly goTo: GoTo;
   readonly slideTo: GoTo;
+  readonly playing: boolean;
+  readonly playOrStop: () => void;
 };
 
 export type GoTo = (move: number) => void;
 
 const millisecondsUntilStill = 200;
+
+const millisecondsUntilTheFirstMove = 500;
+
+const millisecondsUntilTheNextMove = 700;
 
 const replacing = {replace: true};
 
@@ -51,6 +60,30 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
   const at = maybe(step).map(({upTo}) => upTo).orElse(last);
   const addressed = at === last ? undefined : at;
   const unwritten = ended && asked !== addressed;
+  const nextIn = maybe(step).mBind(({playingThrough}) => maybe(playingThrough))
+    .mBind(through => maybe(through.moves === moves ? through.nextIn : undefined))
+    .orElse(undefined);
+  const playing = maybe(nextIn).map(() => true).orElse(false);
+
+  const stepTo = (upTo: number, gone: Partial<Step>): void => setVisit({key, asked, step: {
+    upTo, steppedForward: upTo === at + 1, saidByTheMarker: false, during: lastHappening, ...gone
+  }});
+  const stop = (): void => stepTo(at, {
+    steppedForward: maybe(step).map(({steppedForward}) => steppedForward).orElse(false)
+  });
+  const start = (): void => stepTo(at === last ? 0 : at, {
+    playingThrough: {moves, nextIn: millisecondsUntilTheFirstMove}
+  });
+
+  const playOn = useEffectEvent(() => {
+    if (at === last) stop();
+    else stepTo(at + 1, {playingThrough: {moves, nextIn: millisecondsUntilTheNextMove}});
+  });
+
+  useEffect(() => {
+    const next = maybe(idle ? nextIn : undefined).map(soon => setTimeout(() => playOn(), soon)).orElse(undefined);
+    return () => clearTimeout(next);
+  }, [at, nextIn, idle]);
 
   const writeTheMove = useEffectEvent(() => {
     if (not(settledAt(location))) return;
@@ -65,17 +98,20 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
     return () => clearTimeout(still);
   }, [at, unwritten, idle, key]);
 
-  const stepTo = (upTo: number, saidByTheMarker: boolean): void => {
-    if (not(ended && isAMove(upTo)) || upTo === at) return;
-    setVisit({key, asked, step: {upTo, steppedForward: upTo === at + 1, saidByTheMarker, during: lastHappening}});
+  const playersGoTo = (move: number, saidByTheMarker: boolean): void => {
+    if (not(ended && isAMove(move))) return;
+    if (move !== at) stepTo(move, {saidByTheMarker});
+    else if (playing) stop();
   };
 
   return {
     at,
     goneBack: step,
     whenJustGoneTo: said => maybe(step).mBind(gone => maybe(gone.during === lastHappening ? gone : undefined))
-      .map(({saidByTheMarker}) => saidByTheMarker ? '' : said),
-    goTo: move => stepTo(move, false),
-    slideTo: move => stepTo(move, true)
+      .map(({saidByTheMarker}) => saidByTheMarker || playing ? '' : said),
+    goTo: move => playersGoTo(move, false),
+    slideTo: move => playersGoTo(move, true),
+    playing,
+    playOrStop: () => playing ? stop() : start()
   };
 };
