@@ -9,6 +9,7 @@
   --club-navy: rgb(22, 43, 71);
   --club-mist: rgb(231, 236, 242);
   --club-sky: rgb(211, 223, 238);
+  --club-haze: rgb(163, 177, 194);
   --midnight: rgb(19, 28, 40);
   --ebony: rgb(20, 10, 8);
   --ivory: rgb(246, 236, 212);
@@ -26,6 +27,7 @@
   --club-approached: var(--club-navy);
   --club-ground: var(--club-mist);
   --club-ink: var(--midnight);
+  --club-rule: var(--club-haze);
   --turn-ground: var(--club-sky);
   --piece-ink: var(--ebony);
   --piece-edge: var(--ivory);
@@ -51,6 +53,10 @@
   background: var(--club-ground);
   color: var(--club-ink);
 }
+
+.club-outlined { border: var(--hairline) solid var(--club-rule); }
+
+.club-ruled-below { border-block-end: var(--hairline) solid var(--club); }
 
 .club-pressable {
   background: var(--club);

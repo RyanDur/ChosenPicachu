@@ -17,6 +17,12 @@ const whiteMovesAPawn = async (game: Locator): Promise<void> => {
   await game.getByRole('button', {name: 'e4, empty'}).click();
 };
 
+const moves = async (game: Locator, ...presses: readonly RegExp[]): Promise<void> => {
+  for (const square of presses) await game.getByRole('button', {name: square}).click();
+};
+
+const knightsOutAndBack = [/^g1,/, /^f3,/, /^g8,/, /^f6,/, /^f3,/, /^g1,/, /^f6,/, /^g8,/] as const;
+
 test('two players on the Games page see a board of sixty-four squares between them', async ({page}) => {
   await page.goto('games/');
   await siteFrame(page).hydrated();
@@ -364,4 +370,44 @@ test('a checkmate ends the game, says who won, and leaves only a new game to sta
   await expect(game.getByRole('status')).toHaveText('Black queen, d8 to h4. Checkmate. Black wins.');
   await game.getByRole('button', {name: 'Game', exact: true}).click();
   await expect(game.getByRole('list', {name: 'Game'}).getByRole('button')).toHaveText(['Start again']);
+});
+
+test('two players read their first two moves as one row of the score sheet', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+
+  await moves(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
+
+  const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '1.'})});
+  await expect(row.getByText('Nf3', {exact: true})).toBeVisible();
+  await expect(row.getByText('e5', {exact: true})).toBeVisible();
+});
+
+test('a player who takes a pawn reads the capture on the score sheet', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  await moves(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
+
+  await moves(game, /^f3,/, /^e5,/);
+
+  const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '2.'})});
+  await expect(row.getByText('Nxe5', {exact: true})).toBeVisible();
+});
+
+test('a player who scrolled back through a long game sees the newest move once it is played', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const list = game.getByRole('region', {name: 'Moves so far'});
+  for (const _ of Array(10)) await moves(game, ...knightsOutAndBack);
+  await list.press('Home');
+  await expect(list.getByRole('rowheader', {name: '1.', exact: true})).toBeInViewport();
+  await expect(list.getByRole('rowheader', {name: '20.'})).not.toBeInViewport();
+
+  await moves(game, /^e2,/, /^e4,/);
+
+  await expect(list.getByRole('rowheader', {name: '21.'})).toBeInViewport();
+  await expect(list.getByText('e4', {exact: true})).toBeInViewport();
 });

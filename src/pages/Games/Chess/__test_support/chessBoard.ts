@@ -101,6 +101,13 @@ const answers = (): HTMLElement => within(question()).getByRole('group', {name: 
 const answer = async (choice: 'Keep playing' | 'Start again'): Promise<void> =>
   userEvent.click(within(answers()).getByRole('button', {name: choice}));
 
+const movesCard = async (): Promise<HTMLElement> => screen.findByRole('complementary', {name: 'The moves of this game'});
+
+const movesHeard = async (): Promise<string[][]> =>
+  within(await movesCard()).getAllByRole('row').slice(1).map(row => [
+    ...within(row).getAllByRole('rowheader'), ...within(row).getAllByRole('cell')
+  ].map(cell => computeAccessibleName(cell)));
+
 const tabOut = (): Promise<void> => userEvent.tab();
 
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
@@ -108,6 +115,6 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
-  menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, reasonIfAny, questionIfAny, question, answer,
+  menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, reasonIfAny, questionIfAny, question, answer, movesHeard,
   tabInto, step, stepHolding, enter, escape, press, pressAndSlideOff, tabOut, tabBack
 };

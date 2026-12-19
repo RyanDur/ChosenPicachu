@@ -34,31 +34,31 @@ describe('a move in notation', () => {
   ]);
 
   test('should give a pawn no letter', () => {
-    expect(scoreSheet.notationOf(pawns, {from: 'e4', to: 'e5'})).toBe('e5');
+    expect(scoreSheet.written(pawns, {from: 'e4', to: 'e5'}).notation).toBe('e5');
   });
 
   test('should name the file a pawn takes from', () => {
-    expect(scoreSheet.notationOf(pawns, {from: 'e4', to: 'd5'})).toBe('exd5');
+    expect(scoreSheet.written(pawns, {from: 'e4', to: 'd5'}).notation).toBe('exd5');
   });
 
   test('should give a king a K', () => {
-    expect(scoreSheet.notationOf(new Map([['e1', {side: 'white', kind: 'king'}]]), {from: 'e1', to: 'e2'})).toBe('Ke2');
+    expect(scoreSheet.written(new Map([['e1', {side: 'white', kind: 'king'}]]), {from: 'e1', to: 'e2'}).notation).toBe('Ke2');
   });
 
   test('should give a queen a Q', () => {
-    expect(scoreSheet.notationOf(new Map([['d1', {side: 'white', kind: 'queen'}]]), {from: 'd1', to: 'd4'})).toBe('Qd4');
+    expect(scoreSheet.written(new Map([['d1', {side: 'white', kind: 'queen'}]]), {from: 'd1', to: 'd4'}).notation).toBe('Qd4');
   });
 
   test('should give a rook an R', () => {
-    expect(scoreSheet.notationOf(new Map([['a1', {side: 'white', kind: 'rook'}]]), {from: 'a1', to: 'a4'})).toBe('Ra4');
+    expect(scoreSheet.written(new Map([['a1', {side: 'white', kind: 'rook'}]]), {from: 'a1', to: 'a4'}).notation).toBe('Ra4');
   });
 
   test('should give a bishop a B', () => {
-    expect(scoreSheet.notationOf(new Map([['c1', {side: 'white', kind: 'bishop'}]]), {from: 'c1', to: 'f4'})).toBe('Bf4');
+    expect(scoreSheet.written(new Map([['c1', {side: 'white', kind: 'bishop'}]]), {from: 'c1', to: 'f4'}).notation).toBe('Bf4');
   });
 
   test('should give a knight an N', () => {
-    expect(scoreSheet.notationOf(new Map([['g1', {side: 'white', kind: 'knight'}]]), {from: 'g1', to: 'f3'})).toBe('Nf3');
+    expect(scoreSheet.written(new Map([['g1', {side: 'white', kind: 'knight'}]]), {from: 'g1', to: 'f3'}).notation).toBe('Nf3');
   });
 });
 
@@ -73,11 +73,11 @@ describe('a move that a like piece could also make', () => {
   ]);
 
   test('should name the file the piece came from', () => {
-    expect(scoreSheet.notationOf(onOneRank, {from: 'a1', to: 'd1'})).toBe('Rad1');
+    expect(scoreSheet.written(onOneRank, {from: 'a1', to: 'd1'}).notation).toBe('Rad1');
   });
 
   test('should name the rank when both stand on one file', () => {
-    expect(scoreSheet.notationOf(onOneFile, {from: 'a1', to: 'a3'})).toBe('R1a3');
+    expect(scoreSheet.written(onOneFile, {from: 'a1', to: 'a3'}).notation).toBe('R1a3');
   });
 
   test('should name the whole square when neither the file nor the rank is enough', () => {
@@ -87,23 +87,23 @@ describe('a move that a like piece could also make', () => {
       ['h1', {side: 'white', kind: 'queen'}]
     ]);
 
-    expect(scoreSheet.notationOf(threeQueens, {from: 'h4', to: 'e1'})).toBe('Qh4e1');
+    expect(scoreSheet.written(threeQueens, {from: 'h4', to: 'e1'}).notation).toBe('Qh4e1');
   });
 
   test('should name the file before the x when it takes', () => {
     const withAPawnToTake: Placement = new Map([...onOneRank, ['d1', {side: 'black', kind: 'pawn'}]]);
 
-    expect(scoreSheet.notationOf(withAPawnToTake, {from: 'a1', to: 'd1'})).toBe('Raxd1');
+    expect(scoreSheet.written(withAPawnToTake, {from: 'a1', to: 'd1'}).notation).toBe('Raxd1');
   });
 
   test('should say in words which square the piece came from', () => {
-    expect(scoreSheet.wordsFor(onOneRank, {from: 'a1', to: 'd1'})).toBe('rook on a1 to d1');
+    expect(scoreSheet.written(onOneRank, {from: 'a1', to: 'd1'}).words).toBe('rook on a1 to d1');
   });
 
   test('should name neither when the like piece is blocked', () => {
     const blocked: Placement = new Map([...onOneRank, ['f1', {side: 'white', kind: 'bishop'}]]);
 
-    expect(scoreSheet.notationOf(blocked, {from: 'a1', to: 'd1'})).toBe('Rd1');
+    expect(scoreSheet.written(blocked, {from: 'a1', to: 'd1'}).notation).toBe('Rd1');
   });
 
   test('should name neither when the like piece is the other side’s', () => {
@@ -112,7 +112,7 @@ describe('a move that a like piece could also make', () => {
       ['h1', {side: 'black', kind: 'rook'}]
     ]);
 
-    expect(scoreSheet.notationOf(otherSides, {from: 'a1', to: 'd1'})).toBe('Rd1');
+    expect(scoreSheet.written(otherSides, {from: 'a1', to: 'd1'}).notation).toBe('Rd1');
   });
 
   test('should name neither when the like piece is pinned to its king', () => {
@@ -123,7 +123,7 @@ describe('a move that a like piece could also make', () => {
       ['b4', {side: 'black', kind: 'bishop'}]
     ]);
 
-    expect(scoreSheet.notationOf(pinned, {from: 'g1', to: 'f3'})).toBe('Nf3');
+    expect(scoreSheet.written(pinned, {from: 'g1', to: 'f3'}).notation).toBe('Nf3');
   });
 });
 
@@ -140,18 +140,18 @@ describe('a move that attacks the other king', () => {
   ]);
 
   test('should end in a plus when it gives check', () => {
-    expect(scoreSheet.notationOf(open, {from: 'a1', to: 'e1'})).toBe('Re1+');
+    expect(scoreSheet.written(open, {from: 'a1', to: 'e1'}).notation).toBe('Re1+');
   });
 
   test('should say in words that it gives check', () => {
-    expect(scoreSheet.wordsFor(open, {from: 'a1', to: 'e1'})).toBe('rook to e1, check');
+    expect(scoreSheet.written(open, {from: 'a1', to: 'e1'}).words).toBe('rook to e1, check');
   });
 
   test('should end in a hash when it is checkmate', () => {
-    expect(scoreSheet.notationOf(shutIn, {from: 'a1', to: 'a8'})).toBe('Ra8#');
+    expect(scoreSheet.written(shutIn, {from: 'a1', to: 'a8'}).notation).toBe('Ra8#');
   });
 
   test('should say in words that it is checkmate', () => {
-    expect(scoreSheet.wordsFor(shutIn, {from: 'a1', to: 'a8'})).toBe('rook to a8, checkmate');
+    expect(scoreSheet.written(shutIn, {from: 'a1', to: 'a8'}).words).toBe('rook to a8, checkmate');
   });
 });
