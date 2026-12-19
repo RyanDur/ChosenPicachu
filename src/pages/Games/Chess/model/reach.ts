@@ -25,7 +25,8 @@ const openIn = (
 const of = (placed: Placement, from: Square): Maybe<readonly Square[]> =>
   placement.pieceOn(placed, from).mBind(piece => unions.someCaseOf(piece, 'kind', {
     rook: ({side}): readonly Square[] => openIn(placed, from, side, alongRowAndColumn),
-    bishop: ({side}): readonly Square[] => openIn(placed, from, side, alongDiagonals)
+    bishop: ({side}): readonly Square[] => openIn(placed, from, side, alongDiagonals),
+    queen: ({side}): readonly Square[] => openIn(placed, from, side, [...alongRowAndColumn, ...alongDiagonals])
   }));
 
 export const reach = {of};

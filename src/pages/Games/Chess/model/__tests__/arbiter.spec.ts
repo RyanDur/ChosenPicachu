@@ -116,6 +116,31 @@ describe('a bishop’s move', () => {
   });
 });
 
+describe('a queen’s move', () => {
+  const alone: Standing = {placed: new Map([['d1', {side: 'white', kind: 'queen'}]]), turn: 'white', over: false};
+
+  test('should be allowed along her row', () => {
+    expect(arbiter.judge(alone, {from: 'd1', to: 'd8'}).orNull()).toEqual({from: 'd1', to: 'd8'});
+  });
+
+  test('should be allowed along her column', () => {
+    expect(arbiter.judge(alone, {from: 'd1', to: 'a1'}).orNull()).toEqual({from: 'd1', to: 'a1'});
+  });
+
+  test('should be allowed along a diagonal', () => {
+    expect(arbiter.judge(alone, {from: 'd1', to: 'h5'}).orNull()).toEqual({from: 'd1', to: 'h5'});
+  });
+
+  test('should be refused off her lines', () => {
+    expect(refusalOf(arbiter.judge(alone, {from: 'd1', to: 'e3'}))).toEqual({type: 'outOfReach', kind: 'queen'});
+  });
+
+  test('should be refused with how a queen moves', () => {
+    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'queen'})).toBe('That move was turned away. '
+      + 'A queen moves along a row, a column or a diagonal, and stops at the first piece in its way.');
+  });
+});
+
 describe('the move of a piece with no rule yet', () => {
   test('should be allowed anywhere', () => {
     expect(arbiter.judge(whiteToMove, {from: 'e2', to: 'a6'}).orNull()).toEqual({from: 'e2', to: 'a6'});
