@@ -363,6 +363,40 @@ describe('the chess board', () => {
     expect(await chessBoard.nameOf('b7')).toBe('b7, white pawn');
   });
 
+  test('should move the rook with the king when a player castles', async () => {
+    openAChessGame();
+    await chessBoard.makeRoomToCastle();
+
+    await chessBoard.pressInTurn('e1', 'g1');
+
+    expect(await chessBoard.nameOf('g1')).toBe('g1, white king');
+    expect(await chessBoard.nameOf('f1')).toBe('f1, white rook');
+  });
+
+  test('should say what castling needs to a player whose king has moved', async () => {
+    openAChessGame();
+    await chessBoard.makeRoomToCastle();
+    await chessBoard.pressInTurn('e1', 'e2', 'a7', 'a6', 'e2', 'e1', 'a6', 'a5');
+
+    await chessBoard.pressInTurn('e1', 'g1');
+
+    expect(await chessBoard.nameOf('e1')).toBe('e1, white king, picked up');
+    expect(await chessBoard.resultSaid('That move was turned away. To castle, the king and that rook '
+      + 'must not have moved, the squares between them must be empty, and the king must not be in check '
+      + 'or cross an attacked square.')).toBeVisible();
+  });
+
+  test('should not offer castling across an attacked square', async () => {
+    openAChessGame();
+    await chessBoard.pressInTurn(
+      'g2', 'g3', 'b7', 'b6', 'f1', 'h3', 'c8', 'a6', 'g1', 'f3', 'h7', 'h6', 'e2', 'e4', 'g7', 'g6'
+    );
+
+    await chessBoard.press('e1');
+
+    expect(await chessBoard.nameOf('g1')).toBe('g1, empty');
+  });
+
   test('should say that Black is in check, on the page and on the king’s square', async () => {
     openAChessGame();
     await chessBoard.press('e2');

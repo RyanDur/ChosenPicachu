@@ -1,6 +1,7 @@
 import {has, is, maybe, Maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {arbiter} from './arbiter';
+import {Castle} from './castles';
 import {check} from './check';
 import {Kind, Piece, pieces} from './pieces';
 import {Move, Placement, placement} from './placement';
@@ -67,13 +68,24 @@ const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => 
   threat: threatAfter(placed, piece, move)
 });
 
+const threatMark = (threat: Maybe<Threat>): string => threat.map(given => threatMarks[given]).orElse('');
+
+const threatSaid = (threat: Maybe<Threat>): string => threat.map(given => `, ${given}`).orElse('');
+
+const castlingMarks: Readonly<Record<Castle['wing'], string>> = {king: 'O-O', queen: 'O-O-O'};
+
+const castled = ({wing}: Castle, threat: Maybe<Threat>): WrittenMove => ({
+  notation: `${castlingMarks[wing]}${threatMark(threat)}`,
+  words: `castles on the ${wing}’s side${threatSaid(threat)}`
+});
+
 const notationOf = ({kind, cameFrom, takes: taking, to, becomes, threat}: MoveReading): string => [
   letters[kind],
   cameFrom,
   taking ? 'x' : '',
   to,
   maybe(becomes).map(promoted => `=${letters[promoted]}`).orElse(''),
-  threat.map(given => threatMarks[given]).orElse('')
+  threatMark(threat)
 ].join('');
 
 const wordsOf = ({kind, cameFrom, takes: taking, from, to, becomes, threat}: MoveReading): string => [
@@ -82,12 +94,16 @@ const wordsOf = ({kind, cameFrom, takes: taking, from, to, becomes, threat}: Mov
   taking ? ' takes on ' : ' to ',
   to,
   maybe(becomes).map(promoted => `, becoming a ${promoted}`).orElse(''),
-  threat.map(given => `, ${given}`).orElse('')
+  threatSaid(threat)
 ].join('');
 
+const asAPieceMoves = (reading: MoveReading): WrittenMove =>
+  ({notation: notationOf(reading), words: wordsOf(reading)});
+
 const written = (placed: Placement, move: Move): WrittenMove => placement.pieceOn(placed, move.from)
-  .map(piece => readingOf(placed, piece, move))
-  .map(reading => ({notation: notationOf(reading), words: wordsOf(reading)}))
+  .map(piece => placement.castleMadeBy(placed, move)
+    .map(castle => castled(castle, threatAfter(placed, piece, move)))
+    .orElse(asAPieceMoves(readingOf(placed, piece, move))))
   .orElse({notation: move.to, words: move.to});
 
 const withTheMove = (sheet: Sheet, move: Move): Sheet => ({

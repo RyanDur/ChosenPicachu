@@ -2,6 +2,7 @@ import {failure, not, Result, success} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Rank, Square, squares} from './squares';
 import {Kind, pieces, Side} from './pieces';
+import {Castle} from './castles';
 import {Move, Placement, placement} from './placement';
 import {reach} from './reach';
 import {check} from './check';
@@ -9,10 +10,11 @@ import {check} from './check';
 type GameOver = {readonly type: 'gameOver'};
 type OtherSidesPiece = {readonly type: 'otherSidesPiece'; readonly side: Side};
 type OutOfReach = {readonly type: 'outOfReach'; readonly kind: Kind};
+type CannotCastle = {readonly type: 'cannotCastle'};
 type StaysInCheck = {readonly type: 'staysInCheck'};
 type ExposesKing = {readonly type: 'exposesKing'};
 
-export type Refusal = GameOver | OtherSidesPiece | OutOfReach | StaysInCheck | ExposesKing;
+export type Refusal = GameOver | OtherSidesPiece | OutOfReach | CannotCastle | StaysInCheck | ExposesKing;
 
 export type Standing = {readonly placed: Placement; readonly moves: readonly Move[]; readonly turn: Side};
 
@@ -36,6 +38,22 @@ const withinReach = ({placed}: Standing, move: Move): Result<Move, Refusal> =>
       reach.of(placed, move.from).includes(move.to) ? success(move) : failure({type: 'outOfReach', kind}))
     .orElse(success(move));
 
+const neverMoved = ({placed, moves}: Standing, square: Square): boolean =>
+  placed.has(square) && moves.every(({to}) => to !== square);
+
+const canCastle = (standing: Standing, {king, rook, between, kingStandsOn}: Castle): boolean => {
+  const {placed, turn} = standing;
+  return neverMoved(standing, king.from) && neverMoved(standing, rook.from)
+    && between.every(square => not(placed.has(square)))
+    && kingStandsOn.every(to => not(check.isOn(placement.moved(placed, {from: king.from, to}), turn)));
+};
+
+const asThePieceMoves = (standing: Standing, move: Move): Result<Move, Refusal> =>
+  placement.castleMadeBy(standing.placed, move)
+    .map((castle): Result<Move, Refusal> =>
+      canCastle(standing, castle) ? success(move) : failure({type: 'cannotCastle'}))
+    .orElse(withinReach(standing, move));
+
 const keepsItsKingSafe = ({placed, turn}: Standing, move: Move): Result<Move, Refusal> => {
   if (not(check.isOn(placement.moved(placed, move), turn))) return success(move);
   return failure({type: check.isOn(placed, turn) ? 'staysInCheck' : 'exposesKing'});
@@ -43,8 +61,8 @@ const keepsItsKingSafe = ({placed, turn}: Standing, move: Move): Result<Move, Re
 
 const judge = (standing: GameStanding, move: Move): Result<Move, Refusal> =>
   pickUp(standing, move.from)
-    .mBind(() => withinReach(standing, move))
-    .mBind(reached => keepsItsKingSafe(standing, reached));
+    .mBind(() => asThePieceMoves(standing, move))
+    .mBind(allowed => keepsItsKingSafe(standing, allowed));
 
 const hasAMove = (standing: Standing): boolean => {
   const {placed, turn} = standing;
@@ -76,6 +94,9 @@ const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, 'type', {
   otherSidesPiece: ({side}): string =>
     `That piece is ${pieces.sideNamed(side)}’s, and it is ${pieces.sideNamed(pieces.otherSide(side))}’s move.`,
   outOfReach: (refused): string => `That move was turned away.${howItMoves(refused)}`,
+  cannotCastle: (): string => 'That move was turned away. '
+    + 'To castle, the king and that rook must not have moved, the squares between them must be empty, '
+    + 'and the king must not be in check or cross an attacked square.',
   staysInCheck: (): string =>
     'That move was turned away. Your king is in check, and that move does not end the check.',
   exposesKing: (): string => 'That move was turned away. It would leave your own king attacked.'

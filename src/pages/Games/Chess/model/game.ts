@@ -2,6 +2,7 @@ import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from './squares';
 import {pieces, Promoted, Side} from './pieces';
+import {Castle} from './castles';
 import {Move, OnASquare, Placement, placement} from './placement';
 import {check} from './check';
 import {arbiter, GameStanding, Refusal, Standing} from './arbiter';
@@ -28,7 +29,12 @@ type Happening =
 
 export type Offer = 'canMove' | 'canTake' | 'none';
 
-type OnTheBoard = OnASquare & {offer: () => Offer; promotes: () => boolean; isInCheck: () => boolean};
+type OnTheBoard = OnASquare & {
+  offer: () => Offer;
+  promotes: () => boolean;
+  isInCheck: () => boolean;
+  cameFrom: () => Maybe<Square>;
+};
 
 export type Reading = {
   readonly hasEnded: () => boolean;
@@ -176,6 +182,12 @@ const offerFor = (standing: GameStanding, move: Move): Offer => {
 
 const lastMove = (played: Game): Maybe<Move> => maybe(played.moves[played.moves.length - 1]);
 
+const beforeTheLastMove = (played: Game): Placement => placementAfter(played.moves.slice(0, -1));
+
+const lastMoved = (played: Game): readonly Move[] => lastMove(played)
+  .map(move => placement.everyPieceMoved(beforeTheLastMove(played), move))
+  .orElse([]);
+
 const endingSaid = (ending: Ending): string => unions.caseOf(ending, 'type', {
   resigned: ({side}): string =>
     `${pieces.sideNamed(side)} resigned. ${pieces.sideNamed(pieces.otherSide(side))} wins.`,
@@ -189,17 +201,20 @@ const takingSaid = (before: Placement, {to}: Move): string =>
 
 const becomingSaid = ({becomes}: Move): string => maybe(becomes).map(kind => `, becoming a ${kind}`).orElse('');
 
-const moveSaid = (before: Placement, move: Move): Maybe<string> => placement.pieceOn(before, move.from)
-  .map(({side, kind}) => [
+const castlingSaid = ({side, wing}: Castle): string => `${pieces.sideNamed(side)} castles on the ${wing}’s side`;
+
+const moveSaid = (before: Placement, move: Move): Maybe<string> => placement.castleMadeBy(before, move)
+  .map(castlingSaid)
+  .or(() => placement.pieceOn(before, move.from).map(({side, kind}) => [
     `${pieces.sideNamed(side)} ${kind}, ${move.from} to ${move.to}`, takingSaid(before, move), becomingSaid(move)
-  ].join(''));
+  ].join('')));
 
 const pieceSaid = (played: Game, square: Square): string => placement.pieceOn(placementOf(played), square)
   .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${square}`)
   .orElse(square);
 
 const moveHeard = (played: Game, said: string): string => lastMove(played)
-  .mBind(move => moveSaid(placementAfter(played.moves.slice(0, -1)), move))
+  .mBind(move => moveSaid(beforeTheLastMove(played), move))
   .map(theMove => `${theMove}. ${said}`)
   .orElse(said);
 
@@ -223,6 +238,7 @@ const read = (played: Game): Reading => {
   const ending = endingOf(played);
   const over = ending.map(() => true).orElse(false);
   const gameStanding: GameStanding = {...standing, over};
+  const justMoved = lastMoved(played);
   const attackedKing = check.kingUnderAttack(placed, side);
   const checkSaid = attackedKing.map(() => 'Check. ').orElse('');
   const said = ending.map(endingSaid).orElse(`${checkSaid}${pieces.sideNamed(side)} to move`);
@@ -248,13 +264,14 @@ const read = (played: Game): Reading => {
         whenOccupied: onTheSquare.whenOccupied,
         offer: () => offer,
         promotes: () => promotes,
-        isInCheck: () => isInCheck
+        isInCheck: () => isInCheck,
+        cameFrom: () => maybe(justMoved.find(({to}) => to === square)).map(({from}) => from)
       };
     }
   };
 };
 
 export const game = {
-  start, reduce, placement: placementOf, read, pressed, lastMove, turn, reason,
+  start, reduce, placement: placementOf, read, pressed, turn, reason,
   placeMoved, became, letGo, resigned, drawAgreed, startedAgain
 };

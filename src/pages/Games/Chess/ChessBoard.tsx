@@ -48,7 +48,7 @@ export const ChessBoard: FC<{promotion: string}> = ({promotion}) => {
     </p>
     {squares.inOrder.map(square => {
       const onTheSquare = reading.on(square);
-      const slide = pieceSlide(played, square);
+      const slide = pieceSlide(onTheSquare.cameFrom(), square);
       return <button type="button" key={square}
         className={classes.of('chess-square borderless wood-focus-ringed', shadeLook[squares.shadeOf(square)],
           square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
