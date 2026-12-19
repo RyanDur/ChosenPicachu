@@ -4,7 +4,7 @@ import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {WidenedColumnsTable} from './Builds/WidenedColumnsTable';
 import {widenedColumnsFrame} from './Builds/WidenedColumnsTable/Vanilla';
-import {AfterTheFrame, HearsTheFrame, TableFrame, TableFrameSource, UntilTheFrameStands} from './Frame';
+import {AfterTheFrame, HearsTheFrame, TableFrame, UntilTheFrameStands} from './Frame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
 import {TheReadersChoices} from './theReadersChoices';
@@ -25,14 +25,14 @@ export const WidenedColumnsTableInItsWorld: FC<PropsWithChildren> = ({children})
   return <>
     {dials.world(useControls().world, {
       react: () => <WidenedColumnsTable>{children}</WidenedColumnsTable>,
-      vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={widenedColumnsFrame}>
+      vanilla: () => <TheReadersChoices value={choices}>
         <HearsTheFrame>
-          <TableFrame>
+          <TableFrame build={widenedColumnsFrame}>
             <UntilTheFrameStands><WidenedColumnsTable>{children}</WidenedColumnsTable></UntilTheFrameStands>
             <AfterTheFrame>{children}</AfterTheFrame>
           </TableFrame>
         </HearsTheFrame>
-      </TableFrameSource></TheReadersChoices>
+      </TheReadersChoices>
     })}
     <Explainer>
       The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per
