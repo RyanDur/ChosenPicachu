@@ -139,6 +139,25 @@ test('a game open in two tabs follows the moves made in each', async ({page, con
   await expect(chessGame.board(otherTab).getByRole('button', {name: 'f3, white knight', exact: true})).toBeVisible();
 });
 
+test('a player with the details hidden hears how to reach the menu when another tab brings a claim', async ({page, context}) => {
+  await page.goto('games/?games-board=new&games-details=hidden');
+  await siteFrame(page).hydrated();
+  await chessMoves.pressed(chessGame.board(page), ...[
+    'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1'
+  ].map(name => new RegExp(`^${name},`)));
+  await expect(page).not.toHaveURL(/games-board=new/);
+  const otherTab = await context.newPage();
+  await otherTab.goto(page.url());
+  await siteFrame(otherTab).hydrated();
+
+  await chessMoves.pressed(chessGame.board(otherTab), /^f6,/, /^g8,/);
+
+  await expect(chessGame.region(page).getByRole('status')).toHaveText(
+    'Black knight, f6 to g8. White to move. This position has come up three times. ' +
+    'Either player can claim a draw from the Game menu. Show the details to reach it.'
+  );
+});
+
 test('a player on a move in the list stays on it when another tab plays', async ({page, context}) => {
   await openAChessGame(page);
   await whiteOpens(page);

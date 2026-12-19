@@ -250,6 +250,43 @@ describe('what the Moves card says, while the details are hidden', () => {
     expect(await chessBoard.heard()).toBe('White pawn, e2, picked up');
   });
 
+  test('should leave what a screen reader heard as it was when the details are hidden after the claim', async () => {
+    open('?games-board=new');
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    await movesCardFold.hides();
+
+    expect(await chessBoard.heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
+  });
+
+  test('should leave what a screen reader heard as it was when the details are shown after the claim', async () => {
+    open('?games-board=new&games-details=hidden');
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    await movesCardFold.shows();
+
+    expect(await chessBoard.heard())
+      .toBe(`Black knight, f6 to g8. White to move. ${claim} Show the details to reach it.`);
+  });
+
+  test('should say how to reach the menu under the board once the details are hidden after the claim', async () => {
+    open('?games-board=new');
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    await movesCardFold.hides();
+
+    expect(await chessBoard.saidUnderTheBoard()).toEqual([`${claim} Show the details to reach it.`]);
+  });
+
+  test('should stop saying it under the board once the details are shown after the claim', async () => {
+    open('?games-board=new&games-details=hidden');
+    await chessBoard.bringThePositionUpThreeTimes();
+
+    await movesCardFold.shows();
+
+    expect(await chessBoard.saidUnderTheBoard()).toEqual([claim]);
+  });
+
   test('should leave out how to reach the menu while the details are shown', async () => {
     open('?games-board=new');
 
