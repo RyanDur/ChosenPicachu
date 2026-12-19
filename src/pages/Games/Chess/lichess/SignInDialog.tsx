@@ -1,4 +1,4 @@
-import {FC, SubmitEvent, useState} from 'react';
+import {DOMAttributes, FC, SubmitEvent, useState} from 'react';
 import {empty} from '@ryandur/sand';
 import {Modal} from '@components/Modal';
 import {useEnvironment} from '@environment';
@@ -14,7 +14,9 @@ const said: Record<WhyNotLeft, string> = {
   insecure: 'Signing in needs a secure page, one whose address starts with https.'
 };
 
-export const SignInDialog: FC<{readonly id: string}> = ({id}) => {
+type SignInDialogProps = {readonly id: string} & Pick<DOMAttributes<HTMLElement>, 'onFocus' | 'onBlur'>;
+
+export const SignInDialog: FC<SignInDialogProps> = ({id, ...watched}) => {
   const {lichessDomain} = useEnvironment();
   const {leavesForLichess} = usePlayer();
   const [whyNotLeft, setWhyNotLeft] = useState<WhyNotLeft>();
@@ -25,7 +27,7 @@ export const SignInDialog: FC<{readonly id: string}> = ({id}) => {
   };
   return <Modal id={id} aria-labelledby={headingId} className="sign-in-dialog backdrop veiled ink"
     onClose={() => setWhyNotLeft(undefined)}>
-    <form className="sign-in-form" onSubmit={goOn}>
+    <form className="sign-in-form" onSubmit={goOn} {...watched}>
       <h2 id={headingId} className="sign-in-part field sub-title bold">Sign in</h2>
       <p className="sign-in-part field paragraph">Use your Lichess account. You type your password on Lichess, and
         this site never sees it.</p>
