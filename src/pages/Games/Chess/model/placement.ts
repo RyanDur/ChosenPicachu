@@ -1,10 +1,10 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Rank, Square, squares} from './squares';
-import {Kind, Piece, pieces, Side} from './pieces';
+import {Kind, Piece, pieces, Promoted, Side} from './pieces';
 
 export type Placement = ReadonlyMap<Square, Piece>;
 
-export type Move = {readonly from: Square; readonly to: Square};
+export type Move = {readonly from: Square; readonly to: Square; readonly becomes?: Promoted};
 
 export type OnASquare = {
   named: () => string;
@@ -36,9 +36,14 @@ const on = (placed: Placement, square: Square): OnASquare => {
   };
 };
 
-const moved = (placed: Placement, {from, to}: Move): Placement => new Map([
-  ...[...placed].filter(([square]) => square !== from && square !== to),
-  ...pieceOn(placed, from).map((piece): (readonly [Square, Piece])[] => [[to, piece]]).orElse([])
+const promoted = (piece: Piece, {becomes}: Move): Piece =>
+  maybe(becomes).map((kind): Piece => ({...piece, kind})).orElse(piece);
+
+const moved = (placed: Placement, move: Move): Placement => new Map([
+  ...[...placed].filter(([square]) => square !== move.from && square !== move.to),
+  ...pieceOn(placed, move.from)
+    .map((piece): (readonly [Square, Piece])[] => [[move.to, promoted(piece, move)]])
+    .orElse([])
 ]);
 
 export const placement = {starting, pieceOn, startsOn, on, moved};

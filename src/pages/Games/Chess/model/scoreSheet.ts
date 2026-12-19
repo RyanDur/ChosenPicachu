@@ -67,19 +67,21 @@ const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => 
   threat: threatAfter(placed, piece, move)
 });
 
-const notationOf = ({kind, cameFrom, takes: taking, to, threat}: MoveReading): string => [
+const notationOf = ({kind, cameFrom, takes: taking, to, becomes, threat}: MoveReading): string => [
   letters[kind],
   cameFrom,
   taking ? 'x' : '',
   to,
+  maybe(becomes).map(promoted => `=${letters[promoted]}`).orElse(''),
   threat.map(given => threatMarks[given]).orElse('')
 ].join('');
 
-const wordsOf = ({kind, cameFrom, takes: taking, from, to, threat}: MoveReading): string => [
+const wordsOf = ({kind, cameFrom, takes: taking, from, to, becomes, threat}: MoveReading): string => [
   kind,
   is(cameFrom) || taking ? ` on ${from}` : '',
   taking ? ' takes on ' : ' to ',
   to,
+  maybe(becomes).map(promoted => `, becoming a ${promoted}`).orElse(''),
   threat.map(given => `, ${given}`).orElse('')
 ].join('');
 

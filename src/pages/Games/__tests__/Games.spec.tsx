@@ -1,6 +1,6 @@
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {site} from '@pages/__test_support';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {openAChessGame} from '../Chess/__test_support/openAChessGame';
@@ -325,6 +325,42 @@ describe('the chess board', () => {
     await chessBoard.press('d5');
 
     expect(await chessBoard.nameOf('d5')).toBe('d5, white pawn');
+  });
+
+  test('should ask what a pawn becomes when it reaches the last row', async () => {
+    openAChessGame();
+
+    await chessBoard.bringAPawnToTheLastRow();
+
+    expect(chessBoard.promotionOffers()).toEqual(['Queen', 'Rook', 'Bishop', 'Knight']);
+  });
+
+  test('should stand the piece the player chose on the last row', async () => {
+    openAChessGame();
+    await chessBoard.bringAPawnToTheLastRow();
+
+    await chessBoard.become('Knight');
+
+    expect(await chessBoard.nameOf('b8')).toBe('b8, white knight');
+  });
+
+  test('should close the choice once a piece is chosen', async () => {
+    openAChessGame();
+    await chessBoard.bringAPawnToTheLastRow();
+
+    await chessBoard.become('Queen');
+
+    expect(chessBoard.promotionIfAny()).not.toBeInTheDocument();
+  });
+
+  test('should put the player back on the pawn when they take the move back', async () => {
+    openAChessGame();
+    await chessBoard.bringAPawnToTheLastRow();
+
+    await chessBoard.takeTheMoveBack();
+
+    await waitFor(async () => expect(await chessBoard.square('b7')).toHaveFocus());
+    expect(await chessBoard.nameOf('b7')).toBe('b7, white pawn');
   });
 
   test('should say that Black is in check, on the page and on the king’s square', async () => {

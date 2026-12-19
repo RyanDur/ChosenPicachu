@@ -557,3 +557,69 @@ describe('a stalemate', () => {
     expect(game.read(drawn).on('g6').named()).toBe('g6, black king');
   });
 });
+
+describe('a pawn that reaches the last row', () => {
+  const oneStepAway = pressedIn(game.start,
+    'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6');
+  const reached = pressedIn(oneStepAway, 'b7', 'b8');
+
+  test('should stay where it was until a piece is chosen', () => {
+    expect(standingOn(reached, 'b7')).toBe('b7, white pawn');
+  });
+
+  test('should keep the turn until a piece is chosen', () => {
+    expect(game.turn(reached)).toBe('white');
+  });
+
+  test('should become the piece chosen', () => {
+    expect(standingOn(game.reduce(reached, game.became('queen')), 'b8')).toBe('b8, white queen');
+  });
+
+  test('should pass the turn once a piece is chosen', () => {
+    expect(game.turn(game.reduce(reached, game.became('queen')))).toBe('black');
+  });
+
+  test('should become a piece of its own side on Black’s last row', () => {
+    const blackReached = pressedIn(game.start,
+      'a2', 'a3', 'b7', 'b5', 'h2', 'h3', 'b5', 'b4', 'b1', 'c3', 'b4', 'a3', 'h3', 'h4', 'a3', 'b2', 'h4', 'h5',
+      'b2', 'b1');
+
+    expect(standingOn(game.reduce(blackReached, game.became('rook')), 'b1')).toBe('b1, black rook');
+  });
+
+  test('should be heard as the pawn that moved and what it became', () => {
+    expect(game.read(game.reduce(reached, game.became('knight'))).heard())
+      .toBe('White pawn, b7 to b8, becoming a knight. Black to move');
+  });
+
+  test('should be heard with what it took and then what it became', () => {
+    expect(game.read(game.reduce(pressedIn(oneStepAway, 'b7', 'a8'), game.became('queen'))).heard())
+      .toBe('White pawn, b7 to a8, taking a rook, becoming a queen. Black to move');
+  });
+
+  test('should stay where it was when the move is taken back', () => {
+    expect(game.placement(game.reduce(reached, game.letGo()))).toEqual(game.placement(oneStepAway));
+  });
+
+  test('should be let go when the move is taken back', () => {
+    expect(game.reduce(reached, game.letGo()).picked).toBeUndefined();
+  });
+
+  test('should become nothing once the move is taken back', () => {
+    const takenBack = game.reduce(reached, game.letGo());
+
+    expect(game.reduce(takenBack, game.became('queen'))).toBe(takenBack);
+  });
+
+  test('should find its choice on each square of the last row it can move to', () => {
+    const picked = game.read(pressedIn(oneStepAway, 'b7'));
+
+    expect(squares.inOrder.filter(square => picked.on(square).promotes())).toEqual(['a8', 'b8']);
+  });
+
+  test('should be the only kind of piece with a choice there', () => {
+    const rookCanTake = game.read(pressedIn(oneStepAway, 'a1')).on('a8');
+
+    expect([rookCanTake.offer(), rookCanTake.promotes()]).toEqual(['canTake', false]);
+  });
+});

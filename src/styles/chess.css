@@ -58,6 +58,11 @@
 
 .club-ruled-below { border-block-end: var(--hairline) solid var(--club); }
 
+.club-linked {
+  color: var(--club);
+  text-decoration: underline;
+}
+
 .club-pressable {
   background: var(--club);
   color: var(--white);

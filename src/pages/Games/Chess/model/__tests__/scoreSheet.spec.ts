@@ -27,6 +27,30 @@ describe('the rows of the score sheet', () => {
   });
 });
 
+describe('a pawn’s move to the last row', () => {
+  const placed: Placement = new Map([['b7', {side: 'white', kind: 'pawn'}], ['c8', {side: 'black', kind: 'rook'}]]);
+
+  test('should end with an equals sign and the letter of the piece it became', () => {
+    expect(scoreSheet.written(placed, {from: 'b7', to: 'b8', becomes: 'queen'}).notation).toBe('b8=Q');
+  });
+
+  test('should say in words what it became', () => {
+    expect(scoreSheet.written(placed, {from: 'b7', to: 'b8', becomes: 'knight'}).words)
+      .toBe('pawn to b8, becoming a knight');
+  });
+
+  test('should name what it became after what it took', () => {
+    expect(scoreSheet.written(placed, {from: 'b7', to: 'c8', becomes: 'rook'}).notation).toBe('bxc8=R');
+  });
+
+  test('should name what it became before the check it gives', () => {
+    const withAKing: Placement = new Map([['b7', {side: 'white', kind: 'pawn'}], ['e8', {side: 'black', kind: 'king'}]]);
+
+    expect(scoreSheet.written(withAKing, {from: 'b7', to: 'b8', becomes: 'queen'}))
+      .toEqual({notation: 'b8=Q+', words: 'pawn to b8, becoming a queen, check'});
+  });
+});
+
 describe('a move in notation', () => {
   const pawns: Placement = new Map([
     ['e4', {side: 'white', kind: 'pawn'}],

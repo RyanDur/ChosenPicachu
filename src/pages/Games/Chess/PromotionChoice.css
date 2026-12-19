@@ -1,0 +1,23 @@
+.chess-promotions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--base);
+}
+
+.chess-promotions-asked { margin-block-end: var(--base-x-1_5); }
+
+.chess-promotion {
+  --piece-size: calc(var(--base-x-3) + var(--base-x-0_25));
+
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--base-x-0_25);
+  min-block-size: var(--base-x-8);
+}
+
+.chess-taken-back {
+  justify-self: start;
+  margin-inline-start: calc(var(--base-x-0_75) * -1);
+  padding-inline: var(--base-x-0_75);
+}

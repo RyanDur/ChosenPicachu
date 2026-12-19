@@ -1,6 +1,6 @@
 import {failure, not, Result, success} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {Square} from './squares';
+import {Rank, Square, squares} from './squares';
 import {Kind, pieces, Side} from './pieces';
 import {Move, Placement, placement} from './placement';
 import {reach} from './reach';
@@ -54,6 +54,12 @@ const hasAMove = (standing: Standing): boolean => {
 
 const offers = (standing: GameStanding, move: Move): boolean => judge(standing, move).isSuccess;
 
+const lastRanks: Readonly<Record<Side, Rank>> = {white: 8, black: 1};
+
+const promotes = (placed: Placement, {from, to}: Move): boolean => placement.pieceOn(placed, from)
+  .map(({side, kind}) => kind === 'pawn' && squares.onRank(lastRanks[side]).includes(to))
+  .orElse(false);
+
 const howItMoves = (outOfReach: OutOfReach): string => unions.caseOf(outOfReach, 'kind', {
   rook: (): string => ' A rook moves along its row or its column, and stops at the first piece in its way.',
   bishop: (): string => ' A bishop moves along a diagonal, and stops at the first piece in its way.',
@@ -75,4 +81,4 @@ const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, 'type', {
   exposesKing: (): string => 'That move was turned away. It would leave your own king attacked.'
 });
 
-export const arbiter = {pickUp, judge, offers, hasAMove, reasonFor};
+export const arbiter = {pickUp, judge, offers, hasAMove, promotes, reasonFor};
