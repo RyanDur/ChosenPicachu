@@ -1,6 +1,7 @@
 import {createContext} from 'react';
 import {failure, Maybe, nothing, Result} from '@ryandur/sand';
-import {Shelf, StorageRefusal} from './keptGames';
+import {StorageRefusal} from '../storageRefusal';
+import {Shelf} from './keptGames';
 import {KeptShelf} from './keptShelf';
 
 export type TheShelf = Pick<KeptShelf, 'keep' | 'remove' | 'onPlayedElsewhere'> & {

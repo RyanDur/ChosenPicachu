@@ -1,9 +1,12 @@
 import {waitFor} from '@testing-library/react';
 import {heldClock} from '@__test_support/heldClock';
 import {Paths} from '@navigation';
+import {fillTheRoomLeft} from '../Chess/__test_support/fillTheRoomLeft';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 
 const openGame = `${Paths.games}?games-board=kept#chess-game`;
+
+const fullSaid = 'This browser has no more room to keep your sign-in. Remove a game, or sign in without keeping it.';
 
 describe('signing in with Lichess', () => {
   beforeEach(() => {
@@ -142,6 +145,40 @@ describe('signing in with Lichess', () => {
     expect(await signIn.saysInTheDialog(
       'This browser does not let this site keep your sign-in, so it cannot sign you in.')).toBeVisible();
     expect(leftFor).toEqual([]);
+  });
+
+  test('should stay on the page and keep nothing when a full browser is asked to keep the sign-in', async () => {
+    fillTheRoomLeft();
+    const entries = window.localStorage.length;
+    const {leftFor} = signIn.gamesAt(Paths.games);
+    await signIn.opens();
+    await signIn.asksToBeKept();
+
+    await signIn.goesOn();
+
+    expect(await signIn.saysInTheDialog(fullSaid)).toBeVisible();
+    expect(leftFor).toEqual([]);
+    expect(window.localStorage).toHaveLength(entries);
+    expect(window.sessionStorage).toHaveLength(0);
+  });
+
+  test('should go on to Lichess from a full browser that is not asked to keep the sign-in', async () => {
+    fillTheRoomLeft();
+
+    const left = await signIn.leaves(Paths.games);
+
+    expect(left.pathname).toBe('/oauth');
+  });
+
+  test('should say the browser is full when it filled up while the player was at Lichess', async () => {
+    signIn.answers();
+    signIn.accessTaken();
+    const left = await signIn.leaves(Paths.games, true);
+    fillTheRoomLeft();
+
+    signIn.comesBack(left, {code: 'given'});
+
+    expect(await signIn.says(fullSaid)).toBeVisible();
   });
 
   test('should stay on the page and keep nothing when the page is not secure', async () => {

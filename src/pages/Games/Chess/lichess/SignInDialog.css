@@ -37,6 +37,10 @@
   &:not(:empty) { padding-block: var(--base-x-0_5); }
 }
 
+@media (height <= 600px) {
+  .sign-in-form:has(.sign-in-trouble:not(:empty)) { row-gap: var(--base-x-0_5); }
+}
+
 @media (height <= 500px) {
   .sign-in-dialog { inline-size: min(92%, 80ch); }
 
@@ -45,8 +49,6 @@
     grid-template-rows: repeat(4, auto);
     grid-template-columns: 1fr 1fr;
   }
-
-  .sign-in-form:has(.sign-in-trouble:not(:empty)) { row-gap: var(--base-x-0_5); }
 
   .sign-in-trouble:not(:empty) { padding-block: var(--base-x-0_25); }
 }

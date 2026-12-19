@@ -2,10 +2,9 @@ import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {keptJson} from '../keptJson';
 import {Game, squares} from '../model';
+import {StorageRefusal, storageRefusal} from '../storageRefusal';
 
 export type KeptGame = Pick<Game, 'moves' | 'ending'> & {readonly id: string; readonly lastPlayed: number};
-
-export type StorageRefusal = 'blocked' | 'full';
 
 export type Shelf = {readonly games: readonly KeptGame[]; readonly unreadable: readonly string[]};
 
@@ -56,11 +55,8 @@ const shelved = (entries: readonly Entry[]): Shelf => ({
 const readFrom = (browser: Browser): Result<Shelf, StorageRefusal> =>
   tryCatch(() => shelved(entriesIn(browser)), (): StorageRefusal => 'blocked');
 
-const whyNotKept = (thrown: unknown): StorageRefusal =>
-  thrown instanceof DOMException && thrown.name === 'QuotaExceededError' ? 'full' : 'blocked';
-
 const writeTo = (browser: Browser, {id, ...game}: KeptGame): Result<void, StorageRefusal> =>
-  tryCatch(() => browser.localStorage.setItem(keyOf(id), JSON.stringify(game)), whyNotKept);
+  tryCatch(() => browser.localStorage.setItem(keyOf(id), JSON.stringify(game)), storageRefusal.from);
 
 const removeFrom = (browser: Browser, id: string): Result<void, StorageRefusal> =>
   tryCatch(() => browser.localStorage.removeItem(keyOf(id)), (): StorageRefusal => 'blocked');

@@ -1,7 +1,8 @@
 import {failure, maybe, not, Result} from '@ryandur/sand';
 import {store} from '@components/store';
 import type {Page} from '@page';
-import {KeptGame, keptGames, Shelf, StorageRefusal} from './keptGames';
+import {StorageRefusal} from '../storageRefusal';
+import {KeptGame, keptGames, Shelf} from './keptGames';
 
 export type NotKept = StorageRefusal | 'removed';
 

@@ -1,4 +1,5 @@
 import {refusingStorage} from '@__test_support/refusingStorage';
+import {fillTheRoomLeft} from '../../__test_support/fillTheRoomLeft';
 import {keptSignIn} from '../keptSignIn';
 
 const noon = Date.UTC(2026, 11, 19, 12);
@@ -93,6 +94,20 @@ describe('the sign-in kept in this browser', () => {
 
   test('should say so when the browser keeps nothing', () => {
     expect(keptSignIn.writeTo(refusingStorage.browser, signedIn, true).either(() => 'kept', why => why)).toBe('blocked');
+  });
+
+  test('should say the browser is full when there is no more room', () => {
+    fillTheRoomLeft();
+
+    expect(keptSignIn.writeTo(window, signedIn, true).either(() => 'kept', why => why)).toBe('full');
+  });
+
+  test('should have no room where a few words fit and a sign-in does not', () => {
+    window.localStorage.setItem('a few words', 'x'.repeat(100));
+    fillTheRoomLeft();
+    window.localStorage.removeItem('a few words');
+
+    expect(keptSignIn.hasRoomIn(window, true).either(() => 'room', why => why)).toBe('full');
   });
 
   test('should be nobody when the browser keeps nothing', () => {
