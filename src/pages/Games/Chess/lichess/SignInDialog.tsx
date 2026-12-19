@@ -24,16 +24,19 @@ export const SignInDialog: FC<{readonly id: string}> = ({id}) => {
         <input type="checkbox" name="keep"/>Keep me signed in on this computer</label>
       <p className="sign-in-part field caption">Unticked, closing this tab signs you out of this site. Leave it unticked
         on a shared computer.</p>
-      <button type="submit" className="sign-in-part path sub-title bold attentive inverse-filled borderless reachable">
-        Continue with Lichess</button>
-      <p className="sign-in-part sign-in-links field paragraph">
-        <a className="signpost reachable" href={`${lichessDomain}/signup`}>Create a Lichess account</a>
-        <a className="signpost reachable" href={`${lichessDomain}/password/reset`}>Forgot your password?</a>
-      </p>
-      <p className="sign-in-part field caption">Lichess will ask whether this site may play games for you.</p>
-      <output className="sign-in-trouble paragraph alarm-ink">{blocked && signInNotKept}</output>
-      <button type="button" className="sign-in-part path sub-title bold attentive field hairline-outline ink reachable"
-        commandfor={id} command="close">Cancel</button>
+      <fieldset className="sign-in-actions">
+        <legend className="off-screen">Continue or cancel</legend>
+        <button type="submit" className="sign-in-part path sub-title bold attentive inverse-filled borderless reachable">
+          Continue with Lichess</button>
+        <p className="sign-in-part sign-in-links field paragraph">
+          <a className="signpost reachable" href={`${lichessDomain}/signup`}>Create a Lichess account</a>
+          <a className="signpost reachable" href={`${lichessDomain}/password/reset`}>Forgot your password?</a>
+        </p>
+        <p className="sign-in-part field caption">Lichess will ask whether this site may play games for you.</p>
+        <output className="sign-in-trouble paragraph alarm-ink">{blocked && signInNotKept}</output>
+        <button type="button" className="sign-in-part path sub-title bold attentive field hairline-outline ink reachable"
+          commandfor={id} command="close">Cancel</button>
+      </fieldset>
     </form>
   </Modal>;
 };
