@@ -17,6 +17,10 @@ type GameEvent =
   | {readonly type: 'reasonCleared'}
   | {readonly type: 'ended'};
 
+export type Mark = 'canMove' | 'canTake' | 'unmarked';
+
+type OnTheBoard = OnASquare & {mark: () => Mark};
+
 export type Game = {
   readonly place: Square;
   readonly moves: readonly Move[];
@@ -119,11 +123,25 @@ const reduce = (played: Game, action: GameAction): Game => changed(played, union
   startedAgain: (again): Change => again
 }));
 
-const on = (played: Game, square: Square): OnASquare => {
-  const onTheSquare = placement.on(placementOf(played), square);
+const markSaid: Readonly<Record<Mark, string>> = {
+  canMove: ', your piece can move here',
+  canTake: ', your piece can take here',
+  unmarked: ''
+};
+
+const markFor = (standing: Standing, move: Move): Mark => {
+  if (not(arbiter.offers(standing, move))) return 'unmarked';
+  return standing.placed.has(move.to) ? 'canTake' : 'canMove';
+};
+
+const on = (played: Game, square: Square): OnTheBoard => {
+  const standing = standingOf(played);
+  const onTheSquare = placement.on(standing.placed, square);
+  const mark = maybe(played.picked).map(from => markFor(standing, {from, to: square})).orElse('unmarked');
   return {
-    named: () => played.picked === square ? `${onTheSquare.named()}, picked up` : onTheSquare.named(),
-    whenOccupied: onTheSquare.whenOccupied
+    named: () => `${onTheSquare.named()}${played.picked === square ? ', picked up' : ''}${markSaid[mark]}`,
+    whenOccupied: onTheSquare.whenOccupied,
+    mark: () => mark
   };
 };
 

@@ -1,6 +1,7 @@
 import {Result} from '@ryandur/sand';
 import {arbiter, Refusal, Standing} from '../arbiter';
 import {Placement, placement} from '../placement';
+import {Square, squares} from '../squares';
 
 const whiteToMove: Standing = {placed: placement.starting, turn: 'white', over: false};
 const blackToMove: Standing = {...whiteToMove, turn: 'black'};
@@ -89,5 +90,28 @@ describe('a rook’s move', () => {
 describe('the move of a piece with no rule yet', () => {
   test('should be allowed anywhere', () => {
     expect(arbiter.judge(whiteToMove, {from: 'e2', to: 'a6'}).orNull()).toEqual({from: 'e2', to: 'a6'});
+  });
+});
+
+describe('the squares offered to a piece', () => {
+  const rookAndKnight: Placement = new Map([
+    ['a1', {side: 'white', kind: 'rook'}],
+    ['a2', {side: 'white', kind: 'pawn'}],
+    ['e1', {side: 'white', kind: 'knight'}]
+  ]);
+  const standing: Standing = {placed: rookAndKnight, turn: 'white', over: false};
+  const offeredTo = (from: Square, on: Standing): readonly Square[] =>
+    squares.inOrder.filter(to => arbiter.offers(on, {from, to}));
+
+  test('should be the ones a rook can reach', () => {
+    expect(offeredTo('a1', standing)).toEqual(['b1', 'c1', 'd1']);
+  });
+
+  test('should be none when the arbiter would refuse the move', () => {
+    expect(offeredTo('a1', {...standing, turn: 'black'})).toEqual([]);
+  });
+
+  test('should be none for a piece with no rule yet', () => {
+    expect(offeredTo('a2', standing)).toEqual([]);
   });
 });
