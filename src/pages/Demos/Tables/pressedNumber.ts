@@ -15,9 +15,6 @@ const numberIn = (written: string): Maybe<PressedNumber> => {
       ({lookback, measure})));
 };
 
-const readFrom = (search: string): Maybe<PressedNumber> =>
-  maybe(new URLSearchParams(search).get(name)).mBind(numberIn);
-
 const refused = (written: string): never => {
   throw new schema.DecoderError(`The address names a lookback and a measure, not ${written}`);
 };
@@ -68,6 +65,6 @@ const saidOf = ({lookback, measure}: PressedNumber, rows: readonly Measures[]): 
     .map(row => `${row.lookback.display}, ${measure}, ${row[measure].display}`);
 
 export const pressedNumber = {
-  name, decoder, every, numberIn, readFrom, writtenFrom, placeOf, alike, isPressed, isTabStop, keyed,
+  name, decoder, every, numberIn, writtenFrom, placeOf, alike, isPressed, isTabStop, keyed,
   saidOf
 };
