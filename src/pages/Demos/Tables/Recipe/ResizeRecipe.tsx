@@ -118,8 +118,8 @@ const handleSays: Record<World, ReactNode> = {
       sample’s <code className="monospaced">:not(:disabled)</code> and <code className="monospaced">:enabled</code> always
       match here; they matter in the React world, where the handle waits for the page’s script.</Says>
     <Says>In the vanilla build the handle is the button the page writes,
-      flagged <code className="monospaced">data-resize-handle</code>. When boot
-      calls <code className="monospaced">dragSortable</code> it attaches the resize to that button, once; when its
+      flagged <code className="monospaced">data-resize-handle</code>. The frame’s script
+      calls <code className="monospaced">dragSortable</code>, which attaches the resize to that button, once; when its
       column moves, the header moves with its listeners.</Says>
   </>
 };
