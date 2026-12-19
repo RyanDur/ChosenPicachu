@@ -340,7 +340,7 @@ const RankSteps: FC = () => {
             })}
             {dials.world(world, {
               react: () => <Snippet label="HTML" lines={[
-                ...carve.between(orderedTable, '<Column column="lookback"', '</Column>'),
+                ...carve.between(orderedTable, '<Column column="lookback"', '<Column column="lookback"'),
                 ...carve.between(orderedTable, '<DraggableColumn column="trades"', '</DraggableColumn>')
               ]}/>,
               vanilla: () => <Snippet label="HTML" lines={[
