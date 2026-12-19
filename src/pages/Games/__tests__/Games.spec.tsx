@@ -222,7 +222,7 @@ describe('the moves of the game', () => {
 describe('the moves from the keyboard', () => {
   const afterThreeMoves = async (): Promise<void> => {
     openAChessGame();
-    for (const square of ['e2', 'e4', 'e7', 'e5', 'g1', 'f3']) await chessBoard.press(square);
+    await chessBoard.pressInTurn('e2', 'e4', 'e7', 'e5', 'g1', 'f3');
     await chessBoard.tabIntoTheMoves();
   };
 
@@ -328,7 +328,7 @@ describe('a move in words', () => {
 
   const afterAKnightMove = async (): Promise<void> => {
     openAChessGame();
-    for (const square of ['g1', 'f3']) await chessBoard.press(square);
+    await chessBoard.pressInTurn('g1', 'f3');
   };
 
   test('should stay hidden until a player asks', async () => {
