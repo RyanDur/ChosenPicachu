@@ -2,6 +2,16 @@ import {expect, Locator} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {siteFrame} from './__test_support';
 
+const startAgainChosen = async (game: Locator): Promise<void> => {
+  await game.getByRole('button', {name: 'Game', exact: true}).click();
+  await game.getByRole('list', {name: 'Game'}).getByRole('button', {name: 'Start again'}).click();
+};
+
+const startAgainChosenByKeys = async (game: Locator): Promise<void> => {
+  await game.getByRole('button', {name: 'Game', exact: true}).press('Enter');
+  await game.getByRole('list', {name: 'Game'}).getByRole('button', {name: 'Start again'}).press('Enter');
+};
+
 const whiteMovesAPawn = async (game: Locator): Promise<void> => {
   await game.getByRole('button', {name: 'e2, white pawn'}).click();
   await game.getByRole('button', {name: 'e4, empty'}).click();
@@ -145,4 +155,50 @@ test('a player who picked one pawn up changes their mind and picks another', asy
   await expect(board.getByRole('button', {name: 'd2, white pawn, picked up'})).toBeVisible();
   await expect(board.getByRole('button', {name: 'e2, white pawn', exact: true})).toBeVisible();
   await expect(board.getByRole('button', {name: /, (white|black) /})).toHaveCount(32);
+});
+
+test('two players start again and find every piece back where it starts', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  await whiteMovesAPawn(game);
+  await startAgainChosen(game);
+
+  await page.getByRole('dialog', {name: 'Start again?'}).getByRole('button', {name: 'Start again'}).click();
+
+  await expect(game.getByRole('button', {name: 'e2, white pawn', exact: true})).toBeVisible();
+  await expect(game.getByRole('button', {name: 'e4, empty', exact: true})).toBeVisible();
+  await expect(game.getByRole('paragraph').filter({hasText: /^White to move$/})).toBeVisible();
+});
+
+test('two players who keep playing find the board as it was', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  await whiteMovesAPawn(game);
+  await startAgainChosen(game);
+
+  await page.getByRole('dialog', {name: 'Start again?'}).getByRole('button', {name: 'Keep playing'}).click();
+
+  await expect(game.getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
+  await expect(game.getByRole('paragraph').filter({hasText: /^Black to move$/})).toBeVisible();
+});
+
+test('a player at the keyboard is back on the Game button after each way of keeping the game', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const opener = game.getByRole('button', {name: 'Game', exact: true});
+  const keepPlaying = page.getByRole('dialog', {name: 'Start again?'}).getByRole('button', {name: 'Keep playing'});
+  await whiteMovesAPawn(game);
+
+  await startAgainChosenByKeys(game);
+  await expect(keepPlaying).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(opener).toBeFocused();
+
+  await startAgainChosenByKeys(game);
+  await expect(keepPlaying).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(opener).toBeFocused();
 });
