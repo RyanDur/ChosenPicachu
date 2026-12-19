@@ -2,6 +2,7 @@ import type {FrameLocator, Locator, Page} from '@playwright/test';
 import {dragSortTable} from './drag-sort';
 import {assertionPatience} from './patience';
 import {siteFrame} from './site';
+import {boxOf} from './box';
 
 export type Stage = {name: string; at: string; holder: (page: Page) => Locator | FrameLocator};
 
@@ -74,6 +75,17 @@ const rowPart: readonly Stage[] = [
   }
 ];
 
+const rowsAsTold = async (page: Page, {name, holder}: Stage): Promise<string> => {
+  const surface = holder(page);
+  const [, ...bodyRows] = await surface.getByRole('row').all();
+  const rows = await Promise.all(bodyRows.map(row => boxOf(row)));
+  const topOfTheView = name === 'vanilla'
+    ? (await boxOf(surface.getByRole('region', {name: 'live aggregations'}))).y
+    : 0;
+  return `the rows start ${Math.round(rows[0].y - topOfTheView)}px from the top of the window, and they are ${
+    rows.map(({height}) => Math.round(height)).join(', ')}px tall.`;
+};
+
 const toldLineIn = (page: Page, exhibit: string, label: string): Locator =>
   page.getByRole('region', {name: exhibit}).getByRole('paragraph').filter({hasText: new RegExp(`^${label}`)});
 
@@ -116,6 +128,7 @@ export const tableWorlds = {
   resizePartInReact,
   resizePartInVanilla,
   rowPart,
+  rowsAsTold,
   toldLine,
   movedRowsToldLine,
   rowsToldLine,

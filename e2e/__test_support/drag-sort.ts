@@ -134,6 +134,10 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       await page.mouse.up();
     },
     grip,
+    bringGripToTheMiddle: async (row: number): Promise<void> => {
+      await siteFrame(page).hydrated();
+      await dragReads.centeredInView(grip(row));
+    },
     resizeHandle,
     focusHandle: async (name: string): Promise<void> => {
       await siteFrame(page).hydrated();

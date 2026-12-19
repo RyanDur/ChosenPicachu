@@ -149,6 +149,14 @@ describe('what the table tells under it on the part Order the rows by a measure'
     expect(aggregations.told(measuredLine)).toBe('nothing yet. Press a grip or a header.');
   });
 
+  test('while a row is held by its grip, tells where the rows start and how tall they are', async () => {
+    await theOrderedPart();
+
+    await aggregations.handOnGrip(1).press();
+
+    expect(aggregations.told(measuredLine)).toMatch(/^the rows start /);
+  });
+
   test('in the vanilla world, holds the trader’s rows before the frame tells', async () => {
     await theOrderedPart('vanilla');
 
@@ -185,6 +193,22 @@ describe('what the table tells under it on the part Move a row', () => {
     await theRowPart();
 
     expect(aggregations.told(reportLine)).toBe('nothing yet');
+  });
+
+  test('while a row is held by its grip, tells where the rows start and how tall they are', async () => {
+    await theRowPart();
+
+    await aggregations.handOnGrip(1).press();
+
+    expect(aggregations.told(measuredLine)).toMatch(/^the rows start /);
+  });
+
+  test('while a header is held, tells where the table starts and how wide its columns are', async () => {
+    await theRowPart();
+
+    await aggregations.handOn('trades').press();
+
+    expect(aggregations.told(measuredLine)).toMatch(/^the table starts /);
   });
 
   test('after session is moved to the top, reports where it landed', async () => {

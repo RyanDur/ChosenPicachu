@@ -96,18 +96,16 @@ const columnLeft = (order: readonly string[], bounds: Bounds) => (column: string
   return bounds.left + before / total * bounds.width;
 };
 
-const rowTop = (seats: readonly string[], bounds: Survey) => (seat: string): number => {
-  const all = stackedLength(seats, bounds.rowHeights);
-  const before = stackedLength(seats.slice(0, seats.indexOf(seat)), bounds.rowHeights);
-  return bounds.top + bounds.height - all + before;
-};
+const rowsTop = ({top, height, rowHeights}: Survey): number =>
+  top + height - stackedLength(Object.keys(rowHeights), rowHeights);
+
+const rowTop = (seats: readonly string[], bounds: Survey) => (seat: string): number =>
+  rowsTop(bounds) + stackedLength(seats.slice(0, seats.indexOf(seat)), bounds.rowHeights);
 
 const rowUnder = (seats: readonly string[], bounds: Survey) =>
   (x: number, y: number, aloft: string): Maybe<string> => {
     if (x >= bounds.left && x <= bounds.left + bounds.width) {
-      const {top, height, rowHeights} = bounds;
-      const firstEdge = top + height - stackedLength(seats, rowHeights);
-      const measuredSeats = laidFrom(firstEdge, seats, row => sizeOf(rowHeights, row));
+      const measuredSeats = laidFrom(rowsTop(bounds), seats, row => sizeOf(bounds.rowHeights, row));
       return struckPast(measuredSeats, seats.indexOf(aloft), y);
     }
     return nothing();
@@ -148,6 +146,7 @@ export const survey = {
   of,
   columnUnder,
   columnLeft,
+  rowsTop,
   rowTop,
   rowUnder,
   displacedBetween,
