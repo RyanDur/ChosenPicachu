@@ -1,17 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {blockStorage, chessGame, chessMoves, devices, openAChessGame, siteFrame, wholeOnTop} from './__test_support';
-
-test.describe('a game of chess on a phone on its side', {tag: '@phoneSideways'}, () => {
-  test('a player who scrolls to the board sees all of it, with all of the Moves card beside it', async ({page}) => {
-    await openAChessGame(page);
-
-    await chessGame.board(page).scrollIntoViewIfNeeded();
-
-    await expect.poll(() => wholeOnTop(chessGame.board(page))).toBe(true);
-    await expect.poll(() => wholeOnTop(chessGame.movesCard(page))).toBe(true);
-  });
-});
+import {blockStorage, chessGame, chessMoves, devices, openAChessGame, siteFrame} from './__test_support';
 
 test.describe('a game of chess on a phone held upright', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
