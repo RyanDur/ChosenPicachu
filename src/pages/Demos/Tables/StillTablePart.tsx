@@ -200,10 +200,10 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(stillCss, '  .cell {', 'text-align: left;'), lines.plain('}'), lines.blank,
       ...carve.between(tableRoomCss, '.table-room {', '}'), lines.blank,
-      ...carve.between(stillCss, '@container table-room (width <= 600px)', '    }'), lines.plain('}')
+      ...carve.between(stillCss, '@container table-room (width <= 700px)', '    }'), lines.plain('}')
     ]}/></PieceCode>
     <PieceNote when="Never changes.">Where the words sit in each cell: the room around them, the height of the header
-      row, and the lookbacks against the start of their column. When the box that holds the table is 600px wide or
+      row, and the lookbacks against the start of their column. When the box that holds the table is 700px wide or
       narrower, the cells keep less room. <Mdn path="Web/CSS/container"><code
       className="monospaced">container</code></Mdn> gives that box a name, <code
       className="monospaced">table-room</code>, and lets a rule ask its width. <Mdn path="Web/CSS/@container"><code

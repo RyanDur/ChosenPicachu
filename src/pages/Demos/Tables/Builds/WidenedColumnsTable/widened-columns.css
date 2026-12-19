@@ -14,7 +14,7 @@
   .buys { width: 11%; }
   .sells { width: 10%; }
   .volume { width: 13%; }
-  .vwap { width: 12%; }
+  .vwap { width: 12.2%; }
   .change { width: 15%; }
 
   @media (pointer: fine) {

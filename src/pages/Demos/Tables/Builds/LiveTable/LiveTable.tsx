@@ -12,12 +12,12 @@ export const LiveTable: FC = () => {
       <thead>
         <tr className="row">
           <th scope="col" className={`lookback ${headerCellLook}`}>lookback</th>
-          <th scope="col" className={`trades ${headerCellLook}`}>trades</th>
-          <th scope="col" className={`buys ${headerCellLook}`}>buys</th>
-          <th scope="col" className={`sells ${headerCellLook}`}>sells</th>
-          <th scope="col" className={`volume ${headerCellLook}`}>volume</th>
-          <th scope="col" className={`vwap ${headerCellLook}`}>vwap</th>
-          <th scope="col" className={`change ${headerCellLook}`}>change</th>
+          <th scope="col" className={`trades numbers-lined-up ${headerCellLook}`}>trades</th>
+          <th scope="col" className={`buys numbers-lined-up ${headerCellLook}`}>buys</th>
+          <th scope="col" className={`sells numbers-lined-up ${headerCellLook}`}>sells</th>
+          <th scope="col" className={`volume numbers-lined-up ${headerCellLook}`}>volume</th>
+          <th scope="col" className={`vwap numbers-lined-up ${headerCellLook}`}>vwap</th>
+          <th scope="col" className={`change numbers-lined-up ${headerCellLook}`}>change</th>
         </tr>
       </thead>
       <tbody className="body">
