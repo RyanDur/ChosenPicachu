@@ -68,7 +68,6 @@
       .board-link {
         display: grid;
         place-content: center;
-        min-block-size: var(--base-x-5_5);
       }
     }
   }
