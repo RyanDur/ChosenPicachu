@@ -4,7 +4,7 @@ import {useControls} from '../Controls';
 import {dials} from '../ReaderSettings';
 import {OrderedRowsTable} from './Builds/OrderedRowsTable';
 import {orderedRowsFrame} from './Builds/OrderedRowsTable/Vanilla';
-import {AfterTheFrame, HearsTheFrame, TableFrame, UntilTheFrameStands} from './Frame';
+import {AfterTheFrame, HearsTheFrame, TableFrame, TableFrameSource, UntilTheFrameStands} from './Frame';
 import {orderedBy} from './orderedBy';
 import {rowOrder} from './rowOrder';
 import {TheReadersChoices} from './theReadersChoices';
@@ -22,14 +22,14 @@ export const OrderedRowsTableInItsWorld: FC<PropsWithChildren> = ({children}) =>
   return <>
     {dials.world(useControls().world, {
       react: () => <OrderedRowsTable>{children}</OrderedRowsTable>,
-      vanilla: () => <TheReadersChoices value={choices}>
+      vanilla: () => <TheReadersChoices value={choices}><TableFrameSource value={orderedRowsFrame}>
         <HearsTheFrame>
-          <TableFrame build={orderedRowsFrame}>
+          <TableFrame>
             <UntilTheFrameStands><OrderedRowsTable>{children}</OrderedRowsTable></UntilTheFrameStands>
             <AfterTheFrame>{children}</AfterTheFrame>
           </TableFrame>
         </HearsTheFrame>
-      </TheReadersChoices>
+      </TableFrameSource></TheReadersChoices>
     })}
     <Explainer>
       The stream folded into lookbacks, stretches of time measured back from the newest trade, one column per
