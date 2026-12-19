@@ -63,6 +63,8 @@
   @media (hover: hover) {
     &:hover { background: var(--club-approached); }
   }
+
+  &:active { box-shadow: var(--press-glow); }
 }
 
 .turn-marked {
