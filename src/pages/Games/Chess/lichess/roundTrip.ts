@@ -2,6 +2,7 @@ import {asyncFailure, asyncSuccess, attempt, has, maybe, Maybe, nothing, Result,
 import * as schema from 'schemawax';
 import type {Page} from '@page';
 import {keptJson} from '../keptJson';
+import {StorageRefusal} from '../storageRefusal';
 import {clientId} from './clientId';
 import {proofKey} from './proofKey';
 
@@ -22,7 +23,7 @@ export type Back = Approved | {readonly type: 'declined'; readonly from: string}
   readonly from?: string;
 };
 
-export type WhyNotLeft = 'blocked' | 'insecure';
+export type WhyNotLeft = StorageRefusal | 'insecure';
 
 const storageKey = 'lichess-round-trip';
 

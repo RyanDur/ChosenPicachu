@@ -1,7 +1,8 @@
 import {FC, SyntheticEvent} from 'react';
 import {has, maybe, not, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {StorageRefusal, useKeptGames} from './kept';
+import {useKeptGames} from './kept';
+import {StorageRefusal} from './storageRefusal';
 import {removals, useRemoval} from './removal';
 import {StillGame} from './Context';
 import {KeptBoard} from './KeptBoard';

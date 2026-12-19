@@ -10,7 +10,7 @@ import './SignInDialog.css';
 const headingId = 'lichess-sign-in-heading';
 
 const said: Record<WhyNotLeft, string> = {
-  blocked: signInNotKept,
+  ...signInNotKept,
   insecure: 'Signing in needs a secure page, one whose address starts with https.'
 };
 

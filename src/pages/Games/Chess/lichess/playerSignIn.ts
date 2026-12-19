@@ -2,6 +2,7 @@ import {asyncFailure, asyncSuccess, maybe, Maybe, Result} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import type {Page} from '@page';
+import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
@@ -24,7 +25,7 @@ const signingIn: Seat = {type: 'signingIn'};
 const seated = (signedIn: Maybe<KeptSignIn>, otherwise: Seat): Seat =>
   signedIn.map((who): Seat => ({type: 'signedIn', who})).orElse(otherwise);
 
-export type WhySignedOut = NotSignedIn | 'declined' | 'blocked';
+export type WhySignedOut = NotSignedIn | 'declined' | StorageRefusal;
 
 type Lichess = {readonly lichess: string; readonly returnTo: string};
 
@@ -67,9 +68,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         account.signOut(lichess, replaced);
         return asyncSuccess<SignedIn, WhySignedOut>(signedIn);
       },
-      () => {
+      why => {
         account.signOut(lichess, [...replaced, signedIn.token]);
-        return asyncFailure<WhySignedOut, SignedIn>('blocked');
+        return asyncFailure<WhySignedOut, SignedIn>(why);
       }
     );
   };
@@ -110,7 +111,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     now: () => player.state.seat,
     leaves: trip => keptSignIn.hasRoomIn(page, trip.keep).either(
       () => roundTrip.leavingFrom(page, trip),
-      () => asyncFailure<WhyNotLeft, string>('blocked')
+      why => asyncFailure<WhyNotLeft, string>(why)
     ),
     comesBack: (search, lichess) => maybe(search === player.state.answered ? undefined : search)
       .mBind(answer => roundTrip.backTo(page, answer))

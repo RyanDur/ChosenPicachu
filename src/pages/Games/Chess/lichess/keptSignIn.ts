@@ -1,6 +1,7 @@
 import {attempt, maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {keptJson} from '../keptJson';
+import {StorageRefusal, storageRefusal} from '../storageRefusal';
 import {SignedIn} from './account';
 
 type Shelf = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -12,6 +13,9 @@ export type KeptSignIn = SignedIn & {readonly kept: boolean};
 const storageKey = 'lichess-sign-in';
 
 const trialKey = 'lichess-sign-in-trial';
+
+// "Make sure your application can handle at least 512 characters", lichess-org/api, doc/specs/lichess-api.yaml
+const longSignIn: SignedIn = {token: 'x'.repeat(512), name: 'x'.repeat(30), ends: Number.MAX_SAFE_INTEGER};
 
 const written = schema.object({required: {token: schema.string, name: schema.string, ends: schema.number}});
 
@@ -38,17 +42,17 @@ const forgetIn = (browser: Browser): void => {
 
 const chosenIn = (browser: Browser, keep: boolean): Shelf => keep ? browser.localStorage : browser.sessionStorage;
 
-const hasRoomIn = (browser: Browser, keep: boolean): Result<void, 'blocked'> => tryCatch(() => {
+const hasRoomIn = (browser: Browser, keep: boolean): Result<void, StorageRefusal> => tryCatch(() => {
   const shelf = chosenIn(browser, keep);
-  shelf.setItem(trialKey, trialKey);
+  shelf.setItem(trialKey, JSON.stringify(longSignIn));
   shelf.removeItem(trialKey);
-}, (): 'blocked' => 'blocked');
+}, storageRefusal.from);
 
-const writeTo = (browser: Browser, signedIn: SignedIn, keep: boolean): Result<void, 'blocked'> => {
+const writeTo = (browser: Browser, signedIn: SignedIn, keep: boolean): Result<void, StorageRefusal> => {
   forgetIn(browser);
   return tryCatch(
     () => chosenIn(browser, keep).setItem(storageKey, JSON.stringify(signedIn)),
-    (): 'blocked' => 'blocked'
+    storageRefusal.from
   );
 };
 
