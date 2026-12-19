@@ -87,6 +87,14 @@ describe('what the table tells the page', () => {
     expect(tableTold.heard({type: 'tableTold', told}).orNull()).toEqual({arrangement});
   });
 
+  test('hears only what a row grab measures, though the message says more', () => {
+    const measured = {axis: 'row', top: 90, heights: [40, 39], left: 12, widths: [100]};
+
+    const heard = tableTold.heard({type: 'tableTold', told: {arrangement: ['lookback'], measured}});
+
+    expect(heard.map(told => told.measured).orNull()).toEqual({axis: 'row', top: 90, heights: [40, 39]});
+  });
+
   test('hears nothing in a message of another kind', () => {
     expect(tableTold.heard({type: 'grown', told: {arrangement}}).orNull()).toBeNull();
   });

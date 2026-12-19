@@ -74,8 +74,13 @@ const isRowsMeasure = (value: object): value is RowsMeasure =>
   'axis' in value && value.axis === 'row' && 'top' in value && isNumber(value.top)
   && 'heights' in value && areNumbers(value.heights);
 
+const onlyItsOwn = (measure: GrabMeasure): GrabMeasure => unions.caseOf(measure, 'axis', {
+  column: ({axis, left, widths}): GrabMeasure => ({axis, left, widths}),
+  row: ({axis, top, heights}): GrabMeasure => ({axis, top, heights})
+});
+
 const measureIn = (value: unknown): Maybe<GrabMeasure> =>
-  isObject(value) && (isColumnsMeasure(value) || isRowsMeasure(value)) ? some(value) : nothing();
+  isObject(value) && (isColumnsMeasure(value) || isRowsMeasure(value)) ? some(onlyItsOwn(value)) : nothing();
 
 const isColumnShare = (value: unknown): value is ColumnShare =>
   isObject(value) && 'column' in value && isString(value.column) && 'share' in value && isNumber(value.share);
