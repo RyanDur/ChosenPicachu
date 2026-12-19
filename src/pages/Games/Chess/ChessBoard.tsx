@@ -1,7 +1,7 @@
 import {FC, KeyboardEvent} from 'react';
 import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
-import {game, pieces, position, Square, squares, Step} from './model';
+import {game, pieces, position, Shade, Side, Square, squares, Step} from './model';
 import {useChessGame} from './Context';
 import './ChessBoard.css';
 
@@ -11,6 +11,10 @@ const steps: Readonly<Partial<Record<string, Step>>> = {
   ArrowUp: 'up',
   ArrowDown: 'down'
 };
+
+const shadeLook: Readonly<Record<Shade, string>> = {light: 'light-wood', dark: 'dark-wood'};
+
+const sideLook: Readonly<Record<Side, string>> = {white: 'white-piece', black: 'black-piece'};
 
 const buttonOn = (board: HTMLFieldSetElement, square: Square): Maybe<HTMLButtonElement> =>
   maybe(board.elements[squares.inOrder.indexOf(square)])
@@ -32,17 +36,16 @@ export const ChessBoard: FC = () => {
   return <fieldset className="chess-board wood-framed rounded-corners borderless" onKeyDown={stepped}>
     <legend className="off-screen">The board</legend>
     {squares.inOrder.map(square => {
-      const shade = squares.shadeOf(square);
       const onTheSquare = position.on(placed, square);
       return <button type="button" key={square}
-        className={classes.of('chess-square borderless wood-focus-ringed', shade === 'light' ? 'light-wood' : 'dark-wood')}
+        className={classes.of('chess-square borderless wood-focus-ringed', shadeLook[squares.shadeOf(square)])}
         tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()}
         onFocus={() => placeMoved(square)} onClick={event => {
           placeMoved(square);
           event.currentTarget.focus();
         }}>
         {onTheSquare.whenOccupied(piece =>
-          <span className={classes.of('chess-piece chess-type', piece.side === 'white' ? 'white-piece' : 'black-piece')}
+          <span className={classes.of('chess-piece chess-type', sideLook[piece.side])}
             aria-hidden="true">
             {pieces.glyphOf(piece.kind)}
           </span>)}
