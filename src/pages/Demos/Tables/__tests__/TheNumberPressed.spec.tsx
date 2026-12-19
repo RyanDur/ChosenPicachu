@@ -27,6 +27,14 @@ describe('the number a reader presses in the still table', () => {
     expect(stillTable.cellAt('last 5 minutes', 'vwap')).toHaveFocus();
   });
 
+  test('should be written out from a link, without taking the focus', async () => {
+    await standing(theLink);
+
+    await waitFor(() => expect(theLine())
+      .toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
+    expect(document.body).toHaveFocus();
+  });
+
   test('should be the table’s one Tab stop', async () => {
     await standing(theLink);
     stillTable.section().focus();

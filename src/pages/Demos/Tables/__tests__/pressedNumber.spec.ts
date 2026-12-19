@@ -65,7 +65,7 @@ describe('the number a key presses', () => {
     expect(pressedNumber.keyed('ArrowRight', trades, nothing()).orNull()).toEqual({lookback: 'hour', measure: 'buys'});
   });
 
-  test('should stay where it is on the left arrow at the table’s first column', () => {
+  test('should stay where it is on the left arrow at the table’s first column of numbers', () => {
     expect(pressedNumber.keyed('ArrowLeft', first, some(first)).orNull()).toEqual(first);
   });
 
