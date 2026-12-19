@@ -15,7 +15,7 @@ type Happening =
   | {readonly type: 'pickedUp'; readonly square: Square}
   | {readonly type: 'letGo'; readonly square: Square}
   | {readonly type: 'moved'}
-  | {readonly type: 'turnedAway'; readonly refusal: Refusal}
+  | {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal}
   | {readonly type: 'reasonCleared'}
   | {readonly type: 'ended'};
 
@@ -65,7 +65,8 @@ const changed = (played: Game, change: Change): Game => unions.caseOf(change, 't
   letGo: (): Game => maybe(played.picked)
     .map((square): Game => ({...played, picked: undefined, lastHappening: {type: 'letGo', square}}))
     .orElse(withNoReason(played)),
-  turnedAway: ({square, refusal}): Game => ({...played, place: square, lastHappening: {type: 'turnedAway', refusal}}),
+  turnedAway: ({square, refusal}): Game =>
+    ({...played, place: square, lastHappening: {type: 'turnedAway', square, refusal}}),
   ended: ({ending}): Game => ({...played, picked: undefined, ending, lastHappening: {type: 'ended'}}),
   startedAgain: (): Game => start
 });
@@ -181,7 +182,7 @@ const heard = (played: Game): string => unions.caseOf(played.lastHappening, 'typ
   pickedUp: ({square}): string => `${pieceSaid(played, square)}, picked up`,
   letGo: ({square}): string => `${pieceSaid(played, square)}, let go`,
   moved: (): string => moveHeard(played),
-  turnedAway: ({refusal}): string => arbiter.reasonFor(refusal),
+  turnedAway: ({square, refusal}): string => `${pieceSaid(played, square)}. ${arbiter.reasonFor(refusal)}`,
   reasonCleared: (): string => '',
   ended: (): string => said(played)
 });

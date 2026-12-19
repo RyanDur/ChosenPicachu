@@ -277,8 +277,13 @@ describe('a press that is turned away', () => {
     expect(game.reason(turnedAway)).toBe(reason);
   });
 
-  test('should be heard as its reason alone', () => {
-    expect(game.heard(turnedAway)).toBe(reason);
+  test('should be heard as what was pressed and then its reason', () => {
+    expect(game.heard(turnedAway)).toBe('Black pawn, e7. That piece is Black’s, and it is White’s move.');
+  });
+
+  test('should be heard again when another piece is turned away for the same reason', () => {
+    expect(game.heard(pressedIn(turnedAway, 'd7')))
+      .toBe('Black pawn, d7. That piece is Black’s, and it is White’s move.');
   });
 
   test('should leave the turn said as it was', () => {
@@ -339,6 +344,10 @@ describe('a press once the game has ended', () => {
 
   test('should be turned away on an empty square too', () => {
     expect(game.reason(pressedIn(drawn, 'e4'))).toBe('The game is over, so no piece can move.');
+  });
+
+  test('should be heard as the square alone and then the reason when the square is empty', () => {
+    expect(game.heard(pressedIn(drawn, 'e4'))).toBe('e4. The game is over, so no piece can move.');
   });
 
   test('should leave the result said', () => {
