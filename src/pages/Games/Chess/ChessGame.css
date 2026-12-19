@@ -1,12 +1,44 @@
 .chess-game {
-  --board-chrome: 31.4rem;
-  @media (pointer: coarse) { --board-chrome: 32.2rem; }
+  --board-chrome: 26.8rem;
 
-  --board: max(21.6rem, min(64rem, 100cqi - var(--base-x-2), 100dvh - var(--board-chrome)));
+  --board: max(21.6rem, min(64rem, 100cqi - var(--base-x-2) * 2, 100dvh - var(--board-chrome)));
 
   inline-size: var(--board);
   margin: var(--base-x-2) auto 0;
   display: flex;
   flex-direction: column;
   gap: var(--base-x-1_25);
+
+  @media (orientation: landscape) {
+    @container chess-club (width >= 60rem) {
+      --beside: var(--base-x-4);
+      --card-room: 32rem;
+      --board: max(21.6rem, min(64rem, 100cqi - var(--card-room) - var(--beside) - var(--base-x-2) * 2,
+        100dvh - var(--board-chrome)));
+
+      inline-size: fit-content;
+      display: grid;
+      grid-template-columns: var(--board) var(--card-room);
+      column-gap: var(--beside);
+
+      .moves-card {
+        contain: size;
+        grid-area: 1 / 2 / span 2;
+      }
+
+      .moves-so-far {
+        flex: 1 1 0;
+        max-block-size: none;
+      }
+
+      @media (height <= 500px) {
+        --board-chrome: 7.6rem;
+        --beside: var(--base-x-2);
+
+        inline-size: auto;
+        margin-inline: var(--base-x-2);
+        grid-template-columns: var(--board) minmax(0, 1fr);
+      }
+    }
+  }
 }

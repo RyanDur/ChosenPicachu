@@ -1,4 +1,4 @@
-import {is, maybe, Maybe} from '@ryandur/sand';
+import {has, is, maybe, Maybe, not} from '@ryandur/sand';
 import {arbiter} from './arbiter';
 import {check} from './check';
 import {Kind, Piece, pieces} from './pieces';
@@ -12,6 +12,13 @@ type Row = {readonly number: string; readonly white: WrittenMove; readonly black
 type Sheet = {readonly placed: Placement; readonly written: readonly WrittenMove[]};
 
 type Threat = 'check' | 'checkmate';
+
+type MoveReading = Move & {
+  readonly kind: Kind;
+  readonly cameFrom: string;
+  readonly takes: boolean;
+  readonly threat: Maybe<Threat>;
+};
 
 const letters: Readonly<Record<Kind, string>> = {
   king: 'K',
@@ -37,7 +44,7 @@ const likePiecesFor = (placed: Placement, {side, kind}: Piece, {from, to}: Move)
     .map(([square]) => square);
 
 const whichOne = (from: Square, others: readonly Square[]): string => {
-  if (others.length === 0) return '';
+  if (not(has(others))) return '';
   if (others.every(other => fileOf(other) !== fileOf(from))) return fileOf(from);
   return others.every(other => rankOf(other) !== rankOf(from)) ? rankOf(from) : from;
 };
@@ -52,38 +59,47 @@ const threatAfter = (placed: Placement, {side}: Piece, move: Move): Maybe<Threat
     answering => check.isOn(answering.placed, answering.turn))
     .map((answering): Threat => arbiter.hasAMove(answering) ? 'check' : 'checkmate');
 
-const notationOf = (placed: Placement, move: Move): string => placement.pieceOn(placed, move.from)
-  .map(piece => [
-    letters[piece.kind],
-    cameFrom(placed, piece, move),
-    takes(placed, move) ? 'x' : '',
-    move.to,
-    threatAfter(placed, piece, move).map(threat => threatMarks[threat]).orElse('')
-  ].join(''))
-  .orElse(move.to);
+const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => ({
+  ...move,
+  kind: piece.kind,
+  cameFrom: cameFrom(placed, piece, move),
+  takes: takes(placed, move),
+  threat: threatAfter(placed, piece, move)
+});
 
-const wordsFor = (placed: Placement, move: Move): string => placement.pieceOn(placed, move.from)
-  .map(piece => [
-    piece.kind,
-    is(cameFrom(placed, piece, move)) || takes(placed, move) ? ` on ${move.from}` : '',
-    takes(placed, move) ? ' takes on ' : ' to ',
-    move.to,
-    threatAfter(placed, piece, move).map(threat => `, ${threat}`).orElse('')
-  ].join(''))
-  .orElse(move.to);
+const notationOf = ({kind, cameFrom: origin, takes: taking, to, threat}: MoveReading): string => [
+  letters[kind],
+  origin,
+  taking ? 'x' : '',
+  to,
+  threat.map(given => threatMarks[given]).orElse('')
+].join('');
 
-const withTheMove = ({placed, written}: Sheet, move: Move): Sheet => ({
-  placed: placement.moved(placed, move),
-  written: [...written, {notation: notationOf(placed, move), words: wordsFor(placed, move)}]
+const wordsOf = ({kind, cameFrom: origin, takes: taking, from, to, threat}: MoveReading): string => [
+  kind,
+  is(origin) || taking ? ` on ${from}` : '',
+  taking ? ' takes on ' : ' to ',
+  to,
+  threat.map(given => `, ${given}`).orElse('')
+].join('');
+
+const written = (placed: Placement, move: Move): WrittenMove => placement.pieceOn(placed, move.from)
+  .map(piece => readingOf(placed, piece, move))
+  .map(reading => ({notation: notationOf(reading), words: wordsOf(reading)}))
+  .orElse({notation: move.to, words: move.to});
+
+const withTheMove = (sheet: Sheet, move: Move): Sheet => ({
+  placed: placement.moved(sheet.placed, move),
+  written: [...sheet.written, written(sheet.placed, move)]
 });
 
 const blank: Sheet = {placed: placement.starting, written: []};
 
 const rowsOf = (moves: readonly Move[]): readonly Row[] => {
-  const {written} = moves.reduce(withTheMove, blank);
-  return written
-    .filter((_written, at) => at % 2 === 0)
-    .map((white, at) => ({number: `${at + 1}.`, white, black: written[at * 2 + 1]}));
+  const sheet = moves.reduce(withTheMove, blank);
+  return sheet.written
+    .filter((_white, at) => at % 2 === 0)
+    .map((white, at) => ({number: `${at + 1}.`, white, black: sheet.written[at * 2 + 1]}));
 };
 
-export const scoreSheet = {rowsOf, notationOf, wordsFor};
+export const scoreSheet = {rowsOf, written};
