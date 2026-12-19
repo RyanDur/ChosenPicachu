@@ -2,7 +2,7 @@ import {FC, startTransition, useEffect, useState} from 'react';
 import {createRoot, hydrateRoot} from 'react-dom/client';
 import {DataRouter, NavigationType, RouterProvider} from 'react-router';
 import {Arrival, arrival, ArrivalDrawn} from '@navigation/arrival';
-import {redrawnAtOnce} from '@navigation';
+import {redraw} from '@navigation';
 import {PageFocus, PagePaints, popovers, PushedLast, ThePage} from '@page';
 import {galleryForms} from '@pages/Gallery';
 import {Site} from './Site';
@@ -22,7 +22,7 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
     <PageFocus.Provider value={pageHasFocus}>
       <PagePaints.Provider value={window}>
         <ThePage.Provider value={window}>
-          <RouterProvider router={router} flushSync={redrawnAtOnce} onError={logError}/>
+          <RouterProvider router={router} flushSync={redraw.atOnce} onError={logError}/>
         </ThePage.Provider>
       </PagePaints.Provider>
     </PageFocus.Provider>
