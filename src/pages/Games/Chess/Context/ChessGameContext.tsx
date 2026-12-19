@@ -1,9 +1,9 @@
 import {FC, PropsWithChildren, useMemo, useReducer} from 'react';
-import {game} from '../model';
+import {Game, game} from '../model';
 import {TheGame} from './theGame';
 
-export const ChessGameContext: FC<PropsWithChildren> = ({children}) => {
-  const [played, dispatch] = useReducer(game.reduce, game.start);
+export const ChessGameContext: FC<PropsWithChildren<{opened: Game}>> = ({opened, children}) => {
+  const [played, dispatch] = useReducer(game.reduce, opened);
   return <TheGame.Provider value={useMemo(() => ({played, reading: game.read(played), dispatch}), [played])}>
     {children}
   </TheGame.Provider>;

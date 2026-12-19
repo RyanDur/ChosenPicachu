@@ -9,6 +9,7 @@ import {PromotionChoice} from './PromotionChoice';
 import {promotionId} from './promotionId';
 import {ChessNote} from './ChessNote';
 import {MovesCard} from './MovesCard';
+import {gamePlaces} from './gamePlaces';
 import './ChessGame.css';
 
 export const ChessGame: FC = () => {
@@ -23,7 +24,8 @@ export const ChessGame: FC = () => {
         .map(pawn => pawn.focus());
     });
   };
-  return <section className="chess-game" aria-label="A game of chess for two players at this screen">
+  return <section className="chess-game" id={gamePlaces.openGame} tabIndex={-1}
+    aria-label="A game of chess for two players at this screen">
     <ChessSides/>
     <ChessBoard/>
     <ChessNote/>

@@ -12,11 +12,10 @@ describe('Games', () => {
     expect(await site.titled('Games')).toBeInTheDocument();
   });
 
-  test('the games page opens the chess club, and leads nowhere', async () => {
+  test('the games page opens the chess club', async () => {
     render(<TestApp at={Paths.games}/>);
 
     expect(await site.roomSays('Chess club')).toBeVisible();
-    expect(site.roomLinks()).toHaveLength(0);
   });
 
   test('the chess club is headed by its name', async () => {

@@ -1,0 +1,33 @@
+.chess-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-x-1_25);
+  padding: var(--base-x-2) var(--base-x-3) var(--base);
+
+  .kept-boards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--base-x-1_5);
+  }
+
+  .board-card {
+    inline-size: min(100%, 30rem);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: repeat(4, max-content) 1fr;
+    align-content: start;
+    justify-items: start;
+    column-gap: var(--base-x-1_5);
+    padding: var(--base-x-1_5);
+  }
+
+  .new-board { inline-size: min(100%, 61.2rem); }
+
+  .board-card > * { grid-column: 2; }
+
+  .board-card > :nth-child(n + 3) { margin-block-start: var(--base-x-0_75); }
+
+  .board-card > .board-picture { grid-area: 1 / 1 / span 5; }
+
+  .board-link { padding: var(--base-x-0_5) var(--base-x-1_75); }
+}

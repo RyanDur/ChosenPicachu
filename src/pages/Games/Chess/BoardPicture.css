@@ -1,0 +1,13 @@
+.board-picture {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  flex: none;
+  inline-size: calc(var(--base) * 12);
+
+  .pictured-square {
+    aspect-ratio: 1;
+    container-type: inline-size;
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+}
