@@ -1,7 +1,7 @@
 import {FC, KeyboardEvent} from 'react';
 import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
-import {game, pieces, position, Shade, Side, Square, squares, Step} from './model';
+import {game, pieces, Shade, Side, Square, squares, Step} from './model';
 import {useChessGame} from './Context';
 import './ChessBoard.css';
 
@@ -23,9 +23,9 @@ const buttonOn = (board: HTMLFieldSetElement, square: Square): Maybe<HTMLButtonE
 export const ChessBoard: FC = () => {
   const {played, dispatch} = useChessGame();
   const {place} = played;
-  const placed = game.position(played);
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const stepped = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
+    if (event.key === 'Escape') dispatch(game.letGo());
     (modifiers.leftToTheBrowser(event) ? nothing() : maybe(steps[event.key])).map(step => {
       event.preventDefault();
       const to = squares.stepped(place, step);
@@ -33,15 +33,19 @@ export const ChessBoard: FC = () => {
       buttonOn(event.currentTarget, to).map(button => button.focus());
     });
   };
-  return <fieldset className="chess-board wood-framed rounded-corners borderless" onKeyDown={stepped}>
+  return <fieldset className="chess-board wood-framed rounded-corners borderless" onKeyDown={stepped}
+    aria-describedby="chess-board-keys">
     <legend className="off-screen">The board</legend>
+    <p className="off-screen" id="chess-board-keys">
+      Arrow keys move between squares, Enter picks up a piece or puts it down, Escape lets go of it.
+    </p>
     {squares.inOrder.map(square => {
-      const onTheSquare = position.on(placed, square);
+      const onTheSquare = game.on(played, square);
       return <button type="button" key={square}
         className={classes.of('chess-square borderless wood-focus-ringed', shadeLook[squares.shadeOf(square)])}
         tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()}
         onFocus={() => placeMoved(square)} onClick={event => {
-          placeMoved(square);
+          dispatch(game.pressed(played, square));
           event.currentTarget.focus();
         }}>
         {onTheSquare.whenOccupied(piece =>

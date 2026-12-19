@@ -6,7 +6,7 @@ export type Position = ReadonlyMap<Square, Piece>;
 
 export type Move = {readonly from: Square; readonly to: Square};
 
-type OnASquare = {
+export type OnASquare = {
   named: () => string;
   whenOccupied: <T>(draw: (piece: Piece) => T) => T | null;
 };
