@@ -58,6 +58,13 @@ describe('what the review is asked', () => {
     expect(onThePull).toContain('begin it with that severity, "Violation:" or "Concern:"');
   });
 
+  test('should send a pull request\'s review to its text, for the list that compares it with the page it points at', () => {
+    const onThePull = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
+
+    expect(onThePull).toContain('gh pr view 412');
+    expect(onThePull).toContain('A missing list is a concern.');
+  });
+
   test('should leave line comments out of the ask when there is no pull request', () => {
     const onARange = askFor({before: 'abc1234', after: 'def5678', pull: '', reviewers: reviewersIn(two)});
 
