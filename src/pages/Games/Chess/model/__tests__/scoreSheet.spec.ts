@@ -80,6 +80,16 @@ describe('a move that a like piece could also make', () => {
     expect(scoreSheet.notationOf(onOneFile, {from: 'a1', to: 'a3'})).toBe('R1a3');
   });
 
+  test('should name the whole square when neither the file nor the rank is enough', () => {
+    const threeQueens: Placement = new Map([
+      ['e4', {side: 'white', kind: 'queen'}],
+      ['h4', {side: 'white', kind: 'queen'}],
+      ['h1', {side: 'white', kind: 'queen'}]
+    ]);
+
+    expect(scoreSheet.notationOf(threeQueens, {from: 'h4', to: 'e1'})).toBe('Qh4e1');
+  });
+
   test('should name the file before the x when it takes', () => {
     const withAPawnToTake: Placement = new Map([...onOneRank, ['d1', {side: 'black', kind: 'pawn'}]]);
 
@@ -103,5 +113,45 @@ describe('a move that a like piece could also make', () => {
     ]);
 
     expect(scoreSheet.notationOf(otherSides, {from: 'a1', to: 'd1'})).toBe('Rd1');
+  });
+
+  test('should name neither when the like piece is pinned to its king', () => {
+    const pinned: Placement = new Map([
+      ['e1', {side: 'white', kind: 'king'}],
+      ['g1', {side: 'white', kind: 'knight'}],
+      ['d2', {side: 'white', kind: 'knight'}],
+      ['b4', {side: 'black', kind: 'bishop'}]
+    ]);
+
+    expect(scoreSheet.notationOf(pinned, {from: 'g1', to: 'f3'})).toBe('Nf3');
+  });
+});
+
+describe('a move that attacks the other king', () => {
+  const open: Placement = new Map([
+    ['a1', {side: 'white', kind: 'rook'}],
+    ['e8', {side: 'black', kind: 'king'}]
+  ]);
+  const shutIn: Placement = new Map([
+    ['a1', {side: 'white', kind: 'rook'}],
+    ['h8', {side: 'black', kind: 'king'}],
+    ['g7', {side: 'black', kind: 'pawn'}],
+    ['h7', {side: 'black', kind: 'pawn'}]
+  ]);
+
+  test('should end in a plus when it gives check', () => {
+    expect(scoreSheet.notationOf(open, {from: 'a1', to: 'e1'})).toBe('Re1+');
+  });
+
+  test('should say in words that it gives check', () => {
+    expect(scoreSheet.wordsFor(open, {from: 'a1', to: 'e1'})).toBe('rook to e1, check');
+  });
+
+  test('should end in a hash when it is checkmate', () => {
+    expect(scoreSheet.notationOf(shutIn, {from: 'a1', to: 'a8'})).toBe('Ra8#');
+  });
+
+  test('should say in words that it is checkmate', () => {
+    expect(scoreSheet.wordsFor(shutIn, {from: 'a1', to: 'a8'})).toBe('rook to a8, checkmate');
   });
 });
