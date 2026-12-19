@@ -1,5 +1,10 @@
 import {empty} from '@ryandur/sand';
 
-const ended = (words: string): string => empty(words) || words.endsWith('.') ? words : `${words}.`;
+const asASentence = (words: string): string => words.endsWith('.') ? words : `${words}.`;
 
-export const sentences = {ended};
+const joined = (first: string, second: string): string => {
+  if (empty(first)) return second;
+  return empty(second) ? first : `${asASentence(first)} ${second}`;
+};
+
+export const sentences = {joined};

@@ -219,16 +219,7 @@ describe('what the Moves card says, while the details are hidden', () => {
     expect(await chessBoard.saidUnderTheBoard()).toEqual([`${claim} Show the details to reach it.`]);
   });
 
-  test('should tell a screen reader how to reach the menu a draw is claimed from', async () => {
-    open('?games-board=new&games-details=hidden');
-
-    await chessBoard.bringThePositionUpThreeTimes();
-
-    expect(await chessBoard.heard())
-      .toBe(`Black knight, f6 to g8. White to move. ${claim} Show the details to reach it.`);
-  });
-
-  test('should say how to reach the menu before the words about keeping, when one move brings both', async () => {
+  test('should tell a screen reader of the claim before the words about keeping, when one move brings both', async () => {
     open('?games-board=new&games-details=hidden');
     await chessBoard.pressInTurn('g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1');
     fillTheRoomLeft();
@@ -236,18 +227,9 @@ describe('what the Moves card says, while the details are hidden', () => {
     await chessBoard.pressInTurn('f6', 'g8');
 
     expect(await chessBoard.heard()).toBe(
-      `Black knight, f6 to g8. White to move. ${claim} Show the details to reach it. ` +
+      `Black knight, f6 to g8. White to move. ${claim} ` +
       'This browser has no more room, so moves from here on are not kept. You can play on.'
     );
-  });
-
-  test('should not tell a screen reader about the menu again when a piece is picked up', async () => {
-    open('?games-board=new&games-details=hidden');
-    await chessBoard.bringThePositionUpThreeTimes();
-
-    await chessBoard.press('e2');
-
-    expect(await chessBoard.heard()).toBe('White pawn, e2, picked up');
   });
 
   test('should leave what a screen reader heard as it was when the details are hidden after the claim', async () => {
@@ -265,8 +247,7 @@ describe('what the Moves card says, while the details are hidden', () => {
 
     await movesCardFold.shows();
 
-    expect(await chessBoard.heard())
-      .toBe(`Black knight, f6 to g8. White to move. ${claim} Show the details to reach it.`);
+    expect(await chessBoard.heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
   });
 
   test('should say how to reach the menu under the board once the details are hidden after the claim', async () => {
