@@ -75,7 +75,7 @@
 @custom-media --phone-upright (width <= 600px) and (orientation: portrait);
 @custom-media --tablet-upright (width > 600px) and (orientation: portrait);
 @custom-media --phone-sideways (width <= 1100px) and (height <= 600px) and (orientation: landscape);
-@custom-media --short-landscape (width <= 1100px) and (height <= 600px) and (orientation: landscape), (orientation: landscape) and (height <= 500px);
+@custom-media --short-landscape (--phone-sideways), (orientation: landscape) and (height <= 500px);
 
 @media (width <= 1100px) {
   :root {
