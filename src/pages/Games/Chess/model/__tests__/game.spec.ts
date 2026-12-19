@@ -623,6 +623,25 @@ describe('a stalemate', () => {
   });
 });
 
+describe('too few pieces to give checkmate', () => {
+  const aKnightAndAPawnLeft = pressedIn(
+    game.start,
+    'e2', 'e4', 'd7', 'd5', 'e4', 'd5', 'd8', 'd5', 'd1', 'h5', 'd5', 'a2', 'h5', 'h7', 'a2', 'b2', 'h7', 'g7',
+    'h8', 'h2', 'a1', 'a7', 'h2', 'g2', 'a7', 'a8', 'b2', 'c2', 'a8', 'b8', 'g2', 'f2', 'b8', 'b7', 'f2', 'd2',
+    'b7', 'c7', 'c2', 'b1', 'c7', 'e7', 'e8', 'e7', 'e1', 'd2', 'b1', 'h7', 'g7', 'g8', 'h7', 'h1', 'g8', 'f8',
+    'e7', 'f8', 'f1', 'h3', 'c8', 'h3', 'g1', 'h3', 'h1', 'c1', 'd2', 'c1', 'f7', 'f5', 'c1', 'b1', 'f5', 'f4'
+  );
+
+  test('should let the game go on while a pawn is left', () => {
+    expect(game.read(aKnightAndAPawnLeft).said()).toBe('White to move');
+  });
+
+  test('should end the game when a knight takes the last pawn', () => {
+    expect(game.read(pressedIn(aKnightAndAPawnLeft, 'h3', 'f4')).said())
+      .toBe('Neither side has the pieces to give checkmate. The game is a draw.');
+  });
+});
+
 describe('a pawn that reaches the last row', () => {
   const oneStepAway = pressedIn(game.start,
     'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6');
