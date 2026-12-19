@@ -15,8 +15,10 @@ const isClear = (placed: Placement, passed: readonly Square[]): boolean =>
 const openAlong = (placed: Placement, side: Side, line: readonly Square[]): readonly Square[] =>
   line.filter((square, at) => isClear(placed, line.slice(0, at)) && mayLandOn(placed, side, square));
 
-export const reach = (placed: Placement, from: Square): Maybe<readonly Square[]> =>
+const of = (placed: Placement, from: Square): Maybe<readonly Square[]> =>
   placement.pieceOn(placed, from).mBind(piece => unions.someCaseOf(piece, 'kind', {
     rook: ({side}): readonly Square[] =>
       alongRowAndColumn.flatMap(step => openAlong(placed, side, squares.lineFrom(from, step)))
   }));
+
+export const reach = {of};

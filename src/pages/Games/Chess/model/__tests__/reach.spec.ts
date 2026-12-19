@@ -9,7 +9,7 @@ describe('the reach of a rook', () => {
   test('should be its whole row and column when nothing is in the way', () => {
     const placed: Placement = new Map([['d4', {side: 'white', kind: 'rook'}]]);
 
-    expect(sorted(reach(placed, 'd4'))).toEqual([
+    expect(sorted(reach.of(placed, 'd4'))).toEqual([
       'a4', 'b4', 'c4', 'd1', 'd2', 'd3', 'd5', 'd6', 'd7', 'd8', 'e4', 'f4', 'g4', 'h4'
     ]);
   });
@@ -21,7 +21,7 @@ describe('the reach of a rook', () => {
       ['b1', {side: 'white', kind: 'knight'}]
     ]);
 
-    expect(sorted(reach(placed, 'a1'))).toEqual(['a2', 'a3']);
+    expect(sorted(reach.of(placed, 'a1'))).toEqual(['a2', 'a3']);
   });
 
   test('should take in the first piece of the other side, and nothing past it', () => {
@@ -32,7 +32,7 @@ describe('the reach of a rook', () => {
       ['b1', {side: 'white', kind: 'knight'}]
     ]);
 
-    expect(sorted(reach(placed, 'a1'))).toEqual(['a2', 'a3']);
+    expect(sorted(reach.of(placed, 'a1'))).toEqual(['a2', 'a3']);
   });
 
   test('should be no square at all when its own side hems it in', () => {
@@ -42,7 +42,7 @@ describe('the reach of a rook', () => {
       ['b1', {side: 'white', kind: 'knight'}]
     ]);
 
-    expect(reach(placed, 'a1').orNull()).toEqual([]);
+    expect(reach.of(placed, 'a1').orNull()).toEqual([]);
   });
 });
 
@@ -50,6 +50,6 @@ describe('the reach of a piece with no rule yet', () => {
   test('should not be answered', () => {
     const placed: Placement = new Map([['d4', {side: 'white', kind: 'pawn'}]]);
 
-    expect(reach(placed, 'd4').orNull()).toBeNull();
+    expect(reach.of(placed, 'd4').orNull()).toBeNull();
   });
 });
