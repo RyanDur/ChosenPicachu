@@ -824,3 +824,50 @@ describe('a game whose moves come from elsewhere', () => {
     expect(game.read(game.reduce(game.start, resigned)).heard()).toBe('White resigned. Black wins.');
   });
 });
+
+describe('going back through a finished game', () => {
+  const resigned = (played: Game): Game => game.reduce(played, game.resigned(played));
+  const finished = resigned(pressedIn(game.start, 'e2', 'e4', 'f7', 'f6', 'd1', 'h5', 'g7', 'g6'));
+
+  test('should stand the pieces as they stood after the move shown', () => {
+    const afterTwoMoves = game.read(finished, {upTo: 2, steppedForward: false});
+
+    expect((['e4', 'f6', 'd1', 'h5'] as const).map(square => afterTwoMoves.on(square).named()))
+      .toEqual(['e4, white pawn', 'f6, black pawn', 'd1, white queen', 'h5, empty']);
+  });
+
+  test('should show the starting position before the first move', () => {
+    expect(game.read(finished, {upTo: 0, steppedForward: false}).on('e2').named()).toBe('e2, white pawn');
+  });
+
+  test('should still say how the game ended', () => {
+    expect(game.read(finished, {upTo: 2, steppedForward: false}).said()).toBe('White resigned. Black wins.');
+  });
+
+  test('should mark the king that was in check at the move shown', () => {
+    expect(game.read(finished, {upTo: 3, steppedForward: false}).on('e8').isInCheck()).toBe(true);
+  });
+
+  test('should not mark a king once the move shown is after its check', () => {
+    expect(game.read(finished, {upTo: 4, steppedForward: false}).on('e8').isInCheck()).toBe(false);
+  });
+
+  test('should slide the move shown on a step forward', () => {
+    expect(game.read(finished, {upTo: 3, steppedForward: true}).on('h5').cameFrom().orNull()).toBe('d1');
+  });
+
+  test('should slide nothing on any other step', () => {
+    expect(game.read(finished, {upTo: 3, steppedForward: false}).on('h5').cameFrom().orNull()).toBeNull();
+  });
+
+  test('should not slide the last move again when it is gone back to', () => {
+    expect(game.read(finished, {upTo: 4, steppedForward: false}).on('g6').cameFrom().orNull()).toBeNull();
+  });
+
+  test('should name the piece the players see when they press one', () => {
+    const pressedWhileBack = pressedIn(finished, 'd1');
+
+    expect(game.read(pressedWhileBack, {upTo: 2, steppedForward: false}).heard())
+      .toBe('White queen, d1. The game is over, so no piece can move.');
+  });
+});
