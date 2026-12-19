@@ -101,7 +101,7 @@ const answers = (): HTMLElement => within(question()).getByRole('group', {name: 
 const answer = async (choice: 'Keep playing' | 'Start again'): Promise<void> =>
   userEvent.click(within(answers()).getByRole('button', {name: choice}));
 
-const movesCard = async (): Promise<HTMLElement> => screen.findByRole('complementary', {name: 'The moves of this game'});
+const movesCard = async (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Moves'});
 
 const movesHeard = async (): Promise<string[][]> =>
   within(await movesCard()).getAllByRole('row').slice(1).map(row => [
