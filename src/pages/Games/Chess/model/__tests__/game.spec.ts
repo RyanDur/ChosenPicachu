@@ -1,4 +1,4 @@
-import {game, Game, Mark} from '../game';
+import {game, Game, Offer} from '../game';
 import {placement} from '../placement';
 import {Square, squares} from '../squares';
 
@@ -382,27 +382,27 @@ describe('a move that is turned away', () => {
 describe('the marks on the board', () => {
   const rookOpened = pressedIn(game.start, 'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'e7', 'e5');
   const rookPicked = pressedIn(rookOpened, 'a1');
-  const marked = (played: Game, mark: Mark): readonly Square[] =>
-    squares.inOrder.filter(square => game.on(played, square).mark() === mark);
+  const offered = (played: Game, offer: Offer): readonly Square[] =>
+    squares.inOrder.filter(square => game.on(played, square).offer() === offer);
 
   test('should show a picked rook the empty squares it can move to', () => {
-    expect(marked(rookPicked, 'canMove')).toEqual(['a2', 'a3', 'a4', 'a5', 'a6']);
+    expect(offered(rookPicked, 'canMove')).toEqual(['a2', 'a3', 'a4', 'a5', 'a6']);
   });
 
   test('should show a picked rook the piece it can take', () => {
-    expect(marked(rookPicked, 'canTake')).toEqual(['a7']);
+    expect(offered(rookPicked, 'canTake')).toEqual(['a7']);
   });
 
   test('should show a knight picked up in a new game f3 and h3, and no other square', () => {
     const knightPicked = pressedIn(game.start, 'g1');
 
-    expect([marked(knightPicked, 'canMove'), marked(knightPicked, 'canTake')]).toEqual([['f3', 'h3'], []]);
+    expect([offered(knightPicked, 'canMove'), offered(knightPicked, 'canTake')]).toEqual([['f3', 'h3'], []]);
   });
 
   test('should show a picked pawn the square ahead and the piece on its diagonal, and no empty diagonal', () => {
     const pawnPicked = pressedIn(game.start, 'e2', 'e4', 'd7', 'd5', 'e4');
 
-    expect([marked(pawnPicked, 'canMove'), marked(pawnPicked, 'canTake')]).toEqual([['e5'], ['d5']]);
+    expect([offered(pawnPicked, 'canMove'), offered(pawnPicked, 'canTake')]).toEqual([['e5'], ['d5']]);
   });
 
   test('should say in an empty square’s name that the piece can move there', () => {
@@ -414,19 +414,19 @@ describe('the marks on the board', () => {
   });
 
   test('should be on no square while nothing is picked', () => {
-    expect(marked(rookOpened, 'unmarked')).toEqual(squares.inOrder);
+    expect(offered(rookOpened, 'none')).toEqual(squares.inOrder);
   });
 
   test('should be gone once the piece is let go', () => {
-    expect(marked(game.reduce(rookPicked, game.letGo()), 'unmarked')).toEqual(squares.inOrder);
+    expect(offered(game.reduce(rookPicked, game.letGo()), 'none')).toEqual(squares.inOrder);
   });
 
   test('should be gone once the piece is put down', () => {
-    expect(marked(pressedIn(rookPicked, 'a7'), 'unmarked')).toEqual(squares.inOrder);
+    expect(offered(pressedIn(rookPicked, 'a7'), 'none')).toEqual(squares.inOrder);
   });
 
   test('should stay while a refused move leaves the piece in hand', () => {
-    expect(marked(pressedIn(rookPicked, 'c3'), 'canTake')).toEqual(['a7']);
+    expect(offered(pressedIn(rookPicked, 'c3'), 'canTake')).toEqual(['a7']);
   });
 });
 

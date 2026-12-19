@@ -1,7 +1,7 @@
 import {FC, KeyboardEvent} from 'react';
 import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
-import {game, Mark, pieces, Shade, Side, Square, squares, Step} from './model';
+import {game, Offer, pieces, Shade, Side, Square, squares, Step} from './model';
 import {useChessGame} from './Context';
 import {pieceSlide} from './pieceSlide';
 import './ChessBoard.css';
@@ -17,10 +17,10 @@ const shadeLook: Readonly<Record<Shade, string>> = {light: 'light-wood', dark: '
 
 const sideLook: Readonly<Record<Side, string>> = {white: 'white-piece', black: 'black-piece'};
 
-const markLook: Readonly<Record<Mark, string>> = {
+const offerLook: Readonly<Record<Offer, string>> = {
   canMove: 'open-to-move move-dotted',
   canTake: 'open-to-take take-ringed',
-  unmarked: ''
+  none: ''
 };
 
 const buttonOn = (board: HTMLFieldSetElement, square: Square): Maybe<HTMLButtonElement> =>
@@ -54,7 +54,7 @@ export const ChessBoard: FC = () => {
       const slide = pieceSlide(played, square);
       return <button type="button" key={square}
         className={classes.of('chess-square borderless wood-focus-ringed', shadeLook[squares.shadeOf(square)],
-          square === played.picked ? 'picked-ringed' : '', markLook[onTheSquare.mark()])}
+          square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()])}
         tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={ended}
         onFocus={() => placeMoved(square)} onClick={event => {
           dispatch(game.pressed(square));
