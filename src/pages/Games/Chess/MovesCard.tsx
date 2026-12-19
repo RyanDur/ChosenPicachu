@@ -9,7 +9,7 @@ import {MovesSoFar} from './MovesSoFar';
 import './MovesCard.css';
 
 export const MovesCard: FC = () => {
-  const {played, movesWhenLastPlayedHere, reading, moveShown, heard, notKeptSaid} = useChessGame();
+  const {played, movesWhenLastPlayedHere, reading, moveShown, notKeptSaid} = useChessGame();
   const paints = usePagePaints();
   const followsTheStep = ({currentTarget: card, target}: SyntheticEvent<HTMLElement>): void => {
     maybe(target instanceof Element ? target.closest('.move-marker, .move-arrow') : undefined)
@@ -25,7 +25,6 @@ export const MovesCard: FC = () => {
       <GameMenu/>
       <p className="moves-card-said paragraph muted-ink">{reading.said()}</p>
       {has(notKeptSaid) && <p className="moves-card-said paragraph muted-ink">{notKeptSaid}</p>}
-      <output className="off-screen">{heard}</output>
     </header>
     <MovesSoFar key={movesWhenLastPlayedHere}/>
     {reading.hasEnded() && <BackThroughTheGame/>}
