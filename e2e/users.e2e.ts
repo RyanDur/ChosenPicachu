@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {arrivalPatience, dragSortTable, Person, usersPage} from './__test_support';
+import {arrivalPatience, assertionPatience, dragSortTable, Person, usersPage} from './__test_support';
 import {usersServer} from '../src/pages/Users/usersServer';
 
 const ada: Person = {
@@ -129,9 +129,12 @@ test.describe('a reader on an iPhone or an iPad in split view', {tag: ['@iPhone'
     await page.goto('users');
     await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
 
-    await users.scrollRosterSideways();
+    // Firefox scrolls no further than about one page for a single wheel event
+    await expect(async () => {
+      await users.scrollRosterSideways();
 
-    await expect(users.columns.last()).toBeInViewport({ratio: 0.5});
+      await expect(users.columns.last()).toBeInViewport({ratio: 0.5, timeout: 500});
+    }).toPass({timeout: assertionPatience});
   });
 
   test('a finger at the start of the State choice\'s box lands on the State choice', ({page}) => aFingerLandsOnTheStateChoice(page, 'start'));

@@ -1,6 +1,5 @@
-import {expect, type Page} from '@playwright/test';
+import type {Page} from '@playwright/test';
 import {boxOf} from './box';
-import {assertionPatience} from './patience';
 
 export type Person = {
   readonly firstName: string;
@@ -53,11 +52,7 @@ export const usersPage = (page: Page) => {
     columns,
     scrollRosterSideways: async (): Promise<void> => {
       await columns.first().hover();
-      // Firefox scrolls no further than about one page for a single wheel event
-      await expect(async () => {
-        await page.mouse.wheel(3000, 0);
-        await expect(columns.last()).toBeInViewport({ratio: 1, timeout: 500});
-      }).toPass({timeout: assertionPatience});
+      await page.mouse.wheel(3000, 0);
     },
     rowOf: ({firstName, lastName}: Person) => page.getByRole('rowheader', {name: `${firstName} ${lastName}`}),
     firstName: form.getByLabel('First Name'),
