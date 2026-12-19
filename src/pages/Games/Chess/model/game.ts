@@ -13,7 +13,9 @@ type SaidByThePlayers = Resigned | Drawn;
 
 type Checkmated = {readonly type: 'checkmated'; readonly side: Side};
 
-type Ending = SaidByThePlayers | Checkmated;
+type Stalemated = {readonly type: 'stalemated'};
+
+type Ending = SaidByThePlayers | Checkmated | Stalemated;
 
 type Happening =
   | {readonly type: 'started'}
@@ -95,7 +97,8 @@ const standingOf = (played: Game): Standing => ({placed: placementOf(played), tu
 
 const reachedOnTheBoard = (standing: Standing): Maybe<Ending> => {
   const {placed, turn: side} = standing;
-  return check.isOn(placed, side) && not(arbiter.hasAMove(standing)) ? some<Ending>({type: 'checkmated', side}) : nothing();
+  if (arbiter.hasAMove(standing)) return nothing();
+  return some<Ending>(check.isOn(placed, side) ? {type: 'checkmated', side} : {type: 'stalemated'});
 };
 
 const endingOf = (played: Game): Maybe<Ending> =>
@@ -162,7 +165,8 @@ const endingSaid = (ending: Ending): string => unions.caseOf(ending, 'type', {
   resigned: ({side}): string =>
     `${pieces.sideNamed(side)} resigned. ${pieces.sideNamed(pieces.otherSide(side))} wins.`,
   drawn: (): string => 'The players agreed a draw.',
-  checkmated: ({side}): string => `Checkmate. ${pieces.sideNamed(pieces.otherSide(side))} wins.`
+  checkmated: ({side}): string => `Checkmate. ${pieces.sideNamed(pieces.otherSide(side))} wins.`,
+  stalemated: (): string => 'Stalemate. The game is a draw.'
 });
 
 const takingSaid = (played: Game, {to}: Move): string =>
