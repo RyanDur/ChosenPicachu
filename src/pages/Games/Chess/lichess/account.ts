@@ -28,13 +28,21 @@ const reasons: Partial<Record<HTTPError, NotSignedIn>> = {
 
 const whyNot = (error: HTTPError): NotSignedIn => maybe(reasons[error]).orElse('refused');
 
+const patienceWhenLeaving = 2000;
+
 const bearing = (token: string) => ({headers: {authorization: `Bearer ${token}`}});
 
-const signOut = (lichess: string, token: string): Result.Async<void, never> =>
-  http.delete(`${lichess}/api/token`, bearing(token)).either(
+const signOut = (lichess: string, token: string, signal?: AbortSignal): Result.Async<void, never> =>
+  http.delete(`${lichess}/api/token`, {...bearing(token), signal}).either(
     () => asyncSuccess<void, never>(undefined),
     () => asyncSuccess<void, never>(undefined)
   );
+
+const signOutToLeave = (lichess: string, token: string): Result.Async<void, never> => {
+  const tiredOfWaiting = new AbortController();
+  setTimeout(() => tiredOfWaiting.abort(), patienceWhenLeaving);
+  return signOut(lichess, token, tiredOfWaiting.signal);
+};
 
 const nameOf = (lichess: string, token: string): Result.Async<string, HTTPError> =>
   http.get<unknown>(`${lichess}/api/account`, bearing(token))
@@ -54,4 +62,4 @@ const signIn = ({lichess, code, secret, returnTo, now}: Approval): Result.Async<
       .map((name): SignedIn => ({token, name, ends: now + seconds * millisecondsInASecond})))
     .or(error => asyncFailure(whyNot(error)));
 
-export const account = {signIn, signOut};
+export const account = {signIn, signOut, signOutToLeave};

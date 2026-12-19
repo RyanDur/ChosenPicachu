@@ -104,6 +104,12 @@ const accessTaken = (): string[] => {
 const keepsTheAccess = (): void =>
   server.use(http.delete(`${environment.lichessDomain}/api/token`, () => HttpResponse.error()));
 
+const leavesTheAccessUnanswered = (): void =>
+  server.use(http.delete(`${environment.lichessDomain}/api/token`, async () => {
+    await delay('infinite');
+    return new HttpResponse(null);
+  }));
+
 const opensTheAccount = async (name = 'Ryan_D'): Promise<void> =>
   userEvent.click(await player(name));
 
@@ -113,7 +119,7 @@ const chooses = async (words: string): Promise<void> =>
 export const signIn = {
   gamesAt, keepsNothing, answers, answersWith, keepsThePlayerWaiting,
   isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack,
-  signsIn, accessTaken, keepsTheAccess, opensTheAccount,
+  signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, opensTheAccount,
   signsOut: (): Promise<void> => chooses('Sign out'),
   signsOutOfBoth: (): Promise<void> => chooses('Sign out, then go to Lichess'),
   howLong: (): string | null => screen.getByText(/^Signed in with Lichess as/).textContent,
