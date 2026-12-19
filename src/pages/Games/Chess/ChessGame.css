@@ -11,7 +11,7 @@
 
   &.moves-card-away .moves-card { display: none; }
 
-  @media (width <= 600px) and (orientation: portrait) {
+  @media (--phone-upright) {
     &.moves-card-away .moves-card { display: flex; }
 
     .card-stand-in { display: none; }

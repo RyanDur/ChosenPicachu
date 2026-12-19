@@ -15,7 +15,7 @@
 
 .chess-standing { padding: var(--hairline) var(--base); }
 
-@media (width <= 600px) and (orientation: portrait) {
+@media (--phone-upright) {
   @supports (writing-mode: sideways-lr) {
     .chess-sides {
       display: grid;
