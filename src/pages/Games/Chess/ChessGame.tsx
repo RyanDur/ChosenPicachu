@@ -20,10 +20,8 @@ const standingOf = ({moves, ending}: Game): string =>
   `${moves.length} ${maybe(ending).map(({type}) => type).orElse('going on')}`;
 
 export const ChessGame: FC = () => {
-  const {played, reading, heard, dispatch} = useChessGame();
+  const {played, reading, heard, notKeptHeard, dispatch} = useChessGame();
   const {shown} = useMovesCard();
-  const claimSaid = reading.claimSaid();
-  const claimHeard = has(claimSaid) && heard.endsWith(claimSaid);
   const takesTheMoveBack = ({currentTarget: choice}: SyntheticEvent<HTMLDialogElement>): void => {
     maybe(played.promoting).map(({from}) => {
       dispatch(game.letGo());
@@ -41,7 +39,9 @@ export const ChessGame: FC = () => {
     <NotKeptNote/>
     <ChessNote/>
     <MovesCard/>
-    <output className="off-screen">{heard}{claimHeard && <HowToReachTheMenu/>}</output>
+    <output className="off-screen">
+      {heard}{reading.claimIsHeard() && <HowToReachTheMenu/>}{has(notKeptHeard) && ` ${notKeptHeard}`}
+    </output>
     <PromotionChoice key={standingOf(played)} id={promotionId} onClose={takesTheMoveBack}/>
   </section>;
 };

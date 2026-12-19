@@ -6,6 +6,7 @@ import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {movesCardFold} from '../Chess/__test_support/movesCardFold';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
+import {fillTheRoomLeft} from '../Chess/__test_support/fillTheRoomLeft';
 import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
 
 const open = (query: string): void => {
@@ -225,6 +226,19 @@ describe('what the Moves card says, while the details are hidden', () => {
 
     expect(await chessBoard.heard())
       .toBe(`Black knight, f6 to g8. White to move. ${claim} Show the details to reach it.`);
+  });
+
+  test('should say how to reach the menu before the words about keeping, when one move brings both', async () => {
+    open('?games-board=new&games-details=hidden');
+    await chessBoard.pressInTurn('g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1');
+    fillTheRoomLeft();
+
+    await chessBoard.pressInTurn('f6', 'g8');
+
+    expect(await chessBoard.heard()).toBe(
+      `Black knight, f6 to g8. White to move. ${claim} Show the details to reach it. ` +
+      'This browser has no more room, so moves from here on are not kept. You can play on.'
+    );
   });
 
   test('should not tell a screen reader about the menu again when a piece is picked up', async () => {

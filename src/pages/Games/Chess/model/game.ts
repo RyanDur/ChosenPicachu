@@ -37,6 +37,7 @@ export type Reading = {
   readonly heard: () => string;
   readonly canClaimADraw: () => boolean;
   readonly claimSaid: () => string;
+  readonly claimIsHeard: () => boolean;
   readonly on: (square: Square) => OnTheBoard;
 };
 
@@ -236,6 +237,12 @@ const heardOf = (played: Game, said: string): string => unions.caseOf(played.las
   ended: (): string => said
 });
 
+const standingIsHeard = ({lastHappening}: Game): boolean => unions.someCaseOf(lastHappening, 'type', {
+  started: (): boolean => true,
+  moved: (): boolean => true,
+  ended: (): boolean => true
+}).orElse(false);
+
 const reason = ({lastHappening}: Game): string => unions.someCaseOf(lastHappening, 'type', {
   turnedAway: ({refusal}): string => arbiter.reasonFor(refusal)
 }).orElse('');
@@ -270,6 +277,7 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
     heard: () => heardOf(shown, canClaimADraw ? `${said}. ${claimSaid}` : said),
     canClaimADraw: () => canClaimADraw,
     claimSaid: () => claimSaid,
+    claimIsHeard: () => canClaimADraw && standingIsHeard(shown),
     on: square => {
       const onTheSquare = placement.on(placed, square);
       const offer = maybe(played.picked).map(from => offerFor(gameStanding, {from, to: square})).orElse('none');
