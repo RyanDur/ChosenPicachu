@@ -69,6 +69,13 @@ describe('the sign-in kept in this browser', () => {
     expect(nameKept(signedIn.ends)).toBeNull();
   });
 
+  test('should be the player kept on the computer when the tab’s own sign-in is over', () => {
+    keptSignIn.writeTo(window, another, true);
+    window.sessionStorage.setItem(keptSignIn.storageKey, JSON.stringify({...signedIn, ends: noon}));
+
+    expect(nameKept()).toBe('Grace');
+  });
+
   test('should be nobody when what was kept cannot be read', () => {
     keptSignIn.writeTo(window, signedIn, true);
     window.localStorage.setItem(keptSignIn.storageKey, '{"token":');

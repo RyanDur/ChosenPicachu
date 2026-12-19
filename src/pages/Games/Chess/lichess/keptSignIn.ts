@@ -21,10 +21,13 @@ const tokensIn = (browser: Browser): readonly string[] =>
   [signInOn(() => browser.sessionStorage), signInOn(() => browser.localStorage)]
     .flatMap(found => found.map(({token}) => [token]).orElse([]));
 
-const readFrom = (browser: Browser, now: number): Maybe<KeptSignIn> =>
-  signInOn(() => browser.sessionStorage).map((signedIn): KeptSignIn => ({...signedIn, kept: false}))
-    .or(() => signInOn(() => browser.localStorage).map((signedIn): KeptSignIn => ({...signedIn, kept: true})))
-    .mBind(signedIn => maybe(signedIn.ends > now ? signedIn : undefined));
+const readFrom = (browser: Browser, now: number): Maybe<KeptSignIn> => {
+  const stillGood = (signedIn: SignedIn): Maybe<SignedIn> => maybe(signedIn.ends > now ? signedIn : undefined);
+  return signInOn(() => browser.sessionStorage).mBind(stillGood)
+    .map((signedIn): KeptSignIn => ({...signedIn, kept: false}))
+    .or(() => signInOn(() => browser.localStorage).mBind(stillGood)
+      .map((signedIn): KeptSignIn => ({...signedIn, kept: true})));
+};
 
 const forgetIn = (browser: Browser): Result<void, 'blocked'> => tryCatch(() => {
   browser.sessionStorage.removeItem(storageKey);
