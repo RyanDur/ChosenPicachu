@@ -8,7 +8,7 @@ export type NotKept = 'blocked' | 'full';
 
 export type Shelf = {readonly games: readonly KeptGame[]; readonly unreadable: readonly string[]};
 
-type Browser = {readonly localStorage: Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem'>};
+type Browser = {readonly localStorage: Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem' | 'removeItem'>};
 
 type Entry = {readonly id: string; readonly game: Maybe<KeptGame>};
 
@@ -63,4 +63,7 @@ const whyNotKept = (thrown: unknown): NotKept =>
 const writeTo = (browser: Browser, {id, ...game}: KeptGame): Result<void, NotKept> =>
   tryCatch(() => browser.localStorage.setItem(keyOf(id), JSON.stringify(game)), whyNotKept);
 
-export const keptGames = {keyOf, readFrom, writeTo};
+const removeFrom = (browser: Browser, id: string): Result<void, NotKept> =>
+  tryCatch(() => browser.localStorage.removeItem(keyOf(id)), (): NotKept => 'blocked');
+
+export const keptGames = {keyOf, readFrom, writeTo, removeFrom};

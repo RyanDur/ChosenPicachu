@@ -96,4 +96,26 @@ describe('the games kept in a browser', () => {
 
     expect(keptGames.writeTo(window, afterOneMove).either(() => 'kept', reason => reason)).toBe('full');
   });
+
+  test('should no longer hold a game that is removed', () => {
+    keptGames.writeTo(window, afterOneMove);
+
+    keptGames.removeFrom(window, 'one');
+
+    expect(shelf().games).toEqual([]);
+  });
+
+  test('should hold every other game when one is removed', () => {
+    const another: KeptGame = {...afterOneMove, id: 'another'};
+    keptGames.writeTo(window, afterOneMove);
+    keptGames.writeTo(window, another);
+
+    keptGames.removeFrom(window, 'one');
+
+    expect(shelf().games).toEqual([another]);
+  });
+
+  test('should say the browser blocks them when it lets nothing be removed', () => {
+    expect(keptGames.removeFrom(blockedBrowser, 'one').either(() => 'removed', reason => reason)).toBe('blocked');
+  });
 });

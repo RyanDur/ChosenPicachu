@@ -7,6 +7,7 @@ export type KeptShelf = {
   readonly subscribe: (changed: () => void) => () => void;
   readonly now: () => Result<Shelf, NotKept>;
   readonly keep: (game: KeptGame) => Result<void, NotKept>;
+  readonly remove: (id: string) => Result<void, NotKept>;
   readonly onPlayedElsewhere: (id: string, listener: (game: KeptGame) => void) => () => void;
 };
 
@@ -28,6 +29,11 @@ export const keptShelf = (page: Page): KeptShelf => {
       const written = keptGames.writeTo(page, game);
       readAgain();
       return written;
+    },
+    remove: id => {
+      const removed = keptGames.removeFrom(page, id);
+      readAgain();
+      return removed;
     },
     onPlayedElsewhere: (id, listener) => {
       const hear = ({key}: StorageEvent): void => {
