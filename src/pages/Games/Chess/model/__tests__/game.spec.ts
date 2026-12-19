@@ -5,6 +5,12 @@ import {Square, squares} from '../squares';
 const pressedIn = (played: Game, ...pressed: readonly Square[]): Game =>
   pressed.reduce((now, square) => game.reduce(now, game.pressed(square)), played);
 
+const readyToCastle = pressedIn(game.start, 'e2', 'e4', 'e7', 'e5', 'g1', 'f3', 'b8', 'c6', 'f1', 'c4', 'f8', 'c5');
+
+const readyOnTheQueensSide = pressedIn(
+  game.start, 'e2', 'e4', 'd7', 'd5', 'a2', 'a3', 'b8', 'c6', 'b2', 'b3', 'c8', 'g4', 'f2', 'f3', 'd8', 'd6', 'h2', 'h3'
+);
+
 const standingOn = (played: Game, square: Square): string => placement.on(game.placement(played), square).named();
 
 describe('a game of chess', () => {
@@ -112,13 +118,53 @@ describe('what is heard', () => {
   });
 });
 
-describe('the last move', () => {
+describe('the square a piece came from', () => {
+  const cameFrom = (played: Game, square: Square): Square | null => game.read(played).on(square).cameFrom().orNull();
+
   test('should be none before any piece is put down', () => {
-    expect(game.lastMove(pressedIn(game.start, 'e2')).orNull()).toBeNull();
+    expect(cameFrom(pressedIn(game.start, 'e2'), 'e2')).toBeNull();
   });
 
-  test('should be the move the last piece put down made', () => {
-    expect(game.lastMove(pressedIn(game.start, 'e2', 'e4', 'g8', 'f6')).orNull()).toEqual({from: 'g8', to: 'f6'});
+  test('should be where the last piece put down started its move', () => {
+    expect(cameFrom(pressedIn(game.start, 'e2', 'e4', 'g8', 'f6'), 'f6')).toBe('g8');
+  });
+
+  test('should be none for a piece put down a move earlier', () => {
+    expect(cameFrom(pressedIn(game.start, 'e2', 'e4', 'g8', 'f6'), 'e4')).toBeNull();
+  });
+
+  test('should be the corner for a rook that castled', () => {
+    expect(cameFrom(pressedIn(readyToCastle, 'e1', 'g1'), 'f1')).toBe('h1');
+  });
+});
+
+describe('castling', () => {
+  test('should stand the king and the rook beside each other on the king’s side', () => {
+    const played = pressedIn(readyToCastle, 'e1', 'g1');
+
+    expect((['e1', 'f1', 'g1', 'h1'] as const).map(square => standingOn(played, square)))
+      .toEqual(['e1, empty', 'f1, white rook', 'g1, white king', 'h1, empty']);
+  });
+
+  test('should stand the king and the rook beside each other on the queen’s side', () => {
+    const played = pressedIn(readyOnTheQueensSide, 'e8', 'c8');
+
+    expect((['a8', 'c8', 'd8', 'e8'] as const).map(square => standingOn(played, square)))
+      .toEqual(['a8, empty', 'c8, black king', 'd8, black rook', 'e8, empty']);
+  });
+
+  test('should be heard as castling on the king’s side', () => {
+    expect(game.read(pressedIn(readyToCastle, 'e1', 'g1')).heard())
+      .toBe('White castles on the king’s side. Black to move');
+  });
+
+  test('should be heard as castling on the queen’s side', () => {
+    expect(game.read(pressedIn(readyOnTheQueensSide, 'e8', 'c8')).heard())
+      .toBe('Black castles on the queen’s side. White to move');
+  });
+
+  test('should be offered to a king that can castle', () => {
+    expect(game.read(pressedIn(readyToCastle, 'e1')).on('g1').offer()).toBe('canMove');
   });
 });
 

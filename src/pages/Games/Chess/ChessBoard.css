@@ -68,6 +68,8 @@
   .king-in-check.picked-ringed:focus-visible::after { inset: calc(var(--hairline-x-3) * 2 + var(--hairline-x-4)); }
 
   .slid-in {
+    position: relative;
+    z-index: 2;
     animation: slide-in-from-the-square-left var(--piece-slide-duration) ease;
   }
 
@@ -76,6 +78,6 @@
   }
 
   .chess-square:has(.slid-in) {
-    z-index: 2;
+    isolation: auto;
   }
 }

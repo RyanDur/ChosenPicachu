@@ -1,6 +1,7 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Rank, Square, squares} from './squares';
 import {Kind, Piece, pieces, Promoted, Side} from './pieces';
+import {Castle, castles} from './castles';
 
 export type Placement = ReadonlyMap<Square, Piece>;
 
@@ -39,11 +40,19 @@ const on = (placed: Placement, square: Square): OnASquare => {
 const promoted = (piece: Piece, {becomes}: Move): Piece =>
   maybe(becomes).map((kind): Piece => ({...piece, kind})).orElse(piece);
 
-const moved = (placed: Placement, move: Move): Placement => new Map([
+const carried = (placed: Placement, move: Move): Placement => new Map([
   ...[...placed].filter(([square]) => square !== move.from && square !== move.to),
   ...pieceOn(placed, move.from)
     .map((piece): (readonly [Square, Piece])[] => [[move.to, promoted(piece, move)]])
     .orElse([])
 ]);
 
-export const placement = {starting, pieceOn, startsOn, on, moved};
+const castleMadeBy = (placed: Placement, move: Move): Maybe<Castle> =>
+  pieceOn(placed, move.from).mBind(piece => castles.madeBy(piece, move));
+
+const everyPieceMoved = (placed: Placement, move: Move): readonly Move[] =>
+  [move, ...castleMadeBy(placed, move).map(({rook}): readonly Move[] => [rook]).orElse([])];
+
+const moved = (placed: Placement, move: Move): Placement => everyPieceMoved(placed, move).reduce(carried, placed);
+
+export const placement = {starting, pieceOn, startsOn, on, castleMadeBy, everyPieceMoved, moved};

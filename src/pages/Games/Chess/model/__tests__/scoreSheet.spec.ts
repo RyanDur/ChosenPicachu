@@ -51,6 +51,29 @@ describe('a pawn’s move to the last row', () => {
   });
 });
 
+describe('castling', () => {
+  const placed: Placement = new Map([
+    ['e1', {side: 'white', kind: 'king'}], ['h1', {side: 'white', kind: 'rook'}], ['a1', {side: 'white', kind: 'rook'}]
+  ]);
+
+  test('should be two Os on the king’s side', () => {
+    expect(scoreSheet.written(placed, {from: 'e1', to: 'g1'}).notation).toBe('O-O');
+  });
+
+  test('should be three Os on the queen’s side', () => {
+    expect(scoreSheet.written(placed, {from: 'e1', to: 'c1'}).notation).toBe('O-O-O');
+  });
+
+  test('should say in words which side', () => {
+    expect(scoreSheet.written(placed, {from: 'e1', to: 'c1'}).words).toBe('castles on the queen’s side');
+  });
+
+  test('should end with the check its rook gives', () => {
+    expect(scoreSheet.written(new Map([...placed, ['f8', {side: 'black', kind: 'king'}]]), {from: 'e1', to: 'g1'}))
+      .toEqual({notation: 'O-O+', words: 'castles on the king’s side, check'});
+  });
+});
+
 describe('a move in notation', () => {
   const pawns: Placement = new Map([
     ['e4', {side: 'white', kind: 'pawn'}],

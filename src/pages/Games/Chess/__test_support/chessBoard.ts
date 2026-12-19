@@ -122,9 +122,15 @@ const become = async (kind: 'Queen' | 'Rook' | 'Bishop' | 'Knight'): Promise<voi
 const takeTheMoveBack = async (): Promise<void> =>
   userEvent.click(within(promotion()).getByRole('button', {name: 'Take the move back'}));
 
-const bringAPawnToTheLastRow = async (): Promise<void> =>
-  ['a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6', 'b7', 'b8']
-    .reduce((pressed, name) => pressed.then(() => press(name)), Promise.resolve());
+const pressInTurn = (...names: readonly string[]): Promise<void> =>
+  names.reduce((pressed, name) => pressed.then(() => press(name)), Promise.resolve());
+
+const bringAPawnToTheLastRow = (): Promise<void> => pressInTurn(
+  'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6', 'b7', 'b8'
+);
+
+const makeRoomToCastle = (): Promise<void> =>
+  pressInTurn('e2', 'e4', 'e7', 'e5', 'g1', 'f3', 'b8', 'c6', 'f1', 'c4', 'f8', 'c5');
 
 const tabOut = (): Promise<void> => userEvent.tab();
 
@@ -134,6 +140,6 @@ export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
   menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, reasonIfAny, questionIfAny, question, answer,
-  promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, movesHeard,
-  tabInto, step, stepHolding, enter, escape, press, pressAndSlideOff, tabOut, tabBack
+  promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
+  tabInto, step, stepHolding, enter, escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };
