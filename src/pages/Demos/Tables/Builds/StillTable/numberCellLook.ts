@@ -1,1 +1,1 @@
-export const numberCellLook = 'cell muted-rule-after muted-rule-below';
+export const numberCellLook = 'numbers-lined-up cell muted-rule-after muted-rule-below';

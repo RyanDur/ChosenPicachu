@@ -18,6 +18,7 @@
     height: var(--base-x-5);
     vertical-align: middle;
     padding: 0 0 0 var(--base-x-1_25);
+    text-align: start;
   }
 
   .row-header {
@@ -33,17 +34,29 @@
     white-space: nowrap;
   }
 
-  .lookback { width: 21.23%; }
-  .trades { width: 10.07%; }
-  .buys { width: 10.07%; }
-  .sells { width: 10.07%; }
-  .volume { width: 13.01%; }
-  .vwap { width: 18.16%; }
-  .change { width: 17.4%; }
+  .cell.numbers-lined-up {
+    text-align: end;
+  }
 
-  @container table-room (width <= 600px) {
+  .fancy-table .header-cell.numbers-lined-up {
+    padding-inline-end: var(--base-x-1_25);
+  }
+
+  .lookback { width: 21.23%; }
+  .trades { width: 10.95%; }
+  .buys { width: 10.95%; }
+  .sells { width: 10.95%; }
+  .volume { width: 11.95%; }
+  .vwap { width: 17.45%; }
+  .change { width: 16.52%; }
+
+  @container table-room (width <= 700px) {
     .cell {
       padding: var(--base-x-0_75);
+    }
+
+    .fancy-table .header-cell.numbers-lined-up {
+      padding-inline-end: var(--base-x-0_75);
     }
   }
 
@@ -59,17 +72,22 @@
 
   .fancy-table:has(.menu-toggle) {
     @media (pointer: fine) {
-      min-width: 74.6rem;
+      min-width: 75.5rem;
     }
   }
 
   :where(.fancy-table:has(.menu-toggle)) {
-    .lookback { width: 20.51%; }
-    .trades { width: 13.4%; }
-    .buys { width: 11.93%; }
-    .sells { width: 11.8%; }
-    .volume { width: 14.34%; }
-    .vwap { width: 13.67%; }
-    .change { width: 14.35%; }
+    .lookback { width: 20.28%; }
+    .trades { width: 13.25%; }
+    .buys { width: 11.83%; }
+    .sells { width: 11.58%; }
+    .volume { width: 14.18%; }
+    .vwap { width: 14.71%; }
+    .change { width: 14.17%; }
+
+    @media (pointer: coarse) {
+      .lookback { width: 21.35%; }
+      .trades { width: 12.18%; }
+    }
   }
 }

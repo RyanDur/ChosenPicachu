@@ -21,12 +21,12 @@ export const ArrangedRowsTable: FC<PropsWithChildren> = ({children}) => {
         <thead>
           <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>
             <Column column="lookback" className="lookback"/>
-            <DraggableColumn column="trades" className="trades"/>
-            <DraggableColumn column="buys" className="buys"/>
-            <DraggableColumn column="sells" className="sells"/>
-            <DraggableColumn column="volume" className="volume"/>
-            <DraggableColumn column="vwap" className="vwap"/>
-            <Column column="change" className="change"/>
+            <DraggableColumn column="trades" className="trades numbers-lined-up"/>
+            <DraggableColumn column="buys" className="buys numbers-lined-up"/>
+            <DraggableColumn column="sells" className="sells numbers-lined-up"/>
+            <DraggableColumn column="volume" className="volume numbers-lined-up"/>
+            <DraggableColumn column="vwap" className="vwap numbers-lined-up"/>
+            <Column column="change" className="change numbers-lined-up"/>
           </Headers>
         </thead>
         <Body onRowMoved={rowsKept.moved} onRowLanded={rowsKept.landed}>
@@ -34,22 +34,22 @@ export const ArrangedRowsTable: FC<PropsWithChildren> = ({children}) => {
             const lookback = row.lookback.key;
             return <Row key={lookback}>
               <RowHeader column="lookback" row={lookback} label={row.lookback.display}/>
-              <Cell column="trades" row={lookback} data-ticked={row.trades.ticked}>
+              <Cell column="trades" row={lookback} className="numbers-lined-up" data-ticked={row.trades.ticked}>
                 {row.trades.display}<DirectionWord>{row.trades.ticked}</DirectionWord>
               </Cell>
-              <Cell column="buys" row={lookback} data-ticked={row.buys.ticked}>
+              <Cell column="buys" row={lookback} className="numbers-lined-up" data-ticked={row.buys.ticked}>
                 {row.buys.display}<DirectionWord>{row.buys.ticked}</DirectionWord>
               </Cell>
-              <Cell column="sells" row={lookback} data-ticked={row.sells.ticked}>
+              <Cell column="sells" row={lookback} className="numbers-lined-up" data-ticked={row.sells.ticked}>
                 {row.sells.display}<DirectionWord>{row.sells.ticked}</DirectionWord>
               </Cell>
-              <Cell column="volume" row={lookback} data-ticked={row.volume.ticked}>
+              <Cell column="volume" row={lookback} className="numbers-lined-up" data-ticked={row.volume.ticked}>
                 {row.volume.display}<DirectionWord>{row.volume.ticked}</DirectionWord>
               </Cell>
-              <Cell column="vwap" row={lookback} data-ticked={row.vwap.ticked}>
+              <Cell column="vwap" row={lookback} className="numbers-lined-up" data-ticked={row.vwap.ticked}>
                 {row.vwap.display}<DirectionWord>{row.vwap.ticked}</DirectionWord>
               </Cell>
-              <Cell column="change" row={lookback} data-ticked={row.change.ticked}>
+              <Cell column="change" row={lookback} className="numbers-lined-up" data-ticked={row.change.ticked}>
                 {row.change.display}<DirectionWord>{row.change.ticked}</DirectionWord>
               </Cell>
             </Row>;
