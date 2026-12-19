@@ -11,6 +11,7 @@ export const stageEnvironment = port => ({
   vamPictures: '/vam-image',
   clevelandDomain: '/cleveland',
   usersDomain: '/api/users',
+  lichessDomain: '/lichess',
   feedbackToken: 'recorded',
   feedbackEndpoint: '/feedback-graphql'
 });

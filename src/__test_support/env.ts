@@ -10,6 +10,7 @@ window.__environment = {
   vamPictures: import.meta.env.VITE_APP_VAM_PICTURES,
   clevelandDomain: import.meta.env.VITE_APP_CLEVELAND_API,
   usersDomain: import.meta.env.VITE_APP_USERS_API,
+  lichessDomain: 'https://lichess.test',
   feedbackToken: import.meta.env.VITE_APP_FEEDBACK_TOKEN,
   feedbackEndpoint: 'https://api.github.com/graphql'
 };

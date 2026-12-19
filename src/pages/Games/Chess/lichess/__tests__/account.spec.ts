@@ -1,0 +1,108 @@
+import {http, HttpResponse} from 'msw';
+import {server} from '@__test_support/server';
+import {account} from '../account';
+
+const lichess = 'https://lichess.test';
+const noon = Date.UTC(2026, 11, 19, 12);
+const anHour = 3600;
+
+const approval = {lichess, code: 'given', secret: 'kept-here', returnTo: 'https://site.test/games/', now: noon};
+
+const tokenGiven = () =>
+  http.post(`${lichess}/api/token`, () =>
+    HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: anHour}));
+
+const nameGiven = () => http.get(`${lichess}/api/account`, () => HttpResponse.json({id: 'ryan_d', username: 'Ryan_D'}));
+
+const revoked = (): string[] => {
+  const told: string[] = [];
+  server.use(http.delete(`${lichess}/api/token`, ({request}) => {
+    told.push(String(request.headers.get('authorization')));
+    return new HttpResponse(null, {status: 204});
+  }));
+  return told;
+};
+
+const whyNot = async (): Promise<string> =>
+  (await account.signIn(approval).value).either(() => 'signed in', why => why);
+
+describe('the player’s Lichess account', () => {
+  test('should be signed in under the name Lichess gives, until Lichess says it ends', async () => {
+    server.use(tokenGiven(), nameGiven());
+
+    expect(await account.signIn(approval).orNull())
+      .toEqual({token: 'lio_madeUp', name: 'Ryan_D', ends: Date.UTC(2026, 11, 19, 13)});
+  });
+
+  test('should give Lichess the code with the secret it was asked for with', async () => {
+    const sent: Record<string, string>[] = [];
+    server.use(http.post(`${lichess}/api/token`, async ({request}) => {
+      sent.push(Object.fromEntries(new URLSearchParams(await request.text())));
+      return HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: anHour});
+    }), nameGiven());
+
+    await account.signIn(approval).value;
+
+    expect(sent).toEqual([{
+      grant_type: 'authorization_code',
+      code: 'given',
+      code_verifier: 'kept-here',
+      redirect_uri: 'https://site.test/games/',
+      client_id: 'ryandur.github.io/ChosenPicachu'
+    }]);
+  });
+
+  test('should ask for the name with the token', async () => {
+    const asked: (string | null)[] = [];
+    server.use(tokenGiven(), http.get(`${lichess}/api/account`, ({request}) => {
+      asked.push(request.headers.get('authorization'));
+      return HttpResponse.json({username: 'Ryan_D'});
+    }));
+
+    await account.signIn(approval).value;
+
+    expect(asked).toEqual(['Bearer lio_madeUp']);
+  });
+
+  test('should say Lichess is busy when it asks for a wait', async () => {
+    server.use(http.post(`${lichess}/api/token`, () => new HttpResponse(null, {status: 429})));
+
+    expect(await whyNot()).toBe('busy');
+  });
+
+  test('should say Lichess did not answer when it cannot be reached', async () => {
+    server.use(http.post(`${lichess}/api/token`, () => HttpResponse.error()));
+
+    expect(await whyNot()).toBe('silent');
+  });
+
+  test('should say Lichess refused when it turns the code down', async () => {
+    server.use(http.post(`${lichess}/api/token`, () => HttpResponse.json({error: 'invalid_grant'}, {status: 400})));
+
+    expect(await whyNot()).toBe('refused');
+  });
+
+  test('should say Lichess refused when its answer cannot be read', async () => {
+    server.use(http.post(`${lichess}/api/token`, () => HttpResponse.json({token_type: 'Bearer'})));
+
+    expect(await whyNot()).toBe('refused');
+  });
+
+  test('should give the token back when the name cannot be had', async () => {
+    const told = revoked();
+    server.use(tokenGiven(), http.get(`${lichess}/api/account`, () => new HttpResponse(null, {status: 429})));
+
+    expect(await whyNot()).toBe('busy');
+    expect(told).toEqual(['Bearer lio_madeUp']);
+  });
+
+  test('should still say why when the token cannot be given back either', async () => {
+    server.use(
+      tokenGiven(),
+      http.get(`${lichess}/api/account`, () => new HttpResponse(null, {status: 429})),
+      http.delete(`${lichess}/api/token`, () => HttpResponse.error())
+    );
+
+    expect(await whyNot()).toBe('busy');
+  });
+});

@@ -12,6 +12,7 @@ export const unconfigured: Environment = {
   vamPictures: '',
   clevelandDomain: '',
   usersDomain: '',
+  lichessDomain: '',
   feedbackToken: '',
   feedbackEndpoint: ''
 };
