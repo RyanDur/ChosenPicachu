@@ -132,6 +132,13 @@ const bringAPawnToTheLastRow = (): Promise<void> => pressInTurn(
 const makeRoomToCastle = (): Promise<void> =>
   pressInTurn('e2', 'e4', 'e7', 'e5', 'g1', 'f3', 'b8', 'c6', 'f1', 'c4', 'f8', 'c5');
 
+const bringThePositionUpThreeTimes = (): Promise<void> => pressInTurn(
+  'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8'
+);
+
+const claimIfAny = (): HTMLElement | null =>
+  screen.queryByText(/^This position has come up three times/, {selector: 'p'});
+
 const tabOut = (): Promise<void> => userEvent.tab();
 
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
@@ -141,5 +148,6 @@ export const chessBoard = {
   turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
   menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, reasonIfAny, questionIfAny, question, answer,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
+  bringThePositionUpThreeTimes, claimIfAny,
   tabInto, step, stepHolding, enter, escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };
