@@ -249,6 +249,17 @@ const refsWithAReason = [
 
 const specsAndTheirSupport = ['**/__tests__/**', '**/__test_support/**'];
 
+const theRunnersStorage = ['localStorage', 'sessionStorage'].map(name => ({
+  name,
+  message: `No ${name} of the runner's window in a spec: every spec would share it. Build a page with freshBrowser from ` +
+    '@__test_support/freshBrowser and pass it to TestApp.'
+}));
+const aBrowserForEachSpec = {
+  'no-restricted-globals': ['error', ...theRunnersStorage],
+  'no-restricted-properties': ['error', ...['window', 'globalThis', 'self'].flatMap(object =>
+    theRunnersStorage.map(({name, message}) => ({object, property: name, message})))]
+};
+
 const refsRestricted = {
   name: 'react',
   importNames: ['useRef', 'createRef', 'forwardRef'],
@@ -396,6 +407,10 @@ module.exports = [
   {
     files: [lateController],
     rules: specSyntax(['postMessage']).presence
+  },
+  {
+    files: ['src/**/__tests__/**/*.{ts,tsx}', 'src/**/__test_support/**/*.{ts,tsx}'],
+    rules: aBrowserForEachSpec
   },
   {
     files: ['src/**/__test_support/**/*.{ts,tsx}'],
