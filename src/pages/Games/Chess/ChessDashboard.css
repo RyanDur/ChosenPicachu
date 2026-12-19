@@ -23,6 +23,10 @@
 
   .new-board { inline-size: min(100%, 61.2rem); }
 
+  @container chess-club (width < 66rem) {
+    .board-card { inline-size: 100%; }
+  }
+
   .board-card > * { grid-column: 2; }
 
   .board-card > :nth-child(n + 3) { margin-block-start: var(--base-x-0_75); }

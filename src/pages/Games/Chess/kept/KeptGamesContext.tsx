@@ -1,0 +1,16 @@
+import {FC, PropsWithChildren, useMemo, useState, useSyncExternalStore} from 'react';
+import {nothing, some} from '@ryandur/sand';
+import {useHydrated} from '@components';
+import {usePage} from '@page';
+import {keptShelf} from './keptShelf';
+import {TheShelf} from './theShelf';
+
+export const KeptGamesContext: FC<PropsWithChildren> = ({children}) => {
+  const page = usePage();
+  const hydrated = useHydrated();
+  const [shelf] = useState(() => keptShelf(page));
+  const read = useSyncExternalStore(shelf.subscribe, shelf.now, shelf.now);
+  const value = useMemo((): TheShelf => ({read: hydrated ? some(read) : nothing(), keep: shelf.keep}),
+    [hydrated, read, shelf]);
+  return <TheShelf.Provider value={value}>{children}</TheShelf.Provider>;
+};

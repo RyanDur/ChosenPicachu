@@ -1,3 +1,4 @@
-export type {KeptGame, NotKept, Shelf} from './keptGames';
+export type {KeptGame, NotKept} from './keptGames';
 export {keptGames} from './keptGames';
-export {useShelf} from './useShelf';
+export {KeptGamesContext} from './KeptGamesContext';
+export {useKeptGames} from './useKeptGames';

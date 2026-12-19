@@ -1,14 +1,19 @@
 import {FC, MouseEvent} from 'react';
 import {maybe, not} from '@ryandur/sand';
-import {Entry, Item, Menu} from '@components/Menu';
+import {classes} from '@components';
+import {Entry, Item, itemLinkLook, Menu} from '@components/Menu';
+import {CarriedLink} from '@navigation/carried-link';
 import {game, GameAction, pieces} from './model';
 import {useChessGame} from './Context';
+import {gamePlaces} from './gamePlaces';
 import {StartAgainQuestion} from './StartAgainQuestion';
 import './GameMenu.css';
 
 const menuId = 'chess-game-menu';
 
 const questionId = 'chess-start-again';
+
+const linkLook = classes.of(itemLinkLook, 'sub-title');
 
 const closesItsMenu = ({currentTarget: chosen}: MouseEvent<HTMLButtonElement>): void => {
   maybe(chosen.closest('[popover]'))
@@ -43,6 +48,10 @@ export const GameMenu: FC = () => {
           ? <Item className="sub-title" commandfor={questionId} command="show-modal"
             onClick={closesItsMenu}>Start again</Item>
           : <Item className="sub-title" onClick={plays(game.startedAgain())}>Start again</Item>}
+      </Entry>
+      <Entry>
+        <CarriedLink className={linkLook} to={gamePlaces.dashboard}
+          leaving={Object.keys(gamePlaces.boardParam)}>Back to the dashboard</CarriedLink>
       </Entry>
     </Menu>
     <StartAgainQuestion id={questionId}/>

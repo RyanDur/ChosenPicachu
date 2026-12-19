@@ -1,0 +1,63 @@
+import {empty, has, not, Result} from '@ryandur/sand';
+import {store, Store} from '@components/store';
+import {game, Game, GameAction} from '../model';
+import {NotKept} from '../kept';
+
+type KeepingTold = {readonly type: 'keepingTold'; readonly notKept?: NotKept};
+
+type OpenGameAction = GameAction | KeepingTold;
+
+export type OpenGame = {
+  readonly played: Game;
+  readonly notKept?: NotKept;
+  readonly newlyNotKept: boolean;
+};
+
+type Opening = {
+  readonly opened: Game;
+  readonly keep: (played: Pick<Game, 'moves' | 'ending'>) => Result<void, NotKept>;
+};
+
+type OpenGameStore = Store<OpenGame, OpenGameAction> & {
+  readonly onKept: (listener: () => void) => () => void;
+};
+
+const told = (open: OpenGame, {notKept}: KeepingTold): OpenGame =>
+  ({...open, notKept, newlyNotKept: has(notKept) && not(has(open.notKept))});
+
+const playedOn = (open: OpenGame, action: GameAction): OpenGame => {
+  const played = game.reduce(open.played, action);
+  const sameHappening = played.lastHappening === open.played.lastHappening;
+  return {...open, played, newlyNotKept: open.newlyNotKept && sameHappening};
+};
+
+const worthKeeping = (before: Game, after: Game): boolean =>
+  not(empty(after.moves)) && (after.moves !== before.moves || after.ending !== before.ending);
+
+export const openGame = ({opened, keep}: Opening): OpenGameStore => {
+  const initial: OpenGame = {played: opened, newlyNotKept: false};
+  const held = store<OpenGame, OpenGameAction>({
+    slice: {
+      initial,
+      reduce: (open, action) => action.type === 'keepingTold' ? told(open, action) : playedOn(open, action)
+    }
+  });
+  held.subscribe((previous, current, dispatch, action) => {
+    const {played} = current();
+    if (action.type === 'keepingTold' || not(worthKeeping(previous.played, played))) return;
+    dispatch(keep(played).either(
+      (): KeepingTold => ({type: 'keepingTold'}),
+      notKept => ({type: 'keepingTold', notKept})
+    ));
+  });
+  return Object.freeze({
+    get state() {
+      return held.state;
+    },
+    dispatch: held.dispatch,
+    subscribe: held.subscribe,
+    onKept: (listener: () => void) => held.subscribe((_previous, _current, _dispatch, action) => {
+      if (action.type === 'keepingTold' && not(has(action.notKept))) listener();
+    })
+  });
+};

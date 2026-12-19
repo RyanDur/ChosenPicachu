@@ -4,9 +4,11 @@ import {game, Game, GameAction, Reading} from '../model';
 type TheGame = {
   played: Game;
   reading: Reading;
+  notKeptSaid: string;
+  notKeptHeard: string;
   dispatch: Dispatch<GameAction>;
 };
 
 export const TheGame = createContext<TheGame>({
-  played: game.start, reading: game.read(game.start), dispatch: () => undefined
+  played: game.start, reading: game.read(game.start), notKeptSaid: '', notKeptHeard: '', dispatch: () => undefined
 });

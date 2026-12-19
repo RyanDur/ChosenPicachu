@@ -1,0 +1,127 @@
+import {render} from '@testing-library/react';
+import {Paths} from '@navigation';
+import {Page, ThePage} from '@page';
+import {TestApp} from '@__test_support/TestApp';
+import {GamesPage} from '../GamesPage';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {openAChessGame} from '../Chess/__test_support/openAChessGame';
+import {fillTheRoomLeft} from '../Chess/__test_support/fillTheRoomLeft';
+import {keptGames, KeptGame} from '../Chess/kept';
+
+const kept = (): readonly KeptGame[] =>
+  keptGames.readFrom(window).map(({games}) => games).orElse([]);
+
+const blockedPage: Page = {
+  addEventListener: () => undefined,
+  removeEventListener: () => undefined,
+  origin: '',
+  location: {search: ''},
+  get localStorage(): Storage {
+    throw new DOMException('The operation is insecure.', 'SecurityError');
+  }
+};
+
+const openWithStorageBlocked = (): void => {
+  render(<TestApp at={`${Paths.games}?games-board=new`}>
+    <ThePage.Provider value={blockedPage}><GamesPage/></ThePage.Provider>
+  </TestApp>);
+};
+
+const whitePlays = async (): Promise<void> => {
+  await chessBoard.press('e2');
+  await chessBoard.press('e4');
+};
+
+const blackAnswers = async (): Promise<void> => {
+  await chessBoard.press('e7');
+  await chessBoard.press('e5');
+};
+
+describe('keeping a chess game', () => {
+  afterEach(() => window.localStorage.clear());
+
+  test('should keep a game from its first move', async () => {
+    openAChessGame();
+
+    await whitePlays();
+
+    expect(kept().map(({moves}) => moves)).toEqual([[{from: 'e2', to: 'e4'}]]);
+  });
+
+  test('should keep the same game on from its first move', async () => {
+    openAChessGame();
+
+    await whitePlays();
+    await blackAnswers();
+
+    expect(kept().map(({moves}) => moves)).toEqual([[{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]]);
+  });
+
+  test('should leave the focus on the square just played when the game is first kept', async () => {
+    openAChessGame();
+
+    await whitePlays();
+
+    expect(await chessBoard.square('e4')).toHaveFocus();
+  });
+
+  test('should not keep a game with no move played', async () => {
+    openAChessGame();
+
+    await chessBoard.press('e2');
+
+    expect(kept()).toEqual([]);
+  });
+
+  test('should keep how the players ended a game', async () => {
+    openAChessGame();
+    await whitePlays();
+
+    await chessBoard.chooseFromTheMenu('Black resigns');
+
+    expect(kept().map(({ending}) => ending)).toEqual([{type: 'resigned', side: 'black'}]);
+  });
+
+  test('should list the game on the dashboard the players go back to', async () => {
+    openAChessGame();
+    await whitePlays();
+
+    await chessBoard.followFromTheMenu('Back to the dashboard');
+
+    expect(await chessDashboard.pictures()).toEqual(['The board after 1 move']);
+  });
+
+  test('should say beside the board that a blocked browser does not keep the game', async () => {
+    openWithStorageBlocked();
+
+    await whitePlays();
+
+    expect(await chessBoard.resultSaid(
+      'This browser does not let this site keep games, so this one is gone when you leave it.'
+    )).toBeVisible();
+  });
+
+  test('should say beside the board that a full browser keeps no more moves', async () => {
+    fillTheRoomLeft();
+    openAChessGame();
+
+    await whitePlays();
+
+    expect(await chessBoard.resultSaid(
+      'This browser has no more room, so moves from here on are not kept. You can play on.'
+    )).toBeVisible();
+  });
+
+  test('should tell a screen reader once, after the first move that is not kept', async () => {
+    openWithStorageBlocked();
+
+    await whitePlays();
+    const afterTheFirst = await chessBoard.heard();
+    await blackAnswers();
+
+    expect(afterTheFirst).toBe('White pawn, e2 to e4. Black to move. ' +
+      'This browser does not let this site keep games, so this one is gone when you leave it.');
+    expect(await chessBoard.heard()).toBe('Black pawn, e7 to e5. White to move');
+  });
+});

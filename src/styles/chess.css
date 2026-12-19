@@ -107,12 +107,6 @@
   &::before { border: var(--hairline-x-2) solid var(--board-line); }
 }
 
-.wood-edged {
-  border: var(--hairline-x-3) solid var(--board-frame);
-  border-radius: var(--hairline-x-3);
-  forced-color-adjust: none;
-}
-
 .picked-ringed {
   outline: var(--hairline-x-4) solid var(--picked);
   outline-offset: calc(var(--hairline-x-4) * -1);
@@ -162,4 +156,22 @@
   -webkit-text-stroke: calc(1em / 36) var(--piece-edge);
   paint-order: stroke fill;
   filter: drop-shadow(0 var(--hairline-x-2) var(--hairline) rgb(from var(--piece-ink) r g b / 0.35));
+}
+
+.wood-edged {
+  --piece-size: 83cqi;
+
+  border: var(--hairline-x-3) solid var(--board-frame);
+  border-radius: var(--hairline-x-3);
+  forced-color-adjust: none;
+
+  .white-piece {
+    -webkit-text-stroke-width: calc(1em / 11);
+    filter: none;
+  }
+
+  .black-piece {
+    -webkit-text-stroke-width: calc(1em / 33);
+    filter: none;
+  }
 }
