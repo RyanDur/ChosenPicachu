@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {waitFor} from '@testing-library/react';
-import {Route, useLocation, useNavigate} from 'react-router';
+import {Link, Route, useLocation, useNavigate} from 'react-router';
 import {Paths} from '@navigation';
 import {GalleryPaths} from '@pages/Gallery';
 import {appAddress} from '@__test_support/address';
@@ -29,6 +29,11 @@ const ReplacedInPlace: FC = () => {
   const navigate = useNavigate();
   return <button type="button" onClick={() => void navigate({search}, {replace: true})}>replace the address</button>;
 };
+
+const besideALinkToTheFirstMove = <Route path={Paths.games} element={<>
+  <GamesPage/>
+  <Link to="?games-board=finished&games-move=1">after the first move</Link>
+</>}/>;
 
 describe('going back through a finished game', () => {
   afterEach(() => window.localStorage.clear());
@@ -238,7 +243,7 @@ describe('the address of a move', () => {
   test('should not bring the players back from a page that is still loading', async () => {
     vi.useFakeTimers({shouldAdvanceTime: true, toFake: ['setTimeout', 'clearTimeout']});
     const later = laterPage();
-    chessReplay.opensFinishedAmong(
+    chessReplay.opensFinishedAmong('',
       <Route key="games" path={Paths.games} element={<GamesPage/>}/>,
       <Route key="gallery" path={gallery} lazy={() => later.loaded}/>
     );
@@ -265,13 +270,51 @@ describe('the address of a move', () => {
 
   test('should still be written when the address is replaced in place as the steps become still', async () => {
     vi.useFakeTimers({shouldAdvanceTime: true, toFake: ['setTimeout', 'clearTimeout']});
-    chessReplay.opensFinishedAmong(<Route path={Paths.games} element={<><GamesPage/><ReplacedInPlace/></>}/>);
+    chessReplay.opensFinishedAmong('',
+      <Route path={Paths.games} element={<><GamesPage/><ReplacedInPlace/></>}/>);
     await chessReplay.presses('Back one move');
     chessReplay.stepsAreStillDuringThePressOf('replace the address');
 
     await chessReplay.replacesTheAddressInPlace();
 
     await waitFor(() => expect(chessReplay.address()).toBe('?games-board=finished&games-move=3'));
+  });
+
+  test('should leave the move shown when a player presses Games before the steps are still', async () => {
+    chessReplay.opensFinished('#chess-game');
+    await chessReplay.presses('Back one move');
+
+    await site.followRail('Games');
+
+    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+  });
+
+  test('should be written where Games leads when the steps are still', async () => {
+    chessReplay.opensFinished('#chess-game');
+    await chessReplay.presses('Back one move');
+
+    await site.followRail('Games');
+
+    await waitFor(() => expect(chessReplay.address()).toBe('?games-board=finished&games-move=3'));
+  });
+
+  test('should go to the move a link asks for', async () => {
+    chessReplay.opensFinishedAmong('', besideALinkToTheFirstMove);
+    await chessReplay.presses('Back one move');
+
+    await chessReplay.followsTheLinkToTheFirstMove();
+
+    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+  });
+
+  test('should go back to the move an earlier address asks for', async () => {
+    chessReplay.opensFinishedAmong('&games-move=2', besideALinkToTheFirstMove);
+    await chessReplay.title();
+    await chessReplay.followsTheLinkToTheFirstMove();
+
+    await appAddress.back();
+
+    await waitFor(async () => expect(await chessReplay.title()).toBe('Moves 2 of 4'));
   });
 
   test('should stay behind when the players play again', async () => {

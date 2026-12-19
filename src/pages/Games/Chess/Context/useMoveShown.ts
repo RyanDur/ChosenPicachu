@@ -11,7 +11,7 @@ type Step = GoneBack & {
   readonly during: Game['lastHappening'];
 };
 
-type Visit = {readonly key: string; readonly step?: Step};
+type Visit = {readonly key: string; readonly asked?: number; readonly step?: Step};
 
 type MoveShown = {
   readonly at: number;
@@ -37,12 +37,13 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
   const isAMove = (move: number): boolean => move >= 0 && move <= last;
   const visitFrom = (): Visit => ({
     key,
+    asked,
     step: maybe(asked).mBind(move => maybe(ended && isAMove(move) ? move : undefined))
       .map((upTo): Step => ({upTo, steppedForward: false, saidByTheMarker: false, during: lastHappening}))
       .orElse(undefined)
   });
   const [visit, setVisit] = useState(visitFrom);
-  if (visit.key !== key) setVisit(arrived ? visitFrom() : {...visit, key});
+  if (visit.key !== key) setVisit(arrived && asked !== visit.asked ? visitFrom() : {...visit, key, asked});
   const {step} = visit;
   const at = maybe(step).map(({upTo}) => upTo).orElse(last);
   const addressed = at === last ? undefined : at;
@@ -68,7 +69,7 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
       .map(({saidByTheMarker}) => saidByTheMarker ? '' : said),
     goTo: (move, by) => {
       if (not(ended && isAMove(move)) || move === at) return;
-      setVisit({key, step: {
+      setVisit({key, asked, step: {
         upTo: move,
         steppedForward: move === at + 1,
         saidByTheMarker: by === 'marker',
