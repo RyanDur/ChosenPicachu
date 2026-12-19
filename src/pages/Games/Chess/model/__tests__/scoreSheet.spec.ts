@@ -51,6 +51,29 @@ describe('a pawn’s move to the last row', () => {
   });
 });
 
+describe('taking in passing', () => {
+  const placed: Placement = new Map([['e5', {side: 'white', kind: 'pawn'}], ['d5', {side: 'black', kind: 'pawn'}]]);
+
+  test('should be written as any other take', () => {
+    expect(scoreSheet.written(placed, {from: 'e5', to: 'd6'}).notation).toBe('exd6');
+  });
+
+  test('should say in words that it was in passing', () => {
+    expect(scoreSheet.written(placed, {from: 'e5', to: 'd6'}).words).toBe('pawn on e5 takes on d6 in passing');
+  });
+
+  test('should keep a move from being checkmate when it is the only answer', () => {
+    const cornered: Placement = new Map([
+      ['c4', {side: 'white', kind: 'king'}], ['e5', {side: 'white', kind: 'pawn'}],
+      ['d7', {side: 'black', kind: 'pawn'}], ['e6', {side: 'black', kind: 'pawn'}],
+      ['b1', {side: 'black', kind: 'rook'}], ['h3', {side: 'black', kind: 'rook'}],
+      ['b6', {side: 'black', kind: 'bishop'}]
+    ]);
+
+    expect(scoreSheet.written(cornered, {from: 'd7', to: 'd5'}).notation).toBe('d5+');
+  });
+});
+
 describe('castling', () => {
   const placed: Placement = new Map([
     ['e1', {side: 'white', kind: 'king'}], ['h1', {side: 'white', kind: 'rook'}], ['a1', {side: 'white', kind: 'rook'}]

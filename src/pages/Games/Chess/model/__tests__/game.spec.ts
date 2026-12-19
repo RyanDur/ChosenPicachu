@@ -138,6 +138,25 @@ describe('the square a piece came from', () => {
   });
 });
 
+describe('taking in passing', () => {
+  const takenInPassing = pressedIn(game.start, 'e2', 'e4', 'a7', 'a6', 'e4', 'e5', 'd7', 'd5', 'e5', 'd6');
+
+  test('should stand the pawn behind the one it took, and take that one off the board', () => {
+    expect((['d5', 'd6', 'e5'] as const).map(square => standingOn(takenInPassing, square)))
+      .toEqual(['d5, empty', 'd6, white pawn', 'e5, empty']);
+  });
+
+  test('should not happen to a piece beside a pawn that takes on a diagonal', () => {
+    const played = pressedIn(game.start, 'd2', 'd4', 'd7', 'd5', 'e2', 'e4', 'a7', 'a6', 'e4', 'd5');
+
+    expect(standingOn(played, 'd4')).toBe('d4, white pawn');
+  });
+
+  test('should be heard as taking a pawn in passing', () => {
+    expect(game.read(takenInPassing).heard()).toBe('White pawn, e5 to d6, taking a pawn in passing. Black to move');
+  });
+});
+
 describe('castling', () => {
   test('should stand the king and the rook beside each other on the king’s side', () => {
     const played = pressedIn(readyToCastle, 'e1', 'g1');

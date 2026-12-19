@@ -1,4 +1,4 @@
-import {maybe, Maybe} from '@ryandur/sand';
+import {maybe, Maybe, not} from '@ryandur/sand';
 import {Rank, Square, squares} from './squares';
 import {Kind, Piece, pieces, Promoted, Side} from './pieces';
 import {Castle, castles} from './castles';
@@ -47,12 +47,27 @@ const carried = (placed: Placement, move: Move): Placement => new Map([
     .orElse([])
 ]);
 
+const isPawn = (placed: Placement, square: Square): boolean =>
+  pieceOn(placed, square).map(({kind}) => kind === 'pawn').orElse(false);
+
+const takenInPassing = (placed: Placement, {from, to}: Move): Maybe<Square> => {
+  const {row, column} = squares.distanceBack(from, to);
+  return maybe(isPawn(placed, from) && row !== 0 && not(placed.has(to)) ? to : undefined)
+    .mBind(empty => squares.awayFrom(empty, {row: 0, column}));
+};
+
+const without = (placed: Placement, taken: Maybe<Square>): Placement =>
+  taken.map((gone): Placement => new Map([...placed].filter(([square]) => square !== gone))).orElse(placed);
+
 const castleMadeBy = (placed: Placement, move: Move): Maybe<Castle> =>
   pieceOn(placed, move.from).mBind(piece => castles.madeBy(piece, move));
 
 const everyPieceMoved = (placed: Placement, move: Move): readonly Move[] =>
   [move, ...castleMadeBy(placed, move).map(({rook}): readonly Move[] => [rook]).orElse([])];
 
-const moved = (placed: Placement, move: Move): Placement => everyPieceMoved(placed, move).reduce(carried, placed);
+const moved = (placed: Placement, move: Move): Placement =>
+  everyPieceMoved(placed, move).reduce(carried, without(placed, takenInPassing(placed, move)));
 
-export const placement = {starting, pieceOn, startsOn, on, castleMadeBy, everyPieceMoved, moved};
+export const placement = {
+  starting, pieceOn, startsOn, isPawn, on, takenInPassing, castleMadeBy, everyPieceMoved, moved
+};

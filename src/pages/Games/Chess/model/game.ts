@@ -196,8 +196,10 @@ const endingSaid = (ending: Ending): string => unions.caseOf(ending, 'type', {
   stalemated: (): string => 'Stalemate. The game is a draw.'
 });
 
-const takingSaid = (before: Placement, {to}: Move): string =>
-  placement.pieceOn(before, to).map(({kind}) => `, taking a ${kind}`).orElse('');
+const takingSaid = (before: Placement, move: Move): string =>
+  placement.pieceOn(before, move.to).map(({kind}) => `, taking a ${kind}`)
+    .or(() => placement.takenInPassing(before, move).map(() => ', taking a pawn in passing'))
+    .orElse('');
 
 const becomingSaid = ({becomes}: Move): string => maybe(becomes).map(kind => `, becoming a ${kind}`).orElse('');
 

@@ -19,6 +19,7 @@ type MoveReading = Move & {
   readonly kind: Kind;
   readonly cameFrom: string;
   readonly takes: boolean;
+  readonly inPassing: boolean;
   readonly threat: Maybe<Threat>;
 };
 
@@ -37,7 +38,10 @@ const fileOf = ([file]: Square): string => file;
 
 const rankOf = ([, rank]: Square): string => rank;
 
-const takes = (placed: Placement, {to}: Move): boolean => placed.has(to);
+const takesInPassing = (placed: Placement, move: Move): boolean =>
+  placement.takenInPassing(placed, move).map(() => true).orElse(false);
+
+const takes = (placed: Placement, move: Move): boolean => placed.has(move.to) || takesInPassing(placed, move);
 
 const likePiecesFor = (placed: Placement, {side, kind}: Piece, {from, to}: Move): readonly Square[] =>
   [...placed]
@@ -65,6 +69,7 @@ const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => 
   kind: piece.kind,
   cameFrom: whereFrom(placed, piece, move),
   takes: takes(placed, move),
+  inPassing: takesInPassing(placed, move),
   threat: threatAfter(placed, piece, move)
 });
 
@@ -88,11 +93,14 @@ const notationOf = ({kind, cameFrom, takes: taking, to, becomes, threat}: MoveRe
   threatMark(threat)
 ].join('');
 
-const wordsOf = ({kind, cameFrom, takes: taking, from, to, becomes, threat}: MoveReading): string => [
+const wordsOf = (
+  {kind, cameFrom, takes: taking, inPassing, from, to, becomes, threat}: MoveReading
+): string => [
   kind,
   is(cameFrom) || taking ? ` on ${from}` : '',
   taking ? ' takes on ' : ' to ',
   to,
+  inPassing ? ' in passing' : '',
   maybe(becomes).map(promoted => `, becoming a ${promoted}`).orElse(''),
   threatSaid(threat)
 ].join('');
