@@ -21,6 +21,11 @@ const keepsNothing: Storages = {
   get sessionStorage() { return insecure(); }
 };
 
+const keepsOnlyForTheTab: Storages = {
+  sessionStorage: window.sessionStorage,
+  get localStorage() { return insecure(); }
+};
+
 const gamesAt = (at: string, storages: Storages = window) => {
   const leftFor: string[] = [];
   const page: Page = Object.defineProperties({
@@ -80,9 +85,9 @@ const leaves = async (at: string, keep = false): Promise<URL> => {
   return address;
 };
 
-const comesBack = (from: URL, answer: Record<string, string>) => {
+const comesBack = (from: URL, answer: Record<string, string>, storages?: Storages) => {
   const state = maybe(from.searchParams.get('state')).orElse('');
-  return gamesAt(`${Paths.games}?${new URLSearchParams({state, ...answer}).toString()}`);
+  return gamesAt(`${Paths.games}?${new URLSearchParams({state, ...answer}).toString()}`, storages);
 };
 
 const signsIn = async (keep = false) => {
@@ -121,7 +126,7 @@ const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
 export const signIn = {
-  gamesAt, keepsNothing, answers, answersWith, keepsThePlayerWaiting,
+  gamesAt, keepsNothing, keepsOnlyForTheTab, answers, answersWith, keepsThePlayerWaiting,
   isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack,
   signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab,
   opensTheAccount,

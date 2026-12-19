@@ -124,6 +124,27 @@ describe('signing in with Lichess', () => {
     expect(signIn.saysIfAny('Lichess could not sign you in. Try again.')).toBeNull();
   });
 
+  test('should say the browser keeps nothing when it will not keep the sign-in', async () => {
+    signIn.accessTaken();
+    signIn.answers();
+    const left = await signIn.leaves(Paths.games, true);
+
+    signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTheTab);
+
+    expect(await signIn.says(
+      'This browser does not let this site keep anything, so it cannot sign you in.')).toBeVisible();
+  });
+
+  test('should take back the new access when the browser will not keep the sign-in', async () => {
+    const taken = signIn.accessTaken();
+    signIn.answers();
+    const left = await signIn.leaves(Paths.games, true);
+
+    signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTheTab);
+
+    await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
+  });
+
   test('should stay on the page when the browser keeps nothing', async () => {
     const {leftFor} = signIn.gamesAt(Paths.games, signIn.keepsNothing);
     await signIn.opens();

@@ -7,6 +7,7 @@ import {unions} from '@components/unions';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
 import {usePage} from '@page';
+import {browserKeepsNothing} from './browserKeepsNothing';
 import {playerSignIn, WhySignedOut} from './playerSignIn';
 import {ThePlayer} from './thePlayer';
 
@@ -14,7 +15,8 @@ const said: Record<WhySignedOut, string> = {
   declined: 'You said no on Lichess, so you are still signed out.',
   silent: 'Lichess did not answer, so you are still signed out. Try again in a minute.',
   busy: 'Lichess is busy, so you are still signed out. Try again in a minute.',
-  refused: 'Lichess could not sign you in. Try again.'
+  refused: 'Lichess could not sign you in. Try again.',
+  blocked: browserKeepsNothing
 };
 
 export const PlayerContext: FC<PropsWithChildren> = ({children}) => {

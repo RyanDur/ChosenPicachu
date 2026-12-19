@@ -21,7 +21,7 @@ const signingIn: Seat = {type: 'signingIn'};
 const seated = (signedIn: Maybe<KeptSignIn>, otherwise: Seat): Seat =>
   signedIn.map((who): Seat => ({type: 'signedIn', who})).orElse(otherwise);
 
-export type WhySignedOut = NotSignedIn | 'declined';
+export type WhySignedOut = NotSignedIn | 'declined' | 'blocked';
 
 type Lichess = {readonly lichess: string; readonly returnTo: string};
 
@@ -64,7 +64,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       },
       () => {
         account.signOut(lichess, [...replaced, signedIn.token]);
-        return asyncFailure<WhySignedOut, SignedIn>('refused');
+        return asyncFailure<WhySignedOut, SignedIn>('blocked');
       }
     );
   };
