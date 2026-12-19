@@ -26,7 +26,7 @@ const pickUp = (standing: Standing, square: Square): Result<Square, Refusal> =>
   stillOn(standing, square).mBind(allowed => notTheOtherSides(standing, allowed));
 
 const reaches = (placed: Placement, {from, to}: Move): boolean =>
-  reach(placed, from).map(reached => reached.includes(to)).orElse(true);
+  reach.of(placed, from).map(reached => reached.includes(to)).orElse(true);
 
 const withinReach = ({placed}: Standing, move: Move): Result<Move, Refusal> =>
   placement.pieceOn(placed, move.from)
@@ -38,7 +38,7 @@ const judge = (standing: Standing, move: Move): Result<Move, Refusal> =>
   pickUp(standing, move.from).mBind(() => withinReach(standing, move));
 
 const offers = (standing: Standing, move: Move): boolean =>
-  reach(standing.placed, move.from).map(reached => reached.includes(move.to)).orElse(false)
+  reach.of(standing.placed, move.from).map(reached => reached.includes(move.to)).orElse(false)
   && judge(standing, move).isSuccess;
 
 const howItMoves = (outOfReach: OutOfReach): string => unions.someCaseOf(outOfReach, 'kind', {
