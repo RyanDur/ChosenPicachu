@@ -129,9 +129,11 @@ test.describe('a reader on an iPhone or an iPad in split view', {tag: ['@iPhone'
     await page.goto('users');
     await expect(users.names.first()).toBeVisible({timeout: arrivalPatience});
 
+    await users.pointAtTheRoster();
+
     // Firefox scrolls no further than about one page for a single wheel event
     await expect(async () => {
-      await users.scrollRosterSideways();
+      await users.scrollSideways();
 
       await expect(users.columns.last()).toBeInViewport({ratio: 0.5, timeout: 500});
     }).toPass({timeout: assertionPatience});
