@@ -35,6 +35,25 @@ describe('an open game', () => {
     expect(written()).toEqual([]);
   });
 
+  test('should count the moves there were when one was last played here', () => {
+    const {open} = opened();
+
+    open.dispatch(game.pressed('e2'));
+    open.dispatch(game.pressed('e4'));
+
+    expect(open.state.movesWhenLastPlayedHere).toBe(1);
+  });
+
+  test('should not count a move made in another tab as played here', () => {
+    const {open} = opened();
+    open.dispatch(game.pressed('e2'));
+    open.dispatch(game.pressed('e4'));
+
+    open.dispatch(game.playedElsewhere({moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]}));
+
+    expect(open.state.movesWhenLastPlayedHere).toBe(1);
+  });
+
   test('should keep the next move made here after one made in another tab', () => {
     const {open, written} = opened();
     open.dispatch(game.playedElsewhere({moves: [{from: 'e2', to: 'e4'}]}));

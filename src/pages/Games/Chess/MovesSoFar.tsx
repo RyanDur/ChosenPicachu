@@ -23,7 +23,8 @@ export const MovesSoFar: FC = () => {
   const {played: {moves}} = useChessGame();
   const rows = useMemo(() => scoreSheet.rowsOf(moves), [moves]);
   const newest = moves.length - 1;
-  const [stop, setStop] = useState(newest);
+  const [lastFocused, setLastFocused] = useState<number>();
+  const stop = maybe(lastFocused).mBind(at => maybe(at <= newest ? at : undefined)).orElse(newest);
   const keyPressed = (event: KeyboardEvent<HTMLTableSectionElement>): void => {
     (modifiers.leftToTheBrowser(event) ? nothing() : maybe(destinations[event.key])).map(destination => {
       event.preventDefault();
@@ -46,11 +47,11 @@ export const MovesSoFar: FC = () => {
           const blackAt = whiteAt + 1;
           return <tr key={moveNumber}>
             <th scope="row" className="move-number muted-ink">{moveNumber}</th>
-            <td className="move-written" onFocus={() => setStop(whiteAt)}>
+            <td className="move-written" onFocus={() => setLastFocused(whiteAt)}>
               <PlayedMove aria-label={nameOf(white)} title={white.formal}
                 tabIndex={stop === whiteAt ? 0 : -1}>{white.notation}</PlayedMove>
             </td>
-            <td className="move-written" onFocus={() => setStop(blackAt)}>
+            <td className="move-written" onFocus={() => setLastFocused(blackAt)}>
               {whenBlackMoved(black => <PlayedMove aria-label={nameOf(black)} title={black.formal}
                 tabIndex={stop === blackAt ? 0 : -1}>{black.notation}</PlayedMove>)}
             </td>

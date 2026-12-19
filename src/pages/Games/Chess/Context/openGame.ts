@@ -12,6 +12,7 @@ export type OpenGame = {
   readonly played: Game;
   readonly notKept?: NotKept;
   readonly newlyNotKept: boolean;
+  readonly movesWhenLastPlayedHere: number;
 };
 
 type Opening = {
@@ -28,10 +29,21 @@ const keepingTold = (notKept?: NotKept): KeepingTold => ({type: 'keepingTold', n
 const told = (open: OpenGame, {notKept}: KeepingTold): OpenGame =>
   ({...open, notKept, newlyNotKept: has(notKept) && not(has(open.notKept))});
 
+const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
+  keepingTold: (): boolean => false,
+  playedElsewhere: (): boolean => false
+}).orElse(true);
+
 const playedOn = (open: OpenGame, action: GameAction): OpenGame => {
   const played = game.reduce(open.played, action);
   const sameHappening = played.lastHappening === open.played.lastHappening;
-  return {...open, played, newlyNotKept: open.newlyNotKept && sameHappening};
+  const playedHere = madeHere(action) && played.moves.length > open.played.moves.length;
+  return {
+    ...open,
+    played,
+    newlyNotKept: open.newlyNotKept && sameHappening,
+    movesWhenLastPlayedHere: playedHere ? played.moves.length : open.movesWhenLastPlayedHere
+  };
 };
 
 const reduced = (open: OpenGame, action: OpenGameAction): OpenGame => {
@@ -47,11 +59,6 @@ const reduced = (open: OpenGame, action: OpenGameAction): OpenGame => {
   });
 };
 
-const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
-  keepingTold: (): boolean => false,
-  playedElsewhere: (): boolean => false
-}).orElse(true);
-
 const keptNow = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
   keepingTold: ({notKept}): boolean => not(has(notKept))
 }).orElse(false);
@@ -60,7 +67,7 @@ const worthKeeping = (before: Game, after: Game): boolean =>
   not(empty(after.moves)) && (after.moves !== before.moves || after.ending !== before.ending);
 
 export const openGame = ({opened, keep}: Opening): OpenGameStore => {
-  const initial: OpenGame = {played: opened, newlyNotKept: false};
+  const initial: OpenGame = {played: opened, newlyNotKept: false, movesWhenLastPlayedHere: 0};
   const held = store<OpenGame, OpenGameAction>({
     slice: {initial, reduce: reduced}
   });
