@@ -1,10 +1,10 @@
-.board-picture {
+.board-diagram {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   align-self: start;
   inline-size: calc(var(--base) * 12);
 
-  .pictured-square {
+  .diagrammed-square {
     display: grid;
     place-items: center;
     aspect-ratio: 1;
