@@ -188,7 +188,7 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
     </PieceCode>
     <PieceNote when="Never changes.">The width each column opens at, as a share of the table. The widths are in the
       style sheet because a width is layout, and the HTML holds only the data. Part {tableTutorials.ordinalOf('resize')}’s
-      table opens at shares of its own, sized for headers that carry a menu and a handle.</PieceNote>
+      table opens at widths of its own, sized for headers that carry a menu and a handle.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={carve.between(stillCss, '.body .cell {', '}')}/></PieceCode>
