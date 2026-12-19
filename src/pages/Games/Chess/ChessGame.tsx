@@ -7,10 +7,12 @@ import {ChessSides} from './ChessSides';
 import {ChessBoard} from './ChessBoard';
 import {PromotionChoice} from './PromotionChoice';
 import {promotionId} from './promotionId';
+import {StepThroughTheGame} from './StepThroughTheGame';
 import {ChessNote} from './ChessNote';
 import {NotKeptNote} from './NotKeptNote';
 import {MovesCard} from './MovesCard';
 import {chessPlaces} from './chessPlaces';
+import {useListFollowingSteps} from './useListFollowingSteps';
 import './ChessGame.css';
 
 const standingOf = ({moves, ending}: Game): string =>
@@ -18,6 +20,7 @@ const standingOf = ({moves, ending}: Game): string =>
 
 export const ChessGame: FC = () => {
   const {played, heard, dispatch} = useChessGame();
+  const followsTheStep = useListFollowingSteps();
   const takesTheMoveBack = ({currentTarget: choice}: SyntheticEvent<HTMLDialogElement>): void => {
     maybe(played.promoting).map(({from}) => {
       dispatch(game.letGo());
@@ -29,9 +32,10 @@ export const ChessGame: FC = () => {
     });
   };
   return <section className="chess-game" id={chessPlaces.gameRegion} tabIndex={-1}
-    aria-label="A game of chess for two players at this screen">
+    aria-label="A game of chess for two players at this screen" onClick={followsTheStep} onChange={followsTheStep}>
     <ChessSides/>
     <ChessBoard/>
+    <StepThroughTheGame/>
     <NotKeptNote/>
     <ChessNote/>
     <MovesCard/>

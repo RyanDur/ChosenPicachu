@@ -45,7 +45,8 @@ const pressesMove = async (name: string): Promise<void> =>
 const playThrough = async (name: PlayThrough): Promise<HTMLElement> =>
   within(await card()).findByRole('button', {name});
 
-const playThroughIfAny = (): HTMLElement | null => screen.queryByRole('button', {name: /^Play it through|^Stop$/});
+const playThroughIfAny = async (): Promise<HTMLElement | null> =>
+  within(await card()).queryByRole('button', {name: /^Play it through|^Stop$/});
 
 const pressesPlayThrough = async (name: PlayThrough): Promise<void> => userEvent.click(await playThrough(name));
 

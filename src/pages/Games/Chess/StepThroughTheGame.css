@@ -1,0 +1,13 @@
+.step-through-the-game {
+  display: none;
+
+  @media (--phone-upright) {
+    grid-column: board;
+    justify-self: center;
+    inline-size: min(100%, var(--board-down));
+    min-inline-size: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--base-x-0_75);
+  }
+}
