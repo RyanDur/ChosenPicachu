@@ -92,7 +92,11 @@ describe('the turn', () => {
 
 describe('what is heard', () => {
   test('should be whose move it is before the first move', () => {
-    expect(game.heard(pressedIn(game.start, 'e2'))).toBe('White to move');
+    expect(game.heard(game.start)).toBe('White to move');
+  });
+
+  test('should be the piece the player picked up', () => {
+    expect(game.heard(pressedIn(game.start, 'e2'))).toBe('White pawn, e2, picked up');
   });
 
   test('should be white’s move and then black’s turn', () => {
@@ -103,8 +107,8 @@ describe('what is heard', () => {
     expect(game.heard(pressedIn(game.start, 'e2', 'e4', 'g8', 'f6'))).toBe('Black knight, g8 to f6. White to move');
   });
 
-  test('should stay the last move while the next piece is picked', () => {
-    expect(game.heard(pressedIn(game.start, 'e2', 'e4', 'e7'))).toBe('White pawn, e2 to e4. Black to move');
+  test('should be the next piece picked up, and no longer the last move', () => {
+    expect(game.heard(pressedIn(game.start, 'e2', 'e4', 'e7'))).toBe('Black pawn, e7, picked up');
   });
 });
 
@@ -250,11 +254,6 @@ describe('a game that has ended', () => {
 });
 
 describe('letting go', () => {
-  test('should leave the last move heard as it was', () => {
-    expect(game.heard(game.reduce(pressedIn(game.start, 'e2', 'e4', 'e7'), game.letGo())))
-      .toBe('White pawn, e2 to e4. Black to move');
-  });
-
   test('should drop the pick', () => {
     expect(game.reduce(pressedIn(game.start, 'e2'), game.letGo()).picked).toBeUndefined();
   });
@@ -306,12 +305,12 @@ describe('a press that is turned away', () => {
     expect(game.reason(pressedIn(turnedAway, 'e2'))).toBe('');
   });
 
-  test('should be heard no more once a piece is picked up', () => {
-    expect(game.heard(pressedIn(turnedAway, 'e2'))).toBe('');
+  test('should give way to the piece picked up next', () => {
+    expect(game.heard(pressedIn(turnedAway, 'e2'))).toBe('White pawn, e2, picked up');
   });
 
-  test('should not bring the last move back to be heard again', () => {
-    expect(game.heard(pressedIn(game.start, 'e2', 'e4', 'd2', 'd7'))).toBe('');
+  test('should give way to a pick without bringing the last move back', () => {
+    expect(game.heard(pressedIn(game.start, 'e2', 'e4', 'd2', 'd7'))).toBe('Black pawn, d7, picked up');
   });
 
   test('should have no reason left once the player lets go', () => {
@@ -405,5 +404,31 @@ describe('the marks on the board', () => {
 
   test('should stay while a refused move leaves the piece in hand', () => {
     expect(marked(pressedIn(rookPicked, 'c3'), 'canTake')).toEqual(['a7']);
+  });
+});
+
+describe('what is heard of the piece in hand', () => {
+  const holding = pressedIn(game.start, 'e2');
+
+  test('should be the new piece alone when the player changes their mind', () => {
+    expect(game.heard(pressedIn(holding, 'g1'))).toBe('White knight, g1, picked up');
+  });
+
+  test('should be that it was let go with Escape', () => {
+    expect(game.heard(game.reduce(holding, game.letGo()))).toBe('White pawn, e2, let go');
+  });
+
+  test('should be that it was let go when its own square is pressed again', () => {
+    expect(game.heard(pressedIn(holding, 'e2'))).toBe('White pawn, e2, let go');
+  });
+
+  test('should be that it was let go after a move was turned away', () => {
+    expect(game.heard(game.reduce(pressedIn(game.start, 'a1', 'a3'), game.letGo()))).toBe('White rook, a1, let go');
+  });
+
+  test('should not change when Escape is pressed with nothing held', () => {
+    const moved = pressedIn(holding, 'e4');
+
+    expect(game.heard(game.reduce(moved, game.letGo()))).toBe(game.heard(moved));
   });
 });

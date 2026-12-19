@@ -87,9 +87,17 @@ describe('Games', () => {
   test('should tell a screen reader whose move it is before the first move', async () => {
     render(<TestApp at={Paths.games}/>);
 
-    await chessBoard.press('e2');
-
     expect(await chessBoard.heard()).toBe('White to move');
+  });
+
+  test('should tell a screen reader which piece was picked up, and that it was let go', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    await chessBoard.press('e2');
+    expect(await chessBoard.heard()).toBe('White pawn, e2, picked up');
+    await chessBoard.escape();
+
+    expect(await chessBoard.heard()).toBe('White pawn, e2, let go');
   });
 
   test('should ask before starting again once a move has been played', async () => {

@@ -12,6 +12,8 @@ type Ending = Resigned | Drawn;
 
 type GameEvent =
   | {readonly type: 'started'}
+  | {readonly type: 'pickedUp'; readonly square: Square}
+  | {readonly type: 'letGo'; readonly square: Square}
   | {readonly type: 'moved'}
   | {readonly type: 'turnedAway'; readonly refusal: Refusal}
   | {readonly type: 'reasonCleared'}
@@ -58,10 +60,10 @@ const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastEvent,
 
 const changed = (played: Game, change: Change): Game => unions.caseOf(change, 'type', {
   placeMoved: ({to}): Game => ({...played, place: to}),
-  picked: ({square}): Game => ({...withNoReason(played), place: square, picked: square}),
+  picked: ({square}): Game => ({...played, place: square, picked: square, lastEvent: {type: 'pickedUp', square}}),
   put: ({move}): Game => ({place: move.to, moves: [...played.moves, move], lastEvent: {type: 'moved'}}),
   letGo: (): Game => maybe(played.picked)
-    .map((): Game => ({...withNoReason(played), picked: undefined}))
+    .map((square): Game => ({...played, picked: undefined, lastEvent: {type: 'letGo', square}}))
     .orElse(withNoReason(played)),
   turnedAway: ({square, refusal}): Game => ({...played, place: square, lastEvent: {type: 'turnedAway', refusal}}),
   ended: ({ending}): Game => ({...played, picked: undefined, ending, lastEvent: {type: 'ended'}}),
@@ -165,6 +167,10 @@ const takingSaid = (played: Game, {to}: Move): string =>
 const moveSaid = (played: Game, {from, to}: Move): Maybe<string> => placement.pieceOn(placementOf(played), to)
   .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${from} to ${to}${takingSaid(played, {from, to})}`);
 
+const pieceSaid = (played: Game, square: Square): string => placement.pieceOn(placementOf(played), square)
+  .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${square}`)
+  .orElse(square);
+
 const moveHeard = (played: Game): string => lastMove(played)
   .mBind(move => moveSaid(played, move))
   .map(theMove => `${theMove}. ${said(played)}`)
@@ -172,6 +178,8 @@ const moveHeard = (played: Game): string => lastMove(played)
 
 const heard = (played: Game): string => unions.caseOf(played.lastEvent, 'type', {
   started: (): string => said(played),
+  pickedUp: ({square}): string => `${pieceSaid(played, square)}, picked up`,
+  letGo: ({square}): string => `${pieceSaid(played, square)}, let go`,
   moved: (): string => moveHeard(played),
   turnedAway: ({refusal}): string => arbiter.reasonFor(refusal),
   reasonCleared: (): string => '',
