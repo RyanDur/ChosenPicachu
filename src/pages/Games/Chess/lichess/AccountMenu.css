@@ -1,0 +1,30 @@
+.player-initial {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--base-x-3);
+  aspect-ratio: 1;
+
+  &::before { content: attr(data-initial) / ''; }
+}
+
+.menu.account-menu {
+  inline-size: calc(var(--base-x-7) * 5);
+  margin-block-start: var(--base);
+
+  &:popover-open {
+    display: grid;
+    gap: var(--base);
+  }
+
+  .item { border-block-end-width: 0; }
+
+  @media (height <= 500px) {
+    inline-size: min(92vw, var(--base-x-60));
+    grid-auto-flow: column;
+    grid-template-rows: 1fr auto;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.account-said { padding: var(--base) var(--base-x-2); }

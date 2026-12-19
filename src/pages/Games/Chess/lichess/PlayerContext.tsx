@@ -26,7 +26,7 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   const navigate = useNavigate();
   const dispatchBanner = useBannerDispatch();
   const [signIn] = useState(() => playerSignIn(page));
-  const {signedIn, signingIn} = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
+  const {signedIn, signingIn, justSignedOut} = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
 
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
@@ -38,10 +38,17 @@ export const PlayerContext: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => comeBack(), [search]);
 
   const thePlayer = useMemo((): ThePlayer => ({
-    name: hydrated ? signedIn.map(({name}) => name) : nothing(),
+    signedIn: hydrated ? signedIn : nothing(),
     signingIn,
+    justSignedOut,
     leavesForLichess: keep => signIn.leaves({lichess, returnTo, from, keep})
-      .map(address => page.location.assign(address))
-  }), [from, hydrated, lichess, page, returnTo, signIn, signedIn, signingIn]);
+      .map(address => page.location.assign(address)),
+    signsOut: () => {
+      signIn.signsOut(lichess);
+    },
+    signsOutOfBoth: () => {
+      signIn.signsOut(lichess).onComplete(() => page.location.assign(`${lichess}/logout`));
+    }
+  }), [from, hydrated, justSignedOut, lichess, page, returnTo, signIn, signedIn, signingIn]);
   return <ThePlayer.Provider value={thePlayer}>{children}</ThePlayer.Provider>;
 };

@@ -3,7 +3,7 @@ import {test} from './__test_support/journey';
 import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
-import {chartsPage, recordPage, violationsOf} from './__test_support';
+import {chartsPage, recordPage, siteFrame, standInLichess, violationsOf} from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -32,6 +32,26 @@ for (const {name, path, ready, loaded} of pages) {
     expect(violationsOf(results)).toEqual([]);
   });
 }
+
+test('signing in and out with Lichess has no accessibility violations', async ({page, context}) => {
+  await standInLichess.answersFor(context, 'Ryan_D');
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  await page.getByRole('button', {name: 'Sign in'}).click();
+  await expect(page.getByRole('dialog', {name: 'Sign in'})).toBeVisible();
+
+  const dialog = await new AxeBuilder({page}).withTags(standards).analyze();
+
+  await page.getByRole('button', {name: 'Continue with Lichess'}).click();
+  await standInLichess.saysYes(page);
+  await page.getByRole('button', {name: 'Account, Ryan_D'}).click();
+  await expect(page.getByRole('button', {name: 'Sign out', exact: true})).toBeVisible();
+
+  const menu = await new AxeBuilder({page}).withTags(standards).analyze();
+
+  expect(violationsOf(dialog)).toEqual([]);
+  expect(violationsOf(menu)).toEqual([]);
+});
 
 test('the record has no accessibility violations with its folds open', async ({page}) => {
   const record = recordPage(page);

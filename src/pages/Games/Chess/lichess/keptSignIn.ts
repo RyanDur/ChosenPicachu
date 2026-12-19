@@ -6,6 +6,8 @@ type Shelf = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 type Browser = {readonly sessionStorage: Shelf; readonly localStorage: Shelf};
 
+export type KeptSignIn = SignedIn & {readonly kept: boolean};
+
 const name = 'lichess-sign-in';
 
 const written = schema.object({required: {token: schema.string, name: schema.string, ends: schema.number}});
@@ -15,11 +17,12 @@ const signInWritten = (text: string): Maybe<SignedIn> =>
     .map(parsed => maybe(written.decode(parsed)))
     .orElse(nothing());
 
-const readFrom = (browser: Browser, now: number): Maybe<SignedIn> =>
-  tryCatch(() => maybe(browser.sessionStorage.getItem(name)).or(() => maybe(browser.localStorage.getItem(name))),
-    () => undefined)
-    .orElse(nothing())
-    .mBind(signInWritten)
+const signInOn = (shelf: () => Shelf): Maybe<SignedIn> =>
+  tryCatch(() => maybe(shelf().getItem(name)), () => undefined).orElse(nothing()).mBind(signInWritten);
+
+const readFrom = (browser: Browser, now: number): Maybe<KeptSignIn> =>
+  signInOn(() => browser.sessionStorage).map((signedIn): KeptSignIn => ({...signedIn, kept: false}))
+    .or(() => signInOn(() => browser.localStorage).map((signedIn): KeptSignIn => ({...signedIn, kept: true})))
     .mBind(signedIn => maybe(signedIn.ends > now ? signedIn : undefined));
 
 const forgetIn = (browser: Browser): Result<void, 'blocked'> => tryCatch(() => {
