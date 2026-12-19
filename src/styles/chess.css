@@ -52,6 +52,11 @@
     rgb(from var(--white) r g b / 0) 32%, rgb(from var(--black) r g b / 0.18) 100%), var(--board-frame);
   --board-frame-shadow: inset 0 1px 0 rgb(from var(--white) r g b / 0.22),
     inset 0 -2px 0 rgb(from var(--black) r g b / 0.4), 0 10px 22px rgb(from var(--board-frame) r g b / 0.35);
+
+  --board-chrome: 26.8rem;
+  --board-down: max(21.6rem, 100dvh - var(--board-chrome));
+
+  @media (--short-landscape) { --board-chrome: 7.6rem; }
 }
 
 .club-filled {

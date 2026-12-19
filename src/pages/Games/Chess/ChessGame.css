@@ -1,12 +1,11 @@
 .chess-game {
-  --board-chrome: 26.8rem;
-  --board-down: max(21.6rem, 100dvh - var(--board-chrome));
   --board-with-details: min(64rem, var(--board-down));
   --flank: 1fr;
   --spread: 0fr;
+  --middle: minmax(0, max-content);
   --board-tracks:
     [board-start] minmax(0, var(--spread))
-    [middle-start] minmax(0, max-content)
+    [middle-start] var(--middle)
     [middle-end] minmax(0, var(--spread)) [board-end];
 
   margin: var(--base-x-2) var(--base-x-2) 0;
@@ -83,18 +82,15 @@
     .pushed-last & .moves-card { transition: visibility 0.3s; }
   }
 
-  @media (--phone-sideways), (orientation: landscape) and (height <= 500px) {
-    --board-chrome: 7.6rem;
+  @media (--short-landscape) {
     --beside: var(--base-x-2);
     --narrowest-card: 27rem;
     --board-and-card: calc(100cqw - var(--base-x-2) * 2 - var(--beside));
     --board-with-details: max(21.6rem, min(64rem, var(--board-down), var(--board-and-card) - var(--narrowest-card)));
     --card-room: calc(var(--board-and-card) - var(--board-with-details));
-    --card-track: minmax(0, 1fr);
+    --middle: max-content;
 
-    grid-template-columns: var(--board-tracks) var(--card-track);
-
-    &.moves-card-away { --card-track: minmax(0, 0fr); }
+    grid-template-columns: var(--board-tracks) minmax(0, var(--card-track));
 
     .moves-card {
       grid-row: 2;
