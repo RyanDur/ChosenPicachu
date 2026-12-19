@@ -1,0 +1,9 @@
+import {DataRouter, Location} from 'react-router';
+
+export type Settled = (location: Location) => boolean;
+
+// the router moves on before React draws it, so only the router knows whether a drawing is still where the reader is
+export const settledIn = (router: DataRouter): Settled => ({key}) => {
+  const {location, navigation} = router.state;
+  return navigation.state === 'idle' && location.key === key;
+};

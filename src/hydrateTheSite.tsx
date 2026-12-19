@@ -1,7 +1,8 @@
-import {FC, startTransition, useCallback, useEffect, useState} from 'react';
+import {FC, startTransition, useCallback, useEffect, useMemo, useState} from 'react';
 import {createRoot, hydrateRoot} from 'react-dom/client';
 import {DataRouter, NavigationType, RouterProvider} from 'react-router';
 import {Arrival, arrival, ArrivalDrawn} from '@navigation/arrival';
+import {SettledAt, settledIn} from '@navigation/settled';
 import {redraw} from '@navigation';
 import {PageFocus, PagePaints, popovers, PushedLast, ThePage} from '@page';
 import {galleryForms} from '@pages/Gallery';
@@ -20,6 +21,7 @@ const logError = (error: unknown): void => console.error(error);
 
 const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
   const [pushedLast, notePush] = useState(false);
+  const settledAt = useMemo(() => settledIn(router), [router]);
   useEffect(() => arrived.follow(router), [arrived, router]);
   const noteTheMove = useCallback(() => notePush(pushedLastAfter[router.state.historyAction]), [router]);
   const drawAtOnce = useCallback((drawTheMove: () => unknown) => redraw.atOnce(() => {
@@ -31,7 +33,9 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
     <PageFocus.Provider value={pageHasFocus}>
       <PagePaints.Provider value={window}>
         <ThePage.Provider value={window}>
-          <RouterProvider router={router} flushSync={drawAtOnce} onError={logError}/>
+          <SettledAt.Provider value={settledAt}>
+            <RouterProvider router={router} flushSync={drawAtOnce} onError={logError}/>
+          </SettledAt.Provider>
         </ThePage.Provider>
       </PagePaints.Provider>
     </PageFocus.Provider>
