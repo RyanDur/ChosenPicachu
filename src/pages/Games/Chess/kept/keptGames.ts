@@ -4,7 +4,7 @@ import {Game, squares} from '../model';
 
 export type KeptGame = Pick<Game, 'moves' | 'ending'> & {readonly id: string; readonly lastPlayed: number};
 
-export type NotKept = 'blocked' | 'full';
+export type NotKept = 'blocked' | 'full' | 'removed';
 
 export type Shelf = {readonly games: readonly KeptGame[]; readonly unreadable: readonly string[]};
 

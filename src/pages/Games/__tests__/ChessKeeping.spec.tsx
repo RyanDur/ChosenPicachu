@@ -1,4 +1,4 @@
-import {render, waitFor} from '@testing-library/react';
+import {render, screen, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {Page, ThePage} from '@page';
 import {appAddress} from '@__test_support/address';
@@ -51,6 +51,9 @@ const goBackInAGameNotKept = async (): Promise<void> => {
   await waitFor(() => expect(chessReplay.address()).toBe('?games-board=new&games-move=1'));
 };
 
+const removedElsewhere = (): void =>
+  kept().forEach(({id}) => window.localStorage.removeItem(keptGames.keyOf(id)));
+
 describe('keeping a chess game', () => {
   afterEach(() => {
     vi.useRealTimers();
@@ -80,6 +83,17 @@ describe('keeping a chess game', () => {
     await whitePlays();
 
     expect(await chessBoard.square('e4')).toHaveFocus();
+  });
+
+  test('should take the players to the dashboard when they play on in a game that was removed', async () => {
+    openAChessGame();
+    await whitePlays();
+    window.localStorage.clear();
+
+    await blackAnswers();
+
+    expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
+    expect(kept()).toEqual([]);
   });
 
   test('should not keep a game with no move played', async () => {
@@ -224,6 +238,20 @@ describe('keeping a chess game', () => {
 
     expect(await chessBoard.heard()).toBe('Black resigned. White wins. ' +
       'This browser has no more room, so moves from here on are not kept. You can play on.');
+  });
+
+  test('should say nothing about a full browser once the game it stopped keeping is removed', async () => {
+    openAChessGame();
+    await whitePlays();
+    fillTheRoomLeft();
+    await blackAnswers();
+
+    removedElsewhere();
+    await chessBoard.press('d2');
+    await chessBoard.press('d4');
+
+    expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
+    expect(screen.queryByText(/This browser has no more room/)).not.toBeInTheDocument();
   });
 
   test('should tell a screen reader once, after the first move that is not kept', async () => {
