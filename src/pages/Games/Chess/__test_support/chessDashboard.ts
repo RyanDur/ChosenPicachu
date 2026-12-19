@@ -1,6 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {empty} from '@ryandur/sand';
+import {not} from '@ryandur/sand';
 
 const boards = async (): Promise<HTMLElement> => screen.findByRole('list', {name: 'Boards'});
 
@@ -28,7 +28,7 @@ const tagsOfTheFirst = async (): Promise<(string | null)[]> =>
   within(within((await cards())[0]).getByRole('list', {name: 'How this game was set up'})).getAllByRole('listitem')
     .map(tag => tag.textContent);
 
-const hasNoBoards = (): boolean => empty(screen.queryAllByRole('list', {name: 'Boards'}));
+const hasNoBoards = (): boolean => not(screen.queryAllByRole('list', {name: 'Boards'}).length);
 
 export const chessDashboard = {part, says, starts, cards, pictures, continuesTheFirst, viewsTheFirst, tagsOfTheFirst,
   hasNoBoards};
