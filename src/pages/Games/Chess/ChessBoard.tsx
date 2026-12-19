@@ -48,7 +48,7 @@ export const ChessBoard: FC = () => {
           square === played.picked ? 'picked-ringed' : '')}
         tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()}
         onFocus={() => placeMoved(square)} onClick={event => {
-          dispatch(game.pressed(played, square));
+          dispatch(game.pressed(square));
           event.currentTarget.focus();
         }}>
         {onTheSquare.whenOccupied(piece =>

@@ -7,20 +7,24 @@ import {Move, OnASquare, Position, position} from './position';
 export type Game = {readonly place: Square; readonly moves: readonly Move[]; readonly picked?: Square};
 
 type PlaceMoved = {readonly type: 'placeMoved'; readonly to: Square};
+type Pressed = {readonly type: 'pressed'; readonly square: Square};
 type Picked = {readonly type: 'picked'; readonly square: Square};
 type Put = {readonly type: 'put'; readonly move: Move};
 type LetGo = {readonly type: 'letGo'};
 
-export type GameAction = PlaceMoved | Picked | Put | LetGo;
+export type GameAction = PlaceMoved | Pressed | LetGo;
+
+type Change = Exclude<GameAction, Pressed> | Picked | Put;
 
 const start: Game = {place: 'e2', moves: []};
 
 const placeMoved = (to: Square): PlaceMoved => ({type: 'placeMoved', to});
+const pressed = (square: Square): Pressed => ({type: 'pressed', square});
 const picked = (square: Square): Picked => ({type: 'picked', square});
 const put = (move: Move): Put => ({type: 'put', move});
 const letGo = (): LetGo => ({type: 'letGo'});
 
-const reduce = (played: Game, action: GameAction): Game => unions.caseOf(action, 'type', {
+const changed = (played: Game, change: Change): Game => unions.caseOf(change, 'type', {
   placeMoved: ({to}): Game => ({...played, place: to}),
   picked: ({square}): Game => ({...played, place: square, picked: square}),
   put: ({move}): Game => ({place: move.to, moves: [...played.moves, move]}),
@@ -39,18 +43,21 @@ const sideOn = (placed: Position, square: Square): Maybe<Side> =>
 const sameSide = (placed: Position, one: Square, other: Square): boolean =>
   sideOn(placed, one).and(sideOn(placed, other)).map(([first, second]) => first === second).orElse(false);
 
-const pressedHolding = (placed: Position, from: Square, square: Square): GameAction => {
+const pressedHolding = (placed: Position, from: Square, square: Square): Change => {
   if (square === from) return letGo();
   return sameSide(placed, from, square) ? picked(square) : put({from, to: square});
 };
 
-const pressed = (played: Game, square: Square): GameAction => {
+const whatAPressDoes = (played: Game, square: Square): Change => {
   const placed = positionOf(played);
   return maybe(played.picked).either(
     from => pressedHolding(placed, from, square),
     () => sideOn(placed, square).map(side => side === turn(played)).orElse(false) ? picked(square) : placeMoved(square)
   );
 };
+
+const reduce = (played: Game, action: GameAction): Game =>
+  changed(played, action.type === 'pressed' ? whatAPressDoes(played, action.square) : action);
 
 const on = (played: Game, square: Square): OnASquare => {
   const onTheSquare = position.on(positionOf(played), square);
