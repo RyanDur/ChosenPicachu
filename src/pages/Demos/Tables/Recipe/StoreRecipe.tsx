@@ -204,13 +204,17 @@ const WhoSubscribes: FC = () => {
           <Says>You never touch the page’s elements yourself. You only dispatch what happened.</Says>
         </>,
         vanilla: () => <>
-          <Says>The page subscribes once, and listens to what the table raises.</Says>
-          <Says>Three listeners take the events the table
-            raises, <code className="monospaced">column-moved</code>, <code className="monospaced">row-moved</code> and <code className="monospaced">sorted</code>, each dispatched into the arrangement; the one subscription calls <code className="monospaced">reconcile</code> whenever the store changes, and <code className="monospaced">reconcile</code> moves the real cells, touching only the ones whose place changed.</Says>
-          <Says>Two more listeners carry the column order across the frame’s edge. One hears the order the page outside
-            the frame gives, applies it and says it’s ready. The other hears <code
-            className="monospaced">column-landed</code> and posts the new order out, so the outer page can write it into
-            the address.</Says>
+          <Says>The page subscribes to the store, and listens to what the table raises.</Says>
+          <Says>Three listeners dispatch what the trader did into the arrangement, one each
+            for <code className="monospaced">column-moved</code>, <code
+            className="monospaced">row-moved</code> and <code className="monospaced">sorted</code>. One subscription
+            calls <code className="monospaced">reconcile</code> whenever the store changes, and <code
+            className="monospaced">reconcile</code> moves the real cells, touching only the ones whose place
+            changed.</Says>
+          <Says>More listeners carry the trader’s choices across the frame’s edge. For the column order, one hears the
+            order the page outside the frame gives, applies it and says it’s ready. Another hears <code
+            className="monospaced">column-landed</code> and posts the new order out, so the outer page can write it
+            into the address. The row order, the sort and the widths have listeners of their own.</Says>
           <Says>A listener on the hand, which the code names dress, adds and removes the carried cells’ classes and
             custom properties, sets the widths, writes the move report, and tells the page what the table holds.</Says>
           <Says>The store gives every listener the state before the change and a way to read the state now. The page’s
