@@ -17,12 +17,14 @@ export type KeptShelf = {
 const holds = ({games, unreadable}: Shelf, id: string): boolean =>
   games.some(game => game.id === id) || unreadable.includes(id);
 
+type ShelfRead = Result<Shelf, StorageRefusal>;
+
 export const keptShelf = (page: Page): KeptShelf => {
-  const read = (): Result<Shelf, StorageRefusal> => keptGames.readFrom(page);
-  const shelf = store<Result<Shelf, StorageRefusal>, void>({slice: {initial: read(), reduce: read}});
+  const read = (): ShelfRead => keptGames.readFrom(page);
+  const shelf = store<ShelfRead, ShelfRead>({slice: {initial: read(), reduce: (_, found) => found}});
   const wasRemovedElsewhere = (id: string): boolean => shelf.state.map(listed => holds(listed, id)).orElse(false)
     && read().map(there => not(holds(there, id))).orElse(false);
-  const readAgain = (): void => shelf.dispatch();
+  const readAgain = (): void => shelf.dispatch(read());
   return {
     subscribe: changed => {
       const stopHearing = shelf.subscribe(() => changed());
