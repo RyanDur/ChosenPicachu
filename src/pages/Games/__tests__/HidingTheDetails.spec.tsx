@@ -1,0 +1,130 @@
+import {render, screen} from '@testing-library/react';
+import {Paths} from '@navigation';
+import {TestApp} from '@__test_support/TestApp';
+import {appAddress} from '@__test_support/address';
+import {Page, ThePage} from '@page';
+import {GamesPage} from '../GamesPage';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {chessDetails} from '../Chess/__test_support/chessDetails';
+
+const blockedPage: Page = {
+  addEventListener: () => undefined,
+  removeEventListener: () => undefined,
+  origin: '',
+  location: {search: ''},
+  get localStorage(): Storage {
+    throw new DOMException('The operation is insecure.', 'SecurityError');
+  }
+};
+
+const open = (query: string): void => {
+  render(<TestApp at={`${Paths.games}${query}`}/>);
+};
+
+const openWithStorageBlocked = (): void => {
+  render(<TestApp at={`${Paths.games}?games-board=new`}>
+    <ThePage.Provider value={blockedPage}><GamesPage/></ThePage.Provider>
+  </TestApp>);
+};
+
+const whitePlays = async (): Promise<void> => {
+  await chessBoard.press('e2');
+  await chessBoard.press('e4');
+};
+
+describe('hiding the details of a chess game', () => {
+  afterEach(() => window.localStorage.clear());
+
+  test('should offer to hide the details, said as expanded, beside a game', async () => {
+    open('?games-board=new');
+
+    expect(await chessDetails.hideButton()).toBeVisible();
+  });
+
+  test('should say the button controls the Moves card', async () => {
+    open('?games-board=new');
+
+    expect(await chessDetails.panelControlled()).toBe(await screen.findByRole('region', {name: 'Moves'}));
+  });
+
+  test('should offer to show the details, with the focus still there, once they are hidden', async () => {
+    open('?games-board=new');
+
+    await chessDetails.hides();
+
+    expect(await chessDetails.showButton()).toHaveFocus();
+  });
+
+  test('should offer to hide the details again once they are shown', async () => {
+    open('?games-board=new&games-details=hidden');
+
+    await chessDetails.shows();
+
+    expect(await chessDetails.hideButton()).toHaveFocus();
+  });
+
+  test('should write the choice to the address', async () => {
+    open('?games-board=new');
+
+    await chessDetails.hides();
+
+    expect(appAddress.shown()).toContain('games-details=hidden');
+  });
+
+  test('should open a game with its details hidden when the address says so', async () => {
+    open('?games-board=new&games-details=hidden');
+
+    expect(await chessDetails.showButton()).toBeVisible();
+  });
+
+  test('should still tell a screen reader each move while the details are hidden', async () => {
+    open('?games-board=new&games-details=hidden');
+
+    await whitePlays();
+
+    expect(await chessBoard.heard()).toBe('White pawn, e2 to e4. Black to move');
+  });
+
+  test('should tell a screen reader of a move outside the card that hides', async () => {
+    open('?games-board=new');
+
+    expect(await chessDetails.panelControlled()).not.toContainElement(
+      await screen.findByText('White to move', {selector: 'output'})
+    );
+  });
+
+  test('should keep a piece picked up when the details are hidden before the first move', async () => {
+    open('?games-board=new');
+    await chessBoard.press('e2');
+
+    await chessDetails.hides();
+
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn, picked up');
+  });
+
+  test('should play on in a game the browser does not keep when the details are hidden', async () => {
+    openWithStorageBlocked();
+    await whitePlays();
+
+    await chessDetails.hides();
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+  });
+
+  test('should not offer to hide anything on the dashboard', async () => {
+    open('?games-details=hidden');
+
+    await chessDashboard.says('Two players at this screen');
+
+    expect(chessDetails.offered()).toEqual([]);
+  });
+
+  test('should open the next game the way the player left the last one', async () => {
+    open('?games-details=hidden');
+
+    await chessDashboard.starts();
+
+    expect(await chessDetails.showButton()).toBeVisible();
+  });
+});

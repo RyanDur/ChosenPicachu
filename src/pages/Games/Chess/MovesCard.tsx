@@ -4,6 +4,7 @@ import {usePagePaints} from '@page';
 import {BackThroughTheGame} from './BackThroughTheGame';
 import {useChessGame} from './Context';
 import {GameMenu} from './GameMenu';
+import {movesCardId} from './movesCardId';
 import {movesInTheList} from './movesInTheList';
 import {MovesSoFar} from './MovesSoFar';
 import './MovesCard.css';
@@ -17,8 +18,8 @@ export const MovesCard: FC = () => {
       .map(({value}) =>
         paints.requestAnimationFrame(() => movesInTheList.bringsIntoView(card, Number(value))));
   };
-  return <section className="moves-card card club-outlined rounded-corners" aria-labelledby="chess-moves-name"
-    onClick={followsTheStep} onChange={followsTheStep}>
+  return <section id={movesCardId} className="moves-card card club-outlined rounded-corners"
+    aria-labelledby="chess-moves-name" onClick={followsTheStep} onChange={followsTheStep}>
     <header className="moves-card-head">
       <h3><span id="chess-moves-name" className="serif sub-title bold">Moves</span>{reading.hasEnded() &&
         <> <span className="paragraph muted-ink">{moveShown} of {played.moves.length}</span></>}</h3>

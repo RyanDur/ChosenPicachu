@@ -6,6 +6,8 @@ const boardParam = {'games-board': schema.string};
 
 const moveParam = {'games-move': numberParam};
 
+const detailsParam = {'games-details': schema.literalUnion('shown', 'hidden')};
+
 const playHeading = 'chess-play';
 
 const gameRegion = 'chess-game';
@@ -13,6 +15,7 @@ const gameRegion = 'chess-game';
 export const chessPlaces = {
   boardParam,
   moveParam,
+  detailsParam,
   moveNames: Object.keys(moveParam),
   gameNames: Object.keys({...boardParam, ...moveParam}),
   newGame: 'new',

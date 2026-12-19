@@ -4,6 +4,14 @@
   padding-block-end: var(--base-x-2);
 
   .chess-club-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     padding: var(--base-x-1_5) var(--base-x-3);
+  }
+
+  .chess-details-fold {
+    margin-block: calc(var(--base-x-1_5) * -1);
+    padding: var(--base-x-0_5) var(--base-x-1_75);
   }
 }
