@@ -14,7 +14,8 @@ type PromotionChoiceProps = {
 export const PromotionChoice: FC<PromotionChoiceProps> = ({id, onClose}) => {
   const {dispatch} = useChessGame();
   const asked = `${id}-asked`;
-  return <Modal id={id} className={classes.of('chess-promotion-panel', chessQuestionLook)} aria-labelledby={asked} onClose={onClose}>
+  return <Modal id={id} className={classes.of('chess-promotion-panel', chessQuestionLook)} aria-labelledby={asked}
+    onClose={onClose}>
     <fieldset className="chess-promotions borderless">
       <legend className="chess-promotions-asked">
         <h2 className="serif sub-title bold" id={asked}>The pawn becomes a</h2>
