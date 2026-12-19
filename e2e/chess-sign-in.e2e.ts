@@ -1,8 +1,6 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessMoves, openAChessGame, siteFrame, standInLichess} from './__test_support';
-
-const board = (page: Page) => page.getByRole('group', {name: 'The board'});
+import {chessGame, chessMoves, openAChessGame, siteFrame, standInLichess} from './__test_support';
 
 const opener = (page: Page) => page.getByRole('button', {name: 'Sign in'});
 
@@ -47,7 +45,7 @@ test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
 test('a player signs in and is back at the game they left', async ({page}) => {
   await openAChessGame(page);
-  await chessMoves.pressed(board(page), /^e2,/, /^e4,/);
+  await chessMoves.pressed(chessGame.board(page), /^e2,/, /^e4,/);
   await expect(page).not.toHaveURL(/games-board=new/);
   const left = page.url();
 
@@ -56,7 +54,7 @@ test('a player signs in and is back at the game they left', async ({page}) => {
 
   await expect(account(page)).toBeVisible();
   await expect(page).toHaveURL(left);
-  await expect(board(page).getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
+  await expect(chessGame.board(page).getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
 });
 
 test('a player who did not ask to be kept is signed out in a new tab', async ({page, context}) => {
