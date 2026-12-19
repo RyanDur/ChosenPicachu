@@ -77,6 +77,14 @@
 
 .club-ruled-below { border-block-end: var(--hairline) solid var(--club); }
 
+.club-stroked {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: var(--hairline-x-2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .club-linked {
   color: var(--club);
   text-decoration: underline;
