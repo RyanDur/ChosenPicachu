@@ -20,6 +20,7 @@ import rowHeaderLookSource from './Builds/StillTable/rowHeaderLook.ts?sample';
 import numberCellLookSource from './Builds/StillTable/numberCellLook.ts?sample';
 import stillHtml from './Builds/StillTable/Vanilla/still-table.html?sample';
 import stillCss from './Builds/still-table.css?sample';
+import tableRoomCss from './table-room.css?sample';
 import surfaceCssPath from '../../../styles/surface.css?path';
 import snapshotPath from './Builds/StillTable/snapshot.ts?path';
 import fillSource from './Builds/StillTable/Vanilla/fill.ts?sample';
@@ -197,6 +198,7 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(stillCss, '  .cell {', 'text-align: left;'), lines.plain('}'), lines.blank,
+      ...carve.between(tableRoomCss, '.table-room {', '}'), lines.blank,
       ...carve.between(stillCss, '@container table-room (width <= 600px)', '    }'), lines.plain('}')
     ]}/></PieceCode>
     <PieceNote when="Never changes.">Where the words sit in each cell: the room around them, the height of the header
@@ -267,12 +269,12 @@ const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, headerCellLookSource.path, rowHeaderLookSource.path, numberCellLookSource.path,
     snapshotHookSource.path, ...fetchCode, numberSetsPath, stillTableInItsWorldPath, marketRefusalPath,
     columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath, stillTableAsChosenPath, useChosenForTheTablePath,
-    stillCss.path, stillPartCssPath, surfaceCssPath],
+    stillCss.path, tableRoomCss.path, stillPartCssPath, surfaceCssPath],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
     marketRefusalPath, shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, theReadersChoicesPath,
     stillTableAsChosenPath, useChosenForTheTablePath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
-    readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, stillPartCssPath,
-    surfaceCssPath]
+    readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotPath, stillCss.path, tableRoomCss.path,
+    stillPartCssPath, surfaceCssPath]
 };
 
 const TheCode: FC = () => {
