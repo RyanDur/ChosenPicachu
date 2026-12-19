@@ -306,6 +306,109 @@ describe('the chess board', () => {
     expect(await chessBoard.square('c7')).toHaveFocus();
   });
 
+  test('should offer a draw, White’s resigning and starting again on White’s move', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'White resigns', 'Start again']);
+  });
+
+  test('should offer Black’s resigning on Black’s move', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+    await chessBoard.press('e4');
+
+    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'Black resigns', 'Start again']);
+  });
+
+  test('should say who resigned and who wins', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+    await chessBoard.press('e4');
+
+    await chessBoard.chooseFromTheMenu('Black resigns');
+
+    expect(await chessBoard.resultSaid('Black resigned. White wins.')).toBeVisible();
+  });
+
+  test('should say that the players agreed a draw', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    await chessBoard.chooseFromTheMenu('Agree a draw');
+
+    expect(await chessBoard.resultSaid('The players agreed a draw.')).toBeVisible();
+  });
+
+  test('should tell a screen reader the result alone', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+    await chessBoard.press('e4');
+
+    await chessBoard.chooseFromTheMenu('Black resigns');
+
+    expect(await chessBoard.heard()).toBe('Black resigned. White wins.');
+  });
+
+  test('should mark neither side to move once the game has ended', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    await chessBoard.chooseFromTheMenu('White resigns');
+
+    expect(await chessBoard.sidesMarkedToMove()).toEqual([]);
+  });
+
+  test('should pick nothing up once the game has ended', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.chooseFromTheMenu('White resigns');
+
+    await chessBoard.press('e2');
+
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
+  });
+
+  test('should say that a square does nothing once the game has ended', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    await chessBoard.chooseFromTheMenu('White resigns');
+
+    expect(await chessBoard.square('e2')).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should not say that a square does nothing while the game is on', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    expect(await chessBoard.square('e2')).not.toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should still step between squares once the game has ended', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.chooseFromTheMenu('White resigns');
+    await chessBoard.press('e2');
+
+    await chessBoard.step('ArrowRight');
+
+    expect(await chessBoard.square('e3')).toHaveFocus();
+  });
+
+  test('should offer only starting again once the game has ended', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    await chessBoard.chooseFromTheMenu('Agree a draw');
+
+    expect(await chessBoard.menuOffers()).toEqual(['Start again']);
+  });
+
+  test('should start again without asking once the game has ended', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+    await chessBoard.press('e4');
+    await chessBoard.chooseFromTheMenu('Agree a draw');
+
+    await chessBoard.chooseStartAgain();
+
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
+    expect(chessBoard.questionIfAny()).not.toBeInTheDocument();
+  });
+
   test('should keep the tab stop on the square the reader moved to', async () => {
     render(<TestApp at={Paths.games}/>);
     await chessBoard.tabInto();

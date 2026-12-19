@@ -19,4 +19,8 @@ const sideNames: Readonly<Record<Side, string>> = {white: 'White', black: 'Black
 
 const sideNamed = (side: Side): string => sideNames[side];
 
-export const pieces = {glyphOf, named, sideNamed};
+const otherSides: Readonly<Record<Side, Side>> = {white: 'black', black: 'white'};
+
+const otherSide = (side: Side): Side => otherSides[side];
+
+export const pieces = {glyphOf, named, sideNamed, otherSide};

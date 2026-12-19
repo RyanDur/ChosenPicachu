@@ -24,6 +24,7 @@ const buttonOn = (board: HTMLFieldSetElement, square: Square): Maybe<HTMLButtonE
 export const ChessBoard: FC = () => {
   const {played, dispatch} = useChessGame();
   const {place} = played;
+  const ended = game.hasEnded(played);
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
     if (event.key === 'Escape') dispatch(game.letGo());
@@ -38,7 +39,9 @@ export const ChessBoard: FC = () => {
     aria-describedby="chess-board-keys">
     <legend className="off-screen">The board</legend>
     <p className="off-screen" id="chess-board-keys">
-      Arrow keys move between squares, Enter picks up a piece or puts it down, Escape lets go of it.
+      {ended
+        ? 'Arrow keys move between squares.'
+        : 'Arrow keys move between squares, Enter picks up a piece or puts it down, Escape lets go of it.'}
     </p>
     {squares.inOrder.map(square => {
       const onTheSquare = game.on(played, square);
@@ -46,7 +49,7 @@ export const ChessBoard: FC = () => {
       return <button type="button" key={square}
         className={classes.of('chess-square borderless wood-focus-ringed', shadeLook[squares.shadeOf(square)],
           square === played.picked ? 'picked-ringed' : '')}
-        tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()}
+        tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={ended}
         onFocus={() => placeMoved(square)} onClick={event => {
           dispatch(game.pressed(square));
           event.currentTarget.focus();

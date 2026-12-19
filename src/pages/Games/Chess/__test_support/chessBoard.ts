@@ -73,12 +73,21 @@ const pressAndSlideOff = async (name: string): Promise<void> => {
   await userEvent.pointer({keys: '[/MouseLeft]', target: await found()});
 };
 
-const chooseStartAgain = async (): Promise<void> => {
+const menuItems = async (): Promise<HTMLElement[]> =>
+  within(within(await gameFound()).getByLabelText('Game')).getAllByRole('button', {hidden: true});
+
+const menuOffers = async (): Promise<(string | null)[]> => (await menuItems()).map(item => item.textContent);
+
+const chooseFromTheMenu = async (choice: string): Promise<void> => {
   const played = within(await gameFound());
   await userEvent.click(played.getByRole('button', {name: 'Game'}));
   const menu = within(played.getByLabelText('Game'));
-  await userEvent.click(menu.getByRole('button', {name: 'Start again', hidden: true}));
+  await userEvent.click(menu.getByRole('button', {name: choice, hidden: true}));
 };
+
+const chooseStartAgain = (): Promise<void> => chooseFromTheMenu('Start again');
+
+const resultSaid = async (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'p'});
 
 const questionIfAny = (): HTMLElement | null => screen.queryByRole('dialog', {name: 'Start again?'});
 
@@ -94,6 +103,6 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
-  chooseStartAgain, questionIfAny, question, answer,
+  menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, questionIfAny, question, answer,
   tabInto, step, stepHolding, enter, escape, press, pressAndSlideOff, tabOut, tabBack
 };
