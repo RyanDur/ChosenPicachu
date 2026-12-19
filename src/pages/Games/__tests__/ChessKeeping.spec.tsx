@@ -1,35 +1,17 @@
-import {render, waitFor} from '@testing-library/react';
+import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
-import {Page, ThePage} from '@page';
 import {appAddress} from '@__test_support/address';
-import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support/site';
-import {GamesPage} from '../GamesPage';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
 import {openAChessGame} from '../Chess/__test_support/openAChessGame';
 import {fillTheRoomLeft} from '../Chess/__test_support/fillTheRoomLeft';
+import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
 import {keptGames, KeptGame} from '../Chess/kept';
 
 const kept = (): readonly KeptGame[] =>
   keptGames.readFrom(window).map(({games}) => games).orElse([]);
-
-const blockedPage: Page = {
-  addEventListener: () => undefined,
-  removeEventListener: () => undefined,
-  origin: '',
-  location: {search: ''},
-  get localStorage(): Storage {
-    throw new DOMException('The operation is insecure.', 'SecurityError');
-  }
-};
-
-const openWithStorageBlocked = (address = `${Paths.games}?games-board=new`): void => {
-  render(<TestApp at={address} cameFrom={Paths.home}>
-    <ThePage.Provider value={blockedPage}><GamesPage/></ThePage.Provider>
-  </TestApp>);
-};
 
 const whitePlays = async (): Promise<void> => {
   await chessBoard.press('e2');
