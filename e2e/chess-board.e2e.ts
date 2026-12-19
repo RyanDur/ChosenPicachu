@@ -303,3 +303,24 @@ test('a player whose rook is blocked reads how a rook moves, and still holds it'
   await expect(game.getByRole('button', {name: 'a1, white rook, picked up'})).toBeVisible();
   await expect(game.getByRole('button', {name: 'a3, empty'})).toBeVisible();
 });
+
+test('a player who picks up a rook sees where it can go, and takes a piece it can reach', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const board = page.getByRole('group', {name: 'The board'});
+  await board.getByRole('button', {name: 'a2, white pawn'}).click();
+  await board.getByRole('button', {name: 'a4, empty'}).click();
+  await board.getByRole('button', {name: 'b7, black pawn'}).click();
+  await board.getByRole('button', {name: 'b5, empty'}).click();
+  await board.getByRole('button', {name: 'a4, white pawn'}).click();
+  await board.getByRole('button', {name: 'b5, black pawn'}).click();
+  await board.getByRole('button', {name: 'e7, black pawn'}).click();
+  await board.getByRole('button', {name: 'e5, empty'}).click();
+
+  await board.getByRole('button', {name: 'a1, white rook'}).click();
+
+  await expect(board.getByRole('button', {name: /your piece can move here$/})).toHaveCount(5);
+  await board.getByRole('button', {name: 'a7, black pawn, your piece can take here'}).click();
+  await expect(board.getByRole('button', {name: 'a7, white rook'})).toBeVisible();
+  await expect(board.getByRole('button', {name: /your piece can/})).toHaveCount(0);
+});
