@@ -17,13 +17,16 @@ const closesOnTheVeil = (event: MouseEvent<HTMLDialogElement>) => {
 type ModalProps = PropsWithChildren<PropsWithClassName<{
   id: string;
   'aria-labelledby': string;
+  'aria-describedby'?: string;
   onToggle?: (event: SyntheticEvent<HTMLDialogElement>) => void;
 }>>;
 
 const closesInPlaceWhenRemoved = (dialog: HTMLDialogElement) => () => dialog.close();
 
-export const Modal: FC<ModalProps> = ({id, 'aria-labelledby': ariaLabelledBy, className, onToggle, children}) =>
+export const Modal: FC<ModalProps> = ({
+  id, 'aria-labelledby': ariaLabelledBy, 'aria-describedby': ariaDescribedBy, className, onToggle, children
+}) =>
   <dialog id={id} ref={closesInPlaceWhenRemoved} className={className} closedby="any" aria-labelledby={ariaLabelledBy}
-    onClick={closesOnTheVeil} onToggle={onToggle}>
+    aria-describedby={ariaDescribedBy} onClick={closesOnTheVeil} onToggle={onToggle}>
     {children}
   </dialog>;
