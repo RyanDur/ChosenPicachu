@@ -54,6 +54,11 @@
   color: var(--club-ink);
 }
 
+.club-ink-filled {
+  background: var(--club-ink);
+  color: var(--white);
+}
+
 .club-outlined { border: var(--hairline) solid var(--club-rule); }
 
 .club-ruled-below { border-block-end: var(--hairline) solid var(--club); }
