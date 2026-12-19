@@ -67,10 +67,16 @@ const dialog = (): HTMLElement => screen.getByRole('dialog', {name: 'Sign in'});
 
 const opens = async (): Promise<void> => userEvent.click(await opener());
 
-const asksToBeKept = async (): Promise<void> =>
-  userEvent.click(within(dialog()).getByRole('checkbox', {name: 'Keep me signed in on this computer'}));
+const keptBox = (): HTMLElement =>
+  within(dialog()).getByRole('checkbox', {name: 'Keep me signed in on this computer'});
 
-const keptBox = (): HTMLElement => within(dialog()).getByRole('checkbox');
+const pressesTheKeptBox = async (): Promise<void> => userEvent.click(keptBox());
+
+const cancels = async (): Promise<void> =>
+  userEvent.click(within(dialog()).getByRole('button', {name: 'Cancel'}));
+
+const whatLichessWillAsk = (): HTMLElement | null =>
+  within(dialog()).queryByText('Lichess will ask whether this site may play games for you.');
 
 const goesOn = async (): Promise<void> =>
   userEvent.click(within(dialog()).getByRole('button', {name: 'Continue with Lichess'}));
@@ -78,7 +84,7 @@ const goesOn = async (): Promise<void> =>
 const leaves = async (at: string, keep = false): Promise<URL> => {
   const {leftFor, closes} = gamesAt(at);
   await opens();
-  if (keep) await asksToBeKept();
+  if (keep) await pressesTheKeptBox();
   await goesOn();
   await waitFor(() => expect(leftFor).toHaveLength(1));
   closes();
@@ -128,7 +134,8 @@ const chooses = async (words: string): Promise<void> =>
 export const signIn = {
   gamesAt, keepsNothing: refusingStorage.browser, keepsOnlyForTheTab,
   answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
-  isOutOfReach, opener, opens, asksToBeKept, dialog, keptBox, goesOn, leaves, comesBack,
+  isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack,
+  asksToBeKept: pressesTheKeptBox, asksNotToBeKept: pressesTheKeptBox, cancels, whatLichessWillAsk,
   signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab,
   opensTheAccount,
   signsOut: (): Promise<void> => chooses('Sign out'),
