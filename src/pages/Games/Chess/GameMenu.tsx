@@ -17,7 +17,7 @@ const closesItsMenu = ({currentTarget: chosen}: MouseEvent<HTMLButtonElement>): 
 };
 
 export const GameMenu: FC = () => {
-  const {played, dispatch} = useChessGame();
+  const {played, reading, dispatch} = useChessGame();
   const plays = (action: GameAction) => (event: MouseEvent<HTMLButtonElement>): void => {
     closesItsMenu(event);
     dispatch(action);
@@ -26,7 +26,7 @@ export const GameMenu: FC = () => {
     <button type="button" className="chess-menu-opener card hairline-outline rounded-corners paragraph bold attentive reachable"
       popoverTarget={menuId}>Game<span className="chess-menu-arrow" aria-hidden="true">▾</span></button>
     <Menu id={menuId} tabIndex={-1} popover="auto" className="card rounded-corners lifted" aria-label="Game">
-      {not(game.hasEnded(played)) && <>
+      {not(reading.hasEnded()) && <>
         <Entry>
           <Item className="sub-title" onClick={plays(game.drawAgreed())}>Agree a draw</Item>
         </Entry>
@@ -36,7 +36,7 @@ export const GameMenu: FC = () => {
         </Entry>
       </>}
       <Entry>
-        {game.underWay(played)
+        {reading.underWay()
           ? <Item className="sub-title" commandfor={questionId} command="show-modal"
             onClick={closesItsMenu}>Start again</Item>
           : <Item className="sub-title" onClick={plays(game.startedAgain())}>Start again</Item>}
