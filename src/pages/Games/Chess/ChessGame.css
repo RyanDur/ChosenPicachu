@@ -59,7 +59,7 @@
     }
   }
 
-  @media (--tablet-upright) {
+  @media (--upright-past-a-phone) {
     --above-each: var(--base-x-1_25);
     --note-room: calc(2 * var(--body-leading) * var(--text-body) + var(--above-each));
     --card-row: 1fr;
