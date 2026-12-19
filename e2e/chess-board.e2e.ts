@@ -287,3 +287,19 @@ test('a player who presses a piece after the game has ended reads that no piece 
   await expect(game.getByRole('paragraph').filter({hasText: 'The game is over, so no piece can move.'})).toBeVisible();
   await expect(game.getByRole('paragraph').filter({hasText: 'The players agreed a draw.'})).toBeVisible();
 });
+
+test('a player whose rook is blocked reads how a rook moves, and still holds it', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const reason = 'That move was turned away. A rook moves along its row or its column, '
+    + 'and stops at the first piece in its way.';
+  await game.getByRole('button', {name: 'a1, white rook'}).click();
+
+  await game.getByRole('button', {name: 'a3, empty'}).click();
+
+  await expect(game.getByRole('paragraph').filter({hasText: reason})).toBeVisible();
+  await expect(game.getByRole('status')).toHaveText(reason);
+  await expect(game.getByRole('button', {name: 'a1, white rook, picked up'})).toBeVisible();
+  await expect(game.getByRole('button', {name: 'a3, empty'})).toBeVisible();
+});
