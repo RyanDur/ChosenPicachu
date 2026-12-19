@@ -108,6 +108,24 @@ const movesHeard = async (): Promise<string[][]> =>
     ...within(row).getAllByRole('rowheader'), ...within(row).getAllByRole('cell')
   ].map(cell => computeAccessibleName(cell)));
 
+const promotionIfAny = (): HTMLElement | null => screen.queryByRole('dialog', {name: 'The pawn becomes a'});
+
+const promotion = (): HTMLElement => screen.getByRole('dialog', {name: 'The pawn becomes a'});
+
+const promotionOffers = (): (string | null)[] =>
+  within(within(promotion()).getByRole('group', {name: 'The pawn becomes a'})).getAllByRole('button')
+    .map(choice => computeAccessibleName(choice));
+
+const become = async (kind: 'Queen' | 'Rook' | 'Bishop' | 'Knight'): Promise<void> =>
+  userEvent.click(within(promotion()).getByRole('button', {name: kind}));
+
+const takeTheMoveBack = async (): Promise<void> =>
+  userEvent.click(within(promotion()).getByRole('button', {name: 'Take the move back'}));
+
+const bringAPawnToTheLastRow = async (): Promise<void> =>
+  ['a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6', 'b7', 'b8']
+    .reduce((pressed, name) => pressed.then(() => press(name)), Promise.resolve());
+
 const tabOut = (): Promise<void> => userEvent.tab();
 
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
@@ -115,6 +133,7 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
-  menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, reasonIfAny, questionIfAny, question, answer, movesHeard,
+  menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, reasonIfAny, questionIfAny, question, answer,
+  promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, movesHeard,
   tabInto, step, stepHolding, enter, escape, press, pressAndSlideOff, tabOut, tabBack
 };

@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {ChessGameContext} from './Context';
 import {ChessGame} from './ChessGame';
 import './ChessClub.css';
 
@@ -7,5 +8,7 @@ export const ChessClub: FC = () =>
     <header className="chess-club-head club-filled inverse-ink">
       <h2 className="serif sub-title bold" id="chess-club-name">Chess club</h2>
     </header>
-    <ChessGame/>
+    <ChessGameContext>
+      <ChessGame/>
+    </ChessGameContext>
   </article>;

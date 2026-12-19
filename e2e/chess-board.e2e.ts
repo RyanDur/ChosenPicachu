@@ -21,6 +21,10 @@ const moves = async (game: Locator, ...presses: readonly RegExp[]): Promise<void
   for (const square of presses) await game.getByRole('button', {name: square}).click();
 };
 
+const whiteReachesTheLastRow = (game: Locator): Promise<void> => moves(game, ...[
+  'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6', 'b7', 'b8'
+].map(square => new RegExp(`^${square},`)));
+
 test('two players on the Games page see a board of sixty-four squares between them', async ({page}) => {
   await openAChessGame(page);
 
@@ -365,4 +369,33 @@ test('a player who takes a pawn reads the capture on the score sheet', async ({p
 
   const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '2.'})});
   await expect(row.getByText('Nxe5', {exact: true})).toBeVisible();
+});
+
+test('a player whose pawn reaches the last row chooses what it becomes', async ({page}) => {
+  await openAChessGame(page);
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  await whiteReachesTheLastRow(game);
+
+  await page.getByRole('dialog', {name: 'The pawn becomes a'}).getByRole('button', {name: 'Queen'}).click();
+
+  await expect(game.getByRole('button', {name: 'b8, white queen', exact: true})).toBeFocused();
+  await expect(game.getByRole('status')).toHaveText('White pawn, b7 to b8, becoming a queen. Black to move');
+});
+
+test('a player takes back a pawn’s move to the last row, and is back on the pawn each way', async ({page}) => {
+  await openAChessGame(page);
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const choice = page.getByRole('dialog', {name: 'The pawn becomes a'});
+  const pawn = game.getByRole('button', {name: 'b7, white pawn', exact: true});
+  await whiteReachesTheLastRow(game);
+
+  await choice.getByRole('button', {name: 'Take the move back'}).click();
+  await expect(pawn).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await game.getByRole('button', {name: /^b8, empty/}).press('Enter');
+  await expect(choice.getByRole('button', {name: 'Queen'})).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(pawn).toBeFocused();
+  await expect(game.getByRole('paragraph').filter({hasText: /^White to move$/})).toBeVisible();
 });

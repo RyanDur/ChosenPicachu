@@ -1,8 +1,9 @@
 import {FC, KeyboardEvent} from 'react';
-import {maybe, Maybe, nothing} from '@ryandur/sand';
+import {maybe, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
 import {game, Offer, pieces, Shade, Side, Square, squares, Step} from './model';
 import {useChessGame} from './Context';
+import {boardButtons} from './boardButtons';
 import {pieceSlide} from './pieceSlide';
 import './ChessBoard.css';
 
@@ -23,11 +24,7 @@ const offerLook: Readonly<Record<Offer, string>> = {
   none: ''
 };
 
-const buttonOn = (board: HTMLFieldSetElement, square: Square): Maybe<HTMLButtonElement> =>
-  maybe(board.elements[squares.inOrder.indexOf(square)])
-    .mBind(control => maybe(control instanceof HTMLButtonElement ? control : undefined));
-
-export const ChessBoard: FC = () => {
+export const ChessBoard: FC<{promotion: string}> = ({promotion}) => {
   const {played, reading, dispatch} = useChessGame();
   const {place} = played;
   const ended = reading.hasEnded();
@@ -38,7 +35,7 @@ export const ChessBoard: FC = () => {
       event.preventDefault();
       const to = squares.stepped(place, step);
       placeMoved(to);
-      buttonOn(event.currentTarget, to).map(button => button.focus());
+      boardButtons.on(event.currentTarget, to).map(button => button.focus());
     });
   };
   return <fieldset className="chess-board wood-framed rounded-corners borderless" onKeyDown={keyPressed}
@@ -57,6 +54,8 @@ export const ChessBoard: FC = () => {
           square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
           onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}
         tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={ended}
+        commandfor={onTheSquare.promotes() ? promotion : undefined}
+        command={onTheSquare.promotes() ? 'show-modal' : undefined}
         onFocus={() => placeMoved(square)} onClick={event => {
           dispatch(game.pressed(square));
           event.currentTarget.focus();
