@@ -32,9 +32,7 @@ const sidesMarkedToMove = async (): Promise<(string | undefined)[]> =>
 
 const sidesRead = async (): Promise<(string | null)[]> => (await sides()).map(side => side.textContent);
 
-const heardFrom = async (): Promise<HTMLElement> => within(await gameFound()).getByRole('status');
-
-const heard = async (): Promise<string | null> => (await heardFrom()).textContent;
+const heard = async (): Promise<string | null> => within(await gameFound()).getByRole('status').textContent;
 
 const square = async (name: string): Promise<HTMLElement> =>
   within(await found()).getByRole('button', {name: new RegExp(`^${name},`)});
@@ -178,7 +176,7 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
-  turnSaid, sidesMarkedToMove, sidesRead, givesMateAsBlack, heard, heardFrom, square, holdsFocus, nameOf,
+  turnSaid, sidesMarkedToMove, sidesRead, givesMateAsBlack, heard, square, holdsFocus, nameOf,
   menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, noMoreRoomSaidIfAny, reasonIfAny,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
   bringThePositionUpThreeTimes, claimIfAny, movesCard, playedMove, focusIsInTheMoves, tabIntoTheMoves, moveKey,
