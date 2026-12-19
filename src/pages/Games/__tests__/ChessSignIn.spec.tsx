@@ -190,13 +190,23 @@ describe('signing out of Lichess', () => {
     await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp', 'Bearer lio_another']));
   });
 
-  test('should sign out a player who is signed in twice, and take both accesses away', async () => {
+  test('should take both accesses away from a player signed in twice', async () => {
     const taken = signIn.accessTaken();
+    await signIn.signsIn();
+    signIn.keptByAnotherTab('Ryan_D', 'lio_second');
+    await signIn.opensTheAccount();
+
+    await signIn.signsOut();
+
+    await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp', 'Bearer lio_second']));
+  });
+
+  test('should still be signed out on the next visit after signing out a player signed in twice', async () => {
+    signIn.accessTaken();
     const {closes} = await signIn.signsIn();
     signIn.keptByAnotherTab('Ryan_D', 'lio_second');
     await signIn.opensTheAccount();
     await signIn.signsOut();
-    await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp', 'Bearer lio_second']));
     closes();
 
     signIn.gamesAt(Paths.games);
