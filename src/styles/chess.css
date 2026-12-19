@@ -54,7 +54,11 @@
     inset 0 -2px 0 rgb(from var(--black) r g b / 0.4), 0 10px 22px rgb(from var(--board-frame) r g b / 0.35);
 }
 
-.club-filled { background: var(--club); }
+.club-filled {
+  --ring: var(--ink-inverse);
+
+  background: var(--club);
+}
 
 .club-grounded {
   background: var(--club-ground);
