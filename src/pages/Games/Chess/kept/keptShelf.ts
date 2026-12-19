@@ -1,13 +1,15 @@
 import {failure, maybe, not, Result} from '@ryandur/sand';
 import {store} from '@components/store';
 import type {Page} from '@page';
-import {KeptGame, keptGames, NotKept, Shelf} from './keptGames';
+import {KeptGame, keptGames, Shelf, StorageRefusal} from './keptGames';
+
+export type NotKept = StorageRefusal | 'removed';
 
 export type KeptShelf = {
   readonly subscribe: (changed: () => void) => () => void;
-  readonly now: () => Result<Shelf, NotKept>;
+  readonly now: () => Result<Shelf, StorageRefusal>;
   readonly keep: (game: KeptGame) => Result<void, NotKept>;
-  readonly remove: (id: string) => Result<void, NotKept>;
+  readonly remove: (id: string) => Result<void, StorageRefusal>;
   readonly onPlayedElsewhere: (id: string, listener: (game: KeptGame) => void) => () => void;
 };
 
@@ -15,8 +17,8 @@ const holds = ({games, unreadable}: Shelf, id: string): boolean =>
   games.some(game => game.id === id) || unreadable.includes(id);
 
 export const keptShelf = (page: Page): KeptShelf => {
-  const read = (): Result<Shelf, NotKept> => keptGames.readFrom(page);
-  const shelf = store<Result<Shelf, NotKept>, void>({slice: {initial: read(), reduce: read}});
+  const read = (): Result<Shelf, StorageRefusal> => keptGames.readFrom(page);
+  const shelf = store<Result<Shelf, StorageRefusal>, void>({slice: {initial: read(), reduce: read}});
   const wasRemovedElsewhere = (id: string): boolean => shelf.state.map(listed => holds(listed, id)).orElse(false)
     && read().map(there => not(holds(there, id))).orElse(false);
   const readAgain = (): void => shelf.dispatch();
