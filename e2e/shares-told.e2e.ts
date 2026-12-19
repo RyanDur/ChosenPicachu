@@ -62,7 +62,7 @@ for (const stage of tableWorlds.stages) {
     });
 
     test('trade two points between a column and its neighbor on an arrow, and the rest stay', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage);
+      const table = await tableWorlds.opened(page, tableWorlds.withStepsToGive(stage));
       const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
       await table.focusHandle('vwap');
       await expect(shares).toHaveText(everyShareAddingUp);
@@ -76,7 +76,7 @@ for (const stage of tableWorlds.stages) {
     });
 
     test('hold a column at its floor as the reader keeps narrowing it', async ({page}) => {
-      const table = await tableWorlds.opened(page, stage);
+      const table = await tableWorlds.opened(page, tableWorlds.withStepsToGive(stage));
       const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
       await table.narrowByKeys('buys', 40);
       await expect.poll(() => table.announcedShare('buys')).toBeGreaterThanOrEqual(slimmestShare);
