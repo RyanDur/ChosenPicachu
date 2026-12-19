@@ -83,6 +83,13 @@ describe('the chess dashboard', () => {
     expect(finished).toHaveTextContent('Black resigned. White wins.');
   });
 
+  test('should name the kept games as a part of the page a screen reader can go to', async () => {
+    keptGames.writeTo(window, afterOneMove);
+    open();
+
+    expect(await chessDashboard.part('Boards')).toContainElement((await chessDashboard.cards())[0]);
+  });
+
   test('should tag a game played at this screen as local', async () => {
     keptGames.writeTo(window, afterOneMove);
     open();

@@ -3,6 +3,7 @@ import {has, not} from '@ryandur/sand';
 import {useKeptGames} from './kept';
 import {StillGame} from './Context';
 import {KeptBoard} from './KeptBoard';
+import {gamePlaces} from './gamePlaces';
 import {openedGame} from './openedGame';
 import {useBoardAsked} from './useBoardAsked';
 
@@ -22,8 +23,8 @@ export const KeptBoards: FC = () => {
   return useKeptGames().whenRead(({games, unreadable, saying}) => {
     const finished = games.filter(openedGame.hasEnded);
     const going = games.filter(kept => not(openedGame.hasEnded(kept)));
-    return <>
-      <h3 className="serif sub-title bold">Boards</h3>
+    return <section className="dashboard-part" aria-labelledby={gamePlaces.boardsHeading}>
+      <h3 className="serif sub-title bold" id={gamePlaces.boardsHeading}>Boards</h3>
       {has(asked) && <p className="paragraph bold">{unreadable.includes(asked)
         ? 'That game could not be read.'
         : 'That game is not kept in this browser.'}</p>}
@@ -32,6 +33,6 @@ export const KeptBoards: FC = () => {
       {has(games) && <ul className="kept-boards" aria-label="Boards">
         {[...going, ...finished].map(({id}) => <StillGame key={id} id={id}><KeptBoard id={id}/></StillGame>)}
       </ul>}
-    </>;
+    </section>;
   });
 };

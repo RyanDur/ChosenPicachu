@@ -4,6 +4,8 @@ import {empty} from '@ryandur/sand';
 
 const boards = async (): Promise<HTMLElement> => screen.findByRole('list', {name: 'Boards'});
 
+const part = (name: string): Promise<HTMLElement> => screen.findByRole('region', {name});
+
 const says = (words: string): Promise<HTMLElement> => screen.findByText(words);
 
 const starts = async (): Promise<void> => userEvent.click(await screen.findByRole('link', {name: 'Start a game'}));
@@ -28,5 +30,5 @@ const tagsOfTheFirst = async (): Promise<(string | null)[]> =>
 
 const hasNoBoards = (): boolean => empty(screen.queryAllByRole('list', {name: 'Boards'}));
 
-export const chessDashboard = {says, starts, cards, pictures, continuesTheFirst, viewsTheFirst, tagsOfTheFirst,
+export const chessDashboard = {part, says, starts, cards, pictures, continuesTheFirst, viewsTheFirst, tagsOfTheFirst,
   hasNoBoards};
