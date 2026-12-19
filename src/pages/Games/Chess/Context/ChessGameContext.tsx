@@ -4,7 +4,7 @@ import {game} from '../model';
 import {useKeptGames} from '../kept';
 import {gamePlaces} from '../gamePlaces';
 import {openedGame} from '../openedGame';
-import {notKeptSaid} from './notKeptSaid';
+import {notKept} from './notKept';
 import {openGame} from './openGame';
 import {TheGame} from './theGame';
 
@@ -28,8 +28,8 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const theGame = useMemo(() => ({
     played: open.played,
     reading: game.read(open.played),
-    notKeptSaid: notKeptSaid.said(open),
-    notKeptHeard: notKeptSaid.heard(open),
+    notKeptSaid: notKept.said(open),
+    notKeptHeard: notKept.heard(open),
     dispatch: store.dispatch
   }), [open, store]);
   return <TheGame.Provider value={theGame}>{children}</TheGame.Provider>;

@@ -7,9 +7,9 @@ const reasons: Readonly<Record<NotKept, string>> = {
   full: 'This browser has no more room, so moves from here on are not kept. You can play on.'
 };
 
-const said = ({notKept}: OpenGame): string => maybe(notKept).map(why => reasons[why]).orElse('');
+const said = (open: OpenGame): string => maybe(open.notKept).map(why => reasons[why]).orElse('');
 
-export const notKeptSaid = {
+export const notKept = {
   said,
   heard: (open: OpenGame): string => open.newlyNotKept ? `. ${said(open)}` : ''
 };
