@@ -1,11 +1,11 @@
 import {game, Game} from '../game';
-import {position} from '../position';
+import {placement} from '../placement';
 import {Square} from '../squares';
 
 const pressedIn = (played: Game, ...pressed: readonly Square[]): Game =>
   pressed.reduce((now, square) => game.reduce(now, game.pressed(square)), played);
 
-const standingOn = (played: Game, square: Square): string => position.on(game.position(played), square).named();
+const standingOn = (played: Game, square: Square): string => placement.on(game.placement(played), square).named();
 
 describe('a game of chess', () => {
   test('should start with the reader’s place on e2', () => {
@@ -17,7 +17,7 @@ describe('a game of chess', () => {
   });
 
   test('should stand the pieces in their starting places before any move', () => {
-    expect(game.position(game.start)).toEqual(position.starting);
+    expect(game.placement(game.start)).toEqual(placement.starting);
   });
 
   test('should start with nothing picked', () => {
@@ -126,7 +126,7 @@ describe('taking a piece', () => {
   });
 
   test('should leave one piece fewer on the board', () => {
-    expect(game.position(taken).size).toBe(position.starting.size - 1);
+    expect(game.placement(taken).size).toBe(placement.starting.size - 1);
   });
 
   test('should let go of the piece that took', () => {
@@ -152,7 +152,7 @@ describe('letting go', () => {
   });
 
   test('should leave the board as it was', () => {
-    expect(game.position(game.reduce(pressedIn(game.start, 'e2'), game.letGo()))).toEqual(position.starting);
+    expect(game.placement(game.reduce(pressedIn(game.start, 'e2'), game.letGo()))).toEqual(placement.starting);
   });
 
   test('should give back the very same game when nothing is held', () => {

@@ -1,10 +1,10 @@
 import {maybe} from '@ryandur/sand';
-import {position} from '../position';
+import {placement} from '../placement';
 import {pieces} from '../pieces';
 import {Rank, Square, squares} from '../squares';
 
 const standingOn = (square: Square): string =>
-  maybe(position.on(position.starting, square).whenOccupied(pieces.named)).orElse('empty');
+  maybe(placement.on(placement.starting, square).whenOccupied(pieces.named)).orElse('empty');
 
 const alongRank = (rank: Rank): readonly string[] => squares.onRank(rank).map(standingOn);
 
@@ -40,20 +40,20 @@ describe('the starting position', () => {
   });
 });
 
-describe('a square of the position', () => {
+describe('a square of the placement', () => {
   test('should be named for the square and the piece standing on it', () => {
-    expect(position.on(position.starting, 'g1').named()).toBe('g1, white knight');
+    expect(placement.on(placement.starting, 'g1').named()).toBe('g1, white knight');
   });
 
   test('should be named for the square and as empty when no piece stands on it', () => {
-    expect(position.on(position.starting, 'e4').named()).toBe('e4, empty');
+    expect(placement.on(placement.starting, 'e4').named()).toBe('e4, empty');
   });
 
   test('should draw the piece standing on it', () => {
-    expect(position.on(position.starting, 'd8').whenOccupied(pieces.named)).toBe('black queen');
+    expect(placement.on(placement.starting, 'd8').whenOccupied(pieces.named)).toBe('black queen');
   });
 
   test('should draw nothing when no piece stands on it', () => {
-    expect(position.on(position.starting, 'e4').whenOccupied(pieces.named)).toBeNull();
+    expect(placement.on(placement.starting, 'e4').whenOccupied(pieces.named)).toBeNull();
   });
 });
