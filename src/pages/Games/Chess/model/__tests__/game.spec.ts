@@ -140,6 +140,14 @@ describe('the square a piece came from', () => {
   test('should be nowhere in a game come back to, whose last move was made before', () => {
     expect(cameFrom({...game.start, moves: [{from: 'e2', to: 'e4'}]}, 'e4')).toBeNull();
   });
+
+  test('should still be known once the next piece is picked up', () => {
+    expect(cameFrom(pressedIn(game.start, 'e2', 'e4', 'g8'), 'e4')).toBe('e2');
+  });
+
+  test('should still be nowhere when a piece is picked up in a game come back to', () => {
+    expect(cameFrom(pressedIn({...game.start, moves: [{from: 'e2', to: 'e4'}]}, 'g8'), 'e4')).toBeNull();
+  });
 });
 
 describe('taking in passing', () => {

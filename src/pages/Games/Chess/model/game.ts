@@ -41,6 +41,7 @@ export type Reading = {
 export type Game = {
   readonly place: Square;
   readonly moves: readonly Move[];
+  readonly movedHere?: Move;
   readonly picked?: Square;
   readonly promoting?: Move;
   readonly ending?: SaidByThePlayers;
@@ -81,7 +82,8 @@ const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappen
 const changed = (played: Game, change: Change): Game => unions.caseOf(change, 'type', {
   placeMoved: ({to}): Game => ({...played, place: to}),
   picked: ({square}): Game => ({...played, place: square, picked: square, lastHappening: {type: 'pickedUp', square}}),
-  put: ({move}): Game => ({place: move.to, moves: [...played.moves, move], lastHappening: {type: 'moved'}}),
+  put: ({move}): Game =>
+    ({place: move.to, moves: [...played.moves, move], movedHere: move, lastHappening: {type: 'moved'}}),
   promoting: ({move}): Game => ({...played, place: move.to, promoting: move}),
   letGo: (): Game => maybe(played.picked)
     .map((square): Game =>
@@ -172,7 +174,7 @@ const lastMove = (played: Game): Maybe<Move> => maybe(played.moves[played.moves.
 
 const beforeTheLastMove = (played: Game): Placement => placementAfter(played.moves.slice(0, -1));
 
-const lastMoved = (played: Game): readonly Move[] => lastMove(played)
+const piecesMovedHere = (played: Game): readonly Move[] => maybe(played.movedHere)
   .map(move => placement.everyPieceMoved(beforeTheLastMove(played), move))
   .orElse([]);
 
@@ -220,7 +222,7 @@ const read = (played: Game): Reading => {
   const ending = endingOf(played);
   const over = ending.map(() => true).orElse(false);
   const gameStanding: GameStanding = {...standing, over};
-  const justMoved = played.lastHappening.type === 'moved' ? lastMoved(played) : [];
+  const movedHere = piecesMovedHere(played);
   const attackedKing = check.kingUnderAttack(placed, side);
   const checkSaid = attackedKing.map(() => 'Check. ').orElse('');
   const said = ending.map(endings.said).orElse(`${checkSaid}${pieces.sideNamed(side)} to move`);
@@ -253,7 +255,7 @@ const read = (played: Game): Reading => {
         offer: () => offer,
         promotes: () => promotes,
         isInCheck: () => isInCheck,
-        cameFrom: () => maybe(justMoved.find(({to}) => to === square)).map(({from}) => from)
+        cameFrom: () => maybe(movedHere.find(({to}) => to === square)).map(({from}) => from)
       };
     }
   };
