@@ -57,10 +57,10 @@ describe('a press on the board', () => {
   });
 
   test('should move each piece in turn as the moves were made', () => {
-    const played = pressedIn(game.start, 'e2', 'e4', 'e7', 'e5', 'e4', 'e3');
+    const played = pressedIn(game.start, 'e2', 'e3', 'e7', 'e5', 'e3', 'e4');
 
-    expect([standingOn(played, 'e3'), standingOn(played, 'e5'), standingOn(played, 'e4')])
-      .toEqual(['e3, white pawn', 'e5, black pawn', 'e4, empty']);
+    expect([standingOn(played, 'e4'), standingOn(played, 'e5'), standingOn(played, 'e3')])
+      .toEqual(['e4, white pawn', 'e5, black pawn', 'e3, empty']);
   });
 });
 
@@ -397,6 +397,12 @@ describe('the marks on the board', () => {
     const knightPicked = pressedIn(game.start, 'g1');
 
     expect([marked(knightPicked, 'canMove'), marked(knightPicked, 'canTake')]).toEqual([['f3', 'h3'], []]);
+  });
+
+  test('should show a picked pawn the square ahead and the piece on its diagonal, and no empty diagonal', () => {
+    const pawnPicked = pressedIn(game.start, 'e2', 'e4', 'd7', 'd5', 'e4');
+
+    expect([marked(pawnPicked, 'canMove'), marked(pawnPicked, 'canTake')]).toEqual([['e5'], ['d5']]);
   });
 
   test('should say in an empty square’s name that the piece can move there', () => {

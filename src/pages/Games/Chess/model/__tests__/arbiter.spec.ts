@@ -175,9 +175,42 @@ describe('a king’s move', () => {
   });
 });
 
-describe('the move of a piece with no rule yet', () => {
-  test('should be allowed anywhere', () => {
-    expect(arbiter.judge(whiteToMove, {from: 'e2', to: 'a6'}).orNull()).toEqual({from: 'e2', to: 'a6'});
+describe('a pawn’s move', () => {
+  const facing = (square: Square): Standing => ({
+    placed: new Map([['e4', {side: 'white', kind: 'pawn'}], [square, {side: 'black', kind: 'pawn'}]]),
+    turn: 'white',
+    over: false
+  });
+
+  test('should be allowed from e2 to e4 in a new game', () => {
+    expect(arbiter.judge(whiteToMove, {from: 'e2', to: 'e4'}).orNull()).toEqual({from: 'e2', to: 'e4'});
+  });
+
+  test('should be refused onto a piece straight ahead', () => {
+    expect(refusalOf(arbiter.judge(facing('e5'), {from: 'e4', to: 'e5'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
+  });
+
+  test('should be allowed onto the other side’s piece on a diagonal', () => {
+    expect(arbiter.judge(facing('d5'), {from: 'e4', to: 'd5'}).orNull()).toEqual({from: 'e4', to: 'd5'});
+  });
+
+  test('should be refused onto an empty diagonal', () => {
+    expect(refusalOf(arbiter.judge(facing('d5'), {from: 'e4', to: 'f5'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
+  });
+
+  test('should be refused backward for White', () => {
+    expect(refusalOf(arbiter.judge(facing('d5'), {from: 'e4', to: 'e3'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
+  });
+
+  test('should be refused backward for Black', () => {
+    expect(refusalOf(arbiter.judge({...facing('d5'), turn: 'black'}, {from: 'd5', to: 'd6'})))
+      .toEqual({type: 'outOfReach', kind: 'pawn'});
+  });
+
+  test('should be refused with how a pawn moves', () => {
+    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'pawn'})).toBe('That move was turned away. '
+      + 'A pawn moves forward one square, or two from its starting square, when the way is empty. '
+      + 'It takes one square forward on a diagonal.');
   });
 });
 
@@ -197,9 +230,5 @@ describe('the squares offered to a piece', () => {
 
   test('should be none when the arbiter would refuse the move', () => {
     expect(offeredTo('a1', {...standing, turn: 'black'})).toEqual([]);
-  });
-
-  test('should be none for a piece with no rule yet', () => {
-    expect(offeredTo('a2', standing)).toEqual([]);
   });
 });
