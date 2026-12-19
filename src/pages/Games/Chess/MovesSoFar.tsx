@@ -17,6 +17,8 @@ const destinations: Readonly<Partial<Record<string, Destination>>> = {
   End: (_at, last) => last
 };
 
+const nameOf = ({words, notation}: {words: string; notation: string}): string => `${words}, ${notation}`;
+
 export const MovesSoFar: FC = () => {
   const {played: {moves}} = useChessGame();
   const rows = useMemo(() => scoreSheet.rowsOf(moves), [moves]);
@@ -45,11 +47,11 @@ export const MovesSoFar: FC = () => {
           return <tr key={moveNumber}>
             <th scope="row" className="move-number muted-ink">{moveNumber}</th>
             <td className="move-written" onFocus={() => setStop(whiteAt)}>
-              <PlayedMove aria-label={white.words} title={white.formal}
+              <PlayedMove aria-label={nameOf(white)} title={white.formal}
                 tabIndex={stop === whiteAt ? 0 : -1}>{white.notation}</PlayedMove>
             </td>
             <td className="move-written" onFocus={() => setStop(blackAt)}>
-              {whenBlackMoved(black => <PlayedMove aria-label={black.words} title={black.formal}
+              {whenBlackMoved(black => <PlayedMove aria-label={nameOf(black)} title={black.formal}
                 tabIndex={stop === blackAt ? 0 : -1}>{black.notation}</PlayedMove>)}
             </td>
           </tr>;

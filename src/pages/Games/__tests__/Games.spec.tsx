@@ -195,7 +195,7 @@ describe('the moves of the game', () => {
 
     await chessBoard.press('e5');
 
-    expect(await chessBoard.movesHeard()).toEqual([['1.', 'knight to f3', 'pawn to e5']]);
+    expect(await chessBoard.movesHeard()).toEqual([['1.', 'knight to f3, Nf3', 'pawn to e5, e5']]);
   });
 
   test('should leave Black’s place empty until Black has moved', async () => {
@@ -204,7 +204,7 @@ describe('the moves of the game', () => {
 
     await chessBoard.press('e4');
 
-    expect(await chessBoard.movesHeard()).toEqual([['1.', 'pawn to e4']]);
+    expect(await chessBoard.movesHeard()).toEqual([['1.', 'pawn to e4, e4']]);
   });
 
   test('should be cleared when the players start again', async () => {
@@ -229,7 +229,7 @@ describe('the moves from the keyboard', () => {
   test('should take Tab to the newest move', async () => {
     await afterThreeMoves();
 
-    expect(await chessBoard.playedMove('knight to f3')).toHaveFocus();
+    expect(await chessBoard.playedMove('knight to f3, Nf3')).toHaveFocus();
   });
 
   test('should go to the move before with the left arrow', async () => {
@@ -237,7 +237,7 @@ describe('the moves from the keyboard', () => {
 
     await chessBoard.moveKey('ArrowLeft');
 
-    expect(await chessBoard.playedMove('pawn to e5')).toHaveFocus();
+    expect(await chessBoard.playedMove('pawn to e5, e5')).toHaveFocus();
   });
 
   test('should go to the move after with the right arrow', async () => {
@@ -246,7 +246,7 @@ describe('the moves from the keyboard', () => {
 
     await chessBoard.moveKey('ArrowRight');
 
-    expect(await chessBoard.playedMove('pawn to e5')).toHaveFocus();
+    expect(await chessBoard.playedMove('pawn to e5, e5')).toHaveFocus();
   });
 
   test('should go to the same side’s move before with the up arrow', async () => {
@@ -254,7 +254,7 @@ describe('the moves from the keyboard', () => {
 
     await chessBoard.moveKey('ArrowUp');
 
-    expect(await chessBoard.playedMove('pawn to e4')).toHaveFocus();
+    expect(await chessBoard.playedMove('pawn to e4, e4')).toHaveFocus();
   });
 
   test('should go to the same side’s move after with the down arrow', async () => {
@@ -263,7 +263,7 @@ describe('the moves from the keyboard', () => {
 
     await chessBoard.moveKey('ArrowDown');
 
-    expect(await chessBoard.playedMove('knight to f3')).toHaveFocus();
+    expect(await chessBoard.playedMove('knight to f3, Nf3')).toHaveFocus();
   });
 
   test('should go to the first move with Home', async () => {
@@ -271,7 +271,7 @@ describe('the moves from the keyboard', () => {
 
     await chessBoard.moveKey('Home');
 
-    expect(await chessBoard.playedMove('pawn to e4')).toHaveFocus();
+    expect(await chessBoard.playedMove('pawn to e4, e4')).toHaveFocus();
   });
 
   test('should go to the newest move with End', async () => {
@@ -280,7 +280,7 @@ describe('the moves from the keyboard', () => {
 
     await chessBoard.moveKey('End');
 
-    expect(await chessBoard.playedMove('knight to f3')).toHaveFocus();
+    expect(await chessBoard.playedMove('knight to f3, Nf3')).toHaveFocus();
   });
 
   test('should take Tab out of the list from a move the arrows reached', async () => {
@@ -299,7 +299,7 @@ describe('the moves from the keyboard', () => {
 
     await chessBoard.tabOut();
 
-    expect(await chessBoard.playedMove('pawn to e4')).toHaveFocus();
+    expect(await chessBoard.playedMove('pawn to e4, e4')).toHaveFocus();
   });
 
   test('should take Tab to the newest move again once another is played', async () => {
@@ -310,7 +310,7 @@ describe('the moves from the keyboard', () => {
 
     await chessBoard.tabIntoTheMoves();
 
-    expect(await chessBoard.playedMove('pawn to d6')).toHaveFocus();
+    expect(await chessBoard.playedMove('pawn to d6, d6')).toHaveFocus();
   });
 
   test('should stay on a move with no move after it on the same side', async () => {
@@ -319,7 +319,7 @@ describe('the moves from the keyboard', () => {
 
     await chessBoard.moveKey('ArrowDown');
 
-    expect(await chessBoard.playedMove('pawn to e5')).toHaveFocus();
+    expect(await chessBoard.playedMove('pawn to e5, e5')).toHaveFocus();
   });
 });
 
@@ -340,7 +340,7 @@ describe('a move in words', () => {
   test('should show while the mouse rests on the move', async () => {
     await afterAKnightMove();
 
-    await chessBoard.pointAtMove('knight to f3');
+    await chessBoard.pointAtMove('knight to f3, Nf3');
 
     const words = await chessBoard.wordsOfTheMove(inWords);
     await waitFor(() => expect(words).toBeVisible());
@@ -348,11 +348,11 @@ describe('a move in words', () => {
 
   test('should hide once the mouse leaves the move', async () => {
     await afterAKnightMove();
-    await chessBoard.pointAtMove('knight to f3');
+    await chessBoard.pointAtMove('knight to f3, Nf3');
     const words = await chessBoard.wordsOfTheMove(inWords);
     await waitFor(() => expect(words).toBeVisible());
 
-    await chessBoard.pointAwayFromMove('knight to f3');
+    await chessBoard.pointAwayFromMove('knight to f3, Nf3');
 
     expect(words).not.toBeVisible();
   });
@@ -368,7 +368,7 @@ describe('a move in words', () => {
   test('should show when the move is pressed', async () => {
     await afterAKnightMove();
 
-    await chessBoard.pressMove('knight to f3');
+    await chessBoard.pressMove('knight to f3, Nf3');
 
     expect(await chessBoard.wordsOfTheMove(inWords)).toBeVisible();
   });
