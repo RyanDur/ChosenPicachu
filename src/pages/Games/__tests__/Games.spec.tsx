@@ -312,6 +312,48 @@ describe('the chess board', () => {
     expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'White resigns', 'Start again']);
   });
 
+  test('should say why a press on the other side’s piece was turned away', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    await chessBoard.press('e7');
+
+    expect(chessBoard.reasonIfAny()).toHaveTextContent('That piece is Black’s, and it is White’s move.');
+  });
+
+  test('should tell a screen reader why a press was turned away', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    await chessBoard.press('e7');
+
+    expect(await chessBoard.heard()).toBe('That piece is Black’s, and it is White’s move.');
+  });
+
+  test('should give no reason until a press is turned away', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    await chessBoard.press('e2');
+
+    expect(chessBoard.reasonIfAny()).not.toBeInTheDocument();
+  });
+
+  test('should clear the reason with Escape', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e7');
+
+    await chessBoard.escape();
+
+    expect(chessBoard.reasonIfAny()).not.toBeInTheDocument();
+  });
+
+  test('should say why a press was turned away once the game has ended', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.chooseFromTheMenu('Agree a draw');
+
+    await chessBoard.press('e2');
+
+    expect(chessBoard.reasonIfAny()).toHaveTextContent('The game is over, so no piece can move.');
+  });
+
   test('should offer Black’s resigning on Black’s move', async () => {
     render(<TestApp at={Paths.games}/>);
     await chessBoard.press('e2');

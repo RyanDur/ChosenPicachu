@@ -89,6 +89,9 @@ const chooseStartAgain = (): Promise<void> => chooseFromTheMenu('Start again');
 
 const resultSaid = async (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'p'});
 
+const reasonIfAny = (): HTMLElement | null =>
+  screen.queryByText(/^(That piece is|The game is over)/, {selector: 'p'});
+
 const questionIfAny = (): HTMLElement | null => screen.queryByRole('dialog', {name: 'Start again?'});
 
 const question = (): HTMLElement => screen.getByRole('dialog', {name: 'Start again?'});
@@ -103,6 +106,6 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
-  menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, questionIfAny, question, answer,
+  menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, reasonIfAny, questionIfAny, question, answer,
   tabInto, step, stepHolding, enter, escape, press, pressAndSlideOff, tabOut, tabBack
 };

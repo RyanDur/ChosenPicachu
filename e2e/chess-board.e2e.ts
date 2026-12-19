@@ -259,3 +259,31 @@ test('a player at the keyboard is back on the Game button after agreeing a draw'
   await expect(game.getByRole('paragraph').filter({hasText: /^The players agreed a draw.$/})).toBeVisible();
   await expect(opener).toBeFocused();
 });
+
+test('a player who presses the other side’s piece reads why it was turned away, until they pick up their own', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  const reason = 'That piece is Black’s, and it is White’s move.';
+
+  await game.getByRole('button', {name: 'e7, black pawn'}).click();
+
+  await expect(game.getByRole('paragraph').filter({hasText: reason})).toBeVisible();
+  await expect(game.getByRole('status')).toHaveText(reason);
+  await game.getByRole('button', {name: 'e2, white pawn'}).click();
+  await expect(game.getByRole('button', {name: 'e2, white pawn, picked up'})).toBeVisible();
+  await expect(game.getByText(reason)).toHaveCount(0);
+});
+
+test('a player who presses a piece after the game has ended reads that no piece can move', async ({page}) => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+  const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+  await game.getByRole('button', {name: 'Game', exact: true}).click();
+  await game.getByRole('list', {name: 'Game'}).getByRole('button', {name: 'Agree a draw'}).click();
+
+  await game.getByRole('button', {name: 'e2, white pawn'}).press('Enter');
+
+  await expect(game.getByRole('paragraph').filter({hasText: 'The game is over, so no piece can move.'})).toBeVisible();
+  await expect(game.getByRole('paragraph').filter({hasText: 'The players agreed a draw.'})).toBeVisible();
+});
