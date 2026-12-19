@@ -322,8 +322,9 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(pressedCellsSource, 'const listen =')
       ]}/></PieceCode>
       <PieceNote when="Listens from when the frame loads, and moves the mark whenever the table is shown.">Focusing a
-        number is what presses it, whether by a click, Tab or an arrow key. <code className="monospaced">mark</code>
-      {' '}then gives that cell the 0 and the class, and takes them from the others.</PieceNote>
+        number is what presses it, whether by a click, Tab or an arrow
+        key. <code className="monospaced">mark</code> then gives that cell the 0 and the class, and takes them from the
+        others.</PieceNote>
     </Piece>
     {arrowPieces}
     <Piece>

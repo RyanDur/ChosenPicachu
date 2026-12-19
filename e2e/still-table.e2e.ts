@@ -211,7 +211,9 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
       await expect(still.whatAScreenReaderSays).toHaveText(vwapSaid);
       await expect(still.shown).toBeVisible();
       await expect(still.numberAt('last 5 minutes', 'vwap')).not.toBeFocused();
-      await expect(still.numberAt('last 5 minutes', 'vwap')).toHaveAttribute('tabindex', '0');
+      await still.section.focus();
+      await page.keyboard.press('Tab');
+      await expect(still.numberAt('last 5 minutes', 'vwap')).toBeFocused();
     });
 
   test(`a reader of the still table in ${build} who presses another number after changing the numbers finds the first again on Back`,
@@ -221,7 +223,6 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
       await page.goBack();
 
       await expect(still.whatAScreenReaderSays).toHaveText(vwapSaid);
-      await expect(still.numberAt('last 5 minutes', 'vwap')).toHaveAttribute('tabindex', '0');
       await expect(page).toHaveURL(/demos-pressed=five-minutes(,|%2C)vwap/);
     });
 
@@ -272,6 +273,8 @@ test('a reader of the still table in Vanilla who reloads the frame finds the num
 
   await frameOf(vanilla.shown).reload();
 
-  await expect(vanilla.numberAt('last 5 minutes', 'vwap')).toHaveAttribute('tabindex', '0');
   await expect(vanilla.whatAScreenReaderSays).toHaveText('A screen reader says: last 5 minutes, vwap, $97,405.66');
+  await vanilla.section.focus();
+  await page.keyboard.press('Tab');
+  await expect(vanilla.numberAt('last 5 minutes', 'vwap')).toBeFocused();
 });
