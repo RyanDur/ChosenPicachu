@@ -23,6 +23,7 @@ type MoveReading = Move & {
   readonly side: Side;
   readonly kind: Kind;
   readonly cameFrom: string;
+  readonly anotherCould: boolean;
   readonly taken: Maybe<Kind>;
   readonly inPassing: boolean;
   readonly threat: Maybe<Threat>;
@@ -37,7 +38,7 @@ const letters: Readonly<Record<Kind, string>> = {
   pawn: ''
 };
 
-const titles: Readonly<Record<Kind, string>> = {
+const pieceNames: Readonly<Record<Kind, string>> = {
   king: 'King',
   queen: 'Queen',
   rook: 'Rook',
@@ -46,7 +47,7 @@ const titles: Readonly<Record<Kind, string>> = {
   pawn: 'Pawn'
 };
 
-const fileTitles: Readonly<Record<string, string>> = {
+const fileNames: Readonly<Record<string, string>> = {
   a: 'Queen’s Rook',
   b: 'Queen’s Knight',
   c: 'Queen’s Bishop',
@@ -80,6 +81,10 @@ const kindTaken = (placed: Placement, move: Move): Maybe<Kind> =>
     .or(() => placement.takenInPassing(placed, move).mBind(square => placement.pieceOn(placed, square)))
     .map(({kind}) => kind);
 
+const asIfItMovedOne = (placed: Placement, move: Move): Placement => placement.takenInPassing(placed, move)
+  .map(passed => placement.moved(placed, {from: passed, to: move.to}))
+  .orElse(placed);
+
 const likePiecesFor = (placed: Placement, {side, kind}: Piece, {from, to}: Move): readonly Square[] =>
   [...placed]
     .filter(([square, piece]) => square !== from && piece.kind === kind
@@ -92,23 +97,27 @@ const whichOne = (from: Square, others: readonly Square[]): string => {
   return others.every(other => rankOf(other) !== rankOf(from)) ? rankOf(from) : from;
 };
 
-const whereFrom = (placed: Placement, piece: Piece, move: Move): string =>
+const whereFrom = (placed: Placement, piece: Piece, move: Move, others: readonly Square[]): string =>
   unions.someCaseOf(piece, 'kind', {pawn: (): string => takes(placed, move) ? fileOf(move.from) : ''})
-    .either(pawnsFile => pawnsFile, () => whichOne(move.from, likePiecesFor(placed, piece, move)));
+    .either(pawnsFile => pawnsFile, () => whichOne(move.from, others));
 
 const threatAfter = (placed: Placement, {side}: Piece, move: Move): Maybe<Threat> =>
   maybe({placed: placement.moved(placed, move), moves: [move], turn: pieces.otherSide(side)},
     answering => check.isOn(answering.placed, answering.turn))
     .map((answering): Threat => arbiter.hasAMove(answering) ? 'check' : 'checkmate');
 
-const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => ({
-  ...move,
-  ...piece,
-  cameFrom: whereFrom(placed, piece, move),
-  taken: kindTaken(placed, move),
-  inPassing: takesInPassing(placed, move),
-  threat: threatAfter(placed, piece, move)
-});
+const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => {
+  const others = likePiecesFor(asIfItMovedOne(placed, move), piece, move);
+  return {
+    ...move,
+    ...piece,
+    cameFrom: whereFrom(placed, piece, move, others),
+    anotherCould: has(others),
+    taken: kindTaken(placed, move),
+    inPassing: takesInPassing(placed, move),
+    threat: threatAfter(placed, piece, move)
+  };
+};
 
 const threatMark = (threat: Maybe<Threat>): string => threat.map(given => threatMarks[given]).orElse('');
 
@@ -119,7 +128,7 @@ const castlingMarks: Readonly<Record<Castle['wing'], string>> = {king: 'O-O', qu
 const castled = ({wing}: Castle, threat: Maybe<Threat>): WrittenMove => ({
   notation: `${castlingMarks[wing]}${threatMark(threat)}`,
   words: `castles on the ${wing}’s side${threatSaid(threat)}`,
-  formal: `Castles on the ${titles[wing]}’s side${threatSaid(threat)}`
+  formal: `Castles on the ${pieceNames[wing]}’s side${threatSaid(threat)}`
 });
 
 const notationOf = ({kind, cameFrom, taken, to, becomes, threat}: MoveReading): string => [
@@ -142,13 +151,14 @@ const wordsOf = ({kind, cameFrom, taken, inPassing, from, to, becomes, threat}: 
 ].join('');
 
 const squareFrom = (side: Side, square: Square): string =>
-  `${fileTitles[fileOf(square)]} ${ranksFrom[side][Number(rankOf(square)) - 1]}`;
+  `${fileNames[fileOf(square)]} ${ranksFrom[side][Number(rankOf(square)) - 1]}`;
 
-const formalOf = ({side, kind, taken, inPassing, to, becomes, threat}: MoveReading): string => [
-  titles[kind],
-  taken.map(other => ` takes ${titles[other]}`).orElse(` to ${squareFrom(side, to)}`),
+const formalOf = ({side, kind, anotherCould, taken, inPassing, from, to, becomes, threat}: MoveReading): string => [
+  pieceNames[kind],
+  anotherCould ? ` on ${squareFrom(side, from)}` : '',
+  taken.map(other => ` takes ${pieceNames[other]}`).orElse(` to ${squareFrom(side, to)}`),
   inPassing ? ' in passing' : '',
-  maybe(becomes).map(promoted => `, becoming a ${titles[promoted]}`).orElse(''),
+  maybe(becomes).map(promoted => `, becoming a ${pieceNames[promoted]}`).orElse(''),
   threatSaid(threat)
 ].join('');
 
