@@ -63,4 +63,8 @@ describe('the squares of the board', () => {
   test('should stay at the bottom edge when stepping down', () => {
     expect(squares.stepped('h5', 'down')).toBe('h5');
   });
+
+  test('should count the rows and columns back from where a piece landed to where it left', () => {
+    expect(squares.offset('e2', 'c5')).toEqual({row: 2, column: -3});
+  });
 });

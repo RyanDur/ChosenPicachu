@@ -5,5 +5,6 @@
   --slide-duration: 0.6s;
   --swap-slide-duration: 0.15s;
   --fold-duration: 0.3s;
+  --piece-slide-duration: 0.3s;
   --label-float-duration: 0.3s;
 }

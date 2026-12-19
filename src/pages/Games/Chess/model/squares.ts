@@ -46,4 +46,10 @@ const stepped = (square: Square, step: Step): Square => {
   return maybe(inOrder[kept(row + by.row) * across + kept(column + by.column)]).orElse(square);
 };
 
-export const squares = {inOrder, onRank, shadeOf, stepped};
+const offset = (from: Square, to: Square): RowAndColumn => {
+  const left = rowAndColumnOf(from);
+  const landed = rowAndColumnOf(to);
+  return {row: left.row - landed.row, column: left.column - landed.column};
+};
+
+export const squares = {inOrder, onRank, shadeOf, stepped, offset};

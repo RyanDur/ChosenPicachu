@@ -68,6 +68,16 @@ describe('a press on the board', () => {
   });
 });
 
+describe('the last move', () => {
+  test('should be none before any piece is put down', () => {
+    expect(game.lastMove(pressedIn(game.start, 'e2')).orNull()).toBeNull();
+  });
+
+  test('should be the move the last piece put down made', () => {
+    expect(game.lastMove(pressedIn(game.start, 'e2', 'e4', 'g8', 'f6')).orNull()).toEqual({from: 'g8', to: 'f6'});
+  });
+});
+
 describe('letting go', () => {
   test('should drop the pick', () => {
     expect(game.reduce(pressedIn(game.start, 'e2'), game.letGo()).picked).toBeUndefined();
