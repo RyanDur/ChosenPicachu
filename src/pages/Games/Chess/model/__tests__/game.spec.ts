@@ -86,7 +86,7 @@ describe('the turn', () => {
   });
 
   test('should be said as the side to move', () => {
-    expect(game.toMove(pressedIn(game.start, 'e2', 'e4'))).toBe('Black to move');
+    expect(game.said(pressedIn(game.start, 'e2', 'e4'))).toBe('Black to move');
   });
 });
 
@@ -175,6 +175,77 @@ describe('a game under way', () => {
 
   test('should be one with a move played', () => {
     expect(game.underWay(pressedIn(game.start, 'e2', 'e4'))).toBe(true);
+  });
+
+  test('should not be one that has ended', () => {
+    expect(game.underWay(game.reduce(pressedIn(game.start, 'e2', 'e4'), game.drawAgreed()))).toBe(false);
+  });
+});
+
+describe('resigning', () => {
+  const whitePawnOut = pressedIn(game.start, 'e2', 'e4');
+  const blackResigned = game.reduce(whitePawnOut, game.resigned(whitePawnOut));
+
+  test('should end the game', () => {
+    expect(game.hasEnded(blackResigned)).toBe(true);
+  });
+
+  test('should say that Black resigned and White wins on Black’s move', () => {
+    expect(game.said(blackResigned)).toBe('Black resigned. White wins.');
+  });
+
+  test('should say that White resigned and Black wins on White’s move', () => {
+    expect(game.said(game.reduce(game.start, game.resigned(game.start)))).toBe('White resigned. Black wins.');
+  });
+
+  test('should be heard alone, without the last move', () => {
+    expect(game.heard(blackResigned)).toBe('Black resigned. White wins.');
+  });
+
+  test('should leave neither side to move', () => {
+    expect([game.isToMove(blackResigned, 'white'), game.isToMove(blackResigned, 'black')]).toEqual([false, false]);
+  });
+
+  test('should leave the pieces where they stood', () => {
+    expect(game.placement(blackResigned)).toEqual(game.placement(whitePawnOut));
+  });
+
+  test('should let go of a picked piece', () => {
+    const holding = pressedIn(whitePawnOut, 'd7');
+
+    expect(game.reduce(holding, game.resigned(holding)).picked).toBeUndefined();
+  });
+});
+
+describe('agreeing a draw', () => {
+  const drawn = game.reduce(pressedIn(game.start, 'e2', 'e4'), game.drawAgreed());
+
+  test('should end the game', () => {
+    expect(game.hasEnded(drawn)).toBe(true);
+  });
+
+  test('should say that the players agreed it', () => {
+    expect(game.said(drawn)).toBe('The players agreed a draw.');
+  });
+});
+
+describe('a game that has ended', () => {
+  const drawn = game.reduce(pressedIn(game.start, 'e2', 'e4'), game.drawAgreed());
+
+  test('should pick nothing up', () => {
+    expect(pressedIn(drawn, 'd7').picked).toBeUndefined();
+  });
+
+  test('should put the reader’s place on a pressed square', () => {
+    expect(pressedIn(drawn, 'd7').place).toBe('d7');
+  });
+
+  test('should stay ended when the player lets go', () => {
+    expect(game.hasEnded(game.reduce(drawn, game.letGo()))).toBe(true);
+  });
+
+  test('should start again as a game that has not ended', () => {
+    expect(game.hasEnded(game.reduce(drawn, game.startedAgain()))).toBe(false);
   });
 });
 
