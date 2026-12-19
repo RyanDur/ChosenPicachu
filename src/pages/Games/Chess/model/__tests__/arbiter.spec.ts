@@ -1,6 +1,6 @@
 import {Result} from '@ryandur/sand';
 import {arbiter, Refusal, Standing} from '../arbiter';
-import {placement} from '../placement';
+import {Placement, placement} from '../placement';
 
 const whiteToMove: Standing = {placed: placement.starting, turn: 'white', over: false};
 const blackToMove: Standing = {...whiteToMove, turn: 'black'};
@@ -55,5 +55,39 @@ describe('the reason for a refusal', () => {
 
   test('should say that no piece can move once the game is over', () => {
     expect(arbiter.reasonFor({type: 'gameOver'})).toBe('The game is over, so no piece can move.');
+  });
+});
+
+describe('a rook’s move', () => {
+  const whiteToMoveOn = (placed: Placement): Standing => ({placed, turn: 'white', over: false});
+  const alone = whiteToMoveOn(new Map([['a1', {side: 'white', kind: 'rook'}]]));
+
+  test('should be allowed along an open line', () => {
+    expect(arbiter.judge(alone, {from: 'a1', to: 'a8'}).orNull()).toEqual({from: 'a1', to: 'a8'});
+  });
+
+  test('should be refused past a piece in the way', () => {
+    const behindItsPawn = whiteToMoveOn(new Map([
+      ['a1', {side: 'white', kind: 'rook'}],
+      ['a2', {side: 'white', kind: 'pawn'}]
+    ]));
+
+    expect(refusalOf(arbiter.judge(behindItsPawn, {from: 'a1', to: 'a8'}))).toEqual({type: 'outOfReach', kind: 'rook'});
+  });
+
+  test('should be refused off its lines', () => {
+    expect(refusalOf(arbiter.judge(alone, {from: 'a1', to: 'b2'}))).toEqual({type: 'outOfReach', kind: 'rook'});
+  });
+
+  test('should be refused with how a rook moves', () => {
+    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'rook'})).toBe(
+      'That move was turned away. A rook moves along its row or its column, and stops at the first piece in its way.'
+    );
+  });
+});
+
+describe('the move of a piece with no rule yet', () => {
+  test('should be allowed anywhere', () => {
+    expect(arbiter.judge(whiteToMove, {from: 'e2', to: 'a6'}).orNull()).toEqual({from: 'e2', to: 'a6'});
   });
 });

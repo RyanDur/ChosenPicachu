@@ -68,3 +68,13 @@ describe('the squares of the board', () => {
     expect(squares.distanceBack('e2', 'c5')).toEqual({row: 2, column: -3});
   });
 });
+
+describe('the line of squares from a square', () => {
+  test('should run in order to the edge of the board', () => {
+    expect(squares.lineFrom('e4', 'right')).toEqual(['e5', 'e6', 'e7', 'e8']);
+  });
+
+  test('should have no squares at the edge', () => {
+    expect(squares.lineFrom('a4', 'up')).toEqual([]);
+  });
+});

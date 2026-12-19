@@ -1,13 +1,15 @@
 import {failure, Result, success} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from './squares';
-import {pieces, Side} from './pieces';
+import {Kind, pieces, Side} from './pieces';
 import {Move, Placement, placement} from './placement';
+import {reach} from './reach';
 
 type GameOver = {readonly type: 'gameOver'};
 type OtherSidesPiece = {readonly type: 'otherSidesPiece'; readonly side: Side};
+type OutOfReach = {readonly type: 'outOfReach'; readonly kind: Kind};
 
-export type Refusal = GameOver | OtherSidesPiece;
+export type Refusal = GameOver | OtherSidesPiece | OutOfReach;
 
 export type Standing = {readonly placed: Placement; readonly turn: Side; readonly over: boolean};
 
@@ -23,13 +25,27 @@ const notTheOtherSides = ({placed, turn}: Standing, square: Square): Result<Squa
 const pickUp = (standing: Standing, square: Square): Result<Square, Refusal> =>
   stillOn(standing, square).mBind(allowed => notTheOtherSides(standing, allowed));
 
+const reaches = (placed: Placement, {from, to}: Move): boolean =>
+  reach(placed, from).map(reached => reached.includes(to)).orElse(true);
+
+const withinReach = ({placed}: Standing, move: Move): Result<Move, Refusal> =>
+  placement.pieceOn(placed, move.from)
+    .map(({kind}): Result<Move, Refusal> =>
+      reaches(placed, move) ? success(move) : failure({type: 'outOfReach', kind}))
+    .orElse(success(move));
+
 const judge = (standing: Standing, move: Move): Result<Move, Refusal> =>
-  pickUp(standing, move.from).map(() => move);
+  pickUp(standing, move.from).mBind(() => withinReach(standing, move));
+
+const howItMoves = (outOfReach: OutOfReach): string => unions.someCaseOf(outOfReach, 'kind', {
+  rook: (): string => ' A rook moves along its row or its column, and stops at the first piece in its way.'
+}).orElse('');
 
 const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, 'type', {
   gameOver: (): string => 'The game is over, so no piece can move.',
   otherSidesPiece: ({side}): string =>
-    `That piece is ${pieces.sideNamed(side)}’s, and it is ${pieces.sideNamed(pieces.otherSide(side))}’s move.`
+    `That piece is ${pieces.sideNamed(side)}’s, and it is ${pieces.sideNamed(pieces.otherSide(side))}’s move.`,
+  outOfReach: (refused): string => `That move was turned away.${howItMoves(refused)}`
 });
 
 export const arbiter = {pickUp, judge, reasonFor};
