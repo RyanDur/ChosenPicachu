@@ -1,4 +1,5 @@
-import {asyncResult, Result} from '@ryandur/sand';
+import {asyncFailure, asyncTryCatch, maybe, Result} from '@ryandur/sand';
+import type {Page} from '@page';
 
 const bytesInASecret = 32;
 
@@ -7,8 +8,12 @@ const inAnAddress = (bytes: Uint8Array): string =>
 
 const secret = (): string => inAnAddress(crypto.getRandomValues(new Uint8Array(bytesInASecret)));
 
-const challengeFor = (kept: string): Result.Async<string, never> =>
-  asyncResult<ArrayBuffer, never>(crypto.subtle.digest('SHA-256', new TextEncoder().encode(kept)))
-    .map(digest => inAnAddress(new Uint8Array(digest)));
+const challengeFor = ({subtle}: Page['crypto'], kept: string): Result.Async<string, 'insecure'> => maybe(subtle)
+  .map(hashes => asyncTryCatch(
+    () => hashes.digest('SHA-256', new TextEncoder().encode(kept)),
+    (): 'insecure' => 'insecure'
+  ))
+  .orElse(asyncFailure<'insecure', ArrayBuffer>('insecure'))
+  .map(digest => inAnAddress(new Uint8Array(digest)));
 
 export const proofKey = {secret, challengeFor};

@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 import type {Page} from '@page';
 import {account, NotSignedIn, SignedIn} from './account';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
-import {Back, roundTrip} from './roundTrip';
+import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 
 type Seat = {readonly type: 'signedOut'} | {readonly type: 'justSignedOut'} | {readonly type: 'signingIn'} | {
@@ -30,7 +30,9 @@ type Arrived = {readonly from?: string; readonly signedIn: Result.Async<SignedIn
 export type PlayerSignIn = {
   readonly subscribe: (changed: () => void) => () => void;
   readonly now: () => Seat;
-  readonly leaves: (trip: Lichess & {readonly from: string; readonly keep: boolean}) => Result.Async<string, 'blocked'>;
+  readonly leaves: (
+    trip: Lichess & {readonly from: string; readonly keep: boolean}
+  ) => Result.Async<string, WhyNotLeft>;
   readonly comesBack: (search: string, lichess: Lichess) => Maybe<Arrived>;
   readonly signsOut: (lichess: string) => void;
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
@@ -100,7 +102,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     now: () => player.state.seat,
     leaves: trip => keptSignIn.hasRoomIn(page, trip.keep).either(
       () => roundTrip.leavingFrom(page, trip),
-      () => asyncFailure<'blocked', string>('blocked')
+      () => asyncFailure<WhyNotLeft, string>('blocked')
     ),
     comesBack: (search, lichess) => maybe(search === player.state.answered ? undefined : search)
       .mBind(answer => roundTrip.backTo(page, answer))

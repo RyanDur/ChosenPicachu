@@ -5,6 +5,7 @@ export type Page = Pick<Window, 'addEventListener' | 'removeEventListener' | 'or
   readonly location: Pick<Location, 'search' | 'assign'>;
   readonly localStorage: Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem' | 'removeItem'>;
   readonly sessionStorage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+  readonly crypto: {readonly subtle?: Pick<SubtleCrypto, 'digest'>};
 };
 
 export const ThePage = createContext<Page>(emptyPage);

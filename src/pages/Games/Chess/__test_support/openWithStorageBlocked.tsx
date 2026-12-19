@@ -10,6 +10,7 @@ const blockedPage: Page = {
   removeEventListener: () => undefined,
   origin: '',
   location: {search: '', assign: () => undefined},
+  crypto: {},
   get localStorage(): Storage { return refusingStorage.refuse(); },
   get sessionStorage(): Storage { return refusingStorage.refuse(); }
 };

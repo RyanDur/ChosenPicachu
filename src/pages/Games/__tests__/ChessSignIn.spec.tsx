@@ -144,6 +144,18 @@ describe('signing in with Lichess', () => {
     expect(leftFor).toEqual([]);
   });
 
+  test('should stay on the page and keep nothing when the page is not secure', async () => {
+    const {leftFor} = signIn.gamesAt(Paths.games, signIn.notSecure);
+    await signIn.opens();
+
+    await signIn.goesOn();
+
+    expect(await signIn.saysInTheDialog(
+      'Signing in needs a secure page, one whose address starts with https.')).toBeVisible();
+    expect(leftFor).toEqual([]);
+    expect(window.sessionStorage).toHaveLength(0);
+  });
+
   test('should no longer say what Lichess will ask once the browser will not keep the sign-in', async () => {
     signIn.gamesAt(Paths.games, signIn.keepsNothing);
     await signIn.opens();

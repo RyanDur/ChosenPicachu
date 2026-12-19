@@ -10,6 +10,10 @@ const trip = {
   keep: true
 };
 
+const keepsNothing = Object.defineProperties({
+  sessionStorage: window.sessionStorage, crypto: window.crypto
+}, Object.getOwnPropertyDescriptors(refusingStorage.browser));
+
 const left = async (): Promise<URLSearchParams> =>
   new URL(await roundTrip.leavingFrom(window, trip).orElse('https://never.left')).searchParams;
 
@@ -47,7 +51,7 @@ describe('the round trip to Lichess', () => {
     const secret = roundTrip.backTo(window, `?code=given&state=${asked(sent, 'state')}`)
       .map(back => back.type === 'approved' ? back.secret : '').orElse('');
 
-    expect(await proofKey.challengeFor(secret).orNull()).toBe(asked(sent, 'code_challenge'));
+    expect(await proofKey.challengeFor(window.crypto, secret).orNull()).toBe(asked(sent, 'code_challenge'));
   });
 
   test('should never put the secret in the address', async () => {
@@ -111,7 +115,7 @@ describe('the round trip to Lichess', () => {
   });
 
   test('should not start when the browser keeps nothing', async () => {
-    const leaving = await roundTrip.leavingFrom(refusingStorage.browser, trip).value;
+    const leaving = await roundTrip.leavingFrom(keepsNothing, trip).value;
 
     expect(leaving.either(() => 'left', why => why)).toBe('blocked');
   });

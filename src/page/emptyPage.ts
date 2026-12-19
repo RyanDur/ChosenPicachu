@@ -12,5 +12,6 @@ export const emptyPage: Page = {
     setItem: () => undefined,
     removeItem: () => undefined
   },
-  sessionStorage: {getItem: () => null, setItem: () => undefined, removeItem: () => undefined}
+  sessionStorage: {getItem: () => null, setItem: () => undefined, removeItem: () => undefined},
+  crypto: {}
 };

@@ -11,14 +11,17 @@ import {server} from '@__test_support/server';
 import {TestApp} from '@__test_support/TestApp';
 import {Room} from '../../../route';
 
-type Storages = Pick<Page, 'localStorage' | 'sessionStorage'>;
+type Browser = Partial<Pick<Page, 'localStorage' | 'sessionStorage' | 'crypto'>>;
 
-const keepsOnlyForTheTab: Storages = {
+// a browser gives a page served over plain http no `subtle`
+const notSecure: Browser = {crypto: {}};
+
+const keepsOnlyForTheTab: Browser = {
   sessionStorage: window.sessionStorage,
   get localStorage() { return refusingStorage.refuse(); }
 };
 
-const gamesAt = (at: string, storages: Storages = window) => {
+const gamesAt = (at: string, browser: Browser = {}) => {
   const leftFor: string[] = [];
   const page: Page = Object.defineProperties({
     addEventListener: window.addEventListener.bind(window),
@@ -26,8 +29,9 @@ const gamesAt = (at: string, storages: Storages = window) => {
     origin: 'https://site.test',
     location: {search: '', assign: (address: string | URL) => void leftFor.push(String(address))},
     localStorage: window.localStorage,
-    sessionStorage: window.sessionStorage
-  }, Object.getOwnPropertyDescriptors(storages === window ? {} : storages));
+    sessionStorage: window.sessionStorage,
+    crypto: window.crypto
+  }, Object.getOwnPropertyDescriptors(browser));
   const {unmount} = render(createElement(TestApp, {at},
     createElement(ThePage.Provider, {value: page}, createElement(Room))));
   return {leftFor, closes: unmount};
@@ -97,9 +101,9 @@ const leaves = async (at: string, keep = false): Promise<URL> => {
   return new URL(leftFor[0]);
 };
 
-const comesBack = (from: URL, answer: Record<string, string>, storages?: Storages) => {
+const comesBack = (from: URL, answer: Record<string, string>, browser?: Browser) => {
   const state = maybe(from.searchParams.get('state')).orElse('');
-  return gamesAt(`${Paths.games}?${new URLSearchParams({state, ...answer}).toString()}`, storages);
+  return gamesAt(`${Paths.games}?${new URLSearchParams({state, ...answer}).toString()}`, browser);
 };
 
 const signsIn = async (keep = false) => {
@@ -138,7 +142,7 @@ const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
 export const signIn = {
-  gamesAt, keepsNothing: refusingStorage.browser, keepsOnlyForTheTab,
+  gamesAt, keepsNothing: refusingStorage.browser, keepsOnlyForTheTab, notSecure,
   answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
   isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack,
   asksToBeKept, asksNotToBeKept, cancels, whatLichessWillAsk,
