@@ -25,8 +25,8 @@ export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({row
         has a target and the keyboard will later get one for free. The survey learns row heights at lift, measured
         once like everything else. And rowUnder reports which seat sits under the pointer, columnUnder turned
         vertical. Both start from laidFrom, which lays the seats end to end from a first edge, so each seat knows
-        where it starts and ends. rowUnder finds that first edge by taking stackedLength, the rows’ heights added
-        up, from the table’s bottom. One more word:
+        where it starts and ends. For the rows, rowsTop finds that first edge: it takes stackedLength, the rows’
+        heights added up, from the table’s bottom. One more word:
         the <Term word="seats">seats</Term> are the seating chart, the rows’ order; a row keeps its key as the seats
         shuffle. The moved row takes its new seat as soon as the pointer is far enough into the next row, and slides
         into it when the reader lets go.</Says>
@@ -62,6 +62,7 @@ export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({row
           react: () => <Snippet label="TS" lines={[
             ...carve.unit(sources.survey, 'const laidFrom = <'), lines.blank,
             ...carve.unit(sources.survey, 'const stackedLength = <'), lines.blank,
+            ...carve.unit(sources.survey, 'const rowsTop'), lines.blank,
             ...carve.unit(sources.survey, 'const rowUnder'), lines.blank,
             ...carve.unit(rowSource, 'const beside = '), lines.blank,
             ...carve.between(rowSource, 'onPointerDown={lifting.row(', '{...travel.whileHeld(drag, moved, release)}'),
@@ -70,6 +71,7 @@ export const CarryVertical: FC<{rowSource: Sample; buildSource: Sample}> = ({row
           vanilla: () => <Snippet label="TS" lines={[
             ...carve.unit(sources.survey, 'const laidFrom = <'), lines.blank,
             ...carve.unit(sources.survey, 'const stackedLength = <'), lines.blank,
+            ...carve.unit(sources.survey, 'const rowsTop'), lines.blank,
             ...carve.unit(sources.survey, 'const rowUnder'), lines.blank,
             ...carve.unit(buildSource, 'const rowBeside = '), lines.blank,
             ...carve.elided(carve.unit(sources.frameGrip, 'const gripping = '), "grip.addEventListener('keydown'", '};',
