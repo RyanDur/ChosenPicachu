@@ -1,7 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, chessMoves, openAChessGame, siteFrame} from './__test_support';
-import {devices} from './__test_support/devices';
+import {chessGame, chessMoves, devices, openAChessGame, siteFrame} from './__test_support';
 
 test.describe('a game of chess on a phone held upright', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
