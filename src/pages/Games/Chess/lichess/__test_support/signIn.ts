@@ -14,7 +14,7 @@ import {Room} from '../../../route';
 type Browser = Partial<Pick<Page, 'localStorage' | 'sessionStorage' | 'crypto'>>;
 
 // a browser gives a page served over plain http no `subtle`
-const notSecure: Browser = {crypto: {}};
+const notSecure: Browser = {crypto: {getRandomValues: bytes => window.crypto.getRandomValues(bytes)}};
 
 const keepsOnlyForTheTab: Browser = {
   sessionStorage: window.sessionStorage,

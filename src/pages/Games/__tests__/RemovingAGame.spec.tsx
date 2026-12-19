@@ -22,7 +22,7 @@ const refusingPage: Page = {
   origin: '',
   document: window.document,
   location: {search: '', assign: () => undefined},
-  crypto: {},
+  crypto: window.crypto,
   sessionStorage: window.sessionStorage,
   localStorage: {
     get length(): number {

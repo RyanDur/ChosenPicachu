@@ -44,7 +44,7 @@ const takenFrom = (browser: Browser): Maybe<Left> => attempt(() => {
 const leavingFrom = (
   browser: Browser & Pick<Page, 'crypto'>, {lichess, returnTo, from, keep}: Trip
 ): Result.Async<string, WhyNotLeft> => {
-  const left: Left = {secret: proofKey.secret(), state: proofKey.secret(), from, keep};
+  const left: Left = {secret: proofKey.secret(browser.crypto), state: proofKey.secret(browser.crypto), from, keep};
   return proofKey.challengeFor(browser.crypto, left.secret).mBind(challenge => {
     const address = `${lichess}/oauth?${new URLSearchParams({
       response_type: 'code',
