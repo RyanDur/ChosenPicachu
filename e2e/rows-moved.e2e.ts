@@ -28,6 +28,17 @@ for (const stage of tableWorlds.rowPart) {
         .toHaveText(new RegExp(`Rows: ${sessionOnTop.join(', ')}\\.$`));
     });
 
+    test('tells where the rows started and how tall they were when the reader grabbed a grip', async ({page}) => {
+      const table = await tableWorlds.opened(page, stage);
+      await table.bringGripToTheMiddle(5);
+      const rowsBeforeTheGrab = await tableWorlds.rowsAsTold(page, stage);
+
+      await table.holdRow(5);
+
+      await expect(tableWorlds.movedRowsToldLine(page, 'Measured at the grab:'))
+        .toHaveText(`Measured at the grab: ${rowsBeforeTheGrab} Nothing has been measured since.`);
+    });
+
     test('reports where the moved row landed', async ({page}) => {
       const table = await tableWorlds.opened(page, stage);
       const hold = await table.holdRow(5);

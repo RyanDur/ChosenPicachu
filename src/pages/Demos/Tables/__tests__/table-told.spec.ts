@@ -12,10 +12,24 @@ const heldSince = (columnWidths: Record<string, number>) => ({
   }
 });
 
+const rowHeldSince = (rowHeights: Record<string, number>) => ({
+  ...tableState.resting,
+  drag: {
+    axis: 'row' as const, held: 'session',
+    survey: {left: 31.6, top: 10.5, width: 600, height: 200, columnWidths: {lookback: 120.4}, rowHeights},
+    box: {x: 0, y: 0, width: 80}, origin: {x: 0, y: 0}, drift: {x: 0, y: 0}
+  }
+});
+
 describe('what the table tells the page', () => {
   test('holds the widths measured at the grab in the order the columns had then', () => {
     expect(tableTold.of(arrangement, heldSince({lookback: 120.4, buys: 79.5, trades: 80.2})).measured)
       .toEqual({axis: 'column', left: 31.6, widths: [120.4, 79.5, 80.2]});
+  });
+
+  test('holds where the first row started and each row’s height, in the order the rows had at the grab', () => {
+    expect(tableTold.of(arrangement, rowHeldSince({session: 40, hour: 39.5, minute: 40.5})).measured)
+      .toEqual({axis: 'row', top: 90.5, heights: [40, 39.5, 40.5]});
   });
 
   test('holds no measure while no header is held', () => {
@@ -42,18 +56,35 @@ describe('what the table tells the page', () => {
     expect(tableTold.said({arrangement}).sharesOr('none yet')).toBe('none yet');
   });
 
-  test('words what was measured in whole pixels', () => {
+  test('words what a row grab measured in whole pixels', () => {
+    expect(tableTold.measured({axis: 'row', top: 90.2, heights: [40, 39.4, 40.6]})).toBe(
+      'the rows start 90px from the top of the window, and they are 40, 39, 41px tall. Nothing has been measured since.');
+  });
+
+  test('words what a column grab measured in whole pixels', () => {
     expect(tableTold.measured({axis: 'column', left: 31.6, widths: [120.4, 79.5, 80.2]})).toBe(
       'the table starts 32px from the left, and its columns are 120, 80, 80px wide. Nothing has been measured since.');
   });
 
   test('hears what it told, carried as a message', () => {
     const told: TableTold = {
-      arrangement, measured: {axis: 'row', left: 4, widths: [120, 80, 80]}, report: 'trades moved to column 3 of 7',
+      arrangement, measured: {axis: 'column', left: 4, widths: [120, 80, 80]}, report: 'trades moved to column 3 of 7',
       shares: [{column: 'lookback', share: 40}, {column: 'trades', share: 60}]
     };
 
     expect(tableTold.heard(structuredClone(tableTold.telling(told))).orNull()).toEqual(told);
+  });
+
+  test('hears a row grab it told, carried as a message', () => {
+    const told: TableTold = {arrangement, measured: {axis: 'row', top: 90, heights: [40, 39, 41]}};
+
+    expect(tableTold.heard(structuredClone(tableTold.telling(told))).orNull()).toEqual(told);
+  });
+
+  test('hears a message whose row grab carries widths in place of heights, without the measure', () => {
+    const told = {arrangement, measured: {axis: 'row', left: 4, widths: [120]}};
+
+    expect(tableTold.heard({type: 'tableTold', told}).orNull()).toEqual({arrangement});
   });
 
   test('hears nothing in a message of another kind', () => {

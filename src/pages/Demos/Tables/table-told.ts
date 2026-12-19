@@ -1,9 +1,14 @@
 import {is, maybe, Maybe, nothing, some} from '@ryandur/sand';
-import {Carry, ColumnWidths, Survey, TableState, tableReports} from '@components/DragSortableTable/model';
+import {Carry, ColumnWidths, Drag, survey, TableState, tableReports} from '@components/DragSortableTable/model';
+import {unions} from '@components/unions';
 
 export type Axis = Carry['axis'];
 
-export type GrabMeasure = {readonly axis: Axis; readonly left: number; readonly widths: readonly number[]};
+type ColumnsMeasure = {readonly axis: 'column'; readonly left: number; readonly widths: readonly number[]};
+
+type RowsMeasure = {readonly axis: 'row'; readonly top: number; readonly heights: readonly number[]};
+
+export type GrabMeasure = ColumnsMeasure | RowsMeasure;
 
 export type ColumnShare = {readonly column: string; readonly share: number};
 
@@ -16,8 +21,11 @@ export type TableTold = {
 
 type Told = {readonly type: 'tableTold'; readonly told: TableTold};
 
-const measureOf = (axis: Axis, {left, columnWidths}: Survey): GrabMeasure =>
-  ({axis, left, widths: Object.values(columnWidths)});
+const measureOf = (drag: Drag): GrabMeasure => unions.caseOf(drag, 'axis', {
+  column: ({axis, survey: {left, columnWidths}}): GrabMeasure => ({axis, left, widths: Object.values(columnWidths)}),
+  row: ({axis, survey: surveyed}): GrabMeasure =>
+    ({axis, top: survey.rowsTop(surveyed), heights: Object.values(surveyed.rowHeights)})
+});
 
 const sharesOf = (arrangement: readonly string[], widths: ColumnWidths): readonly ColumnShare[] =>
   arrangement.flatMap(column => maybe(widths[column]).map(share => [{column, share}]).orElse([]));
@@ -25,13 +33,18 @@ const sharesOf = (arrangement: readonly string[], widths: ColumnWidths): readonl
 const of = (arrangement: readonly string[], {drag, report, widths}: TableState): TableTold => ({
   arrangement,
   ...maybe(widths).map(held => ({shares: sharesOf(arrangement, held)})).orElse({}),
-  ...maybe(drag).map(({axis, survey}) => ({measured: measureOf(axis, survey)})).orElse({}),
+  ...maybe(drag).map(held => ({measured: measureOf(held)})).orElse({}),
   ...maybe(report).map(said => ({report: tableReports.move(said)})).orElse({})
 });
 
-const measured = ({left, widths}: GrabMeasure): string =>
-  `the table starts ${Math.round(left)}px from the left, and its columns are ${
-    widths.map(width => Math.round(width)).join(', ')}px wide. Nothing has been measured since.`;
+const inWholePixels = (sizes: readonly number[]): string => sizes.map(size => Math.round(size)).join(', ');
+
+const measured = (measure: GrabMeasure): string => unions.caseOf(measure, 'axis', {
+  column: ({left, widths}): string => `the table starts ${Math.round(left)}px from the left, and its columns are ${
+    inWholePixels(widths)}px wide. Nothing has been measured since.`,
+  row: ({top, heights}): string => `the rows start ${Math.round(top)}px from the top of the window, and they are ${
+    inWholePixels(heights)}px tall. Nothing has been measured since.`
+});
 
 const percent = (share: number): string => `${Math.round(share * 100) / 100}%`;
 
@@ -51,13 +64,18 @@ const isNumber = (value: unknown): value is number => typeof value === 'number';
 const isString = (value: unknown): value is string => typeof value === 'string';
 const isObject = (value: unknown): value is object => typeof value === 'object' && is(value);
 
-const isAxis = (value: unknown): value is Axis => value === 'column' || value === 'row';
+const areNumbers = (value: unknown): value is readonly number[] => Array.isArray(value) && value.every(isNumber);
+
+const isColumnsMeasure = (value: object): value is ColumnsMeasure =>
+  'axis' in value && value.axis === 'column' && 'left' in value && isNumber(value.left)
+  && 'widths' in value && areNumbers(value.widths);
+
+const isRowsMeasure = (value: object): value is RowsMeasure =>
+  'axis' in value && value.axis === 'row' && 'top' in value && isNumber(value.top)
+  && 'heights' in value && areNumbers(value.heights);
 
 const measureIn = (value: unknown): Maybe<GrabMeasure> =>
-  isObject(value) && 'axis' in value && isAxis(value.axis) && 'left' in value && isNumber(value.left)
-  && 'widths' in value && Array.isArray(value.widths) && value.widths.every(isNumber)
-    ? some({axis: value.axis, left: value.left, widths: value.widths.filter(isNumber)})
-    : nothing();
+  isObject(value) && (isColumnsMeasure(value) || isRowsMeasure(value)) ? some(value) : nothing();
 
 const isColumnShare = (value: unknown): value is ColumnShare =>
   isObject(value) && 'column' in value && isString(value.column) && 'share' in value && isNumber(value.share);
