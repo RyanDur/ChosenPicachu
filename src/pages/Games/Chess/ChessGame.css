@@ -61,7 +61,7 @@
 
   @media (--tablet-upright) {
     --above-each: var(--base-x-1_25);
-    --note-room: calc(2 * 1.55 * var(--text-body) + var(--above-each));
+    --note-room: calc(2 * var(--body-leading) * var(--text-body) + var(--above-each));
     --card-row: 1fr;
 
     grid-template-rows: repeat(3, auto) minmax(var(--note-room), auto) minmax(0, var(--card-row));

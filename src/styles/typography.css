@@ -4,6 +4,7 @@
   --caption-leading: 1.4;
   --room-for-a-drawn-legend: calc(var(--text-caption) * var(--caption-leading) + var(--base));
   --text-body: var(--base-x-1_75);
+  --body-leading: 1.55;
   --text-large-body: var(--base-x-2);
   --text-title: var(--base-x-2_25);
   --text-headline: var(--base-x-3);
@@ -31,7 +32,7 @@
 
 .paragraph {
   font-size: var(--text-body);
-  line-height: 1.55;
+  line-height: var(--body-leading);
 
   @media (pointer: coarse) {
     &:has(.term) {
