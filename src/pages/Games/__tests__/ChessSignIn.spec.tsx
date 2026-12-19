@@ -144,6 +144,41 @@ describe('signing in with Lichess', () => {
     expect(leftFor).toEqual([]);
   });
 
+  test('should no longer say what Lichess will ask once the browser will not keep the sign-in', async () => {
+    signIn.gamesAt(Paths.games, signIn.keepsNothing);
+    await signIn.opens();
+    expect(signIn.whatLichessWillAsk()).toBeVisible();
+
+    await signIn.goesOn();
+
+    await waitFor(() => expect(signIn.whatLichessWillAsk()).not.toBeInTheDocument());
+  });
+
+  test('should say what Lichess will ask when the player tries again without asking to be kept', async () => {
+    signIn.gamesAt(Paths.games, signIn.keepsOnlyForTheTab);
+    await signIn.opens();
+    await signIn.asksToBeKept();
+    await signIn.goesOn();
+    await waitFor(() => expect(signIn.whatLichessWillAsk()).not.toBeInTheDocument());
+    await signIn.asksNotToBeKept();
+
+    await signIn.goesOn();
+
+    await waitFor(() => expect(signIn.whatLichessWillAsk()).toBeVisible());
+  });
+
+  test('should say what Lichess will ask when the dialog is opened again', async () => {
+    signIn.gamesAt(Paths.games, signIn.keepsNothing);
+    await signIn.opens();
+    await signIn.goesOn();
+    await waitFor(() => expect(signIn.whatLichessWillAsk()).not.toBeInTheDocument());
+    await signIn.cancels();
+
+    await signIn.opens();
+
+    expect(signIn.whatLichessWillAsk()).toBeVisible();
+  });
+
   test('should say the browser will not keep the sign-in when it refuses after Lichess has answered', async () => {
     signIn.accessTaken();
     signIn.answers();

@@ -33,6 +33,8 @@
   padding-inline: var(--base-x-2);
 
   &:empty { position: absolute; }
+
+  &:not(:empty) { padding-block: var(--base-x-0_5); }
 }
 
 @media (height <= 500px) {
@@ -44,8 +46,7 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .sign-in-trouble {
-    grid-row: 5;
-    grid-column: 1 / -1;
-  }
+  .sign-in-form:has(.sign-in-trouble:not(:empty)) { row-gap: var(--base-x-0_5); }
+
+  .sign-in-trouble:not(:empty) { padding-block: var(--base-x-0_25); }
 }
