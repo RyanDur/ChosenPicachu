@@ -33,12 +33,6 @@
 
     &:has(.menu-toggle) {
       padding-inline-end: var(--base-x-5_5);
-
-      @media (pointer: fine) {
-        &:has(.resize-handle) {
-          padding-inline-end: calc(var(--pointer-reach) + var(--base-x-3) + var(--base));
-        }
-      }
     }
 
     & > .ellipsis {
@@ -46,6 +40,12 @@
       max-width: 100%;
       vertical-align: top;
     }
+  }
+}
+
+@media (pointer: fine) {
+  .fancy-table .header-cell:has(.menu-toggle):has(.resize-handle) {
+    padding-inline-end: calc(var(--pointer-reach) + var(--base-x-3) + var(--base));
   }
 }
 
