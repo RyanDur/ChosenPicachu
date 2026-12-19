@@ -130,6 +130,7 @@ export const signIn = {
   howLong: (): string | null => screen.getByText(/^Signed in with Lichess as/).textContent,
   closesTheTab: (): void => window.sessionStorage.clear(),
   player,
+  saysIfAny: (words: string): HTMLElement | null => screen.queryByText(words),
   says: (words: string): Promise<HTMLElement> => screen.findByText(words),
   saysInTheDialog: (words: string): Promise<HTMLElement> => within(dialog()).findByText(words),
   address: (): string => ['url path', 'url search', 'url fragment']

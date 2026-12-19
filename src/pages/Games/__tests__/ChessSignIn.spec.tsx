@@ -114,6 +114,16 @@ describe('signing in with Lichess', () => {
     await waitFor(() => expect(taken).toEqual(['Bearer lio_another']));
   });
 
+  test('should not tell a player who is signed in that Lichess could not sign them in', async () => {
+    (await signIn.signsIn()).closes();
+
+    signIn.gamesAt(`${Paths.games}?code=again&state=used-before`);
+    await signIn.player('Ryan_D');
+
+    await waitFor(() => expect(signIn.address()).toBe(Paths.games));
+    expect(signIn.saysIfAny('Lichess could not sign you in. Try again.')).toBeNull();
+  });
+
   test('should stay on the page when the browser keeps nothing', async () => {
     const {leftFor} = signIn.gamesAt(Paths.games, signIn.keepsNothing);
     await signIn.opens();
