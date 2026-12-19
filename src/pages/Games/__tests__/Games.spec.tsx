@@ -36,6 +36,53 @@ describe('Games', () => {
     expect(await chessBoard.sidesNamed()).toEqual(['White', 'Black']);
   });
 
+  test('should say White is to move when a game starts', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    expect(await chessBoard.turnSaid()).toBe('White to move');
+  });
+
+  test('should say Black is to move once White has moved', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+
+    await chessBoard.press('e4');
+
+    expect(await chessBoard.turnSaid()).toBe('Black to move');
+  });
+
+  test('should mark White as the side to move when a game starts', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    expect(await chessBoard.sidesMarkedToMove()).toEqual(['White']);
+  });
+
+  test('should mark Black as the side to move once White has moved', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+
+    await chessBoard.press('e4');
+
+    expect(await chessBoard.sidesMarkedToMove()).toEqual(['Black']);
+  });
+
+  test('should tell a screen reader the move and then the turn', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+
+    await chessBoard.press('e4');
+
+    expect(await chessBoard.heard()).toBe('White pawn, e2 to e4. Black to move');
+  });
+
+  test('should tell a screen reader nothing before the first move', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    await chessBoard.press('e2');
+
+    expect(await chessBoard.heard()).toBe('');
+  });
+
   test('the games page sets a game of chess for two players at one screen', async () => {
     render(<TestApp at={Paths.games}/>);
 

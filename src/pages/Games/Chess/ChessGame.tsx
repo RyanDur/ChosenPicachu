@@ -1,14 +1,14 @@
 import {FC} from 'react';
 import {ChessGameContext} from './Context';
+import {ChessSides} from './ChessSides';
 import {ChessBoard} from './ChessBoard';
+import {ChessFoot} from './ChessFoot';
 
 export const ChessGame: FC = () =>
   <ChessGameContext>
     <section className="chess-game" aria-label="A game of chess for two players at this screen">
-      <ul className="chess-sides" aria-label="The two sides, left to right">
-        <li className="bold">White</li>
-        <li className="bold">Black</li>
-      </ul>
+      <ChessSides/>
       <ChessBoard/>
+      <ChessFoot/>
     </section>
   </ChessGameContext>;

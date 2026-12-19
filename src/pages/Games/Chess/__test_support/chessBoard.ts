@@ -16,9 +16,20 @@ const clubHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {le
 const squareNames = async (): Promise<string[]> =>
   within(await found()).getAllByRole('button').map(square => computeAccessibleName(square));
 
-const sidesNamed = async (): Promise<(string | null)[]> =>
-  within(within(await gameFound()).getByRole('list', {name: 'The two sides, left to right'}))
-    .getAllByRole('listitem').map(side => side.textContent);
+const sides = async (): Promise<HTMLElement[]> =>
+  within(within(await gameFound()).getByRole('list', {name: 'The two sides, left to right'})).getAllByRole('listitem');
+
+const sideNamed = (side: HTMLElement): string | undefined => side.textContent?.match(/White|Black/)?.[0];
+
+const sidesNamed = async (): Promise<(string | undefined)[]> => (await sides()).map(sideNamed);
+
+const turnSaid = async (): Promise<string | null> =>
+  (await screen.findByText(/^(White|Black) to move$/)).textContent;
+
+const sidesMarkedToMove = async (): Promise<(string | undefined)[]> =>
+  (await sides()).filter(side => within(side).queryAllByText('to move').length > 0).map(sideNamed);
+
+const heard = async (): Promise<string | null> => within(await gameFound()).getByRole('status').textContent;
 
 const square = async (name: string): Promise<HTMLElement> =>
   within(await found()).getByRole('button', {name: new RegExp(`^${name},`)});
@@ -64,6 +75,7 @@ const tabOut = (): Promise<void> => userEvent.tab();
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessBoard = {
-  found, gameFound, clubFound, clubHeading, squareNames, sidesNamed, square, holdsFocus,
-  nameOf, tabInto, step, stepHolding, enter, escape, press, pressAndSlideOff, tabOut, tabBack
+  found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
+  turnSaid, sidesMarkedToMove, heard, square, holdsFocus, nameOf,
+  tabInto, step, stepHolding, enter, escape, press, pressAndSlideOff, tabOut, tabBack
 };

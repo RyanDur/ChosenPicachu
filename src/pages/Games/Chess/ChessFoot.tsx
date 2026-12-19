@@ -1,0 +1,11 @@
+import {FC} from 'react';
+import {game} from './model';
+import {useChessGame} from './Context';
+
+export const ChessFoot: FC = () => {
+  const {played} = useChessGame();
+  return <>
+    <p className="chess-foot serif sub-title bold">{game.toMove(played)}</p>
+    <output className="off-screen">{game.heard(played)}</output>
+  </>;
+};
