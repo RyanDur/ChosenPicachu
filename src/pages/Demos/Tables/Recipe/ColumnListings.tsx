@@ -324,9 +324,11 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       className="monospaced">animated</code> says its neighbors slide. Each header gets <code
       className="monospaced">data-column</code>, the name the script knows the column by, and <code
       className="monospaced">focus-ringed</code>, so it shows when it has the keyboard’s focus. The script gives each
-      header that can move the class <code className="monospaced">grabbable</code> and a tabindex. The table’s <code
-      className="monospaced">apportioned</code> lets a header wrap inside its column instead of spilling out, and the
-      section’s <code className="monospaced">ticking</code> gives each row room for the tick words in forced colors.
+      header that can move the class <code className="monospaced">grabbable</code> and a tabindex. Each header’s
+      name sits in a span whose <code className="monospaced">ellipsis</code> keeps it on one line and, in a column too
+      narrow for it, ends it with an ellipsis. The table’s <code className="monospaced">apportioned</code> does the same
+      for the cells in the rows. The section’s <code className="monospaced">ticking</code> gives each row room for the
+      tick words in forced colors.
       The section’s <code className="monospaced">contained</code> keeps a sideways scroll that reaches the table’s edge
       from moving the page. The output element after the table holds the move report, and its <code
       className="monospaced">for</code> says which table it reports on.</PieceNote>
