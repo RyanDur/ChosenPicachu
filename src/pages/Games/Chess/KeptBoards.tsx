@@ -32,7 +32,7 @@ export const KeptBoards: FC = () => {
       <p className="caption">{saying({noneKept: noneKeptSaid, someKept: keptSaid, blocked: blockedSaid})}</p>
       {has(unreadable) && <p className="caption">{unreadableSaid(unreadable.length)}</p>}
       {has(games) && <ul className="kept-boards" aria-label="Boards">
-        {[...going, ...finished].map(({id}) => <StillGame key={id} id={id}><KeptBoard id={id}/></StillGame>)}
+        {[...going, ...finished].map(({id}) => <StillGame key={id} id={id}><KeptBoard/></StillGame>)}
       </ul>}
     </section>;
   });

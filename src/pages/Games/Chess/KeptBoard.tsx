@@ -8,8 +8,8 @@ import {chessPlaces} from './chessPlaces';
 import {movesCounted} from './movesCounted';
 import {toMoveLook} from './toMoveLook';
 
-export const KeptBoard: FC<{id: string}> = ({id}) => {
-  const {played, reading} = useChessGame();
+export const KeptBoard: FC = () => {
+  const {id, played, reading} = useChessGame();
   const ended = reading.hasEnded();
   const standingId = useId();
   const movesPlayedId = useId();
