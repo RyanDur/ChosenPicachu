@@ -39,7 +39,7 @@ export const MovesSoFar: FC = () => {
         </tr>
       </thead>
       <tbody className="moves-listed" onKeyDown={keyPressed}>
-        {rows.map(({moveNumber, white, black}, row) => {
+        {rows.map(({moveNumber, white, whenBlackMoved}, row) => {
           const whiteAt = row * 2;
           const blackAt = whiteAt + 1;
           return <tr key={moveNumber}>
@@ -49,8 +49,8 @@ export const MovesSoFar: FC = () => {
                 tabIndex={stop === whiteAt ? 0 : -1}>{white.notation}</PlayedMove>
             </td>
             <td className="move-written" onFocus={() => setStop(blackAt)}>
-              {black && <PlayedMove aria-label={black.words} title={black.formal}
-                tabIndex={stop === blackAt ? 0 : -1}>{black.notation}</PlayedMove>}
+              {whenBlackMoved(black => <PlayedMove aria-label={black.words} title={black.formal}
+                tabIndex={stop === blackAt ? 0 : -1}>{black.notation}</PlayedMove>)}
             </td>
           </tr>;
         })}

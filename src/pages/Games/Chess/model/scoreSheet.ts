@@ -9,7 +9,11 @@ import {Square} from './squares';
 
 type WrittenMove = {readonly notation: string; readonly words: string; readonly formal: string};
 
-type Row = {readonly moveNumber: string; readonly white: WrittenMove; readonly black?: WrittenMove};
+type Row = {
+  readonly moveNumber: string;
+  readonly white: WrittenMove;
+  readonly whenBlackMoved: <Shown>(show: (move: WrittenMove) => Shown) => Shown | null;
+};
 
 type Sheet = {readonly placed: Placement; readonly written: readonly WrittenMove[]};
 
@@ -168,7 +172,11 @@ const rowsOf = (moves: readonly Move[]): readonly Row[] => {
   const sheet = moves.reduce(withTheMove, blank);
   return sheet.written
     .filter((_white, at) => at % 2 === 0)
-    .map((white, at) => ({moveNumber: `${at + 1}.`, white, black: sheet.written[at * 2 + 1]}));
+    .map((white, at) => ({
+      moveNumber: `${at + 1}.`,
+      white,
+      whenBlackMoved: show => maybe(sheet.written[at * 2 + 1]).map(show).orNull()
+    }));
 };
 
 export const scoreSheet = {rowsOf, written};
