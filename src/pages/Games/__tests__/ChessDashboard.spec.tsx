@@ -30,7 +30,7 @@ describe('the chess dashboard', () => {
     open();
 
     expect(await chessDashboard.says(
-      'No games are kept in this browser yet. A game you start is kept here when you leave it.'
+      'No games are kept in this browser yet. A game you start is kept here from its first move.'
     )).toBeVisible();
     expect(chessDashboard.hasNoBoards()).toBe(true);
   });
