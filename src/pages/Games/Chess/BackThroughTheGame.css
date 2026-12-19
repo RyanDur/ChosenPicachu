@@ -39,7 +39,7 @@
   .move-arrow {
     display: grid;
     place-items: center;
-    min-block-size: 3rem;
+    block-size: 3rem;
   }
 
   .move-arrow-drawn { inline-size: var(--base-x-2); }
