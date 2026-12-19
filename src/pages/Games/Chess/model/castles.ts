@@ -35,4 +35,4 @@ const madeBy = ({side, kind}: Piece, {from, to}: Move): Maybe<Castle> =>
   maybe(all.find(castle =>
     kind === 'king' && castle.side === side && castle.king.from === from && castle.king.to === to));
 
-export const castles = {madeBy};
+export const castles = {all, madeBy};
