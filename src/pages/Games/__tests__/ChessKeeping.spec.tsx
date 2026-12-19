@@ -1,4 +1,5 @@
-import {render} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {Paths} from '@navigation';
 import {Page, ThePage} from '@page';
 import {TestApp} from '@__test_support/TestApp';
@@ -22,8 +23,8 @@ const blockedPage: Page = {
   }
 };
 
-const openWithStorageBlocked = (): void => {
-  render(<TestApp at={`${Paths.games}?games-board=new`}>
+const openWithStorageBlocked = (address = `${Paths.games}?games-board=new`): void => {
+  render(<TestApp at={address} cameFrom={Paths.home}>
     <ThePage.Provider value={blockedPage}><GamesPage/></ThePage.Provider>
   </TestApp>);
 };
@@ -37,6 +38,9 @@ const blackAnswers = async (): Promise<void> => {
   await chessBoard.press('e7');
   await chessBoard.press('e5');
 };
+
+const pressesGames = async (): Promise<void> =>
+  userEvent.click(await screen.findByRole('link', {name: 'Games', hidden: true}));
 
 describe('keeping a chess game', () => {
   afterEach(() => {
@@ -120,7 +124,8 @@ describe('keeping a chess game', () => {
   });
 
   test('should set the board up again each time the players play again and nothing is kept', async () => {
-    openWithStorageBlocked();
+    openWithStorageBlocked(Paths.games);
+    await chessDashboard.starts();
     await chessBoard.chooseFromTheMenu('White resigns');
     await chessBoard.followFromTheMenu('Play again');
     await whitePlays();
@@ -129,6 +134,27 @@ describe('keeping a chess game', () => {
     await chessBoard.followFromTheMenu('Play again');
 
     expect(await chessBoard.turnSaid()).toBe('White to move');
+  });
+
+  test('should leave a game that is not kept on the board when a player presses Games in the site menu', async () => {
+    openWithStorageBlocked(Paths.games);
+    await chessDashboard.starts();
+    await whitePlays();
+
+    await pressesGames();
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+  });
+
+  test('should leave a game that is not kept on the board when a player presses Games and then goes Back', async () => {
+    openWithStorageBlocked(Paths.games);
+    await chessDashboard.starts();
+    await whitePlays();
+
+    await pressesGames();
+    await userEvent.click(screen.getByRole('button', {name: 'browser back'}));
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 
   test('should say beside the board that a blocked browser does not keep the game', async () => {
