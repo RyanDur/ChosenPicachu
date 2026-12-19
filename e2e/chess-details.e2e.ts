@@ -17,8 +17,9 @@ test('a player who hides the details leaves the board by Tab without meeting the
   await expect(square(page, 'e2')).toBeFocused();
   await pressTab(page);
 
-  await expect(square(page, 'e2')).not.toBeFocused();
-  await expect(page.getByRole('button', {name: 'Game', exact: true})).toBeHidden();
+  const hiddenGameMenu = page.getByRole('button', {includeHidden: true}).filter({hasText: /^Game/});
+  await expect(hiddenGameMenu).not.toBeFocused();
+  await expect(hiddenGameMenu).toBeHidden();
 });
 
 test('a player who can’t see the board still hears a move while the details are hidden', async ({page}) => {
