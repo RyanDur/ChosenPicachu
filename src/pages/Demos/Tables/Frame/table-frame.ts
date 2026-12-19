@@ -16,7 +16,7 @@ const reduce = (state: TableFrameState, change: TableFrameChange): TableFrameSta
     case 'loaded': return {...state, frame: change.frame, body: change.body, waitingForTheFrame: true};
     case 'grown': return {...state, height: change.height};
     case 'choicesApplied': return {...state, waitingForTheFrame: false};
-    case 'gaveUpWaiting': return {...state, waitingForTheFrame: false};
+    case 'gaveUpWaiting': return change.body === state.body ? {...state, waitingForTheFrame: false} : state;
   }
 };
 

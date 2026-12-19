@@ -69,9 +69,9 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     return () => watcher.disconnect();
   })).orElse(() => undefined), [frame, body]);
 
-  useEffect(() => maybe(body).map(() => {
+  useEffect(() => maybe(body).map(waitedOn => {
     const giveUp = setTimeout(() => {
-      dispatch(tableFrameChange.gaveUpWaiting());
+      dispatch(tableFrameChange.gaveUpWaiting(waitedOn));
       dispatchHeard(frameHeardChange.stood());
     }, millisecondsTheFrameHasToApplyTheChoices);
     return () => clearTimeout(giveUp);
