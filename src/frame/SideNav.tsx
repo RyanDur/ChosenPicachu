@@ -24,20 +24,20 @@ const PathLink: FC<PathLinkProps> = ({id, to, children}) => useContext(PageUnkno
   ? <CarriedLink id={id} className={railPath()} to={to} leaving={leftOnTheWay(to)}>{children}</CarriedLink>
   : <CarriedNavLink id={id} className={railPath} to={to} leaving={leftOnTheWay(to)}>{children}</CarriedNavLink>;
 
-type Section = Paths.practice | Paths.demos;
+type TabbedPage = Paths.practice | Paths.demos;
 
-const addressIn: Record<Section, (placeLeft: string) => Maybe<string>> = {
+const addressIn: Record<TabbedPage, (placeLeft: string) => Maybe<string>> = {
   [Paths.practice]: practiceAddress.ofPlace,
   [Paths.demos]: demoPages.addressOfPlace
 };
 
-type SectionLinkProps = PropsWithChildren<{
+type TabbedPageLinkProps = PropsWithChildren<{
   readonly id: string;
-  readonly page: Section;
+  readonly page: TabbedPage;
   readonly to: string;
 }>;
 
-const SectionLink: FC<SectionLinkProps> = ({id, page, to, children}) => {
+const TabbedPageLink: FC<TabbedPageLinkProps> = ({id, page, to, children}) => {
   const pageUnknown = useContext(PageUnknown);
   const onThePage = is(useMatch({path: page, end: false})) && not(pageUnknown);
   const placeLeft = usePlaceLeftIn(page, addressIn[page]);
@@ -58,8 +58,8 @@ export const SideNav: FC = () =>
     aria-label="site" onClick={closedOnAPageChosen}>
     <PathLink id="navigate-home" to={Paths.home}>Home</PathLink>
     <PathLink id="navigate-record" to={Paths.record}>Record</PathLink>
-    <SectionLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}>Practice</SectionLink>
-    <SectionLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}>Demos</SectionLink>
+    <TabbedPageLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}>Practice</TabbedPageLink>
+    <TabbedPageLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}>Demos</TabbedPageLink>
     <PathLink id="navigate-users" to={Paths.users}>Users</PathLink>
     <PathLink id="navigate-form"
       to={`${Paths.artGallery}${addressQuery.fromChoices({
