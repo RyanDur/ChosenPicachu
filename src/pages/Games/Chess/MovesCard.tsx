@@ -23,8 +23,9 @@ export const MovesCard: FC = () => {
     const pressed = maybe(target instanceof Element ? target : undefined);
     pressed.mBind(within => maybe(within.closest('.play-through')))
       .map(() => not(playing) && setCardPlaying(card));
-    pressed.mBind(within => maybe(within.closest('.move-marker, .move-arrow')))
-      .mBind(step => maybe(step instanceof HTMLInputElement || step instanceof HTMLButtonElement ? step : undefined))
+    pressed.mBind(within => maybe(within.closest('.move-slider, .move-arrow')))
+      .mBind(control =>
+        maybe(control instanceof HTMLInputElement || control instanceof HTMLButtonElement ? control : undefined))
       .map(({value}) =>
         paints.requestAnimationFrame(() => movesInTheList.bringsIntoView(card, Number(value))));
   };

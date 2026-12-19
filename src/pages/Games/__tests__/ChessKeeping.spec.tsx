@@ -160,7 +160,7 @@ describe('keeping a chess game', () => {
   test('should leave a game that is not kept on the board when the players go back through it', async () => {
     await goBackInAGameNotKept();
 
-    expect(await chessReplay.title()).toBe('Moves 1 of 2');
+    expect(await chessReplay.heading()).toBe('Moves 1 of 2');
   });
 
   test('should set the board up again when the players play again after going back and nothing is kept', async () => {

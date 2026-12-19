@@ -165,7 +165,7 @@ describe('removing a kept game', () => {
 
     await chessDashboard.replaysTheFirst();
 
-    expect(await chessReplay.title()).toBe('Moves 2 of 2');
+    expect(await chessReplay.heading()).toBe('Moves 2 of 2');
   });
 
   test('should say so when the browser does not let the game be removed', async () => {

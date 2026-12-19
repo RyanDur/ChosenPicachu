@@ -32,7 +32,7 @@ const opensEndedBeforeAnyMove = (): void => opens('', {...fourMoves, moves: [], 
 
 const card = async (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Moves'});
 
-const title = async (): Promise<string | null> =>
+const heading = async (): Promise<string | null> =>
   within(await card()).getByRole('heading', {level: 3}).textContent;
 
 const arrow = async (name: Arrow): Promise<HTMLElement> => within(await card()).getByRole('button', {name});
@@ -54,7 +54,7 @@ const marked = async (): Promise<(string | null)[]> =>
 
 const says = async (words: string): Promise<HTMLElement> => within(await card()).findByText(words);
 
-const marker = async (): Promise<HTMLElement> => within(await card()).findByRole('slider', {name: 'Move shown'});
+const slider = async (): Promise<HTMLElement> => within(await card()).findByRole('slider', {name: 'Move shown'});
 
 const controlsIfAny = (): HTMLElement | null => screen.queryByRole('group', {name: 'Go back through the game'});
 
@@ -84,6 +84,6 @@ const address = (): string | null => screen.getByLabelText('url search').textCon
 
 export const chessReplay = {
   opensFinished, opensFinishedAmong, opensUnfinished, opensEndedBeforeAnyMove, stepsAreStillDuringThePressOf,
-  replacesTheAddressInPlace, followsTheLinkToTheFirstMove, followsTheLinkToTheBoard, title, arrow, presses, pressesMove,
-  playThrough, playThroughIfAny, pressesPlayThrough, marked, says, marker, controlsIfAny, address
+  replacesTheAddressInPlace, followsTheLinkToTheFirstMove, followsTheLinkToTheBoard, heading, arrow, presses,
+  pressesMove, playThrough, playThroughIfAny, pressesPlayThrough, marked, says, slider, controlsIfAny, address
 };

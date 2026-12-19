@@ -8,13 +8,13 @@ import {chessPlaces} from '../chessPlaces';
 
 type PlayingThrough = {readonly moves: Game['moves']; readonly nextIn: number};
 
-type Step = GoneBack & {
-  readonly saidByTheMarker: boolean;
+type MoveGoneTo = GoneBack & {
+  readonly saidByTheSlider: boolean;
   readonly during: Game['lastHappening'];
   readonly playingThrough?: PlayingThrough;
 };
 
-type Visit = {readonly key: string; readonly asked?: number; readonly step?: Step};
+type Visit = {readonly key: string; readonly asked?: number; readonly goneTo?: MoveGoneTo};
 
 type MoveShown = {
   readonly at: number;
@@ -48,36 +48,36 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
   const visitFrom = (): Visit => ({
     key,
     asked,
-    step: maybe(asked).mBind(move => maybe(ended && isAMove(move) ? move : undefined))
-      .map((upTo): Step => ({upTo, steppedForward: false, saidByTheMarker: false, during: lastHappening}))
+    goneTo: maybe(asked).mBind(move => maybe(ended && isAMove(move) ? move : undefined))
+      .map((upTo): MoveGoneTo => ({upTo, steppedForward: false, saidByTheSlider: false, during: lastHappening}))
       .orElse(undefined)
   });
   const [visit, setVisit] = useState(visitFrom);
-  const keepsTheStep = cameBy === NavigationType.Replace
+  const keepsTheMove = cameBy === NavigationType.Replace
     || (cameBy === NavigationType.Push && asked === visit.asked);
-  if (visit.key !== key) setVisit(keepsTheStep ? {...visit, key, asked} : visitFrom());
-  const {step} = visit;
-  const at = maybe(step).map(({upTo}) => upTo).orElse(last);
+  if (visit.key !== key) setVisit(keepsTheMove ? {...visit, key, asked} : visitFrom());
+  const {goneTo} = visit;
+  const at = maybe(goneTo).map(({upTo}) => upTo).orElse(last);
   const addressed = at === last ? undefined : at;
   const unwritten = ended && asked !== addressed;
-  const nextIn = maybe(step).mBind(({playingThrough}) => maybe(playingThrough))
+  const nextIn = maybe(goneTo).mBind(({playingThrough}) => maybe(playingThrough))
     .mBind(through => maybe(through.moves === moves ? through.nextIn : undefined))
     .orElse(undefined);
   const playing = maybe(nextIn).map(() => true).orElse(false);
 
-  const stepTo = (upTo: number, gone: Partial<Step>): void => setVisit({key, asked, step: {
-    upTo, steppedForward: upTo === at + 1, saidByTheMarker: false, during: lastHappening, ...gone
+  const showMove = (upTo: number, gone: Partial<MoveGoneTo>): void => setVisit({key, asked, goneTo: {
+    upTo, steppedForward: upTo === at + 1, saidByTheSlider: false, during: lastHappening, ...gone
   }});
-  const stop = (): void => stepTo(at, {
-    steppedForward: maybe(step).map(({steppedForward}) => steppedForward).orElse(false)
+  const stop = (): void => showMove(at, {
+    steppedForward: maybe(goneTo).map(({steppedForward}) => steppedForward).orElse(false)
   });
-  const start = (): void => stepTo(at === last ? 0 : at, {
+  const start = (): void => showMove(at === last ? 0 : at, {
     playingThrough: {moves, nextIn: millisecondsUntilTheFirstMove}
   });
 
   const playOn = useEffectEvent(() => {
     if (at === last) stop();
-    else stepTo(at + 1, {playingThrough: {moves, nextIn: millisecondsUntilTheNextMove}});
+    else showMove(at + 1, {playingThrough: {moves, nextIn: millisecondsUntilTheNextMove}});
   });
 
   useEffect(() => {
@@ -98,17 +98,17 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
     return () => clearTimeout(still);
   }, [at, unwritten, idle, key]);
 
-  const playersGoTo = (move: number, saidByTheMarker: boolean): void => {
+  const playersGoTo = (move: number, saidByTheSlider: boolean): void => {
     if (not(ended && isAMove(move))) return;
-    if (move !== at) stepTo(move, {saidByTheMarker});
+    if (move !== at) showMove(move, {saidByTheSlider});
     else if (playing) stop();
   };
 
   return {
     at,
-    goneBack: step,
-    whenJustGoneTo: said => maybe(step).mBind(gone => maybe(gone.during === lastHappening ? gone : undefined))
-      .map(({saidByTheMarker}) => saidByTheMarker || playing ? '' : said),
+    goneBack: goneTo,
+    whenJustGoneTo: said => maybe(goneTo).mBind(gone => maybe(gone.during === lastHappening ? gone : undefined))
+      .map(({saidByTheSlider}) => saidByTheSlider || playing ? '' : said),
     goTo: move => playersGoTo(move, false),
     slideTo: move => playersGoTo(move, true),
     playing,

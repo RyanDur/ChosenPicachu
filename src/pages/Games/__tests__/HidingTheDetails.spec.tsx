@@ -95,7 +95,7 @@ describe('hiding the details of a chess game', () => {
 
     await movesCardFold.hides();
 
-    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 3 of 4');
     await waitFor(() => expect(chessReplay.address()).toContain('games-move=3'));
   });
 
