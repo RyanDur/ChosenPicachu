@@ -1,5 +1,5 @@
 import {FC, SyntheticEvent} from 'react';
-import {has, maybe, not} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {game, Game} from './model';
 import {useChessGame} from './Context';
@@ -9,7 +9,6 @@ import {ChessBoard} from './ChessBoard';
 import {PromotionChoice} from './PromotionChoice';
 import {promotionId} from './promotionId';
 import {ChessNote} from './ChessNote';
-import {HowToReachTheMenu} from './HowToReachTheMenu';
 import {NotKeptNote} from './NotKeptNote';
 import {MovesCard} from './MovesCard';
 import {chessPlaces} from './chessPlaces';
@@ -20,7 +19,7 @@ const standingOf = ({moves, ending}: Game): string =>
   `${moves.length} ${maybe(ending).map(({type}) => type).orElse('going on')}`;
 
 export const ChessGame: FC = () => {
-  const {played, reading, heard, notKeptHeard, dispatch} = useChessGame();
+  const {played, heard, dispatch} = useChessGame();
   const {shown} = useMovesCard();
   const takesTheMoveBack = ({currentTarget: choice}: SyntheticEvent<HTMLDialogElement>): void => {
     maybe(played.promoting).map(({from}) => {
@@ -39,9 +38,7 @@ export const ChessGame: FC = () => {
     <NotKeptNote/>
     <ChessNote/>
     <MovesCard/>
-    <output className="off-screen">
-      {heard}{reading.claimCameWithDetailsHidden() && <HowToReachTheMenu/>}{has(notKeptHeard) && ` ${notKeptHeard}`}
-    </output>
+    <output className="off-screen">{heard}</output>
     <PromotionChoice key={standingOf(played)} id={promotionId} onClose={takesTheMoveBack}/>
   </section>;
 };
