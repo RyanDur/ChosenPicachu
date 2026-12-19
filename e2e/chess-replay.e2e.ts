@@ -7,9 +7,11 @@ const square = (page: Page, name: string) =>
 
 const title = (page: Page) => page.getByRole('region', {name: 'Moves', exact: true}).getByRole('heading', {level: 3});
 
-const inTheList = (page: Page, name: string) => page.getByRole('button', {name, exact: true});
+const inTheList = (page: Page, name: string) =>
+  page.getByRole('region', {name: 'Moves so far', exact: true}).getByRole('button', {name, exact: true});
 
-const arrow = (page: Page, name: string) => page.getByRole('button', {name, exact: true});
+const arrow = (page: Page, name: string) =>
+  page.getByRole('group', {name: 'Go back through the game', exact: true}).getByRole('button', {name, exact: true});
 
 test('players go back one move, and the address names it', async ({page}) => {
   await finishedChessGame.opens(page);
