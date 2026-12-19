@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {empty, has, not} from '@ryandur/sand';
+import {has, not} from '@ryandur/sand';
 import {useKeptGames} from './kept';
 import {StillGame} from './Context';
 import {KeptBoard} from './KeptBoard';
@@ -19,18 +19,19 @@ const unreadableSaid = (count: number): string => count === 1
 
 export const KeptBoards: FC = () => {
   const {asked} = useBoardAsked();
-  const {read, shelf: {games, unreadable}} = useKeptGames();
-  const finished = games.filter(openedGame.hasEnded);
-  const going = games.filter(kept => not(openedGame.hasEnded(kept)));
-  return read.map(found => <>
-    <h3 className="serif sub-title bold">Boards</h3>
-    {has(asked) && <p className="paragraph bold">{unreadable.includes(asked)
-      ? 'That game could not be read.'
-      : 'That game is not kept in this browser.'}</p>}
-    <p className="caption">{found.either(() => empty(games) ? noneKeptSaid : keptSaid, () => blockedSaid)}</p>
-    {has(unreadable) && <p className="caption">{unreadableSaid(unreadable.length)}</p>}
-    {has(games) && <ul className="kept-boards" aria-label="Boards">
-      {[...going, ...finished].map(({id}) => <StillGame key={id} id={id}><KeptBoard id={id}/></StillGame>)}
-    </ul>}
-  </>).orNull();
+  return useKeptGames().whenRead(({games, unreadable, saying}) => {
+    const finished = games.filter(openedGame.hasEnded);
+    const going = games.filter(kept => not(openedGame.hasEnded(kept)));
+    return <>
+      <h3 className="serif sub-title bold">Boards</h3>
+      {has(asked) && <p className="paragraph bold">{unreadable.includes(asked)
+        ? 'That game could not be read.'
+        : 'That game is not kept in this browser.'}</p>}
+      <p className="caption">{saying({noneKept: noneKeptSaid, someKept: keptSaid, blocked: blockedSaid})}</p>
+      {has(unreadable) && <p className="caption">{unreadableSaid(unreadable.length)}</p>}
+      {has(games) && <ul className="kept-boards" aria-label="Boards">
+        {[...going, ...finished].map(({id}) => <StillGame key={id} id={id}><KeptBoard id={id}/></StillGame>)}
+      </ul>}
+    </>;
+  });
 };

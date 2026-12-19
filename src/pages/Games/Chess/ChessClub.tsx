@@ -9,8 +9,8 @@ import './ChessClub.css';
 
 const ChessRoom: FC = () => {
   const {asked, id} = useBoardAsked();
-  const {gameOn} = useKeptGames();
-  const opens = asked === gamePlaces.newGame || gameOn(asked).map(() => true).orElse(false);
+  const {isKept} = useKeptGames();
+  const opens = asked === gamePlaces.newGame || isKept(asked);
   return opens ? <ChessGameContext key={id} id={id}><ChessGame/></ChessGameContext> : <ChessDashboard/>;
 };
 
