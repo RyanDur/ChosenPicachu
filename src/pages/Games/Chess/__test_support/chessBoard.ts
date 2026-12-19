@@ -68,6 +68,11 @@ const escape = async (): Promise<void> => {
 
 const press = async (name: string): Promise<void> => userEvent.click(await square(name));
 
+const whitePlays = async (): Promise<void> => {
+  await press('e2');
+  await press('e4');
+};
+
 const givesMateAsBlack = async (): Promise<void> => {
   await press('f2');
   await press('f3');
@@ -176,7 +181,7 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
-  turnSaid, sidesMarkedToMove, sidesRead, givesMateAsBlack, heard, square, holdsFocus, nameOf,
+  turnSaid, sidesMarkedToMove, sidesRead, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf,
   menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, noMoreRoomSaidIfAny, reasonIfAny,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
   bringThePositionUpThreeTimes, claimIfAny, movesCard, playedMove, focusIsInTheMoves, tabIntoTheMoves, moveKey,

@@ -12,11 +12,6 @@ const open = (query: string): void => {
   render(<TestApp at={`${Paths.games}${query}`}/>);
 };
 
-const whitePlays = async (): Promise<void> => {
-  await chessBoard.press('e2');
-  await chessBoard.press('e4');
-};
-
 describe('hiding the details of a chess game', () => {
   afterEach(() => window.localStorage.clear());
 
@@ -65,7 +60,7 @@ describe('hiding the details of a chess game', () => {
   test('should still tell a screen reader each move while the details are hidden', async () => {
     open('?games-board=new&games-details=hidden');
 
-    await whitePlays();
+    await chessBoard.whitePlays();
 
     expect(await chessBoard.heard()).toBe('White pawn, e2 to e4. Black to move');
   });
@@ -82,7 +77,7 @@ describe('hiding the details of a chess game', () => {
   test('should play on in a game the browser does not keep when the details are hidden', async () => {
     openWithStorageBlocked(Paths.games);
     await chessDashboard.starts();
-    await whitePlays();
+    await chessBoard.whitePlays();
 
     await movesCardFold.hides();
 
@@ -92,7 +87,7 @@ describe('hiding the details of a chess game', () => {
   test('should leave a game the browser does not keep on the board when Back shows the details again', async () => {
     openWithStorageBlocked(Paths.games);
     await chessDashboard.starts();
-    await whitePlays();
+    await chessBoard.whitePlays();
     await movesCardFold.hides();
 
     await appAddress.back();
@@ -141,7 +136,7 @@ describe('the result of a game whose details are hidden', () => {
 
   test('should stand beside the side that did not resign', async () => {
     open('?games-board=new');
-    await whitePlays();
+    await chessBoard.whitePlays();
     await chessBoard.chooseFromTheMenu('Black resigns');
 
     await movesCardFold.hides();
@@ -203,7 +198,7 @@ describe('the result of a game whose details are hidden', () => {
   test('should not be there while the game goes on', async () => {
     open('?games-board=new&games-details=hidden');
 
-    await whitePlays();
+    await chessBoard.whitePlays();
 
     expect(await chessBoard.sidesRead()).toEqual(['White', 'Black to move']);
   });
