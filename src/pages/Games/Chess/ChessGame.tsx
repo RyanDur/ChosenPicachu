@@ -3,6 +3,7 @@ import {ChessGameContext} from './Context';
 import {ChessSides} from './ChessSides';
 import {ChessBoard} from './ChessBoard';
 import {ChessFoot} from './ChessFoot';
+import {TurnedAwayReason} from './TurnedAwayReason';
 import './ChessGame.css';
 
 export const ChessGame: FC = () =>
@@ -11,5 +12,6 @@ export const ChessGame: FC = () =>
       <ChessSides/>
       <ChessBoard/>
       <ChessFoot/>
+      <TurnedAwayReason/>
     </section>
   </ChessGameContext>;
