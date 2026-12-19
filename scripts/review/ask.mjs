@@ -35,7 +35,9 @@ export const askFor = ({before, after, pull, reviewers}) => [
   ...empty(pull) ? [] : [
     'Post an inline comment for a violation or a concern only, and begin it with that severity, "Violation:" or',
     '"Concern:", in place of any label the skill would give it. A note goes in the structured output and the',
-    'summary, never on a line, because every conversation on a line holds the merge until it is resolved.'
+    'summary, never on a line, because every conversation on a line holds the merge until it is resolved.',
+    `Read the pull request's own text with "gh pr view ${pull}". Where it says the change works like another page,`,
+    'it lists what changes on that page and how the build compares (AGENTS.md). A missing list is a concern.'
   ],
   ...empty(pull) ? [] : [
     'earlier-findings.json holds the conversations earlier reviews of this pull request started, each with its',
