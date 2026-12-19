@@ -1,22 +1,22 @@
 import {FC} from 'react';
 import {empty} from '@ryandur/sand';
 import {classes} from '@components';
-import {Game, game, squares} from './model';
-import {ChessPiece} from './ChessPiece';
+import {pieces, squares} from './model';
+import {useChessGame} from './Context';
+import {movesCounted} from './movesCounted';
+import {pieceLook} from './pieceLook';
 import {squareWood} from './squareWood';
 import './BoardPicture.css';
 
-const named = ({moves}: Pick<Game, 'moves'>): string =>
-  empty(moves) ? 'A board set up for a new game' : `The board after ${moves.length} ${moves.length === 1 ? 'move' : 'moves'}`;
-
-export const BoardPicture: FC<Pick<Game, 'moves'>> = ({moves}) => {
-  const placed = game.placement({...game.start, moves});
-  return <span className="board-picture wood-edged" role="img" aria-label={named({moves})}>
-    {squares.inOrder.map(square => {
-      const piece = placed.get(square);
-      return <span key={square} className={classes.of('pictured-square', squareWood.on(square))}>
-        {piece && <ChessPiece piece={piece}/>}
-      </span>;
-    })}
+export const BoardPicture: FC = () => {
+  const {played, reading} = useChessGame();
+  return <span className="board-picture wood-edged" role="img" aria-label={empty(played.moves)
+    ? 'A board set up for a new game'
+    : `The board after ${movesCounted.said(played.moves)}`}>
+    {squares.inOrder.map(square =>
+      <span key={square} className={classes.of('pictured-square', squareWood.on(square))}>
+        {reading.on(square).whenOccupied(({side, kind}) =>
+          <span className={pieceLook.of(side)}>{pieces.glyphOf(kind)}</span>)}
+      </span>)}
   </span>;
 };

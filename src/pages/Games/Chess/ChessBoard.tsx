@@ -1,10 +1,10 @@
 import {FC, KeyboardEvent} from 'react';
 import {maybe, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
-import {game, Offer, Square, squares, Step} from './model';
+import {game, Offer, pieces, Square, squares, Step} from './model';
 import {useChessGame} from './Context';
 import {boardButtons} from './boardButtons';
-import {ChessPiece} from './ChessPiece';
+import {pieceLook} from './pieceLook';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from './promotionId';
 import {squareWood} from './squareWood';
@@ -61,7 +61,10 @@ export const ChessBoard: FC = () => {
         }}>
         {onTheSquare.whenOccupied(piece =>
           // CSS starts an animation when an element arrives
-          <ChessPiece key={piece.side} piece={piece} className={slide.className()} style={slide.startingPlace()}/>)}
+          <span key={piece.side} className={classes.of(pieceLook.of(piece.side), slide.className())}
+            style={slide.startingPlace()} aria-hidden="true">
+            {pieces.glyphOf(piece.kind)}
+          </span>)}
       </button>;
     })}
   </fieldset>;

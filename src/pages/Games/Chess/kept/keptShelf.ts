@@ -1,11 +1,12 @@
 import {Result} from '@ryandur/sand';
 import {store} from '@components/store';
 import type {Page} from '@page';
-import {keptGames, NotKept, Shelf} from './keptGames';
+import {KeptGame, keptGames, NotKept, Shelf} from './keptGames';
 
-type KeptShelf = {
+export type KeptShelf = {
   readonly subscribe: (changed: () => void) => () => void;
   readonly now: () => Result<Shelf, NotKept>;
+  readonly keep: (game: KeptGame) => Result<void, NotKept>;
 };
 
 export const keptShelf = (page: Page): KeptShelf => {
@@ -21,6 +22,11 @@ export const keptShelf = (page: Page): KeptShelf => {
         stopHearing();
       };
     },
-    now: () => shelf.state
+    now: () => shelf.state,
+    keep: game => {
+      const written = keptGames.writeTo(page, game);
+      readAgain();
+      return written;
+    }
   };
 };

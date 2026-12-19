@@ -1,10 +1,33 @@
-import {FC, PropsWithChildren, useMemo, useReducer} from 'react';
-import {Game, game} from '../model';
+import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
+import {useDecodedSearchParams} from '@navigation/search-params';
+import {game} from '../model';
+import {useKeptGames} from '../kept';
+import {gamePlaces} from '../gamePlaces';
+import {openedGame} from '../openedGame';
+import {notKeptSaid} from './notKeptSaid';
+import {openGame} from './openGame';
 import {TheGame} from './theGame';
 
-export const ChessGameContext: FC<PropsWithChildren<{opened: Game}>> = ({opened, children}) => {
-  const [played, dispatch] = useReducer(game.reduce, opened);
-  return <TheGame.Provider value={useMemo(() => ({played, reading: game.read(played), dispatch}), [played])}>
-    {children}
-  </TheGame.Provider>;
+export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
+  const {gameOn, keep} = useKeptGames();
+  const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(gamePlaces.boardParam);
+  const [store] = useState(() => openGame({
+    opened: openedGame.from(gameOn(id)),
+    keep: ({moves, ending}) => keep({id, lastPlayed: Date.now(), moves, ending})
+  }));
+  const open = useSyncExternalStore(store.subscribe, () => store.state, () => store.state);
+  const nameTheGame = useEffectEvent(() => {
+    if (asked === gamePlaces.newGame) keepInTheAddress({'games-board': id}, {replace: true});
+  });
+
+  useEffect(() => store.onKept(() => nameTheGame()), [store]);
+
+  const value = useMemo(() => ({
+    played: open.played,
+    reading: game.read(open.played),
+    notKeptSaid: notKeptSaid.said(open),
+    notKeptHeard: notKeptSaid.heard(open),
+    dispatch: store.dispatch
+  }), [open, store]);
+  return <TheGame.Provider value={value}>{children}</TheGame.Provider>;
 };

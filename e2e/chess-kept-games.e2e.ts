@@ -1,0 +1,135 @@
+import {expect, Page} from '@playwright/test';
+import {test} from './__test_support/journey';
+import {openAChessGame, pressTab, siteFrame} from './__test_support';
+
+const board = (page: Page) => page.getByRole('group', {name: 'The board'});
+
+const kept = (page: Page) => page.getByRole('list', {name: 'Boards'}).getByRole('listitem');
+
+const openTheDashboard = async (page: Page): Promise<void> => {
+  await page.goto('games/');
+  await siteFrame(page).hydrated();
+};
+
+const startAGame = async (page: Page): Promise<void> => {
+  await page.getByRole('link', {name: 'Start a game'}).click();
+  await expect(board(page)).toBeVisible();
+};
+
+const plays = async (page: Page, from: string, to: string): Promise<void> => {
+  await board(page).getByRole('button', {name: new RegExp(`^${from},`)}).click();
+  await board(page).getByRole('button', {name: new RegExp(`^${to},`)}).click();
+};
+
+const whiteOpens = async (page: Page): Promise<void> => {
+  await plays(page, 'e2', 'e4');
+  await expect(board(page).getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
+};
+
+test('players who go Back from a game find it on the dashboard', async ({page}) => {
+  await openTheDashboard(page);
+  await startAGame(page);
+  await whiteOpens(page);
+
+  await page.goBack();
+
+  await expect(kept(page)).toContainText(['1 move played.']);
+  await expect(kept(page)).toContainText(['Black to move']);
+});
+
+test('players who go Back before a move find no game kept', async ({page}) => {
+  await openTheDashboard(page);
+  await startAGame(page);
+
+  await page.goBack();
+
+  await expect(page.getByText('No games are kept in this browser yet.')).toBeVisible();
+});
+
+test('players who reload are in the same game as it stood', async ({page}) => {
+  await openAChessGame(page);
+  await whiteOpens(page);
+
+  await page.reload();
+
+  await expect(board(page).getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
+});
+
+test('a player who opens the site again finds the game still listed', async ({page, context}) => {
+  await openAChessGame(page);
+  await whiteOpens(page);
+  await page.close();
+
+  const anotherDay = await context.newPage();
+  await openTheDashboard(anotherDay);
+
+  await expect(kept(anotherDay)).toContainText(['1 move played.']);
+});
+
+test('the first move leaves the focus on its square, and a second is played from the keyboard', async ({page}) => {
+  await openTheDashboard(page);
+  await startAGame(page);
+  await whiteOpens(page);
+  await expect(page).not.toHaveURL(/games-board=new/);
+  await expect(board(page).getByRole('button', {name: /^e4,/})).toBeFocused();
+
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('Enter');
+
+  await expect(board(page).getByRole('button', {name: 'e5, black pawn', exact: true})).toBeFocused();
+});
+
+test('Back and Forward between two games open each as it stood', async ({page}) => {
+  await openAChessGame(page);
+  await whiteOpens(page);
+  await openTheDashboard(page);
+  await startAGame(page);
+  await plays(page, 'd2', 'd4');
+  await expect(board(page).getByRole('button', {name: 'd4, white pawn', exact: true})).toBeVisible();
+
+  await page.goBack();
+  await page.goBack();
+  await expect(board(page).getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
+  await page.goForward();
+  await page.goForward();
+
+  await expect(board(page).getByRole('button', {name: 'd4, white pawn', exact: true})).toBeVisible();
+});
+
+test('a player who continues a game from the keyboard is one Tab from its board', async ({page}) => {
+  await openAChessGame(page);
+  await whiteOpens(page);
+  await openTheDashboard(page);
+
+  await kept(page).getByRole('link', {name: 'Continue'}).press('Enter');
+  await expect(page.getByRole('region', {name: 'A game of chess for two players at this screen'})).toBeFocused();
+  await pressTab(page);
+
+  await expect(board(page).getByRole('button', {name: /^e4,/})).toBeFocused();
+});
+
+test('the dashboard lists a game as soon as another tab keeps it', async ({page, context}) => {
+  await openTheDashboard(page);
+  const otherTab = await context.newPage();
+  await openAChessGame(otherTab);
+
+  await whiteOpens(otherTab);
+
+  await expect(kept(page)).toContainText(['1 move played.']);
+});
+
+test('players who go back to the dashboard from the menu land on its Play heading', async ({page}) => {
+  await openAChessGame(page);
+  await whiteOpens(page);
+
+  await page.getByRole('button', {name: 'Game', exact: true}).click();
+  await page.getByRole('link', {name: 'Back to the dashboard'}).click();
+
+  await expect(page.getByRole('heading', {name: 'Play', exact: true})).toBeFocused();
+  await expect(kept(page)).toContainText(['1 move played.']);
+});

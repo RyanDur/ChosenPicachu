@@ -1,10 +1,12 @@
 .board-picture {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
-  flex: none;
+  align-self: start;
   inline-size: calc(var(--base) * 12);
 
   .pictured-square {
+    display: grid;
+    place-items: center;
     aspect-ratio: 1;
     container-type: inline-size;
     min-inline-size: 0;

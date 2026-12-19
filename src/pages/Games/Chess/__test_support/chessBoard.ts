@@ -85,6 +85,12 @@ const chooseFromTheMenu = async (choice: string): Promise<void> => {
   await userEvent.click(menu.getByRole('button', {name: choice, hidden: true}));
 };
 
+const followFromTheMenu = async (choice: string): Promise<void> => {
+  const played = within(await gameFound());
+  await userEvent.click(played.getByRole('button', {name: 'Game'}));
+  await userEvent.click(within(played.getByLabelText('Game')).getByRole('link', {name: choice, hidden: true}));
+};
+
 const chooseStartAgain = (): Promise<void> => chooseFromTheMenu('Start again');
 
 const resultSaid = async (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'p'});
@@ -170,7 +176,8 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
-  menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, reasonIfAny, questionIfAny, question, answer,
+  menuOffers, chooseFromTheMenu, followFromTheMenu, chooseStartAgain,
+  resultSaid, reasonIfAny, questionIfAny, question, answer,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
   bringThePositionUpThreeTimes, claimIfAny, playedMove, focusIsInTheMoves, tabIntoTheMoves, moveKey, pointAtMove,
   pointAwayFromMove, pressMove, wordsOfTheMove,
