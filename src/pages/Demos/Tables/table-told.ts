@@ -42,7 +42,7 @@ const inWholePixels = (sizes: readonly number[]): string => sizes.map(size => Ma
 const measured = (measure: GrabMeasure): string => unions.caseOf(measure, 'axis', {
   column: ({left, widths}): string => `the table starts ${Math.round(left)}px from the left, and its columns are ${
     inWholePixels(widths)}px wide. Nothing has been measured since.`,
-  row: ({top, heights}): string => `the rows start ${Math.round(top)}px from the top of the window, and they are ${
+  row: ({top, heights}): string => `the rows start ${Math.round(top)}px from the top, and they are ${
     inWholePixels(heights)}px tall. Nothing has been measured since.`
 });
 

@@ -58,7 +58,7 @@ describe('what the table tells the page', () => {
 
   test('words what a row grab measured in whole pixels', () => {
     expect(tableTold.measured({axis: 'row', top: 90.2, heights: [40, 39.4, 40.6]})).toBe(
-      'the rows start 90px from the top of the window, and they are 40, 39, 41px tall. Nothing has been measured since.');
+      'the rows start 90px from the top, and they are 40, 39, 41px tall. Nothing has been measured since.');
   });
 
   test('words what a column grab measured in whole pixels', () => {
