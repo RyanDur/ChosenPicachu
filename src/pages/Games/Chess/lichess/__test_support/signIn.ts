@@ -28,6 +28,7 @@ const gamesAt = (at: string, browser: Browser = {}) => {
     dispatchEvent: () => true,
     removeEventListener: window.removeEventListener.bind(window),
     origin: 'https://site.test',
+    document: window.document,
     location: {search: '', assign: (address: string | URL) => void leftFor.push(String(address))},
     localStorage: window.localStorage,
     sessionStorage: window.sessionStorage,

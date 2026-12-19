@@ -20,6 +20,7 @@ const refusingPage: Page = {
   removeEventListener: () => undefined,
   dispatchEvent: () => true,
   origin: '',
+  document: window.document,
   location: {search: '', assign: () => undefined},
   crypto: {},
   sessionStorage: window.sessionStorage,

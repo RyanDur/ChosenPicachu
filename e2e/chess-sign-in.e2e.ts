@@ -85,6 +85,26 @@ test('a player is left where they were when their other tab signs in and out', a
   await expect(whereTheyWere(page)).toBeFocused();
 });
 
+test('a player with the sign-in dialog open keeps their place when their other tab signs in', async ({page, context}) => {
+  await openGames(page);
+  await playerSeat.opener(page).click();
+  await expect(playerSeat.dialog(page)).toBeVisible();
+
+  await playerSeat.signsIn(await anotherTab(context), {keep: true});
+
+  await expect(playerSeat.account(page)).toBeFocused();
+});
+
+test('a player in the account menu keeps their place when their other tab signs out', async ({page, context}) => {
+  await signIn(page, {keep: true});
+  await playerSeat.account(page).click();
+  await playerSeat.signOutButton(page).focus();
+
+  await playerSeat.signsOut(await anotherTab(context));
+
+  await expect(playerSeat.opener(page)).toBeFocused();
+});
+
 test('a player on a shared computer goes on to sign out at Lichess', async ({page}) => {
   await signIn(page);
 
