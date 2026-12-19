@@ -157,6 +157,24 @@ describe('a knight’s move', () => {
   });
 });
 
+describe('a king’s move', () => {
+  const alone: Standing = {placed: new Map([['e1', {side: 'white', kind: 'king'}]]), turn: 'white', over: false};
+
+  test('should be allowed from e1 to an empty e2', () => {
+    expect(arbiter.judge(alone, {from: 'e1', to: 'e2'}).orNull()).toEqual({from: 'e1', to: 'e2'});
+  });
+
+  test('should be refused from e1 to e3', () => {
+    expect(refusalOf(arbiter.judge(alone, {from: 'e1', to: 'e3'}))).toEqual({type: 'outOfReach', kind: 'king'});
+  });
+
+  test('should be refused with how a king moves', () => {
+    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'king'})).toBe(
+      'That move was turned away. A king moves one square in any direction.'
+    );
+  });
+});
+
 describe('the move of a piece with no rule yet', () => {
   test('should be allowed anywhere', () => {
     expect(arbiter.judge(whiteToMove, {from: 'e2', to: 'a6'}).orNull()).toEqual({from: 'e2', to: 'a6'});

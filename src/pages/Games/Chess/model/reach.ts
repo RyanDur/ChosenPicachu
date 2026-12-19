@@ -8,6 +8,10 @@ const alongRowAndColumn: readonly Direction[] = ['left', 'right', 'up', 'down'];
 
 const alongDiagonals: readonly Direction[] = ['upLeft', 'upRight', 'downLeft', 'downRight'];
 
+const everyDirection: readonly Direction[] = [...alongRowAndColumn, ...alongDiagonals];
+
+const kingSteps: readonly RowAndColumn[] = everyDirection.map(direction => squares.directionDistances[direction]);
+
 const knightLeaps: readonly RowAndColumn[] = [
   {row: -2, column: -1}, {row: -2, column: 1}, {row: -1, column: -2}, {row: -1, column: 2},
   {row: 1, column: -2}, {row: 1, column: 2}, {row: 2, column: -1}, {row: 2, column: 1}
@@ -28,18 +32,19 @@ const openIn = (
   directions.flatMap(direction => openAlong(placed, side, squares.lineFrom(from, direction)));
 
 const landings = (
-  placed: Placement, from: Square, side: Side, leaps: readonly RowAndColumn[]
+  placed: Placement, from: Square, side: Side, distances: readonly RowAndColumn[]
 ): readonly Square[] =>
-  leaps
-    .flatMap((leap): readonly Square[] => squares.awayFrom(from, leap).map(square => [square]).orElse([]))
+  distances
+    .flatMap((by): readonly Square[] => squares.awayFrom(from, by).map(square => [square]).orElse([]))
     .filter(square => mayLandOn(placed, side, square));
 
 const of = (placed: Placement, from: Square): Maybe<readonly Square[]> =>
   placement.pieceOn(placed, from).mBind(piece => unions.someCaseOf(piece, 'kind', {
     rook: ({side}): readonly Square[] => openIn(placed, from, side, alongRowAndColumn),
     bishop: ({side}): readonly Square[] => openIn(placed, from, side, alongDiagonals),
-    queen: ({side}): readonly Square[] => openIn(placed, from, side, [...alongRowAndColumn, ...alongDiagonals]),
-    knight: ({side}): readonly Square[] => landings(placed, from, side, knightLeaps)
+    queen: ({side}): readonly Square[] => openIn(placed, from, side, everyDirection),
+    knight: ({side}): readonly Square[] => landings(placed, from, side, knightLeaps),
+    king: ({side}): readonly Square[] => landings(placed, from, side, kingSteps)
   }));
 
 export const reach = {of};
