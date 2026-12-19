@@ -58,6 +58,7 @@ test.describe('a reader with script turned off', () => {
   test('finds the store story of the part Watch the market live open as its page first draws', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
 
-    await expect(page.getByRole('group', {name: 'The table keeps a store of its own'})).toHaveAttribute('open');
+    await expect(page.getByRole('group', {name: 'A table the trader can rearrange keeps a store of its own'}))
+      .toHaveAttribute('open');
   });
 });

@@ -238,14 +238,16 @@ const WhoSubscribes: FC = () => {
 
 const StoreStory: FC = () =>
   <Story titleId={livingStories.titleIdOf(livingStories.ids.store)} open
-    can="The table keeps a store of its own"
+    can="A table the trader can rearrange keeps a store of its own"
     soThat="the page owns the order it shows, and the table holds only what the trader does to it, in both worlds">
-    <Tell>Part 5’s store holds the trades and the order the page shows them in. The table keeps a second, smaller
-      store of its own, for what the trader does to it.</Tell>
+    <Tell>Part 5’s store holds the trades and the order the page shows them in, and the table on this page only shows
+      the numbers. From part 6 on, the trader can move things, so the table there keeps a second, smaller store of its
+      own, for what the trader does to it. The samples of the table’s own store below come from those later
+      parts.</Tell>
     <Tell>Both builds call the table’s store the hand. It holds the drag and the widths once measured. The React
       build keeps the traces a move leaves in it too; the vanilla build writes those traces onto the cells as classes.
-      Each table has one. It holds only what the trader does to it, and it raises what the trader did back to the
-      page.</Tell>
+      Each table from part 6 on has one. The store holds only what the trader does to the table, and the table raises
+      what the trader did back to the page.</Tell>
     <Tell>The stores are the same objects in both worlds. Only the subscriber differs.</Tell>
     <Steps>
       <OneState/>
