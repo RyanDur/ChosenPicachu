@@ -1,6 +1,7 @@
 import {DataRouter, Location, NavigationType, RouterState} from 'react-router';
-import {empty, Maybe, maybe, notEmpty} from '@ryandur/sand';
+import {empty, Maybe, maybe, not, notEmpty} from '@ryandur/sand';
 import {store, Store} from '@components/store';
+import {settledIn} from '@navigation/settled';
 import {landing, Measured, Watch} from './landing';
 
 export type Page =
@@ -82,13 +83,14 @@ type Drawings = Store<void, Location>;
 // router moves on before React draws the page it leads to
 const following = (page: Page, drawings: Drawings) => (router: DataRouter): (() => void) => {
   const followed = store<Followed, Followed>({slice: {initial: notFollowedYet, reduce: (_, next) => next}});
+  const settledAt = settledIn(router);
   const arrivedAt = (location: Location): void => {
-    const {location: current, historyAction, navigation} = router.state;
-    if (navigation.state !== 'idle' || location.key !== current.key || location.key === followed.state.key) return;
+    if (not(settledAt(location)) || location.key === followed.state.key) return;
     const opening = empty(followed.state.key);
     followed.state.stopLanding();
+    const landsWhereAsked = opening || router.state.historyAction !== NavigationType.Pop;
     followed.dispatch(followedTo(location.key,
-      opening || historyAction !== NavigationType.Pop ? landWhereAsked(page, location.hash) : nothingToStop));
+      landsWhereAsked ? landWhereAsked(page, location.hash) : nothingToStop));
   };
   const routerMoved = ({initialized, location, navigation}: RouterState): void => {
     if (navigation.state !== 'idle') followed.state.stopLanding();

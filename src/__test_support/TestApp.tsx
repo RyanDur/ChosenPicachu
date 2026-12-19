@@ -15,6 +15,7 @@ import {
 } from 'react';
 import {Outlet, Route, RouteObject, RouterProvider, createMemoryRouter, createRoutesFromElements, matchRoutes, useLocation, useNavigate} from 'react-router';
 import {arrival, ArrivalDrawn} from '@navigation/arrival';
+import {SettledAt, settledIn} from '@navigation/settled';
 import {redraw} from '@navigation';
 import {PageFocus, PagePaints, ThePage} from '@page';
 import {SiteProviders} from '../SiteProviders';
@@ -85,6 +86,7 @@ export const TestApp: FC<Props> = ({at = '/', cameFrom, feed, environment: overr
     errorElement: <Probes backable={backable}/>,
     children: [siteHolding(has(children) ? [...routesAt(at, children), {path: '*', element: null}] : siteRooms)]
   }], {initialEntries: maybe(cameFrom).map(from => [from, at]).orElse([at]), hydrationData: {}}));
+  const [settledAt] = useState(() => settledIn(memory));
   const [arrived] = useState(() => arrival(window));
   useEffect(() => arrived.follow(memory), [arrived, memory]);
   const [reported, setReported] = useState<readonly string[]>([]);
@@ -100,7 +102,9 @@ export const TestApp: FC<Props> = ({at = '/', cameFrom, feed, environment: overr
           <PageFocus.Provider value={pageHasFocus}>
             <PagePaints.Provider value={window}>
               <ThePage.Provider value={window}>
-                <RouterProvider router={memory} flushSync={redraw.atOnce} onError={report}/>
+                <SettledAt.Provider value={settledAt}>
+                  <RouterProvider router={memory} flushSync={redraw.atOnce} onError={report}/>
+                </SettledAt.Provider>
               </ThePage.Provider>
             </PagePaints.Provider>
           </PageFocus.Provider>
