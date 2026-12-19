@@ -709,6 +709,22 @@ describe('a position that comes up again', () => {
     expect(claimed.canClaimADraw()).toBe(false);
   });
 
+  test('should play on when a draw is claimed before the third time', () => {
+    expect(game.read(game.reduce(twice, game.drawClaimed())).said()).toBe('White to move');
+  });
+
+  test('should keep the result of a game that is over when a draw is claimed', () => {
+    const resigned = game.reduce(threeTimes, game.resigned(threeTimes));
+
+    expect(game.read(game.reduce(resigned, game.drawClaimed())).said()).toBe('White resigned. Black wins.');
+  });
+
+  test('should open a kept game that ended in a claimed draw with that ending', () => {
+    const kept = game.comeBackTo({moves: threeTimes.moves, ending: {type: 'drawClaimed'}});
+
+    expect(game.read(kept).said()).toBe('The same position came up three times, and a draw was claimed.');
+  });
+
   test('should end the game by itself the fifth time', () => {
     const fiveTimes = game.read(pressedIn(fourTimes, ...knightsOutAndBack));
 
