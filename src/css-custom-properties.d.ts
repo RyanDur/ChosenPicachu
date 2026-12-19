@@ -23,7 +23,7 @@ declare module 'csstype' {
     '--explode-y'?: `${number}px`;
     '--turn'?: `${number}deg`;
     '--swing'?: `${number}deg`;
-    '--term-anchor'?: string;
+    '--approach-anchor'?: string;
     '--measured-height'?: `${number}px`;
     '--shape-x'?: `${number}px`;
     '--shape-foot'?: `${number}px`;
