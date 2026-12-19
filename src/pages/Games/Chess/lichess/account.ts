@@ -46,13 +46,17 @@ const takenBack = (lichess: string, token: string, signal?: AbortSignal): Result
     () => asyncSuccess<void, never>(undefined)
   );
 
-// Lichess asks for one request at a time
-const signOut = (lichess: string, tokens: readonly string[], signal?: AbortSignal): Result.Async<void, never> =>
-  tokens.reduce((before, token) => before.mBind(() => takenBack(lichess, token, signal)),
-    asyncSuccess<void, never>(undefined));
+// "Only make one request at a time": the rate limiting section of lichess-org/api's doc/specs/lichess-api.yaml
+const oneAfterAnother = (
+  tokens: readonly string[], takeBack: (token: string) => Result.Async<void, never>
+): Result.Async<void, never> =>
+  tokens.reduce((before, token) => before.mBind(() => takeBack(token)), asyncSuccess<void, never>(undefined));
+
+const signOut = (lichess: string, tokens: readonly string[]): Result.Async<void, never> =>
+  oneAfterAnother(tokens, token => takenBack(lichess, token));
 
 const signOutToLeave = (lichess: string, tokens: readonly string[]): Result.Async<void, never> =>
-  signOut(lichess, tokens, tiredOfWaitingAfter(patienceWhenLeaving));
+  oneAfterAnother(tokens, token => takenBack(lichess, token, tiredOfWaitingAfter(patienceWhenLeaving)));
 
 const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<string, HTTPError> =>
   http.get<unknown>(`${lichess}/api/account`, {...bearing(token), signal})
