@@ -1,36 +1,3 @@
-#root .app-main:has(> .chess-club) {
-  --beside-the-panel: 0fr;
-  --beyond-the-board: 1fr;
-
-  container: chess-club / inline-size;
-  display: grid;
-  grid-template-columns:
-    minmax(0, var(--beside-the-panel))
-    [panel-start] minmax(0, var(--beyond-the-board))
-    [middle-start] minmax(0, max-content)
-    [middle-end] minmax(0, var(--beyond-the-board))
-    [panel-end] minmax(0, var(--beside-the-panel));
-  align-self: start;
-
-  &::after {
-    content: '';
-    grid-area: 1 / middle;
-    inline-size: calc(var(--board-down) + var(--base-x-2) * 2);
-    max-inline-size: 100%;
-  }
-
-  &:has(.moves-card-away) {
-    --beside-the-panel: 1fr;
-    --beyond-the-board: 0fr;
-  }
-
-  @media (--phone-upright) {
-    grid-template-columns: [panel-start middle-start] minmax(0, 1fr) [middle-end panel-end];
-  }
-}
-
-#root.pushed-last .app-main:has(.chess-game) { transition: grid-template-columns 0.3s ease; }
-
 .chess-club {
   grid-area: 1 / panel;
   overflow: clip;
