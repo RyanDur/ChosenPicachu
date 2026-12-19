@@ -1,6 +1,6 @@
-import {game, Game} from '../game';
+import {game, Game, Mark} from '../game';
 import {placement} from '../placement';
-import {Square} from '../squares';
+import {Square, squares} from '../squares';
 
 const pressedIn = (played: Game, ...pressed: readonly Square[]): Game =>
   pressed.reduce((now, square) => game.reduce(now, game.pressed(square)), played);
@@ -366,5 +366,44 @@ describe('a move that is turned away', () => {
 
   test('should leave the turn where it was', () => {
     expect(game.turn(turnedAway)).toBe('white');
+  });
+});
+
+describe('the marks on the board', () => {
+  const rookOpened = pressedIn(game.start, 'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'e7', 'e5');
+  const rookPicked = pressedIn(rookOpened, 'a1');
+  const marked = (played: Game, mark: Mark): readonly Square[] =>
+    squares.inOrder.filter(square => game.on(played, square).mark() === mark);
+
+  test('should show a picked rook the empty squares it can move to', () => {
+    expect(marked(rookPicked, 'canMove')).toEqual(['a2', 'a3', 'a4', 'a5', 'a6']);
+  });
+
+  test('should show a picked rook the piece it can take', () => {
+    expect(marked(rookPicked, 'canTake')).toEqual(['a7']);
+  });
+
+  test('should say in an empty square’s name that the piece can move there', () => {
+    expect(game.on(rookPicked, 'a4').named()).toBe('a4, empty, your piece can move here');
+  });
+
+  test('should say in a piece’s name that it can be taken', () => {
+    expect(game.on(rookPicked, 'a7').named()).toBe('a7, black pawn, your piece can take here');
+  });
+
+  test('should be on no square while nothing is picked', () => {
+    expect(marked(rookOpened, 'unmarked')).toEqual(squares.inOrder);
+  });
+
+  test('should be gone once the piece is let go', () => {
+    expect(marked(game.reduce(rookPicked, game.letGo()), 'unmarked')).toEqual(squares.inOrder);
+  });
+
+  test('should be gone once the piece is put down', () => {
+    expect(marked(pressedIn(rookPicked, 'a7'), 'unmarked')).toEqual(squares.inOrder);
+  });
+
+  test('should stay while a refused move leaves the piece in hand', () => {
+    expect(marked(pressedIn(rookPicked, 'c3'), 'canTake')).toEqual(['a7']);
   });
 });

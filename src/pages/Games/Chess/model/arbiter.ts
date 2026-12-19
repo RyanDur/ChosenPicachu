@@ -37,6 +37,10 @@ const withinReach = ({placed}: Standing, move: Move): Result<Move, Refusal> =>
 const judge = (standing: Standing, move: Move): Result<Move, Refusal> =>
   pickUp(standing, move.from).mBind(() => withinReach(standing, move));
 
+const offers = (standing: Standing, move: Move): boolean =>
+  reach(standing.placed, move.from).map(reached => reached.includes(move.to)).orElse(false)
+  && judge(standing, move).isSuccess;
+
 const howItMoves = (outOfReach: OutOfReach): string => unions.someCaseOf(outOfReach, 'kind', {
   rook: (): string => ' A rook moves along its row or its column, and stops at the first piece in its way.'
 }).orElse('');
@@ -48,4 +52,4 @@ const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, 'type', {
   outOfReach: (refused): string => `That move was turned away.${howItMoves(refused)}`
 });
 
-export const arbiter = {pickUp, judge, reasonFor};
+export const arbiter = {pickUp, judge, offers, reasonFor};
