@@ -54,8 +54,10 @@
 
   .board-link { padding: var(--base-x-0_5) var(--base-x-1_75); }
 
-  @media (--phone-upright) {
+  @media (--phone) {
     padding-inline: var(--base-x-2);
+
+    .board-card { inline-size: 100%; }
 
     .board-link { padding-inline: var(--base-x-1_25); }
 
@@ -69,6 +71,13 @@
         display: grid;
         place-content: center;
       }
+    }
+  }
+
+  @media (--phone-sideways) {
+    .kept-boards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 }
