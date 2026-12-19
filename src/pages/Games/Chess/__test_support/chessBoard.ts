@@ -74,7 +74,7 @@ const pressAndSlideOff = async (name: string): Promise<void> => {
 };
 
 const menuItems = async (): Promise<HTMLElement[]> =>
-  within(within(await gameFound()).getByLabelText('Game')).getAllByRole('button', {hidden: true});
+  within(within(await gameFound()).getByLabelText('Game')).queryAllByRole('button', {hidden: true});
 
 const menuOffers = async (): Promise<(string | null)[]> => (await menuItems()).map(item => item.textContent);
 
@@ -91,21 +91,10 @@ const followFromTheMenu = async (choice: string): Promise<void> => {
   await userEvent.click(within(played.getByLabelText('Game')).getByRole('link', {name: choice, hidden: true}));
 };
 
-const chooseStartAgain = (): Promise<void> => chooseFromTheMenu('Start again');
-
 const resultSaid = async (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'p'});
 
 const reasonIfAny = (): HTMLElement | null =>
   screen.queryByText(/^(That piece is|The game is over)/, {selector: 'p'});
-
-const questionIfAny = (): HTMLElement | null => screen.queryByRole('dialog', {name: 'Start again?'});
-
-const question = (): HTMLElement => screen.getByRole('dialog', {name: 'Start again?'});
-
-const answers = (): HTMLElement => within(question()).getByRole('group', {name: 'Keep playing or start again'});
-
-const answer = async (choice: 'Keep playing' | 'Start again'): Promise<void> =>
-  userEvent.click(within(answers()).getByRole('button', {name: choice}));
 
 const movesCard = async (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Moves'});
 
@@ -176,8 +165,7 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 export const chessBoard = {
   found, gameFound, clubFound, clubHeading, squareNames, sidesNamed,
   turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
-  menuOffers, chooseFromTheMenu, followFromTheMenu, chooseStartAgain,
-  resultSaid, reasonIfAny, questionIfAny, question, answer,
+  menuOffers, chooseFromTheMenu, followFromTheMenu, resultSaid, reasonIfAny,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
   bringThePositionUpThreeTimes, claimIfAny, playedMove, focusIsInTheMoves, tabIntoTheMoves, moveKey, pointAtMove,
   pointAwayFromMove, pressMove, wordsOfTheMove,

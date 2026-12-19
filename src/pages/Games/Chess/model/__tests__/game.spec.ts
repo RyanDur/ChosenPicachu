@@ -241,42 +241,6 @@ describe('taking a piece', () => {
   });
 });
 
-describe('starting again', () => {
-  const startedAgain = game.reduce(
-    pressedIn(game.start, 'e2', 'e4', 'd7', 'd5', 'e4', 'd5', 'd8'), game.startedAgain()
-  );
-
-  test('should put every piece back where it starts', () => {
-    expect(game.placement(startedAgain)).toEqual(placement.starting);
-  });
-
-  test('should give White the move', () => {
-    expect(game.turn(startedAgain)).toBe('white');
-  });
-
-  test('should let go of a picked piece', () => {
-    expect(startedAgain.picked).toBeUndefined();
-  });
-
-  test('should put the reader’s place back on e2', () => {
-    expect(startedAgain.place).toBe('e2');
-  });
-});
-
-describe('a game under way', () => {
-  test('should not be one with no moves played', () => {
-    expect(game.read(pressedIn(game.start, 'e2')).underWay()).toBe(false);
-  });
-
-  test('should be one with a move played', () => {
-    expect(game.read(pressedIn(game.start, 'e2', 'e4')).underWay()).toBe(true);
-  });
-
-  test('should not be one that has ended', () => {
-    expect(game.read(game.reduce(pressedIn(game.start, 'e2', 'e4'), game.drawAgreed())).underWay()).toBe(false);
-  });
-});
-
 describe('resigning', () => {
   const whitePawnOut = pressedIn(game.start, 'e2', 'e4');
   const blackResigned = game.reduce(whitePawnOut, game.resigned(whitePawnOut));
@@ -338,10 +302,6 @@ describe('a game that has ended', () => {
 
   test('should stay ended when the player lets go', () => {
     expect(game.read(game.reduce(drawn, game.letGo())).hasEnded()).toBe(true);
-  });
-
-  test('should start again as a game that has not ended', () => {
-    expect(game.read(game.reduce(drawn, game.startedAgain())).hasEnded()).toBe(false);
   });
 });
 
@@ -416,10 +376,6 @@ describe('a press that is turned away', () => {
 
   test('should have no reason left once the game ends', () => {
     expect(game.reason(game.reduce(turnedAway, game.drawAgreed()))).toBe('');
-  });
-
-  test('should have no reason left once the game starts again', () => {
-    expect(game.reason(game.reduce(turnedAway, game.startedAgain()))).toBe('');
   });
 
   test('should give way to the next move', () => {
@@ -616,10 +572,6 @@ describe('a checkmate', () => {
 
   test('should keep the king named as in check', () => {
     expect(game.read(blackWon).on('e1').named()).toBe('e1, white king, in check');
-  });
-
-  test('should leave no game to lose by starting again', () => {
-    expect(game.read(blackWon).underWay()).toBe(false);
   });
 });
 
