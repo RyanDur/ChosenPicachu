@@ -1,8 +1,9 @@
-import {render, screen} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {Page, ThePage} from '@page';
+import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
+import {site} from '@pages/__test_support/site';
 import {GamesPage} from '../GamesPage';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
@@ -38,9 +39,6 @@ const blackAnswers = async (): Promise<void> => {
   await chessBoard.press('e7');
   await chessBoard.press('e5');
 };
-
-const pressesGames = async (): Promise<void> =>
-  userEvent.click(await screen.findByRole('link', {name: 'Games', hidden: true}));
 
 describe('keeping a chess game', () => {
   afterEach(() => {
@@ -141,7 +139,7 @@ describe('keeping a chess game', () => {
     await chessDashboard.starts();
     await whitePlays();
 
-    await pressesGames();
+    await site.followRail('Games');
 
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
@@ -151,8 +149,8 @@ describe('keeping a chess game', () => {
     await chessDashboard.starts();
     await whitePlays();
 
-    await pressesGames();
-    await userEvent.click(screen.getByRole('button', {name: 'browser back'}));
+    await site.followRail('Games');
+    await appAddress.back();
 
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
