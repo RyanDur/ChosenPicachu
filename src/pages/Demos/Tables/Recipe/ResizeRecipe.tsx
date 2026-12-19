@@ -287,11 +287,10 @@ const WidenSteps: FC = () => {
             nothing else. Each control pins itself to the end edge, and
             a <Mdn path="Web/CSS/:has"><code className="monospaced">:has()</code></Mdn> rule on the
             cell pads for what it holds: more room when a menu is present, less when only the
-            handle is. In this part’s table the controls take a line of their own under the name, under a mouse as
-            under a finger, so a column can open narrower than its numbers with its name whole. It has a cost: the
-            padding and the controls’ offsets are numbers that must agree, and they sit in three style sheets: the
-            table’s for the padding and the handle’s width, the header’s for the sort button’s offset, and this part’s
-            for the line under the name.
+            handle is. Under a mouse the name and the controls share one line. Under a finger the controls take
+            a line of their own under the name. It has a cost: the padding and the controls’ offsets are numbers that
+            must agree, and they sit in two style sheets: the table’s for the padding and the handle’s width, and the
+            header’s for the sort button’s offset.
             The column names itself with <code className="monospaced">aria-label</code>, since the cell’s own text would
             take in its buttons’ names too.</Says>
           {edgeMarkup[world]}
