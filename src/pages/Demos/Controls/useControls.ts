@@ -89,5 +89,6 @@ export const useControls = (): Controls => {
   const {pathname} = useLocation();
   const implied = movers.reduce((choices, mover) => ({...choices, ...mover.choicesImpliedAt(pathname)}), defaults);
   const {keep, ...address} = useDecodedSearchParams(readerSettings.decoders, implied);
-  return {...settingsFrom(address), change: next => keep(addressFrom(next))};
+  // the router redraws in a transition unless told, and a link pressed before it ends would lose the choice
+  return {...settingsFrom(address), change: next => keep(addressFrom(next), {flushSync: true})};
 };
