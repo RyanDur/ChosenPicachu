@@ -322,7 +322,8 @@ describe('the table tutorials, each on its own page', () => {
         [
           'Given the trader doesn’t need a column, and wants its room for one they do',
           'When the trader drags the handle at the end of that column’s header toward its start',
-          'Then the column narrows as they drag, and the column beside it takes the room.'
+          'Then the column narrows as they drag, and the column beside it takes the room, so a price too long for '
+          + 'that column shows to the cent.'
         ],
         [
           'Given the trader is widening a column',
@@ -330,7 +331,7 @@ describe('the table tutorials, each on its own page', () => {
           'Then the column beside it narrows by the same amount, and the table stays the width it was.'
         ],
         [
-          'Given a column is as narrow as it can go, with the buttons in its header still whole',
+          'Given a column is as narrow as it can go, with its name and the buttons in its header still whole',
           'When the trader keeps narrowing it',
           'Then it stays at that width.'
         ],
