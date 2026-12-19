@@ -6,12 +6,9 @@ import {CarriedLink} from '@navigation/carried-link';
 import {game, GameAction, pieces} from './model';
 import {useChessGame} from './Context';
 import {gamePlaces} from './gamePlaces';
-import {StartAgainQuestion} from './StartAgainQuestion';
 import './GameMenu.css';
 
 const menuId = 'chess-game-menu';
-
-const questionId = 'chess-start-again';
 
 const linkLook = classes.of(itemLinkLook, 'sub-title');
 
@@ -43,12 +40,6 @@ export const GameMenu: FC = () => {
             onClick={plays(game.resigned(played))}>{pieces.sideNamed(game.turn(played))} resigns</Item>
         </Entry>
       </>}
-      <Entry>
-        {reading.underWay()
-          ? <Item className="sub-title" commandfor={questionId} command="show-modal"
-            onClick={closesItsMenu}>Start again</Item>
-          : <Item className="sub-title" onClick={plays(game.startedAgain())}>Start again</Item>}
-      </Entry>
       {reading.hasEnded() && <Entry>
         <CarriedLink className={linkLook} to={gamePlaces.toGame(gamePlaces.newGame)}>Play again</CarriedLink>
       </Entry>}
@@ -57,6 +48,5 @@ export const GameMenu: FC = () => {
           leaving={Object.keys(gamePlaces.boardParam)}>Back to the dashboard</CarriedLink>
       </Entry>
     </Menu>
-    <StartAgainQuestion id={questionId}/>
   </>;
 };

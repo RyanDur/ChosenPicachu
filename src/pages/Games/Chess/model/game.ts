@@ -29,7 +29,6 @@ type OnTheBoard = OnASquare & {
 
 export type Reading = {
   readonly hasEnded: () => boolean;
-  readonly underWay: () => boolean;
   readonly isToMove: (side: Side) => boolean;
   readonly said: () => string;
   readonly heard: () => string;
@@ -59,10 +58,9 @@ type Became = {readonly type: 'became'; readonly kind: Promoted};
 type LetGo = {readonly type: 'letGo'};
 type TurnedAway = {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal};
 type Ended = {readonly type: 'ended'; readonly ending: SaidByThePlayers};
-type StartedAgain = {readonly type: 'startedAgain'};
 type PlayedElsewhere = {readonly type: 'playedElsewhere'; readonly soFar: SoFar};
 
-export type GameAction = PlaceMoved | Pressed | Became | LetGo | Ended | StartedAgain | PlayedElsewhere;
+export type GameAction = PlaceMoved | Pressed | Became | LetGo | Ended | PlayedElsewhere;
 
 type Change = Exclude<GameAction, Pressed | Became> | Picked | Put | Promoting | TurnedAway;
 
@@ -76,7 +74,6 @@ const promoting = (move: Move): Promoting => ({type: 'promoting', move});
 const became = (kind: Promoted): Became => ({type: 'became', kind});
 const letGo = (): LetGo => ({type: 'letGo'});
 const turnedAway = (square: Square, refusal: Refusal): TurnedAway => ({type: 'turnedAway', square, refusal});
-const startedAgain = (): StartedAgain => ({type: 'startedAgain'});
 const playedElsewhere = (soFar: SoFar): PlayedElsewhere => ({type: 'playedElsewhere', soFar});
 
 const comeBackTo = ({moves, ending}: SoFar): Game => {
@@ -101,7 +98,6 @@ const changed = (played: Game, change: Change): Game => unions.caseOf(change, 't
   turnedAway: ({square, refusal}): Game =>
     ({...played, place: square, lastHappening: {type: 'turnedAway', square, refusal}}),
   ended: ({ending}): Game => ({...played, picked: undefined, ending, lastHappening: {type: 'ended'}}),
-  startedAgain: (): Game => start,
   playedElsewhere: ({soFar}): Game => ({
     ...comeBackTo(soFar),
     place: played.place,
@@ -170,7 +166,6 @@ const reduce = (played: Game, action: GameAction): Game => changed(played, union
   became: ({kind}): Change => whatAChoiceDoes(played, kind),
   letGo: (escaped): Change => escaped,
   ended: (ended): Change => ended,
-  startedAgain: (again): Change => again,
   playedElsewhere: (elsewhere): Change => elsewhere
 }));
 
@@ -247,7 +242,6 @@ const read = (played: Game): Reading => {
     : '';
   return {
     hasEnded: () => over,
-    underWay: () => has(played.moves) && not(over),
     isToMove: asked => not(over) && asked === side,
     said: () => said,
     heard: () => heardOf(played, canClaimADraw ? `${said}. ${claimSaid}` : said),
@@ -278,6 +272,6 @@ const read = (played: Game): Reading => {
 
 export const game = {
   start, reduce, placement: placementOf, read, pressed, turn, reason,
-  placeMoved, became, letGo, resigned, drawAgreed, drawClaimed, startedAgain,
-  playedElsewhere, comeBackTo
+  placeMoved, became, letGo, resigned, drawAgreed, drawClaimed, playedElsewhere,
+  comeBackTo
 };

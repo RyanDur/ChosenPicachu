@@ -100,78 +100,6 @@ describe('Games', () => {
     expect(await chessBoard.heard()).toBe('White pawn, e2, let go');
   });
 
-  test('should ask before starting again once a move has been played', async () => {
-    openAChessGame();
-    await chessBoard.press('e2');
-    await chessBoard.press('e4');
-
-    await chessBoard.chooseStartAgain();
-
-    expect(chessBoard.question()).toHaveAccessibleDescription('The board goes back to the start. This game is not kept.');
-  });
-
-  test('should keep the game on the board while it asks', async () => {
-    openAChessGame();
-    await chessBoard.press('e2');
-    await chessBoard.press('e4');
-
-    await chessBoard.chooseStartAgain();
-
-    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
-  });
-
-  test('should put the pieces back once the players say to start again', async () => {
-    openAChessGame();
-    await chessBoard.press('e2');
-    await chessBoard.press('e4');
-    await chessBoard.chooseStartAgain();
-
-    await chessBoard.answer('Start again');
-
-    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
-  });
-
-  test('should close the question once the players say to start again', async () => {
-    openAChessGame();
-    await chessBoard.press('e2');
-    await chessBoard.press('e4');
-    await chessBoard.chooseStartAgain();
-
-    await chessBoard.answer('Start again');
-
-    expect(chessBoard.questionIfAny()).not.toBeInTheDocument();
-  });
-
-  test('should keep a picked piece in hand when the players keep playing', async () => {
-    openAChessGame();
-    await chessBoard.press('e2');
-    await chessBoard.press('e4');
-    await chessBoard.press('e7');
-    await chessBoard.chooseStartAgain();
-
-    await chessBoard.answer('Keep playing');
-
-    expect(await chessBoard.nameOf('e7')).toBe('e7, black pawn, picked up');
-  });
-
-  test('should start again without asking when no move has been played', async () => {
-    openAChessGame();
-    await chessBoard.press('e2');
-
-    await chessBoard.chooseStartAgain();
-
-    expect(chessBoard.questionIfAny()).not.toBeInTheDocument();
-  });
-
-  test('should let go of a picked piece when starting again with no move played', async () => {
-    openAChessGame();
-    await chessBoard.press('e2');
-
-    await chessBoard.chooseStartAgain();
-
-    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
-  });
-
   test('the games page sets a game of chess for two players at one screen', async () => {
     openAChessGame();
 
@@ -204,17 +132,6 @@ describe('the moves of the game', () => {
     await chessBoard.press('e4');
 
     expect(await chessBoard.movesHeard()).toEqual([['1.', 'pawn to e4, e4']]);
-  });
-
-  test('should be cleared when the players start again', async () => {
-    openAChessGame();
-    await chessBoard.press('e2');
-    await chessBoard.press('e4');
-
-    await chessBoard.chooseStartAgain();
-    await chessBoard.answer('Start again');
-
-    expect(await chessBoard.movesHeard()).toEqual([]);
   });
 });
 
@@ -599,7 +516,7 @@ describe('the chess board', () => {
     await chessBoard.press('h4');
 
     expect(await chessBoard.resultSaid('Checkmate. Black wins.')).toBeVisible();
-    expect(await chessBoard.menuOffers()).toEqual(['Start again']);
+    expect(await chessBoard.menuOffers()).toEqual([]);
   });
 
   test('should say that a draw can be claimed the third time a position comes up', async () => {
@@ -610,7 +527,7 @@ describe('the chess board', () => {
     expect(chessBoard.claimIfAny()).toHaveTextContent(
       'This position has come up three times. Either player can claim a draw from the Game menu.'
     );
-    expect(await chessBoard.menuOffers()).toEqual(['Claim a draw', 'Agree a draw', 'White resigns', 'Start again']);
+    expect(await chessBoard.menuOffers()).toEqual(['Claim a draw', 'Agree a draw', 'White resigns']);
   });
 
   test('should end in a draw when a player claims one, and take no more moves', async () => {
@@ -632,7 +549,7 @@ describe('the chess board', () => {
     await chessBoard.pressInTurn('e2', 'e4');
 
     expect(chessBoard.claimIfAny()).not.toBeInTheDocument();
-    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'Black resigns', 'Start again']);
+    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'Black resigns']);
   });
 
   test('should say why a press was turned away in the claim’s place until a piece is picked up', async () => {
@@ -678,10 +595,10 @@ describe('the chess board', () => {
     expect(await chessBoard.square('c7')).toHaveFocus();
   });
 
-  test('should offer a draw, White’s resigning and starting again on White’s move', async () => {
+  test('should offer a draw and White’s resigning on White’s move', async () => {
     openAChessGame();
 
-    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'White resigns', 'Start again']);
+    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'White resigns']);
   });
 
   test('should say why a press on the other side’s piece was turned away', async () => {
@@ -731,7 +648,7 @@ describe('the chess board', () => {
     await chessBoard.press('e2');
     await chessBoard.press('e4');
 
-    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'Black resigns', 'Start again']);
+    expect(await chessBoard.menuOffers()).toEqual(['Agree a draw', 'Black resigns']);
   });
 
   test('should say who resigned and who wins', async () => {
@@ -803,24 +720,12 @@ describe('the chess board', () => {
     expect(await chessBoard.square('e3')).toHaveFocus();
   });
 
-  test('should offer only starting again once the game has ended', async () => {
+  test('should offer neither a draw nor resigning once the game has ended', async () => {
     openAChessGame();
 
     await chessBoard.chooseFromTheMenu('Agree a draw');
 
-    expect(await chessBoard.menuOffers()).toEqual(['Start again']);
-  });
-
-  test('should start again without asking once the game has ended', async () => {
-    openAChessGame();
-    await chessBoard.press('e2');
-    await chessBoard.press('e4');
-    await chessBoard.chooseFromTheMenu('Agree a draw');
-
-    await chessBoard.chooseStartAgain();
-
-    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
-    expect(chessBoard.questionIfAny()).not.toBeInTheDocument();
+    expect(await chessBoard.menuOffers()).toEqual([]);
   });
 
   test('should keep the tab stop on the square the reader moved to', async () => {
