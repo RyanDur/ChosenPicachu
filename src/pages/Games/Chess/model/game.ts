@@ -162,14 +162,21 @@ const whatAPressDoes = (played: Game, square: Square): Change => {
 const whatAChoiceDoes = (played: Game, becomes: Promoted): Change =>
   maybe(played.promoting).map((move): Change => put({...move, becomes})).orElse(letGo());
 
-const reduce = (played: Game, action: GameAction): Game => changed(played, unions.caseOf(action, 'type', {
+const claimIsOpen = (played: Game): boolean => not(hasEnded(played)) && positions.timesSeen(played.moves) >= 3;
+
+const isClaim = (action: GameAction): boolean => action.type === 'ended' && action.ending.type === 'drawClaimed';
+
+const whatAnActionDoes = (played: Game, action: GameAction): Change => unions.caseOf(action, 'type', {
   placeMoved: (moved): Change => moved,
   pressed: ({square}): Change => whatAPressDoes(played, square),
   became: ({kind}): Change => whatAChoiceDoes(played, kind),
   letGo: (escaped): Change => escaped,
   ended: (ended): Change => ended,
   playedElsewhere: (elsewhere): Change => elsewhere
-}));
+});
+
+const reduce = (played: Game, action: GameAction): Game =>
+  isClaim(action) && not(claimIsOpen(played)) ? played : changed(played, whatAnActionDoes(played, action));
 
 const offerSaid: Readonly<Record<Offer, string>> = {
   canMove: ', your piece can move here',
@@ -244,7 +251,7 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
   const attackedKing = check.kingUnderAttack(placed, side);
   const checkSaid = attackedKing.map(() => 'Check. ').orElse('');
   const said = ending.map(endings.said).orElse(`${checkSaid}${pieces.sideNamed(side)} to move`);
-  const canClaimADraw = not(over) && positions.timesSeen(played.moves) >= 3;
+  const canClaimADraw = claimIsOpen(played);
   const claimSaid = canClaimADraw
     ? 'This position has come up three times. Either player can claim a draw from the Game menu.'
     : '';
