@@ -16,12 +16,13 @@ const fourMoves: KeptGame = {
 
 const opens = (address: string, kept: KeptGame, ...rooms: readonly ReactNode[]): void => {
   keptGames.writeTo(window, kept);
-  render(createElement(TestApp, {at: `${Paths.games}?games-board=${kept.id}${address}`}, ...rooms));
+  render(createElement(TestApp, {at: `${Paths.games}?games-board=${kept.id}${address}`, cameFrom: Paths.home}, ...rooms));
 };
 
 const opensFinished = (address = ''): void => opens(address, fourMoves);
 
-const opensFinishedAmong = (...rooms: readonly ReactNode[]): void => opens('', fourMoves, ...rooms);
+const opensFinishedAmong = (address: string, ...rooms: readonly ReactNode[]): void =>
+  opens(address, fourMoves, ...rooms);
 
 const opensUnfinished = (address = ''): void => opens(address, {...fourMoves, ending: undefined});
 
@@ -62,9 +63,13 @@ const stepsAreStillDuringThePressOf = (words: string): void => {
 const replacesTheAddressInPlace = async (): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: 'replace the address'}));
 
+const followsTheLinkToTheFirstMove = async (): Promise<void> =>
+  userEvent.click(screen.getByRole('link', {name: 'after the first move'}));
+
 const address = (): string | null => screen.getByLabelText('url search').textContent;
 
 export const chessReplay = {
   opensFinished, opensFinishedAmong, opensUnfinished, stepsAreStillDuringThePressOf, replacesTheAddressInPlace,
+  followsTheLinkToTheFirstMove,
   title, arrow, presses, pressesMove, marked, says, marker, controlsIfAny, address
 };
