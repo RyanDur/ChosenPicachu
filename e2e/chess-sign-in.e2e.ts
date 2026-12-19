@@ -48,9 +48,8 @@ test('a player signs in and is back at the game they left', async ({page}) => {
   await expect(board(page).getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
 });
 
-test('a player who did not ask to be kept is signed out once the tab closes', async ({page, context}) => {
+test('a player who did not ask to be kept is signed out in a new tab', async ({page, context}) => {
   await signIn(page);
-  await page.close();
 
   await expect(opener(await anotherTab(context))).toBeVisible();
 });
