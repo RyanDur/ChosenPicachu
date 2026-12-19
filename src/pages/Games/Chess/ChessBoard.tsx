@@ -1,5 +1,5 @@
 import {FC, KeyboardEvent} from 'react';
-import {nothing} from '@ryandur/sand';
+import {not, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
 import {game, Offer, pieces, Square, squares} from './model';
 import {useChessGame} from './Context';
@@ -9,6 +9,7 @@ import {pieceLook} from './pieceLook';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from './promotionId';
 import {squareWood} from './squareWood';
+import {useMovesCard} from './useMovesCard';
 import './ChessBoard.css';
 
 const offerLook: Readonly<Record<Offer, string>> = {
@@ -19,6 +20,7 @@ const offerLook: Readonly<Record<Offer, string>> = {
 
 export const ChessBoard: FC = () => {
   const {played, reading, dispatch} = useChessGame();
+  const {shown} = useMovesCard();
   const {place} = played;
   const ended = reading.hasEnded();
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
@@ -50,7 +52,7 @@ export const ChessBoard: FC = () => {
         commandfor={onTheSquare.promotes() ? promotionId : undefined}
         command={onTheSquare.promotes() ? 'show-modal' : undefined}
         onFocus={() => placeMoved(square)} onClick={event => {
-          dispatch(game.pressed(square));
+          dispatch(game.pressed(square, {detailsHidden: not(shown)}));
           event.currentTarget.focus();
         }}>
         {onTheSquare.whenOccupied(piece =>

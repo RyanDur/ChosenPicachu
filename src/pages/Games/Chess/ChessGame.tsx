@@ -40,7 +40,7 @@ export const ChessGame: FC = () => {
     <ChessNote/>
     <MovesCard/>
     <output className="off-screen">
-      {heard}{reading.claimIsHeard() && <HowToReachTheMenu/>}{has(notKeptHeard) && ` ${notKeptHeard}`}
+      {heard}{reading.claimCameWithDetailsHidden() && <HowToReachTheMenu/>}{has(notKeptHeard) && ` ${notKeptHeard}`}
     </output>
     <PromotionChoice key={standingOf(played)} id={promotionId} onClose={takesTheMoveBack}/>
   </section>;

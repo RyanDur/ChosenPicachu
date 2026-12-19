@@ -672,6 +672,7 @@ describe('fifty moves each without a capture or a pawn move', () => {
 describe('a position that comes up again', () => {
   const knightsOutAndBack: readonly Square[] = ['g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8'];
   const twice = pressedIn(game.start, ...knightsOutAndBack);
+  const oneMoveAway = pressedIn(twice, 'g1', 'f3', 'g8', 'f6', 'f3', 'g1');
   const threeTimes = pressedIn(twice, ...knightsOutAndBack);
   const fourTimes = pressedIn(threeTimes, ...knightsOutAndBack);
   const claim = 'This position has come up three times. Either player can claim a draw from the Game menu.';
@@ -692,6 +693,28 @@ describe('a position that comes up again', () => {
 
   test('should be heard after the move that brought it up', () => {
     expect(game.read(threeTimes).heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
+  });
+
+  test('should say the claim came with the details hidden when the move was played so', () => {
+    const played = game.reduce(pressedIn(oneMoveAway, 'f6'), game.pressed('g8', {detailsHidden: true}));
+
+    expect(game.read(played).claimCameWithDetailsHidden()).toBe(true);
+  });
+
+  test('should say the claim came with the details hidden when another tab played it', () => {
+    const played = game.reduce(oneMoveAway, game.playedElsewhere({moves: threeTimes.moves}, {detailsHidden: true}));
+
+    expect(game.read(played).claimCameWithDetailsHidden()).toBe(true);
+  });
+
+  test('should not say so when the move was played with the details shown', () => {
+    expect(game.read(threeTimes).claimCameWithDetailsHidden()).toBe(false);
+  });
+
+  test('should not say so of a move that brought no claim', () => {
+    const played = game.reduce(pressedIn(game.start, 'e2'), game.pressed('e4', {detailsHidden: true}));
+
+    expect(game.read(played).claimCameWithDetailsHidden()).toBe(false);
   });
 
   test('should still offer the claim the fourth time', () => {
