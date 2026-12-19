@@ -50,7 +50,6 @@
     "backend",
     "@testing-library/jest-dom/vitest",
     "node_modules/vitest/globals.d.ts",
-    "node_modules/vitest-location-mock/vitest.d.ts",
     "test-setup.ts"
   ],
   "files": ["test-setup.ts"],

@@ -2,7 +2,6 @@ import './src/__test_support/env';
 import * as matchers from '@testing-library/jest-dom/matchers';
 import '@testing-library/jest-dom/vitest';
 import {afterAll, afterEach, beforeAll, beforeEach, expect, vi} from 'vitest';
-import 'vitest-location-mock';
 import {faker} from '@faker-js/faker';
 import {fibs} from '@components/fibs';
 import {server} from '@__test_support/server';
