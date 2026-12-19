@@ -3,7 +3,6 @@
   grid-template-columns: repeat(2, max-content) 1fr;
   column-gap: var(--base);
 
-  .removal-asked,
   .removal-refused { grid-column: 1 / -1; }
 
   .removal-asked { margin-block-end: var(--base); }

@@ -67,7 +67,7 @@ describe('removing a kept game', () => {
 
     await removalQuestion.asksAbout(0);
 
-    expect(await removalQuestion.shown()).toHaveAccessibleDescription('It cannot be brought back.');
+    expect(await removalQuestion.shown()).toHaveAccessibleName('Remove this game? It cannot be brought back.');
   });
 
   test('should put the question in place of the way into the game', async () => {
