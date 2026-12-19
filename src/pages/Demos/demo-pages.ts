@@ -44,4 +44,6 @@ const shownAt = (pathname: string): Maybe<Demo> => topicIn(pathname).mBind(topic
       .map(part => demoWithin(DemoTopics.tables, tableParts.told(part).name, tablePartListings[part])))
 }).mBind(shownWithin => shownWithin.or(() => tabDemo(pathname))));
 
-export const demoPages = {shownAt, headingOf};
+const addressOfPlace = (place: string): Maybe<string> => shownAt(place).map(() => place);
+
+export const demoPages = {shownAt, addressOfPlace, headingOf};

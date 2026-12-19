@@ -1,16 +1,16 @@
 import {FC, MouseEvent, PropsWithChildren, useContext} from 'react';
-import {is, not} from '@ryandur/sand';
+import {is, Maybe, not} from '@ryandur/sand';
 import {useMatch} from 'react-router';
 import {Paths} from '@navigation';
 import {CarriedLink, CarriedNavLink} from '@navigation/carried-link';
 import {addressQuery} from '@navigation/search-params';
-import {DemoTopics, demoTab} from '@pages/Demos';
+import {usePlaceLeftIn} from '@page';
+import {demoPages, DemoTopics, demoTab} from '@pages/Demos';
 import {practiceAddress} from '@pages/Practice';
 import {opening} from '@pages/Gallery';
 import {addingLeaves} from '@pages/Users';
 import {siteNav} from './siteNav';
 import {PageUnknown} from './PageUnknown';
-import {usePlaceLeftIn} from './usePlaceLeftIn';
 
 const railPath = () => 'path rail-path bold attentive field void-dot-before reachable';
 
@@ -25,12 +25,17 @@ const PathLink: FC<PathLinkProps> = ({id, to, children}) => useContext(PageUnkno
   ? <CarriedLink id={id} className={railPath()} to={to} leaving={leftOnTheWay(to)}>{children}</CarriedLink>
   : <CarriedNavLink id={id} className={railPath} to={to} leaving={leftOnTheWay(to)}>{children}</CarriedNavLink>;
 
-type SectionLinkProps = PropsWithChildren<{readonly id: string; readonly page: string; readonly to: string}>;
+type SectionLinkProps = PropsWithChildren<{
+  readonly id: string;
+  readonly page: string;
+  readonly to: string;
+  readonly ofPlace: (place: string) => Maybe<string>;
+}>;
 
-const SectionLink: FC<SectionLinkProps> = ({id, page, to, children}) => {
+const SectionLink: FC<SectionLinkProps> = ({id, page, to, ofPlace, children}) => {
   const pageUnknown = useContext(PageUnknown);
   const onThePage = is(useMatch({path: page, end: false})) && not(pageUnknown);
-  const placeLeft = usePlaceLeftIn(page);
+  const placeLeft = usePlaceLeftIn(page, ofPlace);
   return <CarriedLink id={id} className={railPath()} to={onThePage ? to : placeLeft.orElse(to)}
     aria-current={onThePage ? 'page' : undefined}>{children}</CarriedLink>;
 };
@@ -48,8 +53,10 @@ export const SideNav: FC = () =>
     aria-label="site" onClick={closedOnAPageChosen}>
     <PathLink id="navigate-home" to={Paths.home}>Home</PathLink>
     <PathLink id="navigate-record" to={Paths.record}>Record</PathLink>
-    <SectionLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}>Practice</SectionLink>
-    <SectionLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}>Demos</SectionLink>
+    <SectionLink id="navigate-practice" page={Paths.practice} to={practiceAddress.of('Structure')}
+      ofPlace={practiceAddress.ofPlace}>Practice</SectionLink>
+    <SectionLink id="navigate-demos" page={Paths.demos} to={demoTab.address(DemoTopics.accordions)}
+      ofPlace={demoPages.addressOfPlace}>Demos</SectionLink>
     <PathLink id="navigate-users" to={Paths.users}>Users</PathLink>
     <PathLink id="navigate-form"
       to={`${Paths.artGallery}${addressQuery.fromChoices({
