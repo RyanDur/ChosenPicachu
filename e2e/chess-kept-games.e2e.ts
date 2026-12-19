@@ -146,6 +146,24 @@ test('a game open in two tabs follows the moves made in each', async ({page, con
   await expect(board(otherTab).getByRole('button', {name: 'f3, white knight', exact: true})).toBeVisible();
 });
 
+test('a player on a move in the list stays on it when another tab plays', async ({page, context}) => {
+  await openAChessGame(page);
+  await whiteOpens(page);
+  await plays(page, 'e7', 'e5');
+  const otherTab = await context.newPage();
+  await otherTab.goto(page.url());
+  await siteFrame(otherTab).hydrated();
+  const listed = page.getByRole('region', {name: 'Moves so far'}).getByRole('button');
+  await listed.first().focus();
+
+  await plays(otherTab, 'g1', 'f3');
+
+  await expect(listed).toHaveCount(3);
+  await expect(listed.first()).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(listed.nth(1)).toBeFocused();
+});
+
 const askedWhatThePawnBecomes = async (page: Page, context: BrowserContext): Promise<Page> => {
   await openAChessGame(page);
   await chessMoves.whiteReachesTheLastRow(board(page));
