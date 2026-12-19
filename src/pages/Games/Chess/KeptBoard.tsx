@@ -5,11 +5,14 @@ import {game, pieces} from './model';
 import {useChessGame} from './Context';
 import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
+import {removals, useRemoval} from './removal';
+import {RemovalQuestion} from './RemovalQuestion';
 import {movesCounted} from './movesCounted';
 import {toMoveLook} from './toMoveLook';
 
 export const KeptBoard: FC = () => {
   const {id, played, reading} = useChessGame();
+  const {removal, dispatch} = useRemoval();
   const ended = reading.hasEnded();
   const standingId = useId();
   const movesPlayedId = useId();
@@ -23,9 +26,13 @@ export const KeptBoard: FC = () => {
       ? <p className="paragraph bold" id={standingId}>{reading.said()}</p>
       : <p className={toMoveLook} id={standingId}>{pieces.sideNamed(game.turn(played))} to move</p>}
     <p className="caption" id={movesPlayedId}>{movesCounted.said(played.moves)} played.</p>
-    <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
-      ended ? 'card hairline-outline attentive' : 'club-pressable bold')}
-    to={chessPlaces.toGame(id)} leaving={chessPlaces.moveNames}
-    aria-describedby={`${standingId} ${movesPlayedId}`}>{ended ? 'Replay' : 'Continue'}</CarriedLink>
+    {removals.asksAbout(removal, id) ? <RemovalQuestion/> : <section className="board-ways">
+      <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
+        ended ? 'card hairline-outline attentive' : 'club-pressable bold')}
+      to={chessPlaces.toGame(id)} leaving={chessPlaces.moveNames}
+      aria-describedby={`${standingId} ${movesPlayedId}`}>{ended ? 'Replay' : 'Continue'}</CarriedLink>
+      <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={() => dispatch(removals.asked(id))}
+        className="board-remover club-linked unfilled borderless rounded-corners paragraph attentive reachable">Remove</button>
+    </section>}
   </li>;
 };

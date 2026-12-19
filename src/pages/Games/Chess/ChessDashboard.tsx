@@ -3,6 +3,7 @@ import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
 import {chessPlaces} from './chessPlaces';
 import {KeptBoards} from './KeptBoards';
+import {RemovalContext} from './removal';
 import './ChessDashboard.css';
 
 export const ChessDashboard: FC = () =>
@@ -17,5 +18,5 @@ export const ChessDashboard: FC = () =>
           to={chessPlaces.toGame(chessPlaces.newGame)} leaving={chessPlaces.moveNames}>Start a game</CarriedLink>
       </article>
     </section>
-    <KeptBoards/>
+    <RemovalContext><KeptBoards/></RemovalContext>
   </section>;

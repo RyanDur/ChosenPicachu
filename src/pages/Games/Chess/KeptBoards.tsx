@@ -1,6 +1,8 @@
-import {FC} from 'react';
-import {has, not} from '@ryandur/sand';
-import {useKeptGames} from './kept';
+import {FC, SyntheticEvent} from 'react';
+import {has, maybe, not, Result} from '@ryandur/sand';
+import {unions} from '@components/unions';
+import {NotKept, useKeptGames} from './kept';
+import {removals, useRemoval} from './removal';
 import {StillGame} from './Context';
 import {KeptBoard} from './KeptBoard';
 import {chessPlaces} from './chessPlaces';
@@ -21,11 +23,25 @@ const unreadableSaid = (count: number): string => count === 1
 
 export const KeptBoards: FC = () => {
   const {asked} = useBoardAsked();
-  return useKeptGames().whenRead(({games, unreadable, saying}) => {
+  const {remove, whenRead} = useKeptGames();
+  const {removal, dispatch} = useRemoval();
+  const removesTheGame = (event: SyntheticEvent<HTMLElement>): void => {
+    event.preventDefault();
+    const boards = event.currentTarget;
+    unions.someCaseOf(removal, 'type', {asking: ({id}): Result<void, NotKept> => remove(id)}).map(result => result.either(
+      () => {
+        maybe(boards.querySelector('h3')).map(boardsHeading => boardsHeading.focus());
+        dispatch(removals.removed());
+      },
+      () => dispatch(removals.refused())
+    ));
+  };
+  return whenRead(({games, unreadable, saying}) => {
     const finished = games.filter(openedGame.hasEnded);
     const going = games.filter(kept => not(openedGame.hasEnded(kept)));
-    return <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}>
-      <h3 className="serif sub-title bold" id={chessPlaces.boardsHeading}>Boards</h3>
+    return <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
+      onSubmit={removesTheGame}>
+      <h3 className="serif sub-title bold" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
       {has(asked) && <p className="paragraph bold">{unreadable.includes(asked)
         ? 'That game could not be read.'
         : 'That game is not kept in this browser.'}</p>}
@@ -34,6 +50,7 @@ export const KeptBoards: FC = () => {
       {has(games) && <ul className="kept-boards" aria-label="Boards">
         {[...going, ...finished].map(({id}) => <StillGame key={id} id={id}><KeptBoard/></StillGame>)}
       </ul>}
+      <output className="off-screen">{removal.type === 'removed' && 'Game removed.'}</output>
     </section>;
   });
 };

@@ -44,5 +44,13 @@
 
   .board-tag { padding: var(--hairline) var(--base); }
 
+  .board-ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--base-x-1_5);
+  }
+
+  .board-remover { padding: var(--base-x-0_5); }
+
   .board-link { padding: var(--base-x-0_5) var(--base-x-1_75); }
 }

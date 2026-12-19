@@ -29,7 +29,7 @@ The map was first made from the code on `main` at 82efb32b and is redrawn as the
   - *Settings*: `Settings`, `Search` and `PageControl`.
 - **Users**: `pages/Users`, its form fields (`FancyFormElements`) and its service worker (`usersServer`, `usersApi`).
 - **Games**: `pages/Games`.
-  - *Chess*: the chess club, in `pages/Games/Chess`. `model` holds the rules and how a game stands, `Context` the game a part of the page shows, and `kept` the games kept in this browser.
+  - *Chess*: the chess club, in `pages/Games/Chess`. `model` holds the rules and how a game stands, `Context` the game a part of the page shows, `kept` the games kept in this browser, and `removal` which of them a player is asked about removing.
 
 A page's `route.tsx` sits in a directory of its own, since `routes.ts` finds pages by that name.
 
