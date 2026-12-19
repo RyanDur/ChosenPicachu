@@ -14,7 +14,7 @@ type ExposesKing = {readonly type: 'exposesKing'};
 
 export type Refusal = GameOver | OtherSidesPiece | OutOfReach | StaysInCheck | ExposesKing;
 
-export type Standing = {readonly placed: Placement; readonly turn: Side};
+export type Standing = {readonly placed: Placement; readonly moves: readonly Move[]; readonly turn: Side};
 
 export type GameStanding = Standing & {readonly over: boolean};
 

@@ -100,7 +100,8 @@ const placementOf = (played: Game): Placement => placementAfter(played.moves);
 
 const turn = (played: Game): Side => played.moves.length % 2 === 0 ? 'white' : 'black';
 
-const standingOf = (played: Game): Standing => ({placed: placementOf(played), turn: turn(played)});
+const standingOf = (played: Game): Standing =>
+  ({placed: placementOf(played), moves: played.moves, turn: turn(played)});
 
 const reachedOnTheBoard = (standing: Standing): Maybe<Ending> => {
   const {placed, turn: side} = standing;
@@ -217,10 +218,11 @@ const reason = ({lastHappening}: Game): string => unions.someCaseOf(lastHappenin
 }).orElse('');
 
 const read = (played: Game): Reading => {
-  const {placed, turn: side} = standingOf(played);
+  const standing = standingOf(played);
+  const {placed, turn: side} = standing;
   const ending = endingOf(played);
   const over = ending.map(() => true).orElse(false);
-  const standing: GameStanding = {placed, turn: side, over};
+  const gameStanding: GameStanding = {...standing, over};
   const attackedKing = check.kingUnderAttack(placed, side);
   const checkSaid = attackedKing.map(() => 'Check. ').orElse('');
   const said = ending.map(endingSaid).orElse(`${checkSaid}${pieces.sideNamed(side)} to move`);
@@ -232,7 +234,7 @@ const read = (played: Game): Reading => {
     heard: () => heardOf(played, said),
     on: square => {
       const onTheSquare = placement.on(placed, square);
-      const offer = maybe(played.picked).map(from => offerFor(standing, {from, to: square})).orElse('none');
+      const offer = maybe(played.picked).map(from => offerFor(gameStanding, {from, to: square})).orElse('none');
       const promotes = offer !== 'none'
         && maybe(played.picked).map(from => arbiter.promotes(placed, {from, to: square})).orElse(false);
       const isInCheck = attackedKing.map(king => king === square).orElse(false);
