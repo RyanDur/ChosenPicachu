@@ -13,7 +13,8 @@ export const ChessDashboard: FC = () =>
       <article className="board-card new-board card club-outlined rounded-corners">
         <BoardDiagram/>
         <h4 className="paragraph bold">Two players at this screen</h4>
-        <p className="paragraph muted-ink">White sits at the left and Black at the right.</p>
+        <p className="paragraph muted-ink">White sits at the left and Black at the right. On a phone held upright, White
+          sits at the bottom and Black at the top.</p>
         <CarriedLink className="board-link club-pressable rounded-corners paragraph bold reachable"
           to={chessPlaces.toGame(chessPlaces.newGame)} leaving={chessPlaces.moveNames}>Start a game</CarriedLink>
       </article>
