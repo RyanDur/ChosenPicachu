@@ -1,0 +1,34 @@
+import {ReactElement} from 'react';
+import {onTestFinished} from 'vitest';
+import {render, screen} from '@testing-library/react';
+import {TestApp} from '@__test_support/TestApp';
+import {tradeHistoryKeepsQuiet} from '@__test_support/server';
+import {hangUpEveryFeed} from '@pages/Demos/__test_support/feed';
+import {Trading} from '@pages/Demos/Market/Trading';
+import {tableShape} from './tableShape';
+import {vanillaFrame} from './frame';
+
+type Shape = ReturnType<typeof tableShape.read>;
+
+const liveAggregations = {name: 'live aggregations'};
+
+const shapesOf = async (
+  build: ReactElement,
+  html: string,
+  booted: (document: Document) => void
+): Promise<{react: Shape; vanilla: Shape}> => {
+  onTestFinished(() => {
+    document.body.innerHTML = '';
+    hangUpEveryFeed();
+  });
+  tradeHistoryKeepsQuiet();
+  const {unmount} = render(<TestApp at="/"><Trading>{build}</Trading></TestApp>);
+  const react = tableShape.read(await screen.findByRole('region', liveAggregations));
+  unmount();
+
+  vanillaFrame.standAs(html, booted);
+
+  return {react, vanilla: tableShape.read(screen.getByRole('region', liveAggregations))};
+};
+
+export const bothWorlds = {shapesOf};
