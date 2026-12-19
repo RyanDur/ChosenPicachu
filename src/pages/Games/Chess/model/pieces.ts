@@ -15,4 +15,8 @@ const glyphOf = (kind: Kind): string => glyphs[kind];
 
 const named = ({side, kind}: Piece): string => `${side} ${kind}`;
 
-export const pieces = {glyphOf, named};
+const sideNames: Readonly<Record<Side, string>> = {white: 'White', black: 'Black'};
+
+const sideNamed = (side: Side): string => sideNames[side];
+
+export const pieces = {glyphOf, named, sideNamed};

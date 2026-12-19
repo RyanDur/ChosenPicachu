@@ -68,6 +68,50 @@ describe('a press on the board', () => {
   });
 });
 
+describe('the turn', () => {
+  test('should be white’s at the start', () => {
+    expect(game.turn(game.start)).toBe('white');
+  });
+
+  test('should pass to black once white has moved', () => {
+    expect(game.turn(pressedIn(game.start, 'e2', 'e4'))).toBe('black');
+  });
+
+  test('should come back to white once black has moved', () => {
+    expect(game.turn(pressedIn(game.start, 'e2', 'e4', 'e7', 'e5'))).toBe('white');
+  });
+
+  test('should keep the other side’s piece from being picked', () => {
+    expect(pressedIn(game.start, 'e7').picked).toBeUndefined();
+  });
+
+  test('should still move the place to the other side’s piece when it is pressed', () => {
+    expect(pressedIn(game.start, 'e7').place).toBe('e7');
+  });
+
+  test('should be said as the side to move', () => {
+    expect(game.toMove(pressedIn(game.start, 'e2', 'e4'))).toBe('Black to move');
+  });
+});
+
+describe('what is heard', () => {
+  test('should be nothing before the first move', () => {
+    expect(game.heard(pressedIn(game.start, 'e2'))).toBe('');
+  });
+
+  test('should be white’s move and then black’s turn', () => {
+    expect(game.heard(pressedIn(game.start, 'e2', 'e4'))).toBe('White pawn, e2 to e4. Black to move');
+  });
+
+  test('should be black’s move and then white’s turn', () => {
+    expect(game.heard(pressedIn(game.start, 'e2', 'e4', 'g8', 'f6'))).toBe('Black knight, g8 to f6. White to move');
+  });
+
+  test('should stay the last move while the next piece is picked', () => {
+    expect(game.heard(pressedIn(game.start, 'e2', 'e4', 'e7'))).toBe('White pawn, e2 to e4. Black to move');
+  });
+});
+
 describe('the last move', () => {
   test('should be none before any piece is put down', () => {
     expect(game.lastMove(pressedIn(game.start, 'e2')).orNull()).toBeNull();

@@ -1,7 +1,7 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from './squares';
-import {Side} from './pieces';
+import {pieces, Side} from './pieces';
 import {Move, OnASquare, Position, position} from './position';
 
 export type Game = {readonly place: Square; readonly moves: readonly Move[]; readonly picked?: Square};
@@ -29,6 +29,8 @@ const reduce = (played: Game, action: GameAction): Game => unions.caseOf(action,
 
 const positionOf = (played: Game): Position => played.moves.reduce(position.moved, position.starting);
 
+const turn = (played: Game): Side => played.moves.length % 2 === 0 ? 'white' : 'black';
+
 const sideOn = (placed: Position, square: Square): Maybe<Side> =>
   position.pieceOn(placed, square).map(piece => piece.side);
 
@@ -45,7 +47,7 @@ const pressed = (played: Game, square: Square): GameAction => {
   const placed = positionOf(played);
   return maybe(played.picked).either(
     from => pressedHolding(placed, from, square),
-    () => sideOn(placed, square).either(() => picked(square), () => placeMoved(square))
+    () => sideOn(placed, square).map(side => side === turn(played)).orElse(false) ? picked(square) : placeMoved(square)
   );
 };
 
@@ -59,4 +61,16 @@ const on = (played: Game, square: Square): OnASquare => {
 
 const lastMove = (played: Game): Maybe<Move> => maybe(played.moves[played.moves.length - 1]);
 
-export const game = {start, reduce, position: positionOf, on, pressed, lastMove, placeMoved, letGo};
+const toMove = (played: Game): string => `${pieces.sideNamed(turn(played))} to move`;
+
+const moveSaid = (played: Game, {from, to}: Move): Maybe<string> => position.pieceOn(positionOf(played), to)
+  .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${from} to ${to}`);
+
+const heard = (played: Game): string => lastMove(played)
+  .mBind(move => moveSaid(played, move))
+  .map(said => `${said}. ${toMove(played)}`)
+  .orElse('');
+
+export const game = {
+  start, reduce, position: positionOf, on, pressed, lastMove, turn, toMove, heard, placeMoved, letGo
+};
