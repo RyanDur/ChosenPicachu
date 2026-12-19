@@ -2,6 +2,7 @@ import {render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
+import {paragraphOpening} from '@__test_support/paragraph';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
 import {stillTable} from '../Builds/__test_support/still-table';
@@ -11,8 +12,7 @@ const search = '?demos-world=react&demos-numbers=set-1';
 const thePage = demosAt('tables/the-still-table', search);
 const theLink = demosAt('tables/the-still-table', `${search}&demos-pressed=five-minutes,vwap`);
 
-const theLine = (): HTMLElement => screen.getByText((_, element) =>
-  element?.tagName === 'P' && (element.textContent ?? '').startsWith('A screen reader says:'));
+const theLine = (): HTMLElement => paragraphOpening(/^A screen reader says:/);
 
 const standing = async (at: string): Promise<void> => {
   render(<TestApp at={at}/>);
