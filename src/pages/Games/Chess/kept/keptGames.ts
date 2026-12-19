@@ -40,11 +40,11 @@ const gameIn = (id: string, text: string): Maybe<KeptGame> =>
     .orElse(maybe<KeptGame>(undefined));
 
 const entriesIn = ({localStorage}: Browser): readonly Entry[] =>
-  Array.from({length: localStorage.length}, (_, at) => localStorage.key(at) ?? '')
+  Array.from({length: localStorage.length}, (_, at) => maybe(localStorage.key(at)).orElse(''))
     .filter(key => key.startsWith(prefix))
     .map(key => {
       const id = key.slice(prefix.length);
-      return {id, game: gameIn(id, localStorage.getItem(key) ?? '')};
+      return {id, game: gameIn(id, maybe(localStorage.getItem(key)).orElse(''))};
     });
 
 const shelved = (entries: readonly Entry[]): Shelf => ({

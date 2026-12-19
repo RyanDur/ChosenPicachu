@@ -25,12 +25,12 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   useEffect(() => onPlayedElsewhere(id, kept => store.dispatch(game.playedElsewhere(kept))),
     [id, onPlayedElsewhere, store]);
 
-  const value = useMemo(() => ({
+  const theGame = useMemo(() => ({
     played: open.played,
     reading: game.read(open.played),
     notKeptSaid: notKeptSaid.said(open),
     notKeptHeard: notKeptSaid.heard(open),
     dispatch: store.dispatch
   }), [open, store]);
-  return <TheGame.Provider value={value}>{children}</TheGame.Provider>;
+  return <TheGame.Provider value={theGame}>{children}</TheGame.Provider>;
 };
