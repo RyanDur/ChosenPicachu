@@ -1,6 +1,6 @@
 import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessMoves, openAChessGame, pressTab} from './__test_support';
+import {accessibilityTree, chessMoves, openAChessGame, pressTab} from './__test_support';
 
 const board = (page: Page): Locator => page.getByRole('group', {name: 'The board'});
 
@@ -57,4 +57,18 @@ test('hiding the details from the keyboard closes an open Game menu', async ({pa
   await expect(movesCard(page)).toBeVisible();
 
   await expect(page.getByRole('button', {name: 'Agree a draw'})).toBeHidden();
+});
+
+test('a screen reader is told the details are expanded while they show, and collapsed while they are hidden', async ({
+  page, browserName
+}) => {
+  test.skip(browserName !== 'chromium', 'only Chromium\'s DevTools protocol reads what a screen reader is told');
+  await openAChessGame(page);
+  await expect(movesCard(page)).toBeVisible();
+  await expect.poll(() => accessibilityTree.saysExpanded(page, 'Hide details')).toBe(true);
+
+  await page.getByRole('button', {name: 'Hide details'}).click();
+  await expect(movesCard(page)).toBeHidden();
+
+  await expect.poll(() => accessibilityTree.saysExpanded(page, 'Show details')).toBe(false);
 });

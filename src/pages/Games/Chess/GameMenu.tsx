@@ -7,6 +7,7 @@ import {game, GameAction, pieces} from './model';
 import {useChessGame} from './Context';
 import {chessPlaces} from './chessPlaces';
 import {gameMenuId} from './gameMenuId';
+import {useMovesCard} from './useMovesCard';
 import './GameMenu.css';
 
 const linkLook = classes.of(itemLinkLook, 'sub-title');
@@ -19,6 +20,7 @@ const closesItsMenu = ({currentTarget: chosen}: MouseEvent<HTMLButtonElement>): 
 
 export const GameMenu: FC = () => {
   const {played, reading, dispatch} = useChessGame();
+  const {shown} = useMovesCard();
   const plays = (action: GameAction) => (event: MouseEvent<HTMLButtonElement>): void => {
     closesItsMenu(event);
     dispatch(action);
@@ -26,7 +28,8 @@ export const GameMenu: FC = () => {
   return <>
     <button type="button" className="chess-menu-opener card hairline-outline rounded-corners paragraph bold attentive reachable"
       popoverTarget={gameMenuId}>Game<span className="chess-menu-arrow" aria-hidden="true">▾</span></button>
-    <Menu id={gameMenuId} tabIndex={-1} popover="auto" className="card rounded-corners lifted" aria-label="Game">
+    <Menu key={shown ? 'shown' : 'hidden'} id={gameMenuId} tabIndex={-1} popover="auto"
+      className="card rounded-corners lifted" aria-label="Game">
       {reading.canClaimADraw() && <Entry>
         <Item className="sub-title" onClick={plays(game.drawClaimed())}>Claim a draw</Item>
       </Entry>}
