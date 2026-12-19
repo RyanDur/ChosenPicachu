@@ -1,8 +1,11 @@
 .chess-dashboard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--base-x-1_25);
   padding: var(--base-x-2) var(--base-x-3) var(--base);
+
+  &, .dashboard-part {
+    display: flex;
+    flex-direction: column;
+    gap: var(--base-x-1_25);
+  }
 
   .kept-boards {
     display: flex;
