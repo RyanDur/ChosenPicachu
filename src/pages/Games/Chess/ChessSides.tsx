@@ -10,7 +10,7 @@ import './ChessSides.css';
 export const ChessSides: FC = () => {
   const {reading} = useChessGame();
   const {shown} = useMovesCard();
-  const besideLook = classes.of(standingLook, reading.hasEnded() && 'side-result');
+  const besideLook = classes.of(standingLook, reading.hasEnded() && 'card-stand-in');
   const besideTheName = (side: Side): string => {
     if (reading.isToMove(side)) return 'to move';
     if (shown) return '';

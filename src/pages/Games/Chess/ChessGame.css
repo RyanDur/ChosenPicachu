@@ -14,6 +14,8 @@
   @media (width <= 600px) and (orientation: portrait) {
     &.moves-card-away .moves-card { display: flex; }
 
+    .card-stand-in { display: none; }
+
     @supports (writing-mode: sideways-lr) {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
