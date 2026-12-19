@@ -94,12 +94,13 @@
 .move-dotted::after {
   border-radius: 50%;
   background: var(--picked);
-  box-shadow: 0 0 0 var(--hairline-x-2) rgb(from var(--white) r g b / 0.55);
+  box-shadow: 0 0 0 var(--hairline-x-2) var(--white), 0 0 0 var(--hairline-x-3) var(--board-frame);
 }
 
 .take-ringed::after {
   box-shadow: inset 0 0 0 7.4cqi var(--picked),
-    inset 0 0 0 11.1cqi rgb(from var(--white) r g b / 0.5);
+    inset 0 0 0 11.1cqi var(--white),
+    inset 0 0 0 calc(11.1cqi + var(--hairline)) var(--board-frame);
 }
 
 @media (forced-colors: active) {
