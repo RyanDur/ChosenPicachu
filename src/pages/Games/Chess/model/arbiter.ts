@@ -3,6 +3,7 @@ import {unions} from '@components/unions';
 import {Rank, Square, squares} from './squares';
 import {Kind, pieces, Side} from './pieces';
 import {Castle} from './castles';
+import {castlingRights} from './castlingRights';
 import {Move, Placement, placement} from './placement';
 import {reach} from './reach';
 import {passing} from './passing';
@@ -42,12 +43,9 @@ const withinReach = (standing: Standing, move: Move): Result<Move, Refusal> =>
       reachedFrom(standing, move.from).includes(move.to) ? success(move) : failure({type: 'outOfReach', kind}))
     .orElse(success(move));
 
-const neverMoved = ({placed, moves}: Standing, square: Square): boolean =>
-  placed.has(square) && moves.every(({to}) => to !== square);
-
-const canCastle = (standing: Standing, {king, rook, between, kingStandsOn}: Castle): boolean => {
-  const {placed, turn} = standing;
-  return neverMoved(standing, king.from) && neverMoved(standing, rook.from)
+const canCastle = ({placed, moves, turn}: Standing, castle: Castle): boolean => {
+  const {king, between, kingStandsOn} = castle;
+  return castlingRights.holds(placed, moves, castle)
     && between.every(square => not(placed.has(square)))
     && kingStandsOn.every(to => not(check.isOn(placement.moved(placed, {from: king.from, to}), turn)));
 };
