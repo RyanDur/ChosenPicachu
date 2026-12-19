@@ -10,7 +10,7 @@ type Drawn = {readonly type: 'drawn'};
 
 type Ending = Resigned | Drawn;
 
-type GameEvent =
+type Happening =
   | {readonly type: 'started'}
   | {readonly type: 'pickedUp'; readonly square: Square}
   | {readonly type: 'letGo'; readonly square: Square}
@@ -28,7 +28,7 @@ export type Game = {
   readonly moves: readonly Move[];
   readonly picked?: Square;
   readonly ending?: Ending;
-  readonly lastEvent: GameEvent;
+  readonly lastHappening: Happening;
 };
 
 type PlaceMoved = {readonly type: 'placeMoved'; readonly to: Square};
@@ -44,7 +44,7 @@ export type GameAction = PlaceMoved | Pressed | LetGo | Ended | StartedAgain;
 
 type Change = Exclude<GameAction, Pressed> | Picked | Put | TurnedAway;
 
-const start: Game = {place: 'e2', moves: [], lastEvent: {type: 'started'}};
+const start: Game = {place: 'e2', moves: [], lastHappening: {type: 'started'}};
 
 const placeMoved = (to: Square): PlaceMoved => ({type: 'placeMoved', to});
 const pressed = (square: Square): Pressed => ({type: 'pressed', square});
@@ -54,19 +54,19 @@ const letGo = (): LetGo => ({type: 'letGo'});
 const turnedAway = (square: Square, refusal: Refusal): TurnedAway => ({type: 'turnedAway', square, refusal});
 const startedAgain = (): StartedAgain => ({type: 'startedAgain'});
 
-const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastEvent, 'type', {
-  turnedAway: (): Game => ({...played, lastEvent: {type: 'reasonCleared'}})
+const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappening, 'type', {
+  turnedAway: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}})
 }).orElse(played);
 
 const changed = (played: Game, change: Change): Game => unions.caseOf(change, 'type', {
   placeMoved: ({to}): Game => ({...played, place: to}),
-  picked: ({square}): Game => ({...played, place: square, picked: square, lastEvent: {type: 'pickedUp', square}}),
-  put: ({move}): Game => ({place: move.to, moves: [...played.moves, move], lastEvent: {type: 'moved'}}),
+  picked: ({square}): Game => ({...played, place: square, picked: square, lastHappening: {type: 'pickedUp', square}}),
+  put: ({move}): Game => ({place: move.to, moves: [...played.moves, move], lastHappening: {type: 'moved'}}),
   letGo: (): Game => maybe(played.picked)
-    .map((square): Game => ({...played, picked: undefined, lastEvent: {type: 'letGo', square}}))
+    .map((square): Game => ({...played, picked: undefined, lastHappening: {type: 'letGo', square}}))
     .orElse(withNoReason(played)),
-  turnedAway: ({square, refusal}): Game => ({...played, place: square, lastEvent: {type: 'turnedAway', refusal}}),
-  ended: ({ending}): Game => ({...played, picked: undefined, ending, lastEvent: {type: 'ended'}}),
+  turnedAway: ({square, refusal}): Game => ({...played, place: square, lastHappening: {type: 'turnedAway', refusal}}),
+  ended: ({ending}): Game => ({...played, picked: undefined, ending, lastHappening: {type: 'ended'}}),
   startedAgain: (): Game => start
 });
 
@@ -176,7 +176,7 @@ const moveHeard = (played: Game): string => lastMove(played)
   .map(theMove => `${theMove}. ${said(played)}`)
   .orElse(said(played));
 
-const heard = (played: Game): string => unions.caseOf(played.lastEvent, 'type', {
+const heard = (played: Game): string => unions.caseOf(played.lastHappening, 'type', {
   started: (): string => said(played),
   pickedUp: ({square}): string => `${pieceSaid(played, square)}, picked up`,
   letGo: ({square}): string => `${pieceSaid(played, square)}, let go`,
@@ -186,7 +186,7 @@ const heard = (played: Game): string => unions.caseOf(played.lastEvent, 'type', 
   ended: (): string => said(played)
 });
 
-const reason = ({lastEvent}: Game): string => unions.someCaseOf(lastEvent, 'type', {
+const reason = ({lastHappening}: Game): string => unions.someCaseOf(lastHappening, 'type', {
   turnedAway: ({refusal}): string => arbiter.reasonFor(refusal)
 }).orElse('');
 
