@@ -8,7 +8,7 @@ import {chessPlaces} from './chessPlaces';
 import {removals, useRemoval} from './removal';
 import {RemovalQuestion} from './RemovalQuestion';
 import {movesCounted} from './movesCounted';
-import {toMoveLook} from './toMoveLook';
+import {standingLook} from './standingLook';
 
 export const KeptBoard: FC = () => {
   const {id, played, reading} = useChessGame();
@@ -25,7 +25,7 @@ export const KeptBoard: FC = () => {
     </ul>
     {ended
       ? <p className="paragraph bold" id={standingId}>{reading.said()}</p>
-      : <p className={toMoveLook} id={standingId}>{pieces.sideNamed(game.turn(played))} to move</p>}
+      : <p className={standingLook} id={standingId}>{pieces.sideNamed(game.turn(played))} to move</p>}
     <p className="caption" id={movesPlayedId}>{movesCounted.said(played.moves)} played.</p>
     {removals.asksAbout(removal, id) ? <RemovalQuestion/> : <section className="board-ways">
       <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
