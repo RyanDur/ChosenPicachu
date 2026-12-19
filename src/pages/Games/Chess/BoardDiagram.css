@@ -3,13 +3,21 @@
   grid-template-columns: repeat(8, 1fr);
   align-self: start;
   inline-size: calc(var(--base) * 12);
+  block-size: calc(var(--base) * 12);
 
   .diagrammed-square {
+    writing-mode: horizontal-tb;
     display: grid;
     place-items: center;
     aspect-ratio: 1;
     container-type: inline-size;
     min-inline-size: 0;
     overflow: hidden;
+  }
+
+  @supports (writing-mode: sideways-lr) {
+    @media (--phone-upright) {
+      writing-mode: sideways-lr;
+    }
   }
 }
