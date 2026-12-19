@@ -9,7 +9,7 @@ import {PromotionChoice} from './PromotionChoice';
 import {promotionId} from './promotionId';
 import {ChessNote} from './ChessNote';
 import {MovesCard} from './MovesCard';
-import {gamePlaces} from './gamePlaces';
+import {chessPlaces} from './chessPlaces';
 import './ChessGame.css';
 
 const standingOf = ({moves, ending}: Game): string =>
@@ -27,7 +27,7 @@ export const ChessGame: FC = () => {
         .map(pawn => pawn.focus());
     });
   };
-  return <section className="chess-game" id={gamePlaces.gameRegion} tabIndex={-1}
+  return <section className="chess-game" id={chessPlaces.gameRegion} tabIndex={-1}
     aria-label="A game of chess for two players at this screen">
     <ChessSides/>
     <ChessBoard/>

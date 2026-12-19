@@ -5,7 +5,7 @@ import {Entry, Item, itemLinkLook, Menu} from '@components/Menu';
 import {CarriedLink} from '@navigation/carried-link';
 import {game, GameAction, pieces} from './model';
 import {useChessGame} from './Context';
-import {gamePlaces} from './gamePlaces';
+import {chessPlaces} from './chessPlaces';
 import './GameMenu.css';
 
 const menuId = 'chess-game-menu';
@@ -41,12 +41,12 @@ export const GameMenu: FC = () => {
         </Entry>
       </>}
       {reading.hasEnded() && <Entry>
-        <CarriedLink className={linkLook} to={gamePlaces.toGame(gamePlaces.newGame)}
+        <CarriedLink className={linkLook} to={chessPlaces.toGame(chessPlaces.newGame)}
           replace={false}>Play again</CarriedLink>
       </Entry>}
       <Entry>
-        <CarriedLink className={linkLook} to={gamePlaces.dashboard}
-          leaving={Object.keys(gamePlaces.boardParam)}>Back to the dashboard</CarriedLink>
+        <CarriedLink className={linkLook} to={chessPlaces.dashboard}
+          leaving={Object.keys(chessPlaces.boardParam)}>Back to the dashboard</CarriedLink>
       </Entry>
     </Menu>
   </>;
