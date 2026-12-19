@@ -89,8 +89,8 @@ const opening = <>
   <p className="paragraph">We write it with the browser’s own table elements. Each header cell says which way it points:
     down its column, or along its row. From that alone a screen reader can say which lookback and which measure a number
     belongs to, as its reader moves from cell to cell. That takes no script. The line under the table is ours: it
-    writes out what a screen reader says, for a reader who isn’t using one. So are the arrow keys, which move the focus
-    from number to number.</p>
+    writes out what a screen reader says, for a reader who isn’t using one. So are the arrow keys, which press the
+    next number along.</p>
   <p className="paragraph">One choice is ours: how the columns get their widths. Left alone, the browser sizes each
     column from what is in it, so a longer number widens its column and moves the ones beside it. The control below
     shows both ways.</p>

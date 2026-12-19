@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent} from 'react';
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {usePage} from '@page';
 import {frameHeard, frameHeardChange, useFramedTableTold} from './Frame';
 import {numberPressedMessage} from './numberPressedMessage';
@@ -13,7 +13,7 @@ import {wordsSaid} from './wordsSaid';
 export const NumberSaidByTheFrame: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
   const {heard, dispatch} = useFramedTableTold();
-  const {pressed, press} = usePressedNumber();
+  const {pressed, inTheAddress, press} = usePressedNumber();
   const {load} = heard;
 
   const pressedInTheFrame = useEffectEvent((number: PressedNumber): void => {
@@ -33,9 +33,11 @@ export const NumberSaidByTheFrame: FC<PropsWithChildren> = ({children}) => {
   }).orElse(() => undefined), [load, page, dispatch]);
 
   const tellTheFrame = useEffectEvent((framed: Window): void => {
-    if (pressedNumber.alike(pressed, frameHeard.numberHeldIn(heard))) return;
-    framed.postMessage(numberPressedMessage.telling(pressed), page.origin);
-    dispatch(frameHeardChange.numberHeld(pressed.orElse(undefined)));
+    const number = inTheAddress();
+    const drawnBehind = not(pressedNumber.alike(pressed, number));
+    if (drawnBehind || pressedNumber.alike(number, frameHeard.numberHeldIn(heard))) return;
+    framed.postMessage(numberPressedMessage.telling(number), page.origin);
+    dispatch(frameHeardChange.numberHeld(number.orElse(undefined)));
   });
 
   useEffect(() => {

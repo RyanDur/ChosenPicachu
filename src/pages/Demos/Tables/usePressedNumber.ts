@@ -1,13 +1,17 @@
 import {useCallback, useMemo} from 'react';
-import {maybe} from '@ryandur/sand';
+import {Maybe, maybe} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
+import {usePage} from '@page';
 import {pressedNumber, PressedNumber} from './pressedNumber';
 
 export const usePressedNumber = () => {
+  const page = usePage();
   const {[pressedNumber.name]: written, keep} = useDecodedSearchParams({[pressedNumber.name]: pressedNumber.decoder});
   const pressed = useMemo(() => maybe(written).mBind(pressedNumber.numberIn), [written]);
   const press = useCallback((number: PressedNumber): void => {
     keep({[pressedNumber.name]: pressedNumber.writtenFrom(number)}, {replace: true});
   }, [keep]);
-  return {pressed, press};
+  const inTheAddress = (): Maybe<PressedNumber> =>
+    maybe(new URLSearchParams(page.location.search).get(pressedNumber.name)).mBind(pressedNumber.numberIn);
+  return {pressed, inTheAddress, press};
 };
