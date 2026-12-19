@@ -12,8 +12,7 @@ export const ChessDashboard: FC = () =>
       <article className="board-card new-board card club-outlined rounded-corners">
         <BoardPicture/>
         <h4 className="paragraph bold">Two players at this screen</h4>
-        <p className="paragraph muted-ink">White sits at the left and Black at the right.
-          The game is kept in this browser, so you can leave it and come back.</p>
+        <p className="paragraph muted-ink">White sits at the left and Black at the right.</p>
         <CarriedLink className="board-link club-pressable rounded-corners paragraph bold reachable"
           to={gamePlaces.toGame(gamePlaces.newGame)}>Start a game</CarriedLink>
       </article>
