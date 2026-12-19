@@ -1,13 +1,14 @@
 import {FC} from 'react';
+import {Modal} from '@components/Modal';
 import {game} from './model';
 import {useChessGame} from './Context';
-import {ChessQuestion} from './ChessQuestion';
+import {chessQuestionLook} from './chessQuestionLook';
 import './StartAgainQuestion.css';
 
 export const StartAgainQuestion: FC<{id: string}> = ({id}) => {
   const {dispatch} = useChessGame();
   const [asked, cost] = [`${id}-asked`, `${id}-cost`];
-  return <ChessQuestion id={id} aria-labelledby={asked} aria-describedby={cost}>
+  return <Modal id={id} className={chessQuestionLook} aria-labelledby={asked} aria-describedby={cost}>
     <h2 className="serif sub-title bold" id={asked}>Start again?</h2>
     <p className="paragraph muted-ink" id={cost}>The board goes back to the start. This game is not kept.</p>
     <fieldset className="chess-answers borderless">
@@ -17,5 +18,5 @@ export const StartAgainQuestion: FC<{id: string}> = ({id}) => {
       <button type="button" className="chess-answer club-pressable borderless rounded-corners paragraph bold reachable"
         commandfor={id} command="close" onClick={() => dispatch(game.startedAgain())}>Start again</button>
     </fieldset>
-  </ChessQuestion>;
+  </Modal>;
 };
