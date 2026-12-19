@@ -49,6 +49,9 @@ export const GameMenu: FC = () => {
             onClick={closesItsMenu}>Start again</Item>
           : <Item className="sub-title" onClick={plays(game.startedAgain())}>Start again</Item>}
       </Entry>
+      {reading.hasEnded() && <Entry>
+        <CarriedLink className={linkLook} to={gamePlaces.toGame(gamePlaces.newGame)}>Play again</CarriedLink>
+      </Entry>}
       <Entry>
         <CarriedLink className={linkLook} to={gamePlaces.dashboard}
           leaving={Object.keys(gamePlaces.boardParam)}>Back to the dashboard</CarriedLink>
