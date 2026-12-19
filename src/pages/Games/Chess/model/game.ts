@@ -76,7 +76,7 @@ const placementOf = (played: Game): Placement => placementAfter(played.moves);
 
 const hasEnded = (played: Game): boolean => has(played.ending);
 
-const underWay = (played: Game): boolean => played.moves.length > 0 && not(hasEnded(played));
+const underWay = (played: Game): boolean => has(played.moves) && not(hasEnded(played));
 
 const turn = (played: Game): Side => played.moves.length % 2 === 0 ? 'white' : 'black';
 
