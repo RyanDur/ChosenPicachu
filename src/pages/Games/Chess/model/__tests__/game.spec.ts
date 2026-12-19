@@ -86,29 +86,29 @@ describe('the turn', () => {
   });
 
   test('should be said as the side to move', () => {
-    expect(game.said(pressedIn(game.start, 'e2', 'e4'))).toBe('Black to move');
+    expect(game.read(pressedIn(game.start, 'e2', 'e4')).said()).toBe('Black to move');
   });
 });
 
 describe('what is heard', () => {
   test('should be whose move it is before the first move', () => {
-    expect(game.heard(game.start)).toBe('White to move');
+    expect(game.read(game.start).heard()).toBe('White to move');
   });
 
   test('should be the piece the player picked up', () => {
-    expect(game.heard(pressedIn(game.start, 'e2'))).toBe('White pawn, e2, picked up');
+    expect(game.read(pressedIn(game.start, 'e2')).heard()).toBe('White pawn, e2, picked up');
   });
 
   test('should be white’s move and then black’s turn', () => {
-    expect(game.heard(pressedIn(game.start, 'e2', 'e4'))).toBe('White pawn, e2 to e4. Black to move');
+    expect(game.read(pressedIn(game.start, 'e2', 'e4')).heard()).toBe('White pawn, e2 to e4. Black to move');
   });
 
   test('should be black’s move and then white’s turn', () => {
-    expect(game.heard(pressedIn(game.start, 'e2', 'e4', 'g8', 'f6'))).toBe('Black knight, g8 to f6. White to move');
+    expect(game.read(pressedIn(game.start, 'e2', 'e4', 'g8', 'f6')).heard()).toBe('Black knight, g8 to f6. White to move');
   });
 
   test('should be the next piece picked up, and no longer the last move', () => {
-    expect(game.heard(pressedIn(game.start, 'e2', 'e4', 'e7'))).toBe('Black pawn, e7, picked up');
+    expect(game.read(pressedIn(game.start, 'e2', 'e4', 'e7')).heard()).toBe('Black pawn, e7, picked up');
   });
 });
 
@@ -142,13 +142,13 @@ describe('taking a piece', () => {
   });
 
   test('should be heard with what was taken', () => {
-    expect(game.heard(taken)).toBe('White pawn, e4 to d5, taking a pawn. Black to move');
+    expect(game.read(taken).heard()).toBe('White pawn, e4 to d5, taking a pawn. Black to move');
   });
 
   test('should be heard with the kind of piece that stood there, not the kind that took it', () => {
     const bishopTakes = pressedIn(game.start, 'e2', 'e4', 'b8', 'c6', 'f1', 'b5', 'a7', 'a6', 'b5', 'c6');
 
-    expect(game.heard(bishopTakes)).toBe('White bishop, b5 to c6, taking a knight. Black to move');
+    expect(game.read(bishopTakes).heard()).toBe('White bishop, b5 to c6, taking a knight. Black to move');
   });
 });
 
@@ -176,15 +176,15 @@ describe('starting again', () => {
 
 describe('a game under way', () => {
   test('should not be one with no moves played', () => {
-    expect(game.underWay(pressedIn(game.start, 'e2'))).toBe(false);
+    expect(game.read(pressedIn(game.start, 'e2')).underWay()).toBe(false);
   });
 
   test('should be one with a move played', () => {
-    expect(game.underWay(pressedIn(game.start, 'e2', 'e4'))).toBe(true);
+    expect(game.read(pressedIn(game.start, 'e2', 'e4')).underWay()).toBe(true);
   });
 
   test('should not be one that has ended', () => {
-    expect(game.underWay(game.reduce(pressedIn(game.start, 'e2', 'e4'), game.drawAgreed()))).toBe(false);
+    expect(game.read(game.reduce(pressedIn(game.start, 'e2', 'e4'), game.drawAgreed())).underWay()).toBe(false);
   });
 });
 
@@ -193,23 +193,24 @@ describe('resigning', () => {
   const blackResigned = game.reduce(whitePawnOut, game.resigned(whitePawnOut));
 
   test('should end the game', () => {
-    expect(game.hasEnded(blackResigned)).toBe(true);
+    expect(game.read(blackResigned).hasEnded()).toBe(true);
   });
 
   test('should say that Black resigned and White wins on Black’s move', () => {
-    expect(game.said(blackResigned)).toBe('Black resigned. White wins.');
+    expect(game.read(blackResigned).said()).toBe('Black resigned. White wins.');
   });
 
   test('should say that White resigned and Black wins on White’s move', () => {
-    expect(game.said(game.reduce(game.start, game.resigned(game.start)))).toBe('White resigned. Black wins.');
+    expect(game.read(game.reduce(game.start, game.resigned(game.start))).said()).toBe('White resigned. Black wins.');
   });
 
   test('should be heard alone, without the last move', () => {
-    expect(game.heard(blackResigned)).toBe('Black resigned. White wins.');
+    expect(game.read(blackResigned).heard()).toBe('Black resigned. White wins.');
   });
 
   test('should leave neither side to move', () => {
-    expect([game.isToMove(blackResigned, 'white'), game.isToMove(blackResigned, 'black')]).toEqual([false, false]);
+    expect([game.read(blackResigned).isToMove('white'), game.read(blackResigned).isToMove('black')])
+      .toEqual([false, false]);
   });
 
   test('should leave the pieces where they stood', () => {
@@ -227,11 +228,11 @@ describe('agreeing a draw', () => {
   const drawn = game.reduce(pressedIn(game.start, 'e2', 'e4'), game.drawAgreed());
 
   test('should end the game', () => {
-    expect(game.hasEnded(drawn)).toBe(true);
+    expect(game.read(drawn).hasEnded()).toBe(true);
   });
 
   test('should say that the players agreed it', () => {
-    expect(game.said(drawn)).toBe('The players agreed a draw.');
+    expect(game.read(drawn).said()).toBe('The players agreed a draw.');
   });
 });
 
@@ -247,11 +248,11 @@ describe('a game that has ended', () => {
   });
 
   test('should stay ended when the player lets go', () => {
-    expect(game.hasEnded(game.reduce(drawn, game.letGo()))).toBe(true);
+    expect(game.read(game.reduce(drawn, game.letGo())).hasEnded()).toBe(true);
   });
 
   test('should start again as a game that has not ended', () => {
-    expect(game.hasEnded(game.reduce(drawn, game.startedAgain()))).toBe(false);
+    expect(game.read(game.reduce(drawn, game.startedAgain())).hasEnded()).toBe(false);
   });
 });
 
@@ -280,16 +281,16 @@ describe('a press that is turned away', () => {
   });
 
   test('should be heard as what was pressed and then its reason', () => {
-    expect(game.heard(turnedAway)).toBe('Black pawn, e7. That piece is Black’s, and it is White’s move.');
+    expect(game.read(turnedAway).heard()).toBe('Black pawn, e7. That piece is Black’s, and it is White’s move.');
   });
 
   test('should be heard again when another piece is turned away for the same reason', () => {
-    expect(game.heard(pressedIn(turnedAway, 'd7')))
+    expect(game.read(pressedIn(turnedAway, 'd7')).heard())
       .toBe('Black pawn, d7. That piece is Black’s, and it is White’s move.');
   });
 
   test('should leave the turn said as it was', () => {
-    expect(game.said(turnedAway)).toBe('White to move');
+    expect(game.read(turnedAway).said()).toBe('White to move');
   });
 
   test('should put the reader’s place on the pressed square', () => {
@@ -313,11 +314,11 @@ describe('a press that is turned away', () => {
   });
 
   test('should give way to the piece picked up next', () => {
-    expect(game.heard(pressedIn(turnedAway, 'e2'))).toBe('White pawn, e2, picked up');
+    expect(game.read(pressedIn(turnedAway, 'e2')).heard()).toBe('White pawn, e2, picked up');
   });
 
   test('should give way to a pick without bringing the last move back', () => {
-    expect(game.heard(pressedIn(game.start, 'e2', 'e4', 'd2', 'd7'))).toBe('Black pawn, d7, picked up');
+    expect(game.read(pressedIn(game.start, 'e2', 'e4', 'd2', 'd7')).heard()).toBe('Black pawn, d7, picked up');
   });
 
   test('should have no reason left once the player lets go', () => {
@@ -333,7 +334,7 @@ describe('a press that is turned away', () => {
   });
 
   test('should give way to the next move', () => {
-    expect(game.heard(pressedIn(turnedAway, 'e2', 'e4'))).toBe('White pawn, e2 to e4. Black to move');
+    expect(game.read(pressedIn(turnedAway, 'e2', 'e4')).heard()).toBe('White pawn, e2 to e4. Black to move');
   });
 });
 
@@ -349,11 +350,11 @@ describe('a press once the game has ended', () => {
   });
 
   test('should be heard as the square alone and then the reason when the square is empty', () => {
-    expect(game.heard(pressedIn(drawn, 'e4'))).toBe('e4. The game is over, so no piece can move.');
+    expect(game.read(pressedIn(drawn, 'e4')).heard()).toBe('e4. The game is over, so no piece can move.');
   });
 
   test('should leave the result said', () => {
-    expect(game.said(pressedIn(drawn, 'e2'))).toBe('The players agreed a draw.');
+    expect(game.read(pressedIn(drawn, 'e2')).said()).toBe('The players agreed a draw.');
   });
 });
 
@@ -383,7 +384,7 @@ describe('the marks on the board', () => {
   const rookOpened = pressedIn(game.start, 'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'e7', 'e5');
   const rookPicked = pressedIn(rookOpened, 'a1');
   const offered = (played: Game, offer: Offer): readonly Square[] =>
-    squares.inOrder.filter(square => game.boardOf(played).on(square).offer() === offer);
+    squares.inOrder.filter(square => game.read(played).on(square).offer() === offer);
 
   test('should show a picked rook the empty squares it can move to', () => {
     expect(offered(rookPicked, 'canMove')).toEqual(['a2', 'a3', 'a4', 'a5', 'a6']);
@@ -406,11 +407,11 @@ describe('the marks on the board', () => {
   });
 
   test('should say in an empty square’s name that the piece can move there', () => {
-    expect(game.boardOf(rookPicked).on('a4').named()).toBe('a4, empty, your piece can move here');
+    expect(game.read(rookPicked).on('a4').named()).toBe('a4, empty, your piece can move here');
   });
 
   test('should say in a piece’s name that it can be taken', () => {
-    expect(game.boardOf(rookPicked).on('a7').named()).toBe('a7, black pawn, your piece can take here');
+    expect(game.read(rookPicked).on('a7').named()).toBe('a7, black pawn, your piece can take here');
   });
 
   test('should be on no square while nothing is picked', () => {
@@ -434,25 +435,25 @@ describe('what is heard of the piece in hand', () => {
   const holding = pressedIn(game.start, 'e2');
 
   test('should be the new piece alone when the player changes their mind', () => {
-    expect(game.heard(pressedIn(holding, 'g1'))).toBe('White knight, g1, picked up');
+    expect(game.read(pressedIn(holding, 'g1')).heard()).toBe('White knight, g1, picked up');
   });
 
   test('should be that it was let go with Escape', () => {
-    expect(game.heard(game.reduce(holding, game.letGo()))).toBe('White pawn, e2, let go');
+    expect(game.read(game.reduce(holding, game.letGo())).heard()).toBe('White pawn, e2, let go');
   });
 
   test('should be that it was let go when its own square is pressed again', () => {
-    expect(game.heard(pressedIn(holding, 'e2'))).toBe('White pawn, e2, let go');
+    expect(game.read(pressedIn(holding, 'e2')).heard()).toBe('White pawn, e2, let go');
   });
 
   test('should be that it was let go after a move was turned away', () => {
-    expect(game.heard(game.reduce(pressedIn(game.start, 'a1', 'a3'), game.letGo()))).toBe('White rook, a1, let go');
+    expect(game.read(game.reduce(pressedIn(game.start, 'a1', 'a3'), game.letGo())).heard()).toBe('White rook, a1, let go');
   });
 
   test('should not change when Escape is pressed with nothing held', () => {
     const moved = pressedIn(holding, 'e4');
 
-    expect(game.heard(game.reduce(moved, game.letGo()))).toBe(game.heard(moved));
+    expect(game.read(game.reduce(moved, game.letGo())).heard()).toBe(game.read(moved).heard());
   });
 });
 
@@ -461,23 +462,23 @@ describe('a check', () => {
   const reason = 'That move was turned away. Your king is in check, and that move does not end the check.';
 
   test('should be said before whose move it is', () => {
-    expect(game.said(inCheck)).toBe('Check. Black to move');
+    expect(game.read(inCheck).said()).toBe('Check. Black to move');
   });
 
   test('should be heard after the move that gave it', () => {
-    expect(game.heard(inCheck)).toBe('White queen, d1 to h5. Check. Black to move');
+    expect(game.read(inCheck).heard()).toBe('White queen, d1 to h5. Check. Black to move');
   });
 
   test('should be in the name of the king’s square', () => {
-    expect(game.boardOf(inCheck).on('e8').named()).toBe('e8, black king, in check');
+    expect(game.read(inCheck).on('e8').named()).toBe('e8, black king, in check');
   });
 
   test('should come after the pick in the name of the king’s square', () => {
-    expect(game.boardOf(pressedIn(inCheck, 'e8')).on('e8').named()).toBe('e8, black king, picked up, in check');
+    expect(game.read(pressedIn(inCheck, 'e8')).on('e8').named()).toBe('e8, black king, picked up, in check');
   });
 
   test('should show on the king’s square and no other', () => {
-    expect(squares.inOrder.filter(square => game.boardOf(inCheck).on(square).isInCheck())).toEqual(['e8']);
+    expect(squares.inOrder.filter(square => game.read(inCheck).on(square).isInCheck())).toEqual(['e8']);
   });
 
   test('should keep the piece in hand when a move does not end it', () => {
@@ -489,11 +490,12 @@ describe('a check', () => {
   test('should be over once a piece is put in the way', () => {
     const blocked = pressedIn(inCheck, 'g7', 'g6');
 
-    expect([game.said(blocked), game.boardOf(blocked).on('e8').named()]).toEqual(['White to move', 'e8, black king']);
+    expect([game.read(blocked).said(), game.read(blocked).on('e8').named()])
+      .toEqual(['White to move', 'e8, black king']);
   });
 
   test('should give way to the result when the player in check resigns', () => {
-    expect(game.said(game.reduce(inCheck, game.resigned(inCheck)))).toBe('Black resigned. White wins.');
+    expect(game.read(game.reduce(inCheck, game.resigned(inCheck))).said()).toBe('Black resigned. White wins.');
   });
 });
 
@@ -504,19 +506,19 @@ describe('a checkmate', () => {
   );
 
   test('should say that Black wins when White has no move left', () => {
-    expect(game.said(blackWon)).toBe('Checkmate. Black wins.');
+    expect(game.read(blackWon).said()).toBe('Checkmate. Black wins.');
   });
 
   test('should say that White wins when Black has no move left', () => {
-    expect(game.said(whiteWon)).toBe('Checkmate. White wins.');
+    expect(game.read(whiteWon).said()).toBe('Checkmate. White wins.');
   });
 
   test('should be heard after the move that gave it', () => {
-    expect(game.heard(blackWon)).toBe('Black queen, d8 to h4. Checkmate. Black wins.');
+    expect(game.read(blackWon).heard()).toBe('Black queen, d8 to h4. Checkmate. Black wins.');
   });
 
   test('should leave neither side to move', () => {
-    expect([game.isToMove(blackWon, 'white'), game.isToMove(blackWon, 'black')]).toEqual([false, false]);
+    expect([game.read(blackWon).isToMove('white'), game.read(blackWon).isToMove('black')]).toEqual([false, false]);
   });
 
   test('should turn away a press on a piece, because the game is over', () => {
@@ -524,10 +526,10 @@ describe('a checkmate', () => {
   });
 
   test('should keep the king named as in check', () => {
-    expect(game.boardOf(blackWon).on('e1').named()).toBe('e1, white king, in check');
+    expect(game.read(blackWon).on('e1').named()).toBe('e1, white king, in check');
   });
 
   test('should leave no game to lose by starting again', () => {
-    expect(game.underWay(blackWon)).toBe(false);
+    expect(game.read(blackWon).underWay()).toBe(false);
   });
 });
