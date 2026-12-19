@@ -34,7 +34,7 @@ export type Environment = {
   readonly workers?: Workers;
   readonly origin?: string;
   readonly clipboard?: {readonly writeText: (text: string) => Promise<void>};
-  navigation?: SessionEntries;
+  readonly navigation?: SessionEntries;
 };
 
 declare global {
