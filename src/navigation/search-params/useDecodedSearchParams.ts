@@ -60,9 +60,11 @@ export function useDecodedSearchParams<T extends DecodedValues>(
   const navigate = useNavigate();
   const shown = useSearchParamsOnceHydrated();
   const {hash} = useLocation();
-  const goTo = useCallback((search: URLSearchParams, {to, ...options}: MoveOptions = {}) =>
-    void navigate({pathname: to, search: addressQuery.fromParams(search)}, {...keepingThePlace, ...options}),
-  [navigate]);
+  // the router redraws in a transition unless told, and a link pressed before it ends would lose the choice
+  const goTo = useCallback((search: URLSearchParams, {to, ...options}: MoveOptions = {}) => void navigate(
+    {pathname: to, search: addressQuery.fromParams(search)},
+    {...keepingThePlace, flushSync: true, ...options}
+  ), [navigate]);
   const keep = useCallback((chosen: Partial<T>, {without: dropped = [], ...options}: KeepOptions = {}) =>
     goTo(keptAndSet([...addressQuery.without(dropped, searchParams)], chosen), options), [goTo, searchParams]);
   const without = useCallback((names: readonly string[], options?: MoveOptions) =>
