@@ -121,8 +121,8 @@ export const StructurePractice: FC = () =>
     <p className="paragraph">The script attaches itself by the same attribute, <code
       className="monospaced">data-drag-sortable</code>.</p>
     <AttachmentCarve/>
-    <p className="paragraph"><code className="monospaced">boot.ts</code>, in its <code
-      className="monospaced">feed</code> function, finds its tables with <code className="monospaced">table[data-drag-sortable]</code>, builds the behavior onto each, and listens for what
+    <p className="paragraph"><code className="monospaced">orderingBoot.ts</code>, in its <code
+      className="monospaced">into</code> function, finds its tables with <code className="monospaced">table[data-drag-sortable]</code>, builds the behavior onto each, and listens for what
       the table reports: <code className="monospaced">column-moved</code>, <code
       className="monospaced">row-moved</code> and <code className="monospaced">sorted</code>, custom
       events on the table itself, the way a platform element reports <code className="monospaced">change</code> or <code
