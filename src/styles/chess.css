@@ -70,7 +70,9 @@
 
 .club-pressable {
   background: var(--club);
-  color: var(--white);
+
+  &,
+  &:visited { color: var(--white); }
 
   &:focus-visible {
     background: var(--club-approached);
@@ -103,6 +105,12 @@
   forced-color-adjust: none;
 
   &::before { border: var(--hairline-x-2) solid var(--board-line); }
+}
+
+.wood-edged {
+  border: var(--hairline-x-3) solid var(--board-frame);
+  border-radius: var(--hairline-x-3);
+  forced-color-adjust: none;
 }
 
 .picked-ringed {

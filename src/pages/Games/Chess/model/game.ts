@@ -220,7 +220,7 @@ const read = (played: Game): Reading => {
   const ending = endingOf(played);
   const over = ending.map(() => true).orElse(false);
   const gameStanding: GameStanding = {...standing, over};
-  const justMoved = lastMoved(played);
+  const justMoved = played.lastHappening.type === 'moved' ? lastMoved(played) : [];
   const attackedKing = check.kingUnderAttack(placed, side);
   const checkSaid = attackedKing.map(() => 'Check. ').orElse('');
   const said = ending.map(endings.said).orElse(`${checkSaid}${pieces.sideNamed(side)} to move`);

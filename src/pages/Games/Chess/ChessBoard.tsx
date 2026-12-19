@@ -1,11 +1,13 @@
 import {FC, KeyboardEvent} from 'react';
 import {maybe, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
-import {game, Offer, pieces, Shade, Side, Square, squares, Step} from './model';
+import {game, Offer, Square, squares, Step} from './model';
 import {useChessGame} from './Context';
 import {boardButtons} from './boardButtons';
+import {ChessPiece} from './ChessPiece';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from './promotionId';
+import {squareWood} from './squareWood';
 import './ChessBoard.css';
 
 const steps: Readonly<Partial<Record<string, Step>>> = {
@@ -14,10 +16,6 @@ const steps: Readonly<Partial<Record<string, Step>>> = {
   ArrowUp: 'up',
   ArrowDown: 'down'
 };
-
-const shadeLook: Readonly<Record<Shade, string>> = {light: 'light-wood', dark: 'dark-wood'};
-
-const sideLook: Readonly<Record<Side, string>> = {white: 'white-piece', black: 'black-piece'};
 
 const offerLook: Readonly<Record<Offer, string>> = {
   canMove: 'open-to-move move-dotted',
@@ -51,7 +49,7 @@ export const ChessBoard: FC = () => {
       const onTheSquare = reading.on(square);
       const slide = pieceSlide(onTheSquare.cameFrom(), square);
       return <button type="button" key={square}
-        className={classes.of('chess-square borderless wood-focus-ringed', shadeLook[squares.shadeOf(square)],
+        className={classes.of('chess-square borderless wood-focus-ringed', squareWood.on(square),
           square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
           onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}
         tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={ended}
@@ -63,11 +61,7 @@ export const ChessBoard: FC = () => {
         }}>
         {onTheSquare.whenOccupied(piece =>
           // CSS starts an animation when an element arrives
-          <span key={piece.side}
-            className={classes.of('chess-piece chess-type', sideLook[piece.side], slide.className())}
-            style={slide.startingPlace()} aria-hidden="true">
-            {pieces.glyphOf(piece.kind)}
-          </span>)}
+          <ChessPiece key={piece.side} piece={piece} className={slide.className()} style={slide.startingPlace()}/>)}
       </button>;
     })}
   </fieldset>;

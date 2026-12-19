@@ -1,0 +1,114 @@
+import {render} from '@testing-library/react';
+import {Paths} from '@navigation';
+import {TestApp} from '@__test_support/TestApp';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {KeptGame, keptGames} from '../Chess/kept';
+
+const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
+
+const afterTwoMoves: KeptGame = {
+  id: 'two', lastPlayed: 2, moves: [{from: 'd2', to: 'd4'}, {from: 'd7', to: 'd5'}]
+};
+
+const open = (address: string = Paths.games): void => {
+  render(<TestApp at={address}/>);
+};
+
+describe('the chess dashboard', () => {
+  afterEach(() => window.localStorage.clear());
+
+  test('should start a game', async () => {
+    open();
+
+    await chessDashboard.starts();
+
+    expect(await chessBoard.sidesNamed()).toEqual(['White', 'Black']);
+  });
+
+  test('should say when no games are kept', async () => {
+    open();
+
+    expect(await chessDashboard.says(
+      'No games are kept in this browser yet. A game you start is kept here when you leave it.'
+    )).toBeVisible();
+    expect(chessDashboard.hasNoBoards()).toBe(true);
+  });
+
+  test('should say who can see the games kept', async () => {
+    keptGames.writeTo(window, afterOneMove);
+    open();
+
+    expect(await chessDashboard.says(
+      'Games kept in this browser. Everyone who uses this browser can see them.'
+    )).toBeVisible();
+  });
+
+  test('should list a kept game with whose move it is and how many were played', async () => {
+    keptGames.writeTo(window, afterOneMove);
+    open();
+
+    const [card] = await chessDashboard.cards();
+
+    expect(card).toHaveTextContent('White against Black');
+    expect(card).toHaveTextContent('Black to move');
+    expect(card).toHaveTextContent('1 move played.');
+  });
+
+  test('should list the game played last first', async () => {
+    keptGames.writeTo(window, afterOneMove);
+    keptGames.writeTo(window, afterTwoMoves);
+    open();
+
+    expect(await chessDashboard.pictures()).toEqual(['The board after 2 moves', 'The board after 1 move']);
+  });
+
+  test('should list a finished game after the games still going, with nobody to move', async () => {
+    keptGames.writeTo(window, {...afterOneMove, id: 'over', lastPlayed: 3, ending: {type: 'drawn'}});
+    keptGames.writeTo(window, afterTwoMoves);
+    open();
+
+    const [, finished] = await chessDashboard.cards();
+
+    expect(finished).toHaveTextContent('1 move played.');
+    expect(finished).not.toHaveTextContent('to move');
+  });
+
+  test('should bring the players back to a game as it stood', async () => {
+    keptGames.writeTo(window, afterOneMove);
+    open();
+
+    await chessDashboard.continuesTheFirst();
+
+    expect(await chessBoard.squareNames()).toContain('e4, white pawn');
+    expect(await chessBoard.turnSaid()).toBe('Black to move');
+  });
+
+  test('should say a game is not kept here when its link comes from elsewhere', async () => {
+    open(`${Paths.games}?games-board=elsewhere`);
+
+    expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
+  });
+
+  test('should say a game could not be read when its link leads to one', async () => {
+    window.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
+    open(`${Paths.games}?games-board=torn`);
+
+    expect(await chessDashboard.says('That game could not be read.')).toBeVisible();
+  });
+
+  test('should count one kept game it cannot read', async () => {
+    window.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
+    open();
+
+    expect(await chessDashboard.says('One kept game could not be read, so it is not listed.')).toBeVisible();
+  });
+
+  test('should count the kept games it cannot read', async () => {
+    window.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
+    window.localStorage.setItem(keptGames.keyOf('odd'), '{}');
+    open();
+
+    expect(await chessDashboard.says('2 kept games could not be read, so they are not listed.')).toBeVisible();
+  });
+});

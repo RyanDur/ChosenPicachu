@@ -136,6 +136,10 @@ describe('the square a piece came from', () => {
   test('should be the corner for a rook that castled', () => {
     expect(cameFrom(pressedIn(readyToCastle, 'e1', 'g1'), 'f1')).toBe('h1');
   });
+
+  test('should be nowhere in a game come back to, whose last move was made before', () => {
+    expect(cameFrom({...game.start, moves: [{from: 'e2', to: 'e4'}]}, 'e4')).toBeNull();
+  });
 });
 
 describe('taking in passing', () => {

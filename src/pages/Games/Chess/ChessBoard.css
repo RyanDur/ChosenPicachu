@@ -39,10 +39,6 @@
     margin: 0;
   }
 
-  .chess-piece {
-    display: block;
-  }
-
   .open-to-move::after,
   .open-to-take::after,
   .king-in-check::after {
