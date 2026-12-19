@@ -14,6 +14,8 @@
     justify-content: center;
     width: 100%;
     height: var(--base-x-5);
+
+    @media (pointer: coarse) { height: var(--finger-reach); }
   }
 
   .entry:last-child .item {
