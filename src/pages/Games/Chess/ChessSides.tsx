@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {has} from '@ryandur/sand';
 import {useChessGame} from './Context';
 import {Side} from './model';
-import {toMoveLook} from './toMoveLook';
+import {standingLook} from './standingLook';
 import {useDetails} from './useDetails';
 import './ChessSides.css';
 
@@ -18,7 +18,7 @@ export const ChessSides: FC = () => {
   const besideWhite = besideTheName('white');
   const besideBlack = besideTheName('black');
   return <ul className="chess-sides" aria-label="The two sides, left to right">
-    <li className="chess-side bold">White{has(besideWhite) && <> <span className={toMoveLook}>{besideWhite}</span></>}</li>
-    <li className="chess-side bold">Black{has(besideBlack) && <> <span className={toMoveLook}>{besideBlack}</span></>}</li>
+    <li className="chess-side bold">White{has(besideWhite) && <> <span className={standingLook}>{besideWhite}</span></>}</li>
+    <li className="chess-side bold">Black{has(besideBlack) && <> <span className={standingLook}>{besideBlack}</span></>}</li>
   </ul>;
 };
