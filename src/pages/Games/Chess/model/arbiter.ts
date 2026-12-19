@@ -46,6 +46,12 @@ const judge = (standing: GameStanding, move: Move): Result<Move, Refusal> =>
     .mBind(() => withinReach(standing, move))
     .mBind(reached => keepsItsKingSafe(standing, reached));
 
+const hasAMove = (standing: Standing): boolean => {
+  const {placed, turn} = standing;
+  return [...placed].some(([from, {side}]) => side === turn
+    && reach.of(placed, from).some(to => keepsItsKingSafe(standing, {from, to}).isSuccess));
+};
+
 const offers = (standing: GameStanding, move: Move): boolean => judge(standing, move).isSuccess;
 
 const howItMoves = (outOfReach: OutOfReach): string => unions.caseOf(outOfReach, 'kind', {
@@ -69,4 +75,4 @@ const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, 'type', {
   exposesKing: (): string => 'That move was turned away. It would leave your own king attacked.'
 });
 
-export const arbiter = {pickUp, judge, offers, reasonFor};
+export const arbiter = {pickUp, judge, offers, hasAMove, reasonFor};

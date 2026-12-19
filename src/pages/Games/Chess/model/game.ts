@@ -1,15 +1,19 @@
-import {has, maybe, Maybe, not} from '@ryandur/sand';
+import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from './squares';
 import {pieces, Side} from './pieces';
 import {Move, OnASquare, Placement, placement} from './placement';
 import {check} from './check';
-import {arbiter, GameStanding, Refusal} from './arbiter';
+import {arbiter, GameStanding, Refusal, Standing} from './arbiter';
 
 type Resigned = {readonly type: 'resigned'; readonly side: Side};
 type Drawn = {readonly type: 'drawn'};
 
-type Ending = Resigned | Drawn;
+type SaidByThePlayers = Resigned | Drawn;
+
+type Checkmated = {readonly type: 'checkmated'; readonly side: Side};
+
+type Ending = SaidByThePlayers | Checkmated;
 
 type Happening =
   | {readonly type: 'started'}
@@ -30,7 +34,7 @@ export type Game = {
   readonly place: Square;
   readonly moves: readonly Move[];
   readonly picked?: Square;
-  readonly ending?: Ending;
+  readonly ending?: SaidByThePlayers;
   readonly lastHappening: Happening;
 };
 
@@ -40,7 +44,7 @@ type Picked = {readonly type: 'picked'; readonly square: Square};
 type Put = {readonly type: 'put'; readonly move: Move};
 type LetGo = {readonly type: 'letGo'};
 type TurnedAway = {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal};
-type Ended = {readonly type: 'ended'; readonly ending: Ending};
+type Ended = {readonly type: 'ended'; readonly ending: SaidByThePlayers};
 type StartedAgain = {readonly type: 'startedAgain'};
 
 export type GameAction = PlaceMoved | Pressed | LetGo | Ended | StartedAgain;
@@ -78,11 +82,21 @@ const placementAfter = (moves: readonly Move[]): Placement => moves.reduce(place
 
 const placementOf = (played: Game): Placement => placementAfter(played.moves);
 
-const hasEnded = (played: Game): boolean => has(played.ending);
+const turn = (played: Game): Side => played.moves.length % 2 === 0 ? 'white' : 'black';
+
+const standingOf = (played: Game): Standing => ({placed: placementOf(played), turn: turn(played)});
+
+const reachedOnTheBoard = (standing: Standing): Maybe<Ending> => {
+  const {placed, turn: side} = standing;
+  return check.isOn(placed, side) && not(arbiter.hasAMove(standing)) ? some<Ending>({type: 'checkmated', side}) : nothing();
+};
+
+const endingOf = (played: Game): Maybe<Ending> =>
+  maybe<Ending>(played.ending).or(() => reachedOnTheBoard(standingOf(played)));
+
+const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orElse(false);
 
 const underWay = (played: Game): boolean => has(played.moves) && not(hasEnded(played));
-
-const turn = (played: Game): Side => played.moves.length % 2 === 0 ? 'white' : 'black';
 
 const isToMove = (played: Game, side: Side): boolean => not(hasEnded(played)) && side === turn(played);
 
@@ -95,8 +109,7 @@ const sideOn = (placed: Placement, square: Square): Maybe<Side> =>
 const sameSide = (placed: Placement, one: Square, other: Square): boolean =>
   sideOn(placed, one).and(sideOn(placed, other)).map(([first, second]) => first === second).orElse(false);
 
-const standingOf = (played: Game): GameStanding =>
-  ({placed: placementOf(played), turn: turn(played), over: hasEnded(played)});
+const gameStandingOf = (played: Game): GameStanding => ({...standingOf(played), over: hasEnded(played)});
 
 const pressedHolding = (standing: GameStanding, from: Square, square: Square): Change => {
   if (square === from) return letGo();
@@ -114,7 +127,7 @@ const pressedEmptyHanded = (standing: GameStanding, square: Square): Change =>
   );
 
 const whatAPressDoes = (played: Game, square: Square): Change => {
-  const standing = standingOf(played);
+  const standing = gameStandingOf(played);
   return maybe(played.picked).either(
     from => pressedHolding(standing, from, square),
     () => pressedEmptyHanded(standing, square)
@@ -141,7 +154,7 @@ const offerFor = (standing: GameStanding, move: Move): Offer => {
 };
 
 const boardOf = (played: Game): Board => {
-  const standing = standingOf(played);
+  const standing = gameStandingOf(played);
   const attackedKing = check.kingUnderAttack(standing.placed, standing.turn);
   return {
     on: square => {
@@ -168,12 +181,13 @@ const lastMove = (played: Game): Maybe<Move> => maybe(played.moves[played.moves.
 const endingSaid = (ending: Ending): string => unions.caseOf(ending, 'type', {
   resigned: ({side}): string =>
     `${pieces.sideNamed(side)} resigned. ${pieces.sideNamed(pieces.otherSide(side))} wins.`,
-  drawn: (): string => 'The players agreed a draw.'
+  drawn: (): string => 'The players agreed a draw.',
+  checkmated: ({side}): string => `Checkmate. ${pieces.sideNamed(pieces.otherSide(side))} wins.`
 });
 
 const checkSaid = (played: Game): string => check.isOn(placementOf(played), turn(played)) ? 'Check. ' : '';
 
-const said = (played: Game): string => maybe(played.ending)
+const said = (played: Game): string => endingOf(played)
   .map(endingSaid)
   .orElse(`${checkSaid(played)}${pieces.sideNamed(turn(played))} to move`);
 
