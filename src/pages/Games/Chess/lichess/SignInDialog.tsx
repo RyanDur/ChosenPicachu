@@ -26,8 +26,8 @@ export const SignInDialog: FC<{readonly id: string}> = ({id}) => {
       <button type="submit" className="sign-in-part path sub-title bold attentive inverse-filled borderless reachable">
         Continue with Lichess</button>
       <p className="sign-in-part sign-in-links field paragraph">
-        <a className="signpost" href={`${lichessDomain}/signup`}>Create a Lichess account</a>
-        <a className="signpost" href={`${lichessDomain}/password/reset`}>Forgot your password?</a>
+        <a className="signpost reachable" href={`${lichessDomain}/signup`}>Create a Lichess account</a>
+        <a className="signpost reachable" href={`${lichessDomain}/password/reset`}>Forgot your password?</a>
       </p>
       <p className="sign-in-part field caption">Lichess will ask whether this site may play games for you.</p>
       <output className="sign-in-trouble paragraph alarm-ink">{blocked

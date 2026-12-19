@@ -20,6 +20,11 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--base);
+
+  @media (pointer: coarse) {
+    row-gap: 0;
+    padding-block: 0;
+  }
 }
 
 .sign-in-trouble {
