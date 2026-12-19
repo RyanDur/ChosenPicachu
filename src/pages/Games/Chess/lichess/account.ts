@@ -32,16 +32,21 @@ const patienceWhenLeaving = 2000;
 
 const bearing = (token: string) => ({headers: {authorization: `Bearer ${token}`}});
 
-const signOut = (lichess: string, token: string, signal?: AbortSignal): Result.Async<void, never> =>
+const takenBack = (lichess: string, token: string, signal?: AbortSignal): Result.Async<void, never> =>
   http.delete(`${lichess}/api/token`, {...bearing(token), signal}).either(
     () => asyncSuccess<void, never>(undefined),
     () => asyncSuccess<void, never>(undefined)
   );
 
-const signOutToLeave = (lichess: string, token: string): Result.Async<void, never> => {
+// Lichess asks for one request at a time
+const signOut = (lichess: string, tokens: readonly string[], signal?: AbortSignal): Result.Async<void, never> =>
+  tokens.reduce((before, token) => before.mBind(() => takenBack(lichess, token, signal)),
+    asyncSuccess<void, never>(undefined));
+
+const signOutToLeave = (lichess: string, tokens: readonly string[]): Result.Async<void, never> => {
   const tiredOfWaiting = new AbortController();
   setTimeout(() => tiredOfWaiting.abort(), patienceWhenLeaving);
-  return signOut(lichess, token, tiredOfWaiting.signal);
+  return signOut(lichess, tokens, tiredOfWaiting.signal);
 };
 
 const nameOf = (lichess: string, token: string): Result.Async<string, HTTPError> =>
@@ -49,7 +54,7 @@ const nameOf = (lichess: string, token: string): Result.Async<string, HTTPError>
     .mBind(decoded.by(player))
     .map(({username}) => username)
     .or(error => {
-      signOut(lichess, token);
+      signOut(lichess, [token]);
       return asyncFailure<HTTPError, string>(error);
     });
 
