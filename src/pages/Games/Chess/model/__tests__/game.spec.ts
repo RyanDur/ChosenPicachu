@@ -46,10 +46,6 @@ describe('a press on the board', () => {
     expect(pressedIn(game.start, 'e2', 'g1').picked).toBe('g1');
   });
 
-  test('should keep the pick when a piece of the other side is pressed', () => {
-    expect(pressedIn(game.start, 'e2', 'e7').picked).toBe('e2');
-  });
-
   test('should put the picked piece on a pressed empty square', () => {
     const played = pressedIn(game.start, 'e2', 'e4');
 
@@ -119,6 +115,34 @@ describe('the last move', () => {
 
   test('should be the move the last piece put down made', () => {
     expect(game.lastMove(pressedIn(game.start, 'e2', 'e4', 'g8', 'f6')).orNull()).toEqual({from: 'g8', to: 'f6'});
+  });
+});
+
+describe('taking a piece', () => {
+  const taken = pressedIn(game.start, 'e2', 'e4', 'd7', 'd5', 'e4', 'd5');
+
+  test('should stand the picked piece on the square of the piece it takes', () => {
+    expect(standingOn(taken, 'd5')).toBe('d5, white pawn');
+  });
+
+  test('should leave one piece fewer on the board', () => {
+    expect(game.position(taken).size).toBe(position.starting.size - 1);
+  });
+
+  test('should let go of the piece that took', () => {
+    expect(taken.picked).toBeUndefined();
+  });
+
+  test('should pass the turn', () => {
+    expect(game.turn(taken)).toBe('black');
+  });
+
+  test('should be heard with what was taken', () => {
+    expect(game.heard(taken)).toBe('White pawn, e4 to d5, taking a pawn. Black to move');
+  });
+
+  test('should be heard with the kind of piece that stood there, not the kind that took it', () => {
+    expect(game.heard(pressedIn(game.start, 'd1', 'b8'))).toBe('White queen, d1 to b8, taking a knight. Black to move');
   });
 });
 
