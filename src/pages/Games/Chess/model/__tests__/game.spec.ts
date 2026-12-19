@@ -294,14 +294,6 @@ describe('a press that is turned away', () => {
     expect(game.placement(turnedAway)).toEqual(placement.starting);
   });
 
-  test('should keep a held piece from a move the arbiter refuses', () => {
-    const holdingBlack: Game = {...game.start, picked: 'e7'};
-
-    const refused = pressedIn(holdingBlack, 'e5');
-
-    expect([game.reason(refused), refused.picked, refused.moves]).toEqual([reason, 'e7', []]);
-  });
-
   test('should keep its reason while the reader moves about', () => {
     expect(game.reason(game.reduce(turnedAway, game.placeMoved('e6')))).toBe(reason);
   });
@@ -352,5 +344,27 @@ describe('a press once the game has ended', () => {
 
   test('should leave the result said', () => {
     expect(game.said(pressedIn(drawn, 'e2'))).toBe('The players agreed a draw.');
+  });
+});
+
+describe('a move that is turned away', () => {
+  const turnedAway = pressedIn(game.start, 'a1', 'a3');
+
+  test('should leave the board as it was', () => {
+    expect(game.placement(turnedAway)).toEqual(placement.starting);
+  });
+
+  test('should keep the piece picked', () => {
+    expect(turnedAway.picked).toBe('a1');
+  });
+
+  test('should give how the piece moves as its reason', () => {
+    expect(game.reason(turnedAway)).toBe(
+      'That move was turned away. A rook moves along its row or its column, and stops at the first piece in its way.'
+    );
+  });
+
+  test('should leave the turn where it was', () => {
+    expect(game.turn(turnedAway)).toBe('white');
   });
 });

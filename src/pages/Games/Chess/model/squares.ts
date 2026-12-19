@@ -46,10 +46,15 @@ const stepped = (square: Square, step: Step): Square => {
   return maybe(inOrder[kept(row + by.row) * across + kept(column + by.column)]).orElse(square);
 };
 
+const lineFrom = (square: Square, step: Step): readonly Square[] => {
+  const next = stepped(square, step);
+  return next === square ? [] : [next, ...lineFrom(next, step)];
+};
+
 const distanceBack = (from: Square, to: Square): RowAndColumn => {
   const departed = rowAndColumnOf(from);
   const landed = rowAndColumnOf(to);
   return {row: departed.row - landed.row, column: departed.column - landed.column};
 };
 
-export const squares = {inOrder, onRank, shadeOf, stepped, distanceBack};
+export const squares = {inOrder, onRank, shadeOf, stepped, lineFrom, distanceBack};
