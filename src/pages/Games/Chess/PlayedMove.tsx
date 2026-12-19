@@ -1,10 +1,10 @@
-import {ButtonHTMLAttributes, FC} from 'react';
+import {ButtonHTMLAttributes, FC, PropsWithChildren} from 'react';
 import {useShownOnApproach} from '@components';
 import './PlayedMove.css';
 
-type Props = Pick<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label' | 'children' | 'tabIndex' | 'title'>;
+type Props = Pick<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label' | 'tabIndex' | 'title'>;
 
-export const PlayedMove: FC<Props> = ({title, ...button}) => {
+export const PlayedMove: FC<PropsWithChildren<Props>> = ({title, ...button}) => {
   const {opener, shown} = useShownOnApproach();
   return <>
     <button {...button} {...opener} type="button"
