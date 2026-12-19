@@ -49,8 +49,10 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     return account.signIn({lichess, code, secret, returnTo, now: Date.now()})
       .mBind(signedIn => keptSignIn.writeTo(page, signedIn, keep).either(
         () => asyncSuccess<SignedIn, WhySignedOut>(signedIn),
-        () => account.signOut(lichess, signedIn.token)
-          .mBind(() => asyncFailure<WhySignedOut, SignedIn>('refused'))
+        () => {
+          account.signOut(lichess, signedIn.token);
+          return asyncFailure<WhySignedOut, SignedIn>('refused');
+        }
       ))
       .onComplete(() => seat.dispatch(seatChange.settled()));
   };
