@@ -115,6 +115,52 @@ describe('the chess board', () => {
     expect(await chessBoard.square('e2')).toHaveFocus();
   });
 
+  test('should describe its keys', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    expect(await chessBoard.found()).toHaveAccessibleDescription(
+      'Arrow keys move between squares, Enter picks up a piece or puts it down, Escape lets go of it.'
+    );
+  });
+
+  test('should name a pressed piece as picked up', async () => {
+    render(<TestApp at={Paths.games}/>);
+
+    await chessBoard.press('e2');
+
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn, picked up');
+  });
+
+  test('should move a picked piece to the empty square pressed next', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+
+    await chessBoard.press('e4');
+
+    expect([await chessBoard.nameOf('e4'), await chessBoard.nameOf('e2')]).toEqual(['e4, white pawn', 'e2, empty']);
+  });
+
+  test('should let go of a picked piece with Escape', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+
+    await chessBoard.escape();
+
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
+  });
+
+  test('should pick up and put down with Enter', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.tabInto();
+    await chessBoard.enter();
+    await chessBoard.step('ArrowRight');
+    await chessBoard.step('ArrowRight');
+
+    await chessBoard.enter();
+
+    expect([await chessBoard.nameOf('e4'), await chessBoard.nameOf('e2')]).toEqual(['e4, white pawn', 'e2, empty']);
+  });
+
   test('should make a pressed square the board’s tab stop', async () => {
     render(<TestApp at={Paths.games}/>);
     await chessBoard.press('c7');

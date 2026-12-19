@@ -2,7 +2,7 @@ import {maybe, Maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from './squares';
 import {Side} from './pieces';
-import {Move, Position, position} from './position';
+import {Move, OnASquare, Position, position} from './position';
 
 export type Game = {readonly place: Square; readonly moves: readonly Move[]; readonly picked?: Square};
 
@@ -49,4 +49,12 @@ const pressed = (played: Game, square: Square): GameAction => {
   );
 };
 
-export const game = {start, reduce, position: positionOf, pressed, placeMoved, letGo};
+const on = (played: Game, square: Square): OnASquare => {
+  const onTheSquare = position.on(positionOf(played), square);
+  return {
+    named: () => played.picked === square ? `${onTheSquare.named()}, picked up` : onTheSquare.named(),
+    whenOccupied: onTheSquare.whenOccupied
+  };
+};
+
+export const game = {start, reduce, position: positionOf, on, pressed, placeMoved, letGo};
