@@ -1,7 +1,6 @@
 import {FC} from 'react';
 import {homeListing} from '@pages/Home';
-import {Header} from './Header';
-import {centeredMainLook} from './centeredMainLook';
+import {centeredMainLook, Header} from '@page';
 
 export const WaitingRoom: FC = () =>
   <>

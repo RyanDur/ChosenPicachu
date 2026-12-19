@@ -9,7 +9,7 @@ import {dragSortPartListings} from '@pages/Demos/DragAndDrop';
 import {practiceTabListings} from '@pages/Practice';
 import {tablePartListings, tableTutorialListings, tableTutorials} from '@pages/Demos/Tables';
 import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/part-pages';
-import {FallbackPage} from '@page';
+import {FallbackPage} from '@frame';
 import {Site} from './Site';
 import {is, not} from '@ryandur/sand';
 import {lazily, siteOpenedBy} from './routes';

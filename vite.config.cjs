@@ -21,6 +21,7 @@ const aliases = {
   '@navigation': at('./src/navigation'),
   '@banners': at('./src/banners'),
   '@feedback': at('./src/feedback'),
+  '@frame': at('./src/frame'),
   '@page': at('./src/page'),
   '@page-name': at('./src/page-name'),
   '@environment': at('./src/environment'),
