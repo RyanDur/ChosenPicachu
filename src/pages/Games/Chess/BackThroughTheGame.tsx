@@ -18,7 +18,7 @@ const arrows: readonly Arrow[] = [
 ];
 
 export const BackThroughTheGame: FC = () => {
-  const {played: {moves}, sheet, moveShown, goTo} = useChessGame();
+  const {played: {moves}, sheet, moveShown, goTo, slideTo} = useChessGame();
   const last = moves.length;
   const {who, written, said} = sheet.after(moveShown);
   return <fieldset className="back-through-the-game club-ruled-above">
@@ -30,7 +30,7 @@ export const BackThroughTheGame: FC = () => {
     <input type="range" className="move-marker bare club-ticked borderless focus-ringed" aria-label="Move shown"
       aria-valuetext={said} min={0} max={last} step={1} value={moveShown}
       style={{'--moves-to-mark': Math.max(1, last), '--moves-per-tick': tickScale.movesPerTick(last)}}
-      onChange={({currentTarget}) => goTo(currentTarget.valueAsNumber, 'marker')}/>
+      onChange={({currentTarget}) => slideTo(currentTarget.valueAsNumber)}/>
     {arrows.map(({name, title, to, drawn}) => {
       const destination = to(moveShown, last);
       return <button key={name} type="button" value={destination} aria-label={name} title={title}

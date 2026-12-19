@@ -18,9 +18,10 @@ type MoveShown = {
   readonly goneBack?: GoneBack;
   readonly whenJustGoneTo: (said: string) => Maybe<string>;
   readonly goTo: GoTo;
+  readonly slideTo: GoTo;
 };
 
-export type GoTo = (move: number, by?: 'marker') => void;
+export type GoTo = (move: number) => void;
 
 const millisecondsUntilStill = 200;
 
@@ -64,19 +65,17 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
     return () => clearTimeout(still);
   }, [at, unwritten, idle, key]);
 
+  const stepTo = (upTo: number, saidByTheMarker: boolean): void => {
+    if (not(ended && isAMove(upTo)) || upTo === at) return;
+    setVisit({key, asked, step: {upTo, steppedForward: upTo === at + 1, saidByTheMarker, during: lastHappening}});
+  };
+
   return {
     at,
     goneBack: step,
     whenJustGoneTo: said => maybe(step).mBind(gone => maybe(gone.during === lastHappening ? gone : undefined))
       .map(({saidByTheMarker}) => saidByTheMarker ? '' : said),
-    goTo: (move, by) => {
-      if (not(ended && isAMove(move)) || move === at) return;
-      setVisit({key, asked, step: {
-        upTo: move,
-        steppedForward: move === at + 1,
-        saidByTheMarker: by === 'marker',
-        during: lastHappening
-      }});
-    }
+    goTo: move => stepTo(move, false),
+    slideTo: move => stepTo(move, true)
   };
 };

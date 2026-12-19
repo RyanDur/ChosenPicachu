@@ -11,11 +11,13 @@ type TheGame = {
   moveShown: number;
   heard: string;
   goTo: GoTo;
+  slideTo: GoTo;
   notKeptSaid: string;
   dispatch: Dispatch<GameAction>;
 };
 
 export const TheGame = createContext<TheGame>({
   id: '', played: game.start, movesWhenLastPlayedHere: 0, reading: game.read(game.start),
-  sheet: scoreSheet.of([]), moveShown: 0, heard: '', goTo: () => undefined, notKeptSaid: '', dispatch: () => undefined
+  sheet: scoreSheet.of([]), moveShown: 0, heard: '', goTo: () => undefined, slideTo: () => undefined,
+  notKeptSaid: '', dispatch: () => undefined
 });
