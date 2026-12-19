@@ -455,3 +455,44 @@ describe('what is heard of the piece in hand', () => {
     expect(game.heard(game.reduce(moved, game.letGo()))).toBe(game.heard(moved));
   });
 });
+
+describe('a check', () => {
+  const inCheck = pressedIn(game.start, 'e2', 'e4', 'f7', 'f6', 'd1', 'h5');
+  const reason = 'That move was turned away. Your king is in check, and that move does not end the check.';
+
+  test('should be said before whose move it is', () => {
+    expect(game.said(inCheck)).toBe('Check. Black to move');
+  });
+
+  test('should be heard after the move that gave it', () => {
+    expect(game.heard(inCheck)).toBe('White queen, d1 to h5. Check. Black to move');
+  });
+
+  test('should be in the name of the king’s square', () => {
+    expect(game.boardOf(inCheck).on('e8').named()).toBe('e8, black king, in check');
+  });
+
+  test('should come after the pick in the name of the king’s square', () => {
+    expect(game.boardOf(pressedIn(inCheck, 'e8')).on('e8').named()).toBe('e8, black king, picked up, in check');
+  });
+
+  test('should show on the king’s square and no other', () => {
+    expect(squares.inOrder.filter(square => game.boardOf(inCheck).on(square).isInCheck())).toEqual(['e8']);
+  });
+
+  test('should keep the piece in hand when a move does not end it', () => {
+    const turnedAway = pressedIn(inCheck, 'a7', 'a6');
+
+    expect([turnedAway.picked, game.reason(turnedAway)]).toEqual(['a7', reason]);
+  });
+
+  test('should be over once a piece is put in the way', () => {
+    const blocked = pressedIn(inCheck, 'g7', 'g6');
+
+    expect([game.said(blocked), game.boardOf(blocked).on('e8').named()]).toEqual(['White to move', 'e8, black king']);
+  });
+
+  test('should give way to the result when the player in check resigns', () => {
+    expect(game.said(game.reduce(inCheck, game.resigned(inCheck)))).toBe('Black resigned. White wins.');
+  });
+});

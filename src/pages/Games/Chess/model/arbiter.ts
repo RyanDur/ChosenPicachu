@@ -1,15 +1,18 @@
-import {failure, Result, success} from '@ryandur/sand';
+import {failure, not, Result, success} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from './squares';
 import {Kind, pieces, Side} from './pieces';
 import {Move, Placement, placement} from './placement';
 import {reach} from './reach';
+import {check} from './check';
 
 type GameOver = {readonly type: 'gameOver'};
 type OtherSidesPiece = {readonly type: 'otherSidesPiece'; readonly side: Side};
 type OutOfReach = {readonly type: 'outOfReach'; readonly kind: Kind};
+type StaysInCheck = {readonly type: 'staysInCheck'};
+type ExposesKing = {readonly type: 'exposesKing'};
 
-export type Refusal = GameOver | OtherSidesPiece | OutOfReach;
+export type Refusal = GameOver | OtherSidesPiece | OutOfReach | StaysInCheck | ExposesKing;
 
 export type Standing = {readonly placed: Placement; readonly turn: Side};
 
@@ -33,8 +36,15 @@ const withinReach = ({placed}: Standing, move: Move): Result<Move, Refusal> =>
       reach.of(placed, move.from).includes(move.to) ? success(move) : failure({type: 'outOfReach', kind}))
     .orElse(success(move));
 
+const keepsItsKingSafe = ({placed, turn}: Standing, move: Move): Result<Move, Refusal> => {
+  if (not(check.isOn(placement.moved(placed, move), turn))) return success(move);
+  return failure({type: check.isOn(placed, turn) ? 'staysInCheck' : 'exposesKing'});
+};
+
 const judge = (standing: GameStanding, move: Move): Result<Move, Refusal> =>
-  pickUp(standing, move.from).mBind(() => withinReach(standing, move));
+  pickUp(standing, move.from)
+    .mBind(() => withinReach(standing, move))
+    .mBind(reached => keepsItsKingSafe(standing, reached));
 
 const offers = (standing: GameStanding, move: Move): boolean => judge(standing, move).isSuccess;
 
@@ -53,7 +63,10 @@ const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, 'type', {
   gameOver: (): string => 'The game is over, so no piece can move.',
   otherSidesPiece: ({side}): string =>
     `That piece is ${pieces.sideNamed(side)}’s, and it is ${pieces.sideNamed(pieces.otherSide(side))}’s move.`,
-  outOfReach: (refused): string => `That move was turned away.${howItMoves(refused)}`
+  outOfReach: (refused): string => `That move was turned away.${howItMoves(refused)}`,
+  staysInCheck: (): string =>
+    'That move was turned away. Your king is in check, and that move does not end the check.',
+  exposesKing: (): string => 'That move was turned away. It would leave your own king attacked.'
 });
 
 export const arbiter = {pickUp, judge, offers, reasonFor};

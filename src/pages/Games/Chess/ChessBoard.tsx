@@ -55,7 +55,8 @@ export const ChessBoard: FC = () => {
       const slide = pieceSlide(played, square);
       return <button type="button" key={square}
         className={classes.of('chess-square borderless wood-focus-ringed', shadeLook[squares.shadeOf(square)],
-          square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()])}
+          square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
+          onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}
         tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={ended}
         onFocus={() => placeMoved(square)} onClick={event => {
           dispatch(game.pressed(square));
