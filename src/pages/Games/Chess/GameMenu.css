@@ -1,0 +1,11 @@
+.chess-menu-opener {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--base-x-0_5);
+  padding-inline: var(--base-x-1_5);
+
+  @media not (pointer: coarse) { min-block-size: var(--base-x-4); }
+
+  &:has(+ :popover-open) .chess-menu-arrow { rotate: 180deg; }
+}

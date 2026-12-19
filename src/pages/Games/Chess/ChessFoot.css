@@ -1,4 +1,7 @@
 .chess-foot {
   min-block-size: calc(var(--base-x-2_25) * 2);
-  align-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--base);
 }

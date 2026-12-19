@@ -91,8 +91,8 @@ describe('the turn', () => {
 });
 
 describe('what is heard', () => {
-  test('should be nothing before the first move', () => {
-    expect(game.heard(pressedIn(game.start, 'e2'))).toBe('');
+  test('should be whose move it is before the first move', () => {
+    expect(game.heard(pressedIn(game.start, 'e2'))).toBe('White to move');
   });
 
   test('should be white’s move and then black’s turn', () => {
@@ -143,6 +143,38 @@ describe('taking a piece', () => {
 
   test('should be heard with the kind of piece that stood there, not the kind that took it', () => {
     expect(game.heard(pressedIn(game.start, 'd1', 'b8'))).toBe('White queen, d1 to b8, taking a knight. Black to move');
+  });
+});
+
+describe('starting again', () => {
+  const startedAgain = game.reduce(
+    pressedIn(game.start, 'e2', 'e4', 'd7', 'd5', 'e4', 'd5', 'd8'), game.startedAgain()
+  );
+
+  test('should put every piece back where it starts', () => {
+    expect(game.placement(startedAgain)).toEqual(placement.starting);
+  });
+
+  test('should give White the move', () => {
+    expect(game.turn(startedAgain)).toBe('white');
+  });
+
+  test('should let go of a picked piece', () => {
+    expect(startedAgain.picked).toBeUndefined();
+  });
+
+  test('should put the reader’s place back on e2', () => {
+    expect(startedAgain.place).toBe('e2');
+  });
+});
+
+describe('a game under way', () => {
+  test('should not be one with no moves played', () => {
+    expect(game.underWay(pressedIn(game.start, 'e2'))).toBe(false);
+  });
+
+  test('should be one with a move played', () => {
+    expect(game.underWay(pressedIn(game.start, 'e2', 'e4'))).toBe(true);
   });
 });
 
