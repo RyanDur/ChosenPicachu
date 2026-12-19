@@ -1,4 +1,4 @@
-import {render, screen, waitFor} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {Page, ThePage} from '@page';
 import {appAddress} from '@__test_support/address';
@@ -251,7 +251,7 @@ describe('keeping a chess game', () => {
     await chessBoard.press('d4');
 
     expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
-    expect(screen.queryByText(/This browser has no more room/)).not.toBeInTheDocument();
+    expect(chessBoard.noMoreRoomSaidIfAny()).not.toBeInTheDocument();
   });
 
   test('should tell a screen reader once, after the first move that is not kept', async () => {
