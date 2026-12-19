@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {game} from './model';
 import {useChessGame} from './Context';
 import {toMoveLook} from './toMoveLook';
+import './ChessSides.css';
 
 export const ChessSides: FC = () => {
   const {played} = useChessGame();
