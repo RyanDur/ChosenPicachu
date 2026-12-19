@@ -42,6 +42,7 @@
   --check: var(--carmine);
   --piece-size: 75cqi;
   --club-slider: 1.3rem;
+  --club-step: 3rem;
   --light-square-wood: repeating-linear-gradient(88deg, rgb(from var(--white) r g b / 0.1) 0 3px,
     rgb(from var(--walnut) r g b / 0.07) 3px 7px, rgb(from var(--white) r g b / 0) 7px 13px),
     linear-gradient(160deg, var(--light-square), var(--light-square-grain));
@@ -57,6 +58,8 @@
   --board-down: max(21.6rem, 100dvh - var(--board-chrome));
 
   @media (--short-landscape) { --board-chrome: 7.6rem; }
+
+  @media (pointer: coarse) { --club-step: var(--finger-reach); }
 }
 
 .club-filled {

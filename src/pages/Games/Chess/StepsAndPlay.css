@@ -1,5 +1,5 @@
 .move-arrow,
-.play-through { block-size: 3rem; }
+.play-through { block-size: var(--club-step); }
 
 .move-arrow {
   display: grid;

@@ -1,7 +1,7 @@
 .step-through-the-game {
   display: none;
 
-  @media (--phone-upright) {
+  @media (orientation: portrait) {
     grid-column: board;
     justify-self: center;
     inline-size: min(100%, var(--board-down));
