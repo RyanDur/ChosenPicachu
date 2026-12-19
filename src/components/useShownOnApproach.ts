@@ -28,14 +28,14 @@ export const useShownOnApproach = (): ShownOnApproach => {
     const intent = setTimeout(() => showBeside(opener), millisecondsTheMouseRests);
     return () => clearTimeout(intent);
   }).orElse(() => undefined), [pointedAt]);
-  const style = {'--approach-anchor': anchor};
+  const anchoredTogether = {'--approach-anchor': anchor};
   const showAtOnce = (opener: HTMLElement): void => {
     setPointedAt(undefined);
     showBeside(opener);
   };
   return {
     opener: {
-      style,
+      style: anchoredTogether,
       onPointerEnter: ({pointerType, currentTarget}) => {
         if (pointerType === 'mouse') setPointedAt(currentTarget);
       },
@@ -48,6 +48,6 @@ export const useShownOnApproach = (): ShownOnApproach => {
       onBlur: ({currentTarget}) => hideBeside(currentTarget),
       onClick: ({currentTarget}) => showAtOnce(currentTarget)
     },
-    shown: {id: `shown${anchor}`, popover: 'auto', style, onToggle: () => setPointedAt(undefined)}
+    shown: {id: `shown${anchor}`, popover: 'auto', style: anchoredTogether, onToggle: () => setPointedAt(undefined)}
   };
 };
