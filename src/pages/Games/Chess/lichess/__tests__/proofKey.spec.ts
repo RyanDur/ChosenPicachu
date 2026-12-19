@@ -22,10 +22,14 @@ describe('the proof key', () => {
   });
 
   test('should be a secret the standard takes', () => {
-    expect(proofKey.secret()).toMatch(/^[\w-]{43}$/);
+    expect(proofKey.secret(window.crypto)).toMatch(/^[\w-]{43}$/);
+  });
+
+  test('should be made from what the page draws', () => {
+    expect(proofKey.secret({getRandomValues: bytes => bytes})).toBe('A'.repeat(43));
   });
 
   test('should be a new secret each time', () => {
-    expect(proofKey.secret()).not.toBe(proofKey.secret());
+    expect(proofKey.secret(window.crypto)).not.toBe(proofKey.secret(window.crypto));
   });
 });

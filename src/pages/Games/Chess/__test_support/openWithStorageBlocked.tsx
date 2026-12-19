@@ -12,7 +12,7 @@ const blockedPage: Page = {
   origin: '',
   document: window.document,
   location: {search: '', assign: () => undefined},
-  crypto: {},
+  crypto: window.crypto,
   get localStorage(): Storage { return refusingStorage.refuse(); },
   get sessionStorage(): Storage { return refusingStorage.refuse(); }
 };
