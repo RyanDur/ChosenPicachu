@@ -1,6 +1,7 @@
 import {Square} from './squares';
 import {Castle, castles} from './castles';
-import {Move, Placement} from './placement';
+import {Move} from './move';
+import {Placement} from './placement';
 
 const neverMoved = (placed: Placement, moves: readonly Move[], square: Square): boolean =>
   placed.has(square) && moves.every(({to}) => to !== square);

@@ -4,6 +4,11 @@ export type Direction = 'ascending' | 'descending';
 
 export type SortKey = number | string;
 
+export type Sort = {
+  readonly column: string;
+  readonly direction: Direction;
+};
+
 export type Choice = Direction | 'reset';
 
 const choices: readonly Choice[] = ['ascending', 'descending', 'reset'];

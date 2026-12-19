@@ -1,8 +1,7 @@
 import {has, Maybe, not} from '@ryandur/sand';
 import {array} from '@components/arrays';
 import {unions} from '@components/unions';
-import {Direction, SortKey, sorting} from './sorting';
-import type {Sort} from './table-state';
+import {Direction, Sort, SortKey, sorting} from './sorting';
 
 export type Arrangement = {
   readonly columns: readonly string[];

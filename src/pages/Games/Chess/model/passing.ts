@@ -1,6 +1,7 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Square, squares} from './squares';
-import {Move, Placement, placement} from './placement';
+import {Move} from './move';
+import {Placement, placement} from './placement';
 import {reach} from './reach';
 
 const squarePassedOver = (placed: Placement, {from, to}: Move): Maybe<Square> => {

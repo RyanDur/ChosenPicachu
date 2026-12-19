@@ -1,11 +1,10 @@
 import {maybe, Maybe, not} from '@ryandur/sand';
 import {Rank, Square, squares} from './squares';
-import {Kind, Piece, pieces, Promoted, Side} from './pieces';
+import {Kind, Piece, pieces, Side} from './pieces';
 import {Castle, castles} from './castles';
+import {Move} from './move';
 
 export type Placement = ReadonlyMap<Square, Piece>;
-
-export type Move = {readonly from: Square; readonly to: Square; readonly becomes?: Promoted};
 
 export type OnASquare = {
   named: () => string;

@@ -33,11 +33,6 @@ export type Seated = {
   readonly values: Readonly<Partial<Record<string, SortKey>>>;
 };
 
-export type Sort = {
-  readonly column: string;
-  readonly direction: Direction;
-};
-
 export type Carry =
   | {readonly axis: 'column'; readonly held: string}
   | {readonly axis: 'row'; readonly held: string};
