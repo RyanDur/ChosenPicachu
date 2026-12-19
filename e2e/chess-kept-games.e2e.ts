@@ -124,6 +124,26 @@ test('the dashboard lists a game as soon as another tab keeps it', async ({page,
   await expect(kept(page)).toContainText(['1 move played.']);
 });
 
+test('a game open in two tabs follows the moves made in each', async ({page, context}) => {
+  await openAChessGame(page);
+  await whiteOpens(page);
+  await expect(page).not.toHaveURL(/games-board=new/);
+  const otherTab = await context.newPage();
+  await otherTab.goto(page.url());
+  await siteFrame(otherTab).hydrated();
+  await board(page).getByRole('button', {name: 'd2, white pawn', exact: true}).focus();
+
+  await plays(otherTab, 'e7', 'e5');
+
+  await expect(board(page).getByRole('button', {name: 'e5, black pawn', exact: true})).toBeVisible();
+  await expect(page.getByRole('status').filter({hasText: 'Black pawn, e7 to e5. White to move'})).toBeAttached();
+  await expect(board(page).getByRole('button', {name: 'd2, white pawn', exact: true})).toBeFocused();
+
+  await plays(page, 'g1', 'f3');
+
+  await expect(board(otherTab).getByRole('button', {name: 'f3, white knight', exact: true})).toBeVisible();
+});
+
 test('players who go back to the dashboard from the menu land on its Play heading', async ({page}) => {
   await openAChessGame(page);
   await whiteOpens(page);
