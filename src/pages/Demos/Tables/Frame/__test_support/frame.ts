@@ -3,8 +3,8 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {environment} from '@transport';
 import {Feed} from '@pages/Demos/__test_support/feed';
-import tableHtml from '../table.html?raw';
-import {boot} from '../Vanilla/boot';
+import tableHtml from '../../Builds/WidenedColumnsTable/Vanilla/widened-columns-table.html?raw';
+import {orderingBoot} from '../Vanilla/ordering';
 import {ticked} from '../../__test_support/ticked';
 
 type Stage = {
@@ -39,16 +39,16 @@ export const vanillaFrame = {
   arrive: (): void => {
     document.body.innerHTML = tableHtml;
   },
-  stand: (stage: Stage = {}): void => standAs(tableHtml, boot, stage),
+  stand: (stage: Stage = {}): void => standAs(tableHtml, orderingBoot.into, stage),
   standAs,
   standWithAHeaderUnnamed: (column: string): void => standAs(tableHtml, document => {
     header(column).removeAttribute('data-column');
-    boot(document);
+    orderingBoot.into(document);
   }),
   standWithASortChoiceWorded: (column: string, choice: MenuChoice, words: string): void =>
     standAs(tableHtml, document => {
       menuItem(column, choice).textContent = words;
-      boot(document);
+      orderingBoot.into(document);
     }),
   table: (): HTMLElement => screen.getByRole('table', {name: 'Live totals by lookback'}),
   header,

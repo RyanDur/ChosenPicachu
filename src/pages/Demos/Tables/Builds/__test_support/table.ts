@@ -16,6 +16,8 @@ const rowOf = (lookback: string): HTMLElement =>
       throw new Error(`no row for ${lookback}`);
     });
 const header = (name: string): HTMLElement => within(table()).getByRole('columnheader', {name});
+const wordsIn = (cell: HTMLElement): (string | null)[] =>
+  within(cell).queryAllByText(/./, {ignore: 'button'}).map(({textContent}) => textContent);
 const grip = (lookback: string): HTMLElement => within(rowOf(lookback)).getByRole('button', {name: /move row/});
 const menuChoice = (column: string, choice: MenuChoice): HTMLElement =>
   within(screen.getByLabelText(`sort ${column} by`)).getByRole('button', {name: choice, hidden: true});
@@ -26,7 +28,7 @@ export const liveTable = {
   columnOrder: (): string[] => within(table()).getAllByRole('columnheader').map(column => column.getAttribute('aria-label') ?? ''),
   columnsNotReadingTheirName: (): string[] => within(table()).getAllByRole('columnheader')
     .map(column => column.getAttribute('aria-label') ?? '')
-    .filter(column => within(header(column)).queryByText(column) !== header(column)),
+    .filter(column => wordsIn(header(column)).join() !== column),
   lookbackNames: (): string[] => lookbacks().map(ownText),
   pressHeader: async (name: string): Promise<void> => {
     await userEvent.pointer({keys: '[MouseLeft>]', target: header(name)});
