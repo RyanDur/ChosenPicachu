@@ -9,15 +9,15 @@ const isOk = answered(200);
 const isCreated = answered(201);
 const isNoContent = answered(204);
 
-type Headings = Record<string, string>;
+type RequestHeaders = Record<string, string>;
 
-const formHeadings: Headings = {'content-type': 'application/x-www-form-urlencoded'};
+const formHeaders: RequestHeaders = {'content-type': 'application/x-www-form-urlencoded'};
 const formOf = (fields: Record<string, string>): string => new URLSearchParams(fields).toString();
 
 export const http = {
   get: <T>(
     endpoint: string,
-    {cache, headers}: {cache?: RequestCache; headers?: Headings} = {}
+    {cache, headers}: {cache?: RequestCache; headers?: RequestHeaders} = {}
   ): Result.Async<T, HTTPError> =>
     request(endpoint, 'GET', {cache, headers}).mBind(response =>
       maybe(response, isOk).map(bodyResult)
@@ -26,13 +26,13 @@ export const http = {
   post: <T>(
     endpoint: string,
     body: unknown,
-    {headers}: {headers?: Headings} = {}
+    {headers}: {headers?: RequestHeaders} = {}
   ): Result.Async<T, HTTPError> =>
     request(endpoint, 'POST', {body, headers}).mBind(postAnswer),
 
   // sand's requesting writes every body as JSON
   postForm: <T>(endpoint: string, fields: Record<string, string>): Result.Async<T, HTTPError> =>
-    asyncResult(fetch(endpoint, {method: 'POST', mode: 'cors', headers: formHeadings, body: formOf(fields)}))
+    asyncResult(fetch(endpoint, {method: 'POST', mode: 'cors', headers: formHeaders, body: formOf(fields)}))
       .or(() => asyncFailure(HTTPError.NETWORK_ERROR))
       .mBind(postAnswer),
 
@@ -44,7 +44,7 @@ export const http = {
 
   delete: (
     endpoint: string,
-    {headers, signal}: {headers?: Headings; signal?: AbortSignal} = {}
+    {headers, signal}: {headers?: RequestHeaders; signal?: AbortSignal} = {}
   ): Result.Async<Maybe<never>, HTTPError> =>
     request(endpoint, 'DELETE', {headers, signal}).mBind(response =>
       maybe(response, isNoContent).map(noBody<never>)
@@ -58,7 +58,7 @@ const postAnswer = (response: Response) =>
 const noBody = <T>() => asyncSuccess<Maybe<T>, HTTPError>(nothing());
 const createdBody = <T>(response: Response) => bodyResult(response).map((body: T) => maybe(body));
 
-type RequestOptions = {body?: unknown; cache?: RequestCache; headers?: Headings; signal?: AbortSignal};
+type RequestOptions = {body?: unknown; cache?: RequestCache; headers?: RequestHeaders; signal?: AbortSignal};
 
 const request = (uri: string, method: HTTPMethod, {body, cache, headers, signal}: RequestOptions = {}) =>
   requesting(uri, {method, mode: 'cors', body, cache, headers, signal}, () => HTTPError.NETWORK_ERROR);
