@@ -50,7 +50,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       answered: ({search}): Player => ({...held, answered: search}),
       asking: (): Player => ({...held, seat: signingIn}),
       settled: ({signedIn}): Player => ({...held, seat: seated(signedIn, signedOut)}),
-      signedOut: ({signedIn}): Player => ({...held, seat: seated(signedIn, justSignedOut)}),
+      signedOut: (): Player => ({...held, seat: justSignedOut}),
       reread: ({signedIn}): Player => ({...held, seat: unions.caseOf(held.seat, 'type', {
         signingIn: (seat): Seat => seat,
         signedIn: (): Seat => seated(signedIn, signedOut),
@@ -93,7 +93,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   const tokensForgotten = (): readonly string[] => {
     const tokens = keptSignIn.tokensIn(page);
     keptSignIn.forgetIn(page);
-    player.dispatch(seatChange.signedOut(read()));
+    player.dispatch(seatChange.signedOut());
     return tokens;
   };
 
