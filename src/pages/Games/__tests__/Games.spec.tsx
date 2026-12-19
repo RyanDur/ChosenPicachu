@@ -187,6 +187,15 @@ describe('the chess board', () => {
     expect([await chessBoard.nameOf('e4'), await chessBoard.nameOf('e2')]).toEqual(['e4, white pawn', 'e2, empty']);
   });
 
+  test('should take the other side’s piece when a picked piece is put on it', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('d1');
+
+    await chessBoard.press('d8');
+
+    expect(await chessBoard.nameOf('d8')).toBe('d8, white queen');
+  });
+
   test('should let go of a picked piece with Escape', async () => {
     render(<TestApp at={Paths.games}/>);
     await chessBoard.press('e2');

@@ -27,7 +27,9 @@ const reduce = (played: Game, action: GameAction): Game => unions.caseOf(action,
   letGo: (): Game => ({place: played.place, moves: played.moves})
 });
 
-const positionOf = (played: Game): Position => played.moves.reduce(position.moved, position.starting);
+const positionAfter = (moves: readonly Move[]): Position => moves.reduce(position.moved, position.starting);
+
+const positionOf = (played: Game): Position => positionAfter(played.moves);
 
 const turn = (played: Game): Side => played.moves.length % 2 === 0 ? 'white' : 'black';
 
@@ -39,8 +41,7 @@ const sameSide = (placed: Position, one: Square, other: Square): boolean =>
 
 const pressedHolding = (placed: Position, from: Square, square: Square): GameAction => {
   if (square === from) return letGo();
-  if (sameSide(placed, from, square)) return picked(square);
-  return sideOn(placed, square).either(() => placeMoved(square), () => put({from, to: square}));
+  return sameSide(placed, from, square) ? picked(square) : put({from, to: square});
 };
 
 const pressed = (played: Game, square: Square): GameAction => {
@@ -63,8 +64,13 @@ const lastMove = (played: Game): Maybe<Move> => maybe(played.moves[played.moves.
 
 const toMove = (played: Game): string => `${pieces.sideNamed(turn(played))} to move`;
 
+const takingSaid = (played: Game, {to}: Move): string =>
+  position.pieceOn(positionAfter(played.moves.slice(0, -1)), to)
+    .map(({kind}) => `, taking a ${kind}`)
+    .orElse('');
+
 const moveSaid = (played: Game, {from, to}: Move): Maybe<string> => position.pieceOn(positionOf(played), to)
-  .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${from} to ${to}`);
+  .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${from} to ${to}${takingSaid(played, {from, to})}`);
 
 const heard = (played: Game): string => lastMove(played)
   .mBind(move => moveSaid(played, move))
