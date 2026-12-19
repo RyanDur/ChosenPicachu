@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {headerCellLook} from './headerCellLook';
 import {rowHeaderLook} from './rowHeaderLook';
-import {numberCellLook} from './numberCellLook';
+import {NumberCell} from './NumberCell';
 import {useTableSnapshot} from './useTableSnapshot';
 import '../still-table.css';
 
@@ -25,12 +25,12 @@ export const StillTable: FC = () => {
         {rows.map(row =>
           <tr key={row.lookback.key} className="row hover-approached">
             <th scope="row" className={rowHeaderLook}>{row.lookback.display}</th>
-            <td className={numberCellLook}>{row.trades.display}</td>
-            <td className={numberCellLook}>{row.buys.display}</td>
-            <td className={numberCellLook}>{row.sells.display}</td>
-            <td className={numberCellLook}>{row.volume.display}</td>
-            <td className={numberCellLook}>{row.vwap.display}</td>
-            <td className={numberCellLook}>{row.change.display}</td>
+            <NumberCell row={row} measure="trades"/>
+            <NumberCell row={row} measure="buys"/>
+            <NumberCell row={row} measure="sells"/>
+            <NumberCell row={row} measure="volume"/>
+            <NumberCell row={row} measure="vwap"/>
+            <NumberCell row={row} measure="change"/>
           </tr>)}
       </tbody>
     </table>

@@ -4,7 +4,7 @@ export {marketActions} from './marketActions';
 export {marketReads} from './marketReads';
 export type {MarketStore} from './marketStore';
 export {marketStore} from './marketStore';
-export type {Measure, Measures, Tick} from './cells';
+export type {Measure, Measures, NumberName, Tick} from './cells';
 export type {Lookback} from './trade-totals';
 export {cells} from './cells';
 export type {Trade} from './coinbase';

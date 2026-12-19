@@ -51,6 +51,19 @@ describe('what the page has heard from the frame', () => {
     expect(frameHeard.tradesIn(heard)).toEqual(tradesHeld.noneYet);
   });
 
+  test('holds what the frame says of the number pressed', () => {
+    const heard = frameHeard.reduce(frameHeard.initial, frameHeardChange.numberSaid('this hour, vwap, $1.00'));
+
+    expect(frameHeard.saidIn(heard).orNull()).toBe('this hour, vwap, $1.00');
+  });
+
+  test('holds nothing said once the number pressed has none', () => {
+    const heard = [frameHeardChange.numberSaid('this hour, vwap, $1.00'), frameHeardChange.numberSaid()]
+      .reduce(frameHeard.reduce, frameHeard.initial);
+
+    expect(frameHeard.saidIn(heard).orNull()).toBeNull();
+  });
+
   test('tells each load of the frame from the one before, though its window stays the same', () => {
     const firstLoad = frameHeard.reduce(frameHeard.initial, frameHeardChange.loaded(window));
     const nextLoad = frameHeard.reduce(firstLoad, frameHeardChange.loaded(window));

@@ -464,6 +464,12 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['StillTable/headerCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/headerCellLook.ts'],
         ['StillTable/rowHeaderLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/rowHeaderLook.ts'],
         ['StillTable/numberCellLook.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/numberCellLook.ts'],
+        ['StillTable/NumberCell.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/NumberCell.tsx'],
+        ['Tables/numberCells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/numberCells.ts'],
+        ['Tables/pressedNumber.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/pressedNumber.ts'],
+        ['Tables/usePressedNumber.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/usePressedNumber.ts'],
+        ['Tables/useFocusOnBack.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useFocusOnBack.ts'],
+        ['Tables/NumberSaid.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/NumberSaid.tsx'],
         ['Tables/useMarketSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/useMarketSnapshot.ts'],
         ['StillTable/snapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/snapshot.ts'],
         ['Market/recent-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/recent-trades.ts'],
@@ -494,6 +500,14 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Vanilla/still-frame.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/still-frame.ts'],
         ['Vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/fill.ts'],
         ['Vanilla/framedFill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/framedFill.ts'],
+        ['Vanilla/pressedCells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/pressedCells.ts'],
+        ['Tables/numberCells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/numberCells.ts'],
+        ['Tables/pressedNumber.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/pressedNumber.ts'],
+        ['Tables/numberPressedMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/numberPressedMessage.ts'],
+        ['Tables/numberSaidMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/numberSaidMessage.ts'],
+        ['Tables/NumberSaidByTheFrame.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/NumberSaidByTheFrame.tsx'],
+        ['Tables/usePressedNumber.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/usePressedNumber.ts'],
+        ['Tables/NumberSaid.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/NumberSaid.tsx'],
         ['Builds/market-refusal.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/market-refusal.ts'],
         ['Vanilla/shownNumbers.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/Builds/StillTable/Vanilla/shownNumbers.ts'],
         ['components/store/store.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/store/store.ts'],
@@ -523,6 +537,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
     expect(listings.headings(await tablesTab.region(standingStill))).toEqual([
+      'The table · press a number to hear it as a screen reader says it',
       'React · under each piece, what it means and when it runs',
       'CSS · under each piece, what it means and when it changes',
       'Script · under each piece, what it means and when it runs'
@@ -534,6 +549,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
       expect(listings.headings(await tablesTab.region(standingStill))).toEqual([
+        'The table · press a number to hear it as a screen reader says it',
         'HTML · under each piece, what it means and when it changes',
         'CSS · under each piece, what it means and when it changes',
         'Script · under each piece, what it means and when it runs'

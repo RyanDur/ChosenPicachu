@@ -7,3 +7,9 @@
     width: auto;
   }
 }
+
+@media (pointer: coarse) {
+  .still-table .numbers-lined-up[tabindex] {
+    height: var(--finger-reach);
+  }
+}
