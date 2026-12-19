@@ -46,7 +46,7 @@ export const ArtGalleryPage: FC = () => {
   const movingTo = shown.shown === 'movingToAnOpenMuseum' ? shown.museum : undefined;
 
   useEffect(() => {
-    if (hydrated && has(movingTo)) keep({'gallery-tab': movingTo}, {replace: true});
+    if (hydrated && has(movingTo)) keep({'gallery-tab': movingTo}, {replace: true, flushSync: false});
   }, [hydrated, movingTo, keep]);
 
   return <>
