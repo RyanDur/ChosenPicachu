@@ -135,6 +135,8 @@
     inset 0 0 0 calc(var(--hairline-x-3) * 2 + var(--hairline-x-4)) var(--picked);
 }
 
+.choice-sized { --piece-size: calc(var(--base-x-3) + var(--base-x-0_25)); }
+
 .white-piece {
   color: var(--white);
   -webkit-text-stroke: calc(1em / 16) var(--piece-ink);
