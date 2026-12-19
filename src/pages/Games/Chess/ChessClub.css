@@ -3,6 +3,8 @@
   overflow: clip;
   padding-block-end: var(--base-x-2);
 
+  &:has(> .chess-dashboard) { grid-column: 1 / -1; }
+
   .chess-club-head {
     display: flex;
     justify-content: space-between;
