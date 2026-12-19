@@ -12,7 +12,7 @@ export const pieceSlide = (played: Game, square: Square): PieceSlide => {
   return {
     className: () => landedHere.map(() => 'slid-in').orElse(''),
     startingPlace: () => landedHere.map(({from, to}): CSSProperties => {
-      const {row, column} = squares.offset(from, to);
+      const {row, column} = squares.distanceBack(from, to);
       return {'--slid-rows': row, '--slid-columns': column};
     }).orElse({})
   };
