@@ -8,6 +8,8 @@ declare module 'csstype' {
     '--stage-block-size'?: string;
     '--starts-places-right'?: number;
     '--share'?: string;
+    '--slid-rows'?: number;
+    '--slid-columns'?: number;
     '--drift-x'?: `${number}px`;
     '--drift-y'?: `${number}px`;
     '--seat-x'?: `${number}px`;

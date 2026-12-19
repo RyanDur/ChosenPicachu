@@ -57,4 +57,6 @@ const on = (played: Game, square: Square): OnASquare => {
   };
 };
 
-export const game = {start, reduce, position: positionOf, on, pressed, placeMoved, letGo};
+const lastMove = (played: Game): Maybe<Move> => maybe(played.moves[played.moves.length - 1]);
+
+export const game = {start, reduce, position: positionOf, on, pressed, lastMove, placeMoved, letGo};

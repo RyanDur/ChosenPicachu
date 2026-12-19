@@ -3,6 +3,7 @@ import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
 import {game, pieces, Shade, Side, Square, squares, Step} from './model';
 import {useChessGame} from './Context';
+import {pieceSlide} from './pieceSlide';
 import './ChessBoard.css';
 
 const steps: Readonly<Partial<Record<string, Step>>> = {
@@ -41,16 +42,18 @@ export const ChessBoard: FC = () => {
     </p>
     {squares.inOrder.map(square => {
       const onTheSquare = game.on(played, square);
+      const slide = pieceSlide(played, square);
       return <button type="button" key={square}
-        className={classes.of('chess-square borderless wood-focus-ringed', shadeLook[squares.shadeOf(square)])}
+        className={classes.of('chess-square borderless wood-focus-ringed', shadeLook[squares.shadeOf(square)],
+          square === played.picked ? 'picked-ringed' : '')}
         tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()}
         onFocus={() => placeMoved(square)} onClick={event => {
           dispatch(game.pressed(played, square));
           event.currentTarget.focus();
         }}>
         {onTheSquare.whenOccupied(piece =>
-          <span className={classes.of('chess-piece chess-type', sideLook[piece.side])}
-            aria-hidden="true">
+          <span className={classes.of('chess-piece chess-type', sideLook[piece.side], slide.className())}
+            style={slide.startingPlace()} aria-hidden="true">
             {pieces.glyphOf(piece.kind)}
           </span>)}
       </button>;
