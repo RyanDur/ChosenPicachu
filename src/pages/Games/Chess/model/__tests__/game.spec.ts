@@ -152,6 +152,18 @@ describe('taking in passing', () => {
     expect(standingOn(played, 'd4')).toBe('d4, white pawn');
   });
 
+  test('should be offered as a take, though the square is empty', () => {
+    const pickedUp = pressedIn(game.start, 'e2', 'e4', 'a7', 'a6', 'e4', 'e5', 'd7', 'd5', 'e5');
+
+    expect(game.read(pickedUp).on('d6').named()).toBe('d6, empty, your piece can take here');
+  });
+
+  test('should leave the square straight ahead offered as a move', () => {
+    const pickedUp = pressedIn(game.start, 'e2', 'e4', 'a7', 'a6', 'e4', 'e5', 'd7', 'd5', 'e5');
+
+    expect(game.read(pickedUp).on('e6').named()).toBe('e6, empty, your piece can move here');
+  });
+
   test('should be heard as taking a pawn in passing', () => {
     expect(game.read(takenInPassing).heard()).toBe('White pawn, e5 to d6, taking a pawn in passing. Black to move');
   });
