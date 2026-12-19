@@ -2,8 +2,8 @@ import {render, RenderResult} from '@testing-library/react';
 import {StrictMode} from 'react';
 import {createMemoryRouter, RouterProvider} from 'react-router';
 import {Paths} from '@navigation';
-import {FallbackPage} from '@frame';
 import {environment} from '@transport';
+import {FallbackPage} from '../FallbackPage';
 import {SiteProviders} from '../SiteProviders';
 
 export const renderFallbackPage = (): RenderResult => render(<StrictMode>
