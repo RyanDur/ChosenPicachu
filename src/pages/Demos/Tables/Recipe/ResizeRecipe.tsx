@@ -95,7 +95,8 @@ const handleSays: Record<World, ReactNode> = {
     header’s end edge. The button is a grid container whose only item is the 8px line
     its <code className="monospaced">::after</code> paints, and padding makes it wider than the line, so the pointer
     has room to land. Under a mouse it is 24px wide and as tall as the header cell, at its end edge, with the line at
-    its end. <code className="monospaced">Table.css</code> sets that size and place. On a touchscreen it is a 44px square at the bottom of the cell, with the line in its middle.
+    its end. <code className="monospaced">Table.css</code> sets that size and place. On a touchscreen it is a 44px
+    square at the bottom of the cell, with the line in its middle.
     The <code className="monospaced">col-resize</code> <Mdn path="Web/CSS/cursor">cursor</Mdn> offers the gesture,
     and <Mdn path="Web/CSS/touch-action"><code className="monospaced">touch-action: none</code></Mdn> lets the pointer
     drag it on a touchscreen. Until the page’s script runs the handle is disabled. It takes no focus and no press,
