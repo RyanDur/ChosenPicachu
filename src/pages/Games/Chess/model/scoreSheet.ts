@@ -4,7 +4,8 @@ import {arbiter} from './arbiter';
 import {Castle} from './castles';
 import {check} from './check';
 import {Kind, Piece, pieces, Side} from './pieces';
-import {Move, Placement, placement} from './placement';
+import {Move} from './move';
+import {Placement, placement} from './placement';
 import {Square} from './squares';
 
 type WrittenMove = {readonly notation: string; readonly words: string; readonly formal: string};

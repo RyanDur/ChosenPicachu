@@ -1,5 +1,6 @@
 import {arbiter} from '../arbiter';
-import {Move, Placement} from '../placement';
+import {Move} from '../move';
+import {Placement} from '../placement';
 import {scoreSheet} from '../scoreSheet';
 import {squares} from '../squares';
 
