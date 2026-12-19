@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
 import {useChessGame} from './Context';
+import {StepDrawn} from './StepDrawn';
 import './StepsAndPlay.css';
 
 type Arrow = {
@@ -17,6 +18,9 @@ const arrows: readonly Arrow[] = [
   {name: 'To the end of the game', title: 'To the end', to: (_at, last) => last, drawn: 'M18 5v14M6 6l8 6-8 6'}
 ];
 
+const playDrawn = 'M8 5l11 7-11 7z';
+const stopDrawn = 'M7 7h10v10H7z';
+
 export const StepsAndPlay: FC = () => {
   const {played: {moves}, moveShown, goTo, playing, playOrStop} = useChessGame();
   const last = moves.length;
@@ -27,11 +31,12 @@ export const StepsAndPlay: FC = () => {
       return <button key={name} type="button" value={destination} aria-label={name} title={title}
         className="move-arrow card club-outlined club-dimmable rounded-corners attentive reachable"
         aria-disabled={destination === moveShown && not(playing)} onClick={() => goTo(destination)}>
-        <svg className="move-arrow-drawn club-stroked" viewBox="0 0 24 24" aria-hidden="true"><path d={drawn}/></svg>
+        <StepDrawn drawn={drawn}/>
       </button>;
     })}
     {has(moves) && <button type="button" onClick={playOrStop}
-      className="play-through club-linked unfilled borderless rounded-corners paragraph attentive reachable">
+      className="play-through card club-outlined rounded-corners paragraph attentive reachable">
+      <StepDrawn drawn={playing ? stopDrawn : playDrawn}/>
       {playing ? 'Stop' : playThrough}
     </button>}
   </>;
