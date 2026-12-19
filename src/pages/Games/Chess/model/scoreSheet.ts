@@ -75,8 +75,6 @@ const rankOf = ([, rank]: Square): string => rank;
 const takesInPassing = (placed: Placement, move: Move): boolean =>
   placement.takenInPassing(placed, move).map(() => true).orElse(false);
 
-const takes = (placed: Placement, move: Move): boolean => placed.has(move.to) || takesInPassing(placed, move);
-
 const kindTaken = (placed: Placement, move: Move): Maybe<Kind> =>
   placement.pieceOn(placed, move.to)
     .or(() => placement.takenInPassing(placed, move).mBind(square => placement.pieceOn(placed, square)))
@@ -106,7 +104,7 @@ const whichOne = (from: Square, others: readonly Square[]): string => {
 };
 
 const whereFrom = (placed: Placement, piece: Piece, move: Move, others: readonly Square[]): string =>
-  unions.someCaseOf(piece, 'kind', {pawn: (): string => takes(placed, move) ? fileOf(move.from) : ''})
+  unions.someCaseOf(piece, 'kind', {pawn: (): string => placement.takes(placed, move) ? fileOf(move.from) : ''})
     .either(pawnsFile => pawnsFile, () => whichOne(move.from, others));
 
 const threatAfter = (placed: Placement, {side}: Piece, move: Move): Maybe<Threat> =>

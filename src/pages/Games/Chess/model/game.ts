@@ -165,7 +165,7 @@ const offerSaid: Readonly<Record<Offer, string>> = {
 
 const offerFor = (standing: GameStanding, move: Move): Offer => {
   if (not(arbiter.offers(standing, move))) return 'none';
-  return standing.placed.has(move.to) ? 'canTake' : 'canMove';
+  return placement.takes(standing.placed, move) ? 'canTake' : 'canMove';
 };
 
 const lastMove = (played: Game): Maybe<Move> => maybe(played.moves[played.moves.length - 1]);

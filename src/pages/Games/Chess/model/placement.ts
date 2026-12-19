@@ -56,6 +56,9 @@ const takenInPassing = (placed: Placement, {from, to}: Move): Maybe<Square> => {
     .mBind(empty => squares.awayFrom(empty, {row: 0, column}));
 };
 
+const takes = (placed: Placement, move: Move): boolean =>
+  placed.has(move.to) || takenInPassing(placed, move).map(() => true).orElse(false);
+
 const without = (placed: Placement, taken: Maybe<Square>): Placement =>
   taken.map((gone): Placement => new Map([...placed].filter(([square]) => square !== gone))).orElse(placed);
 
@@ -69,5 +72,5 @@ const moved = (placed: Placement, move: Move): Placement =>
   everyPieceMoved(placed, move).reduce(carried, without(placed, takenInPassing(placed, move)));
 
 export const placement = {
-  starting, pieceOn, startsOn, isPawn, on, takenInPassing, castleMadeBy, everyPieceMoved, moved
+  starting, pieceOn, startsOn, isPawn, on, takenInPassing, takes, castleMadeBy, everyPieceMoved, moved
 };
