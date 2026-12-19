@@ -66,10 +66,13 @@ const replacesTheAddressInPlace = async (): Promise<void> =>
 const followsTheLinkToTheFirstMove = async (): Promise<void> =>
   userEvent.click(screen.getByRole('link', {name: 'after the first move'}));
 
+const followsTheLinkToTheBoard = async (): Promise<void> =>
+  userEvent.click(screen.getByRole('link', {name: 'to the board'}));
+
 const address = (): string | null => screen.getByLabelText('url search').textContent;
 
 export const chessReplay = {
   opensFinished, opensFinishedAmong, opensUnfinished, stepsAreStillDuringThePressOf, replacesTheAddressInPlace,
-  followsTheLinkToTheFirstMove,
+  followsTheLinkToTheFirstMove, followsTheLinkToTheBoard,
   title, arrow, presses, pressesMove, marked, says, marker, controlsIfAny, address
 };

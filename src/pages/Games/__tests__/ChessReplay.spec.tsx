@@ -4,6 +4,7 @@ import {Link, Route, useLocation, useNavigate} from 'react-router';
 import {Paths} from '@navigation';
 import {GalleryPaths} from '@pages/Gallery';
 import {appAddress} from '@__test_support/address';
+import {heldClock} from '@__test_support/heldClock';
 import {site} from '@pages/__test_support/site';
 import {GamesPage} from '../GamesPage';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
@@ -33,6 +34,16 @@ const ReplacedInPlace: FC = () => {
 const besideALinkToTheFirstMove = <Route path={Paths.games} element={<>
   <GamesPage/>
   <Link to="?games-board=finished&games-move=1">after the first move</Link>
+</>}/>;
+
+const besideALinkToTheBoard = <Route path={Paths.games} element={<>
+  <GamesPage/>
+  <Link to={{search: '?games-board=finished', hash: '#chess-game'}}>to the board</Link>
+</>}/>;
+
+const besideALinkToTheBoardAtTheSecondMove = <Route path={Paths.games} element={<>
+  <GamesPage/>
+  <Link to={{search: '?games-board=finished&games-move=2', hash: '#chess-game'}}>to the board</Link>
 </>}/>;
 
 describe('going back through a finished game', () => {
@@ -315,6 +326,64 @@ describe('the address of a move', () => {
     await appAddress.back();
 
     await waitFor(async () => expect(await chessReplay.title()).toBe('Moves 2 of 4'));
+  });
+
+  test('should be the move shown when the players go Back to it straight after a step', async () => {
+    heldClock.hold();
+    chessReplay.opensFinishedAmong('&games-move=2', besideALinkToTheBoardAtTheSecondMove);
+    await chessReplay.title();
+    await chessReplay.followsTheLinkToTheBoard();
+    await chessReplay.presses('Back one move');
+
+    await appAddress.back();
+    await heldClock.moves(longerThanAStepSettles);
+
+    expect(await chessReplay.title()).toBe('Moves 2 of 4');
+    expect(chessReplay.address()).toBe('?games-board=finished&games-move=2');
+  });
+
+  test('should be the move shown when the players go Forward to it straight after a step', async () => {
+    heldClock.hold();
+    chessReplay.opensFinishedAmong('&games-move=2', besideALinkToTheBoardAtTheSecondMove);
+    await chessReplay.title();
+    await chessReplay.followsTheLinkToTheBoard();
+    await appAddress.back();
+    await chessReplay.presses('Back one move');
+
+    await appAddress.forward();
+    await heldClock.moves(longerThanAStepSettles);
+
+    expect(await chessReplay.title()).toBe('Moves 2 of 4');
+    expect(chessReplay.address()).toBe('?games-board=finished&games-move=2');
+  });
+
+  test('should show the last move again when the players go Back to one that names none', async () => {
+    heldClock.hold();
+    chessReplay.opensFinishedAmong('', besideALinkToTheBoard);
+    await chessReplay.title();
+    await chessReplay.followsTheLinkToTheBoard();
+    await chessReplay.presses('Back one move');
+
+    await appAddress.back();
+    await heldClock.moves(longerThanAStepSettles);
+
+    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(chessReplay.address()).toBe('?games-board=finished');
+  });
+
+  test('should show the last move again when the players go Forward to one that names none', async () => {
+    heldClock.hold();
+    chessReplay.opensFinishedAmong('', besideALinkToTheBoard);
+    await chessReplay.title();
+    await chessReplay.followsTheLinkToTheBoard();
+    await appAddress.back();
+    await chessReplay.presses('Back one move');
+
+    await appAddress.forward();
+    await heldClock.moves(longerThanAStepSettles);
+
+    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(chessReplay.address()).toBe('?games-board=finished');
   });
 
   test('should stay behind when the players play again', async () => {

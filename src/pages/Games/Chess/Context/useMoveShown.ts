@@ -31,7 +31,7 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
   const location = useLocation();
   const {key} = location;
   const settledAt = useSettledAt();
-  const arrived = useNavigationType() !== NavigationType.Replace;
+  const cameBy = useNavigationType();
   const idle = useNavigation().state === 'idle';
   const last = moves.length;
   const isAMove = (move: number): boolean => move >= 0 && move <= last;
@@ -43,7 +43,9 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
       .orElse(undefined)
   });
   const [visit, setVisit] = useState(visitFrom);
-  if (visit.key !== key) setVisit(arrived && asked !== visit.asked ? visitFrom() : {...visit, key, asked});
+  const keepsTheStep = cameBy === NavigationType.Replace
+    || (cameBy === NavigationType.Push && asked === visit.asked);
+  if (visit.key !== key) setVisit(keepsTheStep ? {...visit, key, asked} : visitFrom());
   const {step} = visit;
   const at = maybe(step).map(({upTo}) => upTo).orElse(last);
   const addressed = at === last ? undefined : at;
