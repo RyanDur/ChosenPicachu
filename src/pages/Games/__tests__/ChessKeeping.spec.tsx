@@ -39,7 +39,10 @@ const blackAnswers = async (): Promise<void> => {
 };
 
 describe('keeping a chess game', () => {
-  afterEach(() => window.localStorage.clear());
+  afterEach(() => {
+    vi.useRealTimers();
+    window.localStorage.clear();
+  });
 
   test('should keep a game from its first move', async () => {
     openAChessGame();
@@ -93,10 +96,12 @@ describe('keeping a chess game', () => {
   });
 
   test('should keep a finished game when the players play again', async () => {
+    vi.setSystemTime(new Date('2026-12-19T12:00:00.000Z'));
     openAChessGame();
     await whitePlays();
     await chessBoard.chooseFromTheMenu('Black resigns');
 
+    vi.setSystemTime(new Date('2026-12-19T12:01:00.000Z'));
     await chessBoard.followFromTheMenu('Play again');
     await whitePlays();
 
