@@ -60,19 +60,30 @@
   }
 
   @media (--tablet-upright) {
+    --above-each: var(--base-x-1_25);
+    --note-room: calc(2 * 1.55 * var(--text-body) + var(--above-each));
     --card-row: 1fr;
 
-    grid-template-rows: repeat(4, auto) minmax(0, var(--card-row));
+    grid-template-rows: repeat(3, auto) minmax(var(--note-room), auto) minmax(0, var(--card-row));
     row-gap: 0;
+    align-content: start;
 
-    > * + * { margin-block-start: var(--base-x-1_25); }
+    .chess-note { grid-row: 4; }
+
+    .chess-board,
+    .chess-note:not(:empty),
+    > .card-stand-in,
+    .moves-card { margin-block-start: var(--above-each); }
 
     .moves-card {
       grid-row: 5;
       align-self: start;
     }
 
-    &.moves-card-away { --card-row: 0fr; }
+    &.moves-card-away {
+      --note-room: 0px;
+      --card-row: 0fr;
+    }
   }
 
   @media (orientation: landscape) {
@@ -81,6 +92,8 @@
     --card-track: calc(var(--card-room) + var(--beside));
 
     grid-template-columns: minmax(0, var(--flank)) var(--board-tracks) var(--card-track) minmax(0, var(--flank));
+
+    .chess-note:empty { display: none; }
 
     .moves-card {
       contain: size;
