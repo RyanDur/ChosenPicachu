@@ -87,7 +87,7 @@
   }
 
   @supports (writing-mode: sideways-lr) {
-    @media (width <= 600px) and (orientation: portrait) {
+    @media (--phone-upright) {
       writing-mode: sideways-lr;
 
       .slid-in {

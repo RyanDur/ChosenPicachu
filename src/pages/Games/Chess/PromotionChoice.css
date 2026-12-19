@@ -21,7 +21,7 @@
 }
 
 .chess-promotion-panel {
-  @media (width <= 600px) and (orientation: portrait) {
+  @media (--phone-upright) {
     position-anchor: --chess-board;
     align-self: anchor-center;
   }
