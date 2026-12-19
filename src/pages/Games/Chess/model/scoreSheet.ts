@@ -41,7 +41,7 @@ const takes = (placed: Placement, {to}: Move): boolean => placed.has(to);
 const likePiecesFor = (placed: Placement, {side, kind}: Piece, {from, to}: Move): readonly Square[] =>
   [...placed]
     .filter(([square, piece]) => square !== from && piece.kind === kind
-      && arbiter.offers({placed, turn: side, over: false}, {from: square, to}))
+      && arbiter.offers({placed, moves: [], turn: side, over: false}, {from: square, to}))
     .map(([square]) => square);
 
 const whichOne = (from: Square, others: readonly Square[]): string => {
@@ -55,7 +55,7 @@ const whereFrom = (placed: Placement, piece: Piece, move: Move): string =>
     .either(pawnsFile => pawnsFile, () => whichOne(move.from, likePiecesFor(placed, piece, move)));
 
 const threatAfter = (placed: Placement, {side}: Piece, move: Move): Maybe<Threat> =>
-  maybe({placed: placement.moved(placed, move), turn: pieces.otherSide(side)},
+  maybe({placed: placement.moved(placed, move), moves: [move], turn: pieces.otherSide(side)},
     answering => check.isOn(answering.placed, answering.turn))
     .map((answering): Threat => arbiter.hasAMove(answering) ? 'check' : 'checkmate');
 

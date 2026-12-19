@@ -3,7 +3,7 @@ import {arbiter, GameStanding, Refusal, Standing} from '../arbiter';
 import {Placement, placement} from '../placement';
 import {Square, squares} from '../squares';
 
-const whiteToMove: GameStanding = {placed: placement.starting, turn: 'white', over: false};
+const whiteToMove: GameStanding = {placed: placement.starting, moves: [], turn: 'white', over: false};
 const blackToMove: GameStanding = {...whiteToMove, turn: 'black'};
 const over: GameStanding = {...whiteToMove, over: true};
 
@@ -60,7 +60,7 @@ describe('the reason for a refusal', () => {
 });
 
 describe('a rook’s move', () => {
-  const whiteToMoveOn = (placed: Placement): GameStanding => ({placed, turn: 'white', over: false});
+  const whiteToMoveOn = (placed: Placement): GameStanding => ({placed, moves: [], turn: 'white', over: false});
   const alone = whiteToMoveOn(new Map([['a1', {side: 'white', kind: 'rook'}]]));
 
   test('should be allowed along an open line', () => {
@@ -88,7 +88,7 @@ describe('a rook’s move', () => {
 });
 
 describe('a bishop’s move', () => {
-  const whiteToMoveOn = (placed: Placement): GameStanding => ({placed, turn: 'white', over: false});
+  const whiteToMoveOn = (placed: Placement): GameStanding => ({placed, moves: [], turn: 'white', over: false});
   const alone = whiteToMoveOn(new Map([['c1', {side: 'white', kind: 'bishop'}]]));
 
   test('should be allowed along an open diagonal', () => {
@@ -117,7 +117,12 @@ describe('a bishop’s move', () => {
 });
 
 describe('a queen’s move', () => {
-  const alone: GameStanding = {placed: new Map([['d1', {side: 'white', kind: 'queen'}]]), turn: 'white', over: false};
+  const alone: GameStanding = {
+    placed: new Map([['d1', {side: 'white', kind: 'queen'}]]),
+    moves: [],
+    turn: 'white',
+    over: false
+  };
 
   test('should be allowed along her row', () => {
     expect(arbiter.judge(alone, {from: 'd1', to: 'd8'}).orNull()).toEqual({from: 'd1', to: 'd8'});
@@ -158,7 +163,12 @@ describe('a knight’s move', () => {
 });
 
 describe('a king’s move', () => {
-  const alone: GameStanding = {placed: new Map([['e1', {side: 'white', kind: 'king'}]]), turn: 'white', over: false};
+  const alone: GameStanding = {
+    placed: new Map([['e1', {side: 'white', kind: 'king'}]]),
+    moves: [],
+    turn: 'white',
+    over: false
+  };
 
   test('should be allowed from e1 to an empty e2', () => {
     expect(arbiter.judge(alone, {from: 'e1', to: 'e2'}).orNull()).toEqual({from: 'e1', to: 'e2'});
@@ -178,6 +188,7 @@ describe('a king’s move', () => {
 describe('a pawn’s move', () => {
   const facing = (square: Square): GameStanding => ({
     placed: new Map([['e4', {side: 'white', kind: 'pawn'}], [square, {side: 'black', kind: 'pawn'}]]),
+    moves: [],
     turn: 'white',
     over: false
   });
@@ -223,6 +234,7 @@ describe('a move while the king is in check', () => {
       ['a2', {side: 'white', kind: 'pawn'}],
       ['e8', {side: 'black', kind: 'rook'}]
     ]),
+    moves: [],
     turn: 'white',
     over: false
   };
@@ -269,6 +281,7 @@ describe('a move that would leave its own king attacked', () => {
       ['e3', {side: 'white', kind: 'bishop'}],
       ['e8', {side: 'black', kind: 'rook'}]
     ]),
+    moves: [],
     turn: 'white',
     over: false
   };
@@ -293,6 +306,7 @@ describe('a move that would leave its own king attacked', () => {
         ['e7', {side: 'black', kind: 'knight'}],
         ['e1', {side: 'white', kind: 'rook'}]
       ]),
+      moves: [],
       turn: 'black',
       over: false
     };
@@ -316,7 +330,7 @@ describe('the squares offered to a piece', () => {
     ['a2', {side: 'white', kind: 'pawn'}],
     ['e1', {side: 'white', kind: 'knight'}]
   ]);
-  const standing: GameStanding = {placed: rookAndKnight, turn: 'white', over: false};
+  const standing: GameStanding = {placed: rookAndKnight, moves: [], turn: 'white', over: false};
   const offeredTo = (from: Square, on: GameStanding): readonly Square[] =>
     squares.inOrder.filter(to => arbiter.offers(on, {from, to}));
 
@@ -339,6 +353,7 @@ describe('whether a side has a move', () => {
       ['a8', {side: 'white', kind: 'rook'}],
       ['g1', {side: 'white', kind: 'king'}]
     ]),
+    moves: [],
     turn: 'black'
   };
 
@@ -375,6 +390,7 @@ describe('whether a side has a move', () => {
         ['f7', {side: 'white', kind: 'king'}],
         ['g6', {side: 'white', kind: 'queen'}]
       ]),
+      moves: [],
       turn: 'black'
     };
 
