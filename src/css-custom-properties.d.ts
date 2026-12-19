@@ -9,6 +9,8 @@ declare module 'csstype' {
     '--starts-places-right'?: number;
     '--share'?: string;
     '--slid-rows'?: number;
+    '--moves-to-mark'?: number;
+    '--moves-per-tick'?: number;
     '--slid-columns'?: number;
     '--drift-x'?: `${number}px`;
     '--drift-y'?: `${number}px`;

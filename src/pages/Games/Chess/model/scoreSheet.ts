@@ -15,6 +15,13 @@ type Row = {
   readonly whenBlackMoved: <Shown>(show: (move: WrittenMove) => Shown) => Shown | null;
 };
 
+type MoveSaid = {readonly who: string; readonly written: string; readonly said: string};
+
+export type ScoreSheet = {
+  readonly rows: readonly Row[];
+  readonly after: (moveCount: number) => MoveSaid;
+};
+
 type Sheet = {readonly placed: Placement; readonly written: readonly WrittenMove[]};
 
 type Threat = 'check' | 'checkmate';
@@ -188,15 +195,28 @@ const withTheMove = (sheet: Sheet, move: Move): Sheet => ({
 
 const blank: Sheet = {placed: placement.starting, written: []};
 
-const rowsOf = (moves: readonly Move[]): readonly Row[] => {
-  const sheet = moves.reduce(withTheMove, blank);
-  return sheet.written
-    .filter((_white, at) => at % 2 === 0)
-    .map((white, at) => ({
-      moveNumber: `${at + 1}.`,
-      white,
-      whenBlackMoved: show => maybe(sheet.written[at * 2 + 1]).map(show).orNull()
-    }));
+const rowsFrom = (written: readonly WrittenMove[]): readonly Row[] => written
+  .filter((_white, at) => at % 2 === 0)
+  .map((white, at) => ({
+    moveNumber: `${at + 1}.`,
+    white,
+    whenBlackMoved: show => maybe(written[at * 2 + 1]).map(show).orNull()
+  }));
+
+const beforeTheFirstMove: MoveSaid = {
+  who: 'Before the first move', written: 'The starting position', said: 'The starting position'
 };
 
-export const scoreSheet = {rowsOf, written};
+const of = (moves: readonly Move[]): ScoreSheet => {
+  const sheet = moves.reduce(withTheMove, blank);
+  return {
+    rows: rowsFrom(sheet.written),
+    after: moveCount => maybe(sheet.written[moveCount - 1]).map(({notation, words, formal}): MoveSaid => ({
+      who: `${pieces.sideNamed(moveCount % 2 === 0 ? 'black' : 'white')}, move ${Math.ceil(moveCount / 2)}`,
+      written: `${formal} (${notation})`,
+      said: `Move ${moveCount} of ${moves.length}, ${words}`
+    })).orElse(beforeTheFirstMove)
+  };
+};
+
+export const scoreSheet = {of, written};

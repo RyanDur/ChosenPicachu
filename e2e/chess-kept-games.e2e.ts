@@ -212,7 +212,7 @@ test('players who play again find the finished game kept, and open it to look at
 
   await openTheDashboard(page);
   await expect(kept(page)).toContainText(['Black resigned. White wins.']);
-  await kept(page).getByRole('link', {name: 'View'}).click();
+  await kept(page).getByRole('link', {name: 'Replay'}).click();
 
   await expect(board(page).getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
 });

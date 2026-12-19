@@ -11,6 +11,8 @@
   --club-sky: rgb(211, 223, 238);
   --club-haze: rgb(163, 177, 194);
   --club-frost: rgb(244, 246, 249);
+  --club-slate: rgb(102, 118, 138);
+  --club-pearl: rgb(205, 214, 224);
   --midnight: rgb(19, 28, 40);
   --ebony: rgb(20, 10, 8);
   --ivory: rgb(246, 236, 212);
@@ -30,6 +32,8 @@
   --club-ink: var(--midnight);
   --club-rule: var(--club-haze);
   --club-settled: var(--club-frost);
+  --club-tick: var(--club-slate);
+  --club-line: var(--club-pearl);
   --turn-ground: var(--club-sky);
   --piece-ink: var(--ebony);
   --piece-edge: var(--ivory);
@@ -37,6 +41,7 @@
   --refusal-ink: var(--oxblood);
   --check: var(--carmine);
   --piece-size: 75cqi;
+  --club-marker: 1.3rem;
   --light-square-wood: repeating-linear-gradient(88deg, rgb(from var(--white) r g b / 0.1) 0 3px,
     rgb(from var(--walnut) r g b / 0.07) 3px 7px, rgb(from var(--white) r g b / 0) 7px 13px),
     linear-gradient(160deg, var(--light-square), var(--light-square-grain));
@@ -62,6 +67,13 @@
 }
 
 .club-outlined { border: var(--hairline) solid var(--club-rule); }
+
+.club-ruled-above { border-block-start: var(--hairline) solid var(--club-line); }
+
+.club-dimmable[aria-disabled="true"] {
+  border-color: var(--club-line);
+  color: var(--club-rule);
+}
 
 .club-ruled-below { border-block-end: var(--hairline) solid var(--club); }
 
@@ -175,6 +187,38 @@
   .black-piece {
     -webkit-text-stroke-width: calc(1em / 33);
     filter: none;
+  }
+}
+
+.club-ticked {
+  --moves-to-mark: 1;
+  --moves-per-tick: 1;
+  --tick-apart: calc((100% - var(--hairline)) * var(--moves-per-tick) / var(--moves-to-mark));
+  --tick-height: 0.9rem;
+  --ticks: linear-gradient(var(--club-tick), var(--club-tick)),
+    repeating-linear-gradient(to right, var(--club-tick) 0 var(--hairline),
+    transparent var(--hairline) var(--tick-apart));
+
+  background-color: transparent;
+  background-image: var(--ticks);
+  background-position: center calc(50% + var(--tick-height) / 2), center;
+  background-repeat: no-repeat;
+  background-size: calc(100% - var(--club-marker) + var(--hairline)) var(--hairline),
+    calc(100% - var(--club-marker) + var(--hairline)) var(--tick-height);
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    border: var(--hairline-x-2) solid var(--white);
+    border-radius: 50%;
+    background: var(--club);
+    box-shadow: 0 0 0 var(--hairline) var(--club);
+  }
+
+  &::-moz-range-thumb {
+    border: var(--hairline-x-2) solid var(--white);
+    border-radius: 50%;
+    background: var(--club);
+    box-shadow: 0 0 0 var(--hairline) var(--club);
   }
 }
 

@@ -1,12 +1,20 @@
 import * as schema from 'schemawax';
 import {Paths} from '@navigation';
+import {numberParam} from '@navigation/search-params';
+
+const boardParam = {'games-board': schema.string};
+
+const moveParam = {'games-move': numberParam};
 
 const playHeading = 'chess-play';
 
 const gameRegion = 'chess-game';
 
 export const chessPlaces = {
-  boardParam: {'games-board': schema.string},
+  boardParam,
+  moveParam,
+  moveNames: Object.keys(moveParam),
+  gameNames: Object.keys({...boardParam, ...moveParam}),
   newGame: 'new',
   playHeading,
   boardsHeading: 'chess-boards',

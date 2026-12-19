@@ -25,6 +25,7 @@ export const KeptBoard: FC<{id: string}> = ({id}) => {
     <p className="caption" id={movesPlayedId}>{movesCounted.said(played.moves)} played.</p>
     <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
       ended ? 'card hairline-outline attentive' : 'club-pressable bold')}
-    to={chessPlaces.toGame(id)} aria-describedby={`${standingId} ${movesPlayedId}`}>{ended ? 'View' : 'Continue'}</CarriedLink>
+    to={chessPlaces.toGame(id)} leaving={chessPlaces.moveNames}
+    aria-describedby={`${standingId} ${movesPlayedId}`}>{ended ? 'Replay' : 'Continue'}</CarriedLink>
   </li>;
 };

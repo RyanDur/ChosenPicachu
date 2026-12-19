@@ -6,7 +6,7 @@ import {squares} from '../squares';
 const twoMoves: readonly Move[] = [{from: 'g1', to: 'f3'}, {from: 'e7', to: 'e5'}];
 
 describe('the rows of the score sheet', () => {
-  const rowsWritten = (moves: readonly Move[]) => scoreSheet.rowsOf(moves)
+  const rowsWritten = (moves: readonly Move[]) => scoreSheet.of(moves).rows
     .map(({moveNumber, white, whenBlackMoved}) => ({moveNumber, white, black: whenBlackMoved(move => move)}));
 
   test('should be none before the first move', () => {

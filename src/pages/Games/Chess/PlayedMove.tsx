@@ -1,14 +1,21 @@
 import {ButtonHTMLAttributes, FC, PropsWithChildren} from 'react';
-import {useShownOnApproach} from '@components';
+import {maybe} from '@ryandur/sand';
+import {classes, useShownOnApproach} from '@components';
 import './PlayedMove.css';
 
-type Props = Pick<ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label' | 'tabIndex' | 'title'>;
+type Props = Pick<ButtonHTMLAttributes<HTMLButtonElement>,
+  'aria-current' | 'aria-label' | 'onClick' | 'tabIndex' | 'title'>;
 
-export const PlayedMove: FC<PropsWithChildren<Props>> = ({title, ...button}) => {
+export const PlayedMove: FC<PropsWithChildren<Props>> = ({title, onClick, ...button}) => {
   const {opener, shown} = useShownOnApproach();
   return <>
     <button {...button} {...opener} type="button"
-      className="played-move borderless unfilled rounded-corners focus-ringed reachable"/>
+      className={classes.of('played-move borderless rounded-corners focus-ringed reachable',
+        button['aria-current'] === true ? 'turn-marked bold' : 'unfilled')}
+      onClick={event => {
+        opener.onClick(event);
+        maybe(onClick).map(press => press(event));
+      }}/>
     <span {...shown} className="move-in-words club-ink-filled borderless rounded-corners caption"
       aria-hidden="true">{title}</span>
   </>;
