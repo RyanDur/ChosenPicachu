@@ -28,6 +28,7 @@ const sheets: readonly Sheet[] = [
 ];
 
 export const widenedColumnsAssembly = {
+  sheets,
   document: (environment: Exchange): string =>
     frameScaffold.document({
       title: widenedColumnsFrame.title,

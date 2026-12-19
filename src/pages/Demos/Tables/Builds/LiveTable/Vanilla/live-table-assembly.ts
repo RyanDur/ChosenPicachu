@@ -12,6 +12,7 @@ const sheets: readonly Sheet[] = [
 ];
 
 export const liveTableAssembly = {
+  sheets,
   document: (environment: Exchange): string =>
     frameScaffold.document({
       title: liveTableFrame.title,

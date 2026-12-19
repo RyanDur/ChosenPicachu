@@ -24,6 +24,7 @@ const sheets: readonly Sheet[] = [
 ];
 
 export const arrangedRowsAssembly = {
+  sheets,
   document: (environment: Exchange): string =>
     frameScaffold.document({
       title: arrangedRowsFrame.title,

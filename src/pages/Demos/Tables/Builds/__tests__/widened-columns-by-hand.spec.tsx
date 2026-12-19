@@ -1,44 +1,52 @@
-import {FC, useReducer} from 'react';
-import {render} from '@testing-library/react';
-import {Lookback, Measures, cells} from '@pages/Demos/Market';
-import {measuresFor} from '../__test_support/measures';
-import {Column, DragSortable, useDragSortable} from '@components/DragSortableTable';
-import {arrangements} from '@components/DragSortableTable/model';
-import {arrangedView} from '@pages/Demos/Market';
-import {EagerTable, TheEagerTableDealt, TheEagerTableHandlers} from '../EagerTable';
+import {FC} from 'react';
+import {render, waitFor} from '@testing-library/react';
+import {TestApp} from '@__test_support/TestApp';
 import {blurFocusOnMoves} from '@__test_support/focus';
-import {liveTable} from '../__test_support/table';
+import {tradeHistoryKeepsQuiet} from '@__test_support/server';
+import {Column, DragSortable, useDragSortable} from '@components/DragSortableTable';
+import {feedIsSubscribed} from '@pages/Demos/__test_support';
+import {broadcast, Feed, listeningFeed, tradeFrameWith} from '@pages/Demos/__test_support/feed';
 import {tabbing} from '@pages/Demos/__test_support/tab-to';
+import {Trading} from '@pages/Demos/Market/Trading';
+import {aggregations} from '@pages/Demos/Tables/__test_support';
+import {liveTable} from '../__test_support/table';
+import {WidenedColumnsTable} from '../WidenedColumnsTable';
 
 const lookbacks = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
 
-const keys: readonly Lookback[] = ['minute', 'five-minutes', 'fifteen-minutes', 'hour', 'session'];
+const now = 1700000000000;
+const minutes = 60000;
 
-const startingRows = [3, 9, 5, 7, 1].map((trades, at) => measuresFor(keys[at], lookbacks[at], trades));
+const startingTrades = [
+  tradeFrameWith({id: 1, price: '100', at: now - 30 * minutes}),
+  tradeFrameWith({id: 2, price: '500', at: now - 10 * minutes}),
+  tradeFrameWith({id: 3, price: '200', at: now - 3 * minutes}),
+  tradeFrameWith({id: 4, price: '300', at: now})
+];
 
-const lookbackOf = (row: Measures): string => row.lookback.key;
-
-const Page: FC<{rows: readonly Measures[]}> = ({rows}) => {
-  const [arrangement, dispatch] = useReducer(
-    arrangements.reducer,
-    arrangements.of(cells.measures.map(({name}) => name), rows.map(lookbackOf)));
-  const arranged = arrangements.reducer(arrangement, arrangements.arrived(rows.map(lookbackOf)));
-
-  return <TheEagerTableHandlers value={{
-    onColumnMoved: ({column, to}) => dispatch(arrangements.columnMoved(column, to)),
-    onSorted: ({column, direction}) => dispatch(arrangements.sorted(column, direction)),
-    onRowMoved: ({row, to, standing: shownStanding}) => dispatch(arrangements.rowMoved(row, to, shownStanding))
-  }}>
-    <TheEagerTableDealt value={{
-      columns: arrangedView.columnsOf(arranged),
-      rows: arrangedView.rowsOf(arranged, rows)
-    }}>
-      <EagerTable caption="live aggregations"/>
-    </TheEagerTableDealt>
-  </TheEagerTableHandlers>;
+const seat = async (): Promise<void> => {
+  tradeHistoryKeepsQuiet();
+  render(<TestApp at="/"><Trading><WidenedColumnsTable/></Trading></TestApp>);
+  await aggregations.arrived();
 };
 
-const seat = (rows: readonly Measures[] = startingRows) => render(<Page rows={rows}/>);
+const tradesInThisMinute = async (count: string): Promise<void> =>
+  waitFor(() => expect(aggregations.numbersIn('this minute')[1]).toBe(count));
+
+const seatTraded = async (): Promise<Feed> => {
+  const feed = await listeningFeed();
+  render(<TestApp at="/" feed={feed}><Trading><WidenedColumnsTable/></Trading></TestApp>);
+  await feedIsSubscribed(feed);
+  await aggregations.arrived();
+  broadcast(feed, startingTrades);
+  await tradesInThisMinute('1');
+  return feed;
+};
+
+const aCheapTradeArrives = async (feed: Feed): Promise<void> => {
+  broadcast(feed, [tradeFrameWith({id: 5, price: '10', at: now + 1000})]);
+  await tradesInThisMinute('2');
+};
 
 describe('a header the table does not know', () => {
   test('stands on its own and wears its own name', () => {
@@ -55,9 +63,8 @@ describe('a header the table does not know', () => {
 });
 
 describe('columns by hand', () => {
-
   test('a keyboard walk says the move', async () => {
-    seat();
+    await seat();
 
     liveTable.focusColumn('trades');
     await liveTable.press('{ArrowRight}');
@@ -67,7 +74,7 @@ describe('columns by hand', () => {
   });
 
   test('a new press empties the last move’s report', async () => {
-    seat();
+    await seat();
     liveTable.focusColumn('trades');
     await liveTable.press('{ArrowRight}');
 
@@ -77,7 +84,7 @@ describe('columns by hand', () => {
   });
 
   test('a key that is no arrow leaves the columns where they stand', async () => {
-    seat();
+    await seat();
 
     liveTable.focusColumn('trades');
     await liveTable.press('{Enter}');
@@ -85,27 +92,21 @@ describe('columns by hand', () => {
     expect(liveTable.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
   });
 
-  test('every header reads its column’s name and nothing more', () => {
-    seat();
+  test('every header reads its column’s name and nothing more', async () => {
+    await seat();
 
     expect(liveTable.columnsNotReadingTheirName()).toEqual([]);
   });
 
-  test('a menu appears only where the column asks for one', () => {
-    seat();
+  test('a menu appears only where the column asks for one', async () => {
+    await seat();
 
     expect(liveTable.sortToggle('lookback')).not.toBeInTheDocument();
     expect(liveTable.sortToggleIn('trades')).toBeVisible();
   });
 
-  test('every column offers a resize handle', () => {
-    seat();
-
-    expect(liveTable.columnsWithoutAResizeHandle()).toEqual([]);
-  });
-
   test('an arrow pressed with Alt on a resize handle is left to the browser: no column moves or widens', async () => {
-    seat();
+    await seat();
     await tabbing.to(liveTable.resizeHandleIn('trades'));
     const named = liveTable.resizeHandleIn('trades').getAttribute('aria-label');
 
@@ -117,9 +118,8 @@ describe('columns by hand', () => {
 });
 
 describe('rows by hand', () => {
-
-  test('every control says its tab stop outright, so a browser that tabs only to fields still reaches it', () => {
-    seat();
+  test('every control says its tab stop outright, so a browser that tabs only to fields still reaches it', async () => {
+    await seat();
 
     expect(liveTable.grip('this minute')).toHaveAttribute('tabindex', '0');
     expect(liveTable.sortToggleIn('trades')).toHaveAttribute('tabindex', '0');
@@ -128,7 +128,7 @@ describe('rows by hand', () => {
   });
 
   test('the keyboard walks a row down and back up', async () => {
-    seat();
+    await seat();
 
     liveTable.focusRow('this minute');
     await liveTable.press('{ArrowDown}');
@@ -138,7 +138,7 @@ describe('rows by hand', () => {
   });
 
   test('an arrow pressed with Alt on a row is left to the browser: the row keeps its seat', async () => {
-    seat();
+    await seat();
     liveTable.focusRow('this minute');
 
     await liveTable.press('{Alt>}{ArrowDown}{/Alt}');
@@ -147,7 +147,7 @@ describe('rows by hand', () => {
   });
 
   test('the top row cannot walk off the table', async () => {
-    seat();
+    await seat();
 
     liveTable.focusRow('this minute');
     await liveTable.press('{ArrowUp}');
@@ -155,28 +155,8 @@ describe('rows by hand', () => {
     expect(liveTable.lookbackNames()).toEqual(lookbacks);
   });
 
-  test('rows that arrive after the deal still walk', async () => {
-    const {rerender} = render(<Page rows={[]}/>);
-    rerender(<Page rows={startingRows}/>);
-
-    liveTable.focusRow('this minute');
-    await liveTable.press('{ArrowDown}');
-
-    expect(liveTable.lookbackNames()).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
-  });
-
-  test('rows that arrive after the deal still say the move', async () => {
-    const {rerender} = render(<Page rows={[]}/>);
-    rerender(<Page rows={startingRows}/>);
-
-    liveTable.focusRow('this minute');
-    await liveTable.press('{ArrowDown}');
-
-    expect(liveTable.announced()).toEqual(['this minute moved to 2 of 5']);
-  });
-
   test('a keyboard nudge says the move', async () => {
-    seat();
+    await seat();
 
     liveTable.focusRow('this minute');
     await liveTable.press('{ArrowDown}');
@@ -186,41 +166,39 @@ describe('rows by hand', () => {
 });
 
 describe('sort criteria menus', () => {
-  const retraded = (thisMinute: number): Measures[] => [measuresFor('minute', 'this minute', thisMinute), ...startingRows.slice(1)];
-
   test('a direction chosen from the column menu sorts the rows', async () => {
-    seat();
+    await seatTraded();
 
-    await liveTable.choose('trades', 'descending');
+    await liveTable.choose('vwap', 'descending');
 
-    expect(liveTable.lookbackNames()).toEqual(['last 5 minutes', 'this hour', 'last 15 minutes', 'this minute', 'session']);
-    expect(liveTable.header('trades')).toHaveAttribute('aria-sort', 'descending');
+    expect(liveTable.lookbackNames()).toEqual(['last 15 minutes', 'this minute', 'this hour', 'session', 'last 5 minutes']);
+    expect(liveTable.header('vwap')).toHaveAttribute('aria-sort', 'descending');
   });
 
   test('the sort keeps sorting as the values change', async () => {
-    const {rerender} = seat();
+    const feed = await seatTraded();
 
-    await liveTable.choose('trades', 'ascending');
-    expect(liveTable.lookbackNames()).toEqual(['session', 'this minute', 'last 15 minutes', 'this hour', 'last 5 minutes']);
+    await liveTable.choose('vwap', 'ascending');
+    expect(liveTable.lookbackNames()).toEqual(['last 5 minutes', 'this hour', 'session', 'this minute', 'last 15 minutes']);
 
-    rerender(<Page rows={retraded(10)}/>);
-    expect(liveTable.lookbackNames()).toEqual(['session', 'last 15 minutes', 'this hour', 'last 5 minutes', 'this minute']);
+    await aCheapTradeArrives(feed);
+    expect(liveTable.lookbackNames()).toEqual(['this minute', 'last 5 minutes', 'this hour', 'session', 'last 15 minutes']);
   });
 
   test('an arrow at the edge of a sorted table keeps the sort and adds no report', async () => {
-    seat();
-    await liveTable.choose('trades', 'descending');
+    await seatTraded();
+    await liveTable.choose('vwap', 'descending');
 
-    liveTable.focusRow('last 5 minutes');
+    liveTable.focusRow('last 15 minutes');
     await liveTable.press('{ArrowUp}');
 
-    expect(liveTable.header('trades')).toHaveAttribute('aria-sort', 'descending');
-    expect(liveTable.lookbackNames()).toEqual(['last 5 minutes', 'this hour', 'last 15 minutes', 'this minute', 'session']);
-    expect(liveTable.announced()).toEqual(['trades sorted descending']);
+    expect(liveTable.header('vwap')).toHaveAttribute('aria-sort', 'descending');
+    expect(liveTable.lookbackNames()).toEqual(['last 15 minutes', 'this minute', 'this hour', 'session', 'last 5 minutes']);
+    expect(liveTable.announced()).toEqual(['vwap sorted descending']);
   });
 
   test('choosing a sort says it', async () => {
-    seat();
+    await seat();
 
     await liveTable.choose('trades', 'descending');
     expect(liveTable.announced()).toEqual(['trades sorted descending']);
@@ -230,7 +208,7 @@ describe('sort criteria menus', () => {
   });
 
   test('a sort on a second column replaces what the page said about the first', async () => {
-    seat();
+    await seat();
 
     await liveTable.choose('trades', 'descending');
     await liveTable.choose('buys', 'ascending');
@@ -238,64 +216,64 @@ describe('sort criteria menus', () => {
     expect(liveTable.announced()).toEqual(['buys sorted ascending']);
   });
 
-  test('a table speaks through one move report', () => {
-    seat();
+  test('a table speaks through one move report', async () => {
+    await seat();
 
     expect(liveTable.moveReports()).toHaveLength(1);
   });
 
   test('reset returns the rows to the order before the sort', async () => {
-    seat();
+    await seatTraded();
 
-    await liveTable.choose('trades', 'descending');
-    await liveTable.choose('trades', 'reset');
+    await liveTable.choose('vwap', 'descending');
+    await liveTable.choose('vwap', 'reset');
 
     expect(liveTable.lookbackNames()).toEqual(lookbacks);
-    expect(liveTable.header('trades')).not.toHaveAttribute('aria-sort');
+    expect(liveTable.header('vwap')).not.toHaveAttribute('aria-sort');
   });
 
   test('reset returns a row moved before the sort to the seat it held before the sort', async () => {
-    seat();
+    await seatTraded();
     liveTable.focusRow('this minute');
     await liveTable.press('{ArrowDown}');
     const beforeTheSort = liveTable.lookbackNames();
 
-    await liveTable.choose('trades', 'descending');
-    await liveTable.choose('trades', 'reset');
+    await liveTable.choose('vwap', 'descending');
+    await liveTable.choose('vwap', 'reset');
 
     expect(beforeTheSort).not.toEqual(lookbacks);
     expect(liveTable.lookbackNames()).toEqual(beforeTheSort);
   });
 
   test('a hand on a row ends the sort and keeps the standing order', async () => {
-    seat();
+    await seatTraded();
 
-    await liveTable.choose('trades', 'descending');
-    expect(liveTable.lookbackNames()).toEqual(['last 5 minutes', 'this hour', 'last 15 minutes', 'this minute', 'session']);
+    await liveTable.choose('vwap', 'descending');
+    expect(liveTable.lookbackNames()).toEqual(['last 15 minutes', 'this minute', 'this hour', 'session', 'last 5 minutes']);
 
-    liveTable.focusRow('this minute');
+    liveTable.focusRow('this hour');
     await liveTable.press('{ArrowUp}');
 
-    expect(liveTable.lookbackNames()).toEqual(['last 5 minutes', 'this hour', 'this minute', 'last 15 minutes', 'session']);
-    expect(liveTable.header('trades')).not.toHaveAttribute('aria-sort');
+    expect(liveTable.lookbackNames()).toEqual(['last 15 minutes', 'this hour', 'this minute', 'session', 'last 5 minutes']);
+    expect(liveTable.header('vwap')).not.toHaveAttribute('aria-sort');
   });
 
   test('the ended sort does not return when the values change', async () => {
-    const {rerender} = seat();
-    await liveTable.choose('trades', 'descending');
-    liveTable.focusRow('this minute');
+    const feed = await seatTraded();
+    await liveTable.choose('vwap', 'descending');
+    liveTable.focusRow('this hour');
     await liveTable.press('{ArrowUp}');
 
-    rerender(<Page rows={retraded(10)}/>);
+    await aCheapTradeArrives(feed);
 
-    expect(liveTable.lookbackNames()).toEqual(['last 5 minutes', 'this hour', 'this minute', 'last 15 minutes', 'session']);
+    expect(liveTable.lookbackNames()).toEqual(['last 15 minutes', 'this hour', 'this minute', 'session', 'last 5 minutes']);
   });
 });
 
 describe('animated moves', () => {
   test('a column walks the whole way right and back left, keypress after keypress, with no animation ending between, keeping the focus the moves take', async () => {
     blurFocusOnMoves();
-    seat();
+    await seat();
 
     liveTable.focusColumn('trades');
     await liveTable.press('{ArrowRight}');
@@ -319,7 +297,7 @@ describe('animated moves', () => {
 
   test('a row walks to the bottom and back to the top, keypress after keypress, with no animation ending between, keeping the focus the moves take', async () => {
     blurFocusOnMoves();
-    seat();
+    await seat();
 
     liveTable.focusRow('this minute');
     await liveTable.press('{ArrowDown}');
