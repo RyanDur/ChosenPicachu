@@ -1,0 +1,48 @@
+import {expect, Locator, Page} from '@playwright/test';
+import {test} from './__test_support/journey';
+import {openAChessGame, pressTab} from './__test_support';
+
+const board = (page: Page): Locator => page.getByRole('group', {name: 'The board'});
+
+const details = (page: Page): Locator => page.getByRole('region', {name: 'Moves', exact: true});
+
+const square = (page: Page, name: string): Locator => board(page).getByRole('button', {name: new RegExp(`^${name},`)});
+
+test('a player who hides the details leaves the board by Tab without meeting the Game menu', async ({page}) => {
+  await openAChessGame(page);
+
+  await page.getByRole('button', {name: 'Hide details'}).click();
+  await expect(details(page)).toBeHidden();
+  await square(page, 'e2').focus();
+  await expect(square(page, 'e2')).toBeFocused();
+  await pressTab(page);
+
+  await expect(square(page, 'e2')).not.toBeFocused();
+  await expect(page.getByRole('button', {name: 'Game', exact: true})).toBeHidden();
+});
+
+test('a player who shows the details again has the Game menu back, one Tab from the board', async ({page}) => {
+  await openAChessGame(page);
+  await page.getByRole('button', {name: 'Hide details'}).click();
+  await expect(details(page)).toBeHidden();
+
+  await page.getByRole('button', {name: 'Show details'}).click();
+  await expect(details(page)).toBeVisible();
+  await square(page, 'e2').focus();
+  await pressTab(page);
+
+  await expect(page.getByRole('button', {name: 'Game', exact: true})).toBeFocused();
+});
+
+test('hiding the details from the keyboard closes an open Game menu', async ({page}) => {
+  await openAChessGame(page);
+  await page.getByRole('button', {name: 'Game', exact: true}).press('Enter');
+  await expect(page.getByRole('button', {name: 'Agree a draw'})).toBeVisible();
+
+  await page.getByRole('button', {name: 'Hide details'}).press('Enter');
+  await expect(details(page)).toBeHidden();
+  await page.getByRole('button', {name: 'Show details'}).press('Enter');
+  await expect(details(page)).toBeVisible();
+
+  await expect(page.getByRole('button', {name: 'Agree a draw'})).toBeHidden();
+});

@@ -60,7 +60,7 @@ test('a player who picked a pawn up lets go of it with Escape', async ({page}) =
 test('a player moves a pawn with the keyboard alone', async ({page}) => {
   await openAChessGame(page);
   const board = page.getByRole('group', {name: 'The board'});
-  await page.getByRole('heading', {name: 'Chess club'}).click();
+  await page.getByRole('button', {name: 'Hide details'}).focus();
   await page.keyboard.press('Tab');
   await expect(board.getByRole('button', {name: 'e2, white pawn'})).toBeFocused();
 
