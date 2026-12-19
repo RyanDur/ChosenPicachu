@@ -10,20 +10,23 @@ describe('the rows of the score sheet', () => {
 
   test('should hold White’s move alone until Black has moved', () => {
     expect(scoreSheet.rowsOf([{from: 'e2', to: 'e4'}]))
-      .toEqual([{moveNumber: '1.', white: {notation: 'e4', words: 'pawn to e4'}}]);
+      .toEqual([{moveNumber: '1.', white: {notation: 'e4', words: 'pawn to e4', formal: 'Pawn to King four'}}]);
   });
 
   test('should hold White’s move and Black’s side by side', () => {
     expect(scoreSheet.rowsOf(twoMoves)).toEqual([{
       moveNumber: '1.',
-      white: {notation: 'Nf3', words: 'knight to f3'},
-      black: {notation: 'e5', words: 'pawn to e5'}
+      white: {notation: 'Nf3', words: 'knight to f3', formal: 'Knight to King’s Bishop three'},
+      black: {notation: 'e5', words: 'pawn to e5', formal: 'Pawn to King four'}
     }]);
   });
 
   test('should write each move from where the pieces stood before it', () => {
     expect(scoreSheet.rowsOf([...twoMoves, {from: 'f3', to: 'e5'}])[1])
-      .toEqual({moveNumber: '2.', white: {notation: 'Nxe5', words: 'knight on f3 takes on e5'}});
+      .toEqual({
+        moveNumber: '2.',
+        white: {notation: 'Nxe5', words: 'knight on f3 takes on e5', formal: 'Knight takes Pawn'}
+      });
   });
 });
 
@@ -47,7 +50,11 @@ describe('a pawn’s move to the last row', () => {
     const withAKing: Placement = new Map([['b7', {side: 'white', kind: 'pawn'}], ['e8', {side: 'black', kind: 'king'}]]);
 
     expect(scoreSheet.written(withAKing, {from: 'b7', to: 'b8', becomes: 'queen'}))
-      .toEqual({notation: 'b8=Q+', words: 'pawn to b8, becoming a queen, check'});
+      .toEqual({
+        notation: 'b8=Q+',
+        words: 'pawn to b8, becoming a queen, check',
+        formal: 'Pawn to Queen’s Knight eight, becoming a Queen, check'
+      });
   });
 });
 
@@ -93,7 +100,11 @@ describe('castling', () => {
 
   test('should end with the check its rook gives', () => {
     expect(scoreSheet.written(new Map([...placed, ['f8', {side: 'black', kind: 'king'}]]), {from: 'e1', to: 'g1'}))
-      .toEqual({notation: 'O-O+', words: 'castles on the king’s side, check'});
+      .toEqual({
+        notation: 'O-O+',
+        words: 'castles on the king’s side, check',
+        formal: 'Castles on the King’s side, check'
+      });
   });
 });
 
@@ -223,5 +234,81 @@ describe('a move that attacks the other king', () => {
 
   test('should say in words that it is checkmate', () => {
     expect(scoreSheet.written(shutIn, {from: 'a1', to: 'a8'}).words).toBe('rook to a8, checkmate');
+  });
+});
+
+describe('a move in the formal wording', () => {
+  const formally = (placed: Placement, move: Move): string => scoreSheet.written(placed, move).formal;
+
+  test('should name the file and count the rank from White’s side', () => {
+    expect(formally(new Map([['g1', {side: 'white', kind: 'knight'}]]), {from: 'g1', to: 'f3'}))
+      .toBe('Knight to King’s Bishop three');
+  });
+
+  test('should count the rank from Black’s side when Black moves', () => {
+    expect(formally(new Map([['e7', {side: 'black', kind: 'pawn'}]]), {from: 'e7', to: 'e5'})).toBe('Pawn to King four');
+  });
+
+  test('should name the piece taken in place of the square', () => {
+    const placed: Placement = new Map([
+      ['f3', {side: 'white', kind: 'knight'}],
+      ['e5', {side: 'black', kind: 'pawn'}]
+    ]);
+
+    expect(formally(placed, {from: 'f3', to: 'e5'})).toBe('Knight takes Pawn');
+  });
+
+  test('should end with check', () => {
+    const placed: Placement = new Map([
+      ['a1', {side: 'white', kind: 'rook'}],
+      ['e8', {side: 'black', kind: 'king'}]
+    ]);
+
+    expect(formally(placed, {from: 'a1', to: 'e1'})).toBe('Rook to King one, check');
+  });
+
+  test('should end with checkmate', () => {
+    const placed: Placement = new Map([
+      ['a1', {side: 'white', kind: 'rook'}],
+      ['h8', {side: 'black', kind: 'king'}],
+      ['g7', {side: 'black', kind: 'pawn'}],
+      ['h7', {side: 'black', kind: 'pawn'}]
+    ]);
+
+    expect(formally(placed, {from: 'a1', to: 'a8'})).toBe('Rook to Queen’s Rook eight, checkmate');
+  });
+
+  test('should name the King’s side when the king castles there', () => {
+    const placed: Placement = new Map([['e1', {side: 'white', kind: 'king'}], ['h1', {side: 'white', kind: 'rook'}]]);
+
+    expect(formally(placed, {from: 'e1', to: 'g1'})).toBe('Castles on the King’s side');
+  });
+
+  test('should name the Queen’s side when the king castles there', () => {
+    const placed: Placement = new Map([['e8', {side: 'black', kind: 'king'}], ['a8', {side: 'black', kind: 'rook'}]]);
+
+    expect(formally(placed, {from: 'e8', to: 'c8'})).toBe('Castles on the Queen’s side');
+  });
+
+  test('should name the piece a pawn becomes', () => {
+    expect(formally(new Map([['b7', {side: 'white', kind: 'pawn'}]]), {from: 'b7', to: 'b8', becomes: 'queen'}))
+      .toBe('Pawn to Queen’s Knight eight, becoming a Queen');
+  });
+
+  test('should count Black’s last row as eight when Black’s pawn reaches it', () => {
+    expect(formally(new Map([['b2', {side: 'black', kind: 'pawn'}]]), {from: 'b2', to: 'b1', becomes: 'queen'}))
+      .toBe('Pawn to Queen’s Knight eight, becoming a Queen');
+  });
+
+  test('should name the piece a pawn becomes after the piece it takes', () => {
+    const placed: Placement = new Map([['b7', {side: 'white', kind: 'pawn'}], ['c8', {side: 'black', kind: 'bishop'}]]);
+
+    expect(formally(placed, {from: 'b7', to: 'c8', becomes: 'rook'})).toBe('Pawn takes Bishop, becoming a Rook');
+  });
+
+  test('should say that a pawn takes in passing', () => {
+    const placed: Placement = new Map([['e5', {side: 'white', kind: 'pawn'}], ['d5', {side: 'black', kind: 'pawn'}]]);
+
+    expect(formally(placed, {from: 'e5', to: 'd6'})).toBe('Pawn takes Pawn in passing');
   });
 });
