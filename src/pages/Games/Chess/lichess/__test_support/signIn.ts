@@ -58,6 +58,14 @@ const keepsThePlayerWaiting = (): void =>
     return new HttpResponse(null);
   }));
 
+const keepsTheNameBack = (): void => {
+  answers();
+  server.use(http.get(`${environment.lichessDomain}/api/account`, async () => {
+    await delay('infinite');
+    return new HttpResponse(null);
+  }));
+};
+
 const isOutOfReach = (): void =>
   server.use(http.post(`${environment.lichessDomain}/api/token`, () => HttpResponse.error()));
 
@@ -126,7 +134,7 @@ const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
 export const signIn = {
-  gamesAt, keepsNothing, keepsOnlyForTheTab, answers, answersWith, keepsThePlayerWaiting,
+  gamesAt, keepsNothing, keepsOnlyForTheTab, answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
   isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack,
   signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab,
   opensTheAccount,
