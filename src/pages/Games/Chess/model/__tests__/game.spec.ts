@@ -642,6 +642,56 @@ describe('too few pieces to give checkmate', () => {
   });
 });
 
+describe('fifty moves each without a capture or a pawn move', () => {
+  const whiteKnight: readonly Square[] = ['b1', 'a3', 'c4', 'b6', 'a4', 'c3'];
+  const blackKnight: readonly Square[] = ['g8', 'h6', 'g4', 'e5', 'g6', 'f4', 'h5', 'f6'];
+
+  const nextOn = (round: readonly Square[], at: number): readonly Square[] =>
+    [round[at % round.length], round[(at + 1) % round.length]];
+
+  const knightsMoved = (played: Game, times: number): Game => pressedIn(
+    played, ...Array.from({length: times}, (_, at) => [...nextOn(whiteKnight, at), ...nextOn(blackKnight, at)]).flat()
+  );
+
+  const blackToMakeTheFiftieth = pressedIn(knightsMoved(game.start, 49), ...nextOn(whiteKnight, 49));
+  const fifty = 'Fifty moves have passed without a capture or a pawn move. The game is a draw.';
+
+  test('should let the game go on before Black makes the fiftieth', () => {
+    expect(game.read(blackToMakeTheFiftieth).said()).toBe('Black to move');
+  });
+
+  test('should end the game when Black makes the fiftieth', () => {
+    expect(game.read(pressedIn(blackToMakeTheFiftieth, ...nextOn(blackKnight, 49))).said()).toBe(fifty);
+  });
+
+  test('should start the count again when a pawn moves', () => {
+    const aPawnMoved = pressedIn(blackToMakeTheFiftieth, 'a7', 'a6');
+
+    expect(game.read(aPawnMoved).said()).toBe('White to move');
+    expect(game.read(pressedIn(aPawnMoved, 'c4', 'b6')).said()).toBe('Black to move');
+  });
+
+  test('should start the count again when a piece is taken', () => {
+    const blackThenWhite = Array.from(
+      {length: 47}, (_, at) => [...nextOn(blackKnight, at), ...nextOn(whiteKnight, at)]
+    );
+    const whiteToMakeTheFiftieth = pressedIn(
+      game.start, 'h2', 'h3', ...blackThenWhite.flat(),
+      ...nextOn(blackKnight, 47), 'c3', 'd5', ...nextOn(blackKnight, 48), 'd5', 'b6', ...nextOn(blackKnight, 49)
+    );
+
+    expect(game.read(pressedIn(whiteToMakeTheFiftieth, 'b6', 'c4')).said()).toBe(fifty);
+    expect(game.read(pressedIn(whiteToMakeTheFiftieth, 'b6', 'd7')).said()).toBe('Black to move');
+  });
+
+  test('should count from the last pawn move, not from the first move', () => {
+    const afterAPawnEach = pressedIn(game.start, 'h2', 'h3', 'a7', 'a6');
+
+    expect(game.read(knightsMoved(afterAPawnEach, 49)).said()).toBe('White to move');
+    expect(game.read(knightsMoved(afterAPawnEach, 50)).said()).toBe(fifty);
+  });
+});
+
 describe('a pawn that reaches the last row', () => {
   const oneStepAway = pressedIn(game.start,
     'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6');
