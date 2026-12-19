@@ -1,4 +1,5 @@
 import {delay, http, HttpResponse} from 'msw';
+import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {account} from '../account';
 
@@ -140,5 +141,26 @@ describe('the player’s Lichess account', () => {
     await account.signOut(lichess, ['one', 'two']).value;
 
     expect(told).toEqual(['asked Bearer one', 'answered Bearer one', 'asked Bearer two', 'answered Bearer two']);
+  });
+
+  describe('when Lichess never answers', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    test('should still ask for the second access to be taken away before the player leaves', async () => {
+      const told: string[] = [];
+      server.use(http.delete(`${lichess}/api/token`, async ({request}) => {
+        told.push(String(request.headers.get('authorization')));
+        await delay('infinite');
+        return new HttpResponse(null);
+      }));
+      heldClock.hold();
+
+      account.signOutToLeave(lichess, ['one', 'two']);
+      await heldClock.moves(2000);
+
+      await vi.waitFor(() => expect(told).toEqual(['Bearer one', 'Bearer two']));
+    });
   });
 });
