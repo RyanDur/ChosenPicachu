@@ -316,7 +316,7 @@ test('two players read their first two moves as one row of the score sheet', asy
 
   await moves(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
 
-  const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '1.'})});
+  const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '1.', exact: true})});
   await expect(row.getByText('Nf3', {exact: true})).toBeVisible();
   await expect(row.getByText('e5', {exact: true})).toBeVisible();
 });
@@ -328,7 +328,7 @@ test('a player who takes a pawn reads the capture on the score sheet', async ({p
 
   await moves(game, /^f3,/, /^e5,/);
 
-  const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '2.'})});
+  const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '2.', exact: true})});
   await expect(row.getByText('Nxe5', {exact: true})).toBeVisible();
 });
 
