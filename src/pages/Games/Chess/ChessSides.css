@@ -2,6 +2,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  min-block-size: var(--base-x-2_5);
 }
 
 .chess-side {
