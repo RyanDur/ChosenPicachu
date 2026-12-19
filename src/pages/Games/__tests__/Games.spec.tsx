@@ -287,6 +287,20 @@ describe('the chess board', () => {
     expect(await chessBoard.nameOf('d5')).toBe('d5, white pawn');
   });
 
+  test('should say that Black is in check, on the page and on the king’s square', async () => {
+    render(<TestApp at={Paths.games}/>);
+    await chessBoard.press('e2');
+    await chessBoard.press('e4');
+    await chessBoard.press('f7');
+    await chessBoard.press('f6');
+    await chessBoard.press('d1');
+
+    await chessBoard.press('h5');
+
+    expect(await chessBoard.resultSaid('Check. Black to move')).toBeVisible();
+    expect(await chessBoard.nameOf('e8')).toBe('e8, black king, in check');
+  });
+
   test('should let go of a picked piece with Escape', async () => {
     render(<TestApp at={Paths.games}/>);
     await chessBoard.press('e2');

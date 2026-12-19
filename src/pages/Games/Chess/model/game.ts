@@ -3,6 +3,7 @@ import {unions} from '@components/unions';
 import {Square} from './squares';
 import {pieces, Side} from './pieces';
 import {Move, OnASquare, Placement, placement} from './placement';
+import {check} from './check';
 import {arbiter, GameStanding, Refusal} from './arbiter';
 
 type Resigned = {readonly type: 'resigned'; readonly side: Side};
@@ -21,7 +22,7 @@ type Happening =
 
 export type Offer = 'canMove' | 'canTake' | 'none';
 
-type OnTheBoard = OnASquare & {offer: () => Offer};
+type OnTheBoard = OnASquare & {offer: () => Offer; isInCheck: () => boolean};
 
 type Board = {readonly on: (square: Square) => OnTheBoard};
 
@@ -141,14 +142,22 @@ const offerFor = (standing: GameStanding, move: Move): Offer => {
 
 const boardOf = (played: Game): Board => {
   const standing = standingOf(played);
+  const attackedKing = check.kingUnderAttack(standing.placed, standing.turn);
   return {
     on: square => {
       const onTheSquare = placement.on(standing.placed, square);
       const offer = maybe(played.picked).map(from => offerFor(standing, {from, to: square})).orElse('none');
+      const isInCheck = attackedKing.map(king => king === square).orElse(false);
       return {
-        named: () => `${onTheSquare.named()}${played.picked === square ? ', picked up' : ''}${offerSaid[offer]}`,
+        named: () => [
+          onTheSquare.named(),
+          played.picked === square ? ', picked up' : '',
+          isInCheck ? ', in check' : '',
+          offerSaid[offer]
+        ].join(''),
         whenOccupied: onTheSquare.whenOccupied,
-        offer: () => offer
+        offer: () => offer,
+        isInCheck: () => isInCheck
       };
     }
   };
@@ -162,9 +171,11 @@ const endingSaid = (ending: Ending): string => unions.caseOf(ending, 'type', {
   drawn: (): string => 'The players agreed a draw.'
 });
 
+const checkSaid = (played: Game): string => check.isOn(placementOf(played), turn(played)) ? 'Check. ' : '';
+
 const said = (played: Game): string => maybe(played.ending)
   .map(endingSaid)
-  .orElse(`${pieces.sideNamed(turn(played))} to move`);
+  .orElse(`${checkSaid(played)}${pieces.sideNamed(turn(played))} to move`);
 
 const takingSaid = (played: Game, {to}: Move): string =>
   placement.pieceOn(placementAfter(played.moves.slice(0, -1)), to)

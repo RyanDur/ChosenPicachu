@@ -33,6 +33,7 @@
     position: relative;
     aspect-ratio: 1;
     container-type: inline-size;
+    isolation: isolate;
     min-inline-size: 0;
     padding: 0;
     margin: 0;
@@ -43,7 +44,8 @@
   }
 
   .open-to-move::after,
-  .open-to-take::after {
+  .open-to-take::after,
+  .king-in-check::after {
     content: '';
     position: absolute;
   }
@@ -53,6 +55,17 @@
   .open-to-take::after { inset: 0; }
 
   .open-to-take:focus-visible::after { inset: calc(var(--hairline-x-3) * 2); }
+
+  .king-in-check::after {
+    inset: 0;
+    z-index: -1;
+  }
+
+  .king-in-check:focus-visible::after { inset: calc(var(--hairline-x-3) * 2); }
+
+  .king-in-check.picked-ringed::after { inset: calc(var(--hairline-x-4) * 2); }
+
+  .king-in-check.picked-ringed:focus-visible::after { inset: calc(var(--hairline-x-3) * 2 + var(--hairline-x-4)); }
 
   .slid-in {
     animation: slide-in-from-the-square-left var(--piece-slide-duration) ease;

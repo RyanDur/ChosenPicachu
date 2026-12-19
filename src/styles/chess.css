@@ -14,6 +14,7 @@
   --ivory: rgb(246, 236, 212);
   --jade: rgb(47, 158, 131);
   --oxblood: rgb(125, 28, 33);
+  --carmine: rgb(198, 40, 40);
 
   --dark-square: var(--walnut);
   --dark-square-grain: var(--walnut-grain);
@@ -30,6 +31,7 @@
   --piece-edge: var(--ivory);
   --picked: var(--jade);
   --refusal-ink: var(--oxblood);
+  --check: var(--carmine);
   --piece-size: 75cqi;
   --light-square-wood: repeating-linear-gradient(88deg, rgb(from var(--white) r g b / 0.1) 0 3px,
     rgb(from var(--walnut) r g b / 0.07) 3px 7px, rgb(from var(--white) r g b / 0) 7px 13px),
@@ -103,6 +105,12 @@
   box-shadow: inset 0 0 0 7.4cqi var(--picked),
     inset 0 0 0 11.1cqi var(--white),
     inset 0 0 0 calc(11.1cqi + var(--hairline)) var(--board-frame);
+}
+
+.check-ringed::after {
+  box-shadow: inset 0 0 0 8cqi var(--check),
+    inset 0 0 0 11.7cqi var(--white),
+    inset 0 0 44cqi 15cqi rgb(from var(--check) r g b / 0.8);
 }
 
 .wood-focus-ringed:focus-visible {
