@@ -1,6 +1,6 @@
-import {expect, Locator} from '@playwright/test';
+import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {openAChessGame} from './__test_support';
+import {boxOf, openAChessGame, pressTab} from './__test_support';
 
 const startAgainChosen = async (game: Locator): Promise<void> => {
   await game.getByRole('button', {name: 'Game', exact: true}).click();
@@ -359,4 +359,58 @@ test('a player takes back a pawn’s move to the last row, and is back on the pa
   await page.keyboard.press('Escape');
   await expect(pawn).toBeFocused();
   await expect(game.getByRole('paragraph').filter({hasText: /^White to move$/})).toBeVisible();
+});
+
+test.describe('a move in words', () => {
+  const inWords = 'Knight to King’s Bishop three';
+
+  const afterAKnightMove = async (page: Page): Promise<Locator> => {
+    await openAChessGame(page);
+    const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
+    await moves(game, /^g1,/, /^f3,/);
+    return game;
+  };
+
+  test('a player who points at a move reads it in words', async ({page}) => {
+    const game = await afterAKnightMove(page);
+
+    await game.getByRole('button', {name: 'knight to f3'}).hover();
+
+    await expect(game.getByText(inWords)).toBeVisible();
+  });
+
+  test('a player who reaches a move with the keyboard reads it in words, and Escape puts them away', async ({page}) => {
+    const game = await afterAKnightMove(page);
+    await game.getByRole('button', {name: 'Game', exact: true}).focus();
+    await pressTab(page);
+    await expect(game.getByText(inWords)).toBeVisible();
+
+    await page.keyboard.press('Escape');
+
+    await expect(game.getByText(inWords)).toBeHidden();
+    await expect(game.getByRole('button', {name: 'knight to f3'})).toBeFocused();
+  });
+
+  test('a player who taps a move on a phone reads it in words until they tap elsewhere', {tag: '@iPhone'}, async ({page}) => {
+    const game = await afterAKnightMove(page);
+    await game.getByRole('button', {name: 'knight to f3'}).tap();
+    await expect(game.getByText(inWords)).toBeVisible();
+
+    await game.getByRole('heading', {name: 'Moves'}).tap();
+
+    await expect(game.getByText(inWords)).toBeHidden();
+  });
+
+  test('the Game menu stays open while the mouse crosses a move', async ({page}) => {
+    await page.clock.install();
+    const game = await afterAKnightMove(page);
+    await game.getByRole('button', {name: 'Game', exact: true}).click();
+    const {x, y, width, height} = await boxOf(game.getByRole('button', {name: 'knight to f3'}));
+
+    await page.mouse.move(x + width / 2, y + height / 2);
+    await page.clock.runFor(1000);
+
+    await expect(game.getByText(inWords)).toBeHidden();
+    await expect(game.getByRole('list', {name: 'Game'})).toBeVisible();
+  });
 });

@@ -1,6 +1,24 @@
 .played-move {
+  --approach-anchor: --approach-unset;
   --beyond-the-words: calc(var(--base-x-0_75) * -1);
 
+  anchor-name: var(--approach-anchor);
   margin: calc(var(--hairline-x-2) * -1) var(--beyond-the-words);
   padding: var(--hairline-x-2) var(--base-x-0_75);
+  text-align: start;
+
+  @media (pointer: coarse) { margin-block: 0; }
+}
+
+.move-in-words {
+  --approach-anchor: --approach-unset;
+
+  inset: auto;
+  margin: var(--hairline-x-4) 0;
+  padding: var(--base-x-0_5) var(--base);
+  position-anchor: var(--approach-anchor);
+  position-area: var(--words-beside, block-start) var(--words-along, span-inline-end);
+  position-try-fallbacks: flip-block, flip-inline;
+  white-space: nowrap;
+  pointer-events: none;
 }

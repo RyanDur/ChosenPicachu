@@ -323,6 +323,57 @@ describe('the moves from the keyboard', () => {
   });
 });
 
+describe('a move in words', () => {
+  const inWords = 'Knight to King’s Bishop three';
+
+  const afterAKnightMove = async (): Promise<void> => {
+    openAChessGame();
+    for (const square of ['g1', 'f3']) await chessBoard.press(square);
+  };
+
+  test('should stay hidden until a player asks', async () => {
+    await afterAKnightMove();
+
+    expect(await chessBoard.wordsOfTheMove(inWords)).not.toBeVisible();
+  });
+
+  test('should show while the mouse rests on the move', async () => {
+    await afterAKnightMove();
+
+    await chessBoard.pointAtMove('knight to f3');
+
+    const words = await chessBoard.wordsOfTheMove(inWords);
+    await waitFor(() => expect(words).toBeVisible());
+  });
+
+  test('should hide once the mouse leaves the move', async () => {
+    await afterAKnightMove();
+    await chessBoard.pointAtMove('knight to f3');
+    const words = await chessBoard.wordsOfTheMove(inWords);
+    await waitFor(() => expect(words).toBeVisible());
+
+    await chessBoard.pointAwayFromMove('knight to f3');
+
+    expect(words).not.toBeVisible();
+  });
+
+  test('should show when the keyboard reaches the move', async () => {
+    await afterAKnightMove();
+
+    await chessBoard.tabIntoTheMoves();
+
+    expect(await chessBoard.wordsOfTheMove(inWords)).toBeVisible();
+  });
+
+  test('should show when the move is pressed', async () => {
+    await afterAKnightMove();
+
+    await chessBoard.pressMove('knight to f3');
+
+    expect(await chessBoard.wordsOfTheMove(inWords)).toBeVisible();
+  });
+});
+
 describe('the chess board', () => {
   test('should name each of its sixty-four squares, a to h down and 1 to 8 across, with what stands on it', async () => {
     openAChessGame();

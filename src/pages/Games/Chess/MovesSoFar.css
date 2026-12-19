@@ -29,5 +29,15 @@
 
   .move-number { inline-size: 1%; }
 
-  .move-written { inline-size: 50%; }
+  .move-written {
+    inline-size: 50%;
+
+    @media (pointer: coarse) { padding-block: 0; }
+  }
+
+  .moves-listed > :first-child { --words-beside: block-end; }
+
+  .move-written + .move-written { --words-along: span-inline-start; }
 }
+
+.moves-card-head:has(:popover-open) + .moves-so-far .moves-listed { pointer-events: none; }

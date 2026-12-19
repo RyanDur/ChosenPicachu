@@ -117,6 +117,14 @@ const tabIntoTheMoves = async (): Promise<void> => {
   await userEvent.tab();
 };
 
+const pointAtMove = async (name: string): Promise<void> => userEvent.hover(await playedMove(name));
+
+const pointAwayFromMove = async (name: string): Promise<void> => userEvent.unhover(await playedMove(name));
+
+const pressMove = async (name: string): Promise<void> => userEvent.click(await playedMove(name));
+
+const wordsOfTheMove = async (words: string): Promise<HTMLElement> => within(await movesCard()).getByText(words);
+
 const focusIsInTheMoves = async (): Promise<boolean> =>
   within(await movesCard()).getByRole('region', {name: 'Moves so far'}).contains(document.activeElement);
 
@@ -164,6 +172,7 @@ export const chessBoard = {
   turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
   menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, reasonIfAny, questionIfAny, question, answer,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
-  bringThePositionUpThreeTimes, claimIfAny, playedMove, focusIsInTheMoves, tabIntoTheMoves, moveKey,
+  bringThePositionUpThreeTimes, claimIfAny, playedMove, focusIsInTheMoves, tabIntoTheMoves, moveKey, pointAtMove,
+  pointAwayFromMove, pressMove, wordsOfTheMove,
   tabInto, step, stepHolding, enter, escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };

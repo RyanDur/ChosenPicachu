@@ -38,19 +38,19 @@ export const MovesSoFar: FC = () => {
           <th scope="col" className="moves-head card club-ruled-below caption">Black</th>
         </tr>
       </thead>
-      <tbody onKeyDown={keyPressed}>
+      <tbody className="moves-listed" onKeyDown={keyPressed}>
         {rows.map(({moveNumber, white, black}, row) => {
           const whiteAt = row * 2;
           const blackAt = whiteAt + 1;
           return <tr key={moveNumber}>
             <th scope="row" className="move-number muted-ink">{moveNumber}</th>
-            <td className="move-written">
-              <PlayedMove aria-label={white.words} tabIndex={stop === whiteAt ? 0 : -1}
-                onFocus={() => setStop(whiteAt)}>{white.notation}</PlayedMove>
+            <td className="move-written" onFocus={() => setStop(whiteAt)}>
+              <PlayedMove aria-label={white.words} title={white.formal}
+                tabIndex={stop === whiteAt ? 0 : -1}>{white.notation}</PlayedMove>
             </td>
-            <td className="move-written">
-              {black && <PlayedMove aria-label={black.words} tabIndex={stop === blackAt ? 0 : -1}
-                onFocus={() => setStop(blackAt)}>{black.notation}</PlayedMove>}
+            <td className="move-written" onFocus={() => setStop(blackAt)}>
+              {black && <PlayedMove aria-label={black.words} title={black.formal}
+                tabIndex={stop === blackAt ? 0 : -1}>{black.notation}</PlayedMove>}
             </td>
           </tr>;
         })}
