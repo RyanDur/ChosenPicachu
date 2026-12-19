@@ -1,6 +1,7 @@
 .chess-club {
   container: chess-club / inline-size;
   inline-size: 100%;
+  overflow-x: clip;
   padding-block-end: var(--base-x-2);
 
   .chess-club-head {
