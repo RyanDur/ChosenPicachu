@@ -52,7 +52,7 @@ export const ChessBoard: FC = () => {
           event.currentTarget.focus();
         }}>
         {onTheSquare.whenOccupied(piece =>
-          // a piece can take the one that just slid in, and only a new element slides again
+          // CSS starts an animation when an element arrives
           <span key={piece.side} className={classes.of('chess-piece chess-type', sideLook[piece.side], slide.className())}
             style={slide.startingPlace()} aria-hidden="true">
             {pieces.glyphOf(piece.kind)}
