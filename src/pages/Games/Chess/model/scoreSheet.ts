@@ -72,9 +72,6 @@ const fileOf = ([file]: Square): string => file;
 
 const rankOf = ([, rank]: Square): string => rank;
 
-const takesInPassing = (placed: Placement, move: Move): boolean =>
-  placement.takenInPassing(placed, move).map(() => true).orElse(false);
-
 const kindTaken = (placed: Placement, move: Move): Maybe<Kind> =>
   placement.pieceOn(placed, move.to)
     .or(() => placement.takenInPassing(placed, move).mBind(square => placement.pieceOn(placed, square)))
@@ -115,7 +112,7 @@ const threatAfter = (placed: Placement, {side}: Piece, move: Move): Maybe<Threat
 const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => {
   const others = likePiecesFor(asIfItMovedOne(placed, move), piece, move);
   const taken = kindTaken(placed, move);
-  const inPassing = takesInPassing(placed, move);
+  const inPassing = placement.takesInPassing(placed, move);
   return {
     ...move,
     ...piece,
