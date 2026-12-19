@@ -103,15 +103,6 @@
     inset 0 0 0 calc(11.1cqi + var(--hairline)) var(--board-frame);
 }
 
-@media (forced-colors: active) {
-  .move-dotted::after,
-  .take-ringed::after {
-    --picked: var(--highlight);
-
-    forced-color-adjust: none;
-  }
-}
-
 .wood-focus-ringed:focus-visible {
   outline: var(--hairline-x-4) solid var(--white);
   outline-offset: calc(var(--hairline-x-4) * -1);
