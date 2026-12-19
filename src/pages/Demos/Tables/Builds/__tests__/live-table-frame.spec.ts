@@ -3,7 +3,7 @@ import {environment} from '@transport';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {feedIsSubscribed} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
-import {broadcast, Feed, hangUp, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {broadcast, Feed, hangUp, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
 import liveHtml from '../LiveTable/Vanilla/live-table.html?raw';
 import {liveFill} from '../LiveTable/Vanilla';
 import {stillTable} from '../__test_support/still-table';
@@ -28,6 +28,11 @@ const aTradeIsCounted = async (feed: Feed): Promise<void> => {
 };
 
 describe('the live frame', () => {
+  afterEach(() => {
+    document.body.innerHTML = '';
+    hangUpEveryFeed();
+  });
+
   test('stands in a region named for it', async () => {
     tradeHistoryKeepsQuiet();
     await standStreaming();
