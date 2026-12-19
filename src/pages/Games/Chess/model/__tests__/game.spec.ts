@@ -250,6 +250,11 @@ describe('a game that has ended', () => {
 });
 
 describe('letting go', () => {
+  test('should leave the last move heard as it was', () => {
+    expect(game.heard(game.reduce(pressedIn(game.start, 'e2', 'e4', 'e7'), game.letGo())))
+      .toBe('White pawn, e2 to e4. Black to move');
+  });
+
   test('should drop the pick', () => {
     expect(game.reduce(pressedIn(game.start, 'e2'), game.letGo()).picked).toBeUndefined();
   });
@@ -262,5 +267,90 @@ describe('letting go', () => {
     const moved = pressedIn(game.start, 'e2', 'e4');
 
     expect(game.reduce(moved, game.letGo())).toBe(moved);
+  });
+});
+
+describe('a press that is turned away', () => {
+  const reason = 'That piece is Black’s, and it is White’s move.';
+  const turnedAway = pressedIn(game.start, 'e7');
+
+  test('should give its reason', () => {
+    expect(game.reason(turnedAway)).toBe(reason);
+  });
+
+  test('should be heard as its reason alone', () => {
+    expect(game.heard(turnedAway)).toBe(reason);
+  });
+
+  test('should leave the turn said as it was', () => {
+    expect(game.said(turnedAway)).toBe('White to move');
+  });
+
+  test('should put the reader’s place on the pressed square', () => {
+    expect(turnedAway.place).toBe('e7');
+  });
+
+  test('should leave the board as it was', () => {
+    expect(game.placement(turnedAway)).toEqual(placement.starting);
+  });
+
+  test('should keep a held piece from a move the arbiter refuses', () => {
+    const holdingBlack: Game = {...game.start, picked: 'e7'};
+
+    const refused = pressedIn(holdingBlack, 'e5');
+
+    expect([game.reason(refused), refused.picked, refused.moves]).toEqual([reason, 'e7', []]);
+  });
+
+  test('should keep its reason while the reader moves about', () => {
+    expect(game.reason(game.reduce(turnedAway, game.placeMoved('e6')))).toBe(reason);
+  });
+
+  test('should keep its reason when an empty square is pressed with nothing picked', () => {
+    expect(game.reason(pressedIn(turnedAway, 'e4'))).toBe(reason);
+  });
+
+  test('should have no reason left once a piece is picked up', () => {
+    expect(game.reason(pressedIn(turnedAway, 'e2'))).toBe('');
+  });
+
+  test('should be heard no more once a piece is picked up', () => {
+    expect(game.heard(pressedIn(turnedAway, 'e2'))).toBe('');
+  });
+
+  test('should not bring the last move back to be heard again', () => {
+    expect(game.heard(pressedIn(game.start, 'e2', 'e4', 'd2', 'd7'))).toBe('');
+  });
+
+  test('should have no reason left once the player lets go', () => {
+    expect(game.reason(game.reduce(turnedAway, game.letGo()))).toBe('');
+  });
+
+  test('should have no reason left once the game ends', () => {
+    expect(game.reason(game.reduce(turnedAway, game.drawAgreed()))).toBe('');
+  });
+
+  test('should have no reason left once the game starts again', () => {
+    expect(game.reason(game.reduce(turnedAway, game.startedAgain()))).toBe('');
+  });
+
+  test('should give way to the next move', () => {
+    expect(game.heard(pressedIn(turnedAway, 'e2', 'e4'))).toBe('White pawn, e2 to e4. Black to move');
+  });
+});
+
+describe('a press once the game has ended', () => {
+  const drawn = game.reduce(game.start, game.drawAgreed());
+
+  test('should be turned away on a piece because the game is over', () => {
+    expect(game.reason(pressedIn(drawn, 'e2'))).toBe('The game is over, so no piece can move.');
+  });
+
+  test('should be turned away on an empty square too', () => {
+    expect(game.reason(pressedIn(drawn, 'e4'))).toBe('The game is over, so no piece can move.');
+  });
+
+  test('should leave the result said', () => {
+    expect(game.said(pressedIn(drawn, 'e2'))).toBe('The players agreed a draw.');
   });
 });

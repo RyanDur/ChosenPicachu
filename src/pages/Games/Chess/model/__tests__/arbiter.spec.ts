@@ -1,0 +1,59 @@
+import {Result} from '@ryandur/sand';
+import {arbiter, Refusal, Standing} from '../arbiter';
+import {placement} from '../placement';
+
+const whiteToMove: Standing = {placed: placement.starting, turn: 'white', over: false};
+const blackToMove: Standing = {...whiteToMove, turn: 'black'};
+const over: Standing = {...whiteToMove, over: true};
+
+const refusalOf = <Allowed>(judged: Result<Allowed, Refusal>): Refusal | 'allowed' =>
+  judged.either((): Refusal | 'allowed' => 'allowed', refusal => refusal);
+
+describe('picking a piece up', () => {
+  test('should be allowed for the side to move', () => {
+    expect(arbiter.pickUp(whiteToMove, 'e2').orNull()).toBe('e2');
+  });
+
+  test('should be refused for the other side’s piece, naming its side', () => {
+    expect(refusalOf(arbiter.pickUp(blackToMove, 'e2'))).toEqual({type: 'otherSidesPiece', side: 'white'});
+  });
+
+  test('should be refused once the game is over', () => {
+    expect(refusalOf(arbiter.pickUp(over, 'e2'))).toEqual({type: 'gameOver'});
+  });
+
+  test('should say that the game is over before it says whose piece it is', () => {
+    expect(refusalOf(arbiter.pickUp(over, 'e7'))).toEqual({type: 'gameOver'});
+  });
+});
+
+describe('a proposed move', () => {
+  test('should be allowed for the side to move', () => {
+    expect(arbiter.judge(whiteToMove, {from: 'e2', to: 'e4'}).orNull()).toEqual({from: 'e2', to: 'e4'});
+  });
+
+  test('should be refused for the other side’s piece', () => {
+    expect(refusalOf(arbiter.judge(whiteToMove, {from: 'e7', to: 'e5'})))
+      .toEqual({type: 'otherSidesPiece', side: 'black'});
+  });
+
+  test('should be refused once the game is over', () => {
+    expect(refusalOf(arbiter.judge(over, {from: 'e2', to: 'e4'}))).toEqual({type: 'gameOver'});
+  });
+});
+
+describe('the reason for a refusal', () => {
+  test('should say that a piece is White’s on Black’s move', () => {
+    expect(arbiter.reasonFor({type: 'otherSidesPiece', side: 'white'}))
+      .toBe('That piece is White’s, and it is Black’s move.');
+  });
+
+  test('should say that a piece is Black’s on White’s move', () => {
+    expect(arbiter.reasonFor({type: 'otherSidesPiece', side: 'black'}))
+      .toBe('That piece is Black’s, and it is White’s move.');
+  });
+
+  test('should say that no piece can move once the game is over', () => {
+    expect(arbiter.reasonFor({type: 'gameOver'})).toBe('The game is over, so no piece can move.');
+  });
+});
