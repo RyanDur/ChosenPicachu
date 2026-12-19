@@ -74,6 +74,32 @@ describe('the chess dashboard', () => {
     expect(finished).not.toHaveTextContent('to move');
   });
 
+  test('should say how a finished game ended', async () => {
+    keptGames.writeTo(window, {...afterOneMove, ending: {type: 'resigned', side: 'black'}});
+    open();
+
+    const [finished] = await chessDashboard.cards();
+
+    expect(finished).toHaveTextContent('Black resigned. White wins.');
+  });
+
+  test('should tag a game played at this screen as local', async () => {
+    keptGames.writeTo(window, afterOneMove);
+    open();
+
+    expect(await chessDashboard.tagsOfTheFirst()).toEqual(['local']);
+  });
+
+  test('should open a finished game to look at, with no piece to pick up', async () => {
+    keptGames.writeTo(window, {...afterOneMove, ending: {type: 'resigned', side: 'black'}});
+    open();
+
+    await chessDashboard.viewsTheFirst();
+    await chessBoard.press('e4');
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+  });
+
   test('should bring the players back to a game as it stood', async () => {
     keptGames.writeTo(window, afterOneMove);
     open();

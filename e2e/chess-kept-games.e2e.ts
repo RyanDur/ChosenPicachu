@@ -4,7 +4,8 @@ import {openAChessGame, pressTab, siteFrame} from './__test_support';
 
 const board = (page: Page) => page.getByRole('group', {name: 'The board'});
 
-const kept = (page: Page) => page.getByRole('list', {name: 'Boards'}).getByRole('listitem');
+const kept = (page: Page) => page.getByRole('list', {name: 'Boards'}).getByRole('listitem')
+  .filter({has: page.getByRole('heading')});
 
 const openTheDashboard = async (page: Page): Promise<void> => {
   await page.goto('games/');
@@ -132,4 +133,20 @@ test('players who go back to the dashboard from the menu land on its Play headin
 
   await expect(page.getByRole('heading', {name: 'Play', exact: true})).toBeFocused();
   await expect(kept(page)).toContainText(['1 move played.']);
+});
+
+test('players who play again find the finished game kept, and open it to look at', async ({page}) => {
+  await openAChessGame(page);
+  await whiteOpens(page);
+  await page.getByRole('button', {name: 'Game', exact: true}).click();
+  await page.getByRole('button', {name: 'Black resigns'}).click();
+  await page.getByRole('button', {name: 'Game', exact: true}).click();
+  await page.getByRole('link', {name: 'Play again'}).click();
+  await expect(board(page).getByRole('button', {name: 'e2, white pawn', exact: true})).toBeVisible();
+
+  await openTheDashboard(page);
+  await expect(kept(page)).toContainText(['Black resigned. White wins.']);
+  await kept(page).getByRole('link', {name: 'View'}).click();
+
+  await expect(board(page).getByRole('button', {name: 'e4, white pawn', exact: true})).toBeVisible();
 });

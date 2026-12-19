@@ -92,6 +92,28 @@ describe('keeping a chess game', () => {
     expect(await chessDashboard.pictures()).toEqual(['The board after 1 move']);
   });
 
+  test('should keep a finished game when the players play again', async () => {
+    openAChessGame();
+    await whitePlays();
+    await chessBoard.chooseFromTheMenu('Black resigns');
+
+    await chessBoard.followFromTheMenu('Play again');
+    await whitePlays();
+
+    expect(kept().map(({ending}) => ending?.type)).toEqual([undefined, 'resigned']);
+  });
+
+  test('should set the board up again when the players play again and nothing is kept', async () => {
+    openWithStorageBlocked();
+    await whitePlays();
+    await chessBoard.chooseFromTheMenu('Black resigns');
+
+    await chessBoard.followFromTheMenu('Play again');
+
+    expect(await chessBoard.turnSaid()).toBe('White to move');
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
+  });
+
   test('should say beside the board that a blocked browser does not keep the game', async () => {
     openWithStorageBlocked();
 
