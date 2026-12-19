@@ -96,8 +96,10 @@ const questionIfAny = (): HTMLElement | null => screen.queryByRole('dialog', {na
 
 const question = (): HTMLElement => screen.getByRole('dialog', {name: 'Start again?'});
 
+const answers = (): HTMLElement => within(question()).getByRole('group', {name: 'Keep playing or start again'});
+
 const answer = async (choice: 'Keep playing' | 'Start again'): Promise<void> =>
-  userEvent.click(within(question()).getByRole('button', {name: choice}));
+  userEvent.click(within(answers()).getByRole('button', {name: choice}));
 
 const tabOut = (): Promise<void> => userEvent.tab();
 
