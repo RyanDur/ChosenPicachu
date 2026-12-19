@@ -5,7 +5,7 @@ const playHeading = 'chess-play';
 
 const gameRegion = 'chess-game';
 
-export const gamePlaces = {
+export const chessPlaces = {
   boardParam: {'games-board': schema.string},
   newGame: 'new',
   playHeading,

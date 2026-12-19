@@ -4,7 +4,7 @@ import {CarriedLink} from '@navigation/carried-link';
 import {game, pieces} from './model';
 import {useChessGame} from './Context';
 import {BoardPicture} from './BoardPicture';
-import {gamePlaces} from './gamePlaces';
+import {chessPlaces} from './chessPlaces';
 import {movesCounted} from './movesCounted';
 import {toMoveLook} from './toMoveLook';
 
@@ -25,6 +25,6 @@ export const KeptBoard: FC<{id: string}> = ({id}) => {
     <p className="caption" id={movesPlayedId}>{movesCounted.said(played.moves)} played.</p>
     <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
       ended ? 'card hairline-outline attentive' : 'club-pressable bold')}
-    to={gamePlaces.toGame(id)} aria-describedby={`${standingId} ${movesPlayedId}`}>{ended ? 'View' : 'Continue'}</CarriedLink>
+    to={chessPlaces.toGame(id)} aria-describedby={`${standingId} ${movesPlayedId}`}>{ended ? 'View' : 'Continue'}</CarriedLink>
   </li>;
 };

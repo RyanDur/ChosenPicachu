@@ -3,14 +3,14 @@ import {KeptGamesContext, useKeptGames} from './kept';
 import {ChessGameContext} from './Context';
 import {ChessDashboard} from './ChessDashboard';
 import {ChessGame} from './ChessGame';
-import {gamePlaces} from './gamePlaces';
+import {chessPlaces} from './chessPlaces';
 import {useBoardAsked} from './useBoardAsked';
 import './ChessClub.css';
 
 const ChessRoom: FC = () => {
   const {asked, id} = useBoardAsked();
   const {isKept} = useKeptGames();
-  const opens = asked === gamePlaces.newGame || isKept(asked);
+  const opens = asked === chessPlaces.newGame || isKept(asked);
   return opens ? <ChessGameContext key={id} id={id}><ChessGame/></ChessGameContext> : <ChessDashboard/>;
 };
 
