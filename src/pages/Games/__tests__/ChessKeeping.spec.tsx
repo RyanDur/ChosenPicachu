@@ -189,6 +189,17 @@ describe('keeping a chess game', () => {
     )).toBeVisible();
   });
 
+  test('should tell a screen reader how a game ended and then that the browser is full', async () => {
+    openAChessGame();
+    await whitePlays();
+    fillTheRoomLeft();
+
+    await chessBoard.chooseFromTheMenu('Black resigns');
+
+    expect(await chessBoard.heard()).toBe('Black resigned. White wins. ' +
+      'This browser has no more room, so moves from here on are not kept. You can play on.');
+  });
+
   test('should tell a screen reader once, after the first move that is not kept', async () => {
     openWithStorageBlocked();
 

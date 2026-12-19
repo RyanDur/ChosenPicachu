@@ -4,6 +4,7 @@ import {game} from '../model';
 import {useKeptGames} from '../kept';
 import {chessPlaces} from '../chessPlaces';
 import {openedGame} from '../openedGame';
+import {heardTogether} from './heardTogether';
 import {notKept} from './notKept';
 import {openGame} from './openGame';
 import {TheGame} from './theGame';
@@ -26,13 +27,16 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   useEffect(() => onPlayedElsewhere(id, kept => store.dispatch(game.playedElsewhere(kept))),
     [id, onPlayedElsewhere, store]);
 
-  const theGame = useMemo(() => ({
-    played: open.played,
-    movesWhenLastPlayedHere: open.movesWhenLastPlayedHere,
-    reading: game.read(open.played),
-    notKeptSaid: notKept.said(open, keptSoFar),
-    notKeptHeard: notKept.heard(open, keptSoFar),
-    dispatch: store.dispatch
-  }), [keptSoFar, open, store]);
+  const theGame = useMemo(() => {
+    const reading = game.read(open.played);
+    return {
+      played: open.played,
+      movesWhenLastPlayedHere: open.movesWhenLastPlayedHere,
+      reading,
+      notKeptSaid: notKept.said(open, keptSoFar),
+      heard: heardTogether(reading.heard(), notKept.heard(open, keptSoFar)),
+      dispatch: store.dispatch
+    };
+  }, [keptSoFar, open, store]);
   return <TheGame.Provider value={theGame}>{children}</TheGame.Provider>;
 };

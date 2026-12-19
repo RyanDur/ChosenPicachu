@@ -17,5 +17,5 @@ const said = (open: OpenGame, keptSoFar: boolean): string =>
 
 export const notKept = {
   said,
-  heard: (open: OpenGame, keptSoFar: boolean): string => open.newlyNotKept ? `. ${said(open, keptSoFar)}` : ''
+  heard: (open: OpenGame, keptSoFar: boolean): string => open.newlyNotKept ? said(open, keptSoFar) : ''
 };
