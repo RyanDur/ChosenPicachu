@@ -201,6 +201,21 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
       await expect(still.whatAScreenReaderSays).toHaveText('A screen reader says: last 15 minutes, change, -$4.02');
     });
 
+  test(`a reader of the still table in ${build} whose arrow presses outrun the page still ends on the last one`,
+    async ({page}) => {
+      const still = stillTables[world](page);
+      await still.open('sized');
+      await still.numberAt('last 5 minutes', 'trades').click();
+      await expect(still.whatAScreenReaderSays).toHaveText(/last 5 minutes, trades/);
+
+      await Promise.all([
+        'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowLeft'
+      ].map(key => page.keyboard.press(key)));
+
+      await expect(still.numberAt('this hour', 'sells')).toBeFocused();
+      await expect(still.whatAScreenReaderSays).toHaveText(/this hour, sells/);
+    });
+
   test(`a reader of the still table in ${build} who only tabs to a number is still asked for one, until they press Space`,
     async ({page}) => {
       const still = stillTables[world](page);
