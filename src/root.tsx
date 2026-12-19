@@ -4,7 +4,8 @@ import {FC, PropsWithChildren} from 'react';
 import './index.css';
 import './BasePage.css';
 import {environment} from '@transport';
-import {centeredMainLook, closedListings, Frame, Header, PageError, PageRenaming, usePushedLast} from '@page';
+import {Frame, PageRenaming} from '@frame';
+import {centeredMainLook, closedListings, Header, PageError, usePushedLast} from '@page';
 import {classes} from '@components';
 import {SiteProviders} from './SiteProviders';
 

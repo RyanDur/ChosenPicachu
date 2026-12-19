@@ -7,6 +7,7 @@
       "@banners": ["./src/banners"],
       "@banners/*": ["./src/banners/*"],
       "@feedback": ["./src/feedback"],
+      "@frame": ["./src/frame"],
       "@page": ["./src/page"],
       "@page-name": ["./src/page-name"],
       "@environment": ["./src/environment"],

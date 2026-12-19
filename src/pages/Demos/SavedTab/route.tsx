@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {TabAddresses, ToSavedTab} from '@page';
+import {TabAddresses, ToSavedTab} from '@frame';
 import {demoTab} from '../demo-tab';
 
 const demoTabAddress = (tab: string): string => demoTab.address(demoTab.topicOf(tab));
