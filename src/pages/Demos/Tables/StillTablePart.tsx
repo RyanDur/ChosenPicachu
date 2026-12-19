@@ -199,17 +199,19 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <Piece>
     <PieceCode><InkedLines label="CSS" lines={[
       ...carve.between(stillCss, '  .cell {', 'text-align: left;'), lines.plain('}'), lines.blank,
+      ...carve.between(stillCss, '.cell.numbers-lined-up {', '}'), lines.blank,
+      ...carve.between(stillCss, '.fancy-table .header-cell.numbers-lined-up {', '}'), lines.blank,
       ...carve.between(tableRoomCss, '.table-room {', '}'), lines.blank,
-      ...carve.between(stillCss, '@container table-room (width <= 700px)', '    }'), lines.plain('}')
+      ...carve.unit(stillCss, '@container table-room (width <= 700px)')
     ]}/></PieceCode>
     <PieceNote when="Never changes.">Where the words sit in each cell: the room around them, the height of the header
-      row, and the lookbacks against the start of their column. When the box that holds the table is 700px wide or
-      narrower, the cells keep less room. <Mdn path="Web/CSS/container"><code
-      className="monospaced">container</code></Mdn> gives that box a name, <code
-      className="monospaced">table-room</code>, and lets a rule ask its width. <Mdn path="Web/CSS/@container"><code
-      className="monospaced">@container</code></Mdn> is the rule that asks. A media query would ask the window
-      instead. In React the exhibit around the table wears the class, and in vanilla the frame’s body does, so the
-      table reads the same in either world.</PieceNote>
+      row, the lookbacks against the start of their column, and the numbers against the end of theirs, so their digits
+      line up. When the box that holds the table is 700px wide or narrower, the cells and the number headers keep less
+      room. <Mdn path="Web/CSS/container"><code className="monospaced">container</code></Mdn> gives that box a
+      name, <code className="monospaced">table-room</code>, and lets a rule ask its width. <Mdn
+      path="Web/CSS/@container"><code className="monospaced">@container</code></Mdn> is the rule that asks. A media
+      query would ask the window instead. In React the exhibit around the table wears the class, and in vanilla the
+      frame’s body does, so the table reads the same in either world.</PieceNote>
   </Piece>
 </AnnotatedListing>;
 
