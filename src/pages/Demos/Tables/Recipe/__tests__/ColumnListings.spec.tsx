@@ -81,6 +81,7 @@ describe('the code of the part Move a column', () => {
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/sortable.css', `${onGitHub}/components/DragSortableTable/sortable.css`],
       ['Builds/still-table.css', `${onGitHub}/pages/Demos/Tables/Builds/still-table.css`],
+      ['Tables/table-room.css', `${onGitHub}/pages/Demos/Tables/table-room.css`],
       ['Tables/ticking.css', `${onGitHub}/pages/Demos/Tables/ticking.css`]
     ]);
   });
@@ -116,6 +117,7 @@ describe('the code of the part Move a column', () => {
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/sortable.css', `${onGitHub}/components/DragSortableTable/sortable.css`],
       ['Builds/still-table.css', `${onGitHub}/pages/Demos/Tables/Builds/still-table.css`],
+      ['Tables/table-room.css', `${onGitHub}/pages/Demos/Tables/table-room.css`],
       ['Tables/ticking.css', `${onGitHub}/pages/Demos/Tables/ticking.css`],
       ['Vanilla/arranged-columns-table.html', `${onGitHub}/pages/Demos/Tables/Builds/ArrangedColumnsTable/Vanilla/arranged-columns-table.html`],
       ['styles/surface.css', `${onGitHub}/styles/surface.css`]

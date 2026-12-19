@@ -54,6 +54,7 @@ import frameHtml from '../Builds/ArrangedColumnsTable/Vanilla/arranged-columns-t
 import eagerSource from '../Frame/Vanilla/Eager.ts?sample';
 import carryPath from '../Frame/Vanilla/table/carry.ts?path';
 import stillCssPath from '../Builds/still-table.css?path';
+import tableRoomCssPath from '../table-room.css?path';
 import tickingCssPath from '../ticking.css?path';
 import surfaceCssPath from '../../../../styles/surface.css?path';
 import bootSource from '../Builds/ArrangedColumnsTable/Vanilla/boot.ts?sample';
@@ -339,12 +340,13 @@ const workingCode: Record<World, readonly string[]> = {
     tableStatePath, reducerPath, arrangedColumnsTableSource.path, inItsWorldPath, columnsKeptSource.path,
     columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath, orderTraversedSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
-    stillCssPath, tickingCssPath],
+    stillCssPath, tableRoomCssPath, tickingCssPath],
   vanilla: [...sharedCode.map(({path}) => path), eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, inItsWorldPath, tableFramePath,
     columnOrderHookPath, landedEntryPath, orderTraversedSource.path, readersChoicesPath,
     columnOrderPath, frameColumnsSource.path,
-    reportSource.path, sortableCss.path, stillCssPath, tickingCssPath, frameHtml.path, surfaceCssPath]
+    reportSource.path, sortableCss.path, stillCssPath, tableRoomCssPath, tickingCssPath, frameHtml.path,
+    surfaceCssPath]
 };
 
 export const ColumnListings: FC = () => {
