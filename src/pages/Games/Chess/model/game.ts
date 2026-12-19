@@ -56,8 +56,11 @@ const whatAPressDoes = (played: Game, square: Square): Change => {
   );
 };
 
-const reduce = (played: Game, action: GameAction): Game =>
-  changed(played, action.type === 'pressed' ? whatAPressDoes(played, action.square) : action);
+const reduce = (played: Game, action: GameAction): Game => changed(played, unions.caseOf(action, 'type', {
+  placeMoved: (moved): Change => moved,
+  pressed: ({square}): Change => whatAPressDoes(played, square),
+  letGo: (escaped): Change => escaped
+}));
 
 const on = (played: Game, square: Square): OnASquare => {
   const onTheSquare = position.on(positionOf(played), square);
