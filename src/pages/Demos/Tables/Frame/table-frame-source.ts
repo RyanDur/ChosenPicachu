@@ -1,7 +1,5 @@
-import {createContext} from 'react';
 import {Result} from '@ryandur/sand';
 import {Exchange} from '@pages/Demos/Market';
-import {liveFrame} from './live-frame';
 
 export type FrameSource = {
   title: string;
@@ -11,5 +9,3 @@ export type FrameSource = {
   ordersRows: boolean;
   resizesColumns: boolean;
 };
-
-export const TableFrameSource = createContext<FrameSource>(liveFrame);

@@ -3,7 +3,7 @@ import {useControls} from '../Controls';
 import {LiveTable, useLiveSnapshot} from './Builds/LiveTable';
 import {TableSnapshot} from './Builds/StillTable';
 import {liveTableFrame} from './Builds/LiveTable/Vanilla';
-import {HearsTheFrame, TableFrame, TableFrameSource, UntilTheFrameStands} from './Frame';
+import {HearsTheFrame, TableFrame, UntilTheFrameStands} from './Frame';
 import {TradePath} from './Recipe';
 import {dials} from '../ReaderSettings';
 import {TradesHeldByTheFrame} from './TradesHeldByTheFrame';
@@ -26,15 +26,13 @@ export const LiveTableInItsWorld: FC = () => dials.world(useControls().world, {
     </TableWindow>
     <TradesHeldSaid/>
   </TradesHeldByTheStore>,
-  vanilla: () => <TableFrameSource value={liveTableFrame}>
-    <HearsTheFrame>
-      <TradesHeldByTheFrame>
-        <TradePath/>
-        <TableWindow instruction={theTableIsMarked}>
-          <TableFrame><UntilTheFrameStands><LiveTable/></UntilTheFrameStands></TableFrame>
-        </TableWindow>
-        <TradesHeldSaid/>
-      </TradesHeldByTheFrame>
-    </HearsTheFrame>
-  </TableFrameSource>
+  vanilla: () => <HearsTheFrame>
+    <TradesHeldByTheFrame>
+      <TradePath/>
+      <TableWindow instruction={theTableIsMarked}>
+        <TableFrame build={liveTableFrame}><UntilTheFrameStands><LiveTable/></UntilTheFrameStands></TableFrame>
+      </TableWindow>
+      <TradesHeldSaid/>
+    </TradesHeldByTheFrame>
+  </HearsTheFrame>
 });

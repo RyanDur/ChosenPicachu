@@ -1,11 +1,11 @@
-import {FC, PropsWithChildren, useCallback, useContext, useEffect, useEffectEvent, useReducer} from 'react';
+import {FC, PropsWithChildren, useCallback, useEffect, useEffectEvent, useReducer} from 'react';
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useEnvironment} from '@environment';
 import {usePage} from '@page';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {tableFrame} from './table-frame';
-import {TableFrameSource} from './table-frame-source';
+import type {FrameSource} from './table-frame-source';
 import {TableFrameChange, tableFrameChange} from './table-frame-change';
 import {useFramedTableTold} from './useFramedTableTold';
 import {FrameStood} from './frame-stood';
@@ -48,10 +48,10 @@ const measured = (body: HTMLElement, dispatch: (change: TableFrameChange) => voi
   }
 };
 
-export const TableFrame: FC<PropsWithChildren> = ({children}) => {
+export const TableFrame: FC<PropsWithChildren<{build: FrameSource}>> = ({build, children}) => {
   const chosenForTheTable = useChosenForTheTable();
   const dispatchHeard = useFramedTableTold().dispatch;
-  const {title, assembled, movesColumns, movesRows, ordersRows, resizesColumns} = useContext(TableFrameSource);
+  const {title, assembled, movesColumns, movesRows, ordersRows, resizesColumns} = build;
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
   const [{frameMarkup, frame, body, height, waitingForTheFrame}, dispatch] =
