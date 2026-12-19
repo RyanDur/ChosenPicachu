@@ -226,12 +226,12 @@ describe('signing out of Lichess', () => {
     window.sessionStorage.clear();
   });
 
-  test('should say the sign-in ends with the tab', async () => {
+  test('should say the sign-in is for this tab only', async () => {
     await signIn.signsIn();
 
     await signIn.opensTheAccount();
 
-    expect(signIn.howLong()).toContain('as Ryan_D, until this tab closes.');
+    expect(signIn.howLong()).toContain('as Ryan_D, for this tab only.');
   });
 
   test('should say the sign-in is kept on this computer', async () => {
