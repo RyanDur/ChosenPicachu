@@ -11,9 +11,11 @@ const sittingDownAt = (visit: string): Sitting => ({visit, newGameId: crypto.ran
 
 export const useBoardAsked = (): BoardAsked => {
   const {'games-board': asked = ''} = useDecodedSearchParams(gamePlaces.boardParam);
-  const {key: visit} = useLocation();
-  const addressWrittenInPlace = useNavigationType() === NavigationType.Replace;
+  const {key: visit, hash} = useLocation();
+  const writtenInPlace = useNavigationType() === NavigationType.Replace;
   const [sitting, setSitting] = useState(() => sittingDownAt(visit));
-  if (sitting.visit !== visit) setSitting(addressWrittenInPlace ? {...sitting, visit} : sittingDownAt(visit));
+  if (gamePlaces.landsOnTheGame(hash) && sitting.visit !== visit) {
+    setSitting(writtenInPlace ? {...sitting, visit} : sittingDownAt(visit));
+  }
   return {asked, id: asked === gamePlaces.newGame ? sitting.newGameId : asked};
 };
