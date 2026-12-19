@@ -4,15 +4,14 @@
   --board-with-details: min(64rem, var(--board-down));
   --flank: 1fr;
   --spread: 0fr;
-  --card-track: 0px;
+  --board-tracks:
+    [board-start] minmax(0, var(--spread))
+    [middle-start] minmax(0, max-content)
+    [middle-end] minmax(0, var(--spread)) [board-end];
 
   margin: var(--base-x-2) var(--base-x-2) 0;
   display: grid;
-  grid-template-columns:
-    minmax(0, var(--flank))
-    [board-start] minmax(0, var(--spread)) [middle-start] minmax(0, max-content) [middle-end] minmax(0, var(--spread)) [board-end]
-    var(--card-track)
-    minmax(0, var(--flank));
+  grid-template-columns: minmax(0, var(--flank)) var(--board-tracks) minmax(0, var(--flank));
   row-gap: var(--base-x-1_25);
 
   &::before {
@@ -63,6 +62,8 @@
       --card-room: 32rem;
       --card-track: calc(var(--card-room) + var(--beside));
 
+      grid-template-columns: minmax(0, var(--flank)) var(--board-tracks) var(--card-track) minmax(0, var(--flank));
+
       .moves-card {
         contain: size;
         grid-area: 1 / board-end / span 2;
@@ -86,9 +87,9 @@
         --board-chrome: 7.6rem;
         --beside: var(--base-x-2);
         --card-room: calc(100cqw - var(--base-x-2) * 2 - var(--beside) - var(--board-with-details));
-        --flank: 0fr;
         --card-track: minmax(0, 1fr);
 
+        grid-template-columns: var(--board-tracks) var(--card-track);
         grid-template-rows: auto 1fr;
 
         &.moves-card-away { --card-track: minmax(0, 0fr); }
