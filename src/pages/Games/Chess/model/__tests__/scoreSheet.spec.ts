@@ -1,5 +1,7 @@
+import {arbiter} from '../arbiter';
 import {Move, Placement} from '../placement';
 import {scoreSheet} from '../scoreSheet';
+import {squares} from '../squares';
 
 const twoMoves: readonly Move[] = [{from: 'g1', to: 'f3'}, {from: 'e7', to: 'e5'}];
 
@@ -350,6 +352,89 @@ describe('a move in the formal wording', () => {
     ]);
 
     expect(formally(placed, {from: 'e5', to: 'd6'})).toBe('Pawn on King five takes Pawn in passing');
+  });
+
+  test('should name the square taken on when the piece could have taken the same kind elsewhere', () => {
+    const placed: Placement = new Map([
+      ['f3', {side: 'white', kind: 'knight'}],
+      ['e5', {side: 'black', kind: 'pawn'}], ['d4', {side: 'black', kind: 'pawn'}]
+    ]);
+
+    expect(formally(placed, {from: 'f3', to: 'e5'})).toBe('Knight takes Pawn on King five');
+  });
+
+  test('should name the square taken on when a like piece could have taken the same kind elsewhere', () => {
+    const placed: Placement = new Map([
+      ['f3', {side: 'white', kind: 'knight'}], ['b1', {side: 'white', kind: 'knight'}],
+      ['e5', {side: 'black', kind: 'pawn'}], ['a3', {side: 'black', kind: 'pawn'}]
+    ]);
+
+    expect(formally(placed, {from: 'f3', to: 'e5'})).toBe('Knight takes Pawn on King five');
+  });
+
+  test('should name both squares when either alone could be another move', () => {
+    const placed: Placement = new Map([
+      ['f3', {side: 'white', kind: 'knight'}], ['c4', {side: 'white', kind: 'knight'}],
+      ['e5', {side: 'black', kind: 'pawn'}], ['d4', {side: 'black', kind: 'pawn'}]
+    ]);
+
+    expect(formally(placed, {from: 'f3', to: 'e5'})).toBe('Knight on King’s Bishop three takes Pawn on King five');
+  });
+
+  test('should name the square taken on before the piece a pawn becomes', () => {
+    const placed: Placement = new Map([
+      ['b7', {side: 'white', kind: 'pawn'}],
+      ['a8', {side: 'black', kind: 'bishop'}], ['c8', {side: 'black', kind: 'bishop'}]
+    ]);
+
+    expect(formally(placed, {from: 'b7', to: 'c8', becomes: 'rook'}))
+      .toBe('Pawn takes Bishop on Queen’s Bishop eight, becoming a Rook');
+  });
+
+  test('should leave out the square taken on when the piece elsewhere is of another kind', () => {
+    const placed: Placement = new Map([
+      ['f3', {side: 'white', kind: 'knight'}],
+      ['e5', {side: 'black', kind: 'pawn'}], ['d4', {side: 'black', kind: 'bishop'}]
+    ]);
+
+    expect(formally(placed, {from: 'f3', to: 'e5'})).toBe('Knight takes Pawn');
+  });
+
+  test('should leave out the square taken on in passing, whatever else the pawn could take', () => {
+    const placed: Placement = new Map([
+      ['e5', {side: 'white', kind: 'pawn'}],
+      ['d5', {side: 'black', kind: 'pawn'}], ['f6', {side: 'black', kind: 'pawn'}]
+    ]);
+
+    expect(formally(placed, {from: 'e5', to: 'd6'})).toBe('Pawn takes Pawn in passing');
+  });
+
+  test('should never read the same for two moves open in one position', () => {
+    const justPassed: Move = {from: 'd7', to: 'd5'};
+    const crowded: Placement = new Map([
+      ['e1', {side: 'white', kind: 'king'}], ['a1', {side: 'white', kind: 'rook'}], ['h1', {side: 'white', kind: 'rook'}],
+      ['d4', {side: 'white', kind: 'rook'}], ['c3', {side: 'white', kind: 'knight'}],
+      ['g3', {side: 'white', kind: 'knight'}], ['e5', {side: 'white', kind: 'pawn'}], ['b7', {side: 'white', kind: 'pawn'}],
+      ['a8', {side: 'black', kind: 'bishop'}], ['c8', {side: 'black', kind: 'bishop'}],
+      ['d5', {side: 'black', kind: 'pawn'}], ['e4', {side: 'black', kind: 'pawn'}], ['f6', {side: 'black', kind: 'pawn'}],
+      ['h7', {side: 'black', kind: 'pawn'}], ['h8', {side: 'black', kind: 'king'}]
+    ]);
+    const open = squares.inOrder
+      .flatMap(from => squares.inOrder.map((to): Move => ({from, to})))
+      .filter(({from}) => crowded.has(from))
+      .filter(move => arbiter.offers({placed: crowded, moves: [justPassed], turn: 'white', over: false}, move))
+      .flatMap((move): readonly Move[] => arbiter.promotes(crowded, move)
+        ? (['queen', 'rook', 'bishop', 'knight'] as const).map(becomes => ({...move, becomes}))
+        : [move]);
+
+    const read = open.map(move => formally(crowded, move));
+
+    expect(read).toEqual(expect.arrayContaining([
+      'Castles on the King’s side', 'Castles on the Queen’s side',
+      'Knight on Queen’s Bishop three takes Pawn on King four', 'Rook on Queen four to Queen one',
+      'Pawn takes Pawn in passing', 'Pawn takes Bishop on Queen’s Rook eight, becoming a Queen'
+    ]));
+    expect(read.filter((words, at) => read.indexOf(words) !== at)).toEqual([]);
   });
 
   test('should say that a pawn takes in passing', () => {
