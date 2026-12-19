@@ -26,7 +26,8 @@ const rows = async (): Promise<string[][]> => {
 const sideIn = (name: string): string => name.split(', ')[1].split(' ')[0];
 
 const sidesNamed = async (): Promise<(string | null)[]> =>
-  (await screen.findAllByText(/^(White|Black)$/)).map(side => side.textContent);
+  within(await screen.findByRole('list', {name: 'The two sides, left to right'}))
+    .getAllByRole('listitem').map(side => side.textContent);
 
 const square = async (name: string): Promise<HTMLElement> =>
   within(await found()).getByRole('button', {name: new RegExp(`^${name},`)});
