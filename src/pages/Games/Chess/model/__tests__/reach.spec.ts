@@ -66,6 +66,17 @@ describe('the reach of a bishop', () => {
   });
 });
 
+describe('the reach of a queen', () => {
+  test('should be her row, her column and both her diagonals when nothing is in the way', () => {
+    const placed: Placement = new Map([['d1', {side: 'white', kind: 'queen'}]]);
+
+    expect(sorted(reach.of(placed, 'd1'))).toEqual([
+      'a1', 'a4', 'b1', 'b3', 'c1', 'c2', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8',
+      'e1', 'e2', 'f1', 'f3', 'g1', 'g4', 'h1', 'h5'
+    ]);
+  });
+});
+
 describe('the reach of a piece with no rule yet', () => {
   test('should not be answered', () => {
     const placed: Placement = new Map([['d4', {side: 'white', kind: 'pawn'}]]);

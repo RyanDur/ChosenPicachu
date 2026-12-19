@@ -146,7 +146,9 @@ describe('taking a piece', () => {
   });
 
   test('should be heard with the kind of piece that stood there, not the kind that took it', () => {
-    expect(game.heard(pressedIn(game.start, 'd1', 'b8'))).toBe('White queen, d1 to b8, taking a knight. Black to move');
+    const bishopTakes = pressedIn(game.start, 'e2', 'e4', 'b8', 'c6', 'f1', 'b5', 'a7', 'a6', 'b5', 'c6');
+
+    expect(game.heard(bishopTakes)).toBe('White bishop, b5 to c6, taking a knight. Black to move');
   });
 });
 
