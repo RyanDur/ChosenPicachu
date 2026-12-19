@@ -41,7 +41,7 @@
   --refusal-ink: var(--oxblood);
   --check: var(--carmine);
   --piece-size: 75cqi;
-  --club-marker: 1.3rem;
+  --club-slider: 1.3rem;
   --light-square-wood: repeating-linear-gradient(88deg, rgb(from var(--white) r g b / 0.1) 0 3px,
     rgb(from var(--walnut) r g b / 0.07) 3px 7px, rgb(from var(--white) r g b / 0) 7px 13px),
     linear-gradient(160deg, var(--light-square), var(--light-square-grain));
@@ -215,8 +215,8 @@
   background-image: var(--ticks);
   background-position: center calc(50% + var(--tick-height) / 2), center;
   background-repeat: no-repeat;
-  background-size: calc(100% - var(--club-marker) + var(--hairline)) var(--hairline),
-    calc(100% - var(--club-marker) + var(--hairline)) var(--tick-height);
+  background-size: calc(100% - var(--club-slider) + var(--hairline)) var(--hairline),
+    calc(100% - var(--club-slider) + var(--hairline)) var(--tick-height);
 
   &::-webkit-slider-thumb {
     appearance: none;

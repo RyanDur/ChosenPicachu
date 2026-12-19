@@ -29,7 +29,7 @@ export const BackThroughTheGame: FC = () => {
       <span className="back-through-who paragraph muted-ink">{who}</span>
       <strong className="back-through-written serif sub-title bold">{written}</strong>
     </p>
-    <input type="range" className="move-marker bare club-ticked borderless focus-ringed" aria-label="Move shown"
+    <input type="range" className="move-slider bare club-ticked borderless focus-ringed" aria-label="Move shown"
       aria-valuetext={said} min={0} max={last} step={1} value={moveShown}
       style={{'--moves-to-mark': Math.max(1, last), '--moves-per-tick': tickScale.movesPerTick(last)}}
       onChange={({currentTarget}) => slideTo(currentTarget.valueAsNumber)}/>

@@ -66,7 +66,7 @@ describe('going back through a finished game', () => {
   test('should open at the last move', async () => {
     chessReplay.opensFinished();
 
-    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 4 of 4');
   });
 
   test('should show the board as it stood one move back', async () => {
@@ -82,7 +82,7 @@ describe('going back through a finished game', () => {
 
     await chessReplay.presses('Back one move');
 
-    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
 
   test('should say who made the move shown', async () => {
@@ -130,7 +130,7 @@ describe('going back through a finished game', () => {
 
     await chessReplay.presses('Forward one move');
 
-    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 4 of 4');
   });
 
   test('should keep the focus on an arrow that has just dimmed', async () => {
@@ -146,7 +146,7 @@ describe('going back through a finished game', () => {
 
     await chessReplay.pressesMove('Go to move 2, pawn to e5, e5');
 
-    expect(await chessReplay.title()).toBe('Moves 2 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 2 of 4');
   });
 
   test('should mark the move shown in the list', async () => {
@@ -182,12 +182,12 @@ describe('going back through a finished game', () => {
     expect(await chessBoard.heard()).toBe('Black knight, b8. The game is over, so no piece can move.');
   });
 
-  test('should tell the move shown on its marker', async () => {
+  test('should tell the move shown on its slider', async () => {
     chessReplay.opensFinished();
 
     await chessReplay.presses('Back one move');
 
-    expect(await chessReplay.marker()).toHaveAttribute('aria-valuetext', 'Move 3 of 4, knight to f3');
+    expect(await chessReplay.slider()).toHaveAttribute('aria-valuetext', 'Move 3 of 4, knight to f3');
   });
 });
 
@@ -200,25 +200,25 @@ describe('the address of a move', () => {
   test('should open the game at that move', async () => {
     chessReplay.opensFinished('&games-move=1');
 
-    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
 
   test('should open the starting position at 0', async () => {
     chessReplay.opensFinished('&games-move=0');
 
-    expect(await chessReplay.title()).toBe('Moves 0 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 0 of 4');
   });
 
   test('should open the last move for one the game does not have', async () => {
     chessReplay.opensFinished('&games-move=99');
 
-    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 4 of 4');
   });
 
   test('should open the last move for a word', async () => {
     chessReplay.opensFinished('&games-move=first');
 
-    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 4 of 4');
   });
 
   test('should not take effect when an unfinished game ends', async () => {
@@ -226,7 +226,7 @@ describe('the address of a move', () => {
 
     await chessBoard.chooseFromTheMenu('White resigns');
 
-    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 4 of 4');
   });
 
   test('should be the move shown once the steps are still', async () => {
@@ -304,7 +304,7 @@ describe('the address of a move', () => {
 
     await site.followRail('Games');
 
-    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
 
   test('should be written where Games leads when the steps are still', async () => {
@@ -322,37 +322,37 @@ describe('the address of a move', () => {
 
     await chessReplay.followsTheLinkToTheFirstMove();
 
-    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
 
   test('should go back to the move an earlier address asks for', async () => {
     chessReplay.opensFinishedAmong('&games-move=2', besideALinkToTheFirstMove);
-    await chessReplay.title();
+    await chessReplay.heading();
     await chessReplay.followsTheLinkToTheFirstMove();
 
     await appAddress.back();
 
-    await waitFor(async () => expect(await chessReplay.title()).toBe('Moves 2 of 4'));
+    await waitFor(async () => expect(await chessReplay.heading()).toBe('Moves 2 of 4'));
   });
 
   test('should be the move shown when the players go Back to it straight after a step', async () => {
     heldClock.hold();
     chessReplay.opensFinishedAmong('&games-move=2', besideALinkToTheBoardAtTheSecondMove);
-    await chessReplay.title();
+    await chessReplay.heading();
     await chessReplay.followsTheLinkToTheBoard();
     await chessReplay.presses('Back one move');
 
     await appAddress.back();
     await heldClock.moves(longerThanAStepSettles);
 
-    expect(await chessReplay.title()).toBe('Moves 2 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 2 of 4');
     expect(chessReplay.address()).toBe('?games-board=finished&games-move=2');
   });
 
   test('should be the move shown when the players go Forward to it straight after a step', async () => {
     heldClock.hold();
     chessReplay.opensFinishedAmong('&games-move=2', besideALinkToTheBoardAtTheSecondMove);
-    await chessReplay.title();
+    await chessReplay.heading();
     await chessReplay.followsTheLinkToTheBoard();
     await appAddress.back();
     await chessReplay.presses('Back one move');
@@ -360,28 +360,28 @@ describe('the address of a move', () => {
     await appAddress.forward();
     await heldClock.moves(longerThanAStepSettles);
 
-    expect(await chessReplay.title()).toBe('Moves 2 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 2 of 4');
     expect(chessReplay.address()).toBe('?games-board=finished&games-move=2');
   });
 
   test('should show the last move again when the players go Back to one that names none', async () => {
     heldClock.hold();
     chessReplay.opensFinishedAmong('', besideALinkToTheBoard);
-    await chessReplay.title();
+    await chessReplay.heading();
     await chessReplay.followsTheLinkToTheBoard();
     await chessReplay.presses('Back one move');
 
     await appAddress.back();
     await heldClock.moves(longerThanAStepSettles);
 
-    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 4 of 4');
     expect(chessReplay.address()).toBe('?games-board=finished');
   });
 
   test('should show the last move again when the players go Forward to one that names none', async () => {
     heldClock.hold();
     chessReplay.opensFinishedAmong('', besideALinkToTheBoard);
-    await chessReplay.title();
+    await chessReplay.heading();
     await chessReplay.followsTheLinkToTheBoard();
     await appAddress.back();
     await chessReplay.presses('Back one move');
@@ -389,7 +389,7 @@ describe('the address of a move', () => {
     await appAddress.forward();
     await heldClock.moves(longerThanAStepSettles);
 
-    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 4 of 4');
     expect(chessReplay.address()).toBe('?games-board=finished');
   });
 
@@ -453,7 +453,7 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheFirstMove);
 
-    expect(await chessReplay.title()).toBe('Moves 2 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 2 of 4');
   });
 
   test('should show one move after another', async () => {
@@ -463,7 +463,7 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheNextMove);
 
-    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
 
   test('should go to the starting position first when it plays from the start', async () => {
@@ -471,7 +471,7 @@ describe('playing a finished game through', () => {
 
     await chessReplay.pressesPlayThrough('Play it through from the start');
 
-    expect(await chessReplay.title()).toBe('Moves 0 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 0 of 4');
   });
 
   test('should still offer to stop as the last move shows', async () => {
@@ -480,7 +480,7 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheFirstMove);
 
-    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 4 of 4');
     expect(await chessReplay.playThrough('Stop')).toBeVisible();
   });
 
@@ -491,7 +491,7 @@ describe('playing a finished game through', () => {
 
     await chessReplay.pressesPlayThrough('Stop');
 
-    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 4 of 4');
     expect(await chessReplay.playThrough('Play it through from the start')).toHaveFocus();
   });
 
@@ -513,7 +513,7 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheNextMove);
 
-    expect(await chessReplay.title()).toBe('Moves 2 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 2 of 4');
   });
 
   test('should stop when a player presses an arrow', async () => {
@@ -523,7 +523,7 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheNextMove);
 
-    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
 
   test('should stop when a player presses an arrow that goes nowhere', async () => {
@@ -533,7 +533,7 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheNextMove);
 
-    expect(await chessReplay.title()).toBe('Moves 0 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 0 of 4');
   });
 
   test('should stop when a player presses a move in the list', async () => {
@@ -543,7 +543,7 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheNextMove);
 
-    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
 
   test('should play on when a player presses a piece', async () => {
@@ -553,7 +553,7 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheFirstMove);
 
-    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
 
   test('should stop at the move a link asks for', async () => {
@@ -563,7 +563,7 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheNextMove);
 
-    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
 
   test('should play on when a player presses Games', async () => {
@@ -573,19 +573,19 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheFirstMove);
 
-    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
 
   test('should play on when a player presses Games at the address it leads to', async () => {
     chessReplay.opensFinished('&games-move=2#chess-game');
-    await chessReplay.title();
+    await chessReplay.heading();
     await site.followRail('Games');
     await chessReplay.pressesPlayThrough('Play it through from here');
     await site.followRail('Games');
 
     await heldClock.moves(untilTheFirstMove);
 
-    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
 
   test('should play on when a player presses Games just as the next move is due', async () => {
@@ -597,7 +597,7 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheNextMove);
 
-    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
 
   test('should stop when the players leave for a page that is still loading', async () => {
@@ -611,7 +611,7 @@ describe('playing a finished game through', () => {
 
     await heldClock.moves(untilTheNextMove);
 
-    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+    expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
 
   test('should leave the dashboard’s address alone when the players leave', async () => {
