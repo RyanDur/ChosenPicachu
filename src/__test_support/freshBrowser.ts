@@ -1,0 +1,109 @@
+import {maybe} from '@ryandur/sand';
+import {store} from '@components/store';
+import type {Page} from '@page';
+import {environment} from '@transport';
+
+export type Tab = Page & Readonly<Record<'sessionStorage', Page['localStorage']>> & {
+  readonly arrivesAt: (address: string) => void;
+  readonly wentTo: () => readonly string[];
+};
+
+export type FreshBrowser = {
+  readonly tab: () => Tab;
+  readonly loses: (key: string) => void;
+  readonly fillsUp: () => void;
+  readonly hasRoomAgain: () => void;
+};
+
+type Entries = ReadonlyMap<string, string>;
+
+type Hearing = {
+  readonly tab: symbol;
+  readonly type: string;
+  readonly listener: EventListenerOrEventListenerObject;
+};
+
+const room = 5_000_000;
+
+const origin = maybe(environment.origin).orElse('');
+
+const filler = 'filler';
+
+const nothingKept = () => store<Entries, Entries>({slice: {initial: new Map(), reduce: (_, next) => next}});
+
+type Kept = ReturnType<typeof nothingKept>;
+
+const taken = (entries: Entries): number =>
+  [...entries].reduce((sum, [key, text]) => sum + key.length + text.length, 0);
+
+const without = (entries: Entries, gone: string): Entries => new Map([...entries].filter(([key]) => key !== gone));
+
+const holds = (kept: Kept, key: string, text: string): void => {
+  const next = new Map([...kept.state, [key, text]]);
+  if (taken(next) > room) throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
+  kept.dispatch(next);
+};
+
+const storageOver = (kept: Kept, tellsOf: (key: string) => void = () => undefined): Page['localStorage'] => ({
+  get length() {
+    return kept.state.size;
+  },
+  key: at => maybe([...kept.state.keys()][at]).orNull(),
+  getItem: key => maybe(kept.state.get(key)).orNull(),
+  setItem: (key, text) => {
+    holds(kept, key, text);
+    tellsOf(key);
+  },
+  removeItem: key => {
+    kept.dispatch(without(kept.state, key));
+    tellsOf(key);
+  }
+});
+
+const tells = (listener: EventListenerOrEventListenerObject, event: Event): void =>
+  typeof listener === 'function' ? listener(event) : listener.handleEvent(event);
+
+export const freshBrowser = (): FreshBrowser => {
+  const kept = nothingKept();
+  const heard = store<readonly Hearing[], readonly Hearing[]>({slice: {initial: [], reduce: (_, next) => next}});
+
+  const tellsTheTabs = (hears: (tab: symbol) => boolean, event: Event): void => heard.state
+    .filter(({tab, type}) => hears(tab) && type === event.type)
+    .forEach(({listener}) => tells(listener, event));
+
+  return {
+    loses: key => kept.dispatch(without(kept.state, key)),
+    fillsUp: () => holds(kept, filler, 'x'.repeat(room - taken(without(kept.state, filler)) - filler.length)),
+    hasRoomAgain: () => kept.dispatch(without(kept.state, filler)),
+    tab: () => {
+      const tab = Symbol('tab');
+      const address = store<string, string>({slice: {initial: '/', reduce: (_, next) => next}});
+      const left = store<readonly string[], string>({slice: {initial: [], reduce: (gone, next) => [...gone, next]}});
+      return {
+        arrivesAt: address.dispatch,
+        wentTo: () => left.state,
+        origin,
+        document: window.document,
+        crypto: window.crypto,
+        location: {
+          get search() {
+            return new URL(address.state, origin).search;
+          },
+          assign: to => left.dispatch(String(to))
+        },
+        localStorage: storageOver(kept, key => queueMicrotask(() =>
+          tellsTheTabs(other => other !== tab, new StorageEvent('storage', {key})))),
+        sessionStorage: storageOver(nothingKept()),
+        addEventListener: (type: string, listener: EventListenerOrEventListenerObject) =>
+          heard.dispatch([...heard.state, {tab, type, listener}]),
+        removeEventListener: (type: string, listener: EventListenerOrEventListenerObject) =>
+          heard.dispatch(heard.state.filter(hearing =>
+            !(hearing.tab === tab && hearing.type === type && hearing.listener === listener))),
+        dispatchEvent: event => {
+          tellsTheTabs(itself => itself === tab, event);
+          return true;
+        }
+      };
+    }
+  };
+};

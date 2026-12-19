@@ -4,52 +4,49 @@ import userEvent from '@testing-library/user-event';
 import {delay, http, HttpResponse} from 'msw';
 import {maybe, not} from '@ryandur/sand';
 import {Paths} from '@navigation';
-import {Page, ThePage} from '@page';
 import {environment} from '@transport';
-import {refusingStorage} from '@__test_support/refusingStorage';
+import {freshBrowser, FreshBrowser, Tab} from '@__test_support/freshBrowser';
 import {server} from '@__test_support/server';
+import {storageRefused} from '@__test_support/storageRefused';
 import {TestApp} from '@__test_support/TestApp';
-import {Room} from '../../../route';
 
-type Browser = Partial<Pick<Page, 'localStorage' | 'sessionStorage' | 'crypto'>>;
+type Trip = {readonly address: URL; readonly browser: FreshBrowser; readonly page: Tab};
+
+type Visit = {
+  readonly browser: FreshBrowser;
+  readonly page: Tab;
+  readonly leftFor: () => readonly string[];
+  readonly closes: () => void;
+  readonly visitsAgain: (at: string) => Visit;
+  readonly visitsInANewTab: (at: string) => Visit;
+};
+
+type Varied = (page: Tab) => Tab;
+
+const asItIs: Varied = page => page;
 
 // a browser gives a page served over plain http no `subtle`
-const notSecure: Browser = {crypto: {getRandomValues: bytes => window.crypto.getRandomValues(bytes)}};
+const notSecure: Varied = page => ({
+  ...page, crypto: {getRandomValues: bytes => page.crypto.getRandomValues(bytes)}
+});
 
-const keepsOnlyForTheTab: Browser = {
-  sessionStorage: window.sessionStorage,
-  get localStorage() { return refusingStorage.refuse(); }
+const siteTab = (browser: FreshBrowser): Tab => ({...browser.tab(), origin: 'https://site.test'});
+
+const visits = (at: string, browser: FreshBrowser, page: Tab): Visit => {
+  const leftBefore = page.wentTo().length;
+  const {unmount} = render(createElement(TestApp, {at, page}));
+  return {
+    browser,
+    page,
+    leftFor: () => page.wentTo().slice(leftBefore),
+    closes: unmount,
+    visitsAgain: next => visits(next, browser, page),
+    visitsInANewTab: next => visits(next, browser, siteTab(browser))
+  };
 };
 
-const forgetsNothing: Browser = {
-  localStorage: {
-    get length(): number {
-      return window.localStorage.length;
-    },
-    key: at => window.localStorage.key(at),
-    getItem: key => window.localStorage.getItem(key),
-    setItem: (key, text) => window.localStorage.setItem(key, text),
-    removeItem: refusingStorage.refuse
-  }
-};
-
-const gamesAt = (at: string, browser: Browser = {}) => {
-  const leftFor: string[] = [];
-  const page: Page = Object.defineProperties({
-    addEventListener: window.addEventListener.bind(window),
-    dispatchEvent: () => true,
-    removeEventListener: window.removeEventListener.bind(window),
-    origin: 'https://site.test',
-    document: window.document,
-    location: {search: '', assign: (address: string | URL) => void leftFor.push(String(address))},
-    localStorage: window.localStorage,
-    sessionStorage: window.sessionStorage,
-    crypto: window.crypto
-  }, Object.getOwnPropertyDescriptors(browser));
-  const {unmount} = render(createElement(TestApp, {at},
-    createElement(ThePage.Provider, {value: page}, createElement(Room))));
-  return {leftFor, closes: unmount};
-};
+const gamesAt = (at: string, varied = asItIs, browser = freshBrowser()): Visit =>
+  visits(at, browser, varied(siteTab(browser)));
 
 const player = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Account, ${name}`});
 
@@ -118,14 +115,14 @@ const whatLichessWillAsk = (): HTMLElement | null =>
 const goesOn = async (): Promise<void> =>
   userEvent.click(within(dialog()).getByRole('button', {name: 'Continue with Lichess'}));
 
-const leaves = async (at: string, keep = false): Promise<URL> => {
-  const {leftFor, closes} = gamesAt(at);
+const leaves = async (at: string, keep = false, browser = freshBrowser()): Promise<Trip> => {
+  const {leftFor, closes, page} = gamesAt(at, asItIs, browser);
   await opens();
   if (keep) await asksToBeKept();
   await goesOn();
-  await waitFor(() => expect(leftFor).toHaveLength(1));
+  await waitFor(() => expect(leftFor()).toHaveLength(1));
   closes();
-  return new URL(leftFor[0]);
+  return {address: new URL(leftFor()[0]), browser, page};
 };
 
 const answeredAddress = (from: URL, answer: Record<string, string>): string => {
@@ -133,12 +130,8 @@ const answeredAddress = (from: URL, answer: Record<string, string>): string => {
   return `${Paths.games}?${new URLSearchParams({state, ...answer}).toString()}`;
 };
 
-const comesBack = (from: URL, answer: Record<string, string>, browser?: Browser) =>
-  gamesAt(answeredAddress(from, answer), browser);
-
-const comesBackToTheSite = (from: URL, answer: Record<string, string>): void => {
-  render(createElement(TestApp, {at: answeredAddress(from, answer)}));
-};
+const comesBack = ({address, browser, page}: Trip, answer: Record<string, string>, varied = asItIs): Visit =>
+  visits(answeredAddress(address, answer), browser, varied(page));
 
 // jsdom opens no popover, so the site's menu stays hidden here
 const goesTo = async (page: 'Home' | 'Games'): Promise<void> =>
@@ -169,8 +162,8 @@ const leavesTheAccessUnanswered = (): void =>
     return new HttpResponse(null);
   }));
 
-const keptByAnotherTab = (name: string, token: string): void => window.localStorage.setItem('lichess-sign-in',
-  JSON.stringify({token, name, ends: Date.now() + 3600000}));
+const keptByAnotherTab = ({browser}: {readonly browser: FreshBrowser}, name: string, token: string): void =>
+  browser.tab().localStorage.setItem('lichess-sign-in', JSON.stringify({token, name, ends: Date.now() + 3600000}));
 
 const opensTheAccount = async (name = 'Ryan_D'): Promise<void> =>
   userEvent.click(await player(name));
@@ -180,16 +173,18 @@ const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
 export const signIn = {
-  gamesAt, keepsNothing: refusingStorage.browser, keepsOnlyForTheTab, forgetsNothing, notSecure,
+  gamesAt, asItIs, notSecure,
+  keepsNothing: storageRefused.altogether,
+  keepsOnlyForTheTab: storageRefused.onTheComputer,
+  forgetsNothing: storageRefused.whenRemoving,
   answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
-  isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack, comesBackToTheSite, goesTo, holdsItsAnswer,
+  isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack, goesTo, holdsItsAnswer,
   asksToBeKept, asksNotToBeKept, cancels, whatLichessWillAsk,
   signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab,
   opensTheAccount,
   signsOut: (): Promise<void> => chooses('Sign out'),
   signsOutOfBoth: (): Promise<void> => chooses('Sign out, then go to Lichess'),
   howLong: (): string | null => screen.getByText(/^Signed in with Lichess as/).textContent,
-  closesTheTab: (): void => window.sessionStorage.clear(),
   player,
   saysIfAny: (words: string): HTMLElement | null => screen.queryByText(words),
   says: (words: string): Promise<HTMLElement> => screen.findByText(words),

@@ -1,21 +1,19 @@
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {movesCardFold} from '../Chess/__test_support/movesCardFold';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
-import {fillTheRoomLeft} from '../Chess/__test_support/fillTheRoomLeft';
 import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
 
-const open = (query: string): void => {
-  render(<TestApp at={`${Paths.games}${query}`}/>);
+const open = (query: string, page = freshBrowser().tab()): void => {
+  render(<TestApp at={`${Paths.games}${query}`} page={page}/>);
 };
 
 describe('hiding the details of a chess game', () => {
-  afterEach(() => window.localStorage.clear());
-
   test('should offer to hide the details, said as expanded, beside a game', async () => {
     open('?games-board=new');
 
@@ -117,8 +115,6 @@ describe('hiding the details of a chess game', () => {
 });
 
 describe('the result of a game whose details are hidden', () => {
-  afterEach(() => window.localStorage.clear());
-
   test('should stand beside the side that gave checkmate', async () => {
     open('?games-board=new&games-details=hidden');
 
@@ -209,8 +205,6 @@ describe('what the Moves card says, while the details are hidden', () => {
   const claim = 'This position has come up three times. Either player can claim a draw from the Game menu.';
   const gone = 'This browser does not let this site keep games, so this one is gone when you leave it.';
 
-  afterEach(() => window.localStorage.clear());
-
   test('should say how to reach the menu a draw is claimed from', async () => {
     open('?games-board=new&games-details=hidden');
 
@@ -220,9 +214,10 @@ describe('what the Moves card says, while the details are hidden', () => {
   });
 
   test('should tell a screen reader of the claim before the words about keeping, when one move brings both', async () => {
-    open('?games-board=new&games-details=hidden');
+    const browser = freshBrowser();
+    open('?games-board=new&games-details=hidden', browser.tab());
     await chessBoard.pressInTurn('g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1');
-    fillTheRoomLeft();
+    browser.fillsUp();
 
     await chessBoard.pressInTurn('f6', 'g8');
 

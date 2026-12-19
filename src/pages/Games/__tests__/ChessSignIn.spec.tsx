@@ -1,7 +1,7 @@
 import {waitFor} from '@testing-library/react';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {Paths} from '@navigation';
-import {fillTheRoomLeft} from '../Chess/__test_support/fillTheRoomLeft';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 
 const openGame = `${Paths.games}?games-board=kept#chess-game`;
@@ -9,13 +9,8 @@ const openGame = `${Paths.games}?games-board=kept#chess-game`;
 const fullSaid = 'This browser has no more room to keep your sign-in. Remove a game, or sign in without keeping it.';
 
 describe('signing in with Lichess', () => {
-  beforeEach(() => {
-    window.localStorage.clear();
-    window.sessionStorage.clear();
-  });
-
   test('should send the player to Lichess', async () => {
-    const address = await signIn.leaves(Paths.games);
+    const {address} = await signIn.leaves(Paths.games);
 
     expect(`${address.origin}${address.pathname}`).toBe('https://lichess.test/oauth');
     expect(address.searchParams.get('redirect_uri')).toBe('https://site.test/games/');
@@ -55,19 +50,19 @@ describe('signing in with Lichess', () => {
   });
 
   test('should end when the tab closes', async () => {
-    (await signIn.signsIn()).closes();
-    signIn.closesTheTab();
+    const {closes, visitsInANewTab} = await signIn.signsIn();
+    closes();
 
-    signIn.gamesAt(Paths.games);
+    visitsInANewTab(Paths.games);
 
     expect(await signIn.opener()).toBeVisible();
   });
 
   test('should outlast the tab when the player asks to be kept signed in', async () => {
-    (await signIn.signsIn(true)).closes();
-    signIn.closesTheTab();
+    const {closes, visitsInANewTab} = await signIn.signsIn(true);
+    closes();
 
-    signIn.gamesAt(Paths.games);
+    visitsInANewTab(Paths.games);
 
     expect(await signIn.player('Ryan_D')).toBeVisible();
   });
@@ -109,7 +104,7 @@ describe('signing in with Lichess', () => {
     const taken = signIn.accessTaken();
     signIn.answers();
     const left = await signIn.leaves(Paths.games, true);
-    signIn.keptByAnotherTab('Grace', 'lio_another');
+    signIn.keptByAnotherTab(left, 'Grace', 'lio_another');
 
     signIn.comesBack(left, {code: 'given'});
     await signIn.player('Ryan_D');
@@ -118,9 +113,10 @@ describe('signing in with Lichess', () => {
   });
 
   test('should not tell a player who is signed in that Lichess could not sign them in', async () => {
-    (await signIn.signsIn()).closes();
+    const {closes, visitsAgain} = await signIn.signsIn();
+    closes();
 
-    signIn.gamesAt(`${Paths.games}?code=again&state=used-before`);
+    visitsAgain(`${Paths.games}?code=again&state=used-before`);
     await signIn.player('Ryan_D');
 
     await waitFor(() => expect(signIn.address()).toBe(Paths.games));
@@ -144,37 +140,39 @@ describe('signing in with Lichess', () => {
 
     expect(await signIn.saysInTheDialog(
       'This browser does not let this site keep your sign-in, so it cannot sign you in.')).toBeVisible();
-    expect(leftFor).toEqual([]);
+    expect(leftFor()).toEqual([]);
   });
 
   test('should stay on the page and keep nothing when a full browser is asked to keep the sign-in', async () => {
-    fillTheRoomLeft();
-    const entries = window.localStorage.length;
-    const {leftFor} = signIn.gamesAt(Paths.games);
+    const browser = freshBrowser();
+    browser.fillsUp();
+    const {leftFor, page} = signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+    const entries = page.localStorage.length;
     await signIn.opens();
     await signIn.asksToBeKept();
 
     await signIn.goesOn();
 
     expect(await signIn.saysInTheDialog(fullSaid)).toBeVisible();
-    expect(leftFor).toEqual([]);
-    expect(window.localStorage).toHaveLength(entries);
-    expect(window.sessionStorage).toHaveLength(0);
+    expect(leftFor()).toEqual([]);
+    expect(page.localStorage).toHaveLength(entries);
+    expect(page.sessionStorage).toHaveLength(0);
   });
 
   test('should go on to Lichess from a full browser that is not asked to keep the sign-in', async () => {
-    fillTheRoomLeft();
+    const browser = freshBrowser();
+    browser.fillsUp();
 
-    const left = await signIn.leaves(Paths.games);
+    const {address} = await signIn.leaves(Paths.games, false, browser);
 
-    expect(left.pathname).toBe('/oauth');
+    expect(address.pathname).toBe('/oauth');
   });
 
   test('should say the browser is full when it filled up while the player was at Lichess', async () => {
     signIn.answers();
     signIn.accessTaken();
     const left = await signIn.leaves(Paths.games, true);
-    fillTheRoomLeft();
+    left.browser.fillsUp();
 
     signIn.comesBack(left, {code: 'given'});
 
@@ -182,15 +180,15 @@ describe('signing in with Lichess', () => {
   });
 
   test('should stay on the page and keep nothing when the page is not secure', async () => {
-    const {leftFor} = signIn.gamesAt(Paths.games, signIn.notSecure);
+    const {leftFor, page} = signIn.gamesAt(Paths.games, signIn.notSecure);
     await signIn.opens();
 
     await signIn.goesOn();
 
     expect(await signIn.saysInTheDialog(
       'Signing in needs a secure page, one whose address starts with https.')).toBeVisible();
-    expect(leftFor).toEqual([]);
-    expect(window.sessionStorage).toHaveLength(0);
+    expect(leftFor()).toEqual([]);
+    expect(page.sessionStorage).toHaveLength(0);
   });
 
   test('should no longer say what Lichess will ask once the browser will not keep the sign-in', async () => {
@@ -300,25 +298,20 @@ describe('signing in with Lichess', () => {
 
     expect(await signIn.saysInTheDialog(
       'This browser does not let this site keep your sign-in, so it cannot sign you in.')).toBeVisible();
-    expect(leftFor).toEqual([]);
+    expect(leftFor()).toEqual([]);
   });
 });
 
 describe('leaving the Games page before Lichess has answered', () => {
   const backBeforeTheAnswer = async () => {
     const {lets} = signIn.holdsItsAnswer();
-    signIn.comesBackToTheSite(await signIn.leaves(Paths.games), {code: 'given'});
+    signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
     await signIn.says('Signing in…');
     await signIn.goesTo('Home');
     await signIn.goesTo('Games');
     await signIn.opener();
     return lets;
   };
-
-  beforeEach(() => {
-    window.localStorage.clear();
-    window.sessionStorage.clear();
-  });
 
   test('should name the player who is back on the page when Lichess answers', async () => {
     const lets = await backBeforeTheAnswer();
@@ -339,11 +332,6 @@ describe('leaving the Games page before Lichess has answered', () => {
 });
 
 describe('signing out of Lichess', () => {
-  beforeEach(() => {
-    window.localStorage.clear();
-    window.sessionStorage.clear();
-  });
-
   test('should say the sign-in is for this tab only', async () => {
     await signIn.signsIn();
 
@@ -382,8 +370,7 @@ describe('signing out of Lichess', () => {
 
   test('should sign out a player another tab kept on this computer too, and take their access away', async () => {
     const taken = signIn.accessTaken();
-    await signIn.signsIn();
-    signIn.keptByAnotherTab('Grace', 'lio_another');
+    signIn.keptByAnotherTab(await signIn.signsIn(), 'Grace', 'lio_another');
     await signIn.opensTheAccount();
 
     await signIn.signsOut();
@@ -394,8 +381,7 @@ describe('signing out of Lichess', () => {
 
   test('should take both accesses away from a player signed in twice', async () => {
     const taken = signIn.accessTaken();
-    await signIn.signsIn();
-    signIn.keptByAnotherTab('Ryan_D', 'lio_second');
+    signIn.keptByAnotherTab(await signIn.signsIn(), 'Ryan_D', 'lio_second');
     await signIn.opensTheAccount();
 
     await signIn.signsOut();
@@ -405,25 +391,25 @@ describe('signing out of Lichess', () => {
 
   test('should still be signed out on the next visit after signing out a player signed in twice', async () => {
     signIn.accessTaken();
-    const {closes} = await signIn.signsIn();
-    signIn.keptByAnotherTab('Ryan_D', 'lio_second');
+    const visit = await signIn.signsIn();
+    signIn.keptByAnotherTab(visit, 'Ryan_D', 'lio_second');
     await signIn.opensTheAccount();
     await signIn.signsOut();
-    closes();
+    visit.closes();
 
-    signIn.gamesAt(Paths.games);
+    visit.visitsAgain(Paths.games);
 
     expect(await signIn.opener()).toBeVisible();
   });
 
   test('should still be signed out on the next visit', async () => {
     signIn.accessTaken();
-    const {closes} = await signIn.signsIn(true);
+    const {closes, visitsAgain} = await signIn.signsIn(true);
     await signIn.opensTheAccount();
     await signIn.signsOut();
     closes();
 
-    signIn.gamesAt(Paths.games);
+    visitsAgain(Paths.games);
 
     expect(await signIn.opener()).toBeVisible();
   });
@@ -456,7 +442,7 @@ describe('signing out of Lichess', () => {
 
     await signIn.signsOutOfBoth();
 
-    await waitFor(() => expect(leftFor).toEqual(['https://lichess.test/logout']));
+    await waitFor(() => expect(leftFor()).toEqual(['https://lichess.test/logout']));
     expect(taken).toEqual(['Bearer lio_madeUp']);
     expect(await signIn.opener()).toBeVisible();
   });
@@ -468,7 +454,7 @@ describe('signing out of Lichess', () => {
 
     await signIn.signsOutOfBoth();
 
-    await waitFor(() => expect(leftFor).toEqual(['https://lichess.test/logout']));
+    await waitFor(() => expect(leftFor()).toEqual(['https://lichess.test/logout']));
   });
 
   describe('when Lichess is slow', () => {
@@ -485,7 +471,7 @@ describe('signing out of Lichess', () => {
       await signIn.signsOutOfBoth();
       await heldClock.moves(2000);
 
-      await waitFor(() => expect(leftFor).toEqual(['https://lichess.test/logout']));
+      await waitFor(() => expect(leftFor()).toEqual(['https://lichess.test/logout']));
     });
 
     test('should go on to Lichess only once when it has answered', async () => {
@@ -497,7 +483,7 @@ describe('signing out of Lichess', () => {
       await signIn.signsOutOfBoth();
       await heldClock.moves(3000);
 
-      expect(leftFor).toEqual(['https://lichess.test/logout']);
+      expect(leftFor()).toEqual(['https://lichess.test/logout']);
     });
   });
 });

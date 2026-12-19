@@ -6,6 +6,7 @@ import {useDecodedSearchParams} from '@navigation/search-params';
 import {tabStrip} from '@navigation/Tabs/__test_support/tabStrip';
 import {appAddress} from '@__test_support/address';
 import {appErrors} from '@__test_support/errors';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 
 const doors = [{display: 'First', param: 'first', to: '?tab=first'}, {display: 'Second', param: 'second', to: '?tab=second'}];
@@ -25,14 +26,15 @@ describe('the test app', () => {
     expect(tabStrip('doors').current()).toEqual(['Second']);
   });
 
-  test('the page reads the address the app is at, and the address follows each navigation', async () => {
-    render(<TestApp at="/somewhere#here"><Doors/></TestApp>);
+  test('the page reads the search of the address the app is at, and follows each navigation', async () => {
+    const page = freshBrowser().tab();
+    render(<TestApp at="/somewhere?tab=first" page={page}><Doors/></TestApp>);
 
-    expect(window.location).toBeAt('/somewhere#here');
+    expect(page.location.search).toBe('?tab=first');
 
     await tabStrip('doors').open('Second');
 
-    await waitFor(() => expect(window.location).toBeAt('/somewhere?tab=second'));
+    await waitFor(() => expect(page.location.search).toBe('?tab=second'));
   });
 
   test('Back returns to the address the reader came from', async () => {
@@ -40,7 +42,7 @@ describe('the test app', () => {
 
     await appAddress.back();
 
-    await waitFor(() => expect(window.location).toBeAt('/before'));
+    await waitFor(() => expect(appAddress.shown()).toBe('/before'));
   });
 
   test('the probes outlive an error no page catches', async () => {

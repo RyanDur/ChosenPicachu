@@ -1,5 +1,6 @@
 import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
+import {freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
@@ -11,15 +12,25 @@ const afterTwoMoves: KeptGame = {
   id: 'two', lastPlayed: 2, moves: [{from: 'd2', to: 'd4'}, {from: 'd7', to: 'd5'}]
 };
 
-const open = (address: string = Paths.games): void => {
-  render(<TestApp at={address}/>);
+const aBrowserHolding = (...games: readonly KeptGame[]): Tab => {
+  const page = freshBrowser().tab();
+  games.forEach(game => keptGames.writeTo(page, game));
+  return page;
+};
+
+const aBrowserWithUnreadable = (...entries: readonly (readonly [id: string, text: string])[]): Tab => {
+  const page = freshBrowser().tab();
+  entries.forEach(([id, text]) => page.localStorage.setItem(keptGames.keyOf(id), text));
+  return page;
+};
+
+const open = (page: Tab, address: string = Paths.games): void => {
+  render(<TestApp at={address} page={page}/>);
 };
 
 describe('the chess dashboard', () => {
-  afterEach(() => window.localStorage.clear());
-
   test('should start a game', async () => {
-    open();
+    open(aBrowserHolding());
 
     await chessDashboard.starts();
 
@@ -27,7 +38,7 @@ describe('the chess dashboard', () => {
   });
 
   test('should say when no games are kept', async () => {
-    open();
+    open(aBrowserHolding());
 
     expect(await chessDashboard.says(
       'No games are kept in this browser yet. ' +
@@ -37,8 +48,7 @@ describe('the chess dashboard', () => {
   });
 
   test('should say who can see the games kept', async () => {
-    keptGames.writeTo(window, afterOneMove);
-    open();
+    open(aBrowserHolding(afterOneMove));
 
     expect(await chessDashboard.says(
       'Games kept in this browser. Everyone who uses this browser can see them.'
@@ -46,8 +56,7 @@ describe('the chess dashboard', () => {
   });
 
   test('should list a kept game with whose move it is and how many were played', async () => {
-    keptGames.writeTo(window, afterOneMove);
-    open();
+    open(aBrowserHolding(afterOneMove));
 
     const [card] = await chessDashboard.cards();
 
@@ -57,17 +66,13 @@ describe('the chess dashboard', () => {
   });
 
   test('should list the game played last first', async () => {
-    keptGames.writeTo(window, afterOneMove);
-    keptGames.writeTo(window, afterTwoMoves);
-    open();
+    open(aBrowserHolding(afterOneMove, afterTwoMoves));
 
     expect(await chessDashboard.diagrams()).toEqual(['The board after 2 moves', 'The board after 1 move']);
   });
 
   test('should list a finished game after the games still going, with nobody to move', async () => {
-    keptGames.writeTo(window, {...afterOneMove, id: 'over', lastPlayed: 3, ending: {type: 'drawn'}});
-    keptGames.writeTo(window, afterTwoMoves);
-    open();
+    open(aBrowserHolding({...afterOneMove, id: 'over', lastPlayed: 3, ending: {type: 'drawn'}}, afterTwoMoves));
 
     const [, finished] = await chessDashboard.cards();
 
@@ -76,8 +81,7 @@ describe('the chess dashboard', () => {
   });
 
   test('should say how a finished game ended', async () => {
-    keptGames.writeTo(window, {...afterOneMove, ending: {type: 'resigned', side: 'black'}});
-    open();
+    open(aBrowserHolding({...afterOneMove, ending: {type: 'resigned', side: 'black'}}));
 
     const [finished] = await chessDashboard.cards();
 
@@ -85,37 +89,32 @@ describe('the chess dashboard', () => {
   });
 
   test('should describe the link back to a game by whose move it is and how many were played', async () => {
-    keptGames.writeTo(window, afterOneMove);
-    open();
+    open(aBrowserHolding(afterOneMove));
 
     expect(await chessDashboard.linkOfTheFirst()).toHaveAccessibleDescription('Black to move 1 move played.');
   });
 
   test('should describe the link to a finished game by how it ended and how many moves were played', async () => {
-    keptGames.writeTo(window, {...afterOneMove, ending: {type: 'resigned', side: 'black'}});
-    open();
+    open(aBrowserHolding({...afterOneMove, ending: {type: 'resigned', side: 'black'}}));
 
     expect(await chessDashboard.linkOfTheFirst())
       .toHaveAccessibleDescription('Black resigned. White wins. 1 move played.');
   });
 
   test('should name the kept games as a part of the page a screen reader can go to', async () => {
-    keptGames.writeTo(window, afterOneMove);
-    open();
+    open(aBrowserHolding(afterOneMove));
 
     expect(await chessDashboard.part('Boards')).toContainElement((await chessDashboard.cards())[0]);
   });
 
   test('should tag a game played at this screen as local', async () => {
-    keptGames.writeTo(window, afterOneMove);
-    open();
+    open(aBrowserHolding(afterOneMove));
 
     expect(await chessDashboard.tagsOfTheFirst()).toEqual(['local']);
   });
 
   test('should open a finished game to look at, with no piece to pick up', async () => {
-    keptGames.writeTo(window, {...afterOneMove, ending: {type: 'resigned', side: 'black'}});
-    open();
+    open(aBrowserHolding({...afterOneMove, ending: {type: 'resigned', side: 'black'}}));
 
     await chessDashboard.replaysTheFirst();
     await chessBoard.press('e4');
@@ -124,8 +123,7 @@ describe('the chess dashboard', () => {
   });
 
   test('should bring the players back to a game as it stood', async () => {
-    keptGames.writeTo(window, afterOneMove);
-    open();
+    open(aBrowserHolding(afterOneMove));
 
     await chessDashboard.continuesTheFirst();
 
@@ -134,28 +132,25 @@ describe('the chess dashboard', () => {
   });
 
   test('should say a game is not kept here when its link comes from elsewhere', async () => {
-    open(`${Paths.games}?games-board=elsewhere`);
+    open(aBrowserHolding(), `${Paths.games}?games-board=elsewhere`);
 
     expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
   });
 
   test('should say a game could not be read when its link leads to one', async () => {
-    window.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
-    open(`${Paths.games}?games-board=torn`);
+    open(aBrowserWithUnreadable(['torn', '{"moves":']), `${Paths.games}?games-board=torn`);
 
     expect(await chessDashboard.says('That game could not be read.')).toBeVisible();
   });
 
   test('should count one kept game it cannot read', async () => {
-    window.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
-    open();
+    open(aBrowserWithUnreadable(['torn', '{"moves":']));
 
     expect(await chessDashboard.says('One kept game could not be read, so it is not listed.')).toBeVisible();
   });
 
   test('should not say that no games are kept when it cannot read the one there is', async () => {
-    window.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
-    open();
+    open(aBrowserWithUnreadable(['torn', '{"moves":']));
 
     expect(await chessDashboard.says(
       'Games kept in this browser. Everyone who uses this browser can see them.'
@@ -163,9 +158,7 @@ describe('the chess dashboard', () => {
   });
 
   test('should count the kept games it cannot read', async () => {
-    window.localStorage.setItem(keptGames.keyOf('torn'), '{"moves":');
-    window.localStorage.setItem(keptGames.keyOf('odd'), '{}');
-    open();
+    open(aBrowserWithUnreadable(['torn', '{"moves":'], ['odd', '{}']));
 
     expect(await chessDashboard.says('2 kept games could not be read, so they are not listed.')).toBeVisible();
   });

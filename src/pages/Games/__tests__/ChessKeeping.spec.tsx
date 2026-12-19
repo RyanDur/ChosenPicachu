@@ -1,17 +1,18 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
+import type {Page} from '@page';
 import {appAddress} from '@__test_support/address';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {site} from '@pages/__test_support/site';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/__test_support/chessReplay';
 import {openAChessGame} from '../Chess/__test_support/openAChessGame';
-import {fillTheRoomLeft} from '../Chess/__test_support/fillTheRoomLeft';
 import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
 import {keptGames, KeptGame} from '../Chess/kept';
 
-const kept = (): readonly KeptGame[] =>
-  keptGames.readFrom(window).map(({games}) => games).orElse([]);
+const keptIn = (page: Page): readonly KeptGame[] =>
+  keptGames.readFrom(page).map(({games}) => games).orElse([]);
 
 const blackAnswers = async (): Promise<void> => {
   await chessBoard.press('e7');
@@ -28,30 +29,26 @@ const goBackInAGameNotKept = async (): Promise<void> => {
   await waitFor(() => expect(chessReplay.address()).toBe('?games-board=new&games-move=1'));
 };
 
-const removedElsewhere = (): void =>
-  kept().forEach(({id}) => window.localStorage.removeItem(keptGames.keyOf(id)));
-
 describe('keeping a chess game', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-    window.localStorage.clear();
-  });
+  afterEach(() => vi.useRealTimers());
 
   test('should keep a game from its first move', async () => {
-    openAChessGame();
+    const page = freshBrowser().tab();
+    openAChessGame(page);
 
     await chessBoard.whitePlays();
 
-    expect(kept().map(({moves}) => moves)).toEqual([[{from: 'e2', to: 'e4'}]]);
+    expect(keptIn(page).map(({moves}) => moves)).toEqual([[{from: 'e2', to: 'e4'}]]);
   });
 
   test('should keep the same game on from its first move', async () => {
-    openAChessGame();
+    const page = freshBrowser().tab();
+    openAChessGame(page);
 
     await chessBoard.whitePlays();
     await blackAnswers();
 
-    expect(kept().map(({moves}) => moves)).toEqual([[{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]]);
+    expect(keptIn(page).map(({moves}) => moves)).toEqual([[{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]]);
   });
 
   test('should leave the focus on the square just played when the game is first kept', async () => {
@@ -63,31 +60,35 @@ describe('keeping a chess game', () => {
   });
 
   test('should take the players to the dashboard when they play on in a game that was removed', async () => {
-    openAChessGame();
+    const browser = freshBrowser();
+    const page = browser.tab();
+    openAChessGame(page);
     await chessBoard.whitePlays();
-    window.localStorage.clear();
+    keptIn(page).forEach(({id}) => browser.loses(keptGames.keyOf(id)));
 
     await blackAnswers();
 
     expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
-    expect(kept()).toEqual([]);
+    expect(keptIn(page)).toEqual([]);
   });
 
   test('should not keep a game with no move played', async () => {
-    openAChessGame();
+    const page = freshBrowser().tab();
+    openAChessGame(page);
 
     await chessBoard.press('e2');
 
-    expect(kept()).toEqual([]);
+    expect(keptIn(page)).toEqual([]);
   });
 
   test('should keep how the players ended a game', async () => {
-    openAChessGame();
+    const page = freshBrowser().tab();
+    openAChessGame(page);
     await chessBoard.whitePlays();
 
     await chessBoard.chooseFromTheMenu('Black resigns');
 
-    expect(kept().map(({ending}) => ending)).toEqual([{type: 'resigned', side: 'black'}]);
+    expect(keptIn(page).map(({ending}) => ending)).toEqual([{type: 'resigned', side: 'black'}]);
   });
 
   test('should list the game on the dashboard the players go back to', async () => {
@@ -100,8 +101,9 @@ describe('keeping a chess game', () => {
   });
 
   test('should keep a finished game when the players play again', async () => {
+    const page = freshBrowser().tab();
     vi.setSystemTime(new Date('2026-12-19T12:00:00.000Z'));
-    openAChessGame();
+    openAChessGame(page);
     await chessBoard.whitePlays();
     await chessBoard.chooseFromTheMenu('Black resigns');
 
@@ -109,7 +111,7 @@ describe('keeping a chess game', () => {
     await chessBoard.followFromTheMenu('Play again');
     await chessBoard.whitePlays();
 
-    expect(kept().map(({ending}) => ending?.type)).toEqual([undefined, 'resigned']);
+    expect(keptIn(page).map(({ending}) => ending?.type)).toEqual([undefined, 'resigned']);
   });
 
   test('should set the board up again when the players play again and nothing is kept', async () => {
@@ -183,8 +185,9 @@ describe('keeping a chess game', () => {
   });
 
   test('should say beside the board that a full browser does not keep a game it never had room for', async () => {
-    fillTheRoomLeft();
-    openAChessGame();
+    const browser = freshBrowser();
+    browser.fillsUp();
+    openAChessGame(browser.tab());
 
     await chessBoard.whitePlays();
     await blackAnswers();
@@ -195,9 +198,10 @@ describe('keeping a chess game', () => {
   });
 
   test('should say beside the board that a full browser keeps no more moves', async () => {
-    openAChessGame();
+    const browser = freshBrowser();
+    openAChessGame(browser.tab());
     await chessBoard.whitePlays();
-    fillTheRoomLeft();
+    browser.fillsUp();
 
     await blackAnswers();
 
@@ -207,9 +211,10 @@ describe('keeping a chess game', () => {
   });
 
   test('should tell a screen reader how a game ended and then that the browser is full', async () => {
-    openAChessGame();
+    const browser = freshBrowser();
+    openAChessGame(browser.tab());
     await chessBoard.whitePlays();
-    fillTheRoomLeft();
+    browser.fillsUp();
 
     await chessBoard.chooseFromTheMenu('Black resigns');
 
@@ -218,12 +223,14 @@ describe('keeping a chess game', () => {
   });
 
   test('should say nothing about a full browser once the game it stopped keeping is removed', async () => {
-    openAChessGame();
+    const browser = freshBrowser();
+    const page = browser.tab();
+    openAChessGame(page);
     await chessBoard.whitePlays();
-    fillTheRoomLeft();
+    browser.fillsUp();
     await blackAnswers();
 
-    removedElsewhere();
+    keptIn(page).forEach(({id}) => browser.loses(keptGames.keyOf(id)));
     await chessBoard.press('d2');
     await chessBoard.press('d4');
 
