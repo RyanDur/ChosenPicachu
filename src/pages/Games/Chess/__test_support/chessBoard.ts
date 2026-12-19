@@ -105,8 +105,24 @@ const movesCard = async (): Promise<HTMLElement> => screen.findByRole('region', 
 
 const movesHeard = async (): Promise<string[][]> =>
   within(await movesCard()).getAllByRole('row').slice(1).map(row => [
-    ...within(row).getAllByRole('rowheader'), ...within(row).getAllByRole('cell')
-  ].map(cell => computeAccessibleName(cell)));
+    ...within(row).getAllByRole('rowheader').map(number => computeAccessibleName(number)),
+    ...within(row).getAllByRole('button').map(move => computeAccessibleName(move))
+  ]);
+
+const playedMove = async (name: string): Promise<HTMLElement> =>
+  within(await movesCard()).getByRole('button', {name});
+
+const tabIntoTheMoves = async (): Promise<void> => {
+  within(await movesCard()).getByRole('button', {name: 'Game'}).focus();
+  await userEvent.tab();
+};
+
+const focusIsInTheMoves = async (): Promise<boolean> =>
+  within(await movesCard()).getByRole('region', {name: 'Moves so far'}).contains(document.activeElement);
+
+const moveKey = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown' | 'Home' | 'End'): Promise<void> => {
+  await userEvent.keyboard(`{${key}}`);
+};
 
 const promotionIfAny = (): HTMLElement | null => screen.queryByRole('dialog', {name: 'The pawn becomes a'});
 
@@ -148,6 +164,6 @@ export const chessBoard = {
   turnSaid, sidesMarkedToMove, sidesRead, heard, square, holdsFocus, nameOf,
   menuOffers, chooseFromTheMenu, chooseStartAgain, resultSaid, reasonIfAny, questionIfAny, question, answer,
   promotionIfAny, promotionOffers, become, takeTheMoveBack, bringAPawnToTheLastRow, makeRoomToCastle, movesHeard,
-  bringThePositionUpThreeTimes, claimIfAny,
+  bringThePositionUpThreeTimes, claimIfAny, playedMove, focusIsInTheMoves, tabIntoTheMoves, moveKey,
   tabInto, step, stepHolding, enter, escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };
