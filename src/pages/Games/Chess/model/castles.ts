@@ -1,14 +1,13 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Square} from './squares';
 import {Piece, Side} from './pieces';
-
-type Path = {readonly from: Square; readonly to: Square};
+import {Move} from './placement';
 
 export type Castle = {
   readonly side: Side;
   readonly wing: 'king' | 'queen';
-  readonly king: Path;
-  readonly rook: Path;
+  readonly king: Move;
+  readonly rook: Move;
   readonly between: readonly Square[];
   readonly kingStandsOn: readonly Square[];
 };
@@ -32,7 +31,7 @@ const all: readonly Castle[] = [
   }
 ];
 
-const madeBy = ({side, kind}: Piece, {from, to}: Path): Maybe<Castle> =>
+const madeBy = ({side, kind}: Piece, {from, to}: Move): Maybe<Castle> =>
   maybe(all.find(castle =>
     kind === 'king' && castle.side === side && castle.king.from === from && castle.king.to === to));
 
