@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {has} from '@ryandur/sand';
 import {chessDashboard} from './chessDashboard';
 
-const named = {name: 'Remove this game?'};
+const named = {name: 'Remove this game? It cannot be brought back.'};
 
 const refusal = 'This browser did not let this site remove the game.';
 
