@@ -13,6 +13,12 @@ import {chessReplay} from '../Chess/__test_support/chessReplay';
 
 const longerThanAStepSettles = 400;
 
+const untilTheFirstMove = 500;
+
+const untilJustBeforeTheFirstMove = 300;
+
+const untilTheNextMove = 700;
+
 const gallery = `${Paths.artGallery}${GalleryPaths.home}`;
 
 type LaterPage = {readonly loaded: Promise<{element: string}>; readonly loads: () => void};
@@ -394,5 +400,285 @@ describe('the address of a move', () => {
     await chessBoard.followFromTheMenu('Play again');
 
     await waitFor(() => expect(chessReplay.address()).toBe('?games-board=new'));
+  });
+});
+
+describe('playing a finished game through', () => {
+  beforeEach(() => heldClock.hold());
+
+  afterEach(() => {
+    vi.useRealTimers();
+    window.localStorage.clear();
+  });
+
+  test('should be offered from the move shown', async () => {
+    chessReplay.opensFinished('&games-move=2');
+
+    expect(await chessReplay.playThrough('Play it through from here')).toBeVisible();
+  });
+
+  test('should be offered from the start at the last move', async () => {
+    chessReplay.opensFinished();
+
+    expect(await chessReplay.playThrough('Play it through from the start')).toBeVisible();
+  });
+
+  test('should wait until the game is over', async () => {
+    chessReplay.opensUnfinished();
+
+    await chessBoard.found();
+
+    expect(chessReplay.playThroughIfAny()).toBeNull();
+  });
+
+  test('should not be offered for a game that ended before any move', async () => {
+    chessReplay.opensEndedBeforeAnyMove();
+
+    await chessBoard.found();
+
+    expect(chessReplay.playThroughIfAny()).toBeNull();
+  });
+
+  test('should offer to stop while the moves play', async () => {
+    chessReplay.opensFinished('&games-move=2');
+
+    await chessReplay.pressesPlayThrough('Play it through from here');
+
+    expect(await chessReplay.playThrough('Stop')).toHaveFocus();
+  });
+
+  test('should show the next move after half a second', async () => {
+    chessReplay.opensFinished('&games-move=1');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+
+    await heldClock.moves(untilTheFirstMove);
+
+    expect(await chessReplay.title()).toBe('Moves 2 of 4');
+  });
+
+  test('should show one move after another', async () => {
+    chessReplay.opensFinished('&games-move=1');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await heldClock.moves(untilTheFirstMove);
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+  });
+
+  test('should go to the starting position first when it plays from the start', async () => {
+    chessReplay.opensFinished();
+
+    await chessReplay.pressesPlayThrough('Play it through from the start');
+
+    expect(await chessReplay.title()).toBe('Moves 0 of 4');
+  });
+
+  test('should still offer to stop as the last move shows', async () => {
+    chessReplay.opensFinished('&games-move=3');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+
+    await heldClock.moves(untilTheFirstMove);
+
+    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(await chessReplay.playThrough('Stop')).toBeVisible();
+  });
+
+  test('should stay at the last move when a player stops it there', async () => {
+    chessReplay.opensFinished('&games-move=3');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await heldClock.moves(untilTheFirstMove);
+
+    await chessReplay.pressesPlayThrough('Stop');
+
+    expect(await chessReplay.title()).toBe('Moves 4 of 4');
+    expect(await chessReplay.playThrough('Play it through from the start')).toHaveFocus();
+  });
+
+  test('should offer to play from the start again once it is over', async () => {
+    chessReplay.opensFinished('&games-move=3');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await heldClock.moves(untilTheFirstMove);
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessReplay.playThrough('Play it through from the start')).toHaveFocus();
+  });
+
+  test('should stay at the move shown when a player stops it', async () => {
+    chessReplay.opensFinished('&games-move=1');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await heldClock.moves(untilTheFirstMove);
+    await chessReplay.pressesPlayThrough('Stop');
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessReplay.title()).toBe('Moves 2 of 4');
+  });
+
+  test('should stop when a player presses an arrow', async () => {
+    chessReplay.opensFinished('&games-move=2');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await chessReplay.presses('Back one move');
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+  });
+
+  test('should stop when a player presses an arrow that goes nowhere', async () => {
+    chessReplay.opensFinished('&games-move=0');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await chessReplay.presses('Back one move');
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessReplay.title()).toBe('Moves 0 of 4');
+  });
+
+  test('should stop when a player presses a move in the list', async () => {
+    chessReplay.opensFinished('&games-move=2');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await chessReplay.pressesMove('Go to move 1, pawn to e4, e4');
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+  });
+
+  test('should play on when a player presses a piece', async () => {
+    chessReplay.opensFinished('&games-move=2');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await chessBoard.press('b8');
+
+    await heldClock.moves(untilTheFirstMove);
+
+    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+  });
+
+  test('should stop at the move a link asks for', async () => {
+    chessReplay.opensFinishedAmong('&games-move=2', besideALinkToTheFirstMove);
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await chessReplay.followsTheLinkToTheFirstMove();
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+  });
+
+  test('should play on when a player presses Games', async () => {
+    chessReplay.opensFinished('&games-move=2#chess-game');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await site.followRail('Games');
+
+    await heldClock.moves(untilTheFirstMove);
+
+    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+  });
+
+  test('should play on when a player presses Games at the address it leads to', async () => {
+    chessReplay.opensFinished('&games-move=2#chess-game');
+    await chessReplay.title();
+    await site.followRail('Games');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await site.followRail('Games');
+
+    await heldClock.moves(untilTheFirstMove);
+
+    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+  });
+
+  test('should play on when a player presses Games just as the next move is due', async () => {
+    chessReplay.opensFinished('&games-move=1#chess-game');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await heldClock.moves(untilJustBeforeTheFirstMove);
+    chessReplay.stepsAreStillDuringThePressOf('Games');
+    await site.followRail('Games');
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessReplay.title()).toBe('Moves 3 of 4');
+  });
+
+  test('should stop when the players leave for a page that is still loading', async () => {
+    const later = laterPage();
+    chessReplay.opensFinishedAmong('&games-move=1',
+      <Route key="games" path={Paths.games} element={<GamesPage/>}/>,
+      <Route key="gallery" path={gallery} lazy={() => later.loaded}/>
+    );
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await site.followRail('Gallery');
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessReplay.title()).toBe('Moves 1 of 4');
+  });
+
+  test('should leave the dashboard’s address alone when the players leave', async () => {
+    chessReplay.opensFinished('&games-move=1');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await heldClock.moves(untilTheFirstMove);
+    await chessBoard.followFromTheMenu('Back to the dashboard');
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(chessReplay.address()).toBe('');
+  });
+
+  test('should put the move shown in the address', async () => {
+    chessReplay.opensFinished('&games-move=1');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+
+    await heldClock.moves(untilTheFirstMove);
+
+    await waitFor(() => expect(chessReplay.address()).toBe('?games-board=finished&games-move=2'));
+  });
+
+  test('should say nothing of the moves as they play', async () => {
+    chessReplay.opensFinished('&games-move=1');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+
+    await heldClock.moves(untilTheFirstMove);
+
+    expect(await chessBoard.heard()).toBe('');
+  });
+
+  test('should say the last move once it is over', async () => {
+    chessReplay.opensFinished('&games-move=3');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await heldClock.moves(untilTheFirstMove);
+
+    await heldClock.moves(untilTheNextMove);
+
+    expect(await chessBoard.heard()).toBe('Move 4 of 4, knight to c6');
+  });
+
+  test('should say the move shown when a player stops it', async () => {
+    chessReplay.opensFinished('&games-move=1');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await heldClock.moves(untilTheFirstMove);
+
+    await chessReplay.pressesPlayThrough('Stop');
+
+    expect(await chessBoard.heard()).toBe('Move 2 of 4, pawn to e5');
+  });
+
+  test('should say the move shown when a piece was pressed on the way', async () => {
+    chessReplay.opensFinished('&games-move=1');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+    await chessBoard.press('b8');
+
+    await chessReplay.pressesPlayThrough('Stop');
+
+    expect(await chessBoard.heard()).toBe('Move 1 of 4, pawn to e4');
+  });
+
+  test('should say only the move gone to when another step stops it', async () => {
+    chessReplay.opensFinished('&games-move=2');
+    await chessReplay.pressesPlayThrough('Play it through from here');
+
+    await chessReplay.presses('Back one move');
+
+    expect(await chessBoard.heard()).toBe('Move 1 of 4, pawn to e4');
   });
 });

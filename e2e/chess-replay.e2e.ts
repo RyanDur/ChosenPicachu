@@ -10,13 +10,13 @@ const title = (page: Page) => chessGame.movesCard(page).getByRole('heading', {le
 const inTheList = (page: Page, name: string) =>
   page.getByRole('region', {name: 'Moves so far', exact: true}).getByRole('button', {name, exact: true});
 
-const arrow = (page: Page, name: string) =>
+const control = (page: Page, name: string) =>
   page.getByRole('group', {name: 'Go back through the game', exact: true}).getByRole('button', {name, exact: true});
 
 test('players go back one move, and the address names it', async ({page}) => {
   await finishedChessGame.opens(page);
 
-  await arrow(page, 'Back one move').click();
+  await control(page, 'Back one move').click();
 
   await expect(title(page)).toHaveText('Moves 11 of 12');
   await expect(square(page, 'b7, black pawn')).toBeVisible();
@@ -27,10 +27,10 @@ test('players go back one move, and the address names it', async ({page}) => {
 test('players go to the start, where there is nothing to go back to', async ({page}) => {
   await finishedChessGame.opens(page);
 
-  await arrow(page, 'To the start of the game').click();
+  await control(page, 'To the start of the game').click();
 
   await expect(square(page, 'e2, white pawn')).toBeVisible();
-  await expect(arrow(page, 'Back one move')).toBeDisabled();
+  await expect(control(page, 'Back one move')).toBeDisabled();
 });
 
 test('players press a move in the list, and reload to the same move', async ({page}) => {
@@ -55,9 +55,74 @@ test('players open a link to a move', async ({page}) => {
 test('players hold an arrow through a long game, and the address ends on the move shown', async ({page}) => {
   await finishedChessGame.opensALongOne(page, 0);
 
-  await arrow(page, 'Forward one move').focus();
+  await control(page, 'Forward one move').focus();
   for (let step = 0; step < 120; step++) await page.keyboard.press('Enter');
 
   await expect(title(page)).toHaveText('Moves 120 of 150');
   await expect(page).toHaveURL(/games-move=120/);
+});
+
+test('players watch the moves play to the end', async ({page}) => {
+  await finishedChessGame.opens(page, 9);
+
+  await control(page, 'Play it through from here').press('Enter');
+
+  await expect(control(page, 'Stop')).toBeFocused();
+  await expect(title(page)).toHaveText('Moves 10 of 12');
+  await expect(title(page)).toHaveText('Moves 12 of 12');
+  await expect(control(page, 'Play it through from the start')).toBeFocused();
+  await expect(square(page, 'b5, black pawn')).toBeVisible();
+});
+
+test('players watch the moves play from the start', async ({page}) => {
+  await finishedChessGame.opens(page);
+
+  await control(page, 'Play it through from the start').click();
+
+  await expect(square(page, 'e2, white pawn')).toBeVisible();
+  await expect(square(page, 'e4, white pawn')).toBeVisible();
+});
+
+test('players stop the moves from the line', async ({page}) => {
+  await finishedChessGame.opens(page, 5);
+  await control(page, 'Play it through from here').click();
+
+  await page.getByRole('slider', {name: 'Move shown'}).press('Home');
+
+  await expect(control(page, 'Play it through from here')).toBeVisible();
+  await expect(title(page)).toHaveText('Moves 0 of 12');
+});
+
+test('players reload while the moves play, and find them stopped', async ({page}) => {
+  await finishedChessGame.opens(page, 2);
+  await control(page, 'Play it through from here').click();
+  await expect(page).toHaveURL(/games-move=3/);
+
+  await page.reload();
+
+  await expect(control(page, 'Play it through from here')).toBeVisible();
+  await expect(page).toHaveURL(/games-move=\d+$/);
+});
+
+test('players leave while the moves play, and the dashboard stays', async ({page}) => {
+  await finishedChessGame.opens(page, 2);
+  await control(page, 'Play it through from here').click();
+  await expect(title(page)).toHaveText('Moves 3 of 12');
+
+  await page.getByRole('button', {name: 'Game', exact: true}).click();
+  await page.getByRole('link', {name: 'Back to the dashboard', exact: true}).click();
+
+  await expect(page.getByRole('region', {name: 'Play', exact: true})).toBeVisible();
+  await expect(page).not.toHaveURL(/games-move/);
+});
+
+test('the moves stop when another tab changes the game', async ({page, context}) => {
+  await finishedChessGame.opens(page, 2);
+  await control(page, 'Play it through from here').click();
+  await expect(control(page, 'Stop')).toBeVisible();
+
+  await finishedChessGame.opensALongOne(await context.newPage());
+
+  await expect(title(page)).toHaveText(/of 150$/);
+  await expect(control(page, 'Play it through from here')).toBeVisible();
 });

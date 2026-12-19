@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {has} from '@ryandur/sand';
 import {useChessGame} from './Context';
 import {tickScale} from './tickScale';
 import './BackThroughTheGame.css';
@@ -18,8 +19,9 @@ const arrows: readonly Arrow[] = [
 ];
 
 export const BackThroughTheGame: FC = () => {
-  const {played: {moves}, sheet, moveShown, goTo, slideTo} = useChessGame();
+  const {played: {moves}, sheet, moveShown, goTo, slideTo, playing, playOrStop} = useChessGame();
   const last = moves.length;
+  const playThrough = moveShown === last ? 'Play it through from the start' : 'Play it through from here';
   const {who, written, said} = sheet.after(moveShown);
   return <fieldset className="back-through-the-game club-ruled-above">
     <legend className="off-screen">Go back through the game</legend>
@@ -39,5 +41,9 @@ export const BackThroughTheGame: FC = () => {
         <svg className="move-arrow-drawn club-stroked" viewBox="0 0 24 24" aria-hidden="true"><path d={drawn}/></svg>
       </button>;
     })}
+    {has(moves) && <button type="button" onClick={playOrStop}
+      className="play-through club-linked unfilled borderless rounded-corners paragraph attentive reachable">
+      {playing ? 'Stop' : playThrough}
+    </button>}
   </fieldset>;
 };
