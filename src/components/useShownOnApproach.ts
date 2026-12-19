@@ -1,14 +1,14 @@
-import {CSSProperties, HTMLAttributes, useId, useState} from 'react';
+import {CSSProperties, HTMLAttributes, useEffect, useId, useState} from 'react';
 import {Maybe, maybe, not} from '@ryandur/sand';
-
-type Intent = ReturnType<typeof setTimeout>;
 
 type Opener = Required<Pick<HTMLAttributes<HTMLElement>,
   'onPointerEnter' | 'onPointerLeave' | 'onFocus' | 'onBlur' | 'onClick'>> & {readonly style: CSSProperties};
 
-type Shown = Required<Pick<HTMLAttributes<HTMLElement>, 'id' | 'popover' | 'onToggle'>> & {readonly style: CSSProperties};
+type ShownRightAfterItsOpener = Required<Pick<HTMLAttributes<HTMLElement>, 'id' | 'popover' | 'onToggle'>> & {readonly style: CSSProperties};
 
-type ShownOnApproach = {readonly opener: Opener; readonly shown: Shown};
+type ShownOnApproach = {readonly opener: Opener; readonly shown: ShownRightAfterItsOpener};
+
+const millisecondsTheMouseRests = 120;
 
 const popoverBeside = ({nextElementSibling: beside}: HTMLElement): Maybe<HTMLElement> =>
   maybe(beside instanceof HTMLElement && beside.matches('[popover]') ? beside : undefined);
@@ -23,27 +23,31 @@ const hideBeside = (opener: HTMLElement): void => {
 
 export const useShownOnApproach = (): ShownOnApproach => {
   const anchor = `--approached-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
-  const [intent, setIntent] = useState<Intent>();
+  const [pointedAt, setPointedAt] = useState<HTMLElement>();
+  useEffect(() => maybe(pointedAt).map(opener => {
+    const intent = setTimeout(() => showBeside(opener), millisecondsTheMouseRests);
+    return () => clearTimeout(intent);
+  }).orElse(() => undefined), [pointedAt]);
   const style = {'--approach-anchor': anchor};
   const showAtOnce = (opener: HTMLElement): void => {
-    clearTimeout(intent);
+    setPointedAt(undefined);
     showBeside(opener);
   };
   return {
     opener: {
       style,
       onPointerEnter: ({pointerType, currentTarget}) => {
-        if (pointerType === 'mouse') setIntent(setTimeout(() => showBeside(currentTarget), 120));
+        if (pointerType === 'mouse') setPointedAt(currentTarget);
       },
       onPointerLeave: ({pointerType, currentTarget}) => {
         if (pointerType !== 'mouse') return;
-        clearTimeout(intent);
+        setPointedAt(undefined);
         hideBeside(currentTarget);
       },
       onFocus: ({currentTarget}) => showAtOnce(currentTarget),
       onBlur: ({currentTarget}) => hideBeside(currentTarget),
       onClick: ({currentTarget}) => showAtOnce(currentTarget)
     },
-    shown: {id: `shown${anchor}`, popover: 'auto', style, onToggle: () => clearTimeout(intent)}
+    shown: {id: `shown${anchor}`, popover: 'auto', style, onToggle: () => setPointedAt(undefined)}
   };
 };
