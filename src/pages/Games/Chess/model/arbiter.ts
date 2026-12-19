@@ -11,9 +11,11 @@ type OutOfReach = {readonly type: 'outOfReach'; readonly kind: Kind};
 
 export type Refusal = GameOver | OtherSidesPiece | OutOfReach;
 
-export type Standing = {readonly placed: Placement; readonly turn: Side; readonly over: boolean};
+export type Standing = {readonly placed: Placement; readonly turn: Side};
 
-const stillOn = ({over}: Standing, square: Square): Result<Square, Refusal> =>
+export type GameStanding = Standing & {readonly over: boolean};
+
+const stillOn = ({over}: GameStanding, square: Square): Result<Square, Refusal> =>
   over ? failure({type: 'gameOver'}) : success(square);
 
 const notTheOtherSides = ({placed, turn}: Standing, square: Square): Result<Square, Refusal> =>
@@ -22,7 +24,7 @@ const notTheOtherSides = ({placed, turn}: Standing, square: Square): Result<Squa
       side === turn ? success(square) : failure({type: 'otherSidesPiece', side}))
     .orElse(success(square));
 
-const pickUp = (standing: Standing, square: Square): Result<Square, Refusal> =>
+const pickUp = (standing: GameStanding, square: Square): Result<Square, Refusal> =>
   stillOn(standing, square).mBind(allowed => notTheOtherSides(standing, allowed));
 
 const withinReach = ({placed}: Standing, move: Move): Result<Move, Refusal> =>
@@ -31,10 +33,10 @@ const withinReach = ({placed}: Standing, move: Move): Result<Move, Refusal> =>
       reach.of(placed, move.from).includes(move.to) ? success(move) : failure({type: 'outOfReach', kind}))
     .orElse(success(move));
 
-const judge = (standing: Standing, move: Move): Result<Move, Refusal> =>
+const judge = (standing: GameStanding, move: Move): Result<Move, Refusal> =>
   pickUp(standing, move.from).mBind(() => withinReach(standing, move));
 
-const offers = (standing: Standing, move: Move): boolean => judge(standing, move).isSuccess;
+const offers = (standing: GameStanding, move: Move): boolean => judge(standing, move).isSuccess;
 
 const howItMoves = (outOfReach: OutOfReach): string => unions.caseOf(outOfReach, 'kind', {
   rook: (): string => ' A rook moves along its row or its column, and stops at the first piece in its way.',

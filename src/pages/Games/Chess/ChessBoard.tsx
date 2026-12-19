@@ -30,6 +30,7 @@ const buttonOn = (board: HTMLFieldSetElement, square: Square): Maybe<HTMLButtonE
 export const ChessBoard: FC = () => {
   const {played, dispatch} = useChessGame();
   const {place} = played;
+  const board = game.boardOf(played);
   const ended = game.hasEnded(played);
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
@@ -50,7 +51,7 @@ export const ChessBoard: FC = () => {
         : 'Arrow keys move between squares, Enter picks up a piece or puts it down, Escape lets go of it.'}
     </p>
     {squares.inOrder.map(square => {
-      const onTheSquare = game.on(played, square);
+      const onTheSquare = board.on(square);
       const slide = pieceSlide(played, square);
       return <button type="button" key={square}
         className={classes.of('chess-square borderless wood-focus-ringed', shadeLook[squares.shadeOf(square)],
