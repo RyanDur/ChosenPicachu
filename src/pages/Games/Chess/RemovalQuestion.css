@@ -1,6 +1,7 @@
 .removal-question {
   display: grid;
-  grid-template-columns: repeat(2, max-content) 1fr;
+  grid-template-columns: max-content 1fr;
+  justify-items: start;
   column-gap: var(--base);
 
   .removal-refused { grid-column: 1 / -1; }
