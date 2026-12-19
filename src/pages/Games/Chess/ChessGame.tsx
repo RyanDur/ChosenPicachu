@@ -1,6 +1,6 @@
 import {FC, SyntheticEvent} from 'react';
 import {maybe} from '@ryandur/sand';
-import {game} from './model';
+import {game, Game} from './model';
 import {useChessGame} from './Context';
 import {boardButtons} from './boardButtons';
 import {ChessSides} from './ChessSides';
@@ -11,6 +11,9 @@ import {ChessNote} from './ChessNote';
 import {MovesCard} from './MovesCard';
 import {gamePlaces} from './gamePlaces';
 import './ChessGame.css';
+
+const standingOf = ({moves, ending}: Game): string =>
+  `${moves.length} ${maybe(ending).map(({type}) => type).orElse('going on')}`;
 
 export const ChessGame: FC = () => {
   const {played, dispatch} = useChessGame();
@@ -30,6 +33,6 @@ export const ChessGame: FC = () => {
     <ChessBoard/>
     <ChessNote/>
     <MovesCard/>
-    <PromotionChoice id={promotionId} onClose={takesTheMoveBack}/>
+    <PromotionChoice key={standingOf(played)} id={promotionId} onClose={takesTheMoveBack}/>
   </section>;
 };

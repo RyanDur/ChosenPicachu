@@ -1,19 +1,11 @@
 import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, openAChessGame, pressTab} from './__test_support';
+import {boxOf, chessMoves, openAChessGame, pressTab} from './__test_support';
 
 const whiteMovesAPawn = async (game: Locator): Promise<void> => {
   await game.getByRole('button', {name: 'e2, white pawn'}).click();
   await game.getByRole('button', {name: 'e4, empty'}).click();
 };
-
-const moves = async (game: Locator, ...presses: readonly RegExp[]): Promise<void> => {
-  for (const square of presses) await game.getByRole('button', {name: square}).click();
-};
-
-const whiteReachesTheLastRow = (game: Locator): Promise<void> => moves(game, ...[
-  'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6', 'b7', 'b8'
-].map(square => new RegExp(`^${square},`)));
 
 test('two players on the Games page see a board of sixty-four squares between them', async ({page}) => {
   await openAChessGame(page);
@@ -261,7 +253,7 @@ test('two players read their first two moves as one row of the score sheet', asy
   await openAChessGame(page);
   const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
 
-  await moves(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
+  await chessMoves.moves(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
 
   const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '1.', exact: true})});
   await expect(row.getByText('Nf3', {exact: true})).toBeVisible();
@@ -271,9 +263,9 @@ test('two players read their first two moves as one row of the score sheet', asy
 test('a player who takes a pawn reads the capture on the score sheet', async ({page}) => {
   await openAChessGame(page);
   const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
-  await moves(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
+  await chessMoves.moves(game, /^g1,/, /^f3,/, /^e7,/, /^e5,/);
 
-  await moves(game, /^f3,/, /^e5,/);
+  await chessMoves.moves(game, /^f3,/, /^e5,/);
 
   const row = game.getByRole('row').filter({has: page.getByRole('rowheader', {name: '2.', exact: true})});
   await expect(row.getByText('Nxe5', {exact: true})).toBeVisible();
@@ -282,7 +274,7 @@ test('a player who takes a pawn reads the capture on the score sheet', async ({p
 test('a player whose pawn reaches the last row chooses what it becomes', async ({page}) => {
   await openAChessGame(page);
   const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
-  await whiteReachesTheLastRow(game);
+  await chessMoves.whiteReachesTheLastRow(game);
 
   await page.getByRole('dialog', {name: 'The pawn becomes a'}).getByRole('button', {name: 'Queen'}).click();
 
@@ -295,7 +287,7 @@ test('a player takes back a pawn’s move to the last row, and is back on the pa
   const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
   const choice = page.getByRole('dialog', {name: 'The pawn becomes a'});
   const pawn = game.getByRole('button', {name: 'b7, white pawn', exact: true});
-  await whiteReachesTheLastRow(game);
+  await chessMoves.whiteReachesTheLastRow(game);
 
   await choice.getByRole('button', {name: 'Take the move back'}).click();
   await expect(pawn).toBeFocused();
@@ -314,7 +306,7 @@ test.describe('a move in words', () => {
   const afterAKnightMove = async (page: Page): Promise<Locator> => {
     await openAChessGame(page);
     const game = page.getByRole('region', {name: 'A game of chess for two players at this screen'});
-    await moves(game, /^g1,/, /^f3,/);
+    await chessMoves.moves(game, /^g1,/, /^f3,/);
     return game;
   };
 

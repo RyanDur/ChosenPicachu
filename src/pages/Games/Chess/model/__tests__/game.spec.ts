@@ -782,11 +782,10 @@ describe('a pawn that reaches the last row', () => {
     expect([rookCanTake.offer(), rookCanTake.promotes()]).toEqual(['canTake', false]);
   });
 
-  test('should keep the moves another tab made when a piece is chosen too late', () => {
+  test('should stop asking what the pawn becomes when another tab moves', () => {
     const chosenElsewhere: readonly Move[] = [...reached.moves, {from: 'b7', to: 'b8', becomes: 'rook'}];
-    const movedOn = game.reduce(reached, game.playedElsewhere({moves: chosenElsewhere}));
 
-    expect(game.reduce(movedOn, game.became('queen')).moves).toEqual(chosenElsewhere);
+    expect(game.reduce(reached, game.playedElsewhere({moves: chosenElsewhere})).promoting).toBeUndefined();
   });
 });
 

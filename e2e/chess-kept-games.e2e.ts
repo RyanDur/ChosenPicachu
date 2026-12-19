@@ -1,8 +1,10 @@
-import {expect, Page} from '@playwright/test';
+import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {openAChessGame, pressTab, siteFrame} from './__test_support';
+import {chessMoves, openAChessGame, pressTab, siteFrame} from './__test_support';
 
 const board = (page: Page) => page.getByRole('group', {name: 'The board'});
+
+const promotion = (page: Page) => page.getByRole('dialog', {name: 'The pawn becomes a'});
 
 const kept = (page: Page) => page.getByRole('list', {name: 'Boards'}).getByRole('listitem')
   .filter({has: page.getByRole('heading')});
@@ -142,6 +144,37 @@ test('a game open in two tabs follows the moves made in each', async ({page, con
   await plays(page, 'g1', 'f3');
 
   await expect(board(otherTab).getByRole('button', {name: 'f3, white knight', exact: true})).toBeVisible();
+});
+
+const askedWhatThePawnBecomes = async (page: Page, context: BrowserContext): Promise<Page> => {
+  await openAChessGame(page);
+  await chessMoves.whiteReachesTheLastRow(board(page));
+  await expect(promotion(page)).toBeVisible();
+  const otherTab = await context.newPage();
+  await otherTab.goto(page.url());
+  await siteFrame(otherTab).hydrated();
+  return otherTab;
+};
+
+test('the question of what a pawn becomes closes when another tab plays instead', async ({page, context}) => {
+  const otherTab = await askedWhatThePawnBecomes(page, context);
+
+  await plays(otherTab, 'd2', 'd4');
+
+  await expect(promotion(page)).toBeHidden();
+  await expect(board(page).getByRole('button', {name: 'd4, white pawn', exact: true})).toBeVisible();
+  await expect(board(page).getByRole('button', {name: /^b8,/})).toBeFocused();
+});
+
+test('the question of what a pawn becomes closes when another tab ends the game', async ({page, context}) => {
+  const otherTab = await askedWhatThePawnBecomes(page, context);
+
+  await otherTab.getByRole('button', {name: 'Game', exact: true}).click();
+  await otherTab.getByRole('button', {name: 'White resigns'}).click();
+
+  await expect(promotion(page)).toBeHidden();
+  await expect(page.getByRole('paragraph').filter({hasText: /^White resigned. Black wins.$/})).toBeVisible();
+  await expect(board(page).getByRole('button', {name: /^b8,/})).toBeFocused();
 });
 
 test('players who go back to the dashboard from the menu land on its Play heading', async ({page}) => {
