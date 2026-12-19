@@ -1,6 +1,7 @@
 import {useEffect, useEffectEvent, useState} from 'react';
 import {NavigationType, useLocation, useNavigation, useNavigationType} from 'react-router';
 import {maybe, Maybe, not} from '@ryandur/sand';
+import {useSettledAt} from '@navigation/settled';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {Game, GoneBack} from '../model';
 import {chessPlaces} from '../chessPlaces';
@@ -27,7 +28,9 @@ const replacing = {replace: true, flushSync: false};
 
 export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): MoveShown => {
   const {'games-move': asked, keep, without} = useDecodedSearchParams(chessPlaces.moveParam);
-  const {key} = useLocation();
+  const location = useLocation();
+  const {key} = location;
+  const settledAt = useSettledAt();
   const arrived = useNavigationType() !== NavigationType.Replace;
   const idle = useNavigation().state === 'idle';
   const last = moves.length;
@@ -45,15 +48,18 @@ export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): Move
   const addressed = at === last ? undefined : at;
   const unwritten = ended && asked !== addressed;
 
-  const writeTheMove = useEffectEvent(() => maybe(addressed).either(
-    move => keep({'games-move': move}, replacing),
-    () => without(chessPlaces.moveNames, replacing)
-  ));
+  const writeTheMove = useEffectEvent(() => {
+    if (not(settledAt(location))) return;
+    maybe(addressed).either(
+      move => keep({'games-move': move}, replacing),
+      () => without(chessPlaces.moveNames, replacing)
+    );
+  });
 
   useEffect(() => {
     const still = unwritten && idle ? setTimeout(() => writeTheMove(), millisecondsUntilStill) : undefined;
     return () => clearTimeout(still);
-  }, [at, unwritten, idle]);
+  }, [at, unwritten, idle, key]);
 
   return {
     at,
