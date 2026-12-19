@@ -24,7 +24,7 @@ export type GoTo = (move: number, by?: 'marker') => void;
 
 const millisecondsUntilStill = 200;
 
-const replacing = {replace: true, flushSync: false};
+const replacing = {replace: true};
 
 export const useMoveShown = ({moves, lastHappening}: Game, ended: boolean): MoveShown => {
   const {'games-move': asked, keep, without} = useDecodedSearchParams(chessPlaces.moveParam);
