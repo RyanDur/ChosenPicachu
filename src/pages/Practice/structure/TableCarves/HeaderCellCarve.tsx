@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import tableSource from '@pages/Demos/Tables/Frame/table.html?sample';
+import tableSource from '@pages/Demos/Tables/Builds/WidenedColumnsTable/Vanilla/widened-columns-table.html?sample';
 import {Snippet, lines, carve} from '@pages/Demos/Recipe';
 
 const tableTag = carve.between(tableSource, '<table class="sortable fancy-table', '<table class="sortable fancy-table');

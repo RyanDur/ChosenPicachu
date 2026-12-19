@@ -1,7 +1,3 @@
-import tableCss from '@components/DragSortableTable/Table.css?frame';
-import headerCss from '@components/DragSortableTable/Header.css?frame';
-import sortableCss from '@components/DragSortableTable/sortable.css?frame';
-import motionCss from '@components/DragSortableTable/motion.css?frame';
 import rowGripCss from '@components/DragSortableTable/RowGrip.css?frame';
 import menuCss from '@components/Menu/Menu.css?frame';
 import {Exchange} from '@pages/Demos/Market';
@@ -12,14 +8,12 @@ import widenedColumnsJs from './widened-columns.main.ts?frame';
 import widenedColumnsHtml from './widened-columns-table.html?raw';
 import {Sheet, siteSheets} from '../../../../Stage';
 import {frameScaffold} from '../../../Frame';
+import {movableTableSheets} from '../../../movable-table-sheets';
 import {widenedColumnsFrame} from './widened-columns-frame';
 
 const sheets: readonly Sheet[] = [
   ...siteSheets,
-  {name: 'Table.css', css: tableCss},
-  {name: 'Header.css', css: headerCss},
-  {name: 'sortable.css', css: sortableCss},
-  {name: 'motion.css', css: motionCss},
+  ...movableTableSheets,
   {name: 'RowGrip.css', css: rowGripCss},
   {name: 'Menu.css', css: menuCss},
   {name: 'still-table.css', css: stillCss},
