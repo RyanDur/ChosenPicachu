@@ -242,6 +242,26 @@ describe('challenging a friend from the New game card', () => {
     expect(asked).toEqual([]);
   });
 
+  test('should mark Challenge unavailable with a clock too fast for Lichess', async () => {
+    await signedInAt(`${online}&games-friend=iris_mori&games-clock=whole&games-time=1&games-added=0`);
+
+    await newGame.says('The clock is too fast for an online game. Open Clock to change it.');
+
+    expect(await newGame.challengeButton()).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should mark Challenge unavailable, with the focus still on it, until Lichess answers', async () => {
+    const answer = lichessChallenge.answersAt(lichess);
+    await signedInOnline();
+    await newGame.forFriend('iris_mori');
+
+    await newGame.challenges();
+
+    await answer();
+    expect(await newGame.challengeButton()).toHaveAttribute('aria-disabled', 'true');
+    expect(await newGame.challengeButton()).toHaveFocus();
+  });
+
   test('should keep to the friend it is asking for until Lichess answers', async () => {
     const answer = lichessChallenge.answersAt(lichess);
     await signedInOnline();
@@ -309,6 +329,16 @@ describe('challenging a friend from the New game card', () => {
 
     expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
     expect(await newGame.says('Playing online needs you signed in.')).toBeVisible();
+  });
+
+  test('should move the focus to Sign in to play when the player’s sign-in has ended', async () => {
+    lichessChallenge.refusedAt(lichess, 401);
+    await signedInOnline();
+    await newGame.forFriend('iris_mori');
+
+    await newGame.challenges();
+
+    expect(await newGame.signInToPlay()).toHaveFocus();
   });
 });
 

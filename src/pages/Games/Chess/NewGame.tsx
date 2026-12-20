@@ -4,6 +4,7 @@ import {CarriedLink} from '@navigation/carried-link';
 import {BoardDiagram} from './BoardDiagram';
 import {challenges, useChallenge} from './challenging';
 import {chessPlaces} from './chessPlaces';
+import {ChallengeButton} from './ChallengeButton';
 import {ClockChoice} from './ClockChoice';
 import {FriendField} from './FriendField';
 import {useListedFriends} from './friends';
@@ -13,8 +14,8 @@ import {useNewGameClock} from './newGameClock';
 import {newGameGoLook} from './newGameGoLook';
 import {useNewGameFriend} from './newGameFriend';
 import {SaidOnceSignedIn} from './SaidOnceSignedIn';
-import {StartOnline} from './StartOnline';
-import {starts, useComputerGame} from './starting';
+import {StartAComputerGame} from './StartAComputerGame';
+import {starts, useStart} from './starting';
 import {turnedBoard} from './turnedBoard';
 import {useNewGame} from './useNewGame';
 import {useTooFastOnline} from './useTooFastOnline';
@@ -39,17 +40,12 @@ export const NewGame: FC = () => {
     against, players, where, level, color, forPlayers, playedAt, atLevel, playing
   } = useNewGame();
   const {friend} = useNewGameFriend();
-  const {start, asksFor} = useComputerGame();
+  const {start} = useStart();
   const {challenge, sends, choosesAnotherGame, whenAccepted} = useChallenge();
   const {clock} = useNewGameClock();
   const {isListed} = useListedFriends();
   const {isTooFast} = useTooFastOnline();
   const friendForm = useId();
-
-  const asksTheComputer = (): void => {
-    if (isTooFast) return;
-    asksFor({level: Number(level), color, clock});
-  };
 
   const challengesThem = (): void => {
     if (isTooFast) return;
@@ -90,10 +86,8 @@ export const NewGame: FC = () => {
         {against === 'someoneHere' && <KeptWhere/>}
       </output>
     </p>
-    {against === 'computer' && <StartOnline isHeldBack={isTooFast || starts.isAsking(start)} onStart={asksTheComputer}>
-      Start a game</StartOnline>}
-    {against === 'friend' && <StartOnline isHeldBack={isTooFast || challenges.isAsking(challenge)}
-      form={friendForm}>Challenge</StartOnline>}
+    {against === 'computer' && <StartAComputerGame/>}
+    {against === 'friend' && <ChallengeButton form={friendForm}/>}
     {against === 'someoneHere' && <CarriedLink className={newGameGoLook} to={chessPlaces.toGame(chessPlaces.newGame)}
       leaving={chessPlaces.leftBeforeTheFirstMove}>Start a game</CarriedLink>}
   </section>;
