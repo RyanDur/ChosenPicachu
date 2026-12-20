@@ -25,6 +25,10 @@ type OfTheGame = AsThePlayer & {readonly id: string};
 
 type Moving = OfTheGame & {readonly move: Move};
 
+type Talking = OfTheGame & {readonly words: string};
+
+type ToldWith = {readonly fields?: Record<string, string>; readonly waits?: number};
+
 export type StartedGame = {readonly id: string; readonly side: Side};
 
 type WhyNotDone = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'refused';
@@ -62,12 +66,13 @@ const reasonsNotTaken: Partial<Record<HTTPError, WhyNotTaken>> = {
 };
 
 const tellsTheGame = (
-  {lichessRequests, lichess, token, id}: OfTheGame, what: string
+  {lichessRequests, lichess, token, id}: OfTheGame, what: string,
+  {fields = {}, waits = patience.whenStaying}: ToldWith = {}
 ): Result.Async<void, WhyNotTaken> =>
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/board/game/${id}/${what}`,
-    {},
-    {...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)}
+    fields,
+    {...bearing(token), signal: patience.runsOutAfter(waits)}
   ))
     .map((): void => undefined)
     .or(error => asyncFailure(maybe(reasonsNotTaken[error]).orElse('silent')));
@@ -81,4 +86,8 @@ const agreesToADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => tel
 
 const declinesADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => tellsTheGame(asked, 'draw/no');
 
-export const onlineGame = {startAgainstTheComputer, play, resign, agreesToADraw, declinesADraw};
+// a move waits for a line's answer, and the player's clock may be running
+const say = ({words, ...asked}: Talking): Result.Async<void, WhyNotTaken> =>
+  tellsTheGame(asked, 'chat', {fields: {room: 'player', text: words}, waits: patience.whenTalking});
+
+export const onlineGame = {startAgainstTheComputer, play, resign, agreesToADraw, declinesADraw, say};

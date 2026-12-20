@@ -97,6 +97,8 @@ export type FriendAsked = {
 
 export type MoveMade = {readonly id: string; readonly move: Move};
 
+export type LineSaid = {readonly id: string; readonly words: string};
+
 type GameNamed = {readonly id: string; readonly lichess: string};
 
 export type PlayersGame = StartedGame & {readonly player: string};
@@ -164,6 +166,7 @@ export type PlayerSignIn = {
   readonly resignsGame: (asked: GameNamed) => Result.Async<void, WhyNotTaken>;
   readonly agreesToADraw: (asked: GameNamed) => Result.Async<void, WhyNotTaken>;
   readonly declinesADraw: (asked: GameNamed) => Result.Async<void, WhyNotTaken>;
+  readonly saysInTheGame: (said: LineSaid & {readonly lichess: string}) => Result.Async<void, WhyNotTaken>;
   readonly followsGame: (
     asked: GameFollowed & {readonly lichess: string}, tell: (news: GameNews) => void
   ) => () => void;
@@ -463,6 +466,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       onlineGame.agreesToADraw({...asked, lichessRequests, token})),
     declinesADraw: asked => asThePlayer<void, WhyNotTaken>(({token}) =>
       onlineGame.declinesADraw({...asked, lichessRequests, token})),
+    saysInTheGame: said => asThePlayer<void, WhyNotTaken>(({token}) =>
+      onlineGame.say({...said, lichessRequests, token})),
     followsGame: (following, tell) => followsInTurn<GameNews>({
       turnOf: () => `chess-game:${following.id}`,
       inTab: tab => tell({type: 'followedBy', tab}),
