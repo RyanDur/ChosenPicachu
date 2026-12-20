@@ -34,6 +34,7 @@ export type ThePlayer = {
   readonly readsChatWhileWaiting: (asked: ChatAsked, tell: (news: GameNews) => void) => () => void;
   readonly hearsChallenges: (tell: (news: ChallengesHeard) => void) => () => void;
   readonly acceptsChallenge: (id: string) => Result.Async<void, WhyNotAnswered>;
+  readonly declinesChallenge: (id: string) => Result.Async<void, WhyNotAnswered>;
   readonly challengesAFriend: (asked: FriendAsked, tell: (news: ChallengeNews) => void) => () => void;
   readonly listsGames: (leaving: AbortSignal) => Result.Async<GamesListed, WhyNotListed>;
   readonly friendsPermission: (wanted: Permission) => FriendsPermission;
@@ -65,6 +66,7 @@ export const ThePlayer = createContext<ThePlayer>({
   readsChatWhileWaiting: () => () => undefined,
   hearsChallenges: () => () => undefined,
   acceptsChallenge: () => asyncFailure('signedOut'),
+  declinesChallenge: () => asyncFailure('signedOut'),
   challengesAFriend: () => () => undefined,
   listsGames: () => asyncFailure('signedOut'),
   friendsPermission: () => 'notGiven',

@@ -1,0 +1,130 @@
+import {waitFor} from '@testing-library/react';
+import {Paths} from '@navigation';
+import {environment} from '@transport';
+import {challengesWaiting} from '../Chess/__test_support/challengesWaiting';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {sentChallenges} from '../Chess/lichess/__test_support/sentChallenges';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
+
+const lichess = environment.lichessDomain;
+
+const declined = 'You declined marco_egret’s challenge.';
+
+const isChallenged = async (line = sentChallenges.waiting()) => {
+  const streams = sentChallenges.streamsAt(lichess);
+  const declining = sentChallenges.declinesAt(lichess);
+  const browser = signIn.siteBrowser();
+  signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+  signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+  const stream = await streams.live();
+  stream.sends(line);
+  return {stream, declining};
+};
+
+const declines = async () => {
+  const challenged = await isChallenged();
+  await challengesWaiting.presses('Decline');
+  await challenged.declining.sentInAll(1);
+  return challenged;
+};
+
+describe('declining a challenge', () => {
+  test('should take the challenge away and say it was declined', async () => {
+    const {declining} = await declines();
+
+    await declining.takes();
+
+    expect(await challengesWaiting.said(declined)).toBeVisible();
+    expect(challengesWaiting.areNone()).toBe(true);
+    expect(declining.sent).toEqual(['Xe0KZgVJ']);
+  });
+
+  test('should send no reason', async () => {
+    const {declining} = await declines();
+
+    await declining.takes();
+
+    expect(declining.forms).toEqual(['']);
+  });
+
+  test('should say it was declined when Lichess takes the challenge back first', async () => {
+    const {stream, declining} = await declines();
+
+    stream.sends(sentChallenges.declined());
+    await waitFor(() => expect(challengesWaiting.areNone()).toBe(true));
+    await declining.takes();
+
+    expect(await challengesWaiting.said(declined)).toBeVisible();
+  });
+
+  test('should hold both answers while Lichess answers', async () => {
+    await declines();
+
+    expect(await challengesWaiting.button('Accept')).toHaveAttribute('aria-disabled', 'true');
+    expect(await challengesWaiting.button('Decline')).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should stay on the dashboard when the game starts somewhere else meanwhile', async () => {
+    const {stream} = await declines();
+
+    await challengesWaiting.startsThenAnotherArrives(stream);
+
+    expect(signIn.address()).not.toContain('games-board=Xe0KZgVJ');
+  });
+
+  test('should keep the challenge when Lichess does not answer', async () => {
+    const {declining} = await declines();
+
+    await declining.goesSilent();
+
+    expect(await challengesWaiting.said('Lichess did not answer. Try again.')).toBeVisible();
+    expect(await challengesWaiting.button('Decline')).not.toHaveAttribute('aria-disabled', 'true');
+  });
+
+  test('should say the challenge is gone when Lichess no longer has it', async () => {
+    const {declining} = await declines();
+
+    await declining.refuses(404);
+
+    expect(await challengesWaiting.said('marco_egret’s challenge is no longer there.')).toBeVisible();
+    expect(challengesWaiting.areNone()).toBe(true);
+  });
+
+  test('should name a player without an account as another player', async () => {
+    const {declining} = await isChallenged(sentChallenges.fromSomeoneWithoutAnAccount());
+    await challengesWaiting.presses('Decline', 'Another player');
+
+    await declining.takes();
+
+    expect(await challengesWaiting.said('You declined another player’s challenge.')).toBeVisible();
+  });
+
+  test('should be offered for a game this site can’t play', async () => {
+    const {declining} = await isChallenged(sentChallenges.waiting({speed: 'bullet'}));
+    await challengesWaiting.presses('Decline');
+
+    await declining.takes();
+
+    expect(await challengesWaiting.said(declined)).toBeVisible();
+  });
+});
+
+describe('the focus after declining', () => {
+  test('should go to Decline on the next challenge when that game can’t be played here', async () => {
+    const {stream, declining} = await declines();
+    stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori', speed: 'bullet'}));
+    await challengesWaiting.card('iris_mori');
+
+    await declining.takes();
+
+    await waitFor(async () => expect(await challengesWaiting.button('Decline', 'iris_mori')).toHaveFocus());
+  });
+
+  test('should go to the Play heading when there is no other', async () => {
+    const {declining} = await declines();
+
+    await declining.takes();
+
+    await waitFor(() => expect(chessDashboard.playHeading()).toHaveFocus());
+  });
+});

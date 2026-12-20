@@ -174,6 +174,7 @@ export type PlayerSignIn = {
     asked: {readonly lichess: string}, tell: (news: ChallengesHeard) => void
   ) => () => void;
   readonly acceptsChallenge: (asked: GameNamed) => Result.Async<void, WhyNotAnswered>;
+  readonly declinesChallenge: (asked: GameNamed) => Result.Async<void, WhyNotAnswered>;
   readonly challengesAFriend: (
     asked: FriendAsked & {readonly lichess: string}, tell: (news: ChallengeNews) => void
   ) => () => void;
@@ -485,6 +486,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     }),
     acceptsChallenge: asked => asThePlayer<void, WhyNotAnswered>(({token}) =>
       challengeAnswers.accept({...asked, lichessRequests, token})),
+    declinesChallenge: asked => asThePlayer<void, WhyNotAnswered>(({token}) =>
+      challengeAnswers.decline({...asked, lichessRequests, token})),
     challengesAFriend: (asked, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who}): () => void => challengesAs(who, asked, tell)
     }).either(letsGo => letsGo, () => {
