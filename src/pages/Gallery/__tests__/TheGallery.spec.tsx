@@ -1,4 +1,5 @@
 import {appAddress} from '@__test_support/address';
+import {siteLinks} from '@__test_support/siteLinks';
 import {TestApp} from '@__test_support/TestApp';
 import {
   aicArtResponse,
@@ -41,7 +42,7 @@ const aicArtPieceResponse = anAICPieceResponse(firstPiece);
 type LoadingSigns = {whileAsked: number; onceHung: number; onceTheOtherMuseumAnswers: number};
 
 const pageIn = (address: string): number =>
-  Number(new URL(address, 'https://site.test').searchParams.get('gallery-page') ?? opening.page);
+  Number(siteLinks.searchOf(address).get('gallery-page') ?? opening.page);
 
 const loadingSignsWhileOpening = async (address: string): Promise<LoadingSigns> => {
   const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: pageIn(address)});

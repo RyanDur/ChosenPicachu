@@ -111,9 +111,19 @@ describe('a fresh browser', () => {
     page.addEventListener('popstate', () => moved.push('this tab'));
     browser.tab().addEventListener('popstate', () => moved.push('another tab'));
 
-    page.movesThroughHistory();
+    page.goesThroughHistoryTo('/games/');
 
     expect(moved).toEqual(['this tab']);
+  });
+
+  test('should show the address a tab went back to before it tells of the move', () => {
+    const page = freshBrowser().tab();
+    const shown: string[] = [];
+    page.addEventListener('popstate', () => shown.push(page.location.search));
+
+    page.goesThroughHistoryTo('/gallery/?gallery-page=2');
+
+    expect(shown).toEqual(['?gallery-page=2']);
   });
 
   test('should share what is stored between its tabs', () => {
