@@ -18,9 +18,9 @@
   }
 
   .chart-caption {
-    width: fit-content;
     min-height: var(--base-x-2);
-    margin: var(--base-x-0_5) auto 0;
+    margin-block-start: var(--base-x-0_5);
+    text-align: center;
   }
 
   .chart-stage {
