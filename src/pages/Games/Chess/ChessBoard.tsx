@@ -23,6 +23,7 @@ export const ChessBoard: FC = () => {
   const {place} = played;
   const playedHere = gameSetUp.isPlayedHere(kind);
   const mayMove = gameSetUp.mayMove(kind, reading, hasCaughtUp);
+  const takesAPress = playedHere || mayMove;
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
     if (event.key === 'Escape') dispatch(game.letGo());
@@ -43,7 +44,7 @@ export const ChessBoard: FC = () => {
     </p>
     {squares.inOrder.map(square => {
       const onTheSquare = reading.on(square);
-      const asksWhatItBecomes = onTheSquare.promotes();
+      const asksWhatItBecomes = takesAPress && onTheSquare.promotes();
       const slide = pieceSlide(onTheSquare.cameFrom(), square);
       return <button type="button" key={square}
         className={classes.of('chess-square borderless wood-focus-ringed', squareWood.on(square),
@@ -53,7 +54,7 @@ export const ChessBoard: FC = () => {
         commandfor={asksWhatItBecomes ? promotionId : undefined}
         command={asksWhatItBecomes ? 'show-modal' : undefined}
         onFocus={() => placeMoved(square)} onClick={event => {
-          dispatch(playedHere || mayMove ? game.pressed(square) : game.placeMoved(square));
+          dispatch(takesAPress ? game.pressed(square) : game.placeMoved(square));
           event.currentTarget.focus();
         }}>
         {onTheSquare.whenOccupied(piece =>
