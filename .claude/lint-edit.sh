@@ -4,18 +4,17 @@
 cd "$CLAUDE_PROJECT_DIR" || exit 0
 command -v jq >/dev/null || { echo 'The lint-on-edit hook needs jq; install it to lint each file as it is written.' >&2; exit 1; }
 input=$(cat)
-# a subagent runs beside its parent and starts with none of its rules, so each keeps its own mark and its own list of rules named
+# a subagent runs beside its parent, with none of its rules and no SessionStart of its own, so it copies the session's mark and keeps its own list of rules named
 session="${TMPDIR:-/tmp}/lint-edit-$(jq -r '.session_id // "none"' <<<"$input")"
 looked="$session$(jq -r '.agent_id // ""' <<<"$input")"
 named="$looked.named"
 # the first mark is made before the first command, so what that command writes is seen; a compacted session may have lost the rules it read, so each is named again
 if [ "$(jq -r .hook_event_name <<<"$input")" = SessionStart ]; then
+  find "${TMPDIR:-/tmp}/" -maxdepth 1 -type f -name 'lint-edit-*' -mtime +7 -delete 2>/dev/null
   [ -f "$looked" ] || touch "$looked"
   rm -f "$named"
-  find "${TMPDIR:-/tmp}/" -maxdepth 1 -type f -name 'lint-edit-*' -mtime +7 -delete 2>/dev/null
   exit 0
 fi
-# a subagent's first look starts where the session's last one ended
 [ -f "$looked" ] || { [ -f "$session" ] && cp -p "$session" "$looked"; }
 # a command doesn't say what it wrote, and Claude Code runs no PostToolUse after one that fails, so this reads every file written since the hook last looked
 changed=()
@@ -59,14 +58,17 @@ unnamed= rules=
 if [ -n "$ours" ]; then
   files=()
   while IFS= read -r file; do files+=("$file"); done <<<"$ours"
-  covering=$(run node --no-warnings --input-type=module -e 'import {rulesByFile} from "./scripts/rulesByFile.mjs"; console.log(rulesByFile.covering(process.argv.slice(1)).join("\n"))' -- "${files[@]}" 2>&1) ||
-    covering="unknown, because scripts/rulesByFile.mjs failed: $covering$node_note"
-  unnamed=$(grep -vxFf "$named" <<<"$covering")
-  [ -n "$unnamed" ] && rules="These rules cover files changed in this checkout. Read each one that isn't in your context yet, and bring the change into line with it before moving on:"$'\n'"$unnamed"
+  if covering=$(run node --no-warnings --input-type=module -e 'import {rulesByFile} from "./scripts/rulesByFile.mjs"; console.log(rulesByFile.covering(process.argv.slice(1)).join("\n"))' -- "${files[@]}" 2>&1); then
+    unnamed=$(grep -vxFf "$named" <<<"$covering")
+    [ -n "$unnamed" ] && rules="These rules cover files changed in this checkout. Read each one that isn't in your context yet, and bring the change into line with it before moving on:"$'\n'"$unnamed"
+  else
+    rules="No rules can be named for what changed, because scripts/rulesByFile.mjs failed: $covering$node_note"
+  fi
 fi
 names_the_rules() { [ -n "$unnamed" ] && printf '%s\n' "$unnamed" >>"$named"; }
 passes() {
-  names_the_rules && jq -n --arg rules "$rules" '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: $rules}}'
+  names_the_rules
+  [ -n "$rules" ] && jq -n --arg rules "$rules" '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: $rules}}'
   exit 0
 }
 sheets=() scripts=() pages=()
@@ -97,7 +99,10 @@ lint() {
 [ ${#sheets[@]} -gt 0 ] && lint stylelint --max-warnings 0 "${sheets[@]}"
 # oxlint given some files of scripts/ alone loses Node's types and refuses sound code, so it reads the whole tree and the changed files' lines are kept
 if [ ${#scripts[@]} -gt 0 ] && ! out=$(run npx oxlint --type-aware --deny-warnings -f unix 2>&1); then
-  grep -qE '^[^ ]+:[0-9]+:[0-9]+: ' <<<"$out" && out=$(awk -F: 'NR == FNR {changed[$0]; next} $1 in changed' <(printf '%s\n' "${scripts[@]}") - <<<"$out")
+  out=$(awk -F: '
+    NR == FNR {changed[$0]; next}
+    /^[^ ]+:[0-9]+:[0-9]+: / {if ($1 in changed) print; next}
+    NF && !/^[0-9]+ problems?/' <(printf '%s\n' "${scripts[@]}") - <<<"$out")
   [ -n "$out" ] && { failed=1; report="$report$out"$'\n'; }
 fi
 [ $((${#scripts[@]} + ${#pages[@]})) -gt 0 ] && lint eslint --no-warn-ignored --max-warnings 0 "${scripts[@]}" "${pages[@]}"
