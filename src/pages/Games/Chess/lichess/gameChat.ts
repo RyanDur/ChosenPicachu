@@ -18,7 +18,7 @@ type Asked = {
   readonly id: string;
 };
 
-type Names = {readonly player: string; readonly opponent: string};
+type Names = {readonly player: string; readonly opponent?: string};
 
 const saidBefore = schema.array(
   schema.object({required: {user: schema.string, text: schema.string}}).andThen(({user: name, text}) => ({name, text}))
@@ -44,7 +44,7 @@ const isSameName = (one: string, other: string): boolean => one.toLowerCase() ==
 const isSame = (one: Said, other: Said): boolean => isSameName(one.name, other.name) && one.text === other.text;
 
 // Lichess writes lines of its own in the same chat, under a name that is neither player's
-const between = ({player, opponent}: Names, said: readonly Said[]): readonly ChatLine[] =>
+const between = ({player, opponent = ''}: Names, said: readonly Said[]): readonly ChatLine[] =>
   said.flatMap(({name, text}): readonly ChatLine[] => {
     if (isSameName(name, player)) return [{by: 'player', text}];
     return isSameName(name, opponent) ? [{by: 'opponent', text}] : [];

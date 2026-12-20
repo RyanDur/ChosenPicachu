@@ -1,5 +1,5 @@
 import {unions} from '@components/unions';
-import {GameNews} from '../lichess';
+import {Chat, GameNews} from '../lichess';
 
 type Asked = {readonly id: string; readonly player: string};
 
@@ -14,6 +14,7 @@ export type Refused = 'notFound' | 'tooFast' | 'notStandard' | 'unreadable';
 type Following = {
   readonly asked: Asked;
   readonly position?: Position;
+  readonly chat?: Chat;
   readonly unanswered: Unanswered;
   readonly refused?: Refused;
   readonly behind?: WhyBehind;
@@ -37,6 +38,7 @@ const reduce = (held: Following, {asked, news}: Told): Following => {
   const following = heardAbout(held, asked);
   return unions.caseOf(news, 'type', {
     position: (position): Following => ({...following, position, behind: undefined}),
+    chat: ({lines, missing}): Following => ({...following, chat: {lines, missing}}),
     behind: ({why}): Following => ({...following, unanswered: why, behind: why}),
     followedBy: ({tab}): Following => ({...following, isFollowedInAnotherTab: tab === 'another'}),
     notFound: (): Following => refusedFor(asked, 'notFound'),

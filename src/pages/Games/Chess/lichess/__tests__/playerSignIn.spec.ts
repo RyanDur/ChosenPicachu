@@ -1,10 +1,13 @@
 import {http, HttpResponse} from 'msw';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {server} from '@__test_support/server';
+import {lichessChat} from '../__test_support/lichessChat';
+import {lichessGame} from '../__test_support/lichessGame';
 import {followedPlayers} from '../__test_support/followedPlayers';
 import {lichessChallenge} from '../__test_support/lichessChallenge';
 import {signIn as seat} from '../__test_support/signIn';
 import type {ChallengeNews} from '../challenge';
+import {GameNews} from '../followedGame';
 import {PlayerSignIn, playerSignIn} from '../playerSignIn';
 
 const lichess = 'https://lichess.test';
@@ -250,5 +253,61 @@ describe('whether the player’s account is a child’s', () => {
     accountIs(() => HttpResponse.json({username: 'Ryan_D', kid: true}));
 
     expect(await whether(signIn)).toBe(true);
+  });
+});
+
+describe('the chat of a game against a person', () => {
+  const opens = async (account: () => Response) => {
+    const asked: string[] = [];
+    server.use(http.get(`${lichess}/api/account`, () => {
+      asked.push('account');
+      return account();
+    }));
+    const chat = lichessChat.askedAt(lichess);
+    const streams = lichessGame.streamsAt(lichess);
+    const browser = freshBrowser();
+    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    const news: GameNews[] = [];
+    const told = (heard: GameNews): void => void news.push(heard);
+    onTestFinished(playerSignIn(browser.tab()).followsGame({lichess, id: 'Xe0KZgVJ'}, told));
+    const stream = await streams.opens(1);
+    stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
+    await vi.waitFor(() => expect(asked).toHaveLength(1));
+    return {asked, chat, stream, news};
+  };
+
+  // a second position is told after the line before it was heard, so by then the chat would have been asked for
+  const hearsALineAndAMove = async ({stream, news}: Awaited<ReturnType<typeof opens>>): Promise<void> => {
+    stream.sends(lichessChat.said('iris_mori', 'hi'));
+    stream.sends(lichessGame.state('e2e4'));
+    await vi.waitFor(() => expect(news.filter(({type}) => type === 'position')).toHaveLength(2));
+  };
+
+  test('should be read as the player', async () => {
+    const {chat, news} = await opens(() => HttpResponse.json({username: 'Ryan_D'}));
+
+    await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
+
+    await vi.waitFor(() => expect(news).toContainEqual({type: 'chat', lines: [{by: 'opponent', text: 'hi'}]}));
+    expect(chat.tokens).toEqual(['Bearer lio_old']);
+  });
+
+  test('should not be asked for on a child’s account', async () => {
+    const opened = await opens(() => HttpResponse.json({username: 'Ryan_D', kid: true}));
+
+    await hearsALineAndAMove(opened);
+
+    expect(opened.chat.tokens).toEqual([]);
+    expect(opened.news.map(({type}) => type)).not.toContain('chat');
+  });
+
+  test('should not be asked for while Lichess has not said whether the account is a child’s', async () => {
+    const opened = await opens(() => HttpResponse.error());
+
+    await hearsALineAndAMove(opened);
+
+    await vi.waitFor(() => expect(opened.asked).toHaveLength(2));
+    expect(opened.chat.tokens).toEqual([]);
+    expect(opened.news.map(({type}) => type)).not.toContain('chat');
   });
 });
