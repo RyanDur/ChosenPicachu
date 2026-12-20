@@ -59,6 +59,11 @@ const reasons: Partial<Record<HTTPError, WhyNotSent>> = {
   [HTTPError.NOT_FOUND]: 'noSuchPlayer'
 };
 
+const notLookedUp: Partial<Record<HTTPError, WhyNotSent>> = {
+  [HTTPError.NOT_FOUND]: 'noSuchPlayer',
+  [HTTPError.TOO_MANY_REQUESTS]: 'busy'
+};
+
 const send = (
   {lichessRequests, lichess, token, friend, isListed, side, clock}: Asked, tell: (news: ChallengeNews) => void
 ): () => void => {
@@ -103,7 +108,7 @@ const send = (
       `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: patience.runsOutOnLeaving(patience.whenStaying, connection.signal)}
     ))
       .onSuccess(() => isNotSent('refused'))
-      .onFailure(error => isNotSent(error === HTTPError.NOT_FOUND ? 'noSuchPlayer' : 'refused'));
+      .onFailure(error => isNotSent(maybe(notLookedUp[error]).orElse('silent')));
   };
 
   const isTurnedDown = (error: HTTPError): void => error === HTTPError.BAD_REQUEST && not(isListed)
