@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
 import {
-  chartsPage, chessDashboard, chessGame, documentScrollY, friendsTab, gameChat, playerSeat,
+  chartsPage, chessDashboard, chessGame, devices, documentScrollY, friendsTab, gameChat, playerSeat,
   recordPage, siteFrame, standInChallenges, standInFriends, standInGames, standInLichess, violationsOf, waitingForYou
 } from './__test_support';
 
@@ -92,6 +92,18 @@ test('the players someone follows have no accessibility violations', async ({pag
 
   expect(violationsOf(asking)).toEqual([]);
   expect(violationsOf(listed)).toEqual([]);
+});
+
+test('the players someone follows have no accessibility violations on a phone', async ({page, context}) => {
+  await page.setViewportSize(devices.iPhone.viewport);
+  await standInLichess.answersFor(context, 'Ryan_D');
+  await standInFriends.follows(context, standInFriends.manyOf(23));
+  await friendsTab.opensSignedIn(page);
+  await expect(friendsTab.row(page, 'marco_egret')).toContainText('playing');
+
+  const results = await new AxeBuilder({page}).withTags(standards).analyze();
+
+  expect(violationsOf(results)).toEqual([]);
 });
 
 test('players found on Lichess have no accessibility violations', async ({page, context}) => {

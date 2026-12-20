@@ -481,6 +481,57 @@ describe('when someone last played a player they follow', () => {
   });
 });
 
+describe('the players someone follows, on a phone', () => {
+  beforeEach(() => {
+    listedGames.areAt(lichess, {});
+    followedPlayers.areAround({iris_mori: 'online'});
+    followedPlayers.areAt([followedPlayers.someone('iris_mori', 1498)]);
+  });
+
+  const opensOnAPhone = () => signIn.gamesAt(friendsTab.address, signIn.onAPhone, browserOf(both));
+
+  const missing = 'Lichess is busy, so when you last played may be missing here. ' +
+    'Reload the page in a minute to ask again.';
+
+  test('should each have what they are doing now and a way to challenge them, and no more', async () => {
+    opensOnAPhone();
+
+    expect(await friendsTab.challengeLink('iris_mori')).toBeVisible();
+    await waitFor(async () => expect(await friendsTab.now('iris_mori')).toBe('online'));
+    expect(await friendsTab.columns()).toEqual(['player', 'now', 'what you can do']);
+  });
+
+  test('should be asked about their last game only once the window is wide enough to show it', async () => {
+    const asked = followedPlayers.playedAt({});
+    const {page} = opensOnAPhone();
+    await waitFor(async () => expect(await friendsTab.now('iris_mori')).toBe('online'));
+    expect(asked).toEqual([]);
+
+    page.turnsInto('desktop');
+
+    await waitFor(async () => expect(await friendsTab.lastPlayed('iris_mori')).toBe('never with you'));
+    expect(asked).toEqual(['iris_mori']);
+  });
+
+  test('should say nothing of an answer missing from a column the phone leaves off', async () => {
+    followedPlayers.gamesRefused(429);
+    const {page} = opensAs(both);
+    await signIn.says(missing);
+
+    page.turnsInto('phone');
+
+    await waitFor(() => expect(signIn.saysIfAny(missing)).toBeNull());
+  });
+
+  test('should still say who is online may be missing', async () => {
+    followedPlayers.areNotSeen(429);
+    opensOnAPhone();
+
+    expect(await signIn.says('Lichess is busy, so who is online may be missing here. ' +
+      'Reload the page in a minute to ask again.')).toBeVisible();
+  });
+});
+
 describe('leaving the players someone follows before Lichess has answered', () => {
   beforeEach(() => {
     listedGames.areAt(lichess, {});

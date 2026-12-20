@@ -3,6 +3,7 @@ import {useLocation} from 'react-router';
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/search-params';
 import {useSettledAt} from '@navigation/settled';
+import {useIsPhone} from '@page';
 import {asked} from '../asked';
 import {chessPlaces} from '../chessPlaces';
 import {useWrittenOnceStill} from '../useWrittenOnceStill';
@@ -46,6 +47,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
     signedInAs, friendsPermission, listsFriends, seesFriends, lastPlayedWith, findsPlayers, ratesPlayers, followsPlayer
   } = usePlayer();
   const {isShown, page: pageAsked, search: written} = useFriendsAsked();
+  const isPhone = useIsPhone();
   const {keep, without} = useDecodedSearchParams(chessPlaces.friendsParams);
   const player = signedInAs().orElse('');
   const [held, dispatch] = useReducer(friendsKnown.reduce, friendsKnown.atFirst(player));
@@ -71,10 +73,10 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   const mayFind = mayAskForThese && known.listing.type === 'listed' && playersOnLichess.canBeSearchedFor(written);
   const term = mayFind ? written : '';
   const yetToSee = friendsKnown.yetToSee(known, [...shown, ...found]);
-  const yetToRate = mayAsk ? friendsKnown.yetToRate(known, found) : [];
+  const yetToRate = mayAsk && not(isPhone) ? friendsKnown.yetToRate(known, found) : [];
   const namesToRate = yetToRate.join();
   const namesToSee = yetToSee.join();
-  const next = friendsKnown.nextToAskAbout(known, shown).orElse('');
+  const next = isPhone ? '' : friendsKnown.nextToAskAbout(known, shown).orElse('');
 
   const heardBefore = (leaving: AbortSignal) => (change: Change): void => {
     if (not(leaving.aborted)) dispatch(friendsKnown.told(player, change));

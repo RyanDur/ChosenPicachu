@@ -60,6 +60,8 @@ const leavesTheSearch = async (): Promise<void> => {
 const followButton = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Follow ${name}`});
 
 export const friendsTab = {
+  challengeLink: async (name: string): Promise<HTMLElement> =>
+    within(await row(name)).getByRole('link', {name: `Challenge ${name}`}),
   challenges: async (name: string): Promise<void> =>
     userEvent.click(within(await row(name)).getByRole('link', {name: `Challenge ${name}`})),
   field,
@@ -83,6 +85,8 @@ export const friendsTab = {
   names,
   row,
   saysBeside,
+  columns: async (): Promise<(string | null)[]> =>
+    within(await list()).getAllByRole('columnheader').map(({textContent}) => textContent),
   now: under('now'),
   rapid: under('rapid'),
   lastPlayed: under('last played'),

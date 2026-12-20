@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {has} from '@ryandur/sand';
+import {has, not} from '@ryandur/sand';
+import {useIsPhone} from '@page';
 import {ChallengeCell} from './ChallengeCell';
 import {FoundPlayers} from './FoundPlayers';
 import {LastPlayedCell} from './LastPlayedCell';
@@ -13,14 +14,17 @@ type FriendsTableProps = {readonly headedBy: string};
 
 export const FriendsTable: FC<FriendsTableProps> = ({headedBy}) => {
   const {opened: {shown, page}, found} = useFriends();
+  const isPhone = useIsPhone();
   return <section key={page} className="friends-rows focus-ringed" tabIndex={0} aria-labelledby={headedBy}>
     <table className="friends-table paragraph steady-figures" aria-labelledby={headedBy}>
       <thead>
         <tr>
           <th scope="col" className={headLook}>player</th>
           <th scope="col" className={headLook}>now</th>
-          <th scope="col" className={headLook}>rapid</th>
-          <th scope="col" className={headLook}>last played</th>
+          {not(isPhone) && <>
+            <th scope="col" className={headLook}>rapid</th>
+            <th scope="col" className={headLook}>last played</th>
+          </>}
           <th scope="col" className={headLook}><span className="off-screen">what you can do</span></th>
         </tr>
       </thead>
@@ -28,8 +32,7 @@ export const FriendsTable: FC<FriendsTableProps> = ({headedBy}) => {
         {shown.map(friend => <tr key={friend.name}>
           <th scope="row" className="friend-cell unbroken bold">{friend.name}</th>
           <NowCell friend={friend.name}/>
-          <RatingCell friend={friend.name}/>
-          <LastPlayedCell friend={friend.name}/>
+          {not(isPhone) && <><RatingCell friend={friend.name}/><LastPlayedCell friend={friend.name}/></>}
           <ChallengeCell friend={friend.name}/>
         </tr>)}
       </tbody>

@@ -417,6 +417,20 @@ describe('searching Lichess', () => {
   });
 });
 
+describe('searching Lichess on a phone', () => {
+  test('should offer the players found, and not ask for ratings it does not show', async () => {
+    lichessSearch.finds({iris_moreau: 1552});
+    const asked = lichessSearch.ratingsAreAskedFor();
+    signIn.gamesAt(friendsTab.address, signIn.onAPhone, browserOf(all));
+
+    await friendsTab.searchesFor('iris');
+
+    expect(await friendsTab.followButton('iris_moreau')).toBeVisible();
+    await waitFor(async () => expect(await friendsTab.now('iris_moreau')).toBe('offline'));
+    expect(asked).toEqual([]);
+  });
+});
+
 describe('following a player found on Lichess', () => {
   const opensOnIris = (permissions = all) => opensAs(permissions, searchedFor('iris'));
 
