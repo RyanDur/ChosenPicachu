@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useEffect, useReducer, useState} from 'react';
+import {FC, PropsWithChildren, ReactNode, useEffect, useReducer, useState} from 'react';
 import {has, not} from '@ryandur/sand';
 import {FriendAsked, usePlayer} from '../lichess';
 import {challenges} from './challenges';
@@ -26,5 +26,10 @@ export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
 
   const choosesAnotherGame = (): void => dispatch(challenges.otherGameChosen());
 
-  return <TheChallenge.Provider value={{challenge, sends, choosesAnotherGame}}>{children}</TheChallenge.Provider>;
+  const whenAccepted = (show: (id: string) => ReactNode): ReactNode =>
+    challenges.gameAccepted(challenge).map(show).orElse(null);
+
+  return <TheChallenge.Provider value={{challenge, sends, choosesAnotherGame, whenAccepted}}>
+    {children}
+  </TheChallenge.Provider>;
 };

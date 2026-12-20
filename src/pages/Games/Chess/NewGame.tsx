@@ -39,7 +39,7 @@ export const NewGame: FC = () => {
   } = useNewGame();
   const {friend} = useNewGameFriend();
   const {start, asksFor} = useComputerGame();
-  const {challenge, sends, choosesAnotherGame} = useChallenge();
+  const {challenge, sends, choosesAnotherGame, whenAccepted} = useChallenge();
   const {clock} = useNewGameClock();
   const {isTooFast} = useTooFastOnline();
   const friendForm = useId();
@@ -83,9 +83,8 @@ export const NewGame: FC = () => {
         {against === 'friend' && <SaidOnceSignedIn signInFirst="Playing online needs you signed in.">
           {isTooFast ? tooFastSaid : challenges.said(challenge)}
         </SaidOnceSignedIn>}
-        {against === 'friend' && challenges.gameAccepted(challenge).map(id => <> <CarriedLink
-          className="club-linked reachable" to={chessPlaces.toGame(id)}
-          leaving={chessPlaces.leftAtTheBoard}>Go to the game.</CarriedLink></>).orElse(<></>)}
+        {against === 'friend' && whenAccepted(id => <> <CarriedLink className="club-linked reachable"
+          to={chessPlaces.toGame(id)} leaving={chessPlaces.leftAtTheBoard}>Go to the game.</CarriedLink></>)}
         {against === 'someoneHere' && <KeptWhere/>}
       </output>
     </p>
