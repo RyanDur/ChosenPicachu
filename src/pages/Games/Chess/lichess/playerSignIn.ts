@@ -49,9 +49,19 @@ const approving = (seat: Seat): Seat => unions.someCaseOf(seat, 'type', {
   signedIn: (signedIn): Seat => ({...signedIn, isApproving: true})
 }).orElse(signingIn);
 
-const seatedAgain = ({who: before, isApproving}: SignedInSeat, signedIn: Maybe<KeptSignIn>): Seat =>
-  signedIn.map((who): Seat => ({type: 'signedIn', who, isApproving: isApproving && who.name === before.name}))
-    .orElse(isApproving ? signingIn : signedOut);
+const seatedAgain = (
+  {who: before, isApproving}: SignedInSeat, signedIn: Maybe<KeptSignIn>, goneWhileApproving: Seat
+): Seat => signedIn
+  .map((who): Seat => ({type: 'signedIn', who, isApproving: isApproving && who.name === before.name}))
+  .orElse(isApproving ? goneWhileApproving : signedOut);
+
+const reread = (held: Seat, signedIn: Maybe<KeptSignIn>, goneWhileApproving: Seat): Seat =>
+  unions.caseOf(held, 'type', {
+    signingIn: (seat): Seat => seat,
+    signedIn: (seat): Seat => seatedAgain(seat, signedIn, goneWhileApproving),
+    signedOut: (): Seat => seated(signedIn, signedOut),
+    justSignedOut: (): Seat => seated(signedIn, signedOut)
+  });
 
 const permissionIn = (seat: Seat): FriendsPermission => unions.someCaseOf(seat, 'type', {
   signedIn: ({who, isApproving}): FriendsPermission => {
@@ -60,7 +70,7 @@ const permissionIn = (seat: Seat): FriendsPermission => unions.someCaseOf(seat, 
   }
 }).orElse('notGiven');
 
-export type WhySignedOut = NotSignedIn | 'declined' | 'anotherPlayer' | 'signedOutHere' | StorageRefusal;
+export type WhySignedOut = NotSignedIn | 'declined' | 'anotherPlayer' | 'signedOutMeanwhile' | StorageRefusal;
 
 type Lichess = {readonly lichess: string; readonly returnTo: string};
 
@@ -141,12 +151,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       approving: (): Player => ({...held, seat: approving(held.seat)}),
       settled: ({signedIn}): Player => ({...held, seat: seated(signedIn, signedOut)}),
       signedOut: (): Player => ({...held, seat: left(held.seat)}),
-      reread: ({signedIn}): Player => ({...held, seat: unions.caseOf(held.seat, 'type', {
-        signingIn: (seat): Seat => seat,
-        signedIn: (seat): Seat => seatedAgain(seat, signedIn),
-        signedOut: (): Seat => seated(signedIn, signedOut),
-        justSignedOut: (): Seat => seated(signedIn, signedOut)
-      })})
+      reread: ({signedIn}): Player => ({...held, seat: reread(held.seat, signedIn, signedOut)}),
+      signInEnded: ({signedIn}): Player => ({...held, seat: reread(held.seat, signedIn, signingIn)})
     })
   }});
   const rest = minuteOfRest();
@@ -155,7 +161,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   const tokenRefused = (token: string): void => {
     keptSignIn.forgetTokenIn(page, token);
-    readAgain();
+    player.dispatch(seatChange.signInEnded(read()));
   };
 
   const signedInAgain = ({name, token}: KeptSignIn): Maybe<KeptSignIn> =>
@@ -210,6 +216,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   };
 
   const forTheSeat = (lichess: string, signedIn: SignedIn): Result.Async<SignedIn, WhySignedOut> => {
+    readAgain();
     const refused = (why: WhySignedOut): Result.Async<SignedIn, WhySignedOut> => {
       account.signOut(lichess, [signedIn.token]);
       return asyncFailure(why);
@@ -218,8 +225,8 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       signingIn: (): Result.Async<SignedIn, WhySignedOut> => asyncSuccess(signedIn),
       signedIn: ({who}): Result.Async<SignedIn, WhySignedOut> =>
         who.name === signedIn.name ? asyncSuccess(signedIn) : refused('anotherPlayer'),
-      signedOut: (): Result.Async<SignedIn, WhySignedOut> => refused('signedOutHere'),
-      justSignedOut: (): Result.Async<SignedIn, WhySignedOut> => refused('signedOutHere')
+      signedOut: (): Result.Async<SignedIn, WhySignedOut> => refused('signedOutMeanwhile'),
+      justSignedOut: (): Result.Async<SignedIn, WhySignedOut> => refused('signedOutMeanwhile')
     });
   };
 

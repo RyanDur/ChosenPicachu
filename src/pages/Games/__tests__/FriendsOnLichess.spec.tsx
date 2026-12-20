@@ -505,32 +505,79 @@ describe('asking Lichess for leave to read who a player follows', () => {
     expect(await signIn.opener()).toBeVisible();
   });
 
-  test('should say it is signing in when the sign-in ends in another tab before Lichess answers', async () => {
+  const waitsForTheAnswer = async () => {
     const {lets} = signIn.holdsItsAnswer();
-    signIn.accessTaken();
-    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    const taken = signIn.accessTaken();
     const left = await leavesToApprove();
-    signIn.comesBack(left, {code: 'given'});
+    const visit = signIn.comesBack(left, {code: 'given'});
     await signIn.says('Asking Lichess who you follow.');
+    return {lets, taken, left, visit};
+  };
+
+  test('should be signed out at once when another tab signs out before Lichess answers', async () => {
+    const {left} = await waitsForTheAnswer();
 
     signIn.signsOutInAnotherTab(left);
 
+    expect(await signIn.opener()).toBeVisible();
+  });
+
+  test('should give the answer back and say nothing when another tab signed out before it came', async () => {
+    const {lets, taken, left} = await waitsForTheAnswer();
+    signIn.signsOutInAnotherTab(left);
+    await signIn.opener();
+
+    lets.answer();
+
+    await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
+    expect(await signIn.opener()).toBeVisible();
+    expect(banners.panel()).toBeNull();
+  });
+
+  test('should still be signed out after a reload when another tab signed out before the answer', async () => {
+    const {lets, taken, left, visit} = await waitsForTheAnswer();
+    signIn.signsOutInAnotherTab(left);
+    lets.answer();
+    await waitFor(() => expect(taken).toHaveLength(1));
+
+    visit.closes();
+    visit.visitsAgain(Paths.games);
+
+    expect(await signIn.opener()).toBeVisible();
+  });
+
+  test('should give the answer back when another tab signed out while the player was on another page', async () => {
+    const {lets, taken, left} = await waitsForTheAnswer();
+    await signIn.goesTo('Home');
+    signIn.signsOutInAnotherTab(left);
+
+    lets.answer();
+
+    await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
+    await signIn.goesTo('Games');
+    expect(await signIn.opener()).toBeVisible();
+  });
+
+  test('should say it is signing in when Lichess ends the old sign-in before it answers', async () => {
+    const {lets} = await waitsForTheAnswer();
+    listedGames.areRefusedAt(lichess, 401);
+
+    await friendsTab.opens('Games');
+
     expect(await signIn.says('Signing in…')).toBeVisible();
     expect(signIn.openerIfAny()).toBeNull();
+    listedGames.areAt(lichess, {});
     lets.answer();
     expect(await signIn.player('Ryan_D')).toBeVisible();
   });
 
-  test('should sign in whoever approved when the player has signed out meanwhile', async () => {
-    const {lets} = signIn.holdsItsAnswer('Grace');
-    signIn.accessTaken();
+  test('should sign in whoever approved when another tab signed out during the trip', async () => {
+    signIn.answers('Grace');
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     const left = await leavesToApprove();
-    signIn.comesBack(left, {code: 'given'});
-    await signIn.says('Asking Lichess who you follow.');
-
     signIn.signsOutInAnotherTab(left);
-    lets.answer();
+
+    signIn.comesBack(left, {code: 'given'});
 
     expect(await signIn.player('Grace')).toBeVisible();
   });

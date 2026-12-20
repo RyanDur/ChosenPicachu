@@ -6,7 +6,7 @@ import {signInNotKept} from './signInNotKept';
 
 type Failed = {readonly trip: Trip; readonly seat: Seat; readonly why: WhySignedOut};
 
-type WorthSaying = Exclude<WhySignedOut, 'signedOutHere'>;
+type WorthSaying = Exclude<WhySignedOut, 'signedOutMeanwhile'>;
 
 const stillSignedOut: Record<WorthSaying, string> = {
   declined: 'You said no on Lichess, so you are still signed out.',
@@ -24,7 +24,7 @@ const withSomeoneSignedIn: Record<Trip, (why: Exclude<WorthSaying, 'declined'>) 
 };
 
 const said = ({trip, seat, why}: Failed): Maybe<string> => {
-  if (why === 'signedOutHere') return nothing();
+  if (why === 'signedOutMeanwhile') return nothing();
   return unions.caseOf(seat, 'type', {
     signedOut: (): Maybe<string> => some(stillSignedOut[why]),
     justSignedOut: (): Maybe<string> => some(stillSignedOut[why]),
