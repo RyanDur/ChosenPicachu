@@ -3,7 +3,9 @@ import type {BrowserContext, Page} from '@playwright/test';
 
 type Side = 'white' | 'black';
 
-type Opened = {readonly side?: Side; readonly id?: string};
+type Opponent = 'computer' | 'person';
+
+type Opened = {readonly side?: Side; readonly id?: string; readonly opponent?: Opponent};
 
 const firstGame = 'Xe0KZgVJ';
 
@@ -11,19 +13,30 @@ const player = {id: 'ryan_d', name: 'Ryan_D'};
 
 const computer = {aiLevel: 3};
 
+const person = {id: 'iris_mori', name: 'iris_mori'};
+
+const seatOf = {computer, person};
+
+// the list of games names the one across the board in its own way, with a null id for the computer
+const listed = {
+  computer: {source: 'ai', opponent: {id: null, username: 'Stockfish level 3', ai: computer.aiLevel}},
+  person: {source: 'friend', opponent: {id: person.id, username: person.name}}
+};
+
 // WebKit checks the address a route sends a request on to as another site's, and Lichess lets any site in
 const letsAnySiteIn = {'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization'};
 
 const lineFor = (line: object): string => `${JSON.stringify(line)}\n`;
 
 // a route can only answer in one piece, and Lichess keeps a game's answer open and adds a line to it for each position
-const streamed = async (id: string) => {
+const streamed = async (id: string, opponent: Opponent) => {
   const played: string[] = [];
   const followers = new Set<ServerResponse>();
   const endings: {status: string; winner: Side}[] = [];
   const state = () => ({type: 'gameState', moves: played.join(' '), status: 'started', ...endings.at(-1)});
   const sides: Side[] = [];
-  const seats = () => sides.includes('black') ? {white: computer, black: player} : {white: player, black: computer};
+  const seats = () => sides.includes('black')
+    ? {white: seatOf[opponent], black: player} : {white: player, black: seatOf[opponent]};
   const server = createServer((request, response) => {
     if (request.method === 'OPTIONS') {
       response.writeHead(204, letsAnySiteIn).end();
@@ -58,10 +71,10 @@ const streamed = async (id: string) => {
 
 const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
 
-const listsOneGoing = async (context: BrowserContext): Promise<void> => {
+const listsOneGoing = async (context: BrowserContext, against: Opponent = 'computer'): Promise<void> => {
   await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: [{
     gameId: firstGame, color: 'white', fen: afterOneMove, speed: 'correspondence', variant: {key: 'standard'},
-    opponent: {ai: computer.aiLevel}
+    ...listed[against]
   }]}}));
 };
 
@@ -69,7 +82,7 @@ const listsOneFinished = async (context: BrowserContext): Promise<void> => {
   await context.route('**/lichess/api/games/user/*', route => route.fulfill({
     contentType: 'application/x-ndjson',
     body: lineFor({
-      id: firstGame, variant: 'standard', status: 'resign', winner: 'black', lastMoveAt: 1, moves: 'e4', lastFen: afterOneMove,
+      id: firstGame, source: 'ai', variant: 'standard', status: 'resign', winner: 'black', lastMoveAt: 1, moves: 'e4', lastFen: afterOneMove,
       players: {white: {user: player}, black: computer}
     })
   }));
@@ -88,8 +101,8 @@ export const standInGames = {
   listsOneGoing,
   listsOneFinished,
   address: `games/?games-board=${firstGame}#chess-game`,
-  opensFor: async (context: BrowserContext, {side = 'white', id = firstGame}: Opened = {}) => {
-    const game = await streamed(id);
+  opensFor: async (context: BrowserContext, {side = 'white', id = firstGame, opponent = 'computer'}: Opened = {}) => {
+    const game = await streamed(id, opponent);
     game.takes(side);
     context.on('close', () => game.closes());
     // `player` in Lichess's answer is whose turn it is, never which side the player has
