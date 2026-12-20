@@ -5,6 +5,8 @@ export {squares} from './squares';
 export type {Players, ToldEnding} from './endings';
 export type {Game, GameAction, GoneBack, Offer, Reading, SoFar, Voice} from './game';
 export {game} from './game';
+export type {Position} from './fen';
+export {fen} from './fen';
 export {pieces} from './pieces';
 export type {ScoreSheet} from './scoreSheet';
 export {scoreSheet} from './scoreSheet';
