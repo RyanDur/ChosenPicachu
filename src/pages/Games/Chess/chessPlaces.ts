@@ -1,4 +1,5 @@
 import * as schema from 'schemawax';
+import {has} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {addressQuery, numberParam} from '@navigation/search-params';
 import {Clock, clockInTheAddress} from './clock';
@@ -42,8 +43,8 @@ export const chessPlaces = {
   tabNames,
   friendsSearchNames: Object.keys(friendsSearchParam),
   friendsPageNames: Object.keys(friendsPageParam),
-  friends: (page = 1): string => `${Paths.games}${addressQuery.fromChoices({
-    'games-tab': 'friends', ...page > 1 && {'games-friends-page': page}
+  friends: (page = 1, search = ''): string => `${Paths.games}${addressQuery.fromChoices({
+    'games-tab': 'friends', ...page > 1 && {'games-friends-page': page}, ...has(search) && {'games-friends-search': search}
   })}`,
   moveNames: Object.keys(moveParam),
   leftAtTheBoard: [...leftBeforeTheFirstMove, ...clockInTheAddress.names],

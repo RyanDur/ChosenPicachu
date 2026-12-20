@@ -17,6 +17,7 @@ type Friends = {
   readonly needsApproval: boolean;
   readonly isListed: boolean;
   readonly said: string;
+  readonly search: string;
   readonly opened: FriendPage<Friend>;
   readonly found: readonly Friend[];
   readonly whenRated: (friend: Friend, shown: RatingShown) => ReactNode;
@@ -82,6 +83,7 @@ export const useFriends = (): Friends => {
     needsApproval: needsApproval[friendsPermission('follow:read')],
     said: saidOfTheList || unansweredSaid(known, found),
     isListed: listing.type === 'listed',
+    search,
     opened: friendPages.opened(
       friendsKnown.matching(known, search), page, has(search) ? ' in your list that match' : ''
     ),
