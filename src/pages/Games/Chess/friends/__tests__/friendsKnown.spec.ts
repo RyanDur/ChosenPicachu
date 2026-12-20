@@ -1,0 +1,41 @@
+import {Change, FriendsKnown, friendsKnown} from '../friendsKnown';
+
+const shown = [{name: 'marco_egret'}, {name: 'iris_mori'}];
+
+const after = (...changes: readonly Change[]): FriendsKnown =>
+  changes.map(change => friendsKnown.told('Ryan_D', change))
+    .reduce(friendsKnown.reduce, friendsKnown.nothingKnown('Ryan_D'));
+
+const next = (known: FriendsKnown): string => friendsKnown.nextToAskAbout(known, shown).orElse('nobody');
+
+describe('whom to ask Lichess about next', () => {
+  test('should be the first on show', () => {
+    expect(next(after())).toBe('marco_egret');
+  });
+
+  test('should be the next once Lichess has answered about the first', () => {
+    expect(next(after(friendsKnown.heard('marco_egret', {type: 'never'})))).toBe('iris_mori');
+  });
+
+  test('should pass over one whose answer could not be read', () => {
+    expect(next(after(friendsKnown.heard('marco_egret', {type: 'unreadable'})))).toBe('iris_mori');
+  });
+
+  test('should be nobody once every answer on show is in', () => {
+    expect(next(after(
+      friendsKnown.heard('marco_egret', {type: 'never'}), friendsKnown.heard('iris_mori', {type: 'played', at: 1, heardAt: 2})
+    ))).toBe('nobody');
+  });
+
+  test('should be nobody after Lichess was busy or silent', () => {
+    expect(next(after(friendsKnown.stoppedAsking()))).toBe('nobody');
+  });
+});
+
+describe('what is known of the players someone follows', () => {
+  test('should be forgotten for the next player', () => {
+    const known = friendsKnown.about(after(friendsKnown.heard('marco_egret', {type: 'never'})), 'Grace');
+
+    expect(next(known)).toBe('marco_egret');
+  });
+});

@@ -8,11 +8,13 @@ import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
 import {computerGame, StartedGame, WhyNotStarted, WhyNotTaken} from './computerGame';
 import {followedGame, GameNews} from './followedGame';
+import {friendsOnLichess, FriendsListed, WhyNoFriends, WhyNotKnown} from './friendsOnLichess';
 import {WhyNotListed} from './gamesMissingFor';
 import {gamesOnLichess, GamesListed} from './gamesOnLichess';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {minuteOfRest} from './minuteOfRest';
 import {oneTab} from './oneTab';
+import {permissions} from './permissions';
 import {requests} from './requests';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
@@ -21,7 +23,10 @@ import {ColorAsked, sideToPlay} from './sideToPlay';
 type Seat = {readonly type: 'signedOut'} | {readonly type: 'signingIn'} | {readonly type: 'justSignedOut'} | {
   readonly type: 'signedIn';
   readonly who: KeptSignIn;
+  readonly isApproving: boolean;
 };
+
+export type FriendsPermission = 'given' | 'notGiven' | 'beingGiven';
 
 type Player = {readonly seat: Seat; readonly answered?: string};
 
@@ -32,11 +37,22 @@ const signedOut: Seat = {type: 'signedOut'};
 const signingIn: Seat = {type: 'signingIn'};
 
 const seated = (signedIn: Maybe<KeptSignIn>, otherwise: Seat): Seat =>
-  signedIn.map((who): Seat => ({type: 'signedIn', who})).orElse(otherwise);
+  signedIn.map((who): Seat => ({type: 'signedIn', who, isApproving: false})).orElse(otherwise);
 
 const left = (seat: Seat): Seat => unions.someCaseOf(seat, 'type', {
   signedIn: (): Seat => ({type: 'justSignedOut'})
 }).orElse(signedOut);
+
+const approving = (seat: Seat): Seat => unions.someCaseOf(seat, 'type', {
+  signedIn: (signedIn): Seat => ({...signedIn, isApproving: true})
+}).orElse(signingIn);
+
+const permissionIn = (seat: Seat): FriendsPermission => unions.someCaseOf(seat, 'type', {
+  signedIn: ({who, isApproving}): FriendsPermission => {
+    if (isApproving) return 'beingGiven';
+    return permissions.include(who.permissions, 'follow:read') ? 'given' : 'notGiven';
+  }
+}).orElse('notGiven');
 
 export type WhySignedOut = NotSignedIn | 'declined' | StorageRefusal;
 
@@ -69,7 +85,11 @@ const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
   signInEnded: (): boolean => true
 });
 
-type Arrived = {readonly from?: string; readonly signedIn: Result.Async<SignedIn, WhySignedOut>};
+type Arrived = {
+  readonly from?: string;
+  readonly wasSignedIn: boolean;
+  readonly signedIn: Result.Async<SignedIn, WhySignedOut>;
+};
 
 export type PlayerSignIn = {
   readonly subscribe: (changed: () => void) => () => void;
@@ -92,6 +112,13 @@ export type PlayerSignIn = {
   readonly listsGames: (
     asked: {readonly lichess: string; readonly leaving: AbortSignal}
   ) => Result.Async<GamesListed, WhyNotListed>;
+  readonly friendsPermission: () => FriendsPermission;
+  readonly listsFriends: (
+    asked: {readonly lichess: string; readonly leaving: AbortSignal}
+  ) => Result.Async<FriendsListed, WhyNoFriends | 'signedOut'>;
+  readonly lastPlayedWith: (
+    asked: {readonly lichess: string; readonly friend: string; readonly leaving: AbortSignal}
+  ) => Result.Async<Maybe<number>, WhyNotKnown | 'signedOut'>;
   readonly signsOut: (lichess: string) => void;
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
@@ -103,6 +130,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     reduce: (held, change) => unions.caseOf(change, 'type', {
       answered: ({search}): Player => ({...held, answered: search}),
       asking: (): Player => ({...held, seat: signingIn}),
+      approving: (): Player => ({...held, seat: approving(held.seat)}),
       settled: ({signedIn}): Player => ({...held, seat: seated(signedIn, signedOut)}),
       signedOut: (): Player => ({...held, seat: left(held.seat)}),
       reread: ({signedIn}): Player => ({...held, seat: unions.caseOf(held.seat, 'type', {
@@ -175,9 +203,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   const answered = (back: Back, {lichess, returnTo}: Lichess): Result.Async<SignedIn, WhySignedOut> =>
     unions.caseOf(back, 'type', {
-      approved: ({code, secret, keep, permissions}): Result.Async<SignedIn, WhySignedOut> => {
-        player.dispatch(seatChange.asking());
-        return account.signIn({lichess, code, secret, returnTo, permissions, now: Date.now()})
+      approved: ({code, secret, keep, permissions: given}): Result.Async<SignedIn, WhySignedOut> => {
+        player.dispatch(back.wasSignedIn ? seatChange.approving() : seatChange.asking());
+        return account.signIn({lichess, code, secret, returnTo, permissions: given, now: Date.now()})
           .mBind(signedIn => keeps(lichess, signedIn, keep))
           .onComplete(() => {
             player.dispatch(seatChange.settled(read()));
@@ -212,14 +240,14 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     }),
     now: () => player.state.seat,
     leaves: trip => keptSignIn.hasRoomIn(page, trip.keep).either(
-      () => roundTrip.leavingFrom(page, trip),
+      () => roundTrip.leavingFrom(page, {...trip, wasSignedIn: player.state.seat.type === 'signedIn'}),
       why => asyncFailure<WhyNotLeft, string>(why)
     ),
     comesBack: (search, lichess) => maybe(search === player.state.answered ? undefined : search)
       .mBind(answer => roundTrip.backTo(page, answer))
       .map(back => {
         player.dispatch(seatChange.answered(search));
-        return {from: back.from, signedIn: answered(back, lichess)};
+        return {from: back.from, wasSignedIn: back.wasSignedIn, signedIn: answered(back, lichess)};
       }),
     startsComputerGame: ({color, ...asked}) => asThePlayer<PlayersGame, WhyNotStarted>(({token, name}) =>
       computerGame.start({...asked, side: sideToPlay.from(color, page.crypto), lichessRequests, token})
@@ -241,6 +269,11 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     }).orElse(() => undefined),
     listsGames: asked => readsAsThePlayer<GamesListed, WhyNotListed>(({token, name}) =>
       gamesOnLichess.list({...asked, lichessRequests, token, name})),
+    friendsPermission: () => permissionIn(player.state.seat),
+    listsFriends: asked => asThePlayer<FriendsListed, WhyNoFriends>(({token}) =>
+      friendsOnLichess.list({...asked, lichessRequests, token})),
+    lastPlayedWith: asked => asThePlayer<Maybe<number>, WhyNotKnown>(({token, name}) =>
+      friendsOnLichess.lastPlayedWith({...asked, lichessRequests, token, name})),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());
     },

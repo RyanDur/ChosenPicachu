@@ -10,7 +10,7 @@ const trip = {
   returnTo: 'https://site.test/games/',
   from: '/games/?games-board=kept#chess-game',
   keep: true
-};
+  , wasSignedIn: false};
 
 const keepsNothing = storageRefused.altogether(freshBrowser().tab());
 
@@ -41,9 +41,18 @@ describe('the round trip to Lichess', () => {
     const back = roundTrip.backTo(page, `?code=given&state=${asked(sent, 'state')}`);
 
     expect(back.orNull()).toEqual({
-      type: 'approved', code: 'given', secret: expect.any(String), from: trip.from, keep: true,
+      type: 'approved', wasSignedIn: false, code: 'given', secret: expect.any(String), from: trip.from, keep: true,
       permissions: ['board:play', 'follow:read']
     });
+  });
+
+  test('should remember that the player was signed in when they left', async () => {
+    const page = freshBrowser().tab();
+    await roundTrip.leavingFrom(page, {...trip, wasSignedIn: true}).value;
+
+    const back = roundTrip.backTo(page, '?error=access_denied&state=made-up');
+
+    expect(back.map(({wasSignedIn}) => wasSignedIn).orNull()).toBe(true);
   });
 
   test('should come back with only the games when the player left before more was asked', () => {
@@ -82,7 +91,7 @@ describe('the round trip to Lichess', () => {
 
     const back = roundTrip.backTo(page, `?error=access_denied&state=${asked(sent, 'state')}`);
 
-    expect(back.orNull()).toEqual({type: 'declined', from: trip.from});
+    expect(back.orNull()).toEqual({type: 'declined', wasSignedIn: false, from: trip.from});
   });
 
   test('should refuse any other error', async () => {
@@ -91,14 +100,14 @@ describe('the round trip to Lichess', () => {
 
     const back = roundTrip.backTo(page, `?error=server_error&state=${asked(sent, 'state')}`);
 
-    expect(back.orNull()).toEqual({type: 'refused', from: trip.from});
+    expect(back.orNull()).toEqual({type: 'refused', wasSignedIn: false, from: trip.from});
   });
 
   test('should refuse a code that comes with another state', async () => {
     const page = freshBrowser().tab();
     await left(page);
 
-    expect(roundTrip.backTo(page, '?code=given&state=another').orNull()).toEqual({type: 'refused', from: trip.from});
+    expect(roundTrip.backTo(page, '?code=given&state=another').orNull()).toEqual({type: 'refused', wasSignedIn: false, from: trip.from});
   });
 
   test('should refuse to hear that the player declined with another state', async () => {
@@ -106,12 +115,12 @@ describe('the round trip to Lichess', () => {
     await left(page);
 
     expect(roundTrip.backTo(page, '?error=access_denied&state=another').orNull())
-      .toEqual({type: 'refused', from: trip.from});
+      .toEqual({type: 'refused', wasSignedIn: false, from: trip.from});
   });
 
   test('should refuse a code nobody left for', () => {
     const page = freshBrowser().tab();
-    expect(roundTrip.backTo(page, '?code=given&state=any').orNull()).toEqual({type: 'refused'});
+    expect(roundTrip.backTo(page, '?code=given&state=any').orNull()).toEqual({type: 'refused', wasSignedIn: false});
   });
 
   test('should be over once the player is back', async () => {
@@ -120,7 +129,7 @@ describe('the round trip to Lichess', () => {
     const answer = `?code=given&state=${asked(sent, 'state')}`;
     roundTrip.backTo(page, answer);
 
-    expect(roundTrip.backTo(page, answer).orNull()).toEqual({type: 'refused'});
+    expect(roundTrip.backTo(page, answer).orNull()).toEqual({type: 'refused', wasSignedIn: false});
   });
 
   test('should still be going when the address holds no answer', async () => {
@@ -141,6 +150,6 @@ describe('the round trip to Lichess', () => {
   });
 
   test('should refuse an answer when the browser keeps nothing', () => {
-    expect(roundTrip.backTo(keepsNothing, '?code=given&state=any').orNull()).toEqual({type: 'refused'});
+    expect(roundTrip.backTo(keepsNothing, '?code=given&state=any').orNull()).toEqual({type: 'refused', wasSignedIn: false});
   });
 });

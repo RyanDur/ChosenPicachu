@@ -1,0 +1,40 @@
+import {screen, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {Paths} from '@navigation';
+
+const tabs = (): Promise<HTMLElement> => screen.findByRole('navigation', {name: 'Chess club'});
+
+const opens = async (name: 'Games' | 'Friends'): Promise<void> =>
+  userEvent.click(within(await tabs()).getByRole('link', {name}));
+
+const list = (): Promise<HTMLElement> => screen.findByRole('table', {name: 'Who you follow'});
+
+const row = async (friend: string): Promise<HTMLElement> =>
+  within(await list()).getByRole('row', {name: new RegExp(`^${friend}( |$)`)});
+
+const names = async (): Promise<(string | null)[]> =>
+  within(await list()).getAllByRole('rowheader').map(({textContent}) => textContent);
+
+const pages = (): HTMLElement => screen.getByRole('navigation', {name: 'Pages of your list'});
+
+const page = (name: string): HTMLElement => within(pages()).getByRole('link', {name});
+
+export const friendsTab = {
+  address: `${Paths.games}?games-tab=friends`,
+  opens,
+  tabs,
+  tabsIfAny: (): HTMLElement | null => screen.queryByRole('navigation', {name: 'Chess club'}),
+  list,
+  listIfAny: (): HTMLElement | null => screen.queryByRole('table', {name: 'Who you follow'}),
+  names,
+  row,
+  lastPlayed: async (friend: string): Promise<string | null> =>
+    within(await row(friend)).getAllByRole('cell')[1].textContent,
+  page,
+  pagesIfAny: (): HTMLElement | null => screen.queryByRole('navigation', {name: 'Pages of your list'}),
+  turnsTo: (name: string): Promise<void> => userEvent.click(page(name)),
+  approval: (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Continue with Lichess'}),
+  approvalIfAny: (): HTMLElement | null => screen.queryByRole('button', {name: 'Continue with Lichess'}),
+  asksLichess: async (): Promise<void> =>
+    userEvent.click(await screen.findByRole('button', {name: 'Continue with Lichess'}))
+};

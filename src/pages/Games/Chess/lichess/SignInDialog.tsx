@@ -3,10 +3,17 @@ import {not} from '@ryandur/sand';
 import {Modal} from '@components/Modal';
 import {useEnvironment} from '@environment';
 import {leavings, useLeaving} from './leaving';
+import {WhyNotLeft} from './roundTrip';
+import {signInNotKept} from './signInNotKept';
 import {usePlayer} from './usePlayer';
 import './SignInDialog.css';
 
 const headingId = 'lichess-sign-in-heading';
+
+const notLeft: Record<WhyNotLeft, string> = {
+  ...signInNotKept,
+  insecure: 'Signing in needs a secure page, one whose address starts with https.'
+};
 
 type SignInDialogProps = {readonly id: string} & Pick<DOMAttributes<HTMLElement>, 'onFocus' | 'onBlur'>;
 
@@ -40,7 +47,7 @@ export const SignInDialog: FC<SignInDialogProps> = ({id, ...watched}) => {
         </p>
         {not(leavings.isRefused(leaving)) && <p className="sign-in-part field caption">
           Lichess will ask whether this site may play games for you and read who you follow.</p>}
-        <output className="sign-in-trouble field paragraph alarm-ink">{leavings.said(leaving)}</output>
+        <output className="sign-in-trouble field paragraph alarm-ink">{leavings.said(leaving, notLeft)}</output>
         <button type="button" className="sign-in-part path sub-title bold attentive field hairline-outline ink reachable"
           commandfor={id} command="close">Cancel</button>
       </fieldset>

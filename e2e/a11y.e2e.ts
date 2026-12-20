@@ -4,8 +4,8 @@ import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
 import {
-  chartsPage, chessDashboard, chessGame, openAChessGame, playerSeat, recordPage, standInGames, standInLichess,
-  violationsOf
+  chartsPage, chessDashboard, chessGame, friendsTab, openAChessGame, playerSeat, recordPage, standInFriends,
+  standInGames, standInLichess, violationsOf
 } from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -73,6 +73,25 @@ test('a player’s own boards and the anonymous ones have no accessibility viola
   const results = await new AxeBuilder({page}).withTags(standards).analyze();
 
   expect(violationsOf(results)).toEqual([]);
+});
+
+test('the players someone follows have no accessibility violations', async ({page, context}) => {
+  await standInLichess.answersFor(context, 'Ryan_D');
+  await standInFriends.mayNotBeRead(context);
+  await friendsTab.opensSignedIn(page);
+  await expect(friendsTab.approval(page)).toBeVisible();
+
+  const asking = await new AxeBuilder({page}).withTags(standards).analyze();
+
+  await standInFriends.follows(context, standInFriends.manyOf(23));
+  await friendsTab.approval(page).click();
+  await standInLichess.saysYes(page);
+  await expect(friendsTab.row(page, 'dara_lynch')).toContainText('last year');
+
+  const listed = await new AxeBuilder({page}).withTags(standards).analyze();
+
+  expect(violationsOf(asking)).toEqual([]);
+  expect(violationsOf(listed)).toEqual([]);
 });
 
 test('a game against the computer has no accessibility violations', async ({page, context}) => {

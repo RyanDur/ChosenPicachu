@@ -1,0 +1,69 @@
+.friends {
+  display: grid;
+  padding: var(--base-x-2) var(--base-x-3) var(--base);
+
+  .friends-card {
+    --above-the-card: 28.1rem;
+
+    @media (--narrow-window) { --above-the-card: 32.9rem; }
+
+    @media (--phone) { --above-the-card: 26rem; }
+
+    min-inline-size: 0;
+    max-block-size: max(23rem, 100dvh - var(--above-the-card));
+    padding: var(--base-x-1_75) var(--base-x-2);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--base);
+  }
+
+  .friends-rows {
+    align-self: stretch;
+    min-block-size: 0;
+    overflow: auto;
+  }
+
+  .friends-table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .friends-head {
+    position: sticky;
+    inset-block-start: 0;
+  }
+
+  .friend-cell {
+    padding: var(--base-x-1_5);
+    text-align: start;
+  }
+
+  .friend-name { overflow-wrap: anywhere; }
+
+  .friends-foot {
+    align-self: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--base-x-0_75) var(--base-x-1_5);
+    padding-block-start: var(--base-x-1_5);
+  }
+
+  .friends-pages,
+  .friends-page-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--base-x-0_5);
+  }
+
+  .friends-page {
+    display: grid;
+    place-content: center;
+    min-inline-size: var(--club-step);
+    min-block-size: var(--club-step);
+    padding-inline: var(--base-x-0_75);
+  }
+}

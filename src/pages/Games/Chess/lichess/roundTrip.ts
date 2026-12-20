@@ -9,7 +9,13 @@ import {proofKey} from './proofKey';
 
 type Browser = Pick<Page, 'sessionStorage'>;
 
-type Trip = {readonly lichess: string; readonly returnTo: string; readonly from: string; readonly keep: boolean};
+type Trip = {
+  readonly lichess: string;
+  readonly returnTo: string;
+  readonly from: string;
+  readonly keep: boolean;
+  readonly wasSignedIn: boolean;
+};
 
 type Approved = {
   readonly type: 'approved';
@@ -20,10 +26,10 @@ type Approved = {
   readonly permissions: readonly string[];
 };
 
-export type Back = Approved | {readonly type: 'declined'; readonly from: string} | {
+export type Back = {readonly wasSignedIn: boolean} & (Approved | {readonly type: 'declined'; readonly from: string} | {
   readonly type: 'refused';
   readonly from?: string;
-};
+});
 
 export type WhyNotLeft = StorageRefusal | 'insecure';
 
@@ -31,7 +37,7 @@ const storageKey = 'lichess-round-trip';
 
 const written = schema.object({
   required: {secret: schema.string, state: schema.string, from: schema.string, keep: schema.boolean},
-  optional: {permissions: schema.array(schema.string)}
+  optional: {permissions: schema.array(schema.string), wasSignedIn: schema.boolean}
 });
 
 type Left = Readonly<Omit<schema.Output<typeof written>, 'permissions'>> & {readonly permissions?: readonly string[]};
@@ -43,10 +49,10 @@ const takenFrom = (browser: Browser): Maybe<Left> => attempt(() => {
 }).mBind(text => maybe(text)).mBind(keptJson.readBy(written));
 
 const leavingFrom = (
-  browser: Browser & Pick<Page, 'crypto'>, {lichess, returnTo, from, keep}: Trip
+  browser: Browser & Pick<Page, 'crypto'>, {lichess, returnTo, from, keep, wasSignedIn}: Trip
 ): Result.Async<string, WhyNotLeft> => {
   const left: Left = {
-    secret: proofKey.secret(browser.crypto), state: proofKey.secret(browser.crypto), from, keep,
+    secret: proofKey.secret(browser.crypto), state: proofKey.secret(browser.crypto), from, keep, wasSignedIn,
     permissions: permissions.asked
   };
   return proofKey.challengeFor(browser.crypto, left.secret).mBind(challenge => {
@@ -66,16 +72,17 @@ const leavingFrom = (
   });
 };
 
-const nobodyLeft: Back = {type: 'refused'};
+const nobodyLeft: Back = {type: 'refused', wasSignedIn: false};
 
 const answeredTo = (
-  {secret, state, from, keep, permissions: asked = permissions.givenBeforeTheyWereKept}: Left, answer: URLSearchParams
+  {secret, state, from, keep, wasSignedIn = false, permissions: asked = permissions.givenBeforeTheyWereKept}: Left,
+  answer: URLSearchParams
 ): Back => {
-  if (answer.get('state') !== state) return {type: 'refused', from};
-  if (answer.get('error') === 'access_denied') return {type: 'declined', from};
+  if (answer.get('state') !== state) return {type: 'refused', from, wasSignedIn};
+  if (answer.get('error') === 'access_denied') return {type: 'declined', from, wasSignedIn};
   return maybe(answer.get('code'))
-    .map((code): Back => ({type: 'approved', code, secret, from, keep, permissions: asked}))
-    .orElse({type: 'refused', from});
+    .map((code): Back => ({type: 'approved', code, secret, from, keep, permissions: asked, wasSignedIn}))
+    .orElse({type: 'refused', from, wasSignedIn});
 };
 
 const backTo = (browser: Browser, search: string): Maybe<Back> => {

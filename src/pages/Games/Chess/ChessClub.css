@@ -3,7 +3,7 @@
   overflow: clip;
   padding-block-end: var(--base-x-2);
 
-  &:has(> .chess-dashboard) { grid-column: 1 / -1; }
+  &:has(> .chess-dashboard, > .friends) { grid-column: 1 / -1; }
 
   .chess-club-head {
     display: flex;
@@ -12,6 +12,8 @@
     gap: var(--base-x-1_5);
     padding: var(--base-x-1_5) var(--base-x-3);
   }
+
+  > .tabs { margin-block-start: var(--base); }
 
   .playing-whom { margin-inline-start: auto; }
 

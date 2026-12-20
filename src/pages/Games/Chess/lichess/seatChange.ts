@@ -3,15 +3,17 @@ import {KeptSignIn} from './keptSignIn';
 
 type Answered = {readonly type: 'answered'; readonly search: string};
 type Asking = {readonly type: 'asking'};
+type Approving = {readonly type: 'approving'};
 type Settled = {readonly type: 'settled'; readonly signedIn: Maybe<KeptSignIn>};
 type SignedOut = {readonly type: 'signedOut'};
 type Reread = {readonly type: 'reread'; readonly signedIn: Maybe<KeptSignIn>};
 
-export type SeatChange = Answered | Asking | Settled | SignedOut | Reread;
+export type SeatChange = Answered | Asking | Approving | Settled | SignedOut | Reread;
 
 export const seatChange = {
   answered: (search: string): Answered => ({type: 'answered', search}),
   asking: (): Asking => ({type: 'asking'}),
+  approving: (): Approving => ({type: 'approving'}),
   settled: (signedIn: Maybe<KeptSignIn>): Settled => ({type: 'settled', signedIn}),
   signedOut: (): SignedOut => ({type: 'signedOut'}),
   reread: (signedIn: Maybe<KeptSignIn>): Reread => ({type: 'reread', signedIn})

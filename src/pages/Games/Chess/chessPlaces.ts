@@ -15,22 +15,31 @@ const newGameParams = {
   'games-color': schema.literalUnion('white', 'either', 'black')
 };
 
+const friendsParams = {'games-tab': schema.literal('friends'), 'games-friends-page': numberParam};
+
 const playHeading = 'chess-play';
 
 const gameRegion = 'chess-game';
 
 const newGame = 'new';
 
-const choicesForTheBoard = Object.keys({...moveParam, ...newGameParams});
+const tabNames = Object.keys(friendsParams);
+
+const leftBeforeTheFirstMove = [...Object.keys({...moveParam, ...newGameParams}), ...tabNames];
 
 export const chessPlaces = {
   boardParam,
   moveParam,
   movesCardParam,
   newGameParams,
+  friendsParams,
+  tabNames,
+  friends: (page = 1): string => `${Paths.games}${addressQuery.fromChoices({
+    'games-tab': 'friends', ...page > 1 && {'games-friends-page': page}
+  })}`,
   moveNames: Object.keys(moveParam),
-  leftAtTheBoard: [...choicesForTheBoard, ...clockInTheAddress.names],
-  leftBeforeTheFirstMove: choicesForTheBoard,
+  leftAtTheBoard: [...leftBeforeTheFirstMove, ...clockInTheAddress.names],
+  leftBeforeTheFirstMove,
   gameNames: Object.keys({...boardParam, ...moveParam}),
   newGame,
   playHeading,
