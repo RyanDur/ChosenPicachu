@@ -195,6 +195,10 @@ describe('when someone last played a player they follow', () => {
     listedGames.areAt(lichess, {});
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   test('should be said once Lichess has answered', async () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret'), followedPlayers.someone('iris_mori')]);
     followedPlayers.playedAt({marco_egret: Date.now()});
@@ -226,6 +230,20 @@ describe('when someone last played a player they follow', () => {
 
     expect(await friendsTab.lastPlayed('marco_egret')).toBe('today');
     expect(asked).toEqual(['marco_egret']);
+  });
+
+  test('should be counted from the day the list is looked at', async () => {
+    vi.setSystemTime(new Date(2026, 11, 19, 23, 59));
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    followedPlayers.playedAt({marco_egret: Date.now()});
+    opensAs(both);
+    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
+    await friendsTab.opens('Games');
+    vi.setSystemTime(new Date(2026, 11, 20, 0, 1));
+
+    await friendsTab.opens('Friends');
+
+    expect(await friendsTab.lastPlayed('marco_egret')).toBe('yesterday');
   });
 
   test('should not be asked about the next player when Lichess is busy', async () => {

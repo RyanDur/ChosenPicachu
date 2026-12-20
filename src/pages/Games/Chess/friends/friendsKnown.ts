@@ -12,7 +12,7 @@ type Listing = {readonly type: 'asking'} | {readonly type: 'listed'; readonly li
 };
 
 export type LastPlayed =
-  | {readonly type: 'played'; readonly at: number; readonly heardAt: number}
+  | {readonly type: 'played'; readonly at: number}
   | {readonly type: 'never'}
   | {readonly type: 'unreadable'};
 
