@@ -89,7 +89,7 @@ describe('choosing a clock', () => {
     await clockMenu.startingWith('500');
 
     expect(clockMenu.startingWithField()).toHaveValue(180);
-    expect(clockMenu.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeNull();
+    expect(clockMenu.says('Lichess takes up to 180 minutes, so this is set to 180.')).toBeInTheDocument();
   });
 
   test('should set added seconds past the limit to the limit, and say so', async () => {
@@ -99,7 +99,7 @@ describe('choosing a clock', () => {
     await clockMenu.adding('75');
 
     expect(await clockMenu.opener()).toHaveTextContent('15 minutes each, plus 60 seconds a move');
-    expect(clockMenu.saysIfAny('Lichess adds up to 60 seconds a move, so this is set to 60.')).not.toBeNull();
+    expect(clockMenu.says('Lichess adds up to 60 seconds a move, so this is set to 60.')).toBeInTheDocument();
   });
 
   test('should stop saying so once the player looks at another kind of clock', async () => {
@@ -111,7 +111,7 @@ describe('choosing a clock', () => {
     await clockMenu.ofKind('whole game');
 
     expect(clockMenu.startingWithField()).toHaveValue(180);
-    expect(clockMenu.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).toBeNull();
+    expect(clockMenu.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
   });
 
   test('should keep the time it had when the player empties the field and leaves it', async () => {
@@ -195,8 +195,8 @@ describe('a clock too fast for an online game', () => {
     expect(await newGame.says(tooFastOnTheCard)).toBeVisible();
     expect(await clockMenu.opener())
       .toHaveAccessibleName('The clock: 2 minutes each. Too fast for an online game. Change it.');
-    expect(clockMenu.saysIfAny('Too fast for an online game. Lichess takes 3 minutes each or more here, ' +
-      'or 2 minutes with 2 or more seconds added after each move.')).not.toBeNull();
+    expect(clockMenu.says('Too fast for an online game. Lichess takes 3 minutes each or more here, ' +
+      'or 2 minutes with 2 or more seconds added after each move.')).toBeInTheDocument();
   });
 
   test('should start no game', async () => {

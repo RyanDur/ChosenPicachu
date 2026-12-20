@@ -31,5 +31,6 @@ export const clockMenu = {
   inUnit: (unit: string): Promise<void> => picks('Unit', unit),
   adding: (typed: string): Promise<void> => types('Added after each move', typed),
   lasting: (days: string): Promise<void> => picks('Each move may take up to', days),
+  says: (words: string): HTMLElement => screen.getByText(words),
   saysIfAny: (words: string): HTMLElement | null => screen.queryByText(words)
 };
