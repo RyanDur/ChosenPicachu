@@ -31,14 +31,14 @@ What things are is the Structure concern, `src/pages/Practice/structure/Structur
 
 - Anything the frame owns (rail, header, footer, dialogs, controls) is dressed from the frame's own words:
   - `backdrop` for the ground, and `field` bars parted by the `--base` gap, which is the only empty space a reader sees. Parts fill their cells edge to edge.
-  - `bare card` for an input, under a bold `field` label bar. A frame `select` goes without `bare`, so it keeps its native border and arrow.
+  - `bare card` for an input, under a bold `field` label bar. The `card` is only its ground. A frame `select` goes without `bare`, so it keeps its native border and arrow, the one bordered input the frame has.
   - `path attentive field reachable` for a bar with a word, and `icon-button borderless field attentive reachable` for an icon.
   - `hairline-outline` for a secondary, and `alarm-ink` for a refusal.
-- The frame never wears an exhibit's dress: `card rounded-corners lifted`, bordered inputs or filled buttons. A frame `select` is the one bordered input the frame has, and the frame's other inputs wear `card` only as a ground, under `bare`. Why: when it does, a reader can no longer tell the site from what it shows.
+- The frame never wears an exhibit's dress: `card rounded-corners lifted`, filled buttons, or bordered inputs other than that `select`. Why: when it does, a reader can no longer tell the site from what it shows. With one vocabulary, a new control is dressed by naming its needs, not by writing new rules.
 - A primary button is the site's inverted bar, `--field-inverse` with the `--field` word. Every state is drawn: approach on hover and focus, the `--ring` on focus-visible, `--press-glow` on active, and `--smoke` or `--ink-muted` when disabled, with no hover. Why: a state that isn't drawn is a state the reader can't see ([WCAG 2.4.7](https://www.w3.org/WAI/WCAG21/Understanding/focus-visible.html)).
 
 ## Forms and modals
 
 - Enter submits, Shift+Enter makes a new line in a textarea, an empty field is refused in the platform's own words, the phone keyboard's key reads "send" ([enterkeyhint](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint)), and the contact field offers the reader's email. Why: a reader's hands expect these from every other form, and the browser translates its own refusal. Errors follow [GOV.UK's validation pattern](https://design-system.service.gov.uk/patterns/validation/).
 - A modal fits the view and never scrolls. On a phone it fills the view, laid out for upright and sideways, and the field is the part that grows. A modal with no field, such as a question with two buttons, stays a small centered card. Why: a modal that scrolls hides its own buttons, and a phone's keyboard takes half the view already.
-- The reset leaves the browser's dialog positioning and backdrop alone, and zeroes only its padding and border.
+- The reset leaves the browser's dialog positioning and backdrop alone, and zeroes only its padding and border. Why: the browser's [dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) already centers itself, dims the page and traps focus, so the reset takes away only what the design replaces.
