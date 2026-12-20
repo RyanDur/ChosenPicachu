@@ -30,6 +30,8 @@ const signInEnded = 'Your Lichess sign-in has ended. Sign in again.';
 
 const signInFirst = 'This game is on Lichess. Sign in to open it.';
 
+const anothersSaid = 'That game is kept for the player who played it. Sign in as that player to open it.';
+
 const notThere = 'There is no game against the computer at this address.';
 
 const browserOf = (name: string, ...games: readonly KeptGame[]): FreshBrowser => {
@@ -263,12 +265,20 @@ describe('the address of a game this browser does not keep', () => {
     expect(await signIn.says(notThere)).toBeVisible();
   });
 
-  test('should say there is no game there when it is kept for someone else', async () => {
-    lichessGame.answersWith(lichess, 404);
+  test('should tell another player whose game it is', async () => {
+    opensTheBoardIn(browserOf('Ann', kept));
+
+    expect(await signIn.says(anothersSaid)).toBeVisible();
+  });
+
+  test('should not ask Lichess for another player’s game', async () => {
+    const asked = lichessGame.answersWith(lichess, 404);
 
     opensTheBoardIn(browserOf('Ann', kept));
 
-    expect(await signIn.says(notThere)).toBeVisible();
+    await signIn.player('Ann');
+    await signIn.says(anothersSaid);
+    expect(asked).toEqual([]);
   });
 
   test('should ask a signed-out player to sign in', async () => {
@@ -277,13 +287,13 @@ describe('the address of a game this browser does not keep', () => {
     expect(await signIn.says(signInFirst)).toBeVisible();
   });
 
-  test('should ask for a sign-in when the game is kept here for a player who is signed out', async () => {
+  test('should tell someone signed out that the game is kept for the player who played it', async () => {
     const browser = signIn.siteBrowser();
     keptGames.writeTo(browser.tab(), kept);
 
     opensTheBoardIn(browser);
 
-    expect(await signIn.says(signInFirst)).toBeVisible();
+    expect(await signIn.says(anothersSaid)).toBeVisible();
   });
 
   test('should leave the game for the plain dashboard when the player presses Sign out', async () => {
@@ -301,12 +311,12 @@ describe('the address of a game this browser does not keep', () => {
     expect(chessDashboard.saysIfAny(signInFirst)).toBeNull();
   });
 
-  test('should say the sign-in has ended, and ask for another, when Lichess refuses it', async () => {
+  test('should say the sign-in has ended, and whose game it is, when Lichess refuses it', async () => {
     lichessGame.answersWith(lichess, 401);
 
     opensTheBoardIn(browserOf('Ryan_D', kept));
 
     expect(await signIn.says(signInEnded)).toBeVisible();
-    expect(await signIn.says(signInFirst)).toBeVisible();
+    expect(await signIn.says(anothersSaid)).toBeVisible();
   });
 });
