@@ -20,7 +20,7 @@ export type ThePlayer = {
   readonly playsMove: (made: MoveMade) => Result.Async<void, WhyNotTaken>;
   readonly resignsGame: (id: string) => Result.Async<void, WhyNotTaken>;
   readonly followsComputerGame: (id: string, tell: (news: GameNews) => void) => () => void;
-  readonly listsGames: () => Result.Async<GamesListed, WhyNotListed>;
+  readonly listsGames: (leaving: AbortSignal) => Result.Async<GamesListed, WhyNotListed>;
   readonly signsOut: () => void;
   readonly signsOutOfBoth: () => void;
 };

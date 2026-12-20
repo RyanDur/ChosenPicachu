@@ -5,4 +5,12 @@ const runsOutAfter = (milliseconds: number): AbortSignal => {
   return waiting.signal;
 };
 
-export const patience = {whenStaying: 10_000, whenLeaving: 2000, runsOutAfter};
+const runsOutOnLeaving = (milliseconds: number, leaving: AbortSignal): AbortSignal => {
+  const waiting = new AbortController();
+  if (leaving.aborted) waiting.abort();
+  leaving.addEventListener('abort', () => waiting.abort(), {signal: waiting.signal});
+  setTimeout(() => waiting.abort(), milliseconds);
+  return waiting.signal;
+};
+
+export const patience = {whenStaying: 10_000, whenLeaving: 2000, runsOutAfter, runsOutOnLeaving};

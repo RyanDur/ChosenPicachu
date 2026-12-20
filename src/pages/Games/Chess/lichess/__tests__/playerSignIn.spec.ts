@@ -47,7 +47,7 @@ describe('listing games when Lichess refuses a sign-in and another tab has signe
       }),
       http.get(`${lichess}/api/games/user/:name`, () => new HttpResponse(''))
     );
-    const listed = await signIn.listsGames(lichess).value;
+    const listed = await signIn.listsGames({lichess, leaving: new AbortController().signal}).value;
     return {sent, answer: listed.either(() => 'listed', why => why)};
   };
 

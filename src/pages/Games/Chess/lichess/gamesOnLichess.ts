@@ -29,6 +29,7 @@ type Asked = {
   readonly lichess: string;
   readonly token: string;
   readonly name: string;
+  readonly leaving: AbortSignal;
 };
 
 const newest = '50';
@@ -88,10 +89,10 @@ const finishedIn = (line: string): Maybe<GameFinished> =>
           id, ...playing, clock: lichessClock.ofAFinishedGame(timed).orElse(undefined), position, ending, lastPlayed
         }))));
 
-const stillGoing = ({lichessRequests, lichess, token}: Asked): Result.Async<readonly GameGoing[], HTTPError> =>
+const stillGoing = ({lichessRequests, lichess, token, leaving}: Asked): Result.Async<readonly GameGoing[], HTTPError> =>
   lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/account/playing?nb=${newest}`,
-    {...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)}
+    {...bearing(token), signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)}
   ))
     .mBind(decoded.by(playingNow))
     .map(({nowPlaying}) => readable(nowPlaying.map(goingIn)));
@@ -106,12 +107,14 @@ const finishedOnes = new URLSearchParams({
   tags: 'false'
 }).toString();
 
-const finished = ({lichessRequests, lichess, token, name}: Asked): Result.Async<readonly GameFinished[], HTTPError> => {
+const finished = (
+  {lichessRequests, lichess, token, name, leaving}: Asked
+): Result.Async<readonly GameFinished[], HTTPError> => {
   const lines = store<readonly string[], string>({slice: {initial: [], reduce: (heard, line) => [...heard, line]}});
   const {headers} = bearing(token);
   return lichessRequests.ask(() => http.lines(`${lichess}/api/games/user/${name}?${finishedOnes}`, lines.dispatch, {
     headers: {...headers, accept: 'application/x-ndjson'},
-    signal: patience.runsOutAfter(patience.whenStaying)
+    signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)
   })).map(() => readable(lines.state.map(finishedIn)));
 };
 
