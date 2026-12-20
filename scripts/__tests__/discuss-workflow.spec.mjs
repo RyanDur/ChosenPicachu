@@ -120,6 +120,14 @@ describe('rerunning the review once a thread is resolved', () => {
     expect(discussing(failed(after)).rerun).toBe('');
   });
 
+  test('should rerun a review that was cancelled, whenever it started', () => {
+    expect(discussing({...failed(after), conclusion: 'cancelled'}).rerun).toBe('7');
+  });
+
+  test('should rerun a review that was cancelled while it waited for the run to end', () => {
+    expect(discussing(underWay(before), {...failed(after), conclusion: 'cancelled'}).rerun).toBe('7');
+  });
+
   test('should leave a review somebody reran while it waited for the run to end', () => {
     expect(discussing(underWay(before), {...failed(after), databaseId: 8}).rerun).toBe('');
   });

@@ -184,6 +184,7 @@ jobs:
             retrying gh run view "$run" --json jobs -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.startedAt) \(.conclusion)"'
           }
           readTheAgreement() {
+            case "$2" in ''|success|failure) ;; *) return 1;; esac
             if [[ ! "$1" > "$RESOLVED_AT" ]]; then return 1; fi
             echo "The review of $head started after the thread was resolved, so it reads the agreement itself and was not rerun" >> "$GITHUB_STEP_SUMMARY"
           }
@@ -205,7 +206,7 @@ jobs:
               echo "Run $run lists no review job yet, or one not started, so the review reads the resolved thread itself when it runs" >> "$GITHUB_STEP_SUMMARY"
               exit 0;;
           esac
-          if readTheAgreement "$reviewStarted"; then exit 0; fi
+          if readTheAgreement "$reviewStarted" "$reviewConclusion"; then exit 0; fi
           asked=''
           for try in $(seq 20); do
             rm -f "$RUNNER_TEMP/rerun.err"
@@ -234,7 +235,7 @@ jobs:
               echo "Run $run has no job named review, so Discuss could not rerun the review, and the pull request needs a new checks run" >> "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
-            if readTheAgreement "$started"; then exit 0; fi
+            if readTheAgreement "$started" "$conclusion"; then exit 0; fi
             if [ -n "$asked" ] && [ "$id" != "$asked" ]; then
               echo "A newer review job, $id, has run since the rerun was asked for" >> "$GITHUB_STEP_SUMMARY"
               exit 0
