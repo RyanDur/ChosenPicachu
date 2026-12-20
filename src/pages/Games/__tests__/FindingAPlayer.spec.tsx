@@ -409,6 +409,18 @@ describe('following a player found on Lichess', () => {
     expect(asked).toEqual(['iris_moreau']);
   });
 
+  test('should rate them once followed when Lichess did not rate them as found', async () => {
+    lichessSearch.ratingsAreRefusedOnce(500);
+    lichessSearch.letsAPlayerFollow();
+    opensOnIris();
+    await signIn.says('Lichess did not answer, so the ratings of the players found may be missing here. ' +
+      'Reload the page in a minute to ask again.');
+
+    await friendsTab.follows('iris_moreau');
+
+    await waitFor(async () => expect(await friendsTab.rapid('iris_moreau')).toBe('1552'));
+  });
+
   test('should say the player is followed when the search changed while Lichess answered', async () => {
     const follow = lichessSearch.holdsTheFollow();
     opensOnIris();
