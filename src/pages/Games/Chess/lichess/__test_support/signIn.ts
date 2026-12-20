@@ -74,15 +74,16 @@ const keepsThePlayerWaiting = (): void =>
   }));
 
 const holdsItsAnswer = (name = 'Ryan_D') => {
-  const heard: ((allowed: boolean) => void)[] = [];
-  const allowed = new Promise<boolean>(resolve => heard.push(resolve));
+  const heard: ((answer: Response) => void)[] = [];
+  const held = new Promise<Response>(resolve => heard.push(resolve));
+  const lets = (answer: Response): void => heard.forEach(hear => hear(answer));
   answers(name);
-  server.use(http.post(`${environment.lichessDomain}/api/token`, async () => await allowed
-    ? HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 3600})
-    : new HttpResponse(null, {status: 400})));
+  server.use(http.post(`${environment.lichessDomain}/api/token`, () => held));
   return {lets: {
-    answer: (): void => heard.forEach(hear => hear(true)),
-    refuse: (): void => heard.forEach(hear => hear(false))
+    answer: (): void => lets(Response.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 3600})),
+    refuse: (): void => lets(new Response(null, {status: 400})),
+    beBusy: (): void => lets(new Response(null, {status: 429})),
+    beOutOfReach: (): void => lets(Response.error())
   }};
 };
 

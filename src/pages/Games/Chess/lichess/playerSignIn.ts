@@ -219,6 +219,13 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     );
   };
 
+  const unlessSignedOut = (why: WhySignedOut): WhySignedOut => {
+    readAgain();
+    return unions.someCaseOf(player.state.seat, 'type', {
+      signedOut: (): WhySignedOut => 'signedOutMeanwhile', justSignedOut: (): WhySignedOut => 'signedOutMeanwhile'
+    }).orElse(why);
+  };
+
   const forTheSeat = (lichess: string, signedIn: SignedIn): Result.Async<SignedIn, WhySignedOut> => {
     readAgain();
     const refused = (why: WhySignedOut): Result.Async<SignedIn, WhySignedOut> => {
@@ -239,6 +246,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       approved: ({code, secret, keep, permissions: given}): Result.Async<SignedIn, WhySignedOut> => {
         player.dispatch(back.wasSignedIn ? seatChange.approving() : seatChange.asking());
         return account.signIn({lichess, code, secret, returnTo, permissions: given, now: Date.now()})
+          .or(why => asyncFailure<WhySignedOut, SignedIn>(unlessSignedOut(why)))
           .mBind(signedIn => forTheSeat(lichess, signedIn))
           .mBind(signedIn => keeps(lichess, signedIn, keep))
           .onComplete(() => {
