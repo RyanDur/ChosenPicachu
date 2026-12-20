@@ -135,8 +135,19 @@ describe('a friend’s name still being typed', () => {
 });
 
 describe('challenging a friend from the New game card', () => {
-  test('should ask for a friend first', async () => {
+  test('should leave the empty friend’s field for the browser to refuse', async () => {
+    const asked = lichessChallenge.refusedAt(lichess, 429);
     await signedInOnline();
+
+    await newGame.challenges();
+
+    expect(await newGame.friendField()).toBeInvalid();
+    expect(asked).toEqual([]);
+  });
+
+  test('should ask for a friend first when the name is only spaces', async () => {
+    await signedInOnline();
+    await newGame.forFriend('   ');
 
     await newGame.challenges();
 
