@@ -20,7 +20,7 @@ import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 import {ColorAsked, sideToPlay} from './sideToPlay';
 
-type Seat = {readonly type: 'signedOut'} | {readonly type: 'signingIn'} | {readonly type: 'justSignedOut'} | {
+export type Seat = {readonly type: 'signedOut'} | {readonly type: 'signingIn'} | {readonly type: 'justSignedOut'} | {
   readonly type: 'signedIn';
   readonly who: KeptSignIn;
   readonly isApproving: boolean;
@@ -85,9 +85,11 @@ const isTheLast = (news: GameNews): boolean => unions.caseOf(news, 'type', {
   signInEnded: (): boolean => true
 });
 
+export type Trip = 'signIn' | 'approval' | 'notFromThisTab';
+
 type Arrived = {
   readonly from?: string;
-  readonly wasSignedIn: boolean;
+  readonly trip: Trip;
   readonly signedIn: Result.Async<SignedIn, WhySignedOut>;
 };
 
@@ -259,7 +261,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       .mBind(answer => roundTrip.backTo(page, answer))
       .map(back => {
         player.dispatch(seatChange.answered(search));
-        return {from: back.from, wasSignedIn: back.wasSignedIn, signedIn: answered(back, lichess)};
+        const trip = maybe(back.from)
+          .map((): Trip => back.wasSignedIn ? 'approval' : 'signIn').orElse('notFromThisTab');
+        return {from: back.from, trip, signedIn: answered(back, lichess)};
       }),
     startsComputerGame: ({color, ...asked}) => asThePlayer<PlayersGame, WhyNotStarted>(({token, name}) =>
       computerGame.start({...asked, side: sideToPlay.from(color, page.crypto), lichessRequests, token})
