@@ -10,9 +10,13 @@ import {useFriendsAsked} from './useFriendsAsked';
 type Friends = {
   readonly stoppedAsking: boolean;
   readonly needsApproval: boolean;
+  readonly isListed: boolean;
   readonly said: string;
   readonly opened: FriendPage<Friend>;
-  readonly whenRated: (friend: Friend, show: (rating: number) => ReactNode, unrated: () => ReactNode) => ReactNode;
+  readonly found: readonly Friend[];
+  readonly whenRated: (
+    friend: Friend, show: (rating: number | 'notKnown') => ReactNode, unrated: () => ReactNode
+  ) => ReactNode;
   readonly whenSeen: (name: string, show: (seen: Seen) => ReactNode) => ReactNode;
   readonly whenHeard: (name: string, show: (heard: LastPlayed) => ReactNode, unheard: () => ReactNode) => ReactNode;
 };
@@ -30,13 +34,19 @@ const reasons: Record<WhyUnanswered, string> = {
   unreadable: 'Lichess sent something unreadable'
 };
 
-const unansweredSaid = ({whyNotSeen, whyStopped, latestWhy}: FriendsKnown): string => {
+const inAList = new Intl.ListFormat('en-US', {type: 'conjunction'});
+
+const unansweredSaid = ({whyNotSeen, whyNotRated, whyStopped, latestWhy}: FriendsKnown): string => {
   const notSeen = whyNotSeen.map(why => reasons[why]).orElse('');
+  const notRated = whyNotRated.map(why => reasons[why]).orElse('');
   const stopped = whyStopped.map(why => reasons[why]).orElse('');
-  const missing = [has(notSeen) ? 'who is online' : '', has(stopped) ? 'when you last played' : '']
-    .filter(has).join(' and ');
-  const reason = whyNotSeen.and(whyStopped).mBind(() => latestWhy).map(why => reasons[why])
-    .orElse(stopped || notSeen);
+  const reasonsGiven = [notSeen, notRated, stopped].filter(has);
+  const missing = inAList.format([
+    has(notSeen) ? 'who is online' : '',
+    has(notRated) ? 'the ratings of the players found' : '',
+    has(stopped) ? 'when you last played' : ''
+  ].filter(has));
+  const reason = reasonsGiven.length > 1 ? latestWhy.map(why => reasons[why]).orElse('') : reasonsGiven.join('');
   return has(missing)
     ? `${reason}, so ${missing} may be missing here. Reload the page in a minute to ask again.`
     : '';
@@ -49,9 +59,9 @@ const listedSaid = ({friends, isWhole}: ReturnType<typeof friendsKnown.listedIn>
 };
 
 export const useFriends = (): Friends => {
-  const known = useContext(TheFriends);
+  const {known} = useContext(TheFriends);
   const {friendsPermission} = usePlayer();
-  const {page} = useFriendsAsked();
+  const {page, search} = useFriendsAsked();
   const {listing, lastPlayed, whyStopped, seen, whyNotSeen} = known;
   const wasRefused = unions.someCaseOf(listing, 'type', {
     notListed: ({why}): boolean => why === 'notPermitted'
@@ -63,9 +73,13 @@ export const useFriends = (): Friends => {
   });
   const needsApproval: Record<FriendsPermission, boolean> = {given: wasRefused, notGiven: true, beingGiven: false};
   return {
-    needsApproval: needsApproval[friendsPermission()],
+    needsApproval: needsApproval[friendsPermission('follow:read')],
     said: saidOfTheList || unansweredSaid(known),
-    opened: friendPages.opened(friendsKnown.listedIn(known), page),
+    isListed: listing.type === 'listed',
+    opened: friendPages.opened(
+      friendsKnown.matching(known, search), page, has(search) ? ' in your list that match' : ''
+    ),
+    found: friendsKnown.notFollowedYet(known, search),
     stoppedAsking: whyStopped.either(() => true, () => false),
     whenRated: ({rapid}, show, unrated) => maybe(rapid).map(show).orElse(unrated()),
     whenSeen: (name, show) => maybe(seen.get(name))

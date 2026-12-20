@@ -43,3 +43,11 @@ describe('what is known of the players someone follows', () => {
     expect(next(known)).toBe('marco_egret');
   });
 });
+
+describe('an answer to a follow', () => {
+  test('should change nothing once someone else is signed in', () => {
+    const theirs = after(friendsKnown.listed({friends: shown, isWhole: true}));
+
+    expect(friendsKnown.reduce(theirs, friendsKnown.told('Grace', friendsKnown.followed('sol_reyes')))).toBe(theirs);
+  });
+});

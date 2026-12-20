@@ -26,7 +26,22 @@ const pages = (): HTMLElement => screen.getByRole('navigation', {name: 'Pages of
 
 const page = (name: string): HTMLElement => within(pages()).getByRole('link', {name});
 
+const field = (): Promise<HTMLElement> => screen.findByRole('searchbox', {name: 'Search your list and Lichess'});
+
+const searchesFor = async (words: string): Promise<void> => {
+  await userEvent.clear(await field());
+  await userEvent.type(await field(), words);
+};
+
+const followButton = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Follow ${name}`});
+
 export const friendsTab = {
+  field,
+  searchesFor,
+  followButton,
+  offered: (): (string | null)[] =>
+    screen.queryAllByRole('button', {name: /^Follow /}).map(button => button.getAttribute('aria-label')),
+  follows: async (name: string): Promise<void> => userEvent.click(await followButton(name)),
   address: `${Paths.games}?games-tab=friends`,
   opens,
   tabs,

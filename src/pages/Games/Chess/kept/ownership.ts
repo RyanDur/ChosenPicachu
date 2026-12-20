@@ -1,7 +1,8 @@
 import {Maybe, maybe} from '@ryandur/sand';
+import {lichessIds} from '../lichess';
 import {KeptGame} from './keptGames';
 
-const isSamePlayer = (name: string, other: string): boolean => name.toLowerCase() === other.toLowerCase();
+const isSamePlayer = (name: string, other: string): boolean => lichessIds.of(name) === lichessIds.of(other);
 
 export const ownership = {
   letsSee: (signedInAs: Maybe<string>) => ({owner}: KeptGame): boolean =>

@@ -10,14 +10,17 @@ import {challenge, ChallengeNews} from './challenge';
 import {onlineGame, StartedGame, WhyNotStarted, WhyNotTaken} from './onlineGame';
 import {WhyNotWhole} from './followedChat';
 import {Chat, followedGame, GameNews} from './followedGame';
-import {FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotSeen} from './friendsOnLichess';
+import {
+  FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen
+} from './friendsOnLichess';
 import {ChatLine, gameChat, Names, Said} from './gameChat';
 import {WhyNotListed} from './gamesMissingFor';
 import {gamesOnLichess, GamesListed} from './gamesOnLichess';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {minuteOfRest} from './minuteOfRest';
 import {oneTab} from './oneTab';
-import {permissions} from './permissions';
+import {Permission, permissions} from './permissions';
+import {playersOnLichess, RatedByName, WhyNotFound} from './playersOnLichess';
 import {requests} from './requests';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
@@ -68,10 +71,10 @@ const reread = (held: Seat, signedIn: Maybe<KeptSignIn>, goneWhileApproving: Sea
     justSignedOut: (): Seat => seated(signedIn, signedOut)
   });
 
-const permissionIn = (seat: Seat): FriendsPermission => unions.someCaseOf(seat, 'type', {
+const permissionIn = (seat: Seat, wanted: Permission): FriendsPermission => unions.someCaseOf(seat, 'type', {
   signedIn: ({who, isApproving}): FriendsPermission => {
     if (isApproving) return 'beingGiven';
-    return permissions.include(who.permissions, 'follow:read') ? 'given' : 'notGiven';
+    return permissions.include(who.permissions, wanted) ? 'given' : 'notGiven';
   }
 }).orElse('notGiven');
 
@@ -162,7 +165,7 @@ export type PlayerSignIn = {
     asked: {readonly lichess: string; readonly leaving: AbortSignal}
   ) => Result.Async<GamesListed, WhyNotListed>;
   readonly isAChilds: (lichess: string) => Result.Async<boolean, WhyNotKnown | 'signedOut'>;
-  readonly friendsPermission: () => FriendsPermission;
+  readonly friendsPermission: (wanted: Permission) => FriendsPermission;
   readonly listsFriends: (
     asked: {readonly lichess: string; readonly leaving: AbortSignal}
   ) => Result.Async<FriendsListed, WhyNoFriends | 'signedOut'>;
@@ -172,6 +175,15 @@ export type PlayerSignIn = {
   readonly seesFriends: (
     asked: {readonly lichess: string; readonly names: readonly string[]; readonly leaving: AbortSignal}
   ) => Result.Async<NowByName, WhyNotSeen>;
+  readonly findsPlayers: (
+    asked: {readonly lichess: string; readonly term: string; readonly leaving: AbortSignal}
+  ) => Result.Async<readonly string[], WhyNotFound>;
+  readonly ratesPlayers: (
+    asked: {readonly lichess: string; readonly names: readonly string[]; readonly leaving: AbortSignal}
+  ) => Result.Async<RatedByName, WhyNotFound>;
+  readonly followsPlayer: (
+    asked: {readonly lichess: string; readonly name: string}
+  ) => Result.Async<void, WhyNotFollowed | 'signedOut'>;
   readonly signsOut: (lichess: string) => void;
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
@@ -448,12 +460,16 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
     listsGames: asked => readsAsThePlayer<GamesListed, WhyNotListed>(({token, name}) =>
       gamesOnLichess.list({...asked, lichessRequests, token, name})),
     isAChilds,
-    friendsPermission: () => permissionIn(player.state.seat),
+    friendsPermission: wanted => permissionIn(player.state.seat, wanted),
     listsFriends: asked => readsAsThePlayer<FriendsListed, WhyNoFriends>(({token}) =>
       friendsOnLichess.list({...asked, lichessRequests, token})),
     lastPlayedWith: asked => readsAsThePlayer<Maybe<number>, WhyNotKnown>(({token, name}) =>
       friendsOnLichess.lastPlayedWith({...asked, lichessRequests, token, name})),
     seesFriends: asked => friendsOnLichess.see({...asked, lichessRequests}),
+    findsPlayers: asked => playersOnLichess.find({...asked, lichessRequests}),
+    ratesPlayers: asked => playersOnLichess.rate({...asked, lichessRequests}),
+    followsPlayer: asked => asThePlayer<void, WhyNotFollowed>(({token}) =>
+      friendsOnLichess.follow({...asked, lichessRequests, token})),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());
     },

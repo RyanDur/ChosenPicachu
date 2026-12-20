@@ -94,6 +94,19 @@ test('the players someone follows have no accessibility violations', async ({pag
   expect(violationsOf(listed)).toEqual([]);
 });
 
+test('players found on Lichess have no accessibility violations', async ({page, context}) => {
+  await standInLichess.answersFor(context, 'Ryan_D');
+  await standInFriends.follows(context, standInFriends.manyOf(23));
+  await standInFriends.canFind(context, [{name: 'iris_moreau', rapid: 1552}]);
+  await friendsTab.opensSignedIn(page);
+  await friendsTab.field(page).fill('iris');
+  await expect(friendsTab.row(page, 'iris_moreau')).toContainText('1552');
+
+  const found = await new AxeBuilder({page}).withTags(standards).analyze();
+
+  expect(violationsOf(found)).toEqual([]);
+});
+
 test('a game against the computer has no accessibility violations', async ({page, context}) => {
   await standInLichess.answersFor(context, 'Ryan_D');
   await standInGames.opensFor(context);

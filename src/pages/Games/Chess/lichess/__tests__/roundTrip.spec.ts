@@ -21,7 +21,7 @@ const left = async (page: Page): Promise<URLSearchParams> =>
 const asked = (sent: URLSearchParams, name: string): string => maybe(sent.get(name)).orElse('');
 
 describe('the round trip to Lichess', () => {
-  test('should ask Lichess for a code, to play games and to read who the player follows', async () => {
+  test('should ask Lichess for a code, to play games, read who the player follows, and follow players', async () => {
     const page = freshBrowser().tab();
     const address = new URL(await roundTrip.leavingFrom(page, trip).orElse('https://never.left'));
 
@@ -31,7 +31,7 @@ describe('the round trip to Lichess', () => {
       client_id: 'ryandur.github.io/ChosenPicachu',
       redirect_uri: 'https://site.test/games/',
       code_challenge_method: 'S256',
-      scope: 'board:play follow:read'
+      scope: 'board:play follow:read follow:write'
     });
   });
 
@@ -43,7 +43,7 @@ describe('the round trip to Lichess', () => {
 
     expect(back.orNull()).toEqual({
       type: 'approved', wasSignedIn: false, code: 'given', secret: expect.any(String), from: trip.from, keep: true,
-      permissions: ['board:play', 'follow:read']
+      permissions: ['board:play', 'follow:read', 'follow:write']
     });
   });
 

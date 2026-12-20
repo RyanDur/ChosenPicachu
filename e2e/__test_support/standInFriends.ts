@@ -36,6 +36,20 @@ const follows = async (context: BrowserContext, followed: readonly Followed[]): 
   });
 };
 
+const canFind = async (context: BrowserContext, players: readonly Followed[]): Promise<void> => {
+  await context.route('**/lichess/api/player/autocomplete?*', route => {
+    const term = maybe(new URL(route.request().url()).searchParams.get('term')).orElse('');
+    const result = players.filter(({name}) => name.startsWith(term)).map(({name}) => ({id: name, name}));
+    return route.fulfill({json: {result}});
+  });
+  await context.route('**/lichess/api/users', route => {
+    const asked = maybe(route.request().postData()).orElse('').split(',');
+    return route.fulfill({json: players.filter(({name}) => asked.includes(name)).map(someone)});
+  });
+  await context.route('**/lichess/api/rel/follow/*', route => route.fulfill({json: {ok: true}}));
+  await context.route('**/lichess/api/user/*', route => route.fulfill({json: {following: true}}));
+};
+
 const named = ['marco_egret', 'iris_mori', 'quinn_young', 'vera_petrov', 'ana_lima', 'bjorn_dahl', 'chidi_okoro', 'dara_lynch'];
 
 const now = ['playing', 'online', undefined, undefined] as const;
@@ -44,6 +58,7 @@ const daysAgo = [0, 1, 2, 8, 22, 31, undefined, 400];
 
 export const standInFriends = {
   follows,
+  canFind,
   mayNotBeRead: async (context: BrowserContext): Promise<void> => {
     await context.route('**/lichess/api/rel/following', route =>
       route.fulfill({status: 403, json: {error: 'Missing scope'}}));

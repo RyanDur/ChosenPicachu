@@ -1,7 +1,7 @@
 import {maybe, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 
-export type Friend = {readonly name: string; readonly rapid?: number};
+export type Friend = {readonly name: string; readonly rapid?: number | 'notKnown'};
 
 const asWritten = schema.object({
   required: {username: schema.string},

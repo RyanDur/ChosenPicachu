@@ -18,6 +18,23 @@
     gap: var(--base);
   }
 
+  .friends-top {
+    align-self: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--base) var(--base-x-2);
+  }
+
+  .friend-search { flex: 0 1 42rem; }
+
+  .friend-search-field {
+    inline-size: 100%;
+    block-size: 4rem;
+    padding-inline: var(--base-x-1_25);
+  }
+
   .friends-rows {
     align-self: stretch;
     min-block-size: 0;
@@ -41,6 +58,20 @@
 
     @media (--phone) { padding-inline: 0 var(--base); }
   }
+
+  .found-head { padding-block-start: var(--base-x-2); }
+
+  .follow-cell {
+    text-align: end;
+
+    @media (--phone) {
+      position: sticky;
+      inset-inline-end: 0;
+      padding-inline: var(--base) 0;
+    }
+  }
+
+  .follow-go { padding: var(--base-x-0_5) var(--base-x-1_5); }
 
   .friend-dot {
     display: inline-block;

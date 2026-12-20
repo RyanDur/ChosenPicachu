@@ -1,11 +1,18 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {has, Maybe, not, nothing, some} from '@ryandur/sand';
+import {useDecodedSearchParams} from '@navigation/search-params';
 import {asked} from '../asked';
-import {usePlayer, WhyNoFriends, WhyNotKnown} from '../lichess';
+import {chessPlaces} from '../chessPlaces';
+import {playersOnLichess, usePlayer, WhyNoFriends, WhyNotFollowed, WhyNotKnown} from '../lichess';
 import {friendPages} from './friendPages';
-import {Change, friendsKnown, LastPlayed, WhyMissing} from './friendsKnown';
+import {Change, Following, friendsKnown, LastPlayed, WhyMissing} from './friendsKnown';
 import {TheFriends} from './theFriends';
 import {useFriendsAsked} from './useFriendsAsked';
+import {useOnceStill} from './useOnceStill';
+
+const typingPause = 300;
+
+const searchNames = [...chessPlaces.friendsSearchNames, ...chessPlaces.friendsPageNames];
 
 const whyMissing: Record<WhyNoFriends | 'signedOut', WhyMissing> = {
   busy: 'busy',
@@ -23,16 +30,35 @@ const whenNotKnown: Record<WhyNotKnown | 'signedOut', (friend: string) => Maybe<
   signedOut: nothing
 };
 
+const afterARefusal: Record<WhyNotFollowed | 'signedOut', (name: string) => Following> = {
+  notPermitted: () => ({type: 'needsApproval'}),
+  notNow: name => ({type: 'notAdded', name, why: 'notNow'}),
+  notAdded: name => ({type: 'notAdded', name, why: 'notAdded'}),
+  silent: name => ({type: 'notAdded', name, why: 'silent'}),
+  signInEnded: () => ({type: 'nobody'}),
+  signedOut: () => ({type: 'nobody'})
+};
+
 export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
-  const {signedInAs, friendsPermission, listsFriends, seesFriends, lastPlayedWith} = usePlayer();
-  const {isShown, page} = useFriendsAsked();
+  const {
+    signedInAs, friendsPermission, listsFriends, seesFriends, lastPlayedWith, findsPlayers, ratesPlayers, followsPlayer
+  } = usePlayer();
+  const {isShown, page, search} = useFriendsAsked();
+  const {keep, without} = useDecodedSearchParams(chessPlaces.friendsParams);
   const player = signedInAs().orElse('');
   const [held, dispatch] = useReducer(friendsKnown.reduce, friendsKnown.atFirst(player));
   const known = friendsKnown.about(held, player);
   const listed = friendsKnown.listedIn(known);
-  const mayAsk = isShown && friendsPermission() === 'given';
-  const shown = mayAsk ? friendPages.opened(listed, page).shown : [];
-  const yetToSee = friendsKnown.yetToSee(known, shown);
+  const mayAsk = isShown && friendsPermission('follow:read') === 'given';
+  const still = useOnceStill(search, typingPause);
+  const mayAskForThese = mayAsk && still === search;
+  const shown = mayAskForThese ? friendPages.opened(friendsKnown.matching(known, search), page).shown : [];
+  const found = mayAskForThese ? friendsKnown.notFollowedYet(known, search) : [];
+  const mayFind = mayAskForThese && known.listing.type === 'listed' && playersOnLichess.canBeSearchedFor(search);
+  const term = mayFind ? search : '';
+  const yetToSee = friendsKnown.yetToSee(known, [...shown, ...found]);
+  const yetToRate = friendsKnown.yetToRate(known, found);
+  const namesToRate = yetToRate.join();
   const namesToSee = yetToSee.join();
   const next = friendsKnown.nextToAskAbout(known, shown).orElse('');
 
@@ -64,12 +90,56 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
       .onFailure(why => whenNotKnown[why](next).map(hears));
   });
 
+  const asksLichessFor = useEffectEvent((leaving: AbortSignal): void => {
+    const hears = heardBefore(leaving);
+    hears(friendsKnown.searching());
+    findsPlayers(term, leaving)
+      .onSuccess(names => hears(friendsKnown.searched({type: 'found', term, names})))
+      .onFailure(why => hears(friendsKnown.searched({type: 'notFound', term, why})));
+  });
+
+  const asksForRatings = useEffectEvent((leaving: AbortSignal): void => {
+    const hears = heardBefore(leaving);
+    ratesPlayers(yetToRate, leaving)
+      .onSuccess(rated => hears(friendsKnown.rated(rated)))
+      .onFailure(why => hears(friendsKnown.notRated(why)));
+  });
+
+  // React cannot redraw at once from inside an effect
+  const clearsTheSearch = useEffectEvent((): void => without(searchNames, {replace: true, flushSync: false}));
+
+  const tells = (change: Change): void => dispatch(friendsKnown.told(player, change));
+
+  const follow = (name: string): void => {
+    if (known.following.type === 'asking') return;
+    if (friendsPermission('follow:write') !== 'given') {
+      return tells(friendsKnown.following({type: 'needsApproval'}));
+    }
+    tells(friendsKnown.following({type: 'asking', name}));
+    followsPlayer(name)
+      .onSuccess(() => tells(friendsKnown.followed(name)))
+      .onFailure(why => tells(friendsKnown.following(afterARefusal[why](name))));
+  };
+
+  const searchFor = (words: string): void => {
+    tells(friendsKnown.following({type: 'nobody'}));
+    if (has(words)) return keep(
+      {'games-friends-search': words}, {without: chessPlaces.friendsPageNames, replace: true}
+    );
+    without(searchNames, {replace: true});
+  };
+
   useEffect(() => mayAsk ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAsk]);
   useEffect(() => mayAsk
     ? () => dispatch(friendsKnown.told(player, friendsKnown.tabLeft()))
     : undefined, [player, mayAsk]);
+  useEffect(() => has(term) ? asked.untilLeaving(asksLichessFor) : undefined, [player, term]);
   useEffect(() => has(namesToSee) ? asked.untilLeaving(asksWhoIsAround) : undefined, [player, namesToSee]);
+  useEffect(() => has(namesToRate) ? asked.untilLeaving(asksForRatings) : undefined, [player, namesToRate]);
   useEffect(() => has(next) ? asked.untilLeaving(asksWhenTheyPlayed) : undefined, [player, next]);
+  useEffect(() => {
+    if (known.timesFollowed > 0) clearsTheSearch();
+  }, [known.timesFollowed]);
 
-  return <TheFriends.Provider value={known}>{children}</TheFriends.Provider>;
+  return <TheFriends.Provider value={{known, follow, searchFor}}>{children}</TheFriends.Provider>;
 };

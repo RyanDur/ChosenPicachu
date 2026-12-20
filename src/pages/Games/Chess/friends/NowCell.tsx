@@ -1,12 +1,13 @@
 import {FC, ReactNode} from 'react';
 import {Seen} from './friendsKnown';
+import {NotKnown} from './NotKnown';
 import {useFriends} from './useFriends';
 
 const said: Record<Seen, ReactNode> = {
   playing: <><span className="friend-dot circular club-around"/>playing</>,
   online: <><span className="friend-dot circular club-around"/>online</>,
   offline: <><span className="friend-dot circular club-away"/>offline</>,
-  notKnown: <span className="off-screen">not known</span>
+  notKnown: <NotKnown/>
 };
 
 type NowCellProps = {readonly friend: string};
