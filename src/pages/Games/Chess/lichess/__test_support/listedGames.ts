@@ -34,9 +34,6 @@ type Sent = {
 
 const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
 
-// Lichess numbers the move in every `lastFen` as the first, however long the game
-const endedAfterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
-
 const player = {user: {name: 'Ryan_D', id: 'ryan_d'}, rating: 1500};
 
 const going = ({
@@ -53,7 +50,7 @@ const goingAgainstAPerson = (): Written =>
 
 const finished = ({
   id = 'iet0Heir', level = 3, side = 'white', status = 'mate', winner = side, lastMoveAt = 1,
-  lastFen = endedAfterOneMove, moves = 'e4', timed
+  lastFen = afterOneMove, moves = 'e4', timed
 }: Finished = {}): Written => ({
   ...timed,
   id, rated: false, variant: 'standard', speed: 'correspondence', perf: 'correspondence', createdAt: 1, lastMoveAt,
