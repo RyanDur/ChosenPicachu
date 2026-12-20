@@ -4,11 +4,10 @@ import {useHydrated} from '@components';
 import {ModalOpener} from '@components/Modal';
 import {AccountMenu} from './AccountMenu';
 import {SignInDialog} from './SignInDialog';
+import {signInDialogId} from './signInDialogId';
 import {useHeldFocus} from './useHeldFocus';
 import {usePlayer} from './usePlayer';
 import './PlayerSeat.css';
-
-const dialogId = 'lichess-sign-in';
 
 export const PlayerSeat: FC = () => {
   const hydrated = useHydrated();
@@ -19,9 +18,9 @@ export const PlayerSeat: FC = () => {
     {whenSigningIn(() => <output className="player-seat paragraph bold">Signing in…</output>)}
     {whenSignedOut(({justNow}) => <>
       <ModalOpener className="player-seat path field hairline-outline paragraph bold attentive reachable"
-        autoFocus={justNow || held} modal={hydrated ? dialogId : undefined} inert={not(hydrated)}
+        autoFocus={justNow || held} modal={hydrated ? signInDialogId : undefined} inert={not(hydrated)}
         {...watched}>Sign in</ModalOpener>
-      {hydrated && <SignInDialog id={dialogId} {...watched}/>}
+      {hydrated && <SignInDialog id={signInDialogId} {...watched}/>}
     </>)}
   </>;
 };

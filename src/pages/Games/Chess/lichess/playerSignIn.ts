@@ -4,7 +4,9 @@ import {unions} from '@components/unions';
 import type {Page} from '@page';
 import {StorageRefusal} from '../storageRefusal';
 import {account, NotSignedIn, SignedIn} from './account';
+import {ColorAsked, computerGame, StartedGame, WhyNotStarted} from './computerGame';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
+import {requests} from './requests';
 import {Back, roundTrip, WhyNotLeft} from './roundTrip';
 import {SeatChange, seatChange} from './seatChange';
 
@@ -32,6 +34,8 @@ export type WhySignedOut = NotSignedIn | 'declined' | StorageRefusal;
 
 type Lichess = {readonly lichess: string; readonly returnTo: string};
 
+export type GameAsked = {readonly level: number; readonly color: ColorAsked};
+
 type Arrived = {readonly from?: string; readonly signedIn: Result.Async<SignedIn, WhySignedOut>};
 
 export type PlayerSignIn = {
@@ -42,6 +46,9 @@ export type PlayerSignIn = {
     trip: Lichess & {readonly from: string; readonly keep: boolean}
   ) => Result.Async<string, WhyNotLeft>;
   readonly comesBack: (search: string, lichess: Lichess) => Maybe<Arrived>;
+  readonly startsComputerGame: (
+    asked: GameAsked & {readonly lichess: string}
+  ) => Result.Async<StartedGame, WhyNotStarted>;
   readonly signsOut: (lichess: string) => void;
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
@@ -63,6 +70,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       })})
     })
   }});
+  const {ask} = requests();
   const readAgain = (): void => player.dispatch(seatChange.reread(read()));
 
   const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhySignedOut> => {
@@ -127,6 +135,14 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         player.dispatch(seatChange.answered(search));
         return {from: back.from, signedIn: answered(back, lichess)};
       }),
+    startsComputerGame: asked => unions.someCaseOf(player.state.seat, 'type', {
+      signedIn: ({who: {token}}): Result.Async<StartedGame, WhyNotStarted> =>
+        computerGame.start({...asked, ask, token}).onFailure(why => {
+          if (why !== 'signInEnded') return;
+          keptSignIn.forgetTokenIn(page, token);
+          readAgain();
+        })
+    }).orElse(asyncFailure<WhyNotStarted, StartedGame>('signInEnded')),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());
     },

@@ -1,0 +1,59 @@
+.new-game {
+  --room-for-a-caption: var(--base-x-2_25);
+
+  display: grid;
+  grid-template-columns: auto repeat(5, minmax(0, 1fr));
+  align-content: space-between;
+  align-items: end;
+  gap: var(--base-x-1_5);
+  padding: var(--base-x-1_5);
+
+  > .board-diagram {
+    grid-area: 1 / 1 / span 3;
+    inline-size: calc(var(--base) * 23);
+    block-size: calc(var(--base) * 23);
+  }
+
+  .new-game-computer { display: contents; }
+
+  .new-game-choice {
+    inline-size: 100%;
+    margin-block-start: var(--room-for-a-caption);
+  }
+
+  .new-game-choice .pill { padding-inline: 0; }
+
+  .new-game-players { grid-column: 2 / span 2; }
+
+  .new-game-level { grid-column: 4 / span 3; }
+
+  .new-game-color { grid-column: 2 / span 5; }
+
+  .new-game-said {
+    grid-column: 2 / span 3;
+    align-self: center;
+  }
+
+  .new-game-go {
+    grid-column: 5 / span 2;
+    display: grid;
+    place-content: center;
+    padding: var(--base-x-0_5) var(--base-x-1_75);
+  }
+
+  .new-game-computer:disabled .new-game-choice {
+    opacity: 0.45;
+
+    .pill { cursor: default; }
+  }
+
+  @media (--phone-upright) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    > .board-diagram { display: none; }
+
+    .new-game-said { align-self: start; }
+  }
+}

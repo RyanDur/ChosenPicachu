@@ -1,0 +1,168 @@
+import {waitFor} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import {Paths} from '@navigation';
+import {newGame} from '../Chess/__test_support/newGame';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
+
+const onePlayer = `${Paths.games}?games-players=1`;
+
+const signedIn = async (): Promise<void> => {
+  await signIn.signsIn();
+  await newGame.forOnePlayer();
+};
+
+describe('choosing a new game', () => {
+  test('should be for two players, at level 3 with either color, until the player chooses', async () => {
+    signIn.gamesAt(Paths.games);
+
+    expect(await newGame.says('Both players share this screen. The game is kept as an anonymous board. ' +
+      'Sign in first to keep it as yours.')).toBeVisible();
+    expect(await newGame.level('3')).toBeChecked();
+    expect(await newGame.color('either')).toBeChecked();
+  });
+
+  test('should offer no level or color to two players', async () => {
+    signIn.gamesAt(Paths.games);
+
+    expect(await newGame.level('3')).toBeDisabled();
+    expect(await newGame.color('white')).toBeDisabled();
+  });
+
+  test('should let a player choose the level and the color before signing in', async () => {
+    signIn.gamesAt(Paths.games);
+    await newGame.forOnePlayer();
+
+    await newGame.atLevel('5');
+    await newGame.playing('black');
+
+    expect(await newGame.level('5')).toBeChecked();
+    expect(await newGame.color('black')).toBeChecked();
+  });
+
+  test('should keep what is chosen in the address', async () => {
+    signIn.gamesAt(Paths.games);
+    await newGame.forOnePlayer();
+    await newGame.atLevel('5');
+
+    await newGame.playing('black');
+
+    expect(signIn.address()).toBe(`${Paths.games}?games-players=1&games-level=5&games-color=black`);
+  });
+
+  test('should leave what nobody changed out of the address', async () => {
+    signIn.gamesAt(`${onePlayer}&games-level=5`);
+
+    await newGame.atLevel('3');
+
+    expect(signIn.address()).toBe(onePlayer);
+  });
+});
+
+describe('starting a game against the computer', () => {
+  test('should say a signed-out player needs to sign in', async () => {
+    signIn.gamesAt(onePlayer);
+
+    expect(await newGame.says('Lichess’s computer needs you signed in.')).toBeVisible();
+  });
+
+  test('should open the sign-in for a signed-out player', async () => {
+    signIn.gamesAt(onePlayer);
+
+    await userEvent.click(await newGame.signInToPlay());
+
+    expect(signIn.dialog()).toBeVisible();
+  });
+
+  test('should say where the game is kept once the player is signed in', async () => {
+    await signedIn();
+
+    expect(await newGame.says('The game is kept in this browser and on Lichess.')).toBeVisible();
+  });
+
+  test('should ask Lichess for the level and color chosen', async () => {
+    const asked = newGame.lichessStarts('Xe0KZgVJ');
+    await signedIn();
+    await newGame.atLevel('5');
+    await newGame.playing('white');
+
+    await newGame.starts();
+
+    await waitFor(() => expect(asked).toEqual([{level: '5', color: 'white'}]));
+  });
+
+  test('should go to the game’s own address', async () => {
+    newGame.lichessStarts('Xe0KZgVJ');
+    await signedIn();
+
+    await newGame.starts();
+
+    await waitFor(() => expect(signIn.address()).toBe(`${Paths.games}?games-board=Xe0KZgVJ#chess-game`));
+  });
+
+  test('should say Lichess is busy', async () => {
+    newGame.lichessAnswers(429);
+    await signedIn();
+
+    await newGame.starts();
+
+    expect(await newGame.says('Lichess is busy. Try again in a minute.')).toBeVisible();
+  });
+
+  test('should say Lichess is busy, without asking it again, when the player tries again at once', async () => {
+    const asked = newGame.lichessAnswers(429);
+    await signedIn();
+    await newGame.starts();
+    await newGame.says('Lichess is busy. Try again in a minute.');
+
+    await newGame.starts();
+
+    expect(await newGame.says('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(asked).toHaveLength(1);
+  });
+
+  test('should say no game opened when Lichess does not answer', async () => {
+    newGame.lichessIsOutOfReach();
+    await signedIn();
+
+    await newGame.starts();
+
+    expect(await newGame.says('Lichess did not answer, so no game opened here. Try again in a minute.')).toBeVisible();
+  });
+
+  test('should sign the player out, and say so, when Lichess no longer takes their sign-in', async () => {
+    newGame.lichessAnswers(401);
+    await signedIn();
+
+    await newGame.starts();
+
+    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await newGame.signInToPlay()).toHaveFocus();
+  });
+
+  test('should still be signed out on the next visit after Lichess ended the sign-in', async () => {
+    newGame.lichessAnswers(401);
+    const {closes, visitsInANewTab} = await signIn.signsIn(true);
+    await newGame.forOnePlayer();
+    await newGame.starts();
+    await newGame.signInToPlay();
+    closes();
+
+    visitsInANewTab(Paths.games);
+
+    expect(await signIn.opener()).toBeVisible();
+  });
+
+  test('should keep the sign-in another tab makes while Lichess is answering', async () => {
+    const {asked, refuses} = newGame.lichessHoldsItsRefusal();
+    const visit = await signIn.signsIn(true);
+    await newGame.forOnePlayer();
+    await newGame.starts();
+    await waitFor(() => expect(asked).toHaveLength(1));
+    signIn.keptByAnotherTab(visit, 'Sam', 'lio_another');
+
+    refuses();
+
+    expect(await newGame.says('Lichess could not start the game. Try again in a minute.')).toBeVisible();
+    expect(await signIn.player('Sam')).toBeVisible();
+  });
+});

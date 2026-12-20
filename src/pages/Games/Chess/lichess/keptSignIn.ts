@@ -40,6 +40,14 @@ const forgetIn = (browser: Browser): void => {
   attempt(() => browser.localStorage.removeItem(storageKey));
 };
 
+const forgetTokenIn = (browser: Browser, token: string): void => {
+  const forgetOn = (shelf: () => Shelf): void => {
+    signInOn(shelf).map(signedIn => signedIn.token === token && attempt(() => shelf().removeItem(storageKey)));
+  };
+  forgetOn(() => browser.sessionStorage);
+  forgetOn(() => browser.localStorage);
+};
+
 const chosenIn = (browser: Browser, keep: boolean): Shelf => keep ? browser.localStorage : browser.sessionStorage;
 
 const hasRoomIn = (browser: Browser, keep: boolean): Result<void, StorageRefusal> => tryCatch(() => {
@@ -56,4 +64,4 @@ const writeTo = (browser: Browser, signedIn: SignedIn, keep: boolean): Result<vo
   );
 };
 
-export const keptSignIn = {storageKey, readFrom, tokensIn, hasRoomIn, writeTo, forgetIn};
+export const keptSignIn = {storageKey, readFrom, tokensIn, hasRoomIn, writeTo, forgetIn, forgetTokenIn};

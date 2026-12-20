@@ -15,7 +15,11 @@
     overflow: hidden;
   }
 
+  &.black-at-the-bottom { writing-mode: vertical-rl; }
+
   @supports (writing-mode: sideways-lr) {
+    &.white-at-the-bottom { writing-mode: sideways-lr; }
+
     @media (--phone-upright) {
       writing-mode: sideways-lr;
     }

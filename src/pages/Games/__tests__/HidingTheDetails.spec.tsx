@@ -100,7 +100,8 @@ describe('hiding the details of a chess game', () => {
   test('should not offer to hide anything on the dashboard', async () => {
     open('?games-details=hidden');
 
-    await chessDashboard.says('Two players at this screen');
+    await chessDashboard.says('Both players share this screen. The game is kept as an anonymous board. ' +
+      'Sign in first to keep it as yours.');
 
     expect(movesCardFold.offered()).toEqual([]);
   });
