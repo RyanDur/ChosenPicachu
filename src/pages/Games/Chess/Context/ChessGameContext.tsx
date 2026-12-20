@@ -58,7 +58,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
   const ended = useMemo(() => game.read(played).hasEnded(), [played]);
   const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop} = useMoveShown(played, ended);
   const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
-  const mayBeBehind = maybe(behind).map(why => behindSaid[why]).orElse('');
+  const mayBeBehind = maybe(ended ? undefined : behind).map(why => behindSaid[why]).orElse('');
   const theGame = {
     id,
     kind,
