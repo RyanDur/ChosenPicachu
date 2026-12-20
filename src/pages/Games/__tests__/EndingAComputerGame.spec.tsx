@@ -120,7 +120,7 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state('', 'aborted'));
 
-    expect(await chessBoard.resultSaid('The game was called off before both sides had moved. Nobody wins.'))
+    expect(await chessBoard.resultSaid('The game was called off. Nobody wins.'))
       .toBeVisible();
   });
 
