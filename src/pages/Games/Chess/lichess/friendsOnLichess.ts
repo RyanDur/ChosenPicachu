@@ -39,7 +39,8 @@ const around = schema.array(schema.object({
 
 const whyNotSeen: Partial<Record<HTTPError, WhyNotSeen>> = {
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
-  [HTTPError.CANNOT_DECODE]: 'unreadable'
+  [HTTPError.CANNOT_DECODE]: 'unreadable',
+  [HTTPError.JSON_BODY_ERROR]: 'unreadable'
 };
 
 const whyNoFriends: Partial<Record<HTTPError, WhyNoFriends>> = {
