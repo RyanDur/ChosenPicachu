@@ -144,7 +144,13 @@ export const pages: readonly SitePage[] = [
     loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('button', {name: 'move row 1', exact: true}),
     budgeted: true
   },
-  {name: 'menu tutorial', path: 'demos/tables/menu/', ready: 'main', loaded: page => demosPage(page).recipeStory, budgeted: true},
+  {
+    name: 'menu tutorial',
+    path: 'demos/tables/menu/',
+    ready: 'main',
+    loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('button', {name: 'sort trades', exact: true}),
+    budgeted: true
+  },
   {name: 'resize tutorial', path: 'demos/tables/resize/', ready: 'main', loaded: page => demosPage(page).recipeStory, budgeted: true},
   {name: 'drag sort', path: 'demos/drag-and-drop/', ready: 'main', budgeted: true},
   {name: 'where it may land', path: 'demos/drag-and-drop/where-it-may-land/', ready: 'main', budgeted: true},

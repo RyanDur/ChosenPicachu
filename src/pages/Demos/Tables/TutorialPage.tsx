@@ -13,7 +13,7 @@ import {
   ColumnListings,
   ColumnOpening,
   HowWeWillKnow,
-  MenuRecipe,
+  MenuListings,
   ResizeRecipe,
   RowOpening,
   RowListings,
@@ -38,7 +38,7 @@ import '../Tutorials.css';
 const recipes: Record<Tutorial, FC> = {
   column: ColumnListings,
   row: RowListings,
-  menu: MenuRecipe,
+  menu: MenuListings,
   resize: ResizeRecipe
 };
 
