@@ -89,11 +89,21 @@ describe('starting a game against the computer', () => {
     const asked = newGame.lichessStarts('Xe0KZgVJ');
     await signedIn();
     await newGame.atLevel('5');
-    await newGame.playing('white');
+    await newGame.playing('black');
 
     await newGame.starts();
 
-    await waitFor(() => expect(asked).toEqual([{level: '5', color: 'white'}]));
+    await waitFor(() => expect(asked).toEqual([{level: '5', color: 'black'}]));
+  });
+
+  test('should keep the player on the side Lichess was asked for when either will do', async () => {
+    const asked = newGame.lichessStarts('Xe0KZgVJ');
+    const {browser} = await signedIn();
+
+    await newGame.starts();
+
+    await waitFor(() => expect(keptIn(browser)).toEqual([expect.objectContaining({side: 'white'})]));
+    expect(asked).toEqual([{level: '3', color: 'white'}]);
   });
 
   test('should ask Lichess once, however often the player presses before it answers', async () => {

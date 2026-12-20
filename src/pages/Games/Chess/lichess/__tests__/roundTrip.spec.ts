@@ -56,7 +56,7 @@ describe('the round trip to Lichess', () => {
   });
 
   test('should never put the secret in the address', async () => {
-    const page = freshBrowser().tab();
+    const page = {...freshBrowser().tab(), crypto: window.crypto};
     const sent = await left(page);
 
     const secret = roundTrip.backTo(page, `?code=given&state=${asked(sent, 'state')}`)
