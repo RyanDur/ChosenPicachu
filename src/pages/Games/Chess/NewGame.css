@@ -1,12 +1,15 @@
 .new-game {
   --room-for-a-caption: var(--base-x-2_25);
+  --room-between: var(--base-x-1_5);
 
   display: grid;
-  grid-template-columns: auto repeat(10, minmax(0, 1fr));
+  grid-template-columns: auto repeat(40, minmax(0, 1fr));
   align-content: space-between;
   align-items: end;
-  gap: var(--base-x-1_5);
+  gap: var(--room-between) 0;
   padding: var(--base-x-1_5);
+
+  > :not(.board-diagram) { margin-inline-start: var(--room-between); }
 
   > .board-diagram {
     grid-area: 1 / 1 / span 3;
@@ -15,24 +18,24 @@
   }
 
   .new-game-choice {
-    inline-size: 100%;
+    inline-size: auto;
     margin-block-start: var(--room-for-a-caption);
   }
 
   .new-game-choice .pill { padding-inline: 0; }
 
-  .new-game-players { grid-column: 2 / span 3; }
+  .new-game-players { grid-column: 2 / span 12; }
 
-  .new-game-where { grid-column: 5 / span 3; }
+  .new-game-where { grid-column: 14 / span 12; }
 
-  .new-game-level { grid-column: 8 / span 4; }
+  .new-game-level { grid-column: 26 / span 16; }
 
-  .new-game-color { grid-column: 2 / span 4; }
+  .new-game-color { grid-column: 2 / span 16; }
 
-  .clock-choice { grid-column: 6 / span 6; }
+  .clock-choice { grid-column: 18 / span 24; }
 
   .new-game-friend {
-    grid-column: 2 / span 4;
+    grid-column: 2 / span 15;
     display: flex;
     flex-direction: column;
     gap: var(--base);
@@ -50,12 +53,12 @@
   }
 
   .new-game-said {
-    grid-column: 6 / span 3;
+    grid-column: 17 / span 15;
     align-self: center;
   }
 
   .new-game-go {
-    grid-column: 9 / span 3;
+    grid-column: 32 / span 10;
     display: grid;
     place-content: center;
     padding: var(--base-x-0_5) var(--base-x-1_75);
@@ -73,6 +76,8 @@
     align-items: stretch;
 
     > .board-diagram { display: none; }
+
+    > :not(.board-diagram) { margin-inline-start: 0; }
 
     .new-game-said { align-self: start; }
 
