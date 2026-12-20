@@ -1,5 +1,4 @@
 import {waitFor} from '@testing-library/react';
-import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {Paths} from '@navigation';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
@@ -144,7 +143,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should stay on the page and keep nothing when a full browser is asked to keep the sign-in', async () => {
-    const browser = freshBrowser();
+    const browser = signIn.siteBrowser();
     browser.fillsUp();
     const {leftFor, page} = signIn.gamesAt(Paths.games, signIn.asItIs, browser);
     const entries = page.localStorage.length;
@@ -160,7 +159,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should go on to Lichess from a full browser that is not asked to keep the sign-in', async () => {
-    const browser = freshBrowser();
+    const browser = signIn.siteBrowser();
     browser.fillsUp();
 
     const {address} = await signIn.leaves(Paths.games, false, browser);

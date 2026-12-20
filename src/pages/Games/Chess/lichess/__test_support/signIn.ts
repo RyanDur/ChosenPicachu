@@ -30,7 +30,7 @@ const notSecure: Varied = page => ({
   ...page, crypto: {getRandomValues: bytes => page.crypto.getRandomValues(bytes)}
 });
 
-const siteTab = (browser: FreshBrowser): Tab => ({...browser.tab(), origin: 'https://site.test'});
+const siteBrowser = (): FreshBrowser => freshBrowser('https://site.test');
 
 const visits = (at: string, browser: FreshBrowser, page: Tab): Visit => {
   const leftBefore = page.wentTo().length;
@@ -41,12 +41,12 @@ const visits = (at: string, browser: FreshBrowser, page: Tab): Visit => {
     leftFor: () => page.wentTo().slice(leftBefore),
     closes: unmount,
     visitsAgain: next => visits(next, browser, page),
-    visitsInANewTab: next => visits(next, browser, siteTab(browser))
+    visitsInANewTab: next => visits(next, browser, browser.tab())
   };
 };
 
-const gamesAt = (at: string, varied = asItIs, browser = freshBrowser()): Visit =>
-  visits(at, browser, varied(siteTab(browser)));
+const gamesAt = (at: string, varied = asItIs, browser = siteBrowser()): Visit =>
+  visits(at, browser, varied(browser.tab()));
 
 const player = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Account, ${name}`});
 
@@ -115,7 +115,7 @@ const whatLichessWillAsk = (): HTMLElement | null =>
 const goesOn = async (): Promise<void> =>
   userEvent.click(within(dialog()).getByRole('button', {name: 'Continue with Lichess'}));
 
-const leaves = async (at: string, keep = false, browser = freshBrowser()): Promise<Trip> => {
+const leaves = async (at: string, keep = false, browser = siteBrowser()): Promise<Trip> => {
   const {leftFor, closes, page} = gamesAt(at, asItIs, browser);
   await opens();
   if (keep) await asksToBeKept();
@@ -173,7 +173,7 @@ const chooses = async (words: string): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: words, hidden: true}));
 
 export const signIn = {
-  gamesAt, asItIs, notSecure,
+  siteBrowser, gamesAt, asItIs, notSecure,
   keepsNothing: storageRefused.altogether,
   keepsOnlyForTheTab: storageRefused.onTheComputer,
   forgetsNothing: storageRefused.whenRemoving,
