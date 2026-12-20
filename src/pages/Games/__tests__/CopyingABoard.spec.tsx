@@ -1,8 +1,10 @@
 import {Paths} from '@navigation';
+import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {boardCopy} from '../Chess/__test_support/boardCopy';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {removalQuestion} from '../Chess/__test_support/removalQuestion';
+import {listedGames} from '../Chess/lichess/__test_support/listedGames';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/kept';
 
@@ -21,6 +23,7 @@ const aBrowserHoldingTwo = (): FreshBrowser => {
 };
 
 const opensAsRyan = (browser: FreshBrowser, at: string = Paths.games): void => {
+  listedGames.areAt(environment.lichessDomain, {});
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   signIn.gamesAt(at, signIn.asItIs, browser);
 };

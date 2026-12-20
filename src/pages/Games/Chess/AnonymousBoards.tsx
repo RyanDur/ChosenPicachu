@@ -14,7 +14,7 @@ export const AnonymousBoards: FC = () => {
       play them back and remove them.</p>
     {empty(anonymous) && empty(unreadable) && <p className="caption">None yet.</p>}
     {has(anonymous) && <ul className="kept-boards" aria-labelledby={headingId}>
-      {openedGame.stillGoingFirst(anonymous).map(({id}) => <StillGame key={id} id={id}><KeptBoard/></StillGame>)}
+      {openedGame.stillGoingFirst(anonymous).map(id => <StillGame key={id} id={id}><KeptBoard/></StillGame>)}
     </ul>}
   </section>;
 };

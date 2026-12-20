@@ -10,7 +10,7 @@ const lichess = 'https://lichess.test';
 const playing = `${lichess}/api/account/playing`;
 const finished = `${lichess}/api/games/user/:name`;
 
-const asked = () => ({...requests(minuteOfRest()), lichess, token: 'lio_madeUp', name: 'Ryan_D'});
+const asked = () => ({lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', name: 'Ryan_D'});
 
 const listed = async (): Promise<GamesListed | null> => gamesOnLichess.list(asked()).orNull();
 
@@ -89,6 +89,17 @@ describe('the games a player has on Lichess', () => {
     ]});
 
     expect((await listed())?.finished.map(({id}) => id)).toEqual(['iet0Heir']);
+  });
+
+  test('should list a game that ended between the two answers once, as finished', async () => {
+    listedGames.areAt(lichess, {
+      going: [listedGames.going({id: 'iet0Heir'})], finished: [listedGames.finished({id: 'iet0Heir'})]
+    });
+
+    const both = await listed();
+
+    expect(both?.going).toEqual([]);
+    expect(both?.finished.map(({id}) => id)).toEqual(['iet0Heir']);
   });
 
   test('should ask as the player, for the fifty newest casual games', async () => {

@@ -4,6 +4,7 @@ import {CopyingContext} from './copying';
 import {KeptBoards} from './KeptBoards';
 import {NewGame} from './NewGame';
 import {NewGameClockContext} from './newGameClock';
+import {OnlineGamesContext} from './online';
 import {RemovalContext} from './removal';
 import {StartContext} from './starting';
 import './ChessDashboard.css';
@@ -14,5 +15,7 @@ export const ChessDashboard: FC = () =>
       <h3 className="serif sub-title bold" id={chessPlaces.playHeading} tabIndex={-1}>Play</h3>
       <StartContext><NewGameClockContext><NewGame/></NewGameClockContext></StartContext>
     </section>
-    <RemovalContext><CopyingContext><KeptBoards/></CopyingContext></RemovalContext>
+    <OnlineGamesContext>
+      <RemovalContext><CopyingContext><KeptBoards/></CopyingContext></RemovalContext>
+    </OnlineGamesContext>
   </section>;

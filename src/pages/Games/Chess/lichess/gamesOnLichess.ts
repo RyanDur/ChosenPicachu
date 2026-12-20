@@ -16,9 +16,14 @@ export type GameFinished = GameGoing & {readonly ending: ToldEnding; readonly la
 
 export type GamesListed = {readonly going: readonly GameGoing[]; readonly finished: readonly GameFinished[]};
 
-export type WhyNotListed = 'signInEnded' | 'busy' | 'silent';
+export type WhyNotListed = 'signedOut' | 'signInEnded' | 'busy' | 'silent';
 
-type Asked = Requests & {readonly lichess: string; readonly token: string; readonly name: string};
+type Asked = {
+  readonly lichessRequests: Requests;
+  readonly lichess: string;
+  readonly token: string;
+  readonly name: string;
+};
 
 const newest = '50';
 
@@ -66,8 +71,8 @@ const finishedIn = (line: string): Maybe<GameFinished> =>
       maybe(reportedEnding.from({status, winner, toMove: position.turn}))
         .map((ending): GameFinished => ({id, ...playing, position, ending, lastPlayed}))));
 
-const stillGoing = ({ask, lichess, token}: Asked): Result.Async<readonly GameGoing[], HTTPError> =>
-  ask(() => http.get<unknown>(
+const stillGoing = ({lichessRequests, lichess, token}: Asked): Result.Async<readonly GameGoing[], HTTPError> =>
+  lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/account/playing?nb=${newest}`,
     {...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)}
   ))
@@ -84,18 +89,22 @@ const finishedOnes = new URLSearchParams({
   tags: 'false'
 }).toString();
 
-const finished = ({ask, lichess, token, name}: Asked): Result.Async<readonly GameFinished[], HTTPError> => {
+const finished = ({lichessRequests, lichess, token, name}: Asked): Result.Async<readonly GameFinished[], HTTPError> => {
   const lines = store<readonly string[], string>({slice: {initial: [], reduce: (heard, line) => [...heard, line]}});
   const {headers} = bearing(token);
-  return ask(() => http.lines(`${lichess}/api/games/user/${name}?${finishedOnes}`, lines.dispatch, {
+  return lichessRequests.ask(() => http.lines(`${lichess}/api/games/user/${name}?${finishedOnes}`, lines.dispatch, {
     headers: {...headers, accept: 'application/x-ndjson'},
     signal: patience.runsOutAfter(patience.whenStaying)
   })).map(() => readable(lines.state.map(finishedIn)));
 };
 
+// a game that ends between the two requests is in both answers
+const notIn = (ended: readonly GameFinished[], going: readonly GameGoing[]): readonly GameGoing[] =>
+  going.filter(({id}) => ended.every(over => over.id !== id));
+
 const list = (asked: Asked): Result.Async<GamesListed, WhyNotListed> =>
   stillGoing(asked)
-    .mBind(going => finished(asked).map((ended): GamesListed => ({going, finished: ended})))
+    .mBind(going => finished(asked).map((ended): GamesListed => ({going: notIn(ended, going), finished: ended})))
     .or(error => asyncFailure(maybe(reasons[error]).orElse('silent')));
 
 export const gamesOnLichess = {list};
