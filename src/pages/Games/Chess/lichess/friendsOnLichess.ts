@@ -8,8 +8,7 @@ import {lichessIds} from './lichessIds';
 import {patience} from './patience';
 import {Requests} from './requests';
 import {WhyNotKnown, whyNotKnown} from './whyNotKnown';
-
-export type Friend = {readonly name: string; readonly rapid?: number};
+import {Friend, writtenPlayer} from './writtenPlayer';
 
 export type FriendsListed = {readonly friends: readonly Friend[]; readonly isWhole: boolean};
 
@@ -18,6 +17,8 @@ export type WhyNoFriends = 'signInEnded' | 'busy' | 'silent' | 'notPermitted';
 export type Now = 'playing' | 'online' | 'offline';
 
 export type NowByName = ReadonlyMap<string, Now>;
+
+export type WhyNotFollowed = 'signInEnded' | 'notPermitted' | 'notNow' | 'notAdded' | 'silent';
 
 export type WhyNotSeen = Exclude<WhyNotKnown, 'signInEnded'>;
 
@@ -28,13 +29,6 @@ type AskedByAnyone = {
 };
 
 type Asked = AskedByAnyone & {readonly token: string};
-
-const someone = schema.object({
-  required: {username: schema.string},
-  optional: {perfs: schema.object({
-    optional: {rapid: schema.object({required: {games: schema.number, rating: schema.number}})}
-  })}
-});
 
 const played = schema.object({required: {lastMoveAt: schema.number}});
 
@@ -72,11 +66,8 @@ const linesAt = (
   }).map(arrived).or(error => asyncFailure({error, arrived: arrived()}));
 };
 
-const friendIn = (line: string): Maybe<Friend> => keptJson.readBy(someone)(line).map(({username: name, perfs}) => ({
-  name,
-  rapid: maybe(perfs).mBind(({rapid}) => maybe(rapid)).mBind(({games, rating}) => games > 0 ? some(rating) : nothing())
-    .orElse(undefined)
-}));
+const friendIn = (line: string): Maybe<Friend> =>
+  keptJson.readBy(writtenPlayer.asWritten)(line).map(writtenPlayer.read);
 
 const friendsIn = (lines: readonly string[]): readonly Friend[] =>
   lines.flatMap(line => friendIn(line).map((friend): readonly Friend[] => [friend]).orElse([]));
@@ -103,6 +94,31 @@ const lastPlayedWith = (
         .orElse(asyncFailure('unreadable')));
 };
 
+const theirs = schema.object({required: {following: schema.boolean}});
+
+// Lichess also answers 429 when it has had 150 of these in three days, or the player's list is full
+const whyNotFollowed: Partial<Record<HTTPError, WhyNotFollowed>> = {
+  [HTTPError.UNAUTHORIZED]: 'signInEnded',
+  [HTTPError.FORBIDDEN]: 'notPermitted',
+  [HTTPError.TOO_MANY_REQUESTS]: 'notNow'
+};
+
+const follow = (
+  {lichessRequests, lichess, token, name}: Omit<Asked, 'leaving'> & {readonly name: string}
+): Result.Async<void, WhyNotFollowed> => {
+  const asThePlayer = () => ({...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)});
+  return lichessRequests.ask(() => http.postForm<unknown>(`${lichess}/api/rel/follow/${name}`, {}, asThePlayer()))
+    .or(error => asyncFailure<WhyNotFollowed, unknown>(maybe(whyNotFollowed[error]).orElse('silent')))
+    // Lichess answers ok when the other player has blocked this one or takes no followers, and follows nobody
+    .mBind(() => lichessRequests
+      .ask(() => http.get<unknown>(`${lichess}/api/user/${name}?profile=false`, asThePlayer()))
+      .mBind(decoded.by(theirs))
+      .or(() => asyncFailure<WhyNotFollowed, schema.Output<typeof theirs>>('silent')))
+    .mBind(({following}) => following
+      ? asyncSuccess<void, WhyNotFollowed>(undefined)
+      : asyncFailure<WhyNotFollowed, void>('notAdded'));
+};
+
 const nowIn = ({online = false, playing = false}: {readonly online?: boolean; readonly playing?: boolean}): Now => {
   if (playing) return 'playing';
   return online ? 'online' : 'offline';
@@ -123,4 +139,4 @@ const see = (
     .or(error => asyncFailure<WhyNotSeen, NowByName>(maybe(whyNotSeen[error]).orElse('silent')));
 };
 
-export const friendsOnLichess = {list, lastPlayedWith, see};
+export const friendsOnLichess = {list, lastPlayedWith, see, follow};
