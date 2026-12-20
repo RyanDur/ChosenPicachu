@@ -199,3 +199,61 @@ describe('a line that does not arrive', () => {
     expect(await gameChat.field()).toHaveValue('good luck, have fun');
   });
 });
+
+describe('the field when the game ends', () => {
+  const ends = (stream: Awaited<ReturnType<typeof opensTheChat>>['stream']): void =>
+    stream.sends(lichessGame.state('', 'resign', 'white'));
+
+  const fieldGoes = (): Promise<void> => waitFor(async () => expect(await gameChat.fieldIfAny()).toBeNull());
+
+  test('should go, and leave what was said', async () => {
+    const {stream} = await opensTheChat();
+
+    ends(stream);
+
+    await fieldGoes();
+    expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
+  });
+
+  test('should leave a player who was typing at the Chat heading', async () => {
+    const {stream} = await opensTheChat();
+    await gameChat.types('good g');
+
+    ends(stream);
+
+    await fieldGoes();
+    expect(await gameChat.heading()).toHaveFocus();
+  });
+
+  test('should leave a player whose line is out at the Chat heading', async () => {
+    const {lines, stream} = await says('good game');
+    await lines.sentInAll(1);
+
+    ends(stream);
+
+    await fieldGoes();
+    expect(await gameChat.heading()).toHaveFocus();
+  });
+
+  test('should leave a player who had gone on to the board where they are', async () => {
+    const {stream} = await opensTheChat();
+    await gameChat.types('good g');
+    await chessBoard.press('e2');
+
+    ends(stream);
+
+    await fieldGoes();
+    expect(await chessBoard.square('e2')).toHaveFocus();
+  });
+
+  test('should leave a player who had gone on to read the chat where they are', async () => {
+    const {stream} = await opensTheChat();
+    await gameChat.types('good g');
+    await gameChat.goesToTheLog();
+
+    ends(stream);
+
+    await fieldGoes();
+    expect(await gameChat.log()).toHaveFocus();
+  });
+});
