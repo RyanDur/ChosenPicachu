@@ -49,9 +49,9 @@ const approving = (seat: Seat): Seat => unions.someCaseOf(seat, 'type', {
   signedIn: (signedIn): Seat => ({...signedIn, isApproving: true})
 }).orElse(signingIn);
 
-const stillApproving = (before: SignedInSeat, after: Seat): Seat => unions.someCaseOf(after, 'type', {
-  signedIn: (seat): Seat => ({...seat, isApproving: before.isApproving && before.who.name === seat.who.name})
-}).orElse(after);
+const seatedAgain = ({who: before, isApproving}: SignedInSeat, signedIn: Maybe<KeptSignIn>): Seat =>
+  signedIn.map((who): Seat => ({type: 'signedIn', who, isApproving: isApproving && who.name === before.name}))
+    .orElse(isApproving ? signingIn : signedOut);
 
 const permissionIn = (seat: Seat): FriendsPermission => unions.someCaseOf(seat, 'type', {
   signedIn: ({who, isApproving}): FriendsPermission => {
@@ -143,7 +143,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
       signedOut: (): Player => ({...held, seat: left(held.seat)}),
       reread: ({signedIn}): Player => ({...held, seat: unions.caseOf(held.seat, 'type', {
         signingIn: (seat): Seat => seat,
-        signedIn: (seat): Seat => stillApproving(seat, seated(signedIn, signedOut)),
+        signedIn: (seat): Seat => seatedAgain(seat, signedIn),
         signedOut: (): Seat => seated(signedIn, signedOut),
         justSignedOut: (): Seat => seated(signedIn, signedOut)
       })})
