@@ -632,6 +632,39 @@ describe('what Your boards says', () => {
       'Reload the page in a minute to ask again.')).toBeVisible();
     expect(chessDashboard.saysIfAny(/^None yet\. Start a game/)).toBeNull();
   });
+
+  test('should show the games still going, and say some may be missing, when the finished ones are refused', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterOneMove})]});
+    listedGames.finishedAreRefusedAt(lichess, 429);
+
+    opensTheDashboard();
+
+    expect(await chessDashboard.says('Lichess is busy, so some of your games may be missing here. ' +
+      'Reload the page in a minute to ask again.')).toBeVisible();
+    expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move']);
+  });
+
+  test('should leave Remove on a kept game that is not going when the finished ones are refused', async () => {
+    listedGames.areAt(lichess, {});
+    listedGames.finishedAreRefusedAt(lichess, 429);
+
+    opensTheDashboard(aBrowserHolding(kept));
+
+    await chessDashboard.says('Lichess is busy, so some of your games may be missing here. ' +
+      'Reload the page in a minute to ask again.');
+    expect((await firstCard()).getByRole('button', {name: 'Remove'})).toBeVisible();
+  });
+
+  test('should not say there are none when none are going and the finished ones are refused', async () => {
+    listedGames.areAt(lichess, {});
+    listedGames.finishedAreRefusedAt(lichess, 500);
+
+    opensTheDashboard();
+
+    expect(await chessDashboard.says('Lichess did not answer, so some of your games may be missing here. ' +
+      'Reload the page in a minute to ask again.')).toBeVisible();
+    expect(chessDashboard.saysIfAny(/^None yet\. Start a game/)).toBeNull();
+  });
 });
 
 describe('starting a game while Lichess is asked for the others', () => {

@@ -1,15 +1,8 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
-import {has, Maybe, not, nothing, some} from '@ryandur/sand';
-import {usePlayer, WhyNotListed} from '../lichess';
-import {onlineGames, OnlineGamesChange, WhyMissing} from './onlineGames';
+import {has, not} from '@ryandur/sand';
+import {gamesMissingFor, usePlayer} from '../lichess';
+import {onlineGames, OnlineGamesChange} from './onlineGames';
 import {TheOnlineGames} from './theOnlineGames';
-
-const gamesMissingFor: Record<WhyNotListed, Maybe<WhyMissing>> = {
-  signedOut: nothing(),
-  signInEnded: nothing(),
-  busy: some<WhyMissing>('busy'),
-  silent: some<WhyMissing>('silent')
-};
 
 const askedUntilLeaving = (asks: (leaving: AbortSignal) => void): () => void => {
   const leaving = new AbortController();

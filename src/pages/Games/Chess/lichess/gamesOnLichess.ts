@@ -1,4 +1,4 @@
-import {asyncFailure, has, maybe, Maybe, Result} from '@ryandur/sand';
+import {asyncFailure, asyncSuccess, has, maybe, Maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
 import {decoded, http, HTTPError} from '@transport';
@@ -6,6 +6,7 @@ import {PlayersTimeLeft} from '../clock';
 import {keptJson} from '../keptJson';
 import {fen, Position, ToldEnding} from '../model';
 import {bearing} from './bearing';
+import {gamesMissingFor, WhyMissing, WhyNotListed} from './gamesMissingFor';
 import {lichessClock} from './lichessClock';
 import {opponents, Opponents} from './opponents';
 import {patience} from './patience';
@@ -18,9 +19,10 @@ export type GameGoing = GameOnLichess & {readonly playersTimeLeft?: PlayersTimeL
 
 export type GameFinished = GameOnLichess & {readonly ending: ToldEnding; readonly lastPlayed: number};
 
-export type GamesListed = {readonly going: readonly GameGoing[]; readonly finished: readonly GameFinished[]};
-
-export type WhyNotListed = 'signedOut' | 'signInEnded' | 'busy' | 'silent';
+export type GamesListed = {readonly going: readonly GameGoing[]} & (
+  | {readonly type: 'all'; readonly finished: readonly GameFinished[]}
+  | {readonly type: 'onlyGoing'; readonly finished: readonly []; readonly why: WhyMissing}
+);
 
 type Asked = {
   readonly lichessRequests: Requests;
@@ -125,9 +127,18 @@ const finished = (
 const notIn = (ended: readonly GameFinished[], going: readonly GameGoing[]): readonly GameGoing[] =>
   going.filter(({id}) => ended.every(over => over.id !== id));
 
+const whyNotListed = (error: HTTPError): WhyNotListed => maybe(reasons[error]).orElse('silent');
+
+const onlyGoing = (going: readonly GameGoing[], reason: WhyNotListed): Result.Async<GamesListed, WhyNotListed> =>
+  gamesMissingFor[reason]
+    .map(why => asyncSuccess<GamesListed, WhyNotListed>({type: 'onlyGoing', going, finished: [], why}))
+    .orElse(asyncFailure(reason));
+
 const list = (asked: Asked): Result.Async<GamesListed, WhyNotListed> =>
   stillGoing(asked)
-    .mBind(going => finished(asked).map((ended): GamesListed => ({going: notIn(ended, going), finished: ended})))
-    .or(error => asyncFailure(maybe(reasons[error]).orElse('silent')));
+    .or(error => asyncFailure(whyNotListed(error)))
+    .mBind(going => finished(asked)
+      .map((ended): GamesListed => ({type: 'all', going: notIn(ended, going), finished: ended}))
+      .or(error => onlyGoing(going, whyNotListed(error))));
 
 export const gamesOnLichess = {list};

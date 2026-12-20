@@ -8,7 +8,6 @@ import {listedGames} from '../__test_support/listedGames';
 
 const lichess = 'https://lichess.test';
 const playing = `${lichess}/api/account/playing`;
-const finished = `${lichess}/api/games/user/:name`;
 
 const asked = (leaving = new AbortController()) =>
   ({lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', name: 'Ryan_D', leaving: leaving.signal});
@@ -179,11 +178,25 @@ describe('the games a player has on Lichess', () => {
     expect(await whyNot()).toBe('silent');
   });
 
-  test('should say why when only the finished games are refused', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going()]});
-    server.use(http.get(finished, () => new HttpResponse(null, {status: 429})));
+  test('should list the games still going, and say why, when only the finished games are refused', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({id: 'Qw8FX7qv'})]});
+    listedGames.finishedAreRefusedAt(lichess, 429);
 
-    expect(await whyNot()).toBe('busy');
+    expect(await listed()).toMatchObject({going: [{id: 'Qw8FX7qv'}], finished: [], type: 'onlyGoing', why: 'busy'});
+  });
+
+  test('should list the games still going when Lichess is silent about the finished ones', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({id: 'Qw8FX7qv'})]});
+    listedGames.finishedAreRefusedAt(lichess, 500);
+
+    expect(await listed()).toMatchObject({going: [{id: 'Qw8FX7qv'}], finished: [], type: 'onlyGoing', why: 'silent'});
+  });
+
+  test('should list nothing when the sign-in ends before the finished games are asked for', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going()]});
+    listedGames.finishedAreRefusedAt(lichess, 401);
+
+    expect(await whyNot()).toBe('signInEnded');
   });
 
   test('should say Lichess is silent when it has not answered in ten seconds', async () => {

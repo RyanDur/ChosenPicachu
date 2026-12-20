@@ -103,6 +103,9 @@ const areHeldAt = (lichess: string, lists: Lists): Held => {
 const areRefusedAt = (lichess: string, status: number): void =>
   server.use(http.get(`${lichess}/api/account/playing`, () => new HttpResponse(null, {status})));
 
+const finishedAreRefusedAt = (lichess: string, status: number): void =>
+  server.use(http.get(`${lichess}/api/games/user/:name`, () => new HttpResponse(null, {status})));
+
 export const listedGames = {
-  areAt, areHeldAt, areRefusedAt, going, goingAgainstAPerson, finished, finishedAgainstAPerson
+  areAt, areHeldAt, areRefusedAt, finishedAreRefusedAt, going, goingAgainstAPerson, finished, finishedAgainstAPerson
 };

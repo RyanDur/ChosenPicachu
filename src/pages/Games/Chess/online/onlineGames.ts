@@ -1,7 +1,5 @@
 import {unions} from '@components/unions';
-import {GamesListed, WhyNotListed} from '../lichess';
-
-export type WhyMissing = Exclude<WhyNotListed, 'signedOut' | 'signInEnded'>;
+import {GamesListed, WhyMissing} from '../lichess';
 
 export type OnlineGames = {readonly player: string} & (
   | {readonly type: 'asking'}

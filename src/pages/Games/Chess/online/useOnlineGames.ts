@@ -3,7 +3,7 @@ import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {PlayersTimeLeft} from '../clock';
 import {GameKind, useKeptGames} from '../kept';
-import {GameOnLichess, GamesListed, noneListed} from '../lichess';
+import {GameOnLichess, GamesListed, noneListed, WhyMissing} from '../lichess';
 import {StillBoard} from '../model';
 import {TheOnlineGames} from './theOnlineGames';
 
@@ -14,14 +14,14 @@ type OnlineGame = StillBoard & {
 
 type Listed = {readonly games: GamesListed; readonly askedAt: number};
 
-type Online = GamesListed & {
+type Online = Pick<GamesListed, 'going' | 'finished'> & {
   readonly said: string;
   readonly haveArrived: boolean;
   readonly mayBeListed: (id: string, kind: GameKind) => boolean;
   readonly gameOn: (id: string) => Maybe<OnlineGame>;
 };
 
-const missingSaid = {
+const missingSaid: Record<WhyMissing, string> = {
   busy: 'Lichess is busy, so some of your games may be missing here. Reload the page in a minute to ask again.',
   silent: 'Lichess did not answer, so some of your games may be missing here. Reload the page in a minute to ask again.'
 };
@@ -50,10 +50,13 @@ export const useOnlineGames = (): Online => {
     finished,
     said: unions.caseOf(online, 'type', {
       asking: (): string => 'Asking Lichess for your games.',
-      listed: (): string => '',
+      listed: (): string => unions.caseOf(games, 'type', {
+        all: (): string => '',
+        onlyGoing: ({why}): string => missingSaid[why]
+      }),
       notListed: ({why}): string => missingSaid[why]
     }),
-    haveArrived: online.type === 'listed',
+    haveArrived: online.type === 'listed' && games.type === 'all',
     mayBeListed: (id, {type}) => isListed(id) || type === 'computer' && (isAsking || wasPlayedSince(id)),
     gameOn
   };
