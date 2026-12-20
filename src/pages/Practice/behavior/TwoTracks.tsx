@@ -36,8 +36,7 @@ export const TwoTracks: FC = () =>
       <Switch step={decode}/>
       <DrawnArrow from={{x: 6, y: failure}} to={edges.leftMiddle(edge)}/>
     </svg>
-    <figcaption className="caption"><strong className="bold">Two
-      tracks.</strong> A result rides the success track to the
-      reducer until a step fails. Then it rides the failure track to the edge, where the page decides what to say.
+    <figcaption className="caption"><strong className="bold">Two tracks.</strong> A result rides the success track to
+      the reducer until a step fails. Then it rides the failure track to the edge, where the page decides what to say.
     </figcaption>
   </figure>;

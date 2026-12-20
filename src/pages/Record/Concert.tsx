@@ -50,9 +50,9 @@ export const Concert: FC = () =>
     <p id={concertParagraphs.styleInScript} className="paragraph hyphenated" tabIndex={-1}>Script covered for style
       twice. The first time was Navigator 4, which ran CSS as script,
       as <CarriedLink className="signpost" to={`#${moments.headings.needOutrunsStandards.id}`}>the 1996
-        moment</CarriedLink> tells, and
-      also let developers write JavaScript Style Sheets, bypassing CSS entirely. JavaScript Style Sheets did not survive
-      the browser. The second time was 2014, when Christopher Chedeau listed Facebook’s <a className="signpost"
+        moment</CarriedLink> tells, and also let developers write JavaScript Style Sheets, bypassing CSS entirely.
+      JavaScript Style Sheets did not survive the browser. The second time was 2014, when Christopher Chedeau listed
+      Facebook’s <a className="signpost"
       href="https://speakerdeck.com/vjeux/react-css-in-js">“Problems
         with CSS at scale 1. Global Namespace 2. Dependencies 3. Dead Code Elimination 4. Minification”</a> and <a
       className="signpost" href="https://speakerdeck.com/vjeux/react-css-in-js">“5. Sharing Constants 6.

@@ -20,28 +20,24 @@ export const DocumentComesBack: FC = () =>
     <FullerStory>
       <p className="paragraph muted-ink hyphenated">Next.js opened on 25 October 2016
         as <a className="signpost" href={nextJsAnnouncement}>“a small framework for server-rendered universal JavaScript
-          webapps”</a>,
-        built on React, with <a className="signpost" href={nextJsAnnouncement}>“Automatic server rendering and code
-          splitting”</a> among its six principles. Static generation pre-rendered what never
+          webapps”</a>, built on React, with <a className="signpost" href={nextJsAnnouncement}>“Automatic server
+            rendering and code splitting”</a> among its six principles. Static generation pre-rendered what never
         changes. <a className="signpost" href={renderingOnTheWeb}>Hydration</a>, in web.dev’s definition,
         is <a className="signpost" href={renderingOnTheWeb}>“Running client-side scripts to add application state and
           interactivity to server-rendered HTML”</a>, attaching listeners to markup that already stood. The first
         thing the browser drew was HTML again, and the program arrived second.</p>
       <p className="paragraph muted-ink hyphenated">Jason
-        Miller <a className="signpost" href={islandsArchitecture}>documented the
-          islands
-          architecture</a> in 2020 and credits the name to Etsy’s Katie Sylor-Miller, from a meeting in 2019. The
-        idea, in his words, is
+        Miller <a className="signpost" href={islandsArchitecture}>documented the islands architecture</a> in 2020 and
+        credits the name to Etsy’s Katie Sylor-Miller, from a meeting in 2019. The idea, in his words, is
         to <a className="signpost" href={islandsArchitecture}>“render HTML pages on the server, and inject
           placeholders or slots around highly dynamic regions”</a>, each later hydrated on the client into a small
-        self-contained widget. A page is
-        then <a className="signpost" href={islandsArchitecture}>“like a static HTML document
-          that contains multiple separate embedded applications”</a>. Pages shipped as HTML with script only where
-        an island of behavior lives, the static parts left as the documents they always were. React’s team
+        self-contained widget. A page is then <a className="signpost" href={islandsArchitecture}>“like a static HTML
+          document that contains multiple separate embedded applications”</a>. Pages shipped as HTML with script only
+        where an island of behavior lives, the static parts left as the documents they always were. React’s team
         announced its <a className="signpost" href={reactServerComponents}>“research into zero-bundle-size React
           Server Components”</a> on 21 December 2020, and Next.js 13.4,
-        on <a className="signpost" href={nextThirteenFour}>4 May 2023</a>, shipped them stable in its App
-        Router, and more of the rendering moved back to the server.</p>
+        on <a className="signpost" href={nextThirteenFour}>4 May 2023</a>, shipped them stable in its App Router, and
+        more of the rendering moved back to the server.</p>
       <p className="paragraph muted-ink hyphenated">Osmani and Miller, writing for Chrome in 2019
         from <a className="signpost" href={renderingOnTheWeb}>“talking to large sites over the past few
           years”</a>, <a className="signpost" href={renderingOnTheWeb}>“encourage developers to consider server-side

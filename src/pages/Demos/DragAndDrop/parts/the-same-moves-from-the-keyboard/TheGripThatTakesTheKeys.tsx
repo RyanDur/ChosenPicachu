@@ -75,8 +75,8 @@ export const TheGripThatTakesTheKeys: FC = () => {
         text in the item can be selected again.</ResultNote>
     </figure>
     <ExhibitFoot>
-      <strong className="bold">The grip that takes the
-        keys.</strong> A grip the pointer can hold and the keys can reach.
+      <strong className="bold">The grip that takes the keys.</strong> A grip the pointer can hold and the keys can
+      reach.
     </ExhibitFoot>
   </Exhibit>;
 };

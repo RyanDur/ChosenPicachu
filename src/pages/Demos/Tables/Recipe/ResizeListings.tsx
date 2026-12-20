@@ -118,8 +118,8 @@ const SharedPieces: FC = () => {
         width, so a column widens only by taking from a neighbor. <code className="monospaced">given</code> is how much
         changes hands: the amount asked for, cut so that neither column goes under its floor. The column gains it and
         the neighbor gives it up, so the shares still add up to
-        100. <code className="monospaced">neighborOf</code> picks
-        the neighbor: the next column, or the one before for the last column.</PieceNote>
+        100. <code className="monospaced">neighborOf</code> picks the neighbor: the next column, or the one before for
+        the last column.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -261,9 +261,9 @@ const scriptPieces: Record<World, ReactNode> = {
         a share reaches the page. After the store changes, <code className="monospaced">dress</code> goes through the
         columns. <code className="monospaced">dressColumn</code> gives each header the class <code
         className="monospaced">shared</code>, writes its share as <code className="monospaced">--share</code>, and
-        rewrites the handle’s
-        name. <code className="monospaced">--share</code> is a custom property: a value set by name
-        on an element and read back in the style sheet. The script sets no width. While the store has no shares, <code
+        rewrites the handle’s name. <code className="monospaced">--share</code> is a custom property: a value set by
+        name on an element and read back in the style sheet. The script sets no width. While the store has no
+        shares, <code
         className="monospaced">undressColumn</code> takes all of that off, and the style sheet’s own widths
         stand.</PieceNote>
     </Piece>

@@ -193,7 +193,10 @@ const breaksBetweenWords = {
   }
 };
 
-/** A line of prose past the limit that could break between two words. max-len skips any line that holds a string. */
+/**
+ * A line of prose past the limit that could break between two words. max-len skips any line that holds a string.
+ * It breaks at the last space that fits, in any element on the line, and stays as it is if none does.
+ */
 /** @type {import('eslint').Rule.RuleModule} */
 const withinTheLimit = {
   meta: {
@@ -205,6 +208,8 @@ const withinTheLimit = {
   create(context) {
     const source = context.sourceCode;
     const newline = source.text.includes('\r\n') ? '\r\n' : '\n';
+    /** @type {any[]} */
+    const texts = [];
     /**
      * @param {any} text
      * @param {number} number
@@ -215,35 +220,44 @@ const withinTheLimit = {
       const opensTheLine = parent.loc.start.line === number && parent.loc.start.column === indent.length;
       return opensTheLine ? `${indent}  ` : indent;
     };
+    /**
+     * @param {string} line
+     * @param {number} number
+     * @returns {{text: any, at: number}[]}
+     */
+    const breaksOn = (line, number) => texts
+      .filter(({loc}) => loc.start.line <= number && loc.end.line >= number)
+      .flatMap(text => {
+        const from = text.loc.start.line === number ? text.loc.start.column : 0;
+        const to = text.loc.end.line === number ? text.loc.end.column : line.length;
+        return [...line.slice(from, to).matchAll(spaceBetweenWords)].map(({index}) => ({text, at: from + index + 1}));
+      });
     return {
       JSXText: text => {
-        const {start, end} = text.loc;
-        source.lines.slice(start.line - 1, end.line)
-          .map((line, at) => ({line, number: start.line + at}))
-          .filter(({line}) => line.length > limit)
-          .forEach(({line, number}) => {
-            const from = number === start.line ? start.column : 0;
-            const to = number === end.line ? end.column : line.length;
-            const breakAt = [...line.slice(from, to).matchAll(spaceBetweenWords)]
-              .map(({index}) => from + index + 1)
-              .filter(at => at <= limit)
-              .at(-1);
-            if (not(has(breakAt))) return;
-            const lineStart = source.getIndexFromLoc({line: number, column: 0});
-            const kept = line.slice(breakAt).trimStart();
-            const lineEnd = source.text.slice(lineStart + line.length, text.range[1]).match(breakBeforeAWord);
-            const runsOn = number < end.line && has(lineEnd);
-            const below = runsOn ? lineEnd[1] : indentBelow(text, number);
-            context.report({
-              loc: {line: number, column: limit},
-              messageId: 'long',
-              data: {length: String(line.length), limit: String(limit)},
-              fix: fixer => fixer.replaceTextRange(
-                [lineStart + breakAt, lineStart + line.length + (runsOn ? lineEnd[0].length : 0)],
-                `${newline}${below}${kept}${runsOn ? ' ' : ''}`)
-            });
+        texts.push(text);
+      },
+      'Program:exit': () => source.lines
+        .map((line, index) => ({line, number: index + 1}))
+        .filter(({line}) => line.length > limit)
+        .forEach(({line, number}) => {
+          const chosen = breaksOn(line, number).filter(({at}) => at <= limit).at(-1);
+          if (not(has(chosen))) return;
+          const lineStart = source.getIndexFromLoc({line: number, column: 0});
+          const endsAt = lineStart + line.length;
+          const runningOn = texts.find(({range}) => range[0] <= endsAt && range[1] > endsAt);
+          const lineEnd = maybe(runningOn)
+            .mBind(({range}) => maybe(source.text.slice(endsAt, range[1]).match(breakBeforeAWord)));
+          const below = lineEnd.map(([, indent]) => indent).orElse(indentBelow(chosen.text, number));
+          const joined = lineEnd.map(([lineBreak]) => lineBreak.length).orElse(0);
+          const kept = line.slice(chosen.at).trimStart();
+          context.report({
+            loc: {line: number, column: limit},
+            messageId: 'long',
+            data: {length: String(line.length), limit: String(limit)},
+            fix: fixer => fixer.replaceTextRange([lineStart + chosen.at, endsAt + joined],
+              `${newline}${below}${kept}${joined > 0 ? ' ' : ''}`)
           });
-      }
+        })
     };
   }
 };

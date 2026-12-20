@@ -29,10 +29,9 @@ export const DefaultsAgree: FC = () =>
         that would <a className="signpost" href={aboutNormalizeCss.address}>“preserve useful browser defaults rather
           than erasing them”</a> and fix only what differed between browsers.</p>
       <p className="paragraph muted-ink hyphenated">The browsers were tested against one another in the end, which
-        is <CarriedLink className="signpost" to={`#${moments.headings.cssTwoOne.id}`}>the 2011
-          moment</CarriedLink>: more than nine thousand
-        tests behind CSS 2.1, and the same style sheet drawing the same page. A reset is still the first file this
-        site’s style sheets import. The site keeps it for the few defaults that still differ and the ones it wants
-        gone.</p>
+        is <CarriedLink className="signpost" to={`#${moments.headings.cssTwoOne.id}`}>the 2011 moment</CarriedLink>:
+        more than nine thousand tests behind CSS 2.1, and the same style sheet drawing the same page. A reset is still
+        the first file this site’s style sheets import. The site keeps it for the few defaults that still differ and the
+        ones it wants gone.</p>
     </FullerStory>
   </YearMoment>;

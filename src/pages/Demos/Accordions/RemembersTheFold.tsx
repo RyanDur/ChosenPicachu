@@ -89,9 +89,8 @@ export const RemembersTheFold: FC = () => {
       </li>
       <li className="run">
         <p className="paragraph">Now a rule has to match on whether the {input} is checked. A class is a name an
-          element wears so a rule can pick it
-          out. <Mdn path="Web/CSS/:checked">:checked</Mdn> is a pseudo-class, a selector that picks an element
-          by its state: here, a checked {input}. The ~ is
+          element wears so a rule can pick it out. <Mdn path="Web/CSS/:checked">:checked</Mdn> is a pseudo-class, a
+          selector that picks an element by its state: here, a checked {input}. The ~ is
           a <Mdn path="Web/CSS/Subsequent-sibling_combinator">combinator</Mdn>, a symbol between two selectors
           that says how their elements relate; it picks the siblings that come after the element on its left, the
           elements with the same parent. That is why the order is fixed: the style sheet can only look forward from

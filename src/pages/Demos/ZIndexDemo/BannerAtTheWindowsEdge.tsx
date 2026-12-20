@@ -339,8 +339,8 @@ export const BannerAtTheWindowsEdge: FC = () => {
       </section>
       <Verdict aria-label="what the banner did">The banner
         opens {chosen.landingOr('in the middle')} of the window{has(from) &&
-        <span className="when-motion-allowed">, sliding in from
-          the {from}</span>}, and stays until we press ×.{chosen.whenStacked(travel =>
+        <span className="when-motion-allowed">, sliding in from the {from}</span>}, and stays until we press
+        ×.{chosen.whenStacked(travel =>
         ` Each Save adds a banner ${placedBeside(travel)} the ones already up, until all four are.`)}
       {chosen.whenSlidingIntoItsRoom(timing =>
         <span className="when-motion-allowed"> {roomOpens[timing]}</span>)}</Verdict>

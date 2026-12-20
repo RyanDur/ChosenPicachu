@@ -82,12 +82,12 @@ export const MultipleRecipe: FC = () => {
         <Words>
           <Want>The same message twice tells me nothing new.</Want>
           <Says>A page raises a banner by
-            dispatching <code className="monospaced">bannerChange.raised(message)</code>. <code className="monospaced">bannerChange.raised</code> is an action creator, a function that builds the
-            action, and it gives the new banner its id. The site’s news is the banners that are up and where they sit.
-            The reducer is the function that takes the news and an action and returns the news that follows. The
-            reducer looks for the message among the banners and returns the news unchanged when it finds one. Otherwise
-            it adds the new banner. Once a banner has been dismissed and has gone, the same message can be raised
-            again.</Says>
+            dispatching <code className="monospaced">bannerChange.raised(message)</code>. <code className="monospaced">bannerChange.raised</code> is
+            an action creator, a function that builds the action, and it gives the new banner its id. The site’s news is
+            the banners that are up and where they sit. The reducer is the function that takes the news and an action
+            and returns the news that follows. The reducer looks for the message among the banners and returns the news
+            unchanged when it finds one. Otherwise it adds the new banner. Once a banner has been dismissed and has
+            gone, the same message can be raised again.</Says>
         </Words>
         <Codes>
           <Snippet label="TS" lines={[
@@ -118,10 +118,10 @@ export const MultipleRecipe: FC = () => {
             banner’s transitions are all in this one list, and the leaving rule in step 4 writes a whole list of its
             own.</Says>
           <Says>timing.css names the three values the banner moves
-            by: <code className="monospaced">--slide-curve</code>, <code className="monospaced">--slide-duration</code> at 0.6 seconds
-            and <code className="monospaced">--fold-duration</code> at 0.3. The slide follows the curve, a cubic-bezier,
-            which sets how a move speeds up and slows down. This one starts slowly and eases into place at the
-            end.</Says>
+            by: <code className="monospaced">--slide-curve</code>, <code className="monospaced">--slide-duration</code> at
+            0.6 seconds and <code className="monospaced">--fold-duration</code> at 0.3. The slide follows the curve, a
+            cubic-bezier, which sets how a move speeds up and slows down. This one starts slowly and eases into place at
+            the end.</Says>
         </Words>
         <Codes>
           <Snippet label="CSS" lines={[

@@ -16,7 +16,8 @@ export const RecordPage: FC = () =>
         browse at will.
       </p></blockquote>
       <figcaption className={attributionLook}>Tim Berners-Lee and Robert
-        Cailliau, <a className="signpost" href="https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Proposal.html">proposing the WorldWideWeb, 1990</a></figcaption>
+        Cailliau, <a className="signpost" href="https://www.w3.org/History/19921103-hypertext/hypertext/WWW/Proposal.html">proposing
+          the WorldWideWeb, 1990</a></figcaption>
     </figure>
     <p className="lede sub-title">The home page says what each language is for. This page tells how each one came to its
       job, from the sources. The Record argues three things from them. First, each language got its job from a need.
