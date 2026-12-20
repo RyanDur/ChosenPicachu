@@ -1,0 +1,38 @@
+import {lichessStreams} from './lichessStreams';
+
+type Line = Record<string, unknown>;
+
+type Sent = {
+  readonly id?: string;
+  readonly from?: string;
+  readonly to?: string;
+  readonly theirSide?: 'white' | 'black';
+  readonly timeControl?: Line;
+};
+
+const tenAndFive = {type: 'clock', limit: 600, increment: 5, show: '10+5'};
+
+const account = (name: string): Line => ({id: name.toLowerCase(), name, rating: 1500});
+
+// the fields lila's JsonView.scala writes for a challenge; `finalColor` is the challenger's
+const written = (
+  {id = 'Xe0KZgVJ', from = 'marco_egret', to = 'Ryan_D', theirSide = 'white', timeControl = tenAndFive}: Sent
+): Line => ({
+  id, status: 'created', challenger: account(from), destUser: account(to), rated: false, speed: 'rapid',
+  variant: {key: 'standard', name: 'Standard'}, timeControl, color: theirSide, finalColor: theirSide
+});
+
+// lila's EventStream.scala adds `compat` to a challenge that comes now, and not to one that was waiting already
+const waiting = (sent: Sent = {}): Line => ({type: 'challenge', challenge: written(sent)});
+
+const arriving = (sent: Sent = {}): Line => ({...waiting(sent), compat: {bot: false, board: true}});
+
+const canceled = (sent: Sent = {}): Line => ({type: 'challengeCanceled', challenge: written(sent)});
+
+const declined = (sent: Sent = {}): Line => ({type: 'challengeDeclined', challenge: written(sent)});
+
+const gameStarts = (id: string): Line => ({type: 'gameStart', game: {id, gameId: id, color: 'black'}});
+
+const streamsAt = (lichess: string) => lichessStreams.openedAt(`${lichess}/api/stream/event`);
+
+export const sentChallenges = {waiting, arriving, canceled, declined, gameStarts, streamsAt};
