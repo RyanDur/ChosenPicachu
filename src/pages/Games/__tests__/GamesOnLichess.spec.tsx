@@ -2,8 +2,10 @@ import {waitFor, within} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
+import {heldClock} from '@__test_support/heldClock';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {newGame} from '../Chess/__test_support/newGame';
 import {listedGames} from '../Chess/lichess/__test_support/listedGames';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/kept';
@@ -218,5 +220,27 @@ describe('what Your boards says', () => {
     expect(await chessDashboard.says('Lichess did not answer, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
     expect(chessDashboard.saysIfAny(/^None yet\. Start a game/)).toBeNull();
+  });
+});
+
+describe('starting a game while Lichess is asked for the others', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  test('should start it once Lichess has left the list unanswered for ten seconds', async () => {
+    heldClock.hold();
+    const list = listedGames.areHeldAt(lichess, {});
+    const asked = newGame.lichessStarts('Xe0KZgVJ');
+    opensTheDashboard();
+    await newGame.forOnePlayer();
+    await waitFor(() => expect(list.sent).toHaveLength(1));
+    await newGame.starts();
+    expect(asked).toEqual([]);
+
+    await heldClock.moves(10_000);
+
+    await waitFor(() => expect(signIn.address()).toContain('games-board=Xe0KZgVJ'));
+    expect(asked).toHaveLength(1);
   });
 });
