@@ -246,6 +246,33 @@ describe('signing in with Lichess', () => {
     await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
   });
 
+  test('should keep nothing of a first sign-in the browser has no room for', async () => {
+    signIn.accessTaken();
+    signIn.answers();
+    const left = await signIn.leaves(Paths.games, true);
+    left.browser.fillsUp();
+    const {closes, visitsAgain} = signIn.comesBack(left, {code: 'given'});
+    await signIn.says(fullSaid);
+    closes();
+
+    visitsAgain(Paths.games);
+
+    expect(await signIn.opener()).toBeVisible();
+  });
+
+  test('should leave the player before signed in when the browser has no room for the next', async () => {
+    const taken = signIn.accessTaken();
+    signIn.answers('Ryan_D');
+    const left = await signIn.leaves(Paths.games, true);
+    signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
+    left.browser.fillsUp();
+
+    signIn.comesBack(left, {code: 'given'});
+
+    await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
+    expect(await signIn.player('Iris')).toBeVisible();
+  });
+
   describe('when Lichess is slow', () => {
     afterEach(() => {
       vi.useRealTimers();

@@ -167,7 +167,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
         return asyncSuccess<SignedIn, WhySignedOut>(signedIn);
       },
       why => {
-        account.signOut(lichess, [...replaced, signedIn.token]);
+        account.signOut(lichess, [signedIn.token]);
         return asyncFailure<WhySignedOut, SignedIn>(why);
       }
     );

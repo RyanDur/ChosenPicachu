@@ -1,4 +1,4 @@
-import {attempt, maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
+import {attempt, maybe, Maybe, not, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {keptJson} from '../keptJson';
 import {StorageRefusal, storageRefusal} from '../storageRefusal';
@@ -50,18 +50,19 @@ const forgetTokenIn = (browser: Browser, token: string): void => {
 
 const chosenIn = (browser: Browser, keep: boolean): Shelf => keep ? browser.localStorage : browser.sessionStorage;
 
+const otherIn = (browser: Browser, keep: boolean): Shelf => chosenIn(browser, not(keep));
+
 const hasRoomIn = (browser: Browser, keep: boolean): Result<void, StorageRefusal> => tryCatch(() => {
   const shelf = chosenIn(browser, keep);
   shelf.setItem(trialKey, JSON.stringify(longSignIn));
   shelf.removeItem(trialKey);
 }, storageRefusal.from);
 
-const writeTo = (browser: Browser, signedIn: SignedIn, keep: boolean): Result<void, StorageRefusal> => {
-  forgetIn(browser);
-  return tryCatch(
-    () => chosenIn(browser, keep).setItem(storageKey, JSON.stringify(signedIn)),
-    storageRefusal.from
-  );
-};
+const writeTo = (browser: Browser, signedIn: SignedIn, keep: boolean): Result<void, StorageRefusal> => tryCatch(
+  () => chosenIn(browser, keep).setItem(storageKey, JSON.stringify(signedIn)),
+  storageRefusal.from
+).onSuccess(() => {
+  attempt(() => otherIn(browser, keep).removeItem(storageKey));
+});
 
 export const keptSignIn = {storageKey, readFrom, tokensIn, hasRoomIn, writeTo, forgetIn, forgetTokenIn};

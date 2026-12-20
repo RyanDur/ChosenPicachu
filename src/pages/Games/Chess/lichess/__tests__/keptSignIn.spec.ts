@@ -109,6 +109,17 @@ describe('the sign-in kept in this browser', () => {
     expect(keptSignIn.writeTo(page, signedIn, true).either(() => 'kept', why => why)).toBe('full');
   });
 
+  test('should still be the player before when there is no room for the next', () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    keptSignIn.writeTo(page, signedIn, false);
+    browser.fillsUp();
+
+    keptSignIn.writeTo(page, another, true);
+
+    expect(nameKept(page)).toBe('Ryan_D');
+  });
+
   test('should have no room where a few words fit and a sign-in does not', () => {
     const browser = freshBrowser();
     const page = browser.tab();
