@@ -97,8 +97,9 @@ export const DeskListing: FC = () =>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(periodMenuSource, 'const spoken')}/></PieceCode>
-      <PieceNote when={pieceRuns.once}>What a screen reader calls the chart. <code className="monospaced">spoken</code>
-        {' '}holds a name for each chart that has a period, for words that stay hidden on screen.</PieceNote>
+      <PieceNote when={pieceRuns.once}>What a screen reader calls the chart. <code
+        className="monospaced">spoken</code> holds a name for each chart that has a period, for words that stay hidden
+        on screen.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.between(periodMenuSource,
