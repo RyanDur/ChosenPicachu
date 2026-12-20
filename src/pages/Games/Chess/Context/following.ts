@@ -18,7 +18,6 @@ type Told = {readonly type: 'told'; readonly asked: Asked; readonly news: GameNe
 
 const askingFor = (asked: Asked): Following => ({asked, unanswered: 'asking', isBehind: false});
 
-// the game followed before belongs to another address or another player
 const heardAbout = (held: Following, asked: Asked): Following =>
   held.asked.id === asked.id && held.asked.player === asked.player ? held : askingFor(asked);
 
