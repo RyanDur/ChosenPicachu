@@ -22,9 +22,11 @@ type Moving = AsThePlayer & {readonly id: string; readonly move: Move};
 
 export type StartedGame = {readonly id: string; readonly side: Side};
 
-export type WhyNotStarted = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'refused';
+type WhyNotDone = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'refused';
 
-export type WhyNotPlayed = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'refused';
+export type WhyNotStarted = WhyNotDone;
+
+export type WhyNotPlayed = WhyNotDone;
 
 const given = schema.object({required: {id: schema.string}});
 
