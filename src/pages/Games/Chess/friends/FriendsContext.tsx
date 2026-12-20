@@ -122,7 +122,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
   };
 
   const searchFor = (words: string): void => {
-    tells(friendsKnown.following({type: 'nobody'}));
+    tells(friendsKnown.searchChanged());
     if (has(words)) return keep(
       {'games-friends-search': words}, {without: chessPlaces.friendsPageNames, replace: true}
     );

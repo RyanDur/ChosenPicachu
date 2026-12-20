@@ -48,7 +48,20 @@ const lets = (isFollowed: boolean): string[] => {
   return asked;
 };
 
+const holdsTheFollow = () => {
+  const heard: (() => void)[] = [];
+  const held = new Promise<void>(resolve => heard.push(resolve));
+  const asked = lets(true);
+  server.use(http.post(follow, async ({params}) => {
+    await held;
+    asked.push(String(params.name));
+    return HttpResponse.json({ok: true});
+  }));
+  return {lets: (): void => heard.forEach(hear => hear())};
+};
+
 export const lichessSearch = {
+  holdsTheFollow,
   finds,
   isRefused: (status: number): void => server.use(http.get(search, refusing(status))),
   ratingsAreRefused: (status: number): void => server.use(http.post(players, refusing(status))),

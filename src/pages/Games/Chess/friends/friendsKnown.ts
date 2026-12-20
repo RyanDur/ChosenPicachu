@@ -64,6 +64,7 @@ export type Change =
   | {readonly type: 'notRated'; readonly why: WhyNotFound}
   | {readonly type: 'following'; readonly following: Following}
   | {readonly type: 'followed'; readonly name: string}
+  | {readonly type: 'searchChanged'}
   | {readonly type: 'tabLeft'};
 
 export type FriendsChange = {readonly player: string; readonly change: Change};
@@ -132,6 +133,8 @@ const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKno
     notRated: ({why}): FriendsKnown => ({...known, whyNotRated: some(why), unanswered: newest(known, 'ratings')}),
     following: ({following}): FriendsKnown => ({...known, following}),
     followed: ({name}): FriendsKnown => followed(known, name),
+    searchChanged: (): FriendsKnown =>
+      ({...known, following: known.following.type === 'asking' ? known.following : nobodyFollowed}),
     tabLeft: (): FriendsKnown => ({...known, ...nobodySeen(), ...nothingSearched()})
   });
 };
@@ -202,5 +205,6 @@ export const friendsKnown = {
   notRated: (why: WhyNotFound): Change => ({type: 'notRated', why}),
   following: (following: Following): Change => ({type: 'following', following}),
   followed: (name: string): Change => ({type: 'followed', name}),
+  searchChanged: (): Change => ({type: 'searchChanged'}),
   tabLeft: (): Change => ({type: 'tabLeft'})
 };
