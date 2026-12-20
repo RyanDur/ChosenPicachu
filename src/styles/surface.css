@@ -211,7 +211,7 @@
 .backdrop-separated > * + * {
   border-block-start: var(--base) solid var(--backdrop);
 
-  @media (width <= 1100px) {
+  @media (--narrow-window) {
     border-block-start: none;
   }
 }
@@ -221,7 +221,7 @@
 .backdrop-separated > :where(:last-child) {
   box-shadow: 0 var(--base) 0 var(--backdrop);
 
-  @media (width <= 1100px), (pointer: coarse) {
+  @media (--narrow-window), (pointer: coarse) {
     box-shadow: none;
   }
 }
@@ -595,7 +595,7 @@
 .padded {
   padding: var(--base-x-4);
 
-  @media (width <= 1100px) {
+  @media (--narrow-window) {
     padding: var(--base-x-2) var(--base-x-0_5);
   }
 }

@@ -48,7 +48,7 @@
   }
 }
 
-@media (width <= 1100px) {
+@media (--narrow-window) {
   .home {
     --figure-share: 0.42;
 
@@ -121,7 +121,7 @@
   }
 }
 
-@media (width <= 1100px) and (height <= 600px) {
+@media (--narrow-window) and (height <= 600px) {
   .home .page-pulled-apart .drawing {
     --between-the-bars: calc(100svh - var(--foot-reach));
     --drawing-column: min(100cqi, var(--between-the-bars) * var(--drawn-width-per-height));

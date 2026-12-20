@@ -63,7 +63,7 @@
   }
 }
 
-@media (width <= 1100px) {
+@media (--narrow-window) {
   :root {
     --page-control-block: calc(var(--page-control-row) * 2 + var(--base));
   }

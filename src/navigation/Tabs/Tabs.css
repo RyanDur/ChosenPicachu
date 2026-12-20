@@ -43,7 +43,7 @@
   isolation: isolate;
 }
 
-@media (width <= 1100px) {
+@media (--narrow-window) {
   .tabs {
     .tab {
       padding: 0 var(--base);
