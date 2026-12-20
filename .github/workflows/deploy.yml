@@ -62,10 +62,6 @@ jobs:
             return 1
           }
           head=$(read_gh api "repos/$GITHUB_REPOSITORY/pulls/$pull" -q .head.sha) || unread "#$pull"
-          # a merged pull request's runs list no pull requests once its branch is gone, so its runs are found by branch
-          branch=$(read_gh api "repos/$GITHUB_REPOSITORY/pulls/$pull" -q .head.ref) || unread "#$pull's branch"
-          # jq reads the branch from the environment, as data, since a branch name may hold a quote
-          export branch
           theirs=$(read_gh api "repos/$GITHUB_REPOSITORY/commits/$head" -q .commit.tree.sha) || unread "$head's tree"
           ours=$(read_gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" -q .commit.tree.sha) || unread "$GITHUB_SHA's tree"
           if [ -z "$theirs" ] || [ "$theirs" != "$ours" ]; then
@@ -107,30 +103,8 @@ jobs:
             exit 1
           fi
           site=$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id') || unread "run $run's site"
-          # a run on a head an earlier run already built and passed (a draft marked ready) builds nothing itself, so the
-          # site is the newest earlier run's on the same head whose every job but the review and ready passed
           if [ -z "$site" ]; then
-            # only this pull request's own runs, by its branch in this repository, never another's or a fork's, whose
-            # build had none of the secrets
-            ids=$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$head&event=pull_request&status=completed&per_page=20" \
-              -q ".workflow_runs[] | select(.path == \".github/workflows/checks.yml\" and .head_repository.full_name == env.GITHUB_REPOSITORY and .head_branch == env.branch) | .id") \
-              || unread "$head's earlier checks runs"
-            for id in $ids; do
-              [ "$id" = "$run" ] && continue
-              passed=$(read_gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
-                -q 'any(.jobs[]; .name == "build" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))') \
-                || unread "run $id's jobs"
-              [ "$passed" = true ] || continue
-              site=$(read_gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id') \
-                || unread "run $id's site"
-              if [ -n "$site" ]; then
-                run=$id
-                break
-              fi
-            done
-          fi
-          if [ -z "$site" ]; then
-            echo "::error::run $run built no site for $source at $head, and no earlier run of $source on that head still holds one: either it changed documents alone, or its site has expired; the site live now is the last one deployed"
+            echo "::error::run $run built no site for $source at $head, or no longer holds it: either it changed documents alone, or its site has expired; the site live now is the last one deployed"
             exit 1
           fi
           echo "Deploying the site that run $run built for $source at $head" >> "$GITHUB_STEP_SUMMARY"

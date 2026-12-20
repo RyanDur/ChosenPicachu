@@ -9,6 +9,8 @@ on:
   schedule:
     - cron: '0 8 * * *'
   workflow_dispatch:
+# A draft runs the lints, the build, and the specs and journeys its changes touch. A pull request marked ready runs
+# everything, whatever its draft ran, so nothing a draft leaves out reaches main
 concurrency:
   group: checks-${{ github.event.pull_request.number || format('{0}-{1}', github.event_name, github.ref) }}
   cancel-in-progress: true
@@ -18,48 +20,9 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-      actions: read
     outputs:
       site: ${{ steps.changes.outputs.site }}
-      passed: ${{ steps.passed.outputs.run }}
     steps:
-      # a pull request marked ready, or reopened, carries a head its draft run may already have built and passed; that
-      # run's build, journeys and Lighthouse stand for this one, so only the review runs, and deploy takes that run's site
-      - name: Find an earlier run that passed on this head
-        id: passed
-        if: github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-          BRANCH: ${{ github.head_ref }}
-        run: |
-          run=
-          # only this pull request's own runs on this head count, never another pull request's or a fork's, whose
-          # build had none of the secrets; a read that fails counts as nothing found, so this run builds
-          if ! ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$HEAD&event=pull_request&status=completed&per_page=20" \
-            -q ".workflow_runs[] | select(.path == \".github/workflows/checks.yml\" and .head_repository.full_name == env.GITHUB_REPOSITORY and .head_branch == env.BRANCH) | .id"); then
-            ids=
-          fi
-          for id in $ids; do
-            # passed: it built (build succeeded), and every job but the review and ready ended in success or skipped (a
-            # draft's ready fails on purpose); a run cancelled before its jobs started has no build, so never counts
-            if ! passed=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs \
-              -q 'any(.jobs[]; .name == "build" and .conclusion == "success") and ([.jobs[] | select(.name != "ready" and .name != "review") | .conclusion] | all(. == "success" or . == "skipped"))'); then
-              continue
-            fi
-            # its site must still be there for deploy to take, or this run builds again; gh prints a failed call's error
-            # body to stdout, so only a read that succeeds is kept
-            if ! site=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?name=site" -q '.artifacts[] | select(.expired | not) | .id'); then
-              continue
-            fi
-            if [ "$passed" = true ] && [ -n "$site" ]; then
-              run=$id
-              break
-            fi
-          done
-          echo "run=$run" >> "$GITHUB_OUTPUT"
-          [ -n "$run" ] && echo "Run $run already built and passed $HEAD, so only the review runs here" >> "$GITHUB_STEP_SUMMARY"
-          exit 0
       - name: Decide whether the pull request changes the site
         id: changes
         env:
@@ -79,7 +42,7 @@ jobs:
 
   build:
     needs: changes
-    if: needs.changes.outputs.site == 'true' && needs.changes.outputs.passed == ''
+    if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-26.04
     env:
       VITE_APP_API_AIC: ${{ vars.VITE_APP_API_AIC }}
@@ -123,7 +86,7 @@ jobs:
   # and the journeys, the audits and the review start as soon as the site is built
   lint:
     needs: changes
-    if: needs.changes.outputs.site == 'true' && needs.changes.outputs.passed == ''
+    if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-26.04
     steps:
       # GitHub checks out its temporary merge commit by default, so the head is asked for, the tree the build job builds
@@ -148,7 +111,7 @@ jobs:
 
   test:
     needs: changes
-    if: needs.changes.outputs.site == 'true' && needs.changes.outputs.passed == ''
+    if: needs.changes.outputs.site == 'true'
     runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
@@ -160,6 +123,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: ${{ github.event.pull_request.draft && '0' || '1' }}
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -171,7 +135,16 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm ci
       - name: Test
-        run: npx vitest run --shard=${{ matrix.shard }}/3
+        env:
+          DRAFT: ${{ github.event.pull_request.draft }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          only=()
+          if [ "$DRAFT" = true ]; then
+            started=$(git merge-base HEAD "$BASE")
+            only=(--changed "$started" --passWithNoTests)
+          fi
+          npx vitest run "${only[@]}" --shard=${{ matrix.shard }}/3
 
   journeys:
     needs: build
@@ -201,6 +174,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: ${{ github.event.pull_request.draft && '0' || '1' }}
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -218,10 +192,27 @@ jobs:
           name: site
           path: ./build/client
       - name: Walk the journeys on the stub stage
+        shell: bash
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: journeys.json
           STAGE_RENDER: ${{ matrix.render }}
-        run: npx playwright test --project="${{ matrix.browser }}*" --shard=${{ matrix.shard }} --reporter=line,json
+          DRAFT: ${{ github.event.pull_request.draft }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          only=()
+          if [ "$DRAFT" = true ]; then
+            started=$(git merge-base HEAD "$BASE")
+            git diff --no-renames --name-only "$started" HEAD > "$RUNNER_TEMP/changed"
+            mapfile -t changed < "$RUNNER_TEMP/changed"
+            node scripts/playwright/journeysChanged.mjs "${changed[@]}" > "$RUNNER_TEMP/journeys"
+            if [ ! -s "$RUNNER_TEMP/journeys" ]; then
+              echo "This draft changes no journey and nothing a journey uses, so none ran" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            mapfile -t only < "$RUNNER_TEMP/journeys"
+            only+=(--pass-with-no-tests)
+          fi
+          npx playwright test "${only[@]}" --project="${{ matrix.browser }}*" --shard=${{ matrix.shard }} --reporter=line,json
       - name: Read the journeys in the run
         if: always() && hashFiles('journeys.json') != ''
         run: node scripts/playwright/summary.mjs "journeys, ${{ matrix.browser }} ${{ matrix.shard }}${{ matrix.render == 'on' && ', rendered on the server' || '' }}" journeys.json >> "$GITHUB_STEP_SUMMARY"
@@ -236,6 +227,7 @@ jobs:
 
   audited:
     needs: build
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     container:
@@ -455,7 +447,7 @@ jobs:
         run: |
           echo "$RESULTS"
           if [ "$DRAFT" = true ]; then
-            echo "A draft is not reviewed, so it is not ready; mark it ready with gh pr ready"
+            echo "A draft runs only the tests its changes touch, and no review, so it is not ready; mark it ready with gh pr ready"
             exit 1
           fi
           if grep -qE 'failure|cancelled' <<< "$RESULTS"; then
