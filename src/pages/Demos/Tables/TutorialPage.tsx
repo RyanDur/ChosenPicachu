@@ -16,7 +16,7 @@ import {
   MenuRecipe,
   ResizeRecipe,
   RowOpening,
-  RowRecipe,
+  RowListings,
   StoryThisPartBuilds,
   WhatWePutInFrontOfTheTrader
 } from './Recipe';
@@ -37,7 +37,7 @@ import '../Tutorials.css';
 
 const recipes: Record<Tutorial, FC> = {
   column: ColumnListings,
-  row: RowRecipe,
+  row: RowListings,
   menu: MenuRecipe,
   resize: ResizeRecipe
 };

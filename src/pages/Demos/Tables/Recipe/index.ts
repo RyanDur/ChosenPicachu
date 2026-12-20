@@ -2,7 +2,7 @@ export {MenuRecipe} from './MenuRecipe';
 export {ColumnOpening} from './ColumnOpening';
 export {ColumnListings} from './ColumnListings';
 export {RowOpening} from './RowOpening';
-export {RowRecipe} from './RowRecipe';
+export {RowListings} from './RowListings';
 export {ResizeRecipe} from './ResizeRecipe';
 export {StartWithTheNeed} from './StartWithTheNeed';
 export {DesignAsk} from './DesignAsk';

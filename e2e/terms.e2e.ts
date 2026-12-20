@@ -28,8 +28,8 @@ test.describe('tapping a term', {tag: '@iPhone'}, () => {
 
   test('a tap on middleware shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'middleware'));
 
-  test('a tap on survey, in the steps opened by a tap, shows its definition', ({page}) =>
-    aTapInAFoldOpenedByATapShowsTheDefinition(page, 'tables/row', 'The steps, one at a time', 'survey'));
+  test('a tap on sort, in the steps opened by a tap, shows its definition', ({page}) =>
+    aTapInAFoldOpenedByATapShowsTheDefinition(page, 'tables/menu', 'The steps, one at a time', 'sort'));
 
   test('a tap on reducer shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'reducer'));
 });

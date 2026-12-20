@@ -99,8 +99,8 @@ export const tablesTab = {
   needsStated: (): HTMLElement[] => within(whatTheTraderTold()).getAllByRole('definition'),
   whatTheTraderToldShown: (): HTMLElement | null => screen.queryByRole('region', traderToldUs),
   buildsOn: (): HTMLElement => screen.getByRole('region', buildsOnName),
-  columnScriptShown: (): HTMLElement | null => maybe(screen.queryByRole('region', {name: 'Move a column'}))
-    .map(part => within(part).queryByRole('figure', {name: listingHeadings.script}))
+  scriptShown: (part: string): HTMLElement | null => maybe(screen.queryByRole('region', {name: part}))
+    .map(shown => within(shown).queryByRole('figure', {name: listingHeadings.script}))
     .orNull(),
   recipeShown: (part: string): HTMLElement | null => screen.queryByRole('region', {name: `build it yourself: ${part}`}),
   findRadios: (name: string): Promise<HTMLElement[]> => screen.findAllByRole('radio', {name, hidden: true}),
