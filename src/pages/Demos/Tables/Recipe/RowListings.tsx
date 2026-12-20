@@ -1,0 +1,284 @@
+import {FC, ReactNode} from 'react';
+import {
+  AnnotatedListing,
+  carve,
+  InkedLines,
+  lines,
+  Piece,
+  PieceCode,
+  PieceNote,
+  WorkingCode,
+  listingHeadings
+} from '../../Recipe';
+import {useControls} from '../../Controls';
+import {World} from '../../ReaderSettings';
+import {tableParts} from '../part-pages';
+import {tableTutorials} from '../tutorial-pages';
+import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
+import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
+import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
+import gripNameSource from '@components/DragSortableTable/model/grip.ts?sample';
+import reportSource from '@components/DragSortableTable/model/report.ts?sample';
+import travelPath from '@components/DragSortableTable/model/travel.ts?path';
+import arrowsPath from '@components/DragSortableTable/model/arrows.ts?path';
+import rowGripSource from '@components/DragSortableTable/RowGrip.tsx?sample';
+import rowGripCss from '@components/DragSortableTable/RowGrip.css?sample';
+import rowHeaderSource from '@components/DragSortableTable/RowHeader.tsx?sample';
+import bodyPath from '@components/DragSortableTable/Body.tsx?path';
+import sortableCssPath from '@components/DragSortableTable/sortable.css?path';
+import marketReadsSource from '../../Market/marketReads.ts?sample';
+import arrangedViewSource from '../../Market/arrangedView.ts?sample';
+import arrangedRowsTableSource from '../Builds/ArrangedRowsTable/ArrangedRowsTable.tsx?sample';
+import bootSource from '../Builds/ArrangedRowsTable/Vanilla/boot.ts?sample';
+import frameHtml from '../Builds/ArrangedRowsTable/Vanilla/arranged-rows-table.html?sample';
+import inItsWorldPath from '../ArrangedRowsTableInItsWorld.tsx?path';
+import rowsKeptSource from '../useRowsKept.ts?sample';
+import rowsTraversedPath from '../useRowsTraversed.ts?path';
+import rowOrderHookPath from '../useRowOrder.ts?path';
+import rowOrderPath from '../rowOrder.ts?path';
+import chosenRowsPath from '../chosenRows.ts?path';
+import rowsMovedPath from '../rowsMovedMessage.ts?path';
+import eagerSource from '../Frame/Vanilla/Eager.ts?sample';
+import frameGripSource from '../Frame/Vanilla/table/grip.ts?sample';
+import frameRowsSource from '../Frame/Vanilla/table/rows.ts?sample';
+import focusPath from '../Frame/Vanilla/table/focus.ts?path';
+import carryPath from '../Frame/Vanilla/table/carry.ts?path';
+import keyOfLookbackPath from '../Frame/Vanilla/keyOfLookbackNamed.ts?path';
+import framedRowOrderSource from '../Frame/Vanilla/framedRowOrder.ts?sample';
+
+const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
+const columnPart = tableTutorials.ordinalOf('column');
+const sortMenuPart = tableTutorials.ordinalOf('menu');
+
+const whyTheGripCarries = 'The button that lifts the row also carries it. If another element took the pointer ' +
+  'partway, Safari would take it from the grip at once, and the row would drop.';
+
+const sharedPieces = <>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.between(arrangementSource, "| {readonly type: 'rowMoved'", "| {readonly type: 'rowMoved'"), lines.blank,
+      ...carve.unit(arrangementSource, 'const rowMoved = ')
+    ]}/></PieceCode>
+    <PieceNote when="The type never runs. rowMoved runs each time a row changes places.">The action for a row. It says
+      which row moved, the place it moved to, and <code className="monospaced">standing</code>: the order the rows were
+      in on the page when it moved.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.between(arrangementSource, 'rowMoved: ({row, to, standing})',
+      'rows: movedTo(standing, row, to)')}/></PieceCode>
+    <PieceNote when="Runs each time a row changes places.">The reducer’s answer. It takes the order the rows stood in
+      and puts the row at its new place with <code className="monospaced">movedTo</code>, the function that moved a
+      column in part {columnPart}. That becomes the arrangement’s rows. The columns and the trades stay as they
+      were. <code className="monospaced">sortEnded</code> belongs to part {sortMenuPart} and changes nothing until
+      then.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.between(marketReadsSource, 'rowsAsMoved: ({arrangement, trades}) =>',
+        'markedAgainstLastShown(trades)),'), lines.blank,
+      ...carve.between(arrangedViewSource, 'const byLookback', '});')
+    ]}/></PieceCode>
+    <PieceNote when="Runs each time the state changes.">The read from part {livePart}, which now has an order to
+      follow. <code className="monospaced">markedAgainstLastShown</code> works the totals out from the trades, as
+      before. <code className="monospaced">rowsOf</code> files each lookback’s totals under its key, then walks the
+      arrangement’s rows and hands the totals back in that order. A new trade changes the totals and leaves the order
+      alone. <code className="monospaced">unsorted</code> leaves out the ordering part {sortMenuPart} adds.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(liftSource, 'const row = (')}/></PieceCode>
+    <PieceNote when="Runs once for each drag, on pointerdown.">The lift for a row. It runs when the pointer goes down on
+      a grip. <code className="monospaced">claim</code>, from part {columnPart}, keeps the pointer’s moves coming to the
+      grip wherever the pointer goes. <code className="monospaced">box</code> is where the whole row is, found from the
+      grip with <code className="monospaced">closest('tr')</code>, since the row is what gets carried.
+      Part {columnPart}’s lift left at once for the first and the last column. This one has no such test: every row can
+      move.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(surveySource, 'const rowHeights = ('), lines.blank,
+      ...carve.unit(surveySource, 'const of = (')
+    ]}/></PieceCode>
+    <PieceNote when="Runs once for each drag, inside the lift.">The survey’s other half. Part {columnPart} used the
+      table and the width of each column. <code className="monospaced">rowHeights</code> asks the browser how tall each row
+      of the body is, in the order the rows stand. <code className="monospaced">of</code> puts the two measurements
+      together, and both are taken once, at the lift.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(surveySource, 'const laidFrom = <'), lines.blank,
+      ...carve.unit(surveySource, 'const rowsTop = ('), lines.blank,
+      ...carve.unit(surveySource, 'const rowUnder = (')
+    ]}/></PieceCode>
+    <PieceNote when="Runs on every move of the pointer during a drag.">Which row the pointer is over. The first test is
+      sideways: when the pointer is left or right of the table, no row gives way. Then <code
+      className="monospaced">laidFrom</code> lays the rows out from the measurements. The body is the last thing in the
+      table, so <code className="monospaced">rowsTop</code> starts the rows at the table’s bottom edge less all their
+      heights, which leaves the header row out. <code className="monospaced">struckPast</code> is the test from
+      part {columnPart} with the same margin, now run against the pointer’s y.</PieceNote>
+  </Piece>
+</>;
+
+const reportPiece =
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.between(reportSource, 'moved to ${report.landedAt',
+      'moved to ${report.landedAt')}/></PieceCode>
+    <PieceNote when="Runs when a move ends in a new place.">The move report for a row, such as “session moved to 1 of
+      5”. It goes into the same output element as a column’s report, and a screen reader announces it.</PieceNote>
+  </Piece>;
+
+const scriptPieces: Record<World, ReactNode> = {
+  react: <AnnotatedListing heading={listingHeadings.script}>
+    {sharedPieces}
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(gripNameSource, 'const label = '), lines.blank,
+        ...carve.between(rowGripSource, 'export const RowGrip', '</button>;')
+      ]}/></PieceCode>
+      <PieceNote when="Runs each time the row is drawn.">The grip, <code className="monospaced">RowGrip</code>. It is a
+        button, so it takes the keyboard’s focus and a screen reader says its name. The name comes from <code
+        className="monospaced">grip.label</code> and gives the row’s place: “move row 1”. <code
+        className="monospaced">useHydrated</code> says whether the page’s script is running yet, and until it is the
+        button is disabled. The picture inside is hidden from screen readers with <code
+        className="monospaced">aria-hidden</code>, since the name already says what the button does.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(rowHeaderSource, 'const landed = (landing'),
+        ...carve.unit(rowHeaderSource, 'const arrived = (to'),
+        ...carve.unit(rowHeaderSource, 'const beside = (neighbor'),
+        ...carve.unit(rowHeaderSource, 'const lift = (grab'),
+        ...carve.unit(rowHeaderSource, 'const moved = (held'),
+        ...carve.unit(rowHeaderSource, 'const release = ()'), lines.blank,
+        ...carve.between(rowHeaderSource, '<RowGrip position', '{label}')
+      ]}/></PieceCode>
+      <PieceNote when="Runs on pointerdown, on each move while held, when the grip is let go, and on an arrow key.">The
+        row’s header cell, <code className="monospaced">RowHeader</code>, which holds the grip. It works as the header
+        of part {columnPart} did. On pointerdown it runs the lift and records the drag in the table’s own small store.
+        While the grip is held, each move records how far the pointer has drifted and asks the survey which row is under
+        it. When a neighbor gives way, <code className="monospaced">beside</code> records the move and tells the page
+        through <code className="monospaced">onRowMoved</code>, with the order the rows stood in. An up or down arrow on
+        the grip walks the row one place. When a move ends in a new place, <code
+        className="monospaced">landed</code> hands the page the new order
+        through <code className="monospaced">onRowLanded</code>. {whyTheGripCarries}</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.elided(carve.between(arrangedRowsTableSource, '<Body onRowMoved', '</Body>'),
+          '<Cell column="trades"', '</Row>', '{/* … one Cell for each measure */}'), lines.blank,
+        ...carve.between(rowsKeptSource, 'moved: ({row, to, standing}', 'landed: ({standing: landing}')
+      ]}/></PieceCode>
+      <PieceNote when={'The body is drawn each time the rows change. moved runs each time a row changes places, and ' +
+        'landed when a move ends in a new place.'}>The body, and the page’s answer. The table draws one <code
+          className="monospaced">Row</code> for each row the read handed it, in that order. Each <code
+          className="monospaced">Row</code> has its lookback’s key as its React key, so when the order changes React
+        moves the rows that are already on the page and makes no new ones. When the table says a row moved, the page
+        dispatches the action above to the store that holds the trades. When the move lands, the page writes the new
+        order into the address, as it did for the columns in part {columnPart}.</PieceNote>
+    </Piece>
+    {reportPiece}
+  </AnnotatedListing>,
+  vanilla: <AnnotatedListing heading={listingHeadings.script}>
+    {sharedPieces}
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(frameGripSource, 'const gripping = ('), lines.blank,
+        ...carve.unit(frameGripSource, 'export const rowGrip = (')
+      ]}/></PieceCode>
+      <PieceNote when="Runs once for each grip, when the page’s script starts.">Wires each grip. <code
+        className="monospaced">rowGrip</code> finds the grip’s row with <code
+        className="monospaced">closest('tr')</code>, and <code className="monospaced">frameRows.named</code> reads the
+        row’s name from its header cell. <code className="monospaced">gripping</code> gives the grip its listeners: the
+        lift on pointerdown, the follow while it is held, and the arrow keys. <code
+        className="monospaced">lifting.row</code> and <code className="monospaced">arrows.row</code> are the same
+        functions the React build uses, imported from the table’s model. {whyTheGripCarries}</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.elided(carve.unit(eagerSource, 'const moved = (context'), 'travel.eager(survey.columnUnder',
+          '} else if', `// … the columns, from part ${columnPart}`), lines.blank,
+        ...carve.unit(eagerSource, 'const rowBeside = ('), lines.blank,
+        ...carve.unit(bootSource, "table.addEventListener('row-moved'")
+      ]}/></PieceCode>
+      <PieceNote when={'moved runs on every move of the pointer while a grip is held, and rowBeside each time a ' +
+        'neighbor gives way. The listener runs each time the table sends row-moved.'}>The table tells the page with an
+        event. <code className="monospaced">moved</code> asks the survey which row is under the pointer. When a neighbor
+        gives way, <code className="monospaced">rowBeside</code> sends <code
+          className="monospaced">row-moved</code> from the table element. It is a custom event, one the script names
+        itself, and it carries the row, its new place and the order the rows stood in. <code
+          className="monospaced">rowShoving</code> starts the neighbors sliding. The page listens for the event, turns
+        each row’s name on the page into its key in the store, and dispatches the action above. The table’s script never
+        reaches into the store.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(frameRowsSource, 'const reseat = (')}/></PieceCode>
+      <PieceNote when="Runs each time the state changes.">Moves the rows. <code
+        className="monospaced">standing</code> is the order the store now holds, and if the page already matches
+        it, <code className="monospaced">reseat</code> leaves. Otherwise it puts each <code
+        className="monospaced">tr</code> at its place with <code className="monospaced">insertBefore</code>, which
+        moves a row that is already on the page. A browser takes the focus from an element when it is moved, so <code
+        className="monospaced">keepingFocus</code> gives it back to the grip that had it. Last, each grip’s name is
+        rewritten to its new place, such as “move row 2”, and only when it differs.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(framedRowOrderSource, 'const sharedWithThePage')}/></PieceCode>
+      <PieceNote when="Runs when the page sends its choices, and each time a move lands.">The frame’s half. When the
+        page sends its choices, the frame puts the rows in the order they carry. When a move lands, the frame tells the
+        page the new order, and the page writes it into the address.</PieceNote>
+    </Piece>
+    {reportPiece}
+  </AnnotatedListing>
+};
+
+const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
+  <Piece>
+    <PieceCode><InkedLines label="CSS" lines={[
+      ...carve.unit(rowGripCss, '.sortable .grip {'), lines.blank,
+      ...carve.unit(rowGripCss, '@media (pointer: coarse) {')
+    ]}/></PieceCode>
+    <PieceNote when="Never changes.">The grip’s size. It is a small square with its picture centered. The media query
+      asks whether the main pointer is coarse, which is true of a finger. Then the grip is at least <code
+      className="monospaced">--finger-reach</code> wide and tall, so a finger can land on it. The open and closed hand,
+      and <code className="monospaced">touch-action: none</code>, come from <code
+      className="monospaced">grabbable</code>, the class from part {columnPart}.</PieceNote>
+  </Piece>
+</AnnotatedListing>;
+
+const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
+  <Piece>
+    <PieceCode><InkedLines label="HTML" lines={[
+      ...carve.between(frameHtml, '<tr class="row hover-approached">', '</th>'),
+      lines.aside('    <!-- … one cell for each measure -->'), lines.plain('</tr>')
+    ]}/></PieceCode>
+    <PieceNote when="The markup never changes. The script rewrites the grip’s aria-label when rows move.">What this
+      story adds to the HTML. Each row’s header cell gets a button before the row’s name. <code
+      className="monospaced">data-row-grip</code> is how the script finds it. Its <code
+      className="monospaced">aria-label</code> gives the row’s place, and the script rewrites it when rows move. The
+      svg is the picture of the grip: two lines, hidden from screen readers. The header cell has an <code
+      className="monospaced">aria-label</code> of its own with the row’s name, so the cells beside it are read with
+      “this minute” and not with the button’s name.</PieceNote>
+  </Piece>
+</AnnotatedListing>;
+
+const sharedCode = [
+  ...[arrangementSource, marketReadsSource, arrangedViewSource, liftSource, surveySource].map(({path}) => path),
+  travelPath, arrowsPath, gripNameSource.path
+];
+
+const workingCode: Record<World, readonly string[]> = {
+  react: [...sharedCode, rowGripSource.path, rowHeaderSource.path, bodyPath, arrangedRowsTableSource.path,
+    inItsWorldPath, rowsKeptSource.path, rowOrderHookPath, rowOrderPath, rowsTraversedPath, reportSource.path,
+    rowGripCss.path, sortableCssPath],
+  vanilla: [...sharedCode, frameGripSource.path, carryPath, eagerSource.path, bootSource.path, keyOfLookbackPath,
+    frameRowsSource.path, focusPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, inItsWorldPath,
+    rowOrderHookPath, rowOrderPath, reportSource.path, rowGripCss.path, sortableCssPath, frameHtml.path]
+};
+
+export const RowListings: FC = () => {
+  const {world} = useControls();
+  return <>
+    {scriptPieces[world]}
+    {stylePieces}
+    {world === 'vanilla' && markupPieces}
+    <WorkingCode paths={workingCode[world]}/>
+  </>;
+};

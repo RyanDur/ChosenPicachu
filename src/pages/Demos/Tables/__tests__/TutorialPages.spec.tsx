@@ -82,7 +82,7 @@ describe('the table tutorials, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(tablesTab.columnScriptShown()).toBeVisible();
+    expect(tablesTab.scriptShown('Move a column')).toBeVisible();
   });
 
   test('the tables tab should show none of the tutorials it lists', async () => {
@@ -90,8 +90,8 @@ describe('the table tutorials, each on its own page', () => {
 
     await tablesTab.partLink('Move a column');
 
-    expect(tablesTab.columnScriptShown()).not.toBeInTheDocument();
-    expect(tablesTab.recipeShown('Move a row')).not.toBeInTheDocument();
+    expect(tablesTab.scriptShown('Move a column')).not.toBeInTheDocument();
+    expect(tablesTab.scriptShown('Move a row')).not.toBeInTheDocument();
     expect(tablesTab.recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
     expect(tablesTab.recipeShown('Widen a column')).not.toBeInTheDocument();
   });
@@ -101,7 +101,7 @@ describe('the table tutorials, each on its own page', () => {
 
     expect(await tablesTab.recipe('Widen a column')).toBeVisible();
     expect(aggregations.card()).toBeVisible();
-    expect(tablesTab.columnScriptShown()).not.toBeInTheDocument();
+    expect(tablesTab.scriptShown('Move a column')).not.toBeInTheDocument();
     expect(tablesTab.recipeShown('Order the rows by a measure')).not.toBeInTheDocument();
     expect(tablesTab.titleShown('Slice the design into stories')).not.toBeInTheDocument();
   });
