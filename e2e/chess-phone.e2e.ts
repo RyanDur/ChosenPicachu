@@ -28,12 +28,11 @@ test.describe('a game of chess on a phone held upright', () => {
     await siteFrame(page).hydrated();
 
     await expect(chessGame.movesCard(page)).toBeVisible();
-    await expect(page.getByRole('button', {name: 'Show details'})).toBeHidden();
+    await expect(chessGame.showDetails(page)).toBeHidden();
   });
 
   test('a player who opens an address with the details hidden claims a draw, and is not told to show them', async ({page}) => {
     const claim = 'This position has come up three times. Either player can claim a draw from the Game menu.';
-    const game = chessGame.region(page);
     await page.goto('games/?games-board=new&games-details=hidden');
     await siteFrame(page).hydrated();
 
@@ -41,27 +40,24 @@ test.describe('a game of chess on a phone held upright', () => {
       'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8'
     ].map(name => new RegExp(`^${name},`)));
 
-    await expect(game.getByRole('paragraph').filter({hasText: claim})).toHaveText(claim, {useInnerText: true});
-    await expect(game.getByRole('status'))
+    await expect(chessGame.saysInTheGame(page, claim)).toHaveText(claim, {useInnerText: true});
+    await expect(chessGame.announced(page))
       .toHaveText(`Black knight, f6 to g8. White to move. ${claim}`, {useInnerText: true});
 
-    await page.getByRole('button', {name: 'Game', exact: true}).click();
-    await page.getByRole('button', {name: 'Claim a draw'}).click();
+    await chessGame.claimsADraw(page);
 
-    await expect(chessGame.movesCard(page)
-      .getByText('The same position came up three times, and a draw was claimed.')).toBeVisible();
+    await expect(chessGame.saysOnTheMovesCard(page, 'The same position came up three times, and a draw was claimed.'))
+      .toBeVisible();
   });
 
   test('a player who opens an address with the details hidden reads who won on the Moves card alone', async ({page}) => {
     await page.goto('games/?games-board=new&games-details=hidden');
     await siteFrame(page).hydrated();
 
-    await page.getByRole('button', {name: 'Game', exact: true}).click();
-    await page.getByRole('button', {name: 'White resigns'}).click();
+    await chessGame.whiteResigns(page);
 
-    await expect(chessGame.movesCard(page).getByText('White resigned. Black wins.')).toBeVisible();
-    await expect(page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'))
-      .toHaveText(['White 15:00', 'Black 15:00'], {useInnerText: true});
+    await expect(chessGame.saysOnTheMovesCard(page, 'White resigned. Black wins.')).toBeVisible();
+    await expect(chessGame.sides(page)).toHaveText(['White 15:00', 'Black 15:00'], {useInnerText: true});
   });
 
   test('a player who opens an address with the details hidden reads once that the game is not kept', async ({page}) => {
@@ -72,8 +68,8 @@ test.describe('a game of chess on a phone held upright', () => {
 
     await chessMoves.pressed(chessGame.board(page), /^e2,/, /^e4,/);
 
-    await expect(chessGame.movesCard(page).getByText(notKept)).toBeVisible();
-    await expect(chessGame.region(page).getByRole('paragraph').filter({hasText: notKept})).toHaveCount(1);
+    await expect(chessGame.saysOnTheMovesCard(page, notKept)).toBeVisible();
+    await expect(chessGame.saysInTheGame(page, notKept)).toHaveCount(1);
   });
 
   test('a player who picks a pawn up and then widens the window plays it with the arrows as drawn there', async ({page}) => {
@@ -86,7 +82,7 @@ test.describe('a game of chess on a phone held upright', () => {
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Enter');
 
-    await expect(page.getByRole('button', {name: 'e4, white pawn', exact: true})).toBeFocused();
+    await expect(chessGame.piece(page, 'e4, white pawn')).toBeFocused();
   });
 });
 
