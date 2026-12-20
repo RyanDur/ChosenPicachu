@@ -293,6 +293,41 @@ describe('signing in with Lichess', () => {
     expect(await signIn.player('Iris')).toBeVisible();
   });
 
+  test('should say Lichess is busy when another tab signed someone in meanwhile', async () => {
+    signIn.answersWith(429);
+    const left = await signIn.leaves(Paths.games, true);
+    signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
+
+    signIn.comesBack(left, {code: 'given'});
+
+    expect(await signIn.says('Lichess is busy, so it has not approved this yet. Try again in a minute.')).toBeVisible();
+    expect(await signIn.player('Iris')).toBeVisible();
+  });
+
+  test('should say Lichess refused when another tab signed someone in meanwhile', async () => {
+    signIn.answersWith(400);
+    const left = await signIn.leaves(Paths.games, true);
+    signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
+
+    signIn.comesBack(left, {code: 'given'});
+
+    expect(await signIn.says('Lichess could not approve this. Try again.')).toBeVisible();
+    expect(await signIn.player('Iris')).toBeVisible();
+  });
+
+  test('should say the browser will not keep the sign-in when another tab signed someone in meanwhile', async () => {
+    signIn.accessTaken();
+    signIn.answers();
+    const left = await signIn.leaves(Paths.games, true);
+    signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
+
+    signIn.comesBack(left, {code: 'given'}, signIn.keepsNothingMore);
+
+    expect(await signIn.says('This browser does not let this site keep your sign-in, so it cannot sign you in.'))
+      .toBeVisible();
+    expect(await signIn.player('Iris')).toBeVisible();
+  });
+
   describe('when Lichess is slow', () => {
     afterEach(() => {
       vi.useRealTimers();

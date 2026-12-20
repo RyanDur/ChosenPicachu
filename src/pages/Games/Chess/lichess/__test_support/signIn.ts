@@ -189,7 +189,7 @@ const chooses = async (words: string): Promise<void> =>
 export const signIn = {
   siteBrowser, gamesAt, gamesAfter, asItIs, notSecure,
   keepsNothing: storageRefused.altogether,
-  keepsOnlyForTheTab: storageRefused.onTheComputer,
+  keepsOnlyForTheTab: storageRefused.onTheComputer, keepsNothingMore: storageRefused.whenWriting,
   forgetsNothing: storageRefused.whenRemoving,
   answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
   isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack, goesTo, holdsItsAnswer,
