@@ -1,5 +1,5 @@
 import {ChangeEvent, FC, useId} from 'react';
-import {maybe, notEmpty} from '@ryandur/sand';
+import {maybe, Maybe, notEmpty} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {classes} from '@components';
 import {AmountField} from './AmountField';
@@ -12,6 +12,9 @@ const amountsAtFirst = {seconds: 30, minutes: 15, hours: 1};
 
 const unit = schema.literalUnion('seconds', 'minutes', 'hours');
 
+const typedIn = ({value, valueAsNumber}: HTMLInputElement): Maybe<number> =>
+  maybe(value, notEmpty).map(() => Math.floor(valueAsNumber));
+
 export const WholeGameClock: FC = () => {
   const {
     'games-time': amount, 'games-unit': unitChosen, 'games-added': secondsAdded, chooses, types
@@ -22,11 +25,14 @@ export const WholeGameClock: FC = () => {
   const secondsId = useId();
   const most = clockLimits.most[unitChosen];
 
-  const startsWith = (typed: number): void => {
-    dispatch(limitsMet.timeTyped(unitChosen, typed));
-    types({'games-time': clockLimits.amountTaken(unitChosen, typed)});
+  const startsWith = ({currentTarget}: ChangeEvent<HTMLInputElement>): void => {
+    typedIn(currentTarget).map(typed => {
+      dispatch(limitsMet.timeTyped(unitChosen, typed));
+      types({'games-time': clockLimits.amountTaken(unitChosen, typed)});
+    });
   };
-  const adds = (typed: number): void => {
+  const adds = ({currentTarget}: ChangeEvent<HTMLInputElement>): void => {
+    const typed = typedIn(currentTarget).orElse(0);
     dispatch(limitsMet.addedTyped(typed));
     types({'games-added': clockLimits.secondsAddedTaken(typed)});
   };
@@ -50,14 +56,14 @@ export const WholeGameClock: FC = () => {
             {clockLimits.seconds.map(offered => <option key={offered} value={offered}>{offered}</option>)}
           </select>
         </>
-        : <AmountField label="Each player starts with" value={amount} min={1} max={most} onTyped={startsWith}/>}
+        : <AmountField label="Each player starts with" value={amount} min={1} max={most} onChange={startsWith}/>}
       <label className="off-screen" htmlFor={unitId}>Unit</label>
       <select id={unitId} className={classes.of('clock-field', clockFieldLook)} value={unitChosen}
         onChange={picksUnit}>
         {Object.keys(amountsAtFirst).map(offered => <option key={offered} value={offered}>{offered}</option>)}
       </select>
       <AmountField label="Added after each move" value={secondsAdded} min={0} max={clockLimits.mostSecondsAdded}
-        whenEmptied={0} onTyped={adds}/>
+        onChange={adds}/>
       <span className="muted-ink">seconds</span>
     </p>
     <output className="caption refusal-ink">{maybe(limitsMet.said(limitMet), notEmpty).orElse(enoughSaid)}</output>
