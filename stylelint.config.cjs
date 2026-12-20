@@ -31,6 +31,7 @@ const ownBreakpoints = {
   'src/pages/Demos/Tables/Builds/still-table.css': ['700px'],
   'src/pages/Demos/Runs.css': ['92ch'],
   'src/pages/Demos/Tables/Recipe/TradePath.css': ['592px'],
+  'src/pages/Demos/ZIndexDemo/PileLines.css': ['270px'],
   'src/pages/Home/Home.css': ['688px'],
   'src/pages/Practice/PracticeDrawing.css': ['855px'],
   'src/pages/Practice/presentation/ClassList.css': ['860px'],

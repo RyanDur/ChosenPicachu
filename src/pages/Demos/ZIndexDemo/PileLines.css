@@ -1,4 +1,5 @@
 .pile-lines {
+    container-type: inline-size;
     display: grid;
 
     .lang {
@@ -37,26 +38,28 @@
     }
 
     @media (pointer: coarse) {
-        .lines {
-            grid-template-columns: auto 1fr;
-            row-gap: var(--base-x-2);
-        }
+        @container (width < 27rem) {
+            .lines {
+                grid-template-columns: auto 1fr;
+                row-gap: var(--base-x-2);
+            }
 
-        .line-to-move {
-            row-gap: var(--base-x-0_5);
-        }
+            .line-to-move {
+                row-gap: var(--base-x-0_5);
+            }
 
-        .arrow {
-            grid-column: 1;
-        }
+            .arrow {
+                grid-column: 1;
+            }
 
-        .code-beside-the-arrows {
-            grid-column: 2;
-            grid-row: 1 / span 2;
-        }
+            .code-beside-the-arrows {
+                grid-column: 2;
+                grid-row: 1 / span 2;
+            }
 
-        .past-the-arrows {
-            grid-column: 2;
+            .past-the-arrows {
+                grid-column: 2;
+            }
         }
     }
 }
