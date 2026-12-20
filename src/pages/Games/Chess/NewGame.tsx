@@ -75,11 +75,11 @@ export const NewGame: FC = () => {
         {against === 'friend' && <SaidOnceSignedIn signInFirst="Playing online needs you signed in.">
           {isTooFast ? tooFastSaid : challenges.said(challenge)}
         </SaidOnceSignedIn>}
+        {against === 'friend' && challenges.gameAccepted(challenge).map(id => <> <CarriedLink
+          className="club-linked reachable" to={chessPlaces.toGame(id)}
+          leaving={chessPlaces.leftAtTheBoard}>Go to the game.</CarriedLink></>).orElse(<></>)}
         {against === 'someoneHere' && <KeptWhere/>}
       </output>
-      {against === 'friend' && challenges.gameAccepted(challenge).map(id => <> <CarriedLink
-        className="club-linked reachable" to={chessPlaces.toGame(id)}
-        leaving={chessPlaces.leftAtTheBoard}>Go to the game.</CarriedLink></>).orElse(<></>)}
     </p>
     {against === 'computer' && <StartOnline isHeldBack={isTooFast || starts.isAsking(start)} onStart={asksTheComputer}>
       Start a game</StartOnline>}
