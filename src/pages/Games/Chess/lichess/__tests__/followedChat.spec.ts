@@ -12,7 +12,9 @@ const follows = () => {
   const lichessRequests = requests(minuteOfRest());
   const told: ChatHeard[] = [];
   const followed = followedChat({
-    reads: () => gameChat.read({lichessRequests, lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'}),
+    reads: () => gameChat.read({
+      lichessRequests, lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', leaving: new AbortController().signal
+    }),
     tell: heard => void told.push(heard)
   });
   return {chat, told, followed};

@@ -201,6 +201,20 @@ describe('reading the chat in a second tab', () => {
     expect(await gameChat.says('Lichess did not answer, so earlier lines may be missing.')).toBeVisible();
   });
 
+  test('should keep the new lines when what was asked before the other tab closed answers late', async () => {
+    const {chat, streams, letGo} = await opensASecondTab();
+    await waitFor(() => expect(chat.tokens).toHaveLength(1));
+    letGo();
+    (await streams.live()).sends(lichessGame.full('', {opponent: lichessGame.person}));
+    await chat.answers(2, [line('iris_mori', 'hi'), line('iris_mori', 'good luck')]);
+    await gameChat.says('good luck');
+
+    await chat.answers(1, [line('iris_mori', 'hi')]);
+
+    await gameChat.says('hi');
+    expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi'], ['iris_mori', 'good luck']]);
+  });
+
   test('should show new lines once the other tab is closed', async () => {
     const {chat, streams, letGo} = await opensASecondTab();
     await chat.answers(1, [line('iris_mori', 'hi')]);

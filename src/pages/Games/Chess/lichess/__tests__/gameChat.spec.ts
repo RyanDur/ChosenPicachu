@@ -6,7 +6,7 @@ import {requests} from '../requests';
 const lichess = 'https://lichess.test';
 
 const reads = () => gameChat.read({
-  lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'
+  lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', leaving: new AbortController().signal
 }).value;
 
 const whyNot = async (status: number): Promise<unknown> => {
