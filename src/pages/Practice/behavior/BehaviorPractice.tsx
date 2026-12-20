@@ -224,8 +224,8 @@ export const BehaviorPractice: FC = () =>
       </li>
       <li className="paragraph">The journeys test the shell, because it touches the world. They drive the tables by
         pointer and by key in three browsers, and check the order a reader sees and the move report a screen reader
-        hears. The repository’s rules for journeys set one for
-        them: <a className="signpost" href={repository.file('.claude/rules/journeys.md')}>“Journeys run as a reader who asks for less
+        hears. One of the repository’s rules for
+        journeys reads: <a className="signpost" href={repository.file('.claude/rules/journeys.md')}>“Journeys run as a reader who asks for less
           motion, and none is retried or skipped.”</a>
       </li>
       <li className="paragraph">Every pull request that changes code runs <code className="monospaced">tsc -b</code> <a className="signpost" href={repository.file('.github/workflows/checks.yml')}>before it can merge</a>, and the

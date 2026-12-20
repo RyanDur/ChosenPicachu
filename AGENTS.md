@@ -10,8 +10,8 @@ The rules for a kind of file are in `.claude/rules`, and this file holds what ap
 - `specs.md`: unit and component specs.
 - `journeys.md`: Playwright journeys.
 - `lighthouse.md`: the Lighthouse audits.
-- `styles.md`: style sheets.
-- `markup.md`: elements, the frame, forms, modals and touch targets.
+- `styles.md`: style sheets, motion and touch targets.
+- `markup.md`: elements, the frame, forms, modals and keyboard twins.
 - `components.md`: components, state, refs and props.
 - `modules.md`: modules, types, names, results and formatting.
 - `architecture.md`: where a file goes, and indexes.
