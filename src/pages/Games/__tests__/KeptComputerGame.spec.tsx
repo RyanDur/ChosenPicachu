@@ -1,3 +1,4 @@
+import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
@@ -21,9 +22,10 @@ const opensWith = (game: KeptGame, at: string): void => {
 
 const opensTheDashboardWith = (game: KeptGame): void => opensWith(game, Paths.games);
 
-const opensTheBoardWith = (game: KeptGame): void => {
-  lichessGame.streamsAt(environment.lichessDomain);
+const opensTheBoardWith = (game: KeptGame) => {
+  const streams = lichessGame.streamsAt(environment.lichessDomain);
   opensWith(game, `${Paths.games}?games-board=${game.id}#chess-game`);
+  return streams;
 };
 
 describe('a kept game against the computer', () => {
@@ -95,11 +97,13 @@ describe('the board of a game against the computer', () => {
   });
 
   test('should leave a piece where it is when the player presses it on the computer’s move', async () => {
-    opensTheBoardWith({...asWhite, side: 'black'});
+    const streams = opensTheBoardWith({...asWhite, side: 'black'});
+    (await streams.live()).sends(lichessGame.full('e2e4 e7e5 g1f3 b8c6', {side: 'black'}));
+    await waitFor(async () => expect(await chessBoard.nameOf('c6')).toBe('c6, black knight'));
 
-    await chessBoard.press('g1');
+    await chessBoard.press('b1');
 
-    expect(await chessBoard.nameOf('g1')).toBe('g1, white knight');
+    expect(await chessBoard.nameOf('b1')).toBe('b1, white knight');
   });
 
   test('should offer only the way back to the dashboard from its menu', async () => {
