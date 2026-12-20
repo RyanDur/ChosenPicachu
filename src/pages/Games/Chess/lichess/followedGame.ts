@@ -50,7 +50,7 @@ const goneFor: Partial<Record<HTTPError, GameGone>> = {
 const millisecondsToWait = (drops: number): number =>
   Math.min(longestWaitInMilliseconds, firstWaitInMilliseconds * 2 ** (drops - 1));
 
-const follow = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => void): () => void => {
+const listen = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => void): () => void => {
   const initial: Following = {linesHeard: 0, isOpen: false, drops: 0, opponents: nothing(), ended: false};
   const following = store<Following, FollowingChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
@@ -125,4 +125,4 @@ const follow = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => voi
   };
 };
 
-export const followedGame = {follow};
+export const followedGame = {listen};

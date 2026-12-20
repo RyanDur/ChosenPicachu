@@ -2,7 +2,7 @@ import {starts} from '../starts';
 
 describe('what a start says', () => {
   test('should be what it said before the press when nobody was signed in', () => {
-    const start = starts.reduce(starts.initial, starts.notStarted('signedOut'));
+    const start = starts.reduce(starts.initial, starts.failed('signedOut'));
 
     expect(starts.said(start)).toBe(starts.said(starts.initial));
   });

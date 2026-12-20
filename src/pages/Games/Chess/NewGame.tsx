@@ -44,9 +44,9 @@ export const NewGame: FC = () => {
         if (isStillSignedIn) {
           keep({type: 'computer', level: asked.level, side, id, lastPlayed: Date.now(), moves: []});
         }
-        dispatch(starts.started(id));
+        dispatch(starts.opened(id));
       })
-      .onFailure(why => dispatch(starts.notStarted(why)));
+      .onFailure(why => dispatch(starts.failed(why)));
   };
 
   const goesToTheBoard = useEffectEvent((id: string) => {
@@ -54,7 +54,7 @@ export const NewGame: FC = () => {
   });
 
   useEffect(() => {
-    starts.whenStarted(start, id => goesToTheBoard(id));
+    starts.whenOpened(start, id => goesToTheBoard(id));
   }, [start]);
 
   const signInFirst = <>Lichess’s computer needs you signed in.</>;
