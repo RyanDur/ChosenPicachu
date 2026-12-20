@@ -108,6 +108,78 @@ describe('a player’s games on Lichess', () => {
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 2 moves']);
   });
 
+  test('should follow play in another tab once Lichess has listed it', async () => {
+    const browser = aBrowserHolding(kept);
+    listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
+    opensTheDashboard(browser);
+    await chessDashboard.diagramSaid('The board after 2 moves');
+
+    keptGames.writeTo(browser.tab(), {...kept, moves: local.moves, lastPlayed: Date.now()});
+
+    expect(await chessDashboard.diagramSaid('The board after 3 moves')).toBeVisible();
+    expect((await firstCard()).getByText('Computer to move')).toBeVisible();
+  });
+
+  test('should show a move another tab played while Lichess was asked', async () => {
+    const browser = aBrowserHolding(kept);
+    const {sent, lets} = listedGames.areHeldAt(lichess, {going: [
+      listedGames.going({id: kept.id, fen: afterTwoMoves}), listedGames.going({id: 'another1', fen: afterOneMove})
+    ]});
+    opensTheDashboard(browser);
+    await waitFor(() => expect(sent).toHaveLength(1));
+    keptGames.writeTo(browser.tab(), {...kept, moves: local.moves, lastPlayed: Date.now()});
+
+    lets.answer();
+
+    await chessDashboard.diagramSaid('The board after 1 move');
+    expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move', 'The board after 3 moves']);
+  });
+
+  test('should offer no Remove on a game another tab started once Lichess has answered', async () => {
+    const browser = aBrowserHolding(local);
+    listedGames.areAt(lichess, {});
+    opensTheDashboard(browser);
+    await waitFor(() => expect(chessDashboard.heard()).not.toContain('Asking Lichess for your games.'));
+
+    keptGames.writeTo(browser.tab(), {...kept, lastPlayed: Date.now()});
+
+    await chessDashboard.diagramSaid('A board set up for a new game');
+    const [startedElsewhere, forTwoPlayers] = await chessDashboard.cards('Your boards');
+    expect(within(startedElsewhere).queryByRole('button', {name: 'Remove'})).toBeNull();
+    expect(within(forTwoPlayers).getByRole('button', {name: 'Remove'})).toBeVisible();
+  });
+
+  test('should move to the finished games when another tab ends it', async () => {
+    const browser = aBrowserHolding(kept);
+    listedGames.areAt(lichess, {going: [
+      listedGames.going({id: kept.id, fen: afterTwoMoves}), listedGames.going({id: 'another1', fen: afterOneMove})
+    ]});
+    opensTheDashboard(browser);
+    await chessDashboard.diagramSaid('The board after 2 moves');
+
+    keptGames.writeTo(browser.tab(), {
+      ...kept, moves: local.moves, ending: {type: 'resigned', side: 'white'}, lastPlayed: Date.now()
+    });
+
+    await chessDashboard.diagramSaid('The board after 3 moves');
+    expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move', 'The board after 3 moves']);
+    const [, ended] = await chessDashboard.cards('Your boards');
+    expect(within(ended).getByText('You resigned. The computer wins.')).toBeVisible();
+    expect(within(ended).getByRole('link', {name: 'Replay'})).toBeVisible();
+  });
+
+  test('should still offer no Remove once another tab has played on', async () => {
+    const browser = aBrowserHolding(kept);
+    listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
+    opensTheDashboard(browser);
+    await chessDashboard.diagramSaid('The board after 2 moves');
+
+    keptGames.writeTo(browser.tab(), {...kept, moves: local.moves, lastPlayed: Date.now()});
+
+    await chessDashboard.diagramSaid('The board after 3 moves');
+    expect((await firstCard()).queryByRole('button', {name: 'Remove'})).toBeNull();
+  });
+
   test('should offer no Remove', async () => {
     listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
 

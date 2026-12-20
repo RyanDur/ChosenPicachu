@@ -1,8 +1,8 @@
 import {useContext} from 'react';
-import {has, maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {PlayersTimeLeft} from '../clock';
-import {GameKind} from '../kept';
+import {GameKind, useKeptGames} from '../kept';
 import {GameGoing, GamesListed, noneListed} from '../lichess';
 import {StillBoard} from '../model';
 import {TheOnlineGames} from './theOnlineGames';
@@ -11,6 +11,8 @@ type OnlineGame = StillBoard & {
   readonly kind: Extract<GameKind, {type: 'computer'}>;
   readonly playersTimeLeft?: PlayersTimeLeft;
 };
+
+type Listed = {readonly games: GamesListed; readonly askedAt: number};
 
 type Online = GamesListed & {
   readonly said: string;
@@ -30,9 +32,15 @@ const asIn = (
 
 export const useOnlineGames = (): Online => {
   const online = useContext(TheOnlineGames);
-  const {going, finished} = unions.someCaseOf(online, 'type', {
-    listed: ({games}): GamesListed => games
-  }).orElse(noneListed);
+  const {yours} = useKeptGames();
+  const {games, askedAt} = unions.someCaseOf(online, 'type', {
+    listed: (answer): Listed => answer
+  }).orElse({games: noneListed, askedAt: Infinity});
+  const isListed = (id: string): boolean => [...games.going, ...games.finished].some(game => game.id === id);
+  const wasPlayedSince = (id: string): boolean => yours.some(kept => kept.id === id && kept.lastPlayed > askedAt);
+  const isUpToDate = ({id}: {readonly id: string}): boolean => not(wasPlayedSince(id));
+  const going = games.going.filter(isUpToDate);
+  const finished = games.finished.filter(isUpToDate);
   const gameOn = (id: string): Maybe<OnlineGame> => maybe(going.find(game => game.id === id))
     .map(game => asIn(game, nothing()))
     .or(() => maybe(finished.find(game => game.id === id)).map(game => asIn(game, some(game.ending))));
@@ -46,7 +54,7 @@ export const useOnlineGames = (): Online => {
       notListed: ({why}): string => missingSaid[why]
     }),
     haveArrived: online.type === 'listed',
-    mayBeListed: (id, {type}) => gameOn(id).map(() => true).orElse(isAsking && type === 'computer'),
+    mayBeListed: (id, {type}) => isListed(id) || type === 'computer' && (isAsking || wasPlayedSince(id)),
     gameOn
   };
 };
