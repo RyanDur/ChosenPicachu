@@ -17,7 +17,7 @@ const tags = (kind: GameKind): readonly string[] => unions.caseOf(kind, 'type', 
 
 const toMove = (kind: GameKind, turn: Side): string => unions.caseOf(kind, 'type', {
   local: (): string => `${pieces.sideNamed(turn)} to move`,
-  computer: ({side}): string => side === turn ? 'your move' : 'Computer to move'
+  computer: ({side}): string => side === turn ? 'Your move' : 'Computer to move'
 });
 
 const removalAsked = (kind: GameKind): string => unions.caseOf(kind, 'type', {

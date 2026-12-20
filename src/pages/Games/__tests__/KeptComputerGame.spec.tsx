@@ -43,7 +43,7 @@ describe('a kept game against the computer', () => {
   test('should say it is the player’s move', async () => {
     opensTheDashboardWith(asWhite);
 
-    expect(await chessDashboard.says('your move')).toBeVisible();
+    expect(await chessDashboard.says('Your move')).toBeVisible();
   });
 
   test('should say it is the computer’s move', async () => {
