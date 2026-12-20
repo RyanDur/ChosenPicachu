@@ -61,7 +61,7 @@
     grid-column: 32 / span 10;
     display: grid;
     place-content: center;
-    padding: var(--base-x-0_5) var(--base-x-1_75);
+    padding: var(--base-x-0_5) var(--base-x-0_75);
   }
 
   .new-game-choice:disabled {
@@ -70,7 +70,20 @@
     .pill { cursor: default; }
   }
 
-  @media (--phone-upright) {
+  @media (pointer: coarse) {
+    > .board-diagram {
+      grid-row-end: span 4;
+      align-self: start;
+    }
+
+    .new-game-players { grid-column: 2 / span 20; }
+
+    .new-game-where { grid-column: 22 / span 20; }
+
+    .new-game-level { grid-column: 2 / span 40; }
+  }
+
+  @container dashboard-part (width <= 690px) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
