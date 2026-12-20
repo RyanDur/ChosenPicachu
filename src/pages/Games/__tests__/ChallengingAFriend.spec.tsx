@@ -31,8 +31,8 @@ const signedInAt = async (address: string): Promise<void> => {
   visitsAgain(address);
 };
 
-const signedInWhileFollowing = async (friend: string): Promise<void> => {
-  followedPlayers.areAt([followedPlayers.someone(friend)]);
+const signedInWhileFollowing = async (friend: string, ...others: readonly string[]): Promise<void> => {
+  followedPlayers.areAt([friend, ...others].map(name => followedPlayers.someone(name)));
   followedPlayers.areAround({});
   followedPlayers.playedAt({});
   await signedInOnline();
@@ -413,6 +413,49 @@ describe('the names in the player’s list, on the New game card', () => {
     await newGame.challenges();
 
     await waitFor(() => expect(asked).toHaveLength(1));
+  });
+});
+
+describe('challenging a friend from the Friends tab', () => {
+  beforeEach(() => {
+    followedPlayers.areAt([followedPlayers.someone('iris_mori'), followedPlayers.someone('tom_vale')]);
+    followedPlayers.areAround({});
+    followedPlayers.playedAt({});
+  });
+
+  test('should open the New game card for two players online, with that friend', async () => {
+    await signedInAt(`${friendsTab.address}&games-friends-search=iri&games-players=1&games-color=black`);
+
+    await friendsTab.challenges('iris_mori');
+
+    expect(await newGame.friendField()).toHaveValue('iris_mori');
+    expect(signIn.address())
+      .toBe(`${Paths.games}?games-color=black&games-where=online&games-friend=iris_mori#chess-play`);
+  });
+
+  test('should take news of a challenge that is over off the card', async () => {
+    lichessChallenge.refusedAt(lichess, 400);
+    await signedInWhileFollowing('tom_vale', 'iris_mori');
+    await newGame.forFriend('tom_vale');
+    await newGame.challenges();
+    await newGame.says('tom_vale is not accepting challenges.');
+    await friendsTab.opens('Friends');
+
+    await friendsTab.challenges('iris_mori');
+
+    expect(await newGame.friendField()).toHaveValue('iris_mori');
+    expect(await newGame.said()).toBe('');
+  });
+
+  test('should leave a challenge to someone else waiting, and say so', async () => {
+    const {body} = await isWaitingFor('tom_vale');
+    await friendsTab.opens('Friends');
+
+    await friendsTab.challenges('iris_mori');
+
+    expect(await newGame.friendField()).toHaveValue('iris_mori');
+    expect(await newGame.says('Sent to tom_vale. Waiting for them.')).toBeVisible();
+    expect(body.isLetGo()).toBe(false);
   });
 });
 

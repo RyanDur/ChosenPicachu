@@ -1,5 +1,6 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
+import {ChallengeCell} from './ChallengeCell';
 import {FoundPlayers} from './FoundPlayers';
 import {LastPlayedCell} from './LastPlayedCell';
 import {NowCell} from './NowCell';
@@ -20,7 +21,7 @@ export const FriendsTable: FC<FriendsTableProps> = ({headedBy}) => {
           <th scope="col" className={headLook}>now</th>
           <th scope="col" className={headLook}>rapid</th>
           <th scope="col" className={headLook}>last played</th>
-          {has(found) && <th scope="col" className={headLook}><span className="off-screen">what you can do</span></th>}
+          <th scope="col" className={headLook}><span className="off-screen">what you can do</span></th>
         </tr>
       </thead>
       <tbody className="club-ruled-between">
@@ -29,7 +30,7 @@ export const FriendsTable: FC<FriendsTableProps> = ({headedBy}) => {
           <NowCell friend={friend.name}/>
           <RatingCell friend={friend.name}/>
           <LastPlayedCell friend={friend.name}/>
-          {has(found) && <td className="friend-cell"/>}
+          <ChallengeCell friend={friend.name}/>
         </tr>)}
       </tbody>
       {has(found) && <FoundPlayers/>}

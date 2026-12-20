@@ -98,8 +98,18 @@ const askedFrom = (page: Page): readonly string[] => {
   return asked;
 };
 
+// the lines Lichess's keepAliveStream sends, the challenge first, all at once since a route answers in one piece
+const acceptsAChallenge = async (context: BrowserContext): Promise<void> => {
+  await context.route(`**/lichess/api/challenge/${person.name}`, route => route.fulfill({
+    contentType: 'application/x-ndjson',
+    body: openLines.lineFor({id: firstGame, status: 'created', rated: false, color: 'white', finalColor: 'white'}) +
+      openLines.lineFor({done: 'accepted'})
+  }));
+};
+
 export const standInGames = {
   askedFrom,
+  acceptsAChallenge,
   listsOneGoing,
   listsOneFinished,
   address: `games/?games-board=${firstGame}#chess-game`,

@@ -123,6 +123,28 @@ describe('the game a challenge opens', () => {
   });
 });
 
+describe('a challenge when the player chooses a friend from their list', () => {
+  const chosen = (challenge: Challenge) => challenges.reduce(challenge, challenges.friendChosen());
+
+  test('should still say Lichess is being asked, and hear its answer', () => {
+    expect(challenges.said(challenges.reduce(chosen(asked), challenges.heard({type: 'waiting', id: 'game0001'}))))
+      .toBe('Sent to iris_mori. Waiting for them.');
+  });
+
+  test('should still wait for them', () => {
+    expect(challenges.said(chosen(waiting))).toBe('Sent to iris_mori. Waiting for them.');
+  });
+
+  test('should keep the game they accepted', () => {
+    expect(challenges.gameAccepted(chosen(after({type: 'accepted', id: 'game0001'}))).orElse('none'))
+      .toBe('game0001');
+  });
+
+  test('should say nothing of one that is over', () => {
+    expect(challenges.said(chosen(after({type: 'declined'})))).toBe('');
+  });
+});
+
 describe('a challenge with no friend chosen', () => {
   const unnamed = challenges.reduce(waiting, challenges.friendNotChosen());
 

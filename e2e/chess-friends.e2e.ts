@@ -1,6 +1,8 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, friendsTab, playerSeat, standInFriends, standInGames, standInLichess} from './__test_support';
+import {
+  chessDashboard, chessGame, friendsTab, playerSeat, standInFriends, standInGames, standInLichess
+} from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
@@ -98,4 +100,29 @@ test('a player edits the middle of a search and keeps their place in it', async 
 
   await expect(friendsTab.field(page)).toHaveValue('iris_mori');
   await expect(friendsTab.says(page, 'Showing 1 to 3 of 3 in your list that match.')).toBeVisible();
+});
+
+test('a player goes from a friend to a new game with them filled in', async ({page, context}) => {
+  await standInFriends.follows(context, standInFriends.manyOf(3));
+  await friendsTab.opensSignedIn(page);
+
+  await friendsTab.challenge(page, 'iris_mori').press('Enter');
+
+  await expect(chessDashboard.playHeading(page)).toBeFocused();
+  await expect(chessDashboard.where(page, 'online')).toBeChecked();
+  await expect(chessDashboard.friend(page)).toHaveValue('iris_mori');
+});
+
+test('a player whose friend accepts goes on to the game with them', async ({page, context}) => {
+  await standInFriends.follows(context, standInFriends.manyOf(3));
+  await standInGames.opensFor(context, {opponent: 'person'});
+  await standInGames.acceptsAChallenge(context);
+  await friendsTab.opensSignedIn(page);
+  await friendsTab.challenge(page, 'iris_mori').click();
+  await chessDashboard.challenges(page);
+  await expect(chessDashboard.saidOfTheChallenge(page)).toContainText('Sent to iris_mori. They accepted.');
+
+  await chessDashboard.goesToTheGame(page);
+
+  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
 });
