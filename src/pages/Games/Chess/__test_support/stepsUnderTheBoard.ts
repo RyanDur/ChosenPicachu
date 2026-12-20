@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {computeAccessibleName} from 'dom-accessibility-api';
 
 const name = 'Step through the game';
 
@@ -7,8 +8,8 @@ const steps = async (): Promise<HTMLElement> => screen.findByRole('group', {name
 
 const button = async (named: string): Promise<HTMLElement> => within(await steps()).findByRole('button', {name: named});
 
-const buttonNames = async (): Promise<(string | null)[]> =>
-  within(await steps()).getAllByRole('button').map(found => found.getAttribute('aria-label') ?? found.textContent);
+const buttonNames = async (): Promise<string[]> =>
+  within(await steps()).getAllByRole('button').map(found => computeAccessibleName(found));
 
 export const stepsUnderTheBoard = {
   button,
