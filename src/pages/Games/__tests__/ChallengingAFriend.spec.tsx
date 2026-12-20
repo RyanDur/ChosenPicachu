@@ -5,6 +5,7 @@ import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {clockMenu} from '../Chess/__test_support/clockMenu';
 import {friendsTab} from '../Chess/__test_support/friendsTab';
 import {newGame} from '../Chess/__test_support/newGame';
@@ -12,6 +13,7 @@ import {followedPlayers} from '../Chess/lichess/__test_support/followedPlayers';
 import {lichessChallenge} from '../Chess/lichess/__test_support/lichessChallenge';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {keptGames} from '../Chess/kept';
 
 const lichess = environment.lichessDomain;
 
@@ -433,10 +435,18 @@ describe('a challenge that waits for a friend', () => {
   });
 
   test('should be let go when the player opens a board', async () => {
-    const {body} = await isWaitingFor();
-    await newGame.local();
+    const answer = lichessChallenge.answersAt(lichess);
+    const {page, closes, visitsAgain} = await signIn.signsIn(true);
+    keptGames.writeTo(page, {type: 'local', id: 'kept', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]});
+    closes();
+    visitsAgain(online);
+    await newGame.forFriend('iris_mori');
+    await newGame.challenges();
+    const body = await answer();
+    body.sends(lichessChallenge.sent);
+    await newGame.says('Sent to iris_mori. Waiting for them.');
 
-    await newGame.startsHere();
+    await chessDashboard.continuesTheFirst();
 
     await chessBoard.gameFound();
     await waitFor(() => expect(body.isLetGo()).toBe(true));
