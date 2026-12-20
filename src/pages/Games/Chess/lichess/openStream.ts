@@ -35,13 +35,21 @@ type Connection =
 
 const initial: Connection = {type: 'opening', drops: 0};
 
-const reduce = (connection: Connection, change: OpenStreamChange): Connection =>
-  connection.type === 'finished' ? connection : unions.caseOf(change, 'type', {
-    lineHeard: (): Connection => connection.type === 'settled' ? {type: 'settled', drops: 0} : connection,
-    settled: (): Connection => ({type: 'settled', drops: connection.drops}),
-    dropped: (): Connection => ({type: 'opening', drops: connection.drops + 1}),
+const reduce = (connection: Connection, change: OpenStreamChange): Connection => unions.caseOf(connection, 'type', {
+  opening: ({drops}): Connection => unions.caseOf(change, 'type', {
+    lineHeard: (): Connection => connection,
+    settled: (): Connection => ({type: 'settled', drops}),
+    dropped: (): Connection => ({type: 'opening', drops: drops + 1}),
     finished: (): Connection => ({type: 'finished'})
-  });
+  }),
+  settled: ({drops}): Connection => unions.caseOf(change, 'type', {
+    lineHeard: (): Connection => ({type: 'settled', drops: 0}),
+    settled: (): Connection => connection,
+    dropped: (): Connection => ({type: 'opening', drops: drops + 1}),
+    finished: (): Connection => ({type: 'finished'})
+  }),
+  finished: (): Connection => connection
+});
 
 // Lichess sends an empty line about every seven seconds, "to prevent the client and proxies from closing the stream"
 const silenceInMilliseconds = 20_000;
@@ -58,7 +66,13 @@ const listen = <Refusal>(
 ): OpenStream => {
   const stream = store<Connection, OpenStreamChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
-  const isFinished = (): boolean => stream.state.type === 'finished';
+  const isFinished = (): boolean =>
+    unions.someCaseOf(stream.state, 'type', {finished: (): boolean => true}).orElse(false);
+  const answers: Record<Heard, () => void> = {
+    settles: () => stream.dispatch(openStreamChange.settled()),
+    'goes on': () => undefined,
+    ends: () => stream.dispatch(openStreamChange.finished())
+  };
 
   const letsGo = (): void => {
     stream.dispatch(openStreamChange.finished());
@@ -96,9 +110,7 @@ const listen = <Refusal>(
       if (isFinished()) return;
       stream.dispatch(openStreamChange.lineHeard());
       heard();
-      const answer = hears(line);
-      if (answer === 'settles') stream.dispatch(openStreamChange.settled());
-      if (answer === 'ends') stream.dispatch(openStreamChange.finished());
+      answers[hears(line)]();
     }, {...bearing(token), signal})
       .onSuccess(() => dropped(HTTPError.NETWORK_ERROR))
       .onFailure(dropped);
