@@ -287,4 +287,22 @@ describe('a draw that nobody agreed', () => {
 
     expect(await chessBoard.resultSaid('The game is a draw.')).toBeVisible();
   });
+
+  test('should not be said to be agreed when the move of the player who offered brought it', async () => {
+    const {stream} = await opensTheBoard();
+    stream.sends(lichessGame.offersADraw(oneMoveEach, 'white'));
+    await chessBoard.resultSaid('You offered a draw. Waiting for them. Your move. You play white.');
+
+    stream.sends(lichessGame.offersADraw(afterTheKnight, 'white', 'draw'));
+
+    expect(await chessBoard.resultSaid('The game is a draw.')).toBeVisible();
+  });
+
+  test('should not be said to be agreed when no offer stood', async () => {
+    const {stream} = await opensTheBoard();
+
+    stream.sends(lichessGame.state(oneMoveEach, 'draw'));
+
+    expect(await chessBoard.resultSaid('The game is a draw.')).toBeVisible();
+  });
 });
