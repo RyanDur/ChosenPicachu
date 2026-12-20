@@ -1,7 +1,8 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
-import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
+import {listings} from '@pages/Demos/Recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/Recipe';
 import {connectionChoice} from './connection-choice';
 import {labeledLines} from '@pages/Demos/__test_support';
 
@@ -75,6 +76,7 @@ export const openASocket = {
   followInHeldTrades: async (link: string): Promise<void> =>
     userEvent.click(within(await theHeldTrades()).getByRole('link', {name: link})),
   heldTrades: theHeldTrades,
-  heldTradesSamples: async (): Promise<HTMLElement[]> => explanation.samplesIn(await theHeldTrades()),
+  heldTradesSteps: async (): Promise<string[][]> =>
+    listings.steps(listings.headed(await theHeldTrades(), listingHeadings.script)),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit())
 };

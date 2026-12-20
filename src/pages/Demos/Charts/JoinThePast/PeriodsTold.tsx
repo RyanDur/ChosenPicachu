@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {carve, lines, Snippet} from '../../Recipe';
+import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, Piece, PieceCode, PieceNote} from '../../Recipe';
 import periodSource from '@pages/Demos/Market/periods.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
@@ -10,17 +10,31 @@ export const PeriodsTold: FC = () => <section aria-labelledby={periodsToldHeadin
   <p className="paragraph">A trader watching the last few minutes and one reading the whole week are asking different
     questions. The trader <DemoLink to={chartsBook.address(chartsBook.theWorkspace)}>picks the period</DemoLink>, and
     everything on the chart follows it.</p>
-  <p className="paragraph">Each period has a length of time and a bucket length for a candle. The chart keeps the
-    candles that opened within the period’s length of the newest one, so it holds at most the length divided by the
-    bucket. The hour has candles of a minute, at most 60 of them. The day has candles of an hour, at most 24 of them.
-    The week has candles of six hours, at most 28 of them.</p>
-  <p className="paragraph">Choosing a period fetches the past again at that period’s candle size.</p>
-  <Snippet label="TS" lines={[
-    ...carve.unit(periodSource, 'const lengthsByPeriod'), lines.blank,
-    ...carve.unit(periodSource, 'type Lengths'), lines.blank,
-    ...carve.unit(periodSource, 'const perPeriod'), lines.blank,
-    ...carve.unit(periodSource, 'const bucketMilliseconds'), lines.blank,
-    ...carve.unit(periodSource, 'type Opened'), lines.blank,
-    ...carve.unit(periodSource, 'const lastOf')
-  ]}/>
+  <AnnotatedListing heading={listingHeadings.script}>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(periodSource, 'const lengthsByPeriod'), lines.blank,
+        ...carve.unit(periodSource, 'type Lengths'), lines.blank,
+        ...carve.unit(periodSource, 'const perPeriod'), lines.blank,
+        ...carve.unit(periodSource, 'const bucketSeconds'), lines.blank,
+        ...carve.unit(periodSource, 'const lengthMilliseconds'), lines.blank,
+        ...carve.unit(periodSource, 'const bucketMilliseconds')
+      ]}/></PieceCode>
+      <PieceNote when="Runs once, when the page’s script starts.">Each period has a length of time and a bucket length
+        for a candle. The hour has candles of a minute, the day candles of an hour, and the week candles of six hours.
+        Choosing a period fetches the past again at that period’s candle size. <code
+        className="monospaced">perPeriod</code> makes one list from the table for each thing the rest of the code asks:
+        the bucket in seconds for the exchange, the bucket in milliseconds for the charts, and the period’s length for
+        both.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(periodSource, 'type Opened'), lines.blank,
+        ...carve.unit(periodSource, 'const lastOf')
+      ]}/></PieceCode>
+      <PieceNote when="Runs each time a chart works out its candles.">The chart keeps the candles that opened within
+        the period’s length of the newest one, so it holds at most the length divided by the bucket: 60 for the hour,
+        24 for the day and 28 for the week.</PieceNote>
+    </Piece>
+  </AnnotatedListing>
 </section>;

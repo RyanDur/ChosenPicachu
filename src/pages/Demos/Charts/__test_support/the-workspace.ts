@@ -2,6 +2,7 @@ import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type {SessionEntries} from '@transport';
 import {listings} from '@pages/Demos/Recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/Recipe';
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The workspace'});
 
@@ -56,7 +57,13 @@ const theDeskWindow = async (): Promise<HTMLElement> => within(await thePart()).
   name: 'The desk · press +, press ×, drag a grip, or focus a chart and press an arrow key'
 });
 
+const theAxesTelling = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Label the prices and the time'});
+
 export const theWorkspacePart = {
+  axesSteps: async (): Promise<string[][]> =>
+    listings.steps(listings.headed(await theAxesTelling(), listingHeadings.script)),
+  axesStyleSteps: async (): Promise<string[][]> =>
+    listings.steps(listings.headed(await theAxesTelling(), listingHeadings.styleSheet)),
   followTheDeskLink,
   followInListing: async (link: string): Promise<void> =>
     userEvent.click(within(await scriptListing()).getByRole('link', {name: link})),

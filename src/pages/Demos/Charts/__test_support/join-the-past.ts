@@ -1,7 +1,8 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
-import {explanation, listings} from '@pages/Demos/Recipe/__test_support';
+import {listings} from '@pages/Demos/Recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/Recipe';
 import {connectionChoice} from './connection-choice';
 import {labeledLines} from '@pages/Demos/__test_support';
 
@@ -45,5 +46,6 @@ export const joinThePast = {
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
   periodsTold: thePeriodsTold,
-  periodsToldSamples: async (): Promise<HTMLElement[]> => explanation.samplesIn(await thePeriodsTold())
+  periodsToldSteps: async (): Promise<string[][]> =>
+    listings.steps(listings.headed(await thePeriodsTold(), listingHeadings.script))
 };

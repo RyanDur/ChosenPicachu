@@ -20,9 +20,9 @@ import {CopyDeskLink} from './CopyDeskLink';
 import {useDeskLink} from './useDeskLink';
 import {deskExhibit} from './desk-exhibit';
 import {DeskListing} from './DeskListing';
+import {DeskWorkingCode} from './DeskWorkingCode';
 import {LabelThePrices} from './LabelThePrices';
 import {TheSameAxes} from './TheSameAxes';
-import {WorkingCode} from '../Recipe';
 import '../Tutorials.css';
 import '@pages/Demos/LittleWindow.css';
 import './TheWorkspace.css';
@@ -89,13 +89,7 @@ export const TheWorkspace: FC = () => {
           <ExhibitFoot><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</ExhibitFoot>
         </Exhibit>
         <DeskListing/>
-        <WorkingCode paths={[
-          'src/pages/Demos/Charts/desk.ts',
-          'src/pages/Demos/Charts/useDesk.ts',
-          'src/pages/Demos/Charts/PeriodMenu.tsx',
-          'src/pages/Demos/Charts/ChartDesk.tsx',
-          'src/pages/Demos/Charts/useChartTravel.ts'
-        ]}/>
+        <DeskWorkingCode/>
         <LabelThePrices/>
         <TheSameAxes/>
       </section>

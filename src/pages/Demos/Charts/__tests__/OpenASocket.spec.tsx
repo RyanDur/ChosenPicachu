@@ -338,10 +338,17 @@ describe('the open a socket part', () => {
     expect(await openASocket.heldTrades()).toBeVisible();
   });
 
-  test('shows the code that holds the trades and hands them to the store', async () => {
+  test('says under each piece of the code that holds the trades what it means, and when it runs', async () => {
     render(<TestApp at={theSocketPage}/>);
 
-    expect(await openASocket.heldTradesSamples()).toHaveLength(1);
+    expect(await openASocket.heldTradesSteps()).toEqual([
+      ['How long a trade waits',
+        'hold runs on every trade that passes the checks. deliver runs once for each batch.'],
+      ['How the last batch goes', 'handOver runs when 1,500 trades are held, and when the feed closes on its own. '
+        + 'discard runs when the reader leaves the demos.'],
+      ['The store changes only when it’s sent an action, a record of what happened, here tradesArrived with the batch',
+        'Runs each time a batch reaches the store.']
+    ]);
   });
 
   test('sends the reader to the Tables part that teaches the store', async () => {
@@ -384,7 +391,8 @@ describe('the open a socket part', () => {
       ['Market/coinbase.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbase.ts'],
       ['Market/exchange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
       ['Market/frameBatch.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/frameBatch.ts'],
-      ['Market/live-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts']
+      ['Market/live-trades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/live-trades.ts'],
+      ['Market/marketSlice.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketSlice.ts']
     ]);
   });
 });

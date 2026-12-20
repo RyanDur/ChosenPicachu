@@ -1,0 +1,19 @@
+import {FC} from 'react';
+import {WorkingCode} from '../Recipe';
+import deskPath from './desk.ts?path';
+import useDeskPath from './useDesk.ts?path';
+import periodMenuPath from './PeriodMenu.tsx?path';
+import chartDeskPath from './ChartDesk.tsx?path';
+import useChartTravelPath from './useChartTravel.ts?path';
+import axisExtentPath from './Axes/axisExtent.ts?path';
+import chartAxesPath from './Axes/ChartAxes.ts?path';
+import useChartAxesPath from './Axes/useChartAxes.ts?path';
+import axesPath from './Axes/Axes.tsx?path';
+import axesCssPath from './Axes/Axes.css?path';
+import priceChartPath from './PriceChart/PriceChart.tsx?path';
+import candlesPath from './Candles/Candles.tsx?path';
+
+export const DeskWorkingCode: FC = () => <WorkingCode paths={[
+  deskPath, useDeskPath, periodMenuPath, chartDeskPath, useChartTravelPath, axisExtentPath, chartAxesPath,
+  useChartAxesPath, axesPath, axesCssPath, priceChartPath, candlesPath
+]}/>;

@@ -25,7 +25,14 @@ describe('the workspace part', () => {
       ['Charts/useDesk.ts', repository.file('src/pages/Demos/Charts/useDesk.ts')],
       ['Charts/PeriodMenu.tsx', repository.file('src/pages/Demos/Charts/PeriodMenu.tsx')],
       ['Charts/ChartDesk.tsx', repository.file('src/pages/Demos/Charts/ChartDesk.tsx')],
-      ['Charts/useChartTravel.ts', repository.file('src/pages/Demos/Charts/useChartTravel.ts')]
+      ['Charts/useChartTravel.ts', repository.file('src/pages/Demos/Charts/useChartTravel.ts')],
+      ['Axes/axisExtent.ts', repository.file('src/pages/Demos/Charts/Axes/axisExtent.ts')],
+      ['Axes/ChartAxes.ts', repository.file('src/pages/Demos/Charts/Axes/ChartAxes.ts')],
+      ['Axes/useChartAxes.ts', repository.file('src/pages/Demos/Charts/Axes/useChartAxes.ts')],
+      ['Axes/Axes.tsx', repository.file('src/pages/Demos/Charts/Axes/Axes.tsx')],
+      ['Axes/Axes.css', repository.file('src/pages/Demos/Charts/Axes/Axes.css')],
+      ['PriceChart/PriceChart.tsx', repository.file('src/pages/Demos/Charts/PriceChart/PriceChart.tsx')],
+      ['Candles/Candles.tsx', repository.file('src/pages/Demos/Charts/Candles/Candles.tsx')]
     ]);
   });
 
@@ -445,6 +452,24 @@ describe('the live charts’ axes', () => {
     render(<TestApp at={theWorkspacePage}/>);
 
     expect(await screen.findByRole('region', {name: 'Label the prices and the time'})).toBeInTheDocument();
+  });
+
+  test('should say under each piece of the axes’ script what it means, and when it runs', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    expect(await theWorkspacePart.axesSteps()).toEqual([
+      ['What there is to label', 'Runs each time the chart is drawn.'],
+      ['How the chart tells Axes what to label', 'Runs each time the chart is drawn.'],
+      ['What Axes writes', 'Runs each time the chart is drawn.']
+    ]);
+  });
+
+  test('should say under the axes’ style sheet what it means, and when it applies', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    expect(await theWorkspacePart.axesStyleSteps()).toEqual([
+      ['The stage becomes a grid only when it holds price labels', 'Applies while the stage holds price labels.']
+    ]);
   });
 
   test('should name the candles’ telling as a part of the page, by its heading', async () => {
