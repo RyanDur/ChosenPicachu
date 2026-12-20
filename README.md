@@ -50,10 +50,10 @@ npm run ssr
 
 Once it prints `stub ready on 4520`, open http://localhost:4520/ChosenPicachu/demos/accordions/ and view the page source. The text of every accordion is in the HTML the server sent, before any script runs.
 
-To run the Accordions journeys against it, set `STAGE_RENDER=on`. Playwright then builds and starts it by itself. Every pull request that changes code runs all the journeys this way in Chromium.
+To run the Accordions journeys against the server-rendered site, stop `npm run ssr` first, since both build into `build-ssr/`. Then set `STAGE_RENDER=on`, and Playwright builds the site and starts it by itself. Every pull request that changes code runs all the journeys this way in Chromium.
 
 ```shell
-STAGE_RENDER=on STAGE_PORT=4520 npx playwright test e2e/accordions.e2e.ts e2e/accordions-measured.e2e.ts e2e/accordion-parts.e2e.ts
+STAGE_RENDER=on npx playwright test e2e/accordions.e2e.ts e2e/accordions-measured.e2e.ts e2e/accordion-parts.e2e.ts
 ```
 
 ## Checks
