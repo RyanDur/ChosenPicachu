@@ -79,6 +79,7 @@ export const newGame = {
     await userEvent.clear(await friendField());
     await userEvent.type(await friendField(), name);
   },
+  leavesTheFriendField: (): Promise<void> => userEvent.tab(),
   challengeButton,
   challenges: async (): Promise<void> => userEvent.click(await challengeButton()),
   gameLinkIfAny: (): HTMLElement | null => screen.queryByRole('link', {name: 'Go to the game.'}),

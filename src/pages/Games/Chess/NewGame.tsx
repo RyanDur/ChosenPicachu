@@ -9,6 +9,7 @@ import {FriendField} from './FriendField';
 import {KeptWhere} from './KeptWhere';
 import {ColorAsked} from './lichess';
 import {useNewGameClock} from './newGameClock';
+import {useNewGameFriend} from './newGameFriend';
 import {SaidOnceSignedIn} from './SaidOnceSignedIn';
 import {StartHere} from './StartHere';
 import {StartOnline} from './StartOnline';
@@ -34,8 +35,9 @@ const tooFastSaid = 'The clock is too fast for an online game. Open Clock to cha
 
 export const NewGame: FC = () => {
   const {
-    against, players, where, friend, level, color, forPlayers, playedAt, atLevel, playing
+    against, players, where, level, color, forPlayers, playedAt, atLevel, playing
   } = useNewGame();
+  const {friend} = useNewGameFriend();
   const {start, asksFor} = useComputerGame();
   const {challenge, sends, choosesAnotherGame} = useChallenge();
   const {clock} = useNewGameClock();
