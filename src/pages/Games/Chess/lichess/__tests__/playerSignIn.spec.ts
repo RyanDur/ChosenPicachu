@@ -38,6 +38,28 @@ describe('playing a move with nobody signed in', () => {
   });
 });
 
+describe('saying a line in a game', () => {
+  const line = {lichess, id: 'Xe0KZgVJ', words: 'good luck'};
+
+  test('should say nobody is signed in when nobody is', async () => {
+    const said = await playerSignIn(freshBrowser().tab()).saysInTheGame(line).value;
+
+    expect(said.either(() => 'said', why => why)).toBe('signedOut');
+  });
+
+  test('should sign the player out when Lichess no longer takes the sign-in', async () => {
+    const browser = freshBrowser();
+    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    const signIn = playerSignIn(browser.tab());
+    server.use(http.post(`${lichess}/api/board/game/:id/chat`, () => new HttpResponse(null, {status: 401})));
+
+    const said = await signIn.saysInTheGame(line).value;
+
+    expect(said.either(() => 'said', why => why)).toBe('signInEnded');
+    expect(signIn.now().type).toBe('signedOut');
+  });
+});
+
 describe('listing games when Lichess refuses a sign-in and another tab has signed in since', () => {
   const listedAfterSigningInAs = async (name: string) => {
     const browser = freshBrowser();

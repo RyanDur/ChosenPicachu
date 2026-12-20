@@ -9,7 +9,8 @@ import {WhyNotListed} from './gamesMissingFor';
 import {GamesListed} from './gamesOnLichess';
 import {KeptSignIn} from './keptSignIn';
 import {
-  ChallengesHeard, ChatAsked, FriendAsked, FriendsPermission, GameAsked, GameFollowed, MoveMade, PlayersGame
+  ChallengesHeard, ChatAsked, FriendAsked, FriendsPermission, GameAsked, GameFollowed, LineSaid, MoveMade,
+  PlayersGame
 } from './playerSignIn';
 import {Permission} from './permissions';
 import {RatedByName, WhyNotFound} from './playersOnLichess';
@@ -30,6 +31,7 @@ export type ThePlayer = {
   readonly resignsGame: (id: string) => Result.Async<void, WhyNotTaken>;
   readonly agreesToADraw: (id: string) => Result.Async<void, WhyNotTaken>;
   readonly declinesADraw: (id: string) => Result.Async<void, WhyNotTaken>;
+  readonly saysInTheGame: (said: LineSaid) => Result.Async<void, WhyNotTaken>;
   readonly followsGame: (followed: GameFollowed, tell: (news: GameNews) => void) => () => void;
   readonly readsChatWhileWaiting: (asked: ChatAsked, tell: (news: GameNews) => void) => () => void;
   readonly hearsChallenges: (tell: (news: ChallengesHeard) => void) => () => void;
@@ -62,6 +64,7 @@ export const ThePlayer = createContext<ThePlayer>({
   resignsGame: () => asyncFailure('signedOut'),
   agreesToADraw: () => asyncFailure('signedOut'),
   declinesADraw: () => asyncFailure('signedOut'),
+  saysInTheGame: () => asyncFailure('signedOut'),
   followsGame: () => () => undefined,
   readsChatWhileWaiting: () => () => undefined,
   hearsChallenges: () => () => undefined,

@@ -42,5 +42,5 @@ const runsOutInSilence = (milliseconds: number, leaving: AbortSignal): Listening
 };
 
 export const patience = {
-  whenStaying: 10_000, whenLeaving: 2000, runsOutAfter, runsOutOnLeaving, runsOutInSilence
+  whenStaying: 10_000, whenTalking: 5000, whenLeaving: 2000, runsOutAfter, runsOutOnLeaving, runsOutInSilence
 };

@@ -130,6 +130,53 @@ describe('answering about a draw in a game on Lichess', () => {
   });
 });
 
+describe('saying a line in a game on Lichess', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const chat = `${lichess}/api/board/game/:id/chat`;
+
+  const said = async (): Promise<string> => (await onlineGame.say({
+    lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', words: 'good luck & have fun'
+  }).value).either(() => 'said', why => why);
+
+  test('should tell the players of its game, as the player', async () => {
+    const sent: unknown[] = [];
+    server.use(http.post(chat, async ({params, request}) => {
+      const fields = Object.fromEntries(new URLSearchParams(await request.text()));
+      sent.push({...params, ...fields, authorization: request.headers.get('authorization')});
+      return HttpResponse.json({ok: true});
+    }));
+
+    expect(await said()).toBe('said');
+    expect(sent).toEqual([
+      {id: 'Xe0KZgVJ', room: 'player', text: 'good luck & have fun', authorization: 'Bearer lio_madeUp'}
+    ]);
+  });
+
+  test('should say Lichess refused when it turns the line away', async () => {
+    server.use(http.post(chat, () => HttpResponse.json({error: 'no'}, {status: 400})));
+
+    expect(await said()).toBe('refused');
+  });
+
+  test('should say Lichess is silent after five seconds, since a move may be waiting behind it', async () => {
+    const heard: string[] = [];
+    server.use(http.post(chat, () => {
+      heard.push('asked');
+      return new Promise<Response>(() => undefined);
+    }));
+    heldClock.hold();
+
+    const why = said();
+    await vi.waitFor(() => expect(heard).toEqual(['asked']));
+    await heldClock.moves(5000);
+
+    expect(await why).toBe('silent');
+  });
+});
+
 describe('playing a move in a game on Lichess', () => {
   const moves = `${lichess}/api/board/game/:id/move/:move`;
 
