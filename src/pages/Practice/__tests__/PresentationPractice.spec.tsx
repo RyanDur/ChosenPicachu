@@ -181,18 +181,19 @@ describe('the Presentation practice tab', () => {
       ['give a breakpoint a name', `${Paths.repo}/commit/05ed42dceef29f0970a176029dd53099faaab1bb`],
       ['the commit that moved the build to Vite', `${Paths.repo}/commit/f5a97db30cc98a941fae5aeb50129519afcb8b13`],
       ['came back as plain CSS', `${Paths.repo}/commit/8211165b61ca2ba8faa9e3acb2ca702d2871ff4f`],
-      ['gave the phone’s media query a name', `${Paths.repo}/commit/9172ddb472d27453d36a5e531df6a1c9f55aa4fa`],
-      ['set up Stylelint', `${Paths.repo}/commit/b0760bd37e62421c7734dd727757278323e9576e`],
+      ['added Stylelint', `${Paths.repo}/commit/ad1b12ca185de763e2e2ee978e100fb26b40c5a2`],
+      ['set it up again', `${Paths.repo}/commit/b0760bd37e62421c7734dd727757278323e9576e`],
       ['a size', `${Paths.repo}/commit/ef71bba8f8304a9c6144268f043039d48846100e`],
       ['a color', `${Paths.repo}/commit/17cc06381e6582d87b6e1cacffe6b979a3496a97`],
       ['Eric Meyer’s reset', `${Paths.repo}/commit/8167414106846aa8d764c9abc525f5f9e0ddcbbb`],
       ['split the tables’ one style sheet', `${Paths.repo}/commit/997a8716a92a438f09f4806457c98754ee55397d`],
       ['each table got a folder of its own', `${Paths.repo}/commit/fc70d440af95152bf5ca72ed12f4f099959d0eb2`],
-      ['the first words for placement and surfaces', `${Paths.repo}/commit/33fa6d4f292ebe83e452c698753e51a2ecaaf2f8`],
+      ['got style sheets of their own', `${Paths.repo}/commit/33fa6d4f292ebe83e452c698753e51a2ecaaf2f8`],
       ['shared.css went', `${Paths.repo}/commit/dd563d82c1fc0b0fd2dfdd6c3e44ede5d971a525`],
       ['only the reset may style a tag', `${Paths.repo}/commit/ee61fe5b2d1d30ba0419fe3894272d4b7b4d6429`],
       ['a component’s style sheet may hold only structure', `${Paths.repo}/commit/35049bb3f1cda2921b74b8586dc0084e5a7eccda`],
-      ['a class has to come from', `${Paths.repo}/commit/3aa1ca7e54e8530335b307a82dbf9e9cd4f58dd3`]
+      ['a class has to come from', `${Paths.repo}/commit/3aa1ca7e54e8530335b307a82dbf9e9cd4f58dd3`],
+      ['names the phone’s media query', `${Paths.repo}/commit/9172ddb472d27453d36a5e531df6a1c9f55aa4fa`]
     ]);
   });
 
