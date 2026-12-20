@@ -45,7 +45,7 @@
       position-area: block-end;
       position-try-fallbacks: none;
       inline-size: anchor-size(inline);
-      max-inline-size: none;
+      max-inline-size: 100vw;
       margin-inline: 0;
     }
 
@@ -132,6 +132,7 @@
 
 @supports not (position-area: block-end) {
   .clock-menu[popover] {
+    position: fixed;
     inset: 0;
     margin: auto;
     block-size: fit-content;
