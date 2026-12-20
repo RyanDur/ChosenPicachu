@@ -21,6 +21,7 @@ export type ChallengeChange =
   | {readonly type: 'asked'; readonly friend: string}
   | {readonly type: 'heard'; readonly news: ChallengeNews}
   | {readonly type: 'friendNotChosen'}
+  | {readonly type: 'otherGameChosen'}
   | {readonly type: 'playerChanged'; readonly player: string};
 
 const initial = (player: string): Challenge => ({player, needsAFriend: false, sent: {type: 'ready'}});
@@ -41,10 +42,15 @@ const heardOf = (sent: Sent, news: ChallengeNews): Sent => unions.caseOf(sent, '
   heard: ({friend}): Sent => ({type: 'heard', friend, news, isAskedAgain: false})
 });
 
+const unlessOver = (sent: Sent): Sent => unions.someCaseOf(sent, 'type', {
+  heard: ({news}): Sent => news.type === 'waiting' || news.type === 'accepted' ? sent : {type: 'ready'}
+}).orElse(sent);
+
 const reduce = (challenge: Challenge, change: ChallengeChange): Challenge => unions.caseOf(change, 'type', {
   asked: ({friend}): Challenge => ({...challenge, needsAFriend: false, sent: askedOf(challenge.sent, friend)}),
   heard: ({news}): Challenge => ({...challenge, needsAFriend: false, sent: heardOf(challenge.sent, news)}),
   friendNotChosen: (): Challenge => ({...challenge, needsAFriend: true}),
+  otherGameChosen: (): Challenge => ({...challenge, needsAFriend: false, sent: unlessOver(challenge.sent)}),
   playerChanged: ({player}): Challenge => initial(player)
 });
 
@@ -100,6 +106,7 @@ export const challenges = {
   asked: (friend: string): ChallengeChange => ({type: 'asked', friend}),
   heard: (news: ChallengeNews): ChallengeChange => ({type: 'heard', news}),
   friendNotChosen: (): ChallengeChange => ({type: 'friendNotChosen'}),
+  otherGameChosen: (): ChallengeChange => ({type: 'otherGameChosen'}),
   playerChanged: (player: string): ChallengeChange => ({type: 'playerChanged', player}),
   isAsking,
   sends,

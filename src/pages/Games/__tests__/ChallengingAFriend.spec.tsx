@@ -204,6 +204,24 @@ describe('a challenge that waits for a friend', () => {
     expect(body.isLetGo()).toBe(false);
   });
 
+  test('should still be on the card after a change of where and back', async () => {
+    await isWaitingFor();
+
+    await newGame.local();
+    await newGame.online();
+
+    expect(await newGame.says('Sent to iris_mori. Waiting for them.')).toBeVisible();
+  });
+
+  test('should still be on the card after a change of players and back', async () => {
+    await isWaitingFor();
+
+    await newGame.forOnePlayer();
+    await newGame.forTwoPlayers();
+
+    expect(await newGame.says('Sent to iris_mori. Waiting for them.')).toBeVisible();
+  });
+
   test('should say so, and send nothing more, when the same friend is challenged again', async () => {
     const {body} = await isWaitingFor();
 
@@ -276,5 +294,31 @@ describe('a challenge that waits for a friend', () => {
 
     await chessBoard.gameFound();
     await waitFor(() => expect(body.isLetGo()).toBe(true));
+  });
+});
+
+describe('a challenge that is over', () => {
+  const isDeclined = async (): Promise<void> => {
+    const {body} = await isWaitingFor();
+    body.sends({done: 'declined'});
+    await newGame.says('Sent to iris_mori. They declined.');
+  };
+
+  test('should be off the card after a change of where and back', async () => {
+    await isDeclined();
+
+    await newGame.local();
+    await newGame.online();
+
+    expect(await newGame.said()).toBe('');
+  });
+
+  test('should be off the card after a change of players and back', async () => {
+    await isDeclined();
+
+    await newGame.forOnePlayer();
+    await newGame.forTwoPlayers();
+
+    expect(await newGame.said()).toBe('');
   });
 });

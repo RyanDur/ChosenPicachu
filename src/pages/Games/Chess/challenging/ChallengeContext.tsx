@@ -24,5 +24,7 @@ export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
     setConnection({letsGo: challengesAFriend({...asked, friend}, news => dispatch(challenges.heard(news)))});
   };
 
-  return <TheChallenge.Provider value={{challenge, sends}}>{children}</TheChallenge.Provider>;
+  const choosesAnotherGame = (): void => dispatch(challenges.otherGameChosen());
+
+  return <TheChallenge.Provider value={{challenge, sends, choosesAnotherGame}}>{children}</TheChallenge.Provider>;
 };

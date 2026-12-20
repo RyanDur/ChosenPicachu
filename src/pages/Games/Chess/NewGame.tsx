@@ -37,7 +37,7 @@ export const NewGame: FC = () => {
     against, players, where, friend, level, color, forPlayers, playedAt, atLevel, playing
   } = useNewGame();
   const {start, asksFor} = useComputerGame();
-  const {challenge, sends} = useChallenge();
+  const {challenge, sends, choosesAnotherGame} = useChallenge();
   const {clock} = useNewGameClock();
   const {isTooFast} = useTooFastOnline();
 
@@ -51,15 +51,20 @@ export const NewGame: FC = () => {
     sends({friend, isListed: false, color, clock});
   };
 
+  const choosing = <Chosen,>(chooses: (chosen: Chosen) => void) => (chosen: Chosen): void => {
+    chooses(chosen);
+    choosesAnotherGame();
+  };
+
   return <section className="new-game card club-outlined club-choices rounded-corners" aria-label="New game">
     <BoardDiagram className={against === 'someoneHere'
       ? undefined
       : turnedBoard.withAtTheBottom(color === 'black' ? 'black' : 'white')}/>
     <LegendLook.Provider value="caption">
       <PillGlider className="new-game-choice new-game-players" label="Players" name="players"
-        choices={playersOffered} chosen={players} onChosen={forPlayers}/>
+        choices={playersOffered} chosen={players} onChosen={choosing(forPlayers)}/>
       <PillGlider className="new-game-choice new-game-where" label="Where" name="where"
-        choices={places} chosen={where} onChosen={playedAt} disabled={against === 'computer'}/>
+        choices={places} chosen={where} onChosen={choosing(playedAt)} disabled={against === 'computer'}/>
       <PillGlider className="new-game-choice new-game-level" label="Computer level" name="level"
         choices={levels} chosen={level} onChosen={atLevel} disabled={against !== 'computer'}/>
       <PillGlider className="new-game-choice new-game-color" label="You play" name="color"

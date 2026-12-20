@@ -1,5 +1,5 @@
 import type {ChallengeNews} from '../../lichess';
-import {challenges} from '../challenges';
+import {Challenge, challenges} from '../challenges';
 
 const none = challenges.initial('Ryan_D');
 
@@ -147,5 +147,49 @@ describe('a challenge with no friend chosen', () => {
 describe('a challenge whose player has left', () => {
   test('should say nothing to the next player', () => {
     expect(challenges.said(challenges.reduce(waiting, challenges.playerChanged('Grace')))).toBe('');
+  });
+});
+
+describe('choosing another kind of game', () => {
+  const saidAfter = (challenge: Challenge): string =>
+    challenges.said(challenges.reduce(challenge, challenges.otherGameChosen()));
+
+  const afterNews = (news: ChallengeNews): string => saidAfter(after(news));
+
+  test('should clear a challenge they declined', () => {
+    expect(afterNews({type: 'declined'})).toBe('');
+  });
+
+  test('should clear a challenge the player canceled', () => {
+    expect(afterNews({type: 'canceled'})).toBe('');
+  });
+
+  test('should clear a challenge whose line was lost', () => {
+    expect(afterNews({type: 'lost'})).toBe('');
+  });
+
+  test('should clear a challenge that was not sent', () => {
+    expect(afterNews({type: 'notSent', why: 'refused'})).toBe('');
+  });
+
+  test('should clear the ask for a friend', () => {
+    expect(saidAfter(challenges.reduce(none, challenges.friendNotChosen()))).toBe('');
+  });
+
+  test('should keep a challenge Lichess is being asked for', () => {
+    expect(saidAfter(asked)).toBe('Asking Lichess to send your challenge.');
+  });
+
+  test('should keep a challenge that waits', () => {
+    expect(saidAfter(waiting)).toBe('Sent to iris_mori. Waiting for them.');
+  });
+
+  test('should keep a challenge they accepted', () => {
+    expect(afterNews({type: 'accepted', id: 'Xe0KZgVJ'})).toBe('Sent to iris_mori. They accepted.');
+  });
+
+  test('should keep a challenge that waits behind the ask for a friend', () => {
+    expect(saidAfter(challenges.reduce(waiting, challenges.friendNotChosen())))
+      .toBe('Sent to iris_mori. Waiting for them.');
   });
 });
