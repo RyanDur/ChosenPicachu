@@ -232,6 +232,24 @@ describe('searching Lichess', () => {
 
     await waitFor(() => expect(signIn.saysIfAny(missing)).toBeNull());
   });
+
+  test('should give the reason for what is still missing once nobody found is showing', async () => {
+    const silent = 'Lichess did not answer, so who is online and when you last played may be missing here. ' +
+      'Reload the page in a minute to ask again.';
+    followedPlayers.areNotSeen(500);
+    followedPlayers.gamesRefused(500);
+    lichessSearch.finds({iris_moreau: 1552});
+    lichessSearch.ratingsAreRefused(429);
+    opensAs(all);
+    await signIn.says(silent);
+    await friendsTab.searchesFor('iris');
+    await signIn.says('Lichess is busy, so who is online, the ratings of the players found, and when you ' +
+      'last played may be missing here. Reload the page in a minute to ask again.');
+
+    await friendsTab.searchesFor('iri');
+
+    expect(await signIn.says(silent)).toBeVisible();
+  });
 });
 
 describe('following a player found on Lichess', () => {

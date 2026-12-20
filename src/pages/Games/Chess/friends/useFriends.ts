@@ -3,7 +3,7 @@ import {empty, has, maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Friend, FriendsPermission, usePlayer} from '../lichess';
 import {FriendPage, friendPages} from './friendPages';
-import {FriendsKnown, friendsKnown, LastPlayed, Seen, WhyMissing, WhyUnanswered} from './friendsKnown';
+import {FriendsKnown, friendsKnown, LastPlayed, Question, Seen, WhyMissing, WhyUnanswered} from './friendsKnown';
 import {TheFriends} from './theFriends';
 import {useFriendsAsked} from './useFriendsAsked';
 
@@ -37,18 +37,19 @@ const reasons: Record<WhyUnanswered, string> = {
 const inAList = new Intl.ListFormat('en-US', {type: 'conjunction'});
 
 const unansweredSaid = (
-  {whyNotSeen, whyNotRated, whyStopped, latestWhy}: FriendsKnown, found: readonly Friend[]
+  {whyNotSeen, whyNotRated, whyStopped, unanswered}: FriendsKnown, found: readonly Friend[]
 ): string => {
   const notSeen = whyNotSeen.map(why => reasons[why]).orElse('');
   const notRated = has(found) ? whyNotRated.map(why => reasons[why]).orElse('') : '';
   const stopped = whyStopped.map(why => reasons[why]).orElse('');
-  const reasonsGiven = [notSeen, notRated, stopped].filter(has);
+  const given: Record<Question, string> = {whoIsOnline: notSeen, ratings: notRated, lastPlayed: stopped};
   const missing = inAList.format([
     has(notSeen) ? 'who is online' : '',
     has(notRated) ? 'the ratings of the players found' : '',
     has(stopped) ? 'when you last played' : ''
   ].filter(has));
-  const reason = reasonsGiven.length > 1 ? latestWhy.map(why => reasons[why]).orElse('') : reasonsGiven.join('');
+  const reason = maybe([...unanswered].reverse().find(question => has(given[question])))
+    .map(question => given[question]).orElse('');
   return has(missing)
     ? `${reason}, so ${missing} may be missing here. Reload the page in a minute to ask again.`
     : '';
