@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
-import {has, not} from '@ryandur/sand';
+import {has, Maybe, not, nothing, some} from '@ryandur/sand';
 import {asked} from '../asked';
 import {usePlayer, WhyNoFriends, WhyNotKnown} from '../lichess';
 import {friendPages} from './friendPages';
@@ -15,12 +15,12 @@ const whyMissing: Record<WhyNoFriends | 'signedOut', WhyMissing> = {
   signedOut: 'silent'
 };
 
-const whenNotKnown: Record<WhyNotKnown | 'signedOut', (friend: string) => Change> = {
-  unreadable: friend => friendsKnown.heard(friend, {type: 'unreadable'}),
-  busy: () => friendsKnown.stoppedAsking('busy'),
-  silent: () => friendsKnown.stoppedAsking('silent'),
-  signInEnded: () => friendsKnown.stoppedAsking('signInEnded'),
-  signedOut: () => friendsKnown.stoppedAsking('signedOut')
+const whenNotKnown: Record<WhyNotKnown | 'signedOut', (friend: string) => Maybe<Change>> = {
+  unreadable: friend => some(friendsKnown.heard(friend, {type: 'unreadable'})),
+  busy: () => some(friendsKnown.stoppedAsking('busy')),
+  silent: () => some(friendsKnown.stoppedAsking('silent')),
+  signInEnded: nothing,
+  signedOut: nothing
 };
 
 export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
@@ -53,7 +53,7 @@ export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
     lastPlayedWith(next, leaving)
       .onSuccess(played => hears(friendsKnown.heard(next, played
         .map((at): LastPlayed => ({type: 'played', at, heardAt: Date.now()})).orElse({type: 'never'}))))
-      .onFailure(why => hears(whenNotKnown[why](next)));
+      .onFailure(why => whenNotKnown[why](next).map(hears));
   });
 
   useEffect(() => mayAsk ? asked.untilLeaving(asksForTheList) : undefined, [player, mayAsk]);

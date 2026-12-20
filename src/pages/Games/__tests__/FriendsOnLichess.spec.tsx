@@ -260,6 +260,18 @@ describe('when someone last played a player they follow', () => {
     )).toBeVisible();
   });
 
+  test('should be asked again when the player signs back in after the sign-in ended', async () => {
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    followedPlayers.gamesRefused(401);
+    const visit = opensAs(both);
+    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    followedPlayers.playedAt({marco_egret: Date.now()});
+
+    signIn.keptByAnotherTab(visit, 'Ryan_D', 'lio_newer', both);
+
+    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
+  });
+
   test('should leave the word to a list that was cut short', async () => {
     followedPlayers.areCutShort([followedPlayers.someone('marco_egret')]);
     followedPlayers.gamesRefused(429);

@@ -24,9 +24,7 @@ const missingSaid: Record<WhyMissing, string> = {
 
 const stoppedSaid: Record<WhyStopped, string> = {
   busy: 'Lichess is busy, so when you last played may be missing here. Reload the page in a minute to ask again.',
-  silent: 'Lichess did not answer, so when you last played may be missing here. Reload the page in a minute to ask again.',
-  signInEnded: '',
-  signedOut: ''
+  silent: 'Lichess did not answer, so when you last played may be missing here. Reload the page in a minute to ask again.'
 };
 
 const listedSaid = ({friends, isWhole}: ReturnType<typeof friendsKnown.listedIn>): string => {
