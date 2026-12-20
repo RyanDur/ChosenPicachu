@@ -82,7 +82,9 @@ const sharedPieces = <>
       follow. <code className="monospaced">markedAgainstLastShown</code> works the totals out from the trades, as
       before. <code className="monospaced">rowsOf</code> files each lookback’s totals under its key, then walks the
       arrangement’s rows and hands the totals back in that order. A new trade changes the totals and leaves the order
-      alone. <code className="monospaced">unsorted</code> leaves out the ordering part {sortMenuPart} adds.</PieceNote>
+      alone. <code className="monospaced">unsorted</code> leaves out the ordering part {sortMenuPart} adds. With no
+      ordering, <code className="monospaced">standingOf</code> gives back the arrangement’s rows as they are. It never
+      calls <code className="monospaced">sortKeyOf</code>, which finds the value an ordering goes by.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(liftSource, 'const row = (')}/></PieceCode>
@@ -106,6 +108,8 @@ const sharedPieces = <>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.unit(surveySource, 'const laidFrom = <'), lines.blank,
+      ...carve.unit(surveySource, 'const sizeOf = <'), lines.blank,
+      ...carve.unit(surveySource, 'const stackedLength = <'), lines.blank,
       ...carve.unit(surveySource, 'const rowsTop = ('), lines.blank,
       ...carve.unit(surveySource, 'const rowUnder = (')
     ]}/></PieceCode>
@@ -113,7 +117,9 @@ const sharedPieces = <>
       sideways: when the pointer is left or right of the table, no row gives way. Then <code
       className="monospaced">laidFrom</code> lays the rows out from the measurements. The body is the last thing in the
       table, so <code className="monospaced">rowsTop</code> starts the rows at the table’s bottom edge less all their
-      heights, which leaves the header row out. <code className="monospaced">struckPast</code> is the test from
+      heights, which leaves the header row out. <code className="monospaced">stackedLength</code> adds those heights up,
+      and <code className="monospaced">sizeOf</code> reads each one, or 0 for a row that was not
+      measured. <code className="monospaced">struckPast</code> is the test from
       part {columnPart} with the same margin, now run against the pointer’s y.</PieceNote>
   </Piece>
 </>;
