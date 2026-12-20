@@ -1,0 +1,112 @@
+import {Paths} from '@navigation';
+import {FreshBrowser} from '@__test_support/freshBrowser';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
+import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {KeptGame, keptGames} from '../Chess/kept';
+
+const afterOneMove: KeptGame = {id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
+
+const theGame = `${Paths.games}?games-board=one#chess-game`;
+
+const anothersSaid = 'That game is kept for the player who played it. Sign in as that player to open it.';
+
+const aBrowserHolding = (...games: readonly KeptGame[]): FreshBrowser => {
+  const browser = signIn.siteBrowser();
+  games.forEach(game => keptGames.writeTo(browser.tab(), game));
+  return browser;
+};
+
+const opensAs = (player: string, browser: FreshBrowser, at: string) => {
+  signIn.keptByAnotherTab({browser}, player, 'lio_madeUp');
+  return signIn.gamesAt(at, signIn.asItIs, browser);
+};
+
+const opensSignedOut = (browser: FreshBrowser, at: string) => signIn.gamesAt(at, signIn.asItIs, browser);
+
+const ownersIn = (browser: FreshBrowser): readonly (string | undefined)[] =>
+  keptGames.readFrom(browser.tab()).map(({games}) => games.map(({owner}) => owner)).orElse([]);
+
+describe('whose a kept chess game is', () => {
+  test('should be the signed-in player’s when they play its first move', async () => {
+    const browser = signIn.siteBrowser();
+    opensAs('Ryan_D', browser, `${Paths.games}?games-board=new#chess-game`);
+
+    await chessBoard.whitePlays();
+
+    expect(ownersIn(browser)).toEqual(['Ryan_D']);
+  });
+
+  test('should list a game to its owner', async () => {
+    opensAs('Ryan_D', aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}), Paths.games);
+
+    expect(await chessDashboard.diagrams()).toEqual(['The board after 1 move']);
+  });
+
+  test('should take names that differ only in their capitals for one player', async () => {
+    opensAs('Ryan_D', aBrowserHolding({...afterOneMove, owner: 'ryan_d'}), theGame);
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+  });
+
+  test('should not list a game to another player', async () => {
+    opensAs('Grace', aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}), Paths.games);
+    await chessDashboard.boardsHeading();
+
+    expect(chessDashboard.hasNoBoards()).toBe(true);
+  });
+
+  test('should not list a player’s game to someone signed out', async () => {
+    opensSignedOut(aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}), Paths.games);
+    await chessDashboard.boardsHeading();
+
+    expect(chessDashboard.hasNoBoards()).toBe(true);
+  });
+
+  test('should tell another player at its address that it is kept for the one who played it', async () => {
+    opensAs('Grace', aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}), theGame);
+
+    expect(await chessDashboard.says(anothersSaid)).toBeVisible();
+  });
+
+  test('should open an anonymous game to a signed-in player', async () => {
+    opensAs('Ryan_D', aBrowserHolding(afterOneMove), theGame);
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+  });
+
+  test('should leave an anonymous game on the board, still nobody’s, when its player signs in', async () => {
+    const browser = aBrowserHolding(afterOneMove);
+    opensSignedOut(browser, theGame);
+    await chessBoard.nameOf('e4');
+
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    await signIn.player('Ryan_D');
+    await chessBoard.press('e7');
+    await chessBoard.press('e5');
+
+    expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn');
+    expect(ownersIn(browser)).toEqual([undefined]);
+  });
+
+  test('should close a player’s game when they sign out in another tab, and keep its address', async () => {
+    const browser = aBrowserHolding({...afterOneMove, owner: 'Ryan_D'});
+    opensAs('Ryan_D', browser, theGame);
+    await chessBoard.nameOf('e4');
+
+    signIn.signsOutInAnotherTab({browser});
+
+    expect(await chessDashboard.says(anothersSaid)).toBeVisible();
+    expect(signIn.address()).toBe(theGame);
+  });
+
+  test('should open a player’s game where it was once they sign in again', async () => {
+    const browser = aBrowserHolding({...afterOneMove, owner: 'Ryan_D'});
+    opensSignedOut(browser, theGame);
+    await chessDashboard.says(anothersSaid);
+
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+  });
+});

@@ -4,7 +4,11 @@ import {keptJson} from '../keptJson';
 import {Game, squares} from '../model';
 import {StorageRefusal, storageRefusal} from '../storageRefusal';
 
-export type KeptGame = Pick<Game, 'moves' | 'ending'> & {readonly id: string; readonly lastPlayed: number};
+export type KeptGame = Pick<Game, 'moves' | 'ending'> & {
+  readonly id: string;
+  readonly lastPlayed: number;
+  readonly owner?: string;
+};
 
 export type Shelf = {readonly games: readonly KeptGame[]; readonly unreadable: readonly string[]};
 
@@ -31,7 +35,7 @@ const ending = schema.oneOf(
 
 const written = schema.object({
   required: {lastPlayed: schema.number, moves: schema.array(move)},
-  optional: {ending}
+  optional: {ending, owner: schema.string}
 });
 
 const gameIn = (id: string, text: string): Maybe<KeptGame> =>

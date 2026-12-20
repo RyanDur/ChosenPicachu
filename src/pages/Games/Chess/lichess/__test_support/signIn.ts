@@ -165,6 +165,9 @@ const leavesTheAccessUnanswered = (): void =>
 const keptByAnotherTab = ({browser}: {readonly browser: FreshBrowser}, name: string, token: string): void =>
   browser.tab().localStorage.setItem('lichess-sign-in', JSON.stringify({token, name, ends: Date.now() + 3600000}));
 
+const signsOutInAnotherTab = ({browser}: {readonly browser: FreshBrowser}): void =>
+  browser.tab().localStorage.removeItem('lichess-sign-in');
+
 const opensTheAccount = async (name = 'Ryan_D'): Promise<void> =>
   userEvent.click(await player(name));
 
@@ -180,7 +183,7 @@ export const signIn = {
   answers, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
   isOutOfReach, opener, opens, dialog, keptBox, goesOn, leaves, comesBack, goesTo, holdsItsAnswer,
   asksToBeKept, asksNotToBeKept, cancels, whatLichessWillAsk,
-  signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab,
+  signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab, signsOutInAnotherTab,
   opensTheAccount,
   signsOut: (): Promise<void> => chooses('Sign out'),
   signsOutOfBoth: (): Promise<void> => chooses('Sign out, then go to Lichess'),
