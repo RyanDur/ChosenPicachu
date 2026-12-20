@@ -54,3 +54,4 @@ export {chessMoves} from './chess-moves';
 export {chessGame} from './chessGame';
 export {blockStorage} from './blockStorage';
 export {finishedChessGame} from './finished-chess-game';
+export {withoutHttps} from './withoutHttps';

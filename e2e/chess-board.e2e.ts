@@ -1,6 +1,6 @@
 import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, boxOf, chessMoves, openAChessGame, pressTab} from './__test_support';
+import {chessGame, boxOf, chessMoves, openAChessGame, pressTab, withoutHttps} from './__test_support';
 
 const whiteMovesAPawn = async (game: Locator): Promise<void> => {
   await game.getByRole('button', {name: 'e2, white pawn'}).click();
@@ -14,6 +14,12 @@ test('two players on the Games page see a board of sixty-four squares between th
 
   await expect(board.getByRole('button')).toHaveCount(64);
   await expect(board.getByRole('button', {name: 'e4, empty'})).toBeVisible();
+});
+
+test('two players open a game on a page without https', async ({page, baseURL}) => {
+  await page.goto(await withoutHttps(page, new URL('games/?games-board=new', baseURL)));
+
+  await expect(chessGame.board(page).getByRole('button', {name: 'e2, white pawn'})).toBeVisible();
 });
 
 test('two players on the Games page find the pieces set up for a game, each named with its square', async ({page}) => {

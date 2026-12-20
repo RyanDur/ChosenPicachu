@@ -480,7 +480,8 @@ module.exports = [
     ignores: ['**/__tests__/**', '**/__test_support/**'],
     rules: {'no-restricted-properties': ['error',
       {property: 'startViewTransition', message: 'motion is the style sheet\'s alone'},
-      {property: 'animate', message: 'motion is the style sheet\'s alone'}
+      {property: 'animate', message: 'motion is the style sheet\'s alone'},
+      {property: 'randomUUID', message: 'A page without https has no randomUUID: make an id with ids.fresh from @components.'}
     ]}
   },
   {
