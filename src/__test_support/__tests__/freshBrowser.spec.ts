@@ -42,6 +42,45 @@ describe('a fresh browser', () => {
     expect(heard).toEqual([]);
   });
 
+  test('should tell the other tabs what the value was and what it is now', async () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    const heard: (readonly [string | null, string | null])[] = [];
+    browser.tab().addEventListener('storage', ({oldValue, newValue}) => heard.push([oldValue, newValue]));
+
+    page.localStorage.setItem('theme', 'dark');
+    page.localStorage.setItem('theme', 'light');
+    page.localStorage.removeItem('theme');
+
+    await waitFor(() => expect(heard).toEqual([[null, 'dark'], ['dark', 'light'], ['light', null]]));
+  });
+
+  test('should tell no tab of a write that changes nothing', async () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    page.localStorage.setItem('theme', 'dark');
+    await waitFor(() => expect(page.localStorage.getItem('theme')).toBe('dark'));
+    const heard = keysHeardBy(browser.tab());
+
+    page.localStorage.setItem('theme', 'dark');
+    page.localStorage.setItem('size', 'large');
+
+    await waitFor(() => expect(heard).toContain('size'));
+    expect(heard).toEqual(['size']);
+  });
+
+  test('should tell no tab of removing what was never stored', async () => {
+    const browser = freshBrowser();
+    const page = browser.tab();
+    const heard = keysHeardBy(browser.tab());
+
+    page.localStorage.removeItem('theme');
+    page.localStorage.setItem('size', 'large');
+
+    await waitFor(() => expect(heard).toContain('size'));
+    expect(heard).toEqual(['size']);
+  });
+
   test('should share what is stored between its tabs', () => {
     const browser = freshBrowser();
 

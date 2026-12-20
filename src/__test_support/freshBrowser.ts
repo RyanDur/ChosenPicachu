@@ -23,6 +23,8 @@ type Hearing = {
   readonly listener: EventListenerOrEventListenerObject;
 };
 
+type Written = {readonly key: string; readonly oldValue: string | null; readonly newValue: string | null};
+
 const room = 5_000_000;
 
 const origin = maybe(environment.origin).orElse('');
@@ -44,21 +46,24 @@ const holds = (kept: Kept, key: string, text: string): void => {
   kept.dispatch(next);
 };
 
-const storageOver = (kept: Kept, tellsOf: (key: string) => void = () => undefined): Page['localStorage'] => ({
-  get length() {
-    return kept.state.size;
-  },
-  key: at => maybe([...kept.state.keys()][at]).orNull(),
-  getItem: key => maybe(kept.state.get(key)).orNull(),
-  setItem: (key, text) => {
-    holds(kept, key, text);
-    tellsOf(key);
-  },
-  removeItem: key => {
-    kept.dispatch(without(kept.state, key));
-    tellsOf(key);
-  }
-});
+const storageOver = (kept: Kept, tellsOf: (written: Written) => void = () => undefined): Page['localStorage'] => {
+  const textAt = (key: string): string | null => maybe(kept.state.get(key)).orNull();
+  const tellsWhatChanged = (key: string, write: () => void): void => {
+    const oldValue = textAt(key);
+    write();
+    const newValue = textAt(key);
+    if (oldValue !== newValue) tellsOf({key, oldValue, newValue});
+  };
+  return {
+    get length() {
+      return kept.state.size;
+    },
+    key: at => maybe([...kept.state.keys()][at]).orNull(),
+    getItem: textAt,
+    setItem: (key, text) => tellsWhatChanged(key, () => holds(kept, key, text)),
+    removeItem: key => tellsWhatChanged(key, () => kept.dispatch(without(kept.state, key)))
+  };
+};
 
 const tells = (listener: EventListenerOrEventListenerObject, event: Event): void =>
   typeof listener === 'function' ? listener(event) : listener.handleEvent(event);
@@ -91,8 +96,8 @@ export const freshBrowser = (): FreshBrowser => {
           },
           assign: to => left.dispatch(String(to))
         },
-        localStorage: storageOver(kept, key => queueMicrotask(() =>
-          tellsTheTabs(other => other !== tab, new StorageEvent('storage', {key})))),
+        localStorage: storageOver(kept, written => queueMicrotask(() =>
+          tellsTheTabs(other => other !== tab, new StorageEvent('storage', written)))),
         sessionStorage: storageOver(nothingKept()),
         addEventListener: (type: string, listener: EventListenerOrEventListenerObject) =>
           heard.dispatch([...heard.state, {tab, type, listener}]),
