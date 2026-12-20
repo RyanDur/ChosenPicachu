@@ -12,7 +12,7 @@ const aSecond = 1000;
 const follows = (rest = minuteOfRest()) => {
   const news: GameNews[] = [];
   const asked = {lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', rest};
-  const stops = followedGame.follow(asked, told => void news.push(told));
+  const stops = followedGame.listen(asked, told => void news.push(told));
   onTestFinished(stops);
   return {news, stops};
 };

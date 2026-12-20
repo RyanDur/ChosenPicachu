@@ -4,30 +4,30 @@ import {WhyNotStarted} from '../lichess';
 export type Start =
   | {readonly type: 'ready'}
   | {readonly type: 'asking'}
-  | {readonly type: 'started'; readonly id: string}
-  | {readonly type: 'notStarted'; readonly why: WhyNotStarted};
+  | {readonly type: 'opened'; readonly id: string}
+  | {readonly type: 'failed'; readonly why: WhyNotStarted};
 
 export type StartChange =
   | {readonly type: 'asked'}
-  | {readonly type: 'started'; readonly id: string}
-  | {readonly type: 'notStarted'; readonly why: WhyNotStarted};
+  | {readonly type: 'opened'; readonly id: string}
+  | {readonly type: 'failed'; readonly why: WhyNotStarted};
 
 const initial: Start = {type: 'ready'};
 
 const reduce = (_: Start, change: StartChange): Start => unions.caseOf(change, 'type', {
   asked: (): Start => ({type: 'asking'}),
-  started: ({id}): Start => ({type: 'started', id}),
-  notStarted: ({why}): Start => ({type: 'notStarted', why})
+  opened: ({id}): Start => ({type: 'opened', id}),
+  failed: ({why}): Start => ({type: 'failed', why})
 });
 
 const asked = (): StartChange => ({type: 'asked'});
-const started = (id: string): StartChange => ({type: 'started', id});
-const notStarted = (why: WhyNotStarted): StartChange => ({type: 'notStarted', why});
+const opened = (id: string): StartChange => ({type: 'opened', id});
+const failed = (why: WhyNotStarted): StartChange => ({type: 'failed', why});
 
 const isAsking = ({type}: Start): boolean => type === 'asking';
 
-const whenStarted = (start: Start, opens: (id: string) => void): void => {
-  unions.someCaseOf(start, 'type', {started: ({id}): void => opens(id)});
+const whenOpened = (start: Start, opens: (id: string) => void): void => {
+  unions.someCaseOf(start, 'type', {opened: ({id}): void => opens(id)});
 };
 
 const keptWhere = 'The game is kept in this browser and on Lichess.';
@@ -43,7 +43,7 @@ const reasons: Record<WhyNotStarted, string> = {
 };
 
 const said = (start: Start): string =>
-  unions.someCaseOf(start, 'type', {notStarted: ({why}): string => reasons[why]})
+  unions.someCaseOf(start, 'type', {failed: ({why}): string => reasons[why]})
     .orElse(keptWhere);
 
-export const starts = {initial, reduce, asked, started, notStarted, isAsking, whenStarted, said};
+export const starts = {initial, reduce, asked, opened, failed, isAsking, whenOpened, said};
