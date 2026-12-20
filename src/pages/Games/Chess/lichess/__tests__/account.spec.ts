@@ -7,7 +7,8 @@ const lichess = 'https://lichess.test';
 const noon = Date.UTC(2026, 11, 19, 12);
 const anHour = 3600;
 
-const approval = {lichess, code: 'given', secret: 'kept-here', returnTo: 'https://site.test/games/', now: noon};
+const approval = {lichess, code: 'given', secret: 'kept-here', returnTo: 'https://site.test/games/',
+  permissions: ['board:play', 'follow:read'], now: noon};
 
 const tokenGiven = () =>
   http.post(`${lichess}/api/token`, () =>
@@ -32,7 +33,12 @@ describe('the player’s Lichess account', () => {
     server.use(tokenGiven(), nameGiven());
 
     expect(await account.signIn(approval).orNull())
-      .toEqual({token: 'lio_madeUp', name: 'Ryan_D', ends: Date.UTC(2026, 11, 19, 13)});
+      .toEqual({
+        token: 'lio_madeUp',
+        name: 'Ryan_D',
+        ends: Date.UTC(2026, 11, 19, 13),
+        permissions: ['board:play', 'follow:read']
+      });
   });
 
   test('should give Lichess the code with the secret it was asked for with', async () => {

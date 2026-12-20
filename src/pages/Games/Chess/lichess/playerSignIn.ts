@@ -175,9 +175,9 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
 
   const answered = (back: Back, {lichess, returnTo}: Lichess): Result.Async<SignedIn, WhySignedOut> =>
     unions.caseOf(back, 'type', {
-      approved: ({code, secret, keep}): Result.Async<SignedIn, WhySignedOut> => {
+      approved: ({code, secret, keep, permissions}): Result.Async<SignedIn, WhySignedOut> => {
         player.dispatch(seatChange.asking());
-        return account.signIn({lichess, code, secret, returnTo, now: Date.now()})
+        return account.signIn({lichess, code, secret, returnTo, permissions, now: Date.now()})
           .mBind(signedIn => keeps(lichess, signedIn, keep))
           .onComplete(() => {
             player.dispatch(seatChange.settled(read()));
