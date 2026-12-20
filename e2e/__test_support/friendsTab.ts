@@ -22,6 +22,7 @@ export const friendsTab = {
   columns: (page: Page): Locator => list(page).getByRole('columnheader'),
   challenges: (page: Page): Locator => list(page).getByRole('link', {name: /^Challenge /}),
   doingNow: (page: Page): Locator => list(page).getByRole('cell').filter({hasText: /^(playing|online|offline)$/}),
+  landing: (page: Page): Locator => page.getByRole('region', {name: 'Who you follow'}),
   firstName: (page: Page): Locator => list(page).getByRole('rowheader').first(),
   says: (page: Page, words: string): Locator => page.getByText(words),
   turn: (page: Page, name: string): Locator => pages(page).getByRole('link', {name}),

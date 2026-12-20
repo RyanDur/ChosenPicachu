@@ -102,4 +102,21 @@ test.describe('the players someone follows, on a phone held upright', () => {
     await expect(friendsTab.doingNow(page)).toHaveCount(8);
     await expect(friendsTab.says(page, 'Showing 1 to 8 of 23.')).toBeVisible();
   });
+
+  test('a player who turns the page is at the top of the list, and Back takes them where they were', async ({page, context}) => {
+    await standInLichess.answersFor(context, 'Ryan_D');
+    await standInFriends.follows(context, standInFriends.manyOf(23));
+    await friendsTab.opensSignedIn(page);
+
+    await friendsTab.turn(page, 'Next').press('Enter');
+
+    await expect(friendsTab.says(page, 'Showing 9 to 16 of 23.')).toBeVisible();
+    await expect(friendsTab.landing(page)).toBeFocused();
+    await expect(friendsTab.firstName(page)).toBeInViewport({ratio: 1});
+
+    await page.goBack();
+
+    await expect(friendsTab.says(page, 'Showing 1 to 8 of 23.')).toBeVisible();
+    await expect(friendsTab.turn(page, 'Next')).toBeInViewport();
+  });
 });

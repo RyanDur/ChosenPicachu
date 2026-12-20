@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useIsPhone} from '@page';
+import {NameCell} from './NameCell';
 import {NowCell} from './NowCell';
 import {RatingCell} from './RatingCell';
 import {useFriends} from './useFriends';
@@ -16,13 +17,13 @@ export const FoundPlayers: FC = () => {
         On Lichess, not in your list</th>
     </tr>
     {found.map(player => <tr key={player.name}>
-      <th scope="row" className="friend-cell unbroken bold">{player.name}</th>
+      <NameCell name={player.name}/>
       <NowCell friend={player.name}/>
       {not(isPhone) && <>
         <RatingCell friend={player.name}/>
         <td className="friend-cell"><span className="off-screen">not known</span></td>
       </>}
-      <td className="friend-cell friend-choice card">
+      <td className="friend-cell friend-choice">
         <button type="button" aria-label={`Follow ${player.name}`} aria-disabled={isFollowing}
           className="friend-go club-pressable borderless rounded-corners paragraph bold reachable"
           onClick={() => follow(player.name)}>Follow</button>
