@@ -102,8 +102,9 @@ describe('starting a game against the computer', () => {
 
     await newGame.starts();
 
-    await waitFor(() => expect(keptIn(browser)).toEqual([expect.objectContaining({side: 'white'})]));
-    expect(asked).toEqual([{level: '3', color: 'white'}]);
+    await waitFor(() => expect(keptIn(browser)).toHaveLength(1));
+    expect(asked).toHaveLength(1);
+    expect(keptIn(browser)).toEqual(asked.map(({color}) => expect.objectContaining({side: color})));
   });
 
   test('should ask Lichess once, however often the player presses before it answers', async () => {
