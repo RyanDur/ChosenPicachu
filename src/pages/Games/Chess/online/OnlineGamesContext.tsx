@@ -20,8 +20,9 @@ export const OnlineGamesContext: FC<PropsWithChildren> = ({children}) => {
     };
     hears(onlineGames.asked(player));
     if (not(has(player))) return;
+    const askedAt = Date.now();
     listsGames(leaving)
-      .onSuccess(games => hears(onlineGames.listed(player, games)))
+      .onSuccess(games => hears(onlineGames.listed(player, games, askedAt)))
       .onFailure(why => {
         if (why !== 'signedOut' && why !== 'signInEnded') hears(onlineGames.notListed(player, why));
       });
