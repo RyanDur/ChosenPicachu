@@ -3,7 +3,9 @@ import {test} from './__test_support/journey';
 import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
-import {chartsPage, playerSeat, recordPage, siteFrame, standInLichess, violationsOf} from './__test_support';
+import {
+  chartsPage, chessGame, chessMoves, openAChessGame, playerSeat, recordPage, siteFrame, standInLichess, violationsOf
+} from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
@@ -57,6 +59,22 @@ test('signing in and out with Lichess has no accessibility violations', async ({
   expect(violationsOf(dialog)).toEqual([]);
   expect(violationsOf(menu)).toEqual([]);
   expect(violationsOf(signedOut)).toEqual([]);
+});
+
+test('a player’s own boards and the anonymous ones have no accessibility violations', async ({page, context}) => {
+  await standInLichess.answersFor(context, 'Ryan_D');
+  await openAChessGame(page);
+  await chessMoves.pressed(chessGame.board(page), /^e2,/, /^e4,/);
+  await expect(page).not.toHaveURL(/games-board=new/);
+  await page.getByRole('button', {name: 'Game', exact: true}).click();
+  await page.getByRole('link', {name: 'Back to the dashboard'}).click();
+  await playerSeat.signsIn(page);
+  await page.getByRole('button', {name: 'Copy to my boards'}).click();
+  await expect(page.getByRole('list', {name: 'Your boards'})).toBeVisible();
+
+  const results = await new AxeBuilder({page}).withTags(standards).analyze();
+
+  expect(violationsOf(results)).toEqual([]);
 });
 
 test('the record has no accessibility violations with its folds open', async ({page}) => {
