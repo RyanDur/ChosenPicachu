@@ -17,7 +17,7 @@ test('two players on the Games page see a board of sixty-four squares between th
 });
 
 test('two players open a game on a page without https', async ({page, baseURL}) => {
-  await page.goto(await withoutHttps(page, new URL('games/?games-board=new', baseURL)));
+  await page.goto(await withoutHttps.addressOf(page, new URL('games/?games-board=new', baseURL)));
 
   await expect(chessGame.board(page).getByRole('button', {name: 'e2, white pawn'})).toBeVisible();
 });
