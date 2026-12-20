@@ -1,6 +1,6 @@
 import {asyncFailure} from '@ryandur/sand';
 import {lichessChat} from '../__test_support/lichessChat';
-import {ChatHeard, followedChat} from '../followedChat';
+import {ChatHeard, followedChat, WhyNotWhole} from '../followedChat';
 import {gameChat} from '../gameChat';
 import {minuteOfRest} from '../minuteOfRest';
 import {requests} from '../requests';
@@ -25,6 +25,21 @@ const hi = {name: 'iris_mori', text: 'hi'};
 const goodLuck = {name: 'iris_mori', text: 'good luck'};
 
 const written = ({name, text}: typeof hi) => lichessChat.line(name, text);
+
+const refusedFor = (why: WhyNotWhole | 'withheld') => {
+  const told: ChatHeard[] = [];
+  const asked: string[] = [];
+  const followed = followedChat({
+    reads: () => {
+      asked.push('asked');
+      return asyncFailure(why);
+    },
+    tell: heard => void told.push(heard)
+  });
+  return {told, asked, followed};
+};
+
+const settled = (): Promise<void> => new Promise(resolve => setTimeout(resolve));
 
 describe('following what is said in a game', () => {
   test('should tell what was said before', async () => {
@@ -137,62 +152,38 @@ describe('following what is said in a game', () => {
   });
 
   test('should tell nothing when the chat may not be read', async () => {
-    const told: ChatHeard[] = [];
-    const asked: string[] = [];
-    const followed = followedChat({
-      reads: () => {
-        asked.push('asked');
-        return asyncFailure('withheld');
-      },
-      tell: heard => void told.push(heard)
-    });
+    const {told, asked, followed} = refusedFor('withheld');
     followed.opened([]);
+    await settled();
 
-    await vi.waitFor(() => {
-      followed.hears(goodLuck);
-      expect(asked).toHaveLength(2);
-    });
+    followed.hears(goodLuck);
+    await settled();
 
+    expect(asked).toHaveLength(2);
     expect(told).toEqual([]);
   });
 
   test('should tell nothing once the sign-in has ended', async () => {
-    const told: ChatHeard[] = [];
-    const asked: string[] = [];
-    const followed = followedChat({
-      reads: () => {
-        asked.push('asked');
-        return asyncFailure('signInEnded');
-      },
-      tell: heard => void told.push(heard)
-    });
+    const {told, asked, followed} = refusedFor('signInEnded');
     followed.opened([]);
+    await settled();
 
-    await vi.waitFor(() => {
-      followed.hears(goodLuck);
-      expect(asked).toHaveLength(2);
-    });
+    followed.hears(goodLuck);
+    await settled();
 
+    expect(asked).toHaveLength(2);
     expect(told).toEqual([]);
   });
 
   test('should tell nothing once the player has signed out', async () => {
-    const told: ChatHeard[] = [];
-    const asked: string[] = [];
-    const followed = followedChat({
-      reads: () => {
-        asked.push('asked');
-        return asyncFailure('signedOut');
-      },
-      tell: heard => void told.push(heard)
-    });
+    const {told, asked, followed} = refusedFor('signedOut');
     followed.opened([]);
+    await settled();
 
-    await vi.waitFor(() => {
-      followed.hears(goodLuck);
-      expect(asked).toHaveLength(2);
-    });
+    followed.hears(goodLuck);
+    await settled();
 
+    expect(asked).toHaveLength(2);
     expect(told).toEqual([]);
   });
 });
