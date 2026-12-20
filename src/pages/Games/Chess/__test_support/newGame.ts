@@ -50,6 +50,9 @@ const lichessHoldsItsAnswer = () => {
   };
 };
 
+const startButton = async (): Promise<HTMLElement> =>
+  within(await card()).findByRole('button', {name: 'Start a game'});
+
 const players = 'Players';
 const level = 'Computer level';
 const color = 'You play';
@@ -63,8 +66,8 @@ export const newGame = {
   playing: (chosen: string): Promise<void> => chooses(color, chosen),
   says: async (words: string): Promise<HTMLElement> => within(await card()).findByText(words),
   signInToPlay: async (): Promise<HTMLElement> => within(await card()).findByRole('button', {name: 'Sign in to play'}),
-  starts: async (): Promise<void> =>
-    userEvent.click(await within(await card()).findByRole('button', {name: 'Start a game'})),
+  startButton,
+  starts: async (): Promise<void> => userEvent.click(await startButton()),
   startsHere: async (): Promise<void> =>
     userEvent.click(await within(await card()).findByRole('link', {name: 'Start a game'})),
   lichessStarts,

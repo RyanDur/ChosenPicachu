@@ -9,7 +9,7 @@ import {useStart} from './useStart';
 
 type ComputerGame = {
   readonly start: Start;
-  readonly asksFor: (asked: GameAsked, explains?: (because: string) => void) => void;
+  readonly asksFor: (asked: GameAsked, explains?: (said: string) => void) => void;
 };
 
 export const useComputerGame = (): ComputerGame => {
@@ -19,9 +19,10 @@ export const useComputerGame = (): ComputerGame => {
   const carried = useCarriedAddress().without(chessPlaces.leftAtTheBoard);
   const navigate = useNavigate();
 
-  const asksFor = (asked: GameAsked, explains?: (because: string) => void): void => {
+  const asksFor = (asked: GameAsked, explains?: (said: string) => void): void => {
     if (starts.isAsking(start)) return;
     dispatch(starts.asked());
+    explains?.(starts.askingSaid);
     startsComputerGame(asked)
       .onSuccess(({id, side, player}) => {
         const isStillSignedIn = signedInAs().map(name => name === player).orElse(false);

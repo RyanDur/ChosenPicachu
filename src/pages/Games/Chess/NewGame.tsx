@@ -1,4 +1,5 @@
 import {FC} from 'react';
+import {classes} from '@components';
 import {ModalOpener} from '@components/Modal';
 import {Choice, LegendLook, PillGlider} from '@components/PillGlider';
 import {CarriedLink} from '@navigation/carried-link';
@@ -72,9 +73,8 @@ export const NewGame: FC = () => {
     </p>
     {againstTheComputer
       ? <>
-        {whenSignedIn(() => <button type="button" className={goLook} aria-disabled={isTooFast}
-          onClick={asks} {...watched}>
-          Start a game</button>)}
+        {whenSignedIn(() => <button type="button" className={classes.of(goLook, 'club-dimmable')}
+          aria-disabled={isTooFast || starts.isAsking(start)} onClick={asks} {...watched}>Start a game</button>)}
         {whenSigningIn(() => <ModalOpener className={goLook} inert>Sign in to play</ModalOpener>)}
         {whenSignedOut(() => <ModalOpener className={goLook} modal={signInDialogId} autoFocus={held} {...watched}>
           Sign in to play</ModalOpener>)}

@@ -98,6 +98,16 @@ describe('playing the computer again', () => {
     expect(await chessBoard.heard()).toBe(heardSince);
   });
 
+  test('should say Lichess is being asked until it answers', async () => {
+    newGame.lichessHoldsItsAnswer();
+    await opensTheBoardOf(finished);
+
+    await chessBoard.chooseFromTheMenu('Play again');
+
+    expect(await chessBoard.resultSaid('Asking Lichess for a game.')).toBeVisible();
+    await waitFor(async () => expect(await chessBoard.heard()).toBe('Asking Lichess for a game.'));
+  });
+
   test('should ask Lichess once, however often the player chooses it', async () => {
     const {asked, starts} = newGame.lichessHoldsItsAnswer();
     await opensTheBoardOf(finished);
