@@ -54,14 +54,14 @@ const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews
     tell(news);
   };
 
-  const stands = (opponents: Opponents, standing: Standing): void => {
+  const stands = (opponents: Opponents, standing: Standing): Heard => {
     const {moves, ending, timeLeft, drawOfferedBy} = standing;
     following.dispatch(followingChange.stood(standing));
-    if (has(ending)) stream.finishes();
     // a game without a clock, or with days for a move, comes with times that say nothing
     const onTheClock = maybe(opponents.clock).and(maybe(timeLeft))
       .mBind(([clock, left]) => unions.someCaseOf(clock, 'type', {wholeGame: (): TimeLeft => left}));
     tell({type: 'position', ...opponents, moves, ending, timeLeft: onTheClock.orElse(undefined), drawOfferedBy});
+    return has(ending) ? 'ends' : 'goes on';
   };
 
   const declined = (opponents: Opponents, by: Side): void => {
@@ -74,17 +74,17 @@ const listen = ({lichess, token, player, id, rest}: Asked, tell: (news: GameNews
     if (gameLines.isFirst(line)) return gameLines.firstIn(line, player).either(
       ({side, opponent, clock, ...standing}): Heard => {
         following.dispatch(followingChange.opened({side, opponent, clock}));
-        stands({side, opponent, clock}, standing);
-        return 'settles';
+        return stands({side, opponent, clock}, standing) === 'ends' ? 'ends' : 'settles';
       },
       (): Heard => {
         gone({type: gameLines.whyNotOpened(line, player)});
         return 'goes on';
       }
     );
-    following.state.opponents.and(gameLines.nextIn(line)).map(([opponents, standing]) => stands(opponents, standing));
+    const heard = following.state.opponents.and(gameLines.nextIn(line))
+      .map(([opponents, standing]) => stands(opponents, standing));
     following.state.opponents.and(gameLines.whoDeclinedIn(line)).map(([opponents, by]) => declined(opponents, by));
-    return 'goes on';
+    return heard.orElse('goes on');
   };
 
   const stream = openStream.listen<GameGone>(

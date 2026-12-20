@@ -9,7 +9,7 @@ import {patience} from './patience';
 
 export type WhyBehind = 'busy' | 'silent';
 
-export type Heard = 'settles' | 'goes on';
+export type Heard = 'settles' | 'goes on' | 'ends';
 
 type Asked<Refusal> = {
   readonly address: string;
@@ -25,7 +25,6 @@ type Told<Refusal> = {
 };
 
 type OpenStream = {
-  readonly finishes: () => void;
   readonly letsGo: () => void;
 };
 
@@ -97,7 +96,9 @@ const listen = <Refusal>(
       if (isFinished()) return;
       stream.dispatch(openStreamChange.lineHeard());
       heard();
-      if (hears(line) === 'settles') stream.dispatch(openStreamChange.settled());
+      const answer = hears(line);
+      if (answer === 'settles') stream.dispatch(openStreamChange.settled());
+      if (answer === 'ends') stream.dispatch(openStreamChange.finished());
     }, {...bearing(token), signal})
       .onSuccess(() => dropped(HTTPError.NETWORK_ERROR))
       .onFailure(dropped);
@@ -105,7 +106,6 @@ const listen = <Refusal>(
 
   opens();
   return {
-    finishes: () => stream.dispatch(openStreamChange.finished()),
     letsGo
   };
 };
