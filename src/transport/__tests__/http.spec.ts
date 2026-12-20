@@ -323,6 +323,87 @@ describe('http', () => {
     });
   });
 
+  describe('a posted form answered line by line', () => {
+    const encoder = new TextEncoder();
+
+    const postedTo = (fields: Record<string, string> = {}) => http.postFormForLines(endpoint, fields);
+
+    const answersWithABody = () => {
+      const bodies: ReadableStreamDefaultController<Uint8Array>[] = [];
+      server.use(handle.post(endpoint, () => new HttpResponse(new ReadableStream<Uint8Array>({
+        start: body => void bodies.push(body)
+      }))));
+      return {
+        sends: (text: string) => bodies.forEach(body => body.enqueue(encoder.encode(text))),
+        closes: () => bodies.forEach(body => body.close()),
+        breaks: () => bodies.forEach(body => body.error(new Error('the line went dead')))
+      };
+    };
+
+    const heardFrom = (): {heard: string[]; hear: (line: string) => void} => {
+      const heard: string[] = [];
+      return {heard, hear: line => void heard.push(line)};
+    };
+
+    test('sends its fields as a form, with the headers it is given', async () => {
+      const asked: {token: string | null; fields: [string, string][]}[] = [];
+      server.use(handle.post(endpoint, async ({request}) => {
+        asked.push({
+          token: request.headers.get('authorization'), fields: [...new URLSearchParams(await request.text())]
+        });
+        return new HttpResponse('');
+      }));
+
+      await http.postFormForLines(endpoint, {rated: 'false'}, {headers: {authorization: 'bearer token'}}).value;
+
+      expect(asked).toEqual([{token: 'bearer token', fields: [['rated', 'false']]}]);
+    });
+
+    test('succeeds once the server starts to answer, while the body is still open', async () => {
+      const body = answersWithABody();
+
+      expect((await postedTo().value).either(() => 'answering', error => error)).toBe('answering');
+      body.closes();
+    });
+
+    test('hands over each line as it comes', async () => {
+      const body = answersWithABody();
+      const {heard, hear} = heardFrom();
+      const answer = postedTo().mBind(read => read(hear));
+      await postedTo().value;
+      body.sends('one\n');
+      await vi.waitFor(() => expect(heard).toEqual(['one']));
+
+      body.sends('two\n');
+      body.closes();
+
+      expect(await outcomeOf(answer)).toEqual(success(undefined).inspect());
+      expect(heard).toEqual(['one', 'two']);
+    });
+
+    test('fails as a network error when the body breaks off', async () => {
+      const body = answersWithABody();
+      const answer = postedTo().mBind(read => {
+        body.breaks();
+        return read(() => undefined);
+      });
+
+      expect(await outcomeOf(answer)).toEqual(failure(HTTPError.NETWORK_ERROR).inspect());
+    });
+
+    test('fails as a bad request when the server turns the form down', async () => {
+      respondWith('POST', 400, JSON.stringify(testObject));
+
+      expect(await outcomeOf(postedTo())).toEqual(failure(HTTPError.BAD_REQUEST).inspect());
+    });
+
+    test('fails as a network error when the network is down', async () => {
+      networkFailsFor('POST');
+
+      expect(await outcomeOf(postedTo())).toEqual(failure(HTTPError.NETWORK_ERROR).inspect());
+    });
+  });
+
   describe('a put', () => {
     const sent = () => http.put(endpoint, testObject);
 
