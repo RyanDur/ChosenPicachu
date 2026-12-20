@@ -65,9 +65,11 @@ const listen = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => voi
     tell(news);
   };
 
-  const stands = (opponents: Opponents, {moves, ending}: Standing): void => {
+  const stands = (opponents: Opponents, {moves, ending, timeLeft}: Standing): void => {
     if (has(ending)) following.dispatch(followingChange.finished());
-    tell({type: 'position', ...opponents, moves, ending});
+    // a game without a clock, or with days for a move, comes with times that say nothing
+    const onTheClock = opponents.clock?.type === 'wholeGame';
+    tell({type: 'position', ...opponents, moves, ending, timeLeft: onTheClock ? timeLeft : undefined});
   };
 
   const hears = (line: string): void => {

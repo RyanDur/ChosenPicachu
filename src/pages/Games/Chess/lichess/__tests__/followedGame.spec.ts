@@ -75,6 +75,31 @@ describe('following a game on Lichess', () => {
       .toEqual({type: 'wholeGame', amount: 0, unit: 'seconds', secondsAdded: 5});
   });
 
+  test('should tell the time each side has left', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+
+    stream.sends(lichessGame.full('e2e4', {
+      timed: {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 0},
+      timeLeft: {wtime: 590_000, btime: 600_000}
+    }));
+    stream.sends({...lichessGame.state('e2e4 e7e5'), wtime: 590_000, btime: 585_000});
+
+    await vi.waitFor(() => expect(news.map(told => told.type === 'position' && told.timeLeft))
+      .toEqual([{white: 590_000, black: 600_000}, {white: 590_000, black: 585_000}]));
+  });
+
+  test('should tell no time left in a game without a clock', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+
+    (await streams.opens(1)).sends(lichessGame.full('e2e4'));
+
+    await vi.waitFor(() => expect(news).toHaveLength(1));
+    expect(news[0].type === 'position' && news[0].timeLeft).toBeUndefined();
+  });
+
   test('should tell the game all the same when its clock is nothing this site knows', async () => {
     expect(await clockToldFrom({...lichessGame.full('e2e4'), clock: 'sundial'})).toBeUndefined();
   });

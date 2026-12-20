@@ -27,6 +27,7 @@ type Told = {
   readonly status?: string;
   readonly winner?: 'white' | 'black';
   readonly timed?: Clock;
+  readonly timeLeft?: Line;
 };
 
 const millisecondsIn = {seconds: 1000, minutes: 60_000, hours: 3_600_000};
@@ -38,9 +39,9 @@ const clockSent = (clock: Clock): Line => unions.caseOf(clock, 'type', {
   eachMove: ({days}): Line => ({daysPerTurn: days})
 });
 
-const full = (moves: string, {side = 'white', status = 'started', winner, timed}: Told = {}): Line => ({
+const full = (moves: string, {side = 'white', status = 'started', winner, timed, timeLeft}: Told = {}): Line => ({
   ...maybe(timed).map(clockSent).orElse({}),
-  type: 'gameFull', id: 'Xe0KZgVJ', initialFen: 'startpos', state: state(moves, status, winner),
+  type: 'gameFull', id: 'Xe0KZgVJ', initialFen: 'startpos', state: {...state(moves, status, winner), ...timeLeft},
   white: side === 'white' ? player : computer,
   black: side === 'white' ? computer : player
 });
