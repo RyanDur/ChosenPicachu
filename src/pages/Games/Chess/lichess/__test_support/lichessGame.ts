@@ -25,6 +25,18 @@ const state = (moves: string, status = 'started', winner?: 'white' | 'black'): L
   type: 'gameState', moves, status, winner, wtime: 2147483647, btime: 2147483647, winc: 0, binc: 0
 });
 
+// Lichess leaves the field out when that side offers no draw
+const offering = (side: 'white' | 'black'): Line => side === 'white' ? {wdraw: true} : {bdraw: true};
+
+const offersADraw = (moves: string, side: 'white' | 'black', status = 'started'): Line =>
+  ({...state(moves, status), ...offering(side)});
+
+const sideNamed = {white: 'White', black: 'Black'};
+
+// Lichess says a draw was declined only in the game's chat, always in English
+const declinesTheDraw = (side: 'white' | 'black'): Line =>
+  ({type: 'chatLine', room: 'player', username: 'lichess', text: `${sideNamed[side]} declines draw`});
+
 type Told = {
   readonly side?: 'white' | 'black';
   readonly opponent?: Line;
@@ -32,6 +44,7 @@ type Told = {
   readonly winner?: 'white' | 'black';
   readonly timed?: Clock;
   readonly timeLeft?: TimeLeft;
+  readonly drawOfferedBy?: 'white' | 'black';
 };
 
 const millisecondsIn = {seconds: 1000, minutes: 60_000, hours: 3_600_000};
@@ -46,11 +59,16 @@ const clockSent = (clock: Clock): Line => unions.caseOf(clock, 'type', {
 const timesSent = ({white, black}: TimeLeft): Line => ({wtime: white, btime: black});
 
 const full = (
-  moves: string, {side = 'white', opponent = computer, status = 'started', winner, timed, timeLeft}: Told = {}
+  moves: string,
+  {side = 'white', opponent = computer, status = 'started', winner, timed, timeLeft, drawOfferedBy}: Told = {}
 ): Line => ({
   ...maybe(timed).map(clockSent).orElse({}),
   type: 'gameFull', id: 'Xe0KZgVJ', variant: {key: 'standard', name: 'Standard'}, initialFen: 'startpos',
-  state: {...state(moves, status, winner), ...maybe(timeLeft).map(timesSent).orElse({})},
+  state: {
+    ...state(moves, status, winner),
+    ...maybe(timeLeft).map(timesSent).orElse({}),
+    ...maybe(drawOfferedBy).map(offering).orElse({})
+  },
   white: side === 'white' ? player : opponent,
   black: side === 'white' ? opponent : player
 });
@@ -134,5 +152,6 @@ const movesAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/
 const resignationsAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/:id/resign`, 'id');
 
 export const lichessGame = {
-  person, someoneWithoutAnAccount, movesAt, resignationsAt, state, timesSent, full, streamsAt, answersWith, refuses
+  person, someoneWithoutAnAccount, movesAt, resignationsAt, state, offersADraw, declinesTheDraw, timesSent, full,
+  streamsAt, answersWith, refuses
 };

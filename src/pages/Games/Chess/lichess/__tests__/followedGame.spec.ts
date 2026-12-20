@@ -342,16 +342,98 @@ describe('following a game on Lichess', () => {
     ]));
   });
 
-  test('should tell the same position when the opponent offers a draw', async () => {
-    const streams = lichessGame.streamsAt(lichess);
-    const {news} = follows();
-    const stream = await streams.opens(1);
-    stream.sends(lichessGame.full('e2e4', {opponent: lichessGame.person}));
+  describe('when a draw is offered', () => {
+    const whoOffers = (news: readonly GameNews[]): unknown[] =>
+      news.map(told => told.type === 'position' && told.drawOfferedBy);
 
-    stream.sends({...lichessGame.state('e2e4'), bdraw: true});
+    const opensAgainstAPerson = async () => {
+      const streams = lichessGame.streamsAt(lichess);
+      const {news} = follows();
+      const stream = await streams.opens(1);
+      stream.sends(lichessGame.full('e2e4', {opponent: lichessGame.person}));
+      return {news, stream};
+    };
 
-    const standing = {type: 'position', side: 'white', opponent: {type: 'person', name: 'iris_mori'}, moves};
-    await vi.waitFor(() => expect(news).toEqual([standing, standing]));
+    test('should tell that Black offers it', async () => {
+      const {news, stream} = await opensAgainstAPerson();
+
+      stream.sends(lichessGame.offersADraw('e2e4', 'black'));
+
+      await vi.waitFor(() => expect(whoOffers(news)).toEqual([undefined, 'black']));
+    });
+
+    test('should tell that White offers it', async () => {
+      const {news, stream} = await opensAgainstAPerson();
+
+      stream.sends(lichessGame.offersADraw('e2e4', 'white'));
+
+      await vi.waitFor(() => expect(whoOffers(news)).toEqual([undefined, 'white']));
+    });
+
+    test('should tell an offer that was there when the game was opened', async () => {
+      const streams = lichessGame.streamsAt(lichess);
+      const {news} = follows();
+
+      (await streams.opens(1))
+        .sends(lichessGame.full('e2e4', {opponent: lichessGame.person, drawOfferedBy: 'black'}));
+
+      await vi.waitFor(() => expect(whoOffers(news)).toEqual(['black']));
+    });
+
+    test('should tell the offer is gone once Lichess says Black declined it', async () => {
+      const {news, stream} = await opensAgainstAPerson();
+      stream.sends(lichessGame.offersADraw('e2e4', 'white'));
+
+      stream.sends(lichessGame.declinesTheDraw('black'));
+
+      await vi.waitFor(() => expect(whoOffers(news)).toEqual([undefined, 'white', undefined]));
+      expect(newest(news)).toMatchObject({type: 'position', moves});
+    });
+
+    test('should tell the offer is gone once Lichess says White declined it', async () => {
+      const {news, stream} = await opensAgainstAPerson();
+      stream.sends(lichessGame.offersADraw('e2e4', 'black'));
+
+      stream.sends(lichessGame.declinesTheDraw('white'));
+
+      await vi.waitFor(() => expect(whoOffers(news)).toEqual([undefined, 'black', undefined]));
+    });
+
+    test('should keep the offer when the other player only writes that they decline', async () => {
+      const {news, stream} = await opensAgainstAPerson();
+      stream.sends(lichessGame.offersADraw('e2e4', 'white'));
+
+      stream.sends({...lichessGame.declinesTheDraw('black'), username: 'iris_mori'});
+      stream.sends(lichessGame.offersADraw('e2e4 e7e5', 'white'));
+
+      await vi.waitFor(() => expect(whoOffers(news)).toEqual([undefined, 'white', 'white']));
+    });
+
+    test('should tell nothing when Lichess says a draw was declined and none is offered', async () => {
+      const {news, stream} = await opensAgainstAPerson();
+
+      stream.sends(lichessGame.declinesTheDraw('black'));
+      stream.sends(lichessGame.state('e2e4 e7e5'));
+
+      await vi.waitFor(() => expect(newest(news)).toMatchObject({moves: [...moves, {from: 'e7', to: 'e5'}]}));
+      expect(news).toHaveLength(2);
+    });
+
+    test('should tell no time left when a draw is declined, since Lichess sends none then', async () => {
+      const streams = lichessGame.streamsAt(lichess);
+      const {news} = follows();
+      const stream = await streams.opens(1);
+      stream.sends(lichessGame.full('e2e4', {
+        opponent: lichessGame.person, drawOfferedBy: 'white',
+        timed: {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 0},
+        timeLeft: {white: 590_000, black: 600_000}
+      }));
+
+      stream.sends(lichessGame.declinesTheDraw('black'));
+
+      await vi.waitFor(() => expect(news.map(told => told.type === 'position' && told.timeLeft))
+        .toEqual([{white: 590_000, black: 600_000}, undefined]));
+    });
   });
 
   test('should say the game is too fast, and ask no more, when Lichess does not send one so fast', async () => {

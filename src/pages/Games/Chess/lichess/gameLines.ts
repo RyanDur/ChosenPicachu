@@ -1,4 +1,4 @@
-import {maybe, Maybe} from '@ryandur/sand';
+import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {TimeLeft} from '../clock';
 import {keptJson} from '../keptJson';
@@ -12,6 +12,7 @@ export type Standing = {
   readonly moves: readonly Move[];
   readonly ending?: ToldEnding;
   readonly timeLeft?: TimeLeft;
+  readonly drawOfferedBy?: Side;
 };
 
 type Told = {
@@ -20,11 +21,15 @@ type Told = {
   readonly winner?: Side;
   readonly wtime?: number;
   readonly btime?: number;
+  readonly wdraw?: boolean;
+  readonly bdraw?: boolean;
 };
 
 const winner = schema.literalUnion('white', 'black');
 
-const sometimesTold = {winner, wtime: schema.number, btime: schema.number};
+const sometimesTold = {
+  winner, wtime: schema.number, btime: schema.number, wdraw: schema.boolean, bdraw: schema.boolean
+};
 
 const state = schema.object({required: {moves: schema.string, status: schema.string}, optional: sometimesTold});
 
@@ -48,15 +53,26 @@ const next = schema.object({
   optional: sometimesTold
 });
 
+// Lichess tells a declined draw only in the game's chat, in its own name and always in English
+const said = schema.object({
+  required: {type: schema.literal('chatLine'), username: schema.literal('lichess'), text: schema.string}
+});
+
 const timeLeftIn = ({wtime, btime}: Told): Maybe<TimeLeft> =>
   maybe(wtime).and(maybe(btime)).map(([white, black]) => ({white, black}));
+
+const drawOfferIn = ({wdraw, bdraw}: Told): Maybe<Side> => {
+  if (wdraw === true) return some<Side>('white');
+  return bdraw === true ? some<Side>('black') : nothing();
+};
 
 const standing = ({moves, ...told}: Told): Maybe<Standing> => uciMoves.readFrom(moves).map((read): Standing => {
   const toMove = game.turn(game.comeBackTo({moves: read}));
   return {
     moves: read,
     ending: reportedEnding.from({...told, toMove}),
-    timeLeft: timeLeftIn({moves, ...told}).orElse(undefined)
+    timeLeft: timeLeftIn({moves, ...told}).orElse(undefined),
+    drawOfferedBy: drawOfferIn({moves, ...told}).orElse(undefined)
   };
 });
 
@@ -83,4 +99,9 @@ const whyNotOpened = (line: string, player: string): Unopened => {
 
 const nextIn = (line: string): Maybe<Standing> => keptJson.readBy(next)(line).mBind(standing);
 
-export const gameLines = {isFirst, firstIn, whyNotOpened, nextIn};
+const declining = new Map<string, Side>([['White declines draw', 'white'], ['Black declines draw', 'black']]);
+
+const whoDeclinedIn = (line: string): Maybe<Side> =>
+  keptJson.readBy(said)(line).mBind(({text}) => maybe(declining.get(text)));
+
+export const gameLines = {isFirst, firstIn, whyNotOpened, nextIn, whoDeclinedIn};
