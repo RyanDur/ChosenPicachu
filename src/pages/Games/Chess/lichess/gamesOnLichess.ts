@@ -8,7 +8,7 @@ import {fen, Position, ToldEnding} from '../model';
 import {bearing} from './bearing';
 import {gamesMissingFor, WhyMissing, WhyNotListed} from './gamesMissingFor';
 import {lichessClock} from './lichessClock';
-import {opponents, Opponents} from './opponents';
+import {Opponent, opponents, Opponents} from './opponents';
 import {patience} from './patience';
 import {reportedEnding} from './reportedEnding';
 import {Requests} from './requests';
@@ -42,14 +42,16 @@ const standardChess = schema.literal('standard');
 
 const playingNow = schema.object({required: {nowPlaying: schema.array(schema.unknown)}});
 
-const goingAgainstTheComputer = schema.object({
+const goingNow = schema.object({
   required: {
     gameId: schema.string,
     color: side,
     fen: schema.string,
     speed: schema.string,
     variant: schema.object({required: {key: standardChess}}),
-    opponent: schema.object({required: {ai: schema.number}})
+    opponent: schema.object({
+      required: {id: schema.nullable(schema.string), username: schema.string}, optional: {ai: schema.number}
+    })
   },
   optional: {secondsLeft: schema.number}
 });
@@ -83,18 +85,24 @@ const readable = <T>(read: readonly Maybe<T>[]): readonly T[] =>
 const timeLeftAt = (speed: string, secondsLeft?: number): PlayersTimeLeft | undefined => maybe(secondsLeft)
   .map((seconds): PlayersTimeLeft => ({per: speed === 'correspondence' ? 'move' : 'game', seconds})).orElse(undefined);
 
+type AcrossTheBoard = {readonly id: string | null; readonly username: string; readonly ai?: number};
+
+// Lichess writes a person's title before their name in this list, and only here
+const acrossTheBoard = ({id, username, ai}: AcrossTheBoard): Opponent =>
+  opponents.from({aiLevel: ai, id: maybe(id).orElse(''), name: username.slice(username.lastIndexOf(' ') + 1)});
+
 const goingIn = (written: unknown): Maybe<GameGoing> =>
-  maybe(goingAgainstTheComputer.decode(written))
-    .mBind(({gameId: id, color, opponent: {ai: level}, fen: stands, speed, secondsLeft}) =>
+  maybe(goingNow.decode(written))
+    .mBind(({gameId: id, color, opponent, fen: stands, speed, secondsLeft}) =>
       fen.readFrom(stands).map((position): GameGoing => ({
-        id, side: color, opponent: opponents.from({aiLevel: level}), position,
+        id, side: color, opponent: acrossTheBoard(opponent), position,
         playersTimeLeft: timeLeftAt(speed, secondsLeft)
       })));
 
 // Lichess sends a blindfold player this empty board, with no side to move, in place of where the game stands
 const hiddenBoard = '8/8/8/8/8/8/8/8';
 
-const hiddenIn = (written: unknown): Maybe<string> => maybe(goingAgainstTheComputer.decode(written))
+const hiddenIn = (written: unknown): Maybe<string> => maybe(goingNow.decode(written))
   .mBind(({gameId, fen: stands}) => maybe(stands === hiddenBoard ? gameId : undefined));
 
 // Lichess numbers the move in every `lastFen` as the first, so the moves themselves are counted
@@ -102,7 +110,9 @@ const endedAt = (lastFen: string, moves: string): Maybe<Position> => fen.readFro
   .map((position): Position => ({...position, movesPlayed: moves.split(' ').filter(move => has(move)).length}));
 
 const finishedIn = (line: string, player: string): Maybe<GameFinished> =>
-  keptJson.readBy(over)(line).mBind(({id, players, status, winner, lastMoveAt: lastPlayed, lastFen, moves, ...timed}) =>
+  keptJson.readBy(over)(line).mBind(({
+    id, players, status, winner, lastMoveAt: lastPlayed, lastFen, moves, ...timed
+  }) =>
     opponents.sittingIn(players, player)
       .mBind(playing => maybe(playing.opponent.type === 'computer' ? playing : undefined))
       .and(endedAt(lastFen, moves)).mBind(([playing, position]) =>

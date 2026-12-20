@@ -91,6 +91,17 @@ describe('a player’s games on Lichess', () => {
     expect((await firstCard()).getByText('Computer to move')).toBeVisible();
   });
 
+  test('should name the person they are against', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.goingAgainstAPerson({side: 'white', fen: afterOneMove})]});
+
+    opensTheDashboard();
+
+    expect((await firstCard()).getByRole('heading', {name: 'You against iris_mori'})).toBeVisible();
+    expect(await chessDashboard.tagsOfTheFirst('Your boards')).toEqual(['online', 'white', 'no clock']);
+    expect((await firstCard()).getByText('iris_mori to move')).toBeVisible();
+    expect((await firstCard()).getByRole('link', {name: 'Continue'})).toBeVisible();
+  });
+
   test('should say how a finished one ended, and offer to replay it', async () => {
     listedGames.areAt(lichess, {finished: [listedGames.finished({side: 'white', status: 'resign', winner: 'black'})]});
 
@@ -611,7 +622,7 @@ describe('what Your boards says', () => {
     opensTheDashboard();
 
     expect(await chessDashboard.says('Games you play while signed in, shown only while you are signed in. ' +
-      'This browser keeps games for two players. Lichess keeps games against its computer, ' +
+      'This browser keeps games for two players. Lichess keeps your online games, ' +
       'and your newest are listed here.')).toBeVisible();
   });
 

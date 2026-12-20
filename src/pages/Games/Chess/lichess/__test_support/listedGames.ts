@@ -48,8 +48,17 @@ const going = ({
   status: {id: 20, name: 'started'}, variant: {key: 'standard', name: 'Standard'}
 });
 
-const goingAgainstAPerson = (): Written =>
-  ({...going({id: 'aPerson1'}), source: 'friend', opponent: {id: 'iris_mori', username: 'iris_mori', rating: 1498}});
+const goingAgainstAPerson = (asked: Going = {}): Written => ({
+  ...going({id: 'aPerson1', ...asked}),
+  source: 'friend', opponent: {id: 'iris_mori', username: 'iris_mori', rating: 1498}
+});
+
+const goingAgainstATitledPerson = (): Written =>
+  ({...goingAgainstAPerson(), opponent: {id: 'iris_mori', username: 'WGM iris_mori', rating: 2298}});
+
+// Lichess sends a name for a player without an account, and no id
+const goingAgainstSomeoneWithoutAnAccount = (): Written =>
+  ({...goingAgainstAPerson(), opponent: {id: null, username: 'Anon.'}});
 
 const finished = ({
   id = 'iet0Heir', level = 3, side = 'white', status = 'mate', winner = side, lastMoveAt = 1,
@@ -111,5 +120,6 @@ const finishedAreRefusedAt = (lichess: string, status: number): void =>
 
 export const listedGames = {
   areAt, areHeldAt, areRefusedAt, finishedAreRefusedAt, hiddenBoard,
-  going, goingAgainstAPerson, finished, finishedAgainstAPerson
+  going, goingAgainstAPerson, goingAgainstATitledPerson, goingAgainstSomeoneWithoutAnAccount,
+  finished, finishedAgainstAPerson
 };
