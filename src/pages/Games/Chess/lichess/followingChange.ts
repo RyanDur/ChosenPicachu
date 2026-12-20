@@ -1,4 +1,4 @@
-import {Opponents} from './gameLines';
+import {Opponents} from './opponents';
 
 type LineHeard = {readonly type: 'lineHeard'};
 type Opened = {readonly type: 'opened'; readonly opponents: Opponents};

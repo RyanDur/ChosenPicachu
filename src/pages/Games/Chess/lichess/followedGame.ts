@@ -5,8 +5,9 @@ import {http, HTTPError} from '@transport';
 import {TimeLeft} from '../clock';
 import {bearing} from './bearing';
 import {FollowingChange, followingChange} from './followingChange';
-import {gameLines, Opponents, Standing} from './gameLines';
+import {gameLines, Standing} from './gameLines';
 import {Rest} from './minuteOfRest';
+import {Opponents} from './opponents';
 
 export type Position = {readonly type: 'position'} & Opponents & Standing;
 

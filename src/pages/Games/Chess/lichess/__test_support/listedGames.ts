@@ -1,0 +1,77 @@
+import {http, HttpResponse} from 'msw';
+import {server} from '@__test_support/server';
+import {Side} from '../../model';
+
+type Written = Record<string, unknown>;
+
+type Going = {readonly id?: string; readonly level?: number; readonly side?: Side; readonly fen?: string};
+
+type Finished = Pick<Going, 'id' | 'level' | 'side'> & {
+  readonly status?: string;
+  readonly winner?: Side;
+  readonly lastMoveAt?: number;
+  readonly lastFen?: string;
+};
+
+type Lists = {readonly going?: readonly Written[]; readonly finished?: readonly Written[]};
+
+type Sent = {
+  readonly path: string;
+  readonly authorization: string | null;
+  readonly asked: Record<string, string>;
+};
+
+const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+
+const player = {user: {name: 'Ryan_D', id: 'ryan_d'}, rating: 1500};
+
+const going = ({id = 'Qw8FX7qv', level = 3, side = 'white', fen = afterOneMove}: Going = {}): Written => ({
+  gameId: id, fullId: `${id}eVKJ`, color: side, fen, hasMoved: true, isMyTurn: side === 'black', lastMove: 'e2e4',
+  opponent: {ai: level, id: null, username: `Stockfish level ${level}`},
+  perf: 'correspondence', rated: false, rating: 1500, source: 'ai', speed: 'correspondence',
+  status: {id: 20, name: 'started'}, variant: {key: 'standard', name: 'Standard'}
+});
+
+const goingAgainstAPerson = (): Written =>
+  ({...going({id: 'aPerson1'}), source: 'friend', opponent: {id: 'iris_mori', username: 'iris_mori', rating: 1498}});
+
+const finished = ({
+  id = 'iet0Heir', level = 3, side = 'white', status = 'mate', winner = side, lastMoveAt = 1, lastFen = afterOneMove
+}: Finished = {}): Written => ({
+  id, rated: false, variant: 'standard', speed: 'correspondence', perf: 'correspondence', createdAt: 1, lastMoveAt,
+  status, source: 'ai', winner, lastFen, lastMove: 'e2e4',
+  players: side === 'white' ? {white: player, black: {aiLevel: level}} : {white: {aiLevel: level}, black: player}
+});
+
+const finishedAgainstAPerson = (): Written => ({
+  ...finished({id: 'aPerson2'}),
+  source: 'friend',
+  players: {white: player, black: {user: {name: 'iris_mori', id: 'iris_mori'}, rating: 1498}}
+});
+
+const areAt = (lichess: string, {going: stillGoing = [], finished: over = []}: Lists): Sent[] => {
+  const sent: Sent[] = [];
+  const hears = (request: Request): void => {
+    const {pathname, searchParams} = new URL(request.url);
+    sent.push({
+      path: pathname,
+      authorization: request.headers.get('authorization'),
+      asked: Object.fromEntries(searchParams)
+    });
+  };
+  server.use(
+    http.get(`${lichess}/api/account/playing`, ({request}) => {
+      hears(request);
+      return HttpResponse.json({nbMyTurn: 0, nowPlaying: stillGoing});
+    }),
+    http.get(`${lichess}/api/games/user/:name`, ({request}) => {
+      hears(request);
+      return request.headers.get('accept') === 'application/x-ndjson'
+        ? new HttpResponse(over.map(line => `${JSON.stringify(line)}\n`).join(''))
+        : new HttpResponse('[Event "Casual game"]\n');
+    })
+  );
+  return sent;
+};
+
+export const listedGames = {areAt, going, goingAgainstAPerson, finished, finishedAgainstAPerson};
