@@ -176,7 +176,7 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
           .onFailure(why => {
             if (why === 'signInEnded') tokenRefused(token);
           })
-    }).orElse(asyncFailure<WhyNotStarted, PlayersGame>('signInEnded')),
+    }).orElse(asyncFailure<WhyNotStarted, PlayersGame>('signedOut')),
     followsComputerGame: (following, tell) => unions.someCaseOf(player.state.seat, 'type', {
       signedIn: ({who}): () => void => oneTab.follows({locks: page.navigator.locks, game: following.id}, () => {
         const leaving = new AbortController();

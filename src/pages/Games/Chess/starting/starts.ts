@@ -30,17 +30,20 @@ const whenStarted = (start: Start, opens: (id: string) => void): void => {
   unions.someCaseOf(start, 'type', {started: ({id}): void => opens(id)});
 };
 
+const keptWhere = 'The game is kept in this browser and on Lichess.';
+
 const couldNotStart = 'Lichess could not start the game. Try again in a minute.';
 
 const reasons: Record<WhyNotStarted, string> = {
   busy: 'Lichess is busy. Try again in a minute.',
   silent: 'Lichess did not answer, so no game opened here. Try again in a minute.',
   refused: couldNotStart,
+  signedOut: keptWhere,
   signInEnded: couldNotStart
 };
 
 const said = (start: Start): string =>
   unions.someCaseOf(start, 'type', {notStarted: ({why}): string => reasons[why]})
-    .orElse('The game is kept in this browser and on Lichess.');
+    .orElse(keptWhere);
 
 export const starts = {initial, reduce, asked, started, notStarted, isAsking, whenStarted, said};
