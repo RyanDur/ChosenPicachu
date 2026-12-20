@@ -1,6 +1,6 @@
 import {Locator, Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {pressTab, siteFrame, terms} from './__test_support';
+import {pressTab, siteFrame, tablesDemo, terms} from './__test_support';
 
 const aTapShows = async ({word, definition}: {word: Locator; definition: Locator}): Promise<void> => {
   await word.tap();
@@ -16,11 +16,12 @@ const aTapOnTheLivePartShowsTheDefinition = async (page: Page, term: string): Pr
 };
 
 const aTapInAFoldOpenedByATapShowsTheDefinition =
-  async (page: Page, tab: string, fold: string, term: string): Promise<void> => {
-    await page.goto(`demos/${tab}/`);
+  async (page: Page, term: string): Promise<void> => {
+    await page.goto('demos/tables/the-live-table-and-the-store/');
     await siteFrame(page).hydrated();
-    await page.getByRole('heading', {name: fold, exact: true}).tap();
-    await aTapShows(await terms(page).defined(fold, term));
+    const fold = tablesDemo(page).howIBuiltItTelling(term);
+    await fold.getByText('how I built it', {exact: true}).tap();
+    await aTapShows(await terms(page).definedInTheFold(fold, term));
   };
 
 test.describe('tapping a term', {tag: '@iPhone'}, () => {
@@ -28,8 +29,8 @@ test.describe('tapping a term', {tag: '@iPhone'}, () => {
 
   test('a tap on middleware shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'middleware'));
 
-  test('a tap on survey, in the steps opened by a tap, shows its definition', ({page}) =>
-    aTapInAFoldOpenedByATapShowsTheDefinition(page, 'tables/resize', 'The steps, one at a time', 'survey'));
+  test('a tap on slice, in a fold opened by a tap, shows its definition', ({page}) =>
+    aTapInAFoldOpenedByATapShowsTheDefinition(page, 'slice'));
 
   test('a tap on reducer shows its definition', ({page}) => aTapOnTheLivePartShowsTheDefinition(page, 'reducer'));
 });

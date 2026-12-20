@@ -1,5 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
-import {chartsPage, demosPage} from './__test_support';
+import {chartsPage} from './__test_support';
 
 type Role = Parameters<Page['getByRole']>[0];
 
@@ -151,7 +151,13 @@ export const pages: readonly SitePage[] = [
     loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('button', {name: 'sort trades', exact: true}),
     budgeted: true
   },
-  {name: 'resize tutorial', path: 'demos/tables/resize/', ready: 'main', loaded: page => demosPage(page).recipeStory, budgeted: true},
+  {
+    name: 'resize tutorial',
+    path: 'demos/tables/resize/',
+    ready: 'main',
+    loaded: page => page.getByRole('region', {name: 'live aggregations'}).getByRole('button', {name: 'resize trades', exact: true}),
+    budgeted: true
+  },
   {name: 'drag sort', path: 'demos/drag-and-drop/', ready: 'main', budgeted: true},
   {name: 'where it may land', path: 'demos/drag-and-drop/where-it-may-land/', ready: 'main', budgeted: true},
   {name: 'the order changes', path: 'demos/drag-and-drop/the-order-changes/', ready: 'main', budgeted: true},

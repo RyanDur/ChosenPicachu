@@ -94,13 +94,15 @@ describe('the table tutorials, each on its own page', () => {
     expect(tablesTab.scriptShown('Move a column')).not.toBeInTheDocument();
     expect(tablesTab.scriptShown('Move a row')).not.toBeInTheDocument();
     expect(tablesTab.scriptShown('Order the rows by a measure')).not.toBeInTheDocument();
-    expect(tablesTab.recipeShown('Widen a column')).not.toBeInTheDocument();
+    expect(tablesTab.scriptShown('Widen a column')).not.toBeInTheDocument();
   });
 
   test('a tutorial’s page should show the live table, then only that tutorial', async () => {
     render(<TestApp at={demosAt('tables/resize')}/>);
 
-    expect(await tablesTab.recipe('Widen a column')).toBeVisible();
+    await tablesTab.place();
+
+    expect(tablesTab.scriptShown('Widen a column')).toBeVisible();
     expect(aggregations.card()).toBeVisible();
     expect(tablesTab.scriptShown('Move a column')).not.toBeInTheDocument();
     expect(tablesTab.scriptShown('Order the rows by a measure')).not.toBeInTheDocument();

@@ -3,7 +3,7 @@ export {ColumnListings} from './ColumnListings';
 export {RowOpening} from './RowOpening';
 export {RowListings} from './RowListings';
 export {MenuListings} from './MenuListings';
-export {ResizeRecipe} from './ResizeRecipe';
+export {ResizeListings} from './ResizeListings';
 export {StartWithTheNeed} from './StartWithTheNeed';
 export {DesignAsk} from './DesignAsk';
 export {TablesStories} from './TablesStories';

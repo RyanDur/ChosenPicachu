@@ -27,8 +27,6 @@ const sizeLine = /^Nine parts$/;
 const traderToldUs = {name: 'What the trader told us'};
 const whatTheTraderTold = (): HTMLElement => screen.getByRole('region', traderToldUs);
 
-const recipe = (part: string): Promise<HTMLElement> =>
-  screen.findByRole('region', {name: `build it yourself: ${part}`}, untilTheTablesTabRenders);
 const region = (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders);
 const sketch = async (exhibit: string): Promise<HTMLElement> => within(await region(exhibit)).getByRole('table');
 const designTable = (): HTMLElement => screen.getByRole('table', {name: 'what we choose for each need'});
@@ -52,10 +50,8 @@ const headersOf = (holder: HTMLElement): Headers =>
 export const tablesTab = {
   titleShown: (name: string): HTMLElement | null => screen.queryByRole('heading', {name}),
   exhibitShown: (name: string): HTMLElement | null => screen.queryByRole('region', {name}),
-  recipe,
   partLink,
   follow: async (name: string): Promise<void> => userEvent.click(await link(name)),
-  implementationLink: (): Promise<HTMLElement> => screen.findByRole('link', {name: 'the implementation'}),
   followPart: async (name: string): Promise<void> => userEvent.click(await partLink(name)),
   storyListed: async (name: string): Promise<HTMLElement | null> =>
     within(await screen.findByRole('list', {name: 'Build it, one story to a part'}, untilTheTablesTabRenders))
@@ -102,7 +98,6 @@ export const tablesTab = {
   scriptShown: (part: string): HTMLElement | null => maybe(screen.queryByRole('region', {name: part}))
     .map(shown => within(shown).queryByRole('figure', {name: listingHeadings.script}))
     .orNull(),
-  recipeShown: (part: string): HTMLElement | null => screen.queryByRole('region', {name: `build it yourself: ${part}`}),
   findRadios: (name: string): Promise<HTMLElement[]> => screen.findAllByRole('radio', {name, hidden: true}),
   pick: async (...radios: string[]): Promise<void> => {
     for (const name of radios) {
@@ -126,15 +121,5 @@ export const tablesTab = {
   },
   drawnSketch: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
   sketchColumns: async (exhibit: string): Promise<string[]> =>
-    within(await sketch(exhibit)).getAllByRole('columnheader').map(column => computeAccessibleName(column)),
-  linksIn: async (part: string, name: string | RegExp): Promise<HTMLElement[]> =>
-    within(await recipe(part)).getAllByRole('link', {name}),
-  radioIn: async (part: string, name: string): Promise<HTMLElement | null> => within(await recipe(part)).queryByRole('radio', {name}),
-  chooseInRecipe: async (part: string, ...dials: string[]): Promise<void> => {
-    for (const name of dials) {
-      await userEvent.click(within(await recipe(part)).getByRole('radio', {name}));
-    }
-  },
-  linkIn: async (part: string, name: string): Promise<HTMLElement> =>
-    within(await recipe(part)).getByRole('link', {name, hidden: true})
+    within(await sketch(exhibit)).getAllByRole('columnheader').map(column => computeAccessibleName(column))
 };
