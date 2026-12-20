@@ -9,13 +9,13 @@ import {GameClock, gameClock} from './gameClock';
 import {notPlayed} from './notPlayed';
 import {notResigned} from './notResigned';
 import {
-  ClockResumed, Followed, KeepingTold, NotPlayed, NotResigned, openGameChange, OutMove, PageLeft, Resigning,
-  TimePassed, TimeTold
+  ClockResumed, Followed, KeepingTold, NotPlayed, NotResigned, openGameChange, OutMove, PageHidden, PageLeft,
+  Resigning, TimePassed, TimeTold
 } from './openGameChange';
 
 type PlayedElsewhere = Extract<GameAction, {type: 'playedElsewhere'}>;
 
-type TimeAction = TimePassed | PageLeft | ClockResumed | TimeTold;
+type TimeAction = TimePassed | PageHidden | PageLeft | ClockResumed | TimeTold;
 
 type OpenGameAction = GameAction | KeepingTold | Followed | NotPlayed | Resigning | NotResigned | TimeAction;
 
@@ -162,6 +162,7 @@ const reducedWith = (
       ? {...playedOn(open, game.sentBack(out.after, notPlayed.said(why))), out: undefined}
       : open,
     timePassed: ({at}): OpenGame => readAt(open, at),
+    pageHidden: ({at}): OpenGame => readAt(open, at),
     pageLeft: ({at}): OpenGame => withClock(readAt(open, at), {readAt: undefined}),
     clockResumed: ({at}): OpenGame =>
       withClock(open, {readAt: maybe(open.clock).mBind(({readAt}) => maybe(readAt)).orElse(at)}),
@@ -188,12 +189,14 @@ const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction)
   const changed = settledMoves(after) !== settledMoves(before) || after.played.ending !== before.played.ending;
   return unions.someCaseOf(action, 'type', {
     followed: (): boolean => changed || not(before.everKept),
+    pageHidden: (): boolean => changed || isTimedHere(after),
     pageLeft: (): boolean => changed || isTimedHere(after)
   }).orElse(madeHere(action) && not(empty(settledMoves(after))) && changed);
 };
 
 const bringsItsOwnTime = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
   timePassed: (): boolean => true,
+  pageHidden: (): boolean => true,
   pageLeft: (): boolean => true,
   clockResumed: (): boolean => true,
   timeTold: (): boolean => true,
