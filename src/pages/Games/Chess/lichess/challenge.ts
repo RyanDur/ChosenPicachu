@@ -35,12 +35,11 @@ type Asked = {
   readonly clock?: Clock;
 };
 
-type Challenged = {readonly linesHeard: number; readonly id: Maybe<string>; readonly isOver: boolean};
+type Challenged = {readonly id: Maybe<string>; readonly isOver: boolean};
 
-const initial: Challenged = {linesHeard: 0, id: nothing(), isOver: false};
+const initial: Challenged = {id: nothing(), isOver: false};
 
 const reduce = (challenged: Challenged, change: ChallengeChange): Challenged => unions.caseOf(change, 'type', {
-  lineHeard: (): Challenged => ({...challenged, linesHeard: challenged.linesHeard + 1}),
   sent: ({id}): Challenged => ({...challenged, id: some(id)}),
   over: (): Challenged => ({...challenged, isOver: true})
 });
@@ -48,9 +47,6 @@ const reduce = (challenged: Challenged, change: ChallengeChange): Challenged => 
 const sent = schema.object({required: {id: schema.string}});
 
 const answered = schema.object({required: {done: schema.literalUnion('accepted', 'declined', 'canceled')}});
-
-// Lichess sends an empty line about every seven seconds, "to prevent the client and proxies from closing the stream"
-const silenceInMilliseconds = 20_000;
 
 const reasons: Partial<Record<HTTPError, WhyNotStarted>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
@@ -75,17 +71,13 @@ const send = (
     tell(news);
   };
 
-  const waitsFor = (milliseconds: number): void => {
-    const {linesHeard} = challenged.state;
-    setTimeout(() => {
-      if (challenged.state.linesHeard === linesHeard) connection.abort();
-    }, milliseconds);
+  // Lichess makes the challenge only once its answer starts, so one never answered was never sent
+  const waitsForTheChallenge = (): void => {
+    setTimeout(() => challenged.state.id.either(() => undefined, () => connection.abort()), patience.whenStaying);
   };
 
   const hears = (line: string): void => {
     if (challenged.state.isOver) return;
-    challenged.dispatch(challengeChange.lineHeard());
-    waitsFor(silenceInMilliseconds);
     keptJson.readBy(sent)(line).map(({id}) => {
       challenged.dispatch(challengeChange.sent(id));
       tell({type: 'waiting', id});
@@ -112,7 +104,7 @@ const send = (
   const loses = (): void => ends({type: 'lost'});
 
   lichessRequests.ask(() => {
-    waitsFor(patience.whenStaying);
+    waitsForTheChallenge();
     return http.postFormForLines(
       `${lichess}/api/challenge/${encodeURIComponent(friend)}`,
       {rated: 'false', color: side, keepAliveStream: 'true', ...lichessClock.fields(clock)},
