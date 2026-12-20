@@ -150,6 +150,27 @@ describe('challenging a friend on Lichess', () => {
     expect(await told(2)).toEqual([{type: 'waiting', id: 'Xe0KZgVJ'}, {type: 'accepted', id: 'Xe0KZgVJ'}]);
   });
 
+  test('should go on waiting past 75 seconds while Lichess sends an empty line every 50', async () => {
+    heldClock.hold();
+    const {told, body} = await isWaiting();
+    await heldClock.moves(50 * aSecond);
+    body.staysOpen();
+    await heldClock.moves(50 * aSecond);
+
+    body.sends({done: 'accepted'});
+
+    expect(await told(2)).toEqual([{type: 'waiting', id: 'Xe0KZgVJ'}, {type: 'accepted', id: 'Xe0KZgVJ'}]);
+  });
+
+  test('should lose sight of the challenge after 75 seconds without a line', async () => {
+    heldClock.hold();
+    const {told} = await isWaiting();
+
+    await heldClock.moves(75 * aSecond);
+
+    expect(await told(2)).toEqual([{type: 'waiting', id: 'Xe0KZgVJ'}, {type: 'lost'}]);
+  });
+
   test('should let go of the challenge, and tell nothing more, when asked to', async () => {
     const {heard, letsGo, body} = await isWaiting();
 
