@@ -4,6 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {joinThePast} from '@pages/Demos/Charts/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/Recipe';
 
 const thePastPage = chartPageAt('join-the-past');
 const notFetchedYet = chartPageAt('join-the-past', '?demos-past=not-fetched');
@@ -290,8 +291,8 @@ describe('the listing of the fetch and the join', () => {
     render(<TestApp at={thePastPage}/>);
     await joinThePast.place();
 
-    expect(listings.steps(listings.headed(demoPage.part('Join the past to the present'),
-      'Script · what it means, and when it runs'))).toEqual([
+    expect(listings.steps(listings.headed(demoPage.part('The past, then the live trades'),
+      listingHeadings.script))).toEqual([
       ['Ask', 'Runs when the page’s script starts, and again each time the reader chooses a period.'],
       ['The chain', 'Runs when the page’s script starts, and again each time the reader chooses a period.'],
       ['Check 1', 'Runs when the page’s script starts, and again each time the reader chooses a period.'],

@@ -53,6 +53,11 @@ export const listings = {
     .map(figure => computeAccessibleName(figure))
     .filter(name => name.includes(' · ')),
   headed: (holder: HTMLElement, heading: string): HTMLElement => within(holder).getByRole('figure', {name: heading}),
+  ownHeaded: (part: HTMLElement, heading: string): HTMLElement => {
+    const holders = [part, ...within(part).queryAllByRole('region')];
+    return within(part).getAllByRole('figure', {name: heading})
+      .filter(figure => innermost(holders, figure) === part)[0];
+  },
   noteNumbers: (listing: HTMLElement): string[] =>
     within(within(listing).getByRole('list')).getAllByRole('listitem').map(note => numbersIn(note)[0]),
   steps: (listing: HTMLElement): string[][] =>

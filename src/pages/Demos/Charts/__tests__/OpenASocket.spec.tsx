@@ -4,6 +4,7 @@ import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
 import {openASocket} from '@pages/Demos/Charts/__test_support';
+import {listingHeadings} from '@pages/Demos/Recipe';
 
 const theSocketPage = chartPageAt('open-a-socket');
 const whileClosed = chartPageAt('open-a-socket', '?demos-connection=closed');
@@ -292,7 +293,7 @@ describe('the listing of the socket’s script', () => {
     render(<TestApp at={theSocketPage}/>);
     await openASocket.place();
 
-    expect(listings.steps(listings.headed(demoPage.part('Open a socket'), 'Script · what it means, and when it runs'))).toEqual([
+    expect(listings.steps(listings.headed(demoPage.part('The messages, as they arrive'), listingHeadings.script))).toEqual([
       ['Open', 'Runs once, when the page asks for the feed.'],
       ['Subscribe', 'Runs once, when the connection opens.'],
       ['Receive', 'Runs on every message.'],

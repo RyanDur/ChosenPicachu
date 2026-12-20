@@ -34,7 +34,7 @@ const copyButton = async (): Promise<HTMLElement> =>
   within(await thePart()).findByRole('button', {name: 'copy the link to this desk'});
 
 const scriptListing = async (): Promise<HTMLElement> =>
-  listings.headed(await thePart(), 'Script · what it means, and when it runs');
+  listings.ownHeaded(await thePart(), listingHeadings.script);
 
 const movesTelling = (): Promise<HTMLElement> => saying('paragraph', /Each chart moves by its grip/);
 

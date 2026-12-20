@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote} from '../Recipe';
+import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, Piece, PieceCode, PieceNote} from '../Recipe';
 import deskSource from './desk.ts?sample';
 import useDeskSource from './useDesk.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -15,7 +15,7 @@ const runsOnEveryChange = 'Run when the reader adds, removes or moves a chart, o
 const periodMenuRuns = 'Runs when the chart is drawn, and when the reader chooses a period.';
 
 export const DeskListing: FC = () =>
-  <AnnotatedListing heading="Script · what it means, and when it runs">
+  <AnnotatedListing heading={listingHeadings.script}>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'export type Seat ='), lines.blank,
