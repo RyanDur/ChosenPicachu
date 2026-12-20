@@ -63,6 +63,7 @@ import {Term} from './Term';
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 const sortMenuPart = tableTutorials.ordinalOf('menu');
 const rowPart = tableTutorials.ordinalOf('row');
+const widthPart = tableTutorials.ordinalOf('resize');
 
 const sharedPieces = <>
   <Piece>
@@ -163,7 +164,8 @@ const scriptPieces: Record<World, ReactNode> = {
         is under it. When a neighbor gives way, <code className="monospaced">beside</code> records the move and tells
         the page through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small store of
         its own, <code className="monospaced">hand</code>, and that is where these dispatches go. It holds only what the
-        trader does to the table. The trades, and the order the page shows, stay in the page’s store. Each move takes
+        trader does to the table, and part {widthPart} shows its reducer. The trades, and the order the page shows,
+        stay in the page’s store. Each move takes
         the pointer’s capture again, and once more just after it, because a cell that moves in the page loses the
         capture it held. A lost capture is read as one more move, so the drag ends only when the button is up. The
         header takes the keyboard’s focus only when it can move, and an arrow key walks it one place. Its keydown claims
@@ -260,7 +262,8 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceNote when={'The store is built once, when the frame loads. The rest runs each time a column changes '
         + 'places, and once more when the pointer is let go.'}>When a neighbor gives way. <code className="monospaced">columnBeside</code> works out the place beside the neighbor and
         records the crossing in the table’s own store, <code className="monospaced">hand</code>, which moves the order in
-        hand. That store holds only what the trader does to the table. The trades, and the order the page shows, stay in
+        hand. That store holds only what the trader does to the table, and part {widthPart} shows its reducer. The
+        trades, and the order the page shows, stay in
         the page’s store. <code className="monospaced">columnShoving</code> sends a <code
           className="monospaced">column-moved</code> event from the table, then shoves the columns it passed, so they
         slide. When the pointer is let go, or a key walk ends, the table raises <code
