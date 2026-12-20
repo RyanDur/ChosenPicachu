@@ -168,7 +168,7 @@ describe('the clocks beside the names', () => {
 
 describe('the clocks of a game against the computer', () => {
   const againstTheComputer: KeptGame = {
-    ...tenMinutes, type: 'computer', level: 3, side: 'white', id: 'Xe0KZgVJ', owner: 'Ryan_D'
+    ...tenMinutes, type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'Xe0KZgVJ', owner: 'Ryan_D'
   };
 
   const lichessSends = async (timeLeft: TimeLeft): Promise<void> => {

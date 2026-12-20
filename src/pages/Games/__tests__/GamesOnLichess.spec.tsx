@@ -16,7 +16,7 @@ import {KeptGame, keptGames} from '../Chess/kept';
 const lichess = environment.lichessDomain;
 
 const kept: KeptGame = {
-  type: 'computer', level: 3, side: 'white', id: 'Qw8FX7qv', lastPlayed: 5, owner: 'Ryan_D', moves: []
+  type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'Qw8FX7qv', lastPlayed: 5, owner: 'Ryan_D', moves: []
 };
 
 const local: KeptGame = {

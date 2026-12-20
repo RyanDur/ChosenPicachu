@@ -40,11 +40,35 @@ describe('the games kept in a browser', () => {
 
   test('should hold a game against the computer, with its level and the side played', () => {
     const page = freshBrowser().tab();
-    const againstTheComputer: KeptGame = {...afterOneMove, type: 'computer', level: 3, side: 'white'};
+    const againstTheComputer: KeptGame = {
+      ...afterOneMove, type: 'online', opponent: {type: 'computer', level: 3}, side: 'white'
+    };
 
     keptGames.writeTo(page, againstTheComputer);
 
     expect(shelfIn(page).games).toEqual([againstTheComputer]);
+  });
+
+  test('should hold a game against the computer written when the computer was a kind of game', () => {
+    const page = freshBrowser().tab();
+    page.localStorage.setItem(
+      keptGames.keyOf('one'), '{"type":"computer","level":3,"side":"white","lastPlayed":1,"moves":[]}'
+    );
+
+    expect(shelfIn(page).games).toEqual([
+      {type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'one', lastPlayed: 1, moves: []}
+    ]);
+  });
+
+  test('should write a game against the computer so that a tab open since before can read it', () => {
+    const page = freshBrowser().tab();
+
+    keptGames.writeTo(page, {
+      type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'one', lastPlayed: 1, moves: []
+    });
+
+    expect(JSON.parse(page.localStorage.getItem(keptGames.keyOf('one')) ?? ''))
+      .toEqual({type: 'computer', level: 3, side: 'white', lastPlayed: 1, moves: []});
   });
 
   test('should name a game against the computer that has lost its level', () => {

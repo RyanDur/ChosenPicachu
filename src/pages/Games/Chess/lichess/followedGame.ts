@@ -80,9 +80,9 @@ const listen = ({lichess, token, id, rest}: Asked, tell: (news: GameNews) => voi
   const hears = (line: string): void => {
     if (gameLines.isFirst(line)) {
       gameLines.firstIn(line).either(
-        ({side, level, clock, ...standing}) => {
-          following.dispatch(followingChange.opened({side, level, clock}));
-          stands({side, level, clock}, standing);
+        ({side, opponent, clock, ...standing}) => {
+          following.dispatch(followingChange.opened({side, opponent, clock}));
+          stands({side, opponent, clock}, standing);
         },
         () => gone({type: gameLines.whyNotOpened(line)})
       );

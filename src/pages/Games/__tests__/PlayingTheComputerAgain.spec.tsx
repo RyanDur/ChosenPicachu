@@ -10,7 +10,7 @@ import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
 
 const finished: KeptGame = {
-  type: 'computer', level: 6, side: 'black', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',
+  type: 'online', opponent: {type: 'computer', level: 6}, side: 'black', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',
   moves: [{from: 'e2', to: 'e4'}], ending: {type: 'resigned', side: 'black'}
 };
 

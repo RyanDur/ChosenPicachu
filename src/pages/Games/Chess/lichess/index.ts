@@ -7,6 +7,7 @@ export {gamesMissingFor, type WhyMissing} from './gamesMissingFor';
 export type {GameOnLichess, GamesListed} from './gamesOnLichess';
 export {lichessGameId} from './lichessGameId';
 export {noneListed} from './noneListed';
+export type {Opponent} from './opponents';
 export {PlayerContext} from './PlayerContext';
 export {PlayerSeat} from './PlayerSeat';
 export type {ColorAsked} from './sideToPlay';

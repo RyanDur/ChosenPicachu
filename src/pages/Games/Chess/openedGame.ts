@@ -6,7 +6,7 @@ import {GamesListed, noneListed} from './lichess';
 
 const judgeOf = (kind: GameKind, soFar: SoFar): Game['judge'] => unions.caseOf(kind, 'type', {
   local: (): Game['judge'] => undefined,
-  computer: (): Game['judge'] => game.hasAMoveLeft(game.comeBackTo(soFar)) ? 'lichess' : undefined
+  online: (): Game['judge'] => game.hasAMoveLeft(game.comeBackTo(soFar)) ? 'lichess' : undefined
 });
 
 const from = (kind: GameKind, found: Maybe<SoFar>): Game => {
@@ -28,7 +28,7 @@ const stillGoingFirst = (
 export const openedGame = {
   kindOf: (kept: Maybe<GameKind>): GameKind => kept.map(found => unions.caseOf(found, 'type', {
     local: ({type, clock}): GameKind => ({type, clock}),
-    computer: ({type, level, side, clock}): GameKind => ({type, level, side, clock})
+    online: ({type, opponent, side, clock}): GameKind => ({type, opponent, side, clock})
   })).orElse({type: 'local'}),
   from,
   stillGoingFirst

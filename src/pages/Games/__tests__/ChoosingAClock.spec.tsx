@@ -403,7 +403,7 @@ describe('the clock of a game against the computer', () => {
     const asked = newGame.lichessStarts('aNewGame');
     const browser = signIn.siteBrowser();
     keptGames.writeTo(browser.tab(), {
-      type: 'computer', level: 3, side: 'white', clock: {type: 'eachMove', days: 5}, id: 'Xe0KZgVJ', lastPlayed: 1,
+      type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', clock: {type: 'eachMove', days: 5}, id: 'Xe0KZgVJ', lastPlayed: 1,
       owner: 'Ryan_D', moves: [], ending: {type: 'calledOff'}
     });
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');

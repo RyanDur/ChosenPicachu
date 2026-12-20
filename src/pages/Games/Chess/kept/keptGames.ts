@@ -1,13 +1,15 @@
 import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {unions} from '@components/unions';
 import {Clock, TimeLeft} from '../clock';
 import {keptJson} from '../keptJson';
+import type {Opponent} from '../lichess';
 import {Game, Side, squares} from '../model';
 import {StorageRefusal, storageRefusal} from '../storageRefusal';
 
 export type GameKind = {readonly type: 'local'; readonly clock?: Clock} | {
-  readonly type: 'computer';
-  readonly level: number;
+  readonly type: 'online';
+  readonly opponent: Opponent;
   readonly side: Side;
   readonly clock?: Clock;
 };
@@ -19,6 +21,10 @@ export type PlayedGame = GameKind & Pick<Game, 'moves' | 'ending'> & {
 };
 
 export type KeptGame = PlayedGame & {readonly owner?: string};
+
+type LocalGame = Extract<KeptGame, {type: 'local'}>;
+
+type OnlineGame = Extract<KeptGame, {type: 'online'}>;
 
 export type Shelf = {readonly games: readonly KeptGame[]; readonly unreadable: readonly string[]};
 
@@ -73,8 +79,24 @@ const written = schema.oneOf(
   schema.object({required: played, optional: {...leftOut, type: schema.literal('local')}})
 );
 
+type Written = schema.Output<typeof written>;
+
+const keptAs = (id: string, game: Written): KeptGame => {
+  if (game.type !== 'computer') return {...game, id, type: 'local'};
+  const {type, level, ...online} = game;
+  return {...online, id, type: 'online', opponent: {type, level}};
+};
+
 const gameIn = (id: string, text: string): Maybe<KeptGame> =>
-  keptJson.readBy(written)(text).map((game): KeptGame => ({id, type: 'local', ...game}));
+  keptJson.readBy(written)(text).map(game => keptAs(id, game));
+
+type ToWrite = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id' | 'type' | 'opponent'> & Opponent;
+
+const writtenFor = (game: Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id'>): ToWrite =>
+  unions.caseOf(game, 'type', {
+    local: (local): ToWrite => local,
+    online: ({opponent, ...online}): ToWrite => ({...online, ...opponent})
+  });
 
 const entriesIn = ({localStorage}: Browser): readonly Entry[] =>
   Array.from({length: localStorage.length}, (_, at) => maybe(localStorage.key(at)).orElse(''))
@@ -95,7 +117,7 @@ const readFrom = (browser: Browser): Result<Shelf, StorageRefusal> =>
   tryCatch(() => shelved(entriesIn(browser)), (): StorageRefusal => 'blocked');
 
 const writeTo = (browser: Browser, {id, ...game}: KeptGame): Result<void, StorageRefusal> =>
-  tryCatch(() => browser.localStorage.setItem(keyOf(id), JSON.stringify(game)), storageRefusal.from);
+  tryCatch(() => browser.localStorage.setItem(keyOf(id), JSON.stringify(writtenFor(game))), storageRefusal.from);
 
 const removeFrom = (browser: Browser, id: string): Result<void, StorageRefusal> =>
   tryCatch(() => browser.localStorage.removeItem(keyOf(id)), (): StorageRefusal => 'blocked');

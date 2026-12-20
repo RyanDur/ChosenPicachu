@@ -57,7 +57,7 @@ export const GameMenu: FC = () => {
           <CarriedLink className={linkLook} to={chessPlaces.toNewGame(clock)}
             leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>
         </Entry>,
-        computer: (): ReactNode => whenSignedIn(() => <Entry>
+        online: (): ReactNode => whenSignedIn(() => <Entry>
           <PlayTheComputerAgain onClick={closesItsMenu}/>
         </Entry>)
       })}

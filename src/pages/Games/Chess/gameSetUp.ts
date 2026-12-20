@@ -1,104 +1,128 @@
 import {not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {GameKind} from './kept';
+import {Opponent} from './lichess';
 import {Ending, endings, pieces, Players, Reading, Side, Voice} from './model';
 import {turnedBoard} from './turnedBoard';
 
 type Seated = {readonly side: Side; readonly name: string; readonly color?: Side};
 
+type OpponentNames = {readonly label: string; readonly named: string; readonly namedWithin: string};
+
+type Seat = {readonly opponent: Opponent; readonly side: Side};
+
+const namesOf = (opponent: Opponent): OpponentNames => unions.caseOf(opponent, 'type', {
+  computer: (): OpponentNames => ({label: 'Computer', named: 'The computer', namedWithin: 'the computer'})
+});
+
+const opponentTag = (opponent: Opponent): string => unions.caseOf(opponent, 'type', {
+  computer: ({level}): string => `computer, level ${level}`
+});
+
 const title = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   local: (): string => 'White against Black',
-  computer: (): string => 'You against the computer'
+  online: ({opponent}): string => `You against ${namesOf(opponent).namedWithin}`
 });
 
 const tagsBesideTheClock = (kind: GameKind): readonly string[] => unions.caseOf(kind, 'type', {
   local: ({type}): readonly string[] => [type],
-  computer: ({level, side}): readonly string[] => [`computer, level ${level}`, side]
+  online: ({opponent, side}): readonly string[] => [opponentTag(opponent), side]
 });
+
+const turnOnline = ({opponent, side}: Seat, turn: Side): string =>
+  side === turn ? 'Your move' : `${namesOf(opponent).label} to move`;
 
 const toMove = (kind: GameKind, turn: Side): string => unions.caseOf(kind, 'type', {
   local: (): string => `${pieces.sideNamed(turn)} to move`,
-  computer: ({side}): string => side === turn ? 'Your move' : 'Computer to move'
+  online: (seat): string => turnOnline(seat, turn)
 });
 
-const isComputersMove = (kind: GameKind, turn: Side): boolean => unions.caseOf(kind, 'type', {
+const isOpponentsMove = (kind: GameKind, turn: Side): boolean => unions.caseOf(kind, 'type', {
   local: (): boolean => false,
-  computer: ({side}): boolean => side !== turn
+  online: ({side}): boolean => side !== turn
 });
 
 const clockNamed = (kind: GameKind, side: Side): string => unions.caseOf(kind, 'type', {
   local: (): string => `${pieces.sideNamed(side)}’s clock`,
-  computer: ({side: player}): string => side === player ? 'Your clock' : 'Computer’s clock'
+  online: ({opponent, side: player}): string => side === player ? 'Your clock' : `${namesOf(opponent).label}’s clock`
 });
 
 const removalAsked = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   local: (): string => 'Remove this game? It cannot be brought back.',
-  computer: (): string => 'Remove this game from this browser? It stays open on Lichess.'
+  online: (): string => 'Remove this game from this browser? It stays open on Lichess.'
 });
 
 const isPlayedHere = (kind: GameKind): boolean => unions.caseOf(kind, 'type', {
   local: (): boolean => true,
-  computer: (): boolean => false
+  online: (): boolean => false
 });
 
 const mayMove = (kind: GameKind, reading: Reading, hasCaughtUp: boolean): boolean =>
   unions.caseOf(kind, 'type', {
     local: (): boolean => not(reading.hasEnded()),
-    computer: ({side}): boolean => hasCaughtUp && reading.isToMove(side)
+    online: ({side}): boolean => hasCaughtUp && reading.isToMove(side)
   });
 
 const gameNamed = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   local: (): string => 'A game of chess for two players at this screen',
-  computer: (): string => 'A game of chess against the computer'
+  online: ({opponent}): string => `A game of chess against ${namesOf(opponent).namedWithin}`
 });
 
 const boardTurned = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   local: (): string => '',
-  computer: ({side}): string => turnedBoard.withAtTheBottom(side)
+  online: ({side}): string => turnedBoard.withAtTheBottom(side)
 });
 
 const namesAround = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   local: (): string => '',
-  computer: (): string => 'names-around-the-board'
+  online: (): string => 'names-around-the-board'
 });
 
 const seats = (kind: GameKind, player: string): readonly Seated[] => unions.caseOf(kind, 'type', {
   local: (): readonly Seated[] => [{side: 'white', name: 'White'}, {side: 'black', name: 'Black'}],
-  computer: ({side}): readonly Seated[] => {
-    const computers = pieces.otherSide(side);
-    return [{side: computers, name: 'Computer', color: computers}, {side, name: player, color: side}];
+  online: ({opponent, side}): readonly Seated[] => {
+    const theirs = pieces.otherSide(side);
+    return [{side: theirs, name: namesOf(opponent).label, color: theirs}, {side, name: player, color: side}];
   }
 });
 
-const youAndTheComputer = (player: Side): Players => ({
-  named: side => side === player ? 'You' : 'The computer',
-  namedWithin: side => side === player ? 'you' : 'the computer',
-  wins: side => side === player ? 'You win' : 'The computer wins'
-});
+const youAndTheOpponent = ({opponent, side: player}: Seat): Players => {
+  const {named, namedWithin} = namesOf(opponent);
+  return {
+    named: side => side === player ? 'You' : named,
+    namedWithin: side => side === player ? 'you' : namedWithin,
+    wins: side => side === player ? 'You win' : `${named} wins`
+  };
+};
 
-const turnAgainstTheComputer = (side: Side, reading: Reading): string =>
-  `${reading.isCheck() ? 'Check. ' : ''}${reading.isToMove(side) ? 'Your move' : 'Computer to move'}.`;
+const standingOnline = (seat: Seat, reading: Reading): string => {
+  const turn = reading.isToMove(seat.side) ? seat.side : pieces.otherSide(seat.side);
+  return `${reading.isCheck() ? 'Check. ' : ''}${turnOnline(seat, turn)}.`;
+};
 
 const said = (kind: GameKind, reading: Reading): string => unions.someCaseOf(kind, 'type', {
-  computer: ({side}): string => reading.endingSaidOf(youAndTheComputer(side))
-    .orElse(`${turnAgainstTheComputer(side, reading)} You play ${side}.`)
+  online: (seat): string => reading.endingSaidOf(youAndTheOpponent(seat))
+    .orElse(`${standingOnline(seat, reading)} You play ${seat.side}.`)
 }).orElse(reading.said());
 
 const endingSaid = (kind: GameKind, ending: Ending): string => unions.someCaseOf(kind, 'type', {
-  computer: ({side}): string => endings.saidOf(ending, youAndTheComputer(side))
+  online: (seat): string => endings.saidOf(ending, youAndTheOpponent(seat))
 }).orElse(endings.said(ending));
 
-const againstTheComputer = (player: Side, reading: Reading): Voice => ({
-  mover: ({side, kind}) => `${youAndTheComputer(player).named(side)}, ${kind}`,
-  castler: side => side === player ? 'You castle' : 'The computer castles',
-  standing: reading.endingSaidOf(youAndTheComputer(player)).orElse(turnAgainstTheComputer(player, reading))
-});
+const voiceOnline = (seat: Seat, reading: Reading): Voice => {
+  const players = youAndTheOpponent(seat);
+  return {
+    mover: ({side, kind}) => `${players.named(side)}, ${kind}`,
+    castler: side => side === seat.side ? 'You castle' : `${players.named(side)} castles`,
+    standing: reading.endingSaidOf(players).orElse(standingOnline(seat, reading))
+  };
+};
 
 const heard = (kind: GameKind, reading: Reading): string => unions.someCaseOf(kind, 'type', {
-  computer: ({side}): string => reading.heardIn(againstTheComputer(side, reading))
+  online: (seat): string => reading.heardIn(voiceOnline(seat, reading))
 }).orElse(reading.heard());
 
 export const gameSetUp = {
-  title, tagsBesideTheClock, toMove, isComputersMove, clockNamed, removalAsked, isPlayedHere, mayMove, gameNamed,
+  title, tagsBesideTheClock, toMove, isOpponentsMove, clockNamed, removalAsked, isPlayedHere, mayMove, gameNamed,
   boardTurned, namesAround, seats, said, endingSaid, heard
 };

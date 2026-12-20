@@ -42,7 +42,9 @@ describe('following a game on Lichess', () => {
 
     (await streams.opens(1)).sends(lichessGame.full('e2e4', {side: 'black'}));
 
-    await vi.waitFor(() => expect(news).toEqual([{type: 'position', side: 'black', level: 3, moves}]));
+    await vi.waitFor(() => expect(news).toEqual([
+      {type: 'position', side: 'black', opponent: {type: 'computer', level: 3}, moves}
+    ]));
     expect(streams.tokens).toEqual(['Bearer lio_madeUp']);
   });
 
@@ -115,7 +117,7 @@ describe('following a game on Lichess', () => {
     stream.sends(lichessGame.state('e2e4'));
 
     await vi.waitFor(() =>
-      expect(newest(news)).toEqual({type: 'position', side: 'white', level: 3, moves}));
+      expect(newest(news)).toEqual({type: 'position', side: 'white', opponent: {type: 'computer', level: 3}, moves}));
   });
 
   test('should pass over the lines that are not about the position', async () => {
@@ -251,7 +253,10 @@ describe('following a game on Lichess', () => {
     await heldClock.moves(60 * aSecond);
 
     expect(news).toEqual([
-      {type: 'position', side: 'white', level: 3, moves, ending: {type: 'resigned', side: 'white'}}
+      {
+        type: 'position', side: 'white', opponent: {type: 'computer', level: 3}, moves,
+        ending: {type: 'resigned', side: 'white'}
+      }
     ]);
     expect(streams.timesOpened()).toBe(1);
   });
