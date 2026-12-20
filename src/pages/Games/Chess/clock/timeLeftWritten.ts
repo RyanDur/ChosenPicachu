@@ -32,7 +32,7 @@ const onACard = (clock: Clock, side: Side, left?: TimeLeft): string =>
 const wholeDays = (seconds: number): number => Math.floor((seconds + secondsInHour) / secondsInDay);
 
 const ofTheMove = (seconds: number): string =>
-  seconds < secondsInDay ? ofTheGame(seconds * 1000) : forAMove(wholeDays(seconds));
+  wholeDays(seconds) < 1 ? ofTheGame(seconds * 1000) : forAMove(wholeDays(seconds));
 
 const ofThePlayer = ({per, seconds}: PlayersTimeLeft): string =>
   per === 'move' ? `${ofTheMove(seconds)} for this move` : `${ofTheGame(seconds * 1000)} left`;
