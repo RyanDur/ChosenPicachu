@@ -42,6 +42,10 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent)
     type: 'gameFull', id, variant: {key: 'standard', name: 'Standard'}, initialFen: 'startpos',
     ...seats(), state: state()
   }));
+  const hears = (by: {readonly id: string; readonly name: string}, text: string): void => {
+    said.push({user: by.id, text});
+    lines.adds({type: 'chatLine', room: 'player', username: by.name, text});
+  };
   return {
     takes: (side: Side): void => void sides.push(side),
     plays: (move: string): void => {
@@ -58,10 +62,8 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent)
       const text = `${side === 'white' ? 'White' : 'Black'} declines draw`;
       lines.adds({type: 'chatLine', room: 'player', username: 'lichess', text});
     },
-    says: (text: string): void => {
-      said.push({user: person.id, text});
-      lines.adds({type: 'chatLine', room: 'player', username: person.name, text});
-    },
+    says: (text: string): void => hears(person, text),
+    hearsThePlayer: (text: string): void => hears(player, text),
     chat: () => said,
     ends: (status: string, winner?: Side): void => {
       endings.push({status, winner});
@@ -120,7 +122,11 @@ export const standInGames = {
     await context.route('**/lichess/api/challenge/ai', route =>
       route.fulfill({status: 201, json: {id, player: 'white'}}));
     const theirs = side === 'white' ? 'black' : 'white';
-    await context.route(`**/lichess/api/board/game/${id}/chat`, route => route.fulfill({json: game.chat()}));
+    await context.route(`**/lichess/api/board/game/${id}/chat`, async route => {
+      if (route.request().method() !== 'POST') return route.fulfill({json: game.chat()});
+      await route.fulfill({json: {ok: true}});
+      return game.hearsThePlayer(new URLSearchParams(route.request().postData() ?? '').get('text') ?? '');
+    });
     const playersMoves = `**/lichess/api/board/game/${id}/move/*`;
     return {
       plays: game.plays,
