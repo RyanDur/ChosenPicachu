@@ -10,7 +10,6 @@ import {pieceLook} from './pieceLook';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from './promotionId';
 import {squareWood} from './squareWood';
-import {turnedBoard} from './turnedBoard';
 import './ChessBoard.css';
 
 const offerLook: Readonly<Record<Offer, string>> = {
@@ -24,7 +23,6 @@ export const ChessBoard: FC = () => {
   const {place} = played;
   const playedHere = gameSetUp.isPlayedHere(kind);
   const mayMove = gameSetUp.mayMove(kind, reading);
-  const turned = gameSetUp.sideAtTheBottom(kind).map(turnedBoard.withAtTheBottom).orElse('');
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
     if (event.key === 'Escape') dispatch(game.letGo());
@@ -35,7 +33,7 @@ export const ChessBoard: FC = () => {
       boardButtons.on(event.currentTarget, to).map(button => button.focus());
     });
   };
-  return <fieldset className={classes.of('chess-board wood-framed rounded-corners borderless', turned)}
+  return <fieldset className={classes.of('chess-board wood-framed rounded-corners borderless', gameSetUp.boardTurned(kind))}
     onKeyDown={keyPressed}
     aria-describedby="chess-board-keys">
     <legend className="off-screen">The board</legend>

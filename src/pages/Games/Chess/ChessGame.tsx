@@ -33,8 +33,7 @@ export const ChessGame: FC = () => {
         .map(pawn => pawn.focus());
     });
   };
-  const namesAround = gameSetUp.sideAtTheBottom(kind).map(() => 'names-around-the-board').orElse('');
-  return <section className={classes.of('chess-game', namesAround)} id={chessPlaces.gameRegion} tabIndex={-1}
+  return <section className={classes.of('chess-game', gameSetUp.namesAround(kind))} id={chessPlaces.gameRegion} tabIndex={-1}
     aria-label={gameSetUp.gameNamed(kind)} onClick={followsTheStep} onChange={followsTheStep}>
     <ChessSides/>
     <ChessBoard/>

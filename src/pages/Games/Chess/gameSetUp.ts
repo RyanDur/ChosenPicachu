@@ -1,7 +1,8 @@
-import {Maybe, not} from '@ryandur/sand';
+import {not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {GameKind} from './kept';
 import {pieces, Reading, Side, Voice} from './model';
+import {turnedBoard} from './turnedBoard';
 
 type Seated = {readonly side: Side; readonly name: string; readonly color?: Side};
 
@@ -40,8 +41,15 @@ const gameNamed = (kind: GameKind): string => unions.caseOf(kind, 'type', {
   computer: (): string => 'A game of chess against the computer'
 });
 
-const sideAtTheBottom = (kind: GameKind): Maybe<Side> =>
-  unions.someCaseOf(kind, 'type', {computer: ({side}): Side => side});
+const boardTurned = (kind: GameKind): string => unions.caseOf(kind, 'type', {
+  local: (): string => '',
+  computer: ({side}): string => turnedBoard.withAtTheBottom(side)
+});
+
+const namesAround = (kind: GameKind): string => unions.caseOf(kind, 'type', {
+  local: (): string => '',
+  computer: (): string => 'names-around-the-board'
+});
 
 const seats = (kind: GameKind, player: string): readonly Seated[] => unions.caseOf(kind, 'type', {
   local: (): readonly Seated[] => [{side: 'white', name: 'White'}, {side: 'black', name: 'Black'}],
@@ -71,5 +79,5 @@ const heard = (kind: GameKind, reading: Reading): string => unions.someCaseOf(ki
 }).orElse(reading.heard());
 
 export const gameSetUp = {
-  title, tags, toMove, removalAsked, isPlayedHere, mayMove, gameNamed, sideAtTheBottom, seats, said, heard
+  title, tags, toMove, removalAsked, isPlayedHere, mayMove, gameNamed, boardTurned, namesAround, seats, said, heard
 };
