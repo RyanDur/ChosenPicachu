@@ -8,9 +8,9 @@ import {useNewGame} from './useNewGame';
 // no name on Lichess is longer, and WebKit refuses a page that rewrites its address a hundred times in thirty seconds
 const longestName = 30;
 
-type FriendFieldProps = {readonly onEntered: () => void};
+type FriendFieldProps = {readonly form: string; readonly onEntered: () => void};
 
-export const FriendField: FC<FriendFieldProps> = ({onEntered}) => {
+export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const id = useId();
   const {against, friend, forFriend} = useNewGame();
   const {signedInAs} = usePlayer();
@@ -19,11 +19,14 @@ export const FriendField: FC<FriendFieldProps> = ({onEntered}) => {
     event.preventDefault();
     onEntered();
   };
-  return <form className="new-game-friend" onSubmit={entered}>
+  const field = <>
     <label className="caption" htmlFor={id}>Friend</label>
     <input type="search" id={id} autoComplete="off" spellCheck={false} placeholder="Type a friend’s name"
       className={classes.of('friend-named', clockFieldLook)} maxLength={longestName}
       disabled={not(mayChoose)}
       value={friend} onChange={event => forFriend(event.currentTarget.value)}/>
-  </form>;
+  </>;
+  return mayChoose
+    ? <form className="new-game-friend" id={form} onSubmit={entered}>{field}</form>
+    : <p className="new-game-friend">{field}</p>;
 };
