@@ -47,7 +47,7 @@ export const ChessGameContext: FC<PropsWithChildren<{id: string}>> = ({id, child
       keep({...kind, id, lastPlayed: Date.now(), moves, ending, timeLeft}, {everKept}),
     plays: gameSetUp.isPlayedHere(kind) ? undefined : move => playsMove({id, move}),
     resigns: () => resignsGame(id),
-    asksAboutADraw: asked => asked === 'declining' ? declinesADraw(id) : agreesToADraw(id)
+    asksAboutADraw: asked => ({offering: agreesToADraw, accepting: agreesToADraw, declining: declinesADraw})[asked](id)
   }));
   const open = useSyncExternalStore(store.subscribe, () => store.state, () => store.state);
   const nameTheGame = useEffectEvent(() => {
