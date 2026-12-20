@@ -11,6 +11,14 @@ describe('the steps under the board', () => {
     ]);
   });
 
+  test('should be the four arrows alone for a game that ended before any move', async () => {
+    chessReplay.opensEndedBeforeAnyMove();
+
+    expect(await stepsUnderTheBoard.buttonNames()).toEqual([
+      'To the start of the game', 'Back one move', 'Forward one move', 'To the end of the game'
+    ]);
+  });
+
   test('should wait until the game is over', async () => {
     chessReplay.opensUnfinished();
 
