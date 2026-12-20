@@ -154,6 +154,17 @@ describe('a challenge to the player’s own name', () => {
   });
 });
 
+describe('a challenge to a name no player can have', () => {
+  test('should not take the name Lichess uses for the computer as a player’s', () => {
+    expect(challenges.isAPlayersName('AI')).toBe(false);
+  });
+
+  test('should say Lichess has no player by that name', () => {
+    expect(challenges.said(challenges.reduce(none, challenges.notAPlayersName('open'))))
+      .toBe('Lichess has no player named open.');
+  });
+});
+
 describe('a challenge whose player has left', () => {
   test('should say nothing to the next player', () => {
     expect(challenges.said(challenges.reduce(waiting, challenges.playerChanged('Grace')))).toBe('');

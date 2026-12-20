@@ -20,6 +20,7 @@ export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
     if (challenges.isAsking(challenge)) return;
     if (not(has(friend))) return dispatch(challenges.friendNotChosen());
     if (challenges.isOwnName(challenge, friend)) return dispatch(challenges.ownNameChosen());
+    if (not(challenges.isAPlayersName(friend))) return dispatch(challenges.notAPlayersName(friend));
     dispatch(challenges.asked(friend));
     if (not(challenges.sends(challenge, friend))) return;
     setConnection({letsGo: challengesAFriend({...asked, friend}, news => dispatch(challenges.heard(news)))});

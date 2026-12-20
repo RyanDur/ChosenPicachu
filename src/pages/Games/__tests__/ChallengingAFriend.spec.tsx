@@ -165,6 +165,36 @@ describe('challenging a friend from the New game card', () => {
     expect(asked).toEqual([]);
   });
 
+  test('should not send a challenge to a name Lichess uses for its open challenges', async () => {
+    const asked = lichessChallenge.refusedAt(lichess, 429);
+    await signedInOnline();
+    await newGame.forFriend('Open');
+
+    await newGame.challenges();
+
+    expect(await newGame.says('Lichess has no player named Open.')).toBeVisible();
+    expect(asked).toEqual([]);
+  });
+
+  test('should not send a challenge to a name no Lichess player can have', async () => {
+    await signedInOnline();
+    await newGame.forFriend('..');
+
+    await newGame.challenges();
+
+    expect(await newGame.says('Lichess has no player named ...')).toBeVisible();
+  });
+
+  test('should not send a challenge to an open-challenge name a link brings', async () => {
+    const asked = lichessChallenge.refusedAt(lichess, 429);
+    await signedInAt(`${online}&games-friend=open`);
+
+    await newGame.challenges();
+
+    expect(await newGame.says('Lichess has no player named open.')).toBeVisible();
+    expect(asked).toEqual([]);
+  });
+
   test('should ask Lichess for the friend, color and clock chosen', async () => {
     const asked = lichessChallenge.refusedAt(lichess, 429);
     await signedInOnline();

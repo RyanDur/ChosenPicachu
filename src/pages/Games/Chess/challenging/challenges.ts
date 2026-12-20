@@ -15,7 +15,10 @@ type Heard = {
 
 type Sent = Ready | Asking | Heard;
 
-type TurnedBack = 'noFriend' | 'ownName';
+type TurnedBack =
+  | {readonly type: 'noFriend'}
+  | {readonly type: 'ownName'}
+  | {readonly type: 'notAPlayersName'; readonly friend: string};
 
 export type Challenge = {readonly player: string; readonly turnedBack: Maybe<TurnedBack>; readonly sent: Sent};
 
@@ -24,6 +27,7 @@ export type ChallengeChange =
   | {readonly type: 'heard'; readonly news: ChallengeNews}
   | {readonly type: 'friendNotChosen'}
   | {readonly type: 'ownNameChosen'}
+  | {readonly type: 'notAPlayersName'; readonly friend: string}
   | {readonly type: 'otherGameChosen'}
   | {readonly type: 'playerChanged'; readonly player: string};
 
@@ -52,8 +56,10 @@ const unlessAccepted = (sent: Sent): Sent => unions.someCaseOf(sent, 'type', {
 const reduce = (challenge: Challenge, change: ChallengeChange): Challenge => unions.caseOf(change, 'type', {
   asked: ({friend}): Challenge => ({...challenge, turnedBack: nothing(), sent: askedOf(challenge.sent, friend)}),
   heard: ({news}): Challenge => ({...challenge, turnedBack: nothing(), sent: heardOf(challenge.sent, news)}),
-  friendNotChosen: (): Challenge => ({...challenge, turnedBack: some<TurnedBack>('noFriend')}),
-  ownNameChosen: (): Challenge => ({...challenge, turnedBack: some<TurnedBack>('ownName')}),
+  friendNotChosen: (): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'noFriend'})}),
+  ownNameChosen: (): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'ownName'})}),
+  notAPlayersName: ({friend}): Challenge =>
+    ({...challenge, turnedBack: some<TurnedBack>({type: 'notAPlayersName', friend})}),
   otherGameChosen: (): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent)}),
   playerChanged: ({player}): Challenge => initial(player)
 });
@@ -61,6 +67,14 @@ const reduce = (challenge: Challenge, change: ChallengeChange): Challenge => uni
 const isAsking = ({sent}: Challenge): boolean => sent.type === 'asking';
 
 const isOwnName = ({player}: Challenge, friend: string): boolean => isSamePlayer(player, friend);
+
+const lichessName = /^[A-Za-z0-9_-]{2,30}$/;
+
+// Lichess's challenge API has routes of its own at a player's place in the path, /api/challenge/ai and /open
+const challengeRoutes = ['ai', 'open'];
+
+const isAPlayersName = (friend: string): boolean =>
+  lichessName.test(friend) && not(challengeRoutes.includes(friend.toLowerCase()));
 
 const sends = (challenge: Challenge, friend: string): boolean =>
   not(isAsking(challenge) || isWaitingFor(challenge.sent, friend));
@@ -102,13 +116,13 @@ const sentSaid = (sent: Sent): string => unions.caseOf(sent, 'type', {
   heard: (heard): string => heardSaid(heard)
 });
 
-const turnedBackSaid: Record<TurnedBack, string> = {
-  noFriend: 'Choose a friend first.',
-  ownName: 'You can’t challenge yourself.'
-};
+const turnedBackSaid = (turnedBack: TurnedBack): string => unions.caseOf(turnedBack, 'type', {
+  noFriend: (): string => 'Choose a friend first.',
+  ownName: (): string => 'You can’t challenge yourself.',
+  notAPlayersName: ({friend}): string => notSentSaid('noSuchPlayer', friend)
+});
 
-const said = ({turnedBack, sent}: Challenge): string =>
-  turnedBack.map(why => turnedBackSaid[why]).orElse(sentSaid(sent));
+const said = ({turnedBack, sent}: Challenge): string => turnedBack.map(turnedBackSaid).orElse(sentSaid(sent));
 
 export const challenges = {
   initial,
@@ -117,10 +131,12 @@ export const challenges = {
   heard: (news: ChallengeNews): ChallengeChange => ({type: 'heard', news}),
   friendNotChosen: (): ChallengeChange => ({type: 'friendNotChosen'}),
   ownNameChosen: (): ChallengeChange => ({type: 'ownNameChosen'}),
+  notAPlayersName: (friend: string): ChallengeChange => ({type: 'notAPlayersName', friend}),
   otherGameChosen: (): ChallengeChange => ({type: 'otherGameChosen'}),
   playerChanged: (player: string): ChallengeChange => ({type: 'playerChanged', player}),
   isAsking,
   isOwnName,
+  isAPlayersName,
   sends,
   gameAccepted,
   said
