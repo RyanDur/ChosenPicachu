@@ -238,13 +238,14 @@ describe('resigning a game against the computer', () => {
     expect(resigning.sent).toEqual(['Xe0KZgVJ']);
   });
 
-  test('should be sent once when the player chooses it twice', async () => {
+  test('should not be offered again while Lichess has yet to end the game', async () => {
     const {resigning} = await opensTheBoard(oneMoveEach);
 
     await chessBoard.chooseFromTheMenu('Resign');
-    await chessBoard.chooseFromTheMenu('Resign');
+    expect(await chessBoard.menuOffers()).not.toContain('Resign');
     await resigning.takes();
 
+    expect(await chessBoard.menuOffers()).not.toContain('Resign');
     expect(resigning.sent).toEqual(['Xe0KZgVJ']);
   });
 
