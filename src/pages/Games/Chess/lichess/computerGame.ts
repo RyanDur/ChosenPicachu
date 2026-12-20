@@ -6,23 +6,19 @@ import {bearing} from './bearing';
 import {patience} from './patience';
 import {Requests} from './requests';
 
-export type ColorAsked = Side | 'either';
-
 type Asked = {
   readonly lichessRequests: Requests;
   readonly lichess: string;
   readonly token: string;
   readonly level: number;
-  readonly color: ColorAsked;
+  readonly side: Side;
 };
 
 export type StartedGame = {readonly id: string; readonly side: Side};
 
 export type WhyNotStarted = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'refused';
 
-const colorsInLichess: Readonly<Record<ColorAsked, string>> = {white: 'white', either: 'random', black: 'black'};
-
-const given = schema.object({required: {id: schema.string, player: schema.literalUnion('white', 'black')}});
+const given = schema.object({required: {id: schema.string}});
 
 const reasons: Partial<Record<HTTPError, WhyNotStarted>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
@@ -30,14 +26,14 @@ const reasons: Partial<Record<HTTPError, WhyNotStarted>> = {
   [HTTPError.NETWORK_ERROR]: 'silent'
 };
 
-const start = ({lichessRequests, lichess, token, level, color}: Asked): Result.Async<StartedGame, WhyNotStarted> =>
+const start = ({lichessRequests, lichess, token, level, side}: Asked): Result.Async<StartedGame, WhyNotStarted> =>
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/challenge/ai`,
-    {level: String(level), color: colorsInLichess[color]},
+    {level: String(level), color: side},
     {...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)}
   ))
     .mBind(decoded.by(given))
-    .map(({id, player}): StartedGame => ({id, side: player}))
+    .map(({id}): StartedGame => ({id, side}))
     .or(error => asyncFailure(maybe(reasons[error]).orElse('refused')));
 
 export const computerGame = {start};

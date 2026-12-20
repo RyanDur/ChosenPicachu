@@ -127,15 +127,16 @@ describe('starting a game against the computer', () => {
     expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
   });
 
-  test('should keep the game as the player’s own, with its level and the color Lichess gave', async () => {
+  test('should keep the game as the player’s own, with its level and its color', async () => {
     newGame.lichessStarts('Xe0KZgVJ');
     const {browser} = await signedIn();
     await newGame.atLevel('5');
+    await newGame.playing('black');
 
     await newGame.starts();
 
     await waitFor(() => expect(keptIn(browser)).toEqual([expect.objectContaining(
-      {type: 'computer', level: 5, side: 'white', id: 'Xe0KZgVJ', owner: 'Ryan_D', moves: []}
+      {type: 'computer', level: 5, side: 'black', id: 'Xe0KZgVJ', owner: 'Ryan_D', moves: []}
     )]));
   });
 
