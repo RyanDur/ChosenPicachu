@@ -35,6 +35,24 @@ describe('the sign-in kept in this browser', () => {
       .toEqual({token, name, ends, permissions: ['board:play'], kept: true});
   });
 
+  test('should remember what is learned later about whose account it is', () => {
+    const page = freshBrowser().tab();
+    keptSignIn.writeTo(page, signedIn, true);
+
+    keptSignIn.learnIn(page, {token: signedIn.token, isAChilds: true});
+
+    expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...signedIn, isAChilds: true, kept: true});
+  });
+
+  test('should not take what is learned about one sign-in for another', () => {
+    const page = freshBrowser().tab();
+    keptSignIn.writeTo(page, another, true);
+
+    keptSignIn.learnIn(page, {token: signedIn.token, isAChilds: true});
+
+    expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...another, kept: true});
+  });
+
   test('should tell a sign-in kept on this computer from one that ends with the tab', () => {
     const page = freshBrowser().tab();
     keptSignIn.writeTo(page, signedIn, true);

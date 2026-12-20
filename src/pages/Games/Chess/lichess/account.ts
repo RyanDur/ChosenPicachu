@@ -3,13 +3,16 @@ import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
 import {bearing} from './bearing';
 import {clientId} from './clientId';
+import {WhyNotKnown} from './friendsOnLichess';
 import {patience} from './patience';
+import {Requests} from './requests';
 
 export type SignedIn = {
   readonly token: string;
   readonly name: string;
   readonly ends: number;
   readonly permissions: readonly string[];
+  readonly isAChilds?: boolean;
 };
 
 export type NotSignedIn = 'busy' | 'silent' | 'refused';
@@ -29,9 +32,22 @@ const tokenGiven = schema.object({required: {access_token: schema.string, expire
 
 const player = schema.object({required: {username: schema.string}});
 
+// Lichess writes `kid` only for a child's account, and leaves it out of its documents
+const childs = schema.object({optional: {kid: schema.boolean}}).andThen(({kid = false}) => kid);
+
+type Asked = {readonly lichessRequests: Requests; readonly lichess: string; readonly token: string};
+
+type Named = Pick<SignedIn, 'name' | 'isAChilds'>;
+
 const reasons: Partial<Record<HTTPError, NotSignedIn>> = {
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
   [HTTPError.NETWORK_ERROR]: 'silent'
+};
+
+const whyNotKnown: Partial<Record<HTTPError, WhyNotKnown>> = {
+  [HTTPError.UNAUTHORIZED]: 'signInEnded',
+  [HTTPError.TOO_MANY_REQUESTS]: 'busy',
+  [HTTPError.CANNOT_DECODE]: 'unreadable'
 };
 
 const whyNot = (error: HTTPError): NotSignedIn => maybe(reasons[error]).orElse('refused');
@@ -54,13 +70,21 @@ const signOut = (lichess: string, tokens: readonly string[]): Result.Async<void,
 const signOutToLeave = (lichess: string, tokens: readonly string[]): Result.Async<void, never> =>
   oneAfterAnother(tokens, token => takenBack(lichess, token, patience.runsOutAfter(patience.whenLeaving)));
 
-const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<string, HTTPError> =>
-  http.get<unknown>(`${lichess}/api/account`, {...bearing(token), signal})
-    .mBind(decoded.by(player))
-    .map(({username}) => username)
+const accountOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<unknown, HTTPError> =>
+  http.get<unknown>(`${lichess}/api/account`, {...bearing(token), signal});
+
+const isAChilds = ({lichessRequests, lichess, token}: Asked): Result.Async<boolean, WhyNotKnown> =>
+  lichessRequests.ask(() => accountOf(lichess, token, patience.runsOutAfter(patience.whenStaying)))
+    .mBind(decoded.by(childs))
+    .or(error => asyncFailure(maybe(whyNotKnown[error]).orElse('silent')));
+
+const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<Named, HTTPError> =>
+  accountOf(lichess, token, signal)
+    .mBind(answer => decoded.by(player)(answer).map(({username: name}): Named =>
+      ({name, isAChilds: maybe(childs.decode(answer)).orElse(undefined)})))
     .or(error => {
       signOut(lichess, [token]);
-      return asyncFailure<HTTPError, string>(error);
+      return asyncFailure<HTTPError, Named>(error);
     });
 
 const signIn = (
@@ -72,10 +96,10 @@ const signIn = (
   }, {signal})
     .mBind(decoded.by(tokenGiven))
     .mBind(({access_token: token, expires_in: seconds}) => nameOf(lichess, token, signal)
-      .map((name): SignedIn => ({
-        token, name, ends: now + seconds * millisecondsInASecond, permissions
+      .map((named): SignedIn => ({
+        token, ...named, ends: now + seconds * millisecondsInASecond, permissions
       })))
     .or(error => asyncFailure(whyNot(error)));
 };
 
-export const account = {signIn, signOut, signOutToLeave};
+export const account = {signIn, isAChilds, signOut, signOutToLeave};
