@@ -1,7 +1,7 @@
 export type {WhyNotStarted, WhyNotTaken} from './computerGame';
 export type {GameAsked} from './playerSignIn';
 export type {GameNews} from './followedGame';
-export type {GameGoing, GamesListed, WhyNotListed} from './gamesOnLichess';
+export type {GameOnLichess, GamesListed, WhyNotListed} from './gamesOnLichess';
 export {lichessGameId} from './lichessGameId';
 export {noneListed} from './noneListed';
 export {PlayerContext} from './PlayerContext';

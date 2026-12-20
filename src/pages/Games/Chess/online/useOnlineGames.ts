@@ -3,7 +3,7 @@ import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {PlayersTimeLeft} from '../clock';
 import {GameKind, useKeptGames} from '../kept';
-import {GameGoing, GamesListed, noneListed} from '../lichess';
+import {GameOnLichess, GamesListed, noneListed} from '../lichess';
 import {StillBoard} from '../model';
 import {TheOnlineGames} from './theOnlineGames';
 
@@ -27,8 +27,8 @@ const missingSaid = {
 };
 
 const asIn = (
-  {level, side, clock, position, playersTimeLeft}: GameGoing, ended: StillBoard['ended']
-): OnlineGame => ({kind: {type: 'computer', level, side, clock}, position, playersTimeLeft, ended});
+  {level, side, clock, position}: GameOnLichess, ended: StillBoard['ended']
+): OnlineGame => ({kind: {type: 'computer', level, side, clock}, position, ended});
 
 export const useOnlineGames = (): Online => {
   const online = useContext(TheOnlineGames);
@@ -42,7 +42,7 @@ export const useOnlineGames = (): Online => {
   const going = games.going.filter(isUpToDate);
   const finished = games.finished.filter(isUpToDate);
   const gameOn = (id: string): Maybe<OnlineGame> => maybe(going.find(game => game.id === id))
-    .map(game => asIn(game, nothing()))
+    .map((game): OnlineGame => ({...asIn(game, nothing()), playersTimeLeft: game.playersTimeLeft}))
     .or(() => maybe(finished.find(game => game.id === id)).map(game => asIn(game, some(game.ending))));
   const isAsking = online.type === 'asking' && has(online.player);
   return {
