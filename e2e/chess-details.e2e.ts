@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, chessMoves, openAChessGame, pressTab} from './__test_support';
+import {chessGame, openAChessGame, pressTab} from './__test_support';
 
 test('a player who hides the details leaves the board by Tab without meeting the Game menu', async ({page}) => {
   await openAChessGame(page);
@@ -21,7 +21,7 @@ test('a player who can’t see the board still hears a move while the details ar
   await page.getByRole('button', {name: 'Hide details'}).click();
   await expect(chessGame.movesCard(page)).toBeHidden();
 
-  await chessMoves.pressed(chessGame.board(page), /^e2,/, /^e4,/);
+  await chessGame.whiteOpens(page);
 
   await expect(chessGame.region(page).getByRole('status'))
     .toHaveText('White pawn, e2 to e4. Black to move');

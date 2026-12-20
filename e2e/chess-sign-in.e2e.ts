@@ -1,10 +1,9 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, chessMoves, openAChessGame, playerSeat, siteFrame, standInLichess} from './__test_support';
+import {chessDashboard, chessGame, openAChessGame, playerSeat, standInLichess} from './__test_support';
 
 const openGames = async (page: Page): Promise<void> => {
-  await page.goto('games/');
-  await siteFrame(page).hydrated();
+  await chessDashboard.opens(page);
 };
 
 const signIn = async (page: Page, choice = {keep: false}): Promise<void> => {
@@ -24,7 +23,7 @@ test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
 test('a player signs in and is back at the game they left', async ({page}) => {
   await openAChessGame(page);
-  await chessMoves.pressed(chessGame.board(page), /^e2,/, /^e4,/);
+  await chessGame.whiteOpens(page);
   await expect(page).not.toHaveURL(/games-board=new/);
   const left = page.url();
 

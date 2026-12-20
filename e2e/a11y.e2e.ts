@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
 import {
-  chartsPage, chessGame, chessMoves, openAChessGame, playerSeat, recordPage, siteFrame, standInLichess, violationsOf
+  chartsPage, chessDashboard, chessGame, openAChessGame, playerSeat, recordPage, standInLichess, violationsOf
 } from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -37,8 +37,7 @@ for (const {name, path, ready, loaded} of pages) {
 
 test('signing in and out with Lichess has no accessibility violations', async ({page, context}) => {
   await standInLichess.answersFor(context, 'Ryan_D');
-  await page.goto('games/');
-  await siteFrame(page).hydrated();
+  await chessDashboard.opens(page);
   await playerSeat.opener(page).click();
   await expect(playerSeat.dialog(page)).toBeVisible();
 
@@ -64,10 +63,8 @@ test('signing in and out with Lichess has no accessibility violations', async ({
 test('a player’s own boards and the anonymous ones have no accessibility violations', async ({page, context}) => {
   await standInLichess.answersFor(context, 'Ryan_D');
   await openAChessGame(page);
-  await chessMoves.pressed(chessGame.board(page), /^e2,/, /^e4,/);
-  await expect(page).not.toHaveURL(/games-board=new/);
-  await page.getByRole('button', {name: 'Game', exact: true}).click();
-  await page.getByRole('link', {name: 'Back to the dashboard'}).click();
+  await chessGame.whiteOpens(page);
+  await chessGame.returnsToTheDashboard(page);
   await playerSeat.signsIn(page);
   await page.getByRole('button', {name: 'Copy to my boards'}).click();
   await expect(page.getByRole('list', {name: 'Your boards'})).toBeVisible();
