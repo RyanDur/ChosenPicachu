@@ -1,43 +1,27 @@
 .chess-game {
-  --board-with-details: min(64rem, var(--board-down));
   --flank: 1fr;
-  --spread: 0fr;
-  --middle: minmax(0, max-content);
-  --board-tracks:
-    [board-start] minmax(0, var(--spread))
-    [middle-start] var(--middle)
-    [middle-end] minmax(0, var(--spread)) [board-end];
+  --board-room: var(--board-down);
 
   margin: var(--base-x-2) var(--base-x-2) 0;
   display: grid;
-  grid-template-columns: minmax(0, var(--flank)) var(--board-tracks) minmax(0, var(--flank));
+  grid-template-columns:
+    minmax(0, var(--flank))
+    [board-start] minmax(0, var(--board-room)) [board-end]
+    minmax(0, var(--flank));
+  justify-items: stretch;
   row-gap: var(--base-x-1_25);
-
-  &::before {
-    content: '';
-    grid-area: 1 / middle;
-    inline-size: var(--board-with-details);
-  }
 
   .chess-sides,
   .chess-board,
   .chess-note,
   > .card-stand-in,
-  .moves-card {
-    grid-column: board;
-    justify-self: center;
-    inline-size: min(100%, var(--board-down));
-  }
+  .moves-card { grid-column: board; }
+
+  .chess-board { inline-size: 100%; }
 
   .chess-sides { grid-row: 1; }
 
-  .moves-card-away & {
-    --flank: 0fr;
-    --spread: 1fr;
-
-    .moves-card,
-    .step-through-the-game { visibility: hidden; }
-  }
+  .moves-card-away & :is(.moves-card, .step-through-the-game) { visibility: hidden; }
 
   .pushed-last & {
     transition: grid-template-columns 0.3s ease, grid-template-rows 0.3s ease;
@@ -52,12 +36,13 @@
     .card-stand-in { display: none; }
 
     @supports (writing-mode: sideways-lr) {
+      --board-room: min(100cqw - var(--base-x-2) * 2, var(--board-down));
+
+      grid-template-rows: auto var(--board-room) auto;
+
       .chess-sides { grid-row: 1 / span 3; }
 
-      .chess-board {
-        grid-row: 2;
-        inline-size: min(100cqw - var(--base-x-2) * 2, var(--board-down));
-      }
+      .chess-board { grid-row: 2; }
     }
   }
 
@@ -66,6 +51,8 @@
     --note-room: calc(2 * var(--body-leading) * var(--text-body) + var(--above-each));
     --card-row: 1fr;
     --steps-row: 0px;
+    --card-below: 28rem;
+    --board-room: min(var(--board-down), max(64rem, var(--board-down) - var(--card-below)));
 
     grid-template-rows:
       repeat(2, auto) minmax(0, var(--steps-row)) repeat(2, auto) var(--note-room) minmax(0, var(--card-row));
@@ -94,6 +81,7 @@
     }
 
     .moves-card-away & {
+      --board-room: var(--board-down);
       --note-room: 0px;
       --card-row: 0fr;
       --steps-row: 0px;
@@ -101,38 +89,53 @@
   }
 
   @media (--sideways-window) {
+    --flank: 0fr;
+    --narrowest-board: 0px;
     --beside: var(--base-x-4);
-    --card-room: 32rem;
-    --card-track: calc(var(--card-room) + var(--beside));
+    --moves-room: minmax(calc(32rem + var(--beside)), 1fr);
 
-    grid-template-columns: minmax(0, var(--flank)) var(--board-tracks) var(--card-track) minmax(0, var(--flank));
+    grid-template-columns:
+      minmax(0, var(--flank))
+      [board-start] minmax(var(--narrowest-board), var(--board-room)) [board-end moves-start]
+      var(--moves-room) [moves-end]
+      minmax(0, var(--flank));
 
     .chess-note:empty { display: none; }
 
     .moves-card {
       contain: size;
-      grid-area: 1 / board-end / span 2;
-      justify-self: start;
-      inline-size: var(--card-room);
+      grid-area: 1 / moves / span 2;
       margin-inline-start: var(--beside);
     }
 
-    .moves-card-away & { --card-track: 0px; }
+    .moves-card-away & {
+      --flank: 1fr;
+      --moves-room: minmax(0, 0fr);
+    }
   }
 
   @media (--short-landscape) {
+    --narrowest-board: 21.6rem;
     --beside: var(--base-x-2);
-    --narrowest-card: 27rem;
-    --board-and-card: calc(100cqw - var(--base-x-2) * 2 - var(--beside));
-    --board-with-details: max(21.6rem, min(64rem, var(--board-down), var(--board-and-card) - var(--narrowest-card)));
-    --card-room: calc(var(--board-and-card) - var(--board-with-details));
-    --middle: max-content;
+    --moves-room: minmax(calc(27rem + var(--beside)), 1fr);
 
-    grid-template-columns: var(--board-tracks) minmax(0, var(--card-track));
+    grid-template-rows: auto [beside-start note-start] auto [note-end] minmax(0, 1fr) [beside-end];
+    row-gap: 0;
+
+    .chess-sides { margin-block-end: var(--base-x-1_25); }
+
+    .chess-board { grid-row: beside; }
 
     .moves-card {
-      grid-row: 2;
+      grid-row: note-end / beside-end;
       overflow-y: auto;
     }
+
+    .chess-note {
+      grid-area: note / board-end / note / -1;
+      margin-inline-start: var(--beside);
+    }
+
+    .chess-note:not(:empty) { margin-block-end: var(--base-x-1_25); }
   }
 }

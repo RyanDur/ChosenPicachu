@@ -7,21 +7,21 @@
   grid-template-columns:
     minmax(0, var(--beside-the-panel))
     [panel-start] minmax(0, var(--beyond-the-board))
-    [middle-start] minmax(0, max-content)
+    [middle-start] minmax(0, calc(var(--board-down) + var(--base-x-2) * 2))
     [middle-end] minmax(0, var(--beyond-the-board))
     [panel-end] minmax(0, var(--beside-the-panel));
   align-self: start;
 
-  &::after {
-    content: '';
-    grid-area: 1 / middle;
-    inline-size: calc(var(--board-down) + var(--base-x-2) * 2);
-    max-inline-size: 100%;
-  }
-
   &:has(.moves-card-away) {
     --beside-the-panel: 1fr;
     --beyond-the-board: 0fr;
+  }
+
+  @media (--short-landscape) {
+    &:has(.moves-card-away .chess-note:not(:empty)) {
+      --beside-the-panel: 0fr;
+      --beyond-the-board: 1fr;
+    }
   }
 
   @media (--phone-upright) {
