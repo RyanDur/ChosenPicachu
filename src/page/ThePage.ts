@@ -6,9 +6,16 @@ type Listening = {
   (type: string, listener: EventListenerOrEventListenerObject): void;
 };
 
+type LayoutQuery = {
+  readonly matches: boolean;
+  readonly addEventListener: (type: 'change', listener: () => void) => void;
+  readonly removeEventListener: (type: 'change', listener: () => void) => void;
+};
+
 export type Page = Pick<Window, 'dispatchEvent' | 'origin'> & {
   readonly addEventListener: Listening;
   readonly removeEventListener: Listening;
+  readonly matchMedia: (query: string) => LayoutQuery;
   readonly document: Pick<Document, 'activeElement' | 'visibilityState'>;
   readonly location: Pick<Location, 'search' | 'assign'>;
   readonly localStorage: Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem' | 'removeItem'>;
