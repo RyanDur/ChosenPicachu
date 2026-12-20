@@ -1,4 +1,5 @@
 import {waitFor, within} from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
@@ -160,6 +161,38 @@ describe('a player’s games on Lichess', () => {
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_another');
 
     expect(await (await firstCard()).findByRole('button', {name: 'Remove'})).toBeVisible();
+  });
+
+  test('should leave Remove on an anonymous game while Lichess is asked', async () => {
+    const {sent} = listedGames.areHeldAt(lichess, {});
+
+    opensTheDashboard(aBrowserHolding({...kept, owner: undefined}));
+
+    await waitFor(() => expect(sent).toHaveLength(1));
+    const [card] = await chessDashboard.cards('Anonymous boards on this browser');
+    expect(within(card).getByRole('button', {name: 'Remove'})).toBeVisible();
+  });
+
+  test('should leave Remove on an anonymous copy of a game Lichess lists', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id})]});
+
+    opensTheDashboard(aBrowserHolding({...kept, owner: undefined}));
+
+    await firstCard();
+    const [card] = await chessDashboard.cards('Anonymous boards on this browser');
+    expect(within(card).getByRole('button', {name: 'Remove'})).toBeVisible();
+  });
+
+  test('should ask about removing on the anonymous copy alone', async () => {
+    listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id})]});
+    opensTheDashboard(aBrowserHolding({...kept, owner: undefined}));
+    await firstCard();
+    const [card] = await chessDashboard.cards('Anonymous boards on this browser');
+
+    await userEvent.click(within(card).getByRole('button', {name: 'Remove'}));
+
+    expect(within(card).getByRole('button', {name: 'Keep it'})).toBeVisible();
+    expect((await firstCard()).queryByRole('button', {name: 'Keep it'})).toBeNull();
   });
 
   test('should keep the focus on a link whose card Lichess’s answer moves down', async () => {

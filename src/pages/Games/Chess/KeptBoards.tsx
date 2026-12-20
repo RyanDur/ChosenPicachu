@@ -4,6 +4,7 @@ import {unions} from '@components/unions';
 import {copyings, useCopying} from './copying';
 import {NotKept, useKeptGames} from './kept';
 import {StorageRefusal} from './storageRefusal';
+import {WithoutOnlineGames} from './online';
 import {removals, useRemoval} from './removal';
 import {AnonymousBoards} from './AnonymousBoards';
 import {YourBoards} from './YourBoards';
@@ -74,7 +75,7 @@ export const KeptBoards: FC = () => {
     {has(unreadable) && <p className="caption">{unreadableSaid(unreadable.length)}</p>}
     {blocked ? <p className="caption">{blockedSaid}</p> : <>
       <YourBoards/>
-      <AnonymousBoards/>
+      <WithoutOnlineGames><AnonymousBoards/></WithoutOnlineGames>
     </>}
     <output className="off-screen">{removals.said(removal)}</output>
   </section>);
