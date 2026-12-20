@@ -24,9 +24,9 @@ export const ChessSides: FC = () => {
   return <ul className="chess-sides" aria-label="The two sides">
     {gameSetUp.seats(kind, signedInAs().orElse('You')).map(({side, name, color}) => {
       const beside = besideTheName(side);
-      return <li key={side} className="chess-side bold">{name}{
+      return <li key={side} className="chess-side bold"><span className="chess-side-said">{name}{
         has(color) && <> <span className="caption muted-ink">{color}</span></>}{
-        has(beside) && <> <span className={besideLook}>{beside}</span></>}{
+        has(beside) && <> <span className={besideLook}>{beside}</span></>}</span>{
         has(kind.clock) && <> <SideClock side={side} clock={kind.clock}/></>}</li>;
     })}
   </ul>;

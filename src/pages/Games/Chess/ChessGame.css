@@ -173,10 +173,7 @@
       align-content: space-between;
     }
 
-    .chess-side {
-      grid-row: auto;
-      flex-direction: row;
-    }
+    .chess-side { grid-row: auto; }
 
     .chess-board {
       grid-row: 2;
