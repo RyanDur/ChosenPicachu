@@ -43,7 +43,10 @@ const heardOf = (sent: Sent, news: ChallengeNews): Sent => unions.caseOf(sent, '
 });
 
 const unlessOver = (sent: Sent): Sent => unions.someCaseOf(sent, 'type', {
-  heard: ({news}): Sent => news.type === 'waiting' || news.type === 'accepted' ? sent : {type: 'ready'}
+  heard: (heard): Sent => unions.someCaseOf(heard.news, 'type', {
+    waiting: (): Sent => ({...heard, isAskedAgain: false}),
+    accepted: (): Sent => heard
+  }).orElse({type: 'ready'})
 }).orElse(sent);
 
 const reduce = (challenge: Challenge, change: ChallengeChange): Challenge => unions.caseOf(change, 'type', {
