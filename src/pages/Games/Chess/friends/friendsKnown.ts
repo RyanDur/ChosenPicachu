@@ -33,6 +33,8 @@ export type Following = {readonly type: 'nobody'} | {readonly type: 'needsApprov
   readonly name: string;
 } | {readonly type: 'notAdded'; readonly name: string; readonly why: WhyNotAdded};
 
+export type Question = 'whoIsOnline' | 'ratings' | 'lastPlayed';
+
 export type FriendsKnown = {
   readonly player: string;
   readonly listing: Listing;
@@ -40,7 +42,7 @@ export type FriendsKnown = {
   readonly whyStopped: Maybe<WhyStopped>;
   readonly seen: ReadonlyMap<string, Seen>;
   readonly whyNotSeen: Maybe<WhyNotSeen>;
-  readonly latestWhy: Maybe<WhyUnanswered>;
+  readonly unanswered: readonly Question[];
   readonly finding: Maybe<Finding>;
   readonly rated: RatedByName;
   readonly whyNotRated: Maybe<WhyNotFound>;
@@ -68,6 +70,9 @@ export type FriendsChange = {readonly player: string; readonly change: Change};
 
 const nobody: FriendsListed = {friends: [], isWhole: false};
 
+const newest = ({unanswered}: FriendsKnown, question: Question): readonly Question[] =>
+  [...unanswered.filter(asked => asked !== question), question];
+
 const nobodySeen = (): Pick<FriendsKnown, 'seen' | 'whyNotSeen'> => ({seen: new Map(), whyNotSeen: nothing()});
 
 const nobodyFollowed: Following = {type: 'nobody'};
@@ -77,7 +82,7 @@ const nothingSearched = (): Pick<
 > => ({finding: nothing(), rated: new Map(), whyNotRated: nothing(), following: nobodyFollowed, timesFollowed: 0});
 
 const atFirst = (player: string): FriendsKnown => ({
-  player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing(), latestWhy: nothing(),
+  player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing(), unanswered: [],
   ...nobodySeen(), ...nothingSearched()
 });
 
@@ -115,15 +120,16 @@ const reduce = (held: FriendsKnown, {player, change}: FriendsChange): FriendsKno
     notListed: ({why}): FriendsKnown => ({...known, listing: {type: 'notListed', why}}),
     heard: ({friend, lastPlayed}): FriendsKnown =>
       ({...known, lastPlayed: new Map([...known.lastPlayed, [friend, lastPlayed]])}),
-    stoppedAsking: ({why}): FriendsKnown => ({...known, whyStopped: some(why), latestWhy: some(why)}),
+    stoppedAsking: ({why}): FriendsKnown =>
+      ({...known, whyStopped: some(why), unanswered: newest(known, 'lastPlayed')}),
     seen: ({names, now}): FriendsKnown => ({...known, seen: new Map([
       ...known.seen, ...names.map((name): [string, Seen] => [name, maybe<Seen>(now.get(name)).orElse('notKnown')])
     ])}),
-    notSeen: ({why}): FriendsKnown => ({...known, whyNotSeen: some(why), latestWhy: some(why)}),
+    notSeen: ({why}): FriendsKnown => ({...known, whyNotSeen: some(why), unanswered: newest(known, 'whoIsOnline')}),
     searching: (): FriendsKnown => ({...known, finding: nothing()}),
     searched: ({finding}): FriendsKnown => ({...known, finding: some(finding)}),
     rated: ({rated}): FriendsKnown => ({...known, rated: new Map([...known.rated, ...rated])}),
-    notRated: ({why}): FriendsKnown => ({...known, whyNotRated: some(why), latestWhy: some(why)}),
+    notRated: ({why}): FriendsKnown => ({...known, whyNotRated: some(why), unanswered: newest(known, 'ratings')}),
     following: ({following}): FriendsKnown => ({...known, following}),
     followed: ({name}): FriendsKnown => followed(known, name),
     tabLeft: (): FriendsKnown => ({...known, ...nobodySeen(), ...nothingSearched()})
