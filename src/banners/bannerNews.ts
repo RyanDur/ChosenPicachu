@@ -1,5 +1,6 @@
 import {Banner, BannerChange} from './bannerChange';
 import {Placement, unplaced} from './placement';
+import {unions} from '@components/unions';
 
 export type News = {
   readonly banners: readonly Banner[];
@@ -8,20 +9,18 @@ export type News = {
 
 const initial: News = {banners: [], placement: unplaced};
 
-const reduce = (news: News, change: BannerChange): News => {
-  switch (change.type) {
-    case 'raised': return news.banners.some(({message}) => message === change.banner.message)
-      ? news
-      : {...news, banners: [...news.banners, change.banner]};
-    case 'dismissed': return {
-      ...news,
-      banners: news.banners.map(banner => banner.id === change.id ? {...banner, leaving: true} : banner)
-    };
-    case 'lowered': return {...news, banners: news.banners.filter(({id}) => id !== change.id)};
-    case 'withdrawn': return {...news, banners: news.banners.filter(({message}) => message !== change.message)};
-    case 'placed': return {...news, placement: change.placement};
-    case 'unplaced': return {...news, placement: unplaced};
-  }
-};
+const reduce = (news: News, change: BannerChange): News => unions.caseOf(change, 'type', {
+  raised: ({banner}): News => news.banners.some(({message}) => message === banner.message)
+    ? news
+    : {...news, banners: [...news.banners, banner]},
+  dismissed: ({id}): News => ({
+    ...news,
+    banners: news.banners.map(shown => shown.id === id ? {...shown, leaving: true} : shown)
+  }),
+  lowered: ({id}): News => ({...news, banners: news.banners.filter(shown => shown.id !== id)}),
+  withdrawn: ({message}): News => ({...news, banners: news.banners.filter(shown => shown.message !== message)}),
+  placed: ({placement}): News => ({...news, placement}),
+  unplaced: (): News => ({...news, placement: unplaced})
+});
 
 export const bannerNews = {initial, reduce};

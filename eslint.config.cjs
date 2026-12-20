@@ -295,19 +295,6 @@ const linksRestricted = {
   message: 'a link keeps the reader\'s address: use CarriedLink or CarriedNavLink from @navigation/carried-link'
 };
 
-const owedSwitches = [
-  'src/banners/bannerNews.ts',
-  'src/components/DragSortableTable/model/reducer.ts',
-  'src/components/DragSortableTable/model/report.ts',
-  'src/feedback/Feedback.tsx',
-  'src/pages/Demos/Accordions/MeasuredPanel.tsx',
-  'src/pages/Demos/Charts/desk.ts',
-  'src/pages/Demos/Market/marketSlice.ts',
-  'src/pages/Demos/Tables/Frame/table-frame.ts',
-  'src/pages/Gallery/Search/useSuggestions.ts',
-  'src/pages/Gallery/museums/reply.ts'
-];
-
 const oldWayExhibits = [
   'src/pages/Demos/Accordions/ExclusiveAccordion.tsx', 'src/pages/Demos/Accordions/InclusiveAccordion.tsx'
 ];
@@ -557,7 +544,6 @@ module.exports = [
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: owedSwitches,
     plugins: {unions},
     rules: {'unions/no-switch': 'error'}
   },

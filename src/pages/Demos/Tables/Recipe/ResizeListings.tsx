@@ -161,7 +161,7 @@ const SharedPieces: FC = () => {
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
         ...carve.unit(stateSource, 'const endSizing = '), lines.blank,
-        ...carve.between(reportSource, "case 'share':", 'shares.wholePercent(report.share)}%`;'), lines.blank,
+        ...carve.between(reportSource, 'share: ({name, share})', 'shares.wholePercent(share)}%`,'), lines.blank,
         ...carve.unit(sharesSource, 'const withoutFloatNoise = '), lines.blank,
         ...carve.unit(sharesSource, 'const wholePercent = '), lines.blank,
         ...carve.unit(stateSource, 'const startedAt = '), lines.blank,

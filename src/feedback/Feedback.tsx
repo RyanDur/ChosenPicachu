@@ -1,4 +1,4 @@
-import {FC, KeyboardEvent, MouseEvent, SubmitEvent, SyntheticEvent, useContext} from 'react';
+import {FC, KeyboardEvent, ReactNode, MouseEvent, SubmitEvent, SyntheticEvent, useContext} from 'react';
 import {useHref, useLocation, useMatch} from 'react-router';
 import * as schema from 'schemawax';
 import {empty, has, is, maybe, not} from '@ryandur/sand';
@@ -7,7 +7,8 @@ import {usePageName} from '@page-name';
 import {useHydrated} from '@components';
 import {Paths} from '@navigation';
 import {useDecodedSearchParams} from '@navigation/search-params';
-import {trouble} from '@transport';
+import {HTTPError, trouble} from '@transport';
+import {unions} from '@components/unions';
 import {github} from './github';
 import {feedbackChange} from './feedbackChange';
 import type {Sending} from './feedbackDraft';
@@ -41,14 +42,12 @@ const SentNoteLink: FC = () => {
 
 const NoteStatus: FC = () => {
   const [{sending}] = useContext(drafting);
-  switch (sending.state) {
-    case 'sending':
-      return 'Sending the note to GitHub.';
-    case 'refused':
-    case 'refusedBefore':
-      return `${trouble.with('GitHub')(sending.why)}. Your words are still here.`;
-  }
-  return <SentNoteLink/>;
+  const refused = ({why}: {why: HTTPError}): ReactNode => `${trouble.with('GitHub')(why)}. Your words are still here.`;
+  return unions.someCaseOf(sending, 'state', {
+    sending: (): ReactNode => 'Sending the note to GitHub.',
+    refused,
+    refusedBefore: refused
+  }).orElse(<SentNoteLink/>);
 };
 
 const museumParam = {'gallery-tab': schema.string};

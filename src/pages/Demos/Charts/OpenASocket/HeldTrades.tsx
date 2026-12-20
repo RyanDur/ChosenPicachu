@@ -54,7 +54,7 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={
-        carve.between(marketSliceSource, "case 'tradesArrived'", '[...trades.streamed, ...action.trades]);')
+        carve.between(marketSliceSource, 'tradesArrived: ({trades: arrived})', '[...trades.streamed, ...arrived]),')
       }/></PieceCode>
       <PieceNote when="Runs each time a batch reaches the store.">The store changes only when it’s sent
         an <DemoLink to={liveTableAt}>action</DemoLink>, a record of what happened, here <code

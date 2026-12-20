@@ -10,6 +10,7 @@ import {Tally, tradeTotals} from './trade-totals';
 import {recentTrades} from './recent-trades';
 import {MarketAction} from './marketActions';
 import {heldTrades} from './held-trades';
+import {unions} from '@components/unions';
 
 export type HistoryStatus = 'waiting' | 'arrived' | 'refused' | 'unasked';
 
@@ -62,34 +63,33 @@ const settled = (trades: TradesState, history: readonly Trade[], streamed: reado
 const newestOf = (batch: readonly Trade[]): Maybe<Trade> => maybe(batch[0])
   .map(first => batch.reduce((newest, trade) => trade.tradedAt >= newest.tradedAt ? trade : newest, first));
 
-const tradesReducer = (trades: TradesState, action: MarketAction): TradesState => {
-  switch (action.type) {
-    case 'feedOpened': return {...trades, status: 'streaming'};
-    case 'feedFailed': return {...trades, status: 'failed'};
-    case 'tradesArrived': return settled(
-      {
-        ...trades,
-        trades: [...trades.trades, ...action.trades].slice(-liveTrades.cap),
-        lastDelivery: newestOf(action.trades)
-          .map(newest => ({tradeCount: action.trades.length, newest}))
-          .orElse(trades.lastDelivery)
-      },
-      trades.history,
-      [...trades.streamed, ...action.trades]);
-    case 'historyArrived': {
-      const hydrated = settled(trades, action.trades, trades.streamed);
-      return {
-        ...hydrated,
-        historyStatus: 'arrived',
-        markedRowsLastShown: heldTrades.rows(hydrated),
-        historySettledSinceLastDelivery: true
-      };
-    }
-    case 'historyRefused': return {...trades, historyStatus: 'refused', historySettledSinceLastDelivery: true};
-    case 'historyUnasked': return {...trades, historyStatus: 'unasked', historySettledSinceLastDelivery: true};
-    default: return trades;
-  }
+const historyArrived = (trades: TradesState, history: readonly Trade[]): TradesState => {
+  const hydrated = settled(trades, history, trades.streamed);
+  return {
+    ...hydrated,
+    historyStatus: 'arrived',
+    markedRowsLastShown: heldTrades.rows(hydrated),
+    historySettledSinceLastDelivery: true
+  };
 };
+
+const tradesReducer = (trades: TradesState, action: MarketAction): TradesState => unions.someCaseOf(action, 'type', {
+  feedOpened: (): TradesState => ({...trades, status: 'streaming'}),
+  feedFailed: (): TradesState => ({...trades, status: 'failed'}),
+  tradesArrived: ({trades: arrived}): TradesState => settled(
+    {
+      ...trades,
+      trades: [...trades.trades, ...arrived].slice(-liveTrades.cap),
+      lastDelivery: newestOf(arrived)
+        .map(newest => ({tradeCount: arrived.length, newest}))
+        .orElse(trades.lastDelivery)
+    },
+    trades.history,
+    [...trades.streamed, ...arrived]),
+  historyArrived: ({trades: history}): TradesState => historyArrived(trades, history),
+  historyRefused: (): TradesState => ({...trades, historyStatus: 'refused', historySettledSinceLastDelivery: true}),
+  historyUnasked: (): TradesState => ({...trades, historyStatus: 'unasked', historySettledSinceLastDelivery: true})
+}).orElse(trades);
 
 const unaskedCandles: CandlesState = {
   [Period.hour]: periodHistory.unasked,
@@ -97,16 +97,13 @@ const unaskedCandles: CandlesState = {
   [Period.week]: periodHistory.unasked
 };
 
-const candlesReducer = (candles: CandlesState, action: MarketAction): CandlesState => {
-  switch (action.type) {
-    case 'candlesAsked': return candles[action.period].state === 'arrived'
-      ? candles
-      : {...candles, [action.period]: periodHistory.loading};
-    case 'candlesArrived': return {...candles, [action.period]: {state: 'arrived', candles: action.candles}};
-    case 'candlesRefused': return {...candles, [action.period]: periodHistory.unavailable};
-    default: return candles;
-  }
-};
+const candlesReducer = (candles: CandlesState, action: MarketAction): CandlesState => unions.someCaseOf(action, 'type', {
+  candlesAsked: ({period}): CandlesState => candles[period].state === 'arrived'
+    ? candles
+    : {...candles, [period]: periodHistory.loading},
+  candlesArrived: ({period, candles: arrived}): CandlesState => ({...candles, [period]: {state: 'arrived', candles: arrived}}),
+  candlesRefused: ({period}): CandlesState => ({...candles, [period]: periodHistory.unavailable})
+}).orElse(candles);
 
 const arranged = arrangements.of(
   cells.measures.map(({name}) => name),

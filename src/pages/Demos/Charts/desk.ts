@@ -2,6 +2,7 @@ import {has, is, Maybe, maybe, nothing, some, not} from '@ryandur/sand';
 import {chartKinds} from './chart-kinds';
 import {ChartKind} from '../ReaderSettings';
 import {Period} from '../Market';
+import {unions} from '@components/unions';
 
 export type Seat = {readonly kind: ChartKind; readonly period: Period};
 
@@ -40,18 +41,13 @@ const written = (seats: readonly Seat[]): string => seats.map(entryOf).join(',')
 
 type Reading = {readonly seats: readonly Seat[]; readonly omitted: readonly Omission[]};
 
-const sameOmission = (one: Omission, other: Omission): boolean => {
-  switch (one.why) {
-    case 'unknown':
-      return other.why === 'unknown' && other.entry === one.entry;
-    case 'unknown period':
-      return other.why === 'unknown period' && other.kind === one.kind && other.period === one.period;
-    case 'repeat':
-      return other.why === 'repeat' && other.kind === one.kind;
-    case 'no periods':
-      return other.why === 'no periods' && other.kind === one.kind;
-  }
-};
+const sameOmission = (one: Omission, other: Omission): boolean => unions.caseOf(one, 'why', {
+  'unknown': ({entry}): boolean => other.why === 'unknown' && other.entry === entry,
+  'unknown period': ({kind, period}): boolean =>
+    other.why === 'unknown period' && other.kind === kind && other.period === period,
+  'repeat': ({kind}): boolean => other.why === 'repeat' && other.kind === kind,
+  'no periods': ({kind}): boolean => other.why === 'no periods' && other.kind === kind
+});
 
 const toldOnce = (omitted: readonly Omission[], omission: Omission): readonly Omission[] =>
   omitted.some(other => sameOmission(other, omission)) ? omitted : [...omitted, omission];
