@@ -20,6 +20,7 @@ const said: Record<WhySignedOut | 'signInEnded', string> = {
   silent: 'Lichess did not answer, so you are still signed out. Try again in a minute.',
   busy: 'Lichess is busy, so you are still signed out. Try again in a minute.',
   refused: 'Lichess could not sign you in. Try again.',
+  anotherPlayer: approvalNotGiven.anotherPlayer,
   ...signInNotKept
 };
 

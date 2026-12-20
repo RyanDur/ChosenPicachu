@@ -391,9 +391,39 @@ describe('asking Lichess for leave to read who a player follows', () => {
     expect(await signIn.player('Ryan_D')).toBeVisible();
   });
 
+  test('should not be given by another player, who is signed out again', async () => {
+    const taken = signIn.accessTaken();
+    signIn.answers('Grace');
+
+    const {closes, visitsInANewTab} = signIn.comesBack(await leavesToApprove(), {code: 'given'});
+
+    expect(await signIn.says('You approved this on Lichess as another player, so nothing has changed here. ' +
+      'Try again with the account you use here.')).toBeVisible();
+    expect(await signIn.player('Ryan_D')).toBeVisible();
+    expect(await friendsTab.approval()).toBeVisible();
+    expect(taken).toEqual(['Bearer lio_madeUp']);
+    closes();
+    visitsInANewTab(friendsTab.address);
+    expect(await signIn.player('Ryan_D')).toBeVisible();
+  });
+
+  test('should sign in whoever approved when the player has signed out meanwhile', async () => {
+    const {lets} = signIn.holdsItsAnswer('Grace');
+    signIn.accessTaken();
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    const left = await leavesToApprove();
+    signIn.comesBack(left, {code: 'given'});
+    await signIn.says('Asking Lichess who you follow.');
+
+    signIn.signsOutInAnotherTab(left);
+    lets.answer();
+
+    expect(await signIn.player('Grace')).toBeVisible();
+  });
+
   test('should say the browser has no room for the approval, and keep the sign-in before it', async () => {
     const taken = signIn.accessTaken();
-    signIn.answers('Ryan_D_longer');
+    signIn.answers();
     const left = await leavesToApprove();
     left.browser.fillsUp();
 
