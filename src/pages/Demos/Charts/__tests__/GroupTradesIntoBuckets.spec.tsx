@@ -5,10 +5,11 @@ import {appAddress} from '@__test_support/address';
 import {chartPageAt, demoPage, demosAt, pageFoot} from '@pages/Demos/__test_support';
 import {chartChooser, groupTradesIntoBuckets} from '@pages/Demos/Charts/__test_support';
 import {listings} from '@pages/Demos/Recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/Recipe';
 
 const thePart = 'Group trades into buckets, and let the script set the numbers';
 const theListing = (): HTMLElement =>
-  listings.headed(demoPage.part(thePart), 'Script · what it means, and when it runs');
+  listings.headed(demoPage.part(thePart), listingHeadings.script);
 const theScript = (): string[][] => listings.stepParts(theListing());
 const theHtml = (): string[][] =>
   listings.stepParts(listings.headed(demoPage.part(thePart), 'HTML · since part 1'));
@@ -271,7 +272,7 @@ describe('the HTML since part 1', () => {
 
     expect(listings.headings(demoPage.part(thePart))).toEqual([
       'The drawing · 240 across, 60 down',
-      'Script · what it means, and when it runs',
+      listingHeadings.script,
       'HTML · since part 1'
     ]);
   });

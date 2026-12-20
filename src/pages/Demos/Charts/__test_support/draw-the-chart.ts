@@ -1,13 +1,10 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {listings} from '@pages/Demos/Recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/Recipe';
 import {labeledLines} from '@pages/Demos/__test_support';
 
 const partName = 'Draw the chart';
-
-const htmlListing = 'HTML · what it means, and when we change it';
-
-const cssListing = 'CSS · what it means, and when we change it';
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: partName});
 
@@ -38,8 +35,8 @@ export const drawTheChart = {
   highestClose: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^highest close: /),
   lowestClose: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^lowest close: /),
   result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/ closing prices, one line\. /),
-  htmlListing: async (): Promise<HTMLElement> => listings.headed(await theExhibit(), htmlListing),
-  cssListing: async (): Promise<HTMLElement> => listings.headed(await theExhibit(), cssListing),
+  htmlListing: async (): Promise<HTMLElement> => listings.headed(await theExhibit(), listingHeadings.markup),
+  cssListing: async (): Promise<HTMLElement> => listings.headed(await theExhibit(), listingHeadings.styleSheet),
   linesUnderEachPiece: (listing: HTMLElement): number[] =>
     piecesOf(listing).map(piece => within(piece).getAllByRole('paragraph').length),
   place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Charts · part \d+ of \d+$/),
@@ -77,7 +74,7 @@ export const drawThePressure = {
   aboveTheLine: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^above the line: /),
   belowTheLine: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^below the line: /),
   result: async (): Promise<HTMLElement> => within(await thePressure()).getByText(/^The tallest side is \d+ bitcoin, and/),
-  htmlListing: async (): Promise<HTMLElement> => listings.headed(await thePressure(), htmlListing),
+  htmlListing: async (): Promise<HTMLElement> => listings.headed(await thePressure(), listingHeadings.markup),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePressure())
 };
 
@@ -93,7 +90,7 @@ export const drawThePie = {
   bought: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^\d+% bought, /),
   sold: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^\d+% sold, /),
   result: async (): Promise<HTMLElement> => within(await thePie()).getByText(/^Bought is \d+ of the \d+ bitcoin traded/),
-  htmlListing: async (): Promise<HTMLElement> => listings.headed(await thePie(), htmlListing),
+  htmlListing: async (): Promise<HTMLElement> => listings.headed(await thePie(), listingHeadings.markup),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePie())
 };
 
@@ -111,6 +108,6 @@ export const drawTheCandles = {
   highest: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^highest: /),
   lowest: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^lowest: /),
   result: async (): Promise<HTMLElement> => within(await theCandles()).getByText(/^\d+ buckets, \d+ candles\./),
-  htmlListing: async (): Promise<HTMLElement> => listings.headed(await theCandles(), htmlListing),
+  htmlListing: async (): Promise<HTMLElement> => listings.headed(await theCandles(), listingHeadings.markup),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theCandles())
 };

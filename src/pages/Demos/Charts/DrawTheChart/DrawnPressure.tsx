@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PressureFigure} from './PressureFigure';
-import {AnnotatedListing, InkedLines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
+import {AnnotatedListing, InkedLines, listingHeadings, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
 import {ResultNote, Verdict} from '../../Exhibit';
 import {pressureShapes} from '../Pressure';
 import {barDepth} from '../bar-depth';
@@ -22,7 +22,7 @@ const HtmlListing: FC = () => {
   const {width, height} = handDrawnPressure;
   const middle = height / 2;
   const bought = pressureShapes.boughtPlace(first);
-  return <AnnotatedListing heading="HTML · what it means, and when we change it">
+  return <AnnotatedListing heading={listingHeadings.markup}>
     <Piece>
       <PieceCode><InkedLines label="HTML" lines={listingLines.plain([
         '<svg class="pressures" aria-hidden="true"',

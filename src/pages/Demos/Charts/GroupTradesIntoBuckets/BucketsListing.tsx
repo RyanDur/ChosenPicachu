@@ -1,5 +1,7 @@
 import {FC} from 'react';
-import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote, WorkingCode} from '../../Recipe';
+import {
+  AnnotatedListing, carve, InkedLines, lines, listingHeadings, Piece, PieceCode, PieceNote, WorkingCode
+} from '../../Recipe';
 import candlesSource from '../../Market/candles.ts?sample';
 import sparklineSource from '../sparkline.ts?sample';
 import handDrawnSource from '../DrawTheChart/hand-drawn.ts?sample';
@@ -184,7 +186,7 @@ const PieCut: FC = () => <>
 
 export const BucketsListing: FC = () => {
   const chosenChart = useChosenChart();
-  return <><AnnotatedListing heading="Script · what it means, and when it runs">
+  return <><AnnotatedListing heading={listingHeadings.script}>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'export type Candle')}/></PieceCode>
       <PieceNote when={pieceRuns.never}>The type. A

@@ -3,13 +3,14 @@ import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
 import {paragraphReading} from '@__test_support/paragraph';
 import {listings} from '@pages/Demos/Recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/Recipe';
 import {connectionChoice} from './connection-choice';
 import {labeledLines} from '@pages/Demos/__test_support';
 
 const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The chart, drawn by the feed'});
 
 const theScript = (exhibit: HTMLElement): HTMLElement =>
-  within(exhibit).getByRole('figure', {name: 'Script · what it means, and when it runs'});
+  within(exhibit).getByRole('figure', {name: listingHeadings.script});
 
 const thePart = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'Group trades into buckets, and let the script set the numbers'});
