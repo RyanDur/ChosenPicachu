@@ -34,6 +34,26 @@ const spelledOut = query => query
 const queriesOfList = list => spelledOut(list).split(', ').map(query => query.split(' and ').toSorted().join(' and '));
 
 /**
+ * @param {string} list
+ * @param {string} written
+ * @returns {boolean}
+ */
+const holdsEveryQueryOf = (list, written) => {
+  const queries = queriesOfList(list);
+  return queriesOfList(written).every(query => queries.includes(query));
+};
+
+/**
+ * A definition can read another name, and a sheet can write out that name's query or keep the name.
+ * @param {string} query
+ * @param {{name: string, query: string}[]} defined
+ * @returns {string[]}
+ */
+const spellingsOf = (query, defined) => [query, ...defined
+  .filter(({name}) => query.includes(`(${name})`))
+  .flatMap(read => spellingsOf(query.replaceAll(`(${read.name})`, read.query), defined.filter(other => other !== read)))];
+
+/**
  * @param {string} query
  * @returns {string[]}
  */
@@ -148,7 +168,7 @@ const namedBreakpointsRule = (primary, {
   const spacing = readFileSync(breakpointsFrom, 'utf8').replace(comments, '');
   const defined = [...spacing.matchAll(namedBreakpoint)];
   const customMedia = [...spacing.matchAll(customMediaDefinition)]
-    .map(([, name, query]) => ({name, writtenAs: queriesOfList(query.trim())}));
+    .map(([, name, query]) => ({name, query: query.trim()}));
   const named = defined.map(([, , px]) => `${px}px`);
   const sheet = relative(theRepo, root.source?.input.file ?? '');
   const ownBreakpoints = own[sheet] ?? [];
@@ -172,7 +192,8 @@ const namedBreakpointsRule = (primary, {
     .map(namedBreakpointsMessages.undefinedCustomMedia)
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   mediaQueries.forEach(query => customMedia
-    .filter(({writtenAs}) => writtenAs.every(one => queriesOfList(mediaListOf(query)).includes(one)))
+    .filter(media => spellingsOf(media.query, customMedia)
+      .some(spelling => holdsEveryQueryOf(mediaListOf(query), spelling)))
     .map(({name}) => namedBreakpointsMessages.writtenOut(name))
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   const broken = queries.flatMap(breakpointsIn);

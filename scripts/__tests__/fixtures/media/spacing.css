@@ -8,3 +8,5 @@
 }
 
 @custom-media --phone (width <= 600px), (width <= 1100px) and (height <= 600px);
+@custom-media --sideways-window (orientation: landscape);
+@custom-media --wide-and-sideways (--sideways-window) and (width > 1100px);

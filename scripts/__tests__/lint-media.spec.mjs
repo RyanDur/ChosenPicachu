@@ -228,6 +228,20 @@ describe('chosen/named-breakpoints', () => {
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
+  it('should refuse a query that writes out a custom media defined through another one', async () => {
+    expect(await lineWarnings('@media (orientation: landscape) and (width > 1100px) {}'))
+      .toEqual([expect.stringContaining('write (--wide-and-sideways) in its place')]);
+  });
+
+  it('should refuse a query that writes out a custom media as it is defined, with the name it reads', async () => {
+    expect(await lineWarnings('@media (--sideways-window) and (width > 1100px) {}'))
+      .toEqual([expect.stringContaining('write (--wide-and-sideways) in its place')]);
+  });
+
+  it('should accept a query that reads a custom media defined through another one', async () => {
+    expect(await lineWarnings('@media (--wide-and-sideways) {}')).toEqual([]);
+  });
+
   it('should refuse an import whose media list writes out a custom media spacing.css defines', async () => {
     expect(await lineWarnings('@import url(x.css) (width <= 600px), (width <= 1100px) and (height <= 600px);'))
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
