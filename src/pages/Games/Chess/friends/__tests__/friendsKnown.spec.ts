@@ -28,7 +28,11 @@ describe('whom to ask Lichess about next', () => {
   });
 
   test('should be nobody after Lichess was busy or silent', () => {
-    expect(next(after(friendsKnown.stoppedAsking()))).toBe('nobody');
+    expect(next(after(friendsKnown.stoppedAsking('busy')))).toBe('nobody');
+  });
+
+  test('should be the first on show again once the list is asked for again', () => {
+    expect(next(after(friendsKnown.stoppedAsking('busy'), friendsKnown.asked()))).toBe('marco_egret');
   });
 });
 

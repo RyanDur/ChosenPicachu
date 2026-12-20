@@ -228,6 +228,42 @@ describe('when someone last played a player they follow', () => {
     await waitFor(async () => expect(await friendsTab.lastPlayed('iris_mori')).toBe('not known'));
     expect(asked).toEqual(['marco_egret']);
   });
+
+  test('should say why it may be missing when Lichess is busy', async () => {
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    followedPlayers.gamesRefused(429);
+
+    opensAs(both);
+
+    expect(await signIn.says(
+      'Lichess is busy, so when you last played may be missing here. Reload the page in a minute to ask again.'
+    )).toBeVisible();
+  });
+
+  test('should say why it may be missing when Lichess did not answer', async () => {
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    followedPlayers.gamesRefused(500);
+
+    opensAs(both);
+
+    expect(await signIn.says(
+      'Lichess did not answer, so when you last played may be missing here. Reload the page in a minute to ask again.'
+    )).toBeVisible();
+  });
+
+  test('should leave the word to a list that was cut short', async () => {
+    followedPlayers.areCutShort([followedPlayers.someone('marco_egret')]);
+    followedPlayers.gamesRefused(429);
+
+    opensAs(both);
+
+    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('not known'));
+    expect(await signIn.says('Lichess stopped before the end of your list, so some players may be missing here. ' +
+      'Reload the page in a minute to ask again.')).toBeVisible();
+    expect(signIn.saysIfAny(
+      'Lichess is busy, so when you last played may be missing here. Reload the page in a minute to ask again.'
+    )).toBeNull();
+  });
 });
 
 describe('leaving the players someone follows before Lichess has answered', () => {

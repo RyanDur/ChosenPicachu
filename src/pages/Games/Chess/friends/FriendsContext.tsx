@@ -17,10 +17,10 @@ const whyMissing: Record<WhyNoFriends | 'signedOut', WhyMissing> = {
 
 const whenNotKnown: Record<WhyNotKnown | 'signedOut', (friend: string) => Change> = {
   unreadable: friend => friendsKnown.heard(friend, {type: 'unreadable'}),
-  busy: friendsKnown.stoppedAsking,
-  silent: friendsKnown.stoppedAsking,
-  signInEnded: friendsKnown.stoppedAsking,
-  signedOut: friendsKnown.stoppedAsking
+  busy: () => friendsKnown.stoppedAsking('busy'),
+  silent: () => friendsKnown.stoppedAsking('silent'),
+  signInEnded: () => friendsKnown.stoppedAsking('signInEnded'),
+  signedOut: () => friendsKnown.stoppedAsking('signedOut')
 };
 
 export const FriendsContext: FC<PropsWithChildren> = ({children}) => {
