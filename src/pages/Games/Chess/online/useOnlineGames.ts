@@ -16,7 +16,7 @@ type Listed = {readonly games: GamesListed; readonly askedAt: number};
 
 type Online = Pick<GamesListed, 'going' | 'finished'> & {
   readonly said: string;
-  readonly haveArrived: boolean;
+  readonly areAllHere: boolean;
   readonly mayBeListed: (id: string, kind: GameKind) => boolean;
   readonly gameOn: (id: string) => Maybe<OnlineGame>;
 };
@@ -26,13 +26,15 @@ const missingSaid: Record<WhyMissing, string> = {
   silent: 'Lichess did not answer, so some of your games may be missing here. Reload the page in a minute to ask again.'
 };
 
+const hiddenSaid = 'Lichess hides the board in blindfold mode, so some games in progress may be missing here.';
+
 const asIn = (
   {level, side, clock, position}: GameOnLichess, ended: StillBoard['ended']
 ): OnlineGame => ({kind: {type: 'computer', level, side, clock}, position, ended});
 
 export const useOnlineGames = (): Online => {
   const online = useContext(TheOnlineGames);
-  const {yours} = useKeptGames();
+  const {yours, isYours} = useKeptGames();
   const {games, askedAt} = unions.someCaseOf(online, 'type', {
     listed: (answer): Listed => answer
   }).orElse({games: noneListed, askedAt: Infinity});
@@ -44,6 +46,10 @@ export const useOnlineGames = (): Online => {
   const gameOn = (id: string): Maybe<OnlineGame> => maybe(going.find(game => game.id === id))
     .map((game): OnlineGame => ({...asIn(game, nothing()), playersTimeLeft: game.playersTimeLeft}))
     .or(() => maybe(finished.find(game => game.id === id)).map(game => asIn(game, some(game.ending))));
+  const areAllHere = online.type === 'listed' && unions.caseOf(games, 'type', {
+    all: ({hidden}): boolean => hidden.every(isYours),
+    onlyGoing: (): boolean => false
+  });
   const isAsking = online.type === 'asking' && has(online.player);
   return {
     going,
@@ -51,12 +57,12 @@ export const useOnlineGames = (): Online => {
     said: unions.caseOf(online, 'type', {
       asking: (): string => 'Asking Lichess for your games.',
       listed: (): string => unions.caseOf(games, 'type', {
-        all: (): string => '',
+        all: (): string => areAllHere ? '' : hiddenSaid,
         onlyGoing: ({why}): string => missingSaid[why]
       }),
       notListed: ({why}): string => missingSaid[why]
     }),
-    haveArrived: online.type === 'listed' && games.type === 'all',
+    areAllHere,
     mayBeListed: (id, {type}) => isListed(id) || type === 'computer' && (isAsking || wasPlayedSince(id)),
     gameOn
   };

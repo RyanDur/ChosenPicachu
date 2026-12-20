@@ -34,6 +34,9 @@ type Sent = {
 
 const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
 
+// the whole `fen` Lichess sends a blindfold player for a game still going
+const hiddenBoard = '8/8/8/8/8/8/8/8';
+
 const player = {user: {name: 'Ryan_D', id: 'ryan_d'}, rating: 1500};
 
 const going = ({
@@ -107,5 +110,6 @@ const finishedAreRefusedAt = (lichess: string, status: number): void =>
   server.use(http.get(`${lichess}/api/games/user/:name`, () => new HttpResponse(null, {status})));
 
 export const listedGames = {
-  areAt, areHeldAt, areRefusedAt, finishedAreRefusedAt, going, goingAgainstAPerson, finished, finishedAgainstAPerson
+  areAt, areHeldAt, areRefusedAt, finishedAreRefusedAt, hiddenBoard,
+  going, goingAgainstAPerson, finished, finishedAgainstAPerson
 };
