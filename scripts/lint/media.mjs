@@ -85,12 +85,11 @@ const namesWrittenOut = (list, customMedia) => {
     .map(query => ({isAName: customMedia.some(isReadBy(query)), stoodFor: queriesStoodFor(query, customMedia)}));
   const isWrittenOut = ({stoodFor}) => {
     const replaced = written.filter(query => holdsAll(stoodFor, query.stoodFor));
-    return holdsAll(replaced.flatMap(query => query.stoodFor), stoodFor);
+    return replaced.some(query => not(query.isAName)) && holdsAll(replaced.flatMap(query => query.stoodFor), stoodFor);
   };
-  const isReadByName = ({stoodFor}) => written.some(query => query.isAName && holdsAll(query.stoodFor, stoodFor));
   const writtenOut = customMedia
     .map(({name, query}) => ({name, stoodFor: queriesStoodFor(query, customMedia)}))
-    .filter(media => isWrittenOut(media) && not(isReadByName(media)));
+    .filter(isWrittenOut);
   const isPartOfAnother = ({stoodFor}) => writtenOut.some(other =>
     other.stoodFor.length > stoodFor.length && holdsAll(other.stoodFor, stoodFor));
   return writtenOut.filter(media => not(isPartOfAnother(media))).map(({name}) => name);

@@ -267,6 +267,16 @@ describe('chosen/named-breakpoints', () => {
       .toEqual([expect.stringContaining('write (--phone) in its place')]);
   });
 
+  it('should refuse a written-out copy beside the name it copies', async () => {
+    expect(await nestedWarnings('@media (--sideways-window), (orientation: landscape) {}'))
+      .toEqual([expect.stringContaining('write (--sideways-window) in its place')]);
+  });
+
+  it('should refuse a written-out part of a name beside that name', async () => {
+    expect(await nestedWarnings('@media (--phone), (width <= 1100px) and (height <= 600px) {}'))
+      .toEqual([expect.stringContaining('write (--phone) in its place')]);
+  });
+
   it('should accept a name whose list holds another name', async () => {
     expect(await nestedWarnings('@media (--phone), (pointer: coarse) {}')).toEqual([]);
   });
