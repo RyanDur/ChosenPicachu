@@ -27,7 +27,7 @@ type Written = {readonly key: string; readonly oldValue: string | null; readonly
 
 const room = 5_000_000;
 
-const origin = maybe(environment.origin).orElse('');
+const runnersOrigin = maybe(environment.origin).orElse('');
 
 const filler = 'filler';
 
@@ -77,7 +77,7 @@ const joins = (heard: readonly Hearing[], hearing: Hearing): readonly Hearing[] 
 const tells = (listener: EventListenerOrEventListenerObject, event: Event): void =>
   typeof listener === 'function' ? listener(event) : listener.handleEvent(event);
 
-export const freshBrowser = (): FreshBrowser => {
+export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
   const kept = nothingKept();
   const heard = store<readonly Hearing[], readonly Hearing[]>({slice: {initial: [], reduce: (_, next) => next}});
 
