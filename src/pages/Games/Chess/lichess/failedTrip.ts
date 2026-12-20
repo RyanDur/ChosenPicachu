@@ -8,17 +8,27 @@ type Failed = {readonly trip: Trip; readonly seat: Seat; readonly why: WhySigned
 
 type WorthSaying = Exclude<WhySignedOut, 'signedOutMeanwhile'>;
 
+const signInRefused = 'Lichess could not sign you in. Try again.';
+
 const stillSignedOut: Record<WorthSaying, string> = {
   declined: 'You said no on Lichess, so you are still signed out.',
   silent: 'Lichess did not answer, so you are still signed out. Try again in a minute.',
   busy: 'Lichess is busy, so you are still signed out. Try again in a minute.',
-  refused: 'Lichess could not sign you in. Try again.',
+  refused: signInRefused,
+  anotherPlayer: approvalNotGiven.anotherPlayer,
+  ...signInNotKept
+};
+
+const notSignedIn: Record<Exclude<WorthSaying, 'declined'>, string> = {
+  silent: 'Lichess did not answer, so it did not sign you in. Try again in a minute.',
+  busy: 'Lichess is busy, so it did not sign you in. Try again in a minute.',
+  refused: signInRefused,
   anotherPlayer: approvalNotGiven.anotherPlayer,
   ...signInNotKept
 };
 
 const withSomeoneSignedIn: Record<Trip, (why: Exclude<WorthSaying, 'declined'>) => Maybe<string>> = {
-  signIn: why => some({...approvalNotGiven, ...signInNotKept}[why]),
+  signIn: why => some(notSignedIn[why]),
   approval: why => some(approvalNotGiven[why]),
   notFromThisTab: nothing
 };

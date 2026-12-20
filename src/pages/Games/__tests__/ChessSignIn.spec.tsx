@@ -288,7 +288,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(left, {code: 'given'});
 
-    expect(await signIn.says('Lichess did not answer, so it has not approved this yet. Try again in a minute.'))
+    expect(await signIn.says('Lichess did not answer, so it did not sign you in. Try again in a minute.'))
       .toBeVisible();
     expect(await signIn.player('Iris')).toBeVisible();
   });
@@ -300,7 +300,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(left, {code: 'given'});
 
-    expect(await signIn.says('Lichess is busy, so it has not approved this yet. Try again in a minute.')).toBeVisible();
+    expect(await signIn.says('Lichess is busy, so it did not sign you in. Try again in a minute.')).toBeVisible();
     expect(await signIn.player('Iris')).toBeVisible();
   });
 
@@ -311,7 +311,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(left, {code: 'given'});
 
-    expect(await signIn.says('Lichess could not approve this. Try again.')).toBeVisible();
+    expect(await signIn.says('Lichess could not sign you in. Try again.')).toBeVisible();
     expect(await signIn.player('Iris')).toBeVisible();
   });
 
