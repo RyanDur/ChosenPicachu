@@ -1,0 +1,108 @@
+import {Chat} from '../../lichess';
+import {saying} from '../saying';
+
+type Line = Chat['lines'][number];
+
+const mine = (text: string): Line => ({by: 'player', text});
+
+const theirs = (text: string): Line => ({by: 'opponent', text});
+
+const line = saying.lineAfter([mine('hi')], 'good luck');
+
+const sent = saying.sending(saying.nothingSaid, line);
+
+const taken = saying.taken(sent, line);
+
+const unheard = saying.unheard(taken);
+
+describe('a line on its way to Lichess', () => {
+  test('should be out until Lichess shows it', () => {
+    expect(saying.isOut(sent)).toBe(true);
+  });
+
+  test('should still be out when Lichess says ok, since it says so of a line it drops too', () => {
+    expect(saying.isOut(taken)).toBe(true);
+  });
+
+  test('should be back once one more line of the player’s is in the chat', () => {
+    const heard = saying.heard(taken, [mine('hi'), mine('good luck')]);
+
+    expect(saying.isOut(heard)).toBe(false);
+    expect(heard.cameBack).toEqual({times: 1, words: 'good luck'});
+  });
+
+  test('should be back even when Lichess has changed its words', () => {
+    const loud = saying.lineAfter([], 'GOOD LUCK');
+
+    expect(saying.heard(saying.sending(saying.nothingSaid, loud), [mine('good luck')]).cameBack.times).toBe(1);
+  });
+
+  test('should still be out when the opponent says something meanwhile', () => {
+    const heard = saying.heard(taken, [mine('hi'), theirs('hello')]);
+
+    expect(saying.isOut(heard)).toBe(true);
+    expect(heard.cameBack.times).toBe(0);
+  });
+
+  test('should hold back no other line once it is back', () => {
+    const back = saying.heard(taken, [mine('hi'), mine('good luck')]);
+    const next = saying.lineAfter([mine('hi'), mine('good luck')], 'have fun');
+
+    expect(saying.isOut(saying.sending(back, next))).toBe(true);
+  });
+});
+
+describe('a line Lichess did not take', () => {
+  test('should say why', () => {
+    expect(saying.whyNot(saying.notTaken(sent, line, 'busy')).orNull()).toBe('busy');
+  });
+
+  test('should no longer be out, so it can be sent again', () => {
+    expect(saying.isOut(saying.notTaken(sent, line, 'busy'))).toBe(false);
+  });
+
+  test('should no longer say why while it is sent again', () => {
+    const again = saying.sending(saying.notTaken(sent, line, 'busy'), line);
+
+    expect(saying.whyNot(again).orNull()).toBeNull();
+  });
+});
+
+describe('a line Lichess said ok to and never showed', () => {
+  test('should be waited for once Lichess has said ok', () => {
+    expect(saying.isWaitedFor(taken)).toBe(true);
+  });
+
+  test('should not be waited for before Lichess answers', () => {
+    expect(saying.isWaitedFor(sent)).toBe(false);
+  });
+
+  test('should be unheard when the wait runs out', () => {
+    expect(saying.whyNot(unheard).orNull()).toBe('unheard');
+    expect(saying.isOut(unheard)).toBe(false);
+  });
+
+  test('should come back after all when it is late', () => {
+    const late = saying.heard(unheard, [mine('hi'), mine('good luck')]);
+
+    expect(saying.whyNot(late).orNull()).toBeNull();
+    expect(late.cameBack).toEqual({times: 1, words: 'good luck'});
+  });
+});
+
+describe('an answer that comes after its line did', () => {
+  const back = saying.heard(sent, [mine('hi'), mine('good luck')]);
+
+  const next = saying.lineAfter([mine('hi'), mine('good luck')], 'have fun');
+
+  test('should change nothing when no other line is out', () => {
+    expect(saying.whyNot(saying.notTaken(back, line, 'silent')).orNull()).toBeNull();
+  });
+
+  test('should say nothing of the next line', () => {
+    const nextOut = saying.sending(back, next);
+
+    expect(saying.isOut(saying.notTaken(nextOut, line, 'silent'))).toBe(true);
+    expect(saying.isWaitedFor(saying.taken(nextOut, line))).toBe(false);
+  });
+});
