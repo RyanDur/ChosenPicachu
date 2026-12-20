@@ -3,7 +3,7 @@ import {empty, has, maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Friend, FriendsPermission, usePlayer} from '../lichess';
 import {FriendPage, friendPages} from './friendPages';
-import {FriendsKnown, friendsKnown, LastPlayed, Seen, WhyMissing, WhyStopped} from './friendsKnown';
+import {FriendsKnown, friendsKnown, LastPlayed, Seen, WhyMissing, WhyUnanswered} from './friendsKnown';
 import {TheFriends} from './theFriends';
 import {useFriendsAsked} from './useFriendsAsked';
 
@@ -24,9 +24,10 @@ const missingSaid: Record<WhyMissing, string> = {
   notPermitted: ''
 };
 
-const reasons: Record<WhyStopped, string> = {
+const reasons: Record<WhyUnanswered, string> = {
   busy: 'Lichess is busy',
-  silent: 'Lichess did not answer'
+  silent: 'Lichess did not answer',
+  unreadable: 'Lichess sent something unreadable'
 };
 
 const unansweredSaid = ({whyNotSeen, whyStopped, latestWhy}: FriendsKnown): string => {

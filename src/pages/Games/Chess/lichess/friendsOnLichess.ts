@@ -22,7 +22,7 @@ export type Now = 'playing' | 'online' | 'offline';
 
 export type NowByName = ReadonlyMap<string, Now>;
 
-export type WhyNotSeen = Exclude<WhyNotAnswered, 'signInEnded'>;
+export type WhyNotSeen = Exclude<WhyNotAnswered, 'signInEnded'> | 'unreadable';
 
 type AskedByAnyone = {
   readonly lichessRequests: Requests;
@@ -46,7 +46,10 @@ const around = schema.array(schema.object({
   optional: {online: schema.boolean, playing: schema.boolean}
 }));
 
-const whyNotSeen: Partial<Record<HTTPError, WhyNotSeen>> = {[HTTPError.TOO_MANY_REQUESTS]: 'busy'};
+const whyNotSeen: Partial<Record<HTTPError, WhyNotSeen>> = {
+  [HTTPError.TOO_MANY_REQUESTS]: 'busy',
+  [HTTPError.CANNOT_DECODE]: 'unreadable'
+};
 
 const whyNotAnswered: Partial<Record<HTTPError, WhyNotAnswered>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',

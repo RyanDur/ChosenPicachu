@@ -302,6 +302,18 @@ describe('which of the players someone follows are around', () => {
       .toBeVisible();
   });
 
+  test('should say Lichess sent something unreadable when who is online could not be read', async () => {
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    followedPlayers.areSeenUnreadably();
+    followedPlayers.playedAt({marco_egret: Date.now()});
+
+    opensAs(both);
+
+    await waitFor(async () => expect(await friendsTab.lastPlayed('marco_egret')).toBe('today'));
+    expect(await signIn.says(`Lichess sent something unreadable, so who is online may be missing here. ${inAMinute}`))
+      .toBeVisible();
+  });
+
   test('should say both may be missing when Lichess is busy', async () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     followedPlayers.areNotSeen(429);

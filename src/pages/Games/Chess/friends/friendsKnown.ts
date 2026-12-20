@@ -5,6 +5,7 @@ import type {Friend, FriendsListed, Now, NowByName, WhyNoFriends, WhyNotKnown, W
 export type WhyMissing = Exclude<WhyNoFriends, 'signInEnded'>;
 
 export type WhyStopped = Exclude<WhyNotKnown, 'unreadable' | 'signInEnded'>;
+export type WhyUnanswered = WhyStopped | WhyNotSeen;
 
 type Listing = {readonly type: 'asking'} | {readonly type: 'listed'; readonly listed: FriendsListed} | {
   readonly type: 'notListed';
@@ -25,7 +26,7 @@ export type FriendsKnown = {
   readonly whyStopped: Maybe<WhyStopped>;
   readonly seen: ReadonlyMap<string, Seen>;
   readonly whyNotSeen: Maybe<WhyNotSeen>;
-  readonly latestWhy: Maybe<WhyStopped>;
+  readonly latestWhy: Maybe<WhyUnanswered>;
 };
 
 export type Change =
