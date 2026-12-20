@@ -264,22 +264,24 @@ describe('a challenge that waits for a friend', () => {
     expect(body.isLetGo()).toBe(false);
   });
 
-  test('should still be on the card after a change of where and back', async () => {
-    await isWaitingFor();
+  test('should let the challenge go when the player chooses a game here', async () => {
+    const {body} = await isWaitingFor();
 
     await newGame.local();
     await newGame.online();
 
-    expect(await newGame.says('Sent to iris_mori. Waiting for them.')).toBeVisible();
+    expect(body.isLetGo()).toBe(true);
+    expect(await newGame.said()).toBe('');
   });
 
-  test('should still be on the card after a change of players and back', async () => {
-    await isWaitingFor();
+  test('should let the challenge go when the player chooses another kind of game', async () => {
+    const {body} = await isWaitingFor();
 
     await newGame.forOnePlayer();
     await newGame.forTwoPlayers();
 
-    expect(await newGame.says('Sent to iris_mori. Waiting for them.')).toBeVisible();
+    expect(body.isLetGo()).toBe(true);
+    expect(await newGame.said()).toBe('');
   });
 
   test('should say so, and send nothing more, when the same friend is challenged again', async () => {

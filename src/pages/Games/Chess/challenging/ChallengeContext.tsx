@@ -24,7 +24,10 @@ export const ChallengeContext: FC<PropsWithChildren> = ({children}) => {
     setConnection({letsGo: challengesAFriend({...asked, friend}, news => dispatch(challenges.heard(news)))});
   };
 
-  const choosesAnotherGame = (): void => dispatch(challenges.otherGameChosen());
+  const choosesAnotherGame = (): void => {
+    dispatch(challenges.otherGameChosen());
+    setConnection({letsGo: () => undefined});
+  };
 
   const whenAccepted = (show: (id: string) => ReactNode): ReactNode =>
     challenges.gameAccepted(challenge).map(show).orElse(null);
