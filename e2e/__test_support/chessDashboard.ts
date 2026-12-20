@@ -1,5 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {chessGame} from './chessGame';
+import {openAChessGame} from './open-a-chess-game';
 import {playerSeat} from './playerSeat';
 import {siteFrame} from './site';
 
@@ -33,6 +34,12 @@ export const chessDashboard = {
   goesOnWithTheirGame: (page: Page): Promise<void> =>
     boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click(),
   replayOfTheirGame: (page: Page): Locator => boards(page, 'Your boards').getByRole('link', {name: 'Replay'}),
+  signsInWithAnAnonymousBoard: async (page: Page): Promise<void> => {
+    await openAChessGame(page);
+    await chessGame.whiteOpens(page);
+    await chessGame.returnsToTheDashboard(page);
+    await playerSeat.signsIn(page);
+  },
   copyButton,
   copiesToTheirBoards: (page: Page): Promise<void> => copyButton(page).press('Enter'),
   noBoardsYet: (page: Page): Locator =>

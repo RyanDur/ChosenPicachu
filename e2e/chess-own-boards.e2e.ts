@@ -1,6 +1,6 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, openAChessGame, playerSeat, standInGames, standInLichess} from './__test_support';
+import {chessDashboard, chessGame, playerSeat, standInGames, standInLichess} from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
@@ -87,10 +87,7 @@ test('a player finds how a game they finished in another browser ended', async (
 });
 
 test('a player copies an anonymous board to their own, and the anonymous one stays', async ({page}) => {
-  await openAChessGame(page);
-  await chessGame.whiteOpens(page);
-  await chessGame.returnsToTheDashboard(page);
-  await playerSeat.signsIn(page);
+  await chessDashboard.signsInWithAnAnonymousBoard(page);
 
   await chessDashboard.copiesToTheirBoards(page);
 
