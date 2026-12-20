@@ -142,3 +142,26 @@ describe('an open game on Lichess', () => {
     expect(game.read(open.state.played).on('f6').cameFrom().orNull()).toBe('g8');
   });
 });
+
+describe('a pawn on the last row of an open game on Lichess', () => {
+  const before: Moves = [
+    {from: 'a2', to: 'a4'}, {from: 'b7', to: 'b5'}, {from: 'a4', to: 'b5'}, {from: 'a7', to: 'a6'},
+    {from: 'b5', to: 'a6'}, {from: 'c8', to: 'b7'}, {from: 'a6', to: 'b7'}, {from: 'b8', to: 'c6'}
+  ];
+
+  test('should still be asked about when Lichess sends the same position again', () => {
+    const open = openGame({
+      opened: game.comeBackTo({moves: before}),
+      isKept: true,
+      keep: () => success(undefined),
+      plays: () => asyncSuccess(undefined)
+    });
+    open.dispatch(openGameChange.followed(before));
+    open.dispatch(game.pressed('b7'));
+    open.dispatch(game.pressed('a8'));
+
+    open.dispatch(openGameChange.followed(before));
+
+    expect(open.state.played.promoting).toEqual({from: 'b7', to: 'a8'});
+  });
+});

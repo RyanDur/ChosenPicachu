@@ -124,6 +124,23 @@ test('a player makes a move, and the computer answers it', async ({page, context
   await expect(says(page, 'Your move. You play white.')).toBeVisible();
 });
 
+test('a player whose pawn reaches the last row against the computer chooses what it becomes', async ({page, context}) => {
+  const game = await standInGames.opensFor(context);
+  await game.answersAMoveWith('g8f6');
+  ['a2a4', 'b7b5', 'a4b5', 'a7a6', 'b5a6', 'c8b7', 'a6b7', 'b8c6'].forEach(game.plays);
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page);
+  await startsAGame(page);
+  await expect(chessGame.square(page, 'b7')).toHaveAccessibleName('b7, white pawn');
+  await chessGame.square(page, 'b7').click();
+  await chessGame.square(page, 'a8').click();
+
+  await page.getByRole('dialog', {name: 'The pawn becomes a'}).getByRole('button', {name: 'Queen'}).click();
+
+  await expect(chessGame.square(page, 'f6')).toHaveAccessibleName('f6, black knight');
+  await expect(chessGame.square(page, 'a8')).toHaveAccessibleName('a8, white queen');
+});
+
 test('a move Lichess turns away goes back, and the page says so', async ({page, context}) => {
   const game = await standInGames.opensFor(context);
   await game.turnsMovesAway();

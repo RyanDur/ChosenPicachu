@@ -68,16 +68,13 @@ const playedOn = (open: OpenGame, action: GameAction): OpenGame => {
   };
 };
 
-const promotedWithoutAsking = (open: OpenGame): OpenGame =>
-  has(open.played.promoting) ? playedOn(open, game.became('queen')) : open;
-
 const withTheMoveOut = ({played: {moves: after}}: OpenGame, open: OpenGame): OpenGame => {
   const {moves} = open.played;
   return moves.length > after.length ? {...open, out: {move: moves[moves.length - 1], after}} : open;
 };
 
 const playedOnLichess = (open: OpenGame, action: GameAction): OpenGame =>
-  withTheMoveOut(open, promotedWithoutAsking(playedOn(open, action)));
+  withTheMoveOut(open, playedOn(open, action));
 
 const broughtUpTo = (open: OpenGame, moves: readonly Move[]): OpenGame => {
   const stillOut = maybe(open.out).map(({after}) => areSameMoves(after, moves)).orElse(false);
