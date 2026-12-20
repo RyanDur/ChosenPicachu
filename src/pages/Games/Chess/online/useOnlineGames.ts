@@ -2,7 +2,7 @@ import {useContext} from 'react';
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {GameKind} from '../kept';
-import {GameGoing, GamesListed} from '../lichess';
+import {GameGoing, GamesListed, noneListed} from '../lichess';
 import {StillBoard} from '../model';
 import {TheOnlineGames} from './theOnlineGames';
 
@@ -19,8 +19,6 @@ const missingSaid = {
   busy: 'Lichess is busy, so some of your games may be missing here. Reload the page in a minute to ask again.',
   silent: 'Lichess did not answer, so some of your games may be missing here. Reload the page in a minute to ask again.'
 };
-
-const noneListed: GamesListed = {going: [], finished: []};
 
 const asIn = ({level, side, position}: GameGoing, ended: StillBoard['ended']): OnlineGame =>
   ({kind: {type: 'computer', level, side}, position, ended});
