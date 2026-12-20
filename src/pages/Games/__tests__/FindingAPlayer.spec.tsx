@@ -275,6 +275,17 @@ describe('following a player found on Lichess', () => {
     expect(asked).toEqual(['iris_moreau']);
   });
 
+  test('should say the player is followed when the search changed while Lichess answered', async () => {
+    const follow = lichessSearch.holdsTheFollow();
+    opensOnIris();
+    await friendsTab.follows('iris_moreau');
+
+    await friendsTab.keepsTyping('x');
+    follow.lets();
+
+    expect(await signIn.says('You now follow iris_moreau.')).toBeVisible();
+  });
+
   test('should ask when the two last played once they are followed', async () => {
     const asked = followedPlayers.playedAt({iris_moreau: Date.now()});
     lichessSearch.letsAPlayerFollow();

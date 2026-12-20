@@ -36,11 +36,14 @@ const searchesFor = async (words: string): Promise<void> => {
   await userEvent.type(await field(), words);
 };
 
+const keepsTyping = async (letters: string): Promise<void> => userEvent.type(await field(), letters);
+
 const followButton = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Follow ${name}`});
 
 export const friendsTab = {
   field,
   searchesFor,
+  keepsTyping,
   followButton,
   offered: (): (string | null)[] =>
     screen.queryAllByRole('button', {name: /^Follow /}).map(button => button.getAttribute('aria-label')),
