@@ -1,6 +1,7 @@
 ---
 paths:
   - "src/**/*.tsx"
+  - "src/**/use*.ts"
   - "src/routes.ts"
 ---
 
