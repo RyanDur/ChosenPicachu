@@ -3,7 +3,7 @@ import {http, HttpResponse} from 'msw';
 import {maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {server} from '@__test_support/server';
-import {Clock} from '../../clock';
+import {Clock, TimeLeft} from '../../clock';
 
 type Line = Record<string, unknown>;
 
@@ -27,7 +27,7 @@ type Told = {
   readonly status?: string;
   readonly winner?: 'white' | 'black';
   readonly timed?: Clock;
-  readonly timeLeft?: Line;
+  readonly timeLeft?: TimeLeft;
 };
 
 const millisecondsIn = {seconds: 1000, minutes: 60_000, hours: 3_600_000};
@@ -39,9 +39,11 @@ const clockSent = (clock: Clock): Line => unions.caseOf(clock, 'type', {
   eachMove: ({days}): Line => ({daysPerTurn: days})
 });
 
+const timesSent = ({white, black}: TimeLeft): Line => ({wtime: white, btime: black});
+
 const full = (moves: string, {side = 'white', status = 'started', winner, timed, timeLeft}: Told = {}): Line => ({
   ...maybe(timed).map(clockSent).orElse({}),
-  type: 'gameFull', id: 'Xe0KZgVJ', initialFen: 'startpos', state: {...state(moves, status, winner), ...timeLeft},
+  type: 'gameFull', id: 'Xe0KZgVJ', initialFen: 'startpos', state: {...state(moves, status, winner), ...maybe(timeLeft).map(timesSent).orElse({})},
   white: side === 'white' ? player : computer,
   black: side === 'white' ? computer : player
 });
@@ -124,4 +126,4 @@ const movesAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/
 
 const resignationsAt = (lichess: string) => holdsItsAnswers(`${lichess}/api/board/game/:id/resign`, 'id');
 
-export const lichessGame = {movesAt, resignationsAt, state, full, streamsAt, answersWith, refuses};
+export const lichessGame = {movesAt, resignationsAt, state, timesSent, full, streamsAt, answersWith, refuses};
