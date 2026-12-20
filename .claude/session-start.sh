@@ -17,14 +17,12 @@ if top=$(git rev-parse --show-toplevel 2>/dev/null) && cd "$top" && [ -f .githoo
   esac
   own=$(git config --get core.hooksPath)
   hooks=$(git rev-parse --git-common-dir)/hooks
-  if [ -n "$own" ] && grep -qs '\.githooks/pre-push\|up-to-date rule' "${own/#\~/$HOME}/pre-push"; then
-    :
-  elif [ -n "$own" ]; then
+  if [ -n "$own" ]; then
     notice="core.hooksPath is $(git config --get core.hooksPath), so the pre-push check that refuses a branch behind origin/main is not installed. Before each push, run git fetch origin main && git merge-base --is-ancestor origin/main HEAD && echo current || echo behind."
   elif [ ! -e "$hooks/pre-push" ] || grep -q 'up-to-date rule' "$hooks/pre-push"; then
     mkdir -p "$hooks" && cp .githooks/pre-push "$hooks/pre-push" && chmod +x "$hooks/pre-push"
-  elif ! grep -q '\.githooks/pre-push' "$hooks/pre-push"; then
-    notice="$hooks/pre-push is your own, so the pre-push check that refuses a branch behind origin/main is not installed. Call .githooks/pre-push from it, or run git fetch origin main && git merge-base --is-ancestor origin/main HEAD && echo current || echo behind before each push."
+  else
+    notice="$hooks/pre-push is your own, so the pre-push check that refuses a branch behind origin/main is not installed. Before each push, run git fetch origin main && git merge-base --is-ancestor origin/main HEAD && echo current || echo behind."
   fi
 fi
 command -v direnv >/dev/null || tell "direnv not found, so Node is not pinned to .nvmrc. Install direnv, run direnv allow, and restart the session."
