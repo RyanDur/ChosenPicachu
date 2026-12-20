@@ -352,7 +352,7 @@ describe('the join the past part', () => {
     expect(await joinThePast.periodsToldSteps()).toEqual([
       ['Each period has a length of time and a bucket length for a candle', 'Runs once, when the page’s script starts.'],
       ['The chart keeps the candles that opened within the period’s length of the newest one, so it holds at most the '
-        + 'length divided by the bucket', 'Runs each time a chart works out its candles.']
+        + 'length divided by the bucket', 'Runs each time a chart works out its buckets.']
     ]);
   });
 
