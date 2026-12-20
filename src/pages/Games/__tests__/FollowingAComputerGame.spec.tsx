@@ -18,7 +18,7 @@ const lichess = environment.lichessDomain;
 const aSecond = 1000;
 
 const kept: KeptGame = {
-  type: 'computer', level: 3, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',
+  type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',
   moves: [{from: 'e2', to: 'e4'}]
 };
 
@@ -349,7 +349,7 @@ describe('the address of a game this browser does not keep', () => {
     (await streams.live()).sends(lichessGame.full(''));
 
     await waitFor(() => expect(keptIn(browser)).toEqual([expect.objectContaining(
-      {type: 'computer', level: 3, side: 'white', id: 'Xe0KZgVJ', owner: 'Ryan_D', moves: []}
+      {type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'Xe0KZgVJ', owner: 'Ryan_D', moves: []}
     )]));
   });
 

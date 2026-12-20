@@ -31,7 +31,7 @@ export const useStillGame = (): StillGame => {
     hasEnded,
     said: hasEnded ? endingSaid : gameSetUp.toMove(kind, turn),
     timeLeftSaid: maybe(playersTimeLeft)
-      .map(left => gameSetUp.isComputersMove(kind, turn) ? '' : timeLeftWritten.ofThePlayer(left))
+      .map(left => gameSetUp.isOpponentsMove(kind, turn) ? '' : timeLeftWritten.ofThePlayer(left))
       .or(() => maybe(kind.clock).map(clock => timeLeftWritten.onACard(clock, turn, timeLeft))).orElse(''),
     on: square => placement.on(placed, square)
   };

@@ -81,8 +81,10 @@ const timeLeftAt = (speed: string, secondsLeft?: number): PlayersTimeLeft | unde
 const goingIn = (written: unknown): Maybe<GameGoing> =>
   maybe(goingAgainstTheComputer.decode(written))
     .mBind(({gameId: id, color, opponent: {ai: level}, fen: stands, speed, secondsLeft}) =>
-      fen.readFrom(stands).map((position): GameGoing =>
-        ({id, side: color, level, position, playersTimeLeft: timeLeftAt(speed, secondsLeft)})));
+      fen.readFrom(stands).map((position): GameGoing => ({
+        id, side: color, opponent: opponents.computerAt(level), position,
+        playersTimeLeft: timeLeftAt(speed, secondsLeft)
+      })));
 
 // Lichess sends a blindfold player this empty board, with no side to move, in place of where the game stands
 const hiddenBoard = '8/8/8/8/8/8/8/8';

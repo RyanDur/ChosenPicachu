@@ -10,7 +10,7 @@ import {signIn} from '../Chess/lichess/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/kept';
 
 const asWhite: KeptGame = {
-  type: 'computer', level: 3, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',
+  type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',
   moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]
 };
 
@@ -75,7 +75,7 @@ describe('a kept game against the computer', () => {
   });
 
   test('should be tagged with the computer’s level and the color played', async () => {
-    opensTheDashboardWith({...asWhite, level: 6, side: 'black'});
+    opensTheDashboardWith({...asWhite, opponent: {type: 'computer', level: 6}, side: 'black'});
 
     expect(await chessDashboard.tagsOfTheFirst('Your boards')).toEqual(['computer, level 6', 'black', 'no clock']);
   });

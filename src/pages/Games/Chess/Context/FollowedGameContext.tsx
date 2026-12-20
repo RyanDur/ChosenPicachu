@@ -12,7 +12,7 @@ export const FollowedGameContext: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, followsComputerGame} = usePlayer();
   const player = signedInAs().orElse('');
   const isOnLichess = not(isAnothers(id))
-    && typeOf(id).map(type => type === 'computer').orElse(lichessGameId.isWrittenLikeOne(id));
+    && typeOf(id).map(type => type === 'online').orElse(lichessGameId.isWrittenLikeOne(id));
   const follows = isOnLichess && has(player);
   const [held, dispatch] = useReducer(following.reduce, following.initial);
 

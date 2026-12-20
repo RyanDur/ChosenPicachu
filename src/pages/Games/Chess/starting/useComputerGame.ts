@@ -27,7 +27,10 @@ export const useComputerGame = (): ComputerGame => {
       .onSuccess(({id, side, player}) => {
         const isStillSignedIn = signedInAs().map(name => name === player).orElse(false);
         if (isStillSignedIn) {
-          keep({type: 'computer', level: asked.level, side, clock: asked.clock, id, lastPlayed: Date.now(), moves: []});
+          keep({
+            type: 'online', opponent: {type: 'computer', level: asked.level}, side, clock: asked.clock,
+            id, lastPlayed: Date.now(), moves: []
+          });
         }
         dispatch(starts.opened(id));
       })

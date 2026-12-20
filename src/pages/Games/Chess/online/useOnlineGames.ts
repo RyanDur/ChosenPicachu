@@ -8,7 +8,7 @@ import {StillBoard} from '../model';
 import {TheOnlineGames} from './theOnlineGames';
 
 type OnlineGame = StillBoard & {
-  readonly kind: Extract<GameKind, {type: 'computer'}>;
+  readonly kind: Extract<GameKind, {type: 'online'}>;
   readonly playersTimeLeft?: PlayersTimeLeft;
 };
 
@@ -29,8 +29,8 @@ const missingSaid: Record<WhyMissing, string> = {
 const hiddenSaid = 'Lichess hides the board in blindfold mode, so some games in progress may be missing here.';
 
 const asIn = (
-  {level, side, clock, position}: GameOnLichess, ended: StillBoard['ended']
-): OnlineGame => ({kind: {type: 'computer', level, side, clock}, position, ended});
+  {opponent, side, clock, position}: GameOnLichess, ended: StillBoard['ended']
+): OnlineGame => ({kind: {type: 'online', opponent, side, clock}, position, ended});
 
 export const useOnlineGames = (): Online => {
   const online = useContext(TheOnlineGames);
@@ -63,7 +63,7 @@ export const useOnlineGames = (): Online => {
       notListed: ({why}): string => missingSaid[why]
     }),
     areAllHere,
-    mayBeListed: (id, {type}) => isListed(id) || type === 'computer' && (isAsking || wasPlayedSince(id)),
+    mayBeListed: (id, {type}) => isListed(id) || type === 'online' && (isAsking || wasPlayedSince(id)),
     gameOn
   };
 };

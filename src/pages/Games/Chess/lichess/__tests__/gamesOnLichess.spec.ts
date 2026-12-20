@@ -26,7 +26,10 @@ describe('the games a player has on Lichess', () => {
     listedGames.areAt(lichess, {going: [listedGames.going({id: 'Qw8FX7qv', level: 6, side: 'black'})]});
 
     expect((await listed())?.going).toMatchObject([
-      {id: 'Qw8FX7qv', level: 6, side: 'black', position: {turn: 'black', movesPlayed: 1}}
+      {
+        id: 'Qw8FX7qv', opponent: {type: 'computer', level: 6}, side: 'black',
+        position: {turn: 'black', movesPlayed: 1}
+      }
     ]);
   });
 
@@ -80,7 +83,10 @@ describe('the games a player has on Lichess', () => {
     ]});
 
     expect((await listed())?.finished).toMatchObject([
-      {id: 'iet0Heir', level: 2, side: 'black', lastPlayed: 99, ending: {type: 'checkmated', side: 'black'}}
+      {
+        id: 'iet0Heir', opponent: {type: 'computer', level: 2}, side: 'black', lastPlayed: 99,
+        ending: {type: 'checkmated', side: 'black'}
+      }
     ]);
   });
 
