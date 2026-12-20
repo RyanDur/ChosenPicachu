@@ -6,6 +6,10 @@ import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {drawOffer} from '../Chess/__test_support/drawOffer';
 import {lichessGame} from '../Chess/lichess/__test_support/lichessGame';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
+import {keptGames} from '../Chess/kept';
+
+// jsdom has no locks, and Node's are the same Web Locks a browser has
+const {locks} = await vi.importActual<{locks: LockManager}>('node:worker_threads');
 
 const lichess = environment.lichessDomain;
 
@@ -82,6 +86,27 @@ describe('the menu of a game against a person', () => {
     await opensTheBoard(oneMoveEach, {drawOfferedBy: 'black'});
 
     await waitFor(async () => expect(await chessBoard.menuOffers()).toEqual(['Resign', 'Back to the dashboard']));
+  });
+
+  test('should offer no draw in a second tab, which would not hear the answer', async () => {
+    const browser = signIn.siteBrowser();
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    keptGames.writeTo(browser.tab(), {
+      type: 'online', opponent: {type: 'person', name: 'iris_mori'}, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1,
+      owner: 'Ryan_D', moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]
+    });
+    const opensATab = () => signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
+    const streams = lichessGame.streamsAt(lichess);
+    const first = opensATab();
+    (await streams.live()).sends(lichessGame.full(oneMoveEach, {opponent: lichessGame.person}));
+    await waitFor(async () => expect(await chessBoard.menuOffers()).toContain('Offer a draw'));
+    first.goesToTheBackground();
+
+    opensATab();
+
+    await waitFor(async () =>
+      expect(await chessBoard.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
+    expect(await chessBoard.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
   });
 
   test('should offer no draw while the player waits for an answer', async () => {
@@ -284,18 +309,20 @@ describe('the other player’s answer to a draw', () => {
       .toBe('iris_mori, knight, b8 to c6. iris_mori declined the draw. Your move.'));
   });
 
-  test('should be said once when Lichess tells of the same decline twice', async () => {
-    const {stream} = await waitsForThem();
+  test('should be said once when Lichess tells where the game stands again', async () => {
+    const {stream} = await waitsForThem({
+      timed: {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 0},
+      timeLeft: {white: 600_000, black: 600_000}
+    });
     stream.sends(lichessGame.declinesTheDraw('black'));
     await chessBoard.resultSaid(theyDeclined);
     await chessBoard.press('g1');
     expect(await chessBoard.heard()).toBe('White knight, g1, picked up');
 
-    stream.sends(lichessGame.declinesTheDraw('black'));
-    stream.sends(lichessGame.state(oneMoveEach));
-    stream.breaks();
+    stream.sends({...lichessGame.state(oneMoveEach), ...lichessGame.timesSent({white: 500_000, black: 42_000})});
 
-    await waitFor(async () => expect(await chessBoard.heard()).toBe(`White knight, g1, picked up. ${behind}`));
+    await waitFor(async () => expect(await chessBoard.clock('iris_mori’s clock')).toHaveTextContent('00:42'));
+    expect(await chessBoard.heard()).toBe('White knight, g1, picked up');
   });
 
   test('should no longer be said after the next move', async () => {
