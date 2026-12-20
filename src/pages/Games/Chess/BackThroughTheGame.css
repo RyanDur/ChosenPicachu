@@ -36,7 +36,7 @@
     }
   }
 
-  @media (orientation: portrait) {
+  @media (--upright-window) {
     .move-arrow,
     .play-through { display: none; }
   }
