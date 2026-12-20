@@ -124,6 +124,21 @@ describe('the clocks beside the names', () => {
       .toBeLessThan(596_000));
   });
 
+  test('should leave the game as another tab kept it when their own had run lower', async () => {
+    const browser = freshBrowser();
+    const otherTab = browser.tab();
+    openAKeptGame({...tenMinutes, timeLeft: {white: 3 * aSecond, black: 60_000}}, browser.tab());
+    await chessBoard.found();
+    heldClock.passesBeforeAnyTimer(5 * aSecond);
+
+    keptGames.writeTo(otherTab, {
+      ...tenMinutes, moves: [...bothMovedOnce, {from: 'g1', to: 'f3'}], timeLeft: {white: 30_000, black: 60_000}
+    });
+
+    await waitFor(async () => expect(await chessBoard.clock('White’s clock')).toHaveTextContent('00:30'));
+    expect(keptGames.readFrom(otherTab).map(({games}) => games[0].ending).orElse(undefined)).toBeUndefined();
+  });
+
   test('should say on the dashboard the time of the side to move', async () => {
     const page = freshBrowser().tab();
     keptGames.writeTo(page, {...tenMinutes, timeLeft: {white: 60_000, black: 42_000}});

@@ -198,13 +198,14 @@ const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction)
   }).orElse(madeHere(action) && not(empty(settledMoves(after))) && changed);
 };
 
-// a position from Lichess comes right after the times it was sent with
+// a position from Lichess or another tab comes right after the times it was sent with
 const bringsItsOwnTime = (action: OpenGameAction): boolean => unions.someCaseOf(action, 'type', {
   timePassed: (): boolean => true,
   pageLeft: (): boolean => true,
   clockResumed: (): boolean => true,
   timeTold: (): boolean => true,
-  followed: (): boolean => true
+  followed: (): boolean => true,
+  playedElsewhere: (): boolean => true
 }).orElse(false);
 
 // the clock is read before anything is played, so a move pressed after the time is gone finds the game over

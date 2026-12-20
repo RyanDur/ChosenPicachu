@@ -20,4 +20,9 @@ const moves = async (milliseconds: number): Promise<void> => {
   if ('thrown' in outcome) throw outcome.thrown;
 };
 
-export const heldClock = {hold, holdWithTheDate, moves};
+// a browser holds back the timers of a tab in the background, while the date goes on
+const passesBeforeAnyTimer = (milliseconds: number): void => {
+  vi.setSystemTime(Date.now() + milliseconds);
+};
+
+export const heldClock = {hold, holdWithTheDate, moves, passesBeforeAnyTimer};
