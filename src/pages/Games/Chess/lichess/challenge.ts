@@ -1,4 +1,4 @@
-import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
@@ -19,7 +19,9 @@ type Accepted = {readonly type: 'accepted'; readonly id: string};
 
 type Unanswered = {readonly type: 'declined' | 'canceled' | 'lost'};
 
-type NotSent = {readonly type: 'notSent'; readonly why: WhyNotStarted};
+export type WhyNotSent = WhyNotStarted | 'noSuchPlayer';
+
+type NotSent = {readonly type: 'notSent'; readonly why: WhyNotSent};
 
 export type ChallengeNews = Waiting | Accepted | Unanswered | NotSent;
 
@@ -28,6 +30,7 @@ type Asked = {
   readonly lichess: string;
   readonly token: string;
   readonly friend: string;
+  readonly isListed: boolean;
   readonly side: Side;
   readonly clock?: Clock;
 };
@@ -56,7 +59,7 @@ const reasons: Partial<Record<HTTPError, WhyNotStarted>> = {
 };
 
 const send = (
-  {lichessRequests, lichess, token, friend, side, clock}: Asked, tell: (news: ChallengeNews) => void
+  {lichessRequests, lichess, token, friend, isListed, side, clock}: Asked, tell: (news: ChallengeNews) => void
 ): () => void => {
   const challenged = store<Challenged, ChallengeChange>({slice: {initial, reduce}});
   const connection = new AbortController();
@@ -91,6 +94,21 @@ const send = (
       .map(([id, {done}]) => ends(done === 'accepted' ? {type: done, id} : {type: done}));
   };
 
+  const isNotSent = (why: WhyNotSent): void => ends({type: 'notSent', why});
+
+  // Lichess refuses a name nobody has and a friend who takes no challenges with the same 400
+  const looksThePlayerUp = (): void => {
+    lichessRequests.ask(() => http.get<unknown>(
+      `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: patience.runsOutAfter(patience.whenStaying)}
+    ))
+      .onSuccess(() => isNotSent('refused'))
+      .onFailure(error => isNotSent(error === HTTPError.NOT_FOUND ? 'noSuchPlayer' : 'refused'));
+  };
+
+  const isTurnedDown = (error: HTTPError): void => error === HTTPError.BAD_REQUEST && not(isListed)
+    ? looksThePlayerUp()
+    : isNotSent(maybe(reasons[error]).orElse('refused'));
+
   const loses = (): void => ends({type: 'lost'});
 
   lichessRequests.ask(() => {
@@ -102,7 +120,7 @@ const send = (
     );
   })
     .onSuccess(read => read(hears).onSuccess(loses).onFailure(loses))
-    .onFailure(error => ends({type: 'notSent', why: maybe(reasons[error]).orElse('refused')}));
+    .onFailure(isTurnedDown);
 
   return letsGo;
 };

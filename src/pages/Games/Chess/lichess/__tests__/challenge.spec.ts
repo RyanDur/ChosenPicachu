@@ -42,10 +42,10 @@ const answersAt = () => {
   });
 };
 
-const challenges = (lichessRequests = requests(minuteOfRest())) => {
+const challenges = (lichessRequests = requests(minuteOfRest()), {friend = 'iris_mori', isListed = true} = {}) => {
   const heard: ChallengeNews[] = [];
   const letsGo = challenge.send(
-    {lichessRequests, lichess, token: 'lio_madeUp', friend: 'iris_mori', side: 'white'},
+    {lichessRequests, lichess, token: 'lio_madeUp', friend, isListed, side: 'white'},
     news => void heard.push(news)
   );
   const told = (count: number): Promise<readonly ChallengeNews[]> => vi.waitFor(() => {
@@ -95,8 +95,8 @@ describe('challenging a friend on Lichess', () => {
     }));
 
     challenge.send({
-      lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', friend: 'iris_mori', side: 'white',
-      clock: {type: 'eachMove', days: 3}
+      lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', friend: 'iris_mori', isListed: true,
+      side: 'white', clock: {type: 'eachMove', days: 3}
     }, () => undefined);
 
     await vi.waitFor(() => expect(sent).toEqual([expect.objectContaining({days: '3'})]));
@@ -234,5 +234,96 @@ describe('a challenge Lichess does not send', () => {
     await heldClock.moves(10 * aSecond);
 
     expect(await told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
+  });
+});
+
+// Lichess refuses a name nobody has with the same 400 as a friend who takes no challenges (Challenge.scala)
+describe('a refused challenge to a name that is not on the list of friends', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  type LookedUp = {readonly name: unknown; readonly authorization: string | null};
+
+  const refusedAndLookedUp = (answer: () => Response | Promise<Response>): LookedUp[] => {
+    const lookedUp: LookedUp[] = [];
+    server.use(
+      http.post(`${lichess}/api/challenge/:name`, () => HttpResponse.json({error: 'no'}, {status: 400})),
+      http.get(`${lichess}/api/user/:name`, ({params, request}) => {
+        lookedUp.push({name: params.name, authorization: request.headers.get('authorization')});
+        return answer();
+      })
+    );
+    return lookedUp;
+  };
+
+  const challengesUnlisted = (friend = 'iris_mori') =>
+    challenges(requests(minuteOfRest()), {friend, isListed: false});
+
+  test('should be to nobody when Lichess has no such player', async () => {
+    refusedAndLookedUp(() => HttpResponse.json({error: 'Not found'}, {status: 404}));
+
+    expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'noSuchPlayer'}]);
+  });
+
+  test('should be refused when Lichess has the player', async () => {
+    refusedAndLookedUp(() => HttpResponse.json({id: 'iris_mori', username: 'iris_mori'}));
+
+    expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'refused'}]);
+  });
+
+  test('should be refused when the player cannot be looked up', async () => {
+    refusedAndLookedUp(() => HttpResponse.error());
+
+    expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'refused'}]);
+  });
+
+  test('should be refused when Lichess is too busy to look the player up', async () => {
+    refusedAndLookedUp(() => new HttpResponse(null, {status: 429}));
+
+    expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'refused'}]);
+  });
+
+  test('should be refused when the player has not been looked up in ten seconds', async () => {
+    const lookedUp = refusedAndLookedUp(async () => {
+      await delay('infinite');
+      return new HttpResponse(null);
+    });
+    heldClock.hold();
+    const {told} = challengesUnlisted();
+    await vi.waitFor(() => expect(lookedUp).toHaveLength(1));
+
+    await heldClock.moves(10 * aSecond);
+
+    expect(await told(1)).toEqual([{type: 'notSent', why: 'refused'}]);
+  });
+
+  test('should look the name up as it was typed, and not as the player', async () => {
+    const lookedUp = refusedAndLookedUp(() => HttpResponse.json({error: 'Not found'}, {status: 404}));
+
+    await challengesUnlisted('iris/mori?').told(1);
+
+    expect(lookedUp).toEqual([{name: 'iris/mori?', authorization: null}]);
+  });
+
+  test('should not look up a friend who is on the list', async () => {
+    const lookedUp = refusedAndLookedUp(() => HttpResponse.json({error: 'Not found'}, {status: 404}));
+
+    expect(await challenges().told(1)).toEqual([{type: 'notSent', why: 'refused'}]);
+    expect(lookedUp).toEqual([]);
+  });
+
+  test('should tell nothing once it is let go while the player is looked up', async () => {
+    const answers: ((answer: Response) => void)[] = [];
+    const lookedUp = refusedAndLookedUp(() => new Promise<Response>(resolve => answers.push(resolve)));
+    const lichessRequests = requests(minuteOfRest());
+    const {heard, letsGo} = challenges(lichessRequests, {isListed: false});
+    await vi.waitFor(() => expect(lookedUp).toHaveLength(1));
+
+    letsGo();
+    answers.forEach(answer => answer(HttpResponse.json({error: 'Not found'}, {status: 404})));
+    await lichessRequests.ask(() => asyncSuccess<string, HTTPError>('after it')).value;
+
+    expect(heard).toEqual([]);
   });
 });
