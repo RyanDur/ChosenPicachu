@@ -14,6 +14,10 @@
 
   &:has(.names-around-the-board) {
     --board-down: max(21.6rem, 100dvh - var(--board-chrome) - var(--player-below));
+
+    @media (--short-landscape) {
+      --board-down: max(21.6rem, 100dvh - var(--board-chrome) - var(--player-below) - var(--base-x-2));
+    }
   }
 
   &:has(.moves-card-away) {
