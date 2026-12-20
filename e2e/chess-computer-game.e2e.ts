@@ -32,7 +32,7 @@ test('a signed-in player starts a game against the computer, and it is their mov
 });
 
 test('a signed-in player who asks for black waits for the computer’s first move', async ({page, context}) => {
-  const game = await standInGames.opensFor(context, 'black');
+  const game = await standInGames.opensFor(context, {side: 'black'});
   await opens(page, 'games/');
   await playerSeat.signsIn(page);
 
@@ -76,7 +76,7 @@ test('a signed-out player can choose a level, and is asked to sign in to play', 
 });
 
 test('a signed-out player who opens a game’s address signs in and is at its board', async ({page, context}) => {
-  const game = await standInGames.opensFor(context, 'black');
+  const game = await standInGames.opensFor(context, {side: 'black'});
   game.plays('e2e4');
   await opens(page, standInGames.address);
   await page.getByRole('region', {name: 'Boards'}).getByRole('button', {name: 'Sign in'}).click();
@@ -172,6 +172,27 @@ test('a player resigns, and still finds how the game ended among their boards', 
   await page.goBack();
 
   await expect(page.getByRole('list', {name: 'Your boards'})).toContainText('You resigned. The computer wins.');
+});
+
+test('a player plays the computer again, and the finished game is a step back', async ({page, context}) => {
+  const game = await standInGames.opensFor(context);
+  await game.takesAResignation();
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page);
+  await startsAGame(page);
+  await chessGame.opensTheMenu(page);
+  await page.getByRole('button', {name: 'Resign'}).click();
+  await expect(says(page, 'You resigned. The computer wins.')).toBeVisible();
+  const next = await standInGames.opensFor(context, {id: 'aNewGame'});
+  next.plays('e2e4');
+
+  await chessGame.opensTheMenu(page);
+  await page.getByRole('button', {name: 'Play again'}).click();
+
+  await expect(page).toHaveURL(/games-board=aNewGame/);
+  await expect(chessGame.square(page, 'e4')).toHaveAccessibleName('e4, white pawn');
+  await page.goBack();
+  await expect(says(page, 'You resigned. The computer wins.')).toBeVisible();
 });
 
 test('a move Lichess turns away goes back, and the page says so', async ({page, context}) => {

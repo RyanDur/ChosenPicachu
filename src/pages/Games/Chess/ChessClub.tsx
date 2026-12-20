@@ -11,6 +11,7 @@ import {ChessDashboard} from './ChessDashboard';
 import {ChessGame} from './ChessGame';
 import {MovesCardFold} from './MovesCardFold';
 import {chessPlaces} from './chessPlaces';
+import {StartContext} from './starting';
 import {useBoardAsked} from './useBoardAsked';
 import {useMovesCard} from './useMovesCard';
 import './ChessClub.css';
@@ -36,7 +37,9 @@ const ChessRoom: FC = () => {
       {opens && isOnLichess && <p className="playing-whom paragraph">You against the computer</p>}
       {opens && <MovesCardFold/>}
     </header>
-    {opens ? <ChessGameContext key={id} id={id}><ChessGame/></ChessGameContext> : <ChessDashboard/>}
+    {opens ? <ChessGameContext key={id} id={id}>
+      <StartContext><ChessGame/></StartContext>
+    </ChessGameContext> : <ChessDashboard/>}
   </article>;
 };
 

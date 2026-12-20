@@ -3,7 +3,9 @@ import type {BrowserContext} from '@playwright/test';
 
 type Side = 'white' | 'black';
 
-const id = 'Xe0KZgVJ';
+type Opened = {readonly side?: Side; readonly id?: string};
+
+const firstGame = 'Xe0KZgVJ';
 
 const player = {id: 'ryan_d', name: 'Ryan_D'};
 
@@ -13,7 +15,7 @@ const computer = {aiLevel: 3};
 const letsAnySiteIn = {'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization'};
 
 // a route can only answer in one piece, and Lichess keeps a game's answer open and adds a line to it for each position
-const streamed = async () => {
+const streamed = async (id: string) => {
   const played: string[] = [];
   const followers = new Set<ServerResponse>();
   const endings: {status: string; winner: Side}[] = [];
@@ -52,16 +54,16 @@ const streamed = async () => {
 };
 
 export const standInGames = {
-  address: `games/?games-board=${id}#chess-game`,
-  opensFor: async (context: BrowserContext, side: Side = 'white') => {
-    const game = await streamed();
+  address: `games/?games-board=${firstGame}#chess-game`,
+  opensFor: async (context: BrowserContext, {side = 'white', id = firstGame}: Opened = {}) => {
+    const game = await streamed(id);
     game.takes(side);
     context.on('close', () => game.closes());
     // `player` in Lichess's answer is whose turn it is, never which side the player has
     await context.route('**/lichess/api/challenge/ai', route =>
       route.fulfill({status: 201, json: {id, player: 'white'}}));
-    await context.route('**/lichess/api/board/game/stream/*', route => route.continue({url: game.address}));
-    const playersMoves = '**/lichess/api/board/game/*/move/*';
+    await context.route(`**/lichess/api/board/game/stream/${id}`, route => route.continue({url: game.address}));
+    const playersMoves = `**/lichess/api/board/game/${id}/move/*`;
     return {
       plays: game.plays,
       answersAMoveWith: (reply: string) => context.route(playersMoves, async route => {
@@ -75,7 +77,7 @@ export const standInGames = {
         game.plays(mate);
         game.ends('mate', side === 'white' ? 'black' : 'white');
       }),
-      takesAResignation: () => context.route('**/lichess/api/board/game/*/resign', async route => {
+      takesAResignation: () => context.route(`**/lichess/api/board/game/${id}/resign`, async route => {
         await route.fulfill({json: {ok: true}});
         game.ends('resign', side === 'white' ? 'black' : 'white');
       }),

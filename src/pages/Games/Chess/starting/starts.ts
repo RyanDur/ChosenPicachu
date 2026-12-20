@@ -1,3 +1,4 @@
+import {Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {WhyNotStarted} from '../lichess';
 
@@ -34,16 +35,17 @@ const keptWhere = 'The game is kept in this browser and on Lichess.';
 
 const couldNotStart = 'Lichess could not start the game. Try again in a minute.';
 
-const reasons: Record<WhyNotStarted, string> = {
+const reasons: Record<Exclude<WhyNotStarted, 'signedOut'>, string> = {
   busy: 'Lichess is busy. Try again in a minute.',
   silent: 'Lichess did not answer, so no game opened here. Try again in a minute.',
   refused: couldNotStart,
-  signedOut: keptWhere,
   signInEnded: couldNotStart
 };
 
-const said = (start: Start): string =>
-  unions.someCaseOf(start, 'type', {failed: ({why}): string => reasons[why]})
-    .orElse(keptWhere);
+const whyFailed = (start: Start): Maybe<string> =>
+  unions.someCaseOf(start, 'type', {failed: ({why}): WhyNotStarted => why})
+    .mBind(why => why === 'signedOut' ? nothing() : some(reasons[why]));
 
-export const starts = {initial, reduce, asked, opened, failed, isAsking, whenOpened, said};
+const said = (start: Start): string => whyFailed(start).orElse(keptWhere);
+
+export const starts = {initial, reduce, asked, opened, failed, isAsking, whenOpened, whyFailed, said};
