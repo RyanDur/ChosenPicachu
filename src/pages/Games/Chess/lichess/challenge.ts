@@ -64,6 +64,10 @@ const notLookedUp: Partial<Record<HTTPError, WhyNotSent>> = {
   [HTTPError.TOO_MANY_REQUESTS]: 'busy'
 };
 
+// Lichess sends an empty line after 50 seconds with nothing to say (ndJson.addKeepAlive, in lila's ResponseWriter),
+// and Play closes a line idle for 75 seconds
+const silenceInMilliseconds = 75_000;
+
 const send = (
   {lichessRequests, lichess, token, friend, isListed, side, clock}: Asked, tell: (news: ChallengeNews) => void
 ): () => void => {
@@ -119,15 +123,19 @@ const send = (
 
   lichessRequests.ask(() => {
     waitsForTheAnswer();
+    const {signal, heard} = patience.runsOutInSilence(silenceInMilliseconds, connection.signal);
     return http.postFormForLines(
       `${lichess}/api/challenge/${encodeURIComponent(friend)}`,
       {rated: 'false', color: side, keepAliveStream: 'true', ...lichessClock.fields(clock)},
-      {...bearing(token), signal: connection.signal}
-    );
+      {...bearing(token), signal}
+    ).map(read => ({read, heard}));
   })
-    .onSuccess(read => {
+    .onSuccess(({read, heard}) => {
       isAnswered();
-      read(hears).onSuccess(loses).onFailure(loses);
+      read(line => {
+        heard();
+        hears(line);
+      }).onSuccess(loses).onFailure(loses);
     })
     .onFailure(error => {
       isAnswered();
