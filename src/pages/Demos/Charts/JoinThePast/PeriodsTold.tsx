@@ -3,6 +3,7 @@ import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, Piece, Piec
 import periodSource from '@pages/Demos/Market/periods.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
+import {pieceRuns} from '../pieceRuns';
 import {periodsToldHeadingId} from '../periodsToldHeadingId';
 
 export const PeriodsTold: FC = () => <section aria-labelledby={periodsToldHeadingId} className="exhibit-telling">
@@ -13,14 +14,22 @@ export const PeriodsTold: FC = () => <section aria-labelledby={periodsToldHeadin
   <AnnotatedListing heading={listingHeadings.script}>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
-        ...carve.unit(periodSource, 'const lengthsByPeriod'), lines.blank,
         ...carve.unit(periodSource, 'type Lengths'), lines.blank,
+        ...carve.unit(periodSource, 'type Opened')
+      ]}/></PieceCode>
+      <PieceNote when={pieceRuns.never}>The types. <code className="monospaced">Lengths</code> is what the page keeps
+        for each period: how long one bucket is, and how long the whole period is. <code
+        className="monospaced">Opened</code> is anything with an opening time, such as a candle.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={[
+        ...carve.unit(periodSource, 'const lengthsByPeriod'), lines.blank,
         ...carve.unit(periodSource, 'const perPeriod'), lines.blank,
         ...carve.unit(periodSource, 'const bucketSeconds'), lines.blank,
         ...carve.unit(periodSource, 'const lengthMilliseconds'), lines.blank,
         ...carve.unit(periodSource, 'const bucketMilliseconds')
       ]}/></PieceCode>
-      <PieceNote when="Runs once, when the page’s script starts.">Each period has a length of time and a bucket length
+      <PieceNote when={pieceRuns.once}>Each period has a length of time and a bucket length
         for a candle. The hour has candles of a minute, the day candles of an hour, and the week candles of six hours.
         Choosing a period fetches the past again at that period’s candle size. <code
         className="monospaced">perPeriod</code> makes one list from the table for each thing the rest of the code asks:
@@ -28,10 +37,7 @@ export const PeriodsTold: FC = () => <section aria-labelledby={periodsToldHeadin
         both.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
-        ...carve.unit(periodSource, 'type Opened'), lines.blank,
-        ...carve.unit(periodSource, 'const lastOf')
-      ]}/></PieceCode>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(periodSource, 'const lastOf')}/></PieceCode>
       <PieceNote when="Runs each time a chart works out its buckets.">The chart keeps the candles that opened within
         the period’s length of the newest one, so it holds at most the length divided by the bucket: 60 for the hour,
         24 for the day and 28 for the week.</PieceNote>

@@ -298,6 +298,7 @@ describe('the listing of the socket’s script', () => {
       ['Receive', 'Runs on every message.'],
       ['Check 1', 'Runs on every message.'],
       ['Check 2', 'Runs on every message that parsed.'],
+      ['The decoder', 'Runs once, when the page’s script starts.'],
       ['Check 3', 'Runs on every message that is a match.'],
       ['Flip', 'Runs on every match whose numbers are real.'],
       ['Fail', 'Runs if the exchange hangs up or refuses.'],
@@ -342,10 +343,11 @@ describe('the open a socket part', () => {
     render(<TestApp at={theSocketPage}/>);
 
     expect(await openASocket.heldTradesSteps()).toEqual([
-      ['How long a trade waits',
-        'hold runs on every trade that passes the checks. deliver runs once for each batch.'],
-      ['How the last batch goes', 'handOver runs when 1,500 trades are held, and when the feed closes on its own. '
-        + 'discard runs when the reader leaves the demos.'],
+      ['The limit', 'Runs once, when the page’s script starts.'],
+      ['Keep it', 'Runs on every trade that passes the checks.'],
+      ['How long a trade waits', 'Runs once for each batch.'],
+      ['How the last batch goes', 'Runs when 1,500 trades are held, and when the feed closes on its own.'],
+      ['What is thrown away', 'Runs when the reader leaves the demos.'],
       ['The store changes only when it’s sent an action, a record of what happened, here tradesArrived with the batch',
         'Runs each time a batch reaches the store.']
     ]);

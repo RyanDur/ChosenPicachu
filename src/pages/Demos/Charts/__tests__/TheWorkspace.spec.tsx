@@ -357,6 +357,25 @@ describe('the workspace part', () => {
     expect(await theWorkspacePart.copyButton()).toHaveAttribute('tabindex', '0');
   });
 
+  test('should say under each piece of the desk’s script what it means, and when it runs', async () => {
+    render(<TestApp at={theWorkspacePage}/>);
+
+    expect(await theWorkspacePart.scriptSteps()).toEqual([
+      ['The types', 'Never runs. Types are checked before the script runs, and are gone when it does.'],
+      ['Reads the address', 'Runs each time the page is drawn.'],
+      ['Writes the address', 'Run when the reader adds, removes or moves a chart, or chooses its period.'],
+      ['The four changes', 'Run when the reader adds, removes or moves a chart, or chooses its period.'],
+      ['What the + menu offers', 'Runs each time the page is drawn.'],
+      ['Which period a chart shows', 'Runs each time the page is drawn.'],
+      ['Where a change goes', 'Run when the reader adds, removes or moves a chart, or chooses its period.'],
+      ['What a screen reader calls the chart', 'Runs once, when the page’s script starts.'],
+      ['useDesk() gives the period menu periodOf, which reads the chart’s period from the address, and choosePeriod, '
+        + 'the change that picks a new one', 'Runs when the chart is drawn, and when the reader chooses a period.'],
+      ['The period menu is a popover, the kind of menu taught in the z-index part Why the popover wins',
+        'Runs when the chart is drawn, and when the reader chooses a period.']
+    ]);
+  });
+
   describe('copying the link to this desk', () => {
     const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
 
@@ -470,7 +489,9 @@ describe('the live charts’ axes', () => {
     render(<TestApp at={theWorkspacePage}/>);
 
     expect(await theWorkspacePart.axesSteps()).toEqual([
+      ['The types', 'Never runs. Types are checked before the script runs, and are gone when it does.'],
       ['What there is to label', 'Runs each time the chart is drawn.'],
+      ['Where the chart’s details go', 'Runs once, when the page’s script starts.'],
       ['How the chart tells Axes what to label', 'Runs each time the chart is drawn.'],
       ['What Axes writes', 'Runs each time the chart is drawn.']
     ]);

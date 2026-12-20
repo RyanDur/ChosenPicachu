@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {AnnotatedListing, carve, InkedLines, lines, Piece, PieceCode, PieceNote} from '../../Recipe';
 import {maybeTaughtAt} from '../maybe-taught';
+import {pieceRuns} from '../pieceRuns';
 import historySource from '../../Market/coinbase-history.ts?sample';
 import exchangeSource from '../../Market/exchange.ts?sample';
 import candlesSource from '../../Market/candles.ts?sample';
@@ -13,11 +14,15 @@ const stoppingThePeriod = carve.between(exchangeSource, fetchingThePeriod, 'retu
 
 export const AsyncResultPastListing: FC = () => <AnnotatedListing heading="Script · what it means, and when it runs">
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(historySource, 'const periodQuery')}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(historySource, 'const periodQuery'), lines.blank,
+      ...carve.between(exchangeSource, fetchingThePeriod, fetchingThePeriod)
+    ]}/></PieceCode>
     <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">Ask.
       Builds the question. <code className="monospaced">granularity</code> is the size of one candle in seconds. <code
       className="monospaced">start</code> and <code className="monospaced">end</code> are the stretch of time the chart
-      covers, ending now.</PieceNote>
+      covers, ending now. The last line sends the question down the chain, and keeps the answer to come in <code
+      className="monospaced">fetching</code>.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={carve.unit(historySource, 'const periodCandles')}/></PieceCode>
@@ -34,9 +39,12 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading="Scrip
       arrives.</PieceNote>
   </Piece>
   <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(httpSource, 'type RequestHeaders =')}/></PieceCode>
+    <PieceNote when={pieceRuns.never}>The type. Headers are text sent along with a request, each a name with its
+      value.</PieceNote>
+  </Piece>
+  <Piece>
     <PieceCode><InkedLines label="TS" lines={[
-      ...carve.unit(httpSource, 'type RequestHeaders ='),
-      lines.blank,
       ...carve.between(httpSource, 'get: <T>', '.orElse(fail(response))),'),
       lines.blank,
       ...carve.unit(httpSource, 'const fail = ')
@@ -59,8 +67,6 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading="Scrip
     <PieceCode><InkedLines label="TS" lines={[
       ...carve.between(decodedSource, 'by: schema =>', '.orElse(asyncFailure(HTTPError.CANNOT_DECODE))'),
       lines.blank,
-      ...carve.unit(historySource, 'const CandleFields'),
-      lines.blank,
       ...carve.unit(historySource, 'const HistoryRowDecoder'),
       lines.blank,
       ...carve.unit(historySource, 'const HistoryRowsDecoder')
@@ -74,18 +80,25 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading="Scrip
       className="monospaced">orElse</code> makes nothing a failure with its reason.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
-      ...carve.unit(historySource, 'const toCandle = '),
-      lines.blank,
-      ...carve.unit(historySource, 'const toCandles = ')
-    ]}/></PieceCode>
-    <PieceNote when="Runs for every fetched row.">Name the numbers. <code className="monospaced">toCandle</code> gives
-      the six numbers of a row their names. The exchange counts time in seconds and the page counts in milliseconds, so
-      the opening time is multiplied by 1,000. <code className="monospaced">toCandles</code> then turns the list around,
-      so the oldest candle comes first.</PieceNote>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(historySource, 'const CandleFields')}/></PieceCode>
+    <PieceNote when={pieceRuns.once}>The six numbers. <code className="monospaced">CandleFields</code> is the part of
+      the decoder that says a row is six numbers.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={carve.unit(exchangeSource, fetchingThePeriod)}/></PieceCode>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(historySource, 'const toCandle = ')}/></PieceCode>
+    <PieceNote when="Runs for every fetched row.">Name the numbers. <code className="monospaced">toCandle</code> gives
+      the six numbers of a row their names. The exchange counts time in seconds and the page counts in milliseconds, so
+      the opening time is multiplied by 1,000.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={carve.unit(historySource, 'const toCandles = ')}/></PieceCode>
+    <PieceNote when="Runs on every body that passed all four checks.">Turn the list around. <code
+      className="monospaced">toCandles</code> names the numbers of every row, then turns the list around, so the oldest
+      candle comes first.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS"
+      lines={carve.between(exchangeSource, '.onSuccess(candles =>', '});')}/></PieceCode>
     <PieceNote when="Runs once, when the chain ends.">Use it, or fail. <code
       className="monospaced">onSuccess</code> runs with the candles. <code className="monospaced">onFailure</code> runs
       with the reason, whichever check it came from. The page records that the candles were refused, and reports

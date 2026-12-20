@@ -64,6 +64,7 @@ export const theWorkspacePart = {
     listings.steps(listings.headed(await theAxesTelling(), listingHeadings.script)),
   axesStyleSteps: async (): Promise<string[][]> =>
     listings.steps(listings.headed(await theAxesTelling(), listingHeadings.styleSheet)),
+  scriptSteps: async (): Promise<string[][]> => listings.steps(await scriptListing()),
   followTheDeskLink,
   followInListing: async (link: string): Promise<void> =>
     userEvent.click(within(await scriptListing()).getByRole('link', {name: link})),

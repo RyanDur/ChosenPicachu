@@ -5,13 +5,11 @@ import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, Piece, Piec
 import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
 import liveTradesSource from '@pages/Demos/Market/live-trades.ts?sample';
 import frameBatchSource from '@pages/Demos/Market/frameBatch.ts?sample';
+import {pieceRuns} from '../pieceRuns';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
 import {capWritten} from '@pages/Demos/Market';
 
 const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
-
-const lastBatchRuns = `handOver runs when ${capWritten} trades are held, and when the feed closes on its own. `
-  + 'discard runs when the reader leaves the demos.';
 
 export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingId} className="exhibit-telling">
   <h3 id={heldTradesHeadingId} className="sub-title bold">Hold the trades, and hand them to the store in batches</h3>
@@ -20,26 +18,38 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
     which the charts and the live table read.</p>
   <AnnotatedListing heading={listingHeadings.script}>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
-        ...carve.unit(liveTradesSource, 'export const liveTrades'), lines.blank,
-        ...carve.unit(frameBatchSource, 'hold: trade => {'), lines.blank,
-        ...carve.unit(frameBatchSource, 'const askForAPaint = '), lines.blank,
-        ...carve.unit(frameBatchSource, 'const deliver = ')
-      ]}/></PieceCode>
-      <PieceNote when="hold runs on every trade that passes the checks. deliver runs once for each batch.">How long a
-        trade waits. <code className="monospaced">askForAPaint</code> asks the browser to call <code
-        className="monospaced">deliver</code> on the next frame it draws, so one batch goes on the next frame the
-        browser draws after trades arrive. One goes as soon as {capWritten} trades are held, which in practice happens
-        only while the tab is hidden and draws nothing.</PieceNote>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(liveTradesSource, 'export const liveTrades')}/></PieceCode>
+      <PieceNote when={pieceRuns.once}>The limit. <code className="monospaced">cap</code> is the most trades that wait
+        at once, {capWritten}. <code className="monospaced">opening</code> is what the page starts with: a feed still
+        connecting, and no trades.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'hold: trade => {')}/></PieceCode>
+      <PieceNote when="Runs on every trade that passes the checks.">Keep it. <code
+        className="monospaced">hold</code> adds the trade to the ones that wait. The first to wait asks for a frame.
+        When {capWritten} are held they go at once, which in practice happens only while the tab is hidden and draws
+        nothing.</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
-        ...carve.unit(frameBatchSource, 'const handOver = '), lines.blank,
-        ...carve.unit(frameBatchSource, 'discard: () => {')
+        ...carve.unit(frameBatchSource, 'const askForAPaint = '), lines.blank,
+        ...carve.unit(frameBatchSource, 'const deliver = ')
       ]}/></PieceCode>
-      <PieceNote when={lastBatchRuns}>How the last batch goes. When the feed closes on its own, <code
-        className="monospaced">handOver</code> calls off the frame and sends whatever is left. When the reader leaves
-        the demos, nothing is left to draw them, so <code className="monospaced">discard</code> throws them
+      <PieceNote when="Runs once for each batch.">How long a trade waits. <code
+        className="monospaced">askForAPaint</code> asks the browser to call <code
+        className="monospaced">deliver</code> on the next frame it draws, so one batch goes on the next frame the
+        browser draws after trades arrive.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'const handOver = ')}/></PieceCode>
+      <PieceNote when={`Runs when ${capWritten} trades are held, and when the feed closes on its own.`}>How the last
+        batch goes. When the feed closes on its own, <code className="monospaced">handOver</code> calls off the frame
+        and sends whatever is left.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'discard: () => {')}/></PieceCode>
+      <PieceNote when="Runs when the reader leaves the demos.">What is thrown away. When the reader leaves the demos,
+        nothing is left to draw the trades that still wait, so <code className="monospaced">discard</code> throws them
         away.</PieceNote>
     </Piece>
     <Piece>

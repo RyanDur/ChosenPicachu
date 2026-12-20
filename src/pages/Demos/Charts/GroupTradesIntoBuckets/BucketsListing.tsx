@@ -22,6 +22,7 @@ import {HtmlSincePartOne} from './HtmlSincePartOne';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
 import {maybeTaughtAt} from '../maybe-taught';
+import {pieceRuns} from '../pieceRuns';
 
 const drawingPart = chartsBook.drawTheChart;
 
@@ -186,7 +187,7 @@ export const BucketsListing: FC = () => {
   return <><AnnotatedListing heading="Script · what it means, and when it runs">
     <Piece>
       <PieceCode><InkedLines label="TS" lines={carve.unit(candlesSource, 'export type Candle')}/></PieceCode>
-      <PieceNote when="Never runs. Types are checked before the script runs, and are gone when it does.">The type. A
+      <PieceNote when={pieceRuns.never}>The type. A
         candle is one bucket of time: the moment it opened, the first, highest, lowest and last price in it, and how
         much was traded.</PieceNote>
     </Piece>

@@ -4,6 +4,7 @@ import deskSource from './desk.ts?sample';
 import useDeskSource from './useDesk.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {maybeTaughtAt} from './maybe-taught';
+import {pieceRuns} from './pieceRuns';
 import periodMenuSource from './PeriodMenu.tsx?sample';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {ClassGloss} from '@pages/Demos/Accordions';
@@ -23,7 +24,7 @@ export const DeskListing: FC = () =>
         ...carve.unit(deskSource, 'type Seating ='), lines.blank,
         ...carve.unit(deskSource, 'type Reading =')
       ]}/></PieceCode>
-      <PieceNote when="Never runs. Types are checked before the script runs, and are gone when it does.">The types. A
+      <PieceNote when={pieceRuns.never}>The types. A
         seat is one chart on the desk: which chart it is, and how much time it covers. An omission is something in
         the link the page left out, and why: a name it doesn’t know, a chart named again, a period it doesn’t know,
         or a period for a chart that has none. LeftOut adds one more reason: no chart was seated at all. A seating is
@@ -81,25 +82,32 @@ export const DeskListing: FC = () =>
         is on the desk, the page leaves the + button out.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={carve.between(useDeskSource, 'periodOf: (kind',
-        'desk.seated(from, to, seats)}, options)')}/></PieceCode>
-      <PieceNote when={runsOnEveryChange}>Where a change goes. <code className="monospaced">periodOf</code> reads
-        the chart’s period from the address. Each of the other four writes the next address and does nothing else.
-        The page then reads the address again, through <code className="monospaced">dealt</code>, and draws what
-        it says. A swap made while dragging passes replace, so it rewrites the newest address in place, and a drag adds
-        no step for Back.</PieceNote>
+      <PieceCode><InkedLines label="TS"
+        lines={carve.between(useDeskSource, 'periodOf: (kind', '.orElse(Period.hour),')}/></PieceCode>
+      <PieceNote when={runsOnEveryDraw}>Which period a chart shows. <code className="monospaced">periodOf</code> finds
+        the chart among the seats and reads its period, or gives the hour when the chart is not on the desk.</PieceNote>
     </Piece>
     <Piece>
-      <PieceCode><InkedLines label="TS" lines={[
-        ...carve.unit(periodMenuSource, 'const spoken'), lines.blank,
-        ...carve.between(periodMenuSource, '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();')
-      ]}/></PieceCode>
+      <PieceCode><InkedLines label="TS" lines={carve.between(useDeskSource, 'choosePeriod: (kind',
+        'desk.seated(from, to, seats)}, options)')}/></PieceCode>
+      <PieceNote when={runsOnEveryChange}>Where a change goes. Each of the four writes the next address and does
+        nothing else. The page then reads the address again, through <code className="monospaced">dealt</code>, and
+        draws what it says. A swap made while dragging passes replace, so it rewrites the newest address in
+        place, and a drag adds no step for Back.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.unit(periodMenuSource, 'const spoken')}/></PieceCode>
+      <PieceNote when={pieceRuns.once}>What a screen reader calls the chart. <code className="monospaced">spoken</code>
+        {' '}holds a name for each chart that has a period, for words that stay hidden on screen.</PieceNote>
+    </Piece>
+    <Piece>
+      <PieceCode><InkedLines label="TS" lines={carve.between(periodMenuSource,
+        '  const {periodOf, choosePeriod}', '  const hydrated = useHydrated();')}/></PieceCode>
       <PieceNote when={periodMenuRuns}><code className="monospaced">useDesk()</code> gives the period menu <code
         className="monospaced">periodOf</code>, which reads the chart’s period from the address, and <code
-        className="monospaced">choosePeriod</code>, the change that picks a new one. <code
-        className="monospaced">spoken</code> names the chart for a screen reader, in words that stay hidden on
-        screen. When a reader first arrives, the page is already drawn, made when the site was built, and its script
-        hasn’t run yet. Choosing a period needs the script, so until then the button is disabled: <code
+        className="monospaced">choosePeriod</code>, the change that picks a new one. When a reader first arrives, the
+        page is already drawn, made when the site was built, and its script hasn’t run yet. Choosing a period needs the
+        script, so until then the button is disabled: <code
         className="monospaced">useHydrated()</code> answers false until the page’s script first runs, and true from
         then on.</PieceNote>
     </Piece>

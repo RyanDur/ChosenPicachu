@@ -4,6 +4,7 @@ import exchangeSource from '../../Market/exchange.ts?sample';
 import coinbaseSource from '../../Market/coinbase.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../charts-book';
+import {pieceRuns} from '../pieceRuns';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
 
 const heldForThePage = '// … held for the page, which the section below explains';
@@ -52,19 +53,24 @@ export const MaybeListing: FC = () => <AnnotatedListing heading="Script · what 
       it throws. Every later step is then passed by.</PieceNote>
   </Piece>
   <Piece>
-    <PieceCode><InkedLines label="TS" lines={[
-      ...carve.between(coinbaseSource, '.mBind(json => maybe(MatchDecoder', '.mBind(json => maybe(MatchDecoder'),
-      lines.blank,
-      ...carve.unit(coinbaseSource, 'const tradeFields'), lines.blank,
-      ...carve.unit(coinbaseSource, 'const MatchDecoder')
-    ]}/></PieceCode>
+    <PieceCode><InkedLines label="TS"
+      lines={carve.between(coinbaseSource, '.mBind(json => maybe(MatchDecoder', '.mBind(json => maybe(MatchDecoder')}/>
+    </PieceCode>
     <PieceNote when="Runs on every message that parsed.">Check 2: is it a match? <code
-      className="monospaced">MatchDecoder</code> lists each field a match has and its kind. We write it with schemawax,
-      a small library for checking data that comes from outside the page. <code
+      className="monospaced">MatchDecoder</code>, in the next piece, says what a match holds. Its <code
       className="monospaced">decode</code> hands back the match, or <code className="monospaced">null</code>. <code
       className="monospaced">maybe</code> turns <code className="monospaced">null</code> into a Maybe holding nothing,
       and <code className="monospaced">mBind</code> runs its function only when the step before handed on a
       value.</PieceNote>
+  </Piece>
+  <Piece>
+    <PieceCode><InkedLines label="TS" lines={[
+      ...carve.unit(coinbaseSource, 'const tradeFields'), lines.blank,
+      ...carve.unit(coinbaseSource, 'const MatchDecoder')
+    ]}/></PieceCode>
+    <PieceNote when={pieceRuns.once}>The decoder. <code className="monospaced">MatchDecoder</code> lists each field a
+      match has and its kind. We write it with schemawax, a small library for checking data that comes from outside the
+      page.</PieceNote>
   </Piece>
   <Piece>
     <PieceCode><InkedLines label="TS" lines={[
