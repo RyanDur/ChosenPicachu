@@ -106,6 +106,5 @@ export const followedPlayers = {
   someone, manyOf, linesOf, areAt, areRefused, areCutShort, areAround, areNotSeen, areSeenUnreadably, playedAt,
   gamesRefused,
   areHeld: () => heldAt(following, () => true),
-  statusIsHeld: () => heldAt(status, () => true),
   gamesAreHeld: () => heldAt(playersGames, request => friendAsked(request) !== '')
 };
