@@ -63,6 +63,24 @@ describe('the code of the part Order the rows by a measure', () => {
     expect(await appAddress.movedOnFrom(thePage)).toBe(chartPageAt('the-workspace'));
   });
 
+  test('takes the reader from the React menu’s popover to the z-index part that teaches it', async () => {
+    const thePage = demosAt('tables/menu');
+    render(<TestApp at={thePage}/>);
+
+    await tablesTab.follow('Why the popover wins');
+
+    expect(await appAddress.movedOnFrom(thePage)).toBe(demosAt('z-index/why-the-popover-wins'));
+  });
+
+  test('takes the reader from the vanilla menu’s popover to the z-index part that teaches it', async () => {
+    const thePage = demosAt('tables/menu', '?demos-world=vanilla');
+    render(<TestApp at={thePage}/>);
+
+    await tablesTab.follow('Why the popover wins');
+
+    expect(await appAddress.movedOnFrom(thePage)).toBe(demosAt('z-index/why-the-popover-wins', '?demos-world=vanilla'));
+  });
+
   test('links the React build’s working code to its files on GitHub', async () => {
     render(<TestApp at={demosAt('tables/menu')}/>);
 

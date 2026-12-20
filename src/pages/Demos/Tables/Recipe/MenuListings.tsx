@@ -1,6 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts';
+import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {
   AnnotatedListing,
   carve,
@@ -139,9 +140,10 @@ const scriptPieces: Record<World, ReactNode> = {
         from <DemoLink to={chartsBook.address(chartsBook.theWorkspace)}>Charts part {sharedMenuPart}</DemoLink>, so what
         is written here is only what the sort menu adds. The button names the menu with <code
         className="monospaced">popoverTarget</code> and the menu has <code
-        className="monospaced">popover="auto"</code>, so the browser opens it and closes it. The header is also what the
-        trader drags, so both stop <code className="monospaced">pointerdown</code> from reaching it, and a press on the
-        menu does not lift the column. Each choice is a button that hides the menu with <code
+        className="monospaced">popover="auto"</code>, so the browser opens it and closes it. The z-index
+        part <PartLink part="why-the-popover-wins"/> teaches popovers. The header is also what the trader drags, so both
+        stop <code className="monospaced">pointerdown</code> from reaching it, and a press on the menu does not lift the
+        column. Each choice is a button that hides the menu with <code
         className="monospaced">popoverTargetAction="hide"</code>. On a click it tells the page through <code
         className="monospaced">onSorted</code>, and records the choice in the table’s own store for the
         report.</PieceNote>
@@ -255,7 +257,8 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       this story adds to the HTML: in each measure’s header, a button and a menu. <code
       className="monospaced">popovertarget</code> on the button holds the menu’s id, and <code
       className="monospaced">popover="auto"</code> on the menu makes it a popover, so the browser opens it on a press of
-      the button and closes it on a press elsewhere or the Escape key. The button has no text, so <code
+      the button and closes it on a press elsewhere or the Escape key. The z-index
+      part <PartLink part="why-the-popover-wins"/> teaches popovers. The button has no text, so <code
       className="monospaced">aria-label</code> names it, and the menu has a name of its own. Each choice is a button
       whose value is the choice. <code className="monospaced">popovertargetaction="hide"</code> closes the menu when one
       is pressed. <code className="monospaced">data-sort-toggle</code> and <code
