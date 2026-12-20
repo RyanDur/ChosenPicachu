@@ -121,6 +121,8 @@ jobs:
       # GitHub's resolveReviewThread refuses a token without contents: write ("Resource not accessible by integration").
       contents: write
       pull-requests: write
+    outputs:
+      at: ${{ steps.resolve.outputs.at }}
     env:
       PULL: ${{ github.event.pull_request.number || inputs.pull }}
       FIRST: ${{ needs.answer.outputs.first }}
@@ -132,6 +134,7 @@ jobs:
           sparse-checkout: scripts/review
           persist-credentials: false
       - name: Resolve the thread the reviewer agrees on
+        id: resolve
         shell: bash
         run: |
           thread=$(scripts/review/threads.sh "$PULL" \
@@ -141,6 +144,7 @@ jobs:
             exit 1
           fi
           gh api graphql -f id="$thread" -f query='mutation($id: ID!) { resolveReviewThread(input: {threadId: $id}) { thread { isResolved } } }' > /dev/null
+          echo "at=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
 
   rerun:
     needs: resolve
@@ -155,6 +159,7 @@ jobs:
       PULL: ${{ github.event.pull_request.number || inputs.pull }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
+      RESOLVED_AT: ${{ needs.resolve.outputs.at }}
     steps:
       - name: Rerun the head's review job, so the review reads the agreement
         run: |
@@ -176,7 +181,12 @@ jobs:
             return 1
           }
           reviewJob() {
-            retrying gh run view "$run" --json jobs -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.conclusion)"'
+            retrying gh run view "$run" --json jobs -q '.jobs[] | select(.name == "review") | "\(.databaseId) \(.status) \(.startedAt) \(.conclusion)"'
+          }
+          # a review gathers the threads after its job starts, so one that started later than the resolving has read it
+          readTheAgreement() {
+            if [[ ! "$1" > "$RESOLVED_AT" ]]; then return 1; fi
+            echo "The review of $head started after the thread was resolved, so it reads the agreement itself and was not rerun" >> "$GITHUB_STEP_SUMMARY"
           }
           head=$(retrying gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" -q .head.sha) || exit 1
           run=$(retrying gh run list --workflow checks.yml --event pull_request --commit "$head" --limit 1 --json databaseId -q '.[0].databaseId // empty') || exit 1
@@ -184,8 +194,8 @@ jobs:
             echo "No checks run exists yet for $head, so there is no review to rerun; the run that starts will review it" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | .status + " " + (.conclusion // "")][0] // "none")') || exit 1
-          read -r runStatus reviewStatus reviewConclusion <<< "$review"
+          review=$(retrying gh run view "$run" --json status,jobs -q '.status + " " + ([.jobs[] | select(.name == "review") | .status + " " + (.startedAt // "-") + " " + (.conclusion // "")][0] // "none")') || exit 1
+          read -r runStatus reviewStatus reviewStarted reviewConclusion <<< "$review"
           if [ "$reviewStatus $reviewConclusion" = 'completed success' ]; then
             echo "The review of $head had already passed, so it was not rerun" >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -196,6 +206,7 @@ jobs:
               echo "Run $run lists no review job yet, or one not started, so the review reads the resolved thread itself when it runs" >> "$GITHUB_STEP_SUMMARY"
               exit 0;;
           esac
+          if readTheAgreement "$reviewStarted"; then exit 0; fi
           asked=''
           for try in $(seq 20); do
             rm -f "$RUNNER_TEMP/rerun.err"
@@ -219,11 +230,12 @@ jobs:
               exit 0
             fi
             job=$(reviewJob) || exit 1
-            read -r id status conclusion <<< "$job" || true
+            read -r id status started conclusion <<< "$job" || true
             if [ -z "$id" ]; then
               echo "Run $run has no job named review, so Discuss could not rerun the review, and the pull request needs a new checks run" >> "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
+            if readTheAgreement "$started"; then exit 0; fi
             if [ -n "$asked" ] && [ "$id" != "$asked" ]; then
               echo "A newer review job, $id, has run since the rerun was asked for" >> "$GITHUB_STEP_SUMMARY"
               exit 0
