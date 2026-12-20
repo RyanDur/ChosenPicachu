@@ -23,7 +23,7 @@ export const NewGameFriendContext: FC<PropsWithChildren> = ({children}) => {
 
   return <NewGameFriend.Provider value={{
     friend: maybe(unwritten).orElse(written),
-    types: name => dispatch(friendTyped.typed(name)),
+    types: name => dispatch(friendTyped.changedTo(name)),
     leavesTheField: writes
   }}>{children}</NewGameFriend.Provider>;
 };
