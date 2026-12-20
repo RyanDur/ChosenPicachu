@@ -21,14 +21,17 @@
 }
 
 .clock-menu {
+  --clock-row: var(--base-x-5);
+
+  @media (pointer: coarse) { --clock-row: var(--finger-reach); }
+
   inline-size: calc(var(--base-x-10) * 5);
   max-inline-size: calc(100vw - var(--base-x-4));
-  padding: var(--base-x-1_75);
+  padding: 0;
 
   &:popover-open {
     display: flex;
     flex-direction: column;
-    gap: var(--base-x-1_5);
   }
 
   &[popover] {
@@ -47,7 +50,31 @@
     }
   }
 
-  .clock-kinds { inline-size: 100%; }
+  .clock-title { padding: var(--base-x-1_75) var(--base-x-1_75) var(--base-x-1_5); }
+
+  .clock-kinds {
+    inline-size: auto;
+    margin-inline: var(--base-x-1_75);
+  }
+
+  .clock-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--base-x-1_5);
+    min-block-size: calc(var(--clock-row) * 2 + var(--base-x-13));
+    padding: var(--base-x-1_5) var(--base-x-1_75);
+
+    @media (--phone-sideways) { min-block-size: 0; }
+  }
+
+  .clock-lone { text-align: center; }
+
+  .clock-foot {
+    display: grid;
+    justify-content: end;
+    padding: var(--base) var(--base-x-1_75);
+  }
 
   .clock-kinds .pill { padding-inline: 0; }
 
@@ -61,20 +88,15 @@
   .clock-amount,
   .clock-field {
     min-inline-size: 0;
-    block-size: var(--base-x-5);
+    block-size: var(--clock-row);
     padding-inline: var(--base);
-
-    @media (pointer: coarse) { block-size: var(--finger-reach); }
   }
 
   .clock-amount { text-align: end; }
 
   .clock-days { grid-column: 2 / -1; }
 
-  .clock-done {
-    align-self: end;
-    padding: var(--base-x-0_5) var(--base-x-2);
-  }
+  .clock-done { padding: var(--base-x-0_5) var(--base-x-2); }
 }
 
 @supports not (position-area: block-end) {

@@ -81,6 +81,11 @@
 
 .club-outlined { border: var(--hairline) solid var(--club-rule); }
 
+.ringed-when-open:has(+ :popover-open) {
+  border-color: var(--club);
+  box-shadow: 0 0 0 var(--hairline) var(--club);
+}
+
 .club-choices {
   --field-inverse: var(--club);
   --ring: var(--club);

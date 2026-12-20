@@ -95,6 +95,18 @@ describe('choosing a clock', () => {
     expect(clockMenu.saysIfAny('Lichess adds up to 60 seconds a move, so this is set to 60.')).not.toBeNull();
   });
 
+  test('should stop saying so once the player looks at another kind of clock', async () => {
+    signIn.gamesAt(Paths.games);
+    await clockMenu.ofKind('whole game');
+    await clockMenu.startingWith('500');
+
+    await clockMenu.ofKind('each move');
+    await clockMenu.ofKind('whole game');
+
+    expect(clockMenu.startingWithField()).toHaveValue(180);
+    expect(clockMenu.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).toBeNull();
+  });
+
   test('should keep the time it had when the player empties the field and leaves it', async () => {
     signIn.gamesAt(gamesWith(tenPlusFive));
     await clockMenu.opener();

@@ -1,8 +1,9 @@
-import {ChangeEvent, FC, useId, useState} from 'react';
-import {maybe} from '@ryandur/sand';
+import {ChangeEvent, FC, useId} from 'react';
+import {maybe, notEmpty} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {AmountField} from './AmountField';
 import {clockLimits, useClockChosen} from './clock';
+import {limitsMet, useLimitMet} from './limitMet';
 
 const amountsAtFirst = {seconds: 30, minutes: 15, hours: 1};
 
@@ -16,29 +17,25 @@ export const WholeGameClock: FC<WholeGameClockProps> = ({enoughSaid}) => {
   const {
     'games-time': amount, 'games-unit': unitChosen, 'games-added': secondsAdded, chooses, types
   } = useClockChosen();
-  const [limitSaid, setLimitSaid] = useState('');
+  const {limitMet, dispatch} = useLimitMet();
   const unitId = useId();
   const secondsId = useId();
   const most = clockLimits.most[unitChosen];
 
   const startsWith = (typed: number): void => {
-    const tooShort = typed < 1 ? 'The shortest is 1.' : '';
-    setLimitSaid(typed > most ? `Lichess takes up to ${most} ${unitChosen}, so this is set to ${most}.` : tooShort);
+    dispatch(limitsMet.timeTyped(unitChosen, typed));
     types({'games-time': clockLimits.amountTaken(unitChosen, typed)});
   };
   const adds = (typed: number): void => {
-    const longest = clockLimits.mostSecondsAdded;
-    setLimitSaid(typed > longest
-      ? `Lichess adds up to ${longest} seconds a move, so this is set to ${longest}.`
-      : '');
+    dispatch(limitsMet.addedTyped(typed));
     types({'games-added': clockLimits.secondsAddedTaken(typed)});
   };
   const picksSeconds = ({currentTarget}: ChangeEvent<HTMLSelectElement>): void => {
-    setLimitSaid('');
+    dispatch(limitsMet.cleared());
     chooses({'games-time': Number(currentTarget.value)});
   };
   const picksUnit = ({currentTarget}: ChangeEvent<HTMLSelectElement>): void => {
-    setLimitSaid('');
+    dispatch(limitsMet.cleared());
     maybe(unit.decode(currentTarget.value))
       .map(picked => chooses({'games-unit': picked, 'games-time': amountsAtFirst[picked]}));
   };
@@ -61,7 +58,7 @@ export const WholeGameClock: FC<WholeGameClockProps> = ({enoughSaid}) => {
         whenEmptied={0} onTyped={adds}/>
       <span className="muted-ink">seconds</span>
     </p>
-    <output className="caption refusal-ink">{limitSaid === '' ? enoughSaid : limitSaid}</output>
+    <output className="caption refusal-ink">{maybe(limitsMet.said(limitMet), notEmpty).orElse(enoughSaid)}</output>
     <p className="caption muted-ink">Added seconds keep a long game from ending only because a clock ran out. Zero is
       fine.</p>
   </>;
