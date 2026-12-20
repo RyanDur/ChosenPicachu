@@ -1,6 +1,7 @@
 import {http, HttpResponse} from 'msw';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {server} from '@__test_support/server';
+import {followedPlayers} from '../__test_support/followedPlayers';
 import {signIn as seat} from '../__test_support/signIn';
 import {playerSignIn} from '../playerSignIn';
 
@@ -57,5 +58,39 @@ describe('listing games when Lichess refuses a sign-in and another tab has signe
 
   test('should not ask for another player’s games', async () => {
     expect(await listedAfterSigningInAs('Grace')).toEqual({sent: ['Bearer lio_old'], answer: 'signInEnded'});
+  });
+});
+
+const both = ['board:play', 'follow:read'];
+
+const onlyTheNewSignIn = (answer: () => Response) => ({request}: {readonly request: Request}): Response =>
+  request.headers.get('authorization') === 'Bearer lio_new' ? answer() : new HttpResponse(null, {status: 401});
+
+const signedInAgainElsewhere = () => {
+  const browser = freshBrowser();
+  seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old', both);
+  const signIn = playerSignIn(browser.tab());
+  seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new', both);
+  return signIn;
+};
+
+describe('asking about friends when Lichess refuses a sign-in and another tab has kept a newer one', () => {
+  test('should list who the player follows', async () => {
+    server.use(http.get(`${lichess}/api/rel/following`, onlyTheNewSignIn(() =>
+      followedPlayers.linesOf([followedPlayers.someone('marco_egret', 1611)]))));
+
+    const listed = await signedInAgainElsewhere().listsFriends({lichess, leaving: new AbortController().signal}).value;
+
+    expect(listed.either(({friends}) => friends.map(({name}) => name), why => why)).toEqual(['marco_egret']);
+  });
+
+  test('should say when the two last played', async () => {
+    server.use(http.get(`${lichess}/api/games/user/:name`, onlyTheNewSignIn(() =>
+      followedPlayers.linesOf([{id: 'iet0Heir', lastMoveAt: 1700000000000}]))));
+
+    const played = await signedInAgainElsewhere()
+      .lastPlayedWith({lichess, friend: 'marco_egret', leaving: new AbortController().signal}).value;
+
+    expect(played.either(at => at.orElse(0), why => why)).toBe(1700000000000);
   });
 });
