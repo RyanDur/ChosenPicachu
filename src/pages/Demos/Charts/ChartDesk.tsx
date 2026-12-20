@@ -13,7 +13,7 @@ import {marketReads} from '../Market';
 import {useMarketRead} from '../Market/Trading';
 import {useDesk} from './useDesk';
 import {desk} from './desk';
-import {useDeskReport} from './useDeskReport';
+import {useDeskReport} from './deskReport';
 import {useChartTravel} from './useChartTravel';
 import {Grip} from './Grip';
 import {Dismissal} from './Dismissal';

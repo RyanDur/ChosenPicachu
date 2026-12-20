@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useReducer} from 'react';
 import {deskReport} from './deskReport';
 import {deskReporting} from './deskReporting';
-import {useDesk} from './useDesk';
+import {useDesk} from '../useDesk';
 
 export const DeskReportProvider: FC<PropsWithChildren> = ({children}) => {
   const {charts} = useDesk();
