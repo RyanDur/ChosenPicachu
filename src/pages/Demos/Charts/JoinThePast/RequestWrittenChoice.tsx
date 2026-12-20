@@ -1,12 +1,12 @@
 import {FC} from 'react';
-import {LegendDrawn, PillGlider} from '@components/PillGlider';
+import {LegendLook, PillGlider} from '@components/PillGlider';
 import {useControls} from '../../Controls';
 import {roomForADrawnLegendLook} from '@pages/Demos/roomForADrawnLegendLook';
 import '@pages/Demos/ControlRow.css';
 
 export const RequestWrittenChoice: FC = () => {
   const {requestWritten, change} = useControls();
-  return <LegendDrawn.Provider value={true}>
+  return <LegendLook.Provider value="caption uppercase">
     <PillGlider label="The request, written"
       className={roomForADrawnLegendLook}
       name="request-written"
@@ -16,5 +16,5 @@ export const RequestWrittenChoice: FC = () => {
       ]}
       chosen={requestWritten}
       onChosen={next => change({requestWritten: next})} wraps/>
-  </LegendDrawn.Provider>;
+  </LegendLook.Provider>;
 };

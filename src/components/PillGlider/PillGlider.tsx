@@ -1,7 +1,7 @@
 import {classes, useHydrated} from '@components';
 import {not} from '@ryandur/sand';
 import {useContext} from 'react';
-import {LegendDrawn} from './LegendDrawn';
+import {LegendLook} from './LegendLook';
 import './PillGlider.css';
 
 export type Choice<T extends string> = {
@@ -23,13 +23,11 @@ export const PillGlider = <T extends string>(
   {label, name, choices, chosen, onChosen, wraps = false, className}: Props<T>
 ) => {
   const hydrated = useHydrated();
-  const legendDrawn = useContext(LegendDrawn);
+  const legendLook = useContext(LegendLook);
   return <fieldset key={String(hydrated)}
     className={classes.of('pill-glider rounded-corners ringed hover-veiled choice-filled-before', wraps && 'wraps',
       className)}>
-    <legend className={classes.of('pill-glider-legend caption uppercase', not(legendDrawn) && 'off-screen')}>
-      {label}
-    </legend>
+    <legend className={classes.of('pill-glider-legend', legendLook)}>{label}</legend>
     {choices.map(({words, value}) =>
       <label className="pill rounded-corners reachable unfilled focus-haloed hover-inverse-ink choice-inverse-ink choice-filled-without-anchors"
         key={value}>

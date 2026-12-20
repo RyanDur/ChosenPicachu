@@ -1,12 +1,12 @@
 import {FC} from 'react';
-import {LegendDrawn, PillGlider} from '@components/PillGlider';
+import {LegendLook, PillGlider} from '@components/PillGlider';
 import {useControls} from '../../Controls';
 import {roomForADrawnLegendLook} from '@pages/Demos/roomForADrawnLegendLook';
 import '@pages/Demos/ControlRow.css';
 
 export const ChecksWrittenChoice: FC = () => {
   const {checksWritten, change} = useControls();
-  return <LegendDrawn.Provider value={true}>
+  return <LegendLook.Provider value="caption uppercase">
     <PillGlider label="The three checks, written"
       className={roomForADrawnLegendLook}
       name="checks-written"
@@ -16,5 +16,5 @@ export const ChecksWrittenChoice: FC = () => {
       ]}
       chosen={checksWritten}
       onChosen={next => change({checksWritten: next})}/>
-  </LegendDrawn.Provider>;
+  </LegendLook.Provider>;
 };
