@@ -141,7 +141,8 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.between(rowGripSource, 'export const RowGrip', '</button>;')
       ]}/></PieceCode>
       <PieceNote when="Runs each time the row is drawn.">The grip, <code className="monospaced">RowGrip</code>. It is a
-        button, so it takes the keyboard’s focus and a screen reader says its name. The name comes from <code
+        button, so it takes the keyboard’s focus and a screen reader says its name. Safari’s Tab key passes over a
+        button that has no tabindex, so the grip writes one. The name comes from <code
         className="monospaced">grip.label</code> and gives the row’s place: “move row 1”. <code
         className="monospaced">useHydrated</code> says whether the page’s script is running yet, and until it is the
         button is disabled. The picture inside is hidden from screen readers with <code
@@ -149,11 +150,13 @@ const scriptPieces: Record<World, ReactNode> = {
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
-        ...carve.unit(rowHeaderSource, 'const landed = (landing'),
-        ...carve.unit(rowHeaderSource, 'const arrived = (to'),
-        ...carve.unit(rowHeaderSource, 'const beside = (neighbor'),
-        ...carve.unit(rowHeaderSource, 'const lift = (grab'),
-        ...carve.unit(rowHeaderSource, 'const moved = (held'),
+        ...carve.unit(rowHeaderSource, 'const landed = (landing'), lines.blank,
+        ...carve.unit(rowHeaderSource, 'const carriedHome = ()'), lines.blank,
+        ...carve.unit(rowHeaderSource, 'const nudged = (to'), lines.blank,
+        ...carve.unit(rowHeaderSource, 'const arrived = (to'), lines.blank,
+        ...carve.unit(rowHeaderSource, 'const beside = (neighbor'), lines.blank,
+        ...carve.unit(rowHeaderSource, 'const lift = (grab'), lines.blank,
+        ...carve.unit(rowHeaderSource, 'const moved = (held'), lines.blank,
         ...carve.unit(rowHeaderSource, 'const release = ()'), lines.blank,
         ...carve.between(rowHeaderSource, '<RowGrip position', '{label}')
       ]}/></PieceCode>
@@ -165,7 +168,8 @@ const scriptPieces: Record<World, ReactNode> = {
         through <code className="monospaced">onRowMoved</code>, with the order the rows stood in. An up or down arrow on
         the grip walks the row one place. When a move ends in a new place, <code
         className="monospaced">landed</code> hands the page the new order
-        through <code className="monospaced">onRowLanded</code>. {whyTheGripCarries}</PieceNote>
+        through <code className="monospaced">onRowLanded</code>. When the row is let go where it began, <code
+        className="monospaced">carriedHome</code> tells the page that instead. {whyTheGripCarries}</PieceNote>
     </Piece>
     <Piece>
       <PieceCode><InkedLines label="TS" lines={[
@@ -261,7 +265,8 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       className="monospaced">aria-label</code> gives the row’s place, and the script rewrites it when rows move. The
       svg is the picture of the grip: two lines, hidden from screen readers. The header cell has an <code
       className="monospaced">aria-label</code> of its own with the row’s name, so the cells beside it are read with
-      “this minute” and not with the button’s name.</PieceNote>
+      “this minute” and not with the button’s name. Safari’s Tab key passes over a button that has no tabindex, so the
+      grip writes one.</PieceNote>
   </Piece>
 </AnnotatedListing>;
 
