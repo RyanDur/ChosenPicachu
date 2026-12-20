@@ -308,6 +308,24 @@ tester.run('within-the-limit', prose.rules['within-the-limit'], {
       errors: [{messageId: 'long'}]
     },
     {
+      name: 'should indent the new line under an element that opens after code on the long one',
+      code: `const said = () => {\n  return <p className="paragraph">${seventeenWords} one</p>;\n};`,
+      output: `const said = () => {\n  return <p className="paragraph">${'words '.repeat(14).trim()}\n    ${'words '.repeat(3)}one</p>;\n};`,
+      errors: [{messageId: 'long'}]
+    },
+    {
+      name: 'should indent the new line under an element that opens after prose on the long one',
+      code: `const said = <p>\n  one <b className="bold">${seventeenWords} two</b> three\n</p>;`,
+      output: `const said = <p>\n  one <b className="bold">${'words '.repeat(15).trim()}\n    ${'words '.repeat(2)}two</b> three\n</p>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
+      name: 'should leave one space where it joins the prose below a long line that ends in a space',
+      code: `const said = <p>\n  ${seventeenWords} one two three four \n  five\n</p>;`,
+      output: `const said = <p>\n  ${seventeenWords} one two three\n  four five\n</p>;`,
+      errors: [{messageId: 'long'}]
+    },
+    {
       name: 'should refuse a long line once, and break it at the last space that fits, whichever element holds it',
       code: `const said = <p>\n  <b className="bold">one two</b> ${seventeenWords} three four\n</p>;`,
       output: `const said = <p>\n  <b className="bold">one two</b> ${'words '.repeat(14).trim()}\n  ${'words '.repeat(3)}three four\n</p>;`,
