@@ -182,6 +182,15 @@ describe('the clocks of a game against the computer', () => {
     await waitFor(async () => expect(await chessBoard.clock('Computer’s clock')).toHaveTextContent('00:42'));
   });
 
+  test('should be the computer’s time on the dashboard while it is the computer’s move', async () => {
+    const browser = signIn.siteBrowser();
+    keptGames.writeTo(browser.tab(), {...againstTheComputer, side: 'black', timeLeft: {white: 42_000, black: 60_000}});
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+
+    expect(await chessDashboard.timeOfTheFirst('Your boards')).toBe('00:42 left');
+  });
+
   test('should wait for Lichess to end the game when the player has no time left', async () => {
     await lichessSends({white: aSecond, black: 42_000});
     await waitFor(async () => expect(await chessBoard.clock('Computer’s clock')).toHaveTextContent('00:42'));

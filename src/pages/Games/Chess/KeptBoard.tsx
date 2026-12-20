@@ -19,7 +19,7 @@ export const KeptBoard: FC = () => {
   const {id, kind, played, reading, timeLeft} = useChessGame();
   const turn = game.turn(played);
   const time = maybe(kind.clock)
-    .map(clock => timeLeftWritten.onACard(clock, gameSetUp.sideTimedOnTheCard(kind, turn), timeLeft)).orElse('');
+    .map(clock => timeLeftWritten.onACard(clock, turn, timeLeft)).orElse('');
   const {removal, dispatch} = useRemoval();
   const {dispatch: dispatchCopying} = useCopying();
   const asksToRemove = (): void => {
