@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, chessGame, openAChessGame, playerSeat, standInLichess} from './__test_support';
+import {chessDashboard, chessGame, openAChessGame, playerSeat, standInGames, standInLichess} from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
@@ -12,6 +12,29 @@ test('a signed-in player finds the game they finished under their own boards', a
   await chessGame.returnsToTheDashboard(page);
 
   await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['Black resigned. White wins.']);
+});
+
+test('a player finds a game they started in another browser, and goes on with it', async ({page, context}) => {
+  const game = await standInGames.opensFor(context);
+  game.plays('e2e4');
+  await standInGames.listsOneGoing(context);
+  await chessDashboard.opens(page);
+  await playerSeat.signsIn(page);
+  await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['computer, level 3']);
+
+  await chessDashboard.boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click();
+
+  await expect(chessGame.square(page, 'e4')).toHaveAccessibleName('e4, white pawn');
+});
+
+test('a player finds how a game they finished in another browser ended', async ({page, context}) => {
+  await standInGames.listsOneFinished(context);
+  await chessDashboard.opens(page);
+
+  await playerSeat.signsIn(page);
+
+  await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You resigned. The computer wins.']);
+  await expect(chessDashboard.boards(page, 'Your boards').getByRole('link', {name: 'Replay'})).toBeVisible();
 });
 
 test('a player copies an anonymous board to their own, and the anonymous one stays', async ({page}) => {
