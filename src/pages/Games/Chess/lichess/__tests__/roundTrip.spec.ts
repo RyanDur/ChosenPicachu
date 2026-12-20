@@ -9,8 +9,9 @@ const trip = {
   lichess: 'https://lichess.test',
   returnTo: 'https://site.test/games/',
   from: '/games/?games-board=kept#chess-game',
-  keep: true
-  , wasSignedIn: false};
+  keep: true,
+  wasSignedIn: false
+};
 
 const keepsNothing = storageRefused.altogether(freshBrowser().tab());
 
