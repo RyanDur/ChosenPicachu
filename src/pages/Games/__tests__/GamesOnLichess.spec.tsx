@@ -102,6 +102,17 @@ describe('a player’s games on Lichess', () => {
     expect((await firstCard()).getByRole('link', {name: 'Continue'})).toBeVisible();
   });
 
+  test('should say how a finished one against a friend ended, and offer to replay it', async () => {
+    listedGames.areAt(lichess, {finished: [
+      {...listedGames.finishedAgainstAPerson(), status: 'resign', winner: 'black'}
+    ]});
+
+    opensTheDashboard();
+
+    expect((await firstCard()).getByText('You resigned. iris_mori wins.')).toBeVisible();
+    expect((await firstCard()).getByRole('link', {name: 'Replay'})).toBeVisible();
+  });
+
   test('should say how a finished one ended, and offer to replay it', async () => {
     listedGames.areAt(lichess, {finished: [listedGames.finished({side: 'white', status: 'resign', winner: 'black'})]});
 

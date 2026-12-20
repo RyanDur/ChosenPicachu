@@ -116,9 +116,17 @@ describe('the games a player has on Lichess', () => {
     expect((await listed())?.finished).toMatchObject([{ending: {type: 'resigned', side: 'white'}}]);
   });
 
-  test('should leave out a finished game against a person', async () => {
+  test('should list a finished game against a friend, with their name', async () => {
+    listedGames.areAt(lichess, {finished: [listedGames.finishedAgainstAPerson('friend')]});
+
+    expect((await listed())?.finished).toMatchObject([
+      {id: 'aPerson2', opponent: {type: 'person', name: 'iris_mori'}, side: 'white'}
+    ]);
+  });
+
+  test('should leave out a finished game against a stranger', async () => {
     listedGames.areAt(lichess, {finished: [
-      listedGames.finishedAgainstAPerson(), listedGames.finished({id: 'iet0Heir'})
+      listedGames.finishedAgainstAPerson('lobby'), listedGames.finished({id: 'iet0Heir'})
     ]});
 
     expect((await listed())?.finished.map(({id}) => id)).toEqual(['iet0Heir']);

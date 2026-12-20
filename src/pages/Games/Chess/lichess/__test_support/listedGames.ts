@@ -70,9 +70,9 @@ const finished = ({
   players: side === 'white' ? {white: player, black: {aiLevel: level}} : {white: {aiLevel: level}, black: player}
 });
 
-const finishedAgainstAPerson = (): Written => ({
+const finishedAgainstAPerson = (source = 'friend'): Written => ({
   ...finished({id: 'aPerson2'}),
-  source: 'friend',
+  source,
   players: {white: player, black: {user: {name: 'iris_mori', id: 'iris_mori'}, rating: 1498}}
 });
 
