@@ -1,6 +1,5 @@
 import {FC, useId} from 'react';
 import {classes} from '@components';
-import {unions} from '@components/unions';
 import {CarriedLink} from '@navigation/carried-link';
 import {game} from './model';
 import {useChessGame} from './Context';
@@ -28,9 +27,7 @@ export const KeptBoard: FC = () => {
   const movesPlayedId = useId();
   const gameInWords = `${standingId} ${movesPlayedId}`;
   return <li className={classes.of('board-card club-outlined rounded-corners', ended ? 'club-settled' : 'card')}>
-    <BoardDiagram className={unions.someCaseOf(kind, 'type', {
-      computer: ({side}): string => turnedBoard.withAtTheBottom(side)
-    }).orElse(undefined)}/>
+    <BoardDiagram className={gameSetUp.sideAtTheBottom(kind).map(turnedBoard.withAtTheBottom).orElse('')}/>
     <h5 className="paragraph bold">{gameSetUp.title(kind)}</h5>
     <ul className="board-tags" aria-label="How this game was set up">
       {gameSetUp.tags(kind).map(tag =>

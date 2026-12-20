@@ -31,6 +31,7 @@ type OnTheBoard = OnASquare & {
 export type Reading = {
   readonly hasEnded: () => boolean;
   readonly isToMove: (side: Side) => boolean;
+  readonly isCheck: () => boolean;
   readonly isWonBy: (side: Side) => boolean;
   readonly isDrawn: () => boolean;
   readonly said: () => string;
@@ -255,7 +256,8 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
   const gameStanding: GameStanding = {...standing, over};
   const movedHere = piecesMovedHere(shown);
   const attackedKing = check.kingUnderAttack(placed, side);
-  const checkSaid = attackedKing.map(() => 'Check. ').orElse('');
+  const isCheck = attackedKing.map(() => true).orElse(false);
+  const checkSaid = isCheck ? 'Check. ' : '';
   const said = ending.map(endings.said).orElse(`${checkSaid}${pieces.sideNamed(side)} to move`);
   const canClaimADraw = claimIsOpen(played);
   const claimSaid = canClaimADraw
@@ -264,6 +266,7 @@ const read = (played: Game, goneBack?: GoneBack): Reading => {
   return {
     hasEnded: () => over,
     isToMove: asked => not(over) && asked === side,
+    isCheck: () => isCheck,
     isWonBy: asked => winner.map(won => won === asked).orElse(false),
     isDrawn: () => over && winner.map(() => false).orElse(true),
     said: () => said,

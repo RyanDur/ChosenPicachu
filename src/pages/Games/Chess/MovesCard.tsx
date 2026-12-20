@@ -3,13 +3,14 @@ import {has, maybe} from '@ryandur/sand';
 import {BackThroughTheGame} from './BackThroughTheGame';
 import {useChessGame} from './Context';
 import {GameMenu} from './GameMenu';
+import {gameSetUp} from './gameSetUp';
 import {movesCardId} from './movesCardId';
 import {movesInTheList} from './movesInTheList';
 import {MovesSoFar} from './MovesSoFar';
 import './MovesCard.css';
 
 export const MovesCard: FC = () => {
-  const {played, movesWhenLastPlayedHere, reading, moveShown, playing, notKeptSaid} = useChessGame();
+  const {kind, played, movesWhenLastPlayedHere, reading, moveShown, playing, notKeptSaid} = useChessGame();
   const movesCard = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -22,7 +23,7 @@ export const MovesCard: FC = () => {
       <h3><span id="chess-moves-name" className="serif sub-title bold">Moves</span>{reading.hasEnded() &&
         <> <span className="paragraph muted-ink">{moveShown} of {played.moves.length}</span></>}</h3>
       <GameMenu/>
-      <p className="moves-card-said paragraph muted-ink">{reading.said()}</p>
+      <p className="moves-card-said paragraph muted-ink">{gameSetUp.said(kind, reading)}</p>
       {has(notKeptSaid) && <p className="moves-card-said paragraph muted-ink">{notKeptSaid}</p>}
     </header>
     <MovesSoFar key={movesWhenLastPlayedHere}/>

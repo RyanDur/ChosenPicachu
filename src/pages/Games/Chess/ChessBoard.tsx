@@ -1,10 +1,11 @@
 import {FC, KeyboardEvent} from 'react';
-import {maybe, nothing} from '@ryandur/sand';
+import {not, nothing} from '@ryandur/sand';
 import {classes, modifiers} from '@components';
 import {game, Offer, pieces, Square, squares} from './model';
 import {useChessGame} from './Context';
 import {arrowSteps} from './arrowSteps';
 import {boardButtons} from './boardButtons';
+import {gameSetUp} from './gameSetUp';
 import {pieceLook} from './pieceLook';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from './promotionId';
@@ -19,10 +20,11 @@ const offerLook: Readonly<Record<Offer, string>> = {
 };
 
 export const ChessBoard: FC = () => {
-  const {played, reading, sideAtTheBottom, dispatch} = useChessGame();
+  const {kind, played, reading, dispatch} = useChessGame();
   const {place} = played;
   const ended = reading.hasEnded();
-  const turned = maybe(sideAtTheBottom).map(turnedBoard.withAtTheBottom).orElse('');
+  const playedHere = gameSetUp.isPlayedHere(kind);
+  const turned = gameSetUp.sideAtTheBottom(kind).map(turnedBoard.withAtTheBottom).orElse('');
   const placeMoved = (to: Square): void => dispatch(game.placeMoved(to));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
     if (event.key === 'Escape') dispatch(game.letGo());
@@ -38,7 +40,7 @@ export const ChessBoard: FC = () => {
     aria-describedby="chess-board-keys">
     <legend className="off-screen">The board</legend>
     <p className="off-screen" id="chess-board-keys">
-      {ended
+      {ended || not(playedHere)
         ? 'Arrow keys move between squares.'
         : 'Arrow keys move between squares, Enter picks up a piece or puts it down, Escape lets go of it.'}
     </p>
@@ -49,11 +51,11 @@ export const ChessBoard: FC = () => {
         className={classes.of('chess-square borderless wood-focus-ringed', squareWood.on(square),
           square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
           onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}
-        tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={ended}
+        tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={ended || not(playedHere)}
         commandfor={onTheSquare.promotes() ? promotionId : undefined}
         command={onTheSquare.promotes() ? 'show-modal' : undefined}
         onFocus={() => placeMoved(square)} onClick={event => {
-          dispatch(game.pressed(square));
+          dispatch(playedHere ? game.pressed(square) : game.placeMoved(square));
           event.currentTarget.focus();
         }}>
         {onTheSquare.whenOccupied(piece =>

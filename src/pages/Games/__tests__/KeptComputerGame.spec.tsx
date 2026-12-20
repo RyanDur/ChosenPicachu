@@ -1,4 +1,5 @@
 import {Paths} from '@navigation';
+import {chessBoard} from '../Chess/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
 import {removalQuestion} from '../Chess/__test_support/removalQuestion';
 import {signIn} from '../Chess/lichess/__test_support/signIn';
@@ -9,12 +10,16 @@ const asWhite: KeptGame = {
   moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]
 };
 
-const opensTheDashboardWith = (game: KeptGame): void => {
+const opensWith = (game: KeptGame, at: string): void => {
   const browser = signIn.siteBrowser();
   keptGames.writeTo(browser.tab(), game);
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
-  signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+  signIn.gamesAt(at, signIn.asItIs, browser);
 };
+
+const opensTheDashboardWith = (game: KeptGame): void => opensWith(game, Paths.games);
+
+const opensTheBoardWith = (game: KeptGame): void => opensWith(game, `${Paths.games}?games-board=${game.id}#chess-game`);
 
 describe('a kept game against the computer', () => {
   test('should be named for the player and the computer', async () => {
@@ -48,5 +53,63 @@ describe('a kept game against the computer', () => {
     await removalQuestion.asksAbout(0, 'Your boards');
 
     expect(await removalQuestion.shownForAComputerGame()).toBeVisible();
+  });
+});
+
+describe('the board of a game against the computer', () => {
+  test('should name the computer, then the player, each with their color', async () => {
+    opensTheBoardWith(asWhite);
+
+    expect(await chessBoard.sidesRead()).toEqual(['Computer black', 'Ryan_D white to move']);
+  });
+
+  test('should say it is the player’s move, and the color they play', async () => {
+    opensTheBoardWith(asWhite);
+
+    expect(await chessBoard.resultSaid('Your move. You play white.')).toBeVisible();
+  });
+
+  test('should say it is the computer’s move', async () => {
+    opensTheBoardWith({...asWhite, side: 'black'});
+
+    expect(await chessBoard.resultSaid('Computer to move. You play black.')).toBeVisible();
+  });
+
+  test('should say the player is in check', async () => {
+    opensTheBoardWith({...asWhite, moves: [
+      {from: 'f2', to: 'f3'}, {from: 'e7', to: 'e5'}, {from: 'a2', to: 'a3'}, {from: 'd8', to: 'h4'}
+    ]});
+
+    expect(await chessBoard.resultSaid('Check. Your move. You play white.')).toBeVisible();
+  });
+
+  test('should tell a screen reader whose move it is', async () => {
+    opensTheBoardWith(asWhite);
+
+    expect(await chessBoard.heard()).toBe('Your move.');
+  });
+
+  test('should leave a piece where it is when the player presses it', async () => {
+    opensTheBoardWith(asWhite);
+
+    await chessBoard.press('g1');
+
+    expect(await chessBoard.nameOf('g1')).toBe('g1, white knight');
+  });
+
+  test('should offer only the way back to the dashboard from its menu', async () => {
+    opensTheBoardWith(asWhite);
+
+    expect(await chessBoard.menuOffers()).toEqual(['Back to the dashboard']);
+  });
+
+  test('should offer no claim of a draw when a position comes up a third time', async () => {
+    opensTheBoardWith({...asWhite, moves: [
+      {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'},
+      {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'}
+    ]});
+    await chessBoard.gameFound();
+
+    expect(chessBoard.claimIfAny()).toBeNull();
   });
 });

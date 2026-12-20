@@ -1,5 +1,5 @@
 import {createContext, Dispatch} from 'react';
-import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet, Side} from '../model';
+import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet} from '../model';
 import {GameKind} from '../kept';
 import {GoTo} from './useMoveShown';
 
@@ -9,7 +9,6 @@ type TheGame = {
   played: Game;
   movesWhenLastPlayedHere: number;
   reading: Reading;
-  sideAtTheBottom?: Side;
   sheet: ScoreSheet;
   moveShown: number;
   heard: string;
